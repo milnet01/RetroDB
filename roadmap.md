@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=349 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=351 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4269,6 +4269,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   i18n + all-locale translations; changelog line in every locale;
   browser check desktop + 375px; push. Models tab left out (needs new
   data; offer as its own item).
+  User, 2026-11-30 (second session): people switch views freely (the
+  switch on the Museum page and on every console page). Ship the WHOLE
+  museum with the product, so a new install needs no download and no AI:
+  history, summaries, top games, facts, controllers AND controller photos.
+  Wherever logos, photos or the like show, add a note that trademarks and
+  copyright material belong to their companies. Facts: use every method
+  available, Wikipedia first.
+  State, 2026-11-30 (later). Committed ffecc50c: data/museum_seed.json
+  (191 consoles' text + facts checked on Wikipedia, 385 controllers),
+  photos tracked in static/images/controllers/, services/museum_seed.py
+  (fill at startup and after a scan), scripts/export_museum_seed.py
+  (--facts FILE...), trademark_notice() macro on Systems page + About.
+  Not pushed (5 local commits ahead). Owed, still UNCOMMITTED and as
+  listed in the earlier state note: the views (hall/gallery/encyclopedia
+  templates, route, museum.js, hardware-model.js, museum-views.css);
+  put trademark_notice() on every museum page; the view switch on every
+  console page too; translations/*.po were regenerated (pybabel update)
+  but are uncommitted, with 9 new msgids untranslated (the notice + view
+  strings); the changelog line for the shipped museum + views in every
+  locale; browser check incl. the Systems page note. Controllers and
+  peripherals research running: PASS-59-350. 3D for all: PASS-59-351.
   **Layman:** Three new looks for the console museum to choose from.
   Kind: implement.
 
@@ -4409,6 +4430,40 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Some newer buttons and messages still show in English when RetroDB is set to another language.
   Kind: chore.
   Source: claude-found-2026-11-26.
+
+- 🚧 [PASS-59-350] **Controllers and peripherals: every one findable for every console, shipped and kept up to date.**
+  User, 2026-11-30. 129 of the 194 library systems had no controllers.
+  Decisions (user, 2026-11-30):
+  - Storage: keep the editable controllers table, but each shipped item
+    gets a stable catalogue key and an "edited by you" mark (like
+    facts_manual), so a later release corrects shipped items nobody
+    edited; a kind (controller, light gun, other peripheral) so the
+    museum shows Controllers and Peripherals apart.
+  - Scope: everything findable - official, licensed and third-party.
+  - Photos: wherever they can be found. Claude told the user a trademark
+    note covers names and logos, not someone else's photo; so free photos
+    (Wikimedia Commons, credited) first, web photos only where none,
+    listed so the user can see the count.
+  Research output: /mnt/Emulators/.claude/Scratchpad/RetroDB/periph_NN.json
+  (one per helper batch). Then: migration (catalog_key, kind, edited,
+  photo credit), museum_seed update, Controllers page edit marks,
+  museum Peripherals tab, export, photos, translations, changelog.
+  **Layman:** The museum lists every controller and add-on each console and computer had, with photos, and RetroDB updates can correct them.
+  Kind: feature.
+  Source: user-request-2026-11-30.
+
+- 📋 [PASS-59-351] **Museum: a 3D model viewer option for every console, controller and peripheral.**
+  User, 2026-11-30: "Ideally, I want everything to have a 3D model
+  viewer option." Today 11 consoles + 10 controllers (PASS-59-345, CC BY
+  fan models, static/models/hardware/models.json). Most other items have
+  no free model. Step 1: count, per item, whether the 3d-assets MCP finds
+  a model with a shareable licence. Step 2: tell the user the count and
+  the cost of building the rest from photos (memory: explain first, build
+  after a yes; logos left off our own models; trademark note shown).
+  Needs PASS-59-350's item list first.
+  **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
+  Kind: feature.
+  Source: user-request-2026-11-30.
 
 ## 4.0.x — Fixes and new features for the web version
 
