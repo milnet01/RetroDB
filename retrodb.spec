@@ -84,6 +84,7 @@ _MIGRATION_SCRIPTS = [
     'services.migrations.scripts.049_games_sales_all_platforms',
     'services.migrations.scripts.050_bulk_scrape_outcomes',
     'services.migrations.scripts.051_system_museum_facts',
+    'services.migrations.scripts.052_controller_catalog',
 ]
 
 # Some pip packages have their own runtime imports that PyInstaller's
