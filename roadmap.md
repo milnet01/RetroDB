@@ -4537,6 +4537,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   controllers DualSense, Xbox One Wireless Controller, Switch Pro
   Controller, Dreamcast Controller, The Duke, Wii U Pro Controller.
   Light guns: no free model passed.
+  2026-11-30: all 52 checked models downloaded as .glb (223 MB) with the
+  user's Sketchfab token to Scratchpad/RetroDB/models351/dl/<uid>.glb
+  (uid → item in models351/checked.json). Next: render a preview of
+  each, strip extras (monitors, drives, floors, cartridges) as the
+  shipped models did, shrink textures to ≤1024 px WebP (gltf-transform),
+  add to static/models/hardware/models.json + CREDITS.md (note:
+  CREDITS.md says all CC BY 4.0; Xbox 360 Controller and Steam Link are
+  CC BY-SA), show the user before shipping. The 3d-assets MCP can now
+  download Sketchfab CC0/BY/BY-SA by id (local branch in the clone; see
+  memory 3d-assets-mcp).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
