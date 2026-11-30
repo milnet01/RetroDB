@@ -3,7 +3,7 @@
 
 Reads a library database read-only: each console's history, summary, top
 games and facts, and every controller and peripheral with the consoles it
-belongs to, its catalog key, kind and photo credit (PASS-59-350). The photos
+belongs to, its catalog id, kind and photo credit (PASS-59-350). The photos
 it names must be in static/images/controllers/, which ships.
 
 Usage:
@@ -80,12 +80,12 @@ def export_controllers(conn):
         if image and not os.path.isfile(os.path.join(PHOTOS, image)):
             image, missing = None, missing + 1
         item_links = links.get(row['id'], [])
-        key = row.get('catalog_key') or catalog_key(
+        key = row.get('catalog_id') or catalog_id(
             row['system'] or (item_links[0]['folder'] if item_links else 'any'), row['name'], used)
         used.add(key)
         credit = row.get('photo_credit')
         controllers.append({
-            'key': row['id'], 'catalog_key': key, 'name': row['name'], 'system': row['system'],
+            'key': row['id'], 'catalog_id': key, 'name': row['name'], 'system': row['system'],
             'kind': row.get('kind') or 'controller',
             'sort_order': row['sort_order'], 'manufacturer': row['manufacturer'],
             'release_year': row['release_year'], 'description': row['description'],
@@ -96,7 +96,7 @@ def export_controllers(conn):
     return controllers, missing
 
 
-def catalog_key(folder, name, used=()):
+def catalog_id(folder, name, used=()):
     """A stable key for a shipped controller (PASS-59-350): its console and
     name as lowercase ASCII, numbered where two would match."""
     slug = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', name).encode('ascii', 'ignore')

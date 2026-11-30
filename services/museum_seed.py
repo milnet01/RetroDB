@@ -8,7 +8,7 @@
 #
 # Fill-only for the consoles: stored text and an editor's corrected facts
 # (facts_manual = 1) are never replaced. Controllers and peripherals are kept
-# up to date (PASS-59-350): each shipped one has a catalog_key, and a release
+# up to date (PASS-59-350): each shipped one has a catalog_id, and a release
 # corrects any that nobody edited (controllers.edited = 0). An edited one is
 # left alone, and one an editor deleted (controllers_removed) stays deleted.
 # Runs at startup (app.py) and after a scan adds systems.
@@ -66,7 +66,7 @@ def _seed_systems(conn, systems, folder_ids):
 # What a release may correct on a controller nobody edited.
 CONTROLLER_FIELDS = ('name', 'kind', 'manufacturer', 'release_year', 'description',
                      'button_layout', 'photo_credit')
-# What a person could have changed before catalog keys existed (kind and
+# What a person could have changed before catalog ids existed (kind and
 # photo_credit came with them), so what adoption compares.
 EDITABLE_FIELDS = ('name', 'manufacturer', 'release_year', 'description', 'button_layout')
 
@@ -111,9 +111,9 @@ def _values(item):
 
 def _add_controller(conn, item, folder_ids):
     values = _values(item)
-    columns = ['system_id', 'sort_order', 'catalog_key', *values]
+    columns = ['system_id', 'sort_order', 'catalog_id', *values]
     fields = [folder_ids.get(item.get('system')), item.get('sort_order') or 0,
-              item.get('catalog_key'), *values.values()]
+              item.get('catalog_id'), *values.values()]
     key = item.get('key')
     if key is not None and not conn.execute("SELECT 1 FROM controllers WHERE id = ?", (key,)).fetchone():
         columns.insert(0, 'id')
@@ -150,16 +150,16 @@ def _correct(conn, row, item):
 
 def _match(conn, item, by_key, by_name):
     """The stored row for a shipped item: by its key, else by its name. A row
-    stored before catalog keys existed is adopted as the shipped item, counted
+    stored before catalog ids existed is adopted as the shipped item, counted
     as edited where it differs, since someone may have changed it."""
-    key = item.get('catalog_key')
+    key = item.get('catalog_id')
     if key and key in by_key:
         return by_key[key]
     row = by_name.get(item['name'])
-    if row is not None and key and not row['catalog_key']:
-        row['catalog_key'] = key
+    if row is not None and key and not row['catalog_id']:
+        row['catalog_id'] = key
         row['edited'] = max(row['edited'], int(_differs(row, _values(item), EDITABLE_FIELDS)))
-        conn.execute("UPDATE controllers SET catalog_key = ?, edited = ? WHERE id = ?",
+        conn.execute("UPDATE controllers SET catalog_id = ?, edited = ? WHERE id = ?",
                      (key, row['edited'], row['id']))
         by_key[key] = row
     return row
@@ -170,18 +170,18 @@ def _seed_controllers(conn, controllers, folder_ids):
     cur = conn.cursor()
     cur.row_factory = sqlite3.Row
     rows = [dict(r) for r in cur.execute(
-        f"SELECT id, image, catalog_key, edited, {', '.join(CONTROLLER_FIELDS)} FROM controllers")]
-    by_key = {r['catalog_key']: r for r in rows if r['catalog_key']}
+        f"SELECT id, image, catalog_id, edited, {', '.join(CONTROLLER_FIELDS)} FROM controllers")]
+    by_key = {r['catalog_id']: r for r in rows if r['catalog_id']}
     by_name = {r['name']: r for r in rows}
-    removed = {k for (k,) in conn.execute("SELECT catalog_key FROM controllers_removed")}
+    removed = {k for (k,) in conn.execute("SELECT catalog_id FROM controllers_removed")}
     added = corrected = 0
     for item in controllers:
-        key = item.get('catalog_key')
+        key = item.get('catalog_id')
         if key in removed:
             continue
         row = _match(conn, item, by_key, by_name)
         if row is None:
-            row = {'id': _add_controller(conn, item, folder_ids), 'catalog_key': key,
+            row = {'id': _add_controller(conn, item, folder_ids), 'catalog_id': key,
                    'edited': 0, 'name': item['name']}
             by_name[item['name']] = row
             if key:
@@ -189,7 +189,7 @@ def _seed_controllers(conn, controllers, folder_ids):
             added += 1
         elif not key:
             pass                    # an item without a key fills only: linked, never changed
-        elif row['catalog_key'] != key or row['edited']:
+        elif row['catalog_id'] != key or row['edited']:
             continue                # another item has this name, or someone edited it
         else:
             corrected += _correct(conn, row, item)

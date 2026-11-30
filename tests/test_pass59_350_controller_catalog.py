@@ -1,6 +1,6 @@
 """PASS-59-350: shipped controllers and peripherals stay up to date.
 
-Each one in data/museum_seed.json has a catalog_key. At startup a release
+Each one in data/museum_seed.json has a catalog_id. At startup a release
 corrects any that nobody edited; an edited one is left alone, and one an
 editor deleted stays deleted. A copy stored before keys existed is adopted by
 name, counted as edited where it differs from the release.
@@ -11,7 +11,7 @@ import pytest
 
 from tests.test_pass59_181_museum_seed import _db, photos  # noqa: F401 — fixture
 
-PAD = {'catalog_key': 'snes/super-scope', 'key': 6, 'name': 'Super Scope', 'kind': 'light_gun',
+PAD = {'catalog_id': 'snes/super-scope', 'key': 6, 'name': 'Super Scope', 'kind': 'light_gun',
        'manufacturer': 'Nintendo', 'release_year': 1992, 'description': 'A bazooka-shaped gun.',
        'image': '6.webp', 'system': 'snes', 'links': [{'folder': 'snes'}],
        'photo_credit': {'author': 'Evan-Amos', 'licence': 'CC0', 'page': 'https://commons.example/6'}}
@@ -22,7 +22,7 @@ def _seed(**changes):
 
 
 def _row(conn):
-    return conn.execute("SELECT * FROM controllers WHERE catalog_key = 'snes/super-scope'").fetchone()
+    return conn.execute("SELECT * FROM controllers WHERE catalog_id = 'snes/super-scope'").fetchone()
 
 
 def test_a_shipped_item_arrives_with_its_key_kind_and_credit(photos):  # noqa: F811
@@ -56,7 +56,7 @@ def test_a_deleted_item_stays_deleted(photos):  # noqa: F811
     from services.museum_seed import apply_museum_seed
     conn = _db()
     apply_museum_seed(conn, _seed())
-    conn.execute("INSERT INTO controllers_removed (catalog_key) VALUES ('snes/super-scope')")
+    conn.execute("INSERT INTO controllers_removed (catalog_id) VALUES ('snes/super-scope')")
     conn.execute("DELETE FROM controllers")
     apply_museum_seed(conn, _seed())
     assert conn.execute("SELECT COUNT(*) FROM controllers").fetchone()[0] == 0
@@ -80,8 +80,8 @@ def test_a_name_taken_by_another_shipped_item_changes_neither(photos):  # noqa: 
     from services.museum_seed import apply_museum_seed
     conn = _db()
     apply_museum_seed(conn, _seed())
-    apply_museum_seed(conn, _seed(catalog_key='sfc/super-scope', description='Another one.'))
-    rows = conn.execute("SELECT catalog_key, description FROM controllers").fetchall()
+    apply_museum_seed(conn, _seed(catalog_id='sfc/super-scope', description='Another one.'))
+    rows = conn.execute("SELECT catalog_id, description FROM controllers").fetchall()
     assert [tuple(r) for r in rows] == [('snes/super-scope', 'A bazooka-shaped gun.')]
 
 
@@ -100,7 +100,7 @@ def test_a_catalogue_photo_is_used_without_a_copy(photos):  # noqa: F811
     (photos / 'static' / 'images' / 'controllers' / 'cat-snes-mouse.webp').write_bytes(b'x')
     conn = _db()
     apply_museum_seed(conn, {'systems': {}, 'controllers': [
-        {'catalog_key': 'snes/mouse', 'name': 'Super NES Mouse', 'kind': 'controller',
+        {'catalog_id': 'snes/mouse', 'name': 'Super NES Mouse', 'kind': 'controller',
          'image': 'cat-snes-mouse.webp', 'links': [{'folder': 'snes'}]}]})
     assert conn.execute("SELECT image FROM controllers").fetchone()[0] == 'cat-snes-mouse.webp'
     assert not (photos / 'user').exists()
@@ -123,7 +123,7 @@ def test_the_shipped_catalogue_is_consistent():
     catalogue photo (cat-*.webp) its credit."""
     from services.museum_seed import SEED_PATH, load_seed
     pads = load_seed(SEED_PATH)['controllers']
-    keys = [p['catalog_key'] for p in pads]
+    keys = [p['catalog_id'] for p in pads]
     names = [p['name'] for p in pads]
     assert len(set(keys)) == len(keys) and all(keys)
     assert len(set(names)) == len(names)
@@ -131,4 +131,4 @@ def test_the_shipped_catalogue_is_consistent():
     for p in pads:
         if (p.get('image') or '').startswith('cat-'):
             credit = p.get('photo_credit') or {}
-            assert credit.get('licence') and credit.get('page'), p['catalog_key']
+            assert credit.get('licence') and credit.get('page'), p['catalog_id']
