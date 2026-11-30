@@ -1,0 +1,11 @@
+{# PASS-59-181 — the person's own games for this console. #}
+<div class="museum-library">
+    <div><b>{{ library.games|format_number }}</b>{{ _('games in my library') }}</div>
+    <div><b>{{ library.played|format_number }}</b>{{ _('marked as played') }}</div>
+    {% if library.top_total %}
+    <div><b>{{ _('%(owned)s of %(total)s', owned=library.top_owned, total=library.top_total) }}</b>{{ _('top games owned') }}</div>
+    {% endif %}
+    {% if library.busiest_year %}
+    <div><b>{{ library.busiest_year }}</b>{{ _('the year most of my games came out') }}</div>
+    {% endif %}
+</div>

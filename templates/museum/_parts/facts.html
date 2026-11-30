@@ -1,0 +1,12 @@
+{# PASS-59-181 — the console's key facts; each view styles .museum-facts. #}
+<dl class="museum-facts">
+    {% if entry.manufacturer %}<div><dt>{{ _('Maker') }}</dt><dd>{{ entry.manufacturer }}</dd></div>{% endif %}
+    {% if entry.released %}<div><dt>{{ _('Released') }}</dt><dd>{{ entry.released }}</dd></div>{% endif %}
+    {% if specs.get('generation') %}<div><dt>{{ _('Generation') }}</dt><dd>{{ specs.generation }}</dd></div>{% endif %}
+    {% if entry.units_sold %}<div><dt>{{ _('Units sold') }}</dt><dd>{{ entry.units_sold|format_number }}</dd></div>{% endif %}
+    {% if entry.launch_price %}<div><dt>{{ _('Launch price') }}</dt><dd>{{ entry.launch_price }}</dd></div>{% endif %}
+    {% if entry.discontinued %}<div><dt>{{ _('Made until') }}</dt><dd>{{ entry.discontinued }}</dd></div>{% endif %}
+    {% if entry.rival %}<div><dt>{{ _('Main rival') }}</dt><dd>
+        {%- if rival %}<a href="{{ url_for('museum.museum_system', system_id=rival.id) }}">{{ entry.rival }}</a>{% else %}{{ entry.rival }}{% endif -%}
+    </dd></div>{% endif %}
+</dl>

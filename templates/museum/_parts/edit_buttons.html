@@ -1,0 +1,7 @@
+{# Editors write the history again or correct the facts (PASS-59-346, PASS-59-181). #}
+{% if can_edit %}
+<button type="button" class="btn btn-primary" data-on-click="generateContent" data-args='[{{ system.id|tojson }}]' id="generateBtn">
+    {% if museum_data and museum_data.history %}{{ _('Regenerate Content') }}{% else %}{{ _('Generate Content') }}{% endif %}
+</button>
+<button type="button" class="btn btn-secondary" data-on-click="openFactsEditor" data-args='["$this"]'>{{ _('Edit facts') }}</button>
+{% endif %}

@@ -516,34 +516,55 @@ function filterMuseumSystems() {
     Storage.set('museum_search', search);
     Storage.set('museum_type_filter', typeFilter);
 
-    var eras = document.querySelectorAll('.museum-era');
-    eras.forEach(function (era) {
-        var cards = era.querySelectorAll('.museum-system-card');
+    // PASS-59-181 — each view marks its groups (a hall, a gallery, a family
+    // line) and the systems in them; a group with nothing left is hidden.
+    var shown = 0;
+    document.querySelectorAll('[data-museum-group]').forEach(function (group) {
         var visibleCount = 0;
-
-        cards.forEach(function (card) {
+        group.querySelectorAll('[data-museum-item]').forEach(function (card) {
             var name = card.getAttribute('data-name') || '';
             var type = card.getAttribute('data-type') || '';
 
             var matchSearch = !search || name.indexOf(search) !== -1;
             var matchType = !typeFilter || type === typeFilter;
 
-            if (matchSearch && matchType) {
-                card.style.display = '';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
+            card.style.display = matchSearch && matchType ? '' : 'none';
+            if (matchSearch && matchType) visibleCount++;
         });
+        group.style.display = visibleCount > 0 ? '' : 'none';
+        shown += visibleCount;
+    });
+    var none = document.getElementById('museumNoMatch');
+    if (none) none.hidden = shown > 0 || !document.querySelector('[data-museum-item]');
+}
 
-        // Hide entire era if no visible cards
-        era.style.display = visibleCount > 0 ? '' : 'none';
+// The gallery's order (PASS-59-181): each wall keeps its exhibits, re-sorted.
+function sortMuseumExhibits() {
+    var order = (document.getElementById('museumSort') || {}).value || 'old';
+    Storage.set('museum_sort', order);
+    var byYear = function (a, b) { return Number(a.dataset.year) - Number(b.dataset.year); };
+    var compare = {
+        old: byYear,
+        new: function (a, b) { return byYear(b, a); },
+        maker: function (a, b) { return a.dataset.maker.localeCompare(b.dataset.maker) || byYear(a, b); },
+        games: function (a, b) { return Number(b.dataset.games) - Number(a.dataset.games); }
+    }[order] || byYear;
+    document.querySelectorAll('[data-museum-sortable]').forEach(function (wall) {
+        Array.prototype.slice.call(wall.children).sort(compare).forEach(function (item) {
+            wall.appendChild(item);
+        });
     });
 }
 
 function _restoreMuseumFilters() {
     var savedSearch = Storage.get('museum_search', '');
     var savedType = Storage.get('museum_type_filter', '');
+    var sortSelect = document.getElementById('museumSort');
+    var savedSort = Storage.get('museum_sort', 'old');
+    if (sortSelect && savedSort !== 'old') {
+        sortSelect.value = savedSort;
+        sortMuseumExhibits();
+    }
 
     var searchInput = document.getElementById('museumSearch');
     var typeSelect = document.getElementById('museumTypeFilter');
@@ -581,16 +602,11 @@ var _lightboxIndex = 0;
 
 function _collectControllerImages() {
     _lightboxImages = [];
-    var cards = document.querySelectorAll('.museum-controller-card');
-    cards.forEach(function (card) {
+    // Each view lays its controllers out differently (PASS-59-181); all mark
+    // the item with data-controller-id and the picture's alt is its name.
+    document.querySelectorAll('[data-controller-id]').forEach(function (card) {
         var img = card.querySelector('.museum-controller-image > img');
-        if (img) {
-            var name = card.querySelector('.museum-controller-name');
-            _lightboxImages.push({
-                src: img.src,
-                title: name ? name.textContent : ''
-            });
-        }
+        if (img) _lightboxImages.push({ src: img.src, title: img.alt || '' });
     });
 }
 
@@ -678,9 +694,47 @@ function closeHardwareLightbox() {
 // TURNABLE 3D MODEL (PASS-59-345, drawn by hardware-model.js)
 // =============================================================================
 
+// The page has one viewer (#hardwareModel). The hall and the encyclopedia
+// show the console's model on the page, the gallery on its plinth; a
+// controller's model still opens in the dialog, so the viewer moves there and
+// back (PASS-59-181).
+function _modelToDialog() {
+    var viewer = document.getElementById('hardwareModel');
+    var dialog = document.getElementById('museumModelDialog');
+    if (viewer && dialog && viewer.parentNode !== dialog) {
+        dialog.insertBefore(viewer, dialog.querySelector('.museum-model-footer'));
+    }
+}
+
+function showInlineModel(stageId, url, spin) {
+    var viewer = document.getElementById('hardwareModel');
+    var stage = document.getElementById(stageId);
+    if (!viewer || !stage || !window.HardwareModel) return;
+    if (viewer.parentNode !== stage) stage.appendChild(viewer);
+    HardwareModel.show(url, {spin: !!spin, focus: false});
+}
+
+// Photo / 3D tabs beside a console's picture (hall and encyclopedia).
+function showHardwareTab(button, which) {
+    var box = button.closest('[data-hw-tabs]');
+    if (!box) return;
+    box.querySelectorAll('[data-hw]').forEach(function (b) {
+        b.setAttribute('aria-selected', b.dataset.hw === which ? 'true' : 'false');
+    });
+    box.querySelectorAll('[data-hw-panel]').forEach(function (panel) {
+        panel.hidden = panel.dataset.hwPanel !== which;
+    });
+    if (which === '3d') {
+        showInlineModel(box.dataset.modelStage, box.dataset.modelUrl, false);
+    } else if (window.HardwareModel) {
+        HardwareModel.hide();
+    }
+}
+
 function openHardwareModel(button) {
     var dialog = document.getElementById('museumModelDialog');
     if (!dialog || !window.HardwareModel) return;
+    _modelToDialog();
     var key = button.dataset.modelKey;
     document.getElementById('museumModelTitle').textContent = button.dataset.modelName || '';
     dialog.querySelectorAll('.museum-model-credit').forEach(function (p) {
@@ -698,6 +752,141 @@ function closeHardwareModel() {
     if (dialog) dialog.classList.remove('active');
     if (window.HardwareModel) HardwareModel.hide();
     if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
+    _restoreInlineModel();
+}
+
+// After a controller's model closes, the console's own model goes back on
+// the page where it was showing: the gallery's plinth or an open 3D tab.
+function _restoreInlineModel() {
+    var auto = document.querySelector('[data-autoshow-model]');
+    if (auto) {
+        showInlineModel(auto.id, auto.dataset.modelUrl, auto.dataset.spin === '1');
+        return;
+    }
+    var tab = document.querySelector('[data-hw-tabs] [data-hw="3d"][aria-selected="true"]');
+    if (tab) showHardwareTab(tab, '3d');
+}
+
+// =============================================================================
+// VIEW SWITCH AND CONSOLE FACTS (PASS-59-181)
+// =============================================================================
+
+// Saves the person's view, then shows the page in it. If the save fails the
+// page still shows the view once, through ?view=.
+function setMuseumView(view) {
+    API.post('/api/users/settings', { museum_view: view })
+        .then(function () { window.location.href = window.location.pathname + window.location.hash; })
+        .catch(function () { window.location.href = window.location.pathname + '?view=' + encodeURIComponent(view); });
+}
+
+function openFactsEditor(button) {
+    var dialog = document.getElementById('museumFactsDialog');
+    if (!dialog) return;
+    dialog.classList.add('active');
+    if (window.ModalFocusTrap) {
+        ModalFocusTrap.activate(dialog, button, { onEscape: closeFactsEditor });
+    }
+}
+
+function closeFactsEditor() {
+    var dialog = document.getElementById('museumFactsDialog');
+    if (dialog) dialog.classList.remove('active');
+    if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
+}
+
+function _wholeNumber(value) {
+    value = String(value || '').replace(/[\s,]/g, '');
+    return value === '' ? null : Number(value);
+}
+
+function saveFacts(form) {
+    var body = {
+        discontinued: _wholeNumber(form.discontinued.value),
+        units_sold: _wholeNumber(form.units_sold.value),
+        launch_price: form.launch_price.value,
+        rival: form.rival.value
+    };
+    if ([body.discontinued, body.units_sold].some(function (n) { return n !== null && !Number.isInteger(n); })) {
+        showNotification(t('Use whole numbers for the year and units sold.'), 'error');
+        return;
+    }
+    API.post('/api/museum/facts/' + form.dataset.systemId, body)
+        .then(function () { window.location.reload(); })
+        .catch(function (err) {
+            showNotification((err && err.data && err.data.error) || t('The facts could not be saved.'), 'error');
+        });
+}
+
+// =============================================================================
+// ENCYCLOPEDIA COMPARISON (PASS-59-181)
+// =============================================================================
+
+var MUSEUM_COMPARE_MAX = 3;
+
+function _comparedBoxes() {
+    var seen = {};
+    return Array.prototype.filter.call(
+        document.querySelectorAll('.museum-compare-tick input:checked'),
+        function (box) { return seen[box.value] ? false : (seen[box.value] = true); });
+}
+
+// A system shows in its family line and in the A to Z list; both of its
+// boxes follow the one that was ticked.
+function toggleMuseumCompare(box) {
+    if (box.checked && _comparedBoxes().filter(function (b) { return b.value !== box.value; }).length >= MUSEUM_COMPARE_MAX) {
+        box.checked = false;
+        showNotification(t('You can compare up to three systems.'), 'info');
+        return;
+    }
+    document.querySelectorAll('.museum-compare-tick input[value="' + box.value + '"]').forEach(function (twin) {
+        twin.checked = box.checked;
+    });
+    var count = _comparedBoxes().length;
+    var tray = document.getElementById('museumCompareTray');
+    if (tray) tray.hidden = count === 0;
+    var text = document.getElementById('museumCompareText');
+    if (text) text.textContent = t('{n} of 3 systems ticked.', { n: count });
+}
+
+function clearMuseumCompare() {
+    document.querySelectorAll('.museum-compare-tick input:checked').forEach(function (box) { box.checked = false; });
+    var tray = document.getElementById('museumCompareTray');
+    if (tray) tray.hidden = true;
+    var panel = document.getElementById('museumCompare');
+    if (panel) panel.hidden = true;
+}
+
+function showMuseumCompare() {
+    var picked = _comparedBoxes().map(function (box) {
+        var d = box.dataset;
+        var years = d.start && d.end ? Number(d.end) - Number(d.start) + 1 : null;
+        return { name: d.name, tone: d.tone, cpu: Number(d.cpu) || null, ram: Number(d.ram) || null,
+                 units: Number(d.units) || null, years: years };
+    });
+    var metrics = [
+        { key: 'cpu', label: t('Processor speed'), unit: ' MHz' },
+        { key: 'ram', label: t('Memory'), unit: ' KB' },
+        { key: 'units', label: t('Units sold'), unit: '' },
+        { key: 'years', label: t('Years on sale'), unit: '' }
+    ];
+    var html = metrics.map(function (m) {
+        var top = Math.max.apply(null, picked.map(function (p) { return p[m.key] || 0; }));
+        if (!top) return '';
+        return '<div class="museum-metric"><h3>' + escapeHtml(m.label) + '</h3>' + picked.map(function (p) {
+            var value = p[m.key];
+            var width = value ? Math.round(value / top * 1000) / 10 : 0;
+            return '<div class="museum-bar-row"><span class="museum-bar-name">' + escapeHtml(p.name) + '</span>' +
+                '<span class="museum-bar-track"><span class="museum-bar-fill museum-tone-' + escapeHtml(p.tone) +
+                '" style="width:' + width + '%"></span></span><span class="museum-bar-value">' +
+                (value ? escapeHtml(formatNumber(value) + m.unit) : escapeHtml(t('not known'))) + '</span></div>';
+        }).join('') + '</div>';
+    }).join('');
+    var grid = document.getElementById('museumCompareGrid');
+    var panel = document.getElementById('museumCompare');
+    if (!grid || !panel) return;
+    grid.innerHTML = html || '<p class="text-muted">' + escapeHtml(t('None of these numbers are known for the systems you ticked.')) + '</p>';
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: scrollMotion(), block: 'start' });
 }
 
 // =============================================================================
@@ -744,6 +933,15 @@ function switchMuseumTab(tab, tabId) {
 document.addEventListener('DOMContentLoaded', function () {
     // --- System page: pick up a controller-image fetch still running ---
     _ctrlFetchResume();
+
+    // --- Gallery console page: the model turns on its plinth. hardware-model.js
+    // finds its viewer on DOMContentLoaded too, after this handler. ---
+    var autoModel = document.querySelector('[data-autoshow-model]');
+    if (autoModel) {
+        setTimeout(function () {
+            showInlineModel(autoModel.id, autoModel.dataset.modelUrl, autoModel.dataset.spin === '1');
+        }, 0);
+    }
 
     // --- System page: handle hash-based tab navigation ---
     var hash = window.location.hash.replace('#', '');

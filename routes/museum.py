@@ -20,7 +20,7 @@ import config
 from services.database import get_request_db
 from services.auth import login_required, editor_required
 from services.system_catalog import SYSTEM_SPECS
-from services import hardware_models
+from services import hardware_models, museum_views
 
 logger = logging.getLogger(__name__)
 
@@ -221,13 +221,34 @@ def _get_system_type(folder):
 # PAGE ROUTES
 # =============================================================================
 
-@bp.route('/museum')
-@login_required
-def museum():
-    """Museum landing page — timeline grouped by generation."""
-    db = get_request_db()
+def _museum_view():
+    """The view to show (PASS-59-181): ?view= first, then the person's saved
+    choice, then the hall."""
+    from flask import g
+    from services.settings_validators import MUSEUM_VIEWS
+    asked = request.args.get('view')
+    if asked in MUSEUM_VIEWS:
+        return asked
+    saved = (g.get('user_settings') or {}).get('museum_view')
+    return saved if saved in MUSEUM_VIEWS else MUSEUM_VIEWS[0]
 
-    # Get all systems with game counts
+
+def _generation_of(folder):
+    """The catalogue generation, or a bucket for systems it has none for."""
+    gen = SYSTEM_SPECS.get(folder, {}).get('generation', '')
+    if gen:
+        return gen
+    from services.game_utils import COMPUTER_SYSTEMS
+    if folder in COMPUTER_SYSTEMS:
+        return 'Computers'
+    if folder in ('arcade', 'mame', 'fbneo', 'daphne', 'consolearcade', 'pcarcade',
+                  'model2', 'model3', 'naomi', 'naomi2', 'stv'):
+        return 'Arcade'
+    return 'Other'
+
+
+def _museum_entries(db):
+    """Every system in the library with what the museum knows about it."""
     systems = db.execute("""
         SELECT s.id, s.name, s.folder, COUNT(g.id) as game_count
         FROM systems s
@@ -235,57 +256,52 @@ def museum():
         GROUP BY s.id
         ORDER BY s.name
     """).fetchall()
+    museum_data = {row['system_id']: row for row in db.execute(
+        "SELECT system_id, summary, history, discontinued, units_sold, launch_price, rival "
+        "FROM system_museum").fetchall()}
 
-    # Get museum content status for each system
-    museum_data = {}
-    rows = db.execute("SELECT system_id, summary, history FROM system_museum").fetchall()
-    for row in rows:
-        museum_data[row['system_id']] = {
-            'summary': row['summary'],
-            'has_content': bool(row['history']),
-        }
-
-    # Group systems by generation
-    generations = {}
+    entries = []
     for system in systems:
         folder = system['folder']
         specs = SYSTEM_SPECS.get(folder, {})
-        gen = specs.get('generation', '')
-
-        # Classify into generation bucket
-        if not gen:
-            # Systems without specs — classify by type
-            from services.game_utils import COMPUTER_SYSTEMS
-            if folder in COMPUTER_SYSTEMS:
-                gen = 'Computers'
-            elif folder in ('arcade', 'mame', 'fbneo', 'daphne', 'consolearcade', 'pcarcade',
-                            'model2', 'model3', 'naomi', 'naomi2', 'stv'):
-                gen = 'Arcade'
-            else:
-                gen = 'Other'
-
-        if gen not in generations:
-            generations[gen] = []
-
-        hw_image = _find_hardware_image(folder)
-        museum_info = museum_data.get(system['id'], {})
-
-        generations[gen].append({
+        info = museum_data.get(system['id'])
+        year = museum_views.first_year(specs.get('released'))
+        entries.append({
             'id': system['id'],
             'name': system['name'],
             'folder': folder,
             'game_count': system['game_count'],
-            'hw_image': hw_image,
+            'hw_image': _find_hardware_image(folder),
             'manufacturer': specs.get('manufacturer', ''),
             'released': specs.get('released', ''),
-            'summary': museum_info.get('summary', ''),
-            'has_content': museum_info.get('has_content', False),
+            'first_year': year,
+            'sort_year': year or 9999,   # undated last; Jinja's sort cannot order None
+            'generation': _generation_of(folder),
+            'cpu_mhz': museum_views.cpu_mhz(specs.get('cpu')),
+            'ram_kb': museum_views.ram_kb(specs.get('ram')),
+            'summary': (info['summary'] if info else '') or '',
+            'has_content': bool(info and info['history']),
+            'discontinued': info['discontinued'] if info else None,
+            'units_sold': info['units_sold'] if info else None,
+            'launch_price': info['launch_price'] if info else None,
+            'rival': info['rival'] if info else None,
             'system_type': _get_system_type(folder),
         })
+    return museum_views.add_maker_tones(entries)
+
+
+@bp.route('/museum')
+@login_required
+def museum():
+    """Museum landing page in the person's view: hall, gallery or encyclopedia."""
+    entries = _museum_entries(get_request_db())
+
+    generations = {}
+    for entry in entries:
+        generations.setdefault(entry['generation'], []).append(entry)
 
     # Sort into ordered list of (gen_name, display_name, era, systems)
     sorted_generations = []
-    seen = set()
     for gen_key in GENERATION_ORDER:
         if gen_key in generations:
             sorted_generations.append((
@@ -294,20 +310,54 @@ def museum():
                 GENERATION_ERAS.get(gen_key, ''),
                 generations[gen_key],
             ))
-            seen.add(gen_key)
-
     # Add any unlisted generations at the end
     for gen_key, sys_list in generations.items():
-        if gen_key not in seen:
+        if gen_key not in GENERATION_ORDER:
             sorted_generations.append((gen_key, gen_key, '', sys_list))
 
-    total_systems = sum(len(g[3]) for g in sorted_generations)
-    content_count = sum(1 for m in museum_data.values() if m.get('has_content'))
-
-    return render_template('museum.html',
+    view = _museum_view()
+    return render_template(f'museum/{view}.html',
+                           museum_view=view,
+                           entries=entries,
                            generations=sorted_generations,
-                           total_systems=total_systems,
-                           content_count=content_count)
+                           chart=museum_views.lifespan_chart(entries),
+                           letters=museum_views.letter_groups(entries),
+                           families=museum_views.family_lines(entries),
+                           spotlight=_spotlight(entries),
+                           total_systems=len(entries),
+                           content_count=sum(1 for e in entries if e['has_content']))
+
+
+def _spotlight(entries):
+    """The gallery's exhibit in the spotlight: a different one each visit,
+    from those with a photo and a summary where there are any."""
+    import random
+    shown = [e for e in entries if e['hw_image'] and e['summary']] or entries
+    return random.choice(shown) if shown else None
+
+
+def _library_stats(db, system_id, top_games):
+    """The person's own games for one system: how many, how many played,
+    how many of the top 10 they own, and the year most of them came out."""
+    from flask import g
+    user_id = g.user['id'] if g.get('user') else None
+    games = db.execute("SELECT COUNT(*) FROM games WHERE system_id = ?", (system_id,)).fetchone()[0]
+    played = db.execute("""
+        SELECT COUNT(*) FROM user_game_status ugs JOIN games g ON g.id = ugs.game_id
+        WHERE g.system_id = ? AND ugs.user_id = ? AND ugs.status != 'not_started'
+    """, (system_id, user_id)).fetchone()[0]
+    busiest = db.execute("""
+        SELECT substr(release_date, 1, 4) AS year FROM games
+        WHERE system_id = ? AND release_date GLOB '[0-9][0-9][0-9][0-9]*'
+        GROUP BY year ORDER BY COUNT(*) DESC, year LIMIT 1
+    """, (system_id,)).fetchone()
+    return {
+        'games': games,
+        'played': played,
+        'top_owned': sum(1 for t in top_games if t.get('game_id')),
+        'top_total': len(top_games),
+        'busiest_year': busiest[0] if busiest else None,
+    }
 
 
 @bp.route('/museum/<int:system_id>')
@@ -320,7 +370,8 @@ def museum_system(system_id):
         "SELECT id, name, folder FROM systems WHERE id = ?", (system_id,)
     ).fetchone()
     if not system:
-        return render_template('museum_system.html', system=None, error=_('System not found')), 404
+        return render_template(f'museum/{_museum_view()}_system.html', system=None,
+                               error=_('System not found')), 404
 
     folder = system['folder']
     specs = SYSTEM_SPECS.get(folder, {})
@@ -361,12 +412,25 @@ def museum_system(system_id):
     hw_model = hardware_models.for_system(folder)
     page_models = [m for m in [hw_model] + [c['model'] for c in controllers] if m]
 
-    # Game count
-    game_count = db.execute(
-        "SELECT COUNT(*) as cnt FROM games WHERE system_id = ?", (system_id,)
-    ).fetchone()['cnt']
+    # PASS-59-181 — what the views add: the console's life, its place in its
+    # maker's line, its rival, and the person's own games for it.
+    entries = _museum_entries(db)
+    entry = next(e for e in entries if e['id'] == system_id)
+    before, after = museum_views.neighbours(entries, entry)
+    library = _library_stats(db, system_id, top_games)
+    game_count = library['games']
 
-    return render_template('museum_system.html',
+    view = _museum_view()
+    return render_template(f'museum/{view}_system.html',
+                           museum_view=view,
+                           entry=entry,
+                           entries=entries,
+                           life=museum_views.life_events(specs.get('released'), entry['discontinued']),
+                           family=museum_views.family_line(entries, entry),
+                           before=before,
+                           after=after,
+                           rival=museum_views.find_rival(entry['rival'], entries),
+                           library=library,
                            system=system,
                            specs=specs,
                            hw_image=hw_image,

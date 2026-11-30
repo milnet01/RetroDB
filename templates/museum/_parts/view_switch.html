@@ -1,0 +1,8 @@
+{# PASS-59-181 — each person picks how the museum looks; museum.js saves it. #}
+<nav class="museum-view-switch" aria-label="{{ _('Museum view') }}">
+    {% for key, label in [('hall', _('Hall')), ('gallery', _('Gallery')), ('encyclopedia', _('Encyclopedia'))] %}
+    <a href="?view={{ key }}" class="museum-view-option{% if museum_view == key %} active{% endif %}"
+       {% if museum_view == key %}aria-current="page"{% endif %}
+       data-on-click="setMuseumView" data-prevent data-args='[{{ key|tojson }}]'>{{ label }}</a>
+    {% endfor %}
+</nav>

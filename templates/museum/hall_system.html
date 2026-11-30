@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+
+{% block title %}{{ system.name if system else 'System' }} - Museum - RetroDB{% endblock %}
+
+{% block content %}
+{# The content and image buttons call editor-only APIs (PASS-59-346). #}
+{% set can_edit = current_user and current_user.role in ('admin', 'editor') %}
+<div class="page-box grid-4 museum-system-page museum-view-hall">
+{% if not system %}
+{% include 'museum/_parts/not_found.html' %}
+{% else %}
+{% include 'museum/_parts/view_switch.html' %}
+
+<div class="museum-system-header">
+    <div class="museum-hero-layout">
+        {% include 'museum/_parts/hw_picture.html' %}
+        <div class="museum-hero-info">
+            <h1 class="museum-hero-title">{{ system.name }}</h1>
+            {% if museum_data and museum_data.summary %}
+            <p class="museum-hero-summary">{{ museum_data.summary }}</p>
+            {% endif %}
+            {% include 'museum/_parts/facts.html' %}
+            <div class="museum-hero-actions">
+                {% if game_count > 0 %}
+                <a href="{{ url_for('systems.system_games', system_id=system.id) }}" class="btn btn-primary">
+                    {% trans count=game_count|format_number %}View Library ({{ count }}){% endtrans %}
+                </a>
+                {% endif %}
+                {% include 'museum/_parts/edit_buttons.html' %}
+                <a href="{{ url_for('museum.museum') }}" class="btn btn-ghost">{{ _('Back to Museum') }}</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'museum/_parts/life.html' %}
+
+<nav class="museum-nav" data-sticky-nav data-tabbar>
+    <a href="#history" class="museum-nav-item active" aria-current="page" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "history"]'>{{ _('History') }}</a>
+    <a href="#specifications" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "specifications"]'>{{ _('Specifications') }}</a>
+    <a href="#top-games" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "top-games"]'>{{ _('Top 10 Games') }}</a>
+    <a href="#controllers" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "controllers"]'>{{ _('Controllers') }}</a>
+    <a href="#my-library" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "my-library"]'>{{ _('In my library') }}</a>
+</nav>
+
+{% include 'museum/_parts/history.html' %}
+
+{% include 'museum/_parts/specs.html' %}
+
+{% include 'museum/_parts/top_games.html' %}
+
+{% include 'museum/_parts/controllers.html' %}
+
+<section class="museum-section" id="my-library" style="display: none;">
+    <h2 class="museum-section-title">{{ _('In my library') }}</h2>
+    {% include 'museum/_parts/library.html' %}
+</section>
+
+<h2 class="museum-section-title mt-lg">{{ _('Before and after') }}</h2>
+{% include 'museum/_parts/related.html' %}
+
+{% include 'museum/_parts/system_foot.html' %}
+{% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
+{% if page_models %}
+<script src="{{ url_for('static', filename='js/hardware-model.js') }}?v={{ config.APP_VERSION }}"></script>
+{% endif %}
+{% endblock %}

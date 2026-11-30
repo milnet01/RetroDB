@@ -56,6 +56,7 @@ CSS_ORDER = [
     # 5. Pages
     'pages/game-list.css',
     'pages/pages.css',
+    'pages/museum-views.css',
 
     # 6. Effects
     'effects/backgrounds.css',

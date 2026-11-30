@@ -1,0 +1,40 @@
+{% from "museum/_parts/model_credit.html" import model_credit %}
+<!-- Hardware Image Lightbox -->
+<div id="museumHardwareLightbox" class="museum-lightbox" data-on-click="closeHardwareLightbox" data-self-only role="dialog" aria-modal="true" aria-label="{{ _('Hardware image viewer') }}">
+    <button type="button" class="museum-lightbox-close" data-on-click="closeHardwareLightbox" aria-label="{{ _('Close hardware viewer') }}">&times;</button>
+    <img id="museumHwLightboxImage" class="museum-lightbox-image" alt="Hardware">
+    <div id="museumHwLightboxTitle" class="museum-lightbox-title"></div>
+</div>
+
+{% if page_models %}
+<!-- Turnable 3D model (PASS-59-345) -->
+<div id="museumModelDialog" class="museum-lightbox museum-model-dialog" data-on-click="closeHardwareModel" data-self-only role="dialog" aria-modal="true" aria-labelledby="museumModelTitle">
+    <button type="button" class="museum-lightbox-close" data-on-click="closeHardwareModel" aria-label="{{ _('Close 3D viewer') }}">&times;</button>
+    <div id="hardwareModel" class="hardware-model" hidden
+         data-loading="{{ _('Loading the 3D model…') }}"
+         data-failed="{{ _('This 3D model could not be shown.') }}"
+         data-no-webgl="{{ _('This browser cannot show 3D models.') }}">
+        <div class="hardware-model-stage" tabindex="0" aria-label="{{ _('3D model: drag or use the arrow keys to turn it, + and - to zoom, Home to reset') }}">
+            <canvas class="hardware-model-canvas"></canvas>
+            <p class="hardware-model-status" role="status" hidden></p>
+        </div>
+    </div>
+    <div class="museum-model-footer">
+        <h2 id="museumModelTitle" class="museum-model-title"></h2>
+        {% for m in page_models %}
+        <p class="museum-model-credit" data-model-key="{{ m.key }}" hidden>{{ model_credit(m) }}</p>
+        {% endfor %}
+        <p class="museum-model-hint">{{ _('Drag or use the arrow keys to turn • Wheel or + and - to zoom • Double-click or Home to reset • ESC to close') }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Controller Image Lightbox -->
+<div id="museumControllerLightbox" class="museum-lightbox" data-on-click="closeControllerLightbox" data-self-only role="dialog" aria-modal="true" aria-label="{{ _('Controller image viewer') }}">
+    <button type="button" class="museum-lightbox-close" data-on-click="closeControllerLightbox" aria-label="{{ _('Close controller viewer') }}">&times;</button>
+    <button type="button" class="museum-lightbox-nav prev" data-on-click="navigateControllerLightbox" data-args='[-1]' data-stop aria-label="{{ _('Previous controller') }}">&#8249;</button>
+    <img id="museumLightboxImage" class="museum-lightbox-image" alt="Controller">
+    <button type="button" class="museum-lightbox-nav next" data-on-click="navigateControllerLightbox" data-args='[1]' data-stop aria-label="{{ _('Next controller') }}">&#8250;</button>
+    <div id="museumLightboxTitle" class="museum-lightbox-title"></div>
+    <div class="museum-lightbox-hint">{{ _('Use') }} &#8592; &#8594; {{ _('arrow keys to navigate') }} &bull; {{ _('ESC to close') }}</div>
+</div>

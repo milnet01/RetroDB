@@ -1,0 +1,35 @@
+<!-- Specifications Section -->
+<section class="museum-section" id="specifications" style="display: none;">
+    <h2 class="museum-section-title">{{ _('Technical Specifications') }}</h2>
+
+    {% if specs %}
+    <div class="museum-specs-grid">
+        {% set spec_labels = {
+            'manufacturer': _('Manufacturer'),
+            'released': _('Released'),
+            'cpu': _('CPU'),
+            'gpu': _('GPU'),
+            'ram': _('RAM'),
+            'vram': _('VRAM'),
+            'resolution': _('Resolution'),
+            'colors': _('Colors'),
+            'sound': _('Sound'),
+            'media': _('Media'),
+            'storage': _('Storage'),
+            'generation': _('Generation')
+        } %}
+        {% for key, label in spec_labels.items() %}
+            {% if specs.get(key) %}
+            <div class="museum-spec-item glass-panel">
+                <span class="museum-spec-label">{{ label }}</span>
+                <span class="museum-spec-value">{{ specs[key] }}</span>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="museum-placeholder glass-panel">
+        <p class="text-muted">{{ _('No specifications available for this system.') }}</p>
+    </div>
+    {% endif %}
+</section>

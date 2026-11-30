@@ -1,0 +1,28 @@
+{# PASS-59-181 — the console's photo, with a 3D tab where a model exists.
+   museum.js showHardwareTab() moves the page's one 3D viewer into the stage. #}
+{% from "museum/_parts/model_credit.html" import model_credit %}
+<div class="museum-hw" data-hw-tabs
+     {% if hw_model %}data-model-stage="museumHwStage" data-model-url="{{ url_for('static', filename=hw_model.url) }}"{% endif %}>
+    {% if hw_model %}
+    <div class="museum-hw-tabs" role="tablist" aria-label="{{ _('Hardware picture') }}">
+        <button type="button" class="btn btn-sm btn-secondary" role="tab" aria-selected="true" data-hw="photo"
+                data-on-click="showHardwareTab" data-args='["$this", "photo"]'>{{ _('Photo') }}</button>
+        <button type="button" class="btn btn-sm btn-secondary" role="tab" aria-selected="false" data-hw="3d"
+                data-on-click="showHardwareTab" data-args='["$this", "3d"]'>{{ _('3D') }}</button>
+    </div>
+    {% endif %}
+    <div class="museum-hw-pic" data-hw-panel="photo">
+        {% if hw_image %}
+        <img src="{{ url_for('static', filename=hw_image) }}" alt="{{ system.name }}" role="button" tabindex="0"
+             aria-label="{{ _('Enlarge %(name)s', name=system.name) }}" data-on-click="openHardwareLightbox" data-args='["$this"]'>
+        {% else %}
+        <div class="museum-hero-placeholder" aria-hidden="true">&#127918;</div>
+        {% endif %}
+    </div>
+    {% if hw_model %}
+    <div class="museum-hw-pic museum-hw-stage" id="museumHwStage" data-hw-panel="3d" hidden></div>
+    <p class="museum-hw-caption" data-hw-panel="3d" hidden>
+        {{ _('Turn it with your mouse or finger, or the arrow keys.') }}<br>{{ model_credit(hw_model) }}
+    </p>
+    {% endif %}
+</div>

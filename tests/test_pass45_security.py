@@ -2178,7 +2178,7 @@ class TestPass45_16AriaCurrentRollout:
     def test_museum_nav_has_data_tabbar(self):
         """museum_system.html must mark its nav container and initial
         active link."""
-        path = os.path.join(_REPO_ROOT, 'templates', 'museum_system.html')
+        path = os.path.join(_REPO_ROOT, 'templates', 'museum', 'hall_system.html')
         with open(path, encoding='utf-8') as f:
             body = f.read()
         nav_idx = body.find('class="museum-nav"')
@@ -2254,7 +2254,7 @@ class TestPass45_16AriaCurrentRollout:
         of `aria-current="page"` across all updated templates as a sanity
         check that the rollout is broad, not a single-link change."""
         templates = [
-            'dashboard.html', 'analytics.html', 'museum_system.html',
+            'dashboard.html', 'analytics.html', 'museum/hall_system.html',
             'settings.html',
             'archive_scanner.html', 'chd_converter.html', 'chd_verify.html',
             'duplicate_finder.html', 'multi_disc_organizer.html',

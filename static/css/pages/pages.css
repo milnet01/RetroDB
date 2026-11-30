@@ -1975,28 +1975,6 @@
     align-items: flex-start;
 }
 
-.museum-hero-image {
-    flex-shrink: 0;
-    width: 240px;
-    height: 200px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-xs);
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--card-border);
-    padding: var(--spacing-md);
-}
-
-.museum-hero-image img {
-    min-height: 0;
-    max-height: 100%;
-    max-width: 100%;
-    object-fit: contain;
-}
-
 .museum-hero-placeholder {
     font-size: 4rem;
     opacity: 0.3;
@@ -2351,10 +2329,6 @@ a.museum-top-game-title:hover {
     margin-top: var(--spacing-xs);
 }
 
-.museum-hero-image .museum-model-button {
-    margin-top: 0;
-}
-
 .museum-model-dialog {
     justify-content: flex-start;
     padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
@@ -2611,11 +2585,6 @@ body:has(.museum-lightbox.active) .back-to-top-btn {
         flex-direction: column;
         align-items: center;
         text-align: center;
-    }
-
-    .museum-hero-image {
-        width: 180px;
-        height: 150px;
     }
 
     .museum-hero-meta,

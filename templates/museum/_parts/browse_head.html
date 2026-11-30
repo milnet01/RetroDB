@@ -1,0 +1,42 @@
+{# PASS-59-181 — the top of the Museum page in every view: title, how many
+   histories are written, the view switch and the bulk-writing progress. #}
+<div class="page-header">
+    <div>
+        <h1 class="page-title glitch-text" data-text="Museum">Mus<span class="title-accent">eum</span></h1>
+        <p class="page-subtitle">{{ page_lede }}</p>
+    </div>
+    <div class="page-actions">
+        <div class="console-count-badge">
+            <span class="count-number">{{ content_count|format_number }}</span>
+            <span class="count-label">{% trans total=total_systems|format_number %}/ {{ total }} DOCUMENTED{% endtrans %}</span>
+        </div>
+        {% if current_user and current_user.role in ('admin', 'editor') %}
+        <button type="button" class="btn btn-primary" id="generateAllBtn" data-on-click="startBulkGenerate">
+            {{ _('Generate All Content') }}
+        </button>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'museum/_parts/view_switch.html' %}
+
+<div class="museum-progress glass-panel" id="generateProgress" style="display: none;">
+    <div class="museum-progress-header">
+        <span class="museum-progress-title" id="progressTitle">{{ _('Generating content...') }}</span>
+        {% if current_user and current_user.role in ('admin', 'editor') %}
+        <button type="button" class="btn btn-sm btn-danger" data-on-click="cancelBulkGenerate" id="cancelGenBtn">{{ _('Cancel') }}</button>
+        {% endif %}
+    </div>
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+    </div>
+    <div class="museum-progress-stats">
+        <span id="progressCurrent">0</span> / <span id="progressTotal">0</span> {{ _('systems') }}
+        &mdash;
+        <span class="text-success" id="progressSuccess">0</span> {{ _('success,') }}
+        <span class="text-warning" id="progressSkipped">0</span> {{ _('skipped,') }}
+        <span class="text-error" id="progressFailed">0</span> {{ _('failed') }}
+        &mdash;
+        <span id="progressSystem">...</span>
+    </div>
+</div>

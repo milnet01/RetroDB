@@ -1,0 +1,40 @@
+<!-- Top 10 Games Section -->
+<section class="museum-section" id="top-games" style="display: none;">
+    <h2 class="museum-section-title">{{ _('Top 10 Games') }}</h2>
+
+    {% if top_games %}
+    <div class="museum-top-games-list">
+        {% for game in top_games %}
+        <div class="museum-top-game glass-panel">
+            <span class="museum-rank">#{{ game.rank }}</span>
+            <div class="museum-top-game-art">
+                {% if game.boxart %}
+                <img src="{{ url_for('static', filename='images/boxart/' ~ game.boxart) }}" alt="{{ game.title }}" loading="lazy">
+                {% else %}
+                <div class="museum-top-game-placeholder">&#127918;</div>
+                {% endif %}
+            </div>
+            <div class="museum-top-game-info">
+                {% if game.game_id %}
+                <a href="{{ url_for('games.game_detail', game_id=game.game_id) }}" class="museum-top-game-title">{{ game.title }}</a>
+                {% else %}
+                <span class="museum-top-game-title">{{ game.title }}</span>
+                {% endif %}
+                <div class="museum-top-game-meta">
+                    {% if game.score %}
+                    <span class="museum-meta-chip">&#11088; {{ game.score }}</span>
+                    {% endif %}
+                    {% if game.source == 'ai' %}
+                    <span class="museum-ai-badge">{{ _('AI suggested') }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="museum-placeholder glass-panel">
+        <p class="text-muted">{{ _('No top games data available. Generate content to get AI-suggested top games, or add games with critic scores to your library.') }}</p>
+    </div>
+    {% endif %}
+</section>

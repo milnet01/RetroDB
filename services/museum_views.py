@@ -85,3 +85,70 @@ def ram_kb(ram):
         return None
     value = float(m.group(1)) * _RAM_KB[m.group(2).lower()]
     return int(value) if value.is_integer() else value
+
+
+def lifespan_chart(entries):
+    """Bars from launch to the year a system stopped, packed into rows.
+
+    A row takes the next bar that starts after its last one ended. Each bar's
+    left and width are a share of the whole span, in percent; a system
+    without both years is counted in `undated` and left off.
+    """
+    dated = sorted((e for e in entries if e.get('first_year') and e.get('discontinued')
+                    and e['discontinued'] >= e['first_year']),
+                   key=lambda e: (e['first_year'], e['discontinued'], e['name']))
+    if not dated:
+        return {'rows': [], 'start': None, 'end': None,
+                'undated': len(entries) - len(dated), 'makers': []}
+    start = dated[0]['first_year']
+    end = max(e['discontinued'] for e in dated)
+    span = max(end - start + 1, 1)
+    rows, row_ends = [], []
+    for e in dated:
+        bar = dict(e, left=round((e['first_year'] - start) / span * 100, 2),
+                   width=round((e['discontinued'] - e['first_year'] + 1) / span * 100, 2))
+        for i, last in enumerate(row_ends):
+            if e['first_year'] > last:
+                rows[i].append(bar)
+                row_ends[i] = e['discontinued']
+                break
+        else:
+            rows.append([bar])
+            row_ends.append(e['discontinued'])
+    makers = sorted({e['manufacturer'] for e in dated if e.get('manufacturer')})
+    return {'rows': rows, 'start': start, 'end': end,
+            'undated': len(entries) - len(dated), 'makers': makers}
+
+
+TONES = 8   # museum-views.css has a .museum-tone-N colour for each
+
+
+def add_maker_tones(entries):
+    """Give each maker a colour number, the same on every view and page:
+    makers in name order, the colours repeating after TONES."""
+    makers = sorted({e['manufacturer'] for e in entries if e.get('manufacturer')})
+    tone = {m: i % TONES for i, m in enumerate(makers)}
+    for e in entries:
+        e['tone'] = tone.get(e.get('manufacturer'), TONES - 1)
+    return entries
+
+
+def letter_groups(entries):
+    """[(letter, entries)] in name order; names not starting with a letter go under '#'."""
+    groups = {}
+    for e in sorted(entries, key=lambda e: e['name'].lower()):
+        first = e['name'][:1].upper()
+        groups.setdefault(first if first.isalpha() else '#', []).append(e)
+    return sorted(groups.items(), key=lambda kv: (kv[0] != '#', kv[0]))
+
+
+def family_lines(entries):
+    """Every maker's line of one kind with two or more dated systems,
+    biggest first, then by maker."""
+    lines = {}
+    for e in entries:
+        if e.get('manufacturer') and e.get('first_year'):
+            lines.setdefault((e['manufacturer'], e['system_type']), []).append(e)
+    found = [(maker, kind, sorted(line, key=lambda e: (e['first_year'], e['name'])))
+             for (maker, kind), line in lines.items() if len(line) > 1]
+    return sorted(found, key=lambda f: (-len(f[2]), f[0], f[1]))

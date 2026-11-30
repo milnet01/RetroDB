@@ -1,0 +1,2 @@
+{#- The marks filterMuseumSystems() and sortMuseumExhibits() read, for `sys`. -#}
+data-museum-item data-name="{{ (sys.name ~ ' ' ~ sys.manufacturer)|lower }}" data-type="{{ sys.system_type }}" data-year="{{ sys.first_year or 9999 }}" data-maker="{{ sys.manufacturer|lower }}" data-games="{{ sys.game_count }}"

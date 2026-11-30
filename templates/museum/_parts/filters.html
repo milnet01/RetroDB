@@ -1,0 +1,28 @@
+{# PASS-59-181 — search and type filter for every view; the gallery adds its
+   order. museum.js filterMuseumSystems() reads the data-museum-* marks. #}
+<div class="filter-bar">
+    <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="museumSearch" class="search-input"
+               placeholder="{{ _('Search systems...') }}" aria-label="{{ _('Search systems...') }}"
+               autocomplete="off" data-on-input="filterMuseumSystems">
+    </div>
+    <div class="filter-buttons">
+        <select id="museumTypeFilter" class="filter-select" aria-label="{{ _('Filter by type') }}" data-on-change="filterMuseumSystems">
+            <option value="">{{ _('All Types') }}</option>
+            <option value="Console">&#127918; {{ _('Console') }}</option>
+            <option value="Handheld">&#128241; {{ _('Handheld') }}</option>
+            <option value="Computer">&#128187; {{ _('Computer') }}</option>
+            <option value="Arcade">&#128377;&#65039; {{ _('Arcade') }}</option>
+            <option value="Engine">&#9881;&#65039; {{ _('Engine') }}</option>
+        </select>
+        {% if show_sort %}
+        <select id="museumSort" class="filter-select" aria-label="{{ _('Order of exhibits') }}" data-on-change="sortMuseumExhibits">
+            <option value="old">{{ _('Oldest first') }}</option>
+            <option value="new">{{ _('Newest first') }}</option>
+            <option value="maker">{{ _('By maker') }}</option>
+            <option value="games">{{ _('Most games in my library') }}</option>
+        </select>
+        {% endif %}
+    </div>
+</div>

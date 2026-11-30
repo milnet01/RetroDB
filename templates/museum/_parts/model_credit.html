@@ -1,0 +1,11 @@
+{# Who made a 3D model and under what licence (PASS-59-345); `m` is a models.json entry. #}
+{% macro model_credit(m) %}
+{% if m.ours %}
+{{ _('3D model made for RetroDB, shared under CC BY 4.0.') }}
+{% else %}
+{{ _('3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
+<a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
+{% endif %}
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
+<br>{{ _('All logos and trademarks belong to the companies that own them.') }}
+{%- endmacro %}

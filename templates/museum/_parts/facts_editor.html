@@ -1,0 +1,21 @@
+{# PASS-59-181 — an editor corrects the AI's console facts; the AI then leaves them alone. #}
+{% if can_edit %}
+<div id="museumFactsDialog" class="museum-lightbox museum-facts-dialog" data-on-click="closeFactsEditor" data-self-only role="dialog" aria-modal="true" aria-labelledby="museumFactsTitle">
+    <form class="museum-facts-form glass-panel" data-system-id="{{ system.id }}" data-on-submit="saveFacts" data-args='["$this"]' data-prevent>
+        <h2 id="museumFactsTitle">{{ _('Facts about %(name)s', name=system.name) }}</h2>
+        <p class="text-muted">{{ _('Leave a box empty if it is not known. Once you save, writing the history again keeps these facts.') }}</p>
+        <label>{{ _('Year it stopped being made') }}
+            <input type="text" name="discontinued" inputmode="numeric" value="{{ entry.discontinued or '' }}" autocomplete="off"></label>
+        <label>{{ _('Units sold worldwide') }}
+            <input type="text" name="units_sold" inputmode="numeric" value="{{ entry.units_sold or '' }}" autocomplete="off"></label>
+        <label>{{ _('Launch price') }}
+            <input type="text" name="launch_price" maxlength="40" value="{{ entry.launch_price or '' }}" placeholder="US$199" autocomplete="off"></label>
+        <label>{{ _('Main rival') }}
+            <input type="text" name="rival" maxlength="120" value="{{ entry.rival or '' }}" autocomplete="off"></label>
+        <div class="museum-facts-actions">
+            <button type="button" class="btn btn-ghost" data-on-click="closeFactsEditor">{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-primary">{{ _('Save facts') }}</button>
+        </div>
+    </form>
+</div>
+{% endif %}

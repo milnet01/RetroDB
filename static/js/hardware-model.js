@@ -32,6 +32,7 @@
     const KEY_STEP = 10;
     const DRAG_SLOP = 3;
     const MAX_DPR = 2;
+    const SPIN_STEP = 0.25;           // degrees a frame on the gallery's plinth
     const FOV = 30 * Math.PI / 180;   // vertical, or horizontal on a tall stage
     const FILL = 1;                   // share of the stage the model's bounding sphere fills
 
@@ -132,6 +133,7 @@
     let model = null;           // {draws, centre, radius, textures, buffers, vaos}
     let loading = null;         // the url being fetched; a newer show() wins
     let yaw = START_YAW, pitch = START_PITCH, zoom = 1;
+    let spinning = false;       // the gallery's plinth turns it until touched
 
     // --- The file ----------------------------------------------------------
 
@@ -484,10 +486,13 @@
 
     // Shows the model at `url` once the stage is on screen. Resolves true
     // when it is drawn, false when the browser or the file cannot be shown;
-    // the status line then says so.
-    async function show(url) {
+    // the status line then says so. opts.spin turns it slowly until someone
+    // touches it (never under reduced motion); opts.focus false leaves the
+    // keyboard where it is, for a model shown on the page by itself.
+    async function show(url, opts = {}) {
         if (!root) return false;
         root.hidden = false;
+        spinning = false;
         free(model);
         model = null;
         if (!initGl()) {
@@ -518,11 +523,23 @@
         }
         setStatus('');
         reset();
-        stage.focus({preventScroll: true});
+        if (opts.focus !== false) stage.focus({preventScroll: true});
+        if (opts.spin && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            spinning = true;
+            requestAnimationFrame(spin);
+        }
         return true;
     }
 
+    function spin() {
+        if (!spinning || !model || root.hidden) return;
+        yaw += SPIN_STEP;
+        draw();
+        requestAnimationFrame(spin);
+    }
+
     function hide() {
+        spinning = false;
         loading = null;
         free(model);
         model = null;
@@ -533,6 +550,7 @@
         let drag = null;
         stage.addEventListener('pointerdown', e => {
             if (e.button !== 0) return;
+            spinning = false;
             drag = {x: e.clientX, y: e.clientY, moved: false};
             stage.setPointerCapture(e.pointerId);
         });
@@ -565,6 +583,7 @@
             draw();
         }, {passive: false});
         stage.addEventListener('keydown', e => {
+            spinning = false;
             switch (e.key) {
                 case 'ArrowLeft': yaw -= KEY_STEP; break;
                 case 'ArrowRight': yaw += KEY_STEP; break;

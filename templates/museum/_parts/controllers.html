@@ -1,0 +1,81 @@
+<!-- Controllers Section -->
+<section class="museum-section" id="controllers" style="display: none;">
+    <div class="museum-section-header">
+        <h2 class="museum-section-title">{{ _('Controllers') }}</h2>
+        {% if controllers and can_edit %}
+        <div class="museum-section-actions">
+        <button type="button" class="btn btn-sm btn-secondary" id="ctrlFetchAllBtn"
+                data-system-id="{{ system.id }}" data-on-click="fetchAllControllerImages" data-args='[{{ system.id|tojson }}]'>
+            {{ _('Fetch All Images') }}
+        </button>
+        <span id="ctrlFetchProgress" role="status" aria-live="polite" style="display: none;"></span>
+        <button type="button" class="btn btn-sm btn-secondary" id="ctrlFetchCancelBtn"
+                data-on-click="cancelControllerImageFetch" style="display: none;">
+            {{ _('Cancel') }}
+        </button>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if controllers %}
+    <div class="museum-controllers-grid">
+        {% for ctrl in controllers %}
+        <div class="museum-controller-card glass-panel" data-controller-id="{{ ctrl.id }}">
+            <div class="museum-controller-image">
+                {% if ctrl.image %}
+                <img src="{{ url_for('static', filename='images/controllers/' ~ ctrl.image) }}" alt="{{ ctrl.name }}" title="{{ ctrl.image }}" loading="lazy" role="button" tabindex="0" aria-label="{{ _('Enlarge %(name)s', name=ctrl.name) }}" data-on-click="openControllerLightbox" data-args='["$this"]'>
+                {% if can_edit %}
+                <div class="museum-controller-image-actions">
+                    <button type="button" class="btn btn-xs btn-ghost" data-on-click="removeControllerBg" data-args='[{{ ctrl.id|tojson }}]' data-stop title="{{ _('Remove background') }}">{{ _('Remove BG') }}</button>
+                    <button type="button" class="btn btn-xs btn-ghost" data-on-click="fetchControllerImage" data-args='[{{ ctrl.id|tojson }}]' data-stop title="{{ _('Search for a new image') }}">{{ _('Search') }}</button>
+                    <button type="button" class="btn btn-xs btn-ghost" data-on-click="uploadControllerImage" data-args='[{{ ctrl.id|tojson }}]' data-stop title="{{ _('Upload your own image') }}">{{ _('Upload') }}</button>
+                </div>
+                {% endif %}
+                {% else %}
+                <div class="museum-controller-placeholder">
+                    <span>&#128377;&#65039;</span>
+                    {% if can_edit %}
+                    <div class="museum-controller-image-actions">
+                        <button type="button" class="btn btn-sm btn-ghost" data-on-click="fetchControllerImage" data-args='[{{ ctrl.id|tojson }}]'>{{ _('Search') }}</button>
+                        <button type="button" class="btn btn-sm btn-ghost" data-on-click="uploadControllerImage" data-args='[{{ ctrl.id|tojson }}]'>{{ _('Upload') }}</button>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% if can_edit %}
+                <input type="file" id="ctrlUpload{{ ctrl.id }}" accept="image/*" style="display:none" data-on-change="handleControllerUpload" data-args='[{{ ctrl.id|tojson }}, "$this"]'>
+                {% endif %}
+            </div>
+            <div class="museum-controller-info">
+                <h4 class="museum-controller-name">{{ ctrl.name }}</h4>
+                {% if ctrl.model %}
+                <button type="button" class="btn btn-xs btn-secondary museum-model-button" data-on-click="openHardwareModel" data-args='["$this"]'
+                        data-model-key="{{ ctrl.model.key }}" data-model-url="{{ url_for('static', filename=ctrl.model.url) }}" data-model-name="{{ ctrl.name }}">{{ _('View in 3D') }}</button>
+                {% endif %}
+                <div class="museum-controller-meta">
+                    {% if ctrl.manufacturer %}
+                    <span class="museum-meta-chip">{{ ctrl.manufacturer }}</span>
+                    {% endif %}
+                    {% if ctrl.release_year %}
+                    <span class="museum-meta-chip">{{ ctrl.release_year }}</span>
+                    {% endif %}
+                </div>
+                {% if ctrl.description %}
+                <p class="museum-controller-desc">{{ ctrl.description }}</p>
+                {% endif %}
+                {% if ctrl.button_layout %}
+                <details class="museum-controller-buttons">
+                    <summary>{{ _('Button Layout') }}</summary>
+                    <p>{{ ctrl.button_layout }}</p>
+                </details>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="museum-placeholder glass-panel">
+        <p class="text-muted">{{ _('No controllers registered for this system. Add controllers from the system game list page.') }}</p>
+    </div>
+    {% endif %}
+</section>

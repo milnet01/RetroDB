@@ -1,0 +1,16 @@
+{# PASS-59-181 — each launch, then the year it stopped being made. #}
+{% if life %}
+<section class="museum-life {{ life_class|default('glass-panel') }}" aria-labelledby="museumLifeTitle">
+    <h2 class="museum-section-title" id="museumLifeTitle">{{ _('Life of the console') }}</h2>
+    <ol>
+        {% for event in life %}
+        <li class="{{ 'end' if event.kind == 'end' }}">
+            <b>{{ event.year }}</b>
+            {% if event.kind == 'end' %}{{ _('Stops being made') }}
+            {% elif event.regions %}{{ _('Launches in %(regions)s', regions=event.regions) }}
+            {% else %}{{ _('Launches') }}{% endif %}
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endif %}

@@ -60,13 +60,13 @@ console.log(JSON.stringify({
 
 
 def _tab_links():
-    html = read_source('templates/museum_system.html')
+    html = read_source('templates/museum/hall_system.html')
     return re.findall(r'<a [^>]*class="museum-nav-item[^"]*"[^>]*>', html)
 
 
 def test_every_tab_link_passes_its_own_element():
     links = _tab_links()
-    assert len(links) == 4
+    assert len(links) == 5   # history, specs, top games, controllers, in my library
     for link in links:
         args = json.loads(re.search(r"data-args='([^']*)'", link).group(1))
         assert args[0] == '$this', link

@@ -1,0 +1,17 @@
+{% from "_macros/legal_disclaimer.html" import trademark_notice %}
+{% if total_systems == 0 %}
+<div class="empty-state glass-panel">
+    <div class="empty-state-icon">&#127963;&#65039;</div>
+    <h3 class="empty-state-title">{{ _('No Systems Found') }}</h3>
+    <p class="empty-state-text">{{ _('Scan your ROM library first to populate the museum.') }}</p>
+</div>
+{% endif %}
+<p class="museum-no-match text-muted" id="museumNoMatch" hidden>{{ _('No system matches that search. Clear the search box to see them all.') }}</p>
+
+{{ trademark_notice('text-muted text-sm mt-lg') }}
+
+<div id="museumHardwareLightbox" class="museum-lightbox" data-on-click="closeHardwareLightbox" data-self-only role="dialog" aria-modal="true" aria-label="{{ _('Hardware image viewer') }}">
+    <button type="button" class="museum-lightbox-close" data-on-click="closeHardwareLightbox" aria-label="{{ _('Close hardware viewer') }}">&times;</button>
+    <img id="museumHwLightboxImage" class="museum-lightbox-image" alt="">
+    <div id="museumHwLightboxTitle" class="museum-lightbox-title"></div>
+</div>

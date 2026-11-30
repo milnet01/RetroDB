@@ -1,0 +1,11 @@
+{# PASS-59-181 — where to go next: the maker's machine before and after this
+   one, its rival, and the person's games for it. #}
+<div class="museum-related">
+    {% if before %}<a href="{{ url_for('museum.museum_system', system_id=before.id) }}" class="btn btn-secondary">{{ _('Came before: %(name)s', name=before.name) }}</a>{% endif %}
+    {% if after %}<a href="{{ url_for('museum.museum_system', system_id=after.id) }}" class="btn btn-secondary">{{ _('Came after: %(name)s', name=after.name) }}</a>{% endif %}
+    {% if rival %}<a href="{{ url_for('museum.museum_system', system_id=rival.id) }}" class="btn btn-secondary">{{ _('Rival: %(name)s', name=rival.name) }}</a>{% endif %}
+    {% if game_count > 0 %}
+    <a href="{{ url_for('systems.system_games', system_id=system.id) }}" class="btn btn-secondary">{% trans count=game_count|format_number %}View Library ({{ count }}){% endtrans %}</a>
+    {% endif %}
+    <a href="{{ url_for('museum.museum') }}" class="btn btn-ghost">{{ _('Back to Museum') }}</a>
+</div>
