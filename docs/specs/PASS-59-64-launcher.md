@@ -86,7 +86,11 @@ All 2026-09-26, by the user unless marked otherwise.
    menu choices there.
 7. **BIOS** is read from the user's existing RetroArch system directory.
    RetroDB never writes it, except FBNeo's cheat file for one session
-   (PASS-59-155 §4.9).
+   (PASS-59-155 §4.9). With a BIOS folder set in Settings > Paths
+   (PASS-59-352), the player instead uses `<profile>/system`: links to the
+   user's system directory's contents plus each file the core's `.info`
+   names, found by name under the BIOS folder (`services/player_bios.py`).
+   Neither of the user's folders is written.
 8. **RetroAchievements login belongs to the player.**
 9. **Nothing flows back** beyond the exit code, the stderr tail, and the
    settings files §4.5 reads after a session.
@@ -247,7 +251,7 @@ savefile_directory        = "<profile>/saves"
 savestate_directory       = "<profile>/states"
 input_remapping_directory = "<profile>/remaps"
 libretro_directory        = "<profile>/cores"
-system_directory          = "<the user's RetroArch system dir>"
+system_directory          = "<the user's RetroArch system dir>"   # <profile>/system with a BIOS folder (§3.7)
 cheat_database_path       = "<profile>/cheats"   # PASS-59-155 §4.5
 apply_cheats_after_load   = "true"               # PASS-59-155 §4.5
 ```

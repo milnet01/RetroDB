@@ -66,6 +66,17 @@
             <span class="form-hint">{{ _('Used by anyone who has not set their own in Account > My Profile.') }}</span>
             <span class="form-hint" id="rpcs3TrophyDefault"></span>
         </div>
+
+        <div class="form-group mb-lg">
+            <label class="form-label" for="biosPathInput">{{ _('BIOS folder') }}</label>
+            <div class="path-input-row">
+                <input type="text" id="biosPathInput" class="form-input"
+                   placeholder="{{ _('e.g. /home/user/Emulators/BIOS') }}"
+                   style="font-family: var(--font-mono);">
+                {{ browse_button('biosPathInput', 'folder') }}
+            </div>
+            <span class="form-hint">{{ _('The Play button’s built-in RetroArch finds the BIOS files it needs anywhere in this folder, in any layout, by their names. RetroDB never changes this folder and never opens a zip file.') }}</span>
+        </div>
         
         <div style="margin-top: var(--spacing-xl); display: flex; gap: var(--spacing-md); flex-wrap: wrap;">
             <button type="button" data-on-click="savePathSettings" class="btn btn-primary" id="savePathsBtn">

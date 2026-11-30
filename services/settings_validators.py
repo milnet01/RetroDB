@@ -226,6 +226,7 @@ _VALIDATORS = {
     'rom_path': _path_validator,
     'esde_gamelists_path': _path_validator,
     'esde_downloaded_media_path': _path_validator,
+    'bios_path': _path_validator,
     'rpcs3_trophy_path': _path_validator,
     # `server_port` only.  server_host / debug_mode were removed from the
     # settings surface — see settings_manager._RETIRED_SETTINGS.  A request

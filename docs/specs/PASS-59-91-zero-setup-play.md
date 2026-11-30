@@ -76,7 +76,9 @@ By the user on 2026-10-15 unless marked otherwise.
    Every emulator gets detection, mapping, BIOS status and Play buttons.
 5. **Stage 1 builds from PASS-59-64 without a new spec.**
 6. **(Author, by deduction from PASS-59-64 §3.7:)** RetroDB reads BIOS
-   locations and never writes, copies or downloads a BIOS file.
+   locations and never writes or downloads a BIOS file. The player's own
+   system folder links to BIOS files, or copies one where a link cannot be
+   made (PASS-59-352, PASS-59-64 §3.7).
 7. **(Author, by deduction from §2.1:)** a Flatpak emulator is stored as the
    path of its exported launcher, which is executable, so PASS-59-64 §4.1's
    binary order and its executable check stay as written.
@@ -223,7 +225,7 @@ def bios_status(emu_row, sys_emu_row) -> dict
 | DuckStation | `settings.ini` `[BIOS] SearchDirectory`, relative to the data dir; default `<data>/bios` | the directory holds a file of exactly 524288 bytes |
 | PCSX2 | `inis/PCSX2.ini` `[Folders] Bios`, relative to the data dir, joined with `[Filenames] BIOS` | that file exists |
 | RPCS3 | `<data>/dev_flash/vsh/module/vsh.self` | it exists (firmware installed) |
-| RetroArch | the core's `.info` file beside the core; the `system_directory` of the RetroArch config RetroDB reads | every `firmwareN_path` whose `firmwareN_opt` is `"false"` exists under the system directory |
+| RetroArch | the core's `.info` file beside the core, else the player's copy of the buildbot's `info.zip` (`player_cores.info_file`); the `system_directory` of the RetroArch config RetroDB reads | every `firmwareN_path` whose `firmwareN_opt` is `"false"` exists under the system directory; for the player, also a file found under the BIOS folder (PASS-59-352) |
 
 The RetroArch config is found from the binary `_resolve_binary` returns for
 the row. Where that binary is an AppImage, or a `.sh` launcher beside one,
@@ -661,7 +663,7 @@ it is given; §10 says so.
 - Settings for RetroArch games — PASS-59-64 (player) and PASS-59-81.
 - Settings adapters for PPSSPP, Dolphin and other emulators — deferred; not
   yet queued.
-- Downloading or copying BIOS files — not planned (§3.6).
+- Downloading BIOS files — not planned (§3.6).
 - Reading the serial at scan time, or as a bulk job — deferred; not yet
   queued.
 

@@ -61,6 +61,7 @@ DEFAULT_SETTINGS = {
     'esde_gamelists_path': '',
     'esde_downloaded_media_path': '',
     'rpcs3_trophy_path': '',
+    'bios_path': '',            # PASS-59-352: BIOS files for the built-in RetroArch
     
     # Server settings.  Only the port is user-editable — see _RETIRED_SETTINGS
     # below for why the bind address and debug mode are environment-only.

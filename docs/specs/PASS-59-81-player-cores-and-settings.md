@@ -442,10 +442,10 @@ or starts a real player.
 ## 9. Out of scope
 
 - The player binary, its name and its bundle — the fork's RETR-0004.
-- BIOS files — read from the user's RetroArch system directory
-  (PASS-59-64 §3.7); RetroDB never downloads them.
-- BIOS status from each core's `.info` firmware list — deferred; not yet
-  queued.
+- BIOS files — read from the user's RetroArch system directory, or found
+  in the BIOS folder of Settings > Paths (PASS-59-64 §3.7); RetroDB never
+  downloads them. The player's BIOS status reads each core's `.info` from
+  its copy of the buildbot's list (PASS-59-91 §4.4, PASS-59-352).
 - Standalone emulators' settings — PASS-59-91.
 - Systems with no libretro core in the table (ps2, ps3 and later, Wii U,
   Xbox, Windows games) — not planned here.

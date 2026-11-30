@@ -456,13 +456,15 @@ def api_get_paths():
             'rom_path': get_rom_path(),
             'esde_gamelists': get_esde_gamelists_path(),
             'esde_media': get_esde_media_path(),
-            'rpcs3_trophy': get_rpcs3_trophy_path()
+            'rpcs3_trophy': get_rpcs3_trophy_path(),
+            'bios': user_settings.get('bios_path', ''),
         },
         user_overrides={
             'rom_path': user_settings.get('rom_path', ''),
             'esde_gamelists_path': user_settings.get('esde_gamelists_path', ''),
             'esde_downloaded_media_path': user_settings.get('esde_downloaded_media_path', ''),
-            'rpcs3_trophy_path': user_settings.get('rpcs3_trophy_path', '')
+            'rpcs3_trophy_path': user_settings.get('rpcs3_trophy_path', ''),
+            'bios_path': user_settings.get('bios_path', ''),
         },
     )
 
@@ -487,6 +489,7 @@ def api_update_paths():
             ('esde_gamelists', 'esde_gamelists_path'),
             ('esde_media', 'esde_downloaded_media_path'),
             ('rpcs3_trophy', 'rpcs3_trophy_path'),
+            ('bios', 'bios_path'),          # PASS-59-352, the player's BIOS files
         ]
         for incoming_key, stored_key in path_inputs:
             if incoming_key not in data:

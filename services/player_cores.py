@@ -467,6 +467,52 @@ def install(core: str) -> Path:
             Path(tmp).unlink(missing_ok=True)
 
 
+# -----------------------------------------------------------------------------
+# Core information files (PASS-59-352)
+# -----------------------------------------------------------------------------
+# A core's .info names the BIOS files it needs. The buildbot ships the cores
+# without them, so the player keeps a copy of the buildbot's whole list.
+
+INFO_URL = f'{HOST}/assets/frontend/info.zip'
+
+
+def info_dir() -> Path:
+    return player.profile_dir() / 'cores' / 'info'
+
+
+def info_file(core_path) -> Optional[Path]:
+    """A core file's .info: beside it, as RetroArch keeps them, else in the
+    player's copy of the buildbot's list. None when neither is there."""
+    core_path = Path(core_path)
+    for path in (core_path.with_suffix('.info'), info_dir() / f'{core_path.stem}.info'):
+        if path.is_file():
+            return path
+    return None
+
+
+def fetch_info() -> bool:
+    """Download the buildbot's .info files once, keeping only those. True
+    when they are there; a failure is logged and tried again next time."""
+    folder = info_dir()
+    if any(folder.glob('*.info')):
+        return True
+    part = folder / '.info.zip.part'
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        _download(INFO_URL, part)
+        with zipfile.ZipFile(part) as zf:
+            for member in zf.infolist():
+                name = os.path.basename(member.filename)
+                if name.endswith('.info') and not member.is_dir() and member.file_size < 1 << 20:
+                    (folder / name).write_bytes(zf.read(member))
+        return True
+    except (CoreInstallError, OSError, zipfile.BadZipFile, requests.RequestException) as e:
+        logger.warning("Core information files not downloaded: %s", e)
+        return False
+    finally:
+        part.unlink(missing_ok=True)
+
+
 def install_shaders() -> Path:
     """The slang shader pack into <profile>/shaders/, whole or not at all.
     No CRC is published for it (§4.5)."""

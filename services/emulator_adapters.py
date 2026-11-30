@@ -229,8 +229,9 @@ def _retroarch_bios(binary, data_dir, sys_emu):
     if not system_dir or system_dir == 'default':
         return dict(_UNKNOWN)
     system_dir = retroarch_path(system_dir, home)
-    info_path = core_file(sys_emu['retroarch_core']).with_suffix('.info')
-    if not info_path.is_file():
+    from services import player_cores
+    info_path = player_cores.info_file(core_file(sys_emu['retroarch_core']))
+    if info_path is None:
         return dict(_UNKNOWN)
     info = _cfg(info_path)
     required = [info[f'firmware{i}_path']
@@ -338,6 +339,22 @@ def bios_status(emu_row, sys_emu_row) -> dict:
         data_dir = find_data_dir(adapter, binary)
         if adapter.data_marker and data_dir is None:
             return dict(_UNKNOWN)
-        return adapter.bios(binary, data_dir, sys_emu_row)
+        status = adapter.bios(binary, data_dir, sys_emu_row)
+        if status.get('state') == 'missing' and dict(emu_row).get('is_player'):
+            status = _with_bios_folder(status)
+        return status
     except (LaunchResolutionError, OSError, configparser.Error, ValueError):
         return dict(_UNKNOWN)
+
+
+def _with_bios_folder(status: dict) -> dict:
+    """The player also finds a file in the BIOS folder of Settings > Paths
+    (PASS-59-352); the user's own RetroArch does not, so only the player's
+    status counts it."""
+    from services import player_bios
+    folder = player_bios.bios_folder()
+    if folder is None:
+        return status
+    found = player_bios.index(folder)
+    still = [f for f in status['missing'] if not player_bios.find(found, f)]
+    return _status(still, status['checked'])

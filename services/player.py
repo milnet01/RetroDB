@@ -120,6 +120,35 @@ def _user_system_dir() -> str:
     return str(Path('~/.config/retroarch/system').expanduser())
 
 
+def system_dir_in_use() -> str:
+    """The system folder launches use, without filling it: the player's own
+    when a BIOS folder is set (PASS-59-352), else the user's."""
+    from services import player_bios
+    return str(profile_dir() / 'system') if player_bios.bios_folder() else _user_system_dir()
+
+
+def _system_dir(core_path: str) -> str:
+    """The system (BIOS) folder a launch uses: the player's own, filled from
+    the BIOS folder in Settings > Paths when one is set (PASS-59-352), else
+    the user's RetroArch system folder."""
+    from services import player_bios
+    from services.emulator_adapters import _cfg
+    user = _user_system_dir()
+    folder = player_bios.bios_folder()
+    if folder is None:
+        return user
+    from services import player_cores
+    info_path = player_cores.info_file(core_path)
+    if info_path is None and player_cores.fetch_info():
+        info_path = player_cores.info_file(core_path)
+    info = _cfg(info_path) if info_path else {}
+    try:
+        return player_bios.prepare(profile_dir() / 'system', user, player_bios.firmware(info), folder)
+    except OSError as e:
+        logger.warning("BIOS folder not used for this launch: %s", e)
+        return user
+
+
 # -----------------------------------------------------------------------------
 # cfg files
 # -----------------------------------------------------------------------------
@@ -261,7 +290,7 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
                 savestate_directory=str(profile / 'states'),
                 input_remapping_directory=str(profile / 'remaps'),
                 libretro_directory=str(profile / 'cores'),
-                system_directory=_user_system_dir(),
+                system_directory=_system_dir(core_path),
                 cheat_database_path=str(profile / 'cheats'),
                 # A menu's Save Current Configuration can write the session's
                 # sign-in into the base cfg; it belongs in the run layer only

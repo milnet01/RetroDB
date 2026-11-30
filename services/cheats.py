@@ -706,7 +706,9 @@ def _place_fbneo(game_id, rom_path: Path) -> None:
     src = _fbneo_file(rom_path)
     if src is None:
         return
-    dest = Path(player._user_system_dir()) / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
+    # The folder this launch's RetroArch reads: with a BIOS folder set it is
+    # the player's own, which links to the user's (PASS-59-352).
+    dest = Path(player.system_dir_in_use()) / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
     rec = player._record(game_id)
     if dest.exists() and rec.get('fbneo_cheats') != str(dest):
         return

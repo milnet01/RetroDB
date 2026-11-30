@@ -1291,6 +1291,7 @@ function loadPathSettings() {
                 document.getElementById('esdeGamelistsInput').value = data.user_overrides.esde_gamelists_path || '';
                 document.getElementById('esdeMediaInput').value = data.user_overrides.esde_downloaded_media_path || '';
                 document.getElementById('rpcs3TrophyInput').value = data.user_overrides.rpcs3_trophy_path || '';
+                document.getElementById('biosPathInput').value = data.user_overrides.bios_path || '';
                 
                 // Show current effective paths as hints
                 document.getElementById('romPathDefault').textContent =
@@ -1311,7 +1312,8 @@ function savePathSettings() {
         rom_path: document.getElementById('romPathInput').value.trim(),
         esde_gamelists: document.getElementById('esdeGamelistsInput').value.trim(),
         esde_media: document.getElementById('esdeMediaInput').value.trim(),
-        rpcs3_trophy: document.getElementById('rpcs3TrophyInput').value.trim()
+        rpcs3_trophy: document.getElementById('rpcs3TrophyInput').value.trim(),
+        bios: document.getElementById('biosPathInput').value.trim()
     };
     
     fetch('/api/settings/paths', {
