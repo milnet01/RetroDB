@@ -19,6 +19,9 @@
   - type: feature
     label: 박물관에 컨트롤러와 주변기기 643개가 새로 추가되어, 이제 129개 콘솔과 컴퓨터를 아우릅니다. 라이트건과 스티어링 휠부터 메모리 카드, 모뎀, 어댑터까지 있으며, 그중 135개에는 무료 사진이 함께 제공됩니다. 주변기기는 Hall에 전용 탭, Gallery에 전용 진열장, Encyclopedia에 전용 상자가 따로 있고, 라이트건에는 표시가 붙습니다. 무료 사진마다 촬영자와 라이선스가 표기됩니다. 이제 RetroDB 업데이트는 함께 제공되는 컨트롤러의 오류를 바로잡습니다. 단, 직접 편집한 컨트롤러는 예외입니다. 컨트롤러 페이지에서 해당 항목에 '편집됨'으로 표시되며 업데이트가 건드리지 않습니다. 삭제한 컨트롤러는 계속 삭제된 상태로 유지됩니다.
     en: 'The museum now lists 643 more controllers and peripherals across 129 consoles and computers, from light guns and steering wheels to memory cards, modems and adapters, with a free photo for 135 of them. Peripherals have their own tab in the Hall, their own display case in the Gallery and their own box in the Encyclopedia, and light guns are marked. Each free photo names its photographer and licence. RetroDB updates now correct the controllers they ship, unless you changed one: the Controllers page marks those as Edited and updates leave them alone, and one you delete stays deleted'
+  - type: feature
+    label: 이제 설정 > 라이브러리 > 경로 > BIOS 폴더에서 BIOS 모음을 RetroDB에 한 번만 지정하면, 실행 버튼에 내장된 RetroArch가 폴더 구조와 상관없이 그 폴더 어디에서든 각 콘솔에 필요한 BIOS 파일을 찾아냅니다. RetroDB는 해당 폴더를 절대 변경하지 않으며, 자체 폴더에서 파일로 연결만 합니다. 에뮬레이터 페이지의 BIOS 검사도 이 폴더를 함께 확인하고, 아직 없는 파일의 이름을 알려 줍니다
+    en: 'You can now point RetroDB at your BIOS collection once, in Settings > Library > Paths > BIOS folder, and the Play button''s built-in RetroArch finds the BIOS files each console needs anywhere in that folder, however it is laid out. RetroDB never changes the folder: it links to the files from a folder of its own. The BIOS check on the Emulators page counts the folder too, and names any file still missing'
   - type: fix
     label: 이제 박물관에서 둥근 맨 위로 버튼이 확대한 콘솔이나 컨트롤러 그림 위에 나타나지 않습니다
     en: In the museum, the round back-to-top button no longer shows on top of an enlarged console or controller picture

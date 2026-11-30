@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 11:34+0200\n"
+"POT-Creation-Date: 2026-11-30 12:08+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -160,7 +160,7 @@ msgstr "Ingen spill i Bibliotek"
 msgid "Setup has already been completed"
 msgstr "Oppsettet er allerede fullført"
 
-#: app.py:1766 routes/settings.py:536 routes/tools.py:373
+#: app.py:1766 routes/settings.py:539 routes/tools.py:373
 msgid "Permission denied"
 msgstr "Tilgang nektet"
 
@@ -208,7 +208,7 @@ msgstr "System ikke funnet eller har ingen spill med prestasjoner"
 #: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
 #: routes/games_media.py:156 routes/games_media.py:207
 #: routes/games_media.py:240 routes/launch.py:259 routes/reports.py:709
-#: routes/reports.py:850 routes/trophies.py:1337 services/cheats.py:1061
+#: routes/reports.py:850 routes/trophies.py:1337 services/cheats.py:1063
 #: services/hltb_service.py:163
 msgid "Game not found"
 msgstr "Spill ikke funnet"
@@ -279,7 +279,7 @@ msgstr "Spillbeskrivelse"
 #: templates/compare_games.html:73 templates/dashboard.html:390
 #: templates/game_detail.html:349 templates/local_trophy_detail.html:99
 #: templates/psn_trophy_detail.html:96 templates/psn_trophy_detail.html:264
-#: templates/reports.html:1182 templates/settings.html:1392
+#: templates/reports.html:1182 templates/settings.html:1394
 #: templates/steam_achievement_game.html:178 templates/system_games.html:63
 #: templates/xbox_achievement_game.html:171
 msgid "Genre"
@@ -293,7 +293,7 @@ msgstr "Sjanger"
 #: templates/base.html:1127 templates/compare_games.html:70
 #: templates/game_detail.html:339 templates/local_trophy_detail.html:93
 #: templates/psn_trophy_detail.html:90 templates/reports.html:1182
-#: templates/settings.html:1391 templates/steam_achievement_game.html:84
+#: templates/settings.html:1393 templates/steam_achievement_game.html:84
 #: templates/system_games.html:72 templates/xbox_achievement_game.html:73
 msgid "Developer"
 msgstr "Utvikler"
@@ -306,7 +306,7 @@ msgstr "Utvikler"
 #: templates/base.html:1123 templates/compare_games.html:71
 #: templates/game_detail.html:329 templates/game_detail.html:825
 #: templates/local_trophy_detail.html:87 templates/psn_trophy_detail.html:84
-#: templates/reports.html:1182 templates/settings.html:1390
+#: templates/reports.html:1182 templates/settings.html:1392
 #: templates/steam_achievement_game.html:78 templates/system_games.html:69
 #: templates/xbox_achievement_game.html:67
 msgid "Publisher"
@@ -347,7 +347,7 @@ msgstr "Spillmoduser"
 #: templates/analytics.html:2516 templates/base.html:1114
 #: templates/compare_games.html:75 templates/game_detail.html:822
 #: templates/reports.html:462 templates/reports.html:1182
-#: templates/settings.html:1388
+#: templates/settings.html:1390
 msgid "Region"
 msgstr "Region"
 
@@ -610,8 +610,8 @@ msgstr "En bonusplate kobles til ett hovedspill, bare ett nivå"
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:174 routes/scrape_logs.py:187
 #: routes/scrape_logs.py:225 routes/scraper.py:213 routes/scraper.py:579
 #: routes/scraper.py:970 routes/settings.py:330 routes/settings.py:354
-#: routes/settings.py:442 routes/settings.py:521 routes/settings.py:550
-#: routes/settings.py:594 routes/settings.py:607 routes/settings.py:643
+#: routes/settings.py:442 routes/settings.py:524 routes/settings.py:553
+#: routes/settings.py:597 routes/settings.py:610 routes/settings.py:646
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
 #: routes/trophies.py:581 routes/trophies.py:779 routes/trophies.py:827
 #: routes/trophies.py:1628 routes/trophies.py:1652 routes/trophies.py:1697
@@ -623,7 +623,7 @@ msgstr "En intern feil oppstod"
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:229 routes/controllers.py:297
 #: routes/controllers.py:431 routes/controllers.py:483 routes/settings.py:234
-#: routes/settings.py:477 routes/settings.py:560 routes/systems.py:186
+#: routes/settings.py:479 routes/settings.py:563 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Forespørselsinnholdet må være et JSON-objekt"
 
@@ -651,7 +651,7 @@ msgstr "Ingen treff funnet"
 msgid "No game IDs provided"
 msgstr "Ingen spill-IDer angitt"
 
-#: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:994
+#: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:996
 msgid "Send the names of the cheats to switch on."
 msgstr "Send navnene på juksekodene som skal slås på."
 
@@ -1571,57 +1571,57 @@ msgstr "Sikkerhetskopien besto ikke integritetssjekken; gjenoppretting avbrutt."
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Sikkerhetskopien kunne ikke kopieres inn. Ingenting ble endret."
 
-#: routes/settings.py:498
+#: routes/settings.py:501
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "Ugyldig %(field)s: %(result)s"
 
-#: routes/settings.py:517 routes/settings.py:591 routes/settings.py:640
+#: routes/settings.py:520 routes/settings.py:594 routes/settings.py:643
 #: routes/tools.py:301 services/js_i18n_strings.py:823
-#: templates/settings.html:969 templates/settings.html:2668
+#: templates/settings.html:969 templates/settings.html:2670
 msgid "Failed to save settings"
 msgstr "Kunne ikke lagre innstillinger"
 
-#: routes/settings.py:570 routes/tools.py:293
+#: routes/settings.py:573 routes/tools.py:293
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Ukjent innstillingsnøkkel: %(key)s"
 
-#: routes/settings.py:576 routes/tools.py:296
+#: routes/settings.py:579 routes/tools.py:296
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ugyldig verdi for «%(key)s»: %(reason)s"
 
-#: routes/settings.py:605
+#: routes/settings.py:608
 msgid "Failed to reset settings"
 msgstr "Kunne ikke tilbakestille innstillinger"
 
-#: routes/settings.py:626
+#: routes/settings.py:629
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "ugyldige logginnstillinger: %(reason)s"
 
-#: routes/settings.py:656 routes/settings.py:684
+#: routes/settings.py:659 routes/settings.py:687
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Ugyldig felt. Må være «genre» eller «modes»"
 
-#: routes/settings.py:687
+#: routes/settings.py:690
 msgid "No mappings provided"
 msgstr "Ingen tilordninger angitt"
 
-#: routes/settings.py:703 routes/settings.py:716 routes/settings.py:728
+#: routes/settings.py:706 routes/settings.py:719 routes/settings.py:731
 msgid "Invalid field"
 msgstr "Ugyldig felt"
 
-#: routes/settings.py:718
+#: routes/settings.py:721
 msgid "No spellings chosen"
 msgstr "Ingen skrivemåter valgt"
 
-#: routes/settings.py:741
+#: routes/settings.py:744
 msgid "No name to keep"
 msgstr "Ingen navn å beholde"
 
-#: routes/settings.py:743
+#: routes/settings.py:746
 msgid "No names ticked to merge"
 msgstr "Ingen navn er krysset av for sammenslåing"
 
@@ -1909,25 +1909,25 @@ msgstr "cheat.7z kunne ikke leses."
 msgid "cheat.7z is larger than 1 GiB unpacked."
 msgstr "cheat.7z er større enn 1 GiB når den er pakket ut."
 
-#: services/cheats.py:619 services/cheats.py:855 services/cheats.py:878
-#: services/cheats.py:992 services/cheats.py:1027 services/cheats.py:1035
-#: services/cheats.py:1043 services/cheats.py:1050
+#: services/cheats.py:619 services/cheats.py:857 services/cheats.py:880
+#: services/cheats.py:994 services/cheats.py:1029 services/cheats.py:1037
+#: services/cheats.py:1045 services/cheats.py:1052
 msgid "No cheats were found for this game."
 msgstr "Fant ingen juksekoder for dette spillet."
 
-#: services/cheats.py:846 services/cheats.py:864
+#: services/cheats.py:848 services/cheats.py:866
 msgid "The player has no cheats for this system."
 msgstr "Spilleren har ingen juksekoder for dette systemet."
 
-#: services/cheats.py:870
+#: services/cheats.py:872
 msgid "That cheat list is not one of this game's."
 msgstr "Den juksekodelisten hører ikke til dette spillet."
 
-#: services/cheats.py:1039 services/cheats.py:1071
+#: services/cheats.py:1041 services/cheats.py:1073
 msgid "Cheats work in the player, DuckStation, PCSX2 and MAME."
 msgstr "Juksekoder fungerer i spilleren, DuckStation, PCSX2 og MAME."
 
-#: services/cheats.py:1064
+#: services/cheats.py:1066
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr ""
 "Juksekodene til FinalBurn Neo slås på i menyen i RetroArch mens du "
@@ -2361,7 +2361,7 @@ msgstr "AI fant ingen manglende felt å fylle ut"
 #: services/js_i18n_strings.py:645 templates/_settings_tabs/account.html:550
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:217 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3590
+#: templates/reports.html:468 templates/settings.html:3592
 msgid "Actions"
 msgstr "Handlinger"
 
@@ -2463,7 +2463,7 @@ msgstr ""
 msgid "Are you sure you want to cancel?"
 msgstr "Er du sikker på at du vil avbryte?"
 
-#: services/js_i18n_strings.py:667 templates/settings.html:3657
+#: services/js_i18n_strings.py:667 templates/settings.html:3659
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "Er du sikker på at du vil slette «{filename}»?"
@@ -2657,8 +2657,8 @@ msgstr "Fjernet RA-data for {n} spill"
 msgid "Cleared your progress for {count} games"
 msgstr "Fjernet fremdriften din for {count} spill"
 
-#: services/js_i18n_strings.py:709 templates/settings.html:2916
-#: templates/settings.html:3180
+#: services/js_i18n_strings.py:709 templates/settings.html:2918
+#: templates/settings.html:3182
 msgid "Clearing..."
 msgstr "Fjerner..."
 
@@ -2905,7 +2905,7 @@ msgstr "Nåværende innstilling"
 msgid "Default emulator for {system}"
 msgstr "Standardemulator for {system}"
 
-#: services/js_i18n_strings.py:762 templates/settings.html:3657
+#: services/js_i18n_strings.py:762 templates/settings.html:3659
 msgid "Delete Log File"
 msgstr "Slett loggfil"
 
@@ -2934,7 +2934,7 @@ msgid "Done."
 msgstr "Ferdig."
 
 #: services/js_i18n_strings.py:769 templates/logs.html:739
-#: templates/settings.html:3608
+#: templates/settings.html:3610
 msgid "Download"
 msgstr "Last ned"
 
@@ -3070,15 +3070,15 @@ msgstr "Skriv inn én mappebane."
 #: templates/multi_disc_organizer.html:371 templates/reports.html:1165
 #: templates/reports.html:1168 templates/reports.html:1234
 #: templates/reports.html:1237 templates/rom_tools_settings.html:542
-#: templates/rom_tools_settings.html:545 templates/settings.html:2287
-#: templates/settings.html:2405 templates/settings.html:2818
-#: templates/settings.html:2822 templates/settings.html:2841
-#: templates/settings.html:2845 templates/settings.html:3386
-#: templates/settings.html:3390 templates/settings.html:3416
-#: templates/settings.html:3420 templates/settings.html:3645
-#: templates/settings.html:3648 templates/settings.html:3667
-#: templates/settings.html:3670 templates/settings.html:3685
-#: templates/settings.html:3688
+#: templates/rom_tools_settings.html:545 templates/settings.html:2289
+#: templates/settings.html:2407 templates/settings.html:2820
+#: templates/settings.html:2824 templates/settings.html:2843
+#: templates/settings.html:2847 templates/settings.html:3388
+#: templates/settings.html:3392 templates/settings.html:3418
+#: templates/settings.html:3422 templates/settings.html:3647
+#: templates/settings.html:3650 templates/settings.html:3669
+#: templates/settings.html:3672 templates/settings.html:3687
+#: templates/settings.html:3690
 msgid "Error"
 msgstr "Feil"
 
@@ -3205,9 +3205,9 @@ msgstr "Kunne ikke laste normaliseringsdata"
 msgid "Failed to save HLTB: {error}"
 msgstr "Kunne ikke lagre HLTB: {error}"
 
-#: services/js_i18n_strings.py:824 templates/settings.html:1330
-#: templates/settings.html:1374 templates/settings.html:1581
-#: templates/settings.html:1635 templates/settings.html:2055
+#: services/js_i18n_strings.py:824 templates/settings.html:1332
+#: templates/settings.html:1376 templates/settings.html:1583
+#: templates/settings.html:1637 templates/settings.html:2057
 #, python-brace-format
 msgid "Failed to save: {error}"
 msgstr "Kunne ikke lagre: {error}"
@@ -3230,8 +3230,8 @@ msgstr "Kunne ikke oppdatere fullføringsstatus: {error}"
 msgid "Failed to update status: {error}"
 msgstr "Kunne ikke oppdatere status: {error}"
 
-#: services/js_i18n_strings.py:829 templates/settings.html:1804
-#: templates/settings.html:1852 templates/settings.html:1916
+#: services/js_i18n_strings.py:829 templates/settings.html:1806
+#: templates/settings.html:1854 templates/settings.html:1918
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "Mislyktes: {error}"
@@ -3551,7 +3551,7 @@ msgstr "Starter…"
 msgid "Library scan complete! Found {n} new games."
 msgstr "Biblioteksskanning fullført! Fant {n} nye spill."
 
-#: services/js_i18n_strings.py:899 templates/settings.html:1700
+#: services/js_i18n_strings.py:899 templates/settings.html:1702
 msgid "Link"
 msgstr "Koble"
 
@@ -3567,7 +3567,7 @@ msgstr "Laster loggfil..."
 msgid "Loading the manual…"
 msgstr "Laster inn manualen…"
 
-#: services/js_i18n_strings.py:903 templates/_settings_tabs/library.html:237
+#: services/js_i18n_strings.py:903 templates/_settings_tabs/library.html:248
 #: templates/settings_emulators.html:207 templates/settings_emulators.html:225
 msgid "Loading…"
 msgstr "Laster…"
@@ -3691,10 +3691,10 @@ msgid "Navigation"
 msgstr "Navigasjon"
 
 #: services/js_i18n_strings.py:925 templates/psn_trophy_detail.html:944
-#: templates/psn_trophy_detail.html:964 templates/settings.html:2892
-#: templates/settings.html:2950 templates/settings.html:3026
-#: templates/settings.html:3083 templates/settings.html:3159
-#: templates/settings.html:3210 templates/settings.html:3254
+#: templates/psn_trophy_detail.html:964 templates/settings.html:2894
+#: templates/settings.html:2952 templates/settings.html:3028
+#: templates/settings.html:3085 templates/settings.html:3161
+#: templates/settings.html:3212 templates/settings.html:3256
 msgid "Network error"
 msgstr "Nettverksfeil"
 
@@ -4047,10 +4047,10 @@ msgstr "Regionale navnetreff"
 
 #: services/js_i18n_strings.py:1006 templates/_modals/edit_modal.html:386
 #: templates/_settings_tabs/account.html:224
-#: templates/_settings_tabs/library.html:163 templates/compare_games.html:24
+#: templates/_settings_tabs/library.html:174 templates/compare_games.html:24
 #: templates/compare_games.html:40 templates/rom_tools_settings.html:424
 #: templates/rom_tools_settings.html:465 templates/screenshot_review.html:226
-#: templates/settings.html:1430 templates/settings.html:1538
+#: templates/settings.html:1432 templates/settings.html:1540
 msgid "Remove"
 msgstr "Fjern"
 
@@ -4072,7 +4072,7 @@ msgstr "Fjerne 3D-boksen?"
 #: templates/game_detail.html:4442 templates/game_detail.html:4528
 #: templates/game_detail.html:4614 templates/game_detail.html:4744
 #: templates/rom_tools_settings.html:424 templates/rom_tools_settings.html:465
-#: templates/settings.html:1430
+#: templates/settings.html:1432
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "Fjern {name}"
@@ -4243,9 +4243,9 @@ msgstr "Lagret. Det tas i bruk neste gang du trykker Spill."
 msgid "Saving to the database…"
 msgstr "Lagrer i databasen…"
 
-#: services/js_i18n_strings.py:1047 templates/settings.html:1562
-#: templates/settings.html:1602 templates/settings.html:2646
-#: templates/settings.html:2684 templates/settings.html:3521
+#: services/js_i18n_strings.py:1047 templates/settings.html:1564
+#: templates/settings.html:1604 templates/settings.html:2648
+#: templates/settings.html:2686 templates/settings.html:3523
 #: templates/setup.html:492
 msgid "Saving..."
 msgstr "Lagrer..."
@@ -4270,8 +4270,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "Skannet {paths} stier · fant {found} treff."
 
 #: services/js_i18n_strings.py:1052 templates/multi_disc_organizer.html:204
-#: templates/settings.html:1668 templates/settings.html:2971
-#: templates/settings.html:3110
+#: templates/settings.html:1670 templates/settings.html:2973
+#: templates/settings.html:3112
 msgid "Scanning..."
 msgstr "Skanner..."
 
@@ -4799,7 +4799,7 @@ msgid "Units sold"
 msgstr "Solgte enheter"
 
 #: services/js_i18n_strings.py:1157 templates/rom_tools_settings.html:542
-#: templates/settings.html:1832 templates/setup.html:381
+#: templates/settings.html:1834 templates/setup.html:381
 #: templates/setup.html:441
 msgid "Unknown error"
 msgstr "Ukjent feil"
@@ -4851,7 +4851,7 @@ msgstr "Last opp"
 msgid "Upload Controller Image"
 msgstr "Last opp kontrollerbilde"
 
-#: services/js_i18n_strings.py:1167 templates/settings.html:3953
+#: services/js_i18n_strings.py:1167 templates/settings.html:3955
 msgid "Upload failed"
 msgstr "Opplasting mislyktes"
 
@@ -4947,7 +4947,7 @@ msgstr "Xbox-importer"
 
 #: services/js_i18n_strings.py:1188 templates/dashboard.html:391
 #: templates/reports.html:465 templates/reports.html:1182
-#: templates/settings.html:1389
+#: templates/settings.html:1391
 msgid "Year"
 msgstr "År"
 
@@ -5194,7 +5194,7 @@ msgstr "🧹 Rydd opp manglende ROM-er"
 msgid "Unknown template variable: %(name)s"
 msgstr "Ukjent malvariabel: %(name)s"
 
-#: services/launch_resolver.py:246 services/player.py:251
+#: services/launch_resolver.py:246 services/player.py:280
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Kan ikke tolke %(field)s %(value)s: %(error)s"
@@ -5261,7 +5261,7 @@ msgstr "Spilleren har ingen kjerne for systemet %(system)s"
 msgid "No core for %(system)s is built for this computer."
 msgstr "Ingen kjerne for %(system)s er bygget for denne datamaskinen."
 
-#: services/launch_resolver.py:586 services/player.py:299
+#: services/launch_resolver.py:586 services/player.py:328
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Kan ikke skrive innstillingene til spilleren (%(file)s): %(error)s"
@@ -5294,12 +5294,12 @@ msgstr ""
 msgid "RetroArch core not found: %(path)s"
 msgstr "Fant ikke RetroArch-kjernen: %(path)s"
 
-#: services/player.py:243
+#: services/player.py:272
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "Spilleren kan ikke bruke en sti som inneholder '|': %(path)s"
 
-#: services/player_cores.py:573
+#: services/player_cores.py:619
 #, python-format
 msgid "Player core not found: %(path)s"
 msgstr "Fant ikke kjernen til spilleren: %(path)s"
@@ -6100,17 +6100,17 @@ msgid "All Types"
 msgstr "Alle typer"
 
 #: templates/all_games.html:52 templates/museum/_parts/filters.html:13
-#: templates/settings.html:1398 templates/systems.html:37
+#: templates/settings.html:1400 templates/systems.html:37
 msgid "Console"
 msgstr "Konsoll"
 
 #: templates/all_games.html:53 templates/museum/_parts/filters.html:14
-#: templates/settings.html:1399 templates/systems.html:38
+#: templates/settings.html:1401 templates/systems.html:38
 msgid "Handheld"
 msgstr "Håndholdt"
 
 #: templates/all_games.html:54 templates/museum/_parts/filters.html:15
-#: templates/settings.html:1400 templates/systems.html:39
+#: templates/settings.html:1402 templates/systems.html:39
 msgid "Computer"
 msgstr "Datamaskin"
 
@@ -6120,7 +6120,7 @@ msgid "Arcade"
 msgstr "Arkade"
 
 #: templates/all_games.html:56 templates/museum/_parts/filters.html:17
-#: templates/settings.html:1401 templates/systems.html:41
+#: templates/settings.html:1403 templates/systems.html:41
 msgid "Engine"
 msgstr "Motor"
 
@@ -6133,7 +6133,7 @@ msgstr "Filtre"
 msgid "Select"
 msgstr "Velg"
 
-#: templates/all_games.html:94 templates/settings.html:3587
+#: templates/all_games.html:94 templates/settings.html:3589
 #: templates/system_games.html:85
 msgid "Category"
 msgstr "Kategori"
@@ -6231,7 +6231,7 @@ msgstr "Biblioteket ditt er tomt"
 msgid "Scan your ROM folder to add your games."
 msgstr "Skann ROM-mappen din for å legge til spillene dine."
 
-#: templates/_settings_tabs/library.html:77 templates/all_games.html:182
+#: templates/_settings_tabs/library.html:88 templates/all_games.html:182
 #: templates/dashboard.html:83 templates/dashboard.html:99
 #: templates/systems.html:113
 msgid "Scan Library"
@@ -6683,7 +6683,7 @@ msgstr "Største spill"
 msgid "Game"
 msgstr "Spill"
 
-#: templates/analytics.html:659 templates/settings.html:3589
+#: templates/analytics.html:659 templates/settings.html:3591
 msgid "Size"
 msgstr "Størrelse"
 
@@ -6786,7 +6786,7 @@ msgstr "Skriv inn mappenavn å ekskludere"
 #: templates/_settings_tabs/data.html:25 templates/_settings_tabs/data.html:35
 #: templates/_settings_tabs/data.html:45 templates/_settings_tabs/data.html:55
 #: templates/_settings_tabs/data.html:65 templates/_settings_tabs/data.html:75
-#: templates/_settings_tabs/library.html:169 templates/archive_scanner.html:591
+#: templates/_settings_tabs/library.html:180 templates/archive_scanner.html:591
 #: templates/list_detail.html:419 templates/rom_tools_settings.html:310
 #: templates/rom_tools_settings.html:329
 msgid "Add"
@@ -6920,7 +6920,7 @@ msgstr "Behandlet"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:913
 #: templates/controllers.html:1247 templates/game_detail.html:3866
-#: templates/reports.html:510 templates/settings.html:3682
+#: templates/reports.html:510 templates/settings.html:3684
 msgid "Success"
 msgstr "Vellykket"
 
@@ -6935,7 +6935,7 @@ msgstr "Venter på å starte..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
 #: templates/game_detail.html:150 templates/logs.html:740
-#: templates/screenshot_dedup.html:546 templates/settings.html:3610
+#: templates/screenshot_dedup.html:546 templates/settings.html:3612
 #: templates/wishlist.html:660
 msgid "Delete"
 msgstr "Slett"
@@ -7614,7 +7614,7 @@ msgstr "Ingen spilletidsdata"
 #: templates/dashboard.html:388 templates/dashboard.html:465
 #: templates/dashboard.html:531 templates/game_detail.html:823
 #: templates/list_detail.html:45 templates/reports.html:1183
-#: templates/settings.html:1425
+#: templates/settings.html:1427
 msgid "Title"
 msgstr "Tittel"
 
@@ -7759,7 +7759,7 @@ msgid "Xbox 360, PC, Switch"
 msgstr "Xbox 360, PC, Switch"
 
 #: templates/_modals/edit_modal.html:241
-#: templates/_settings_tabs/library.html:107 templates/base.html:1240
+#: templates/_settings_tabs/library.html:118 templates/base.html:1240
 msgid "ESRB (North America)"
 msgstr "ESRB (Nord-Amerika)"
 
@@ -7787,12 +7787,12 @@ msgid "RP - Rating Pending"
 msgstr "RP - Aldersgrense venter"
 
 #: templates/_modals/edit_modal.html:254
-#: templates/_settings_tabs/library.html:108 templates/base.html:1253
+#: templates/_settings_tabs/library.html:119 templates/base.html:1253
 msgid "PEGI (Europe)"
 msgstr "PEGI (Europa)"
 
 #: templates/_modals/edit_modal.html:265
-#: templates/_settings_tabs/library.html:109 templates/base.html:1264
+#: templates/_settings_tabs/library.html:120 templates/base.html:1264
 msgid "CERO (Japan)"
 msgstr "CERO (Japan)"
 
@@ -7818,12 +7818,12 @@ msgid "Z - Ages 18+"
 msgstr "Z - 18 år+"
 
 #: templates/_modals/edit_modal.html:276
-#: templates/_settings_tabs/library.html:110 templates/base.html:1275
+#: templates/_settings_tabs/library.html:121 templates/base.html:1275
 msgid "USK (Germany)"
 msgstr "USK (Tyskland)"
 
 #: templates/_modals/edit_modal.html:287
-#: templates/_settings_tabs/library.html:111 templates/base.html:1286
+#: templates/_settings_tabs/library.html:122 templates/base.html:1286
 msgid "ACB (Australia)"
 msgstr "ACB (Australia)"
 
@@ -7845,12 +7845,12 @@ msgid "R18+ - Restricted"
 msgstr "R18+ - Begrenset"
 
 #: templates/_modals/edit_modal.html:298
-#: templates/_settings_tabs/library.html:112 templates/base.html:1297
+#: templates/_settings_tabs/library.html:123 templates/base.html:1297
 msgid "FPB (South Africa)"
 msgstr "FPB (Sør-Afrika)"
 
 #: templates/_modals/edit_modal.html:312
-#: templates/_settings_tabs/library.html:113 templates/base.html:1311
+#: templates/_settings_tabs/library.html:124 templates/base.html:1311
 msgid "GRAC (South Korea)"
 msgstr "GRAC (Sør-Korea)"
 
@@ -7859,7 +7859,7 @@ msgid "ALL - All Ages"
 msgstr "ALL - Alle aldre"
 
 #: templates/_modals/edit_modal.html:322
-#: templates/_settings_tabs/library.html:114 templates/base.html:1321
+#: templates/_settings_tabs/library.html:125 templates/base.html:1321
 msgid "ClassInd (Brazil)"
 msgstr "ClassInd (Brasil)"
 
@@ -7868,7 +7868,7 @@ msgid "L - General"
 msgstr "L - Generell"
 
 #: templates/_modals/edit_modal.html:334
-#: templates/_settings_tabs/library.html:115 templates/base.html:1333
+#: templates/_settings_tabs/library.html:126 templates/base.html:1333
 msgid "CADPA (China)"
 msgstr "CADPA (Kina)"
 
@@ -8742,7 +8742,7 @@ msgid "Database Service"
 msgstr "Databasetjeneste"
 
 #: templates/dashboard.html:585 templates/dashboard.html:1293
-#: templates/settings.html:2277
+#: templates/settings.html:2279
 msgid "Online"
 msgstr "Pålogget"
 
@@ -8764,8 +8764,8 @@ msgstr "Tilgjengelig"
 #: templates/_settings_tabs/scraping.html:139 templates/dashboard.html:602
 #: templates/dashboard.html:612 templates/dashboard.html:622
 #: templates/dashboard.html:642 templates/dashboard.html:652
-#: templates/game_imports.html:368 templates/settings.html:2249
-#: templates/settings.html:2364
+#: templates/game_imports.html:368 templates/settings.html:2251
+#: templates/settings.html:2366
 msgid "Checking..."
 msgstr "Sjekker..."
 
@@ -8839,7 +8839,7 @@ msgstr "1 konfigurert API er frakoblet"
 msgid "{count} configured APIs are offline"
 msgstr "{count} konfigurerte API-er er frakoblet"
 
-#: templates/dashboard.html:1294 templates/settings.html:2280
+#: templates/dashboard.html:1294 templates/settings.html:2282
 msgid "Offline"
 msgstr "Frakoblet"
 
@@ -9158,7 +9158,7 @@ msgid "From the AI, not checked against a review site."
 msgstr "Fra AI-en, ikke sjekket mot et anmeldelsesnettsted."
 
 #: templates/game_detail.html:274 templates/game_detail.html:279
-#: templates/game_detail.html:284 templates/settings.html:2611
+#: templates/game_detail.html:284 templates/settings.html:2613
 msgid "AI"
 msgstr "AI"
 
@@ -10499,13 +10499,13 @@ msgstr "HLTB-oppslag mislyktes"
 msgid "No match found."
 msgstr "Fant ingen treff."
 
-#: templates/local_trophy_detail.html:429 templates/settings.html:1717
-#: templates/settings.html:1754 templates/settings.html:1788
-#: templates/settings.html:1807 templates/settings.html:1832
-#: templates/settings.html:1835 templates/settings.html:1855
-#: templates/settings.html:1899 templates/settings.html:1921
-#: templates/settings.html:2671 templates/settings.html:2734
-#: templates/settings.html:3566 templates/steam_achievement_game.html:302
+#: templates/local_trophy_detail.html:429 templates/settings.html:1719
+#: templates/settings.html:1756 templates/settings.html:1790
+#: templates/settings.html:1809 templates/settings.html:1834
+#: templates/settings.html:1837 templates/settings.html:1857
+#: templates/settings.html:1901 templates/settings.html:1923
+#: templates/settings.html:2673 templates/settings.html:2736
+#: templates/settings.html:3568 templates/steam_achievement_game.html:302
 #: templates/xbox_achievement_game.html:293
 #, python-brace-format
 msgid "Error: {error}"
@@ -10589,7 +10589,7 @@ msgid "Game name..."
 msgstr "Spillnavn..."
 
 #: templates/logs.html:792 templates/reports.html:556
-#: templates/settings.html:3605
+#: templates/settings.html:3607
 msgid "View"
 msgstr "Vis"
 
@@ -11278,11 +11278,11 @@ msgstr "Omdøpt"
 msgid "File renamed successfully."
 msgstr "Filen ble omdøpt."
 
-#: templates/reports.html:1182 templates/settings.html:1393
+#: templates/reports.html:1182 templates/settings.html:1395
 msgid "System Type"
 msgstr "Systemtype"
 
-#: templates/reports.html:1182 templates/settings.html:1394
+#: templates/reports.html:1182 templates/settings.html:1396
 msgid "System Name"
 msgstr "Systemnavn"
 
@@ -12119,14 +12119,14 @@ msgstr "Ingen mønstre definert"
 msgid "No paths excluded"
 msgstr "Ingen stier ekskludert"
 
-#: templates/rom_tools_settings.html:540 templates/settings.html:2664
+#: templates/rom_tools_settings.html:540 templates/settings.html:2666
 msgid "Settings saved successfully!"
 msgstr "Innstillingene ble lagret!"
 
 #: templates/rom_tools_settings.html:542 templates/rom_tools_settings.html:545
-#: templates/settings.html:1333 templates/settings.html:1377
-#: templates/settings.html:1587 templates/settings.html:1641
-#: templates/settings.html:2058
+#: templates/settings.html:1335 templates/settings.html:1379
+#: templates/settings.html:1589 templates/settings.html:1643
+#: templates/settings.html:2060
 #, python-brace-format
 msgid "Error saving settings: {error}"
 msgstr "Feil ved lagring av innstillinger: {error}"
@@ -12392,203 +12392,203 @@ msgstr "Kunne ikke slette bruker"
 msgid "Network error deleting user"
 msgstr "Nettverksfeil ved sletting av bruker"
 
-#: templates/settings.html:1297 templates/settings.html:1299
-#: templates/settings.html:1301 templates/settings.html:1303
+#: templates/settings.html:1298 templates/settings.html:1300
+#: templates/settings.html:1302 templates/settings.html:1304
 #, python-brace-format
 msgid "Current: {path}"
 msgstr "Nåværende: {path}"
 
-#: templates/settings.html:1325
+#: templates/settings.html:1327
 msgid "Path settings saved!"
 msgstr "Stiinnstillinger lagret!"
 
-#: templates/settings.html:1327
+#: templates/settings.html:1329
 msgid "Restart required for changes to take full effect"
 msgstr "Omstart kreves for at endringene skal tre helt i kraft"
 
-#: templates/settings.html:1372
+#: templates/settings.html:1374
 msgid "Display settings saved!"
 msgstr "Visningsinnstillinger lagret!"
 
-#: templates/settings.html:1423
+#: templates/settings.html:1425
 msgid "Selected tags (in order):"
 msgstr "Valgte merker (i rekkefølge):"
 
-#: templates/settings.html:1430
+#: templates/settings.html:1432
 msgid "Move left"
 msgstr "Flytt til venstre"
 
-#: templates/settings.html:1430
+#: templates/settings.html:1432
 msgid "Move right"
 msgstr "Flytt til høyre"
 
-#: templates/settings.html:1437
+#: templates/settings.html:1439
 msgid "Available tags (click to add):"
 msgstr "Tilgjengelige merker (klikk for å legge til):"
 
-#: templates/settings.html:1441
+#: templates/settings.html:1443
 msgid "Click to add"
 msgstr "Klikk for å legge til"
 
-#: templates/settings.html:1442
+#: templates/settings.html:1444
 msgid "All tags in use"
 msgstr "Alle merker er i bruk"
 
-#: templates/settings.html:1448 templates/settings.html:2873
+#: templates/settings.html:1450 templates/settings.html:2875
 msgid "Preview:"
 msgstr "Forhåndsvisning:"
 
-#: templates/settings.html:1530
+#: templates/settings.html:1532
 msgid "Region already exists"
 msgstr "Regionen finnes allerede"
 
-#: templates/settings.html:1579
+#: templates/settings.html:1581
 msgid "ROM naming settings saved!"
 msgstr "Innstillinger for ROM-navn lagret!"
 
-#: templates/settings.html:1633
+#: templates/settings.html:1635
 msgid "Notification settings saved!"
 msgstr "Varslingsinnstillinger lagret!"
 
-#: templates/settings.html:1653
+#: templates/settings.html:1655
 #, python-brace-format
 msgid "Success - disappears in {seconds}s"
 msgstr "Vellykket – forsvinner om {seconds} s"
 
-#: templates/settings.html:1654
+#: templates/settings.html:1656
 #, python-brace-format
 msgid "Info - disappears in {seconds}s"
 msgstr "Info – forsvinner om {seconds} s"
 
-#: templates/settings.html:1655
+#: templates/settings.html:1657
 #, python-brace-format
 msgid "Warning - disappears in {seconds}s"
 msgstr "Advarsel – forsvinner om {seconds} s"
 
-#: templates/settings.html:1656
+#: templates/settings.html:1658
 #, python-brace-format
 msgid "Error - disappears in {seconds}s"
 msgstr "Feil – forsvinner om {seconds} s"
 
-#: templates/settings.html:1675
+#: templates/settings.html:1677
 msgid "No bonus discs detected in your library."
 msgstr "Ingen bonusplater funnet i biblioteket ditt."
 
-#: templates/settings.html:1677
+#: templates/settings.html:1679
 #, python-brace-format
 msgid "Found {count} potential bonus disc(s):"
 msgstr "Fant {count} mulige bonusplater:"
 
-#: templates/settings.html:1683
+#: templates/settings.html:1685
 #, python-brace-format
 msgid "Detected from filename: {filename}"
 msgstr "Oppdaget fra filnavn: {filename}"
 
-#: templates/settings.html:1686
+#: templates/settings.html:1688
 msgid "Will search for:"
 msgstr "Vil søke etter:"
 
-#: templates/settings.html:1688
+#: templates/settings.html:1690
 msgid "Could not extract parent title - manual linking required"
 msgstr "Kunne ikke finne hovedtittelen – manuell kobling kreves"
 
-#: templates/settings.html:1695
+#: templates/settings.html:1697
 msgid "Unknown System"
 msgstr "Ukjent system"
 
-#: templates/settings.html:1703
+#: templates/settings.html:1705
 msgid "Mark"
 msgstr "Marker"
 
-#: templates/settings.html:1712
+#: templates/settings.html:1714
 #, python-brace-format
 msgid "Bonus discs detected: {count}"
 msgstr "Bonusplater funnet: {count}"
 
-#: templates/settings.html:1714
+#: templates/settings.html:1716
 #, python-brace-format
 msgid "Detection failed: {error}"
 msgstr "Gjenkjenning mislyktes: {error}"
 
-#: templates/_settings_tabs/library.html:209 templates/settings.html:1720
+#: templates/_settings_tabs/library.html:220 templates/settings.html:1722
 msgid "Auto-Detect Bonus Discs"
 msgstr "Finn bonusplater automatisk"
 
-#: templates/settings.html:1729
+#: templates/settings.html:1731
 msgid "Linking..."
 msgstr "Kobler..."
 
-#: templates/settings.html:1738
+#: templates/settings.html:1740
 msgid "Auto-linking complete!"
 msgstr "Automatisk kobling fullført!"
 
-#: templates/settings.html:1740
+#: templates/settings.html:1742
 #, python-brace-format
 msgid "Linked: {count} bonus disc(s)"
 msgstr "Koblet: {count} bonusplater"
 
-#: templates/settings.html:1741
+#: templates/settings.html:1743
 #, python-brace-format
 msgid "Already linked: {count}"
 msgstr "Allerede koblet: {count}"
 
-#: templates/settings.html:1742
+#: templates/settings.html:1744
 #, python-brace-format
 msgid "No parent found: {count}"
 msgstr "Ingen hovedtittel funnet: {count}"
 
-#: templates/settings.html:1746
+#: templates/settings.html:1748
 #, python-brace-format
 msgid "Bonus discs linked to parent games: {count}"
 msgstr "Bonusplater koblet til hovedspill: {count}"
 
-#: templates/settings.html:1751
+#: templates/settings.html:1753
 #, python-brace-format
 msgid "Auto-link failed: {error}"
 msgstr "Automatisk kobling mislyktes: {error}"
 
-#: templates/_settings_tabs/library.html:213 templates/settings.html:1757
+#: templates/_settings_tabs/library.html:224 templates/settings.html:1759
 msgid "Auto-Link to Parents"
 msgstr "Koble automatisk til hovedspill"
 
-#: templates/settings.html:1773
+#: templates/settings.html:1775
 msgid "Bonus Disc Statistics"
 msgstr "Statistikk for bonusplater"
 
-#: templates/settings.html:1776
+#: templates/settings.html:1778
 msgid "Total Bonus Discs:"
 msgstr "Bonusplater totalt:"
 
-#: templates/settings.html:1777
+#: templates/settings.html:1779
 msgid "Linked to Parent:"
 msgstr "Koblet til hovedspill:"
 
-#: templates/settings.html:1778
+#: templates/settings.html:1780
 msgid "Unlinked:"
 msgstr "Ikke koblet:"
 
-#: templates/settings.html:1779
+#: templates/settings.html:1781
 msgid "Games with Bonus Content:"
 msgstr "Spill med bonusinnhold:"
 
-#: templates/settings.html:1785
+#: templates/settings.html:1787
 #, python-brace-format
 msgid "Failed to load stats: {error}"
 msgstr "Kunne ikke laste statistikk: {error}"
 
-#: templates/settings.html:1800
+#: templates/settings.html:1802
 msgid "Game marked as bonus disc"
 msgstr "Spillet er merket som bonusplate"
 
-#: templates/settings.html:1822
+#: templates/settings.html:1824
 msgid "Select Parent Game"
 msgstr "Velg hovedspill"
 
-#: templates/settings.html:1823
+#: templates/settings.html:1825
 msgid "Choose the parent game for this bonus disc:"
 msgstr "Velg hovedspillet for denne bonusplaten:"
 
-#: templates/settings.html:1830
+#: templates/settings.html:1832
 msgid ""
 "No potential parent games found. Try using \"Mark\" instead to just hide "
 "this from listings."
@@ -12596,72 +12596,72 @@ msgstr ""
 "Fant ingen mulige hovedspill. Prøv å bruke «Merk» i stedet for bare å "
 "skjule dette fra listene."
 
-#: templates/settings.html:1867
+#: templates/settings.html:1869
 #, python-brace-format
 msgid "Failed to load: {error}"
 msgstr "Kunne ikke laste: {error}"
 
-#: templates/settings.html:1871
+#: templates/settings.html:1873
 msgid "No games are marked as bonus discs."
 msgstr "Ingen spill er merket som bonusplater."
 
-#: templates/settings.html:1874
+#: templates/settings.html:1876
 msgid "Not linked to a game"
 msgstr "Ikke koblet til et spill"
 
-#: templates/settings.html:1878
+#: templates/settings.html:1880
 #, python-brace-format
 msgid "Bonus disc of {title}"
 msgstr "Bonusplate til {title}"
 
-#: templates/settings.html:1882
+#: templates/settings.html:1884
 msgid "Not a bonus disc"
 msgstr "Ikke en bonusplate"
 
-#: templates/settings.html:1912
+#: templates/settings.html:1914
 msgid "Back in your game lists. Auto-Link will leave it alone."
 msgstr "Tilbake i spillistene dine. Auto-Link lar den være."
 
-#: templates/settings.html:1934
+#: templates/settings.html:1936
 msgid "Creating..."
 msgstr "Oppretter..."
 
-#: templates/settings.html:1940
+#: templates/settings.html:1942
 #, python-brace-format
 msgid "Backup created: {filename} ({size})"
 msgstr "Sikkerhetskopi opprettet: {filename} ({size})"
 
-#: templates/settings.html:1943
+#: templates/settings.html:1945
 #, python-brace-format
 msgid "Backup failed: {error}"
 msgstr "Sikkerhetskopiering mislyktes: {error}"
 
-#: templates/settings.html:1946
+#: templates/settings.html:1948
 #, python-brace-format
 msgid "Backup error: {error}"
 msgstr "Feil ved sikkerhetskopiering: {error}"
 
-#: templates/_settings_tabs/library.html:253 templates/settings.html:1949
+#: templates/_settings_tabs/library.html:264 templates/settings.html:1951
 msgid "Create Backup"
 msgstr "Opprett sikkerhetskopi"
 
-#: templates/settings.html:1960
+#: templates/settings.html:1962
 msgid "No backups found. Create one to get started."
 msgstr "Ingen sikkerhetskopier funnet. Opprett en for å komme i gang."
 
-#: templates/settings.html:1973
+#: templates/settings.html:1975
 msgid "Restore"
 msgstr "Gjenopprett"
 
-#: templates/settings.html:1982
+#: templates/settings.html:1984
 msgid "Error loading backups"
 msgstr "Feil ved lasting av sikkerhetskopier"
 
-#: templates/settings.html:1987
+#: templates/settings.html:1989
 msgid "Restore Backup"
 msgstr "Gjenopprett sikkerhetskopi"
 
-#: templates/settings.html:1988
+#: templates/settings.html:1990
 #, python-brace-format
 msgid ""
 "Are you sure you want to restore from \"{filename}\"?\n"
@@ -12674,323 +12674,323 @@ msgstr ""
 "Dette erstatter den nåværende databasen din. En sikkerhetskopi av den "
 "nåværende databasen opprettes automatisk før gjenopprettingen."
 
-#: templates/settings.html:1994
+#: templates/settings.html:1996
 msgid "Database restored! Reloading page..."
 msgstr "Databasen er gjenopprettet! Laster siden på nytt …"
 
-#: templates/settings.html:1998
+#: templates/settings.html:2000
 #, python-brace-format
 msgid "Restore failed: {error}"
 msgstr "Gjenoppretting mislyktes: {error}"
 
-#: templates/settings.html:2001
+#: templates/settings.html:2003
 #, python-brace-format
 msgid "Restore error: {error}"
 msgstr "Feil ved gjenoppretting: {error}"
 
-#: templates/settings.html:2013
+#: templates/settings.html:2015
 msgid "Calculating..."
 msgstr "Beregner..."
 
-#: templates/settings.html:2019
+#: templates/settings.html:2021
 #, python-brace-format
 msgid "Found the size of {count} game(s)."
 msgstr "Fant størrelsen på {count} spill."
 
-#: templates/settings.html:2022
+#: templates/settings.html:2024
 #, python-brace-format
 msgid "{count} game(s) were skipped because their file is not on disk."
 msgstr "{count} spill ble hoppet over fordi filen ikke finnes på disken."
 
-#: templates/settings.html:2024
+#: templates/settings.html:2026
 #, python-brace-format
 msgid "{count} imported game(s) have no file, so they have no size."
 msgstr "{count} importerte spill har ingen fil, så de har ingen størrelse."
 
-#: templates/settings.html:2025
+#: templates/settings.html:2027
 msgid "Every game with a file already has a size."
 msgstr "Alle spill med en fil har allerede en størrelse."
 
-#: templates/settings.html:2028
+#: templates/settings.html:2030
 #, python-brace-format
 msgid "Calculation failed: {error}"
 msgstr "Beregning mislyktes: {error}"
 
-#: templates/settings.html:2052
+#: templates/settings.html:2054
 msgid "Port saved"
 msgstr "Port lagret"
 
-#: templates/settings.html:2053
+#: templates/settings.html:2055
 #, python-brace-format
 msgid "Press Restart Server, then open RetroDB at {url}"
 msgstr "Trykk Start serveren på nytt, og åpne deretter RetroDB på {url}"
 
-#: templates/settings.html:2219
+#: templates/settings.html:2221
 msgid "Failed to save scraper setting"
 msgstr "Kunne ikke lagre skrapeinnstillingen"
 
-#: templates/_settings_tabs/scraping.html:134 templates/settings.html:2231
+#: templates/_settings_tabs/scraping.html:134 templates/settings.html:2233
 msgid "AI Metadata"
 msgstr "KI-metadata"
 
-#: templates/settings.html:2232
+#: templates/settings.html:2234
 #, python-brace-format
 msgid "{name} enabled"
 msgstr "{name} er aktivert"
 
-#: templates/settings.html:2232
+#: templates/settings.html:2234
 #, python-brace-format
 msgid "{name} disabled"
 msgstr "{name} er deaktivert"
 
-#: templates/settings.html:2303
+#: templates/settings.html:2305
 #, python-brace-format
 msgid "Resets in {time}"
 msgstr "Tilbakestilles om {time}"
 
-#: templates/settings.html:2303
+#: templates/settings.html:2305
 msgid "Resets soon"
 msgstr "Tilbakestilles snart"
 
-#: templates/settings.html:2309 templates/settings.html:2311
-#: templates/settings.html:2396 templates/settings.html:2420
-#: templates/settings.html:2517 templates/settings.html:2567
-#: templates/settings.html:2569
+#: templates/settings.html:2311 templates/settings.html:2313
+#: templates/settings.html:2398 templates/settings.html:2422
+#: templates/settings.html:2519 templates/settings.html:2569
+#: templates/settings.html:2571
 #, python-brace-format
 msgid "Resets: {when}"
 msgstr "Tilbakestilles: {when}"
 
-#: templates/settings.html:2342
+#: templates/settings.html:2344
 msgid "Testing…"
 msgstr "Tester…"
 
-#: templates/settings.html:2347
+#: templates/settings.html:2349
 #, python-format
 msgid "The key works: %(provider)s answered, using %(model)s."
 msgstr "Nøkkelen virker: %(provider)s svarte med %(model)s."
 
-#: templates/settings.html:2352
+#: templates/settings.html:2354
 msgid "The key test failed."
 msgstr "Testen av nøkkelen mislyktes."
 
-#: templates/settings.html:2365
+#: templates/settings.html:2367
 msgid "Checking rate limits..."
 msgstr "Sjekker forbruksgrenser..."
 
-#: templates/settings.html:2394 templates/settings.html:2416
+#: templates/settings.html:2396 templates/settings.html:2418
 msgid "remaining (monthly)"
 msgstr "igjen (månedlig)"
 
-#: templates/settings.html:2395 templates/settings.html:2401
-#: templates/settings.html:2403 templates/settings.html:2405
-#: templates/settings.html:2408
+#: templates/settings.html:2397 templates/settings.html:2403
+#: templates/settings.html:2405 templates/settings.html:2407
+#: templates/settings.html:2410
 #, python-brace-format
 msgid "Public key: {status}"
 msgstr "Offentlig nøkkel: {status}"
 
-#: templates/settings.html:2397 templates/settings.html:2421
+#: templates/settings.html:2399 templates/settings.html:2423
 #, python-brace-format
 msgid "Extra: {n}"
 msgstr "Ekstra: {n}"
 
-#: templates/settings.html:2401
+#: templates/settings.html:2403
 msgid "Active"
 msgstr "Aktiv"
 
-#: templates/settings.html:2403
+#: templates/settings.html:2405
 msgid "Allowance exhausted"
 msgstr "Kvoten er brukt opp"
 
-#: templates/settings.html:2408 templates/settings.html:2426
-#: templates/settings.html:2487 templates/settings.html:2493
-#: templates/settings.html:2527 templates/settings.html:2617
-#: templates/settings.html:2623
+#: templates/settings.html:2410 templates/settings.html:2428
+#: templates/settings.html:2489 templates/settings.html:2495
+#: templates/settings.html:2529 templates/settings.html:2619
+#: templates/settings.html:2625
 msgid "Not configured"
 msgstr "Ikke satt opp"
 
-#: templates/settings.html:2417 templates/settings.html:2426
+#: templates/settings.html:2419 templates/settings.html:2428
 #, python-brace-format
 msgid "Private key: {status}"
 msgstr "Privat nøkkel: {status}"
 
-#: templates/settings.html:2453
+#: templates/settings.html:2455
 msgid "Error checking"
 msgstr "Feil under sjekk"
 
-#: templates/settings.html:2459 templates/settings.html:2533
+#: templates/settings.html:2461 templates/settings.html:2535
 msgid "Connection error"
 msgstr "Tilkoblingsfeil"
 
-#: templates/settings.html:2474
+#: templates/settings.html:2476
 msgid "requests remaining today"
 msgstr "forespørsler igjen i dag"
 
-#: templates/settings.html:2477
+#: templates/settings.html:2479
 #, python-brace-format
 msgid "Per-minute limit: {n}"
 msgstr "Grense per minutt: {n}"
 
-#: templates/settings.html:2478
+#: templates/settings.html:2480
 #, python-brace-format
 msgid "Level: {level}"
 msgstr "Nivå: {level}"
 
-#: templates/settings.html:2479
+#: templates/settings.html:2481
 #, python-brace-format
 msgid "Threads: {n}"
 msgstr "Tråder: {n}"
 
-#: templates/settings.html:2480
+#: templates/settings.html:2482
 #, python-brace-format
 msgid "Speed: {n} KB/s"
 msgstr "Hastighet: {n} KB/s"
 
-#: templates/settings.html:2481
+#: templates/settings.html:2483
 msgid "Resets daily at midnight (UTC)"
 msgstr "Tilbakestilles hver dag ved midnatt (UTC)"
 
-#: templates/settings.html:2502
+#: templates/settings.html:2504
 #, python-brace-format
 msgid "{n} requests/second (OAuth token-based)"
 msgstr "{n} forespørsler/sekund (basert på OAuth-token)"
 
-#: templates/settings.html:2503
+#: templates/settings.html:2505
 msgid "Token-based authentication — no daily quota"
 msgstr "Tokenbasert pålogging — ingen daglig kvote"
 
-#: templates/settings.html:2514
+#: templates/settings.html:2516
 msgid "requests remaining"
 msgstr "forespørsler igjen"
 
-#: templates/settings.html:2515
+#: templates/settings.html:2517
 #, python-brace-format
 msgid "{n} requests/month (free tier)"
 msgstr "{n} forespørsler/måned (gratisnivå)"
 
-#: templates/settings.html:2518
+#: templates/settings.html:2520
 msgid "No live usage tracking from API"
 msgstr "Ingen sanntidssporing av bruk fra API-et"
 
-#: templates/settings.html:2542
+#: templates/settings.html:2544
 msgid "No published rate limits"
 msgstr "Ingen publiserte forbruksgrenser"
 
-#: templates/settings.html:2561
+#: templates/settings.html:2563
 #, python-brace-format
 msgid "Requests: {used} remaining ({pct})"
 msgstr "Forespørsler: {used} igjen ({pct})"
 
-#: templates/settings.html:2580
+#: templates/settings.html:2582
 #, python-brace-format
 msgid "Tokens: {used} remaining ({pct})"
 msgstr "Tokens: {used} igjen ({pct})"
 
-#: templates/settings.html:2589
+#: templates/settings.html:2591
 #, python-brace-format
 msgid "Input tokens: {used} remaining ({pct})"
 msgstr "Inndatatokens: {used} igjen ({pct})"
 
-#: templates/settings.html:2594
+#: templates/settings.html:2596
 #, python-brace-format
 msgid "Rate: {rpm} requests/min"
 msgstr "Takt: {rpm} forespørsler/min"
 
-#: templates/settings.html:2594
+#: templates/settings.html:2596
 #, python-brace-format
 msgid "{rpd} requests/day (free tier)"
 msgstr "{rpd} forespørsler/dag (gratisnivå)"
 
-#: templates/settings.html:2599
+#: templates/settings.html:2601
 msgid "API online — no rate limit data returned"
 msgstr "API-et er på nett — ingen data om forbruksgrenser returnert"
 
-#: templates/settings.html:2612
+#: templates/settings.html:2614
 #, python-brace-format
 msgid "Model: {model}"
 msgstr "Modell: {model}"
 
-#: templates/settings.html:2616 templates/settings.html:2622
+#: templates/settings.html:2618 templates/settings.html:2624
 msgid "AI Provider"
 msgstr "KI-leverandør"
 
-#: templates/settings.html:2629
+#: templates/settings.html:2631
 #, python-brace-format
 msgid "Last checked: {time}"
 msgstr "Sist sjekket: {time}"
 
-#: templates/settings.html:2633
+#: templates/settings.html:2635
 msgid "No rate limit information available"
 msgstr "Ingen informasjon om forbruksgrenser tilgjengelig"
 
-#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2637
+#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2639
 msgid "Check Rate Limits"
 msgstr "Sjekk forbruksgrenser"
 
-#: templates/settings.html:2659
+#: templates/settings.html:2661
 msgid "Settings saved! Checking scraper status..."
 msgstr "Innstillingene er lagret! Sjekker status for skrapere..."
 
-#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2675
+#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2677
 msgid "Save Scraper Settings"
 msgstr "Lagre skraper-innstillinger"
 
-#: templates/settings.html:2722
+#: templates/settings.html:2724
 msgid "API keys saved! Checking scraper status..."
 msgstr "API-nøklene er lagret! Sjekker status for skrapere..."
 
-#: templates/settings.html:2727
+#: templates/settings.html:2729
 msgid "API keys saved successfully!"
 msgstr "API-nøklene er lagret!"
 
-#: templates/settings.html:2731
+#: templates/settings.html:2733
 msgid "Failed to save API keys"
 msgstr "Kunne ikke lagre API-nøklene"
 
-#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2738
+#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2740
 msgid "Save API Keys"
 msgstr "Lagre API-nøkler"
 
-#: templates/settings.html:2753
+#: templates/settings.html:2755
 msgid "Defaults filled in. Press Save Scraper Settings to keep them."
 msgstr ""
 "Standardverdier fylt inn. Trykk Lagre skraperinnstillinger for å beholde "
 "dem."
 
-#: templates/settings.html:2801
+#: templates/settings.html:2803
 msgid "Invalid Input"
 msgstr "Ugyldig inndata"
 
-#: templates/settings.html:2801
+#: templates/settings.html:2803
 msgid "Please enter a value"
 msgstr "Skriv inn en verdi"
 
-#: templates/settings.html:2818 templates/settings.html:2822
+#: templates/settings.html:2820 templates/settings.html:2824
 msgid "Failed to add option"
 msgstr "Kunne ikke legge til alternativet"
 
-#: templates/settings.html:2828
+#: templates/settings.html:2830
 msgid "Delete Option"
 msgstr "Slett alternativ"
 
-#: templates/settings.html:2829
+#: templates/settings.html:2831
 msgid "Are you sure you want to delete this option?"
 msgstr "Er du sikker på at du vil slette dette alternativet?"
 
-#: templates/settings.html:2841 templates/settings.html:2845
+#: templates/settings.html:2843 templates/settings.html:2847
 msgid "Failed to delete option"
 msgstr "Kunne ikke slette alternativet"
 
-#: templates/settings.html:2874
+#: templates/settings.html:2876
 #, python-brace-format
 msgid "This will clear scraped data from {count} games in {system}."
 msgstr "Dette fjerner skrapede data fra {count} spill i {system}."
 
-#: templates/settings.html:2875
+#: templates/settings.html:2877
 #, python-brace-format
 msgid "This will clear scraped data from {count} games (all systems)."
 msgstr "Dette fjerner skrapede data fra {count} spill (alle systemer)."
 
-#: templates/settings.html:2876
+#: templates/settings.html:2878
 msgid ""
 "Fields: description, genre, publisher, developer, players, modes, "
 "ratings, scores, images, etc."
@@ -12998,84 +12998,84 @@ msgstr ""
 "Felt: beskrivelse, sjanger, utgiver, utvikler, spillere, moduser, "
 "aldersgrenser, poengsummer, bilder osv."
 
-#: templates/settings.html:2883
+#: templates/settings.html:2885
 msgid "Failed to preview"
 msgstr "Kunne ikke forhåndsvise"
 
-#: templates/settings.html:2906
+#: templates/settings.html:2908
 msgid "ALL SYSTEMS"
 msgstr "ALLE SYSTEMER"
 
-#: templates/_settings_tabs/system.html:82 templates/settings.html:2910
-#: templates/settings.html:2955
+#: templates/_settings_tabs/system.html:82 templates/settings.html:2912
+#: templates/settings.html:2957
 msgid "Clear Scraped Data"
 msgstr "Fjern skrapede data"
 
-#: templates/settings.html:2911
+#: templates/settings.html:2913
 #, python-brace-format
 msgid "This will clear all scraped metadata from games in {system}."
 msgstr "Dette fjerner alle skrapede metadata fra spill i {system}."
 
-#: templates/settings.html:2912
+#: templates/settings.html:2914
 msgid "Downloaded images will also be deleted!"
 msgstr "Nedlastede bilder blir også slettet!"
 
-#: templates/settings.html:2913
+#: templates/settings.html:2915
 msgid "This cannot be undone. Are you sure?"
 msgstr "Dette kan ikke angres. Er du sikker?"
 
-#: templates/settings.html:2934
+#: templates/settings.html:2936
 #, python-brace-format
 msgid "Cleared scraped data from {count} games."
 msgstr "Fjernet skrapede data fra {count} spill."
 
-#: templates/settings.html:2934
+#: templates/settings.html:2936
 #, python-brace-format
 msgid "Deleted {count} image files."
 msgstr "Slettet {count} bildefiler."
 
-#: templates/settings.html:2941
+#: templates/settings.html:2943
 msgid "Failed to clear data"
 msgstr "Kunne ikke fjerne data"
 
-#: templates/settings.html:2987
+#: templates/settings.html:2989
 msgid "No orphaned media files found. All files are linked to existing games."
 msgstr ""
 "Ingen foreldreløse mediefiler funnet. Alle filer er knyttet til "
 "eksisterende spill."
 
-#: templates/settings.html:3000 templates/setup.html:413
+#: templates/settings.html:3002 templates/setup.html:413
 #, python-brace-format
 msgid "{count} files"
 msgstr "{count} filer"
 
-#: templates/settings.html:3005
+#: templates/settings.html:3007
 #, python-brace-format
 msgid "Found {count} orphaned files ({size} MB)"
 msgstr "Fant {count} foreldreløse filer ({size} MB)"
 
-#: templates/settings.html:3017
+#: templates/settings.html:3019
 msgid "Failed to scan for orphaned files"
 msgstr "Kunne ikke søke etter foreldreløse filer"
 
-#: templates/_settings_tabs/system.html:98 templates/settings.html:3031
+#: templates/_settings_tabs/system.html:98 templates/settings.html:3033
 msgid "Scan for Orphaned Files"
 msgstr "Søk etter foreldreløse filer"
 
-#: templates/settings.html:3037
+#: templates/settings.html:3039
 msgid "No Files"
 msgstr "Ingen filer"
 
-#: templates/settings.html:3037
+#: templates/settings.html:3039
 msgid "Please scan for orphaned files first."
 msgstr "Søk etter foreldreløse filer først."
 
-#: templates/_settings_tabs/system.html:102 templates/settings.html:3042
-#: templates/settings.html:3088
+#: templates/_settings_tabs/system.html:102 templates/settings.html:3044
+#: templates/settings.html:3090
 msgid "Delete Orphaned Files"
 msgstr "Slett foreldreløse filer"
 
-#: templates/settings.html:3043
+#: templates/settings.html:3045
 #, python-brace-format
 msgid ""
 "Orphaned media files to delete permanently: {count}. This action cannot "
@@ -13084,35 +13084,35 @@ msgstr ""
 "Foreldreløse mediefiler som slettes permanent: {count}. Dette kan ikke "
 "angres.<br><br>Fortsette?"
 
-#: templates/settings.html:3049
+#: templates/settings.html:3051
 msgid "Deleting..."
 msgstr "Sletter..."
 
-#: templates/settings.html:3067
+#: templates/settings.html:3069
 #, python-brace-format
 msgid "Deleted {count} orphaned files."
 msgstr "Slettet {count} foreldreløse filer."
 
-#: templates/settings.html:3067
+#: templates/settings.html:3069
 #, python-brace-format
 msgid "Freed {size} MB of disk space."
 msgstr "Frigjorde {size} MB diskplass."
 
-#: templates/settings.html:3067
+#: templates/settings.html:3069
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "{count} filer kunne ikke slettes."
 
-#: templates/settings.html:3075
+#: templates/settings.html:3077
 msgid "Failed to delete files"
 msgstr "Kunne ikke slette filer"
 
-#: templates/settings.html:3126
+#: templates/settings.html:3128
 #, python-brace-format
 msgid "{count} reference(s)"
 msgstr "{count} referanse(r)"
 
-#: templates/settings.html:3130
+#: templates/settings.html:3132
 msgid ""
 "Some media folders look missing or empty (possibly an unmounted drive or "
 "a bulk deletion). Their references were <strong>kept, not "
@@ -13124,15 +13124,15 @@ msgstr ""
 "<strong>beholdt, ikke fjernet</strong>, for å hindre at hele biblioteket "
 "ditt tømmes ved et uhell:"
 
-#: templates/settings.html:3132
+#: templates/settings.html:3134
 msgid "Re-mount the media folder (or re-scrape) and scan again."
 msgstr "Monter mediemappen på nytt (eller skrap på nytt) og skann igjen."
 
-#: templates/settings.html:3139
+#: templates/settings.html:3141
 msgid "No clearable missing-media references found."
 msgstr "Fant ingen referanser til manglende medier som kan fjernes."
 
-#: templates/settings.html:3144
+#: templates/settings.html:3146
 #, python-brace-format
 msgid ""
 "Found {refs} stale reference(s) across {games} game(s) pointing to files "
@@ -13141,28 +13141,28 @@ msgstr ""
 "Fant {refs} utdatert(e) referanse(r) i {games} spill som peker til filer "
 "som ikke lenger finnes på disken."
 
-#: templates/settings.html:3152
+#: templates/settings.html:3154
 msgid "Failed to scan for missing media references"
 msgstr "Kunne ikke søke etter referanser til manglende medier"
 
-#: templates/_settings_tabs/system.html:117 templates/settings.html:3162
+#: templates/_settings_tabs/system.html:117 templates/settings.html:3164
 msgid "Scan for Missing Media"
 msgstr "Søk etter manglende medier"
 
-#: templates/settings.html:3168
+#: templates/settings.html:3170
 msgid "Nothing to Clear"
 msgstr "Ingenting å fjerne"
 
-#: templates/settings.html:3168
+#: templates/settings.html:3170
 msgid "Please scan for missing media references first."
 msgstr "Søk etter manglende mediereferanser først."
 
-#: templates/_settings_tabs/system.html:121 templates/settings.html:3173
-#: templates/settings.html:3213
+#: templates/_settings_tabs/system.html:121 templates/settings.html:3175
+#: templates/settings.html:3215
 msgid "Clear Missing References"
 msgstr "Fjern manglende referanser"
 
-#: templates/settings.html:3174
+#: templates/settings.html:3176
 #, python-brace-format
 msgid ""
 "Database references to clear: {count}. They point to media files that no "
@@ -13173,102 +13173,102 @@ msgstr ""
 " lenger finnes på disken, så skrapere kan laste dem ned igjen. "
 "Spilloppføringene dine påvirkes ikke.<br><br>Fortsette?"
 
-#: templates/settings.html:3193
+#: templates/settings.html:3195
 #, python-brace-format
 msgid "{count} reference(s) in missing/empty folders were preserved."
 msgstr "{count} referanse(r) i manglende/tomme mapper ble beholdt."
 
-#: templates/settings.html:3197
+#: templates/settings.html:3199
 #, python-brace-format
 msgid "Cleared {refs} stale reference(s) across {games} game(s)."
 msgstr "Fjernet {refs} utdatert(e) referanse(r) i {games} spill."
 
-#: templates/settings.html:3204
+#: templates/settings.html:3206
 msgid "Failed to clear references"
 msgstr "Kunne ikke fjerne referanser"
 
-#: templates/settings.html:3225
+#: templates/settings.html:3227
 msgid "Optimizing..."
 msgstr "Optimaliserer..."
 
-#: templates/settings.html:3237
+#: templates/settings.html:3239
 #, python-brace-format
 msgid "Database optimized successfully in {seconds}s."
 msgstr "Databasen ble optimalisert på {seconds} s."
 
-#: templates/settings.html:3238
+#: templates/settings.html:3240
 #, python-brace-format
 msgid "Size: {before} MB → {after} MB"
 msgstr "Størrelse: {before} MB → {after} MB"
 
-#: templates/settings.html:3239
+#: templates/settings.html:3241
 #, python-brace-format
 msgid "(saved {size} MB)"
 msgstr "(sparte {size} MB)"
 
-#: templates/settings.html:3245
+#: templates/settings.html:3247
 msgid "Failed to optimize database"
 msgstr "Kunne ikke optimalisere databasen"
 
-#: templates/_settings_tabs/system.html:149 templates/settings.html:3259
+#: templates/_settings_tabs/system.html:149 templates/settings.html:3261
 msgid "Optimize Database"
 msgstr "Optimaliser databasen"
 
-#: templates/settings.html:3382
+#: templates/settings.html:3384
 msgid "Logos Refreshed"
 msgstr "Logoer oppdatert"
 
-#: templates/settings.html:3383
+#: templates/settings.html:3385
 #, python-brace-format
 msgid "Logos copied from ES-DE: {imported}. System logos updated: {count}."
 msgstr "Logoer kopiert fra ES-DE: {imported}. Systemlogoer oppdatert: {count}."
 
-#: templates/settings.html:3386
+#: templates/settings.html:3388
 msgid "Failed to refresh logos"
 msgstr "Kunne ikke oppdatere logoer"
 
-#: templates/settings.html:3390
+#: templates/settings.html:3392
 msgid "Failed to refresh system logos"
 msgstr "Kunne ikke oppdatere systemlogoer"
 
-#: templates/settings.html:3412
+#: templates/settings.html:3414
 msgid "Names Refreshed"
 msgstr "Navn oppdatert"
 
-#: templates/settings.html:3413
+#: templates/settings.html:3415
 #, python-brace-format
 msgid "System names updated: {count}. Click OK to refresh the page."
 msgstr "Systemnavn oppdatert: {count}. Klikk OK for å laste siden på nytt."
 
-#: templates/settings.html:3416
+#: templates/settings.html:3418
 msgid "Failed to refresh names"
 msgstr "Kunne ikke oppdatere navnene"
 
-#: templates/settings.html:3420
+#: templates/settings.html:3422
 msgid "Failed to refresh system names"
 msgstr "Kunne ikke oppdatere systemnavnene"
 
-#: templates/settings.html:3561
+#: templates/settings.html:3563
 msgid "Logging settings saved!"
 msgstr "Logginnstillinger lagret!"
 
-#: templates/settings.html:3563
+#: templates/settings.html:3565
 msgid "Failed to save"
 msgstr "Kunne ikke lagre"
 
-#: templates/_settings_tabs/system.html:422 templates/settings.html:3569
+#: templates/_settings_tabs/system.html:422 templates/settings.html:3571
 msgid "Save Logging Settings"
 msgstr "Lagre logginnstillinger"
 
-#: templates/settings.html:3576
+#: templates/settings.html:3578
 msgid "Loading log files..."
 msgstr "Laster inn loggfiler..."
 
-#: templates/settings.html:3588
+#: templates/settings.html:3590
 msgid "Date"
 msgstr "Dato"
 
-#: templates/settings.html:3621
+#: templates/settings.html:3623
 msgid ""
 "No log files found. Logs will appear here after scraping or ROM "
 "operations."
@@ -13276,95 +13276,95 @@ msgstr ""
 "Ingen loggfiler funnet. Logger vises her etter skraping eller ROM-"
 "operasjoner."
 
-#: templates/settings.html:3624
+#: templates/settings.html:3626
 #, python-brace-format
 msgid "Error loading log files: {error}"
 msgstr "Feil ved innlasting av loggfiler: {error}"
 
-#: templates/settings.html:3641
+#: templates/settings.html:3643
 #, python-brace-format
 msgid "Log: {filename}"
 msgstr "Logg: {filename}"
 
-#: templates/settings.html:3642
+#: templates/settings.html:3644
 msgid "Log file is empty"
 msgstr "Loggfilen er tom"
 
-#: templates/settings.html:3645
+#: templates/settings.html:3647
 msgid "Failed to load log file"
 msgstr "Kunne ikke laste loggfilen"
 
-#: templates/settings.html:3648
+#: templates/settings.html:3650
 #, python-brace-format
 msgid "Error loading log file: {error}"
 msgstr "Feil ved lasting av loggfil: {error}"
 
-#: templates/settings.html:3667
+#: templates/settings.html:3669
 msgid "Failed to delete log file"
 msgstr "Kunne ikke slette loggfilen"
 
-#: templates/settings.html:3670
+#: templates/settings.html:3672
 #, python-brace-format
 msgid "Error deleting log file: {error}"
 msgstr "Feil ved sletting av loggfil: {error}"
 
-#: templates/settings.html:3676
+#: templates/settings.html:3678
 msgid "Clear Old Logs"
 msgstr "Fjern gamle logger"
 
-#: templates/settings.html:3676
+#: templates/settings.html:3678
 msgid "This will delete all log files older than 5 days. Continue?"
 msgstr "Dette sletter alle loggfiler som er eldre enn 5 dager. Vil du fortsette?"
 
-#: templates/settings.html:3682
+#: templates/settings.html:3684
 #, python-brace-format
 msgid "Old log files removed: {count}"
 msgstr "Gamle loggfiler fjernet: {count}"
 
-#: templates/settings.html:3685
+#: templates/settings.html:3687
 msgid "Failed to clear old logs"
 msgstr "Kunne ikke fjerne gamle logger"
 
-#: templates/settings.html:3688
+#: templates/settings.html:3690
 #, python-brace-format
 msgid "Error clearing old logs: {error}"
 msgstr "Feil ved fjerning av gamle logger: {error}"
 
-#: templates/settings.html:3733
+#: templates/settings.html:3735
 msgid "Token extracted from the pasted page"
 msgstr "Token hentet fra den limte siden"
 
-#: templates/settings.html:3735
+#: templates/settings.html:3737
 msgid "Token detected"
 msgstr "Token funnet"
 
-#: templates/settings.html:3737
+#: templates/settings.html:3739
 msgid "Could not detect a valid NPSSO token"
 msgstr "Fant ikke et gyldig NPSSO-token"
 
-#: templates/settings.html:3749
+#: templates/settings.html:3751
 msgid "Now press Ctrl+V to paste."
 msgstr "Trykk Ctrl+V for å lime inn."
 
-#: templates/settings.html:3757 templates/settings.html:3837
+#: templates/settings.html:3759 templates/settings.html:3839
 msgid "Saving and connecting..."
 msgstr "Lagrer og kobler til ..."
 
-#: templates/settings.html:3768 templates/settings.html:3846
+#: templates/settings.html:3770 templates/settings.html:3848
 #, python-format
 msgid "Connected as %(name)s"
 msgstr "Tilkoblet som %(name)s"
 
-#: templates/settings.html:3776 templates/settings.html:3850
+#: templates/settings.html:3778 templates/settings.html:3852
 msgid "Connection failed"
 msgstr "Tilkoblingen mislyktes"
 
-#: templates/settings.html:3778 templates/settings.html:3853
+#: templates/settings.html:3780 templates/settings.html:3855
 #, python-format
 msgid "Error: %(msg)s"
 msgstr "Feil: %(msg)s"
 
-#: templates/settings.html:3795
+#: templates/settings.html:3797
 #, python-format
 msgid ""
 "Sony refused your saved NPSSO token on %(date)s. Get a new one with the "
@@ -13373,7 +13373,7 @@ msgstr ""
 "Sony avviste det lagrede NPSSO-tokenet ditt %(date)s. Hent et nytt ved å "
 "følge trinnene nedenfor."
 
-#: templates/settings.html:3798
+#: templates/settings.html:3800
 msgid ""
 "Connected to PSN. RetroDB keeps the sign-in going by itself. You need a "
 "new token only if Sony refuses this one."
@@ -13381,47 +13381,47 @@ msgstr ""
 "Koblet til PSN. RetroDB holder påloggingen i gang av seg selv. Du trenger"
 " bare et nytt token hvis Sony avviser dette."
 
-#: templates/settings.html:3827
+#: templates/settings.html:3829
 #, python-format
 msgid "Key saved. Connected as %(name)s."
 msgstr "Nøkkelen er lagret. Tilkoblet som %(name)s."
 
-#: templates/settings.html:3828
+#: templates/settings.html:3830
 msgid "No key saved."
 msgstr "Ingen nøkkel lagret."
 
-#: templates/settings.html:3858
+#: templates/settings.html:3860
 msgid "Remove Xbox key"
 msgstr "Fjern Xbox-nøkkel"
 
-#: templates/settings.html:3858
+#: templates/settings.html:3860
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr ""
 "Fjerne OpenXBL-nøkkelen din? Importerte spill og prestasjoner blir "
 "værende."
 
-#: templates/settings.html:3863
+#: templates/settings.html:3865
 msgid "Could not remove the Xbox key."
 msgstr "Kunne ikke fjerne Xbox-nøkkelen."
 
-#: templates/settings.html:3951 templates/settings.html:3998
+#: templates/settings.html:3953 templates/settings.html:4000
 msgid "Avatar updated!"
 msgstr "Avatar oppdatert!"
 
-#: templates/settings.html:3956
+#: templates/settings.html:3958
 #, python-brace-format
 msgid "Upload failed: {error}"
 msgstr "Opplasting mislyktes: {error}"
 
-#: templates/settings.html:3973
+#: templates/settings.html:3975
 msgid "Avatar removed"
 msgstr "Avatar fjernet"
 
-#: templates/settings.html:3975 templates/settings.html:3978
+#: templates/settings.html:3977 templates/settings.html:3980
 msgid "Failed to remove avatar"
 msgstr "Kunne ikke fjerne avataren"
 
-#: templates/settings.html:4000 templates/settings.html:4003
+#: templates/settings.html:4002 templates/settings.html:4005
 msgid "Failed to save avatar"
 msgstr "Kunne ikke lagre avataren"
 
@@ -16111,15 +16111,33 @@ msgstr "f.eks. /home/user/.config/rpcs3/dev_hdd0/home/00000001/trophy"
 msgid "Used by anyone who has not set their own in Account > My Profile."
 msgstr "Brukes av alle som ikke har angitt sin egen i Konto > Min profil."
 
-#: templates/_settings_tabs/library.html:73
+#: templates/_settings_tabs/library.html:71
+msgid "BIOS folder"
+msgstr "BIOS-mappe"
+
+#: templates/_settings_tabs/library.html:74
+msgid "e.g. /home/user/Emulators/BIOS"
+msgstr "f.eks. /home/user/Emulators/BIOS"
+
+#: templates/_settings_tabs/library.html:78
+msgid ""
+"The Play button’s built-in RetroArch finds the BIOS files it needs "
+"anywhere in this folder, in any layout, by their names. RetroDB never "
+"changes this folder and never opens a zip file."
+msgstr ""
+"Den innebygde RetroArch bak Spill-knappen finner BIOS-filene den trenger "
+"hvor som helst i denne mappen, uansett oppsett, ut fra filnavnene. "
+"RetroDB endrer aldri denne mappen og åpner aldri zip-filer."
+
+#: templates/_settings_tabs/library.html:84
 msgid "Save Path Settings"
 msgstr "Lagre stiinnstillinger"
 
-#: templates/_settings_tabs/library.html:89
+#: templates/_settings_tabs/library.html:100
 msgid "Library Display"
 msgstr "Visning av bibliotek"
 
-#: templates/_settings_tabs/library.html:93
+#: templates/_settings_tabs/library.html:104
 msgid ""
 "These choices apply to everyone. Each person picks their own theme and "
 "language in Account."
@@ -16127,27 +16145,27 @@ msgstr ""
 "Disse valgene gjelder for alle. Hver person velger sitt eget tema og "
 "språk under Konto."
 
-#: templates/_settings_tabs/library.html:96
+#: templates/_settings_tabs/library.html:107
 msgid "Preferred Boxart Style"
 msgstr "Foretrukket omslagsbildestil"
 
-#: templates/_settings_tabs/library.html:98
+#: templates/_settings_tabs/library.html:109
 msgid "2D Boxart (Standard)"
 msgstr "2D-omslagsbilde (standard)"
 
-#: templates/_settings_tabs/library.html:99
+#: templates/_settings_tabs/library.html:110
 msgid "3D Boxart (with 2D fallback)"
 msgstr "3D-omslagsbilde (med 2D som reserve)"
 
-#: templates/_settings_tabs/library.html:101
+#: templates/_settings_tabs/library.html:112
 msgid "When 3D is selected, 2D boxart will be shown if no 3D version exists"
 msgstr "Når 3D er valgt, vises 2D-omslagsbilde hvis ingen 3D-versjon finnes"
 
-#: templates/_settings_tabs/library.html:105
+#: templates/_settings_tabs/library.html:116
 msgid "Preferred Age Rating System"
 msgstr "Foretrukket aldersgrensesystem"
 
-#: templates/_settings_tabs/library.html:117
+#: templates/_settings_tabs/library.html:128
 msgid ""
 "Ratings from other systems are cross-mapped when the preferred system's "
 "rating is unavailable"
@@ -16155,15 +16173,15 @@ msgstr ""
 "Aldersgrenser fra andre systemer krysskobles når det foretrukne systemets"
 " aldersgrense ikke er tilgjengelig"
 
-#: templates/_settings_tabs/library.html:123
+#: templates/_settings_tabs/library.html:134
 msgid "Save Display Settings"
 msgstr "Lagre visningsinnstillinger"
 
-#: templates/_settings_tabs/library.html:134
+#: templates/_settings_tabs/library.html:145
 msgid "ROM Naming Conventions"
 msgstr "Navnekonvensjoner for ROM"
 
-#: templates/_settings_tabs/library.html:138
+#: templates/_settings_tabs/library.html:149
 msgid ""
 "Configure the filename pattern for each system type. Title is always "
 "first.\n"
@@ -16175,25 +16193,25 @@ msgstr ""
 "            Legg til tagger i den rekkefølgen de skal vises i filnavn "
 "(f.eks. <code>Title (Region).zip</code>)."
 
-#: templates/_settings_tabs/library.html:143
+#: templates/_settings_tabs/library.html:154
 msgid "Article Placement"
 msgstr "Artikkelplassering"
 
-#: templates/_settings_tabs/library.html:145
+#: templates/_settings_tabs/library.html:156
 msgid ""
 "Controls where articles (A, An, The) appear in game titles and ROM "
 "filenames."
 msgstr "Styrer hvor artikler (A, An, The) vises i spilltitler og ROM-filnavn."
 
-#: templates/_settings_tabs/library.html:148
+#: templates/_settings_tabs/library.html:159
 msgid "Beginning (natural) — \"The Legend of Zelda\""
 msgstr "Begynnelsen (naturlig) — «The Legend of Zelda»"
 
-#: templates/_settings_tabs/library.html:149
+#: templates/_settings_tabs/library.html:160
 msgid "End (sort-friendly) — \"Legend of Zelda, The\""
 msgstr "Slutten (sorteringsvennlig) — «Legend of Zelda, The»"
 
-#: templates/_settings_tabs/library.html:151
+#: templates/_settings_tabs/library.html:162
 msgid ""
 "Applies to new scrapes and rename suggestions. Existing titles are not "
 "changed automatically."
@@ -16201,11 +16219,11 @@ msgstr ""
 "Gjelder for nye skrapinger og forslag til navneendring. Eksisterende "
 "titler endres ikke automatisk."
 
-#: templates/_settings_tabs/library.html:155
+#: templates/_settings_tabs/library.html:166
 msgid "Region Options"
 msgstr "Regionalternativer"
 
-#: templates/_settings_tabs/library.html:157
+#: templates/_settings_tabs/library.html:168
 msgid ""
 "Configure the available region values and default. The default region is "
 "used when scraping if no region is detected."
@@ -16213,23 +16231,23 @@ msgstr ""
 "Konfigurer tilgjengelige regionverdier og standard. Standardregionen "
 "brukes ved skraping hvis ingen region oppdages."
 
-#: templates/_settings_tabs/library.html:168
+#: templates/_settings_tabs/library.html:179
 msgid "Add region..."
 msgstr "Legg til region..."
 
-#: templates/_settings_tabs/library.html:172
+#: templates/_settings_tabs/library.html:183
 msgid "Default Region"
 msgstr "Standardregion"
 
-#: templates/_settings_tabs/library.html:188
+#: templates/_settings_tabs/library.html:199
 msgid "Save Naming Settings"
 msgstr "Lagre navneinnstillinger"
 
-#: templates/_settings_tabs/library.html:199
+#: templates/_settings_tabs/library.html:210
 msgid "Bonus Disc Management"
 msgstr "Administrasjon av bonusplater"
 
-#: templates/_settings_tabs/library.html:203
+#: templates/_settings_tabs/library.html:214
 msgid ""
 "Bonus discs (making-of, behind the scenes, extras) are hidden by default "
 "on game listing pages. Use this section to auto-detect and link bonus "
@@ -16239,23 +16257,23 @@ msgstr ""
 "standard på spilloversiktssider. Bruk denne delen til å oppdage og koble "
 "bonusplater til hovedspillene automatisk."
 
-#: templates/_settings_tabs/library.html:217
+#: templates/_settings_tabs/library.html:228
 msgid "View Stats"
 msgstr "Vis statistikk"
 
-#: templates/_settings_tabs/library.html:224
+#: templates/_settings_tabs/library.html:235
 msgid "Detected Bonus Discs"
 msgstr "Oppdagede bonusplater"
 
-#: templates/_settings_tabs/library.html:227
+#: templates/_settings_tabs/library.html:238
 msgid "Click \"Auto-Detect Bonus Discs\" to scan your library"
 msgstr "Klikk på «Auto-Detect Bonus Discs» for å skanne biblioteket ditt"
 
-#: templates/_settings_tabs/library.html:231
+#: templates/_settings_tabs/library.html:242
 msgid "Current Bonus Discs"
 msgstr "Nåværende bonusplater"
 
-#: templates/_settings_tabs/library.html:234
+#: templates/_settings_tabs/library.html:245
 msgid ""
 "A disc marked by mistake can go back in your game lists. Auto-Link then "
 "leaves it alone."
@@ -16263,19 +16281,19 @@ msgstr ""
 "En plate som ble merket ved en feil, kan komme tilbake i spillistene "
 "dine. Auto-Link lar den da være."
 
-#: templates/_settings_tabs/library.html:247
+#: templates/_settings_tabs/library.html:258
 msgid "Database Backup & Restore"
 msgstr "Sikkerhetskopiering og gjenoppretting av database"
 
-#: templates/_settings_tabs/library.html:257
+#: templates/_settings_tabs/library.html:268
 msgid "Create backups before making major changes to your library"
 msgstr "Lag sikkerhetskopier før du gjør store endringer i biblioteket ditt"
 
-#: templates/_settings_tabs/library.html:260
+#: templates/_settings_tabs/library.html:271
 msgid "Available Backups"
 msgstr "Tilgjengelige sikkerhetskopier"
 
-#: templates/_settings_tabs/library.html:262
+#: templates/_settings_tabs/library.html:273
 msgid "Loading backups..."
 msgstr "Laster sikkerhetskopier..."
 
