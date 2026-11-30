@@ -166,7 +166,7 @@ def two_consoles():
     conn.close()
 
 
-@pytest.mark.parametrize('view', ['hall'])
+@pytest.mark.parametrize('view', ['hall', 'gallery'])
 def test_each_view_shows_its_pages(two_consoles, admin_test_client, view):
     client, _csrf = admin_test_client(user={'id': 1, 'username': 'p181', 'role': 'editor'})
     for url in (f'/museum?view={view}', f'/museum/{PSX_ID}?view={view}'):
@@ -184,5 +184,5 @@ def test_each_view_shows_its_pages(two_consoles, admin_test_client, view):
 
 def test_a_missing_console_is_not_found_in_every_view(admin_test_client):
     client, _csrf = admin_test_client(user={'id': 1, 'username': 'p181', 'role': 'viewer'})
-    for view in ('hall',):
+    for view in ('hall', 'gallery'):
         assert client.get(f'/museum/999999991?view={view}').status_code == 404

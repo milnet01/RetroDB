@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+
+{% block title %}Museum - RetroDB{% endblock %}
+
+{% block content %}
+{# PASS-59-181 — the gallery: one exhibit in the spotlight each visit, then a
+   wall of plaques, one wing per kind of system. #}
+<div class="page-box grid-4 museum-page museum-view-gallery">
+{% set page_lede = _('Every system in your library, shown as an exhibit with its own plaque.') %}
+{% include 'museum/_parts/browse_head.html' %}
+
+{% if spotlight %}
+<section class="museum-spot" aria-labelledby="museumSpotName">
+    <div class="museum-plinth">
+        {% if spotlight.hw_image %}
+        <img src="{{ url_for('static', filename=spotlight.hw_image) }}" alt="{{ spotlight.name }}" class="museum-plinth-machine">
+        {% else %}
+        <div class="museum-card-placeholder" aria-hidden="true">&#127918;</div>
+        {% endif %}
+        <div class="museum-plinth-top" aria-hidden="true"></div>
+    </div>
+    <div class="museum-plaque museum-tone-{{ spotlight.tone }}">
+        <h2 id="museumSpotName">{{ spotlight.name }}</h2>
+        <p class="museum-plaque-made">{{ [spotlight.manufacturer, spotlight.released]|select|join(', ') }}</p>
+        {% if spotlight.summary %}<p>{{ spotlight.summary }}</p>{% endif %}
+        <div class="museum-plaque-rule"></div>
+        <p class="museum-plaque-own">{% trans count=spotlight.game_count, n=spotlight.game_count|format_number %}{{ n }} of my games runs on it.{% pluralize %}{{ n }} of my games run on it.{% endtrans %}</p>
+        <div class="museum-plaque-row">
+            <a href="{{ url_for('museum.museum_system', system_id=spotlight.id) }}" class="btn btn-primary">{{ _('Visit this exhibit') }}</a>
+            <a href="{{ url_for('museum.museum') }}" class="btn btn-secondary">{{ _('Show another') }}</a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% set show_sort = true %}
+{% include 'museum/_parts/filters.html' %}
+
+<div id="museumTimeline">
+    {% for kind, title in [('Console', _('Home consoles')), ('Handheld', _('Handhelds')), ('Computer', _('Computers')), ('Arcade', _('Arcade')), ('Engine', _('Game engines'))] %}
+    {% set wing = entries|selectattr('system_type', 'equalto', kind)|sort(attribute='sort_year,name')|list %}
+    {% if wing %}
+    <section class="museum-wing" data-museum-group aria-labelledby="museumWing{{ loop.index }}">
+        <h2 class="museum-section-title" id="museumWing{{ loop.index }}">{{ title }} <span class="text-muted">({{ wing|length }})</span></h2>
+        <div class="museum-wall" data-museum-sortable>
+            {% for sys in wing %}
+            <a href="{{ url_for('museum.museum_system', system_id=sys.id) }}" class="museum-exhibit" {% include 'museum/_parts/item_attrs.html' %}>
+                <div class="museum-frame">
+                    {% if sys.hw_image %}
+                    <img src="{{ url_for('static', filename=sys.hw_image) }}" alt="" loading="lazy">
+                    {% else %}
+                    <span class="museum-card-placeholder" aria-hidden="true">&#127918;</span>
+                    {% endif %}
+                </div>
+                <div class="museum-plaque museum-tone-{{ sys.tone }}">
+                    <h3>{{ sys.name }}</h3>
+                    <p class="museum-plaque-made">{{ [sys.manufacturer, sys.released]|select|join(', ') }}</p>
+                    {% if sys.summary %}<p>{{ sys.summary }}</p>{% endif %}
+                    <p class="museum-plaque-own">{% trans count=sys.game_count, n=sys.game_count|format_number %}{{ n }} game in my library{% pluralize %}{{ n }} games in my library{% endtrans %}</p>
+                    {% if not sys.has_content %}<p class="museum-plaque-missing">{{ _('History not written yet') }}</p>{% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+    {% endfor %}
+</div>
+
+{% include 'museum/_parts/browse_foot.html' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
+{% endblock %}
