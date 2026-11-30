@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=347 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=348 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4517,6 +4517,25 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Scraping finds games with accented names on every source, whether the name is typed with the accents or without.
   Kind: fix.
   Source: user-request-2026-11-25.
+
+- 📋 [PASS-59-348] **Export covers to RetroArch, named after each ROM file (feature, M).**
+  User, 2026-11-30 (chosen over a script on the RetroArch side; ROMs
+  are not renamed to libretro's names). RetroArch matches a cover by
+  the playlist label, then the ROM file name, then the title without
+  bracketed tags (gfx/gfx_thumbnail.c), so it needs no change.
+  Target: <thumbnails_directory>/<playlist name without .lpl>/
+  Named_Boxarts/<ROM file name without extension>.png. The user's
+  thumbnails_directory: /mnt/Emulators/Multi-System/RetroArch/
+  RetroArch-Linux-x86_64.AppImage.home/.config/retroarch/thumbnails;
+  playlist names are the .lpl files in ../playlists. In the name each
+  of & * / : ` " < > ? \ | becomes _. Formats allowed: png jpg jpeg bmp
+  tga webp (PNG safest). Siblings: Named_Snaps, Named_Titles,
+  Named_Logos. Fill missing only, never overwrite; report counts per
+  system; an archive ROM uses the archive's name. RetroArch questions:
+  the retroarch project.
+  **Layman:** RetroDB copies the covers RetroArch is missing into RetroArch's own folders, so its menus show them without renaming any ROM.
+  Kind: feature.
+  Source: user-request-2026-11-30 via retroarch session.
 
 ## Desktop milestone 1 — browse and play
 

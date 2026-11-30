@@ -1,0 +1,91 @@
+"""PASS-59-181: what the three museum views work out from the stored facts.
+
+services/museum_views.py reads launch years from the catalogue's release text,
+lines each maker's consoles up in order, finds the rival among the library's
+systems, and reads processor speed and memory as numbers for comparison bars.
+"""
+import pytest
+
+from services import museum_views as mv
+
+
+@pytest.mark.parametrize('released, expected', [
+    ('1983 (JP), 1985 (NA)', [(1983, 'JP'), (1985, 'NA')]),
+    ('1994 (JP), 1995 (NA, EU)', [(1994, 'JP'), (1995, 'NA, EU')]),
+    ('1996', [(1996, '')]),
+    ('November 1998', [(1998, '')]),
+    ('', []),
+    (None, []),
+])
+def test_launches_are_read_from_the_release_text(released, expected):
+    assert mv.launches(released) == expected
+
+
+def test_the_life_of_a_console_ends_when_it_stopped():
+    events = mv.life_events('1994 (JP), 1995 (NA, EU)', 2006)
+    assert [(e['year'], e['kind'], e['regions']) for e in events] == [
+        (1994, 'launch', 'JP'), (1995, 'launch', 'NA, EU'), (2006, 'end', '')]
+    assert [e['kind'] for e in mv.life_events('1996', None)] == ['launch']
+
+
+def _e(id_, name, maker, year, kind='Console'):
+    return {'id': id_, 'name': name, 'manufacturer': maker, 'first_year': year, 'system_type': kind}
+
+
+LIB = [
+    _e(1, 'Nintendo Entertainment System', 'Nintendo', 1983),
+    _e(2, 'Super Nintendo', 'Nintendo', 1990),
+    _e(3, 'Nintendo 64', 'Nintendo', 1996),
+    _e(4, 'Game Boy', 'Nintendo', 1989, 'Handheld'),
+    _e(5, 'Game Boy Advance', 'Nintendo', 2001, 'Handheld'),
+    _e(6, 'Sega Genesis', 'Sega', 1988),
+    _e(7, 'Unknown Box', 'Nintendo', None),
+]
+
+
+def test_a_family_line_is_one_maker_and_kind_in_order():
+    assert [e['id'] for e in mv.family_line(LIB, LIB[1])] == [1, 2, 3]
+    assert [e['id'] for e in mv.family_line(LIB, LIB[4])] == [4, 5]
+
+
+def test_before_and_after_in_the_family():
+    before, after = mv.neighbours(LIB, LIB[1])
+    assert (before['id'], after['id']) == (1, 3)
+    assert mv.neighbours(LIB, LIB[0]) == (None, LIB[1])
+    assert mv.neighbours(LIB, LIB[6]) == (None, None)
+
+
+@pytest.mark.parametrize('rival, expected', [
+    ('Sega Genesis (Mega Drive)', 6),
+    ('Game Boy Advance', 5),      # the longer name wins over "Game Boy"
+    ('sega genesis', 6),
+    ('Atari Jaguar', None),
+    ('', None),
+    (None, None),
+])
+def test_the_rival_is_found_in_the_library(rival, expected):
+    found = mv.find_rival(rival, LIB)
+    assert (found['id'] if found else None) == expected
+
+
+@pytest.mark.parametrize('cpu, mhz', [
+    ('Ricoh 2A03 @ 1.79 MHz', 1.79),
+    ('IBM PowerPC "Gekko" @ 486 MHz', 486),
+    ('Cell Broadband Engine @ 3.2 GHz', 3200),
+    ('Motorola 68000 @ 7.67 MHz + Zilog Z80 @ 3.58 MHz', 7.67),
+    ('Custom 8-bit', None),
+])
+def test_processor_speed_as_a_number(cpu, mhz):
+    assert mv.cpu_mhz(cpu) == mhz
+
+
+@pytest.mark.parametrize('ram, kb', [
+    ('2 KB', 2),
+    ('4 MB (expandable to 8 MB)', 4096),
+    ('512 MB XDR + 256 MB GDDR3', 512 * 1024),
+    ('1 GB', 1024 * 1024),
+    ('128 bytes', 0.125),
+    ('None', None),
+])
+def test_memory_as_a_number(ram, kb):
+    assert mv.ram_kb(ram) == kb
