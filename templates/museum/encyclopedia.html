@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+
+{% block title %}Museum - RetroDB{% endblock %}
+
+{% block content %}
+{# PASS-59-181 — the encyclopedia: each maker's family line, a side-by-side
+   comparison of up to three systems, and every entry from A to Z. #}
+<div class="page-box grid-4 museum-page museum-view-encyclopedia">
+{% set page_lede = _('Every system in your library as an encyclopedia entry. Follow each maker’s family line, or tick up to three systems to compare them.') %}
+{% include 'museum/_parts/browse_head.html' %}
+{% include 'museum/_parts/filters.html' %}
+
+{% macro compare_box(sys) -%}
+<label class="museum-compare-tick">
+    <input type="checkbox" value="{{ sys.id }}" data-on-change="toggleMuseumCompare" data-args='["$this"]'
+           data-name="{{ sys.name }}" data-tone="{{ sys.tone }}" data-cpu="{{ sys.cpu_mhz or '' }}" data-ram="{{ sys.ram_kb or '' }}"
+           data-units="{{ sys.units_sold or '' }}" data-start="{{ sys.first_year or '' }}" data-end="{{ sys.discontinued or '' }}">
+    {{ _('Compare') }}
+</label>
+{%- endmacro %}
+
+{% if letters %}
+<ul class="museum-az" aria-label="{{ _('Jump to a letter') }}">
+    {% for letter, group in letters %}
+    <li><a href="#letter-{{ loop.index }}">{{ letter }}</a></li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<div id="museumTimeline">
+{% if families %}
+<h2 class="museum-section-title">{{ _('Family lines') }}</h2>
+{% for maker, kind, line in families %}
+<section class="museum-family" data-museum-group aria-label="{{ maker }} ({{ kind }})">
+    <h3><i class="museum-tone-{{ line[0].tone }}" aria-hidden="true"></i>{{ maker }} <span class="text-muted">({{ kind }})</span></h3>
+    <ol class="museum-family-line museum-tone-{{ line[0].tone }}">
+        {% for sys in line %}
+        <li class="museum-family-node" {% include 'museum/_parts/item_attrs.html' %}>
+            <div class="museum-entry-card">
+                <a href="{{ url_for('museum.museum_system', system_id=sys.id) }}">{{ sys.name }}</a>
+                <span class="museum-entry-year">{{ sys.first_year }}{% if sys.discontinued %}–{{ sys.discontinued }}{% endif %}</span>
+                {{ compare_box(sys) }}
+            </div>
+        </li>
+        {% endfor %}
+    </ol>
+</section>
+{% endfor %}
+{% endif %}
+
+<section class="museum-compare glass-panel" id="museumCompare" aria-labelledby="museumCompareTitle" hidden>
+    <h2 class="museum-section-title" id="museumCompareTitle">{{ _('Side by side') }}</h2>
+    <div id="museumCompareGrid"></div>
+</section>
+
+<h2 class="museum-section-title">{{ _('All entries, A to Z') }}</h2>
+<div class="museum-alist">
+    {% for letter, group in letters %}
+    <section class="museum-letter" id="letter-{{ loop.index }}" data-museum-group>
+        <h3>{{ letter }}</h3>
+        <dl>
+            {% for sys in group %}
+            <div {% include 'museum/_parts/item_attrs.html' %}>
+                <dt><a href="{{ url_for('museum.museum_system', system_id=sys.id) }}">{{ sys.name }}</a>
+                    <span>{{ [sys.manufacturer, sys.first_year]|select|join(', ') }}</span></dt>
+                <dd>{{ sys.summary or _('History not written yet') }} {{ compare_box(sys) }}</dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </section>
+    {% endfor %}
+</div>
+</div>
+
+<div class="museum-compare-tray" role="region" aria-label="{{ _('Compare tray') }}" hidden id="museumCompareTray">
+    <b id="museumCompareText" aria-live="polite"></b>
+    <button type="button" class="btn btn-primary" data-on-click="showMuseumCompare">{{ _('Compare') }}</button>
+    <button type="button" class="btn btn-secondary" data-on-click="clearMuseumCompare">{{ _('Clear') }}</button>
+</div>
+
+{% include 'museum/_parts/browse_foot.html' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
+{% endblock %}
