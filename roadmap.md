@@ -4461,6 +4461,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   the cost of building the rest from photos (memory: explain first, build
   after a yes; logos left off our own models; trademark note shown).
   Needs PASS-59-350's item list first.
+  User, 2026-11-30: every model we build ourselves is shared on every
+  platform we can (Sketchfab and others that take free 3D models), CC BY
+  4.0, logos left off, for other people to use. Each upload is asked
+  for first (it publishes outside the machine).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
