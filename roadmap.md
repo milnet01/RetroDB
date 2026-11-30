@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=351 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=352 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4484,6 +4484,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   4.0, real logos kept with the owners credited, for other people to use. Each upload is asked
   for first (it publishes outside the machine).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
+  Kind: feature.
+  Source: user-request-2026-11-30.
+
+- 📋 [PASS-59-352] **A BIOS folder setting: the Play button's RetroArch finds BIOS files however the folder is laid out.**
+  User, 2026-11-30: BIOS files are in /mnt/Emulators/BIOS_Files/ (libretro
+  layout: retroarch_system-libretro/<Maker - System>/<file>, 262 files;
+  also PSX, PS2, PS3 Firmware, PS4 Reinstallation, RetroPieBIOS-master.zip).
+  Today the player's system_directory is the user's own RetroArch's
+  (services/player.py _user_system_dir), which holds 7 of them.
+  Plan (user chose it, 2026-11-30): Settings > Paths gets a BIOS folder
+  box with browse_button(); at launch, for the core's .info firmwareN_path
+  entries (as emulator_adapters._retroarch_bios reads them), find each file
+  by name anywhere under the folder and make it available at that path in
+  a player-owned system folder (link, or copy where links fail, e.g.
+  Windows); the BIOS check uses the same folder and names a missing file.
+  Never write into the user's folder. Zips are not read. Comes after
+  PASS-59-181 and PASS-59-350.
+  **Layman:** Point RetroDB at your BIOS collection once, and the built-in RetroArch uses it.
   Kind: feature.
   Source: user-request-2026-11-30.
 
