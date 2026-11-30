@@ -324,6 +324,8 @@ class TestMuseumRouteTopGames:
         conn.execute("CREATE TABLE system_museum (system_id INTEGER PRIMARY KEY, "
                      "history TEXT, summary TEXT, top_games TEXT, generated_at TEXT, "
                      "generated_by TEXT)")
+        from tests.test_migration_015 import _load
+        _load('051_system_museum_facts').apply(conn)     # the facts the writer also stores
         conn.execute("INSERT INTO systems VALUES (7, 'Console', 'console')")
         monkeypatch.setattr(museum_route, 'get_request_db', lambda: conn)
 

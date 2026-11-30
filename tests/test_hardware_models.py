@@ -123,7 +123,7 @@ def museum_rows():
 def test_museum_page_offers_each_model_with_its_credit(museum_rows, admin_test_client):
     client, _csrf = admin_test_client()
     html = client.get(f'/museum/{SYSTEM_ID}').get_data(as_text=True)
-    assert html.count('class="btn btn-sm btn-secondary museum-model-button"') == 1
+    assert html.count('data-hw="3d"') == 1      # the console turns in place (PASS-59-181)
     assert html.count('class="btn btn-xs btn-secondary museum-model-button"') == 1   # the mouse has none
     assert 'data-model-url="/static/models/hardware/ps1.glb"' in html
     assert 'data-model-url="/static/models/hardware/pad-dualshock.glb"' in html
