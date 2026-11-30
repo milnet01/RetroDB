@@ -4459,11 +4459,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   no free model. Step 1: count, per item, whether the 3d-assets MCP finds
   a model with a shareable licence. Step 2: tell the user the count and
   the cost of building the rest from photos (memory: explain first, build
-  after a yes; logos left off our own models; trademark note shown).
+  after a yes; trademark note shown).
+  User, 2026-11-30: our own models KEEP the real logos ("without the
+  logo, the model isn't really worth much in terms of accuracy"), owners
+  credited in the app and in each shared model's description.
   Needs PASS-59-350's item list first.
   User, 2026-11-30: every model we build ourselves is shared on every
   platform we can (Sketchfab and others that take free 3D models), CC BY
-  4.0, logos left off, for other people to use. Each upload is asked
+  4.0, real logos kept with the owners credited, for other people to use. Each upload is asked
   for first (it publishes outside the machine).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
