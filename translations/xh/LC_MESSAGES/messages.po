@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 10:42+0200\n"
+"POT-Creation-Date: 2026-11-30 11:34+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: xh\n"
@@ -235,9 +235,9 @@ msgstr "IRetroAchievements ayimiselwanga"
 msgid "Could not fetch achievement data"
 msgstr "Ayikwazanga ukulanda idatha yempumelelo"
 
-#: routes/achievements.py:338 routes/controllers.py:431
-#: routes/controllers.py:483 routes/museum.py:374 routes/museum.py:465
-#: routes/museum.py:536 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/achievements.py:338 routes/controllers.py:437
+#: routes/controllers.py:489 routes/museum.py:383 routes/museum.py:480
+#: routes/museum.py:551 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "Isistim ayifunyanwanga"
 
@@ -566,7 +566,7 @@ msgstr "Utshintsho lwephasiwedi alufuneki"
 msgid "No file provided"
 msgstr "Akukho fayile inikeziweyo"
 
-#: routes/auth.py:619 routes/museum.py:777
+#: routes/auth.py:619 routes/museum.py:792
 msgid "No file selected"
 msgstr "Akukho fayile ikhethiweyo"
 
@@ -586,7 +586,7 @@ msgstr ""
 "Ukulayishwa kwe-avatar kufuna iPillow; nceda ucele umqhubi ukuba afakele "
 "iimfuno zeprojekthi."
 
-#: routes/auth.py:660 routes/museum.py:809
+#: routes/auth.py:660 routes/museum.py:824
 msgid "Invalid image file"
 msgstr "Ifayile yomfanekiso engasebenziyo"
 
@@ -625,8 +625,8 @@ msgid "An internal error occurred"
 msgstr "Kwenzeke impazamo yangaphakathi"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
-#: routes/controllers.py:228 routes/controllers.py:292
-#: routes/controllers.py:425 routes/controllers.py:477 routes/settings.py:234
+#: routes/controllers.py:229 routes/controllers.py:297
+#: routes/controllers.py:431 routes/controllers.py:483 routes/settings.py:234
 #: routes/settings.py:477 routes/settings.py:560 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Umzimba wesicelo kufuneka ube yinto ye-JSON"
@@ -781,22 +781,22 @@ msgstr "Into yoluhlu lweminqweno ayifunyanwanga"
 msgid "A scrape of these wishlist items is already running."
 msgstr "Ukukhupha kwezi zinto zoluhlu lweminqweno sele kusebenza."
 
-#: routes/controllers.py:240 routes/controllers.py:304
+#: routes/controllers.py:241 routes/controllers.py:309
 msgid "Controller name is required"
 msgstr "Kufuneka igama lekhontrola"
 
-#: routes/controllers.py:245
+#: routes/controllers.py:246
 #, python-format
 msgid "Controller \"%(name)s\" already exists"
 msgstr "Ikhontrola \"%(name)s\" sele ikhona"
 
-#: routes/controllers.py:309 routes/controllers.py:351
-#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:694
-#: routes/museum.py:770 routes/museum.py:840
+#: routes/controllers.py:314 routes/controllers.py:357
+#: routes/controllers.py:444 routes/controllers.py:495 routes/museum.py:709
+#: routes/museum.py:785 routes/museum.py:855
 msgid "Controller not found"
 msgstr "Ikhontrola ayifunyanwanga"
 
-#: routes/controllers.py:314
+#: routes/controllers.py:319
 #, python-format
 msgid "Another controller named \"%(name)s\" already exists"
 msgstr "Enye ikhontrola egama linguye \"%(name)s\" sele ikhona"
@@ -1222,80 +1222,80 @@ msgstr "Khetha uluhlu lwe-MAME kuqala."
 msgid "MAME Names is already running."
 msgstr "I-MAME Names sele isebenza."
 
-#: routes/museum.py:469 routes/scraper.py:811
+#: routes/museum.py:484 routes/scraper.py:811
 msgid "No AI provider configured"
 msgstr "Akukho mboneleli we-AI omiselweyo"
 
-#: routes/museum.py:482
+#: routes/museum.py:497
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Umboneleli ongaziwayo: %(provider)s"
 
-#: routes/museum.py:493
+#: routes/museum.py:508
 msgid "Empty AI response"
 msgstr "Impendulo ye-AI engenanto"
 
-#: routes/museum.py:500
+#: routes/museum.py:515
 msgid "No usable content in AI response"
 msgstr "Akukho mxholo osebenzisekayo kwimpendulo ye-AI"
 
-#: routes/museum.py:542
+#: routes/museum.py:557
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "Unyaka kufuneka ube phakathi kwe-%(low)d ne-%(high)d."
 
-#: routes/museum.py:546
+#: routes/museum.py:561
 msgid "Units sold must be a whole number."
 msgstr "Amanani athengisiweyo kufuneka libe linani elipheleleyo."
 
-#: routes/museum.py:551
+#: routes/museum.py:566
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Yigcine ngaphakathi kwabalinganisi aba-%(limit)d."
 
-#: routes/museum.py:717
+#: routes/museum.py:732
 msgid "Could not find a suitable image for this controller"
 msgstr "Ayikwazanga ukufumana umfanekiso ofanelekileyo kule khontrola"
 
-#: routes/museum.py:734
+#: routes/museum.py:749
 msgid "No controllers found"
 msgstr "Akukho khontrola zifunyenweyo"
 
-#: routes/museum.py:737
+#: routes/museum.py:752
 msgid "An image fetch is already running"
 msgstr "Ukulanda imifanekiso sele kuqhuba"
 
-#: routes/museum.py:773
+#: routes/museum.py:788
 msgid "No image file provided"
 msgstr "Akukho fayile yomfanekiso inikeziweyo"
 
-#: routes/museum.py:789
+#: routes/museum.py:804
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Ifayile inkulu kakhulu (%(size)s MB). Ubuninzi bu-%(max)s MB."
 
-#: routes/museum.py:799
+#: routes/museum.py:814
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Ifayile inkulu kakhulu (> %(max)s MB)."
 
-#: routes/museum.py:802
+#: routes/museum.py:817
 msgid "File is too small"
 msgstr "Ifayile incinci kakhulu"
 
-#: routes/museum.py:820
+#: routes/museum.py:835
 msgid "Failed to process image"
 msgstr "Kwehlulekile ukuqhuba umfanekiso"
 
-#: routes/museum.py:843
+#: routes/museum.py:858
 msgid "No image to process"
 msgstr "Akukho mfanekiso wokuqhutywa"
 
-#: routes/museum.py:847
+#: routes/museum.py:862
 msgid "Image file not found"
 msgstr "Ifayile yomfanekiso ayifunyanwanga"
 
-#: routes/museum.py:857 routes/museum.py:861 services/js_i18n_strings.py:677
+#: routes/museum.py:872 routes/museum.py:876 services/js_i18n_strings.py:677
 msgid "Background removal failed"
 msgstr "Ukususwa kwangasemva kwehlulekile"
 
@@ -2584,7 +2584,7 @@ msgstr "Isikrini se-CRT"
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
 #: templates/controllers.html:310 templates/game_detail.html:630
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
-#: templates/museum/_parts/controllers.html:14
+#: templates/museum/_parts/controllers.html:17
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:298
 #: templates/psn_trophy_detail.html:185 templates/psn_trophy_detail.html:334
 #: templates/reports.html:543 templates/screenshot_dedup.html:276
@@ -3076,14 +3076,14 @@ msgstr "Faka indlela enye yefolda."
 #: templates/archive_scanner.html:1484 templates/chd_converter.html:318
 #: templates/chd_converter.html:388 templates/chd_converter.html:392
 #: templates/chd_verify.html:285 templates/chd_verify.html:358
-#: templates/chd_verify.html:362 templates/controllers.html:910
-#: templates/controllers.html:914 templates/controllers.html:982
-#: templates/controllers.html:986 templates/controllers.html:1017
-#: templates/controllers.html:1021 templates/controllers.html:1047
-#: templates/controllers.html:1051 templates/controllers.html:1131
-#: templates/controllers.html:1135 templates/controllers.html:1153
-#: templates/controllers.html:1184 templates/controllers.html:1244
-#: templates/controllers.html:1248 templates/dashboard.html:1295
+#: templates/chd_verify.html:362 templates/controllers.html:915
+#: templates/controllers.html:919 templates/controllers.html:987
+#: templates/controllers.html:991 templates/controllers.html:1022
+#: templates/controllers.html:1026 templates/controllers.html:1052
+#: templates/controllers.html:1056 templates/controllers.html:1136
+#: templates/controllers.html:1140 templates/controllers.html:1158
+#: templates/controllers.html:1189 templates/controllers.html:1249
+#: templates/controllers.html:1253 templates/dashboard.html:1295
 #: templates/duplicate_finder.html:590 templates/duplicate_finder.html:593
 #: templates/game_detail.html:4883 templates/game_detail.html:4887
 #: templates/local_trophy_detail.html:374
@@ -4099,7 +4099,7 @@ msgid "Remove the 3D box?"
 msgstr "Susa ibhokisi ye-3D?"
 
 #: services/js_i18n_strings.py:1010 templates/controllers.html:404
-#: templates/controllers.html:800 templates/game_detail.html:3913
+#: templates/controllers.html:805 templates/game_detail.html:3913
 #: templates/game_detail.html:4106 templates/game_detail.html:4188
 #: templates/game_detail.html:4442 templates/game_detail.html:4528
 #: templates/game_detail.html:4614 templates/game_detail.html:4744
@@ -4338,8 +4338,8 @@ msgstr "Isiphumo sesikrini"
 
 #: services/js_i18n_strings.py:1059 templates/compare_games.html:188
 #: templates/list_detail.html:99 templates/logs.html:802
-#: templates/museum/_parts/controllers.html:30
-#: templates/museum/_parts/controllers.html:39
+#: templates/museum/_parts/controllers.html:33
+#: templates/museum/_parts/controllers.html:42
 #: templates/psn_trophy_detail.html:329
 msgid "Search"
 msgstr "Khangela"
@@ -4879,8 +4879,8 @@ msgstr "Kuhlaziyiwe"
 msgid "Updated from {from} to {to}."
 msgstr "Kuhlaziywe ukusuka ku-{from} ukuya ku-{to}."
 
-#: services/js_i18n_strings.py:1165 templates/museum/_parts/controllers.html:31
-#: templates/museum/_parts/controllers.html:40
+#: services/js_i18n_strings.py:1165 templates/museum/_parts/controllers.html:34
+#: templates/museum/_parts/controllers.html:43
 msgid "Upload"
 msgstr "Layisha"
 
@@ -6963,8 +6963,8 @@ msgstr "Ukuqhubekekiswa Ngokweqela"
 msgid "Processed"
 msgstr "Kuqhutyiwe"
 
-#: templates/archive_scanner.html:782 templates/controllers.html:908
-#: templates/controllers.html:1242 templates/game_detail.html:3866
+#: templates/archive_scanner.html:782 templates/controllers.html:913
+#: templates/controllers.html:1247 templates/game_detail.html:3866
 #: templates/reports.html:510 templates/settings.html:3682
 msgid "Success"
 msgstr "Impumelelo"
@@ -8369,9 +8369,8 @@ msgstr "Impazamo ekukhangeleni imidlalo."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:128 templates/museum/_parts/controllers.html:4
-#: templates/museum/encyclopedia_system.html:88
-#: templates/museum/hall_system.html:43
+#: templates/controllers.html:128 templates/museum/encyclopedia_system.html:89
+#: templates/museum/hall_system.html:43 templates/museum/hall_system.html:54
 msgid "Controllers"
 msgstr "Iikhontrola"
 
@@ -8470,8 +8469,8 @@ msgid "e.g., 1992"
 msgstr "umzekelo, 1992"
 
 #: templates/controllers.html:235 templates/controllers.html:301
-#: templates/museum/_parts/controllers.html:68
-#: templates/museum/gallery_system.html:92
+#: templates/museum/_parts/controllers.html:73
+#: templates/museum/gallery_system.html:97
 msgid "Button Layout"
 msgstr "Ubume Beqhosha"
 
@@ -8504,40 +8503,48 @@ msgstr "Hlela Ikhontrola"
 msgid "Leave empty for Universal controllers."
 msgstr "Yishiye ingenanto kwiikhontrola Universal."
 
-#: templates/controllers.html:864 templates/controllers.html:1204
+#: templates/controllers.html:545
+msgid "Edited"
+msgstr "Ihlelwe"
+
+#: templates/controllers.html:546
+msgid "Changed here, so RetroDB updates will not overwrite it."
+msgstr "Iguqulwe apha, ngoko uhlaziyo lwe-RetroDB aluyi kuyibhala ngaphezulu."
+
+#: templates/controllers.html:869 templates/controllers.html:1209
 msgid "Missing Input"
 msgstr "Akukafakwa Nto"
 
-#: templates/controllers.html:864 templates/controllers.html:1204
+#: templates/controllers.html:869 templates/controllers.html:1209
 msgid "Please enter a controller name"
 msgstr "Nceda ufake igama lekhontrola"
 
-#: templates/controllers.html:908
+#: templates/controllers.html:913
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "Ikhontrola \"{name}\" yongezwe kwithala."
 
-#: templates/controllers.html:910 templates/controllers.html:914
+#: templates/controllers.html:915 templates/controllers.html:919
 msgid "Failed to add controller"
 msgstr "Koyisekile ukongeza ikhontrola"
 
-#: templates/controllers.html:982 templates/controllers.html:986
+#: templates/controllers.html:987 templates/controllers.html:991
 msgid "Failed to set default controller"
 msgstr "Koyisekile ukumisela ikhontrola engagqibekanga"
 
-#: templates/controllers.html:1017 templates/controllers.html:1021
+#: templates/controllers.html:1022 templates/controllers.html:1026
 msgid "Failed to add default controller"
 msgstr "Koyisekile ukongeza ikhontrola engagqibekanga"
 
-#: templates/controllers.html:1047 templates/controllers.html:1051
+#: templates/controllers.html:1052 templates/controllers.html:1056
 msgid "Failed to remove default controller"
 msgstr "Koyisekile ukukhupha ikhontrola engagqibekanga"
 
-#: templates/controllers.html:1107
+#: templates/controllers.html:1112
 msgid "Delete Controller"
 msgstr "Cima Ikhontrola"
 
-#: templates/controllers.html:1108
+#: templates/controllers.html:1113
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -8546,33 +8553,33 @@ msgstr ""
 "Uqinisekile ukuba ufuna ukucima {name}?<br><br>Oku kuza kuyisusa kwithala"
 " kunye nawesistim ezisebenzisa njengokungagqibekanga."
 
-#: templates/controllers.html:1129
+#: templates/controllers.html:1134
 msgid "Deleted"
 msgstr "Kucinyiwe"
 
-#: templates/controllers.html:1129
+#: templates/controllers.html:1134
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "Ikhontrola \"{name}\" ikhutshiwe."
 
-#: templates/controllers.html:1131 templates/controllers.html:1135
+#: templates/controllers.html:1136 templates/controllers.html:1140
 msgid "Failed to delete controller"
 msgstr "Koyisekile ukucima ikhontrola"
 
-#: templates/controllers.html:1153
+#: templates/controllers.html:1158
 msgid "Failed to load controller"
 msgstr "Koyisekile ukulayisha ikhontrola"
 
-#: templates/controllers.html:1184
+#: templates/controllers.html:1189
 msgid "Failed to load controller data"
 msgstr "Koyisekile ukulayisha idatha yekhontrola"
 
-#: templates/controllers.html:1242
+#: templates/controllers.html:1247
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "Ikhontrola \"{name}\" ihlaziyiwe."
 
-#: templates/controllers.html:1244 templates/controllers.html:1248
+#: templates/controllers.html:1249 templates/controllers.html:1253
 msgid "Failed to update controller"
 msgstr "Koyisekile ukuhlaziya ikhontrola"
 
@@ -9142,11 +9149,11 @@ msgid "Delete game from database"
 msgstr "Cima umdlalo kwi-database"
 
 #: templates/game_detail.html:179 templates/game_detail.html:194
-#: templates/game_detail.html:214 templates/museum/_parts/controllers.html:26
+#: templates/game_detail.html:214 templates/museum/_parts/controllers.html:29
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:95
+#: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:24
-#: templates/museum/gallery_system.html:82
+#: templates/museum/gallery_system.html:86
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Andisa %(name)s"
@@ -17297,19 +17304,12 @@ msgstr "Imidlalo Ephambili engu-10"
 
 #: templates/museum/_parts/top_games.html:28
 #: templates/museum/encyclopedia_system.html:81
-#: templates/museum/gallery_system.html:119
+#: templates/museum/gallery_system.html:125
 msgid "AI suggested"
 msgstr "Icetyiswe yi-AI"
 
-#: templates/museum/_parts/controllers.html:53
-#: templates/museum/encyclopedia_system.html:101
-#: templates/museum/gallery_system.html:96
-msgid "View in 3D"
-msgstr "Jonga nge-3D"
-
-#: templates/museum/_parts/controllers.html:78
-#: templates/museum/encyclopedia_system.html:107
-#: templates/museum/gallery_system.html:103
+#: templates/museum/encyclopedia_system.html:89
+#: templates/museum/gallery_system.html:75 templates/museum/hall_system.html:55
 msgid ""
 "No controllers registered for this system. Add controllers from the "
 "system game list page."
@@ -17317,13 +17317,33 @@ msgstr ""
 "Akukho khontrola zibhalisiweyo zale sistim. Yongeza iikhontrola kwiphepha"
 " loluhlu lwemidlalo yesistim."
 
-#: templates/museum/encyclopedia_system.html:112
-#: templates/museum/gallery_system.html:125
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:56
+#: templates/museum/encyclopedia_system.html:90
+#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:59
+msgid "Peripherals"
+msgstr "Izixhobo ezongezelelweyo"
+
+#: templates/museum/encyclopedia_system.html:90
+#: templates/museum/gallery_system.html:76 templates/museum/hall_system.html:60
+msgid ""
+"No add-ons, memory cards or other peripherals are listed for this system "
+"yet."
+msgstr ""
+"Akukho zixhobo zongezelelweyo, amakhadi enkumbulo okanye ezinye izixhobo "
+"ezidweliswe kule sistim okwangoku."
+
+#: templates/museum/_parts/controllers.html:56
+#: templates/museum/encyclopedia_system.html:106
+#: templates/museum/gallery_system.html:101
+msgid "View in 3D"
+msgstr "Jonga nge-3D"
+
+#: templates/museum/encyclopedia_system.html:118
+#: templates/museum/gallery_system.html:131
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:65
 msgid "In my library"
 msgstr "Kwithala lam"
 
-#: templates/museum/encyclopedia_system.html:117
+#: templates/museum/encyclopedia_system.html:123
 msgid "See also"
 msgstr "Jonga kwakhona"
 
@@ -17389,16 +17409,20 @@ msgstr "Imbali"
 msgid "Exhibit label"
 msgstr "Ileyibhile yesibonisi"
 
-#: templates/museum/gallery_system.html:74
-msgid "Display case: controllers and add-ons"
-msgstr "Ikhabhinethi yokubonisa: iikhontrola nezongezelelo"
+#: templates/museum/gallery_system.html:75
+msgid "Display case: controllers"
+msgstr "Ikhabhinethi yokubonisa: iikhontrola"
 
-#: templates/museum/gallery_system.html:108
+#: templates/museum/gallery_system.html:76
+msgid "Display case: add-ons and peripherals"
+msgstr "Ikhabhinethi yokubonisa: izongezelelo nezixhobo"
+
+#: templates/museum/gallery_system.html:114
 msgid "On show from my library: the top 10"
 msgstr "Kubonisiwe kwithala lam: ezili-10 eziphezulu"
 
-#: templates/museum/gallery_system.html:128
-#: templates/museum/hall_system.html:60
+#: templates/museum/gallery_system.html:134
+#: templates/museum/hall_system.html:69
 msgid "Before and after"
 msgstr "Ngaphambi nangasemva"
 
@@ -17501,23 +17525,23 @@ msgstr "impumelelo,"
 msgid "skipped,"
 msgstr "kutsibiwe,"
 
-#: templates/museum/_parts/controllers.html:9
+#: templates/museum/_parts/controllers.html:12
 msgid "Fetch All Images"
 msgstr "Landa Yonke Imifanekiso"
 
-#: templates/museum/_parts/controllers.html:29
+#: templates/museum/_parts/controllers.html:32
 msgid "Remove background"
 msgstr "Susa okwangasemva"
 
-#: templates/museum/_parts/controllers.html:29
+#: templates/museum/_parts/controllers.html:32
 msgid "Remove BG"
 msgstr "Susa i-BG"
 
-#: templates/museum/_parts/controllers.html:30
+#: templates/museum/_parts/controllers.html:33
 msgid "Search for a new image"
 msgstr "Khangela umfanekiso omtsha"
 
-#: templates/museum/_parts/controllers.html:31
+#: templates/museum/_parts/controllers.html:34
 msgid "Upload your own image"
 msgstr "Layisha owakho umfanekiso"
 
@@ -17734,6 +17758,23 @@ msgstr "Isistim Ayifunyanwanga"
 #: templates/museum/_parts/not_found.html:4
 msgid "The requested system could not be found."
 msgstr "Isistim eceliweyo ayikwazanga ukufunyanwa."
+
+#: templates/museum/_parts/photo_credit.html:5
+#, python-format
+msgid "Photo: %(author)s, %(licence)s."
+msgstr "Ifoto: %(author)s, %(licence)s."
+
+#: templates/museum/_parts/photo_credit.html:5
+msgid "unknown"
+msgstr "akwaziwa"
+
+#: templates/museum/_parts/photo_credit.html:6
+msgid "Photo page"
+msgstr "Iphepha lefoto"
+
+#: templates/museum/_parts/photo_credit.html:13
+msgid "Light gun"
+msgstr "Umpu wokukhanya"
 
 #: templates/museum/_parts/related.html:4
 #, python-format
