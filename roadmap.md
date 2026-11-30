@@ -4220,7 +4220,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-11-25.
 
-- 🚧 [PASS-59-181] **Console museum: three new presentations to choose from (UX, M).**
+- ✅ [PASS-59-181] **Console museum: three new presentations to choose from (UX, M).**
   - **Target**: three mockups of how the console museum could be
     presented, by Claude's own design; the user picks one.
   - **Mockups**: `docs/mockups/museum/`. Building waits for the pick.
@@ -4290,6 +4290,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   strings); the changelog line for the shipped museum + views in every
   locale; browser check incl. the Systems page note. Controllers and
   peripherals research running: PASS-59-350. 3D for all: PASS-59-351.
+  Shipped 2026-11-30: 692e47ff (Hall + view switch + shared parts), 231e996f
+  (Gallery), 8dec685e (Encyclopedia), a28719de (translations, changelog in
+  all 20 locales). trademark_notice() on every museum page; 3D credits
+  name the trademark owners. Browser walk on a :5001 scratch copy, desktop
+  and 375px: no overflow, no console errors; 3D tab, compare (4th tick
+  refused), view remembered, gallery order all checked. Left out, as
+  planned: the Models tab (needs per-model data; not filed yet). The
+  Mega Drive's stored rival is "PC Engine"; the user may want the SNES.
   **Layman:** Three new looks for the console museum to choose from.
   Kind: implement.
 
