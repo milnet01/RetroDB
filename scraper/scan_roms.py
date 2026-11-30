@@ -290,6 +290,10 @@ def scan_roms():
     
     conn.commit()
     conn.close()
+
+    # PASS-59-181 — a console the scan added gets its shipped museum page.
+    from services.museum_seed import apply_museum_seed_at
+    apply_museum_seed_at(config.DB_PATH)
     
     logger.info("=" * 60)
     logger.info("ROM scan complete")

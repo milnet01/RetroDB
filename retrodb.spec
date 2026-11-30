@@ -138,6 +138,8 @@ DATAS = [
     ('static/images/ratings', 'static/images/ratings'),
     ('static/images/systems', 'static/images/systems'),
     ('static/images/avatars', 'static/images/avatars'),
+    # The museum's controller photos, named in data/museum_seed.json (PASS-59-181).
+    ('static/images/controllers', 'static/images/controllers'),
     # Turnable 3D consoles and controllers for the museum (PASS-59-345).
     ('static/models', 'static/models'),
     # App icons beside per-user PSN trophy art (build_dist.INCLUDE_IMAGE_FILES).
@@ -168,6 +170,9 @@ DATAS = [
     # Emulator definitions seeded into a fresh database at startup
     # (app.py); without it a standalone install has no emulators (PASS-59-123).
     ('data/emulator_seeds.json', 'data'),
+    # PASS-59-181 — the museum shipped with the app, filled into a new
+    # database at startup (services/museum_seed.py).
+    ('data/museum_seed.json', 'data'),
     # PASS-59-326 — the console colours a built 3D box's spine is printed in;
     # without it every generated spine falls back to grey.
     ('services/box3d/case_colors.json', 'services/box3d'),

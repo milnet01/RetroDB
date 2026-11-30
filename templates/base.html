@@ -245,7 +245,7 @@
         {% endif %}
         <!-- About Modal: outside <nav>, whose backdrop-filter would make it the
          containing block for this fixed overlay and clip it to the sidebar -->
-        {% from "_macros/legal_disclaimer.html" import legal_disclaimer %}
+        {% from "_macros/legal_disclaimer.html" import legal_disclaimer, trademark_notice %}
         <div class="about-modal-overlay" id="aboutModalOverlay" data-on-click="hideAboutModal" data-self-only data-focus-trap data-focus-trap-content=".about-modal" data-focus-trap-onescape="hideAboutModal">
             <div class="about-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
                 <div class="about-modal-header">
@@ -273,6 +273,7 @@
                         <div class="about-item about-description">
                             <span class="about-label">{{ _('Disclaimer') }}</span>
                             {{ legal_disclaimer('about-value') }}
+                            {{ trademark_notice('about-value') }}
                         </div>
                     </div>
                     <div class="about-links">

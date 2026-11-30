@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
+{% from "_macros/legal_disclaimer.html" import trademark_notice %}
 
 {% block title %}Gaming Systems - RetroDB{% endblock %}
 
@@ -126,6 +127,7 @@
         </div>
     </div>
 </div>
+{{ trademark_notice('text-muted text-sm mt-lg') }}
 </div>
 {% endblock %}
 

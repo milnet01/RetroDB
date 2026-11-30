@@ -1950,6 +1950,11 @@ try:
 except Exception as _e:
     logger.error(f"Emulator seed failed: {_e}", exc_info=True)
 
+# PASS-59-181 — fill the museum from the copy shipped with the app
+# (fill-only; never raises).
+from services.museum_seed import apply_museum_seed_at
+apply_museum_seed_at(config.DB_PATH)
+
 # Pass 41.1.C — surface accounts whose password_hash is below the current
 # OWASP floor (PBKDF2_ITERATIONS).  needs_rehash() only fires on the next
 # successful login, so dormant accounts retain pre-bump 100k-iteration

@@ -51,12 +51,13 @@ database/backups/
 logs/*.log
 
 # Scraped/user-uploaded media (downloaded during use).
-# Whitelist matches build_dist.py INCLUDE_IMAGE_DIRS: hardware, ratings, systems, avatars.
+# Whitelist matches build_dist.py INCLUDE_IMAGE_DIRS: hardware, ratings, systems, avatars, controllers.
 static/images/*
 !static/images/hardware/
 !static/images/ratings/
 !static/images/systems/
 !static/images/avatars/
+!static/images/controllers/
 !static/images/placeholder.png
 # App icons beside per-user PSN trophy art; mirrors build_dist.py INCLUDE_IMAGE_FILES.
 !static/images/trophies/

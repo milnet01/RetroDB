@@ -94,8 +94,9 @@ EXCLUDE_EXTENSIONS = {'.db', '.db-journal', '.db-wal', '.db-shm', '.log', '.pyc'
 
 # Scraped/runtime media (excluded from distribution)
 # static/videos/ is a top-level directory under static/
-# static/images/ uses a whitelist — only hardware, ratings, systems, avatars are included
-INCLUDE_IMAGE_DIRS = {'hardware', 'ratings', 'systems', 'avatars'}
+# static/images/ uses a whitelist — only the INCLUDE_IMAGE_DIRS below are included
+# controllers: the museum's controller photos ship with it (PASS-59-181).
+INCLUDE_IMAGE_DIRS = {'hardware', 'ratings', 'systems', 'avatars', 'controllers'}
 # App icons living in a dir that is otherwise per-user downloads:
 # static/images/trophies/ also holds each user's PSN trophy art.
 # Mirrored in .gitignore and retrodb.spec.
