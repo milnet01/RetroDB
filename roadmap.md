@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=348 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=349 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4246,6 +4246,29 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   family line from maker + generation. No spec (spec-format §1: one subsystem; new
   nullable columns nothing else reads; the per-person choice mirrors
   the screen-lines setting). Build one view at a time.
+  State, 2026-11-30 (session break). Committed: 41ab350d (migration
+  051 facts, save_museum_content, fill_missing_facts, POST
+  /api/museum/facts/<id>, user_settings.museum_view) and 1702221d
+  (services/museum_views.py). UNCOMMITTED in the tree, tests green
+  (190): routes/museum.py renders museum/<view>.html and
+  museum/<view>_system.html (_museum_view, _museum_entries,
+  _library_stats; console page gets entry, life, family, before, after,
+  rival, library); templates moved to templates/museum/hall.html and
+  hall_system.html, shared pieces in templates/museum/_parts/ (history,
+  specs, top_games, controllers, dialogs, view_switch, facts_editor);
+  museum.js: data-museum-group/data-museum-item filter, setMuseumView,
+  showHardwareTab, showInlineModel, facts editor; hardware-model.js
+  show(url, {spin, focus}); lifespan_chart in museum_views (pass
+  chart= from the route); empty static/css/pages/museum-views.css in
+  build_css.py. Not done: hall.html must add view_switch, chart,
+  genbar, data-museum-group/item, game counts; hall_system.html must
+  add facts list, life timeline, In my library tab, before/after/rival
+  links, Photo/3D tabs, Edit facts button + facts_editor include;
+  gallery.html, gallery_system.html, encyclopedia.html,
+  encyclopedia_system.html (until they exist ?view=gallery fails); CSS;
+  i18n + all-locale translations; changelog line in every locale;
+  browser check desktop + 375px; push. Models tab left out (needs new
+  data; offer as its own item).
   **Layman:** Three new looks for the console museum to choose from.
   Kind: implement.
 
@@ -4536,6 +4559,19 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** RetroDB copies the covers RetroArch is missing into RetroArch's own folders, so its menus show them without renaming any ROM.
   Kind: feature.
   Source: user-request-2026-11-30 via retroarch session.
+
+- 📋 [PASS-59-349] **3D box: with no manual scan, the downloaded manual's own pages make the booklet (enhancement, M).**
+  User, 2026-11-30. Today static/js/box-viewer.js draws the booklet
+  only from a box_scans 'manual' scan (firstOf(scans, 'manual')); with
+  none, there is no booklet (a PS2 case shows its memory-card holder).
+  Idea: where the game's `manual` media file exists, use its first page
+  as the booklet's front (and its last page as the back, if wanted).
+  Open: the manual's file formats (PDF and others) and how a page
+  becomes a picture on the server; whether it is made once and stored
+  like the box faces; that a scan still wins when one arrives.
+  **Layman:** When a scrape found the game's manual but no photo of its cover, the 3D box shows the manual's first page as the booklet in the case.
+  Kind: enhancement.
+  Source: user-request-2026-11-30.
 
 ## Desktop milestone 1 — browse and play
 
