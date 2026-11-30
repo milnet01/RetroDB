@@ -4448,6 +4448,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (one per helper batch). Then: migration (catalog_key, kind, edited,
   photo credit), museum_seed update, Controllers page edit marks,
   museum Peripherals tab, export, photos, translations, changelog.
+  Research pass 1 done, 2026-11-30: periph_0..7.json cover all 191
+  folders, 921 new items, 226 with a free Commons photo (URL, page,
+  licence, author from the Commons API; nothing downloaded), 78 resting
+  partly on the helper's memory (source "knowledge"; check them).
+  Known faults to fix while merging: cross-console items filed under the
+  wrong system (NES Zapper / Power Glove / R.O.B. under fds); duplicates
+  across folders and against existing names (Capcom/Hori pads, Neo Geo
+  stick, Sega multitaps); dos and pc identical; Game Boy Player and Super
+  Game Boy listed as adapters; some photos matched by caption or file name
+  only (TRS-80 keyboard, Thomson light pen, Game.com cable, Xbox 360 colour
+  variants); 5 Commons licences unchecked (rate-limited). Gaps for pass 2:
+  long articles read only to ~100k chars; Wikipedia only (no Sega Retro and
+  similar fan wikis); Japanese computers (FM-7, X1, X68000, PC-88/98)
+  need Japanese Wikipedia; most items still need a photo search. Helper
+  scratch: p1w/, p2work/, mk6.py, cq6.py (delete after merging).
   **Layman:** The museum lists every controller and add-on each console and computer had, with photos, and RetroDB updates can correct them.
   Kind: feature.
   Source: user-request-2026-11-30.
