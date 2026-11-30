@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 14:52+0200\n"
+"POT-Creation-Date: 2026-11-30 08:08+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -168,8 +168,8 @@ msgstr "データが指定されていません"
 msgid "You must accept the license and terms before completing setup"
 msgstr "セットアップを完了するには、ライセンスと利用規約に同意する必要があります"
 
-#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:521
-#: routes/auth.py:567 templates/force_change_password.html:49
+#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:525
+#: routes/auth.py:571 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:478
 msgid "Password must be at least 12 characters"
@@ -227,8 +227,8 @@ msgid "Could not fetch achievement data"
 msgstr "実績データを取得できませんでした"
 
 #: routes/achievements.py:338 routes/controllers.py:431
-#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:399
-#: routes/ra_sync.py:105 routes/systems.py:106
+#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:401
+#: routes/museum.py:472 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "システムが見つかりません"
 
@@ -498,7 +498,7 @@ msgstr "自分のアカウントは削除できません"
 msgid "Cannot delete the last admin user"
 msgstr "最後の管理者ユーザーは削除できません"
 
-#: routes/auth.py:376 routes/auth.py:497 routes/auth.py:554
+#: routes/auth.py:376 routes/auth.py:501 routes/auth.py:558
 msgid "Not logged in"
 msgstr "ログインしていません"
 
@@ -522,58 +522,58 @@ msgstr "ロケールが無効です"
 msgid "Invalid theme"
 msgstr "無効なテーマです"
 
-#: routes/auth.py:444
+#: routes/auth.py:444 routes/auth.py:449
 msgid "Invalid value"
 msgstr "無効な値です"
 
-#: routes/auth.py:453
+#: routes/auth.py:457
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "通知時間は1〜60の整数秒で指定してください。"
 
-#: routes/auth.py:461
+#: routes/auth.py:465
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "無効な RPCS3 トロフィーフォルダーです: %(reason)s"
 
-#: routes/auth.py:509
+#: routes/auth.py:513
 msgid "Too many attempts. Please try again later."
 msgstr "試行回数が多すぎます。しばらくしてから再度お試しください。"
 
-#: routes/auth.py:516 routes/auth.py:563
+#: routes/auth.py:520 routes/auth.py:567
 msgid "New password is required"
 msgstr "新しいパスワードが必要です"
 
-#: routes/auth.py:527
+#: routes/auth.py:531
 msgid "Current password is incorrect"
 msgstr "現在のパスワードが正しくありません"
 
-#: routes/auth.py:557
+#: routes/auth.py:561
 msgid "Password change not required"
 msgstr "パスワードの変更は不要です"
 
-#: routes/auth.py:611
+#: routes/auth.py:615
 msgid "No file provided"
 msgstr "ファイルが指定されていません"
 
-#: routes/auth.py:615 routes/museum.py:676
+#: routes/auth.py:619 routes/museum.py:713
 msgid "No file selected"
 msgstr "ファイルが選択されていません"
 
-#: routes/auth.py:620
+#: routes/auth.py:624
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "ファイル形式が無効です。許可される形式: jpg、png、gif、webp"
 
-#: routes/auth.py:625
+#: routes/auth.py:629
 msgid "File too large. Maximum size is 2MB"
 msgstr "ファイルが大きすぎます。最大サイズは2MBです"
 
-#: routes/auth.py:640
+#: routes/auth.py:644
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "アバターのアップロードにはPillowが必要です。運用担当者にプロジェクトの依存パッケージのインストールを依頼してください。"
 
-#: routes/auth.py:656 routes/museum.py:708
+#: routes/auth.py:660 routes/museum.py:745
 msgid "Invalid image file"
 msgstr "画像ファイルが無効です"
 
@@ -776,8 +776,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "コントローラー「%(name)s」はすでに存在します"
 
 #: routes/controllers.py:309 routes/controllers.py:351
-#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:593
-#: routes/museum.py:669 routes/museum.py:739
+#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:630
+#: routes/museum.py:706 routes/museum.py:776
 msgid "Controller not found"
 msgstr "コントローラーが見つかりません"
 
@@ -1192,66 +1192,80 @@ msgstr "先にMAMEリストを選んでください。"
 msgid "MAME Names is already running."
 msgstr "MAME名の取得はすでに実行中です。"
 
-#: routes/museum.py:403 routes/scraper.py:811
+#: routes/museum.py:405 routes/scraper.py:811
 msgid "No AI provider configured"
 msgstr "AIプロバイダーが設定されていません"
 
-#: routes/museum.py:416
+#: routes/museum.py:418
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "不明なプロバイダーです: %(provider)s"
 
-#: routes/museum.py:427
+#: routes/museum.py:429
 msgid "Empty AI response"
 msgstr "AIの応答が空です"
 
-#: routes/museum.py:434
+#: routes/museum.py:436
 msgid "No usable content in AI response"
 msgstr "AIの応答に利用可能な内容がありません"
 
-#: routes/museum.py:616
+#: routes/museum.py:478
+#, python-format
+msgid "The year must be between %(low)d and %(high)d."
+msgstr ""
+
+#: routes/museum.py:482
+msgid "Units sold must be a whole number."
+msgstr ""
+
+#: routes/museum.py:487
+#, python-format
+msgid "Keep this to %(limit)d characters."
+msgstr ""
+
+#: routes/museum.py:653
 msgid "Could not find a suitable image for this controller"
 msgstr "このコントローラーに適した画像が見つかりませんでした"
 
-#: routes/museum.py:633
+#: routes/museum.py:670
 msgid "No controllers found"
 msgstr "コントローラーが見つかりません"
 
-#: routes/museum.py:636
+#: routes/museum.py:673
 msgid "An image fetch is already running"
 msgstr "画像の取得はすでに実行中です"
 
-#: routes/museum.py:672
+#: routes/museum.py:709
 msgid "No image file provided"
 msgstr "画像ファイルが指定されていません"
 
-#: routes/museum.py:688
+#: routes/museum.py:725
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "ファイルが大きすぎます（%(size)s MB）。最大は%(max)s MBです。"
 
-#: routes/museum.py:698
+#: routes/museum.py:735
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "ファイルが大きすぎます（%(max)s MB超）。"
 
-#: routes/museum.py:701
+#: routes/museum.py:738
 msgid "File is too small"
 msgstr "ファイルが小さすぎます"
 
-#: routes/museum.py:719
+#: routes/museum.py:756
 msgid "Failed to process image"
 msgstr "画像の処理に失敗しました"
 
-#: routes/museum.py:742
+#: routes/museum.py:779
 msgid "No image to process"
 msgstr "処理する画像がありません"
 
-#: routes/museum.py:746
+#: routes/museum.py:783
 msgid "Image file not found"
 msgstr "画像ファイルが見つかりません"
 
-#: routes/museum.py:756 routes/museum.py:760 services/js_i18n_strings.py:667
+#: routes/museum.py:793 routes/museum.py:797 services/js_i18n_strings.py:667
 msgid "Background removal failed"
 msgstr "背景の削除に失敗しました"
 

@@ -17,7 +17,7 @@ from services.database import query, execute, get_db_with_context
 from services.api_helpers import handle_api_errors, success, error, json_body, text_field
 from scraper.ss_regions import LANGUAGE_REGIONS
 from services.i18n import selectable_locales
-from services.settings_validators import ALLOWED_THEMES, validate_settings_value
+from services.settings_validators import ALLOWED_THEMES, MUSEUM_VIEWS, validate_settings_value
 from services.auth import (
     hash_password, verify_password, needs_rehash, get_user_settings,
     admin_required, login_required, has_permission, VALID_ROLES, session_stamp,
@@ -402,7 +402,7 @@ def api_user_settings():
         'rpcs3_trophy_path', 'ra_username', 'ra_api_key', 'theme_preference',
         'items_per_page', 'psn_username', 'psn_npsso', 'timezone',
         'locale_preference', 'steam_api_key', 'steam_id', 'notification_timeouts',
-        'read_languages', 'hide_scanlines',
+        'read_languages', 'hide_scanlines', 'museum_view',
     ]
 
     # The languages boxes and titles are chosen in; only people who scrape
@@ -443,6 +443,10 @@ def api_user_settings():
         if not isinstance(data['hide_scanlines'], bool):
             return error(_('Invalid value'), code=422, field='hide_scanlines')
         data['hide_scanlines'] = int(data['hide_scanlines'])
+
+    # PASS-59-181 — the museum view this person picked.
+    if 'museum_view' in data and data['museum_view'] not in MUSEUM_VIEWS:
+        return error(_('Invalid value'), code=422, field='museum_view')
 
     # PASS-59-311 — a person's own message times, held to the household
     # setting's rules; the column stores them as JSON.

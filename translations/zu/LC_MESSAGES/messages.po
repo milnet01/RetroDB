@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 14:52+0200\n"
+"POT-Creation-Date: 2026-11-30 08:08+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -175,8 +175,8 @@ msgstr "Ayikho idatha enikeziwe"
 msgid "You must accept the license and terms before completing setup"
 msgstr "Kufanele wamukele ilayisense nemigomo ngaphambi kokuqeda ukusetha"
 
-#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:521
-#: routes/auth.py:567 templates/force_change_password.html:49
+#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:525
+#: routes/auth.py:571 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:478
 msgid "Password must be at least 12 characters"
@@ -236,8 +236,8 @@ msgid "Could not fetch achievement data"
 msgstr "Ayikwazanga ukulanda idatha yezimpumelelo"
 
 #: routes/achievements.py:338 routes/controllers.py:431
-#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:399
-#: routes/ra_sync.py:105 routes/systems.py:106
+#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:401
+#: routes/museum.py:472 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "Isistimu ayitholakali"
 
@@ -507,7 +507,7 @@ msgstr "Awukwazi ukususa i-akhawunti yakho"
 msgid "Cannot delete the last admin user"
 msgstr "Awukwazi ukususa umsebenzisi wokugcina ongumlawuli"
 
-#: routes/auth.py:376 routes/auth.py:497 routes/auth.py:554
+#: routes/auth.py:376 routes/auth.py:501 routes/auth.py:558
 msgid "Not logged in"
 msgstr "Awungenanga"
 
@@ -531,54 +531,54 @@ msgstr "I-locale engavumelekile"
 msgid "Invalid theme"
 msgstr "Itimu engavumelekile"
 
-#: routes/auth.py:444
+#: routes/auth.py:444 routes/auth.py:449
 msgid "Invalid value"
 msgstr "Inani elingavumelekile"
 
-#: routes/auth.py:453
+#: routes/auth.py:457
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr ""
 "Izikhathi zezaziso kumele zibe yizingxenye zesekhondi eziphelele ezisuka "
 "ku-1 kuya ku-60."
 
-#: routes/auth.py:461
+#: routes/auth.py:465
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Ifolda yezindondo ze-RPCS3 engavumelekile: %(reason)s"
 
-#: routes/auth.py:509
+#: routes/auth.py:513
 msgid "Too many attempts. Please try again later."
 msgstr "Imizamo eminingi kakhulu. Sicela uzame futhi kamuva."
 
-#: routes/auth.py:516 routes/auth.py:563
+#: routes/auth.py:520 routes/auth.py:567
 msgid "New password is required"
 msgstr "Kudingeka iphasiwedi elisha"
 
-#: routes/auth.py:527
+#: routes/auth.py:531
 msgid "Current password is incorrect"
 msgstr "Iphasiwedi lamanje alilungile"
 
-#: routes/auth.py:557
+#: routes/auth.py:561
 msgid "Password change not required"
 msgstr "Ukushintsha iphasiwedi akudingeki"
 
-#: routes/auth.py:611
+#: routes/auth.py:615
 msgid "No file provided"
 msgstr "Alikho ifayela elinikeziwe"
 
-#: routes/auth.py:615 routes/museum.py:676
+#: routes/auth.py:619 routes/museum.py:713
 msgid "No file selected"
 msgstr "Alikho ifayela elikhethiwe"
 
-#: routes/auth.py:620
+#: routes/auth.py:624
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Uhlobo lwefayela olungavumelekile. Okuvunyelwe: jpg, png, gif, webp"
 
-#: routes/auth.py:625
+#: routes/auth.py:629
 msgid "File too large. Maximum size is 2MB"
 msgstr "Ifayela likhulu kakhulu. Usayizi omkhulu ngu-2MB"
 
-#: routes/auth.py:640
+#: routes/auth.py:644
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -586,7 +586,7 @@ msgstr ""
 "Ukulayisha kwe-avatar kudinga i-Pillow; sicela ucele umqhubi ukuba afake "
 "izidingo zephrojekthi."
 
-#: routes/auth.py:656 routes/museum.py:708
+#: routes/auth.py:660 routes/museum.py:745
 msgid "Invalid image file"
 msgstr "Ifayela lesithombe elingavumelekile"
 
@@ -791,8 +791,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Isilawuli \"%(name)s\" sesivele sikhona"
 
 #: routes/controllers.py:309 routes/controllers.py:351
-#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:593
-#: routes/museum.py:669 routes/museum.py:739
+#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:630
+#: routes/museum.py:706 routes/museum.py:776
 msgid "Controller not found"
 msgstr "Isilawuli asitholakali"
 
@@ -1222,66 +1222,80 @@ msgstr "Qala ngokukhetha uhlu lwe-MAME."
 msgid "MAME Names is already running."
 msgstr "I-MAME Names isivele isebenza."
 
-#: routes/museum.py:403 routes/scraper.py:811
+#: routes/museum.py:405 routes/scraper.py:811
 msgid "No AI provider configured"
 msgstr "Akukho mhlinzeki we-AI olungiselelwe"
 
-#: routes/museum.py:416
+#: routes/museum.py:418
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Umhlinzeki ongaziwa: %(provider)s"
 
-#: routes/museum.py:427
+#: routes/museum.py:429
 msgid "Empty AI response"
 msgstr "Impendulo ye-AI engenalutho"
 
-#: routes/museum.py:434
+#: routes/museum.py:436
 msgid "No usable content in AI response"
 msgstr "Akukho okuqukethwe okusebenzisekayo empendulweni ye-AI"
 
-#: routes/museum.py:616
+#: routes/museum.py:478
+#, python-format
+msgid "The year must be between %(low)d and %(high)d."
+msgstr ""
+
+#: routes/museum.py:482
+msgid "Units sold must be a whole number."
+msgstr ""
+
+#: routes/museum.py:487
+#, python-format
+msgid "Keep this to %(limit)d characters."
+msgstr ""
+
+#: routes/museum.py:653
 msgid "Could not find a suitable image for this controller"
 msgstr "Ayikwazanga ukuthola isithombe esifanele lesi silawuli"
 
-#: routes/museum.py:633
+#: routes/museum.py:670
 msgid "No controllers found"
 msgstr "Akukho zilawuli ezitholakele"
 
-#: routes/museum.py:636
+#: routes/museum.py:673
 msgid "An image fetch is already running"
 msgstr "Ukulanda izithombe sekuvele kuyaqhubeka"
 
-#: routes/museum.py:672
+#: routes/museum.py:709
 msgid "No image file provided"
 msgstr "Alikho ifayela lesithombe elinikeziwe"
 
-#: routes/museum.py:688
+#: routes/museum.py:725
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Ifayela likhulu kakhulu (%(size)s MB). Ubukhulu obukhulu ngu-%(max)s MB."
 
-#: routes/museum.py:698
+#: routes/museum.py:735
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Ifayela likhulu kakhulu (> %(max)s MB)."
 
-#: routes/museum.py:701
+#: routes/museum.py:738
 msgid "File is too small"
 msgstr "Ifayela lincane kakhulu"
 
-#: routes/museum.py:719
+#: routes/museum.py:756
 msgid "Failed to process image"
 msgstr "Yehlulekile ukucubungula isithombe"
 
-#: routes/museum.py:742
+#: routes/museum.py:779
 msgid "No image to process"
 msgstr "Asikho isithombe esizocutshungulwa"
 
-#: routes/museum.py:746
+#: routes/museum.py:783
 msgid "Image file not found"
 msgstr "Ifayela lesithombe alitholakali"
 
-#: routes/museum.py:756 routes/museum.py:760 services/js_i18n_strings.py:667
+#: routes/museum.py:793 routes/museum.py:797 services/js_i18n_strings.py:667
 msgid "Background removal failed"
 msgstr "Ukukhishwa kwesizinda kwehlulekile"
 

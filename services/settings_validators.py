@@ -25,6 +25,8 @@ _ALLOWED_THEMES = {
 # Public name for the per-user theme (Pass 59.38): routes/auth.py validates
 # user_settings.theme_preference against it and app.py re-checks on read.
 ALLOWED_THEMES = frozenset(_ALLOWED_THEMES)
+# PASS-59-181 — the museum views a person can pick; the first is the default.
+MUSEUM_VIEWS = ('hall', 'gallery', 'encyclopedia')
 _ALLOWED_RATING_SYSTEMS = {
     'esrb', 'pegi', 'cero', 'usk', 'acb', 'fpb', 'grac', 'classind', 'china',
 }

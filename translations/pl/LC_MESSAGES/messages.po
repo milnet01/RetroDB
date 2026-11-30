@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-27 14:52+0200\n"
+"POT-Creation-Date: 2026-11-30 08:08+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -180,8 +180,8 @@ msgstr "Nie podano danych"
 msgid "You must accept the license and terms before completing setup"
 msgstr "Aby ukończyć konfigurację, musisz zaakceptować licencję i warunki"
 
-#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:521
-#: routes/auth.py:567 templates/force_change_password.html:49
+#: app.py:1797 routes/auth.py:217 routes/auth.py:275 routes/auth.py:525
+#: routes/auth.py:571 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:478
 msgid "Password must be at least 12 characters"
@@ -241,8 +241,8 @@ msgid "Could not fetch achievement data"
 msgstr "Nie udało się pobrać danych osiągnięć"
 
 #: routes/achievements.py:338 routes/controllers.py:431
-#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:399
-#: routes/ra_sync.py:105 routes/systems.py:106
+#: routes/controllers.py:483 routes/museum.py:323 routes/museum.py:401
+#: routes/museum.py:472 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "Nie znaleziono systemu"
 
@@ -514,7 +514,7 @@ msgstr "Nie można usunąć własnego konta"
 msgid "Cannot delete the last admin user"
 msgstr "Nie można usunąć ostatniego administratora"
 
-#: routes/auth.py:376 routes/auth.py:497 routes/auth.py:554
+#: routes/auth.py:376 routes/auth.py:501 routes/auth.py:558
 msgid "Not logged in"
 msgstr "Nie jesteś zalogowany"
 
@@ -538,52 +538,52 @@ msgstr "Nieprawidłowe ustawienia regionalne"
 msgid "Invalid theme"
 msgstr "Nieprawidłowy motyw"
 
-#: routes/auth.py:444
+#: routes/auth.py:444 routes/auth.py:449
 msgid "Invalid value"
 msgstr "Nieprawidłowa wartość"
 
-#: routes/auth.py:453
+#: routes/auth.py:457
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "Czas powiadomień musi być podany w pełnych sekundach, od 1 do 60."
 
-#: routes/auth.py:461
+#: routes/auth.py:465
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Nieprawidłowy folder trofeów RPCS3: %(reason)s"
 
-#: routes/auth.py:509
+#: routes/auth.py:513
 msgid "Too many attempts. Please try again later."
 msgstr "Zbyt wiele prób. Spróbuj ponownie później."
 
-#: routes/auth.py:516 routes/auth.py:563
+#: routes/auth.py:520 routes/auth.py:567
 msgid "New password is required"
 msgstr "Nowe hasło jest wymagane"
 
-#: routes/auth.py:527
+#: routes/auth.py:531
 msgid "Current password is incorrect"
 msgstr "Bieżące hasło jest nieprawidłowe"
 
-#: routes/auth.py:557
+#: routes/auth.py:561
 msgid "Password change not required"
 msgstr "Zmiana hasła nie jest wymagana"
 
-#: routes/auth.py:611
+#: routes/auth.py:615
 msgid "No file provided"
 msgstr "Nie podano pliku"
 
-#: routes/auth.py:615 routes/museum.py:676
+#: routes/auth.py:619 routes/museum.py:713
 msgid "No file selected"
 msgstr "Nie wybrano pliku"
 
-#: routes/auth.py:620
+#: routes/auth.py:624
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Nieprawidłowy typ pliku. Dozwolone: jpg, png, gif, webp"
 
-#: routes/auth.py:625
+#: routes/auth.py:629
 msgid "File too large. Maximum size is 2MB"
 msgstr "Plik jest zbyt duży. Maksymalny rozmiar to 2MB"
 
-#: routes/auth.py:640
+#: routes/auth.py:644
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -591,7 +591,7 @@ msgstr ""
 "Przesyłanie awatarów wymaga biblioteki Pillow; poproś administratora o "
 "zainstalowanie wymaganych zależności projektu."
 
-#: routes/auth.py:656 routes/museum.py:708
+#: routes/auth.py:660 routes/museum.py:745
 msgid "Invalid image file"
 msgstr "Nieprawidłowy plik obrazu"
 
@@ -794,8 +794,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Kontroler „%(name)s” już istnieje"
 
 #: routes/controllers.py:309 routes/controllers.py:351
-#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:593
-#: routes/museum.py:669 routes/museum.py:739
+#: routes/controllers.py:438 routes/controllers.py:489 routes/museum.py:630
+#: routes/museum.py:706 routes/museum.py:776
 msgid "Controller not found"
 msgstr "Nie znaleziono kontrolera"
 
@@ -1222,66 +1222,80 @@ msgstr "Najpierw wybierz listę MAME."
 msgid "MAME Names is already running."
 msgstr "MAME Names już działa."
 
-#: routes/museum.py:403 routes/scraper.py:811
+#: routes/museum.py:405 routes/scraper.py:811
 msgid "No AI provider configured"
 msgstr "Nie skonfigurowano dostawcy AI"
 
-#: routes/museum.py:416
+#: routes/museum.py:418
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Nieznany dostawca: %(provider)s"
 
-#: routes/museum.py:427
+#: routes/museum.py:429
 msgid "Empty AI response"
 msgstr "Pusta odpowiedź AI"
 
-#: routes/museum.py:434
+#: routes/museum.py:436
 msgid "No usable content in AI response"
 msgstr "Brak użytecznej zawartości w odpowiedzi AI"
 
-#: routes/museum.py:616
+#: routes/museum.py:478
+#, python-format
+msgid "The year must be between %(low)d and %(high)d."
+msgstr ""
+
+#: routes/museum.py:482
+msgid "Units sold must be a whole number."
+msgstr ""
+
+#: routes/museum.py:487
+#, python-format
+msgid "Keep this to %(limit)d characters."
+msgstr ""
+
+#: routes/museum.py:653
 msgid "Could not find a suitable image for this controller"
 msgstr "Nie udało się znaleźć odpowiedniego obrazu dla tego kontrolera"
 
-#: routes/museum.py:633
+#: routes/museum.py:670
 msgid "No controllers found"
 msgstr "Nie znaleziono kontrolerów"
 
-#: routes/museum.py:636
+#: routes/museum.py:673
 msgid "An image fetch is already running"
 msgstr "Pobieranie obrazów już trwa"
 
-#: routes/museum.py:672
+#: routes/museum.py:709
 msgid "No image file provided"
 msgstr "Nie podano pliku obrazu"
 
-#: routes/museum.py:688
+#: routes/museum.py:725
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Plik jest zbyt duży (%(size)s MB). Maksimum to %(max)s MB."
 
-#: routes/museum.py:698
+#: routes/museum.py:735
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Plik jest zbyt duży (> %(max)s MB)."
 
-#: routes/museum.py:701
+#: routes/museum.py:738
 msgid "File is too small"
 msgstr "Plik jest zbyt mały"
 
-#: routes/museum.py:719
+#: routes/museum.py:756
 msgid "Failed to process image"
 msgstr "Nie udało się przetworzyć obrazu"
 
-#: routes/museum.py:742
+#: routes/museum.py:779
 msgid "No image to process"
 msgstr "Brak obrazu do przetworzenia"
 
-#: routes/museum.py:746
+#: routes/museum.py:783
 msgid "Image file not found"
 msgstr "Nie znaleziono pliku obrazu"
 
-#: routes/museum.py:756 routes/museum.py:760 services/js_i18n_strings.py:667
+#: routes/museum.py:793 routes/museum.py:797 services/js_i18n_strings.py:667
 msgid "Background removal failed"
 msgstr "Nie udało się usunąć tła"
 

@@ -75,6 +75,7 @@ MIGRATIONS = [
     '048_play_sessions',
     '049_games_sales_all_platforms',
     '050_bulk_scrape_outcomes',
+    '051_system_museum_facts',
 ]
 
 

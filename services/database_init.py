@@ -163,6 +163,9 @@ def ensure_user_tables():
             # PASS-59-342 — 1 hides the scan lines over every page for this
             # person, on every device; 0 (the default) shows them.
             ('hide_scanlines', "INTEGER DEFAULT 0"),
+            # PASS-59-181 — the museum view this person chose: hall, gallery
+            # or encyclopedia (services/settings_validators.py MUSEUM_VIEWS).
+            ('museum_view', "TEXT DEFAULT 'hall'"),
         ):
             _add_column_if_missing(cursor, 'user_settings', _col, _defn)
 

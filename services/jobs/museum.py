@@ -292,8 +292,23 @@ class MuseumGenerateJob:
                         (system_id,)
                     ).fetchone()
                     if existing:
-                        with self._lock:
-                            self.skipped_count += 1
+                        # PASS-59-181 — a history written before the console
+                        # facts existed gets them alone; its text is kept.
+                        try:
+                            filled = fill_missing_facts(
+                                conn, system_id, system_name, SYSTEM_SPECS.get(folder, {}),
+                                call_fn, api_key, model, call_kwargs)
+                        except Exception as e:
+                            logger.warning(f"Museum: facts for {system_name} failed: {e}")
+                            filled = False
+                        if filled:
+                            conn.commit()
+                            with self._lock:
+                                self.success_count += 1
+                            shutdown_requested.wait(1.5)
+                        else:
+                            with self._lock:
+                                self.skipped_count += 1
                         continue
 
                 # Get specs for prompt context
@@ -329,18 +344,8 @@ class MuseumGenerateJob:
                         system_id, system_name, call_fn, api_key, model, conn, call_kwargs
                     )
 
-                    # Upsert into system_museum
-                    now = datetime.now(timezone.utc).isoformat()
-                    c.execute("""
-                        INSERT INTO system_museum (system_id, history, summary, top_games, generated_at, generated_by)
-                        VALUES (?, ?, ?, ?, ?, ?)
-                        ON CONFLICT(system_id) DO UPDATE SET
-                            history = excluded.history,
-                            summary = excluded.summary,
-                            top_games = excluded.top_games,
-                            generated_at = excluded.generated_at,
-                            generated_by = excluded.generated_by
-                    """, (system_id, history, summary, top_games_json, now, provider))
+                    save_museum_content(conn, system_id, history, summary, top_games_json,
+                                        provider, clean_museum_facts(data))
                     conn.commit()
 
                     with self._lock:
@@ -441,6 +446,31 @@ class MuseumGenerateJob:
         return json.dumps(top_games) if top_games else '[]'
 
 
+# PASS-59-181 — the console facts, asked for in the full prompt and alone.
+_FACT_FIELDS_PROMPT = """\
+- "discontinued": The year the system stopped being made, as a number, or null if it is still made or you are not sure.
+- "units_sold": Units sold worldwide, as a whole number, or null if you are not sure.
+- "launch_price": The launch price in its main market with the currency, such as "US$199", or null if you are not sure.
+- "rival": The name of its main competitor at the time, or null if it had none.
+"""
+
+
+def _build_facts_prompt(system_name, specs):
+    """Ask for the console facts alone, for a console whose history exists."""
+    specs_context = "".join(f"\n  {key}: {val}" for key, val in specs.items())
+    if specs_context:
+        specs_context = "\nKnown specifications:" + specs_context
+    return f"""You are a gaming history expert. Give facts about the "{system_name}" gaming system.
+{specs_context}
+
+Return a JSON object with exactly these fields:
+{_FACT_FIELDS_PROMPT}
+Rules:
+- Return ONLY valid JSON. No markdown, no code fences.
+- Be factually accurate. Use null rather than guess.
+"""
+
+
 def _build_museum_prompt(system_name, specs):
     """Build AI prompt for system history and summary."""
     specs_context = ""
@@ -456,7 +486,7 @@ def _build_museum_prompt(system_name, specs):
 Return a JSON object with exactly these fields:
 - "history": A detailed 3-5 paragraph history of the system. Cover its development, launch, notable features, market reception, legacy, and impact on the gaming industry. Write in an engaging, encyclopedic style. Use plain text paragraphs separated by newlines.
 - "summary": A concise 1-2 sentence summary of the system suitable for a card/preview.
-
+{_FACT_FIELDS_PROMPT}
 Rules:
 - Return ONLY valid JSON. No markdown, no code fences.
 - Be factually accurate. If unsure about details, focus on what is well-known.
@@ -536,3 +566,88 @@ def _parse_museum_response(raw_text):
 
     logger.warning(f"Museum: Failed to parse AI response: {text[:200]}")
     return {}
+
+
+# PASS-59-181 — the console facts the museum views show. The limits hold for
+# the AI's answers and an editor's corrections alike.
+FACT_YEARS = (1950, 2100)
+FACT_TEXT_MAX = {'launch_price': 40, 'rival': 120}
+
+
+def clean_museum_facts(data):
+    """The facts an AI answer gives that fit their columns; the rest dropped.
+
+    A year written with a region ("1995 (NA)") keeps the year; a sales figure
+    in words goes through the game scraper's parse_units_sold.
+    """
+    import re
+    from scraper.scrape_ai import parse_units_sold
+
+    facts = {}
+    year = data.get('discontinued')
+    if isinstance(year, str):
+        m = re.match(r'\s*(\d{4})\b', year)
+        year = int(m.group(1)) if m else None
+    if isinstance(year, int) and not isinstance(year, bool) \
+            and FACT_YEARS[0] <= year <= FACT_YEARS[1]:
+        facts['discontinued'] = year
+    sold = parse_units_sold(data.get('units_sold'))
+    if sold:
+        facts['units_sold'] = sold
+    for key, limit in FACT_TEXT_MAX.items():
+        text = data.get(key)
+        if isinstance(text, str) and text.strip() and len(text.strip()) <= limit:
+            facts[key] = text.strip()
+    return facts
+
+
+def save_museum_content(conn, system_id, history, summary, top_games_json, provider, facts):
+    """Store one console's AI-written museum content; the caller commits.
+
+    The facts are written only while no editor has corrected them
+    (facts_manual = 0); a fact the AI did not give is stored empty.
+    """
+    now = datetime.now(timezone.utc).isoformat()
+    conn.execute("""
+        INSERT INTO system_museum (system_id, history, summary, top_games, generated_at,
+                                   generated_by, discontinued, units_sold, launch_price, rival)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(system_id) DO UPDATE SET
+            history = excluded.history,
+            summary = excluded.summary,
+            top_games = excluded.top_games,
+            generated_at = excluded.generated_at,
+            generated_by = excluded.generated_by,
+            discontinued = CASE WHEN facts_manual = 1 THEN discontinued ELSE excluded.discontinued END,
+            units_sold = CASE WHEN facts_manual = 1 THEN units_sold ELSE excluded.units_sold END,
+            launch_price = CASE WHEN facts_manual = 1 THEN launch_price ELSE excluded.launch_price END,
+            rival = CASE WHEN facts_manual = 1 THEN rival ELSE excluded.rival END
+    """, (system_id, history, summary, top_games_json, now, provider,
+          facts.get('discontinued'), facts.get('units_sold'),
+          facts.get('launch_price'), facts.get('rival')))
+    return now
+
+
+def fill_missing_facts(conn, system_id, system_name, specs, call_fn, api_key, model, call_kwargs):
+    """Ask the AI for the facts of a console written before they existed.
+
+    Only where none is stored and no editor has corrected them; the history
+    is left as it is. True when facts were stored; the caller commits.
+    """
+    row = conn.execute("""
+        SELECT 1 FROM system_museum WHERE system_id = ? AND facts_manual = 0
+          AND discontinued IS NULL AND units_sold IS NULL
+          AND launch_price IS NULL AND rival IS NULL
+    """, (system_id,)).fetchone()
+    if not row:
+        return False
+    facts = clean_museum_facts(_parse_museum_response(
+        call_fn(_build_facts_prompt(system_name, specs), api_key, model, **call_kwargs)))
+    if not facts:
+        return False
+    conn.execute("""
+        UPDATE system_museum SET discontinued = ?, units_sold = ?, launch_price = ?, rival = ?
+        WHERE system_id = ? AND facts_manual = 0
+    """, (facts.get('discontinued'), facts.get('units_sold'),
+          facts.get('launch_price'), facts.get('rival'), system_id))
+    return True

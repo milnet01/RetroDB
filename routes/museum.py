@@ -389,7 +389,9 @@ def generate_system(system_id):
     from scraper.scrape_ai import (
         _get_active_provider, _call_gemini, _call_openai, _call_claude,
     )
-    from services.jobs.museum import _build_museum_prompt, _parse_museum_response
+    from services.jobs.museum import (
+        _build_museum_prompt, _parse_museum_response, clean_museum_facts, save_museum_content,
+    )
 
     db = get_request_db()
     system = db.execute(
@@ -441,19 +443,8 @@ def generate_system(system_id):
         system_id, system['name'], call_fn, api_key, model, db, kwargs
     )
 
-    from datetime import datetime, timezone
-    now = datetime.now(timezone.utc).isoformat()
-
-    db.execute("""
-        INSERT INTO system_museum (system_id, history, summary, top_games, generated_at, generated_by)
-        VALUES (?, ?, ?, ?, ?, ?)
-        ON CONFLICT(system_id) DO UPDATE SET
-            history = excluded.history,
-            summary = excluded.summary,
-            top_games = excluded.top_games,
-            generated_at = excluded.generated_at,
-            generated_by = excluded.generated_by
-    """, (system_id, history, summary, top_games_json, now, provider))
+    now = save_museum_content(db, system_id, history, summary, top_games_json,
+                              provider, clean_museum_facts(data))
     db.commit()
 
     return jsonify({
@@ -463,6 +454,52 @@ def generate_system(system_id):
         'generated_by': provider,
         'generated_at': now,
     })
+
+
+@bp.route('/api/museum/facts/<int:system_id>', methods=['POST'])
+@editor_required
+def save_facts(system_id):
+    """An editor's correction of one console's facts (PASS-59-181).
+
+    The body is the whole set: a fact left out or empty is cleared. Once
+    saved, facts_manual keeps the AI history writer from replacing them.
+    """
+    from services.api_helpers import error
+    from services.jobs.museum import FACT_TEXT_MAX, FACT_YEARS
+
+    db = get_request_db()
+    if not db.execute("SELECT 1 FROM systems WHERE id = ?", (system_id,)).fetchone():
+        return error(_('System not found'), 404)
+
+    data = request.get_json(silent=True) or {}
+    year = data.get('discontinued')
+    if year is not None and (not isinstance(year, int) or isinstance(year, bool)
+                             or not FACT_YEARS[0] <= year <= FACT_YEARS[1]):
+        return error(_('The year must be between %(low)d and %(high)d.')
+                     % {'low': FACT_YEARS[0], 'high': FACT_YEARS[1]}, code=422, field='discontinued')
+    sold = data.get('units_sold')
+    if sold is not None and (not isinstance(sold, int) or isinstance(sold, bool) or sold < 0):
+        return error(_('Units sold must be a whole number.'), code=422, field='units_sold')
+    texts = {}
+    for key, limit in FACT_TEXT_MAX.items():
+        value = data.get(key) or ''
+        if not isinstance(value, str) or len(value.strip()) > limit:
+            return error(_('Keep this to %(limit)d characters.') % {'limit': limit},
+                         code=422, field=key)
+        texts[key] = value.strip() or None
+
+    db.execute("""
+        INSERT INTO system_museum (system_id, discontinued, units_sold, launch_price, rival, facts_manual)
+        VALUES (?, ?, ?, ?, ?, 1)
+        ON CONFLICT(system_id) DO UPDATE SET
+            discontinued = excluded.discontinued,
+            units_sold = excluded.units_sold,
+            launch_price = excluded.launch_price,
+            rival = excluded.rival,
+            facts_manual = 1
+    """, (system_id, year, sold, texts['launch_price'], texts['rival']))
+    db.commit()
+    return jsonify({'success': True})
 
 
 @bp.route('/api/museum/generate-all', methods=['POST'])
