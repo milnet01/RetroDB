@@ -4220,7 +4220,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-11-25.
 
-- 📋 [PASS-59-181] **Console museum: three new presentations to choose from (UX, M).**
+- 🚧 [PASS-59-181] **Console museum: three new presentations to choose from (UX, M).**
   - **Target**: three mockups of how the console museum could be
     presented, by Claude's own design; the user picks one.
   - **Mockups**: `docs/mockups/museum/`. Building waits for the pick.
@@ -4237,6 +4237,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   chose to update the three 2026-10-29 mockups rather than start over:
   the app's normal look, and a turnable 3D console space on each
   console page. Waiting for the user's pick.
+  User, 2026-11-30: keep all three. A switch on the Museum page lets
+  each person pick Hall, Gallery or Encyclopedia, remembered per person;
+  the hall is the default. Each view has its own console page too.
+  Missing facts (year discontinued, units sold, launch price, main
+  rival) are filled by the AI history writer and can be corrected by
+  hand. Speed and memory numbers come from the stored cpu/ram text;
+  family line from maker + generation. No spec (spec-format §1: one subsystem; new
+  nullable columns nothing else reads; the per-person choice mirrors
+  the screen-lines setting). Build one view at a time.
   **Layman:** Three new looks for the console museum to choose from.
   Kind: implement.
 
