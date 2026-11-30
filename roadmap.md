@@ -4517,6 +4517,26 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Sketchfab login (PASS-59-345). Results:
   Scratchpad/RetroDB/models351/census.json (+ census.py). Waiting on the
   user's choice of how to go on.
+  User, 2026-11-30: (1) Found Sketchfab models: "I will leave it to you"
+  - Claude chose: Claude checks each candidate by its picture and gives
+  the user a list of links; the user downloads them with their own
+  Sketchfab account (no token). (2) Build our own: the 20 best-known
+  items with no free model first, listed for the user, built one at a
+  time in Blender from photos, each shown before use; real logos kept,
+  owners credited, CC BY; each upload asked first.
+  2026-11-30 step 2 done: picture check of 213 candidates; 55 items
+  passed (52 distinct Sketchfab models, all CC BY except Xbox 360
+  Controller and Steam Link, CC BY-SA). List with links:
+  Scratchpad/RetroDB/models351/checked.md + checked.json. Given to the
+  user to download with their own Sketchfab account; when they say where
+  the files are, add them to static/models/hardware/models.json with
+  credits. Step 3 list of 20 to build from photos, one at a time, shown
+  before use: consoles Nintendo Switch, Wii, Wii U, Xbox, Xbox 360, Xbox
+  One, Game Boy Advance, Nintendo DS, Game Gear, PC
+  Engine/TurboGrafx-16, PS Vita, Sega CD, Atari 7800, Atari Jaguar;
+  controllers DualSense, Xbox One Wireless Controller, Switch Pro
+  Controller, Dreamcast Controller, The Duke, Wii U Pro Controller.
+  Light guns: no free model passed.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
