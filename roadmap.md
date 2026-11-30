@@ -4506,6 +4506,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   platform we can (Sketchfab and others that take free 3D models), CC BY
   4.0, real logos kept with the owners credited, for other people to use. Each upload is asked
   for first (it publishes outside the machine).
+  Step 1 done, 2026-11-30. The 3d-assets MCP found nothing new (it
+  searches only Sketchfab's CC0 models). Direct api.sketchfab.com search,
+  one query per item, downloadable, CC0/CC BY/CC BY-SA, title naming the
+  item (upper estimate): consoles 76 of 158 hardware folders, controllers
+  95 of 527, peripherals 50 of 476, light guns 2 of 25; 14 queries failed.
+  Sampled by eye: most console matches are the right machine, about 1 in 3
+  controller and 1 in 4 peripheral matches are. Estimate worth checking:
+  ~60 consoles, ~30-35 controllers, ~12 peripherals. Downloads need a
+  Sketchfab login (PASS-59-345). Results:
+  Scratchpad/RetroDB/models351/census.json (+ census.py). Waiting on the
+  user's choice of how to go on.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
