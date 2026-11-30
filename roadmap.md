@@ -4510,7 +4510,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-11-30.
 
-- 📋 [PASS-59-352] **A BIOS folder setting: the Play button's RetroArch finds BIOS files however the folder is laid out.**
+- ✅ [PASS-59-352] **A BIOS folder setting: the Play button's RetroArch finds BIOS files however the folder is laid out.**
   User, 2026-11-30: BIOS files are in /mnt/Emulators/BIOS_Files/ (libretro
   layout: retroarch_system-libretro/<Maker - System>/<file>, 262 files;
   also PSX, PS2, PS3 Firmware, PS4 Reinstallation, RetroPieBIOS-master.zip).
@@ -4524,6 +4524,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Windows); the BIOS check uses the same folder and names a missing file.
   Never write into the user's folder. Zips are not read. Comes after
   PASS-59-181 and PASS-59-350.
+  Shipped 2026-11-30: e02d75a3 (services/player_bios.py, <profile>/system,
+  Settings > Paths box, player's copy of the buildbot info.zip, BIOS status
+  counts the folder for the player row, specs 64/91/81 amended), 30ff5554
+  (translations). Found while building: the player's cores had no .info
+  files at all, so its BIOS status was always "unknown"; now fetched once.
+  Real check: 7 of 8 installed BIOS-needing cores fully served from
+  /mnt/Emulators/BIOS_Files (same_cdi needs cdimono1.zip, absent). The user
+  still has to set the folder in Settings; saving the box and a real launch
+  were not exercised in-session.
   **Layman:** Point RetroDB at your BIOS collection once, and the built-in RetroArch uses it.
   Kind: feature.
   Source: user-request-2026-11-30.
