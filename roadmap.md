@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=352 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=353 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4439,7 +4439,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: claude-found-2026-11-26.
 
-- 🚧 [PASS-59-350] **Controllers and peripherals: every one findable for every console, shipped and kept up to date.**
+- ✅ [PASS-59-350] **Controllers and peripherals: every one findable for every console, shipped and kept up to date.**
   User, 2026-11-30. 129 of the 194 library systems had no controllers.
   Decisions (user, 2026-11-30):
   - Storage: keep the editable controllers table, but each shipped item
@@ -4471,6 +4471,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   similar fan wikis); Japanese computers (FM-7, X1, X68000, PC-88/98)
   need Japanese Wikipedia; most items still need a photo search. Helper
   scratch: p1w/, p2work/, mk6.py, cq6.py (delete after merging).
+  Shipped 2026-11-30: 207e2e3c + b752b72f (migration 052: catalog_id,
+  kind, edited, photo_credit, controllers_removed; seed corrects unedited
+  items, adopts older copies by name; Edited badge; Peripherals tab/case/box;
+  photo credits), 7299c1c8 (643 items, 135 Commons photos), 202268fe
+  (translations, changelog). JSON field is catalog_id, not catalog_key:
+  gitleaks reads "*_key" slugs as secrets. Seed now 1028 items (527
+  controllers, 25 light guns, 476 peripherals); 383 with a photo, 135
+  credited. Merge report: Scratchpad/RetroDB/periph_merge_report.md.
+  Open points from the merge, for the user: Neo Geo Controller Pro vs
+  shipped NEO-AEC stick, "Atari Joypad (2600 Jr)" vs shipped CX78, the
+  shipped "Light Gun (CX70)" has a joystick description (the CX70 is a
+  light pen); generic no-maker items kept ("Light pen", "Sound Sampler");
+  19 memory items dropped though some are likely real (4 PS4 accessories,
+  PC-FX backup memory, PC Engine mouse, CoCo mouse, Amstrad SSA-1).
+  Follow-up: PASS-59-353.
   **Layman:** The museum lists every controller and add-on each console and computer had, with photos, and RetroDB updates can correct them.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -4511,6 +4526,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   PASS-59-181 and PASS-59-350.
   **Layman:** Point RetroDB at your BIOS collection once, and the built-in RetroArch uses it.
   Kind: feature.
+  Source: user-request-2026-11-30.
+
+- 📋 [PASS-59-353] **Controllers and peripherals, pass 2: photos for the rest, and the gaps pass 1 left.**
+  Follows PASS-59-350 (2026-11-30). 508 of the 643 new items have no
+  photo; 11 of them have a free Commons photo that Commons refused with
+  HTTP 429 (gc memory card 59/251/1019, Ericsson Chatboard, Apple IIe
+  Card, Sony JS-55, Arkanoid Vaus, torne, Satellaview, Nintendo Power
+  cartridge, TI-99/4A joysticks, TI Peripheral Expansion Box, ZX81 16K RAM
+  pack). User rule: free photos first (credited), web photos only where
+  none, counted for the user. Gaps: long articles read only to ~100k
+  chars; Wikipedia only (no Sega Retro or similar); Japanese computers
+  (FM-7, X1, X68000, PC-88/98) need Japanese Wikipedia. Also the shipped
+  controllers' 248 older photos carry no credit (from earlier web
+  searches): find their source or a free replacement.
+  **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
+  Kind: research.
   Source: user-request-2026-11-30.
 
 ## 4.0.x — Fixes and new features for the web version
