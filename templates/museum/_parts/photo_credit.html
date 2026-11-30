@@ -1,0 +1,14 @@
+{# Who took a shipped controller photo and under which licence (PASS-59-350). #}
+{% macro photo_credit(ctrl) %}
+{% if ctrl.credit %}
+<p class="museum-photo-credit">
+    {{ _('Photo: %(author)s, %(licence)s.', author=ctrl.credit.author or _('unknown'), licence=ctrl.credit.licence) }}
+    {% if ctrl.credit.page %}<a href="{{ ctrl.credit.page }}" target="_blank" rel="noopener noreferrer">{{ _('Photo page') }}</a>{% endif %}
+</p>
+{% endif %}
+{%- endmacro %}
+
+{# A light gun among the controllers says so. #}
+{% macro kind_chip(ctrl) %}
+{% if ctrl.kind == 'light_gun' %}<span class="museum-meta-chip">{{ _('Light gun') }}</span>{% endif %}
+{%- endmacro %}

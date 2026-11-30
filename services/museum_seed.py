@@ -6,8 +6,11 @@
 # ship in static/images/controllers/. A new install shows a full museum with
 # no download and no AI. scripts/export_museum_seed.py writes the file.
 #
-# Fill-only: stored text, an editor's corrected facts (facts_manual = 1) and a
-# controller that already exists (matched by name) are never replaced.
+# Fill-only for the consoles: stored text and an editor's corrected facts
+# (facts_manual = 1) are never replaced. Controllers and peripherals are kept
+# up to date (PASS-59-350): each shipped one has a catalog_key, and a release
+# corrects any that nobody edited (controllers.edited = 0). An edited one is
+# left alone, and one an editor deleted (controllers_removed) stays deleted.
 # Runs at startup (app.py) and after a scan adds systems.
 # =============================================================================
 
@@ -15,6 +18,7 @@ import json
 import logging
 import os
 import shutil
+import sqlite3
 
 import config
 
@@ -59,60 +63,143 @@ def _seed_systems(conn, systems, folder_ids):
                                top_games, SEEDED_BY, *(item.get(k) for k in FACTS)))
 
 
+# What a release may correct on a controller nobody edited.
+CONTROLLER_FIELDS = ('name', 'kind', 'manufacturer', 'release_year', 'description',
+                     'button_layout', 'photo_credit')
+# What a person could have changed before catalog keys existed (kind and
+# photo_credit came with them), so what adoption compares.
+EDITABLE_FIELDS = ('name', 'manufacturer', 'release_year', 'description', 'button_layout')
+
+
+def _shipped_photo(name):
+    return bool(name) and os.path.isfile(os.path.join(config.STATIC_PATH, 'images', 'controllers', name))
+
+
 def _photo_for(controller_id, item):
-    """The photo name for a newly stored controller. Stored under its shipped
-    id, it uses the shipped photo as it is; under another id it gets a copy
-    named for that id in the user's folder, which is searched first."""
+    """The photo name for a stored controller. Stored under its shipped id, it
+    uses the shipped photo as it is; under another id it gets a copy named for
+    that id in the user's folder, which is searched first."""
     name = item.get('image')
-    shipped = os.path.join(config.STATIC_PATH, 'images', 'controllers', name or '')
-    if not name or not os.path.isfile(shipped):
+    if not _shipped_photo(name):
         return None
-    if controller_id == item['key']:
+    # Under its shipped id, or a catalogue photo whose name is not an id at
+    # all (PASS-59-350), the shipped file is used as it is.
+    if item.get('key') is None or controller_id == item['key']:
         return name
     own = f"{controller_id}{os.path.splitext(name)[1]}"
     folder = os.path.join(config.IMAGE_PATH, 'controllers')
     try:
         os.makedirs(folder, exist_ok=True)
-        shutil.copyfile(shipped, os.path.join(folder, own))
+        shutil.copyfile(os.path.join(config.STATIC_PATH, 'images', 'controllers', name),
+                        os.path.join(folder, own))
     except OSError as e:
         logger.warning("Museum seed: photo for controller %s not copied: %s", controller_id, e)
         return None
     return own
 
 
+def _values(item):
+    """The item's stored form of CONTROLLER_FIELDS."""
+    credit = item.get('photo_credit')
+    return {
+        'name': item['name'], 'kind': item.get('kind') or 'controller',
+        'manufacturer': item.get('manufacturer'), 'release_year': item.get('release_year'),
+        'description': item.get('description'), 'button_layout': item.get('button_layout'),
+        'photo_credit': json.dumps(credit, ensure_ascii=False, sort_keys=True) if credit else None,
+    }
+
+
 def _add_controller(conn, item, folder_ids):
-    fields = (folder_ids.get(item.get('system')), item['name'], item.get('sort_order') or 0,
-              item.get('manufacturer'), item.get('release_year'), item.get('description'),
-              item.get('button_layout'))
-    columns = "system_id, name, sort_order, manufacturer, release_year, description, button_layout"
-    if conn.execute("SELECT 1 FROM controllers WHERE id = ?", (item['key'],)).fetchone():
-        controller_id = conn.execute(
-            f"INSERT INTO controllers ({columns}) VALUES (?, ?, ?, ?, ?, ?, ?)", fields).lastrowid
-    else:
-        conn.execute(f"INSERT INTO controllers (id, {columns}) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                     (item['key'], *fields))
-        controller_id = item['key']
+    values = _values(item)
+    columns = ['system_id', 'sort_order', 'catalog_key', *values]
+    fields = [folder_ids.get(item.get('system')), item.get('sort_order') or 0,
+              item.get('catalog_key'), *values.values()]
+    key = item.get('key')
+    if key is not None and not conn.execute("SELECT 1 FROM controllers WHERE id = ?", (key,)).fetchone():
+        columns.insert(0, 'id')
+        fields.insert(0, key)
+    controller_id = conn.execute(
+        f"INSERT INTO controllers ({', '.join(columns)}) VALUES ({', '.join('?' * len(fields))})",
+        fields).lastrowid
     photo = _photo_for(controller_id, item)
     if photo:
         conn.execute("UPDATE controllers SET image = ? WHERE id = ?", (photo, controller_id))
     return controller_id
 
 
+def _differs(row, values, fields=CONTROLLER_FIELDS):
+    return any(row[k] != values[k] for k in fields)
+
+
+def _correct(conn, row, item):
+    """Bring a controller nobody edited up to the release. True when it changed."""
+    values = _values(item)
+    changed = _differs(row, values)
+    if changed:
+        conn.execute(f"UPDATE controllers SET {', '.join(f'{k} = ?' for k in values)} WHERE id = ?",
+                     (*values.values(), row['id']))
+    image = item.get('image')
+    # A shipped photo replaces nothing but another shipped photo, or none.
+    if image and image != row['image'] and (not row['image'] or _shipped_photo(row['image'])):
+        photo = _photo_for(row['id'], item)
+        if photo:
+            conn.execute("UPDATE controllers SET image = ? WHERE id = ?", (photo, row['id']))
+            changed = True
+    return changed
+
+
+def _match(conn, item, by_key, by_name):
+    """The stored row for a shipped item: by its key, else by its name. A row
+    stored before catalog keys existed is adopted as the shipped item, counted
+    as edited where it differs, since someone may have changed it."""
+    key = item.get('catalog_key')
+    if key and key in by_key:
+        return by_key[key]
+    row = by_name.get(item['name'])
+    if row is not None and key and not row['catalog_key']:
+        row['catalog_key'] = key
+        row['edited'] = max(row['edited'], int(_differs(row, _values(item), EDITABLE_FIELDS)))
+        conn.execute("UPDATE controllers SET catalog_key = ?, edited = ? WHERE id = ?",
+                     (key, row['edited'], row['id']))
+        by_key[key] = row
+    return row
+
+
 def _seed_controllers(conn, controllers, folder_ids):
-    known = {name: cid for name, cid in conn.execute("SELECT name, id FROM controllers")}
-    added = 0
+    """Returns (added, corrected)."""
+    cur = conn.cursor()
+    cur.row_factory = sqlite3.Row
+    rows = [dict(r) for r in cur.execute(
+        f"SELECT id, image, catalog_key, edited, {', '.join(CONTROLLER_FIELDS)} FROM controllers")]
+    by_key = {r['catalog_key']: r for r in rows if r['catalog_key']}
+    by_name = {r['name']: r for r in rows}
+    removed = {k for (k,) in conn.execute("SELECT catalog_key FROM controllers_removed")}
+    added = corrected = 0
     for item in controllers:
-        controller_id = known.get(item['name'])
-        if controller_id is None:
-            controller_id = known[item['name']] = _add_controller(conn, item, folder_ids)
+        key = item.get('catalog_key')
+        if key in removed:
+            continue
+        row = _match(conn, item, by_key, by_name)
+        if row is None:
+            row = {'id': _add_controller(conn, item, folder_ids), 'catalog_key': key,
+                   'edited': 0, 'name': item['name']}
+            by_name[item['name']] = row
+            if key:
+                by_key[key] = row
             added += 1
+        elif not key:
+            pass                    # an item without a key fills only: linked, never changed
+        elif row['catalog_key'] != key or row['edited']:
+            continue                # another item has this name, or someone edited it
+        else:
+            corrected += _correct(conn, row, item)
         for link in item.get('links') or []:
             system_id = folder_ids.get(link['folder'])
             if system_id is not None:
                 conn.execute("INSERT OR IGNORE INTO system_controllers "
                              "(system_id, controller_id, is_default) VALUES (?, ?, ?)",
-                             (system_id, controller_id, 1 if link.get('is_default') else 0))
-    return added
+                             (system_id, row['id'], 1 if link.get('is_default') else 0))
+    return added, corrected
 
 
 def apply_museum_seed(conn, seed=None):
@@ -124,14 +211,15 @@ def apply_museum_seed(conn, seed=None):
     folder_ids = {folder: sid for folder, sid in conn.execute("SELECT folder, id FROM systems")}
     systems = seed.get('systems') or {}
     _seed_systems(conn, systems, folder_ids)
-    added = _seed_controllers(conn, seed.get('controllers') or [], folder_ids)
+    added, corrected = _seed_controllers(conn, seed.get('controllers') or [], folder_ids)
     conn.commit()
+    if corrected:
+        logger.info("Museum seed: %d shipped controllers brought up to date", corrected)
     return sum(1 for f in systems if f in folder_ids), added
 
 
 def apply_museum_seed_at(db_path):
     """apply_museum_seed on its own connection; never raises (startup, scans)."""
-    import sqlite3
     try:
         conn = sqlite3.connect(db_path)
         try:

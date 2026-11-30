@@ -70,11 +70,15 @@
 {% set life_class = 'museum-case' %}
 {% include 'museum/_parts/life.html' %}
 
-<section class="museum-case" aria-labelledby="museumCaseTitle">
-    <h2 class="museum-section-title" id="museumCaseTitle">{{ _('Display case: controllers and add-ons') }}</h2>
-    {% if controllers %}
+{% from "museum/_parts/photo_credit.html" import photo_credit, kind_chip %}
+{% for kit, title, empty in [
+    (controllers, _('Display case: controllers'), _('No controllers registered for this system. Add controllers from the system game list page.')),
+    (peripherals, _('Display case: add-ons and peripherals'), _('No add-ons, memory cards or other peripherals are listed for this system yet.'))] %}
+<section class="museum-case" aria-labelledby="museumCaseTitle{{ loop.index }}">
+    <h2 class="museum-section-title" id="museumCaseTitle{{ loop.index }}">{{ title }}</h2>
+    {% if kit %}
     <div class="museum-case-items">
-        {% for ctrl in controllers %}
+        {% for ctrl in kit %}
         <div class="museum-case-item" data-controller-id="{{ ctrl.id }}">
             <div class="museum-case-object museum-controller-image">
                 {% if ctrl.image %}
@@ -86,8 +90,9 @@
             </div>
             <div class="museum-plaque museum-tone-{{ entry.tone }}">
                 <h3>{{ ctrl.name }}</h3>
-                <p class="museum-plaque-made">{{ [ctrl.manufacturer, ctrl.release_year]|select|join(', ') }}</p>
+                <p class="museum-plaque-made">{{ [ctrl.manufacturer, ctrl.release_year]|select|join(', ') }} {{ kind_chip(ctrl) }}</p>
                 {% if ctrl.description %}<p>{{ ctrl.description }}</p>{% endif %}
+                {{ photo_credit(ctrl) }}
                 {% if ctrl.button_layout %}
                 <details><summary>{{ _('Button Layout') }}</summary><p>{{ ctrl.button_layout }}</p></details>
                 {% endif %}
@@ -100,9 +105,10 @@
         {% endfor %}
     </div>
     {% else %}
-    <p class="text-muted">{{ _('No controllers registered for this system. Add controllers from the system game list page.') }}</p>
+    <p class="text-muted">{{ empty }}</p>
     {% endif %}
 </section>
+{% endfor %}
 
 {% if top_games %}
 <h2 class="museum-section-title">{{ _('On show from my library: the top 10') }}</h2>

@@ -49,6 +49,7 @@ def _db():
         INSERT INTO systems (id, name, folder) VALUES (3, 'Super Nintendo', 'snes');
     """)
     _load('051_system_museum_facts').apply(conn)
+    _load('052_controller_catalog').apply(conn)
     return conn
 
 

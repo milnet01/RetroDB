@@ -66,7 +66,7 @@ def _tab_links():
 
 def test_every_tab_link_passes_its_own_element():
     links = _tab_links()
-    assert len(links) == 5   # history, specs, top games, controllers, in my library
+    assert len(links) == 6   # history, specs, top games, controllers, peripherals, in my library
     for link in links:
         args = json.loads(re.search(r"data-args='([^']*)'", link).group(1))
         assert args[0] == '$this', link

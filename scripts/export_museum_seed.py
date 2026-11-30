@@ -2,8 +2,9 @@
 """Write data/museum_seed.json, the museum RetroDB ships (PASS-59-181).
 
 Reads a library database read-only: each console's history, summary, top
-games and facts, and every controller with the consoles it belongs to. The
-controller photos it names must be in static/images/controllers/, which ships.
+games and facts, and every controller and peripheral with the consoles it
+belongs to, its catalog key, kind and photo credit (PASS-59-350). The photos
+it names must be in static/images/controllers/, which ships.
 
 Usage:
     python3 scripts/export_museum_seed.py [--db PATH] [--facts FILE ...]
@@ -17,8 +18,10 @@ the database's AI-written facts.
 import argparse
 import json
 import os
+import re
 import sqlite3
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -69,20 +72,39 @@ def export_controllers(conn):
                                ORDER BY s.folder"""):
         links.setdefault(row['controller_id'], []).append(
             {'folder': row['folder'], 'is_default': bool(row['is_default'])})
-    controllers, missing = [], 0
+    controllers, missing, used = [], 0, set()
     for row in conn.execute("""SELECT c.*, s.folder AS system FROM controllers c
                                LEFT JOIN systems s ON s.id = c.system_id ORDER BY c.id"""):
+        row = dict(row)
         image = row['image']
         if image and not os.path.isfile(os.path.join(PHOTOS, image)):
             image, missing = None, missing + 1
+        item_links = links.get(row['id'], [])
+        key = row.get('catalog_key') or catalog_key(
+            row['system'] or (item_links[0]['folder'] if item_links else 'any'), row['name'], used)
+        used.add(key)
+        credit = row.get('photo_credit')
         controllers.append({
-            'key': row['id'], 'name': row['name'], 'system': row['system'],
+            'key': row['id'], 'catalog_key': key, 'name': row['name'], 'system': row['system'],
+            'kind': row.get('kind') or 'controller',
             'sort_order': row['sort_order'], 'manufacturer': row['manufacturer'],
             'release_year': row['release_year'], 'description': row['description'],
             'button_layout': row['button_layout'], 'image': image,
-            'links': links.get(row['id'], []),
+            'photo_credit': json.loads(credit) if credit and image else None,
+            'links': item_links,
         })
     return controllers, missing
+
+
+def catalog_key(folder, name, used=()):
+    """A stable key for a shipped controller (PASS-59-350): its console and
+    name as lowercase ASCII, numbered where two would match."""
+    slug = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', name).encode('ascii', 'ignore')
+                  .decode().lower()).strip('-') or 'item'
+    key, n = f"{folder}/{slug}", 2
+    while key in used:
+        key, n = f"{folder}/{slug}-{n}", n + 1
+    return key
 
 
 def main():

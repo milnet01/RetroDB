@@ -162,7 +162,8 @@ def api_get_all_controllers():
     # Get all controllers
     controllers = query("""
         SELECT c.id, c.name, c.manufacturer, c.release_year, c.description,
-               c.button_layout, c.image, c.sort_order
+               c.button_layout, c.image, c.sort_order, c.kind,
+               c.catalog_key IS NOT NULL AND c.edited = 1 AS edited
         FROM controllers c
         ORDER BY c.manufacturer COLLATE NOCASE, c.name COLLATE NOCASE
     """)
@@ -277,6 +278,10 @@ def api_delete_controller(controller_id):
     execute("UPDATE systems SET default_controller_id = NULL WHERE default_controller_id = ?", (controller_id,))
     # Remove from junction table
     execute("DELETE FROM system_controllers WHERE controller_id = ?", (controller_id,))
+    # A shipped one stays deleted: the startup fill skips its key (PASS-59-350)
+    execute("""INSERT OR IGNORE INTO controllers_removed (catalog_key)
+               SELECT catalog_key FROM controllers WHERE id = ? AND catalog_key IS NOT NULL""",
+            (controller_id,))
     # Delete the controller
     execute("DELETE FROM controllers WHERE id = ?", (controller_id,))
     return success()
@@ -316,7 +321,8 @@ def api_update_controller(controller_id):
     # Update controller (without system_id - we use junction table)
     execute("""
         UPDATE controllers
-        SET name = ?, manufacturer = ?, release_year = ?, description = ?, button_layout = ?
+        SET name = ?, manufacturer = ?, release_year = ?, description = ?, button_layout = ?,
+            edited = 1
         WHERE id = ?
     """, (name, manufacturer, release_year, description, button_layout, controller_id))
 

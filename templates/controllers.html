@@ -541,6 +541,10 @@ document.addEventListener('DOMContentLoaded', function() {
     setTimeout(initStickyNavObserver, 500);
 });
 
+// PASS-59-350 — a shipped controller someone changed; RetroDB updates leave it alone.
+const EDITED_LABEL = {{ _('Edited')|tojson }};
+const EDITED_HINT = {{ _('Changed here, so RetroDB updates will not overwrite it.')|tojson }};
+
 async function loadControllerLibrary() {
     try {
         const response = await fetch('/api/controllers');
@@ -597,6 +601,7 @@ async function loadControllerLibrary() {
                                 <div style="flex: 1;">
                                     <span style="font-size: 0.9rem; color: var(--text-primary);">${escapeHtml(c.name)}</span>
                                     ${c.release_year ? `<span class="text-muted" style="font-size: 0.75rem; margin-left: 8px;">(${c.release_year})</span>` : ''}
+                                    ${c.edited ? `<span class="badge badge-warning controller-edited" title="${escapeHtml(EDITED_HINT)}">${escapeHtml(EDITED_LABEL)}</span>` : ''}
                                     ${renderSystemBadges(c)}
                                 </div>
                                 <span class="expand-icon text-muted" style="font-size: 0.8rem;">▼</span>

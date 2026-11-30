@@ -41,6 +41,7 @@
     <a href="#specifications" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "specifications"]'>{{ _('Specifications') }}</a>
     <a href="#top-games" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "top-games"]'>{{ _('Top 10 Games') }}</a>
     <a href="#controllers" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "controllers"]'>{{ _('Controllers') }}</a>
+    <a href="#peripherals" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "peripherals"]'>{{ _('Peripherals') }}</a>
     <a href="#my-library" class="museum-nav-item" data-on-click="switchMuseumTab" data-prevent data-args='["$this", "my-library"]'>{{ _('In my library') }}</a>
 </nav>
 
@@ -50,7 +51,15 @@
 
 {% include 'museum/_parts/top_games.html' %}
 
+{% with kit=controllers, kit_id='controllers', kit_title=_('Controllers'),
+        kit_empty=_('No controllers registered for this system. Add controllers from the system game list page.') %}
 {% include 'museum/_parts/controllers.html' %}
+{% endwith %}
+
+{% with kit=peripherals, kit_id='peripherals', kit_title=_('Peripherals'),
+        kit_empty=_('No add-ons, memory cards or other peripherals are listed for this system yet.') %}
+{% include 'museum/_parts/controllers.html' %}
+{% endwith %}
 
 <section class="museum-section" id="my-library" style="display: none;">
     <h2 class="museum-section-title">{{ _('In my library') }}</h2>

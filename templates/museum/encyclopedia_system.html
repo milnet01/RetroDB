@@ -84,11 +84,15 @@
         </section>
         {% endif %}
 
+        {% from "museum/_parts/photo_credit.html" import photo_credit, kind_chip %}
+        {% for kit, title, empty in [
+            (controllers, _('Controllers'), _('No controllers registered for this system. Add controllers from the system game list page.')),
+            (peripherals, _('Peripherals'), _('No add-ons, memory cards or other peripherals are listed for this system yet.'))] %}
         <section class="museum-box">
-            <h2>{{ _('Controllers') }}</h2>
-            {% if controllers %}
+            <h2>{{ title }}</h2>
+            {% if kit %}
             <ul class="museum-ctrl-list">
-                {% for ctrl in controllers %}
+                {% for ctrl in kit %}
                 <li data-controller-id="{{ ctrl.id }}">
                     {% if ctrl.image %}
                     <span class="museum-controller-image"><img src="{{ url_for('static', filename='images/controllers/' ~ ctrl.image) }}" alt="{{ ctrl.name }}" loading="lazy" role="button" tabindex="0"
@@ -96,6 +100,7 @@
                     {% endif %}
                     <span><b>{{ ctrl.name }}</b>
                     <span class="text-muted">{{ [ctrl.manufacturer, ctrl.release_year]|select|join(', ') }}{% if ctrl.description %}. {{ ctrl.description }}{% endif %}</span>
+                    {{ kind_chip(ctrl) }}{{ photo_credit(ctrl) }}
                     {% if ctrl.model %}
                     <button type="button" class="btn btn-xs btn-secondary museum-model-button" data-on-click="openHardwareModel" data-args='["$this"]'
                             data-model-key="{{ ctrl.model.key }}" data-model-url="{{ url_for('static', filename=ctrl.model.url) }}" data-model-name="{{ ctrl.name }}">{{ _('View in 3D') }}</button>
@@ -104,9 +109,10 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <p class="text-muted">{{ _('No controllers registered for this system. Add controllers from the system game list page.') }}</p>
+            <p class="text-muted">{{ empty }}</p>
             {% endif %}
         </section>
+        {% endfor %}
 
         <section class="museum-box">
             <h2>{{ _('In my library') }}</h2>

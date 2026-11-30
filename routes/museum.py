@@ -328,6 +328,15 @@ def museum():
                            content_count=sum(1 for e in entries if e['has_content']))
 
 
+def _photo_credit(stored):
+    """A shipped photo's {author, licence, page}, or None (PASS-59-350)."""
+    try:
+        credit = json.loads(stored) if stored else None
+    except ValueError:
+        return None
+    return credit if isinstance(credit, dict) else None
+
+
 def _spotlight(entries):
     """The gallery's exhibit in the spotlight: a different one each visit,
     from those with a photo and a summary where there are any."""
@@ -406,11 +415,16 @@ def museum_system(system_id):
         if ctrl.get('image') and not _controller_image_file(ctrl['image']):
             ctrl['image'] = None
         ctrl['model'] = hardware_models.for_controller(ctrl['name'])
+        ctrl['credit'] = _photo_credit(ctrl.get('photo_credit')) if ctrl['image'] else None
         controllers.append(ctrl)
+    # PASS-59-350 — light guns sit with the controllers; everything else that
+    # plugs in (memory cards, adapters, modems...) has its own tab.
+    peripherals = [c for c in controllers if c.get('kind') == 'peripheral']
+    controllers = [c for c in controllers if c.get('kind') != 'peripheral']
 
     # Turnable 3D models (PASS-59-345); each one's credit is written once.
     hw_model = hardware_models.for_system(folder)
-    page_models = [m for m in [hw_model] + [c['model'] for c in controllers] if m]
+    page_models = [m for m in [hw_model] + [c['model'] for c in controllers + peripherals] if m]
 
     # PASS-59-181 — what the views add: the console's life, its place in its
     # maker's line, its rival, and the person's own games for it.
@@ -439,6 +453,7 @@ def museum_system(system_id):
                            museum_data=museum_data,
                            top_games=top_games,
                            controllers=controllers,
+                           peripherals=peripherals,
                            game_count=game_count)
 
 
@@ -674,7 +689,7 @@ def _propagate_controller_image(db, controller_id, image_filename):
         (controller['name'], controller_id)
     ).fetchall()
     for sib in siblings:
-        db.execute("UPDATE controllers SET image = ? WHERE id = ?",
+        db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?",
                    (image_filename, sib['id']))
     if siblings:
         db.commit()
@@ -709,7 +724,7 @@ def fetch_controller_image(controller_id):
     )
 
     if result:
-        db.execute("UPDATE controllers SET image = ? WHERE id = ?", (result, controller_id))
+        db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?", (result, controller_id))
         db.commit()
         _propagate_controller_image(db, controller_id, result)
         return jsonify({'success': True, 'image': result})
@@ -819,7 +834,7 @@ def upload_controller_image(controller_id):
     if not filename:
         return jsonify({'success': False, 'error': _('Failed to process image')}), 500
 
-    db.execute("UPDATE controllers SET image = ? WHERE id = ?", (filename, controller_id))
+    db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?", (filename, controller_id))
     db.commit()
     _propagate_controller_image(db, controller_id, filename)
 
@@ -860,9 +875,10 @@ def remove_controller_bg(controller_id):
     if not filename:
         return jsonify({'success': False, 'error': _('Background removal failed')}), 500
 
-    if controller['image'] != filename:
-        db.execute("UPDATE controllers SET image = ? WHERE id = ?", (filename, controller_id))
-        db.commit()
+    # The same photo with its background cut out: its credit still applies,
+    # and a release no longer replaces it.
+    db.execute("UPDATE controllers SET image = ?, edited = 1 WHERE id = ?", (filename, controller_id))
+    db.commit()
     _propagate_controller_image(db, controller_id, filename)
 
     logger.info(f"Museum: Removed background for {controller['name']}")

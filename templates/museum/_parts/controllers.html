@@ -1,8 +1,11 @@
-<!-- Controllers Section -->
-<section class="museum-section" id="controllers" style="display: none;">
+{# The hall's Controllers tab, and its Peripherals tab (PASS-59-350): set
+   kit (the items), kit_id, kit_title and kit_empty before including. The
+   bulk photo search covers every item of the console, so it shows once. #}
+{% from "museum/_parts/photo_credit.html" import photo_credit, kind_chip %}
+<section class="museum-section" id="{{ kit_id }}" style="display: none;">
     <div class="museum-section-header">
-        <h2 class="museum-section-title">{{ _('Controllers') }}</h2>
-        {% if controllers and can_edit %}
+        <h2 class="museum-section-title">{{ kit_title }}</h2>
+        {% if kit_id == 'controllers' and (controllers or peripherals) and can_edit %}
         <div class="museum-section-actions">
         <button type="button" class="btn btn-sm btn-secondary" id="ctrlFetchAllBtn"
                 data-system-id="{{ system.id }}" data-on-click="fetchAllControllerImages" data-args='[{{ system.id|tojson }}]'>
@@ -17,9 +20,9 @@
         {% endif %}
     </div>
 
-    {% if controllers %}
+    {% if kit %}
     <div class="museum-controllers-grid">
-        {% for ctrl in controllers %}
+        {% for ctrl in kit %}
         <div class="museum-controller-card glass-panel" data-controller-id="{{ ctrl.id }}">
             <div class="museum-controller-image">
                 {% if ctrl.image %}
@@ -59,10 +62,12 @@
                     {% if ctrl.release_year %}
                     <span class="museum-meta-chip">{{ ctrl.release_year }}</span>
                     {% endif %}
+                    {{ kind_chip(ctrl) }}
                 </div>
                 {% if ctrl.description %}
                 <p class="museum-controller-desc">{{ ctrl.description }}</p>
                 {% endif %}
+                {{ photo_credit(ctrl) }}
                 {% if ctrl.button_layout %}
                 <details class="museum-controller-buttons">
                     <summary>{{ _('Button Layout') }}</summary>
@@ -75,7 +80,7 @@
     </div>
     {% else %}
     <div class="museum-placeholder glass-panel">
-        <p class="text-muted">{{ _('No controllers registered for this system. Add controllers from the system game list page.') }}</p>
+        <p class="text-muted">{{ kit_empty }}</p>
     </div>
     {% endif %}
 </section>
