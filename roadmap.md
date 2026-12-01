@@ -4630,6 +4630,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   models.json "ours" + logos Microsoft, HDMI Licensing Administrator,
   CREDITS.md row, changelog 48 consoles + Xbox One named in all 21 files.
   Waiting for the user's look at the renders before commit.
+  2026-12-01: Xbox One shipped (user approved; e846164b, pushed).
+  static/models/hardware/xboxone.glb. Test-server setup for walk_hw.py:
+  backup DB to step3/t/roms.db, strip PSN tokens, insert a viewer user
+  with services.auth.hash_password, write its id to t/uid and its
+  password into walk_hw.py; scratch DB deleted after. Next: the other 17;
+  suggested next Atari 7800.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
