@@ -1,7 +1,9 @@
 # 3D model credits
 
-Every model here is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-The museum shows each one's credit beside it (PASS-59-345). Every downloaded
+Every model here is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+except `pad-xbox360.glb` and `steam-link.glb`, which are shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as their makers shared them.
+The museum shows each one's credit beside it. Every downloaded
 model also had its pictures shrunk to at most 1024 px and saved as WebP.
 Logos and trademarks on the models belong to the companies that own them.
 
@@ -26,5 +28,57 @@ Logos and trademarks on the models belong to the companies that own them.
 | `pad-nes.glb` | [NES Controller Free](https://sketchfab.com/3d-models/5f85c2e259bd4ab5845d482ff4f1c039), Sketchfab | donnichols | Grime cleaned; glossy finish |
 | `pad-snes.glb` | [Super Nintendo Controller](https://sketchfab.com/3d-models/961d6215e3624c6eb861970acc953592), Sketchfab | Yanez Designs | None |
 | `zapper.glb` | [NES Zapper](https://sketchfab.com/3d-models/2a0e016f3deb40d3aebec797f3ac2bce), Sketchfab | Thomas Fugier | None |
+| `amiga.glb` | [Commodore Amiga 500 // Computer](https://sketchfab.com/3d-models/9c21f636edd44371ac81ce1c3ff6c987), Sketchfab | dark_igorek | Mouse and two loose decals removed; see-through parts made solid |
+| `amstradcpc.glb` | [AMSTRAD CPC 6128](https://sketchfab.com/3d-models/877bbe563043437b9db029bf867ed0f0), Sketchfab | denisstephane | Monitor, tapes and book removed; shape simplified to 62% of its triangles |
+| `apple2.glb` | [Apple II Computer](https://sketchfab.com/3d-models/b5d316548d634f16a72dd503db0aa01b), Sketchfab | dark_igorek | Monitor and disk drives removed |
+| `arcadia.glb` | [Emerson Arcadia 2001](https://sketchfab.com/3d-models/5ac435ccb235475ea8dcd62763ffffd7), Sketchfab | hendanagugar | Cartridge and cable removed; see-through parts made solid |
+| `astrocde.glb` | [Bally Astrocade](https://sketchfab.com/3d-models/525bb36249a44098835ef8cdb995cc9c), Sketchfab | hendanagugar | Hand controllers and cable removed; see-through parts made solid |
+| `atarilynx.glb` | [Atari Lynx Mk1](https://sketchfab.com/3d-models/19163d8c9a464eda85977f245b3e6525), Sketchfab | theprixstudios | See-through parts made solid |
+| `bbcmicro.glb` | [Acorn BBC Micro](https://sketchfab.com/3d-models/06e42d62658a4294a21ca806df5640f2), Sketchfab | hendanagugar | Monitor removed; see-through parts made solid |
+| `c64.glb` | [Commodore 64 // Computer (Full Pack)](https://sketchfab.com/3d-models/1f43612fa2d54041bbe2bdff8164c2cd), Sketchfab | dark_igorek | Disk drive, monitor and joystick removed |
+| `channelf.glb` | [Fairchild CHANNEL F Sytem II](https://sketchfab.com/3d-models/065f8fdd4a7a434baaa7e6026936e9d3), Sketchfab | denisstephane | Cable removed; see-through parts made solid; shape simplified to 35% of its triangles |
+| `coco.glb` | [TRS-80 Color Computer 2](https://sketchfab.com/3d-models/865ea89efb314f9494c0b1018323cb84), Sketchfab | ericomont | Cable removed |
+| `competition-pro.glb` | [Competition Pro Joystick](https://sketchfab.com/3d-models/8ba0d24f3a1d43ffa5410d45406dea57), Sketchfab | contraryk | None |
+| `dreamcast.glb` | [Sega Dreamcast](https://sketchfab.com/3d-models/f82d99e4739e42f4abfc37cb97918cfc), Sketchfab | zerescas | Shell made white, as on its Sketchfab page; see-through parts made solid |
+| `gameandwatch.glb` | [Nintendo Game & Watch Octopus Oc-22](https://sketchfab.com/3d-models/db5974c776744a16b9e0fe4dca5abaf0), Sketchfab | Natali_Voitova | None |
+| `gameboy-camera.glb` | [Game Boy Camera](https://sketchfab.com/3d-models/4b55fc72b7734234bf0670d95849960f), Sketchfab | mak3r99 | None |
+| `gamecom.glb` | [Game.com - Tiger](https://sketchfab.com/3d-models/f523ca1150a6406cb0c2c7cd9b332c66), Sketchfab | hendanagugar | None |
+| `gb.glb` | [Nintendo GAME BOY](https://sketchfab.com/3d-models/35ce8524d55449b5ab9d6a587a0038ed), Sketchfab | user12350 | See-through parts made solid |
+| `gbc.glb` | [Game Boy Color](https://sketchfab.com/3d-models/03c6fe28d45244d2acd55486e3cfee19), Sketchfab | wikiti | See-through parts made solid |
+| `genesis.glb` | [Sega Genesis Model 2 / Sega Mega Drive](https://sketchfab.com/3d-models/d8feaa413cc847a599e6a484cc4ed2b6), Sketchfab | zerescas | Shape simplified to 64% of its triangles |
+| `guitar-hero.glb` | [Guitar Hero Controller](https://sketchfab.com/3d-models/bcac8f9f95a44008ad90f470326e5fca), Sketchfab | CamSear16 | None |
+| `joy-con.glb` | [Left Joy-Con](https://sketchfab.com/3d-models/3e0a5d1b47c84f6480d600bbaf8074ab), Sketchfab | stasdzan | None |
+| `macintosh-mouse.glb` | [Macintosh Mouse](https://sketchfab.com/3d-models/a37ff50ef0f94fae9f1dc20b1f2f5b5f), Sketchfab | cloudstormchnl | None |
+| `msx.glb` | [Sony MSX HB-75B - HitBit](https://sketchfab.com/3d-models/96e31da1b0f8401d9efeb925abd2b961), Sketchfab | digitalheritageaustralia | Shape simplified to 68% of its triangles |
+| `n3ds.glb` | [Nintendo 3DS](https://sketchfab.com/3d-models/adf64efa517449678c369dc8fa3f05dd), Sketchfab | nonobourdio | None |
+| `neogeo.glb` | [SNK Neo-Geo MVS Arcade Cabinet - Game-Ready Prop](https://sketchfab.com/3d-models/030393a473044ef88ddda10b2ed5309f), Sketchfab | KingRichard3d | None |
+| `pad-3do.glb` | [Panasonic 3DO Controller](https://sketchfab.com/3d-models/aa3430d96c894729a9e700b8614596bc), Sketchfab | Chicochoker | See-through parts made solid |
+| `pad-dualshock3.glb` | [Playstation 3 dualshock](https://sketchfab.com/3d-models/1608fc9924344b529d71a66f2560fcd3), Sketchfab | BayBird | See-through parts made solid |
+| `pad-dualshock4.glb` | [DualShock 4](https://sketchfab.com/3d-models/afe2c6ba51c44d6295e5fd8d4cd64106), Sketchfab | RoohianMax | See-through parts made solid |
+| `pad-steam.glb` | [Steam Controller 2025](https://sketchfab.com/3d-models/fe10b1da83e54dae953f15d898ad6197), Sketchfab | Ranguel | Fine surface-grain pictures removed; see-through parts made solid |
+| `pad-xbox360.glb` | [XBox 360 controller](https://sketchfab.com/3d-models/31f699500e58427ebf042ff75abd4bec), Sketchfab | carlosfnava | See-through parts made solid |
+| `pc.glb` | [IBM PC XT 5150](https://sketchfab.com/3d-models/556af16d476d4144bab11ed744a849e6), Sketchfab | denisstephane | Monitor removed; see-through parts made solid; shape simplified to 32% of its triangles |
+| `power-glove.glb` | [Power Glove](https://sketchfab.com/3d-models/8cc1accf834f4dcbb693deb7f28b6763), Sketchfab | mperes | None |
+| `ps-move.glb` | [Playstation Move 2](https://sketchfab.com/3d-models/87264b74737b467a833a1e976003d5c7), Sketchfab | malekhussein257 | None |
+| `ps3.glb` | [Sony Playstation 3](https://sketchfab.com/3d-models/11306cddea7440a6929f3f2c00c38072), Sketchfab | 3D-Models-Geek | None |
+| `ps4.glb` | [Sony PlayStation 4](https://sketchfab.com/3d-models/35f5868ea45749b7a6ec865c617742a2), Sketchfab | impactra | None |
+| `ps5.glb` | [Sony PlayStation 5](https://sketchfab.com/3d-models/5833f3516db442eaa2ef33702c110ae8), Sketchfab | Spellmansp | Shape simplified to 39% of its triangles |
+| `psp.glb` | [Sony PlayStation Portable](https://sketchfab.com/3d-models/9fe719bffd724f5b95a03e8875078f3c), Sketchfab | Mraz3D | None |
+| `psvr.glb` | [Playstation Virtual Reality Headset Model](https://sketchfab.com/3d-models/7341b0e483c64b86b148671144f9dc7e), Sketchfab | cognitivevr | See-through parts made solid |
+| `sfc.glb` | [Super Famicom system](https://sketchfab.com/3d-models/610c0cd0c841486385495f53e3b68236), Sketchfab | saruedaacevedo | Game cartridges removed |
+| `sg1000.glb` | [Sega SG-1000](https://sketchfab.com/3d-models/3efdf97d1d6c48c98bdaa01d100f95bd), Sketchfab | marcllobet | Controller and cable removed |
+| `snes-mouse.glb` | [Super NES Mouse](https://sketchfab.com/3d-models/6bc2a4865b5e425bacb30cbfdfe7d59f), Sketchfab | Peardian | Mouse mat and cable removed |
+| `steam-link.glb` | [Steam Link](https://sketchfab.com/3d-models/9858c20fa4cd41c6b66c30b312d02234), Sketchfab | orangestar | None |
+| `ti99.glb` | [Texas Instruments TI-99/4A](https://sketchfab.com/3d-models/20de2c3b4b3642c0a0e61cfe9dd06545), Sketchfab | hendanagugar | See-through parts made solid |
+| `trs80.glb` | [Radio Shack TRS-80 Model 1](https://sketchfab.com/3d-models/9e3277cd95274f248d12b91dff3ea1cb), Sketchfab | denisstephane | Monitor, cassette player and cables removed |
+| `vectrex.glb` | [Vectrex From Sanic R](https://sketchfab.com/3d-models/190b8da905b14a6e8cb02b39ec98920a), Sketchfab | sanicteam | None |
+| `virtualboy.glb` | [Nintendo Virtual Boy](https://sketchfab.com/3d-models/2b51fbada4af4893b7cde7e3f6436e96), Sketchfab | wilsonb | See-through parts made solid |
+| `vsmile.glb` | [VTech V.Smile](https://sketchfab.com/3d-models/7f7734defdd14f00a437f4d784bf08bf), Sketchfab | hendanagugar | See-through parts made solid |
+| `wii-balance-board.glb` | [Wii Balance Board](https://sketchfab.com/3d-models/b32accb435f3460b82543ce97625463f), Sketchfab | elephantsarecool | None |
+| `wii-remote.glb` | [Wii Remote](https://sketchfab.com/3d-models/1b73981ff997446faf59b74f45a74a87), Sketchfab | limegreenguyschool | None |
+| `wiiu-gamepad.glb` | [Wii U GamePad controller & stand](https://sketchfab.com/3d-models/0d6ebdb9b5c7442995108e8cdedf4558), Sketchfab | syntheticworlds | Charging stand removed |
+| `x1.glb` | [Low Poly Sharp X1](https://sketchfab.com/3d-models/d150454f2ce94372a164dc06f7538803), Sketchfab | cryofauna | Monitor removed |
+| `x68000.glb` | [Sharp X68000](https://sketchfab.com/3d-models/6f3785f6d89b4907a1830d4ec921cbcd), Sketchfab | hendanagugar | See-through parts made solid |
+| `zxspectrum.glb` | [Sinclair ZX Spectrum +2](https://sketchfab.com/3d-models/47dcce228a44496a92cc51e0d80d021d), Sketchfab | AndreuMartiBas | See-through parts made solid |
 | `pad-megadrive.glb` | Made for RetroDB | RetroDB | No logos |
 | `pad-saturn.glb` | Made for RetroDB | RetroDB | No logos |

@@ -73,8 +73,8 @@ def shipped_list():
 
 @pytest.mark.parametrize('folder, key', [
     ('psx', 'ps1'), ('gc', 'gamecube'), ('megadrive', 'megadrive'),
-    ('genesis', None),          # the model reads MEGA DRIVE
-    ('sfc', None),
+    ('genesis', 'genesis'),     # a Model 2 Genesis (PASS-59-351), apart from the MEGA DRIVE model
+    ('sfc', 'sfc'),
 ])
 def test_console_model_by_system_folder(folder, key):
     model = hardware_models.for_system(folder)
@@ -144,3 +144,17 @@ def test_museum_page_without_a_model_loads_no_viewer(museum_rows, admin_test_cli
     assert 'museum-model-button' not in html
     assert 'museumModelDialog' not in html
     assert 'js/hardware-model.js' not in html
+
+
+def test_share_alike_model_names_its_own_licence(museum_rows, admin_test_client):
+    # PASS-59-351: two downloaded models are CC BY-SA, not CC BY.
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute("UPDATE controllers SET name = 'Steam Link' WHERE id = ?", (CTRL_IDS[1],))
+    conn.commit()
+    conn.close()
+    client, _csrf = admin_test_client()
+    html = client.get(f'/museum/{SYSTEM_ID}').get_data(as_text=True)
+    assert 'data-model-url="/static/models/hardware/steam-link.glb"' in html
+    assert 'shared under CC BY-SA 4.0' in html
+    assert 'https://creativecommons.org/licenses/by-sa/4.0/' in html
+    assert 'https://creativecommons.org/licenses/by/4.0/' in html   # the DualShock beside it stays CC BY

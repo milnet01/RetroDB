@@ -2,10 +2,13 @@
 {% macro model_credit(m) %}
 {% if m.ours %}
 {{ _('3D model made for RetroDB, shared under CC BY 4.0.') }}
+{% elif m.licence == 'CC BY-SA 4.0' %}
+{{ _('3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
+<a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
 {% else %}
 {{ _('3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
 <a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
 {% endif %}
-<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
+<a href="https://creativecommons.org/licenses/{{ 'by-sa' if m.licence == 'CC BY-SA 4.0' else 'by' }}/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
 <br>{{ _('All logos and trademarks belong to the companies that own them.') }}
 {%- endmacro %}

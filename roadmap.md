@@ -4547,6 +4547,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   CC BY-SA), show the user before shipping. The 3d-assets MCP can now
   download Sketchfab CC0/BY/BY-SA by id (local branch in the clone; see
   memory 3d-assets-mcp).
+  2026-12-01: all 52 downloaded models prepared and added to static/models/hardware (models.json, CREDITS.md): 34 console/computer entries, 18 controller/peripheral entries; each matches only its own catalogue item. Extras cut in Blender by position; textures <=1024 px WebP; six very detailed ones simplified (gltf-transform). Fixes found on the way: see-through (BLEND) materials made solid (the viewer draws them solid anyway); Dreamcast shell set white; Steam Controller's tiled grain textures dropped (viewer reads no KHR_texture_transform); Virtual Boy and PS VR use sheared 3ds Max node matrices, which Blender and gltf-transform turn into broken move/turn/scale, so their world matrices are baked into the vertices (models351/scripts/bake.py). Xbox 360 pad starts small in the viewer (extra room in its bounds); not fixed. Credit line names CC BY-SA 4.0 for pad-xbox360 and steam-link (new msgid, all locales). All 52 drawn in the app viewer headless with no console errors.
+  User decisions 2026-12-01: computers shown as machine and keyboard only (monitors, drives cut); "Light Gun (CX70)" renamed XG-1 Light Gun with a correct description (same catalog_id); Atari Joypad (2600 Jr) merged into the CX78 item (atari2600 link added); the Neo Geo pair stays separate until checked; other-site search (PASS-59-353) after these ship.
+  Still open: user to look at the models before commit; Neo Geo model is the MVS arcade cabinet, not the AES home console. Then step 3 (20 models from photos).
+  User, 2026-12-01: keep the MVS arcade cabinet as the Neo Geo model
+  (RetroDB's Neo Geo games are the arcade sets). Step 2 (the 52
+  Sketchfab models) committed. Next: step 3, the 20 models from photos,
+  one at a time, each shown first; each upload asked first.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
