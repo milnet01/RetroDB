@@ -155,7 +155,7 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Install cosign (keyless signing)
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
       - name: Sign ZIPs + SBOM with cosign (keyless OIDC)
         working-directory: /tmp/staging
@@ -303,7 +303,7 @@ jobs:
         run: python -c "$CHECKSUM_SCRIPT"
 
       - name: Install cosign (keyless signing)
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
       # The self-updater refuses a download without a valid signature by this
       # workflow on this tag (PASS-59-170), so every zip gets its bundle.
