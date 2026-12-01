@@ -4554,6 +4554,42 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (RetroDB's Neo Geo games are the arcade sets). Step 2 (the 52
   Sketchfab models) committed. Next: step 3, the 20 models from photos,
   one at a time, each shown first; each upload asked first.
+  User, 2026-12-01 (step 3): Wii built first (simplest shape). Console
+  models are the console only, no controller beside it. Extra references
+  allowed: Wikimedia Commons photos (front, back, sides) and published
+  sizes, read only. Wii described and confirmed: white slab 44 x 157 x
+  215.4 mm standing on edge, slot + blue strip, power/reset top, SD flap,
+  GameCube flap on top side, ports at back, grey stand, real Wii logos.
+  2026-12-01 step 3: Wii first draft built, waiting for the user's look.
+  Files: Scratchpad/RetroDB/models351/step3/ (wii_tex.py draws front,
+  back, top pictures; wii_build.py builds in blender-5.3; views.py
+  renders 3 angles; refs_wii/ holds 6 public-domain Evan-Amos/M. P.
+  Argall Commons photos + public-domain Wii.svg logo). wii/wii.glb
+  passes check.py (1428 triangles). Stand is a grey tray plus a round
+  clear plate (not a wedge). Not yet: app viewer check, models.json
+  entry (test needs a non-Sketchfab credit form for our own models).
+  User, 2026-12-01: Wii gets the visible real markings only: ATI badge
+  and pressed-in Nintendo logo on the right side (public-domain Commons
+  SVGs), side panel seam, faint moulded USB / SENSOR BAR labels on the
+  back, vent 5x5. No model/serial/power label: on the RVL-001 it is on
+  the bottom edge, hidden in the stand, and no photo exists to copy.
+  User asks for labels and warning/power stickers wherever they are
+  visible on later models: include them when a photo shows them clearly.
+  User, 2026-12-01: models can be turned over, so every underside must be
+  finished: labels, rubber feet, screws/screw covers, vents, battery and
+  expansion covers, warranty seals, battery-compartment print, edge
+  sockets/wheels, moulded text. Serials and barcodes are made up (real
+  format/prefix, no real console's number). Wii: shown standing on its
+  own feet with the grey stand beside it, so its bottom edge (label,
+  3x5 vent, clock battery cover + screw, 4 feet; iFixit teardown 812
+  step 1-2 photos) can be seen. Earlier note "no label" is superseded.
+  2026-12-01: Wii draft 2 built (wii/wii.glb, 2468 triangles, passes
+  check.py): bottom edge from the iFixit photo (label upside down as on
+  the real one, made-up serial LU12345678, decorative barcode, fine print
+  drawn as unreadable lines, vent 3x5, battery cover + screw, Nintendo
+  panel, 5 rubber feet); console stands on its feet; stand beside it with
+  an empty slot (slot depth/shape guessed: no photo of the empty stand).
+  views.py renders a 2x2 sheet incl. an underneath view.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.

@@ -82,3 +82,4 @@ Logos and trademarks on the models belong to the companies that own them.
 | `zxspectrum.glb` | [Sinclair ZX Spectrum +2](https://sketchfab.com/3d-models/47dcce228a44496a92cc51e0d80d021d), Sketchfab | AndreuMartiBas | See-through parts made solid |
 | `pad-megadrive.glb` | Made for RetroDB | RetroDB | No logos |
 | `pad-saturn.glb` | Made for RetroDB | RetroDB | No logos |
+| `wii.glb` | Made for RetroDB from photos (Wikimedia Commons, iFixit teardown) | RetroDB | Real Nintendo and ATI logos, owned by Nintendo and AMD; made-up serial number |

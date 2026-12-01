@@ -158,3 +158,16 @@ def test_share_alike_model_names_its_own_licence(museum_rows, admin_test_client)
     assert 'shared under CC BY-SA 4.0' in html
     assert 'https://creativecommons.org/licenses/by-sa/4.0/' in html
     assert 'https://creativecommons.org/licenses/by/4.0/' in html   # the DualShock beside it stays CC BY
+
+
+def test_our_model_with_real_logos_names_their_owners(museum_rows, admin_test_client):
+    # PASS-59-351: a model built for RetroDB keeps the real logos and names who owns them.
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute("UPDATE systems SET folder = 'wii' WHERE id = ?", (SYSTEM_ID,))
+    conn.commit()
+    conn.close()
+    client, _csrf = admin_test_client()
+    html = client.get(f'/museum/{SYSTEM_ID}').get_data(as_text=True)
+    assert 'data-model-url="/static/models/hardware/wii.glb"' in html
+    assert '3D model made for RetroDB, shared under CC BY 4.0.' in html
+    assert 'Logos and trademarks on this model belong to their owners: Nintendo, AMD (ATI).' in html

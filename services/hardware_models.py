@@ -9,7 +9,8 @@ maker's part number ("DualShock (SCPH-1200)").
 Every model is CC BY 4.0 unless its entry names another `licence` (CC BY-SA 4.0).
 A downloaded one carries its title, author and
 Sketchfab page, and was changed here (cleaned, cut, shrunk); `ours` marks a
-model made for RetroDB, which shows no maker's logo.
+model made for RetroDB. One that carries real logos names their owners in
+`logos`, and its credit names them.
 """
 import json
 import os

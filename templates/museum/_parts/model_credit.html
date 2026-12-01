@@ -10,5 +10,9 @@
 <a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
 {% endif %}
 <a href="https://creativecommons.org/licenses/{{ 'by-sa' if m.licence == 'CC BY-SA 4.0' else 'by' }}/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
+{% if m.logos %}
+<br>{{ _('Logos and trademarks on this model belong to their owners: %(owners)s.', owners=m.logos|join(', ')) }}
+{% else %}
 <br>{{ _('All logos and trademarks belong to the companies that own them.') }}
+{% endif %}
 {%- endmacro %}
