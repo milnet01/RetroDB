@@ -4636,6 +4636,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   with services.auth.hash_password, write its id to t/uid and its
   password into walk_hw.py; scratch DB deleted after. Next: the other 17;
   suggested next Atari 7800.
+  2026-12-01: Atari 7800 (NTSC CX7800) described, user said build.
+  Refs: models351/step3/refs_a7800 (Evan-Amos PD corner photos +
+  Breakdown-06 underside; PD Commons Atari logos; size 279x216x76 mm from
+  the Computer History Museum catalogue). Tools: a7800_tex.py,
+  a7800_build.py (slot cut with a Blender boolean), views_a7800.py (adds a
+  logo close-up). Built 1660 triangles, check.py OK, test_hardware_models
+  passes, app viewer (museum id 18) at 1280 and 375 px, no console errors.
+  Silver band darkened: the app lights it near-white. Uncommitted in the
+  tree: atari7800.glb, models.json "ours" + logos Atari, CREDITS.md row,
+  changelog 49 consoles + Atari 7800 named in all 21 files. Waiting for
+  the user's look at the renders before commit.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
