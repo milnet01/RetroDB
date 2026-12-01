@@ -4590,6 +4590,37 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   panel, 5 rubber feet); console stands on its feet; stand beside it with
   an empty slot (slot depth/shape guessed: no photo of the empty stand).
   views.py renders a 2x2 sheet incl. an underneath view.
+  2026-12-01: Wii shipped (dbd0bb01, pushed): static/models/hardware/wii.glb,
+  models.json "ours" + new "logos" field (credit names Nintendo, AMD
+  (ATI); new msgid in every locale), CREDITS.md row, changelog 46
+  consoles + Wii sentence in all locales, test pins the owners line.
+  Checked headless in the app viewer at 1280 and 375 px. Known: the app
+  lights the clear stand plate bright white. Step-3 tools for the next
+  19: Scratchpad/RetroDB/models351/step3/ (wii_tex.py, wii_build.py,
+  views.py with an underneath view, walk_wii.py). Next: the other 19,
+  one at a time, each explained and shown first, undersides finished.
+  User, 2026-12-01: Wii U next, black 32GB (WUP-101(02)) as in the four
+  public-domain Evan-Amos Commons photos (FL, BR, Bottom-FL, Bottom-BR;
+  refs in models351/step3/refs_wiiu). Lying flat, no stand. Wii's clear
+  stand plate to be tinted light grey (ships with the Wii U commit).
+  Untracked static/images/controllers/659-666.webp are Atari 2600 photos
+  added in the museum editor 2026-12-01 morning; 660 (Atari 2800
+  All-in-One) and 663 (Atari Joypad 2600 Jr) are the same wrong picture
+  (the whole 2600+ bundle). User: find proper photos for those two, then
+  commit all eight.
+  2026-12-01: Wii U shipped (user approved the renders):
+  static/models/hardware/wiiu.glb (2184 triangles), models.json "ours" +
+  logos Nintendo, HDMI Licensing Administrator; CREDITS.md row; changelog
+  line now 47 consoles and names the Wii U, all 20 locales. Tools:
+  models351/step3/wiiu_tex.py, wiiu_build.py, views_wiiu.py (adds a light
+  from below for the underneath view), walk_hw.py <museum ids> (viewer
+  walk on a :5001 scratch DB). Trap: Blender primitives bring their own
+  UV map; planar_uv now removes it first. Wii stand plate tinted grey.
+  Atari 2600 photos: 659, 661, 662, 664, 665, 666 shipped and named in
+  data/museum_seed.json (no photo credit, like 248 other shipped photos);
+  no free photo exists on Commons for the Atari 2800 controller or the
+  2600 Jr joypad, so their wrong picture was removed from the live
+  library (copies in models351/atari_wrong/). Next: the other 18.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.

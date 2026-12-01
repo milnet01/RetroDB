@@ -83,3 +83,4 @@ Logos and trademarks on the models belong to the companies that own them.
 | `pad-megadrive.glb` | Made for RetroDB | RetroDB | No logos |
 | `pad-saturn.glb` | Made for RetroDB | RetroDB | No logos |
 | `wii.glb` | Made for RetroDB from photos (Wikimedia Commons, iFixit teardown) | RetroDB | Real Nintendo and ATI logos, owned by Nintendo and AMD; made-up serial number |
+| `wiiu.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo, Wii U and HDMI logos, owned by Nintendo and HDMI Licensing Administrator; made-up serial number |
