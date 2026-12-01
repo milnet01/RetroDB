@@ -4621,6 +4621,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   no free photo exists on Commons for the Atari 2800 controller or the
   2600 Jr joypad, so their wrong picture was removed from the live
   library (copies in models351/atari_wrong/). Next: the other 18.
+  2026-12-01: Xbox One (2013, model 1540) described, user said build.
+  Refs: models351/step3/refs_xone (4 Evan-Amos PD corner photos, PD
+  Commons Xbox logos, iFixit 19718 bottom label/feet read only). Tools:
+  xone_tex.py, xone_build.py, views_xone.py. Built 1312 triangles,
+  check.py OK, test_hardware_models passes, app viewer at 1280 and 375 px
+  with no console errors. Uncommitted in the tree: xboxone.glb,
+  models.json "ours" + logos Microsoft, HDMI Licensing Administrator,
+  CREDITS.md row, changelog 48 consoles + Xbox One named in all 21 files.
+  Waiting for the user's look at the renders before commit.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
