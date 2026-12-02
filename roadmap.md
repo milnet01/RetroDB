@@ -4731,6 +4731,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   PS Move, Sharp X1, SG-1000, DualShock 3, Wii Remote) are rebuilt by us
   from photos, each described first. Patched models' credit says
   "modified for RetroDB"; CC BY-SA ones stay CC BY-SA.
+  2026-12-02: 13 big-problem patches shipped (8560ef29, user approved
+  the before/after sheets): gb, virtualboy, pad-xbox360, gamecube,
+  power-glove, gameboy-camera, x68000, pad-mastersystem, ps3,
+  gameandwatch (also turned 180 to face the viewer), zapper, snes-mouse,
+  pad-ps1. User asked 2026-12-02 that ALL text on models be legible:
+  test = tools/zoom4.py (viewer max zoom 4x, 900 px), redraw what fails;
+  done for these 13. User decided: the "DualShock" model is the older
+  pad, moved to pad-ps1.glb / Control Pad (SCPH-1010 / SCPH-1080); the
+  DualShock gets a model we build. Tools and notes:
+  models351/fix (FIX_BRIEF.md, LEGIBLE_BRIEF.md, fixes/<key>.md, tools/,
+  work/*/L and leg/ decal scripts). Next: small-fix batches for the other
+  models with findings (minor fixes + legibility check on each), then the
+  8 rebuilds from photos (Famicom, MSX, PS Move, Sharp X1, SG-1000,
+  DualShock 3, Wii Remote, DualShock), each described first.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
