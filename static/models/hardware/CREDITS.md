@@ -86,3 +86,4 @@ Logos and trademarks on the models belong to the companies that own them.
 | `wiiu.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Nintendo, Wii U and HDMI logos, owned by Nintendo and HDMI Licensing Administrator; made-up serial number |
 | `xboxone.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Xbox and HDMI logos, owned by Microsoft and HDMI Licensing Administrator; made-up serial number |
 | `atari7800.glb` | Made for RetroDB from photos (Wikimedia Commons) | RetroDB | Real Atari logos, owned by Atari; made-up serial number |
+| `atarijaguar.glb` | Made for RetroDB from photos (Wikimedia Commons, The Liberator teardown) | RetroDB | Real Atari and Jaguar logos, owned by Atari; made-up serial number |
