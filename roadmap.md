@@ -4745,6 +4745,26 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   models with findings (minor fixes + legibility check on each), then the
   8 rebuilds from photos (Famicom, MSX, PS Move, Sharp X1, SG-1000,
   DualShock 3, Wii Remote, DualShock), each described first.
+  2026-12-02: small-fix batch started: the 40 downloaded models with
+  "minor fixes" findings, in 5 helper groups (models351/fix/_grp00..04;
+  Blender serialised with flock F/blender.lock). Each gets out/<key>.glb,
+  ba/<key>.jpg, legible/<key>.jpg, fixes/<key>.md. Next: check every
+  sheet, show the user, ship after a yes.
+  2026-12-03: small-fix batch shipped (user approved the before/after
+  sheets): 39 downloaded models patched from photos and every text area
+  checked at 4x zoom; fixes/<key>.md in models351/fix. PS5 left as it
+  is (its faults need a reshape). Partly done, rest needs new parts:
+  ps1, saturn, vectrex, wiiu-gamepad. User decisions 2026-12-03: the
+  SNES pad is the North American SNS-005; the Mega Drive is the
+  European one (red band, label 1601-18); creator serials that may be
+  real (PSP, TI-99) replaced with made-up ones. pad-3do laid flat to
+  face the viewer. Six models keep 2048 px textures for their print
+  (megadrive, pc, psp, ti99, trs80, zxspectrum). App walk: all 39 drawn
+  on a :5001 scratch DB, no console errors. Next: the 8 rebuilds from
+  photos (Famicom, MSX, PS Move, Sharp X1, SG-1000, DualShock 3, Wii
+  Remote, DualShock), each described first; then the Xbox 360 S (with
+  version buttons) and the step-3 items. The 11 "good" models have not
+  had the 4x text check yet.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
