@@ -82,7 +82,8 @@ def test_console_model_by_system_folder(folder, key):
 
 
 @pytest.mark.parametrize('name, key', [
-    ('DualShock (SCPH-1200)', 'pad-dualshock'),
+    ('DualShock (SCPH-1200)', None),             # PASS-59-351: the model is the older pad
+    ('Control Pad (SCPH-1010 / SCPH-1080)', 'pad-ps1'),
     ('DualShock 2 (SCPH-10010)', None),
     ('3-Button Control Pad (1650 / 1653 / MK-1650)', 'pad-megadrive'),
     ('6-Button Control Pad (1470 / 1650 / MK-1470)', None),
@@ -104,7 +105,7 @@ def museum_rows():
     conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
     conn.execute("INSERT OR REPLACE INTO systems (id, name, folder) VALUES (?, 'P345 PlayStation', 'psx')",
                  (SYSTEM_ID,))
-    for cid, name in zip(CTRL_IDS, ('DualShock (SCPH-1200)', 'Mouse (SCPH-1030)')):
+    for cid, name in zip(CTRL_IDS, ('Control Pad (SCPH-1010 / SCPH-1080)', 'Mouse (SCPH-1030)')):
         conn.execute("INSERT OR REPLACE INTO controllers (id, system_id, name) VALUES (?, ?, ?)",
                      (cid, SYSTEM_ID, name))
         conn.execute("INSERT INTO system_controllers (system_id, controller_id) VALUES (?, ?)",
@@ -126,7 +127,7 @@ def test_museum_page_offers_each_model_with_its_credit(museum_rows, admin_test_c
     assert html.count('data-hw="3d"') == 1      # the console turns in place (PASS-59-181)
     assert html.count('class="btn btn-xs btn-secondary museum-model-button"') == 1   # the mouse has none
     assert 'data-model-url="/static/models/hardware/ps1.glb"' in html
-    assert 'data-model-url="/static/models/hardware/pad-dualshock.glb"' in html
+    assert 'data-model-url="/static/models/hardware/pad-ps1.glb"' in html
     assert html.count('class="museum-model-credit"') == 2
     assert 'by Ceki' in html and 'by valdes1302' in html
     assert 'All logos and trademarks belong to the companies that own them.' in html

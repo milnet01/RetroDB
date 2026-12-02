@@ -4717,6 +4717,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   controller images unchanged. Next: Xbox 360 S (2010), described first,
   with the version buttons on the console page; then the Xbox 360 E;
   then the other 13, one at a time.
+  2026-12-02: user asked to get reference photos for the downloaded
+  (Sketchfab) models and fix each to match them. 71 downloaded models
+  (pad-megadrive, pad-saturn and the 7 step-3 builds are ours).
+  Work in Scratchpad/RetroDB/models351/fix: tools/views8.py (8 views),
+  sheets/<key>.jpg, tools/commons.py (Commons photo fetch), BRIEF.md,
+  batch1-6.txt; helpers write refs/<key>/ and findings/<key>.md. Next:
+  show the user the findings, fix after a yes.
+  2026-12-02: comparison done (findings/<key>.md): 11 good, 43 small
+  fixes, 20 with big problems. X1 "red is wrong" finding dropped (a red
+  X1 was sold). User decided 2026-12-02: big problems first, each shown
+  before/after, then small fixes in batches; the 7 worst (Famicom, MSX,
+  PS Move, Sharp X1, SG-1000, DualShock 3, Wii Remote) are rebuilt by us
+  from photos, each described first. Patched models' credit says
+  "modified for RetroDB"; CC BY-SA ones stay CC BY-SA.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
