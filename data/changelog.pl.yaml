@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "Narzędzia ROM mają nową stronę Zduplikowane wpisy dla gier wpisanych dwa razy na tej samej konsoli, na przykład raz z listy CLZ i raz z PlayStation. Wybierz wpis do zachowania i naciśnij Scal: przejmie on trofea, czas gry, linki do sklepów, plik i brakujące dane drugiego wpisu, a drugi wpis zostanie usunięty. Parę, która naprawdę jest dwiema grami, można oznaczyć jako To nie duplikaty."
+  - type: fix
+    label: "Import ze Steam, Xbox lub PlayStation nie dodaje już gry, którą masz, gdy sklep pisze jej nazwę ze znakiem ™ lub ℠, jak HEAVY RAIN™. Znaki ™, ®, © i ℠ są też usuwane z nazw gier zaimportowanych wcześniej, chyba że nazwa jest zablokowana."
   - type: enhancement
     label: W Przeglądarce dzienników dziennik scrapowania może teraz pokazać tylko gry zaktualizowane, pominięte lub nieudane albo te z błędem, a także tylko jedną grę, gdy wpiszesz jej nazwę w nowym polu Gra. Każda gra w scrapowaniu zbiorczym jest teraz jednym wpisem, łącznie z pominiętymi, a gry ze Steam pokazują nazwę zamiast numeru w sklepie
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

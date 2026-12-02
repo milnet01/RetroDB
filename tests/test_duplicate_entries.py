@@ -1,0 +1,155 @@
+"""PASS-59-354 — ROM Tools > Duplicate Entries: find games listed twice on one
+system, merge a pair into one, or mark it "not duplicates"."""
+import importlib
+import json
+import sqlite3
+
+import pytest
+
+from services import duplicate_entries as de
+from tests._versions_util import vdb  # noqa: F401 — fixture
+
+VIEWER = {'id': 1, 'username': 'viewer-stub', 'role': 'viewer'}
+
+
+def _groups(vdb):
+    return [g for g in de.find_groups(vdb.sid)]
+
+
+def _row(vdb, game_id):
+    return vdb.conn.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
+
+
+def test_finds_an_import_listed_twice_and_suggests_the_rom_file(vdb):
+    clz = vdb.game('Halo 2', rom='x', rom_path='clz_import/xbox/Halo 2')
+    rom = vdb.game('HALO 2', rom='Halo 2 (USA).iso')
+    psn = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR03772_00')
+    clz2 = vdb.game('FUSE', rom_path='clz_import/ps3/FUSE')
+    vdb.game('Crysis 2', rom='Crysis 2 (USA).iso')
+    vdb.game('Crysis 2', rom='Crysis 2 (Europe).iso')      # two files: versions, not entries
+    vdb.game('Fuse', sid=vdb.sid2, rom_path='psn_import/ps4/NPWR1')  # another system
+    groups = {tuple(sorted(g['id'] for g in grp['games'])): grp for grp in _groups(vdb)}
+    assert set(groups) == {tuple(sorted((clz, rom))), tuple(sorted((psn, clz2)))}
+    assert groups[tuple(sorted((clz, rom)))]['suggested_keep'] == rom
+    assert {g['source'] for g in groups[tuple(sorted((psn, clz2)))]['games']} == {'psn', 'clz'}
+
+
+def test_merge_moves_everything_the_removed_entry_held(vdb):
+    conn = vdb.conn
+    keep = vdb.game('Blast Factor', rom_path='clz_import/ps3/Blast Factor',
+                    developer='Bluepoint', publisher=None)
+    gone = vdb.game('Blast Factor™', rom_path='psn_import/ps3/NPWR00054_00',
+                    psn_npwr_id='NPWR00054_00', developer='Other', publisher='Sony')
+    conn.execute("INSERT INTO platform_play_time (user_id, game_id, source, minutes, last_played) "
+                 "VALUES (1, ?, 'psn', 90, '2026-01-01')", (gone,))
+    conn.execute("INSERT INTO user_game_status (user_id, game_id, status, set_by, asked, ask_pending) "
+                 "VALUES (1, ?, 'completed', 'manual', 0, 0)", (gone,))
+    conn.execute("INSERT INTO psn_games (npwr_id, user_id, linked_game_id, link_set_by_hand) "
+                 "VALUES ('NPWR00054_00', 1, ?, 0)", (gone,))
+    conn.commit()
+
+    assert de.merge(keep, [gone]) == 1
+
+    assert _row(vdb, gone) is None
+    row = _row(vdb, keep)
+    assert row['psn_npwr_id'] == 'NPWR00054_00'          # filled: the kept game had none
+    assert row['publisher'] == 'Sony'
+    assert row['developer'] == 'Bluepoint'              # the kept game's own value stays
+    assert row['rom_path'] == 'clz_import/ps3/Blast Factor'
+    assert [a['title'] for a in json.loads(row['alternate_titles'])] == ['Blast Factor™']
+    for table, column in (('platform_play_time', 'game_id'), ('user_game_status', 'game_id'),
+                          ('psn_games', 'linked_game_id')):
+        moved = conn.execute(f"SELECT {column} FROM {table} WHERE {column} IN (?, ?)",
+                             (keep, gone)).fetchall()
+        assert [r[0] for r in moved] == [keep], table
+    conn.execute("DELETE FROM psn_games WHERE npwr_id = 'NPWR00054_00'")
+    conn.commit()
+
+
+def test_merge_keeps_the_kept_entrys_own_status(vdb):
+    conn = vdb.conn
+    keep = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    gone = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR03772_00')
+    for gid, status in ((keep, 'playing'), (gone, 'completed')):
+        conn.execute("INSERT INTO user_game_status (user_id, game_id, status, set_by, asked, ask_pending) "
+                     "VALUES (1, ?, ?, 'manual', 0, 0)", (gid, status))
+    conn.commit()
+    de.merge(keep, [gone])
+    rows = conn.execute("SELECT game_id, status FROM user_game_status WHERE game_id IN (?, ?)",
+                        (keep, gone)).fetchall()
+    assert [tuple(r) for r in rows] == [(keep, 'playing')]
+
+
+def test_an_import_kept_over_a_rom_file_takes_the_file(vdb):
+    keep = vdb.game('Halo 3', rom_path='clz_import/xbox360/Halo 3')
+    gone = vdb.game('Halo 3', rom='Halo 3 (USA, Europe).iso')
+    de.merge(keep, [gone])
+    assert _row(vdb, keep)['rom_path'] == '/roms/p59106/Halo 3 (USA, Europe).iso'
+
+
+def test_merge_refuses_two_rom_files_and_writes_nothing(vdb):
+    a = vdb.game('Crysis 2', rom='Crysis 2 (USA).iso')
+    b = vdb.game('Crysis 2', rom='Crysis 2 (Europe).iso', publisher='EA')
+    with pytest.raises(de.MergeError) as exc:
+        de.merge(a, [b])
+    assert exc.value.reason == 'two_files'
+    assert _row(vdb, b) is not None and _row(vdb, a)['publisher'] is None
+
+
+def test_merge_refuses_another_system(vdb):
+    a = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    b = vdb.game('Fuse', sid=vdb.sid2, rom_path='psn_import/ps4/NPWR1')
+    with pytest.raises(de.MergeError) as exc:
+        de.merge(a, [b])
+    assert exc.value.reason == 'systems'
+    assert _row(vdb, b) is not None
+
+
+def test_not_duplicates_hides_the_group(vdb):
+    a = vdb.game('The Ascent', rom_path='psn_import/ps5/NPWR38673_00')
+    b = vdb.game('The Ascent', rom_path='psn_import/ps5/NPWR25382_00')
+    assert len(_groups(vdb)) == 1
+    de.reject([a, b])
+    assert _groups(vdb) == []
+
+
+def test_migration_strips_signs_but_not_from_a_locked_title(vdb):
+    a = vdb.game('HEAVY RAIN™', rom_path='psn_import/ps4/NPWR09525_00', sort_title='HEAVY RAIN™')
+    b = vdb.game('Tetris® Effect', rom_path='psn_import/ps4/NPWR16646_00')
+    locked = vdb.game('Halo™', rom_path='psn_import/ps4/NPWRX', title_locked=1)
+    migration = importlib.import_module('services.migrations.scripts.053_duplicate_entries')
+    migration.apply(vdb.conn)
+    vdb.conn.commit()
+    assert (_row(vdb, a)['title'], _row(vdb, a)['sort_title']) == ('HEAVY RAIN', 'HEAVY RAIN')
+    assert _row(vdb, b)['title'] == 'Tetris Effect'
+    assert _row(vdb, locked)['title'] == 'Halo™'
+
+
+def test_editor_merges_through_the_route(vdb, admin_test_client):
+    keep = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    gone = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR03772_00')
+    client, csrf = admin_test_client()
+    resp = client.post('/api/duplicate-entries/merge', json={'keep_id': keep, 'remove_ids': [gone]},
+                       headers={'X-CSRF-Token': csrf})
+    assert resp.status_code == 200, resp.get_data(as_text=True)[:300]
+    assert _row(vdb, gone) is None
+
+
+@pytest.mark.parametrize('url', ['/api/duplicate-entries/merge', '/api/duplicate-entries/reject'])
+def test_viewer_refused(vdb, admin_test_client, url):
+    keep = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    gone = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR03772_00')
+    client, csrf = admin_test_client(user=VIEWER)
+    resp = client.post(url, json={'keep_id': keep, 'remove_ids': [gone], 'game_ids': [keep, gone]},
+                       headers={'X-CSRF-Token': csrf})
+    assert resp.status_code == 403
+    assert _row(vdb, gone) is not None
+    assert vdb.conn.execute("SELECT COUNT(*) FROM duplicate_rejections WHERE game_a = ?",
+                            (keep,)).fetchone()[0] == 0
+
+
+def test_page_renders_for_an_editor(admin_test_client):
+    client, _csrf = admin_test_client()
+    resp = client.get('/tools/duplicate-entries')
+    assert resp.status_code == 200
+    assert b'id="duplicateEntries"' in resp.data

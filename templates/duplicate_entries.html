@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set adaptive_layout = true %}
+{% from "_macros/nav_tabs.html" import rom_tool_tabs %}
+
+{% block title %}{{ _('Duplicate Entries') }} - RetroDB{% endblock %}
+
+{% block content %}
+<div class="page-box data-page" id="duplicateEntries">
+<div class="page-header">
+    <h1>🔧 {{ _('ROM Tools') }}</h1>
+    <p>{{ _('Manage, organize, and optimize your ROM collection.') }}</p>
+</div>
+
+{{ rom_tool_tabs('duplicate_entries') }}
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title"><span>👯</span> {{ _('Duplicate Entries') }}</h2>
+    </div>
+    <div class="card-body">
+        <p>{{ _('Games listed twice on the same system, usually once from an import (CLZ, Steam, Xbox or PlayStation) and once from another import or a ROM file. Choose the entry to keep and merge: it takes the other entry\'s trophies, play time, store links, file and any details it is missing, then the other entry is removed. Nothing changes until you press a button.') }}</p>
+        <div class="version-filter-row">
+            <div class="form-group">
+                <label for="duplicateSystem">{{ _('System') }}</label>
+                <select id="duplicateSystem" class="form-select">
+                    <option value="">{{ _('All systems') }}</option>
+                    {% for system in systems %}
+                    <option value="{{ system.id }}">{{ system.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="duplicateFindBtn">{{ _('Find duplicates') }}</button>
+        </div>
+        <p id="duplicateStatus" class="text-muted" role="status" aria-live="polite"></p>
+        <ul id="duplicateGroups" class="version-suggestions"></ul>
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ asset_url('js/duplicate-entries.js') }}" defer></script>
+{% endblock %}

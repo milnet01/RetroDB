@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "ROM 도구에 새 페이지 '중복 항목'이 생겼습니다. CLZ 목록에서 한 번, PlayStation에서 한 번처럼 같은 기기에 두 번 올라간 게임을 보여 줍니다. 남길 항목을 고르고 '병합'을 누르면, 다른 항목의 트로피, 플레이 시간, 스토어 링크, 파일과 빠진 정보를 넘겨받고 다른 항목은 삭제됩니다. 정말 서로 다른 두 게임이라면 '중복 아님'으로 표시할 수 있습니다."
+  - type: fix
+    label: "Steam, Xbox, PlayStation에서 가져올 때 스토어가 HEAVY RAIN™처럼 이름에 ™ 또는 ℠ 기호를 붙여도 이미 있는 게임을 다시 추가하지 않습니다. 이전에 가져온 게임 이름에서도 ™, ®, ©, ℠ 기호를 지웁니다. 이름을 잠근 게임은 그대로 둡니다."
   - type: enhancement
     label: 로그 뷰어에서 스크래핑 로그를 업데이트됨, 건너뜀, 실패한 게임이나 오류가 있던 게임만 보이게 할 수 있고, 새 게임 칸에 이름을 입력하면 그 게임만 볼 수 있습니다. 일괄 스크래핑의 각 게임은 건너뛴 게임을 포함해 이제 하나의 항목으로 표시되며, Steam 게임은 스토어 번호 대신 이름으로 표시됩니다
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

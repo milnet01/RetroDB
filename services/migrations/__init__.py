@@ -77,6 +77,7 @@ MIGRATIONS = [
     '050_bulk_scrape_outcomes',
     '051_system_museum_facts',
     '052_controller_catalog',
+    '053_duplicate_entries',
 ]
 
 

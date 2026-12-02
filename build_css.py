@@ -52,6 +52,7 @@ CSS_ORDER = [
     'features/hltb.css',
     'features/manual-reader.css',
     'features/updates.css',
+    'features/review-groups.css',
 
     # 5. Pages
     'pages/game-list.css',

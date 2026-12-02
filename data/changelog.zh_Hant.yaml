@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "ROM 工具新增「重複項目」頁面，列出在同一主機上出現兩次的遊戲，例如一次來自你的 CLZ 清單、一次來自 PlayStation。選擇要保留的項目並按「合併」：它會接收另一個項目的獎盃、遊戲時間、商店連結、檔案和它缺少的任何資訊，然後刪除另一個項目。確實是兩款不同遊戲的一對可以標記為「不是重複」。"
+  - type: fix
+    label: "從 Steam、Xbox 或 PlayStation 匯入時，即使商店在名稱中帶有 ™ 或 ℠ 符號（如 HEAVY RAIN™），也不會再重複加入你已有的遊戲。之前匯入的遊戲名稱中的 ™、®、© 和 ℠ 符號也會被去掉，除非你鎖定了名稱。"
   - type: enhancement
     label: 在日誌檢視器中，抓取日誌現在可以只顯示已更新、已略過或失敗的遊戲，或出錯的遊戲；在新的遊戲方塊中輸入名稱，即可只顯示這一款遊戲。批次抓取中的每款遊戲現在都顯示為一個項目，包括略過的遊戲，Steam 遊戲顯示名稱而不是商店編號
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

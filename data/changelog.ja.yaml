@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "ROM ツールに新しい「重複エントリ」ページができました。CLZ リストから一度、PlayStation から一度というように、同じ機種に二度登録されたゲームを一覧にします。残すエントリを選んで「統合」を押すと、もう一方のトロフィー、プレイ時間、ストアのリンク、ファイル、足りない情報を引き継ぎ、もう一方は削除されます。本当に別のゲームの組は「重複ではない」にできます。"
+  - type: fix
+    label: "Steam、Xbox、PlayStation からの取り込みで、ストアが HEAVY RAIN™ のように ™ や ℠ の記号付きで名前を書いていても、すでにあるゲームをもう一度追加しなくなりました。以前に取り込んだゲームの名前からも ™、®、©、℠ の記号を取り除きます(名前をロックしたゲームを除く)。"
   - type: enhancement
     label: ログビューアで、スクレイピングのログを更新・スキップ・失敗したゲームやエラーがあったゲームだけに絞り込めるようになりました。新しいゲーム欄に名前を入力すると、そのゲームだけを表示します。一括スクレイピングの各ゲームは、スキップしたゲームも含めて1つの項目として表示され、Steamのゲームはストア番号ではなく名前で表示されます
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

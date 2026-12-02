@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "В інструментах ROM з'явилася сторінка «Повторювані записи» для ігор, записаних двічі на одній консолі, наприклад раз зі списку CLZ і раз із PlayStation. Виберіть запис, який залишити, і натисніть «Об'єднати»: він отримає трофеї, час гри, посилання на крамниці, файл і всі відомості, яких йому бракує, з іншого запису, а інший запис буде видалено. Пару, яка насправді є двома іграми, можна позначити «Не повтори»."
+  - type: fix
+    label: "Імпорт зі Steam, Xbox або PlayStation більше не додає гру, яка у вас уже є, коли крамниця пише її назву зі знаком ™ або ℠, як HEAVY RAIN™. Знаки ™, ®, © і ℠ також прибираються з назв ігор, імпортованих раніше, якщо ви не заблокували назву."
   - type: enhancement
     label: У Перегляді журналу журнал скрейпінгу тепер може показувати лише оновлені, пропущені чи невдалі ігри або ігри з помилкою, і лише одну гру, якщо ввести її назву в нове поле Гра. Кожна гра масового скрейпінгу тепер показана одним записом, разом із пропущеними, а ігри Steam показано за назвою, а не за номером у магазині
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

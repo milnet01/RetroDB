@@ -1,0 +1,232 @@
+# =============================================================================
+# RETRODB - Duplicate library entries (PASS-59-354)
+# =============================================================================
+# Finds games listed twice on one system — once from an import (CLZ, Steam,
+# Xbox, PSN) and again from that or another source, or from a ROM file — and
+# merges a pair into one game. ROM Tools > Duplicate Entries is the page.
+#
+# Merge rules: the kept game keeps every value it has. It takes from the
+# removed game each field it lacks, the removed game's file when it has none,
+# its rows in the tables that point at a game (trophies, play time, status,
+# lists, store links), and its title as an alternate title. Where both hold a
+# row that may exist once (one status per person), the kept game's stays.
+# Two games that both have a real ROM file are two copies, not one entry: the
+# ROM Duplicate Finder and Regional Versions handle those, and merge refuses.
+# =============================================================================
+
+import json
+import logging
+
+from services.achievement_linking import normalize_title_for_dedup
+from services.database import get_db, query, execute
+from services.game_cleanup import _VIRTUAL_ROM_PREFIXES
+
+logger = logging.getLogger(__name__)
+
+# Columns a merge never copies across: the row's identity, and the title the
+# editor sees (the removed title becomes an alternate title instead).
+_NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_locked',
+               'alternate_titles'}
+
+# Columns that name a game without a foreign key.
+_PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
+                       ('title_proposals', 'game_id'))
+
+# Pair tables: a row about the removed game says nothing about the kept one.
+_PAIR_TABLES = {'duplicate_rejections', 'version_link_rejections'}
+
+_SOURCES = {'clz_import/': 'clz', 'steam_import/': 'steam',
+            'xbox_import/': 'xbox', 'psn_import/': 'psn'}
+
+
+class MergeError(Exception):
+    def __init__(self, reason):
+        super().__init__(reason)
+        self.reason = reason
+
+
+def _is_import(rom_path):
+    return (rom_path or '').startswith(_VIRTUAL_ROM_PREFIXES)
+
+
+def _source(rom_path):
+    for prefix, name in _SOURCES.items():
+        if (rom_path or '').startswith(prefix):
+            return name
+    return 'file'
+
+
+def _rejected_pairs():
+    return {(r['game_a'], r['game_b']) for r in query(
+        "SELECT game_a, game_b FROM duplicate_rejections")}
+
+
+def find_groups(system_id=None):
+    """Groups of games on one system whose titles match once case, accents,
+    punctuation and trademark signs are set aside. A group shows only when
+    one of its games came from an import and some pair in it has not been
+    marked "not duplicates". Each game: id, title, source, file name."""
+    where, args = '', ()
+    if system_id:
+        where, args = 'WHERE g.system_id = ?', (system_id,)
+    rows = query(f"""SELECT g.id, g.title, g.system_id, g.rom_path, s.name AS system_name
+                     FROM games g LEFT JOIN systems s ON s.id = g.system_id {where}
+                     ORDER BY g.id""", args)
+    by_key = {}
+    for row in rows:
+        key = normalize_title_for_dedup(row['title'])
+        if key and row['system_id']:
+            by_key.setdefault((key, row['system_id']), []).append(row)
+    rejected = _rejected_pairs()
+    groups = []
+    for members in by_key.values():
+        if len(members) < 2 or not any(_is_import(m['rom_path']) for m in members):
+            continue
+        ids = [m['id'] for m in members]
+        if all((a, b) in rejected for i, a in enumerate(ids) for b in ids[i + 1:]):
+            continue
+        keep = next((m for m in members if not _is_import(m['rom_path'])), members[0])
+        groups.append({
+            'system': members[0]['system_name'],
+            'suggested_keep': keep['id'],
+            'games': [{'id': m['id'], 'title': m['title'], 'source': _source(m['rom_path']),
+                       'file': (m['rom_path'] or '').rsplit('/', 1)[-1]} for m in members],
+        })
+    groups.sort(key=lambda g: ((g['system'] or '').lower(), g['games'][0]['title'].lower()))
+    return groups
+
+
+def reject(game_ids):
+    """Mark the games as not duplicates of each other."""
+    ids = _clean_ids(game_ids)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            execute("INSERT OR IGNORE INTO duplicate_rejections (game_a, game_b) VALUES (?, ?)",
+                    (a, b))
+
+
+def _clean_ids(game_ids):
+    try:
+        ids = sorted({int(i) for i in game_ids})
+    except (TypeError, ValueError):
+        raise MergeError('not_found') from None
+    if len(ids) < 2:
+        raise MergeError('too_few')
+    return ids
+
+
+def _game_references(conn):
+    """(table, column) for every column that names a game, games excluded."""
+    refs = []
+    tables = [r[0] for r in conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name != 'games'")]
+    for table in tables:
+        for fk in conn.execute(f"PRAGMA foreign_key_list('{table}')"):
+            if fk[2] == 'games':
+                refs.append((table, fk[3]))
+    for table, column in _PLAIN_GAME_COLUMNS:
+        if table in tables and any(c[1] == column for c in conn.execute(f"PRAGMA table_info('{table}')")):
+            refs.append((table, column))
+    return refs
+
+
+def _empty(value):
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def _alternate_titles(keep, removed):
+    from scraper.metadata_normalizer import alt_title_entry, merge_alt_titles
+    extra = [alt_title_entry(removed['title'])]
+    try:
+        extra += [a for a in json.loads(removed['alternate_titles'] or '[]') if isinstance(a, dict)]
+    except (TypeError, ValueError):
+        pass
+    alts = merge_alt_titles(keep['alternate_titles'], [e for e in extra if e],
+                            primary_title=keep['title'])
+    alts = [a for a in alts if a['title'].lower() != (keep['title'] or '').lower()]
+    return json.dumps(alts) if alts else None
+
+
+def merge(keep_id, remove_ids):
+    """Merge each game of `remove_ids` into `keep_id`, then delete it.
+    Returns the number merged. Raises MergeError before writing anything when
+    a game is missing, on another system, or both games have a ROM file."""
+    from services.media_cleanup import delete_unshared_media
+    from services import upscale_queue
+    from services.analytics import invalidate_analytics_cache
+    from services.game_query import invalidate_filter_cache
+
+    try:
+        keep_id = int(keep_id)
+    except (TypeError, ValueError):
+        raise MergeError('not_found') from None
+    ids = _clean_ids([keep_id, *remove_ids])
+    remove = [i for i in ids if i != keep_id]
+
+    conn = get_db()
+    removed_rows = []
+    try:
+        conn.execute('BEGIN IMMEDIATE')
+        rows = {r['id']: r for r in conn.execute(
+            f"SELECT * FROM games WHERE id IN ({','.join('?' * len(ids))})", ids)}
+        if len(rows) != len(ids):
+            raise MergeError('not_found')
+        if len({r['system_id'] for r in rows.values()}) != 1:
+            raise MergeError('systems')
+        if sum(1 for r in rows.values() if not _is_import(r['rom_path'])) > 1:
+            raise MergeError('two_files')
+
+        columns = [c[1] for c in conn.execute("PRAGMA table_info(games)")]
+        refs = _game_references(conn)
+        for gone_id in remove:
+            keep = dict(conn.execute("SELECT * FROM games WHERE id = ?", (keep_id,)).fetchone())
+            gone = rows[gone_id]
+            sets = {c: gone[c] for c in columns
+                    if c not in _NOT_FILLED and _empty(keep.get(c)) and not _empty(gone[c])}
+            if (gone['title'] or '').lower() != (keep['title'] or '').lower() or gone['alternate_titles']:
+                sets['alternate_titles'] = _alternate_titles(keep, gone)
+            if keep.get('version_group_id') == gone['version_group_id']:
+                sets.pop('version_group_id', None)
+
+            for table, column in refs:
+                if table in _PAIR_TABLES:
+                    conn.execute(f"DELETE FROM {table} WHERE {column} = ?", (gone_id,))
+                    continue
+                conn.execute(f"UPDATE OR IGNORE {table} SET {column} = ? WHERE {column} = ?",
+                             (keep_id, gone_id))
+                conn.execute(f"DELETE FROM {table} WHERE {column} = ?", (gone_id,))
+            conn.execute("UPDATE games SET parent_game_id = ? WHERE parent_game_id = ? AND id != ?",
+                         (keep_id, gone_id, keep_id))
+            if keep.get('parent_game_id') == gone_id:
+                sets['parent_game_id'] = None
+
+            conn.execute("DELETE FROM games WHERE id = ?", (gone_id,))
+            if _is_import(keep['rom_path']) and not _is_import(gone['rom_path']):
+                sets['rom_path'] = gone['rom_path']
+            if sets:
+                assignments = ', '.join(f'{c} = ?' for c in sets)
+                conn.execute(f"UPDATE games SET {assignments} WHERE id = ?",
+                             (*sets.values(), keep_id))
+            if gone['version_group_id']:
+                from services.version_groups import _dissolve_if_small
+                _dissolve_if_small(conn, gone['version_group_id'])
+            # Pictures the kept game took over stay on disk.
+            kept_over = {c for c in ('box_faces', 'box_scans') if c in sets}
+            removed_rows.append({k: (None if k in kept_over else gone[k]) for k in gone.keys()})
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        conn.close()
+
+    for row in removed_rows:
+        try:
+            delete_unshared_media(row)
+        except Exception as exc:  # the orphan sweep reclaims what this leaves
+            logger.warning(f"Duplicate merge: media of game {row['id']} not cleaned: {exc}")
+        logger.info("game_merge kept=%s removed=%s title=%r", keep_id, row['id'], row['title'])
+    upscale_queue.forget_cleared()
+    invalidate_filter_cache()
+    invalidate_analytics_cache()
+    return len(removed_rows)

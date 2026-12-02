@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "Die ROM-Werkzeuge haben eine neue Seite Doppelte Einträge für Spiele, die auf derselben Konsole zweimal aufgeführt sind, etwa einmal aus deiner CLZ-Liste und einmal von PlayStation. Wähle den Eintrag, der bleiben soll, und drücke Zusammenführen: Er übernimmt Trophäen, Spielzeit, Store-Verknüpfungen, Datei und alle fehlenden Angaben des anderen Eintrags, und der andere Eintrag wird entfernt. Ein Paar, das wirklich zwei Spiele sind, lässt sich als Keine Duplikate markieren."
+  - type: fix
+    label: "Der Import aus Steam, Xbox oder PlayStation fügt kein Spiel mehr doppelt hinzu, wenn der Store den Namen mit einem ™- oder ℠-Zeichen schreibt, wie bei HEAVY RAIN™. Die Zeichen ™, ®, © und ℠ werden auch aus den Namen früher importierter Spiele entfernt, außer du hast den Namen gesperrt."
   - type: enhancement
     label: In der Protokoll-Anzeige kann ein Scraping-Protokoll jetzt nur die Spiele zeigen, die aktualisiert, übersprungen oder fehlgeschlagen sind oder einen Fehler hatten, und nur ein Spiel, wenn du seinen Namen in das neue Feld Spiel tippst. Jedes Spiel eines Massen-Scrapings erscheint jetzt als ein Eintrag, übersprungene Spiele eingeschlossen, und Steam-Spiele zeigen ihren Namen statt ihrer Store-Nummer
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

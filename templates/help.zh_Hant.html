@@ -1477,6 +1477,10 @@
         <p>僅限編輯者。RetroDB 會推薦看起來是同一遊戲不同地區版本的遊戲：同一個 IGDB 或 ScreenScraper 遊戲、僅地區標籤不同的同名遊戲，或相符的地區名稱。取消勾選不屬於該組的遊戲，然後點擊 <strong>「連結已勾選的遊戲」</strong>；或點擊 <strong>「非版本」</strong>，該組將不再被推薦。在你確認之前，不會連結任何內容。請先在維護中執行 <strong>回填別名標題</strong>：它會填入推薦所用的 IGDB 和 ScreenScraper ID。</p>
         <p><em>無外部依賴</em></p>
 
+        <h3>重複項目</h3>
+        <p>僅限編輯者。列出在同一主機上重複輸入、且至少有一筆來自匯入（CLZ、Steam、Xbox 或 PlayStation）的遊戲，例如你的 CLZ 清單中也有的 PSN 遊戲。帶有 ROM 檔案的項目預設勾選為保留。點擊 <strong>「Merge into the ticked entry」</strong>：保留的項目會取得另一筆的獎盃、遊玩時間、商店連結、檔案以及它缺少的任何詳細資訊，另一筆則被移除。合併無法復原。對於確實是兩個遊戲的一對，點擊 <strong>「Not duplicates」</strong>，它就不會再顯示。同一遊戲的兩個 ROM 檔案交由重複查找器和地區版本處理。</p>
+        <p><em>無外部依賴</em></p>
+
         <h3>MAME 命名</h3>
         <p>僅限管理員。MAME 透過精確的檔名尋找遊戲，所以請保留短名稱，例如 dyger.zip。選擇 MAME 的清單（與你的 ROM 相符的 DAT，或 <code>mame -listxml</code> 的輸出），然後按<strong>「為 MAME 遊戲命名」</strong>。每個遊戲都會獲得其真實名稱、年份和廠商，檔案則保持不變。你自己更改過的標題會被保留。加入 <code>catver.ini</code> 可依類別篩選清單。BIOS 集會在清單中隱藏，但仍保留在磁碟上，因為其他遊戲需要它們。之後請進行抓取，以便抓取器能找到每個遊戲。</p>
         <p><em>需要：一個 MAME 清單檔案</em></p>

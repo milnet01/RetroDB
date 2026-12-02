@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "Herramientas ROM tiene una nueva página, Entradas duplicadas, para los juegos que aparecen dos veces en la misma consola, por ejemplo una vez desde tu lista de CLZ y otra desde PlayStation. Elige la entrada que quieres conservar y pulsa Combinar: se queda con los trofeos, el tiempo de juego, los enlaces de tienda, el archivo y los datos que le falten de la otra entrada, y la otra entrada se elimina. Una pareja que de verdad son dos juegos puede marcarse como No son duplicados."
+  - type: fix
+    label: "Importar desde Steam, Xbox o PlayStation ya no añade un juego que ya tienes cuando la tienda escribe su nombre con el signo ™ o ℠, como en HEAVY RAIN™. Los signos ™, ®, © y ℠ también se quitan de los nombres de los juegos importados antes, salvo que hayas bloqueado el nombre."
   - type: enhancement
     label: En el Visor de registros, un registro de scraping ahora puede mostrar solo los juegos actualizados, omitidos o fallidos, o los que tuvieron un error, y solo un juego cuando escribes su nombre en la nueva casilla Juego. Cada juego de un scraping masivo aparece ahora como una sola entrada, incluidos los omitidos, y los juegos de Steam muestran su nombre en lugar de su número de tienda
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers

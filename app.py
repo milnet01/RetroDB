@@ -366,6 +366,7 @@ from routes.clz_import import bp as clz_import_bp
 from routes.controllers import bp as controllers_bp
 from routes.bonus_discs import bp as bonus_discs_bp
 from routes.versions import bp as versions_bp
+from routes.duplicate_entries import bp as duplicate_entries_bp
 from routes.ai_fill_bulk import bp as ai_fill_bulk_bp
 from routes.mame_names import bp as mame_names_bp
 from routes.settings import bp as settings_bp
@@ -396,6 +397,7 @@ app.register_blueprint(clz_import_bp)
 app.register_blueprint(controllers_bp)
 app.register_blueprint(bonus_discs_bp)
 app.register_blueprint(versions_bp)
+app.register_blueprint(duplicate_entries_bp)
 app.register_blueprint(ai_fill_bulk_bp)
 app.register_blueprint(mame_names_bp)
 app.register_blueprint(settings_bp)

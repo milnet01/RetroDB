@@ -1479,6 +1479,10 @@
         <p>Editors only. RetroDB suggests games that look like one game from different regions: the same IGDB or ScreenScraper game, the same title with a different region tag, or a regional name that matches. Untick any game that does not belong and click <strong>"Link ticked games"</strong>, or click <strong>"Not versions"</strong> so that group is never suggested again. Nothing is linked until you confirm it. Run <strong>Backfill Alternate Titles</strong> in Maintenance first: it fills the IGDB and ScreenScraper ids the suggestions use.</p>
         <p><em>No external dependencies</em></p>
 
+        <h3>Duplicate Entries</h3>
+        <p>Editors only. Lists games entered twice on the same console where at least one entry came from an import (CLZ, Steam, Xbox or PlayStation), such as a PSN game you also have in your CLZ list. The entry with a ROM file is ticked to keep. Click <strong>"Merge into the ticked entry"</strong>: the kept entry takes the other entry's trophies, play time, store links, file and any details it lacks, and the other entry is removed. A merge cannot be undone. Click <strong>"Not duplicates"</strong> for a pair that really is two games, and it is not shown again. Two ROM files of one game are left to the Duplicate Finder and Regional Versions.</p>
+        <p><em>No external dependencies</em></p>
+
         <h3>MAME Names</h3>
         <p>Admins only. MAME finds a game by its exact file name, so keep the short names, such as dyger.zip. Choose MAME's list (a DAT that matches your ROMs, or the output of <code>mame -listxml</code>) and press <strong>"Name MAME Games"</strong>. Each game gets its real name, year and maker, and the files are left alone. A title you changed yourself is kept. Add a <code>catver.ini</code> to filter the list by category. BIOS sets are hidden from the list but stay on disk, because other games need them. Scrape after this, so the scrapers can find each game.</p>
         <p><em>Requires: a MAME list file</em></p>

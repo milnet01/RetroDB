@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: 2026-11-30
   tags:
+  - type: feature
+    label: "ROM Tools has a new Duplicate Entries page for games listed twice on the same console, such as once from your CLZ list and once from PlayStation. Pick the entry to keep and press Merge: it takes the other entry's trophies, play time, store links, file and any details it is missing, and the other entry is removed. A pair that really is two games can be marked Not duplicates."
+  - type: fix
+    label: "Importing from Steam, Xbox or PlayStation no longer adds a game you already have when the store writes its name with a ™ or ℠ sign, as in HEAVY RAIN™. The ™, ®, © and ℠ signs are also taken out of the names of games imported before, unless you locked the name."
   - type: enhancement
     label: "In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers"
   - type: enhancement

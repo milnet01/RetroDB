@@ -1,6 +1,10 @@
 - version: 4.0.0
   date: '2026-11-30'
   tags:
+  - type: feature
+    label: "ROM 工具新增“重复条目”页面，列出在同一主机上出现两次的游戏，例如一次来自你的 CLZ 列表、一次来自 PlayStation。选择要保留的条目并点击“合并”：它会接收另一个条目的奖杯、游戏时间、商店链接、文件和它缺少的任何信息，然后删除另一个条目。确实是两款不同游戏的一对可以标记为“不是重复”。"
+  - type: fix
+    label: "从 Steam、Xbox 或 PlayStation 导入时，即使商店在名称中带有 ™ 或 ℠ 符号（如 HEAVY RAIN™），也不会再重复添加你已有的游戏。之前导入的游戏名称中的 ™、®、© 和 ℠ 符号也会被去掉，除非你锁定了名称。"
   - type: enhancement
     label: 在日志查看器中，抓取日志现在可以只显示已更新、已跳过或失败的游戏，或出错的游戏；在新的游戏框中输入名称，即可只显示这一款游戏。批量抓取中的每款游戏现在都显示为一个条目，包括跳过的游戏，Steam 游戏显示名称而不是商店编号
     en: In the Log Viewer, a scraping log can now show only the games that were updated, skipped or failed, or that had an error, and only one game when you type its name in the new Game box. Each game in a bulk scrape now shows as one entry, skipped games included, and Steam games show their names instead of their store numbers
