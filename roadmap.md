@@ -4650,6 +4650,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-02: Atari 7800 shipped (user approved; 6f912939).
   static/models/hardware/atari7800.glb. Next: the other 16, one at a
   time; suggested next Atari Jaguar.
+  2026-12-02: Atari Jaguar (NTSC J8001) described, user said build.
+  Refs: models351/step3/refs_jaguar (Evan-Amos PD Commons photos, PD
+  Jaguar logo; underside read from The Liberator teardown photos, nothing
+  copied; size 241x254x44 mm from the Computer History Museum). Tools:
+  jag_tex.py, jag_build.py (top is a height map cut to the outline, with
+  normals set from its slope), views_jag.py. Built 9513 triangles, 0.3 MB,
+  check.py OK, test_hardware_models passes, app viewer (museum id 20) at
+  1280 and 375 px, no console errors. Uncommitted in the tree:
+  atarijaguar.glb, models.json "ours" + logos Atari, CREDITS.md row,
+  changelog 50 consoles + Atari Jaguar named in all 21 files. Waiting for
+  the user's look at the renders before commit.
+  2026-12-02: Atari Jaguar shipped (user approved; 8c844805).
+  static/models/hardware/atarijaguar.glb. Next: the other 15, one at a
+  time, each described first and built after a yes.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
