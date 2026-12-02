@@ -18,7 +18,9 @@ from services import rom_identity
 from services.game_utils import ARCADE_SET_FOLDERS
 
 # Trademark / copyright glyphs stripped from titles before comparison.
-_TRADEMARK_CHARS = ('™', '®', '©')
+_TRADEMARK_CHARS = ('™', '®', '©', '℠')
+# Stripped before NFKD, which would turn ™ into the letters "TM" and ℠ into "SM".
+_TRADEMARK_RE = re.compile('[' + ''.join(_TRADEMARK_CHARS) + ']')
 
 # Bracket glyphs flattened to empty (keeping the text inside).
 _BRACKET_CHARS = ('[', ']', '(', ')')
@@ -187,6 +189,7 @@ def normalize_title_for_dedup(title):
     """
     if not title:
         return ''
+    title = _TRADEMARK_RE.sub('', title)
     nfkd = unicodedata.normalize('NFKD', title)
     stripped = ''.join(c for c in nfkd if not unicodedata.combining(c))
     stripped = stripped.lower()

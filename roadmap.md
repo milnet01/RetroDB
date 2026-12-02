@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=353 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=354 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4647,6 +4647,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   tree: atari7800.glb, models.json "ours" + logos Atari, CREDITS.md row,
   changelog 49 consoles + Atari 7800 named in all 21 files. Waiting for
   the user's look at the renders before commit.
+  2026-12-02: Atari 7800 shipped (user approved; 6f912939).
+  static/models/hardware/atari7800.glb. Next: the other 16, one at a
+  time; suggested next Atari Jaguar.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -4693,6 +4696,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** More of the museum's controllers and add-ons get a picture, and consoles whose accessories were only half found get the rest.
   Kind: research.
   Source: user-request-2026-11-30.
+
+- 🚧 [PASS-59-354] **Duplicate library entries: imports stop adding them, a ROM Tools page finds and merges them.**
+  Cause: normalize_title_for_dedup ran NFKD first, which turns ™ into
+  "TM" and ℠ into "SM", so "HEAVY RAIN™" never matched "Heavy Rain" and
+  the import added it again (stored with the sign stripped). Steps,
+  decided by the user 2026-12-02: (1) strip the signs before NFKD;
+  (2) remove ™ ® © ℠ from the names already stored (10 PSN games);
+  (3) a Duplicate Entries page in ROM Tools listing same-title,
+  same-system groups, with Merge: the kept game takes the other's
+  trophies, play time, store ids and empty fields, then the other is
+  removed. Nothing removed without the user choosing.
+  **Layman:** A game imported from Steam, Xbox or PlayStation with a ™ in its name no longer appears twice, and a new page finds doubles already there and joins each pair into one.
+  Kind: fix.
+  Source: user-request-2026-12-02.
 
 ## 4.0.x — Fixes and new features for the web version
 
