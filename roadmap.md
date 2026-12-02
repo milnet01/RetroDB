@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=354 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=355 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4685,6 +4685,38 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (the Blender preview lights it dark). Scratch DB deleted; settings,
   videos and controller images unchanged. Next: the other 14, one at a
   time, each described first and built after a yes.
+  2026-12-02: user chose the Xbox 360 next; described, user said build
+  (original white 2005 "Pro", lying flat). Refs: models351/step3/refs_x360
+  (6 Evan-Amos PD Commons photos: four corners, back, flat with pad;
+  PD Commons "Xbox 360 wordmark.svg" and "X Box 360 logo.svg"). Size
+  309 x 258 x 83 mm (Microsoft's archived spec page: 310 x 80 x 260).
+  User decision 2026-12-02: the Xbox 360 gets a model per outside
+  redesign (Original 2005, S 2010, E 2013; the Elite is a colour, not a
+  redesign), and so does the PS3 (original, Slim, Super Slim). Built one
+  at a time, each described first. The console page gets a row of
+  buttons under the viewer to switch versions; it lands with the
+  Xbox 360 S. Other consoles' redesigns: noted on the roadmap, decided
+  after this list is done.
+  2026-12-02: Xbox 360 (original) built. Underside read from iFixit
+  teardowns 1203 and 72725 (nothing copied): plain white with vent bands
+  and a faint XBOX 360, four round feet; the product label is on the back,
+  so the made-up serial is there. Tools: x360_tex.py, x360_build.py (body
+  is a loft of rounded cross-sections; top and underside dip 4 mm; grey
+  mesh caps; hard drive on the left end), views_x360.py, cl_x360.py
+  (changelog line in every locale), walk_x360.sh (queued walk: server on
+  the scratch DB, walk_hw.py 187, kill -9). 11688 triangles, 0.4 MB,
+  check.py OK; test_hardware_models + i18n_longform + pass59_249 195
+  passed. Uncommitted: static/models/hardware/xbox360.glb, models.json
+  "xbox360" ours + logos Microsoft, CREDITS.md row, changelog 52
+  consoles + Xbox 360 named in all 21 files. Scratch DB t/roms.db, viewer
+  uid 9, museum id 187. App walk queued behind a demoreel machine hold
+  (cc-job x360walk). Then the user's look before commit.
+  2026-12-02: Xbox 360 (original) shipped (user approved; f1a6f145).
+  static/models/hardware/xbox360.glb. App walk on museum 187 at 1280 and
+  375 px, no console errors; scratch DB deleted; settings, videos and
+  controller images unchanged. Next: Xbox 360 S (2010), described first,
+  with the version buttons on the console page; then the Xbox 360 E;
+  then the other 13, one at a time.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -4751,6 +4783,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   pairs loses nothing. No backup existed.
   **Layman:** A game imported from Steam, Xbox or PlayStation with a ™ in its name no longer appears twice, and a new page finds doubles already there and joins each pair into one.
   Kind: fix.
+  Source: user-request-2026-12-02.
+
+- 💭 [PASS-59-355] **Museum: 3D models of other consoles' outside redesigns (PS2 Slim, PSone, Wii Mini, DS Lite, Mega Drive II, Game Boy Color and more).**
+  User decision 2026-12-02: decide which redesigns to add after the
+  PASS-59-351 list is done. The Xbox 360 and PS3 versions are already
+  part of PASS-59-351, with the version buttons on the console page.
+  **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
+  Kind: feature.
   Source: user-request-2026-12-02.
 
 ## 4.0.x — Fixes and new features for the web version
