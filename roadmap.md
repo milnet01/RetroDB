@@ -4697,7 +4697,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: research.
   Source: user-request-2026-11-30.
 
-- 🚧 [PASS-59-354] **Duplicate library entries: imports stop adding them, a ROM Tools page finds and merges them.**
+- ✅ [PASS-59-354] **Duplicate library entries: imports stop adding them, a ROM Tools page finds and merges them.**
   Cause: normalize_title_for_dedup ran NFKD first, which turns ™ into
   "TM" and ℠ into "SM", so "HEAVY RAIN™" never matched "Heavy Rain" and
   the import added it again (stored with the sign stripped). Steps,
@@ -4707,6 +4707,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   same-system groups, with Merge: the kept game takes the other's
   trophies, play time, store ids and empty fields, then the other is
   removed. Nothing removed without the user choosing.
+  2026-12-02: shipped. Fix 8e3756b3, page and migration 053 1abf2a06.
+  The user's library held 13 such groups (PS3 CLZ+PSN pairs, Xbox CLZ+ROM
+  pairs); merging them is the user's, on the new page. Incident: a dry
+  run on a DB copy without RETRODB_IMAGE_PATH deleted the live box faces
+  and scans of 7 duplicate-side games (6494 6509 6514 6663 6669 6672
+  6681); each pair's kept entry has its own full set, so merging those
+  pairs loses nothing. No backup existed.
   **Layman:** A game imported from Steam, Xbox or PlayStation with a ™ in its name no longer appears twice, and a new page finds doubles already there and joins each pair into one.
   Kind: fix.
   Source: user-request-2026-12-02.
