@@ -4664,6 +4664,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-02: Atari Jaguar shipped (user approved; 8c844805).
   static/models/hardware/atarijaguar.glb. Next: the other 15, one at a
   time, each described first and built after a yes.
+  2026-12-02: user chose the original Xbox next; described, user said
+  build. Refs: models351/step3/refs_xbox (10 Evan-Amos PD Commons
+  photos: front, back, top, bottom, both sides, four corners;
+  info.json).
+  2026-12-02: Xbox (2001) built: size 320x259x91 mm (dimensions.com,
+  size-charts.com). PD 2001 Xbox logos from Commons (refs_xbox). Tools:
+  xbox_tex.py, xbox_build.py (dome height map with the four X dips cut
+  by booleans; 21 fins per side over a vent recess), views_xbox.py (adds
+  straight top, side, underneath views). 5294 triangles, 0.4 MB,
+  check.py OK; test_hardware_models + changelog + locale tests 219
+  passed. Uncommitted: static/models/hardware/xbox.glb, models.json
+  "xbox" ours + logos Microsoft, CREDITS.md row, changelog 51 consoles +
+  Xbox named in all 21 files. Scratch DB for walk_hw: t/roms.db, viewer
+  uid 9; museum id 186. Next: app-viewer walk, then the user's look
+  before commit.
+  2026-12-02: Xbox shipped (user approved; f640e1ab).
+  static/models/hardware/xbox.glb. App walk on museum 186 at 1280 and
+  375 px, no console errors; the side shield shows silver in the app
+  (the Blender preview lights it dark). Scratch DB deleted; settings,
+  videos and controller images unchanged. Next: the other 14, one at a
+  time, each described first and built after a yes.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
