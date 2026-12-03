@@ -50,7 +50,7 @@ Logos and trademarks on the models belong to the companies that own them.
 | `guitar-hero.glb` | [Guitar Hero Controller](https://sketchfab.com/3d-models/bcac8f9f95a44008ad90f470326e5fca), Sketchfab | CamSear16 | None |
 | `joy-con.glb` | [Left Joy-Con](https://sketchfab.com/3d-models/3e0a5d1b47c84f6480d600bbaf8074ab), Sketchfab | stasdzan | Rail and side buttons recoloured; arrows and SL and SR print added |
 | `macintosh-mouse.glb` | [Macintosh Mouse](https://sketchfab.com/3d-models/a37ff50ef0f94fae9f1dc20b1f2f5b5f), Sketchfab | cloudstormchnl | None |
-| `msx.glb` | [Sony MSX HB-75B - HitBit](https://sketchfab.com/3d-models/96e31da1b0f8401d9efeb925abd2b961), Sketchfab | digitalheritageaustralia | Shape simplified to 68% of its triangles |
+| `msx.glb` | Made for RetroDB from photos (Wikimedia Commons, msx.org) | RetroDB | A Sony HB-75P; real Sony, HIT BIT and MSX logos, owned by Sony and MSX Licensing Corporation; made-up serial number |
 | `n3ds.glb` | [Nintendo 3DS](https://sketchfab.com/3d-models/adf64efa517449678c369dc8fa3f05dd), Sketchfab | nonobourdio | Button and slider print, battery cover and underside label added |
 | `neogeo.glb` | [SNK Neo-Geo MVS Arcade Cabinet - Game-Ready Prop](https://sketchfab.com/3d-models/030393a473044ef88ddda10b2ed5309f), Sketchfab | KingRichard3d | Satin finish; button colours matched to photos; print redrawn sharp |
 | `pad-3do.glb` | [Panasonic 3DO Controller](https://sketchfab.com/3d-models/aa3430d96c894729a9e700b8614596bc), Sketchfab | Chicochoker | See-through parts made solid; laid flat to face the viewer; button colours and shapes matched to photos; print and cable added |
