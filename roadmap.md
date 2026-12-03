@@ -4954,6 +4954,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   user, as on eject_frame_compare1.jpg. Famicom model done; next: ship
   it (CREDITS.md, models.json, changelog in all locales, app walk on
   :5001), then the MSX.
+  2026-12-03 Famicom SHIPPED (commit b0ad3d1a): famicom.glb replaced
+  (1.0 MB, 22012 triangles), models.json "ours" with Nintendo logos,
+  CREDITS row, changelog list in all locales; 309 tests pass; museum 50
+  viewer checked headless at 1280 and 375 px. Push queued behind other
+  projects' quiet-machine jobs (cc-job fampush). Next: the MSX, rebuilt
+  from photos the same way (photos from all sides first, explain, then
+  build one issue at a time).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
