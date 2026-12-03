@@ -4924,6 +4924,36 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-03 Famicom back vent ACCEPTED by the user ("looks good"),
   as on backvent_compare2.jpg. Next: top panels (moulded POWER letters,
   RESET panel), then ship, then MSX.
+  2026-12-03 Famicom top panels, item 1 of 3 (order agreed with the
+  user: RESET frame, raised letters, EJECT frame): RESET is now a sunken
+  frame mirroring POWER (x 20.8..59.3, y -86..-60, 1 mm), button in a
+  square hole on its inner side (x 26.4..42, y -82..-66, top 1.5 mm
+  above the frame floor), RESET decal right of it; old raised panel
+  gone. Sheets panels_compare1.jpg (before), reset_compare1.jpg,
+  awaiting OK. Backup fam_build_v7s.py.
+  2026-12-03 Famicom RESET frame ACCEPTED ("great, I like it"). Item 2,
+  raised letters: POWER, RESET, EJECT are now 3D letters (Liberation
+  Sans Bold, POWER 13.8 mm wide, 0.7 thick: raised() in fam_build.py),
+  tops a cleaner white, sides dust-grey; POWER and RESET frame floors
+  painted dustier (196,192,182) as on the photo so the words read at
+  4x zoom. Grey printed decals removed. EJECT still faint until its
+  frame and floor come (item 3). Sheet letters_compare1.jpg, awaiting
+  OK. Backups fam_build_v7t.py, fam_tex_v12.py.
+  2026-12-03 Famicom letters, round 2 (user: paint them grey like the
+  old print, still moulded): letter tops now grey (104,100,94), sides
+  dust-grey; all three words read clearly, EJECT too. Sheet
+  letters_compare2.jpg, awaiting OK. Then item 3: the EJECT frame.
+  2026-12-03 Famicom item 3, EJECT frame: sunk 1 mm like POWER and
+  RESET (x ±18.5, y -86 to the track at -67, dusty floor in fam_tex),
+  EJECT letters dropped onto it; thin raised walls (0.6 mm, x 18.5..20.8,
+  y -86..-60) between the three frames. Sheet
+  ~/Pictures/NES/eject_frame_compare1.jpg, awaiting OK (grey letters on
+  letters_compare2.jpg also still awaiting OK). Backups
+  fam_build_v7u.py, fam_tex_v13.py.
+  2026-12-03 Famicom EJECT frame and grey raised letters ACCEPTED by the
+  user, as on eject_frame_compare1.jpg. Famicom model done; next: ship
+  it (CREDITS.md, models.json, changelog in all locales, app walk on
+  :5001), then the MSX.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
