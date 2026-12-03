@@ -4973,6 +4973,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   msx_layout.py (positions measured on Hb75pa.jpg), msx_tex.py (prints),
   msx_build.py, views.py (renders r1/). Round 1 has three reviewers: top
   and keyboard; back and right side; shape, underside and left.
+  2026-12-03 MSX cold-review loop: rounds 1 and 2 failed in all three
+  areas (about 45, then about 50 points), and all are fixed. When reviewers
+  contradict each other, the photo settles it: the cursor well does meet
+  the keyboard well; the side seam is at the strip front (p3 crop). Review
+  renders now use Cycles, because Eevee shadow aliasing read as jagged
+  edges. Heavy renders go through cc-job and quiet-machine. Backups in
+  msx/bak, patch scripts in msx/patches. Round 3 (renders r3/) is out.
+  2026-12-03 MSX cold-review loop, rounds 3–7. Body, underside and left
+  side passed in round 4. Top and back failed every round, but by round
+  7 only on fine print detail. Reviewers often flip-flopped (cover tint,
+  cord colour, clip pose, logo shape), so every contested point was
+  settled on a photo crop. Recurring traps: w_Hb75pa is over-exposed, so
+  judge colours relatively; the HB-75D chart plate is not on the P;
+  loose parts vary in pose. Round-8 renders are in msx/r8 and the
+  comparison sheet is msx/r/msx_r8_sheet.jpg, shown to the user for a
+  judgement before more rounds.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
