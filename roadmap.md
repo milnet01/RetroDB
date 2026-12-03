@@ -4910,6 +4910,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-03 Famicom eject track ACCEPTED by the user ("looking good"),
   as on eject_compare2.jpg. Next: back vent, top panels (moulded POWER
   letters, RESET panel), then ship, then MSX.
+  2026-12-03 Famicom back vent rebuilt (user: "try it, I'll correct"):
+  back corners are now flat raised blocks at ZMID with a 7-in, 5-down
+  bevel on the back edge; between them a channel x ±39 from y 54: flat
+  floor ZMID-5 to y 72, then sloping to ZMID-11 at the back; vent pocket
+  (35 long) and 15 ribs sit on that slope; fam_tex vent floor Y(73..108).
+  Build fix: carve() now triangulates the shell before each cut (long
+  n-gons made the exact cut leave the cutter's fins). Sheets
+  ~/Pictures/NES/backvent_compare1.jpg (before), backvent_compare2.jpg,
+  awaiting the user's corrections. Backups fam_build_v7r.py,
+  fam_tex_v11.py. Seen, not done: the photo's corner blocks have
+  slanted inner walls.
+  2026-12-03 Famicom back vent ACCEPTED by the user ("looks good"),
+  as on backvent_compare2.jpg. Next: top panels (moulded POWER letters,
+  RESET panel), then ship, then MSX.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
