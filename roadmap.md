@@ -4872,6 +4872,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Backups fam_build_v7l.py (before the raise), fam_build_v7m.py. Next:
   check the pads, which now stand ~9 mm less above the deck; then back
   vent, top panels.
+  2026-12-03 Famicom pads ACCEPTED at the raised height: holder
+  floors GB 20.5, FW 22.5 (+9 with the shell), sheet
+  ~/Pictures/NES/pads_height2.jpg. Eject slits now stop at y -11, before
+  the upright step to the middle level (cut and painted floor, fam_tex
+  Y(-11)); user's crops ~/Pictures/ClaudePaste/paste_20261203_151317_*
+  and paste_20261203_151354_*; sheet slits_step1.jpg. User: "much
+  better" but still not like the real part: "think of how it would work
+  in real-world terms" (the lever slides in a sunken frame; photo shows
+  a recessed frame with a dark gap at one end and a raised divider with
+  a slot). OPEN, next session: study that photo, explain the real
+  mechanism to the user first, then rebuild. Backups fam_build_v7n.py
+  (before floors), fam_build_v7o.py (before slit stop), fam_tex_v9.py.
+  Then: back vent, top panels, ship, MSX.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
