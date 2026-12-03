@@ -4834,6 +4834,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   user's are moulded; RESET keeps its old raised panel. Next, one at a
   time: base, back vent, top panels, front tab; then ship, then MSX.
   Backups fam_build_v7g/v7h.py.
+  2026-12-03 Famicom base (awaiting the user's OK): underside keeps the
+  real Famicom layout (not the clone's). User: vent centred on the front
+  edge, slots wider (now 5 mm, sunk 3 mm, ending y 89 clear of the
+  feet). Also, on my list the user approved: wide slope along both long
+  sides (7 in, 6.5 up), raised panel centred behind the vent, smaller
+  label (42x24), grey feet r6 at x±61.5, y -86/+97, FOOT 2.0. Sheet
+  ~/Pictures/NES/base_compare3.jpg. Backups fam_build_v7i.py,
+  fam_tex_v6.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
