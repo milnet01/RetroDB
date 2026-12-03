@@ -4937,10 +4937,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-12-02.
 
-- 📋 [PASS-59-356] **Museum: invite contributors to send detailed 3D models, credited by name.**
+- ✅ [PASS-59-356] **Museum: invite contributors to send detailed 3D models, credited by name.**
   Write a short public call (where models go, licence they must allow,
   how credit appears in CREDITS.md and the viewer). The wording and
   where it is posted need the user's OK before anything goes public.
+  2026-12-03: wording approved by the user. Published as a
+  CONTRIBUTING.md section (commit 1e55274d), pinned issue
+  milnet01/RetroDB#37, and a request to the hub website session
+  (message 2805) for a notice on the RetroDB page.
   **Layman:** People who build better console models can send them in, and their names go in the credits.
   Kind: feature.
   Source: user-request-2026-12-03.
