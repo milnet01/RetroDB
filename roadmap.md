@@ -4814,6 +4814,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   a quarter back from the slot's front end), from the user's photo
   set2/20261203_122219.jpg. Sheet ~/Pictures/NES/holder_compare6.jpg;
   awaiting the user's OK. Backup before it: fam_build_v7d.py.
+  2026-12-03 Famicom: holders ACCEPTED by the user (upright wall
+  groove; at each slot end the top of the end wall from the groove's
+  middle to the outer edge cut away, groove-deep, down to z 23 front /
+  25.5 back, from the user's drawing). Eject slits now 1 mm (one at each
+  lever end x±16..17, one in the middle), shape and painted floor both
+  (fam_tex.py line for the slit floors); sheet
+  ~/Pictures/NES/eject_compare1.jpg, awaiting OK. Backups
+  fam_build_v7e/v7f.py, fam_tex_v5.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
