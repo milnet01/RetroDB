@@ -128,6 +128,25 @@ For changes that touch UI or external integrations, also do:
 5. Verify ROM tools work with your OS's tool installations
 6. Check the help page renders correctly
 
+## Send us a 3D model for the museum
+
+RetroDB's museum lets you turn and zoom a 3D model of each console, controller and add-on. Many of them are still simple, or missing. If you have built a detailed model of one, we'd love to include it, with your name on it.
+
+**What we need**
+
+- One `.glb` file per device, ideally under 6 MB. Pictures up to 2048 px are fine; we shrink them to WebP.
+- The real shape and print: ports, vents, labels, from photos of the real thing.
+- A licence that lets us share it: **CC BY 4.0** (preferred) or **CC BY-SA 4.0**. Your own work only.
+
+**How you're credited**
+
+- Your name (or handle) and a link to your page show beside the model in the museum.
+- You're also listed in [`static/models/hardware/CREDITS.md`](static/models/hardware/CREDITS.md), with any changes we made.
+
+**How to send it**
+
+Open a GitHub issue titled `Model: <device name>`, with a link to the model (Sketchfab or a download) and the licence. We'll reply before we add it.
+
 ## Questions?
 
 Open an issue on GitHub for any questions about the codebase or contribution process.
