@@ -4861,6 +4861,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   enough for now"), as on base_compare5.jpg. Next: front (raise the
   vertical white face under the stripe, then the port cover to its real
   height), back vent, top panels.
+  2026-12-03 Famicom front ACCEPTED: the white shell was 9 mm
+  too low (22 mm against 33 on the user's side photo and 31 on the old
+  real scan, sheet ~/Pictures/NES/front_compare1.jpg). Whole shell
+  raised: SF 26 (17 mm upright face under the stripe), ZDK 40, ZMID 47,
+  ZB 41; eject lever and holder end-wall cuts moved with it; back
+  labels and sockets left at their old heights (back is its own item).
+  Port cover 12 mm tall, corners r 4, x -1.5..35 (user: rounder,
+  further right); sheets front_compare2.jpg, cover_compare1.jpg.
+  Backups fam_build_v7l.py (before the raise), fam_build_v7m.py. Next:
+  check the pads, which now stand ~9 mm less above the deck; then back
+  vent, top panels.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
