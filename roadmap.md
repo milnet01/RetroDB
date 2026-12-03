@@ -4885,6 +4885,31 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   mechanism to the user first, then rebuild. Backups fam_build_v7n.py
   (before floors), fam_build_v7o.py (before slit stop), fam_tex_v9.py.
   Then: back vent, top panels, ship, MSX.
+  2026-12-03 Famicom cords (the user raised this before the eject lever):
+  each cord now leaves the TOP edge of its pad near the back end
+  (black strain-relief boot), arches up and back, and drops into the
+  grey ring at the back; it no longer comes out low and drags on the
+  table. From the user's photo crop paste_20261203_151743_*. Sheet
+  ~/Pictures/NES/cord_compare1.jpg, awaiting OK. Backup
+  fam_build_v7p.py. Eject lever still open after this.
+  2026-12-03 Famicom cords, round 2 (user: the cord comes out of the
+  pad's SHORT end nearest the console's back, in the part standing above
+  the holder): exit at y PY1, z FLOOR+PV-13, mid-thickness, black boot
+  along Y; cord curves back and down into the ring. Sheet
+  ~/Pictures/NES/cord_compare2.jpg, awaiting OK.
+  2026-12-03 Famicom cords ACCEPTED by the user as on cord_compare2.jpg.
+  Next: eject lever (explain the real mechanism first).
+  2026-12-03 Famicom eject rebuilt as the real part works (explained to
+  the user first, sheet eject_explain1.jpg; user: continue): a sunken
+  track 2 mm deep (x ±18.5, y -67..-12) the lever slides back along,
+  thin raised rim round it, 1 mm gaps along both walls, middle slot with
+  a raised collar (2 mm walls, 1.4 high); lever stands in the track's
+  front end (its rest place). From the user's top photo set2/122014 and
+  crop paste_20261203_151354_*. Sheet ~/Pictures/NES/eject_compare2.jpg,
+  awaiting OK. Backups fam_build_v7q.py, fam_tex_v10.py.
+  2026-12-03 Famicom eject track ACCEPTED by the user ("looking good"),
+  as on eject_compare2.jpg. Next: back vent, top panels (moulded POWER
+  letters, RESET panel), then ship, then MSX.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
