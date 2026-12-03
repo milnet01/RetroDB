@@ -4779,6 +4779,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   underside vents running front to back. Then ship (CREDITS.md,
   models.json ours + logos Nintendo, changelog line in all locales,
   app walk on :5001, commit, push), then the MSX.
+  2026-12-03 Famicom state (later): power switch now a ridged hull
+  (base, slopes to a flat ridge; old scan agrees), not yet confirmed by
+  the user. Base rebuilt as a red tray with a wide front bevel (12.5 in,
+  7 up, cut corners) and narrow side/back bevel; dark round rubber feet
+  at x±65, y -88/+96; FOOT 1.2. Backup before the base: fam_build_v5.py.
+  New reference: the user's own Famicom clone (DY-556, Taiwan), shell
+  same as the Famicom except front ports/back sockets/stripe; photos
+  /home/ants/Pictures/NES (set2/ = straight views). Fit tools in
+  Scratchpad/RetroDB/nes: fitview.py (model body ortho, 4 px/mm, pads
+  removed), fitsheet.py + bb.json (photo crops fitted to 150x220).
+  Sheets: ~/Pictures/NES/base_compare.jpg, fit_1_top_under.jpg,
+  fit_2_sides.jpg. Next, one at a time: side trays (black hole where
+  pads come out), back vent (slanted ribs in a sloping hollow), sunken
+  framed top panels + wider red lid further forward, power switch
+  slot/moulded POWER text, then the old list (controller lip, eject
+  grooves, front tab).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
