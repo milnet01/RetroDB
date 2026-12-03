@@ -4842,6 +4842,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   label (42x24), grey feet r6 at x±61.5, y -86/+97, FOOT 2.0. Sheet
   ~/Pictures/NES/base_compare3.jpg. Backups fam_build_v7i.py,
   fam_tex_v6.py.
+  2026-12-03 Famicom base, round 2 (user: "much better"): vent now 17
+  slits cut 3 mm up, so they run onto the front slant; six screw holes
+  cut in the side slopes (x±70.5, y -92/-5/100); port cover moved onto
+  the white front face above the base (30 wide, 1.5 proud, x -9..21,
+  stops below the stripe). Sheet ~/Pictures/NES/base_compare4.jpg,
+  awaiting OK. Seen, not yet raised: the real front has a much taller
+  white band under the stripe. Backups fam_build_v7j.py, fam_tex_v7.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
