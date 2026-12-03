@@ -4822,6 +4822,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   (fam_tex.py line for the slit floors); sheet
   ~/Pictures/NES/eject_compare1.jpg, awaiting OK. Backups
   fam_build_v7e/v7f.py, fam_tex_v5.py.
+  2026-12-03 Famicom: eject slits (1 mm) ACCEPTED. Power switch
+  ACCEPTED, rebuilt from the user's side-cut drawing
+  (~/Pictures/ClaudePaste/paste_20261203_143154_623_264b8da3.png):
+  sunken frame 1 mm (x -59.3..-20.8, y -86..-60), hole through a 3 mm
+  top (x -41.3..-24.7, y -82.4..-64.3), red plate under it, switch in
+  the OFF place (front): low steps front/back below the top, sloped
+  ridge above it; POWER decal left of the hole. Sheet
+  ~/Pictures/NES/power_compare3.jpg. Slice-render tool hold/section.py.
+  Still open on the power area: POWER letters are printed grey, the
+  user's are moulded; RESET keeps its old raised panel. Next, one at a
+  time: base, back vent, top panels, front tab; then ship, then MSX.
+  Backups fam_build_v7g/v7h.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
