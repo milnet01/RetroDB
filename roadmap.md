@@ -4765,6 +4765,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Remote, DualShock), each described first; then the Xbox 360 S (with
   version buttons) and the step-3 items. The 11 "good" models have not
   had the 4x text check yet.
+  2026-12-03: Famicom rebuild in progress (not shipped). Work in
+  Scratchpad/RetroDB/models351/fam: fam_tex.py + fam_build.py (earlier
+  versions *_v1..v4), famicom.glb, refs/ + refs2/ (Commons photos;
+  logos.json), tools ortho.py (flat views, old scan at rot 336.5),
+  photo_angle.py, zoom2.py, zoom_all.sh. Size from Nintendo's spec page:
+  150 wide x 220 deep x 60 high. User reviews one issue at a time,
+  photo crop beside render (memory model-review-one-issue-at-a-time).
+  Done and accepted: front logo stripe ("close enough for now").
+  Still to review one by one, all already changed once: controller
+  lip (flange at the back), recessed back vent with ribs, three eject
+  grooves (centre one with a raised lip), rounded front port tab,
+  underside vents running front to back. Then ship (CREDITS.md,
+  models.json ours + logos Nintendo, changelog line in all locales,
+  app walk on :5001, commit, push), then the MSX.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
