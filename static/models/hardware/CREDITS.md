@@ -11,7 +11,7 @@ Logos and trademarks on the models belong to the companies that own them.
 | File | Source | Author | Other changes |
 |---|---|---|---|
 | `atari2600.glb` | [Atari 2600](https://sketchfab.com/3d-models/2024d933f6214117a399ad4287ede64d), Sketchfab | dark_igorek | Game cartridges, joysticks and cables removed; rear port names and underside label redrawn sharp |
-| `famicom.glb` | [Nintendo - Famicon](https://sketchfab.com/3d-models/f00c88ca6216499ba05269c91f29bb04), Sketchfab | Digital Heritage Australia | Grime cleaned from the pictures; glossy finish |
+| `famicom.glb` | Made for RetroDB from photos (Wikimedia Commons, the owner's Famicom clone) | RetroDB | Real Family Computer and Nintendo logos, owned by Nintendo; made-up serial number |
 | `gamecube.glb` | [Low poly Nintendo Gamecube](https://sketchfab.com/3d-models/34ca13c57463417b825cf72604eda75d), Sketchfab | LuisAR | Floor and controller removed; panels flattened, plastic finish, port panel and power button recoloured to match photos; blurred print redrawn sharp |
 | `mastersystem.glb` | [Sega Master System](https://sketchfab.com/3d-models/0ec998c9b9de4e7f956cab56bbca3c0f), Sketchfab | dark_igorek | Floor, card, cartridge, pads and cables removed |
 | `megadrive.glb` | [Sega_Genesis](https://sketchfab.com/3d-models/d1487aa8b216490ba7c414b95531479e), Sketchfab | kaveshkoli3 | Grime and scratches cleaned; satin finish; POWER and ON print and logo redrawn sharp; underside label added |
