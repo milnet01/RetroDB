@@ -4795,6 +4795,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   framed top panels + wider red lid further forward, power switch
   slot/moulded POWER text, then the old list (controller lip, eject
   grooves, front tab).
+  2026-12-03 Famicom (later still): controller holders rebuilt from the
+  user's sketch and photos: slot 12 mm deep (pad 14 mm, stands 2 mm
+  proud), groove near the middle of the floor running up both end walls
+  with rounded ends, pad has a ridge round all four sides 3-5.5 mm in
+  from its back, slot ends curve into the floor. Sheets
+  ~/Pictures/NES/holder_compare2..5.jpg; awaiting the user's OK.
+  Black "hole" on the side was only a hard shadow in the preview
+  renders. Backups fam_build_v6/v7a/v7b/v7c.py; review renders in
+  fam/hold/ (fitview_ns.py, closeup_np.py, closeup_sh.py, photo_np.py,
+  photo_big.py). Next, one at a time: eject grooves (yours: sunken
+  frame, two flat plates with one slot between, not three black
+  grooves), power switch (small tab in a slot inside a sunken POWER
+  frame), then base, back vent, top panels, front tab. Possible: the
+  real holder is ~128 mm long, pads are 120.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
