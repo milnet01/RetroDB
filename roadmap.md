@@ -4961,6 +4961,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   projects' quiet-machine jobs (cc-job fampush). Next: the MSX, rebuilt
   from photos the same way (photos from all sides first, explain, then
   build one issue at a time).
+  2026-12-03 MSX rebuild started. The user approved the plan (Sony HitBit
+  HB-75P; slot empty, flap closed). Size ~390 x 235 mm, from the 19 mm key
+  pitch. Photos in models351/msx/ref (credits.txt; msx.org wiki w_*.jpg),
+  sheet msx_photos.jpg. The left side has no photo: it stays plain. Next:
+  the case and its three levels, shown photo beside render.
+  2026-12-03 MSX: new method from the user. Build from the photos, then
+  cold reviewers judge the renders against the photos, PASS/FAIL per area.
+  Loop until every area passes, then show the user (memory
+  model-cold-review-loop). First full build in models351/msx:
+  msx_layout.py (positions measured on Hb75pa.jpg), msx_tex.py (prints),
+  msx_build.py, views.py (renders r1/). Round 1 has three reviewers: top
+  and keyboard; back and right side; shape, underside and left.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
