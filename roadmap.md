@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=355 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=356 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -4857,6 +4857,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   ~6 mm tall until the front's vertical white face is raised (real one
   is far taller, also in the user's side photo); that is the next item
   (front). Backups fam_build_v7k.py, fam_tex_v8.py.
+  2026-12-03 Famicom base ACCEPTED by the user ("isn't 100% but good
+  enough for now"), as on base_compare5.jpg. Next: front (raise the
+  vertical white face under the stripe, then the port cover to its real
+  height), back vent, top panels.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -4932,6 +4936,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A console that was redesigned could show each of its looks in 3D, not only the first one.
   Kind: feature.
   Source: user-request-2026-12-02.
+
+- 📋 [PASS-59-356] **Museum: invite contributors to send detailed 3D models, credited by name.**
+  Write a short public call (where models go, licence they must allow,
+  how credit appears in CREDITS.md and the viewer). The wording and
+  where it is posted need the user's OK before anything goes public.
+  **Layman:** People who build better console models can send them in, and their names go in the credits.
+  Kind: feature.
+  Source: user-request-2026-12-03.
 
 ## 4.0.x — Fixes and new features for the web version
 
