@@ -4809,6 +4809,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   grooves), power switch (small tab in a slot inside a sunken POWER
   frame), then base, back vent, top panels, front tab. Possible: the
   real holder is ~128 mm long, pads are 120.
+  2026-12-03 Famicom: holders got a thin upright groove in each
+  inner wall (2 mm wide, 2 mm deep, top to floor, centred y -12, about
+  a quarter back from the slot's front end), from the user's photo
+  set2/20261203_122219.jpg. Sheet ~/Pictures/NES/holder_compare6.jpg;
+  awaiting the user's OK. Backup before it: fam_build_v7d.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
