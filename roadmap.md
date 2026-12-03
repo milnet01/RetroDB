@@ -4849,6 +4849,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   stops below the stripe). Sheet ~/Pictures/NES/base_compare4.jpg,
   awaiting OK. Seen, not yet raised: the real front has a much taller
   white band under the stripe. Backups fam_build_v7j.py, fam_tex_v7.py.
+  2026-12-03 Famicom base, round 3 (user's crops): vent slits further
+  apart (pitch 3.9, was 3.4); port cover now D-shaped like a VGA plug
+  (wide top, slanted sides, rounded corners; d_tab in fam_build.py),
+  x -9.5..27 under the C..E of COMPUTER, z BASE+0.4..SF+0.2. Sheet
+  ~/Pictures/NES/base_compare5.jpg, awaiting OK. The cover can only be
+  ~6 mm tall until the front's vertical white face is raised (real one
+  is far taller, also in the user's side photo); that is the next item
+  (front). Backups fam_build_v7k.py, fam_tex_v8.py.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
