@@ -4989,6 +4989,25 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   loose parts vary in pose. Round-8 renders are in msx/r8 and the
   comparison sheet is msx/r/msx_r8_sheet.jpg, shown to the user for a
   judgement before more rounds.
+  2026-12-04 PS Move rebuild started (user approved the plan: one
+  CECH-ZCM1E standing upright, ball unlit, no wrist strap). Size 200 mm
+  long with a 46 mm ball (Sony's manual: approx. 200 x 46 mm). Photos in
+  models351/psmove/ref (Commons: PS_Move_2026_1-3 CC0, Evan-Amos PD front,
+  William Hook Rear/Base CC BY-SA; PD Sony and PlayStation logo SVGs in
+  psmove/logo). Tools: pm_tex.py, pm_build.py, pm_views.py (photo angles
+  and close-ups), BRIEF.md for the cold reviewers. Round 1 (renders r1/)
+  out to three reviewers: front; back; shape and ends.
+  2026-12-04 PS Move (CECH-ZCM1E): cold-review loop passed every area by
+  round 13 (front r6, bottom end r9, cap r11, back r13); 6 false
+  reviewer claims overruled on photo crops/scripts. Build
+  out/psmove.glb, 72k tris, 1.7 MB, 4x text OK. Sheet
+  meas/psmove_sheet.jpg shown. User review found 3 issues still open,
+  not shipped: (1) a seam visible in the photos is missing; (2)
+  SELECT/START side buttons look smaller than in the photos; (3) the
+  trigger does not curve up (hook) enough vs big_2. Fix them in a new
+  session with the same cold-review loop, then ship. Scratch:
+  /mnt/Emulators/.claude/Scratchpad/RetroDB/models351/psmove/
+  (pm_build.py, pm_tex.py, pm_views.py, BRIEF.md, bak/).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
