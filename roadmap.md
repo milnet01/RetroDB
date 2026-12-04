@@ -5008,6 +5008,31 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   session with the same cold-review loop, then ship. Scratch:
   /mnt/Emulators/.claude/Scratchpad/RetroDB/models351/psmove/
   (pm_build.py, pm_tex.py, pm_views.py, BRIEF.md, bak/).
+  2026-12-04 PS Move, the user's three issues. (1) Seam: the side seam
+  (front to back shell, cap seam to top ring, through SELECT/START),
+  confirmed by the user on meas/seam_explain.jpg; now a real groove (G in
+  pm_build: 0.2 mm gap + 1.2 mm bevel). (2) SELECT/START measured by
+  script (meas_side.py, meas_proj.py): face 12.5 x 4.2, slot 14.5 x 5.8
+  (was 14.6 x 4.0 in 15.4 x 4.8); words START 7.8, SELECT 9.6 mm long,
+  2.4 tall. (3) Trigger: by script, big_1/big_2 were taken ~50/45 deg
+  round, not the 35/30 the p1/p2 cameras used; at 30 deg the trigger hid
+  behind the head. User decided (2026-12-04, sheet
+  meas/trigger_explain.jpg): reshape, don't just raise; move p1/p2 to the
+  fitted angles. Done by outline overlays (ovl.py): hood bulge 4.5 -> 2
+  mm, trigger + slot + hollow 3 mm nearer the grip (TS), thick crest with
+  a scooped ball-side face, crest ~6.7 mm proud, hollow wider (24).
+  Backups bak/*_r14*, *_r15a-c. Round 15 (r15/) to cold review.
+  2026-12-04 PS Move shipped (ef4a3b09) after rounds 15-31. Also added
+  on the user's request: four screw holes with recessed Torx-like screws
+  and the pinhole, moved to photo-measured places; domed bottom end; head
+  narrowed to the front photo (43.7 vs 43.9 mm); slot ledge; MADE IN CHINA
+  on the 5V line. The trigger hollow went back to round 28's smooth shape
+  (user's choice); the last reviewers still failed the trigger (about 4 mm
+  less side shows than in big_2, a gap behind it, faint creases) and the
+  user signed it off as close enough. The user also judged the side seam
+  a little too pronounced (G in pm_build): a candidate touch-up, not
+  owed. Sheet meas/psmove_sheet_r31.jpg; 114k tris, 2.7 MB. Next model:
+  Sharp X1, to be explained before building.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
