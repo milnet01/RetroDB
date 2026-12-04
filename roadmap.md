@@ -5033,6 +5033,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   a little too pronounced (G in pm_build): a candidate touch-up, not
   owed. Sheet meas/psmove_sheet_r31.jpg; 114k tris, 2.7 MB. Next model:
   Sharp X1, to be explained before building.
+  2026-12-04 Sharp X1 explained to the user. User decided (2026-12-04):
+  silver X1; collector and museum web photos may be used as reference
+  only (nothing copied into the model), as for the MSX. Scope: main unit
+  with its cassette deck and its keyboard, no monitor or disk drives;
+  SHARP and X1 logos, readable keys, back ports, underside label with a
+  made-up serial. Commons has one free photo (Sharp_X1_computer_set.jpg,
+  CC BY 4.0, Darklanlan; in models351/fix/refs/x1/). Old model's faults:
+  models351/fix/findings/x1.md. Work folder: models351/x1/. Next: gather
+  reference photos, pick the exact model by its front, build, then the
+  cold-review loop.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
