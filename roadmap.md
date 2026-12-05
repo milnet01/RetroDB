@@ -5052,6 +5052,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Commons. Sheet x1/x1_photos.jpg. User decided (2026-12-05): build from
   these; back I/O slots closed with blank plates, as sold; keypad keys
   clean cream, not aged yellow.
+  2026-12-05 X1 first build. Scratch models351/x1: x1_lay.py (every
+  position, measured on grids of front_red_1, pcw_16, side_right_3,
+  under_1, pcw_18 by grid.py), x1_logo.py (X1 outline logo traced on
+  side_left_1, three closed strokes), x1_tex.py (all prints in one 4096
+  atlas tex/x1_print.png + x1_uv.json; SHARP from the PD Commons SVG in
+  x1/logo), x1_build.py (out/x1.glb, 1.5 MB; keyboard parts named "KB
+  ..."), x1_views.py (19 views, Cycles via cc-job + quiet-machine),
+  BRIEF.md for the cold reviewers. Round 1 renders in x1/r1, out to three
+  reviewers: front/top/sides; back/underside; keyboard/cord. Unknown from
+  photos: the left side (left plain, two screws).
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
