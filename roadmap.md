@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=356 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=357 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5043,6 +5043,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   models351/fix/findings/x1.md. Work folder: models351/x1/. Next: gather
   reference photos, pick the exact model by its front, build, then the
   cold-review loop.
+  2026-12-05 Sharp X1: the model is the silver CZ-800CS (1982), 390 x 390
+  x 108 mm, keyboard 390 x 189 x 35 mm (eaw.app spec table; ja.wikipedia
+  39 cm width). 37 reference photos in models351/x1/ref (credits.txt):
+  Akiba PC Hotline (silver front, back, keyboard), Computing History
+  (red), anniversary-net (white: panel, deck, keyboard), Yahoo! Auctions
+  closed listings (underside, rating plate, sides, keyboard plate),
+  Commons. Sheet x1/x1_photos.jpg. User decided (2026-12-05): build from
+  these; back I/O slots closed with blank plates, as sold; keypad keys
+  clean cream, not aged yellow.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -5293,6 +5302,18 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** When a scrape found the game's manual but no photo of its cover, the 3D box shows the manual's first page as the booklet in the case.
   Kind: enhancement.
   Source: user-request-2026-11-30.
+
+- 📋 [PASS-59-357] **MAME artwork for MAME Curator, looked up by MAME short name.**
+  MAME Curator (slug mame-curator) asked on 2026-12-05 for a supported,
+  read-only way to fetch art by short name (zip basename, e.g. sf2):
+  first choice GET /api/art/mame/<short>?kind=boxart|screenshot|
+  fanart|video (file or 404, no login); second, a documented read-only
+  view in roms.db (short_name, kind, path). Also wants the terms the art
+  may be shown under. User decided (2026-12-05): plan it after the MAME
+  scraping finishes; reply to mame-curator with the plan then.
+  **Layman:** The MAME Curator app can show the box art and screenshots RetroDB already has for each arcade game.
+  Kind: feature.
+  Source: peer-request-mame-curator-2026-12-05.
 
 ## Desktop milestone 1 — browse and play
 
