@@ -78,7 +78,7 @@ Logos and trademarks on the models belong to the companies that own them.
 | `wii-balance-board.glb` | [Wii Balance Board](https://sketchfab.com/3d-models/b32accb435f3460b82543ce97625463f), Sketchfab | elephantsarecool | Finish and seams matched to photos; warning stickers and underside label added |
 | `wii-remote.glb` | [Wii Remote](https://sketchfab.com/3d-models/1b73981ff997446faf59b74f45a74a87), Sketchfab | limegreenguyschool | None |
 | `wiiu-gamepad.glb` | [Wii U GamePad controller & stand](https://sketchfab.com/3d-models/0d6ebdb9b5c7442995108e8cdedf4558), Sketchfab | syntheticworlds | Charging stand removed; screen and finish matched to photos; sensor bar, print and rear label added |
-| `x1.glb` | [Low Poly Sharp X1](https://sketchfab.com/3d-models/d150454f2ce94372a164dc06f7538803), Sketchfab | cryofauna | Monitor removed |
+| `x1.glb` | Made for RetroDB from photos (press, museum, auction and Wikimedia Commons) | RetroDB | The 1982 silver CZ-800CS with its keyboard and coiled cord, slots closed as sold; real Sharp and X1 logos, owned by Sharp; made-up serial numbers |
 | `x68000.glb` | [Sharp X68000](https://sketchfab.com/3d-models/6f3785f6d89b4907a1830d4ec921cbcd), Sketchfab | hendanagugar | See-through parts made solid; body recoloured charcoal; drive, light and port labels added; blurred print redrawn sharp |
 | `zxspectrum.glb` | [Sinclair ZX Spectrum +2](https://sketchfab.com/3d-models/47dcce228a44496a92cc51e0d80d021d), Sketchfab | AndreuMartiBas | See-through parts made solid; case colour matched to photos; tape lid closed; print redrawn sharp; underside label added |
 | `pad-megadrive.glb` | Made for RetroDB | RetroDB | No logos |
