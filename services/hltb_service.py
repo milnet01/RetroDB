@@ -127,6 +127,53 @@ def _resolve_filter_clause(filter_value):
     return ("", ())
 
 
+def _playtime_text(found):
+    """'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs', or None."""
+    from scraper.hltb_lookup import format_playtime
+    parts = []
+    if found['main_story']:
+        parts.append(f"Main: {format_playtime(found['main_story'])}")
+    if found['main_plus_sides']:
+        parts.append(f"Main+Extras: {format_playtime(found['main_plus_sides'])}")
+    if found['completionist']:
+        parts.append(f"100%: {format_playtime(found['completionist'])}")
+    return ' | '.join(parts) if parts else None
+
+
+def _lookup_reply(found):
+    """One lookup_playtime match as the lookup route sends it."""
+    return {
+        'hltb_id': found.get('game_id'),
+        'players': found.get('players'),
+        'playtime': _playtime_text(found),
+        'match_name': found['match_name'],
+        'match_platform': _normalize_match_platform(found.get('match_platform', '')),
+        'confidence': found['match_confidence'],
+        'platform_mismatch': found.get('platform_mismatch', False),
+        'release_year': found.get('release_world'),
+        'main_story': found['main_story'],
+        'main_plus_sides': found['main_plus_sides'],
+        'completionist': found['completionist'],
+    }
+
+
+def _search_reply(found):
+    """One lookup_playtime match as the search route sends it: times as text."""
+    from scraper.hltb_lookup import format_playtime
+    return {
+        'hltb_id': found.get('game_id'),
+        'players': found.get('players'),
+        'main_story': format_playtime(found['main_story']) if found.get('main_story') else None,
+        'main_extra': format_playtime(found['main_plus_sides']) if found.get('main_plus_sides') else None,
+        'completionist': format_playtime(found['completionist']) if found.get('completionist') else None,
+        'match_name': found.get('match_name', ''),
+        'match_platform': found.get('match_platform', ''),
+        'confidence': found.get('match_confidence', 0),
+        'platform_mismatch': found.get('platform_mismatch', False),
+        'release_year': found.get('release_world'),
+    }
+
+
 def stored_match_problem(game):
     """Why a saved match looks wrong: a queue reason, or None."""
     from scraper.hltb_lookup import SYSTEM_TO_HLTB_PLATFORM, on_platform, title_score
@@ -150,7 +197,7 @@ class HLTBLookup:
         Raises GameNotFound if the game row doesn't exist.
         Raises NoHLTBMatch if HLTB has no match for the search title.
         """
-        from scraper.hltb_lookup import lookup_playtime, format_playtime, release_year
+        from scraper.hltb_lookup import lookup_playtime, release_year
 
         game = query("""
             SELECT g.*, s.folder AS system_folder
@@ -172,14 +219,8 @@ class HLTBLookup:
         if not result:
             raise NoHLTBMatch(_('No HLTB match found for "%(title)s"') % {'title': title})
 
-        parts = []
-        if result['main_story']:
-            parts.append(f"Main: {format_playtime(result['main_story'])}")
-        if result['main_plus_sides']:
-            parts.append(f"Main+Extras: {format_playtime(result['main_plus_sides'])}")
-        if result['completionist']:
-            parts.append(f"100%: {format_playtime(result['completionist'])}")
-        playtime_str = ' | '.join(parts) if parts else None
+        reply = _lookup_reply(result)
+        playtime_str = reply['playtime']
 
         if playtime_str and not preview:
             execute("""
@@ -198,17 +239,10 @@ class HLTBLookup:
                   result.get('game_id'), result.get('players'), game_id))
 
         return {
-            'hltb_id': result.get('game_id'),
-            'players': result.get('players'),
-            'playtime': playtime_str,
-            'match_name': result['match_name'],
-            'match_platform': _normalize_match_platform(result.get('match_platform', '')),
-            'confidence': result['match_confidence'],
-            'main_story': result['main_story'],
-            'main_plus_sides': result['main_plus_sides'],
-            'completionist': result['completionist'],
+            **reply,
             'search_term_used': result.get('search_term_used'),
             'matched_via_alternate': result.get('matched_via_alternate', False),
+            'choices': [_lookup_reply(c) for c in result.get('choices', [])],
         }
 
     def search(self, search_query, system_folder, year=None,
@@ -222,7 +256,7 @@ class HLTBLookup:
         Raises HLTBError(400) if no search query is provided.
         Raises NoHLTBMatch if HLTB has no match.
         """
-        from scraper.hltb_lookup import lookup_playtime, format_playtime
+        from scraper.hltb_lookup import lookup_playtime
 
         q = str(search_query or '').strip()
         if not q:
@@ -254,18 +288,10 @@ class HLTBLookup:
             raise NoHLTBMatch(_('No HLTB match found for "%(query)s"') % {'query': q})
 
         return {
-            'hltb_id': result.get('game_id'),
-            'players': result.get('players'),
-            'main_story': format_playtime(result['main_story']) if result.get('main_story') else None,
-            'main_extra': format_playtime(result['main_plus_sides']) if result.get('main_plus_sides') else None,
-            'completionist': format_playtime(result['completionist']) if result.get('completionist') else None,
-            'match_name': result.get('match_name', ''),
-            'match_platform': result.get('match_platform', ''),
-            'confidence': result.get('match_confidence', 0),
-            'platform_mismatch': result.get('platform_mismatch', False),
-            'release_year': result.get('release_world'),
+            **_search_reply(result),
             'search_term_used': result.get('search_term_used'),
             'matched_via_alternate': result.get('matched_via_alternate', False),
+            'choices': [_search_reply(c) for c in result.get('choices', [])],
         }
 
     def save_result(self, game_id, payload):

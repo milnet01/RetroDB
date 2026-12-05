@@ -106,6 +106,51 @@
     font-size: 0.8rem;
 }
 
+/* -----------------------------------------------------------------------------
+   Choices: several same-named games, none on this console (PASS-59-358)
+   ----------------------------------------------------------------------------- */
+.hltb-choices-box {
+    margin-bottom: var(--spacing-sm);
+}
+
+.hltb-choices-note {
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    margin: 0 0 var(--spacing-xs);
+}
+
+.hltb-choices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.hltb-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+    width: 100%;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--bg-dark);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.hltb-choice:hover,
+.hltb-choice:focus-visible {
+    border-color: var(--primary-cyan);
+}
+
+.hltb-choice[aria-pressed="true"] {
+    border-color: var(--primary-cyan);
+    background: color-mix(in srgb, var(--primary-cyan) 12%, transparent);
+}
+
 .hltb-match-year {
     color: var(--neon-orange);
     font-size: 0.8rem;

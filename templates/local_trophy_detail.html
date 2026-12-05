@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
+{% set needs_games_bundle = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
 
 {% block title %}{{ trophy_set.title }} Trophies - RetroDB{% endblock %}
@@ -318,6 +319,94 @@
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
 {% if game %}
+// Ask before saving one match. data is the lookup reply, which carries the
+// alternate-title note; match is the reply itself or one of its choices.
+function confirmHltbMatch(data, match) {
+    // Format time helper
+    const formatTime = (hours) => {
+        if (!hours || hours === 0) return '--';
+        if (hours < 1) return Math.round(hours * 60) + ' mins';
+        return hours.toFixed(1).replace('.0', '') + ' hrs';
+    };
+
+    // The lookup sends a percent (PASS-59-249).
+    const confidence = match.confidence ? Math.min(Math.round(match.confidence), 100) : null;
+    const platformInfo = match.match_platform ? ` [${match.match_platform}]` : '';
+    const altNotice = data.matched_via_alternate && data.search_term_used
+        ? '\n\n⚡ ' + t({{ _('Matched via alternate title "{term}" — please verify this is the same game.')|tojson }}, {term: data.search_term_used})
+        : '';
+
+    showConfirm(
+        '✅ ' + {{ _('HLTB Match Found')|tojson }},
+        t({{ _('Found: "{match}"{platform} ({confidence} confidence){alt}\n\nPlaytime: {playtime}\n\nAccept this match?')|tojson }},
+          {match: match.match_name, platform: platformInfo, confidence: confidence + '%', alt: altNotice, playtime: match.playtime}),
+        async function() {
+            // Save the result; show the page as saved only if it was
+            let saved;
+            try {
+                const saveResp = await fetch('/api/hltb-save/{{ game.id }}', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        playtime: match.playtime,
+                        match_name: match.match_name,
+                        match_platform: match.match_platform,
+                        confidence: match.confidence,
+                        // Left out, the save wiped them (PASS-59-283).
+                        hltb_id: match.hltb_id,
+                        players: match.players
+                    })
+                });
+                saved = await saveResp.json().catch(() => ({}));
+                if (!saveResp.ok) saved.success = false;
+            } catch (e) {
+                saved = { success: false, error: e.message };
+            }
+            if (!saved.success) {
+                showModal('❌ ' + {{ _('Error')|tojson }}, saved.error || {{ _('Failed to save HLTB data.')|tojson }});
+                return;
+            }
+
+            // Update display
+            const section = document.getElementById('hltbSection');
+            let matchHeader = '';
+            if (match.match_name) {
+                matchHeader = `
+                    <div class="hltb-match-header">
+                        <span class="hltb-match-title">${escapeHtml(match.match_name)}</span>
+                        ${match.match_platform ? `<span class="hltb-match-platform">${escapeHtml(match.match_platform)}</span>` : ''}
+                        ${confidence ? `<span class="hltb-match-confidence">${confidence}% match</span>` : ''}
+                    </div>`;
+            }
+
+            section.innerHTML = `
+                ${matchHeader}
+                <div class="hltb-results">
+                    <div class="hltb-time-row">
+                        <span class="hltb-label">Main Story</span>
+                        <span class="hltb-value">${formatTime(match.main_story)}</span>
+                    </div>
+                    <div class="hltb-time-row">
+                        <span class="hltb-label">Main + Extras</span>
+                        <span class="hltb-value">${formatTime(match.main_plus_sides)}</span>
+                    </div>
+                    <div class="hltb-time-row">
+                        <span class="hltb-label">Completionist</span>
+                        <span class="hltb-value">${formatTime(match.completionist)}</span>
+                    </div>
+                </div>
+                <div class="hltb-actions">
+                    <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
+                        <span class="btn-icon">🔄</span> Refresh
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">
+                        <span class="btn-icon">✕</span> Clear
+                    </button>
+                </div>`;
+        }
+    );
+}
+
 async function lookupHLTB() {
     const btn = document.getElementById('hltbBtn');
     if (btn) {
@@ -334,85 +423,14 @@ async function lookupHLTB() {
         const data = await response.json();
 
         if (data.success && data.playtime) {
-            // Format time helper
-            const formatTime = (hours) => {
-                if (!hours || hours === 0) return '--';
-                if (hours < 1) return Math.round(hours * 60) + ' mins';
-                return hours.toFixed(1).replace('.0', '') + ' hrs';
-            };
-
-            const confidence = data.confidence ? Math.min(Math.round(data.confidence * 100), 100) : null;
-            const platformInfo = data.match_platform ? ` [${data.match_platform}]` : '';
-            const altNotice = data.matched_via_alternate && data.search_term_used
-                ? '\n\n⚡ ' + t({{ _('Matched via alternate title "{term}" — please verify this is the same game.')|tojson }}, {term: data.search_term_used})
-                : '';
-
-            showConfirm(
-                '✅ ' + {{ _('HLTB Match Found')|tojson }},
-                t({{ _('Found: "{match}"{platform} ({confidence} confidence){alt}\n\nPlaytime: {playtime}\n\nAccept this match?')|tojson }},
-                  {match: data.match_name, platform: platformInfo, confidence: confidence + '%', alt: altNotice, playtime: data.playtime}),
-                async function() {
-                    // Save the result; show the page as saved only if it was
-                    let saved;
-                    try {
-                        const saveResp = await fetch('/api/hltb-save/{{ game.id }}', {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({
-                                playtime: data.playtime,
-                                match_name: data.match_name,
-                                match_platform: data.match_platform,
-                                confidence: data.confidence
-                            })
-                        });
-                        saved = await saveResp.json().catch(() => ({}));
-                        if (!saveResp.ok) saved.success = false;
-                    } catch (e) {
-                        saved = { success: false, error: e.message };
-                    }
-                    if (!saved.success) {
-                        showModal('❌ ' + {{ _('Error')|tojson }}, saved.error || {{ _('Failed to save HLTB data.')|tojson }});
-                        return;
-                    }
-
-                    // Update display
-                    const section = document.getElementById('hltbSection');
-                    let matchHeader = '';
-                    if (data.match_name) {
-                        matchHeader = `
-                            <div class="hltb-match-header">
-                                <span class="hltb-match-title">${escapeHtml(data.match_name)}</span>
-                                ${data.match_platform ? `<span class="hltb-match-platform">${escapeHtml(data.match_platform)}</span>` : ''}
-                                ${confidence ? `<span class="hltb-match-confidence">${confidence}% match</span>` : ''}
-                            </div>`;
-                    }
-
-                    section.innerHTML = `
-                        ${matchHeader}
-                        <div class="hltb-results">
-                            <div class="hltb-time-row">
-                                <span class="hltb-label">Main Story</span>
-                                <span class="hltb-value">${formatTime(data.main_story)}</span>
-                            </div>
-                            <div class="hltb-time-row">
-                                <span class="hltb-label">Main + Extras</span>
-                                <span class="hltb-value">${formatTime(data.main_plus_sides)}</span>
-                            </div>
-                            <div class="hltb-time-row">
-                                <span class="hltb-label">Completionist</span>
-                                <span class="hltb-value">${formatTime(data.completionist)}</span>
-                            </div>
-                        </div>
-                        <div class="hltb-actions">
-                            <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
-                                <span class="btn-icon">🔄</span> Refresh
-                            </button>
-                            <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">
-                                <span class="btn-icon">✕</span> Clear
-                            </button>
-                        </div>`;
-                }
-            );
+            // Several same-named games, none on this console: the person picks (PASS-59-358).
+            const box = HLTBManager.choicesBox(document.getElementById('hltbSection'));
+            if (data.choices && data.choices.length > 1) {
+                HLTBManager.renderChoices(box, data.choices, -1, choice => confirmHltbMatch(data, choice));
+            } else {
+                HLTBManager.renderChoices(box, null, -1, null);
+                confirmHltbMatch(data, data);
+            }
 
             if (btn) {
                 btn.disabled = false;

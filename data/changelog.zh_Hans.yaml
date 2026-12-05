@@ -1,6 +1,9 @@
 - version: 4.0.0
-  date: '2026-11-30'
+  date: '2026-12-05'
   tags:
+  - type: fix
+    label: "How Long to Beat 查询现在会先找适用于你主机的版本，再找年份最接近的版本。PlayStation 2 版 Altered Beast 以前拿到的是 1988 年街机版的时长，因为该网站以另一个名字 Project Altered Beast 收录 PS2 版；现在 RetroDB 也会读取这些别名。如果有多款同名游戏且没有一款属于你的主机，你可以从列表中选出正确的一款。在游戏自己的奖杯页面上，匹配度不再总是显示为 100%，保存后也会保留指向 How Long to Beat 的链接"
+    en: "How Long to Beat lookups now find the version of a game for your console, then the one from the nearest year. Altered Beast on PlayStation 2 used to get the 1988 arcade game's times, because the site lists the PS2 game under another name, Project Altered Beast; RetroDB now reads those other names too. When several games share the name and none is on your console, you pick the right one from a list. On a game's own trophies page a match no longer always shows as 100%, and saving it keeps its link to How Long to Beat"
   - type: feature
     label: "ROM 工具新增“重复条目”页面，列出在同一主机上出现两次的游戏，例如一次来自你的 CLZ 列表、一次来自 PlayStation。选择要保留的条目并点击“合并”：它会接收另一个条目的奖杯、游戏时间、商店链接、文件和它缺少的任何信息，然后删除另一个条目。确实是两款不同游戏的一对可以标记为“不是重复”。"
   - type: fix

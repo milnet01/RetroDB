@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=357 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=358 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5334,6 +5334,23 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The MAME Curator app can show the box art and screenshots RetroDB already has for each arcade game.
   Kind: feature.
   Source: peer-request-mame-curator-2026-12-05.
+
+- ✅ [PASS-59-358] **HowLongToBeat: a same-named game on another platform no longer wins; ask when none fits (fix, M).**
+  Altered Beast (PS2, 2005, game 3516) got the 1988 arcade game (58 min), shown as "Platform not found 1988 100% match". HLTB lists the PS2 game as "Project Altered Beast" with "Altered Beast" in `game_alias`, which the lookup never read, so the unfiltered search's exact name won.
+  Fix: score against `game_alias` too; prefer the game's own platform, then the nearest year; when two or more same-named results exist and none is on the platform, return them as choices and let the user pick (game page, edit modal, local trophy page).
+  Shipped 2026-12-05 into the open 4.0.0 entry. Game 3516 now gets
+  Project Altered Beast (PS2, 2005, 9.1 h) on a live lookup. The picker
+  shows on the game page, the edit form, the
+  RetroAchievements/Steam/Xbox/PSN pages (all through HLTBManager) and
+  the local trophy page, which also stopped showing every match as 100%
+  and now keeps hltb_id and players on save. Limits: the bulk job still
+  queues such games as wrong_platform with one candidate; the review
+  page shows no list. Walked headless (game page 1400 px and 375 px,
+  edit form, local trophy page) with faked replies; the achievement
+  pages share the edit form's code and were not opened.
+  **Layman:** Looking up play time finds the version of the game for your console, and asks you when it cannot tell.
+  Kind: fix.
+  Source: user-report-2026-12-05.
 
 ## Desktop milestone 1 — browse and play
 

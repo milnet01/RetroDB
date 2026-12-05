@@ -132,11 +132,27 @@ def title_score(search_title, result_name):
     return score
 
 
+def result_score(search_title, result):
+    """The best title_score over a result's name and its comma-separated
+    game_alias: the PS2 Altered Beast is listed as "Project Altered Beast"."""
+    names = [result.get('game_name', '')]
+    names += [a.strip() for a in str(result.get('game_alias') or '').split(',') if a.strip()]
+    return max(title_score(search_title, name) for name in names)
+
+
 def on_platform(hltb_platform, profile_platform):
     """True when a result's comma-separated list names this platform whole, so
     "Game Boy" is not found inside "Game Boy Advance"."""
     listed = {name.strip().lower() for name in str(profile_platform).split(',')}
     return hltb_platform.lower() in listed
+
+
+def _platform_text(result):
+    """A result's profile_platform as one comma-separated string."""
+    listed = result.get('profile_platform') or ''
+    if isinstance(listed, (list, tuple)):
+        return ', '.join(str(p) for p in listed)
+    return listed
 
 
 def release_year(release_date):
@@ -356,11 +372,21 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
         wanted_year = int(release_year(year) or 0)
 
         def _year_gap(found):
-            """How far a result's year is from ours; equal titles take the nearest."""
+            """How far a result's year is from ours."""
             if not wanted_year:
                 return 0
             found_year = found.get('release_world')
             return abs(found_year - wanted_year) if found_year else 9999
+
+        def _fits_platform(found):
+            """On the game's own platform, or nothing to tell by."""
+            listed = _platform_text(found)
+            return not hltb_platform or not listed or on_platform(hltb_platform, listed)
+
+        def _rank(found, score):
+            """Higher is better: a near-exact title, then the game's own platform,
+            then the closer title, then the nearest year."""
+            return (score >= GOOD_MATCH, _fits_platform(found), score, -_year_gap(found))
 
         search_steps = []
         if hltb_platform and year:
@@ -372,28 +398,33 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
         search_steps.append(('unfiltered', '', None))
 
         def _run_search_for_title(search_title):
-            """Run graduated-fallback search for one title. Returns (best_result, best_score)."""
-            local_best = None
-            local_score = 0.0
-            local_gap = 0
+            """Run graduated-fallback search for one title.
+
+            Returns (best_result, best_score, scored), where scored holds every
+            result seen as (result, score). A wider step runs until a near-exact
+            title on the game's own platform turns up.
+            """
+            seen = {}
+            best = None
             for label, plat, yr in search_steps:
-                raw = _search_hltb(search_title, platform=plat, year=yr)
-                if not raw:
-                    continue
-                for r in raw:
-                    s = title_score(search_title, r.get('game_name', ''))
-                    gap = _year_gap(r)
-                    if s > local_score or (s == local_score and gap < local_gap):
-                        local_score = s
-                        local_best = r
-                        local_gap = gap
-                logger.info(f"HLTB: [{label}] for '{search_title}' best={(local_best or {}).get('game_name', '')!r} score={local_score:.4f}")
-                if local_score >= GOOD_MATCH:
+                for r in _search_hltb(search_title, platform=plat, year=yr) or []:
+                    key = r.get('game_id') or id(r)
+                    if key in seen:
+                        continue
+                    seen[key] = (r, result_score(search_title, r))
+                    if best is None or _rank(*seen[key]) > _rank(*best):
+                        best = seen[key]
+                best_name = best[0].get('game_name', '') if best else ''
+                best_score = best[1] if best else 0.0
+                logger.info(f"HLTB: [{label}] for '{search_title}' best={best_name!r} score={best_score:.4f}")
+                if best and best[1] >= GOOD_MATCH and _fits_platform(best[0]):
                     break
-            return local_best, local_score
+            if not best:
+                return None, 0.0, []
+            return best[0], best[1], list(seen.values())
 
         # Try the primary title first.
-        result, best_score = _run_search_for_title(game_title)
+        result, best_score, scored = _run_search_for_title(game_title)
         search_term_used = game_title
 
         # If the primary title didn't yield a great match, try alternates
@@ -413,10 +444,11 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                     continue
                 tried.add(alt_lower)
                 logger.info(f"HLTB: Retrying with alternate title '{alt_clean}' (primary score={best_score:.4f})")
-                alt_result, alt_score = _run_search_for_title(alt_clean)
+                alt_result, alt_score, alt_scored = _run_search_for_title(alt_clean)
                 if alt_result and alt_score > best_score:
                     result = alt_result
                     best_score = alt_score
+                    scored = alt_scored
                     search_term_used = alt_clean
                     logger.info(f"HLTB: Alt title '{alt_clean}' produced better match (score={alt_score:.4f})")
                 if best_score >= GOOD_MATCH:
@@ -427,51 +459,44 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                         + (f" or {len(alternate_titles)} alternate(s)" if alternate_titles else ""))
             return None
 
-        match_name = result.get('game_name', game_title)
+        def _describe(found, score):
+            """One result in the shape this function returns."""
+            profile_platform = _platform_text(found) or None
+            release_world = found.get('release_world') or None
+            return {
+                'game_id': found.get('game_id'),
+                'players': found.get('comp_all_count') or None,
+                'match_name': found.get('game_name', game_title),
+                'match_platform': profile_platform,
+                'match_confidence': round(score * 100),
+                'platform_mismatch': not _fits_platform(found),
+                'year_mismatch': bool(wanted_year and release_world
+                                      and release_world > wanted_year + YEAR_MISMATCH_GAP),
+                'main_story': _seconds_to_hours(found.get('comp_main', 0)),
+                'main_plus_sides': _seconds_to_hours(found.get('comp_plus', 0)),
+                'completionist': _seconds_to_hours(found.get('comp_100', 0)),
+                'release_world': release_world,
+            }
 
-        # Extract playtime values (API returns seconds, convert to hours)
-        main_story = _seconds_to_hours(result.get('comp_main', 0))
-        main_extra = _seconds_to_hours(result.get('comp_plus', 0))
-        completionist = _seconds_to_hours(result.get('comp_100', 0))
+        found = _describe(result, best_score)
+        found['search_term_used'] = search_term_used
+        found['matched_via_alternate'] = search_term_used.lower() != game_title.lower()
 
-        # Get platform info
-        profile_platform = result.get('profile_platform', '')
-        if isinstance(profile_platform, (list, tuple)):
-            profile_platform = ', '.join(str(p) for p in profile_platform) if profile_platform else None
+        # Several same-named games, none on the game's platform: the person
+        # picks. Nearest year first, so the first choice is the one shown.
+        if found['platform_mismatch']:
+            logger.info(f"HLTB: Platform mismatch — requested '{hltb_platform}', "
+                        f"result has '{found['match_platform']}'")
+            named = sorted((pair for pair in scored if pair[1] >= GOOD_MATCH),
+                           key=lambda pair: _rank(*pair), reverse=True)
+            if len(named) > 1:
+                found['choices'] = [_describe(*pair) for pair in named]
 
-        # Detect platform mismatch: requested platform not in result's platform list
-        platform_mismatch = False
-        if hltb_platform and profile_platform:
-            if not on_platform(hltb_platform, profile_platform):
-                platform_mismatch = True
-                logger.info(f"HLTB: Platform mismatch — requested '{hltb_platform}', result has '{profile_platform}'")
-
-        release_world = result.get('release_world') or None
-        year_mismatch = bool(wanted_year and release_world
-                             and release_world > wanted_year + YEAR_MISMATCH_GAP)
-
-        # Use the score already computed during candidate selection
-        confidence = best_score
-
-        logger.info(f"HLTB: Found '{match_name}' for '{game_title}' "
-                     f"(main={main_story}h, extra={main_extra}h, complete={completionist}h, "
-                     f"confidence={confidence:.0%}, year={release_world})")
-
-        return {
-            'game_id': result.get('game_id'),
-            'players': result.get('comp_all_count') or None,
-            'match_name': match_name,
-            'match_platform': profile_platform,
-            'match_confidence': round(confidence * 100),
-            'platform_mismatch': platform_mismatch,
-            'year_mismatch': year_mismatch,
-            'main_story': main_story,
-            'main_plus_sides': main_extra,
-            'completionist': completionist,
-            'release_world': release_world,
-            'search_term_used': search_term_used,
-            'matched_via_alternate': search_term_used.lower() != game_title.lower(),
-        }
+        logger.info(f"HLTB: Found '{found['match_name']}' for '{game_title}' "
+                    f"(main={found['main_story']}h, extra={found['main_plus_sides']}h, "
+                    f"complete={found['completionist']}h, confidence={best_score:.0%}, "
+                    f"year={found['release_world']})")
+        return found
 
     except Exception as e:
         logger.error(f"HLTB lookup error for '{game_title}': {e}")

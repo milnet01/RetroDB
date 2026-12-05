@@ -219,7 +219,7 @@ Selection thresholds:
 
 ### HowLongToBeat
 
-`scraper/hltb_lookup.py` scores on its own 0-to-1 scale (`title_score`): characters compared on the scorer's cleaned title, with a different sequel number capped below every bar. Titles differing only in spacing never count as different numbers. Equal scores go to the result nearest the game's year.
+`scraper/hltb_lookup.py` scores on its own 0-to-1 scale (`title_score`): characters compared on the scorer's cleaned title, with a different sequel number capped below every bar. Titles differing only in spacing never count as different numbers. A result also scores on each name in its `game_alias`: the PS2 Altered Beast is listed as Project Altered Beast. Among near-exact titles the game's own platform wins, then the nearest year. When two or more near-exact titles exist and none is on the platform, the lookup returns them as `choices`, and the game page, the edit form and the trophy and achievement pages list them for the person to pick (PASS-59-358).
 
 The bulk job applies a match only at or above its threshold, on the game's own platform (`on_platform`: whole names from the site's list), and no more than a year later than the game. A port comes after its original, so an earlier release passes. Everything else waits on `/hltb/review`, with the time unsaved.
 

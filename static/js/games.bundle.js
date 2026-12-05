@@ -1560,61 +1560,23 @@ const HLTBManager = {
             }
 
             if (data.success && data.result) {
-                HLTBManager.pendingData[ctx.name] = {
-                    hltb_id: data.result.hltb_id || null,
-                    players: data.result.players || null,
-                    match_name: data.result.match_name || query,
-                    match_platform: data.result.match_platform || '',
-                    confidence: data.result.confidence || 0,
-                    platform_mismatch: data.result.platform_mismatch || false,
-                    main_story: data.result.main_story || '--',
-                    main_extra: data.result.main_extra || '--',
-                    completionist: data.result.completionist || '--',
-                    release_year: data.result.release_year || null,
-                    search_term_used: data.result.search_term_used || null,
-                    matched_via_alternate: !!data.result.matched_via_alternate
-                };
+                HLTBManager.pendingData[ctx.name] = HLTBManager.pendingFrom(data.result, query);
+                HLTBManager.showPending(ctx);
 
-                const pending = HLTBManager.pendingData[ctx.name];
-                const confidence = Math.round(pending.confidence);
-
-                const matchTitle = document.getElementById(ctx.matchTitleId);
-                const matchPlatform = document.getElementById(ctx.matchPlatformId);
-                const matchConfidence = document.getElementById(ctx.matchConfidenceId);
-                const matchHeader = document.getElementById(ctx.matchHeaderId);
-
-                if (matchTitle) matchTitle.textContent = pending.match_name;
-                if (matchPlatform) matchPlatform.textContent = pending.match_platform;
-                if (matchConfidence) matchConfidence.textContent = confidence > 0 ? t('{confidence}% match', {confidence: confidence}) : '';
-
-                if (matchHeader) {
-                    let headerHtml = `<span class="hltb-match-title">${escapeHtml(pending.match_name)}</span>`;
-                    if (pending.match_platform) {
-                        headerHtml += `<span class="hltb-match-platform">${escapeHtml(pending.match_platform)}</span>`;
-                    }
-                    if (pending.platform_mismatch) {
-                        headerHtml += `<span class="hltb-match-warning">${escapeHtml(t('Platform not found'))}</span>`;
-                    }
-                    if (pending.release_year) {
-                        headerHtml += `<span class="hltb-match-year">${escapeHtml(String(pending.release_year))}</span>`;
-                    }
-                    if (confidence > 0) {
-                        headerHtml += `<span class="hltb-match-confidence">${escapeHtml(t('{confidence}% match', {confidence: confidence}))}</span>`;
-                    }
-                    if (pending.matched_via_alternate && pending.search_term_used) {
-                        headerHtml += `<span class="hltb-match-alt-notice" title="${escapeHtml(t('Matched using this alternate/regional title — confirm it refers to the same game before saving.'))}">${t('⚡ via')} &ldquo;${escapeHtml(pending.search_term_used)}&rdquo;</span>`;
-                    }
-                    matchHeader.innerHTML = headerHtml;
+                const box = HLTBManager.choicesBox(resultDiv || pendingDiv);
+                if (box) {
+                    HLTBManager.renderChoices(box, data.result.choices, 0, choice => {
+                        const pending = HLTBManager.pendingData[ctx.name];
+                        HLTBManager.pendingData[ctx.name] = {
+                            ...HLTBManager.pendingFrom(choice, query),
+                            search_term_used: pending.search_term_used,
+                            matched_via_alternate: pending.matched_via_alternate
+                        };
+                        HLTBManager.showPending(ctx);
+                    });
                 }
 
-                const mainEl = document.getElementById(ctx.mainTimeId);
-                const extrasEl = document.getElementById(ctx.extrasTimeId);
-                const completeEl = document.getElementById(ctx.completeTimeId);
-
-                if (mainEl) mainEl.textContent = pending.main_story;
-                if (extrasEl) extrasEl.textContent = pending.main_extra;
-                if (completeEl) completeEl.textContent = pending.completionist;
-
+                const pending = HLTBManager.pendingData[ctx.name];
                 if (resultDiv) resultDiv.style.display = 'block';
                 if (pending.matched_via_alternate && pending.search_term_used) {
                     showNotification(
@@ -1651,6 +1613,129 @@ const HLTBManager = {
                                  answered ? 'warning' : 'error');
             }
         });
+    },
+
+    /**
+     * A search result as pending data, the times shown as '--' when missing.
+     */
+    pendingFrom(result, query) {
+        return {
+            hltb_id: result.hltb_id || null,
+            players: result.players || null,
+            match_name: result.match_name || query,
+            match_platform: result.match_platform || '',
+            confidence: result.confidence || 0,
+            platform_mismatch: result.platform_mismatch || false,
+            main_story: result.main_story || '--',
+            main_extra: result.main_extra || '--',
+            completionist: result.completionist || '--',
+            release_year: result.release_year || null,
+            search_term_used: result.search_term_used || null,
+            matched_via_alternate: !!result.matched_via_alternate
+        };
+    },
+
+    /**
+     * Show a context's pending match: its header and its times.
+     */
+    showPending(ctx) {
+        const pending = HLTBManager.pendingData[ctx.name];
+        const confidence = Math.round(pending.confidence);
+
+        const matchTitle = document.getElementById(ctx.matchTitleId);
+        const matchPlatform = document.getElementById(ctx.matchPlatformId);
+        const matchConfidence = document.getElementById(ctx.matchConfidenceId);
+        const matchHeader = document.getElementById(ctx.matchHeaderId);
+
+        if (matchTitle) matchTitle.textContent = pending.match_name;
+        if (matchPlatform) matchPlatform.textContent = pending.match_platform;
+        if (matchConfidence) matchConfidence.textContent = confidence > 0 ? t('{confidence}% match', {confidence: confidence}) : '';
+
+        if (matchHeader) {
+            let headerHtml = `<span class="hltb-match-title">${escapeHtml(pending.match_name)}</span>`;
+            if (pending.match_platform) {
+                headerHtml += `<span class="hltb-match-platform">${escapeHtml(pending.match_platform)}</span>`;
+            }
+            if (pending.platform_mismatch) {
+                headerHtml += `<span class="hltb-match-warning">${escapeHtml(t('Platform not found'))}</span>`;
+            }
+            if (pending.release_year) {
+                headerHtml += `<span class="hltb-match-year">${escapeHtml(String(pending.release_year))}</span>`;
+            }
+            if (confidence > 0) {
+                headerHtml += `<span class="hltb-match-confidence">${escapeHtml(t('{confidence}% match', {confidence: confidence}))}</span>`;
+            }
+            if (pending.matched_via_alternate && pending.search_term_used) {
+                headerHtml += `<span class="hltb-match-alt-notice" title="${escapeHtml(t('Matched using this alternate/regional title — confirm it refers to the same game before saving.'))}">${t('⚡ via')} &ldquo;${escapeHtml(pending.search_term_used)}&rdquo;</span>`;
+            }
+            matchHeader.innerHTML = headerHtml;
+        }
+
+        const mainEl = document.getElementById(ctx.mainTimeId);
+        const extrasEl = document.getElementById(ctx.extrasTimeId);
+        const completeEl = document.getElementById(ctx.completeTimeId);
+
+        if (mainEl) mainEl.textContent = pending.main_story;
+        if (extrasEl) extrasEl.textContent = pending.main_extra;
+        if (completeEl) completeEl.textContent = pending.completionist;
+    },
+
+    /**
+     * The box for the list of choices, made at the top of host the first time.
+     */
+    choicesBox(host) {
+        if (!host) return null;
+        let box = host.querySelector(':scope > .hltb-choices-box');
+        if (!box) {
+            box = document.createElement('div');
+            box.className = 'hltb-choices-box';
+            host.prepend(box);
+        }
+        return box;
+    },
+
+    /**
+     * Several games on HowLongToBeat share the name and none is on this
+     * console (PASS-59-358): list them so the person picks. Fewer than two
+     * empties and hides the box. selected is the index shown as picked, or -1.
+     */
+    renderChoices(box, choices, selected, onPick) {
+        box.replaceChildren();
+        if (!Array.isArray(choices) || choices.length < 2) {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = '';
+        const note = document.createElement('p');
+        note.className = 'hltb-choices-note';
+        note.textContent = t('Several games on HowLongToBeat have this name, and none is on this console. Pick the right one:');
+        const list = document.createElement('div');
+        list.className = 'hltb-choices';
+        list.setAttribute('role', 'group');
+        list.setAttribute('aria-label', t('Games with this name'));
+        choices.forEach((choice, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'hltb-choice';
+            btn.setAttribute('aria-pressed', String(i === selected));
+            const parts = [['hltb-match-title', choice.match_name],
+                           ['hltb-match-year', choice.release_year],
+                           ['hltb-match-platform', choice.match_platform]];
+            for (const [cls, text] of parts) {
+                if (!text) continue;
+                const span = document.createElement('span');
+                span.className = cls;
+                span.textContent = String(text);
+                btn.appendChild(span);
+            }
+            btn.addEventListener('click', () => {
+                list.querySelectorAll('.hltb-choice').forEach(b =>
+                    b.setAttribute('aria-pressed', String(b === btn)));
+                onPick(choice);
+            });
+            list.appendChild(btn);
+        });
+        box.append(note, list);
     },
 
     /**
