@@ -5062,6 +5062,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   BRIEF.md for the cold reviewers. Round 1 renders in x1/r1, out to three
   reviewers: front/top/sides; back/underside; keyboard/cord. Unknown from
   photos: the left side (left plain, two screws).
+  2026-12-05 Sharp X1 shipped (b6bbc182). Seven cold-review rounds
+  (r1-r7 in models351/x1), disputes settled on full-size photo crops:
+  top vents are 28 rows x 16 slots, long side to side (side_right_3 at
+  full size; small copies misled two reviewers and me), now a fact in
+  BRIEF.md. User approved from x1/x1_sheet.jpg. Viewer lesson: its
+  alpha cut-out breaks fine vent holes into dots at a distance, and it
+  draws BLEND as opaque; vent and arrow prints are opaque tiles in their
+  surface colour. Checked: check.py 53139 tris 2.1 MB, 4x zoom of all
+  print, pytest 4990 passed, app walk :5001 (museum 184) at 1280 and
+  375 px. Next model: ask the user.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
