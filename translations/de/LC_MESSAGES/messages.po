@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -2009,7 +2009,7 @@ msgstr "Kein HLTB-Treffer für \"%(query)s\" gefunden"
 msgid "No playtime provided"
 msgstr "Keine Spielzeit angegeben"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "Ausstehender Treffer nicht gefunden"
 
@@ -3192,6 +3192,7 @@ msgid "Error loading log file"
 msgstr "Fehler beim Laden der Protokolldatei"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "Fehler beim Nachschlagen von HLTB"
 
@@ -6167,7 +6168,7 @@ msgstr "Zurück zum ersten Spiel"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7806,7 +7807,7 @@ msgstr "Schnellbearbeitung"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeat wird durchsucht..."
 
@@ -10309,11 +10310,11 @@ msgstr "Vollständige Anleitung zu RetroDB v%(version)s"
 msgid "Search the manual"
 msgstr "Im Handbuch suchen"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "Ausstehende HLTB-Übereinstimmungen"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
@@ -10321,39 +10322,39 @@ msgstr ""
 "Überprüfen und bestätigen Sie Massen-HowLongToBeat-Übereinstimmungen, die"
 " einen menschlichen Blick benötigen."
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "Alle bestätigen"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "Alle ablehnen"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "Ausstehende Übereinstimmungen werden geladen&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "Alternativtitel-Übereinstimmungen"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "Geringe Zuverlässigkeit"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "Andere Plattform oder anderes Jahr"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "Bereits gespeichert"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "Keine ausstehenden HLTB-Übereinstimmungen"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
@@ -10361,33 +10362,33 @@ msgstr ""
 "Führen Sie ein Massen-HLTB-Nachschlagen vom ROM-Werkzeug-Hub aus, um "
 "Übereinstimmungen hier zur Überprüfung in die Warteschlange zu stellen."
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "Für dieses System nicht aufgeführt"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "Erschien Jahre nach diesem Spiel"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "Gespeichert, aber für dieses System nicht aufgeführt"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "Gespeichert, aber der Titel weicht ab"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} auf anderer Plattform oder aus anderem Jahr"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} bereits gespeichert"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10396,7 +10397,7 @@ msgstr ""
 "Dadurch wird die Spielzeit bei {count} Spielen gelöscht, die bereits eine"
 " haben. Eine Massensuche kann die Zeiten erneut abrufen."
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10405,39 +10406,53 @@ msgstr ""
 "Die übrigen {count} Treffer in der Warteschlange werden verworfen, und "
 "diese Spiele behalten ihre bisherigen Werte."
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "Andere Treffer"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr ""
+"HowLongToBeat findet jetzt ein anderes Spiel dafür. Wählen Sie das "
+"richtige aus:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "HowLongToBeat hat kein anderes Spiel mit diesem Namen."
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "Keine ausstehenden Treffer mit diesem Filter."
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "Treffer bestätigt"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "Bestätigen fehlgeschlagen"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "Bestätigen fehlgeschlagen"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "Treffer abgelehnt"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "Ablehnen fehlgeschlagen"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "Ablehnen fehlgeschlagen"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "Alle sichtbaren Treffer bestätigen?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10447,20 +10462,20 @@ msgstr ""
 "{count}. Kann nur durch manuelles Zurücksetzen bei jedem Spiel rückgängig"
 " gemacht werden."
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Bestätigte Treffer: {count}"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "Sammelbestätigung fehlgeschlagen"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "Alle sichtbaren Treffer ablehnen?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10469,12 +10484,12 @@ msgstr ""
 "HLTB-Treffer in der Warteschlange, die verworfen werden: {count}. Es wird"
 " nichts in deine Spiele geschrieben; sie behalten ihre Daten."
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Abgelehnte Treffer: {count}"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "Sammelablehnung fehlgeschlagen"
 

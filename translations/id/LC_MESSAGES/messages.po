@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -1965,7 +1965,7 @@ msgstr "Tidak ada kecocokan HLTB yang ditemukan untuk \"%(query)s\""
 msgid "No playtime provided"
 msgstr "Waktu bermain tidak diberikan"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "Kecocokan tertunda tidak ditemukan"
 
@@ -3142,6 +3142,7 @@ msgid "Error loading log file"
 msgstr "Kesalahan saat memuat berkas log"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "Kesalahan saat mencari HLTB"
 
@@ -6092,7 +6093,7 @@ msgstr "Kembali ke game pertama"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7726,7 +7727,7 @@ msgstr "Edit cepat"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "Mencari di HowLongToBeat..."
 
@@ -10218,11 +10219,11 @@ msgstr "Panduan lengkap RetroDB v%(version)s"
 msgid "Search the manual"
 msgstr "Cari di panduan"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "Kecocokan HLTB Tertunda"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
@@ -10230,39 +10231,39 @@ msgstr ""
 "Tinjau dan setujui kecocokan pencarian HowLongToBeat massal yang perlu "
 "ditinjau manusia."
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "Setujui Semua"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "Tolak Semua"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "Memuat kecocokan tertunda&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "Kecocokan judul alternatif"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "Keyakinan rendah"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "Platform atau tahun lain"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "Sudah disimpan"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "Tidak ada kecocokan HLTB tertunda"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
@@ -10270,33 +10271,33 @@ msgstr ""
 "Jalankan pencarian HLTB massal dari ROM Tools Hub untuk mengantrekan "
 "kecocokan agar ditinjau di sini."
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "Tidak ada untuk Sistem ini"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "Rilis bertahun-tahun setelah Game ini"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "Disimpan, tetapi tidak ada untuk Sistem ini"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "Disimpan, tetapi judulnya berbeda"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} di platform atau tahun lain"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} sudah disimpan"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10305,7 +10306,7 @@ msgstr ""
 "Ini akan menghapus waktu bermain dari {count} Game yang sudah "
 "memilikinya. Pencarian massal bisa mengambil waktunya lagi."
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10314,39 +10315,53 @@ msgstr ""
 "{count} kecocokan lain dalam antrean dibuang, dan Game tersebut tetap "
 "memakai data yang ada."
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "Kecocokan lain"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr ""
+"HowLongToBeat sekarang menemukan game lain untuk game ini. Pilih yang "
+"benar:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "HowLongToBeat tidak memiliki game lain dengan nama ini."
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "Tidak ada kecocokan tertunda dengan filter ini."
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "Kecocokan disetujui"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "Gagal menyetujui"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "Persetujuan gagal"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "Kecocokan ditolak"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "Gagal menolak"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "Penolakan gagal"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "Setujui semua kecocokan yang terlihat?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10355,20 +10370,20 @@ msgstr ""
 "Kecocokan HLTB yang menunggu untuk diterapkan ke game Anda: {count}. "
 "Tidak dapat dibatalkan tanpa Hapus manual pada setiap game."
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Kecocokan disetujui: {count}"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "Persetujuan massal gagal"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "Tolak semua kecocokan yang terlihat?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10377,12 +10392,12 @@ msgstr ""
 "Kecocokan HLTB dalam antrean yang akan dibuang: {count}. Tidak ada yang "
 "ditulis ke game Anda; data game tetap seperti semula."
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Kecocokan ditolak: {count}"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "Penolakan massal gagal"
 

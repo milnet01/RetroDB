@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -1985,7 +1985,7 @@ msgstr "Nie znaleziono dopasowania HLTB dla „%(query)s”"
 msgid "No playtime provided"
 msgstr "Nie podano czasu rozgrywki"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "Nie znaleziono oczekującego dopasowania"
 
@@ -3160,6 +3160,7 @@ msgid "Error loading log file"
 msgstr "Błąd podczas wczytywania pliku dziennika"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "Błąd podczas wyszukiwania w HLTB"
 
@@ -6128,7 +6129,7 @@ msgstr "Wróć do pierwszej gry"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7763,7 +7764,7 @@ msgstr "Szybka edycja"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "Wyszukiwanie w HowLongToBeat..."
 
@@ -10250,11 +10251,11 @@ msgstr "Pełny przewodnik po RetroDB v%(version)s"
 msgid "Search the manual"
 msgstr "Szukaj w podręczniku"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "Oczekujące dopasowania HLTB"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
@@ -10262,39 +10263,39 @@ msgstr ""
 "Przejrzyj i zatwierdź dopasowania z masowego wyszukiwania HowLongToBeat, "
 "które wymagają ludzkiego spojrzenia."
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "Zatwierdź wszystkie"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "Odrzuć wszystkie"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "Wczytywanie oczekujących dopasowań&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "Dopasowania alternatywnych tytułów"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "Niska pewność"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "Inna platforma lub rok"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "Już zapisano"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "Brak oczekujących dopasowań HLTB"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
@@ -10302,33 +10303,33 @@ msgstr ""
 "Uruchom masowe wyszukiwanie HLTB z Centrum narzędzi ROM, aby dopasowania "
 "trafiły tutaj do przeglądu."
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "Brak na liście dla tego systemu"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "Wyszła wiele lat po tej grze"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "Zapisano, ale brak na liście dla tego systemu"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "Zapisano, ale tytuł jest inny"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} na innej platformie lub z innego roku"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} już zapisano"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10337,7 +10338,7 @@ msgstr ""
 "Spowoduje to usunięcie czasu gry z {count} gier, które już go mają. "
 "Wyszukiwanie zbiorcze może pobrać te czasy ponownie."
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10346,39 +10347,51 @@ msgstr ""
 "Pozostałe {count} dopasowań w kolejce zostanie odrzuconych, a te gry "
 "zachowają to, co mają."
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "Inne dopasowania"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr "HowLongToBeat znajduje teraz inną grę dla tej. Wybierz właściwą:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "HowLongToBeat nie ma innej gry o tej nazwie."
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "Brak oczekujących dopasowań dla tego filtra."
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "Dopasowanie zatwierdzone"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "Nie udało się zatwierdzić"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "Zatwierdzanie nie powiodło się"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "Dopasowanie odrzucone"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "Nie udało się odrzucić"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "Odrzucanie nie powiodło się"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "Zatwierdzić wszystkie widoczne dopasowania?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10387,20 +10400,20 @@ msgstr ""
 "Oczekujące dopasowania HLTB do zastosowania w Twoich grach: {count}. Nie "
 "można tego cofnąć bez ręcznego wyczyszczenia w każdej grze."
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Zatwierdzone dopasowania: {count}"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "Zbiorcze zatwierdzanie nie powiodło się"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "Odrzucić wszystkie widoczne dopasowania?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10409,12 +10422,12 @@ msgstr ""
 "Dopasowania HLTB w kolejce do odrzucenia: {count}. Nic nie zostanie "
 "zapisane w Twoich grach, zachowają obecne dane."
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Odrzucone dopasowania: {count}"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "Zbiorcze odrzucanie nie powiodło się"
 

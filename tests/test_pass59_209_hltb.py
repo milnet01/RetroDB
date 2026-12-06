@@ -248,6 +248,26 @@ class TestStoredCheck:
         assert rows[fresh] == 'Main: 9 hrs'
         assert set(self._reasons(db)) == {fresh}
 
+    def test_approving_with_a_picked_game_saves_that_game(self, db):
+        """PASS-59-359: the review page's list of same-named games."""
+        from services.hltb_service import pending_queue
+        game_id = _game(db, 'Altered Beast', folder='ps2', estimate=None)
+        db.execute("""INSERT INTO hltb_pending_matches
+                          (game_id, hltb_id, match_name, match_platform, playtime, reason)
+                      VALUES (?, 1, 'Altered Beast', 'Arcade', 'Main: 58 mins',
+                              'wrong_platform')""", (game_id,))
+        db.commit()
+        pending_id = db.execute("SELECT id FROM hltb_pending_matches").fetchone()['id']
+        pending_queue.approve(pending_id, choice={
+            'hltb_id': 25912, 'players': 40, 'playtime': 'Main: 9.1 hrs',
+            'match_name': 'Project Altered Beast', 'match_platform': 'PlayStation 2',
+            'confidence': 100})
+        row = db.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
+        assert (row['hltb_id'], row['hltb_match_name'], row['playtime_estimate']) == \
+            (25912, 'Project Altered Beast', 'Main: 9.1 hrs')
+        assert row['hltb_match_reviewed'] == 1
+        assert self._reasons(db) == {}
+
 
 class TestLookupWritesTheMatch:
     def test_a_saved_lookup_records_what_it_matched(self, db):

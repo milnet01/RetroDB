@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -1925,7 +1925,7 @@ msgstr "「%(query)s」に一致するHLTBの結果が見つかりません"
 msgid "No playtime provided"
 msgstr "プレイ時間が指定されていません"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "保留中の一致が見つかりません"
 
@@ -3084,6 +3084,7 @@ msgid "Error loading log file"
 msgstr "ログファイルの読み込みエラー"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "HLTBの検索中にエラーが発生しました"
 
@@ -5934,7 +5935,7 @@ msgstr "最初のゲームに戻る"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7544,7 +7545,7 @@ msgstr "クイック編集"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeatを検索しています..."
 
@@ -9979,159 +9980,171 @@ msgstr "RetroDB v%(version)sの完全ガイド"
 msgid "Search the manual"
 msgstr "マニュアルを検索"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "HLTB保留中の一致"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
 msgstr "人による確認が必要な一括HowLongToBeat検索の一致を確認して承認します。"
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "すべて承認"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "すべて却下"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "保留中の一致を読み込んでいます&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "別名の一致"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "低信頼度"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "別のプラットフォームまたは年"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "保存済み"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "保留中のHLTB一致はありません"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
 msgstr "ROMツールハブから一括HLTB検索を実行すると、確認用の一致がここにキューされます。"
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "このシステムでは未掲載"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "このゲームの数年後に発売"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "保存済み(このシステムでは未掲載)"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "保存済み(タイトルが異なります)"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "別のプラットフォームまたは年のもの {count}件"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count}件は保存済み"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
 " bulk lookup can fetch the times again."
 msgstr "すでにプレイ時間があるゲーム{count}件のプレイ時間を消去します。一括検索で再取得できます。"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
 "they have."
 msgstr "待機中の残り{count}件の一致は破棄され、それらのゲームは現状のままになります。"
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "他の候補"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr "HowLongToBeat でこのゲームに別のゲームが見つかるようになりました。正しいものを選んでください:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "HowLongToBeat にこの名前の他のゲームはありません。"
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "このフィルターに該当する保留中の一致はありません。"
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "マッチを承認しました"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "承認に失敗しました"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "承認に失敗"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "マッチを却下しました"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "却下に失敗しました"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "却下に失敗"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "表示中のマッチをすべて承認しますか?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr "ゲームに適用待ちのHLTBマッチ: {count}件。各ゲームで手動のクリアをしない限り元に戻せません。"
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "承認したマッチ: {count}件"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "一括承認に失敗しました"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "表示中のマッチをすべて却下しますか?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
 "they keep what they have."
 msgstr "破棄待ちのHLTBマッチ: {count}件。ゲームには何も書き込まれず、現在の内容のままです。"
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "却下したマッチ: {count}件"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "一括却下に失敗しました"
 

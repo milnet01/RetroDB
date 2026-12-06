@@ -1698,17 +1698,18 @@ const HLTBManager = {
      * Several games on HowLongToBeat share the name and none is on this
      * console (PASS-59-358): list them so the person picks. Fewer than two
      * empties and hides the box. selected is the index shown as picked, or -1.
+     * note replaces the line above the list.
      */
-    renderChoices(box, choices, selected, onPick) {
+    renderChoices(box, choices, selected, onPick, note) {
         box.replaceChildren();
         if (!Array.isArray(choices) || choices.length < 2) {
             box.style.display = 'none';
             return;
         }
         box.style.display = '';
-        const note = document.createElement('p');
-        note.className = 'hltb-choices-note';
-        note.textContent = t('Several games on HowLongToBeat have this name, and none is on this console. Pick the right one:');
+        const noteEl = document.createElement('p');
+        noteEl.className = 'hltb-choices-note';
+        noteEl.textContent = note || t('Several games on HowLongToBeat have this name, and none is on this console. Pick the right one:');
         const list = document.createElement('div');
         list.className = 'hltb-choices';
         list.setAttribute('role', 'group');
@@ -1735,7 +1736,7 @@ const HLTBManager = {
             });
             list.appendChild(btn);
         });
-        box.append(note, list);
+        box.append(noteEl, list);
     },
 
     /**

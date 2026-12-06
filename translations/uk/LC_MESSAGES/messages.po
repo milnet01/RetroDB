@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -1970,7 +1970,7 @@ msgstr "Не знайдено збігу HowLongToBeat для «%(query)s»"
 msgid "No playtime provided"
 msgstr "Тривалість гри не надано"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "Очікуваний збіг не знайдено"
 
@@ -3141,6 +3141,7 @@ msgid "Error loading log file"
 msgstr "Помилка завантаження файлу журналу"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "Помилка пошуку HowLongToBeat"
 
@@ -6091,7 +6092,7 @@ msgstr "Назад до першої гри"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7726,7 +7727,7 @@ msgstr "Швидке редагування"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "Пошук на HowLongToBeat..."
 
@@ -10208,11 +10209,11 @@ msgstr "Повний посібник з RetroDB v%(version)s"
 msgid "Search the manual"
 msgstr "Шукати в посібнику"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "Очікувані збіги HowLongToBeat"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
@@ -10220,39 +10221,39 @@ msgstr ""
 "Перегляньте та затвердьте збіги масового пошуку HowLongToBeat, що "
 "потребують ручної перевірки."
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "Затвердити всі"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "Відхилити всі"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "Завантаження очікуваних збігів&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "Збіги за альтернативною назвою"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "Низька впевненість"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "Інша платформа або рік"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "Уже збережено"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "Немає очікуваних збігів HowLongToBeat"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
@@ -10260,33 +10261,33 @@ msgstr ""
 "Запустіть масовий пошук HowLongToBeat з центру інструментів ROM, щоб "
 "додати збіги сюди для перегляду."
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "Немає в списку для цієї системи"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "Вийшла через кілька років після цієї гри"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "Збережено, але немає в списку для цієї системи"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "Збережено, але назва відрізняється"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} на іншій платформі або з іншим роком"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} уже збережено"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10295,7 +10296,7 @@ msgstr ""
 "Це очистить час проходження в {count} ігор, які його вже мають. Масовий "
 "пошук зможе отримати час знову."
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10304,39 +10305,51 @@ msgstr ""
 "Решта {count} зіставлень у черзі буде скасовано, а ці ігри залишать "
 "наявні дані."
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "Інші збіги"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr "Тепер HowLongToBeat знаходить для цієї гри іншу. Виберіть потрібну:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "На HowLongToBeat немає іншої гри з такою назвою."
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "За цим фільтром немає очікуваних збігів."
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "Збіг схвалено"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "Не вдалося схвалити"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "Помилка схвалення"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "Збіг відхилено"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "Не вдалося відхилити"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "Помилка відхилення"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "Схвалити всі видимі збіги?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10345,20 +10358,20 @@ msgstr ""
 "Збігів HLTB, що очікують застосування до ваших ігор: {count}. Скасувати "
 "можна лише вручну, натиснувши «Очистити» для кожної гри."
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Схвалено збігів: {count}"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "Не вдалося схвалити всі збіги"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "Відхилити всі видимі збіги?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10367,12 +10380,12 @@ msgstr ""
 "Збігів HLTB у черзі на відхилення: {count}. Ваші ігри не змінюються, вони"
 " залишаються як є."
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Відхилено збігів: {count}"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "Не вдалося відхилити всі збіги"
 

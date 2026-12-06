@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 20:44+0200\n"
+"POT-Creation-Date: 2026-12-06 20:20+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -1972,7 +1972,7 @@ msgstr "\"%(query)s\" için HLTB eşleşmesi bulunamadı"
 msgid "No playtime provided"
 msgstr "Oynama süresi sağlanmadı"
 
-#: services/hltb_service.py:390
+#: services/hltb_service.py:392
 msgid "Pending match not found"
 msgstr "Bekleyen eşleşme bulunamadı"
 
@@ -3141,6 +3141,7 @@ msgid "Error loading log file"
 msgstr "Günlük dosyası yüklenirken hata"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
+#: templates/hltb_review.html:208
 msgid "Error looking up HLTB"
 msgstr "HLTB aranırken hata"
 
@@ -6107,7 +6108,7 @@ msgstr "İlk oyuna dön"
 
 #: templates/achievements_system.html:218 templates/all_games.html:122
 #: templates/game_imports.html:330 templates/game_imports.html:393
-#: templates/hltb_review.html:31 templates/local_trophies.html:102
+#: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:113
@@ -7741,7 +7742,7 @@ msgstr "Hızlı düzenle"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022
+#: templates/base.html:1022 templates/hltb_review.html:205
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeat'te aranıyor..."
 
@@ -10227,11 +10228,11 @@ msgstr "RetroDB v%(version)s için tam kılavuz"
 msgid "Search the manual"
 msgstr "Kılavuzda ara"
 
-#: templates/hltb_review.html:11
+#: templates/hltb_review.html:12
 msgid "HLTB Pending Matches"
 msgstr "HLTB Bekleyen Eşleşmeler"
 
-#: templates/hltb_review.html:12
+#: templates/hltb_review.html:13
 msgid ""
 "Review and approve bulk HowLongToBeat lookup matches that need a human "
 "glance."
@@ -10239,39 +10240,39 @@ msgstr ""
 "İnsan gözüyle kontrol gerektiren toplu HowLongToBeat arama eşleşmelerini "
 "gözden geçirin ve onaylayın."
 
-#: templates/hltb_review.html:16
+#: templates/hltb_review.html:17
 msgid "Approve All"
 msgstr "Tümünü Onayla"
 
-#: templates/hltb_review.html:19
+#: templates/hltb_review.html:20
 msgid "Reject All"
 msgstr "Tümünü Reddet"
 
-#: templates/hltb_review.html:27
+#: templates/hltb_review.html:28
 msgid "Loading pending matches&hellip;"
 msgstr "Bekleyen eşleşmeler yükleniyor&hellip;"
 
-#: templates/hltb_review.html:32
+#: templates/hltb_review.html:33
 msgid "Alt-title matches"
 msgstr "Alternatif başlık eşleşmeleri"
 
-#: templates/hltb_review.html:33
+#: templates/hltb_review.html:34
 msgid "Low confidence"
 msgstr "Düşük güven"
 
-#: templates/hltb_review.html:34
+#: templates/hltb_review.html:35
 msgid "Other platform or year"
 msgstr "Başka platform veya yıl"
 
-#: templates/hltb_review.html:35
+#: templates/hltb_review.html:36
 msgid "Already saved"
 msgstr "Zaten kayıtlı"
 
-#: templates/hltb_review.html:44
+#: templates/hltb_review.html:45
 msgid "No pending HLTB matches"
 msgstr "Bekleyen HLTB eşleşmesi yok"
 
-#: templates/hltb_review.html:45
+#: templates/hltb_review.html:46
 msgid ""
 "Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review"
 " here."
@@ -10279,33 +10280,33 @@ msgstr ""
 "Burada incelenmek üzere eşleşmeleri kuyruğa almak için ROM Araçları "
 "Merkezi'nden toplu HLTB araması çalıştırın."
 
-#: templates/hltb_review.html:195
+#: templates/hltb_review.html:196
 msgid "Not listed for this system"
 msgstr "Bu sistem için listelenmemiş"
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Came out years after this game"
 msgstr "Bu oyundan yıllar sonra çıkmış"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Saved, but not listed for this system"
 msgstr "Kayıtlı, ama bu sistem için listelenmemiş"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but the title differs"
 msgstr "Kayıtlı, ama başlık farklı"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} tanesi başka platformda veya yılda"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} tanesi zaten kayıtlı"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10314,7 +10315,7 @@ msgstr ""
 "Bu işlem, süresi olan {count} oyunun oynama süresini silecek. Toplu arama"
 " süreleri yeniden getirebilir."
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10323,39 +10324,53 @@ msgstr ""
 "Sıradaki diğer {count} eşleşme çıkarılır ve bu oyunlar mevcut bilgilerini"
 " korur."
 
-#: templates/hltb_review.html:241
+#: templates/hltb_review.html:204
+msgid "Other matches"
+msgstr "Diğer eşleşmeler"
+
+#: templates/hltb_review.html:206
+msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
+msgstr ""
+"HowLongToBeat artık bu oyun için başka bir oyun buluyor. Lütfen doğru "
+"olanı seçin:"
+
+#: templates/hltb_review.html:207
+msgid "HowLongToBeat has no other game with this name."
+msgstr "HowLongToBeat’te bu adı taşıyan başka oyun yok."
+
+#: templates/hltb_review.html:247
 msgid "No pending matches under this filter."
 msgstr "Bu filtrede bekleyen eşleşme yok."
 
-#: templates/hltb_review.html:298
+#: templates/hltb_review.html:352
 msgid "Match approved"
 msgstr "Eşleşme onaylandı"
 
-#: templates/hltb_review.html:300
+#: templates/hltb_review.html:354
 msgid "Failed to approve"
 msgstr "Onaylanamadı"
 
-#: templates/hltb_review.html:303
+#: templates/hltb_review.html:357
 msgid "Approve failed"
 msgstr "Onaylama başarısız"
 
-#: templates/hltb_review.html:314
+#: templates/hltb_review.html:368
 msgid "Match rejected"
 msgstr "Eşleşme reddedildi"
 
-#: templates/hltb_review.html:316
+#: templates/hltb_review.html:370
 msgid "Failed to reject"
 msgstr "Reddedilemedi"
 
-#: templates/hltb_review.html:319
+#: templates/hltb_review.html:373
 msgid "Reject failed"
 msgstr "Reddetme başarısız"
 
-#: templates/hltb_review.html:327
+#: templates/hltb_review.html:381
 msgid "Approve all visible matches?"
 msgstr "Görünen tüm eşleşmeler onaylansın mı?"
 
-#: templates/hltb_review.html:328
+#: templates/hltb_review.html:382
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10364,20 +10379,20 @@ msgstr ""
 "Oyunlarınıza uygulanacak bekleyen HLTB eşleşmeleri: {count}. Her oyunda "
 "elle Temizle yapmadan geri alınamaz."
 
-#: templates/hltb_review.html:338
+#: templates/hltb_review.html:392
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Onaylanan eşleşmeler: {count}"
 
-#: templates/hltb_review.html:341 templates/hltb_review.html:344
+#: templates/hltb_review.html:395 templates/hltb_review.html:398
 msgid "Bulk approve failed"
 msgstr "Toplu onaylama başarısız"
 
-#: templates/hltb_review.html:355
+#: templates/hltb_review.html:409
 msgid "Reject all visible matches?"
 msgstr "Görünen tüm eşleşmeler reddedilsin mi?"
 
-#: templates/hltb_review.html:360
+#: templates/hltb_review.html:414
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10386,12 +10401,12 @@ msgstr ""
 "Bırakılacak sıradaki HLTB eşleşmeleri: {count}. Oyunlarınıza hiçbir şey "
 "yazılmaz; mevcut bilgileri kalır."
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:424
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Reddedilen eşleşmeler: {count}"
 
-#: templates/hltb_review.html:373 templates/hltb_review.html:376
+#: templates/hltb_review.html:427 templates/hltb_review.html:430
 msgid "Bulk reject failed"
 msgstr "Toplu reddetme başarısız"
 

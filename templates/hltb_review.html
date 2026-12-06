@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
+{% set needs_games_bundle = true %}
 {% from "_macros/nav_tabs.html" import rom_tool_tabs %}
 
 {% block title %}HLTB Review - RetroDB{% endblock %}
@@ -159,6 +160,7 @@
 
     .hltb-review-actions {
         flex-direction: row;
+        flex-wrap: wrap;
         align-self: start;
     }
 }
@@ -200,6 +202,11 @@ const REVIEW_TEXT = {
     stored_count: {{ _('{count} already saved')|tojson }},
     reject_stored: {{ _('This will clear the play time from {count} games that already have one. A bulk lookup can fetch the times again.')|tojson }},
     reject_others: {{ _('The other {count} queued matches are dropped, and those games keep what they have.')|tojson }},
+    other_matches: {{ _('Other matches')|tojson }},
+    searching: {{ _('Searching HowLongToBeat...')|tojson }},
+    newer_match: {{ _('HowLongToBeat now finds another game for this one. Pick the right one:')|tojson }},
+    no_other_match: {{ _('HowLongToBeat has no other game with this name.')|tojson }},
+    lookup_failed: {{ _('Error looking up HLTB')|tojson }},
 };
 const REVIEW_FILTERS = {
     other_game: ['wrong_platform', 'wrong_year'],
@@ -275,6 +282,7 @@ function hltbRenderPending() {
                 <div class="hltb-review-actions">
                     <button type="button" class="btn btn-success btn-sm" data-on-click="hltbApprove" data-args="${actionArgs(item.id)}">&check; Approve</button>
                     <button type="button" class="btn btn-danger-outline btn-sm" data-on-click="hltbReject" data-args="${actionArgs(item.id)}">&times; Reject</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-on-click="hltbOtherMatches" data-args="${actionArgs(item.id, '$this')}">${escapeHtml(REVIEW_TEXT.other_matches)}</button>
                 </div>
             </div>
         `;
@@ -288,9 +296,56 @@ function hltbFilterReview(filter, btn) {
     hltbRenderPending();
 }
 
-async function hltbApprove(id) {
+// Looks the game up again and lists what HowLongToBeat has under its name:
+// the same-named games when none is on this console, or the queued match
+// beside a different one the lookup finds now. A pick is approved at once.
+async function hltbOtherMatches(id, btn) {
+    const item = pendingMatches.find(m => m.id === id);
+    if (!item) return;
+    btn.disabled = true;
+    btn.textContent = REVIEW_TEXT.searching;
+    let data;
     try {
-        const resp = await fetch(`/api/hltb/pending/${id}/approve`, { method: 'POST' });
+        data = await API.post(`/api/hltb-lookup/${item.game_id}`, { preview: true });
+    } catch (err) {
+        showNotification(err && err.status ? err.message : REVIEW_TEXT.lookup_failed, 'warning');
+        return;
+    } finally {
+        btn.disabled = false;
+        btn.textContent = REVIEW_TEXT.other_matches;
+    }
+    const queued = { hltb_id: item.hltb_id, match_name: item.match_name,
+                     match_platform: item.match_platform };
+    let choices = data.choices || [];
+    let note;
+    if (choices.length < 2) {
+        const differs = item.hltb_id ? data.hltb_id !== item.hltb_id
+                                     : data.match_name !== item.match_name;
+        choices = differs && data.playtime ? [queued, data] : [];
+        note = REVIEW_TEXT.newer_match;
+    }
+    if (!choices.length) {
+        showNotification(REVIEW_TEXT.no_other_match, 'info');
+        return;
+    }
+    const body = btn.closest('.hltb-review-item').querySelector('.hltb-review-body');
+    let box = body.querySelector('.hltb-choices-box');
+    if (!box) {
+        box = document.createElement('div');
+        box.className = 'hltb-choices-box';
+        body.appendChild(box);
+    }
+    HLTBManager.renderChoices(box, choices, -1,
+        choice => hltbApprove(id, choice === queued ? null : choice), note);
+}
+
+async function hltbApprove(id, choice = null) {
+    try {
+        const resp = await fetch(`/api/hltb/pending/${id}/approve`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(choice ? { choice } : {}),
+        });
         const data = await resp.json();
         if (data.success) {
             pendingMatches = pendingMatches.filter(m => m.id !== id);

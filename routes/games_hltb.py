@@ -149,9 +149,12 @@ def api_hltb_pending_list():
 @admin_required
 @handle_api_errors
 def api_hltb_pending_approve(pending_id):
-    """Approve a single pending match — write it to the game row."""
+    """Approve a single pending match — write it to the game row. A `choice`
+    in the body (a lookup result the person picked) is saved instead."""
+    data = request.get_json(silent=True) or {}
+    choice = data.get('choice')
     try:
-        pending_queue.approve(pending_id)
+        pending_queue.approve(pending_id, choice if isinstance(choice, dict) else None)
     except HLTBError as e:
         return error(e.message, e.status_code)
     return success()

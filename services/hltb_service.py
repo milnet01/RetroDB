@@ -379,16 +379,22 @@ class HLTBPendingQueue:
               pending_row['game_id']))
         execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_row['id'],))
 
-    def approve(self, pending_id):
+    def approve(self, pending_id, choice=None):
         """Apply one pending match to its game row and drop it from the queue.
+        choice, a lookup result the person picked instead, is saved in its place.
 
         Raises PendingMatchNotFound if the queue row is missing.
+        Raises MissingPlaytime if choice has no playtime.
         """
         row = query("SELECT * FROM hltb_pending_matches WHERE id = ?",
                     (pending_id,), one=True)
         if not row:
             raise PendingMatchNotFound(_('Pending match not found'))
-        self._apply(dict(row))
+        if choice is None:
+            self._apply(dict(row))
+            return
+        lookup_service.save_result(row['game_id'], choice)
+        execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_id,))
 
     def reject(self, pending_id):
         """Drop one pending match from the queue. Rejecting a saved match

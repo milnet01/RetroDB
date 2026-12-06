@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=358 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=359 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5351,6 +5351,19 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Looking up play time finds the version of the game for your console, and asks you when it cannot tell.
   Kind: fix.
   Source: user-report-2026-12-05.
+
+- ✅ [PASS-59-359] **HLTB review page: list the same-named games for a queued match (enhancement, S).**
+  Follow-up to PASS-59-358: /hltb/review showed one candidate for a
+  game queued as wrong_platform. Other matches looks the game up again
+  (preview) and lists the same-named games, or the queued match beside
+  a different one the lookup now finds; a pick is saved as approved
+  (pending approve takes an optional choice). Shipped 2026-12-06 into the
+  open 4.0.0 entry. Walked headless on :5001 (scratch DB, faked HLTB
+  replies): error, newer-match and same-name lists, a pick saved PS2
+  Project Altered Beast; 375 px fits after the buttons wrap.
+  **Layman:** On the How Long to Beat review page, an Other matches button now shows the games that share the name, so you can pick the right one.
+  Kind: enhancement.
+  Source: follow-up-of-PASS-59-358-2026-12-06.
 
 ## Desktop milestone 1 — browse and play
 
