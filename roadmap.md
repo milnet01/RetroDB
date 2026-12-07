@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=359 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=375 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -105,6 +105,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     know a desktop release before it ships.
 
   ---
+  Progress (2026-12-07): step 8 re-run as the full-codebase review (raw
+  reports in `.review-reports/2026-12-07/`, gitignored). Step 9 begins
+  with security and data loss: PASS-59-360 to PASS-59-365 (security),
+  PASS-59-366 to PASS-59-373 (data loss), PASS-59-374 (tests touching
+  real files) and PASS-59-375 (ESLint, blocks pushing). Other bugs,
+  tests and readability findings are filed in later sessions.
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
@@ -558,6 +564,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     -ulnp` shows the player's port on 127.0.0.1 only; Next disk works.
 
   ---
+  Review 2026-12-07 (A07#13): the built-in player also turns on
+  RetroArch's network commands, and RetroArch binds that port on all
+  interfaces, not just this machine. `services/player.py` sets
+  `network_cmd_enable`. Fix it with this item's 127.0.0.1 binding.
   **Layman:** Get RetroArch downloads a newer version, and its remote-control commands only listen on this computer.
   Kind: implement.
 
@@ -5159,6 +5169,462 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** People who build better console models can send them in, and their names go in the credits.
   Kind: feature.
   Source: user-request-2026-12-03.
+
+- 📋 [PASS-59-360] **First-run setup and the starting admin account need closing up (security, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A01#1, A01#2, A02#1, A01#7
+  - **Files**: app.py, services/database_init.py, routes/auth.py
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** Stops someone else on the network from taking over the admin account before or after setup.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-361] **Sign-in and sign-out hardening (security, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A01#4, A01#5, VD-M1, A01#13, A01#10, A01#8, B05a#1,
+    B05a#5, B05a#6
+  - **Files**: routes/auth.py, app.py, templates/login.html,
+    templates/force_change_password.html,
+    templates/base.html
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** Signing out really signs you out, and other websites cannot sign you in or out.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-362] **Keys, passwords and error text kept out of sight (security, LOW).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A02#4, A14#7, A14#18, A09b#6, A04#7, B05b#8,
+    B10a#13, L01-C02, A03#5, A12#10, A04#5, A04#6, A07#6
+  - **Files**: services/atomic_io.py, routes/scraper.py,
+    services/log_redactor.py, services/jobs/ra_sync.py,
+    templates/_settings_tabs/scraping.html,
+    templates/game_imports.html, app.py,
+    services/jobs/bulk_scrape.py, routes/trophies.py,
+    services/ra_sign_in.py, services/ra_standalone.py,
+    routes/launch.py
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** API keys, passwords and internal error text stay hidden from other people and from log files.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-363] **Role checks: viewers cannot use what only editors and admins should (security, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A13#1, A11#8, A16#15, A07#12, A10#15
+  - **Files**: routes/collections.py, routes/games_search.py,
+    services/hltb_service.py, routes/emulators.py,
+    routes/tools.py
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** Viewer accounts can no longer spend scraper allowances or see server settings.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-364] **Untrusted input and downloaded files are checked before use (security, LOW).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A05#1, A09a#3, A08#8, A03#12, A10#9, A09a#6, A09b#7,
+    B10b#1, B05b#7, L08-C01, A12#11, A03#11, VD-L20,
+    A10#16, A05#8, A03#2, A11#9
+  - **Files**: services/game_media_service.py, scraper/scrape_esde.py,
+    scraper/metadata_merger.py, services/jobs/base.py,
+    scraper/rom_tools.py, scraper/scrape_rawg.py,
+    scraper/scrape_xbox.py, templates/controllers.html,
+    templates/settings.html, services/security.py,
+    routes/trophies.py, routes/bulk_scrape.py,
+    routes/tools.py, services/media_cleanup.py,
+    routes/games.py
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** Odd files, odd answers from outside services and hand-made requests can no longer slip past the checks.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-365] **Release builds use only pinned, checked packages (security, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: security.
+  - **Findings**: A06#12, B11#5, B11#13
+  - **Files**: build_dist.py, .github/workflows/release.yml,
+    .github/workflows/dependabot-lockfile.yml
+  - **Details**: kept out of this public file on purpose. Evidence and
+    fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
+    (gitignored, local only).
+  **Layman:** The downloadable app is built only from packages whose exact versions are checked.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-366] **Restore and update never damage the library or settings (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A14#1 `routes/settings.py:397,424`: A restore from a folder
+      whose name has # or ? replaces the live library DB with an empty
+      one. Only the pre_restore copy recovers it.
+    - A06#1 `updater_apply.py:281-285`: Anyone who kept API keys in
+      config.py silently loses them on update, and the file loosens to
+      0644.
+    - A06#2 `services/updater.py:518`: Disk use grows by roughly 600
+      MB to several GB per standalone update.
+    - A06#7 `updater_apply.py:267-271, 524`: A torn manifest means
+      later updates leave stale files behind. An error there skips the
+      success status.
+    - A06#8 `updater_apply.py:399`: An interrupted rollback can leave
+      a torn roms.db, though the backup remains.
+    - A02#12 `updater_apply.py:379`: After a power cut mid-update the
+      pre-update DB copy might be absent. This is rare.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** Restoring a backup or updating RetroDB can no longer wipe the library, lose keys or fill the disk.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-367] **Saving settings never wipes other saved settings (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A14#2 `routes/scraper.py:295`: Saving API keys in Settings
+      silently deletes a hand-added remove.bg key and any field the
+      form did not send.
+    - L09-C05 `routes/scraper.py:295, 107-117`: Same root as A14#2.
+    - A10#17 `routes/tools.py:127-140`: A damaged
+      rom_tools_config.json is silently replaced by defaults on the
+      next ROM Tools save.
+    - A14#3 `services/scraper_settings_validators.py:145-148`: A
+      crafted admin request can overwrite the stored keys with junk.
+      The shipped page never sends the block.
+    - A04#4 `services/jobs/platform_sync.py:43-46`: Only with a
+      relocated data folder or a frozen build does Steam sync say the
+      shared key is missing.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** Saving one setting no longer deletes others, such as the remove.bg key.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-368] **Scraping never replaces good pictures or hand-typed data with worse (data loss, HIGH).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A08#1 `scraper/metadata_merger.py:175-199`: A 200 reply that is
+      not an image, such as ScreenScraper's NOMEDIA text, becomes a
+      broken picture, video or manual. In Full Re-scrape it replaces
+      the good file of the same name.
+    - A08#2 `scraper/hybrid_scraper.py:1501 and 1938`: A Full
+      Re-scrape while MobyGames is over its hourly limit permanently
+      deletes that game's MobyGames box scans, and the 3D box then
+      loses its inputs.
+    - A09a#7 `scraper/scrape_esde.py:896`: A full disk or crash during
+      an ES-DE copy leaves a truncated picture where good art was.
+    - A05#5 `services/image_utils.py:627`: A phone photo uploaded with
+      a rotation tag, a controller photo for example, shows sideways
+      after the re-save.
+    - A08#6 `scraper/hybrid_scraper.py:635-636`: A scrape resets a
+      sort title the user typed, so the game moves in sorted lists.
+      Locking the title is the only workaround.
+    - A09a#12 `scraper/scrape_ai.py:1231-1235`: An AI reply that gives
+      an object for a text field puts junk text in that field.
+    - A09a#13 `scraper/scrape_ai.py:1286-1290`: An AI reply with an
+      infinite count can abort validation of the whole reply instead
+      of one field. I did not trace the caller, so how far it spreads
+      is unconfirmed. This is rare.
+    - L11-C04 `services/ai_fill.py:162-163 and 108-109`: Running AI
+      Fill replaces a similar-games list the user typed by hand.
+    - A09b#2 `scraper/scrape_screenscraper.py:875 and 918`: With
+      rejected developer credentials, ScreenScraper lookups by file
+      and by id fail every time, while name search still works.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** A scrape no longer deletes box scans, saves broken pictures or overwrites what you typed.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-369] **Edit dialogs never erase or invent data on save (data loss, HIGH).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - B02#1 `static/js/game-modals.js:1884 and 1910-1915`: Editing any
+      unrelated field in the quick-edit dialog stamps 'Exclusive' on
+      every game with no platform data, a made-up fact that also
+      blocks AI fill from filling the field.
+    - B06#2 `templates/game_detail.html:4023`: Saving any edit on the
+      game page records 'Exclusive' for games with no platform data.
+    - B02#2 `static/js/game-modals.js:1058`: Saving any edit on a game
+      with a scraped region that is not in the dropdown silently
+      erases its region.
+    - B02#3 `static/js/all-games-controller.js:1789`: Open a game, run
+      a bulk scrape, open and Save the same game: the old data
+      overwrites what the scrape just filled in.
+    - B06#4 `templates/game_detail.html:4386-4406`: A failed or slow
+      emulator list quietly removes the per-game emulator choice when
+      the user saves the edit.
+    - B08#2 `templates/psn_trophy_detail.html:796-805`: Saving HLTB
+      from the PSN trophy page wipes the game's HLTB link and player
+      count.
+    - B10b#2 `templates/controllers.html:995-1038`: If the GET fails
+      (server restart, session expiry), one add or remove click
+      replaces a console's whole default controller list.
+    - B01#5 `static/js/main.js:1530`: Pressing g then d/s/l while an
+      edit dialog has focus on a button (not a field) leaves the page
+      and drops unsaved edits.
+    - B06#9 `templates/game_detail.html:4861`: Rare: after Delete the
+      user lands on a 404 for the removed game instead of the list.
+    - B06#10 `templates/game_detail.html:5272`: Quickly switching the
+      sort or filter in the filter-games dialog can show results for
+      the wrong sort or filter.
+    - B07#17 `templates/reports.html:1391-1396`: Cosmetic: one stale
+      count flash in a reopened batch-rename dialog.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** Saving an edit no longer marks games 'Exclusive', clears regions or brings back old data.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-370] **ROM tools and renames keep files and game records in step (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A10#2 `routes/tools.py:1248`: A duplicate delete frees the space
+      but reports a failure. The game row is left pointing at a
+      missing file, and Clean Missing ROMs will later remove it.
+    - A10#3 `routes/tools.py:831`: Converting with Skip existing off
+      can stop partway. The source is already deleted and its row
+      dangles.
+    - A10#8 `scraper/rom_tools.py:60`: A hand-made API call could
+      destroy a CHD, and only if chdman accepts a CHD as input. The
+      page never offers one.
+    - A10#10 `scraper/rom_tools.py:144`: The spec misstates a
+      destructive operation, so an admin or a future maintainer is
+      misled.
+    - A10#11 `scraper/rom_tools.py:143`: Nearly unreachable. A
+      malformed cue could delete a playlist the user never wanted
+      deleted.
+    - A11#1 `routes/games_media.py:131`: A rename that hits a locked
+      database can lose a game's whole metadata at the next cleanup.
+    - A13#4 `routes/reports.py:787`: Renaming a playlist leaves its
+      disc rows with dead paths, and Clean Missing ROMs can then
+      delete them.
+    - A13#7 `services/duplicate_entries.py:184`: A merge can make a
+      game its own parent. Effect on the display is unknown.
+    - A11#12 `routes/games.py:1352`: A failed bulk edit can leave the
+      statuses changed but the other fields not. A hand-made request
+      can write status rows for missing games.
+    - A11#10 `routes/games.py:562`: Removing or replacing an image in
+      the Edit form can delete a file a wishlist row still shows.
+    - A11#11 `routes/games_media.py:175`: Another game that shares the
+      screenshot file loses its picture. Shared files are rare but
+      happen after merges.
+    - A05#12 `services/jobs/webp_migrate.py:439`: A wishlist item that
+      shares a game's picture file would show a broken image after the
+      WebP migration. This is rare.
+    - B09#1 `templates/archive_scanner.html:1311-1335`: Opening two
+      archives in quick succession can show archive A's file list
+      under B, so Remove Selected acts on the wrong archive. This
+      needs unlucky timing.
+    - B09#3 `templates/duplicate_finder.html:586-587`: A delete that
+      partly fails (a playlist-listed disc, a bad path) reports
+      success and the file just reappears after the rescan.
+    - B09#13 `templates/archive_scanner.html:1426`: After a page
+      reload the cleaned archive shows up in the results again until
+      it is rescanned.
+    - B09#14 `templates/screenshot_dedup.html:642-646`: Screenshots
+      that could not be deleted are not reported; they return on the
+      rescan.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** Deleting, converting or renaming ROMs no longer leaves games pointing at missing files.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-371] **Sync jobs never overwrite what you set by hand (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A16#1 `services/hltb_service.py:424`: A hand-picked HLTB match
+      can be wiped by Reject, or overwritten by Approve all, from an
+      old queued row.
+    - A03#6 `services/jobs/hltb_bulk.py:288-300`: A full HLTB re-run
+      can erase a stored play time and un-approve a match you
+      confirmed.
+    - A12#6 `routes/trophies.py:1483`: A bulk PSN refresh wipes your
+      renamed DLC groups and can leave a generic 'DLC'.
+    - L06-C01 `services/jobs/psn_refresh.py:630,723`: Same as A12#6.
+    - A13#2 `routes/platform_import.py:1019-1023`: Importing a PSN
+      game you already linked by hand creates a duplicate game and
+      re-points your trophies to it.
+    - A04#12 `services/jobs/platform_sync.py:235-265`: One failed
+      Steam schema call blanks stored achievement icons until the next
+      good sync.
+    - A09b#4 `scraper/scrape_steam.py:149-151 with
+      services/jobs/platform_sync.py:236-269`: One failed schema call
+      blanks a game's Steam achievement icons and descriptions until
+      the next good sync.
+    - A12#8 `routes/achievements.py:296-307`: RA numbers on a game
+      also linked to Steam or Xbox stay labelled with that platform
+      and drop out of RA totals.
+    - A12#2 `routes/trophies.py:150-181, 197-200`: A network blip
+      throws away a valid 10-day session and forces a fresh NPSSO
+      login.
+    - A12#13 `routes/trophies.py:552-554`: Two simultaneous rescans
+      could give one of them a 500. Negligible.
+    - A03#1 `services/jobs/base.py:264-277`: A trophy icon that failed
+      once shows broken forever and is never re-fetched.
+    - A03#4 `services/jobs/bulk_scrape.py:773-777, 839-849`: Stopping
+      the app while jobs are queued can lose the next queued scrape or
+      start it mid-shutdown.
+    - A04#2 `services/jobs/ra_refresh.py:152`: After a restart,
+      resuming both RA jobs runs them together against
+      RetroAchievements and the same rows.
+    - A03#13 `services/jobs/mame_names.py:101-104`: With few changed
+      rows the write lock is held for the whole apply, and other
+      writers wait.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** PlayStation, Steam, RetroAchievements and HLTB syncs keep your own edits and choices.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-372] **Museum and 3D box jobs never overwrite your photos, text or imports (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A15#1 `services/museum_seed.py:74-75, 143-146`: A startup seed
+      could overwrite a controller photo the user fetched or uploaded
+      with the shipped one (source installs only).
+    - A05#11 `services/jobs/museum_images.py:133`: A photo the user
+      sets while the bulk fetch runs is overwritten, and the fetched
+      photo is left unmarked as edited.
+    - A15#3 `services/jobs/museum.py:611-627`: Regenerating a
+      console's museum text can wipe its good history or summary when
+      the AI gives only one.
+    - A15#4 `routes/museum.py:666`: A full disk or crash while saving
+      a controller photo leaves a broken picture.
+    - A15#6 `routes/museum.py:692`: After a background removal,
+      sibling controllers show a credited photo with no credit.
+    - A15#7 `services/box3d/build.py:385-389 and 424`: An import with
+      one lost face file is replaced by an auto-built box at the next
+      scrape, and its other faces are deleted.
+    - A15#9 `services/box3d/build.py:418-424 with
+      services/box_faces.py:391`: An import saved during the build is
+      overwritten. The window is a few seconds.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** Your own controller photos, museum text and imported 3D boxes stay as you left them.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-373] **Files are written safely, so a crash cannot leave them half-written (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, verify-delivery and
+    review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Kind**: review-fix.
+  - **Findings** (id, place, what goes wrong):
+    - A07#3 `services/launch_resolver.py:172`: A crash or full disk
+      during a VICE launch can wipe the user's RetroArch core-options
+      file for that core.
+    - A07#4 `services/player.py:215`: A crash mid-write loses the
+      user's saved in-game settings. The next launch overwrites them
+      with defaults, and an FBNeo cheat copy can be orphaned.
+    - L18-C05 `services/player.py:246`: After a Reset, a stale FBNeo
+      cheat file stays in the user's RetroArch folder.
+    - A01#12 `routes/auth.py:657`: A failed avatar upload (disk full)
+      can leave the current avatar broken.
+    - B11#11 `scripts/apply_po_translations.py:107`: Maintainer-only.
+      A crash can lose uncommitted translations.
+    - A14#5 `routes/scrape_logs.py:166-170`: After today's log is
+      deleted in the viewer, new log lines are lost until UTC midnight
+      or a restart.
+    - A05#6 `services/upscale_worker.py:125`: Stopping the server with
+      Ctrl-C can leave a roughly 220 MB ROCm core dump. Nothing else
+      breaks.
+    - A05#10 `services/upscale_queue.py:161-165`: A picture a scrape
+      saves during an upscale could be replaced by the older upscaled
+      copy. The window is a few seconds.
+    - B11#17 `scripts/export_museum_seed.py:82-85`: Rare duplicate
+      museum catalog id in the shipped seed.
+    - B11#19 `scripts/ci_local.sh:117`: Concurrent local gate runs on
+      different commits can fail spuriously.
+  - **Details**: evidence and fix per finding:
+    `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  **Layman:** A crash or full disk no longer leaves settings, emulator files or pictures broken.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-374] **Tests never touch the user's real emulator files or logs (test, HIGH).**
+  - **Review type**: Test (review-tests 2026-12-07, theme T-1).
+  - **Status**: planned. Verified on 2026-12-07.
+  - **Kind**: test.
+  - **Findings**:
+    - `tests/test_launch_resolver.py` keyboard-focus test (VICE row): sets
+      no `HOME`, so `_merge_pad_defaults` can rewrite the user's real
+      `~/.config/retroarch/config/VICE x64sc/VICE x64sc.opt`. The
+      `_vice_launch` tests beside it do set `HOME`.
+    - `tests/test_pass59_249_logging.py` `_written`: `CategoryFileHandler`
+      opens today's real `logs/<category>_<date>.log` in its constructor,
+      before the test swaps `_setup_handler`; the handler is never closed.
+    - Same root, not shown to misfire: `test_cheats_store.py`,
+      `test_cheats_standalone.py`, `test_cheats_api.py` (real `data/cheats`
+      kept out only by a module patch), `test_pass59_248_hardening.py`,
+      `test_player_install.py`; `test_units_sold.py` may use a real RA key.
+  - **Fix shape**: `conftest.py` pins `HOME` and points `logs/` and
+    `data/cheats` at the per-worker temp root, like the `RETRODB_*_PATH`
+    pins; one safety-net test asserts it, as `test_media_path_isolation.py`
+    does for media.
+  **Layman:** Running the tests can no longer change your real RetroArch settings or add false lines to the app's logs.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-375] **Clear the 13 ESLint errors so the pre-push gate is green (chore, MEDIUM).**
+  - **Review type**: Codebase (ESLint first run, 2026-12-07; added in
+    1a134a9f).
+  - **Status**: planned. Blocks every push until done.
+  - **Kind**: chore.
+  - **Findings**: unused values or arguments in `achievements.js:124`,
+    `all-games-controller.js:15`, `box-viewer.js:494` and `:1707`,
+    `game-modals.js:272`, `:842` and `:947`, `theme.js:1013`,
+    `toast-controller.js:355` and `:360`, `versions.js:142`; two `let`
+    declarations in `case` blocks at `toast-controller.js:1432` and `:1436`.
+  - **Check each**: an unused value can hide a bug (a result meant to be
+    used). Read each before deleting it; rebuild the JS bundle after.
+  **Layman:** Tidies 13 small slips in the page scripts that the new code checker flags, so changes can be pushed again.
+  Kind: chore.
+  Source: review 2026-12-07.
 
 ## 4.0.x — Fixes and new features for the web version
 
