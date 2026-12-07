@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=462 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=517 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -115,6 +115,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   performance lanes, 450 real findings) is filed as PASS-59-376 to
   PASS-59-462, by area; 17 joined PASS-59-278 and PASS-59-279; 6 were
   false. Tests, readability and the smaller reports follow.
+  Progress (2026-12-07, session 2): review-tests, review-readme,
+  review-ledger, check-doc-facts and check-code are filed as PASS-59-463
+  to PASS-59-517. Readability and the rest of verify-delivery follow.
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
@@ -5527,6 +5530,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       writers wait.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  Review 2026-12-07 M1#3 (missing tests): the PSN avatar download also
+  streams straight into its final file, so a failed download can cut the
+  old good avatar short. Fix it with A03#1, and add the test M1#3 asks
+  for.
   **Layman:** PlayStation, Steam, RetroAchievements and HLTB syncs keep your own edits and choices.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -5619,6 +5626,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     `data/cheats` at the per-worker temp root, like the `RETRODB_*_PATH`
     pins; one safety-net test asserts it, as `test_media_path_isolation.py`
     does for media.
+  Review 2026-12-07 lane findings with this root cause: L03#1, L10#2,
+  L11#1, L13#2, L30#4. Details in
+  .review-reports/2026-12-07/close-findings-review-tests-docs.json
+  (local only).
   **Layman:** Running the tests can no longer change your real RetroArch settings or add false lines to the app's logs.
   Kind: test.
   Source: review 2026-12-07.
@@ -6810,6 +6821,807 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     (gitignored, local only).
   **Layman:** The design documents describe what RetroDB really does, so later work is not built on a wrong picture.
   Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-463] **Clean Missing ROMs never deletes games on an unplugged drive (data loss, MEDIUM).**
+  - **Review type**: Test (review-tests missing-test lane, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Problem**: the offline-drive guard skips a game only when its folder
+    is gone. ROMs kept directly in a drive's top folder are still deleted
+    when the drive is unplugged, because the empty mount folder remains.
+    The test for this is in the HIGH missing-tests item (M1#1).
+  - **Findings**: M1#1-code
+  - **Files**: services/game_cleanup.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** If a USB or network drive is unplugged, Clean Missing ROMs leaves its games alone instead of deleting them.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-464] **Backup tests prove the backup is safe while the database is busy and bad settings cannot wipe backups (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01#1, L01#6, L01#8
+  - **Files**: tests/test_database_backup.py, tests/test_backup_rotation.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The tests for saving a copy of the database would still pass if the copy were taken in the unsafe old way.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-465] **Scraper matching and re-scrape tests prove they would catch a wrong match or a wiped value (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05#2, L05#3, L05#4, L05#5, L05#6, L05#7, L05#9, L06#1, L06#2, L06#3
+  - **Files**: tests/test_hybrid_scraper.py, tests/test_pass38_ra_check_helper.py,
+    tests/test_pass59_214_rescrape_keeps.py,
+    tests/test_pass59_206_canonical_labels.py,
+    tests/test_official_names.py, tests/test_pass59_189_ai_refusals.py,
+    tests/test_pass59_208_wrong_game.py,
+    tests/test_pass59_147_ss_title_spelling.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several scraper tests would pass even if the scrape crashed or picked the wrong game.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-466] **Scrape-save tests fail when a scrape crashes before saving (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08#1, L08#2, L08#5, L09#2
+  - **Files**: tests/test_pass59_242_user_edits.py, tests/test_scrape_fill_only.py,
+    tests/test_release_dates.py, tests/test_units_sold.py,
+    tests/test_scrape_mobygames.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests start a scrape and only check that nothing changed. A scrape that crashed would leave things unchanged and the tests would pass. The fix is to check that the scrape reported success.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-467] **Play-button and cheat tests prove the launch and cheat rules (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10#1, L10#3, L10#4, L10#5, L10#6, L10#7, L10#8
+  - **Files**: tests/test_api_games_can_launch.py, tests/test_bios_status.py,
+    tests/test_cheats_api.py, tests/test_cheats_player.py,
+    tests/test_cheats_data.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The tests for the Play button use games whose files are missing, so they pass whatever the emulator setup is. The cheat and BIOS tests also miss simple controls.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-468] **ROM Tools tests prove duplicates, archives and settings are handled safely (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12#1, L12#2, L12#3, L12#6, L13#4, L13#5, L13#6, L13#10, L13#11
+  - **Files**: tests/test_pass59_237_disc_files.py,
+    tests/test_pass59_119_rom_tools.py,
+    tests/test_pass59_285_rom_tools_reset.py,
+    tests/test_pass59_rom_tools.py, tests/test_pass59_rom_tools_js.py,
+    tests/test_rom_tools_sidebar.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests for the duplicate finder, archive playlists and ROM Tools pages can pass while the safety rules are broken, and one reads the owner's real settings file.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-469] **Guard and error-status tests prove the right guard fired (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16#1, L16#2, L17#1, L17#9, L18#1, L18#3, L18#5, L18#7, L18#8
+  - **Files**: tests/test_pass59_120_error_status.py,
+    tests/test_pass59_114_error_status.py,
+    tests/test_pass59_246_i18n.py, tests/test_pass59_paths.py,
+    tests/test_review_followup_fixes.py, tests/test_routes_smoke.py,
+    tests/test_pass59_settings.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests pass for the wrong reason (a different refusal, or any error), so a missing safety check on setup, rename or delete could go unnoticed.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-470] **Controller catalogue and scan-folder tests exercise the real routes (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L25#1, L25#2, L25#7
+  - **Files**: tests/test_pass59_350_controller_catalog.py,
+    tests/test_pass59_284_scan_paths.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Two tests only search source text, so the real behaviour could break unnoticed, including losing a user's controller corrections.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-471] **Scrape, edit, play-time and museum page tests fail when the code under test fails (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32#1, L32#3, L32#4, L32#5, L32#6, L32#7
+  - **Files**: tests/test_pass59_242_user_edits.py,
+    tests/test_pass59_149_no_play_without_rom.py,
+    tests/test_pass59_332_play_sessions.py,
+    tests/test_hardware_models.py,
+    tests/test_pass59_338_bulk_outcomes.py,
+    tests/test_pass42_normalize_game_edit.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests that stay green when a scrape crashes or a save stores nothing.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-472] **Login, password and role tests prove the exact refusal (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L26#1, L26#2, L26#7, L26#12, L28#3, L29#9, L30#5, L30#6
+  - **Files**: tests/test_auth_hardening.py, tests/test_pass41_security.py,
+    tests/test_pass45_security.py, tests/test_pass59_auth_api.py,
+    tests/test_pass59_297_role_flags.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The tests for login, password length and roles often accept almost any answer. They will be changed to demand the exact refusal.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-473] **Build, dependency, proxy and secret-key tests check the real lines, not stray mentions (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L27#1, L27#3, L27#6, L27#7, L29#10
+  - **Files**: tests/test_pass39_supply_chain.py,
+    tests/test_pass33_34_hardening.py,
+    tests/test_pass35_36_hardening.py, tests/test_pass45_security.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests find a word anywhere in a file, even in a comment. They will be changed to check the actual setting.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-474] **Browser-code and template tests check the live code (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L26#9, L27#2, L27#8, L27#9, L28#9, L29#6, L29#7, L29#8
+  - **Files**: tests/test_pass40_9_16_security.py,
+    tests/test_pass35_36_hardening.py, tests/test_pass41_security.py,
+    tests/test_pass45_security.py, tests/test_fu1_csp.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests for the page scripts and templates match one spelling or a loose count. They will check what the code really does.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-475] **Library clean-up, bulk rewrite and archive removal are proven safe (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: M1#1, M1#2, M1#8, M1#12
+  - **Files**: services/game_cleanup.py, services/normalization.py,
+    routes/tools.py, routes/settings.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Add tests for the buttons that delete missing games, delete imported games, rewrite genres across the whole library and remove files from archives, so a slip cannot silently wipe data.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-476] **Settings, forced password change and scraper key masking are tested through the real routes (test, HIGH).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: M1#4, M1#5, M1#9
+  - **Files**: routes/settings.py, routes/auth.py, routes/scraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Add tests that call the real settings, first-login password and scraper settings pages, so a lost check or a leaked API key is caught.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-477] **Game-list filter tests prove each filter really filters (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01#2, L01#3, L01#4, L01#5
+  - **Files**: tests/test_game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The tests for the library filters mostly look for words in the query text, so a filter could stop working unnoticed.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-478] **Database upgrade tests prove old data goes to the right user and tokens are kept (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02#1, L02#2, L02#3, L02#7
+  - **Files**: tests/test_migration_038.py, tests/test_migrations.py,
+    tests/test_pass31_migrations.py, tests/test_pass59_249_database.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several upgrade tests use set-ups that are too easy, so a wrong upgrade could pass.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-479] **Permission, cache and bulk-edit tests prove they catch a broken guard (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02#4, L02#5, L02#6, L03#2, L03#7
+  - **Files**: tests/test_pass59_249_collections.py,
+    tests/test_pass59_249_app_core.py,
+    tests/test_pass59_249_library_lists.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests for who may control a scan, for caches and for bulk edit check too little, so a broken guard could pass.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-480] **Tests that only look for text in source files check the real behaviour instead (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01#7, L01#9, L01#10, L03#3, L03#4, L03#5, L03#6, L04#2, L04#5,
+    L04#8
+  - **Files**: tests/test_spec_migration_sync.py,
+    tests/test_search_without_accents.py,
+    tests/test_pass59_249_gpu_env.py, tests/test_global_search.py,
+    tests/test_ai_official_title.py, tests/test_ai_fill_bulk.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Some tests just search a file for a phrase, so the feature could break while the phrase stays.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-481] **Playtime lookup and AI prompt tests prove the alternate-title, sales and web-search paths run (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L04#1, L04#3, L04#4, L04#6, L04#7, L04#9, L05#1
+  - **Files**: tests/test_hltb_alt_titles.py, tests/test_hltb_endpoint.py,
+    tests/test_ai_claude_provider.py,
+    tests/test_bulk_scrape_search_title.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The tests for HowLongToBeat and the AI sales prompt never reach the code they name.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-482] **Scraper tests stay off the live RetroAchievements service and clean up after themselves (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09#1, L08#10, L08#11, L09#7, L10#9
+  - **Files**: tests/test_pass59_205_esde_merge.py, tests/test_units_sold.py,
+    tests/test_psn_new_npsso.py, tests/test_duplicate_entries.py,
+    tests/test_pass59_scrapers.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Some tests could call the real RetroAchievements site with the developer's key, and some leave rows or cached figures behind for later tests.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-483] **Scraper rule checks test behaviour, not source text (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08#4, L08#6, L08#7, L09#4, L09#5, L07#11, L07#12
+  - **Files**: tests/test_pass59_scrapers.py, tests/test_scraper_platform_maps.py,
+    tests/test_scraper_settings_cache.py,
+    tests/test_pass59_253_steam_profile.py,
+    tests/test_pass59_299_company_names.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests search the code text for a phrase. They can pass while the behaviour is broken. They should run the code instead.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-484] **Scraper, matching and service-limit tests prove their claim, not just "nothing broke" (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07#1, L07#2, L07#3, L07#4, L07#5, L07#6, L07#8, L07#9, L07#10
+  - **Files**: tests/test_pass59_article_match.py,
+    tests/test_pass59_216_extra_data.py,
+    tests/test_pass59_247_scrapers.py, tests/test_pass59_psn_counts.py,
+    tests/test_pass59_215_service_limits.py,
+    tests/test_pass59_217_identify_by_file.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** These tests would still pass if the thing they guard did nothing. Each needs one extra check, such as a returned count or a control case.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-485] **Sign-in, import and AI-parser tests check the reply and the exact result (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08#3, L08#8, L09#3, L09#6, L09#8, L09#9
+  - **Files**: tests/test_psn_new_npsso.py, tests/test_ra_sign_in.py,
+    tests/test_xbox_openxbl.py, tests/test_units_sold.py,
+    tests/test_version_ai_summary.py
+  - **Fix needs a decision first**: L09#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** These tests skip checking the server reply or accept almost any result, so a rejected save or a parser that drops items would pass.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-486] **Emulator setup tests prove detection, seeding and mappings are right (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11#2, L11#3, L11#4, L11#5, L11#8, L11#9
+  - **Files**: tests/test_emulator_autodetect.py, tests/test_emulator_seeder.py,
+    tests/test_emulator_registry_routes.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests of the emulator list pass even when the code they guard is broken. They are tightened so a wrong mapping or lost default is caught.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-487] **Launcher tests prove the server check and sign-in refusal (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11#6, L11#7, L14#5
+  - **Files**: tests/test_launcher.py, tests/test_launcher_factory.py,
+    tests/test_routes_launch.py
+  - **Fix needs a decision first**: L11#7
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The check "is RetroDB running" has no test for an error reply, and two launcher tests accept more answers than they should.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-488] **Player tests prove program choice, shader unpacking and sign-in keys are safe (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13#1, L13#3, L13#7, L13#8, L13#9
+  - **Files**: tests/test_retroarch_detect.py, tests/test_player_cores.py,
+    tests/test_player_launch.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several player tests check the wrong folder or too little, so a real fault in program choice, shader unpacking or sign-in handling could slip through.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-489] **Route and compatibility tests prove permissions, error files and pages as the user sees them (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L14#1, L14#2, L14#3, L14#4, L14#6, L14#7
+  - **Files**: tests/test_rpcs3_compat.py, tests/test_version_groups_routes.py,
+    tests/test_routes_launch.py, tests/test_translate_release.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests for version linking, the game page, launching and RPCS3 status can pass while the real behaviour is broken, and one launch test may touch real files.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-490] **Library filter, settings and listing tests catch wrong answers (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15#1, L15#3, L15#8, L15#12, L18#4
+  - **Files**: tests/test_api_games_multi_filter.py, tests/test_i18n.py,
+    tests/test_game_neighbors.py, tests/test_etag_and_gzip.py,
+    tests/test_route_review_fixes.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Some tests accept any result, so wrong filter or save behaviour could ship.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-491] **Scraper and PS3 helper tests check real values (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16#3, L16#7, L16#8, L16#9, L16#10, L16#12, L18#2
+  - **Files**: tests/test_pass38_run_fallbacks_helper.py,
+    tests/test_pass38_normalize_ratings_helper.py,
+    tests/test_pass38_save_game_row_helper.py,
+    tests/test_pass38_region_helper.py,
+    tests/test_review_fixes_gamepage.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests use equal inputs or swallowed errors, so wrong titles, ratings or disc reads could pass.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-492] **Page-code checks look at real behaviour, not just text (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15#2, L15#4, L15#5, L15#6, L15#7, L15#10, L15#11, L16#5, L16#6,
+    L16#11, L16#13, L17#4, L17#5, L17#6, L17#7
+  - **Files**: tests/test_pass29_frontend.py, tests/test_modal_plain_text.py,
+    tests/test_js_popup_strings.py, tests/test_pass37_a11y.py,
+    tests/test_pass52_a11y.py, tests/test_pass59_255_theme_colours.py,
+    tests/test_pass59_245_focus.py, tests/test_pass59_frontend.py,
+    tests/test_pass59_311_settings_fixes.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Many front-end tests only search for a word in the source, so broken pages could stay green.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-493] **Job, launcher and updater tests no longer hang or fail at random on a busy machine (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L20#4, L20#5, L21#1, L21#2, L21#6, L21#10, L22#2, L22#5, L22#9
+  - **Files**: tests/test_launcher_local.py, tests/test_pass59_268_ra_queue.py,
+    tests/test_pass59_243_jobs.py, tests/test_rembg_worker.py,
+    tests/test_upscale_worker.py, tests/test_updater.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several tests depend on timing and can fail or hang with no real bug. They get proper waits and time limits.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-494] **Update, installer, cheat and upscaler tests catch the failures they promise to catch (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21#3, L21#4, L21#13, L21#14, L22#1, L22#4, L22#10, L22#11
+  - **Files**: tests/test_updater.py, tests/test_pass59_280_installer.py,
+    tests/test_pass59_244_recover.py,
+    tests/test_review_fixes_updater.py, tests/test_upscale_worker.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** These tests could stay green after a real break in the update check, the start scripts or the cheat safety net. They get stricter checks.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-495] **PS3 box tests prove the logos and the case choice work (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23#1, L23#6, L23#7
+  - **Files**: tests/test_box_auto.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several box tests pass even when the logo is missing or the edit form crashes.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-496] **Image resize, cleanup and upload tests check what they claim (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23#2, L23#3, L23#4, L23#5, L25#5, L25#6
+  - **Files**: tests/test_pass48_media_cleanup.py,
+    tests/test_image_resize_names_the_game.py, tests/test_game_logo.py,
+    tests/test_image_pipeline.py, tests/test_upload_image_pipeline.py
+  - **Fix needs a decision first**: L23#2
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests that read back their own values or check things that cannot fail.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-497] **Upscale, box import and WebP conversion tests prove real results (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L24#2, L24#3, L25#3, L25#4
+  - **Files**: tests/test_pass59_249_images.py, tests/test_webp_migrate.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** These tests check only the type of the result, not that the picture or file is right.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-498] **Page and save tests check the reply and the stored result (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L24#1, L24#4, L24#5, L24#6, L24#7, L25#8
+  - **Files**: tests/test_pass59_238_media.py, tests/test_pass59_175_edit_media.py,
+    tests/test_pass59_181_museum_facts.py,
+    tests/test_pass59_222_removed_screenshots.py,
+    tests/test_pass59_181_museum_seed.py,
+    tests/test_pass59_342_scanlines.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests that ignore the page reply or never confirm something was stored.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-499] **Locking, connection and folder-walk tests check each site (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L27#4, L28#4, L28#5, L28#6, L29#11
+  - **Files**: tests/test_pass40_9_16_security.py, tests/test_pass41_security.py,
+    tests/test_pass45_security.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Tests that guard locks, database connections and folder walks pass on a loose count. They will check every site.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-500] **Scraper, AI-fill and converter tests prove the guard they name (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L27#5, L27#10, L27#11, L28#1, L28#8, L29#3
+  - **Files**: tests/test_pass41_security.py, tests/test_pass45_security.py,
+    tests/test_pass40_1_8_security.py,
+    tests/test_pass40_9_16_security.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Some tests can pass without the guarded code ever running. They will gain a positive check so they fail if the guard goes.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-501] **Upload, validator and sanitiser tests reject bad input for real (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L26#3, L26#4, L26#8, L26#10, L27#12, L28#2, L29#1, L29#2, L29#5
+  - **Files**: tests/test_auth_hardening.py, tests/test_pass32_hardening.py,
+    tests/test_input_hardening_museum.py,
+    tests/test_pass40_1_8_security.py, tests/test_pass41_security.py,
+    tests/test_pass45_security.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Several input-safety tests check only part of the behaviour or call a helper instead of the route. They will exercise the real path.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-502] **Log-path, cleanup and migration tests prove the real behaviour (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30#1, L30#7, L30#8, L30#9
+  - **Files**: tests/test_pass46_frozen_paths.py,
+    tests/test_pass59_destructive_ops.py,
+    tests/test_pass59_migrations_dataloss.py
+  - **Fix needs a decision first**: L30#9
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** These tests pass on a path that looks right, a zero count, or a copied runner. They will check the real code.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-503] **Background jobs, crash recovery and PSN downloads are tested (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: M1#3, M1#6, M1#7, M1#13, M1#14, M1#15, M1#18, M1#19, M1#20
+  - **Files**: services/jobs/base.py, services/jobs/museum.py,
+    services/jobs/alt_titles_backfill.py,
+    services/jobs/platform_sync.py, routes/trophies.py,
+    services/wishlist_scraper.py, services/play_sessions.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Add tests for job restart after a crash, saved job progress, PSN image downloads, the museum, alternate-title and wishlist workers, PSN sync and achievement handling.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-504] **Scraper web calls, archive listing, tags and manual search are tested (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: M1#10, M1#11, M1#16, M1#17
+  - **Files**: scraper/base_scraper.py, scraper/rom_tools.py,
+    routes/collections.py, routes/games_search.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Add tests for the shared web request code scrapers use, the archive content reader, the add-tag and add-to-list buttons and the manual game search.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-505] **Page scripts for merge, update, bulk scrape, box viewer and manuals have behaviour tests (test, MEDIUM).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: M1#js1, M1#js2, M1#js3, M1#js4, M1#js5, M1#js6, M1#js7
+  - **Files**: static/js/duplicate-entries.js, static/js/updates.js,
+    static/js/bulk-scrape.js, static/js/box-viewer.js,
+    static/js/game-box-faces.js, static/js/manual-reader.js,
+    static/js/versions.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Today the browser scripts are only syntax-checked. Add small node-based or source-pinned tests for the riskiest buttons.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-506] **Test suite stops leaving rows behind, hanging threads and timing guesses (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01#11, L01#12, L03#8, L03#9, L04#10, L05#8, L05#10, L05#11, L05#12
+  - **Files**: tests/test_fresh_install_schema.py,
+    tests/test_pass59_202_ss_regions.py,
+    tests/test_pass59_129_scrape_timing.py,
+    tests/test_pass59_249_maintenance.py, tests/test_formatters.py,
+    tests/test_ai_claude_provider.py
+  - **Fix needs a decision first**: L04#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Cleanup so tests do not leak state, hang, or depend on timing.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-507] **Tests clean up after themselves so results do not depend on run order (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11#11, L11#12, L11#13, L13#12, L14#8
+  - **Files**: tests/test_emulator_seeder.py, tests/test_launch_resolver.py,
+    tests/test_mame_names.py, tests/test_player_cores.py,
+    tests/test_rpcs3_compat.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** A few tests leave leftovers behind, which can make other tests pass or fail by chance.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-508] **Weak launcher and library tests are made real or removed (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11#10, L12#4, L12#5
+  - **Files**: tests/test_launcher_base.py, tests/test_pass59_249_bonus_discs.py,
+    tests/test_pass59_205_esde_merge.py
+  - **Fix needs a decision first**: L11#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Three tests cannot fail as written; they are given something to prove, or deleted.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-509] **Test suite cleanup: leaks, empty checks and slow tests (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15#9, L16#4, L16#14, L16#15, L17#2, L17#3, L17#8, L18#6, L18#9
+  - **Files**: tests/test_i18n_longform.py, tests/test_pass38_settings_tabs.py,
+    tests/test_pass49_7_review_notes.py, tests/test_pass52_a11y.py,
+    tests/test_pass59_frontend.py,
+    tests/test_pass59_311_settings_fixes.py,
+    tests/test_settings_bind_config.py, tests/test_sidebar_nav.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Housekeeping so tests stay independent and fast.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-510] **Job, launcher and request-logging tests prove what they claim (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L20#1, L20#2, L20#6, L20#7, L20#8, L20#9
+  - **Files**: tests/test_observability.py, tests/test_launcher_local.py,
+    tests/test_pass38_resume_helpers.py,
+    tests/test_graceful_shutdown.py, tests/test_bulk_scrape_job.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Some checks pass even when the thing they guard is broken. They get tighter assertions.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-511] **Tests clean up after themselves and no longer depend on shared state or order (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L20#3, L21#7, L21#8, L21#9, L21#15, L22#8
+  - **Files**: tests/test_pass59_241_silent_failures.py,
+    tests/test_psn_keepalive.py, tests/test_pass59_243_jobs.py,
+    tests/test_pass59_museum_images_job.py,
+    tests/test_shutdown_route.py, tests/test_pass59_packaging.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** A few tests leave rows or patches behind that can disturb other tests. They get cleanup.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-512] **Tests clean up the GPU flag, trophy path and model list they change (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32#2, L32#8, L32#9
+  - **Files**: tests/test_pass59_63_services.py, tests/test_pass59_118_trophies.py,
+    tests/test_hardware_models.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Leftovers from a test could change the result of a later one.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-513] **Tests stop leaving rows and settings behind in the shared test database (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L26#5, L26#11, L29#4, L30#2, L30#3, L30#10, L30#11
+  - **Files**: tests/test_auth_hardening.py, tests/test_input_hardening_museum.py,
+    tests/test_pass45_security.py,
+    tests/test_pass59_295_user_key_masks.py,
+    tests/test_pass59_trophy_dataloss.py, tests/test_password_floor.py,
+    tests/test_pass59_240_secrets.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** A few tests leave users or keys in the shared test database, or patch the wrong config object. They will clean up after themselves.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-514] **The test run is faster: slow tests trimmed and unused plugins off (test, LOW).**
+  - **Review type**: Test (review-tests, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07#7, L08#9, L09#10, L09#11, L21#5, L21#11, L21#12, L22#3, L22#6,
+    L22#7, L26#6, L28#7, L29#12, O-1
+  - **Files**: tests/test_pass59_215_service_limits.py,
+    tests/test_scrape_mobygames.py, tests/test_scraper_platform_maps.py,
+    tests/test_xbox_openxbl.py, tests/test_updater.py,
+    tests/test_pass59_244_recover.py, updater_apply.py,
+    tests/test_upscale_worker.py, tests/test_rembg_worker.py,
+    tests/test_shutdown_route.py, tests/test_pass59_packaging.py,
+    tests/test_media_path_isolation.py, tests/test_path_browser.py,
+    tests/test_pass45_security.py, pyproject.toml, scripts/ci_local.sh
+  - **Fix needs a decision first**: L22#3, L26#6, O-1
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The checks that run before every push finish sooner, so mistakes show up faster.
+  Kind: test.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-515] **README and CONTRIBUTING answer a newcomer's questions and match the code (docs, MEDIUM).**
+  - **Review type**: Docs (review-readme, review-ledger, check-doc-facts, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Known wrong now**: README.md's Xbox row still asks for an Azure app
+    (Xbox uses an OpenXBL key since PASS-59-261); CONTRIBUTING.md says
+    Python 3.10+ where the installer needs 3.12.
+  - **Findings**: RR-R1.1, RR-R1.2, RR-R1.3, RR-R1.4, RR-R2.1, RR-R2.2, RR-R2.3,
+    RR-R2.4, RR-R3.1, RR-R3.2, RR-R3.3, RR-R3.4, RR-R4.1, RR-R4.2,
+    RR-R4.3, RR-R4.4, RR-R4.5, RR-R4.6, RR-R4.7, RL-F10, RL-F11
+  - **Files**: README.md, CONTRIBUTING.md, docs/PROXY-DEPLOY.md
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** Someone new can install, set up, update and contribute from the README alone, and it no longer gives wrong Xbox or Python facts.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-516] **Roadmap items and spec status lines match what shipped (docs, LOW).**
+  - **Review type**: Records (review-ledger, check-doc-facts, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Includes**: PASS-59-169, 351, 329 and 155 marked planned though
+    built; spec Status lines still "accepted" for built features; three
+    rows in docs/specs/migrations.md with a missing cell.
+  - **Findings**: RL-F1, RL-F2, RL-F3, RL-F4, RL-F5, RL-F6, RL-F7, RL-F8, RL-F9,
+    RL-C1, CDF-1, CDF-2, CDF-3
+  - **Files**: roadmap.md, docs/specs/*.md, docs/specs/migrations.md
+  - **Fix needs a decision first**: RL-F8
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
+    (gitignored, local only).
+  **Layman:** The to-do list and design documents say truthfully what is built and what is still open.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-517] **Static-analysis leftovers cleared: typos, shell and YAML warnings (chore, LOW).**
+  - **Review type**: Tools (check-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Details**: list and raw tool output in
+    `.review-reports/2026-12-07/check-code.md` (local only).
+  - **Findings**: CC-typos, CC-typos-config, CC-SC2015, CC-yamllint, CC-B324, CC-B103,
+    CC-B113
+  - **Files**: scripts/ci_local.sh, setup.sh, .github/, services/box3d/build.py,
+    services/player_cores.py, services/updater.py
+  **Layman:** Small warnings from the code-checking tools are fixed or explained, so real problems stand out.
+  Kind: chore.
   Source: review 2026-12-07.
 
 ## 4.0.x — Fixes and new features for the web version
