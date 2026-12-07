@@ -302,17 +302,21 @@ Pass 33.5 equivalents:
    touch after a first / admin-reset login; bootstrap cookie cannot
    be replayed after.
 
-`logout` also calls `session.clear()` (Pass 33.6) so the CSRF token,
-`permanent` flag, and other ambient state don't survive into the next
-login.
+`logout` is a POST with the CSRF token (PASS-59-361: as a GET, another
+site could sign you out). It also calls `session.clear()` (Pass 33.6) so
+the CSRF token, `permanent` flag, and other ambient state don't survive
+into the next login.
 
 ### Sign-out everywhere on a new password (PASS-59-248)
 
 The cookie lives in the browser, so rotating one session cannot end the
 others. Each sign-in therefore stores `session['auth_stamp']`,
 `services/auth.py::session_stamp(password_hash)`: an HMAC of the password
-hash under the app's secret key. `get_current_user` answers None when the
-stamp does not match the user's current hash. A password change, a forced
+hash and the account's `users.session_epoch` under the app's secret key
+(epoch 0 leaves the hash alone). `get_current_user` answers None when the
+stamp does not match. Sign-out raises `session_epoch`, so a copy of the
+cookie stops working and the account is signed out on every device
+(PASS-59-361; user, 2026-12-07). A password change, a forced
 change or an admin reset writes a new hash, so every other session of that
 account is signed out; the session that made the change gets a fresh stamp.
 A sign-in that upgrades an old-format hash (§8) also writes a new hash.
@@ -358,8 +362,15 @@ Pinned by `TestPasswordPolicyAndRateLimit::test_min_length_raised_to_12`.
 
 ### Bootstrap / force-change
 
-- Default admin (created by `ensure_user_tables` if no admin exists):
-  username `admin`, password `admin`, `force_password_change = 1`.
+- Default admin (created by `ensure_user_tables` only when `users` is
+  empty, PASS-59-360): username `admin`, password `admin`,
+  `force_password_change = 1`.
+- First-run setup counts as done when settings.json says so or names a ROM
+  path, when settings.json failed to parse, or when any account has
+  `force_password_change = 0` (`app.py::_setup_is_done`, PASS-59-360), so a
+  damaged or deleted settings file cannot reopen the unauthenticated wizard.
+  `/api/setup` requires an admin username and password and keeps the
+  password as typed.
   Bootstrap password is documented in the README, NOT logged
   (Pass 41.3.B — the redactor only catches `password=X` field triggers,
   not plaintext in free text).
@@ -410,9 +421,9 @@ and rejects any URL with a `netloc`, `scheme`, or backslash
 (CVE-2023-49438 family); rejected `next` falls back to
 `url_for('dashboard')`.
 
-**No login-form CSRF token:** `/api/login` is in the CSRF exempt set
-(§10) — there is no authenticated session to bind a token to.
-Rate-limit + password verify are the only gates.
+**Login needs the CSRF token** (PASS-59-361): every visitor's session gets
+a token, so `/api/login` is not exempt and takes JSON only. Otherwise
+another site could sign a household browser into an account it chose.
 
 ---
 
@@ -434,7 +445,7 @@ keeps POSTing without a GET round-trip.
 
 **Validation.** `app.py::validate_csrf` is a `@before_request` hook.
 Skipped for `GET / HEAD / OPTIONS` and the exempt endpoint set
-`{static, serve_static_image, auth.api_login, auth.login}`. The setup
+`{static, serve_static_image}`. The setup
 wizard's two POST routes are not exempt: before setup they need no sign-in,
 so the token is their only guard against a cross-site post. Otherwise compares
 `request.headers['X-CSRF-Token']` (or `_csrf_token` form field) against
@@ -444,7 +455,8 @@ JSON envelope.
 **JS plumbing.** Token rendered in base template as
 `<meta name="csrf-token" content="{{ csrf_token }}">`.
 `templates/base.html` wraps `fetch` to auto-inject the `X-CSRF-Token`
-header on any state-changing call that doesn't already have one;
+header on any same-origin state-changing call that doesn't already have
+one, reading the method from a `Request` object too (PASS-59-361);
 `API.post` / `API.postForm` ride on top, so route callers don't plumb
 the token manually. Standalone scripts that use raw `fetch`
 (`game-launch.js`, `emulators-settings.js`, `launch-indicator.js`)

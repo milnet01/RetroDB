@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 20:20+0200\n"
+"POT-Creation-Date: 2026-12-07 14:35+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:711
+#: app.py:712
 msgid "Not found"
 msgstr "לא נמצא"
 
-#: app.py:721
+#: app.py:722
 msgid "Internal server error"
 msgstr "שגיאת שרת פנימית"
 
-#: app.py:737
+#: app.py:738
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -37,151 +37,156 @@ msgstr ""
 "וסרטון עד %(video)s MB; העלה פחות קבצים בבת אחת. מפעילים יכולים להגדיל את"
 " המגבלה הכוללת דרך RETRODB_MAX_UPLOAD_MB."
 
-#: app.py:768
+#: app.py:769
 msgid "Too many requests. Please wait and try again."
 msgstr "יותר מדי בקשות. המתן ונסה שוב."
 
-#: app.py:851 app.py:854
+#: app.py:853 app.py:858
 msgid "Invalid or missing CSRF token"
 msgstr "אסימון CSRF לא תקין או חסר"
 
-#: app.py:878
+#: app.py:906
 msgid "Setup required"
 msgstr "נדרשת הגדרה ראשונית"
 
-#: app.py:899
+#: app.py:927
 msgid "Password change required"
 msgstr "נדרש שינוי סיסמה"
 
-#: app.py:1433
+#: app.py:1461
 msgid "RetroAchievements refresh"
 msgstr "רענון RetroAchievements"
 
-#: app.py:1434
+#: app.py:1462
 msgid "RetroAchievements sync"
 msgstr "סנכרון RetroAchievements"
 
-#: app.py:1435
+#: app.py:1463
 msgid "PSN trophy refresh"
 msgstr "רענון גביעי PSN"
 
-#: app.py:1436
+#: app.py:1464
 msgid "Steam achievement sync"
 msgstr "סנכרון הישגי Steam"
 
-#: app.py:1437
+#: app.py:1465
 msgid "Xbox achievement sync"
 msgstr "סנכרון הישגי Xbox"
 
-#: app.py:1438
+#: app.py:1466
 msgid "HLTB bulk lookup"
 msgstr "חיפוש המוני ב-HLTB"
 
-#: app.py:1439
+#: app.py:1467
 msgid "Alternate titles backfill"
 msgstr "השלמת שמות חלופיים"
 
-#: app.py:1440 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: app.py:1468 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
 #: templates/mame_names.html:34 templates/rom_tools_hub.html:370
 msgid "MAME Names"
 msgstr "MAME Names"
 
-#: app.py:1441
+#: app.py:1469
 msgid "Box and manual region fix"
 msgstr "תיקון אזור של קופסה ומדריך"
 
-#: app.py:1442
+#: app.py:1470
 msgid "AI fill run"
 msgstr "הרצת מילוי AI"
 
-#: app.py:1445 services/js_i18n_strings.py:1194 templates/analytics.html:638
-#: templates/base.html:1191 templates/local_trophy_detail.html:221
+#: app.py:1473 services/js_i18n_strings.py:1194 templates/analytics.html:638
+#: templates/base.html:1204 templates/local_trophy_detail.html:221
 #: templates/local_trophy_detail.html:225
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: app.py:1447
+#: app.py:1475
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "הגרידה ההמונית של %(system)s הופסקה (%(current)s/%(total)s הושלמו)"
 
-#: app.py:1452
+#: app.py:1480
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "הגרידה ההמונית של %(system)s נוספה לתור (משחק %(num)s)"
 msgstr[1] "הגרידה ההמונית של %(system)s נוספה לתור (%(num)s משחקים)"
 
-#: app.py:1456
+#: app.py:1484
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s הופסקה"
 
-#: app.py:1458
+#: app.py:1486
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s נוספה לתור"
 
-#: app.py:1470 services/js_i18n_strings.py:1058
+#: app.py:1498 services/js_i18n_strings.py:1058
 #: templates/archive_scanner.html:1630 templates/dashboard.html:1144
 #: templates/dashboard.html:1149 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "המשך"
 
-#: app.py:1470 templates/ss_region_repair.html:109
+#: app.py:1498 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "התחל"
 
-#: app.py:1538 app.py:1558
+#: app.py:1566 app.py:1586
 msgid "Job not found or already handled"
 msgstr "המשימה לא נמצאה או שכבר טופלה"
 
-#: app.py:1552
+#: app.py:1580
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "אין מטפל לסוג המשימה '%(type)s'"
 
-#: app.py:1555 app.py:1589 services/auth.py:320
+#: app.py:1583 app.py:1617 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "אין לך הרשאה לבצע פעולה זו"
 
-#: app.py:1566
+#: app.py:1594
 msgid "Could not resume job — handler returned false"
 msgstr "לא ניתן להמשיך את המשימה - המטפל החזיר false"
 
-#: app.py:1602
+#: app.py:1630
 msgid "No games in library"
 msgstr "אין משחקים בספרייה"
 
-#: app.py:1746 app.py:1784
+#: app.py:1767 app.py:1802
 msgid "Setup has already been completed"
 msgstr "ההתקנה כבר הושלמה"
 
-#: app.py:1768 routes/settings.py:539 routes/tools.py:373
+#: app.py:1789 routes/settings.py:539 routes/tools.py:376
 msgid "Permission denied"
 msgstr "ההרשאה נדחתה"
 
-#: app.py:1788 routes/collections.py:209 routes/collections.py:290
-#: routes/collections.py:459 routes/collections.py:706
+#: app.py:1806 routes/collections.py:209 routes/collections.py:290
+#: routes/collections.py:459 routes/collections.py:709
 msgid "No data provided"
 msgstr "לא סופקו נתונים"
 
-#: app.py:1792
+#: app.py:1810
 msgid "You must accept the license and terms before completing setup"
 msgstr "יש לאשר את הרישיון והתנאים לפני השלמת ההתקנה"
 
-#: app.py:1799 routes/auth.py:217 routes/auth.py:275 routes/auth.py:525
-#: routes/auth.py:571 templates/force_change_password.html:49
+#: app.py:1818
+#, fuzzy
+msgid "Choose an admin username and password"
+msgstr "בחר סיסמה מאובטחת"
+
+#: app.py:1821 routes/auth.py:230 routes/auth.py:288 routes/auth.py:538
+#: routes/auth.py:584 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:478
 msgid "Password must be at least 12 characters"
 msgstr "הסיסמה חייבת להכיל לפחות 12 תווים"
 
-#: app.py:1803
+#: app.py:1825
 msgid "Unknown time zone"
 msgstr "אזור זמן לא מוכר"
 
-#: app.py:1891
+#: app.py:1912
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -196,15 +201,15 @@ msgid "System not found or has no achievement games"
 msgstr "המערכת לא נמצאה או שאין בה משחקים עם הישגים"
 
 #: routes/achievements.py:177 routes/achievements.py:468
-#: routes/bonus_discs.py:276 routes/bulk_scrape.py:48 routes/cheats.py:32
+#: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
-#: routes/emulators.py:315 routes/emulators.py:329 routes/games.py:407
-#: routes/games.py:986 routes/games.py:1105 routes/games.py:1195
+#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
+#: routes/games.py:989 routes/games.py:1108 routes/games.py:1198
 #: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
 #: routes/games_media.py:156 routes/games_media.py:207
-#: routes/games_media.py:240 routes/launch.py:259 routes/reports.py:709
-#: routes/reports.py:850 routes/trophies.py:1337 services/cheats.py:1063
-#: services/hltb_service.py:210
+#: routes/games_media.py:240 routes/launch.py:274 routes/reports.py:709
+#: routes/reports.py:850 routes/trophies.py:1340 services/cheats.py:1063
+#: services/hltb_service.py:214
 msgid "Game not found"
 msgstr "המשחק לא נמצא"
 
@@ -228,8 +233,8 @@ msgstr "RetroAchievements לא הוגדר"
 msgid "Could not fetch achievement data"
 msgstr "לא ניתן לאחזר נתוני הישגים"
 
-#: routes/achievements.py:338 routes/controllers.py:437
-#: routes/controllers.py:489 routes/museum.py:383 routes/museum.py:480
+#: routes/achievements.py:338 routes/controllers.py:458
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
 #: routes/museum.py:551 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "המערכת לא נמצאה"
@@ -261,7 +266,7 @@ msgid "Official name"
 msgstr "שם רשמי"
 
 #: routes/ai_fill_bulk.py:38 templates/_modals/edit_modal.html:348
-#: templates/base.html:1347
+#: templates/base.html:1360
 msgid "Game Description"
 msgstr "תיאור המשחק"
 
@@ -270,7 +275,7 @@ msgstr "תיאור המשחק"
 #: templates/_settings_tabs/data.html:21 templates/_settings_tabs/data.html:98
 #: templates/achievement_game.html:241 templates/all_games.html:72
 #: templates/analytics.html:536 templates/analytics.html:2516
-#: templates/base.html:928 templates/base.html:1141
+#: templates/base.html:941 templates/base.html:1154
 #: templates/compare_games.html:73 templates/dashboard.html:390
 #: templates/game_detail.html:349 templates/local_trophy_detail.html:100
 #: templates/psn_trophy_detail.html:96 templates/psn_trophy_detail.html:264
@@ -284,8 +289,8 @@ msgstr "ז'אנר"
 #: templates/_bulk_edit_modal.html:67 templates/_modals/edit_modal.html:99
 #: templates/_settings_tabs/data.html:102 templates/achievement_game.html:87
 #: templates/all_games.html:81 templates/analytics.html:537
-#: templates/analytics.html:2516 templates/base.html:926
-#: templates/base.html:1127 templates/compare_games.html:70
+#: templates/analytics.html:2516 templates/base.html:939
+#: templates/base.html:1140 templates/compare_games.html:70
 #: templates/game_detail.html:339 templates/local_trophy_detail.html:94
 #: templates/psn_trophy_detail.html:90 templates/reports.html:1182
 #: templates/settings.html:1393 templates/steam_achievement_game.html:84
@@ -297,8 +302,8 @@ msgstr "מפתח"
 #: templates/_bulk_edit_modal.html:53 templates/_modals/edit_modal.html:94
 #: templates/_settings_tabs/data.html:101 templates/achievement_game.html:81
 #: templates/all_games.html:78 templates/analytics.html:538
-#: templates/analytics.html:2516 templates/base.html:927
-#: templates/base.html:1123 templates/compare_games.html:71
+#: templates/analytics.html:2516 templates/base.html:940
+#: templates/base.html:1136 templates/compare_games.html:71
 #: templates/game_detail.html:329 templates/game_detail.html:825
 #: templates/local_trophy_detail.html:88 templates/psn_trophy_detail.html:84
 #: templates/reports.html:1182 templates/settings.html:1392
@@ -309,37 +314,37 @@ msgstr "מוציא לאור"
 
 #: routes/ai_fill_bulk.py:42 templates/_modals/edit_modal.html:72
 #: templates/_modals/filter_modal.html:14 templates/analytics.html:539
-#: templates/analytics.html:2516 templates/base.html:1106
+#: templates/analytics.html:2516 templates/base.html:1119
 #: templates/compare_games.html:72
 msgid "Release Date"
 msgstr "תאריך השקה"
 
-#: routes/ai_fill_bulk.py:43 templates/base.html:930
+#: routes/ai_fill_bulk.py:43 templates/base.html:943
 #: templates/game_detail.html:367
 msgid "Release dates"
 msgstr "תאריכי השקה"
 
 #: routes/ai_fill_bulk.py:44 templates/_modals/edit_modal.html:104
-#: templates/base.html:1131
+#: templates/base.html:1144
 msgid "Copies sold"
 msgstr "עותקים שנמכרו"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:112
 #: templates/_modals/edit_modal.html:137 templates/achievement_game.html:271
-#: templates/all_games.html:84 templates/base.html:1157
+#: templates/all_games.html:84 templates/base.html:1170
 #: templates/compare_games.html:76 templates/game_detail.html:268
 #: templates/system_games.html:75
 msgid "Players"
 msgstr "שחקנים"
 
 #: routes/ai_fill_bulk.py:46 templates/_modals/edit_modal.html:126
-#: templates/_settings_tabs/data.html:61 templates/base.html:1149
+#: templates/_settings_tabs/data.html:61 templates/base.html:1162
 msgid "Play Modes"
 msgstr "מצבי משחק"
 
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:106
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
-#: templates/analytics.html:2516 templates/base.html:1114
+#: templates/analytics.html:2516 templates/base.html:1127
 #: templates/compare_games.html:75 templates/game_detail.html:822
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1390
@@ -347,42 +352,42 @@ msgid "Region"
 msgstr "אזור"
 
 #: routes/ai_fill_bulk.py:48 templates/_modals/edit_modal.html:44
-#: templates/base.html:1081
+#: templates/base.html:1094
 msgid "Franchise / Series"
 msgstr "זכיין / סדרה"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
-#: templates/base.html:1092 templates/compare_games.html:96
+#: templates/base.html:1105 templates/compare_games.html:96
 #: templates/game_detail.html:582
 msgid "Similar Games"
 msgstr "משחקים דומים"
 
 #: routes/ai_fill_bulk.py:50 templates/_modals/edit_modal.html:222
-#: templates/base.html:1221
+#: templates/base.html:1234
 msgid "Platform Availability"
 msgstr "זמינות בפלטפורמות"
 
 #: routes/ai_fill_bulk.py:51 templates/_modals/edit_modal.html:195
-#: templates/base.html:1202 templates/compare_games.html:91
+#: templates/base.html:1215 templates/compare_games.html:91
 msgid "Controller Support"
 msgstr "תמיכת בקרים"
 
 #: routes/ai_fill_bulk.py:52 templates/_modals/edit_modal.html:211
-#: templates/_settings_tabs/data.html:71 templates/base.html:1213
+#: templates/_settings_tabs/data.html:71 templates/base.html:1226
 #: templates/compare_games.html:92
 msgid "Save Type"
 msgstr "סוג שמירה"
 
 #: routes/ai_fill_bulk.py:53 templates/_bulk_edit_modal.html:118
 #: templates/_modals/edit_modal.html:154 templates/_settings_tabs/data.html:31
-#: templates/base.html:1161
+#: templates/base.html:1174
 msgid "Game Structure"
 msgstr "מבנה משחק"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:135
 #: templates/_modals/edit_modal.html:167 templates/_settings_tabs/data.html:41
 #: templates/all_games.html:87 templates/analytics.html:200
-#: templates/base.html:1169 templates/compare_games.html:78
+#: templates/base.html:1182 templates/compare_games.html:78
 #: templates/system_games.html:78
 msgid "Perspective"
 msgstr "נקודת מבט"
@@ -390,7 +395,7 @@ msgstr "נקודת מבט"
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:151
 #: templates/_modals/edit_modal.html:178 templates/_settings_tabs/data.html:51
 #: templates/all_games.html:90 templates/analytics.html:208
-#: templates/base.html:1177 templates/compare_games.html:79
+#: templates/base.html:1190 templates/compare_games.html:79
 #: templates/system_games.html:81
 msgid "Dimension"
 msgstr "ממד"
@@ -400,7 +405,7 @@ msgid "Campaign"
 msgstr "קמפיין"
 
 #: routes/ai_fill_bulk.py:57 templates/_modals/edit_modal.html:61
-#: templates/base.html:1096
+#: templates/base.html:1109
 msgid "Edition"
 msgstr "מהדורה"
 
@@ -443,139 +448,139 @@ msgstr "הרצה של מילוי AI כבר פועלת."
 msgid "No AI fill run to cancel."
 msgstr "אין הרצה של מילוי AI לביטול."
 
-#: routes/auth.py:73 routes/auth.py:81
+#: routes/auth.py:71 routes/auth.py:77 routes/auth.py:85
 msgid "No user selected"
 msgstr "לא נבחר משתמש"
 
-#: routes/auth.py:78
+#: routes/auth.py:82
 msgid "Too many login attempts. Please try again later."
 msgstr "יותר מדי ניסיונות התחברות. נסה שוב מאוחר יותר."
 
-#: routes/auth.py:87 routes/auth.py:241 routes/auth.py:305
+#: routes/auth.py:91 routes/auth.py:254 routes/auth.py:318
 msgid "User not found"
 msgstr "המשתמש לא נמצא"
 
-#: routes/auth.py:97
+#: routes/auth.py:101
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr "לחשבון זה לא הוגדרה סיסמה. בקש ממנהל להגדיר אחת."
 
-#: routes/auth.py:101
+#: routes/auth.py:105
 msgid "Password required"
 msgstr "נדרשת סיסמה"
 
-#: routes/auth.py:104
+#: routes/auth.py:108
 msgid "Invalid password"
 msgstr "סיסמה שגויה"
 
-#: routes/auth.py:169
+#: routes/auth.py:181
 msgid "You have been logged out"
 msgstr "התנתקת"
 
-#: routes/auth.py:202
+#: routes/auth.py:214
 msgid "Username is required"
 msgstr "נדרש שם משתמש"
 
-#: routes/auth.py:205
+#: routes/auth.py:217
 msgid "Invalid role"
 msgstr "תפקיד לא חוקי"
 
-#: routes/auth.py:210
+#: routes/auth.py:222
 msgid "Username already exists"
 msgstr "שם המשתמש כבר קיים"
 
-#: routes/auth.py:230
+#: routes/auth.py:243
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "המשתמש \"%(name)s\" נוצר בהצלחה"
 
-#: routes/auth.py:252
+#: routes/auth.py:265
 msgid "The last admin must stay an active admin"
 msgstr "המנהל האחרון חייב להישאר מנהל פעיל"
 
-#: routes/auth.py:309
+#: routes/auth.py:322
 msgid "Cannot delete your own account"
 msgstr "לא ניתן למחוק את החשבון שלך"
 
-#: routes/auth.py:314
+#: routes/auth.py:327
 msgid "Cannot delete the last admin user"
 msgstr "לא ניתן למחוק את משתמש המנהל האחרון"
 
-#: routes/auth.py:376 routes/auth.py:501 routes/auth.py:558
+#: routes/auth.py:389 routes/auth.py:514 routes/auth.py:571
 msgid "Not logged in"
 msgstr "לא מחובר"
 
-#: routes/auth.py:414
+#: routes/auth.py:427
 msgid "Only people who can scrape choose these languages."
 msgstr "רק מי שיכול לגרד בוחר בשפות האלה."
 
-#: routes/auth.py:418
+#: routes/auth.py:431
 msgid "Invalid language"
 msgstr "שפה לא חוקית"
 
-#: routes/auth.py:425
+#: routes/auth.py:438
 msgid "Steam ID must be the number, not a profile name."
 msgstr "מזהה Steam חייב להיות המספר, לא שם פרופיל."
 
-#: routes/auth.py:434
+#: routes/auth.py:447
 msgid "Invalid locale"
 msgstr "אזור/שפה לא חוקיים"
 
-#: routes/auth.py:439
+#: routes/auth.py:452
 msgid "Invalid theme"
 msgstr "ערכת נושא לא חוקית"
 
-#: routes/auth.py:444 routes/auth.py:449
+#: routes/auth.py:457 routes/auth.py:462
 msgid "Invalid value"
 msgstr "ערך לא תקין"
 
-#: routes/auth.py:457
+#: routes/auth.py:470
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "זמני ההתראות חייבים להיות שניות שלמות מ-1 עד 60."
 
-#: routes/auth.py:465
+#: routes/auth.py:478
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "תיקיית גביעי RPCS3 לא חוקית: %(reason)s"
 
-#: routes/auth.py:513
+#: routes/auth.py:526
 msgid "Too many attempts. Please try again later."
 msgstr "יותר מדי ניסיונות. נסה שוב מאוחר יותר."
 
-#: routes/auth.py:520 routes/auth.py:567
+#: routes/auth.py:533 routes/auth.py:580
 msgid "New password is required"
 msgstr "נדרשת סיסמה חדשה"
 
-#: routes/auth.py:531
+#: routes/auth.py:544
 msgid "Current password is incorrect"
 msgstr "הסיסמה הנוכחית שגויה"
 
-#: routes/auth.py:561
+#: routes/auth.py:574
 msgid "Password change not required"
 msgstr "אין צורך בשינוי סיסמה"
 
-#: routes/auth.py:615
+#: routes/auth.py:628
 msgid "No file provided"
 msgstr "לא סופק קובץ"
 
-#: routes/auth.py:619 routes/museum.py:792
+#: routes/auth.py:632 routes/museum.py:792
 msgid "No file selected"
 msgstr "לא נבחר קובץ"
 
-#: routes/auth.py:624
+#: routes/auth.py:637
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "סוג קובץ לא חוקי. מותר: jpg, png, gif, webp"
 
-#: routes/auth.py:629
+#: routes/auth.py:642
 msgid "File too large. Maximum size is 2MB"
 msgstr "הקובץ גדול מדי. הגודל המרבי הוא 2MB"
 
-#: routes/auth.py:644
+#: routes/auth.py:657
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "העלאת תמונות פרופיל דורשת את Pillow; בקש מהמפעיל להתקין את דרישות הפרויקט."
 
-#: routes/auth.py:660 routes/museum.py:824
+#: routes/auth.py:673 routes/museum.py:824
 msgid "Invalid image file"
 msgstr "קובץ תמונה לא חוקי"
 
@@ -595,25 +600,25 @@ msgstr "דיסק הבונוס ומשחק האב חייבים להיות באות
 msgid "A bonus disc links to a main game, one level only"
 msgstr "דיסק בונוס מקושר למשחק ראשי, ברמה אחת בלבד"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1473
-#: routes/games.py:1521 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1476
+#: routes/games.py:1524 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1047
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:174 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:225 routes/scraper.py:213 routes/scraper.py:579
-#: routes/scraper.py:970 routes/settings.py:330 routes/settings.py:354
+#: routes/scrape_logs.py:225 routes/scraper.py:219 routes/scraper.py:586
+#: routes/scraper.py:977 routes/settings.py:330 routes/settings.py:354
 #: routes/settings.py:442 routes/settings.py:524 routes/settings.py:553
 #: routes/settings.py:597 routes/settings.py:610 routes/settings.py:646
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:581 routes/trophies.py:779 routes/trophies.py:827
-#: routes/trophies.py:1628 routes/trophies.py:1652 routes/trophies.py:1697
-#: routes/trophies.py:1725 routes/trophies.py:1767 routes/trophies.py:1834
+#: routes/trophies.py:582 routes/trophies.py:780 routes/trophies.py:828
+#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
+#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "אירעה שגיאה פנימית"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
-#: routes/controllers.py:229 routes/controllers.py:297
-#: routes/controllers.py:431 routes/controllers.py:483 routes/settings.py:234
+#: routes/controllers.py:246 routes/controllers.py:316
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:234
 #: routes/settings.py:479 routes/settings.py:563 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "גוף הבקשה חייב להיות אובייקט JSON"
@@ -626,21 +631,26 @@ msgstr "חסר bonus_id או parent_id"
 msgid "Missing game_id"
 msgstr "חסר game_id"
 
-#: routes/bulk_scrape.py:37
+#: routes/bulk_scrape.py:38
 msgid "No game ID provided"
 msgstr "לא סופק מזהה משחק"
 
-#: routes/bulk_scrape.py:147
+#: routes/bulk_scrape.py:148
 msgid "Failed to apply metadata"
 msgstr "החלת המטא-נתונים נכשלה"
 
-#: routes/bulk_scrape.py:149
+#: routes/bulk_scrape.py:150
 msgid "No matches found"
 msgstr "לא נמצאו התאמות"
 
-#: routes/bulk_scrape.py:168
+#: routes/bulk_scrape.py:169
 msgid "No game IDs provided"
 msgstr "לא סופקו מזהי משחקים"
+
+#: routes/bulk_scrape.py:171
+#, fuzzy
+msgid "Unknown scrape mode"
+msgstr "אזור זמן לא מוכר"
 
 #: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:996
 msgid "Send the names of the cheats to switch on."
@@ -739,51 +749,60 @@ msgstr "נדרש game_id"
 msgid "Game is not in this list"
 msgstr "המשחק אינו ברשימה זו"
 
-#: routes/collections.py:645 routes/collections.py:718
+#: routes/collections.py:645 routes/collections.py:721
 msgid "Title is required"
 msgstr "נדרשת כותרת"
 
-#: routes/collections.py:657 routes/collections.py:726
+#: routes/collections.py:656
+msgid "Scraping needs editor or admin rights"
+msgstr ""
+
+#: routes/collections.py:660 routes/collections.py:729
 msgid "Priority must be an integer between 1 and 5"
 msgstr "העדיפות חייבת להיות מספר שלם בין 1 ל-5"
 
-#: routes/collections.py:662 routes/collections.py:740
+#: routes/collections.py:665 routes/collections.py:743
 msgid "system_id must be an integer"
 msgstr "system_id חייב להיות מספר שלם"
 
-#: routes/collections.py:665 routes/collections.py:743
+#: routes/collections.py:668 routes/collections.py:746
 msgid "Unknown system_id"
 msgstr "system_id לא ידוע"
 
-#: routes/collections.py:676 routes/collections.py:735
+#: routes/collections.py:679 routes/collections.py:738
 msgid "This game is already on your wishlist"
 msgstr "המשחק כבר נמצא ברשימת המשאלות שלך"
 
-#: routes/collections.py:714 routes/collections.py:770
-#: routes/collections.py:793
+#: routes/collections.py:717 routes/collections.py:773
+#: routes/collections.py:796
 msgid "Wishlist item not found"
 msgstr "פריט רשימת המשאלות לא נמצא"
 
-#: routes/collections.py:827
+#: routes/collections.py:830
 msgid "A scrape of these wishlist items is already running."
 msgstr "גירוד של פריטי רשימת המשאלות האלה כבר פועל."
 
-#: routes/controllers.py:241 routes/controllers.py:309
+#: routes/controllers.py:258 routes/controllers.py:328
 msgid "Controller name is required"
 msgstr "נדרש שם בקר"
 
-#: routes/controllers.py:246
+#: routes/controllers.py:260 routes/controllers.py:330
+#, fuzzy
+msgid "Release year must be a whole number"
+msgstr "מספר היחידות שנמכרו חייב להיות מספר שלם."
+
+#: routes/controllers.py:265
 #, python-format
 msgid "Controller \"%(name)s\" already exists"
 msgstr "הבקר \"%(name)s\" כבר קיים"
 
-#: routes/controllers.py:314 routes/controllers.py:357
-#: routes/controllers.py:444 routes/controllers.py:495 routes/museum.py:709
+#: routes/controllers.py:335 routes/controllers.py:378
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:709
 #: routes/museum.py:785 routes/museum.py:855
 msgid "Controller not found"
 msgstr "הבקר לא נמצא"
 
-#: routes/controllers.py:319
+#: routes/controllers.py:340
 #, python-format
 msgid "Another controller named \"%(name)s\" already exists"
 msgstr "בקר אחר בשם \"%(name)s\" כבר קיים"
@@ -810,43 +829,43 @@ msgstr "לשני המשחקים יש קובץ ROM משלהם. להעתקים ש�
 msgid "Those games cannot be merged."
 msgstr "לא ניתן למזג משחקים אלה."
 
-#: routes/emulators.py:114
+#: routes/emulators.py:124
 msgid "name, binary_name, args_template are required"
 msgstr "name, binary_name, args_template נדרשים"
 
-#: routes/emulators.py:155
+#: routes/emulators.py:165
 msgid "nothing to update"
 msgstr "אין מה לעדכן"
 
-#: routes/emulators.py:247
+#: routes/emulators.py:257
 msgid "system_id and emulator_id required"
 msgstr "נדרשים system_id ו-emulator_id"
 
-#: routes/emulators.py:250
+#: routes/emulators.py:260
 msgid "No such system or emulator."
 msgstr "אין מערכת או אמולטור כאלה."
 
-#: routes/emulators.py:292
+#: routes/emulators.py:302
 msgid "Send at least one setting."
 msgstr "שלח לפחות הגדרה אחת."
 
-#: routes/emulators.py:297
+#: routes/emulators.py:307
 msgid "RetroDB does not manage that setting for this emulator."
 msgstr "RetroDB אינו מנהל הגדרה זו עבור אמולטור זה."
 
-#: routes/emulators.py:299
+#: routes/emulators.py:309
 msgid "Fullscreen is set per system, in Settings > Emulators."
 msgstr "מסך מלא מוגדר לכל מערכת, בהגדרות > אמולטורים."
 
-#: routes/emulators.py:301
+#: routes/emulators.py:311
 msgid "That value is not one of the choices."
 msgstr "ערך זה אינו אחת מהאפשרויות."
 
-#: routes/emulators.py:331 services/standalone_settings.py:372
+#: routes/emulators.py:341 services/standalone_settings.py:372
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB מנהל הגדרות לכל משחק עבור DuckStation, PCSX2 ו-RPCS3 בלבד."
 
-#: routes/emulators.py:344 routes/emulators.py:355
+#: routes/emulators.py:354 routes/emulators.py:365
 msgid "Emulator not found"
 msgstr "האמולטור לא נמצא"
 
@@ -858,31 +877,31 @@ msgstr "לא סופקו מזהים"
 msgid "Provide 1-50 valid IDs"
 msgstr "ספק 1-50 מזהים חוקיים"
 
-#: routes/games.py:608
+#: routes/games.py:611
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "הסרטון לא נשמר: עליו להיות קובץ MP4, WebM או OGG בגודל של עד %(mb)s MB."
 
-#: routes/games.py:621
+#: routes/games.py:624
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "צילומי מסך שלא נוספו כי הם זהים לאלה שכבר יש למשחק: %(count)s"
 
-#: routes/games.py:779
+#: routes/games.py:782
 msgid "Game not found after update"
 msgstr "המשחק לא נמצא לאחר העדכון"
 
-#: routes/games.py:1109
+#: routes/games.py:1112
 msgid "No game selected."
 msgstr "לא נבחר משחק."
 
-#: routes/games.py:1133
+#: routes/games.py:1136
 msgid "This metadata apply is no longer running."
 msgstr "החלת המטא-נתונים הזו כבר אינה פועלת."
 
-#: routes/games.py:1142
+#: routes/games.py:1145
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -891,51 +910,51 @@ msgstr ""
 "המטא-נתונים הוחלו מ-%(sources)s! (%(filled)d שדות מולאו, %(missing)d "
 "עדיין חסרים)"
 
-#: routes/games.py:1151
+#: routes/games.py:1154
 msgid "Failed to apply metadata."
 msgstr "החלת המטא-נתונים נכשלה."
 
-#: routes/games.py:1231 routes/games.py:1286
+#: routes/games.py:1234 routes/games.py:1289
 msgid "No fields to update"
 msgstr "אין שדות לעדכון"
 
-#: routes/games.py:1279 routes/platform_import.py:264
+#: routes/games.py:1282 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1916 templates/game_imports.html:580
+#: routes/trophies.py:1919 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "לא נבחרו משחקים"
 
-#: routes/games.py:1283
+#: routes/games.py:1286
 msgid "Invalid game selection"
 msgstr "בחירת משחק לא תקינה"
 
-#: routes/games.py:1295
+#: routes/games.py:1298
 msgid "Invalid completion status"
 msgstr "סטטוס השלמה לא חוקי"
 
-#: routes/games.py:1338 services/api_helpers.py:114
+#: routes/games.py:1341 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s חייב להיות טקסט"
 
-#: routes/games.py:1350
+#: routes/games.py:1353
 msgid "No valid fields to update"
 msgstr "אין שדות חוקיים לעדכון"
 
-#: routes/games.py:1465
+#: routes/games.py:1468
 msgid "Invalid status"
 msgstr "סטטוס לא חוקי"
 
-#: routes/games.py:1509
+#: routes/games.py:1512
 msgid "Not authenticated"
 msgstr "לא מאומת"
 
-#: routes/games.py:1540
+#: routes/games.py:1543
 msgid "Filter type and value required"
 msgstr "נדרשים סוג וערך סינון"
 
-#: routes/games.py:1553
+#: routes/games.py:1556
 msgid "Invalid filter type"
 msgstr "סוג סינון לא חוקי"
 
@@ -1064,50 +1083,50 @@ msgstr "המשחק כבר פועל"
 msgid "Could not stop the copy of this game that is already running."
 msgstr "לא ניתן לעצור את העותק של המשחק הזה שכבר פועל."
 
-#: routes/launch.py:153
+#: routes/launch.py:168
 #, python-format
 msgid "Could not start %(program)s. The server log has the details."
 msgstr "לא ניתן להפעיל את %(program)s. הפרטים נמצאים ביומן השרת."
 
-#: routes/launch.py:199
+#: routes/launch.py:214
 msgid "RetroArch is not built for this computer."
 msgstr "RetroArch אינו בנוי עבור מחשב זה."
 
-#: routes/launch.py:212
+#: routes/launch.py:227
 msgid "Cores are not built for this computer."
 msgstr "ליבות אינן נבנות עבור מחשב זה."
 
-#: routes/launch.py:215
+#: routes/launch.py:230
 msgid "The player is not installed."
 msgstr "הנגן אינו מותקן."
 
-#: routes/launch.py:224
+#: routes/launch.py:239
 msgid "No system with games has a player core."
 msgstr "לאף מערכת עם משחקים אין ליבה לנגן."
 
-#: routes/launch.py:237
+#: routes/launch.py:252
 msgid ""
 "Could not fetch the list of cores. Check the internet connection and try "
 "again."
 msgstr "לא ניתן היה לאחזר את רשימת הליבות. בדוק את חיבור האינטרנט ונסה שוב."
 
-#: routes/launch.py:242
+#: routes/launch.py:257
 msgid "Every core is up to date."
 msgstr "כל הליבות מעודכנות."
 
-#: routes/launch.py:261
+#: routes/launch.py:276
 msgid "Player settings reset to recommended"
 msgstr "הגדרות הנגן אופסו לברירות המומלצות"
 
-#: routes/launch.py:276 routes/launch.py:292 routes/launch.py:337
+#: routes/launch.py:291 routes/launch.py:307 routes/launch.py:352
 msgid "That game is no longer running"
 msgstr "משחק זה כבר אינו פועל"
 
-#: routes/launch.py:339
+#: routes/launch.py:354
 msgid "This game has no disk list to swap through"
 msgstr "למשחק זה אין רשימת דיסקים להחלפה"
 
-#: routes/launch.py:346
+#: routes/launch.py:361
 #, python-format
 msgid ""
 "RetroArch is not accepting commands. In RetroArch, turn on Settings > "
@@ -1116,91 +1135,91 @@ msgstr ""
 "RetroArch אינו מקבל פקודות. ב-RetroArch, הפעל את Settings > Network > "
 "Network Commands (פורט %(port)s)."
 
-#: routes/launch.py:349
+#: routes/launch.py:364
 msgid "Next disk inserted"
 msgstr "הדיסק הבא הוכנס"
 
-#: routes/maintenance.py:307
+#: routes/maintenance.py:310
 msgid "Unknown image type"
 msgstr "סוג תמונה לא ידוע"
 
-#: routes/maintenance.py:520
+#: routes/maintenance.py:523
 msgid "Add your ScreenScraper account in Settings first."
 msgstr "קודם הוסף את חשבון ScreenScraper שלך ב־הגדרות."
 
-#: routes/maintenance.py:521
+#: routes/maintenance.py:524
 msgid "This fix is already running."
 msgstr "התיקון הזה כבר פועל."
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "USA"
 msgstr "ארה\"ב"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "Europe"
 msgstr "אירופה"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "Japan"
 msgstr "יפן"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "World"
 msgstr "העולם"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "United Kingdom"
 msgstr "הממלכה המאוחדת"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "France"
 msgstr "צרפת"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "Germany"
 msgstr "גרמניה"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Spain"
 msgstr "ספרד"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Italy"
 msgstr "איטליה"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Australia"
 msgstr "אוסטרליה"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Brazil"
 msgstr "ברזיל"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Korea"
 msgstr "קוריאה"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "China"
 msgstr "סין"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Asia"
 msgstr "אסיה"
 
-#: routes/maintenance.py:570
+#: routes/maintenance.py:573
 msgid "Any region"
 msgstr "כל אזור"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:581
 msgid "Box"
 msgstr "קופסה"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:581
 msgid "3D box"
 msgstr "קופסה תלת-ממדית"
 
-#: routes/maintenance.py:578 templates/_modals/boxart_zoom_modal.html:20
+#: routes/maintenance.py:581 templates/_modals/boxart_zoom_modal.html:20
 #: templates/_modals/manual_reader_modal.html:9 templates/analytics.html:543
 #: templates/analytics.html:2516 templates/game_detail.html:125
 msgid "Manual"
@@ -1218,7 +1237,7 @@ msgstr "קודם בחרו רשימת MAME."
 msgid "MAME Names is already running."
 msgstr "MAME Names כבר פועל."
 
-#: routes/museum.py:484 routes/scraper.py:811
+#: routes/museum.py:484 routes/scraper.py:818
 msgid "No AI provider configured"
 msgstr "לא הוגדר ספק AI"
 
@@ -1394,8 +1413,8 @@ msgstr "נתיב ה-ROM לא הוגדר. עבור להגדרות ← נתיבי�
 msgid "Missing required parameters"
 msgstr "חסרים פרמטרים נדרשים"
 
-#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:542
-#: routes/tools.py:599 routes/tools.py:644
+#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:545
+#: routes/tools.py:602 routes/tools.py:649
 msgid "Invalid path"
 msgstr "נתיב לא חוקי"
 
@@ -1454,7 +1473,7 @@ msgstr "שם הקובץ שנוצר מכיל תווים לא חוקיים"
 msgid "Invalid log file"
 msgstr "קובץ יומן לא חוקי"
 
-#: routes/scrape_logs.py:106 routes/tools.py:545
+#: routes/scrape_logs.py:106 routes/tools.py:548
 msgid "File not found"
 msgstr "הקובץ לא נמצא"
 
@@ -1463,61 +1482,61 @@ msgstr "הקובץ לא נמצא"
 msgid "Log file not found"
 msgstr "קובץ היומן לא נמצא"
 
-#: routes/scraper.py:228
+#: routes/scraper.py:234
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "הגדרות מגרד לא חוקיות: %(reason)s"
 
-#: routes/scraper.py:289
+#: routes/scraper.py:295
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "מפתחות API לא חוקיים: %(reason)s"
 
-#: routes/scraper.py:599
+#: routes/scraper.py:606
 msgid "No TGDB API key configured"
 msgstr "לא הוגדר מפתח API של TGDB"
 
-#: routes/scraper.py:696
+#: routes/scraper.py:703
 msgid "No ScreenScraper credentials configured"
 msgstr "לא הוגדרו פרטי הזדהות של ScreenScraper"
 
-#: routes/scraper.py:732
+#: routes/scraper.py:739
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "תגובת JSON לא חוקית מ-ScreenScraper"
 
-#: routes/scraper.py:735
+#: routes/scraper.py:742
 msgid "Error parsing API response"
 msgstr "שגיאה בניתוח תגובת ה-API"
 
-#: routes/scraper.py:737
+#: routes/scraper.py:744
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper השיב HTTP %(code)s"
 
-#: routes/scraper.py:752
+#: routes/scraper.py:759
 msgid "No RAWG API key configured"
 msgstr "לא הוגדר מפתח API של RAWG"
 
-#: routes/scraper.py:857
+#: routes/scraper.py:864
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "ספק AI לא ידוע: %(provider)s"
 
-#: routes/scraper.py:860
+#: routes/scraper.py:867
 msgid "No response from AI provider"
 msgstr "אין תגובה מספק ה-AI"
 
-#: routes/scraper.py:865 routes/scraper.py:866
+#: routes/scraper.py:872 routes/scraper.py:873
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr "%(provider)s דחה את מפתח ה-API. בדקו את המפתח ושמרו אותו שוב."
 
-#: routes/scraper.py:867
+#: routes/scraper.py:874
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s מבקש תשלום: אין יתרה בחשבון או שהחיוב כבוי."
 
-#: routes/scraper.py:868
+#: routes/scraper.py:875
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1526,17 +1545,17 @@ msgstr ""
 "%(provider)s מדווח שהגעתם למגבלת שימוש. נסו שוב מאוחר יותר או בדקו את "
 "התוכנית."
 
-#: routes/scraper.py:870
+#: routes/scraper.py:877
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s השיב עם שגיאה %(code)s."
 
-#: routes/scraper.py:963
+#: routes/scraper.py:970
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "שגיאת חיבור: %(error)s"
 
-#: routes/scraper.py:966
+#: routes/scraper.py:973
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "בדיקת מכסה אינה נתמכת עבור %(scraper)s"
@@ -1572,7 +1591,7 @@ msgstr "%(field)s לא חוקי: %(result)s"
 
 #: routes/settings.py:520 routes/settings.py:594 routes/settings.py:643
 #: routes/tools.py:301 services/js_i18n_strings.py:847
-#: templates/settings.html:969 templates/settings.html:2670
+#: templates/settings.html:969 templates/settings.html:2671
 msgid "Failed to save settings"
 msgstr "שמירת ההגדרות נכשלה"
 
@@ -1643,168 +1662,186 @@ msgstr "נדרשות הרשאות מנהל"
 msgid "Settings payload must be an object"
 msgstr "מטען ההגדרות חייב להיות אובייקט"
 
-#: routes/tools.py:336 routes/tools.py:1010
+#: routes/tools.py:320
+#, fuzzy
+msgid "Set the ROM folder in Settings first"
+msgstr "הגדר תחילה ספק AI בהגדרות > גירוד."
+
+#: routes/tools.py:339 routes/tools.py:1017
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "הנתיב אינו קיים: %(path)s"
 
-#: routes/tools.py:401
+#: routes/tools.py:404
 msgid "Task not found"
 msgstr "המשימה לא נמצאה"
 
-#: routes/tools.py:430 routes/tools.py:448 routes/tools.py:470
+#: routes/tools.py:433 routes/tools.py:451 routes/tools.py:473
 msgid "Only an admin or the person who started this task can change it"
 msgstr "רק מנהל או מי שהפעיל את המשימה הזו יכולים לשנות אותה"
 
-#: routes/tools.py:440 routes/tools.py:462
+#: routes/tools.py:443 routes/tools.py:465
 msgid "Task not found or not running"
 msgstr "המשימה לא נמצאה או אינה פועלת"
 
-#: routes/tools.py:484
+#: routes/tools.py:487
 msgid "Task not found or not paused"
 msgstr "המשימה לא נמצאה או אינה מושהית"
 
-#: routes/tools.py:501 routes/tools.py:706 routes/tools.py:882
-#: routes/tools.py:999
+#: routes/tools.py:504 routes/tools.py:713 routes/tools.py:889
+#: routes/tools.py:1006
 msgid "Invalid scan path"
 msgstr "נתיב סריקה לא חוקי"
 
-#: routes/tools.py:539 routes/tools.py:596 routes/tools.py:641
+#: routes/tools.py:542 routes/tools.py:599 routes/tools.py:646
 msgid "No path provided"
 msgstr "לא סופק נתיב"
 
-#: routes/tools.py:567
+#: routes/tools.py:570
 msgid "No archive path provided"
 msgstr "לא סופק נתיב ארכיון"
 
-#: routes/tools.py:570
+#: routes/tools.py:573
 msgid "Invalid archive path"
 msgstr "נתיב ארכיון לא חוקי"
 
-#: routes/tools.py:573
+#: routes/tools.py:576
 msgid "No files to remove"
 msgstr "אין קבצים להסרה"
 
-#: routes/tools.py:674
+#: routes/tools.py:643
+msgid "move_to_staging must be true or false"
+msgstr ""
+
+#: routes/tools.py:678
+msgid "delete_archives must be true or false"
+msgstr ""
+
+#: routes/tools.py:681
 msgid "No paths provided"
 msgstr "לא סופקו נתיבים"
 
-#: routes/tools.py:680
+#: routes/tools.py:687
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "נתיב לא חוקי: %(path)s"
 
-#: routes/tools.py:755
+#: routes/tools.py:762
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman לא נמצא. התקן את כלי MAME."
 
-#: routes/tools.py:905
+#: routes/tools.py:912
 msgid "chdman not found"
 msgstr "chdman לא נמצא"
 
-#: routes/tools.py:1004
+#: routes/tools.py:1011
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "שיטת כפילויות לא ידועה: %(method)s"
 
-#: routes/tools.py:1218 routes/tools.py:1574
+#: routes/tools.py:1225 routes/tools.py:1581
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "תוצאות סריקה אלה פגו. סרוק שוב ואז מחק."
 
-#: routes/tools.py:1223
+#: routes/tools.py:1230
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "השאר לפחות עותק אחד של כל משחק. דבר לא נמחק."
 
-#: routes/tools.py:1483
+#: routes/tools.py:1490
 msgid "This system has no screenshot check"
 msgstr "למערכת הזו אין בדיקת צילומי מסך"
 
-#: routes/tools.py:1584
+#: routes/tools.py:1591
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "יש להשאיר לפחות עותק אחד מכל צילום מסך. לא נמחק דבר."
 
-#: routes/trophies.py:142 routes/trophies.py:1779
+#: routes/trophies.py:143 routes/trophies.py:1782
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "ספריית PSNAWP אינה מותקנת. הרץ: pip install psnawp"
 
-#: routes/trophies.py:145
+#: routes/trophies.py:146
 msgid "PSN NPSSO cookie not configured"
 msgstr "עוגיית PSN NPSSO לא הוגדרה"
 
-#: routes/trophies.py:168 routes/trophies.py:185
+#: routes/trophies.py:169 routes/trophies.py:186
 msgid "PSN refresh token expired"
 msgstr "תוקף אסימון הרענון של PSN פג"
 
-#: routes/trophies.py:179
-#, python-format
-msgid "PSN cached-token refresh failed: %(error)s"
+#: routes/trophies.py:180
+#, fuzzy, python-format
+msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr "רענון האסימון השמור של PSN נכשל: %(error)s"
 
-#: routes/trophies.py:206
+#: routes/trophies.py:207
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "האימות ב-PSN נכשל. ייתכן שתוקף ה-NPSSO שלך פג."
 
-#: routes/trophies.py:209
-#, python-format
-msgid "PSN connection error: %(error)s"
+#: routes/trophies.py:210
+#, fuzzy, python-format
+msgid "PSN connection error. Check the log for details."
 msgstr "שגיאת חיבור ל-PSN: %(error)s"
 
-#: routes/trophies.py:465
+#: routes/trophies.py:466
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "הגדר את נתיב הגביעים של RPCS3 בהגדרות הפרופיל שלך כדי לצפות בגביעים"
 
-#: routes/trophies.py:497
+#: routes/trophies.py:498
 msgid "Trophy set not found"
 msgstr "מערך הגביעים לא נמצא"
 
-#: routes/trophies.py:545
+#: routes/trophies.py:546
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH לא הוגדר"
 
-#: routes/trophies.py:548
+#: routes/trophies.py:549
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "נתיב הגביעים לא נמצא: %(path)s"
 
-#: routes/trophies.py:840 routes/trophies.py:1750
+#: routes/trophies.py:841 routes/trophies.py:1753
 msgid "PSN game not found"
 msgstr "משחק ה-PSN לא נמצא"
 
-#: routes/trophies.py:1134
+#: routes/trophies.py:1135
 msgid "Sync already in progress"
 msgstr "סנכרון כבר מתבצע"
 
-#: routes/trophies.py:1355
+#: routes/trophies.py:1326
+#, fuzzy
+msgid "Invalid npwr_id"
+msgstr "סיסמה שגויה"
+
+#: routes/trophies.py:1358
 msgid "Game not found in your PSN trophy list"
 msgstr "המשחק לא נמצא ברשימת גביעי ה-PSN שלך"
 
-#: routes/trophies.py:1625
+#: routes/trophies.py:1628
 msgid "Game not found on PSN"
 msgstr "המשחק לא נמצא ב-PSN"
 
-#: routes/trophies.py:1640 routes/trophies.py:1713
+#: routes/trophies.py:1643 routes/trophies.py:1716
 msgid "Missing npwr_id"
 msgstr "חסר npwr_id"
 
-#: routes/trophies.py:1738
+#: routes/trophies.py:1741
 msgid "Missing npwr_id or group_id"
 msgstr "חסר npwr_id או group_id"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1744
 msgid "Name cannot be empty"
 msgstr "השם אינו יכול להיות ריק"
 
-#: routes/trophies.py:1866 routes/trophies.py:1878
+#: routes/trophies.py:1869 routes/trophies.py:1881
 msgid "No NPSSO token provided"
 msgstr "לא סופק אסימון NPSSO"
 
-#: routes/trophies.py:1898
+#: routes/trophies.py:1901
 msgid "Could not connect to PSN"
 msgstr "לא ניתן להתחבר ל-PSN"
 
-#: routes/trophies.py:1925
+#: routes/trophies.py:1928
 msgid "PSN NPSSO not configured"
 msgstr "ה-NPSSO של PSN לא הוגדר"
 
@@ -1840,11 +1877,11 @@ msgstr "ה-AI לא נתן תשובה שמישה. נסה שוב מאוחר יות
 msgid "Game not found or not an Xbox game"
 msgstr "המשחק לא נמצא או שאינו משחק Xbox"
 
-#: services/auth.py:349
+#: services/auth.py:358
 msgid "You do not have permission to access this feature"
 msgstr "אין לך הרשאה לגשת לתכונה הזו"
 
-#: services/auth.py:370
+#: services/auth.py:379
 msgid "This action requires administrator privileges"
 msgstr "הפעולה הזו דורשת הרשאות מנהל"
 
@@ -1915,25 +1952,25 @@ msgstr "צ'יטים פועלים בנגן, ב-DuckStation, ב-PCSX2 וב-MAME."
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr "את הצ'יטים של FinalBurn Neo מפעילים בתפריט של RetroArch תוך כדי משחק."
 
-#: services/hltb_service.py:220
+#: services/hltb_service.py:224
 #, python-format
 msgid "No HLTB match found for \"%(title)s\""
 msgstr "לא נמצאה התאמת HLTB עבור \"%(title)s\""
 
-#: services/hltb_service.py:263
+#: services/hltb_service.py:267
 msgid "No search query provided"
 msgstr "לא סופקה שאילתת חיפוש"
 
-#: services/hltb_service.py:288
+#: services/hltb_service.py:295
 #, python-format
 msgid "No HLTB match found for \"%(query)s\""
 msgstr "לא נמצאה התאמת HLTB עבור \"%(query)s\""
 
-#: services/hltb_service.py:304
+#: services/hltb_service.py:311
 msgid "No playtime provided"
 msgstr "לא סופק זמן משחק"
 
-#: services/hltb_service.py:392
+#: services/hltb_service.py:399
 msgid "Pending match not found"
 msgstr "התאמה ממתינה לא נמצאה"
 
@@ -2295,7 +2332,7 @@ msgid "1 game running"
 msgstr "משחק אחד פועל"
 
 #: services/js_i18n_strings.py:655 templates/_bulk_edit_modal.html:30
-#: templates/base.html:1003
+#: templates/base.html:1016
 msgid "100%"
 msgstr "100%"
 
@@ -2341,7 +2378,7 @@ msgstr "מילוי AI לא מצא שדות חסרים להשלמה"
 #: services/js_i18n_strings.py:665 templates/_settings_tabs/account.html:550
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:217 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3592
+#: templates/reports.html:468 templates/settings.html:3593
 msgid "Actions"
 msgstr "פעולות"
 
@@ -2440,7 +2477,7 @@ msgstr ""
 msgid "Are you sure you want to cancel?"
 msgstr "האם אתה בטוח שברצונך לבטל?"
 
-#: services/js_i18n_strings.py:687 templates/settings.html:3659
+#: services/js_i18n_strings.py:687 templates/settings.html:3660
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "האם אתה בטוח שברצונך למחוק את \"{filename}\"?"
@@ -2538,8 +2575,8 @@ msgstr "מסך CRT"
 #: templates/_settings_tabs/account.html:75
 #: templates/_settings_tabs/account.html:650
 #: templates/achievement_game.html:178 templates/archive_scanner.html:661
-#: templates/archive_scanner.html:798 templates/base.html:343
-#: templates/base.html:361 templates/base.html:853 templates/base.html:1044
+#: templates/archive_scanner.html:798 templates/base.html:346
+#: templates/base.html:364 templates/base.html:866 templates/base.html:1057
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
 #: templates/controllers.html:310 templates/game_detail.html:630
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
@@ -2638,8 +2675,8 @@ msgstr "נוקו נתוני RA עבור {n} משחקים"
 msgid "Cleared your progress for {count} games"
 msgstr "ההתקדמות שלך נוקתה עבור {count} משחקים"
 
-#: services/js_i18n_strings.py:730 templates/settings.html:2918
-#: templates/settings.html:3182
+#: services/js_i18n_strings.py:730 templates/settings.html:2919
+#: templates/settings.html:3183
 msgid "Clearing..."
 msgstr "מנקה..."
 
@@ -2656,9 +2693,9 @@ msgstr "לחץ כדי לסנן, Shift+לחיצה כדי להוציא"
 #: templates/_modals/boxart_zoom_modal.html:5
 #: templates/_modals/manual_reader_modal.html:11
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:749
-#: templates/archive_scanner.html:757 templates/base.html:253
-#: templates/base.html:337 templates/base.html:354 templates/base.html:741
-#: templates/base.html:960 templates/base.html:1358
+#: templates/archive_scanner.html:757 templates/base.html:256
+#: templates/base.html:340 templates/base.html:357 templates/base.html:754
+#: templates/base.html:973 templates/base.html:1371
 #: templates/compare_games.html:180 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
@@ -2685,13 +2722,13 @@ msgid "Complete!"
 msgstr "הושלם!"
 
 #: services/js_i18n_strings.py:738 templates/_bulk_edit_modal.html:29
-#: templates/analytics.html:1752 templates/base.html:1002
+#: templates/analytics.html:1752 templates/base.html:1015
 #: templates/dashboard.html:506 templates/game_detail.html:303
 msgid "Completed"
 msgstr "הושלם"
 
 #: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:23
-#: templates/analytics.html:138 templates/base.html:997
+#: templates/analytics.html:138 templates/base.html:1010
 msgid "Completion Status"
 msgstr "סטטוס השלמה"
 
@@ -2705,7 +2742,7 @@ msgstr "סטטוס ההשלמה עודכן"
 
 #: services/js_i18n_strings.py:742 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
-#: templates/base.html:1039 templates/game_detail.html:624
+#: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
 #: templates/game_detail.html:5484 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
@@ -2892,7 +2929,7 @@ msgstr "מוגדר כעת"
 msgid "Default emulator for {system}"
 msgstr "אמולטור ברירת מחדל עבור {system}"
 
-#: services/js_i18n_strings.py:785 templates/settings.html:3659
+#: services/js_i18n_strings.py:785 templates/settings.html:3660
 msgid "Delete Log File"
 msgstr "מחק קובץ יומן"
 
@@ -2921,7 +2958,7 @@ msgid "Done."
 msgstr "בוצע."
 
 #: services/js_i18n_strings.py:792 templates/logs.html:739
-#: templates/settings.html:3610
+#: templates/settings.html:3611
 msgid "Download"
 msgstr "הורד"
 
@@ -3003,7 +3040,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation מתעלם מצ'יטים במצב הארדקור."
 
 #: services/js_i18n_strings.py:811 templates/_settings_tabs/account.html:595
-#: templates/base.html:958 templates/game_detail.html:135
+#: templates/base.html:971 templates/game_detail.html:135
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "ערוך"
@@ -3062,14 +3099,14 @@ msgstr "הרשומות מוזגו."
 #: templates/reports.html:1168 templates/reports.html:1234
 #: templates/reports.html:1237 templates/rom_tools_settings.html:542
 #: templates/rom_tools_settings.html:545 templates/settings.html:2289
-#: templates/settings.html:2407 templates/settings.html:2820
-#: templates/settings.html:2824 templates/settings.html:2843
-#: templates/settings.html:2847 templates/settings.html:3388
-#: templates/settings.html:3392 templates/settings.html:3418
-#: templates/settings.html:3422 templates/settings.html:3647
-#: templates/settings.html:3650 templates/settings.html:3669
-#: templates/settings.html:3672 templates/settings.html:3687
-#: templates/settings.html:3690
+#: templates/settings.html:2408 templates/settings.html:2821
+#: templates/settings.html:2825 templates/settings.html:2844
+#: templates/settings.html:2848 templates/settings.html:3389
+#: templates/settings.html:3393 templates/settings.html:3419
+#: templates/settings.html:3423 templates/settings.html:3648
+#: templates/settings.html:3651 templates/settings.html:3670
+#: templates/settings.html:3673 templates/settings.html:3688
+#: templates/settings.html:3691
 msgid "Error"
 msgstr "שגיאה"
 
@@ -3094,7 +3131,7 @@ msgid "Error loading log file"
 msgstr "שגיאה בטעינת קובץ היומן"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "שגיאה בחיפוש HLTB"
 
@@ -3130,7 +3167,7 @@ msgid "Every field is already filled"
 msgstr "כל השדות כבר מלאים"
 
 #: services/js_i18n_strings.py:832 templates/_modals/edit_modal.html:228
-#: templates/base.html:1234 templates/game_detail.html:4021
+#: templates/base.html:1247 templates/game_detail.html:4021
 #: templates/game_detail.html:4032
 msgid "Exclusive"
 msgstr "בלעדי"
@@ -3461,7 +3498,7 @@ msgstr "מייבא…"
 #: services/js_i18n_strings.py:906 templates/_bulk_edit_modal.html:27
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
-#: templates/base.html:1000 templates/dashboard.html:362
+#: templates/base.html:1013 templates/dashboard.html:362
 #: templates/dashboard.html:502 templates/game_detail.html:301
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
@@ -3586,7 +3623,7 @@ msgstr "הקשר עם RetroDB אבד. טען מחדש את הדף כדי לרא�
 
 #: services/js_i18n_strings.py:934 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
-#: templates/base.html:1035 templates/game_detail.html:620
+#: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
 #: templates/game_detail.html:5480 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
@@ -3599,7 +3636,7 @@ msgstr "עלילה ראשית + תוספות"
 
 #: services/js_i18n_strings.py:935 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
-#: templates/base.html:1031 templates/game_detail.html:616
+#: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
 #: templates/game_detail.html:5476 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
@@ -3671,8 +3708,8 @@ msgstr "עטיפת קופסה חסרה"
 msgid "Missing: {files}"
 msgstr "חסר: {files}"
 
-#: services/js_i18n_strings.py:948 templates/base.html:814
-#: templates/base.html:834
+#: services/js_i18n_strings.py:948 templates/base.html:827
+#: templates/base.html:847
 msgid "Multi-System"
 msgstr "רב-מערכתי"
 
@@ -3708,10 +3745,10 @@ msgid "Navigation"
 msgstr "ניווט"
 
 #: services/js_i18n_strings.py:956 templates/psn_trophy_detail.html:944
-#: templates/psn_trophy_detail.html:964 templates/settings.html:2894
-#: templates/settings.html:2952 templates/settings.html:3028
-#: templates/settings.html:3085 templates/settings.html:3161
-#: templates/settings.html:3212 templates/settings.html:3256
+#: templates/psn_trophy_detail.html:964 templates/settings.html:2895
+#: templates/settings.html:2953 templates/settings.html:3029
+#: templates/settings.html:3086 templates/settings.html:3162
+#: templates/settings.html:3213 templates/settings.html:3257
 msgid "Network error"
 msgstr "שגיאת רשת"
 
@@ -3895,11 +3932,11 @@ msgstr "לא גרסאות"
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "שום דבר במדריך לא תואם את \"{query}\"."
 
-#: services/js_i18n_strings.py:1000 templates/base.html:1400
+#: services/js_i18n_strings.py:1000 templates/base.html:1413
 msgid "Now playing"
 msgstr "משוחק כעת"
 
-#: services/js_i18n_strings.py:1001 templates/base.html:344
+#: services/js_i18n_strings.py:1001 templates/base.html:347
 msgid "OK"
 msgstr "אישור"
 
@@ -3978,7 +4015,7 @@ msgid "PlayStation"
 msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1019 templates/_bulk_edit_modal.html:28
-#: templates/analytics.html:1752 templates/base.html:1001
+#: templates/analytics.html:1752 templates/base.html:1014
 #: templates/dashboard.html:504 templates/game_detail.html:302
 msgid "Played"
 msgstr "שוחק"
@@ -4040,7 +4077,7 @@ msgstr "קובצי ROM"
 
 #: services/js_i18n_strings.py:1034 templates/_macros/nav_tabs.html:34
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
-#: templates/base.html:176 templates/chd_converter.html:65
+#: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
 #: templates/duplicate_finder.html:163 templates/logs.html:718
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:159
@@ -4216,7 +4253,7 @@ msgstr "RetroDB {version} זמינה כאפליקציית שולחן עבודה.
 msgid "Run-ahead, 1 frame"
 msgstr "Run-ahead (הרצה מראש), פריים אחד"
 
-#: services/js_i18n_strings.py:1070 templates/base.html:813
+#: services/js_i18n_strings.py:1070 templates/base.html:826
 msgid "Running"
 msgstr "פועל"
 
@@ -4270,8 +4307,8 @@ msgid "Saving to the database…"
 msgstr "שומר במסד הנתונים…"
 
 #: services/js_i18n_strings.py:1082 templates/settings.html:1564
-#: templates/settings.html:1604 templates/settings.html:2648
-#: templates/settings.html:2686 templates/settings.html:3523
+#: templates/settings.html:1604 templates/settings.html:2649
+#: templates/settings.html:2687 templates/settings.html:3524
 #: templates/setup.html:492
 msgid "Saving..."
 msgstr "שומר..."
@@ -4296,8 +4333,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "נסרקו {paths} נתיבים · נמצאו {found} התאמות."
 
 #: services/js_i18n_strings.py:1087 templates/multi_disc_organizer.html:204
-#: templates/settings.html:1670 templates/settings.html:2973
-#: templates/settings.html:3112
+#: templates/settings.html:1670 templates/settings.html:2974
+#: templates/settings.html:3113
 msgid "Scanning..."
 msgstr "סורק..."
 
@@ -4469,7 +4506,7 @@ msgstr ""
 "Cheat."
 
 #: services/js_i18n_strings.py:1123 templates/_macros/nav_tabs.html:50
-#: templates/base.html:188 templates/rom_tools_hub.html:119
+#: templates/base.html:191 templates/rom_tools_hub.html:119
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
 msgid "Settings"
@@ -4523,7 +4560,7 @@ msgid "Spellings applied: {games} games updated"
 msgstr "הכתיב הוחל: {games} משחקים עודכנו"
 
 #: services/js_i18n_strings.py:1134 templates/_modals/edit_modal.html:50
-#: templates/base.html:1087 templates/game_detail.html:4059
+#: templates/base.html:1100 templates/game_detail.html:4059
 #: templates/game_detail.html:4070
 msgid "Standalone"
 msgstr "עצמאי"
@@ -4627,7 +4664,7 @@ msgid "System"
 msgstr "מערכת"
 
 #: services/js_i18n_strings.py:1154 templates/achievements_system.html:50
-#: templates/base.html:132 templates/controllers.html:199
+#: templates/base.html:135 templates/controllers.html:199
 #: templates/controllers.html:280 templates/dashboard.html:16
 #: templates/game_detail.html:24 templates/system_games.html:15
 msgid "Systems"
@@ -4884,7 +4921,7 @@ msgstr "העלה"
 msgid "Upload Controller Image"
 msgstr "העלה תמונת בקר"
 
-#: services/js_i18n_strings.py:1205 templates/settings.html:3955
+#: services/js_i18n_strings.py:1205 templates/settings.html:3956
 msgid "Upload failed"
 msgstr "ההעלאה נכשלה"
 
@@ -5356,7 +5393,7 @@ msgstr "RetroAchievements לא חיבר אתכם."
 msgid "Enter your RetroAchievements username and password."
 msgstr "הזינו את שם המשתמש והסיסמה שלכם ב-RetroAchievements."
 
-#: services/ra_sign_in.py:96
+#: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "התחברו תחילה ל-RetroAchievements."
 
@@ -5545,7 +5582,7 @@ msgid "Only fields changed from \"Don't change\" will be updated."
 msgstr "רק שדות ששונו מ-\"אל תשנה\" יעודכנו."
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
-#: templates/analytics.html:1752 templates/base.html:999
+#: templates/analytics.html:1752 templates/base.html:1012
 #: templates/dashboard.html:500 templates/game_detail.html:300
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
@@ -5569,23 +5606,23 @@ msgid "ESRB Rating"
 msgstr "דירוג ESRB"
 
 #: templates/_bulk_edit_modal.html:84 templates/_modals/edit_modal.html:245
-#: templates/base.html:1244
+#: templates/base.html:1257
 msgid "E - Everyone"
 msgstr "E - לכולם"
 
 #: templates/_bulk_edit_modal.html:85 templates/_modals/edit_modal.html:246
-#: templates/base.html:1245
+#: templates/base.html:1258
 msgid "E10+ - Everyone 10+"
 msgstr "E10+ - לכולם מגיל 10"
 
 #: templates/_bulk_edit_modal.html:86 templates/_modals/edit_modal.html:247
-#: templates/base.html:1246
+#: templates/base.html:1259
 msgid "T - Teen"
 msgstr "T - נוער"
 
 #: templates/_bulk_edit_modal.html:87 templates/_modals/edit_modal.html:248
-#: templates/_modals/edit_modal.html:292 templates/base.html:1247
-#: templates/base.html:1291
+#: templates/_modals/edit_modal.html:292 templates/base.html:1260
+#: templates/base.html:1304
 msgid "M - Mature"
 msgstr "M - בוגר"
 
@@ -5614,7 +5651,7 @@ msgid "PEGI 18"
 msgstr "PEGI 18"
 
 #: templates/_bulk_edit_modal.html:177 templates/_settings_tabs/data.html:100
-#: templates/base.html:929 templates/compare_games.html:74
+#: templates/base.html:942 templates/compare_games.html:74
 #: templates/local_trophy_detail.html:106 templates/psn_trophy_detail.html:102
 msgid "Franchise"
 msgstr "זכיין"
@@ -5724,7 +5761,7 @@ msgstr "בדוק את פרטי ההזדהות של RetroAchievements בהגדר�
 msgid "How Long to Beat"
 msgstr "כמה זמן לסיים"
 
-#: templates/achievement_game.html:153 templates/base.html:1012
+#: templates/achievement_game.html:153 templates/base.html:1025
 #: templates/game_detail.html:604 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:126
@@ -5732,7 +5769,7 @@ msgstr "כמה זמן לסיים"
 msgid "Search game title..."
 msgstr "חפש כותרת משחק..."
 
-#: templates/achievement_game.html:156 templates/base.html:1015
+#: templates/achievement_game.html:156 templates/base.html:1028
 #: templates/game_detail.html:608 templates/local_trophy_detail.html:194
 #: templates/psn_trophy_detail.html:163
 #: templates/steam_achievement_game.html:127
@@ -5741,7 +5778,7 @@ msgid "Lookup HLTB"
 msgstr "חפש HLTB"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:177
-#: templates/achievement_game.html:253 templates/base.html:1043
+#: templates/achievement_game.html:253 templates/base.html:1056
 #: templates/game_detail.html:629 templates/local_trophy_detail.html:224
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
@@ -5751,7 +5788,7 @@ msgid "Save"
 msgstr "שמור"
 
 #: templates/achievement_game.html:217 templates/all_games.html:113
-#: templates/base.html:1056 templates/duplicate_finder.html:298
+#: templates/base.html:1069 templates/duplicate_finder.html:298
 #: templates/game_detail.html:131 templates/game_detail.html:670
 #: templates/game_detail.html:5489 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:79 templates/psn_trophy_detail.html:219
@@ -5799,7 +5836,7 @@ msgstr "קלט"
 
 #: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:265
 #: templates/achievements_system.html:110 templates/analytics.html:18
-#: templates/base.html:133 templates/dashboard.html:132
+#: templates/base.html:136 templates/dashboard.html:132
 #: templates/dashboard.html:218 templates/steam_achievement_game.html:190
 #: templates/xbox_achievement_game.html:177 templates/xbox_achievements.html:49
 msgid "Achievements"
@@ -6154,7 +6191,7 @@ msgstr "מסננים"
 msgid "Select"
 msgstr "בחר"
 
-#: templates/all_games.html:94 templates/settings.html:3589
+#: templates/all_games.html:94 templates/settings.html:3590
 #: templates/system_games.html:85
 msgid "Category"
 msgstr "קטגוריה"
@@ -6330,7 +6367,7 @@ msgid "Developers"
 msgstr "מפתחים"
 
 #: templates/_modals/edit_modal.html:112 templates/analytics.html:13
-#: templates/base.html:987 templates/base.html:1138
+#: templates/base.html:1000 templates/base.html:1151
 msgid "Gameplay"
 msgstr "משחקיות"
 
@@ -6630,8 +6667,8 @@ msgid "Field Completeness"
 msgstr "שלמות שדות"
 
 #: templates/_modals/edit_modal.html:346 templates/analytics.html:534
-#: templates/analytics.html:2516 templates/base.html:270
-#: templates/base.html:1345 templates/compare_games.html:97
+#: templates/analytics.html:2516 templates/base.html:273
+#: templates/base.html:1358 templates/compare_games.html:97
 #: templates/controllers.html:239 templates/controllers.html:305
 #: templates/settings_emulators.html:264
 msgid "Description"
@@ -6704,7 +6741,7 @@ msgstr "המשחקים הגדולים ביותר"
 msgid "Game"
 msgstr "משחק"
 
-#: templates/analytics.html:659 templates/settings.html:3591
+#: templates/analytics.html:659 templates/settings.html:3592
 msgid "Size"
 msgstr "גודל"
 
@@ -6939,7 +6976,7 @@ msgstr "עובדו"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:913
 #: templates/controllers.html:1247 templates/game_detail.html:3866
-#: templates/reports.html:510 templates/settings.html:3684
+#: templates/reports.html:510 templates/settings.html:3685
 msgid "Success"
 msgstr "הצלחה"
 
@@ -6954,7 +6991,7 @@ msgstr "ממתין להתחלה..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
 #: templates/game_detail.html:150 templates/logs.html:740
-#: templates/screenshot_dedup.html:546 templates/settings.html:3612
+#: templates/screenshot_dedup.html:546 templates/settings.html:3613
 #: templates/wishlist.html:660
 msgid "Delete"
 msgstr "מחק"
@@ -7262,7 +7299,7 @@ msgstr "דלג לתוכן הראשי"
 msgid "Toggle menu"
 msgstr "החלף תפריט"
 
-#: templates/base.html:59 templates/base.html:102
+#: templates/base.html:59 templates/base.html:105
 msgid "Search games and systems"
 msgstr "חפש משחקים ומערכות"
 
@@ -7284,350 +7321,350 @@ msgstr "הבא: %(next_name)s @ %(next_threshold)s נק'"
 msgid "Max rank reached!"
 msgstr "הושג הדירוג המרבי!"
 
-#: templates/base.html:96
+#: templates/base.html:98
 msgid "Logout"
 msgstr "התנתק"
 
-#: templates/base.html:101
+#: templates/base.html:104
 msgid "Search games and systems…"
 msgstr "חפש משחקים ומערכות…"
 
-#: templates/base.html:106
+#: templates/base.html:109
 msgid "Search results"
 msgstr "תוצאות חיפוש"
 
-#: templates/base.html:111 templates/login.html:4 templates/login.html:245
+#: templates/base.html:114 templates/login.html:4 templates/login.html:245
 #: templates/login.html:255
 msgid "Login"
 msgstr "התחבר"
 
-#: templates/base.html:130 templates/dashboard.html:70
+#: templates/base.html:133 templates/dashboard.html:70
 msgid "Dashboard"
 msgstr "לוח בקרה"
 
-#: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:131
+#: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:134
 #: templates/controllers.html:136 templates/game_detail.html:17
 #: templates/setup.html:19
 msgid "Library"
 msgstr "ספרייה"
 
-#: templates/base.html:139
+#: templates/base.html:142
 msgid "Main"
 msgstr "ראשי"
 
-#: templates/base.html:148
+#: templates/base.html:151
 msgid "Analytics"
 msgstr "ניתוח נתונים"
 
-#: templates/base.html:153
+#: templates/base.html:156
 msgid "My Collection"
 msgstr "האוסף שלי"
 
-#: templates/base.html:156 templates/tags.html:4 templates/tags.html:11
+#: templates/base.html:159 templates/tags.html:4 templates/tags.html:11
 msgid "Tags"
 msgstr "תגיות"
 
-#: templates/base.html:160 templates/list_detail.html:5
+#: templates/base.html:163 templates/list_detail.html:5
 #: templates/list_detail.html:11
 msgid "Lists"
 msgstr "רשימות"
 
-#: templates/base.html:164 templates/wishlist.html:4 templates/wishlist.html:11
+#: templates/base.html:167 templates/wishlist.html:4 templates/wishlist.html:11
 msgid "Wishlist"
 msgstr "רשימת משאלות"
 
-#: templates/base.html:168 templates/collector_trophies.html:4
+#: templates/base.html:171 templates/collector_trophies.html:4
 #: templates/collector_trophies.html:11
 msgid "Collector Trophies"
 msgstr "גביעי אספן"
 
-#: templates/base.html:173
+#: templates/base.html:176
 msgid "Tools"
 msgstr "כלים"
 
-#: templates/base.html:180 templates/game_imports.html:161
+#: templates/base.html:183 templates/game_imports.html:161
 msgid "Game Imports"
 msgstr "ייבוא משחקים"
 
-#: templates/base.html:185 templates/rom_tools_hub.html:455
+#: templates/base.html:188 templates/rom_tools_hub.html:455
 msgid "Configuration"
 msgstr "תצורה"
 
-#: templates/base.html:193 templates/logs.html:706
+#: templates/base.html:196 templates/logs.html:706
 msgid "Log Viewer"
 msgstr "מציג יומנים"
 
-#: templates/base.html:200 templates/base.html:989
+#: templates/base.html:203 templates/base.html:1002
 msgid "Info"
 msgstr "מידע"
 
-#: templates/base.html:203
+#: templates/base.html:206
 msgid "Museum"
 msgstr "מוזיאון"
 
-#: templates/base.html:207 templates/base.html:284
+#: templates/base.html:210 templates/base.html:287
 msgid "Help"
 msgstr "עזרה"
 
-#: templates/base.html:211 templates/base.html:281 templates/changelog.html:11
+#: templates/base.html:214 templates/base.html:284 templates/changelog.html:11
 msgid "Changelog"
 msgstr "יומן שינויים"
 
-#: templates/base.html:223
+#: templates/base.html:226
 msgid "Improving images"
 msgstr "משפר תמונות"
 
-#: templates/base.html:224
+#: templates/base.html:227
 msgid "Games left:"
 msgstr "משחקים שנותרו:"
 
-#: templates/base.html:228
+#: templates/base.html:231
 msgid "Some data and images from RAWG"
 msgstr "חלק מהנתונים והתמונות מ־RAWG"
 
-#: templates/base.html:229
+#: templates/base.html:232
 msgid "Click for more info"
 msgstr "לחץ למידע נוסף"
 
-#: templates/base.html:237
+#: templates/base.html:240
 msgid "Quick links"
 msgstr "קישורים מהירים"
 
-#: templates/base.html:252
+#: templates/base.html:255
 msgid "About"
 msgstr "אודות"
 
-#: templates/base.html:262
+#: templates/base.html:265
 msgid "Version"
 msgstr "גרסה"
 
-#: templates/base.html:266 templates/psn_trophy_detail.html:259
+#: templates/base.html:269 templates/psn_trophy_detail.html:259
 msgid "Last Updated"
 msgstr "עודכן לאחרונה"
 
-#: templates/base.html:274
+#: templates/base.html:277
 msgid "Disclaimer"
 msgstr "הבהרה משפטית"
 
-#: templates/base.html:286
+#: templates/base.html:289
 msgid "Support RetroDB's development on GitHub Sponsors"
 msgstr "תמוך בפיתוח RetroDB ב-GitHub Sponsors"
 
-#: templates/base.html:287
+#: templates/base.html:290
 msgid "Sponsor RetroDB"
 msgstr "תן חסות ל-RetroDB"
 
-#: templates/base.html:289
+#: templates/base.html:292
 msgid "Support RetroDB's development on Patreon"
 msgstr "תמוך בפיתוח RetroDB ב-Patreon"
 
-#: templates/base.html:290
+#: templates/base.html:293
 msgid "Support RetroDB"
 msgstr "תמוך ב-RetroDB"
 
-#: templates/base.html:328
+#: templates/base.html:331
 msgid "Back to top"
 msgstr "חזרה למעלה"
 
-#: templates/base.html:336 templates/base.html:534
+#: templates/base.html:339 templates/base.html:547
 msgid "Alert"
 msgstr "התראה"
 
-#: templates/base.html:353 templates/base.html:577
+#: templates/base.html:356 templates/base.html:590
 msgid "Browse Folders"
 msgstr "עיין בתיקיות"
 
-#: templates/base.html:362
+#: templates/base.html:365
 msgid "Select This Folder"
 msgstr "בחר תיקייה זו"
 
-#: templates/base.html:576
+#: templates/base.html:589
 msgid "Choose a File"
 msgstr "בחירת קובץ"
 
-#: templates/base.html:734
+#: templates/base.html:747
 msgid "Queue Manager"
 msgstr "מנהל התור"
 
-#: templates/base.html:735
+#: templates/base.html:748
 msgid "Close queue manager"
 msgstr "סגור את מנהל התור"
 
-#: templates/base.html:758
+#: templates/base.html:771
 msgid "Could not change the queue"
 msgstr "לא ניתן לשנות את התור"
 
-#: templates/base.html:815
+#: templates/base.html:828
 #, python-brace-format
 msgid "{current} / {total} games"
 msgstr "{current} / {total} משחקים"
 
-#: templates/base.html:816
+#: templates/base.html:829
 msgid "complete"
 msgstr "הושלם"
 
-#: templates/base.html:819
+#: templates/base.html:832
 msgid "No queued jobs to swap with"
 msgstr "אין משימות בתור להחלפה"
 
-#: templates/base.html:819
+#: templates/base.html:832
 msgid "Swap with next in queue"
 msgstr "החלפה עם הבאה בתור"
 
-#: templates/base.html:820 templates/base.html:850
+#: templates/base.html:833 templates/base.html:863
 msgid "Demote"
 msgstr "הורדת עדיפות"
 
-#: templates/base.html:840
+#: templates/base.html:853
 #, python-brace-format
 msgid "#{position} in Queue"
 msgstr "מס' {position} בתור"
 
-#: templates/base.html:842
+#: templates/base.html:855
 #, python-brace-format
 msgid "{count} games waiting"
 msgstr "{count} משחקים ממתינים"
 
-#: templates/base.html:846
+#: templates/base.html:859
 msgid "Run now (swap with running)"
 msgstr "הפעלה עכשיו (החלפה עם המשימה הרצה)"
 
-#: templates/base.html:846
+#: templates/base.html:859
 msgid "Run Now"
 msgstr "הפעלה עכשיו"
 
-#: templates/base.html:847
+#: templates/base.html:860
 msgid "Run sooner"
 msgstr "הרצה מוקדמת יותר"
 
-#: templates/base.html:847
+#: templates/base.html:860
 msgid "Promote"
 msgstr "העלאת עדיפות"
 
-#: templates/base.html:849
+#: templates/base.html:862
 msgid "Already last in queue"
 msgstr "כבר אחרונה בתור"
 
-#: templates/base.html:849
+#: templates/base.html:862
 msgid "Run later"
 msgstr "הרצה מאוחרת יותר"
 
-#: templates/base.html:852
+#: templates/base.html:865
 msgid "Cancel this queued scrape"
 msgstr "ביטול גרד זה שבתור"
 
-#: templates/base.html:860
+#: templates/base.html:873
 msgid "No bulk scrape jobs running or queued."
 msgstr "אין משימות גרד המוניות רצות או ממתינות."
 
-#: templates/base.html:862
+#: templates/base.html:875
 msgid "No jobs in queue."
 msgstr "אין משימות בתור."
 
-#: templates/base.html:893
+#: templates/base.html:906
 msgid "Game details"
 msgstr "פרטי המשחק"
 
-#: templates/base.html:894
+#: templates/base.html:907
 msgid "Close game details"
 msgstr "סגור את פרטי המשחק"
 
-#: templates/base.html:899
+#: templates/base.html:912
 msgid "Loading game details..."
 msgstr "טוען את פרטי המשחק..."
 
-#: templates/base.html:942 templates/game_detail.html:554
+#: templates/base.html:955 templates/game_detail.html:554
 msgid "Your browser does not support the video tag."
 msgstr "הדפדפן שלך אינו תומך בתגית הווידאו."
 
-#: templates/base.html:949
+#: templates/base.html:962
 msgid "View Full Page"
 msgstr "צפה בעמוד המלא"
 
-#: templates/base.html:951 templates/game_detail.html:139
+#: templates/base.html:964 templates/game_detail.html:139
 msgid "Fill missing metadata with AI"
 msgstr "מלא מטא-נתונים חסרים באמצעות AI"
 
-#: templates/base.html:952 templates/game_detail.html:141
+#: templates/base.html:965 templates/game_detail.html:141
 msgid "AI Fill"
 msgstr "מילוי AI"
 
-#: templates/base.html:955 templates/game_detail.html:146
+#: templates/base.html:968 templates/game_detail.html:146
 msgid "Scrape"
 msgstr "גרד"
 
-#: templates/_modals/screenshot_modal.html:2 templates/base.html:967
+#: templates/_modals/screenshot_modal.html:2 templates/base.html:980
 msgid "Screenshot viewer"
 msgstr "מציג צילומי מסך"
 
-#: templates/_modals/screenshot_modal.html:3 templates/base.html:968
+#: templates/_modals/screenshot_modal.html:3 templates/base.html:981
 msgid "Close screenshot viewer"
 msgstr "סגור את מציג צילומי המסך"
 
-#: templates/_modals/screenshot_modal.html:4 templates/base.html:969
+#: templates/_modals/screenshot_modal.html:4 templates/base.html:982
 msgid "Previous screenshot"
 msgstr "צילום המסך הקודם"
 
-#: templates/base.html:970
+#: templates/base.html:983
 msgid "Screenshot"
 msgstr "צילום מסך"
 
-#: templates/_modals/screenshot_modal.html:6 templates/base.html:971
+#: templates/_modals/screenshot_modal.html:6 templates/base.html:984
 msgid "Next screenshot"
 msgstr "צילום המסך הבא"
 
-#: templates/base.html:972
+#: templates/base.html:985
 msgid "Use &#8592; &#8594; arrow keys to navigate &bull; ESC to close"
 msgstr "השתמש במקשי החצים &#8592; &#8594; לניווט &bull; ESC לסגירה"
 
-#: templates/_modals/edit_modal.html:7 templates/base.html:979
+#: templates/_modals/edit_modal.html:7 templates/base.html:992
 msgid "Close edit modal"
 msgstr "סגור את חלון העריכה"
 
-#: templates/base.html:982
+#: templates/base.html:995
 msgid "Edit Game"
 msgstr "ערוך משחק"
 
-#: templates/base.html:983
+#: templates/base.html:996
 msgid "Edit game sections"
 msgstr "ערוך את מקטעי המשחק"
 
-#: templates/base.html:984
+#: templates/base.html:997
 msgid "Quick"
 msgstr "מהיר"
 
-#: templates/_modals/edit_modal.html:25 templates/base.html:985
-#: templates/base.html:1063
+#: templates/_modals/edit_modal.html:25 templates/base.html:998
+#: templates/base.html:1076
 msgid "Identity"
 msgstr "זהות"
 
-#: templates/base.html:986
+#: templates/base.html:999
 msgid "Release"
 msgstr "השקה"
 
-#: templates/_modals/edit_modal.html:192 templates/base.html:988
-#: templates/base.html:1199
+#: templates/_modals/edit_modal.html:192 templates/base.html:1001
+#: templates/base.html:1212
 msgid "Technical"
 msgstr "טכני"
 
-#: templates/base.html:995
+#: templates/base.html:1008
 msgid "Quick edit"
 msgstr "עריכה מהירה"
 
-#: templates/base.html:1008
+#: templates/base.html:1021
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022 templates/hltb_review.html:205
+#: templates/base.html:1035 templates/hltb_review.html:206
 msgid "Searching HowLongToBeat..."
 msgstr "מחפש ב-HowLongToBeat..."
 
-#: templates/base.html:1053 templates/local_trophy_detail.html:190
+#: templates/base.html:1066 templates/local_trophy_detail.html:190
 msgid "No playtime data"
 msgstr "אין נתוני זמן משחק"
 
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
-#: templates/base.html:1066 templates/dashboard.html:329
+#: templates/base.html:1079 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
 #: templates/dashboard.html:531 templates/game_detail.html:823
 #: templates/list_detail.html:45 templates/reports.html:1183
@@ -7635,148 +7672,148 @@ msgstr "אין נתוני זמן משחק"
 msgid "Title"
 msgstr "כותרת"
 
-#: templates/_modals/edit_modal.html:32 templates/base.html:1070
+#: templates/_modals/edit_modal.html:32 templates/base.html:1083
 msgid "Keep this title when scraping"
 msgstr "שמור על כותרת זו בזמן גירוד"
 
-#: templates/_modals/edit_modal.html:36 templates/base.html:1074
+#: templates/_modals/edit_modal.html:36 templates/base.html:1087
 msgid "Sort Title"
 msgstr "כותרת מיון"
 
-#: templates/_modals/edit_modal.html:38 templates/base.html:1076
+#: templates/_modals/edit_modal.html:38 templates/base.html:1089
 msgid "Auto-generated from title"
 msgstr "נוצר אוטומטית מהכותרת"
 
-#: templates/_modals/edit_modal.html:39 templates/base.html:1077
+#: templates/_modals/edit_modal.html:39 templates/base.html:1090
 msgid "Generate from title"
 msgstr "צור מהכותרת"
 
-#: templates/_modals/edit_modal.html:47 templates/base.html:1084
+#: templates/_modals/edit_modal.html:47 templates/base.html:1097
 msgid "Toggle franchise status"
 msgstr "החלף סטטוס זכיין"
 
-#: templates/_modals/edit_modal.html:52 templates/base.html:1089
+#: templates/_modals/edit_modal.html:52 templates/base.html:1102
 msgid "e.g., Final Fantasy, Crash Bandicoot"
 msgstr "לדוגמה, Final Fantasy, Crash Bandicoot"
 
-#: templates/_modals/edit_modal.html:57 templates/base.html:1093
+#: templates/_modals/edit_modal.html:57 templates/base.html:1106
 msgid "Game 1, Game 2, Game 3"
 msgstr "משחק 1, משחק 2, משחק 3"
 
-#: templates/base.html:1097
+#: templates/base.html:1110
 msgid "Standard, Collector&#39;s, GOTY"
 msgstr "Standard, Collector&#39;s, GOTY"
 
-#: templates/base.html:1103
+#: templates/base.html:1116
 msgid "Release info"
 msgstr "פרטי השקה"
 
-#: templates/base.html:1108
+#: templates/base.html:1121
 msgid "YYYY-MM-DD"
 msgstr "YYYY-MM-DD"
 
-#: templates/_modals/edit_modal.html:80 templates/base.html:1110
+#: templates/_modals/edit_modal.html:80 templates/base.html:1123
 msgid "Pick date"
 msgstr "בחר תאריך"
 
-#: templates/_modals/edit_modal.html:87 templates/base.html:1116
+#: templates/_modals/edit_modal.html:87 templates/base.html:1129
 msgid "— Select —"
 msgstr "— בחר —"
 
-#: templates/_modals/edit_modal.html:95 templates/base.html:1124
+#: templates/_modals/edit_modal.html:95 templates/base.html:1137
 msgid "Sony, Nintendo"
 msgstr "Sony, Nintendo"
 
-#: templates/base.html:1128
+#: templates/base.html:1141
 msgid "Naughty Dog, Insomniac"
 msgstr "Naughty Dog, Insomniac"
 
-#: templates/_modals/edit_modal.html:106 templates/base.html:1132
+#: templates/_modals/edit_modal.html:106 templates/base.html:1145
 msgid "Lifetime copies sold on this system, from published sales figures"
 msgstr "סך העותקים שנמכרו במערכת זו, לפי נתוני מכירות שפורסמו"
 
-#: templates/_modals/edit_modal.html:119 templates/base.html:1144
+#: templates/_modals/edit_modal.html:119 templates/base.html:1157
 msgid "Add genre"
 msgstr "הוסף ז'אנר"
 
-#: templates/_modals/edit_modal.html:120 templates/base.html:1145
+#: templates/_modals/edit_modal.html:120 templates/base.html:1158
 msgid "+ Add genre..."
 msgstr "+ הוסף ז'אנר..."
 
-#: templates/_modals/edit_modal.html:130 templates/base.html:1152
+#: templates/_modals/edit_modal.html:130 templates/base.html:1165
 msgid "Add play mode"
 msgstr "הוסף מצב משחק"
 
-#: templates/_modals/edit_modal.html:131 templates/base.html:1153
+#: templates/_modals/edit_modal.html:131 templates/base.html:1166
 msgid "+ Add mode..."
 msgstr "+ הוסף מצב..."
 
-#: templates/_modals/edit_modal.html:160 templates/base.html:1164
+#: templates/_modals/edit_modal.html:160 templates/base.html:1177
 msgid "Add game structure"
 msgstr "הוסף מבנה משחק"
 
-#: templates/_modals/edit_modal.html:161 templates/base.html:1165
+#: templates/_modals/edit_modal.html:161 templates/base.html:1178
 msgid "+ Add structure..."
 msgstr "+ הוסף מבנה..."
 
-#: templates/_modals/edit_modal.html:171 templates/base.html:1172
+#: templates/_modals/edit_modal.html:171 templates/base.html:1185
 msgid "Add perspective"
 msgstr "הוסף נקודת מבט"
 
-#: templates/_modals/edit_modal.html:172 templates/base.html:1173
+#: templates/_modals/edit_modal.html:172 templates/base.html:1186
 msgid "+ Add perspective..."
 msgstr "+ הוסף נקודת מבט..."
 
-#: templates/_modals/edit_modal.html:182 templates/base.html:1180
+#: templates/_modals/edit_modal.html:182 templates/base.html:1193
 msgid "Add dimension"
 msgstr "הוסף ממד"
 
-#: templates/_modals/edit_modal.html:183 templates/base.html:1181
+#: templates/_modals/edit_modal.html:183 templates/base.html:1194
 msgid "+ Add dimension..."
 msgstr "+ הוסף ממד..."
 
-#: templates/_modals/edit_modal.html:141 templates/base.html:1185
+#: templates/_modals/edit_modal.html:141 templates/base.html:1198
 msgid "Campaign Mode"
 msgstr "מצב קמפיין"
 
-#: templates/_modals/edit_modal.html:145 templates/base.html:1188
+#: templates/_modals/edit_modal.html:145 templates/base.html:1201
 msgid "Toggle campaign mode"
 msgstr "החלף מצב קמפיין"
 
-#: templates/_modals/edit_modal.html:199 templates/base.html:1206
+#: templates/_modals/edit_modal.html:199 templates/base.html:1219
 msgid "Add controller"
 msgstr "הוסף בקר"
 
-#: templates/_modals/edit_modal.html:200 templates/base.html:1207
+#: templates/_modals/edit_modal.html:200 templates/base.html:1220
 msgid "+ Add controller..."
 msgstr "+ הוסף בקר..."
 
-#: templates/_modals/edit_modal.html:204 templates/base.html:1209
+#: templates/_modals/edit_modal.html:204 templates/base.html:1222
 msgid "Custom controller name"
 msgstr "שם בקר מותאם אישית"
 
-#: templates/base.html:1209
+#: templates/base.html:1222
 msgid "Or type custom..."
 msgstr "או הקלד מותאם אישית..."
 
-#: templates/_modals/edit_modal.html:215 templates/base.html:1216
+#: templates/_modals/edit_modal.html:215 templates/base.html:1229
 msgid "Add save type"
 msgstr "הוסף סוג שמירה"
 
-#: templates/_modals/edit_modal.html:216 templates/base.html:1217
+#: templates/_modals/edit_modal.html:216 templates/base.html:1230
 msgid "+ Add save type..."
 msgstr "+ הוסף סוג שמירה..."
 
-#: templates/_modals/edit_modal.html:225 templates/base.html:1231
+#: templates/_modals/edit_modal.html:225 templates/base.html:1244
 msgid "Toggle platform exclusivity"
 msgstr "החלף בלעדיות פלטפורמה"
 
-#: templates/base.html:1236
+#: templates/base.html:1249
 msgid "Xbox 360, PC, Switch"
 msgstr "Xbox 360, PC, Switch"
 
 #: templates/_modals/edit_modal.html:241
-#: templates/_settings_tabs/library.html:118 templates/base.html:1240
+#: templates/_settings_tabs/library.html:118 templates/base.html:1253
 msgid "ESRB (North America)"
 msgstr "ESRB (צפון אמריקה)"
 
@@ -7784,138 +7821,138 @@ msgstr "ESRB (צפון אמריקה)"
 #: templates/_modals/edit_modal.html:267 templates/_modals/edit_modal.html:278
 #: templates/_modals/edit_modal.html:289 templates/_modals/edit_modal.html:300
 #: templates/_modals/edit_modal.html:314 templates/_modals/edit_modal.html:324
-#: templates/_modals/edit_modal.html:336 templates/base.html:1242
-#: templates/base.html:1255 templates/base.html:1266 templates/base.html:1277
-#: templates/base.html:1288 templates/base.html:1299 templates/base.html:1313
-#: templates/base.html:1323 templates/base.html:1335
+#: templates/_modals/edit_modal.html:336 templates/base.html:1255
+#: templates/base.html:1268 templates/base.html:1279 templates/base.html:1290
+#: templates/base.html:1301 templates/base.html:1312 templates/base.html:1326
+#: templates/base.html:1336 templates/base.html:1348
 msgid "-- None --"
 msgstr "-- ללא --"
 
-#: templates/_modals/edit_modal.html:244 templates/base.html:1243
+#: templates/_modals/edit_modal.html:244 templates/base.html:1256
 msgid "EC - Early Childhood"
 msgstr "EC - גיל הרך"
 
-#: templates/_modals/edit_modal.html:249 templates/base.html:1248
+#: templates/_modals/edit_modal.html:249 templates/base.html:1261
 msgid "AO - Adults Only"
 msgstr "AO - למבוגרים בלבד"
 
-#: templates/_modals/edit_modal.html:250 templates/base.html:1249
+#: templates/_modals/edit_modal.html:250 templates/base.html:1262
 msgid "RP - Rating Pending"
 msgstr "RP - דירוג בהמתנה"
 
 #: templates/_modals/edit_modal.html:254
-#: templates/_settings_tabs/library.html:119 templates/base.html:1253
+#: templates/_settings_tabs/library.html:119 templates/base.html:1266
 msgid "PEGI (Europe)"
 msgstr "PEGI (אירופה)"
 
 #: templates/_modals/edit_modal.html:265
-#: templates/_settings_tabs/library.html:120 templates/base.html:1264
+#: templates/_settings_tabs/library.html:120 templates/base.html:1277
 msgid "CERO (Japan)"
 msgstr "CERO (יפן)"
 
 #: templates/_modals/edit_modal.html:268 templates/_modals/edit_modal.html:301
-#: templates/base.html:1267 templates/base.html:1300
+#: templates/base.html:1280 templates/base.html:1313
 msgid "A - All Ages"
 msgstr "A - לכל הגילאים"
 
-#: templates/_modals/edit_modal.html:269 templates/base.html:1268
+#: templates/_modals/edit_modal.html:269 templates/base.html:1281
 msgid "B - Ages 12+"
 msgstr "B - גיל 12+"
 
-#: templates/_modals/edit_modal.html:270 templates/base.html:1269
+#: templates/_modals/edit_modal.html:270 templates/base.html:1282
 msgid "C - Ages 15+"
 msgstr "C - גיל 15+"
 
-#: templates/_modals/edit_modal.html:271 templates/base.html:1270
+#: templates/_modals/edit_modal.html:271 templates/base.html:1283
 msgid "D - Ages 17+"
 msgstr "D - גיל 17+"
 
-#: templates/_modals/edit_modal.html:272 templates/base.html:1271
+#: templates/_modals/edit_modal.html:272 templates/base.html:1284
 msgid "Z - Ages 18+"
 msgstr "Z - גיל 18+"
 
 #: templates/_modals/edit_modal.html:276
-#: templates/_settings_tabs/library.html:121 templates/base.html:1275
+#: templates/_settings_tabs/library.html:121 templates/base.html:1288
 msgid "USK (Germany)"
 msgstr "USK (גרמניה)"
 
 #: templates/_modals/edit_modal.html:287
-#: templates/_settings_tabs/library.html:122 templates/base.html:1286
+#: templates/_settings_tabs/library.html:122 templates/base.html:1299
 msgid "ACB (Australia)"
 msgstr "ACB (אוסטרליה)"
 
-#: templates/_modals/edit_modal.html:290 templates/base.html:1289
+#: templates/_modals/edit_modal.html:290 templates/base.html:1302
 msgid "G - General"
 msgstr "G - כללי"
 
 #: templates/_modals/edit_modal.html:291 templates/_modals/edit_modal.html:302
-#: templates/base.html:1290
+#: templates/base.html:1303
 msgid "PG - Parental Guidance"
 msgstr "PG - הדרכת הורים"
 
-#: templates/_modals/edit_modal.html:293 templates/base.html:1292
+#: templates/_modals/edit_modal.html:293 templates/base.html:1305
 msgid "MA15+ - Restricted"
 msgstr "MA15+ - מוגבל"
 
-#: templates/_modals/edit_modal.html:294 templates/base.html:1293
+#: templates/_modals/edit_modal.html:294 templates/base.html:1306
 msgid "R18+ - Restricted"
 msgstr "R18+ - מוגבל"
 
 #: templates/_modals/edit_modal.html:298
-#: templates/_settings_tabs/library.html:123 templates/base.html:1297
+#: templates/_settings_tabs/library.html:123 templates/base.html:1310
 msgid "FPB (South Africa)"
 msgstr "FPB (דרום אפריקה)"
 
 #: templates/_modals/edit_modal.html:312
-#: templates/_settings_tabs/library.html:124 templates/base.html:1311
+#: templates/_settings_tabs/library.html:124 templates/base.html:1324
 msgid "GRAC (South Korea)"
 msgstr "GRAC (דרום קוריאה)"
 
-#: templates/_modals/edit_modal.html:315 templates/base.html:1314
+#: templates/_modals/edit_modal.html:315 templates/base.html:1327
 msgid "ALL - All Ages"
 msgstr "ALL - לכל הגילאים"
 
 #: templates/_modals/edit_modal.html:322
-#: templates/_settings_tabs/library.html:125 templates/base.html:1321
+#: templates/_settings_tabs/library.html:125 templates/base.html:1334
 msgid "ClassInd (Brazil)"
 msgstr "ClassInd (ברזיל)"
 
-#: templates/_modals/edit_modal.html:325 templates/base.html:1324
+#: templates/_modals/edit_modal.html:325 templates/base.html:1337
 msgid "L - General"
 msgstr "L - כללי"
 
 #: templates/_modals/edit_modal.html:334
-#: templates/_settings_tabs/library.html:126 templates/base.html:1333
+#: templates/_settings_tabs/library.html:126 templates/base.html:1346
 msgid "CADPA (China)"
 msgstr "CADPA (סין)"
 
-#: templates/_modals/edit_modal.html:337 templates/base.html:1336
+#: templates/_modals/edit_modal.html:337 templates/base.html:1349
 msgid "8+ - Ages 8 and up"
 msgstr "8+ - מגיל 8 ומעלה"
 
-#: templates/_modals/edit_modal.html:338 templates/base.html:1337
+#: templates/_modals/edit_modal.html:338 templates/base.html:1350
 msgid "12+ - Ages 12 and up"
 msgstr "12+ - מגיל 12 ומעלה"
 
-#: templates/_modals/edit_modal.html:339 templates/base.html:1338
+#: templates/_modals/edit_modal.html:339 templates/base.html:1351
 msgid "16+ - Ages 16 and up"
 msgstr "16+ - מגיל 16 ומעלה"
 
-#: templates/base.html:1348
+#: templates/base.html:1361
 msgid "Enter game description..."
 msgstr "הזן תיאור משחק..."
 
-#: templates/base.html:1355
+#: templates/base.html:1368
 msgid "Images/Video"
 msgstr "תמונות/וידאו"
 
-#: templates/_modals/edit_modal.html:15 templates/base.html:1360
+#: templates/_modals/edit_modal.html:15 templates/base.html:1373
 #: templates/controllers.html:313 templates/tags.html:487
 #: templates/wishlist.html:718
 msgid "Save Changes"
 msgstr "שמור שינויים"
 
-#: templates/base.html:1403
+#: templates/base.html:1416
 msgid "running"
 msgstr "פועל"
 
@@ -8775,7 +8812,7 @@ msgstr "זמין"
 #: templates/dashboard.html:612 templates/dashboard.html:622
 #: templates/dashboard.html:642 templates/dashboard.html:652
 #: templates/game_imports.html:368 templates/settings.html:2251
-#: templates/settings.html:2366
+#: templates/settings.html:2367
 msgid "Checking..."
 msgstr "בודק..."
 
@@ -9010,17 +9047,15 @@ msgstr "הקבצים נמחקו"
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "קבצים שנמחקו: {deleted}. מקום שהתפנה: {size}"
 
+#: templates/_settings_tabs/account.html:254
+#: templates/_settings_tabs/account.html:276
 #: templates/force_change_password.html:10
-msgid "Change Default Password"
-msgstr "שנה סיסמת ברירת מחדל"
+msgid "Change Password"
+msgstr "שנה סיסמה"
 
 #: templates/force_change_password.html:13
-msgid ""
-"You are using the default admin password. For security, you must set a "
-"new password before continuing."
+msgid "Please choose a new password of your own before continuing."
 msgstr ""
-"אתה משתמש בסיסמת ברירת המחדל של המנהל. מטעמי אבטחה, עליך להגדיר סיסמה "
-"חדשה לפני שתמשיך."
 
 #: templates/_settings_tabs/account.html:265
 #: templates/force_change_password.html:20
@@ -9189,7 +9224,7 @@ msgid "From the AI, not checked against a review site."
 msgstr "מהבינה המלאכותית, ללא בדיקה מול אתר ביקורות."
 
 #: templates/game_detail.html:274 templates/game_detail.html:279
-#: templates/game_detail.html:284 templates/settings.html:2613
+#: templates/game_detail.html:284 templates/settings.html:2614
 msgid "AI"
 msgstr "בינה מלאכותית"
 
@@ -10131,33 +10166,33 @@ msgid ""
 " here."
 msgstr "הרץ חיפוש HLTB המוני ממרכז כלי ה-ROM כדי להכניס התאמות לתור לבדיקה כאן."
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Not listed for this system"
 msgstr "לא רשום עבור המערכת הזו"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Came out years after this game"
 msgstr "יצא שנים אחרי המשחק הזה"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but not listed for this system"
 msgstr "נשמר, אבל לא רשום עבור המערכת הזו"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 msgid "Saved, but the title differs"
 msgstr "נשמר, אבל הכותר שונה"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} בפלטפורמה או בשנה אחרת"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} כבר נשמרו"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10166,58 +10201,58 @@ msgstr ""
 "פעולה זו תמחק את זמן המשחק מ-{count} משחקים שכבר יש להם זמן. חיפוש מרוכז "
 "יכול להביא את הזמנים שוב."
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:204
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
 "they have."
 msgstr "{count} ההתאמות האחרות שבתור יוסרו, והמשחקים האלה יישארו כפי שהם."
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:205
 msgid "Other matches"
 msgstr "התאמות אחרות"
 
-#: templates/hltb_review.html:206
+#: templates/hltb_review.html:207
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr "HowLongToBeat מוצא כעת משחק אחר עבור זה. בחר את הנכון:"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:208
 msgid "HowLongToBeat has no other game with this name."
 msgstr "ב-HowLongToBeat אין משחק אחר בשם הזה."
 
-#: templates/hltb_review.html:247
+#: templates/hltb_review.html:248
 msgid "No pending matches under this filter."
 msgstr "אין התאמות ממתינות תחת המסנן הזה."
 
-#: templates/hltb_review.html:352
+#: templates/hltb_review.html:353
 msgid "Match approved"
 msgstr "ההתאמה אושרה"
 
-#: templates/hltb_review.html:354
+#: templates/hltb_review.html:355
 msgid "Failed to approve"
 msgstr "האישור נכשל"
 
-#: templates/hltb_review.html:357
+#: templates/hltb_review.html:358
 msgid "Approve failed"
 msgstr "האישור נכשל"
 
-#: templates/hltb_review.html:368
+#: templates/hltb_review.html:369
 msgid "Match rejected"
 msgstr "ההתאמה נדחתה"
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:371
 msgid "Failed to reject"
 msgstr "הדחייה נכשלה"
 
-#: templates/hltb_review.html:373
+#: templates/hltb_review.html:374
 msgid "Reject failed"
 msgstr "הדחייה נכשלה"
 
-#: templates/hltb_review.html:381
+#: templates/hltb_review.html:382
 msgid "Approve all visible matches?"
 msgstr "לאשר את כל ההתאמות המוצגות?"
 
-#: templates/hltb_review.html:382
+#: templates/hltb_review.html:383
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10226,20 +10261,20 @@ msgstr ""
 "התאמות HLTB ממתינות להחלה על המשחקים שלך: {count}. אי אפשר לבטל בלי ניקוי"
 " ידני בכל משחק."
 
-#: templates/hltb_review.html:392
+#: templates/hltb_review.html:393
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "התאמות שאושרו: {count}"
 
-#: templates/hltb_review.html:395 templates/hltb_review.html:398
+#: templates/hltb_review.html:396 templates/hltb_review.html:399
 msgid "Bulk approve failed"
 msgstr "האישור הקבוצתי נכשל"
 
-#: templates/hltb_review.html:409
+#: templates/hltb_review.html:410
 msgid "Reject all visible matches?"
 msgstr "לדחות את כל ההתאמות המוצגות?"
 
-#: templates/hltb_review.html:414
+#: templates/hltb_review.html:415
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10248,12 +10283,12 @@ msgstr ""
 "התאמות HLTB בתור להסרה: {count}. שום דבר לא נכתב למשחקים שלך; הם נשארים "
 "עם מה שיש להם."
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:425
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "התאמות שנדחו: {count}"
 
-#: templates/hltb_review.html:427 templates/hltb_review.html:430
+#: templates/hltb_review.html:428 templates/hltb_review.html:431
 msgid "Bulk reject failed"
 msgstr "הדחייה הקבוצתית נכשלה"
 
@@ -10517,8 +10552,8 @@ msgstr "לא נמצאה התאמה."
 #: templates/settings.html:1809 templates/settings.html:1834
 #: templates/settings.html:1837 templates/settings.html:1857
 #: templates/settings.html:1901 templates/settings.html:1923
-#: templates/settings.html:2673 templates/settings.html:2736
-#: templates/settings.html:3568 templates/steam_achievement_game.html:302
+#: templates/settings.html:2674 templates/settings.html:2737
+#: templates/settings.html:3569 templates/steam_achievement_game.html:302
 #: templates/xbox_achievement_game.html:293
 #, python-brace-format
 msgid "Error: {error}"
@@ -10602,7 +10637,7 @@ msgid "Game name..."
 msgstr "שם המשחק..."
 
 #: templates/logs.html:792 templates/reports.html:556
-#: templates/settings.html:3607
+#: templates/settings.html:3608
 msgid "View"
 msgstr "תצוגה"
 
@@ -12110,7 +12145,7 @@ msgstr "לא הוגדרו תבניות"
 msgid "No paths excluded"
 msgstr "לא הוחרגו נתיבים"
 
-#: templates/rom_tools_settings.html:540 templates/settings.html:2666
+#: templates/rom_tools_settings.html:540 templates/settings.html:2667
 msgid "Settings saved successfully!"
 msgstr "ההגדרות נשמרו בהצלחה!"
 
@@ -12415,7 +12450,7 @@ msgstr "לחץ כדי להוסיף"
 msgid "All tags in use"
 msgstr "כל התגיות בשימוש"
 
-#: templates/settings.html:1450 templates/settings.html:2875
+#: templates/settings.html:1450 templates/settings.html:2876
 msgid "Preview:"
 msgstr "תצוגה מקדימה:"
 
@@ -12734,242 +12769,242 @@ msgid "Resets soon"
 msgstr "יתאפס בקרוב"
 
 #: templates/settings.html:2311 templates/settings.html:2313
-#: templates/settings.html:2398 templates/settings.html:2422
-#: templates/settings.html:2519 templates/settings.html:2569
-#: templates/settings.html:2571
+#: templates/settings.html:2399 templates/settings.html:2423
+#: templates/settings.html:2520 templates/settings.html:2570
+#: templates/settings.html:2572
 #, python-brace-format
 msgid "Resets: {when}"
 msgstr "איפוס: {when}"
 
-#: templates/settings.html:2344
+#: templates/settings.html:2345
 msgid "Testing…"
 msgstr "בודק…"
 
-#: templates/settings.html:2349
+#: templates/settings.html:2350
 #, python-format
 msgid "The key works: %(provider)s answered, using %(model)s."
 msgstr "המפתח עובד: %(provider)s השיב באמצעות %(model)s."
 
-#: templates/settings.html:2354
+#: templates/settings.html:2355
 msgid "The key test failed."
 msgstr "בדיקת המפתח נכשלה."
 
-#: templates/settings.html:2367
+#: templates/settings.html:2368
 msgid "Checking rate limits..."
 msgstr "בודק מגבלות קצב..."
 
-#: templates/settings.html:2396 templates/settings.html:2418
+#: templates/settings.html:2397 templates/settings.html:2419
 msgid "remaining (monthly)"
 msgstr "נותרו (חודשי)"
 
-#: templates/settings.html:2397 templates/settings.html:2403
-#: templates/settings.html:2405 templates/settings.html:2407
-#: templates/settings.html:2410
+#: templates/settings.html:2398 templates/settings.html:2404
+#: templates/settings.html:2406 templates/settings.html:2408
+#: templates/settings.html:2411
 #, python-brace-format
 msgid "Public key: {status}"
 msgstr "מפתח ציבורי: {status}"
 
-#: templates/settings.html:2399 templates/settings.html:2423
+#: templates/settings.html:2400 templates/settings.html:2424
 #, python-brace-format
 msgid "Extra: {n}"
 msgstr "נוסף: {n}"
 
-#: templates/settings.html:2403
+#: templates/settings.html:2404
 msgid "Active"
 msgstr "פעיל"
 
-#: templates/settings.html:2405
+#: templates/settings.html:2406
 msgid "Allowance exhausted"
 msgstr "המכסה נוצלה"
 
-#: templates/settings.html:2410 templates/settings.html:2428
-#: templates/settings.html:2489 templates/settings.html:2495
-#: templates/settings.html:2529 templates/settings.html:2619
-#: templates/settings.html:2625
+#: templates/settings.html:2411 templates/settings.html:2429
+#: templates/settings.html:2490 templates/settings.html:2496
+#: templates/settings.html:2530 templates/settings.html:2620
+#: templates/settings.html:2626
 msgid "Not configured"
 msgstr "לא הוגדר"
 
-#: templates/settings.html:2419 templates/settings.html:2428
+#: templates/settings.html:2420 templates/settings.html:2429
 #, python-brace-format
 msgid "Private key: {status}"
 msgstr "מפתח פרטי: {status}"
 
-#: templates/settings.html:2455
+#: templates/settings.html:2456
 msgid "Error checking"
 msgstr "שגיאה בבדיקה"
 
-#: templates/settings.html:2461 templates/settings.html:2535
+#: templates/settings.html:2462 templates/settings.html:2536
 msgid "Connection error"
 msgstr "שגיאת חיבור"
 
-#: templates/settings.html:2476
+#: templates/settings.html:2477
 msgid "requests remaining today"
 msgstr "בקשות נותרו היום"
 
-#: templates/settings.html:2479
+#: templates/settings.html:2480
 #, python-brace-format
 msgid "Per-minute limit: {n}"
 msgstr "מגבלה לדקה: {n}"
 
-#: templates/settings.html:2480
+#: templates/settings.html:2481
 #, python-brace-format
 msgid "Level: {level}"
 msgstr "רמה: {level}"
 
-#: templates/settings.html:2481
+#: templates/settings.html:2482
 #, python-brace-format
 msgid "Threads: {n}"
 msgstr "תהליכונים: {n}"
 
-#: templates/settings.html:2482
+#: templates/settings.html:2483
 #, python-brace-format
 msgid "Speed: {n} KB/s"
 msgstr "מהירות: {n} KB/s"
 
-#: templates/settings.html:2483
+#: templates/settings.html:2484
 msgid "Resets daily at midnight (UTC)"
 msgstr "מתאפס מדי יום בחצות (UTC)"
 
-#: templates/settings.html:2504
+#: templates/settings.html:2505
 #, python-brace-format
 msgid "{n} requests/second (OAuth token-based)"
 msgstr "{n} בקשות בשנייה (מבוסס אסימון OAuth)"
 
-#: templates/settings.html:2505
+#: templates/settings.html:2506
 msgid "Token-based authentication — no daily quota"
 msgstr "אימות מבוסס אסימון — ללא מכסה יומית"
 
-#: templates/settings.html:2516
+#: templates/settings.html:2517
 msgid "requests remaining"
 msgstr "בקשות נותרו"
 
-#: templates/settings.html:2517
+#: templates/settings.html:2518
 #, python-brace-format
 msgid "{n} requests/month (free tier)"
 msgstr "{n} בקשות בחודש (תוכנית חינמית)"
 
-#: templates/settings.html:2520
+#: templates/settings.html:2521
 msgid "No live usage tracking from API"
 msgstr "אין מעקב שימוש חי מה-API"
 
-#: templates/settings.html:2544
+#: templates/settings.html:2545
 msgid "No published rate limits"
 msgstr "אין מגבלות קצב שפורסמו"
 
-#: templates/settings.html:2563
+#: templates/settings.html:2564
 #, python-brace-format
 msgid "Requests: {used} remaining ({pct})"
 msgstr "בקשות: נותרו {used} ({pct})"
 
-#: templates/settings.html:2582
+#: templates/settings.html:2583
 #, python-brace-format
 msgid "Tokens: {used} remaining ({pct})"
 msgstr "אסימונים: נותרו {used} ({pct})"
 
-#: templates/settings.html:2591
+#: templates/settings.html:2592
 #, python-brace-format
 msgid "Input tokens: {used} remaining ({pct})"
 msgstr "אסימוני קלט: נותרו {used} ({pct})"
 
-#: templates/settings.html:2596
+#: templates/settings.html:2597
 #, python-brace-format
 msgid "Rate: {rpm} requests/min"
 msgstr "קצב: {rpm} בקשות בדקה"
 
-#: templates/settings.html:2596
+#: templates/settings.html:2597
 #, python-brace-format
 msgid "{rpd} requests/day (free tier)"
 msgstr "{rpd} בקשות ליום (תוכנית חינמית)"
 
-#: templates/settings.html:2601
+#: templates/settings.html:2602
 msgid "API online — no rate limit data returned"
 msgstr "ה-API מחובר — לא הוחזרו נתוני מגבלות קצב"
 
-#: templates/settings.html:2614
+#: templates/settings.html:2615
 #, python-brace-format
 msgid "Model: {model}"
 msgstr "מודל: {model}"
 
-#: templates/settings.html:2618 templates/settings.html:2624
+#: templates/settings.html:2619 templates/settings.html:2625
 msgid "AI Provider"
 msgstr "ספק בינה מלאכותית"
 
-#: templates/settings.html:2631
+#: templates/settings.html:2632
 #, python-brace-format
 msgid "Last checked: {time}"
 msgstr "נבדק לאחרונה: {time}"
 
-#: templates/settings.html:2635
+#: templates/settings.html:2636
 msgid "No rate limit information available"
 msgstr "אין מידע על מגבלות קצב"
 
-#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2639
+#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2640
 msgid "Check Rate Limits"
 msgstr "בדוק מגבלות קצב"
 
-#: templates/settings.html:2661
+#: templates/settings.html:2662
 msgid "Settings saved! Checking scraper status..."
 msgstr "ההגדרות נשמרו! בודק את מצב הסקרייפרים..."
 
-#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2677
+#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2678
 msgid "Save Scraper Settings"
 msgstr "שמירת הגדרות הסקרייפר"
 
-#: templates/settings.html:2724
+#: templates/settings.html:2725
 msgid "API keys saved! Checking scraper status..."
 msgstr "מפתחות ה-API נשמרו! בודק את מצב הסקרייפרים..."
 
-#: templates/settings.html:2729
+#: templates/settings.html:2730
 msgid "API keys saved successfully!"
 msgstr "מפתחות ה-API נשמרו בהצלחה!"
 
-#: templates/settings.html:2733
+#: templates/settings.html:2734
 msgid "Failed to save API keys"
 msgstr "שמירת מפתחות ה-API נכשלה"
 
-#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2740
+#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2741
 msgid "Save API Keys"
 msgstr "שמור מפתחות API"
 
-#: templates/settings.html:2755
+#: templates/settings.html:2756
 msgid "Defaults filled in. Press Save Scraper Settings to keep them."
 msgstr "ברירות המחדל מולאו. לחץ על שמור הגדרות גרידה כדי לשמור אותן."
 
-#: templates/settings.html:2803
+#: templates/settings.html:2804
 msgid "Invalid Input"
 msgstr "קלט לא תקין"
 
-#: templates/settings.html:2803
+#: templates/settings.html:2804
 msgid "Please enter a value"
 msgstr "נא להזין ערך"
 
-#: templates/settings.html:2820 templates/settings.html:2824
+#: templates/settings.html:2821 templates/settings.html:2825
 msgid "Failed to add option"
 msgstr "הוספת האפשרות נכשלה"
 
-#: templates/settings.html:2830
+#: templates/settings.html:2831
 msgid "Delete Option"
 msgstr "מחק אפשרות"
 
-#: templates/settings.html:2831
+#: templates/settings.html:2832
 msgid "Are you sure you want to delete this option?"
 msgstr "בטוח שברצונך למחוק את האפשרות הזו?"
 
-#: templates/settings.html:2843 templates/settings.html:2847
+#: templates/settings.html:2844 templates/settings.html:2848
 msgid "Failed to delete option"
 msgstr "מחיקת האפשרות נכשלה"
 
-#: templates/settings.html:2876
+#: templates/settings.html:2877
 #, python-brace-format
 msgid "This will clear scraped data from {count} games in {system}."
 msgstr "פעולה זו תנקה נתונים שנגרדו מ-{count} משחקים במערכת {system}."
 
-#: templates/settings.html:2877
+#: templates/settings.html:2878
 #, python-brace-format
 msgid "This will clear scraped data from {count} games (all systems)."
 msgstr "פעולה זו תנקה נתונים שנגרדו מ-{count} משחקים (כל המערכות)."
 
-#: templates/settings.html:2878
+#: templates/settings.html:2879
 msgid ""
 "Fields: description, genre, publisher, developer, players, modes, "
 "ratings, scores, images, etc."
@@ -12977,82 +13012,82 @@ msgstr ""
 "שדות: תיאור, ז'אנר, מוציא לאור, מפתח, שחקנים, מצבים, דירוגים, ציונים, "
 "תמונות וכו'."
 
-#: templates/settings.html:2885
+#: templates/settings.html:2886
 msgid "Failed to preview"
 msgstr "התצוגה המקדימה נכשלה"
 
-#: templates/settings.html:2908
+#: templates/settings.html:2909
 msgid "ALL SYSTEMS"
 msgstr "כל המערכות"
 
-#: templates/_settings_tabs/system.html:82 templates/settings.html:2912
-#: templates/settings.html:2957
+#: templates/_settings_tabs/system.html:82 templates/settings.html:2913
+#: templates/settings.html:2958
 msgid "Clear Scraped Data"
 msgstr "נקה נתונים שנגרדו"
 
-#: templates/settings.html:2913
+#: templates/settings.html:2914
 #, python-brace-format
 msgid "This will clear all scraped metadata from games in {system}."
 msgstr "פעולה זו תנקה את כל המטא-נתונים שנגרדו מהמשחקים ב-{system}."
 
-#: templates/settings.html:2914
+#: templates/settings.html:2915
 msgid "Downloaded images will also be deleted!"
 msgstr "גם תמונות שהורדו יימחקו!"
 
-#: templates/settings.html:2915
+#: templates/settings.html:2916
 msgid "This cannot be undone. Are you sure?"
 msgstr "אי אפשר לבטל פעולה זו. להמשיך?"
 
-#: templates/settings.html:2936
+#: templates/settings.html:2937
 #, python-brace-format
 msgid "Cleared scraped data from {count} games."
 msgstr "נוקו נתונים שנגרדו מ-{count} משחקים."
 
-#: templates/settings.html:2936
+#: templates/settings.html:2937
 #, python-brace-format
 msgid "Deleted {count} image files."
 msgstr "נמחקו {count} קובצי תמונה."
 
-#: templates/settings.html:2943
+#: templates/settings.html:2944
 msgid "Failed to clear data"
 msgstr "ניקוי הנתונים נכשל"
 
-#: templates/settings.html:2989
+#: templates/settings.html:2990
 msgid "No orphaned media files found. All files are linked to existing games."
 msgstr "לא נמצאו קובצי מדיה יתומים. כל הקבצים מקושרים למשחקים קיימים."
 
-#: templates/settings.html:3002 templates/setup.html:413
+#: templates/settings.html:3003 templates/setup.html:413
 #, python-brace-format
 msgid "{count} files"
 msgstr "{count} קבצים"
 
-#: templates/settings.html:3007
+#: templates/settings.html:3008
 #, python-brace-format
 msgid "Found {count} orphaned files ({size} MB)"
 msgstr "נמצאו {count} קבצים יתומים ({size} MB)"
 
-#: templates/settings.html:3019
+#: templates/settings.html:3020
 msgid "Failed to scan for orphaned files"
 msgstr "סריקת הקבצים היתומים נכשלה"
 
-#: templates/_settings_tabs/system.html:98 templates/settings.html:3033
+#: templates/_settings_tabs/system.html:98 templates/settings.html:3034
 msgid "Scan for Orphaned Files"
 msgstr "סרוק קבצים יתומים"
 
-#: templates/settings.html:3039
+#: templates/settings.html:3040
 msgid "No Files"
 msgstr "אין קבצים"
 
-#: templates/settings.html:3039
+#: templates/settings.html:3040
 msgid "Please scan for orphaned files first."
 msgstr "נא לסרוק קודם אחר קבצים יתומים."
 
-#: templates/_settings_tabs/system.html:102 templates/settings.html:3044
-#: templates/settings.html:3090
+#: templates/_settings_tabs/system.html:102 templates/settings.html:3045
+#: templates/settings.html:3091
 msgid "Delete Orphaned Files"
 msgstr "מחק קבצים יתומים"
 
-#: templates/settings.html:3045
+#: templates/settings.html:3046
 #, python-brace-format
 msgid ""
 "Orphaned media files to delete permanently: {count}. This action cannot "
@@ -13061,35 +13096,35 @@ msgstr ""
 "קבצי מדיה יתומים למחיקה לצמיתות: {count}. אי אפשר לבטל פעולה "
 "זו.<br><br>להמשיך?"
 
-#: templates/settings.html:3051
+#: templates/settings.html:3052
 msgid "Deleting..."
 msgstr "מוחק..."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "Deleted {count} orphaned files."
 msgstr "נמחקו {count} קבצים יתומים."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "Freed {size} MB of disk space."
 msgstr "התפנו {size} MB של שטח דיסק."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "לא ניתן היה למחוק {count} קבצים."
 
-#: templates/settings.html:3077
+#: templates/settings.html:3078
 msgid "Failed to delete files"
 msgstr "מחיקת הקבצים נכשלה"
 
-#: templates/settings.html:3128
+#: templates/settings.html:3129
 #, python-brace-format
 msgid "{count} reference(s)"
 msgstr "{count} הפניות"
 
-#: templates/settings.html:3132
+#: templates/settings.html:3133
 msgid ""
 "Some media folders look missing or empty (possibly an unmounted drive or "
 "a bulk deletion). Their references were <strong>kept, not "
@@ -13100,15 +13135,15 @@ msgstr ""
 "מחיקה המונית). ההפניות שלהן <strong>נשמרו ולא נוקו</strong>, כדי להגן "
 "מפני מחיקה בטעות של כל הספרייה שלך:"
 
-#: templates/settings.html:3134
+#: templates/settings.html:3135
 msgid "Re-mount the media folder (or re-scrape) and scan again."
 msgstr "חבר מחדש את תיקיית המדיה (או גרד מחדש) וסרוק שוב."
 
-#: templates/settings.html:3141
+#: templates/settings.html:3142
 msgid "No clearable missing-media references found."
 msgstr "לא נמצאו הפניות למדיה חסרה שניתן לנקות."
 
-#: templates/settings.html:3146
+#: templates/settings.html:3147
 #, python-brace-format
 msgid ""
 "Found {refs} stale reference(s) across {games} game(s) pointing to files "
@@ -13117,28 +13152,28 @@ msgstr ""
 "נמצאו {refs} הפניות מיושנות ב-{games} משחקים, שמצביעות על קבצים שכבר אינם"
 " בדיסק."
 
-#: templates/settings.html:3154
+#: templates/settings.html:3155
 msgid "Failed to scan for missing media references"
 msgstr "סריקת ההפניות למדיה חסרה נכשלה"
 
-#: templates/_settings_tabs/system.html:117 templates/settings.html:3164
+#: templates/_settings_tabs/system.html:117 templates/settings.html:3165
 msgid "Scan for Missing Media"
 msgstr "סרוק מדיה חסרה"
 
-#: templates/settings.html:3170
+#: templates/settings.html:3171
 msgid "Nothing to Clear"
 msgstr "אין מה לנקות"
 
-#: templates/settings.html:3170
+#: templates/settings.html:3171
 msgid "Please scan for missing media references first."
 msgstr "נא לסרוק קודם אחר הפניות מדיה חסרות."
 
-#: templates/_settings_tabs/system.html:121 templates/settings.html:3175
-#: templates/settings.html:3215
+#: templates/_settings_tabs/system.html:121 templates/settings.html:3176
+#: templates/settings.html:3216
 msgid "Clear Missing References"
 msgstr "נקה הפניות חסרות"
 
-#: templates/settings.html:3176
+#: templates/settings.html:3177
 #, python-brace-format
 msgid ""
 "Database references to clear: {count}. They point to media files that no "
@@ -13149,196 +13184,196 @@ msgstr ""
 "קיימים בדיסק, כך שמנגנוני הגרידה יוכלו להוריד אותם שוב. רשומות המשחקים "
 "שלך לא ייפגעו.<br><br>להמשיך?"
 
-#: templates/settings.html:3195
+#: templates/settings.html:3196
 #, python-brace-format
 msgid "{count} reference(s) in missing/empty folders were preserved."
 msgstr "{count} הפניות בתיקיות חסרות או ריקות נשמרו."
 
-#: templates/settings.html:3199
+#: templates/settings.html:3200
 #, python-brace-format
 msgid "Cleared {refs} stale reference(s) across {games} game(s)."
 msgstr "נוקו {refs} הפניות מיושנות ב-{games} משחקים."
 
-#: templates/settings.html:3206
+#: templates/settings.html:3207
 msgid "Failed to clear references"
 msgstr "ניקוי ההפניות נכשל"
 
-#: templates/settings.html:3227
+#: templates/settings.html:3228
 msgid "Optimizing..."
 msgstr "מבצע אופטימיזציה..."
 
-#: templates/settings.html:3239
+#: templates/settings.html:3240
 #, python-brace-format
 msgid "Database optimized successfully in {seconds}s."
 msgstr "מסד הנתונים עבר אופטימיזציה בהצלחה תוך {seconds} שניות."
 
-#: templates/settings.html:3240
+#: templates/settings.html:3241
 #, python-brace-format
 msgid "Size: {before} MB → {after} MB"
 msgstr "גודל: {before} MB → {after} MB"
 
-#: templates/settings.html:3241
+#: templates/settings.html:3242
 #, python-brace-format
 msgid "(saved {size} MB)"
 msgstr "(נחסכו {size} MB)"
 
-#: templates/settings.html:3247
+#: templates/settings.html:3248
 msgid "Failed to optimize database"
 msgstr "אופטימיזציית מסד הנתונים נכשלה"
 
-#: templates/_settings_tabs/system.html:149 templates/settings.html:3261
+#: templates/_settings_tabs/system.html:149 templates/settings.html:3262
 msgid "Optimize Database"
 msgstr "בצע אופטימיזציה למסד הנתונים"
 
-#: templates/settings.html:3384
+#: templates/settings.html:3385
 msgid "Logos Refreshed"
 msgstr "הלוגואים רועננו"
 
-#: templates/settings.html:3385
+#: templates/settings.html:3386
 #, python-brace-format
 msgid "Logos copied from ES-DE: {imported}. System logos updated: {count}."
 msgstr "לוגואים הועתקו מ-ES-DE: {imported}. לוגואים של מערכות עודכנו: {count}."
 
-#: templates/settings.html:3388
+#: templates/settings.html:3389
 msgid "Failed to refresh logos"
 msgstr "רענון הלוגואים נכשל"
 
-#: templates/settings.html:3392
+#: templates/settings.html:3393
 msgid "Failed to refresh system logos"
 msgstr "רענון הלוגואים של המערכות נכשל"
 
-#: templates/settings.html:3414
+#: templates/settings.html:3415
 msgid "Names Refreshed"
 msgstr "השמות רועננו"
 
-#: templates/settings.html:3415
+#: templates/settings.html:3416
 #, python-brace-format
 msgid "System names updated: {count}. Click OK to refresh the page."
 msgstr "שמות מערכות שעודכנו: {count}. לחץ על אישור כדי לרענן את הדף."
 
-#: templates/settings.html:3418
+#: templates/settings.html:3419
 msgid "Failed to refresh names"
 msgstr "רענון השמות נכשל"
 
-#: templates/settings.html:3422
+#: templates/settings.html:3423
 msgid "Failed to refresh system names"
 msgstr "רענון שמות המערכות נכשל"
 
-#: templates/settings.html:3563
+#: templates/settings.html:3564
 msgid "Logging settings saved!"
 msgstr "הגדרות הרישום נשמרו!"
 
-#: templates/settings.html:3565
+#: templates/settings.html:3566
 msgid "Failed to save"
 msgstr "השמירה נכשלה"
 
-#: templates/_settings_tabs/system.html:422 templates/settings.html:3571
+#: templates/_settings_tabs/system.html:422 templates/settings.html:3572
 msgid "Save Logging Settings"
 msgstr "שמור הגדרות רישום"
 
-#: templates/settings.html:3578
+#: templates/settings.html:3579
 msgid "Loading log files..."
 msgstr "טוען קובצי יומן..."
 
-#: templates/settings.html:3590
+#: templates/settings.html:3591
 msgid "Date"
 msgstr "תאריך"
 
-#: templates/settings.html:3623
+#: templates/settings.html:3624
 msgid ""
 "No log files found. Logs will appear here after scraping or ROM "
 "operations."
 msgstr "לא נמצאו קובצי יומן. יומנים יופיעו כאן אחרי גירוד או פעולות ROM."
 
-#: templates/settings.html:3626
+#: templates/settings.html:3627
 #, python-brace-format
 msgid "Error loading log files: {error}"
 msgstr "שגיאה בטעינת קובצי היומן: {error}"
 
-#: templates/settings.html:3643
+#: templates/settings.html:3644
 #, python-brace-format
 msgid "Log: {filename}"
 msgstr "יומן: {filename}"
 
-#: templates/settings.html:3644
+#: templates/settings.html:3645
 msgid "Log file is empty"
 msgstr "קובץ היומן ריק"
 
-#: templates/settings.html:3647
+#: templates/settings.html:3648
 msgid "Failed to load log file"
 msgstr "טעינת קובץ היומן נכשלה"
 
-#: templates/settings.html:3650
+#: templates/settings.html:3651
 #, python-brace-format
 msgid "Error loading log file: {error}"
 msgstr "שגיאה בטעינת קובץ היומן: {error}"
 
-#: templates/settings.html:3669
+#: templates/settings.html:3670
 msgid "Failed to delete log file"
 msgstr "מחיקת קובץ היומן נכשלה"
 
-#: templates/settings.html:3672
+#: templates/settings.html:3673
 #, python-brace-format
 msgid "Error deleting log file: {error}"
 msgstr "שגיאה במחיקת קובץ היומן: {error}"
 
-#: templates/settings.html:3678
+#: templates/settings.html:3679
 msgid "Clear Old Logs"
 msgstr "נקה יומנים ישנים"
 
-#: templates/settings.html:3678
+#: templates/settings.html:3679
 msgid "This will delete all log files older than 5 days. Continue?"
 msgstr "פעולה זו תמחק את כל קובצי היומן שגילם יותר מ-5 ימים. להמשיך?"
 
-#: templates/settings.html:3684
+#: templates/settings.html:3685
 #, python-brace-format
 msgid "Old log files removed: {count}"
 msgstr "קובצי יומן ישנים שהוסרו: {count}"
 
-#: templates/settings.html:3687
+#: templates/settings.html:3688
 msgid "Failed to clear old logs"
 msgstr "ניקוי היומנים הישנים נכשל"
 
-#: templates/settings.html:3690
+#: templates/settings.html:3691
 #, python-brace-format
 msgid "Error clearing old logs: {error}"
 msgstr "שגיאה בניקוי יומנים ישנים: {error}"
 
-#: templates/settings.html:3735
+#: templates/settings.html:3736
 msgid "Token extracted from the pasted page"
 msgstr "האסימון חולץ מהדף שהודבק"
 
-#: templates/settings.html:3737
+#: templates/settings.html:3738
 msgid "Token detected"
 msgstr "האסימון זוהה"
 
-#: templates/settings.html:3739
+#: templates/settings.html:3740
 msgid "Could not detect a valid NPSSO token"
 msgstr "לא ניתן לזהות אסימון NPSSO תקין"
 
-#: templates/settings.html:3751
+#: templates/settings.html:3752
 msgid "Now press Ctrl+V to paste."
 msgstr "עכשיו לחץ על Ctrl+V כדי להדביק."
 
-#: templates/settings.html:3759 templates/settings.html:3839
+#: templates/settings.html:3760 templates/settings.html:3840
 msgid "Saving and connecting..."
 msgstr "שומר ומתחבר..."
 
-#: templates/settings.html:3770 templates/settings.html:3848
+#: templates/settings.html:3771 templates/settings.html:3849
 #, python-format
 msgid "Connected as %(name)s"
 msgstr "מחובר בשם %(name)s"
 
-#: templates/settings.html:3778 templates/settings.html:3852
+#: templates/settings.html:3779 templates/settings.html:3853
 msgid "Connection failed"
 msgstr "החיבור נכשל"
 
-#: templates/settings.html:3780 templates/settings.html:3855
+#: templates/settings.html:3781 templates/settings.html:3856
 #, python-format
 msgid "Error: %(msg)s"
 msgstr "שגיאה: %(msg)s"
 
-#: templates/settings.html:3797
+#: templates/settings.html:3798
 #, python-format
 msgid ""
 "Sony refused your saved NPSSO token on %(date)s. Get a new one with the "
@@ -13347,7 +13382,7 @@ msgstr ""
 "סוני דחתה את אסימון ה-NPSSO ששמרת בתאריך %(date)s. השג אסימון חדש לפי "
 "השלבים שלמטה."
 
-#: templates/settings.html:3800
+#: templates/settings.html:3801
 msgid ""
 "Connected to PSN. RetroDB keeps the sign-in going by itself. You need a "
 "new token only if Sony refuses this one."
@@ -13355,45 +13390,45 @@ msgstr ""
 "מחובר ל-PSN. RetroDB שומר על ההתחברות באופן אוטומטי. תצטרך אסימון חדש רק "
 "אם סוני תדחה את הנוכחי."
 
-#: templates/settings.html:3829
+#: templates/settings.html:3830
 #, python-format
 msgid "Key saved. Connected as %(name)s."
 msgstr "המפתח נשמר. מחובר בשם %(name)s."
 
-#: templates/settings.html:3830
+#: templates/settings.html:3831
 msgid "No key saved."
 msgstr "לא נשמר מפתח."
 
-#: templates/settings.html:3860
+#: templates/settings.html:3861
 msgid "Remove Xbox key"
 msgstr "הסר מפתח Xbox"
 
-#: templates/settings.html:3860
+#: templates/settings.html:3861
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "להסיר את מפתח ה-OpenXBL שלכם? המשחקים וההישגים שייבאתם נשארים."
 
-#: templates/settings.html:3865
+#: templates/settings.html:3866
 msgid "Could not remove the Xbox key."
 msgstr "לא ניתן להסיר את מפתח ה-Xbox."
 
-#: templates/settings.html:3953 templates/settings.html:4000
+#: templates/settings.html:3954 templates/settings.html:4001
 msgid "Avatar updated!"
 msgstr "תמונת הפרופיל עודכנה!"
 
-#: templates/settings.html:3958
+#: templates/settings.html:3959
 #, python-brace-format
 msgid "Upload failed: {error}"
 msgstr "ההעלאה נכשלה: {error}"
 
-#: templates/settings.html:3975
+#: templates/settings.html:3976
 msgid "Avatar removed"
 msgstr "תמונת הפרופיל הוסרה"
 
-#: templates/settings.html:3977 templates/settings.html:3980
+#: templates/settings.html:3978 templates/settings.html:3981
 msgid "Failed to remove avatar"
 msgstr "הסרת תמונת הפרופיל נכשלה"
 
-#: templates/settings.html:4002 templates/settings.html:4005
+#: templates/settings.html:4003 templates/settings.html:4006
 msgid "Failed to save avatar"
 msgstr "שמירת תמונת הפרופיל נכשלה"
 
@@ -15520,11 +15555,6 @@ msgstr ""
 #: templates/_settings_tabs/account.html:250
 msgid "Save My Profile"
 msgstr "שמירת הפרופיל שלי"
-
-#: templates/_settings_tabs/account.html:254
-#: templates/_settings_tabs/account.html:276
-msgid "Change Password"
-msgstr "שנה סיסמה"
 
 #: templates/_settings_tabs/account.html:256
 #: templates/_settings_tabs/account.html:533

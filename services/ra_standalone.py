@@ -158,9 +158,12 @@ def _hand_over(emu, binary: Path, data_dir: Path, rec) -> None:
         new = ss.write_value(new, _field(section, 'LoginTimestamp'), str(int(time.time())))
     new = ss.write_value(new, _field(section, 'Enabled'), 'true')
     new = ss.write_value(new, _field(section, 'ChallengeMode'), 'true' if rec.get('hardcore') else 'false')
+    # Recorded first (PASS-59-362): a crash after the write would otherwise
+    # leave a token nothing takes back. A stale record is harmless, since
+    # sign-out checks the file's username.
+    _record_written(emu['id'], path, record)
     if new != lines:
         ss.write_lines(path, new)
-    _record_written(emu['id'], path, record)
 
 
 def apply_for_launch(game_id) -> None:

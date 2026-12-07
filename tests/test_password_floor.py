@@ -19,6 +19,7 @@ def _setup_client(monkeypatch, tmp_path):
     monkeypatch.setattr(app_module.config, 'BASE_DIR', str(tmp_path))
     monkeypatch.setattr('app.atomic_write_json', lambda *a, **k: None)
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
+    monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
     monkeypatch.setattr('app.settings_manager.save_settings', lambda s: True)
     monkeypatch.setattr(app_module.config, 'ROM_PATH', '', raising=False)
     client = app_module.app.test_client()

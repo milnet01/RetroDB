@@ -215,8 +215,9 @@ def test_screenscraper_passwords_are_masked():
         'screenscraper_devpassword': 'devpass9876',
     })
     assert masked['screenscraper_username'] == 'player1'
-    assert masked['screenscraper_password'] == '***cret'
-    assert masked['screenscraper_devpassword'] == '***9876'
+    # PASS-59-362: passwords show no characters at all.
+    assert masked['screenscraper_password'] == '***'
+    assert masked['screenscraper_devpassword'] == '***'
 
 
 @pytest.mark.parametrize('job_type,params,role,allowed', [

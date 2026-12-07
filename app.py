@@ -693,7 +693,8 @@ def ready_probe():
         return jsonify({'status': 'ready'}), 200
     except Exception as e:
         logger.warning(f"readiness probe failed: {e}")
-        return jsonify({'status': 'not_ready', 'error': str(e)}), 503
+        # The probe is unauthenticated: the text stays in the log (PASS-59-362).
+        return jsonify({'status': 'not_ready', 'error': 'database unavailable'}), 503
 
 
 # Endpoints exempted from first-time-setup redirects and slow-request log noise.
@@ -827,7 +828,9 @@ def validate_csrf():
     """Validate CSRF token on state-changing requests.
 
     Checks the X-CSRF-Token header against the session token for POST/PUT/DELETE.
-    Exempt: login, static files, and GET/HEAD/OPTIONS requests. The setup
+    Exempt: static files, and GET/HEAD/OPTIONS requests. Sign-in is not
+    exempt (PASS-59-361): a cross-site post could sign a browser into an
+    account of the attacker's choosing. The setup
     wizard is not exempt (PASS-59-248): before setup it creates the admin
     with no sign-in, so a cross-site post must not reach it. Its page gets
     the token like every other, and base.html's fetch adds the header.
@@ -840,7 +843,6 @@ def validate_csrf():
     # Exempt endpoints that must work without a CSRF token
     csrf_exempt = {
         'static', 'serve_static_image',
-        'auth.api_login', 'auth.login',
     }
     if request.endpoint in csrf_exempt:
         return
@@ -850,8 +852,45 @@ def validate_csrf():
     if not session_token:
         return jsonify({'success': False, 'error': _('Invalid or missing CSRF token')}), 403
     token = request.headers.get('X-CSRF-Token', '') or request.form.get('_csrf_token', '')
-    if not secrets.compare_digest(token, session_token):
+    # Bytes, so a non-ASCII header is a refusal, not a TypeError (PASS-59-361).
+    if not secrets.compare_digest(token.encode('utf-8', 'surrogateescape'),
+                                  session_token.encode('utf-8', 'surrogateescape')):
         return jsonify({'success': False, 'error': _('Invalid or missing CSRF token')}), 403
+
+
+def _setup_is_done():
+    """Has first-run setup been finished? (PASS-59-360)
+
+    settings.json alone cannot say: a damaged or deleted file reads as
+    defaults, which would reopen the unauthenticated setup wizard. So a
+    settings file that failed to parse counts as done, and so does any
+    account whose password someone chose (setup and every password change
+    clear force_password_change; only the bootstrap admin still has it).
+    """
+    user_settings = settings_manager.load_settings()
+    if user_settings.get('setup_completed') or user_settings.get('rom_path') \
+            or getattr(config, 'ROM_PATH', ''):
+        return True
+    if settings_manager.last_read_failed():
+        return True
+    return _accounts_show_setup_done()
+
+
+def _accounts_show_setup_done():
+    """True when an account has a password someone chose, or the database
+    cannot be read (fail closed). Only the bootstrap admin is still forced
+    to change its password (PASS-59-360)."""
+    import sqlite3 as _sqlite3
+    from contextlib import closing
+    try:
+        with closing(_sqlite3.connect(config.DB_PATH)) as conn:
+            row = conn.execute(
+                "SELECT 1 FROM users WHERE force_password_change = 0 LIMIT 1"
+            ).fetchone()
+    except _sqlite3.Error:
+        # Fail closed: an unreadable database must not open setup.
+        return True
+    return row is not None
 
 
 @app.before_request
@@ -866,11 +905,7 @@ def check_first_time_setup():
         return
     if request.endpoint in _PROBE_ENDPOINTS:
         return
-    # Check if setup has been completed
-    user_settings = settings_manager.load_settings()
-    has_rom_path = bool(user_settings.get('rom_path') or getattr(config, 'ROM_PATH', ''))
-    setup_done = user_settings.get('setup_completed', False)
-    if not setup_done and not has_rom_path:
+    if not _setup_is_done():
         # PASS-59-69: an /api/* caller reads JSON; fetch() would follow the
         # redirect and read the setup page's HTML as a success.
         if request.path.startswith('/api/'):
@@ -1722,11 +1757,7 @@ def help_page():
 def setup_page():
     """First-time setup wizard"""
     from platform_utils import PLATFORM_NAME
-    # Redirect away if setup is already complete
-    user_settings = settings_manager.load_settings()
-    has_rom_path = bool(user_settings.get('rom_path') or getattr(config, 'ROM_PATH', ''))
-    setup_done = user_settings.get('setup_completed', False)
-    if setup_done or has_rom_path:
+    if _setup_is_done():
         return redirect(url_for('dashboard'))
     return render_template('setup.html', setup_mode=True, platform_name=PLATFORM_NAME)
 
@@ -1739,10 +1770,7 @@ def setup_browse_folders():
     Pass 34.1: routed through success()/error(); @handle_api_errors owns
     the unexpected-exception 500 path. No behavioural change.
     """
-    user_settings_check = settings_manager.load_settings()
-    has_rom_path = bool(user_settings_check.get('rom_path') or getattr(config, 'ROM_PATH', ''))
-    setup_done = user_settings_check.get('setup_completed', False)
-    if setup_done or has_rom_path:
+    if _setup_is_done():
         return api_error(_('Setup has already been completed'), 403)
 
     data = request.get_json() or {}
@@ -1777,10 +1805,7 @@ def setup_api():
     Pass 34.1: routed through success()/error(); @handle_api_errors wraps
     unexpected-exception logging.
     """
-    user_settings_check = settings_manager.load_settings()
-    has_rom_path = bool(user_settings_check.get('rom_path') or getattr(config, 'ROM_PATH', ''))
-    setup_done = user_settings_check.get('setup_completed', False)
-    if setup_done or has_rom_path:
+    if _setup_is_done():
         return api_error(_('Setup has already been completed'), 403)
 
     data = json_body()
@@ -1793,9 +1818,13 @@ def setup_api():
 
     # 1. Create admin account if username/password provided
     admin_username = text_field(data, 'admin_username').strip()
-    admin_password = text_field(data, 'admin_password').strip()
+    # PASS-59-360: kept as typed, as sign-in reads it, and both are required,
+    # so setup cannot end with the bootstrap admin/admin still in place.
+    admin_password = text_field(data, 'admin_password')
+    if not admin_username or not admin_password:
+        return api_error(_('Choose an admin username and password'), 400)
     # PASS-59-121: the same 12-character floor as routes/auth.py.
-    if admin_password and len(admin_password) < 12:
+    if len(admin_password) < 12:
         return api_error(_('Password must be at least 12 characters'), 422)
     # Checked before anything is saved (PASS-59-249).
     timezone_name = text_field(data, 'timezone')
@@ -1803,26 +1832,25 @@ def setup_api():
         return api_error(_('Unknown time zone'), 400)
     from contextlib import closing
     import sqlite3 as _sqlite3
-    if admin_username and admin_password:
-        with closing(_sqlite3.connect(config.DB_PATH)) as conn:
-            cursor = conn.cursor()
-            # Update existing admin or create new one
-            cursor.execute("SELECT id FROM users WHERE role = 'admin' LIMIT 1")
-            admin = cursor.fetchone()
-            new_hash = hash_password(admin_password)
-            if admin:
-                cursor.execute("""
-                    UPDATE users SET username = ?, password_hash = ?, force_password_change = 0
-                    WHERE id = ?
-                """, (admin_username, new_hash, admin[0]))
-            else:
-                cursor.execute("""
-                    INSERT INTO users (username, display_name, password_hash, role, force_password_change)
-                    VALUES (?, ?, ?, 'admin', 0)
-                """, (admin_username, admin_username, new_hash))
-                admin_id = cursor.lastrowid
-                cursor.execute("INSERT INTO user_settings (user_id) VALUES (?)", (admin_id,))
-            conn.commit()
+    with closing(_sqlite3.connect(config.DB_PATH)) as conn:
+        cursor = conn.cursor()
+        # Update existing admin or create new one
+        cursor.execute("SELECT id FROM users WHERE role = 'admin' LIMIT 1")
+        admin = cursor.fetchone()
+        new_hash = hash_password(admin_password)
+        if admin:
+            cursor.execute("""
+                UPDATE users SET username = ?, password_hash = ?, force_password_change = 0
+                WHERE id = ?
+            """, (admin_username, new_hash, admin[0]))
+        else:
+            cursor.execute("""
+                INSERT INTO users (username, display_name, password_hash, role, force_password_change)
+                VALUES (?, ?, ?, 'admin', 0)
+            """, (admin_username, admin_username, new_hash))
+            admin_id = cursor.lastrowid
+            cursor.execute("INSERT INTO user_settings (user_id) VALUES (?)", (admin_id,))
+        conn.commit()
 
     # 2. Save paths to settings
     user_settings = settings_manager.load_settings()

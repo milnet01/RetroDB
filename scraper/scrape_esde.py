@@ -40,6 +40,22 @@ def esde_date(raw):
     return source_date(f'{raw[:4]}-{raw[4:6]}-{raw[6:8]}', padded_months=True) or ''
 
 
+# What each destination folder may hold. A gamelist can name any file, and the
+# folders are served to the browser, so a stray .html or .svg must not be
+# copied in (PASS-59-364).
+_ESDE_IMAGE_EXTS = frozenset({'.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'})
+_ESDE_VIDEO_EXTS = frozenset({'.mp4', '.webm', '.mkv', '.avi', '.mov'})
+
+
+def _esde_ext_allowed(dest_folder, ext):
+    """True when `ext` (with its dot, lowercase) is a type `dest_folder` serves."""
+    if dest_folder == 'videos':
+        return ext in _ESDE_VIDEO_EXTS
+    if dest_folder == 'manuals':
+        return ext == '.pdf'
+    return ext in _ESDE_IMAGE_EXTS
+
+
 def _get_esde_gamelists_path():
     # `~/` as typed in Settings means the home folder (PASS-59-247).
     return os.path.expanduser(settings_manager.get_effective_path('esde_gamelists_path', ''))
@@ -878,6 +894,9 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
 
         def copy_media(src_path, dest_folder, stem):
             ext = os.path.splitext(src_path)[1].lower()
+            if not _esde_ext_allowed(dest_folder, ext):
+                logger.warning(f"  Not copying {dest_folder}: {src_path} is not a {dest_folder} file type")
+                return None
             filename = f"{db_game_id}_{stem}{ext}"
             root = STATIC_PATH if dest_folder == 'videos' else IMAGE_PATH
             dest_dir = os.path.join(root, dest_folder)

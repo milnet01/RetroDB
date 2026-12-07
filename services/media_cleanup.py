@@ -6,6 +6,7 @@
 # =============================================================================
 
 import logging
+import math
 import os
 
 import config
@@ -381,6 +382,10 @@ def clean_orphaned_files(files, scan_started_override=None):
     skipped = 0
     freed_size = 0
 
+    # inf or nan would let every file through the guard (PASS-59-364).
+    if scan_started_override is not None and not math.isfinite(scan_started_override):
+        scan_started_override = None
+
     for file_info in files:
         filepath = file_info['path']
         try:
@@ -396,11 +401,15 @@ def clean_orphaned_files(files, scan_started_override=None):
             scan_mtime = file_info.get('mtime')
             scan_started_at = file_info.get('scan_started_at')
             if scan_started_override is not None:
+                # The earlier of the two start times wins: a client value can
+                # tighten the guard but never lift the server's own.
+                guard_time = (scan_started_override if scan_started_at is None
+                              else min(scan_started_override, scan_started_at))
                 # Pass 48.4 — gate on the original preview time directly. The
                 # per-file mtime/scan_started_at were captured by the /clean
                 # re-scan (≈now), so they can't see the preview→clean window;
                 # the preview timestamp can.
-                if stat.st_mtime > scan_started_override:
+                if stat.st_mtime > guard_time:
                     logger.info(
                         f"Skipping orphan candidate (modified since preview): {filepath}"
                     )

@@ -101,7 +101,7 @@ def atomic_write_text(path, text, *, encoding='utf-8', mode=0o644, fsync_dir=Tru
     )
 
 
-def atomic_write_json(path, data, indent=2):
+def atomic_write_json(path, data, indent=2, *, mode=0o600):
     """Write `data` as JSON to `path` atomically.
 
     Writes to a sibling tempfile, fsyncs, then `os.replace()` swaps it into
@@ -127,4 +127,6 @@ def atomic_write_json(path, data, indent=2):
     # distinct tempfile, so the loser's partial write can never surface.
     # json.dumps (not json.dump) so a serialization TypeError fires before any
     # file is touched — preserves the documented Raises contract.
-    atomic_write_text(path, json.dumps(data, indent=indent))
+    # Owner-only by default (PASS-59-362): these files hold API keys and the
+    # ScreenScraper password, and a 0644 rewrite undid an owner's chmod 600.
+    atomic_write_text(path, json.dumps(data, indent=indent), mode=mode)

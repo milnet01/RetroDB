@@ -65,7 +65,11 @@ def api_login():
     """Process login — Pass 24.1: every role now requires a password. The
     prior passwordless branch for editor/viewer was a full authentication
     bypass (anyone hitting /api/login could assume any non-admin identity)."""
-    data = (json_body() if request.is_json else request.form)
+    # PASS-59-361: JSON only, with the CSRF header like every other POST. A
+    # form post is what another site can make a browser send.
+    if not request.is_json:
+        return error(_('No user selected'), code=400)
+    data = json_body()
     user_id = data.get('user_id')
     password = text_field(data, 'password')
     # A user id is a number, or a number sent as text by the login form.
@@ -124,7 +128,7 @@ def api_login():
     # server's secret_key on next response.
     session.clear()
     session['user_id'] = user['id']
-    session['auth_stamp'] = session_stamp(password_hash)
+    session['auth_stamp'] = session_stamp(password_hash, user['session_epoch'])
     session.permanent = True
 
     # Update last login
@@ -154,9 +158,14 @@ def api_login():
     return success(redirect=next_url, csrf_token=_ensure_csrf)
 
 
-@bp.route('/logout')
+@bp.route('/logout', methods=['POST'])
 def logout():
     """Log out current user.
+
+    PASS-59-361: a POST with the CSRF token (another site could sign you out
+    with a GET), and it raises the account's session_epoch, so a copy of
+    the cookie stops working too. That signs the account out on every
+    device (user, 2026-12-07).
 
     Pass 33.6: clear the whole session on logout. The old `session.pop` of
     just `user_id` (and later `oauth_state_xbox` per 31.9) left the CSRF
@@ -165,6 +174,9 @@ def logout():
     atomically; the next request cycles a fresh CSRF token via
     app.py's ensure_csrf_token hook.
     """
+    if g.get('user'):
+        execute("UPDATE users SET session_epoch = COALESCE(session_epoch, 0) + 1 WHERE id = ?",
+                (g.user['id'],))
     session.clear()
     flash(_('You have been logged out'), 'info')
     return redirect(url_for('auth.login'))
@@ -212,7 +224,8 @@ def api_create_user():
     # The admin types the first password; the user replaces it at first
     # sign-in (the force-change flow, as after an admin reset). There is
     # no default password: a fixed one let anyone sign in to a new account.
-    raw_password = text_field(data, 'password').strip()
+    # Kept as typed (PASS-59-360): sign-in does not strip.
+    raw_password = text_field(data, 'password')
     if len(raw_password) < 12:
         return error(_('Password must be at least 12 characters'), code=422, field='password')
     password_hash = hash_password(raw_password)
@@ -310,7 +323,7 @@ def api_delete_user(user_id):
 
     # Can't delete the last admin
     admin_count = query("SELECT COUNT(*) as count FROM users WHERE role = 'admin' AND is_active = 1", one=True)
-    if user['role'] == 'admin' and admin_count['count'] <= 1:
+    if user['role'] == 'admin' and user['is_active'] and admin_count['count'] <= 1:
         return error(_('Cannot delete the last admin user'), code=403)
 
     # Custom avatar file, removed only once the rows are gone.
@@ -525,7 +538,7 @@ def api_change_password():
         return error(_('Password must be at least 12 characters'), code=422, field='password')
 
     # Verify current password
-    user = query("SELECT password_hash FROM users WHERE id = ?", (user_id,), one=True)
+    user = query("SELECT password_hash, session_epoch FROM users WHERE id = ?", (user_id,), one=True)
     if not user or not verify_password(current_password, user['password_hash']):
         record_login_attempt(rl_bucket, False)
         return error(_('Current password is incorrect'), code=403)
@@ -544,7 +557,7 @@ def api_change_password():
     # client can keep POSTing without a GET round-trip.
     session.clear()
     session['user_id'] = user_id
-    session['auth_stamp'] = session_stamp(new_hash)
+    session['auth_stamp'] = session_stamp(new_hash, user['session_epoch'])
     session.permanent = True
     import secrets as _secrets
     session['_csrf_token'] = _secrets.token_hex(32)
@@ -582,7 +595,7 @@ def api_force_change_password():
     # bootstrap cookie cannot be replayed after the password is set.
     session.clear()
     session['user_id'] = user_id
-    session['auth_stamp'] = session_stamp(new_hash)
+    session['auth_stamp'] = session_stamp(new_hash, g.user.get('session_epoch'))
     session.permanent = True
     import secrets as _secrets
     session['_csrf_token'] = _secrets.token_hex(32)

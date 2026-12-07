@@ -144,6 +144,7 @@ def _setup_client(app_module):
 def test_setup_browser_still_hides_hidden_folders(monkeypatch, tree):
     import app as app_module
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
+    monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
     monkeypatch.setattr('app.config.ROM_PATH', '', raising=False)
     monkeypatch.setitem(app_module.app.config, 'TESTING', True)
     rv = _setup_client(app_module).post('/api/setup/browse-folders', json={'path': str(tree)},

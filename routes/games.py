@@ -419,8 +419,11 @@ def game_detail(game_id):
             # Pass 31.8 — the sibling JSON route /api/game/<id>/edit uses
             # @editor_required; this form-POST dispatcher must match it so
             # viewer role can't mutate games by POSTing multipart/form-data.
-            # 'search' is read-only and left unguarded.
             if action in ('apply', 'edit_metadata', 'reset') and not has_permission('edit'):
+                abort(403)
+            # 'search' writes nothing but asks every scraper, spending their
+            # allowance, so it needs the scrape permission (PASS-59-363).
+            if action == 'search' and not has_permission('scrape'):
                 abort(403)
 
             if action == 'search':
@@ -428,7 +431,7 @@ def game_detail(game_id):
                 system_name = game['system_name']
 
                 try:
-                    logger.info(f"Searching for: '{title}' on {system_name}")
+                    logger.info("Searching for: %r on %s", title, system_name)
                     search_results = search_games(title, system_name, limit=10)
 
                     if not search_results:

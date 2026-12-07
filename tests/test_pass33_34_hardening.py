@@ -130,7 +130,9 @@ def test_33_6_logout_clears_session(monkeypatch):
     with client.session_transaction() as sess:
         sess['user_id'] = 1
         sess['unrelated_key'] = 'should be wiped on logout'
-    client.get('/logout', follow_redirects=False)
+        sess['_csrf_token'] = 'tok'
+    # PASS-59-361: sign-out is a POST with the CSRF token.
+    client.post('/logout', headers={'X-CSRF-Token': 'tok'}, follow_redirects=False)
     with client.session_transaction() as sess:
         assert 'user_id' not in sess
         assert 'unrelated_key' not in sess, (

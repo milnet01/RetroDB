@@ -13,7 +13,7 @@ from flask import Blueprint, render_template, request
 from flask_babel import gettext as _
 
 from services.api_helpers import handle_api_errors, success, error
-from services.auth import login_required, admin_required, permission_required
+from services.auth import login_required, admin_required, permission_required, has_permission
 from services.database import query, execute, get_request_db
 from services.emulator_adapters import bios_status
 from services.launch_resolver import _mapping_resolves, _resolve_binary
@@ -63,7 +63,17 @@ def page_emulators_settings():
 @handle_api_errors
 def api_list_emulators():
     rows = query("SELECT * FROM emulators ORDER BY name")
-    return success(emulators=[dict(r) for r in rows if _listed(r)])
+    emulators = [dict(r) for r in rows if _listed(r)]
+    # Server paths and command lines are for those who manage settings
+    # (PASS-59-363).
+    if not has_permission('manage_settings'):
+        for emu in emulators:
+            for key in _SETTINGS_ONLY_FIELDS:
+                emu.pop(key, None)
+    return success(emulators=emulators)
+
+
+_SETTINGS_ONLY_FIELDS = ('binary_path_override', 'args_template', 'extra_args')
 
 
 def _listed(emu) -> bool:

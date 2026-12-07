@@ -144,12 +144,27 @@ def _launch_game(game_id):
     apply_for_launch(game_id)
     ra_standalone.apply_for_launch(game_id)
 
-    # Launch
+    return _spawn(launcher, game_id, ctx)
+
+
+def _spawn(launcher, game_id, ctx):
+    """Start the process; on failure, run the session's end hook at once.
+
+    The hook deletes the run layer, which can hold the RA token, and takes
+    back an FBNeo cheat copy (PASS-59-362). It is safe when nothing started:
+    the game's settings files are unchanged, so there is nothing to keep.
+    """
     try:
         h = launcher.launch(ctx)
     except LauncherError as e:
         # The OS's own text goes to the log; the user gets a translated line.
         logger.warning('Launch of game %s failed: %s', game_id, e)
+        if getattr(ctx, 'on_exit', None) is not None:
+            try:
+                ctx.on_exit()
+            except Exception as hook_error:  # noqa: BLE001 — the 500 below still goes out
+                logger.warning('Clean-up after the failed launch of game %s failed: %s',
+                               game_id, hook_error)
         return error(_('Could not start %(program)s. The server log has the details.',
                        program=ctx.argv[0]), 500)
 

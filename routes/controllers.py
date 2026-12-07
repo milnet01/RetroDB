@@ -12,6 +12,23 @@ from services.database import query, execute
 from services.auth import login_required, editor_required, permission_required
 from services.api_helpers import handle_api_errors, success, error
 
+
+def _parse_release_year(value):
+    """(ok, year): `value` as a whole-number year, or None when absent.
+
+    Anything else (text, a fraction, a list, true) is refused, because the
+    year is later drawn into the page (PASS-59-364).
+    """
+    if value is None or value == '':
+        return True, None
+    if isinstance(value, bool):
+        return False, None
+    if isinstance(value, int):
+        return True, value
+    if isinstance(value, str) and value.strip().isdigit():
+        return True, int(value.strip())
+    return False, None
+
 logger = logging.getLogger(__name__)
 
 bp = Blueprint('controllers', __name__)
@@ -233,12 +250,14 @@ def api_add_controller():
     if not system_ids and data.get('system_id'):
         system_ids = [data.get('system_id')]
     manufacturer = str(data.get('manufacturer') or '').strip() or 'Other'
-    release_year = data.get('release_year')
+    year_ok, release_year = _parse_release_year(data.get('release_year'))
     description = str(data.get('description') or '').strip()
     button_layout = str(data.get('button_layout') or '').strip()
 
     if not name:
         return error(_('Controller name is required'), 400)
+    if not year_ok:
+        return error(_('Release year must be a whole number'), 400)
 
     # Check for duplicates
     existing = query("SELECT id FROM controllers WHERE name = ?", (name,), one=True)
@@ -301,12 +320,14 @@ def api_update_controller(controller_id):
     if not system_ids and data.get('system_id'):
         system_ids = [data.get('system_id')]
     manufacturer = str(data.get('manufacturer') or '').strip() or 'Other'
-    release_year = data.get('release_year')
+    year_ok, release_year = _parse_release_year(data.get('release_year'))
     description = str(data.get('description') or '').strip()
     button_layout = str(data.get('button_layout') or '').strip()
 
     if not name:
         return error(_('Controller name is required'), 400)
+    if not year_ok:
+        return error(_('Release year must be a whole number'), 400)
 
     # Check controller exists
     existing = query("SELECT id FROM controllers WHERE id = ?", (controller_id,), one=True)

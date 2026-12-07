@@ -1,6 +1,24 @@
 - version: 4.0.0
   date: '2026-12-05'
   tags:
+  - type: security
+    label: "设置文件损坏或丢失时，首次运行设置不会再重新打开，并且现在需要管理员名称和密码。密码为 admin 的初始管理员账户只会在全新安装时创建，之后不会再次创建。以空格开头或结尾的密码现在会按你输入的原样保存，所以你始终可以用它登录"
+    en: "First-run setup can no longer open again because the settings file is damaged or missing, and it now needs an admin name and password. The starting admin account, with the password admin, is now made only on a brand-new install, not again later. A password that starts or ends with a space is now kept exactly as typed, so you can always sign in with it"
+  - type: security
+    label: "退出登录现在会真正结束会话：登录 Cookie 的副本会失效，账户会在所有设备上同时退出。登录和退出现在需要页面自己的安全令牌，所以其他网站无法让你登录或退出。已停用的管理员账户现在可以删除，为新用户设置密码的页面也不再说他们在使用默认管理员密码"
+    en: "Signing out now really ends the session: a copy of the sign-in cookie stops working, and the account is signed out on every device at once. Signing in and out now need the page's own security token, so another website cannot sign you in or out. A disabled admin account can now be deleted, and the page that asks a new user for a password no longer says they are using the default admin password"
+  - type: security
+    label: "密钥和密码现在隐藏得更好。保存 API 密钥的设置文件现在只有运行 RetroDB 的账户才能读取。ScreenScraper 密码在“设置”页面完全不显示字符，开发者 ID 也像密钥一样被遮盖。Steam 密钥输入框会隐藏你输入的内容。观看者能看到的失败消息、服务器的就绪检查和日志，不再显示密钥、错误详情、RetroAchievements 用户名或 ScreenScraper 开发者 ID。切换 RetroAchievements 账户现在也会让旧账户退出 DuckStation 和 PCSX2，启动失败的游戏也不再把你的登录令牌留在磁盘上"
+    en: "Keys and passwords are better hidden. The settings files holding API keys can now be read only by the account that runs RetroDB. The ScreenScraper passwords show no characters at all on the Settings page, and the developer ID is masked like a key. The Steam key box hides what you type. Failure messages that viewers can see, the server's ready check and the logs no longer show keys, error details, the RetroAchievements username or the ScreenScraper developer ID. Switching RetroAchievements accounts now signs the old one out of DuckStation and PCSX2 too, and a game that fails to start no longer leaves your sign-in token on disk"
+  - type: security
+    label: "观看者现在不能再从愿望单发起刮削，也不能在游戏页面搜索所有刮削器，这些操作会消耗所有者的刮削器额度，而且他们也看不到模拟器的程序路径和命令行。How Long to Beat 搜索现在每个游戏最多尝试 10 个其他名称"
+    en: "Viewers can no longer start scrapes from the wishlist or search every scraper from a game page, which spent the owner's scraper allowances, and no longer see emulator program paths and command lines. A How Long to Beat search now tries at most 10 other names for a game"
+  - type: security
+    label: "RetroDB 现在会更仔细地检查下载和输入的数据。PlayStation 的奖杯图片和头像只来自公开地址，并有大小限制。图片只会按普通图片类型打开。ES-DE 或 ScreenScraper 指定的文件只有是图片、视频或 PDF 时才会被复制。在 ROM 工具中解压压缩包会在填满磁盘之前停止。模式未知的批量刮削会被拒绝，而不是刮削所有游戏，手柄的发行年份必须是数字"
+    en: "RetroDB now checks downloaded and typed data more carefully. PlayStation trophy pictures and avatars come only from public addresses, with a size limit. Pictures are opened only as ordinary image types. A file that ES-DE or ScreenScraper names is copied only if it is a picture, video or PDF. Unpacking an archive in ROM Tools stops before it can fill the disk. A bulk scrape with an unknown mode is refused instead of scraping every game, and a controller's release year must be a number"
+  - type: security
+    label: "发布版本现在只安装指纹与锁定列表相符的软件包，为应用签名或更新软件包列表的步骤也不再以可修改项目的权限运行软件包代码"
+    en: "Release builds now install only packages whose fingerprints match a locked list, and the steps that sign the app or update the list of packages no longer run package code with permission to change the project"
   - type: fix
     label: "How Long to Beat 查询现在会先找适用于你主机的版本，再找年份最接近的版本。PlayStation 2 版 Altered Beast 以前拿到的是 1988 年街机版的时长，因为该网站以另一个名字 Project Altered Beast 收录 PS2 版；现在 RetroDB 也会读取这些别名。如果有多款同名游戏且没有一款属于你的主机，你可以从列表中选出正确的一款。在 ROM 工具的 HLTB 审核页面上，新的“其他匹配”按钮也会为在那里等待的游戏显示同一个列表。在游戏自己的奖杯页面上，匹配度不再总是显示为 100%，保存后也会保留指向 How Long to Beat 的链接"
     en: "How Long to Beat lookups now find the version of a game for your console, then the one from the nearest year. Altered Beast on PlayStation 2 used to get the 1988 arcade game's times, because the site lists the PS2 game under another name, Project Altered Beast; RetroDB now reads those other names too. When several games share the name and none is on your console, you pick the right one from a list. On a game's own trophies page a match no longer always shows as 100%, and saving it keeps its link to How Long to Beat"

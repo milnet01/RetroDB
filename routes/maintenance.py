@@ -10,6 +10,7 @@ from flask import Blueprint, request, jsonify, render_template
 from flask_babel import gettext as _
 from scraper.service_limits import SCREENSCRAPER
 from services.service_stop_text import stop_sentences
+import math
 import os
 import sys
 import time
@@ -175,6 +176,8 @@ def api_orphaned_media_clean():
         override = float(payload['scan_started_at'])
     except (KeyError, TypeError, ValueError):
         override = None
+    if override is not None and not math.isfinite(override):
+        override = None  # inf or nan would switch the guard off (PASS-59-364)
     deleted, errors, freed_size = clean_orphaned_files(orphaned, scan_started_override=override)
     return success(
         deleted=deleted,

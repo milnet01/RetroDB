@@ -57,7 +57,8 @@ def _validate_image_bytes(raw: bytes) -> bool:
         logger.warning("Pillow not installed — skipping image magic-byte validation")
         return True
     try:
-        with Image.open(io.BytesIO(raw)) as im:
+        from services.image_utils import ALLOWED_IMAGE_FORMATS
+        with Image.open(io.BytesIO(raw), formats=ALLOWED_IMAGE_FORMATS) as im:
             im.verify()
         return True
     except Image.DecompressionBombError as e:

@@ -96,7 +96,9 @@ class TestReadyProbe:
                 assert resp.status_code == 503
                 body = resp.get_json()
                 assert body['status'] == 'not_ready'
-                assert 'DB locked' in body['error']
+                # The probe is unauthenticated: the error text stays in the
+                # log (PASS-59-362).
+                assert 'DB locked' not in body['error']
 
 
 @pytest.fixture

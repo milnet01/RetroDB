@@ -17,6 +17,7 @@ import logging
 from PIL import Image
 
 from config import IMAGE_PATH
+from services.image_utils import ALLOWED_IMAGE_FORMATS
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ def compute_dhash(image_path, hash_size=8):
     Returns a 64-bit integer (for hash_size=8) or None on error.
     """
     try:
-        img = Image.open(image_path).convert('L').resize(
+        img = Image.open(image_path, formats=ALLOWED_IMAGE_FORMATS).convert('L').resize(
             (hash_size + 1, hash_size), Image.LANCZOS
         )
         try:

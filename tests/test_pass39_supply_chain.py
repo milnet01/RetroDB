@@ -229,12 +229,16 @@ class TestPass39_5DependabotLockfileWorkflow:
             "workflow must guard the regen job to dependabot[bot] actor"
         )
 
-        # Permissions narrow but include contents:write for the push.
+        # contents:write only on the job that pushes (PASS-59-365); the
+        # compile job and the workflow default stay read-only.
         perms = cfg.get('permissions', {})
-        assert perms.get('contents') == 'write', (
-            "workflow must request contents:write so it can push the "
+        assert perms.get('contents') == 'read'
+        push_job = cfg.get('jobs', {}).get('push-lockfile', {})
+        assert push_job.get('permissions', {}).get('contents') == 'write', (
+            "push-lockfile must request contents:write so it can push the "
             "regenerated lockfile back to the Dependabot PR branch"
         )
+        assert "dependabot[bot]" in str(push_job.get('if', ''))
 
     def test_pip_compile_invocation_uses_generate_hashes(self):
         """Without --generate-hashes the auto-regen would land an

@@ -27,6 +27,10 @@ logger = logging.getLogger(__name__)
 # Full Re-scrape, and its variant that keeps media already on disk (PASS-59-133).
 FULL_RESCRAPE_MODES = ('full_rescrape', 'full_rescrape_keep_media')
 
+# Every mode a run may have. An unknown one would skip the Fill Missing filter
+# and scrape every game (PASS-59-364).
+VALID_SCRAPE_MODES = ('fill_missing',) + FULL_RESCRAPE_MODES
+
 # The fields whose gap makes Fill Missing scrape a game rather than skip it.
 FILL_MISSING_FIELDS = (
     'description', 'publisher', 'developer', 'genre',
@@ -70,7 +74,11 @@ def clear_outcomes():
 
 
 def record_outcome(job_id, game_id, title, outcome, reason, detail=None):
-    """Note one failed or skipped game and why."""
+    """Note one failed or skipped game and why. The detail is redacted: it
+    is often an exception's text, and viewers can read it (PASS-59-362)."""
+    from services.log_redactor import redact
+    if detail:
+        detail = redact(str(detail))
     _outcomes_sql(
         "INSERT INTO bulk_scrape_outcomes (job_id, game_id, title, outcome, reason, detail, created_at)"
         " VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -276,6 +284,8 @@ class BulkScrapeJob:
 
     def start(self, game_ids, system_id=None, return_url=None, scrape_mode='fill_missing'):
         """Start a new bulk scrape job or queue it if one is running"""
+        if scrape_mode not in VALID_SCRAPE_MODES:
+            return {'success': False, 'error': f'Unknown scrape mode: {scrape_mode!r}'}
         # Get system name before acquiring lock (database access)
         system_name = self._get_system_name(system_id)
 
@@ -1254,6 +1264,7 @@ class BulkScrapeJob:
             with self._lock:
                 self.completed = True
                 self.running = False
-                self.error_message = str(e)
+                from services.log_redactor import redact
+                self.error_message = redact(str(e))
             # Even on error, try to start the next queued job
             self._finish_worker()

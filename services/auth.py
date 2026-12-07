@@ -157,18 +157,26 @@ def needs_rehash(password_hash):
 # USER SESSION MANAGEMENT
 # =============================================================================
 
-def session_stamp(password_hash):
+def session_stamp(password_hash, epoch=0):
     """The sign-in's tie to the password it was made with (PASS-59-248).
 
     Stored in the session at sign-in and checked on every request, so a new
     password, set by the user or reset by an admin, signs every other
     session out. Keyed with the app's secret: the session cookie is signed,
     not encrypted, so it must not carry a bare hash of the password hash.
+
+    The account's session_epoch is mixed in too, and sign-out raises it, so
+    a cookie copied before sign-out stops working on every device
+    (PASS-59-361; user, 2026-12-07: sign out everywhere). Epoch 0 keeps the
+    old stamp, so no one is signed out by the upgrade.
     """
     key = current_app.secret_key
     if isinstance(key, str):
         key = key.encode()
-    return hmac.new(key, (password_hash or '').encode(), hashlib.sha256).hexdigest()
+    msg = password_hash or ''
+    if epoch:
+        msg = f"{msg}\x00{int(epoch)}"
+    return hmac.new(key, msg.encode(), hashlib.sha256).hexdigest()
 
 
 def get_current_user():
@@ -192,8 +200,9 @@ def get_current_user():
         # A session from before the password changed, or from before the
         # stamp existed, is signed out (user, 2026-11-05: one sign-out for
         # everyone at the 4.0.0 update is fine).
-        if user and hmac.compare_digest(session.get('auth_stamp', ''),
-                                        session_stamp(user['password_hash'])):
+        if user and hmac.compare_digest(
+                session.get('auth_stamp', ''),
+                session_stamp(user['password_hash'], user['session_epoch'])):
             return user
     return None
 

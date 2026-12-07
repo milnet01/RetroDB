@@ -53,12 +53,21 @@ def _make_user(name, role='admin', password=PASSWORD):
         conn.close()
 
 
+def _anon_client(app_module):
+    """A signed-out client holding CSRF token 'tok' (sign-in needs it,
+    PASS-59-361)."""
+    client = app_module.app.test_client()
+    with client.session_transaction() as sess:
+        sess['_csrf_token'] = 'tok'
+    return client
+
+
 def _signed_in_client(uid, addr):
     """A real sign-in through /api/login; returns (client, csrf token)."""
     import app as app_module
-    client = app_module.app.test_client()
+    client = _anon_client(app_module)
     r = client.post('/api/login', json={'user_id': uid, 'password': PASSWORD},
-                    environ_base={'REMOTE_ADDR': addr})
+                    headers={'X-CSRF-Token': 'tok'}, environ_base={'REMOTE_ADDR': addr})
     assert r.status_code == 200, r.get_json()
     return client, r.get_json()['csrf_token']
 
@@ -166,6 +175,7 @@ def setup_not_done(monkeypatch):
     import app as app_module
     monkeypatch.setitem(app_module.app.config, 'TESTING', True)
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
+    monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)  # a fresh install (PASS-59-360)
     monkeypatch.setattr(config, 'ROM_PATH', '', raising=False)
     return app_module.app.test_client()
 
@@ -196,8 +206,8 @@ def test_login_rejects_non_text_fields(setup_complete, monkeypatch, body):
     uid = _make_user(f'pass59248-types-{len(str(body))}')
     if body['user_id'] == 1:
         body = dict(body, user_id=uid)
-    r = app_module.app.test_client().post('/api/login', json=body,
-                                          environ_base={'REMOTE_ADDR': '10.59.248.9'})
+    r = _anon_client(app_module).post('/api/login', json=body, headers={'X-CSRF-Token': 'tok'},
+                                      environ_base={'REMOTE_ADDR': '10.59.248.9'})
     assert r.status_code == 400, (r.status_code, r.get_json())
     assert r.get_json()['success'] is False
 
@@ -205,8 +215,8 @@ def test_login_rejects_non_text_fields(setup_complete, monkeypatch, body):
 def test_login_rejects_a_json_list_body(setup_complete, monkeypatch):
     import app as app_module
     monkeypatch.setitem(app_module.app.config, 'TESTING', True)
-    r = app_module.app.test_client().post('/api/login', json=[1, 2],
-                                          environ_base={'REMOTE_ADDR': '10.59.248.10'})
+    r = _anon_client(app_module).post('/api/login', json=[1, 2], headers={'X-CSRF-Token': 'tok'},
+                                      environ_base={'REMOTE_ADDR': '10.59.248.10'})
     assert r.status_code == 400, (r.status_code, r.get_json())
 
 

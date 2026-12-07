@@ -76,6 +76,12 @@ def sign_in(user_id, username, password) -> dict:
     if not username or not password:
         raise SignInError(_('Enter your RetroAchievements username and password.'))
     name, token = _ask_for_token(username, password)
+    # A switch of account takes the old one's token out of the emulators'
+    # files first; sign-out later only knows the new name (PASS-59-362).
+    old = _record(user_id)
+    if old and old.get('username') and old['username'] != name:
+        from services import ra_standalone
+        ra_standalone.sign_out(old['username'])
     platform_tokens.save_tokens(user_id, PLATFORM, {
         'username': name, 'token': token, 'hardcore': status(user_id)['hardcore']})
     return status(user_id)

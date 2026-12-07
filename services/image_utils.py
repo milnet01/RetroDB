@@ -568,6 +568,10 @@ def media_folder(image_type):
     return _MEDIA_FOLDERS.get(image_type, image_type)
 
 
+# The only formats an image may be decoded as. Without this Pillow picks the
+# decoder from the bytes, so an EPS named .png reaches Ghostscript (PASS-59-364).
+ALLOWED_IMAGE_FORMATS = ('JPEG', 'PNG', 'WEBP', 'GIF', 'BMP')
+
 _PIL_FORMAT_FOR_EXT = {
     '.webp': 'WEBP',
     '.jpg':  'JPEG',
@@ -617,7 +621,7 @@ def _ensure_format_matches_extension(path):
         return
 
     try:
-        with Image.open(path) as img:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
             current = (img.format or '').upper()
             if current == target:
                 return
@@ -691,7 +695,7 @@ def _make_responsive_variants(path, image_type):
         return
 
     try:
-        with Image.open(path) as img:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
             img.load()
             src_w, src_h = img.size
             for suffix, target_w in sizes:
@@ -775,7 +779,7 @@ def boxart_srcset(filename, sizes=None, image_type='boxart', existing=None):
     # standardized target height of 1080 implies ~760 w for a 7:10 ratio).
     try:
         from PIL import Image
-        with Image.open(original_path) as img:
+        with Image.open(original_path, formats=ALLOWED_IMAGE_FORMATS) as img:
             orig_w = img.size[0]
     except Image.DecompressionBombError as e:
         logger.warning(f"boxart_srcset: decompression bomb rejected for {original_path} ({e})")
@@ -897,7 +901,7 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
     # table on bulk jobs of 10k boxart. Also sidesteps the Windows file
     # lock when _save_image() rewrites the same path.
     try:
-        with Image.open(path) as src:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as src:
             src.load()
             img = src.copy()
     except Image.DecompressionBombError as e:

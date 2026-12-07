@@ -13,9 +13,10 @@ import logging
 
 from services.database import query
 from services.jobs import bulk_scrape_job
+from services.jobs.bulk_scrape import VALID_SCRAPE_MODES
 from services.game_utils import arcade_search_title, derive_title_from_filename, get_system_type, is_arcade_set
 from services.auth import login_required, editor_required
-from services.api_helpers import handle_api_errors, success, error, job_reply
+from services.api_helpers import handle_api_errors, success, error, job_reply, json_body
 
 logger = logging.getLogger(__name__)
 
@@ -158,7 +159,7 @@ def api_bulk_scrape():
 @handle_api_errors
 def api_bulk_scrape_job_start():
     """Start a new bulk scrape job that runs in the background"""
-    data = request.get_json()
+    data = json_body()
     game_ids = data.get('game_ids', [])
     system_id = data.get('system_id')
     return_url = data.get('return_url')
@@ -166,6 +167,8 @@ def api_bulk_scrape_job_start():
 
     if not game_ids:
         return error(_('No game IDs provided'), code=400)
+    if scrape_mode not in VALID_SCRAPE_MODES:
+        return error(_('Unknown scrape mode'), code=400)
 
     result = bulk_scrape_job.start(game_ids, system_id, return_url, scrape_mode)
     return job_reply(result)

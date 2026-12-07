@@ -93,7 +93,10 @@
                             </div>
                         </div>
                     </div>
-                    <a href="{{ url_for('auth.logout') }}" class="user-logout-btn" title="{{ _('Logout') }}" aria-label="{{ _('Logout') }}">🚪</a>
+                    <form method="post" action="{{ url_for('auth.logout') }}" class="user-logout-form">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="user-logout-btn" title="{{ _('Logout') }}" aria-label="{{ _('Logout') }}">🚪</button>
+                    </form>
                 </div>
                 {# PASS-53-1 — global search; behaviour in static/js/global-search.js. #}
                 <div class="global-search" role="search">
@@ -380,8 +383,18 @@
             const _origFetch = window.fetch;
             window.fetch = function(url, options) {
                 options = options || {};
-                const method = (options.method || 'GET').toUpperCase();
-                if (method !== 'GET' && method !== 'HEAD') {
+                // PASS-59-361: the method may be on a Request object, and the
+                // token goes only to this site, never to another origin.
+                const isRequest = (typeof Request !== 'undefined') && url instanceof Request;
+                const method = (options.method || (isRequest ? url.method : 'GET')).toUpperCase();
+                let sameOrigin = false;
+                try {
+                    sameOrigin = new URL(isRequest ? url.url : String(url), window.location.href).origin === window.location.origin;
+                } catch (e) { sameOrigin = false; }
+                if (isRequest && !options.headers && method !== 'GET' && method !== 'HEAD' && sameOrigin) {
+                    options.headers = new Headers(url.headers);
+                }
+                if (method !== 'GET' && method !== 'HEAD' && sameOrigin) {
                     options.headers = options.headers || {};
                     // Support both Headers object and plain object
                     if (options.headers instanceof Headers) {

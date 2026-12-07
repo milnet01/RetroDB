@@ -188,7 +188,7 @@ class TestSessionRotationOnLogin:
         login that succeeds (user lookup and password check stubbed) and
         check the planted key is gone and the real user is signed in."""
         import routes.auth as auth_mod
-        user = {'id': 7, 'password_hash': 'stub-hash', 'role': 'editor'}
+        user = {'id': 7, 'password_hash': 'stub-hash', 'role': 'editor', 'session_epoch': 0}
         monkeypatch.setattr(auth_mod, 'rate_limit_login', lambda ip: True)
         monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: user)
         monkeypatch.setattr(auth_mod, 'verify_password', lambda pw, h: True)
@@ -196,7 +196,9 @@ class TestSessionRotationOnLogin:
         monkeypatch.setattr(auth_mod, 'execute', lambda *a, **k: None)
         with anon_client.session_transaction() as sess:
             sess['leftover_pre_login'] = 'attacker-planted'
-        resp = anon_client.post('/api/login', json={'user_id': 7, 'password': 'pw'})
+            sess['_csrf_token'] = 'tok'
+        resp = anon_client.post('/api/login', json={'user_id': 7, 'password': 'pw'},
+                                headers={'X-CSRF-Token': 'tok'})
         assert resp.status_code == 200, resp.get_data(as_text=True)[:200]
         with anon_client.session_transaction() as sess:
             assert 'leftover_pre_login' not in sess, "planted key survived login"

@@ -45,7 +45,9 @@ _PATTERNS = [
     # (RA username: ?z=USER) — single-character names that the previous
     # rule didn't cover. Same `[?&]` boundary so `?z=...` matches but
     # `?fancy=...` and `?lazy=...` don't.
-    (re.compile(r'([?&](?:apikey|api_key|key|token|auth|pwd|password|devpassword|sspassword|ssid|y|z)=)([^&\s"\']+)', re.IGNORECASE), r'\1<redacted>'),
+    # PASS-59-362 — added `u` (the RA username in ra_sync's API calls) and
+    # `devid` (ScreenScraper's developer id).
+    (re.compile(r'([?&](?:apikey|api_key|key|token|auth|pwd|password|devid|devpassword|sspassword|ssid|u|y|z)=)([^&\s"\']+)', re.IGNORECASE), r'\1<redacted>'),
     # Raw "X-Auth: ..." / "X-API-Key: ..." header styles
     (re.compile(r'(X-(?:Auth|API-Key|Session-Token)[^:]*:\s*)\S+', re.IGNORECASE), r'\1<redacted>'),
     # Pass 24.8 — bare long tokens in sensitive-field contexts.

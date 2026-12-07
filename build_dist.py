@@ -309,9 +309,11 @@ def _cpu_build_python(base_dir):
 
     The venv lives under STAGING_DIR (outside the project tree, so it never
     leaks into a source ZIP) and is reused across runs. Delete it to force a
-    clean rebuild. requirements.txt (not the hash-pinned lock) is used so the
-    resolver can pick the host platform's CPU wheels — this is a convenience
-    binary, not the hash-attested source release.
+    clean rebuild. Everything comes from hash-pinned locks, so the signed
+    bundle carries only checked packages (PASS-59-365): requirements.lock for
+    the app and requirements-build.lock for PyInstaller and its dependencies.
+    Both are compiled --universal, so each OS finds its own wheels' hashes.
+    The venv's own pip is not upgraded: an upgrade would be an unhashed install.
     """
     venv_dir = os.path.join(STAGING_DIR, '.cpu-build-venv')
     bin_dir = 'Scripts' if os.name == 'nt' else 'bin'
@@ -322,10 +324,10 @@ def _cpu_build_python(base_dir):
         subprocess.run([sys.executable, '-m', 'venv', venv_dir], check=True)
 
     print("  Installing CPU deps (vanilla onnxruntime) + PyInstaller into venv …")
-    subprocess.run([py, '-m', 'pip', 'install', '--upgrade', '--quiet', 'pip'], check=True)
     subprocess.run(
-        [py, '-m', 'pip', 'install', '--quiet', '-r',
-         os.path.join(base_dir, 'requirements.txt'), 'pyinstaller'],
+        [py, '-m', 'pip', 'install', '--quiet', '--require-hashes',
+         '-r', os.path.join(base_dir, 'requirements.lock'),
+         '-r', os.path.join(base_dir, 'requirements-build.lock')],
         check=True,
     )
     return py

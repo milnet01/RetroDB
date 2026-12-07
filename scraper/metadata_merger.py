@@ -211,6 +211,16 @@ _MEDIA_EXTS = frozenset({
 })
 
 
+def _safe_ext(fmt, default):
+    """A media format string from a remote reply as a file extension (no dot).
+
+    Only the extensions in _MEDIA_EXTS pass; anything else, including a value
+    holding a slash or a dot, becomes `default` (PASS-59-364).
+    """
+    ext = str(fmt or '').strip().lstrip('.').lower()
+    return ext if ext in _MEDIA_EXTS else default
+
+
 def _url_ext(url, default):
     """The media file extension (no dot) a URL's path names, else `default`."""
     from urllib.parse import urlparse
@@ -1336,7 +1346,7 @@ def _pick_media(medias, types, default_ext, own_region):
     """The (url, format) of the entry of `types` nearest the game's region."""
     matches = [m for m in medias if m.get('type') in types and m.get('url')]
     for m in by_region(matches, own_region):
-        return m['url'], m.get('format', default_ext)
+        return m['url'], _safe_ext(m.get('format'), default_ext)
     return None, default_ext
 
 
@@ -1651,7 +1661,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
         _ss_candidates.append((_u, _url_ext(_u, 'png')))
     for m in medias:
         if m.get('type') == 'ss' and m.get('url'):
-            _ss_candidates.append((m['url'], m.get('format', 'png')))
+            _ss_candidates.append((m['url'], _safe_ext(m.get('format'), 'png')))
     # Four shots and the title screen, which keeps its place in the five.
     _ss_candidates = _ss_candidates[:4]
     _title_url, _title_ext = _pick_media(medias, ('sstitle',), 'png', own_region)
@@ -1689,7 +1699,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                 if m.get('type') == 'fanart':
                     fanart_url = m.get('url')
                     if fanart_url:
-                        ext = m.get('format', 'jpg')
+                        ext = _safe_ext(m.get('format'), 'jpg')
                         break
             else:
                 ext = 'jpg'

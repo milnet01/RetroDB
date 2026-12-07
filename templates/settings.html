@@ -2312,7 +2312,8 @@ function formatResetTime(value) {
         }
         return t({{ _('Resets: {when}')|tojson }}, {when: date.toISOString().slice(0, 16).replace('T', ' ')});
     }
-    return String(value);
+    // An upstream reply's own text: escaped, as it reaches innerHTML (PASS-59-364).
+    return escapeHtml(String(value));
 }
 
 function getUsageColor(remaining, max) {

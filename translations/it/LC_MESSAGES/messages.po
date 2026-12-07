@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-06 20:20+0200\n"
+"POT-Creation-Date: 2026-12-07 14:35+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:711
+#: app.py:712
 msgid "Not found"
 msgstr "Non trovato"
 
-#: app.py:721
+#: app.py:722
 msgid "Internal server error"
 msgstr "Errore interno del server"
 
-#: app.py:737
+#: app.py:738
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -38,155 +38,160 @@ msgstr ""
 "volta. Gli operatori possono aumentare il limite totale tramite "
 "RETRODB_MAX_UPLOAD_MB."
 
-#: app.py:768
+#: app.py:769
 msgid "Too many requests. Please wait and try again."
 msgstr "Troppe richieste. Attendi e riprova."
 
-#: app.py:851 app.py:854
+#: app.py:853 app.py:858
 msgid "Invalid or missing CSRF token"
 msgstr "Token CSRF non valido o mancante"
 
-#: app.py:878
+#: app.py:906
 msgid "Setup required"
 msgstr "Configurazione richiesta"
 
-#: app.py:899
+#: app.py:927
 msgid "Password change required"
 msgstr "Cambio password richiesto"
 
-#: app.py:1433
+#: app.py:1461
 msgid "RetroAchievements refresh"
 msgstr "Aggiornamento di RetroAchievements"
 
-#: app.py:1434
+#: app.py:1462
 msgid "RetroAchievements sync"
 msgstr "Sincronizzazione di RetroAchievements"
 
-#: app.py:1435
+#: app.py:1463
 msgid "PSN trophy refresh"
 msgstr "Aggiornamento dei trofei PSN"
 
-#: app.py:1436
+#: app.py:1464
 msgid "Steam achievement sync"
 msgstr "Sincronizzazione degli obiettivi Steam"
 
-#: app.py:1437
+#: app.py:1465
 msgid "Xbox achievement sync"
 msgstr "Sincronizzazione degli obiettivi Xbox"
 
-#: app.py:1438
+#: app.py:1466
 msgid "HLTB bulk lookup"
 msgstr "Ricerca HLTB in blocco"
 
-#: app.py:1439
+#: app.py:1467
 msgid "Alternate titles backfill"
 msgstr "Recupero dei titoli alternativi"
 
-#: app.py:1440 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: app.py:1468 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
 #: templates/mame_names.html:34 templates/rom_tools_hub.html:370
 msgid "MAME Names"
 msgstr "MAME Names"
 
-#: app.py:1441
+#: app.py:1469
 msgid "Box and manual region fix"
 msgstr "Correzione della regione di scatola e manuale"
 
-#: app.py:1442
+#: app.py:1470
 msgid "AI fill run"
 msgstr "Esecuzione di Riempimento AI"
 
-#: app.py:1445 services/js_i18n_strings.py:1194 templates/analytics.html:638
-#: templates/base.html:1191 templates/local_trophy_detail.html:221
+#: app.py:1473 services/js_i18n_strings.py:1194 templates/analytics.html:638
+#: templates/base.html:1204 templates/local_trophy_detail.html:221
 #: templates/local_trophy_detail.html:225
 msgid "Unknown"
 msgstr "Sconosciuto"
 
-#: app.py:1447
+#: app.py:1475
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr ""
 "La scansione in blocco di %(system)s è stata interrotta "
 "(%(current)s/%(total)s completati)"
 
-#: app.py:1452
+#: app.py:1480
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "La scansione di massa di %(system)s è stata messa in coda (%(num)s gioco)"
 msgstr[1] "La scansione di massa di %(system)s è stata messa in coda (%(num)s giochi)"
 
-#: app.py:1456
+#: app.py:1484
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s è stato interrotto"
 
-#: app.py:1458
+#: app.py:1486
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s è stato messo in coda"
 
-#: app.py:1470 services/js_i18n_strings.py:1058
+#: app.py:1498 services/js_i18n_strings.py:1058
 #: templates/archive_scanner.html:1630 templates/dashboard.html:1144
 #: templates/dashboard.html:1149 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "Riprendi"
 
-#: app.py:1470 templates/ss_region_repair.html:109
+#: app.py:1498 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "Avvia"
 
-#: app.py:1538 app.py:1558
+#: app.py:1566 app.py:1586
 msgid "Job not found or already handled"
 msgstr "Attività non trovata o già gestita"
 
-#: app.py:1552
+#: app.py:1580
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "Nessun gestore per il tipo di attività '%(type)s'"
 
-#: app.py:1555 app.py:1589 services/auth.py:320
+#: app.py:1583 app.py:1617 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "Non hai il permesso di eseguire questa azione"
 
-#: app.py:1566
+#: app.py:1594
 msgid "Could not resume job — handler returned false"
 msgstr "Impossibile riprendere l'attività: il gestore ha restituito false"
 
-#: app.py:1602
+#: app.py:1630
 msgid "No games in library"
 msgstr "Nessun gioco nella libreria"
 
-#: app.py:1746 app.py:1784
+#: app.py:1767 app.py:1802
 msgid "Setup has already been completed"
 msgstr "La configurazione è già stata completata"
 
-#: app.py:1768 routes/settings.py:539 routes/tools.py:373
+#: app.py:1789 routes/settings.py:539 routes/tools.py:376
 msgid "Permission denied"
 msgstr "Autorizzazione negata"
 
-#: app.py:1788 routes/collections.py:209 routes/collections.py:290
-#: routes/collections.py:459 routes/collections.py:706
+#: app.py:1806 routes/collections.py:209 routes/collections.py:290
+#: routes/collections.py:459 routes/collections.py:709
 msgid "No data provided"
 msgstr "Nessun dato fornito"
 
-#: app.py:1792
+#: app.py:1810
 msgid "You must accept the license and terms before completing setup"
 msgstr ""
 "Devi accettare la licenza e i termini prima di completare la "
 "configurazione"
 
-#: app.py:1799 routes/auth.py:217 routes/auth.py:275 routes/auth.py:525
-#: routes/auth.py:571 templates/force_change_password.html:49
+#: app.py:1818
+#, fuzzy
+msgid "Choose an admin username and password"
+msgstr "Scegli una password sicura"
+
+#: app.py:1821 routes/auth.py:230 routes/auth.py:288 routes/auth.py:538
+#: routes/auth.py:584 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:478
 msgid "Password must be at least 12 characters"
 msgstr "La password deve contenere almeno 12 caratteri"
 
-#: app.py:1803
+#: app.py:1825
 msgid "Unknown time zone"
 msgstr "Fuso orario sconosciuto"
 
-#: app.py:1891
+#: app.py:1912
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -203,15 +208,15 @@ msgid "System not found or has no achievement games"
 msgstr "Sistema non trovato o senza giochi con obiettivi"
 
 #: routes/achievements.py:177 routes/achievements.py:468
-#: routes/bonus_discs.py:276 routes/bulk_scrape.py:48 routes/cheats.py:32
+#: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
-#: routes/emulators.py:315 routes/emulators.py:329 routes/games.py:407
-#: routes/games.py:986 routes/games.py:1105 routes/games.py:1195
+#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
+#: routes/games.py:989 routes/games.py:1108 routes/games.py:1198
 #: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
 #: routes/games_media.py:156 routes/games_media.py:207
-#: routes/games_media.py:240 routes/launch.py:259 routes/reports.py:709
-#: routes/reports.py:850 routes/trophies.py:1337 services/cheats.py:1063
-#: services/hltb_service.py:210
+#: routes/games_media.py:240 routes/launch.py:274 routes/reports.py:709
+#: routes/reports.py:850 routes/trophies.py:1340 services/cheats.py:1063
+#: services/hltb_service.py:214
 msgid "Game not found"
 msgstr "Gioco non trovato"
 
@@ -235,8 +240,8 @@ msgstr "RetroAchievements non configurato"
 msgid "Could not fetch achievement data"
 msgstr "Impossibile recuperare i dati degli obiettivi"
 
-#: routes/achievements.py:338 routes/controllers.py:437
-#: routes/controllers.py:489 routes/museum.py:383 routes/museum.py:480
+#: routes/achievements.py:338 routes/controllers.py:458
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
 #: routes/museum.py:551 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "Sistema non trovato"
@@ -268,7 +273,7 @@ msgid "Official name"
 msgstr "Nome ufficiale"
 
 #: routes/ai_fill_bulk.py:38 templates/_modals/edit_modal.html:348
-#: templates/base.html:1347
+#: templates/base.html:1360
 msgid "Game Description"
 msgstr "Descrizione del gioco"
 
@@ -277,7 +282,7 @@ msgstr "Descrizione del gioco"
 #: templates/_settings_tabs/data.html:21 templates/_settings_tabs/data.html:98
 #: templates/achievement_game.html:241 templates/all_games.html:72
 #: templates/analytics.html:536 templates/analytics.html:2516
-#: templates/base.html:928 templates/base.html:1141
+#: templates/base.html:941 templates/base.html:1154
 #: templates/compare_games.html:73 templates/dashboard.html:390
 #: templates/game_detail.html:349 templates/local_trophy_detail.html:100
 #: templates/psn_trophy_detail.html:96 templates/psn_trophy_detail.html:264
@@ -291,8 +296,8 @@ msgstr "Genere"
 #: templates/_bulk_edit_modal.html:67 templates/_modals/edit_modal.html:99
 #: templates/_settings_tabs/data.html:102 templates/achievement_game.html:87
 #: templates/all_games.html:81 templates/analytics.html:537
-#: templates/analytics.html:2516 templates/base.html:926
-#: templates/base.html:1127 templates/compare_games.html:70
+#: templates/analytics.html:2516 templates/base.html:939
+#: templates/base.html:1140 templates/compare_games.html:70
 #: templates/game_detail.html:339 templates/local_trophy_detail.html:94
 #: templates/psn_trophy_detail.html:90 templates/reports.html:1182
 #: templates/settings.html:1393 templates/steam_achievement_game.html:84
@@ -304,8 +309,8 @@ msgstr "Sviluppatore"
 #: templates/_bulk_edit_modal.html:53 templates/_modals/edit_modal.html:94
 #: templates/_settings_tabs/data.html:101 templates/achievement_game.html:81
 #: templates/all_games.html:78 templates/analytics.html:538
-#: templates/analytics.html:2516 templates/base.html:927
-#: templates/base.html:1123 templates/compare_games.html:71
+#: templates/analytics.html:2516 templates/base.html:940
+#: templates/base.html:1136 templates/compare_games.html:71
 #: templates/game_detail.html:329 templates/game_detail.html:825
 #: templates/local_trophy_detail.html:88 templates/psn_trophy_detail.html:84
 #: templates/reports.html:1182 templates/settings.html:1392
@@ -316,37 +321,37 @@ msgstr "Editore"
 
 #: routes/ai_fill_bulk.py:42 templates/_modals/edit_modal.html:72
 #: templates/_modals/filter_modal.html:14 templates/analytics.html:539
-#: templates/analytics.html:2516 templates/base.html:1106
+#: templates/analytics.html:2516 templates/base.html:1119
 #: templates/compare_games.html:72
 msgid "Release Date"
 msgstr "Data di uscita"
 
-#: routes/ai_fill_bulk.py:43 templates/base.html:930
+#: routes/ai_fill_bulk.py:43 templates/base.html:943
 #: templates/game_detail.html:367
 msgid "Release dates"
 msgstr "Date di uscita"
 
 #: routes/ai_fill_bulk.py:44 templates/_modals/edit_modal.html:104
-#: templates/base.html:1131
+#: templates/base.html:1144
 msgid "Copies sold"
 msgstr "Copie vendute"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:112
 #: templates/_modals/edit_modal.html:137 templates/achievement_game.html:271
-#: templates/all_games.html:84 templates/base.html:1157
+#: templates/all_games.html:84 templates/base.html:1170
 #: templates/compare_games.html:76 templates/game_detail.html:268
 #: templates/system_games.html:75
 msgid "Players"
 msgstr "Giocatori"
 
 #: routes/ai_fill_bulk.py:46 templates/_modals/edit_modal.html:126
-#: templates/_settings_tabs/data.html:61 templates/base.html:1149
+#: templates/_settings_tabs/data.html:61 templates/base.html:1162
 msgid "Play Modes"
 msgstr "Modalità di gioco"
 
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:106
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
-#: templates/analytics.html:2516 templates/base.html:1114
+#: templates/analytics.html:2516 templates/base.html:1127
 #: templates/compare_games.html:75 templates/game_detail.html:822
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1390
@@ -354,42 +359,42 @@ msgid "Region"
 msgstr "Regione"
 
 #: routes/ai_fill_bulk.py:48 templates/_modals/edit_modal.html:44
-#: templates/base.html:1081
+#: templates/base.html:1094
 msgid "Franchise / Series"
 msgstr "Franchise / Serie"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
-#: templates/base.html:1092 templates/compare_games.html:96
+#: templates/base.html:1105 templates/compare_games.html:96
 #: templates/game_detail.html:582
 msgid "Similar Games"
 msgstr "Giochi simili"
 
 #: routes/ai_fill_bulk.py:50 templates/_modals/edit_modal.html:222
-#: templates/base.html:1221
+#: templates/base.html:1234
 msgid "Platform Availability"
 msgstr "Disponibilità sulle piattaforme"
 
 #: routes/ai_fill_bulk.py:51 templates/_modals/edit_modal.html:195
-#: templates/base.html:1202 templates/compare_games.html:91
+#: templates/base.html:1215 templates/compare_games.html:91
 msgid "Controller Support"
 msgstr "Supporto controller"
 
 #: routes/ai_fill_bulk.py:52 templates/_modals/edit_modal.html:211
-#: templates/_settings_tabs/data.html:71 templates/base.html:1213
+#: templates/_settings_tabs/data.html:71 templates/base.html:1226
 #: templates/compare_games.html:92
 msgid "Save Type"
 msgstr "Tipo di salvataggio"
 
 #: routes/ai_fill_bulk.py:53 templates/_bulk_edit_modal.html:118
 #: templates/_modals/edit_modal.html:154 templates/_settings_tabs/data.html:31
-#: templates/base.html:1161
+#: templates/base.html:1174
 msgid "Game Structure"
 msgstr "Struttura di gioco"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:135
 #: templates/_modals/edit_modal.html:167 templates/_settings_tabs/data.html:41
 #: templates/all_games.html:87 templates/analytics.html:200
-#: templates/base.html:1169 templates/compare_games.html:78
+#: templates/base.html:1182 templates/compare_games.html:78
 #: templates/system_games.html:78
 msgid "Perspective"
 msgstr "Prospettiva"
@@ -397,7 +402,7 @@ msgstr "Prospettiva"
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:151
 #: templates/_modals/edit_modal.html:178 templates/_settings_tabs/data.html:51
 #: templates/all_games.html:90 templates/analytics.html:208
-#: templates/base.html:1177 templates/compare_games.html:79
+#: templates/base.html:1190 templates/compare_games.html:79
 #: templates/system_games.html:81
 msgid "Dimension"
 msgstr "Dimensione"
@@ -407,7 +412,7 @@ msgid "Campaign"
 msgstr "Campagna"
 
 #: routes/ai_fill_bulk.py:57 templates/_modals/edit_modal.html:61
-#: templates/base.html:1096
+#: templates/base.html:1109
 msgid "Edition"
 msgstr "Edizione"
 
@@ -450,135 +455,135 @@ msgstr "Un passaggio di Riempimento AI è già in corso."
 msgid "No AI fill run to cancel."
 msgstr "Nessun passaggio di Riempimento AI da annullare."
 
-#: routes/auth.py:73 routes/auth.py:81
+#: routes/auth.py:71 routes/auth.py:77 routes/auth.py:85
 msgid "No user selected"
 msgstr "Nessun utente selezionato"
 
-#: routes/auth.py:78
+#: routes/auth.py:82
 msgid "Too many login attempts. Please try again later."
 msgstr "Troppi tentativi di accesso. Riprova più tardi."
 
-#: routes/auth.py:87 routes/auth.py:241 routes/auth.py:305
+#: routes/auth.py:91 routes/auth.py:254 routes/auth.py:318
 msgid "User not found"
 msgstr "Utente non trovato"
 
-#: routes/auth.py:97
+#: routes/auth.py:101
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr ""
 "Questo account non ha una password impostata. Chiedi a un amministratore "
 "di impostarne una."
 
-#: routes/auth.py:101
+#: routes/auth.py:105
 msgid "Password required"
 msgstr "Password richiesta"
 
-#: routes/auth.py:104
+#: routes/auth.py:108
 msgid "Invalid password"
 msgstr "Password non valida"
 
-#: routes/auth.py:169
+#: routes/auth.py:181
 msgid "You have been logged out"
 msgstr "Sei stato disconnesso"
 
-#: routes/auth.py:202
+#: routes/auth.py:214
 msgid "Username is required"
 msgstr "Il nome utente è obbligatorio"
 
-#: routes/auth.py:205
+#: routes/auth.py:217
 msgid "Invalid role"
 msgstr "Ruolo non valido"
 
-#: routes/auth.py:210
+#: routes/auth.py:222
 msgid "Username already exists"
 msgstr "Il nome utente esiste già"
 
-#: routes/auth.py:230
+#: routes/auth.py:243
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "Utente \"%(name)s\" creato con successo"
 
-#: routes/auth.py:252
+#: routes/auth.py:265
 msgid "The last admin must stay an active admin"
 msgstr "L'ultimo amministratore deve restare un amministratore attivo"
 
-#: routes/auth.py:309
+#: routes/auth.py:322
 msgid "Cannot delete your own account"
 msgstr "Impossibile eliminare il proprio account"
 
-#: routes/auth.py:314
+#: routes/auth.py:327
 msgid "Cannot delete the last admin user"
 msgstr "Impossibile eliminare l'ultimo utente amministratore"
 
-#: routes/auth.py:376 routes/auth.py:501 routes/auth.py:558
+#: routes/auth.py:389 routes/auth.py:514 routes/auth.py:571
 msgid "Not logged in"
 msgstr "Non hai effettuato l'accesso"
 
-#: routes/auth.py:414
+#: routes/auth.py:427
 msgid "Only people who can scrape choose these languages."
 msgstr "Solo chi può eseguire scansioni sceglie queste lingue."
 
-#: routes/auth.py:418
+#: routes/auth.py:431
 msgid "Invalid language"
 msgstr "Lingua non valida"
 
-#: routes/auth.py:425
+#: routes/auth.py:438
 msgid "Steam ID must be the number, not a profile name."
 msgstr "L'ID Steam deve essere il numero, non un nome del profilo."
 
-#: routes/auth.py:434
+#: routes/auth.py:447
 msgid "Invalid locale"
 msgstr "Lingua non valida"
 
-#: routes/auth.py:439
+#: routes/auth.py:452
 msgid "Invalid theme"
 msgstr "Tema non valido"
 
-#: routes/auth.py:444 routes/auth.py:449
+#: routes/auth.py:457 routes/auth.py:462
 msgid "Invalid value"
 msgstr "Valore non valido"
 
-#: routes/auth.py:457
+#: routes/auth.py:470
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "I tempi delle notifiche devono essere secondi interi da 1 a 60."
 
-#: routes/auth.py:465
+#: routes/auth.py:478
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Cartella trofei RPCS3 non valida: %(reason)s"
 
-#: routes/auth.py:513
+#: routes/auth.py:526
 msgid "Too many attempts. Please try again later."
 msgstr "Troppi tentativi. Riprova più tardi."
 
-#: routes/auth.py:520 routes/auth.py:567
+#: routes/auth.py:533 routes/auth.py:580
 msgid "New password is required"
 msgstr "La nuova password è obbligatoria"
 
-#: routes/auth.py:531
+#: routes/auth.py:544
 msgid "Current password is incorrect"
 msgstr "La password attuale non è corretta"
 
-#: routes/auth.py:561
+#: routes/auth.py:574
 msgid "Password change not required"
 msgstr "Cambio password non necessario"
 
-#: routes/auth.py:615
+#: routes/auth.py:628
 msgid "No file provided"
 msgstr "Nessun file fornito"
 
-#: routes/auth.py:619 routes/museum.py:792
+#: routes/auth.py:632 routes/museum.py:792
 msgid "No file selected"
 msgstr "Nessun file selezionato"
 
-#: routes/auth.py:624
+#: routes/auth.py:637
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Tipo di file non valido. Consentiti: jpg, png, gif, webp"
 
-#: routes/auth.py:629
+#: routes/auth.py:642
 msgid "File too large. Maximum size is 2MB"
 msgstr "File troppo grande. La dimensione massima è 2MB"
 
-#: routes/auth.py:644
+#: routes/auth.py:657
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -586,7 +591,7 @@ msgstr ""
 "Il caricamento degli avatar richiede Pillow; chiedi all'operatore di "
 "installare i requisiti del progetto."
 
-#: routes/auth.py:660 routes/museum.py:824
+#: routes/auth.py:673 routes/museum.py:824
 msgid "Invalid image file"
 msgstr "File immagine non valido"
 
@@ -606,25 +611,25 @@ msgstr "Il disco bonus e il gioco principale devono essere nello stesso sistema"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Un disco bonus è collegato a un gioco principale, un solo livello"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1473
-#: routes/games.py:1521 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1476
+#: routes/games.py:1524 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1047
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:174 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:225 routes/scraper.py:213 routes/scraper.py:579
-#: routes/scraper.py:970 routes/settings.py:330 routes/settings.py:354
+#: routes/scrape_logs.py:225 routes/scraper.py:219 routes/scraper.py:586
+#: routes/scraper.py:977 routes/settings.py:330 routes/settings.py:354
 #: routes/settings.py:442 routes/settings.py:524 routes/settings.py:553
 #: routes/settings.py:597 routes/settings.py:610 routes/settings.py:646
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:581 routes/trophies.py:779 routes/trophies.py:827
-#: routes/trophies.py:1628 routes/trophies.py:1652 routes/trophies.py:1697
-#: routes/trophies.py:1725 routes/trophies.py:1767 routes/trophies.py:1834
+#: routes/trophies.py:582 routes/trophies.py:780 routes/trophies.py:828
+#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
+#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Si è verificato un errore interno"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
-#: routes/controllers.py:229 routes/controllers.py:297
-#: routes/controllers.py:431 routes/controllers.py:483 routes/settings.py:234
+#: routes/controllers.py:246 routes/controllers.py:316
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:234
 #: routes/settings.py:479 routes/settings.py:563 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Il corpo della richiesta deve essere un oggetto JSON"
@@ -637,21 +642,26 @@ msgstr "bonus_id o parent_id mancante"
 msgid "Missing game_id"
 msgstr "game_id mancante"
 
-#: routes/bulk_scrape.py:37
+#: routes/bulk_scrape.py:38
 msgid "No game ID provided"
 msgstr "Nessun ID gioco fornito"
 
-#: routes/bulk_scrape.py:147
+#: routes/bulk_scrape.py:148
 msgid "Failed to apply metadata"
 msgstr "Impossibile applicare i metadati"
 
-#: routes/bulk_scrape.py:149
+#: routes/bulk_scrape.py:150
 msgid "No matches found"
 msgstr "Nessuna corrispondenza trovata"
 
-#: routes/bulk_scrape.py:168
+#: routes/bulk_scrape.py:169
 msgid "No game IDs provided"
 msgstr "Nessun ID gioco fornito"
+
+#: routes/bulk_scrape.py:171
+#, fuzzy
+msgid "Unknown scrape mode"
+msgstr "Fuso orario sconosciuto"
 
 #: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:996
 msgid "Send the names of the cheats to switch on."
@@ -750,51 +760,60 @@ msgstr "game_id è obbligatorio"
 msgid "Game is not in this list"
 msgstr "Il gioco non è in questa lista"
 
-#: routes/collections.py:645 routes/collections.py:718
+#: routes/collections.py:645 routes/collections.py:721
 msgid "Title is required"
 msgstr "Il titolo è obbligatorio"
 
-#: routes/collections.py:657 routes/collections.py:726
+#: routes/collections.py:656
+msgid "Scraping needs editor or admin rights"
+msgstr ""
+
+#: routes/collections.py:660 routes/collections.py:729
 msgid "Priority must be an integer between 1 and 5"
 msgstr "La priorità deve essere un numero intero tra 1 e 5"
 
-#: routes/collections.py:662 routes/collections.py:740
+#: routes/collections.py:665 routes/collections.py:743
 msgid "system_id must be an integer"
 msgstr "system_id deve essere un numero intero"
 
-#: routes/collections.py:665 routes/collections.py:743
+#: routes/collections.py:668 routes/collections.py:746
 msgid "Unknown system_id"
 msgstr "system_id sconosciuto"
 
-#: routes/collections.py:676 routes/collections.py:735
+#: routes/collections.py:679 routes/collections.py:738
 msgid "This game is already on your wishlist"
 msgstr "Questo gioco è già nella tua lista dei desideri"
 
-#: routes/collections.py:714 routes/collections.py:770
-#: routes/collections.py:793
+#: routes/collections.py:717 routes/collections.py:773
+#: routes/collections.py:796
 msgid "Wishlist item not found"
 msgstr "Elemento della lista dei desideri non trovato"
 
-#: routes/collections.py:827
+#: routes/collections.py:830
 msgid "A scrape of these wishlist items is already running."
 msgstr "La scansione di questi elementi della lista dei desideri è già in corso."
 
-#: routes/controllers.py:241 routes/controllers.py:309
+#: routes/controllers.py:258 routes/controllers.py:328
 msgid "Controller name is required"
 msgstr "Il nome del controller è obbligatorio"
 
-#: routes/controllers.py:246
+#: routes/controllers.py:260 routes/controllers.py:330
+#, fuzzy
+msgid "Release year must be a whole number"
+msgstr "Le unità vendute devono essere un numero intero."
+
+#: routes/controllers.py:265
 #, python-format
 msgid "Controller \"%(name)s\" already exists"
 msgstr "Il controller \"%(name)s\" esiste già"
 
-#: routes/controllers.py:314 routes/controllers.py:357
-#: routes/controllers.py:444 routes/controllers.py:495 routes/museum.py:709
+#: routes/controllers.py:335 routes/controllers.py:378
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:709
 #: routes/museum.py:785 routes/museum.py:855
 msgid "Controller not found"
 msgstr "Controller non trovato"
 
-#: routes/controllers.py:319
+#: routes/controllers.py:340
 #, python-format
 msgid "Another controller named \"%(name)s\" already exists"
 msgstr "Esiste già un altro controller di nome \"%(name)s\""
@@ -823,45 +842,45 @@ msgstr ""
 msgid "Those games cannot be merged."
 msgstr "Questi giochi non possono essere uniti."
 
-#: routes/emulators.py:114
+#: routes/emulators.py:124
 msgid "name, binary_name, args_template are required"
 msgstr "name, binary_name, args_template sono obbligatori"
 
-#: routes/emulators.py:155
+#: routes/emulators.py:165
 msgid "nothing to update"
 msgstr "niente da aggiornare"
 
-#: routes/emulators.py:247
+#: routes/emulators.py:257
 msgid "system_id and emulator_id required"
 msgstr "system_id ed emulator_id obbligatori"
 
-#: routes/emulators.py:250
+#: routes/emulators.py:260
 msgid "No such system or emulator."
 msgstr "Sistema o emulatore non trovato."
 
-#: routes/emulators.py:292
+#: routes/emulators.py:302
 msgid "Send at least one setting."
 msgstr "Invia almeno un'impostazione."
 
-#: routes/emulators.py:297
+#: routes/emulators.py:307
 msgid "RetroDB does not manage that setting for this emulator."
 msgstr "RetroDB non gestisce questa impostazione per questo emulatore."
 
-#: routes/emulators.py:299
+#: routes/emulators.py:309
 msgid "Fullscreen is set per system, in Settings > Emulators."
 msgstr "Lo schermo intero si imposta per sistema, in Impostazioni > Emulatori."
 
-#: routes/emulators.py:301
+#: routes/emulators.py:311
 msgid "That value is not one of the choices."
 msgstr "Questo valore non è tra le opzioni disponibili."
 
-#: routes/emulators.py:331 services/standalone_settings.py:372
+#: routes/emulators.py:341 services/standalone_settings.py:372
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr ""
 "RetroDB gestisce le impostazioni per gioco solo per DuckStation, PCSX2 e "
 "RPCS3."
 
-#: routes/emulators.py:344 routes/emulators.py:355
+#: routes/emulators.py:354 routes/emulators.py:365
 msgid "Emulator not found"
 msgstr "Emulatore non trovato"
 
@@ -873,14 +892,14 @@ msgstr "Nessun ID fornito"
 msgid "Provide 1-50 valid IDs"
 msgstr "Fornisci da 1 a 50 ID validi"
 
-#: routes/games.py:608
+#: routes/games.py:611
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr ""
 "Video non salvato: deve essere un file MP4, WebM o OGG di massimo %(mb)s "
 "MB."
 
-#: routes/games.py:621
+#: routes/games.py:624
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
@@ -889,19 +908,19 @@ msgstr ""
 "Screenshot non aggiunti perché uguali ad altri che il gioco ha già: "
 "%(count)s"
 
-#: routes/games.py:779
+#: routes/games.py:782
 msgid "Game not found after update"
 msgstr "Gioco non trovato dopo l'aggiornamento"
 
-#: routes/games.py:1109
+#: routes/games.py:1112
 msgid "No game selected."
 msgstr "Nessun gioco selezionato."
 
-#: routes/games.py:1133
+#: routes/games.py:1136
 msgid "This metadata apply is no longer running."
 msgstr "Questa applicazione dei metadati non è più in corso."
 
-#: routes/games.py:1142
+#: routes/games.py:1145
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -910,51 +929,51 @@ msgstr ""
 "Metadati applicati da %(sources)s! (%(filled)d campi compilati, "
 "%(missing)d ancora mancanti)"
 
-#: routes/games.py:1151
+#: routes/games.py:1154
 msgid "Failed to apply metadata."
 msgstr "Applicazione dei metadati non riuscita."
 
-#: routes/games.py:1231 routes/games.py:1286
+#: routes/games.py:1234 routes/games.py:1289
 msgid "No fields to update"
 msgstr "Nessun campo da aggiornare"
 
-#: routes/games.py:1279 routes/platform_import.py:264
+#: routes/games.py:1282 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1916 templates/game_imports.html:580
+#: routes/trophies.py:1919 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "Nessun gioco selezionato"
 
-#: routes/games.py:1283
+#: routes/games.py:1286
 msgid "Invalid game selection"
 msgstr "Selezione del gioco non valida"
 
-#: routes/games.py:1295
+#: routes/games.py:1298
 msgid "Invalid completion status"
 msgstr "Stato di completamento non valido"
 
-#: routes/games.py:1338 services/api_helpers.py:114
+#: routes/games.py:1341 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s deve essere un testo"
 
-#: routes/games.py:1350
+#: routes/games.py:1353
 msgid "No valid fields to update"
 msgstr "Nessun campo valido da aggiornare"
 
-#: routes/games.py:1465
+#: routes/games.py:1468
 msgid "Invalid status"
 msgstr "Stato non valido"
 
-#: routes/games.py:1509
+#: routes/games.py:1512
 msgid "Not authenticated"
 msgstr "Non autenticato"
 
-#: routes/games.py:1540
+#: routes/games.py:1543
 msgid "Filter type and value required"
 msgstr "Tipo di filtro e valore obbligatori"
 
-#: routes/games.py:1553
+#: routes/games.py:1556
 msgid "Invalid filter type"
 msgstr "Tipo di filtro non valido"
 
@@ -1087,28 +1106,28 @@ msgstr "Questo gioco è già in esecuzione"
 msgid "Could not stop the copy of this game that is already running."
 msgstr "Impossibile fermare la copia di questo gioco già in esecuzione."
 
-#: routes/launch.py:153
+#: routes/launch.py:168
 #, python-format
 msgid "Could not start %(program)s. The server log has the details."
 msgstr "Impossibile avviare %(program)s. I dettagli sono nel log del server."
 
-#: routes/launch.py:199
+#: routes/launch.py:214
 msgid "RetroArch is not built for this computer."
 msgstr "RetroArch non è compilato per questo computer."
 
-#: routes/launch.py:212
+#: routes/launch.py:227
 msgid "Cores are not built for this computer."
 msgstr "I core non sono compilati per questo computer."
 
-#: routes/launch.py:215
+#: routes/launch.py:230
 msgid "The player is not installed."
 msgstr "Il player non è installato."
 
-#: routes/launch.py:224
+#: routes/launch.py:239
 msgid "No system with games has a player core."
 msgstr "Nessun sistema con giochi ha un core per il player."
 
-#: routes/launch.py:237
+#: routes/launch.py:252
 msgid ""
 "Could not fetch the list of cores. Check the internet connection and try "
 "again."
@@ -1116,23 +1135,23 @@ msgstr ""
 "Impossibile recuperare l'elenco dei core. Controlla la connessione a "
 "Internet e riprova."
 
-#: routes/launch.py:242
+#: routes/launch.py:257
 msgid "Every core is up to date."
 msgstr "Tutti i core sono aggiornati."
 
-#: routes/launch.py:261
+#: routes/launch.py:276
 msgid "Player settings reset to recommended"
 msgstr "Impostazioni del player ripristinate a quelle consigliate"
 
-#: routes/launch.py:276 routes/launch.py:292 routes/launch.py:337
+#: routes/launch.py:291 routes/launch.py:307 routes/launch.py:352
 msgid "That game is no longer running"
 msgstr "Questo gioco non è più in esecuzione"
 
-#: routes/launch.py:339
+#: routes/launch.py:354
 msgid "This game has no disk list to swap through"
 msgstr "Questo gioco non ha un elenco di dischi da alternare"
 
-#: routes/launch.py:346
+#: routes/launch.py:361
 #, python-format
 msgid ""
 "RetroArch is not accepting commands. In RetroArch, turn on Settings > "
@@ -1141,91 +1160,91 @@ msgstr ""
 "RetroArch non accetta comandi. In RetroArch, attiva Settings > Network > "
 "Network Commands (porta %(port)s)."
 
-#: routes/launch.py:349
+#: routes/launch.py:364
 msgid "Next disk inserted"
 msgstr "Disco successivo inserito"
 
-#: routes/maintenance.py:307
+#: routes/maintenance.py:310
 msgid "Unknown image type"
 msgstr "Tipo di immagine sconosciuto"
 
-#: routes/maintenance.py:520
+#: routes/maintenance.py:523
 msgid "Add your ScreenScraper account in Settings first."
 msgstr "Aggiungi prima il tuo account ScreenScraper in Impostazioni."
 
-#: routes/maintenance.py:521
+#: routes/maintenance.py:524
 msgid "This fix is already running."
 msgstr "Questa correzione è già in corso."
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "USA"
 msgstr "USA"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "Europe"
 msgstr "Europa"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "Japan"
 msgstr "Giappone"
 
-#: routes/maintenance.py:566
+#: routes/maintenance.py:569
 msgid "World"
 msgstr "Mondo"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "United Kingdom"
 msgstr "Regno Unito"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "France"
 msgstr "Francia"
 
-#: routes/maintenance.py:567
+#: routes/maintenance.py:570
 msgid "Germany"
 msgstr "Germania"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Spain"
 msgstr "Spagna"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Italy"
 msgstr "Italia"
 
-#: routes/maintenance.py:568
+#: routes/maintenance.py:571
 msgid "Australia"
 msgstr "Australia"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Brazil"
 msgstr "Brasile"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Korea"
 msgstr "Corea"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "China"
 msgstr "Cina"
 
-#: routes/maintenance.py:569
+#: routes/maintenance.py:572
 msgid "Asia"
 msgstr "Asia"
 
-#: routes/maintenance.py:570
+#: routes/maintenance.py:573
 msgid "Any region"
 msgstr "Qualsiasi regione"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:581
 msgid "Box"
 msgstr "Scatola"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:581
 msgid "3D box"
 msgstr "Scatola 3D"
 
-#: routes/maintenance.py:578 templates/_modals/boxart_zoom_modal.html:20
+#: routes/maintenance.py:581 templates/_modals/boxart_zoom_modal.html:20
 #: templates/_modals/manual_reader_modal.html:9 templates/analytics.html:543
 #: templates/analytics.html:2516 templates/game_detail.html:125
 msgid "Manual"
@@ -1243,7 +1262,7 @@ msgstr "Scegli prima una lista MAME."
 msgid "MAME Names is already running."
 msgstr "MAME Names è già in esecuzione."
 
-#: routes/museum.py:484 routes/scraper.py:811
+#: routes/museum.py:484 routes/scraper.py:818
 msgid "No AI provider configured"
 msgstr "Nessun provider AI configurato"
 
@@ -1427,8 +1446,8 @@ msgstr ""
 msgid "Missing required parameters"
 msgstr "Parametri obbligatori mancanti"
 
-#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:542
-#: routes/tools.py:599 routes/tools.py:644
+#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:545
+#: routes/tools.py:602 routes/tools.py:649
 msgid "Invalid path"
 msgstr "Percorso non valido"
 
@@ -1491,7 +1510,7 @@ msgstr "Il nome file generato contiene caratteri non validi"
 msgid "Invalid log file"
 msgstr "File di log non valido"
 
-#: routes/scrape_logs.py:106 routes/tools.py:545
+#: routes/scrape_logs.py:106 routes/tools.py:548
 msgid "File not found"
 msgstr "File non trovato"
 
@@ -1500,65 +1519,65 @@ msgstr "File non trovato"
 msgid "Log file not found"
 msgstr "File di log non trovato"
 
-#: routes/scraper.py:228
+#: routes/scraper.py:234
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "impostazioni dello scraper non valide: %(reason)s"
 
-#: routes/scraper.py:289
+#: routes/scraper.py:295
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "chiavi API non valide: %(reason)s"
 
-#: routes/scraper.py:599
+#: routes/scraper.py:606
 msgid "No TGDB API key configured"
 msgstr "Nessuna chiave API TGDB configurata"
 
-#: routes/scraper.py:696
+#: routes/scraper.py:703
 msgid "No ScreenScraper credentials configured"
 msgstr "Nessuna credenziale ScreenScraper configurata"
 
-#: routes/scraper.py:732
+#: routes/scraper.py:739
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "Risposta JSON non valida da ScreenScraper"
 
-#: routes/scraper.py:735
+#: routes/scraper.py:742
 msgid "Error parsing API response"
 msgstr "Errore nell'analisi della risposta API"
 
-#: routes/scraper.py:737
+#: routes/scraper.py:744
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper ha risposto HTTP %(code)s"
 
-#: routes/scraper.py:752
+#: routes/scraper.py:759
 msgid "No RAWG API key configured"
 msgstr "Nessuna chiave API RAWG configurata"
 
-#: routes/scraper.py:857
+#: routes/scraper.py:864
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Provider AI sconosciuto: %(provider)s"
 
-#: routes/scraper.py:860
+#: routes/scraper.py:867
 msgid "No response from AI provider"
 msgstr "Nessuna risposta dal provider AI"
 
-#: routes/scraper.py:865 routes/scraper.py:866
+#: routes/scraper.py:872 routes/scraper.py:873
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s ha rifiutato la chiave API. Controlla la chiave e salvala di"
 " nuovo."
 
-#: routes/scraper.py:867
+#: routes/scraper.py:874
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr ""
 "%(provider)s chiede un pagamento: l’account non ha credito o la "
 "fatturazione è disattivata."
 
-#: routes/scraper.py:868
+#: routes/scraper.py:875
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1567,17 +1586,17 @@ msgstr ""
 "%(provider)s segnala che è stato raggiunto un limite di utilizzo. Riprova"
 " più tardi o controlla il tuo piano."
 
-#: routes/scraper.py:870
+#: routes/scraper.py:877
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s ha risposto con l’errore %(code)s."
 
-#: routes/scraper.py:963
+#: routes/scraper.py:970
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Errore di connessione: %(error)s"
 
-#: routes/scraper.py:966
+#: routes/scraper.py:973
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Controllo del limite non supportato per %(scraper)s"
@@ -1615,7 +1634,7 @@ msgstr "%(field)s non valido: %(result)s"
 
 #: routes/settings.py:520 routes/settings.py:594 routes/settings.py:643
 #: routes/tools.py:301 services/js_i18n_strings.py:847
-#: templates/settings.html:969 templates/settings.html:2670
+#: templates/settings.html:969 templates/settings.html:2671
 msgid "Failed to save settings"
 msgstr "Impossibile salvare le impostazioni"
 
@@ -1686,117 +1705,130 @@ msgstr "Privilegi di amministratore richiesti"
 msgid "Settings payload must be an object"
 msgstr "Il payload delle impostazioni deve essere un oggetto"
 
-#: routes/tools.py:336 routes/tools.py:1010
+#: routes/tools.py:320
+#, fuzzy
+msgid "Set the ROM folder in Settings first"
+msgstr "Configura prima un provider AI in Impostazioni > Scansione."
+
+#: routes/tools.py:339 routes/tools.py:1017
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Il percorso non esiste: %(path)s"
 
-#: routes/tools.py:401
+#: routes/tools.py:404
 msgid "Task not found"
 msgstr "Attività non trovata"
 
-#: routes/tools.py:430 routes/tools.py:448 routes/tools.py:470
+#: routes/tools.py:433 routes/tools.py:451 routes/tools.py:473
 msgid "Only an admin or the person who started this task can change it"
 msgstr ""
 "Solo un amministratore o la persona che ha avviato questa attività può "
 "modificarla"
 
-#: routes/tools.py:440 routes/tools.py:462
+#: routes/tools.py:443 routes/tools.py:465
 msgid "Task not found or not running"
 msgstr "Attività non trovata o non in esecuzione"
 
-#: routes/tools.py:484
+#: routes/tools.py:487
 msgid "Task not found or not paused"
 msgstr "Attività non trovata o non in pausa"
 
-#: routes/tools.py:501 routes/tools.py:706 routes/tools.py:882
-#: routes/tools.py:999
+#: routes/tools.py:504 routes/tools.py:713 routes/tools.py:889
+#: routes/tools.py:1006
 msgid "Invalid scan path"
 msgstr "Percorso di scansione non valido"
 
-#: routes/tools.py:539 routes/tools.py:596 routes/tools.py:641
+#: routes/tools.py:542 routes/tools.py:599 routes/tools.py:646
 msgid "No path provided"
 msgstr "Nessun percorso fornito"
 
-#: routes/tools.py:567
+#: routes/tools.py:570
 msgid "No archive path provided"
 msgstr "Nessun percorso di archivio fornito"
 
-#: routes/tools.py:570
+#: routes/tools.py:573
 msgid "Invalid archive path"
 msgstr "Percorso di archivio non valido"
 
-#: routes/tools.py:573
+#: routes/tools.py:576
 msgid "No files to remove"
 msgstr "Nessun file da rimuovere"
 
-#: routes/tools.py:674
+#: routes/tools.py:643
+msgid "move_to_staging must be true or false"
+msgstr ""
+
+#: routes/tools.py:678
+msgid "delete_archives must be true or false"
+msgstr ""
+
+#: routes/tools.py:681
 msgid "No paths provided"
 msgstr "Nessun percorso fornito"
 
-#: routes/tools.py:680
+#: routes/tools.py:687
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Percorso non valido: %(path)s"
 
-#: routes/tools.py:755
+#: routes/tools.py:762
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman non trovato. Installa gli strumenti MAME."
 
-#: routes/tools.py:905
+#: routes/tools.py:912
 msgid "chdman not found"
 msgstr "chdman non trovato"
 
-#: routes/tools.py:1004
+#: routes/tools.py:1011
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Metodo duplicati sconosciuto: %(method)s"
 
-#: routes/tools.py:1218 routes/tools.py:1574
+#: routes/tools.py:1225 routes/tools.py:1581
 msgid "These scan results have expired. Scan again, then delete."
 msgstr ""
 "Questi risultati della scansione sono scaduti. Esegui di nuovo la "
 "scansione, poi elimina."
 
-#: routes/tools.py:1223
+#: routes/tools.py:1230
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Conserva almeno una copia di ogni gioco. Non è stato eliminato nulla."
 
-#: routes/tools.py:1483
+#: routes/tools.py:1490
 msgid "This system has no screenshot check"
 msgstr "Questo sistema non ha il controllo degli screenshot"
 
-#: routes/tools.py:1584
+#: routes/tools.py:1591
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Conserva almeno una copia di ogni screenshot. Non è stato eliminato nulla."
 
-#: routes/trophies.py:142 routes/trophies.py:1779
+#: routes/trophies.py:143 routes/trophies.py:1782
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "Libreria PSNAWP non installata. Esegui: pip install psnawp"
 
-#: routes/trophies.py:145
+#: routes/trophies.py:146
 msgid "PSN NPSSO cookie not configured"
 msgstr "Cookie PSN NPSSO non configurato"
 
-#: routes/trophies.py:168 routes/trophies.py:185
+#: routes/trophies.py:169 routes/trophies.py:186
 msgid "PSN refresh token expired"
 msgstr "Token di aggiornamento PSN scaduto"
 
-#: routes/trophies.py:179
-#, python-format
-msgid "PSN cached-token refresh failed: %(error)s"
+#: routes/trophies.py:180
+#, fuzzy, python-format
+msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr "Aggiornamento del token PSN in cache non riuscito: %(error)s"
 
-#: routes/trophies.py:206
+#: routes/trophies.py:207
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "Autenticazione PSN non riuscita. Il tuo NPSSO potrebbe essere scaduto."
 
-#: routes/trophies.py:209
-#, python-format
-msgid "PSN connection error: %(error)s"
+#: routes/trophies.py:210
+#, fuzzy, python-format
+msgid "PSN connection error. Check the log for details."
 msgstr "Errore di connessione PSN: %(error)s"
 
-#: routes/trophies.py:465
+#: routes/trophies.py:466
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1804,56 +1836,61 @@ msgstr ""
 "Configura il percorso dei trofei RPCS3 nelle impostazioni del profilo per"
 " visualizzare i trofei"
 
-#: routes/trophies.py:497
+#: routes/trophies.py:498
 msgid "Trophy set not found"
 msgstr "Set di trofei non trovato"
 
-#: routes/trophies.py:545
+#: routes/trophies.py:546
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH non configurato"
 
-#: routes/trophies.py:548
+#: routes/trophies.py:549
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Percorso dei trofei non trovato: %(path)s"
 
-#: routes/trophies.py:840 routes/trophies.py:1750
+#: routes/trophies.py:841 routes/trophies.py:1753
 msgid "PSN game not found"
 msgstr "Gioco PSN non trovato"
 
-#: routes/trophies.py:1134
+#: routes/trophies.py:1135
 msgid "Sync already in progress"
 msgstr "Sincronizzazione già in corso"
 
-#: routes/trophies.py:1355
+#: routes/trophies.py:1326
+#, fuzzy
+msgid "Invalid npwr_id"
+msgstr "Password non valida"
+
+#: routes/trophies.py:1358
 msgid "Game not found in your PSN trophy list"
 msgstr "Gioco non trovato nella tua lista dei trofei PSN"
 
-#: routes/trophies.py:1625
+#: routes/trophies.py:1628
 msgid "Game not found on PSN"
 msgstr "Gioco non trovato su PSN"
 
-#: routes/trophies.py:1640 routes/trophies.py:1713
+#: routes/trophies.py:1643 routes/trophies.py:1716
 msgid "Missing npwr_id"
 msgstr "npwr_id mancante"
 
-#: routes/trophies.py:1738
+#: routes/trophies.py:1741
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_id o group_id mancante"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1744
 msgid "Name cannot be empty"
 msgstr "Il nome non può essere vuoto"
 
-#: routes/trophies.py:1866 routes/trophies.py:1878
+#: routes/trophies.py:1869 routes/trophies.py:1881
 msgid "No NPSSO token provided"
 msgstr "Nessun token NPSSO fornito"
 
-#: routes/trophies.py:1898
+#: routes/trophies.py:1901
 msgid "Could not connect to PSN"
 msgstr "Impossibile connettersi a PSN"
 
-#: routes/trophies.py:1925
+#: routes/trophies.py:1928
 msgid "PSN NPSSO not configured"
 msgstr "NPSSO PSN non configurato"
 
@@ -1889,11 +1926,11 @@ msgstr "L'AI non ha dato una risposta utilizzabile. Riprova più tardi."
 msgid "Game not found or not an Xbox game"
 msgstr "Gioco non trovato o non è un gioco Xbox"
 
-#: services/auth.py:349
+#: services/auth.py:358
 msgid "You do not have permission to access this feature"
 msgstr "Non hai il permesso di accedere a questa funzione"
 
-#: services/auth.py:370
+#: services/auth.py:379
 msgid "This action requires administrator privileges"
 msgstr "Questa azione richiede privilegi di amministratore"
 
@@ -1966,25 +2003,25 @@ msgstr ""
 "I trucchi di FinalBurn Neo si attivano dal menu di RetroArch mentre "
 "giochi."
 
-#: services/hltb_service.py:220
+#: services/hltb_service.py:224
 #, python-format
 msgid "No HLTB match found for \"%(title)s\""
 msgstr "Nessuna corrispondenza HLTB trovata per \"%(title)s\""
 
-#: services/hltb_service.py:263
+#: services/hltb_service.py:267
 msgid "No search query provided"
 msgstr "Nessuna query di ricerca fornita"
 
-#: services/hltb_service.py:288
+#: services/hltb_service.py:295
 #, python-format
 msgid "No HLTB match found for \"%(query)s\""
 msgstr "Nessuna corrispondenza HLTB trovata per \"%(query)s\""
 
-#: services/hltb_service.py:304
+#: services/hltb_service.py:311
 msgid "No playtime provided"
 msgstr "Nessun tempo di gioco fornito"
 
-#: services/hltb_service.py:392
+#: services/hltb_service.py:399
 msgid "Pending match not found"
 msgstr "Corrispondenza in sospeso non trovata"
 
@@ -2346,7 +2383,7 @@ msgid "1 game running"
 msgstr "1 gioco in esecuzione"
 
 #: services/js_i18n_strings.py:655 templates/_bulk_edit_modal.html:30
-#: templates/base.html:1003
+#: templates/base.html:1016
 msgid "100%"
 msgstr "100%"
 
@@ -2396,7 +2433,7 @@ msgstr "L'AI non ha trovato campi mancanti da riempire"
 #: services/js_i18n_strings.py:665 templates/_settings_tabs/account.html:550
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:217 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3592
+#: templates/reports.html:468 templates/settings.html:3593
 msgid "Actions"
 msgstr "Azioni"
 
@@ -2498,7 +2535,7 @@ msgstr ""
 msgid "Are you sure you want to cancel?"
 msgstr "Sei sicuro di voler annullare?"
 
-#: services/js_i18n_strings.py:687 templates/settings.html:3659
+#: services/js_i18n_strings.py:687 templates/settings.html:3660
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "Sei sicuro di voler eliminare \"{filename}\"?"
@@ -2596,8 +2633,8 @@ msgstr "Schermo CRT"
 #: templates/_settings_tabs/account.html:75
 #: templates/_settings_tabs/account.html:650
 #: templates/achievement_game.html:178 templates/archive_scanner.html:661
-#: templates/archive_scanner.html:798 templates/base.html:343
-#: templates/base.html:361 templates/base.html:853 templates/base.html:1044
+#: templates/archive_scanner.html:798 templates/base.html:346
+#: templates/base.html:364 templates/base.html:866 templates/base.html:1057
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
 #: templates/controllers.html:310 templates/game_detail.html:630
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
@@ -2696,8 +2733,8 @@ msgstr "Dati RA cancellati per {n} giochi"
 msgid "Cleared your progress for {count} games"
 msgstr "Progressi cancellati per {count} giochi"
 
-#: services/js_i18n_strings.py:730 templates/settings.html:2918
-#: templates/settings.html:3182
+#: services/js_i18n_strings.py:730 templates/settings.html:2919
+#: templates/settings.html:3183
 msgid "Clearing..."
 msgstr "Cancellazione in corso..."
 
@@ -2714,9 +2751,9 @@ msgstr "Clic per filtrare, Maiusc+clic per escludere"
 #: templates/_modals/boxart_zoom_modal.html:5
 #: templates/_modals/manual_reader_modal.html:11
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:749
-#: templates/archive_scanner.html:757 templates/base.html:253
-#: templates/base.html:337 templates/base.html:354 templates/base.html:741
-#: templates/base.html:960 templates/base.html:1358
+#: templates/archive_scanner.html:757 templates/base.html:256
+#: templates/base.html:340 templates/base.html:357 templates/base.html:754
+#: templates/base.html:973 templates/base.html:1371
 #: templates/compare_games.html:180 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
@@ -2743,13 +2780,13 @@ msgid "Complete!"
 msgstr "Completato!"
 
 #: services/js_i18n_strings.py:738 templates/_bulk_edit_modal.html:29
-#: templates/analytics.html:1752 templates/base.html:1002
+#: templates/analytics.html:1752 templates/base.html:1015
 #: templates/dashboard.html:506 templates/game_detail.html:303
 msgid "Completed"
 msgstr "Completato"
 
 #: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:23
-#: templates/analytics.html:138 templates/base.html:997
+#: templates/analytics.html:138 templates/base.html:1010
 msgid "Completion Status"
 msgstr "Stato di completamento"
 
@@ -2763,7 +2800,7 @@ msgstr "Stato di completamento aggiornato"
 
 #: services/js_i18n_strings.py:742 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
-#: templates/base.html:1039 templates/game_detail.html:624
+#: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
 #: templates/game_detail.html:5484 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
@@ -2952,7 +2989,7 @@ msgstr "Valore attuale"
 msgid "Default emulator for {system}"
 msgstr "Emulatore predefinito per {system}"
 
-#: services/js_i18n_strings.py:785 templates/settings.html:3659
+#: services/js_i18n_strings.py:785 templates/settings.html:3660
 msgid "Delete Log File"
 msgstr "Elimina file di log"
 
@@ -2981,7 +3018,7 @@ msgid "Done."
 msgstr "Fatto."
 
 #: services/js_i18n_strings.py:792 templates/logs.html:739
-#: templates/settings.html:3610
+#: templates/settings.html:3611
 msgid "Download"
 msgstr "Scarica"
 
@@ -3063,7 +3100,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation ignora i trucchi in modalità hardcore."
 
 #: services/js_i18n_strings.py:811 templates/_settings_tabs/account.html:595
-#: templates/base.html:958 templates/game_detail.html:135
+#: templates/base.html:971 templates/game_detail.html:135
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "Modifica"
@@ -3122,14 +3159,14 @@ msgstr "Voci unite."
 #: templates/reports.html:1168 templates/reports.html:1234
 #: templates/reports.html:1237 templates/rom_tools_settings.html:542
 #: templates/rom_tools_settings.html:545 templates/settings.html:2289
-#: templates/settings.html:2407 templates/settings.html:2820
-#: templates/settings.html:2824 templates/settings.html:2843
-#: templates/settings.html:2847 templates/settings.html:3388
-#: templates/settings.html:3392 templates/settings.html:3418
-#: templates/settings.html:3422 templates/settings.html:3647
-#: templates/settings.html:3650 templates/settings.html:3669
-#: templates/settings.html:3672 templates/settings.html:3687
-#: templates/settings.html:3690
+#: templates/settings.html:2408 templates/settings.html:2821
+#: templates/settings.html:2825 templates/settings.html:2844
+#: templates/settings.html:2848 templates/settings.html:3389
+#: templates/settings.html:3393 templates/settings.html:3419
+#: templates/settings.html:3423 templates/settings.html:3648
+#: templates/settings.html:3651 templates/settings.html:3670
+#: templates/settings.html:3673 templates/settings.html:3688
+#: templates/settings.html:3691
 msgid "Error"
 msgstr "Errore"
 
@@ -3154,7 +3191,7 @@ msgid "Error loading log file"
 msgstr "Errore durante il caricamento del file di log"
 
 #: services/js_i18n_strings.py:824 templates/game_detail.html:5427
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Errore durante la ricerca su HLTB"
 
@@ -3190,7 +3227,7 @@ msgid "Every field is already filled"
 msgstr "Tutti i campi sono già compilati"
 
 #: services/js_i18n_strings.py:832 templates/_modals/edit_modal.html:228
-#: templates/base.html:1234 templates/game_detail.html:4021
+#: templates/base.html:1247 templates/game_detail.html:4021
 #: templates/game_detail.html:4032
 msgid "Exclusive"
 msgstr "Esclusiva"
@@ -3530,7 +3567,7 @@ msgstr "Importazione…"
 #: services/js_i18n_strings.py:906 templates/_bulk_edit_modal.html:27
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
-#: templates/base.html:1000 templates/dashboard.html:362
+#: templates/base.html:1013 templates/dashboard.html:362
 #: templates/dashboard.html:502 templates/game_detail.html:301
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
@@ -3657,7 +3694,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:934 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
-#: templates/base.html:1035 templates/game_detail.html:620
+#: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
 #: templates/game_detail.html:5480 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
@@ -3670,7 +3707,7 @@ msgstr "Principale + Extra"
 
 #: services/js_i18n_strings.py:935 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
-#: templates/base.html:1031 templates/game_detail.html:616
+#: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
 #: templates/game_detail.html:5476 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
@@ -3744,8 +3781,8 @@ msgstr "Copertina mancante"
 msgid "Missing: {files}"
 msgstr "Mancante: {files}"
 
-#: services/js_i18n_strings.py:948 templates/base.html:814
-#: templates/base.html:834
+#: services/js_i18n_strings.py:948 templates/base.html:827
+#: templates/base.html:847
 msgid "Multi-System"
 msgstr "Multi-sistema"
 
@@ -3781,10 +3818,10 @@ msgid "Navigation"
 msgstr "Navigazione"
 
 #: services/js_i18n_strings.py:956 templates/psn_trophy_detail.html:944
-#: templates/psn_trophy_detail.html:964 templates/settings.html:2894
-#: templates/settings.html:2952 templates/settings.html:3028
-#: templates/settings.html:3085 templates/settings.html:3161
-#: templates/settings.html:3212 templates/settings.html:3256
+#: templates/psn_trophy_detail.html:964 templates/settings.html:2895
+#: templates/settings.html:2953 templates/settings.html:3029
+#: templates/settings.html:3086 templates/settings.html:3162
+#: templates/settings.html:3213 templates/settings.html:3257
 msgid "Network error"
 msgstr "Errore di rete"
 
@@ -3978,11 +4015,11 @@ msgstr "Non sono versioni"
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "Nel manuale non c'è nulla che corrisponda a \"{query}\"."
 
-#: services/js_i18n_strings.py:1000 templates/base.html:1400
+#: services/js_i18n_strings.py:1000 templates/base.html:1413
 msgid "Now playing"
 msgstr "In riproduzione"
 
-#: services/js_i18n_strings.py:1001 templates/base.html:344
+#: services/js_i18n_strings.py:1001 templates/base.html:347
 msgid "OK"
 msgstr "OK"
 
@@ -4061,7 +4098,7 @@ msgid "PlayStation"
 msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1019 templates/_bulk_edit_modal.html:28
-#: templates/analytics.html:1752 templates/base.html:1001
+#: templates/analytics.html:1752 templates/base.html:1014
 #: templates/dashboard.html:504 templates/game_detail.html:302
 msgid "Played"
 msgstr "Giocato"
@@ -4123,7 +4160,7 @@ msgstr "File ROM"
 
 #: services/js_i18n_strings.py:1034 templates/_macros/nav_tabs.html:34
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
-#: templates/base.html:176 templates/chd_converter.html:65
+#: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
 #: templates/duplicate_finder.html:163 templates/logs.html:718
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:159
@@ -4303,7 +4340,7 @@ msgstr "RetroDB {version} è disponibile come app desktop."
 msgid "Run-ahead, 1 frame"
 msgstr "Run-ahead, 1 fotogramma"
 
-#: services/js_i18n_strings.py:1070 templates/base.html:813
+#: services/js_i18n_strings.py:1070 templates/base.html:826
 msgid "Running"
 msgstr "In esecuzione"
 
@@ -4357,8 +4394,8 @@ msgid "Saving to the database…"
 msgstr "Salvataggio nel database…"
 
 #: services/js_i18n_strings.py:1082 templates/settings.html:1564
-#: templates/settings.html:1604 templates/settings.html:2648
-#: templates/settings.html:2686 templates/settings.html:3523
+#: templates/settings.html:1604 templates/settings.html:2649
+#: templates/settings.html:2687 templates/settings.html:3524
 #: templates/setup.html:492
 msgid "Saving..."
 msgstr "Salvataggio in corso..."
@@ -4383,8 +4420,8 @@ msgid "Scanned {paths} paths · found {found} matches."
 msgstr "{paths} percorsi scansionati · {found} corrispondenze trovate."
 
 #: services/js_i18n_strings.py:1087 templates/multi_disc_organizer.html:204
-#: templates/settings.html:1670 templates/settings.html:2973
-#: templates/settings.html:3112
+#: templates/settings.html:1670 templates/settings.html:2974
+#: templates/settings.html:3113
 msgid "Scanning..."
 msgstr "Scansione in corso..."
 
@@ -4556,7 +4593,7 @@ msgstr ""
 "Trucchi."
 
 #: services/js_i18n_strings.py:1123 templates/_macros/nav_tabs.html:50
-#: templates/base.html:188 templates/rom_tools_hub.html:119
+#: templates/base.html:191 templates/rom_tools_hub.html:119
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
 msgid "Settings"
@@ -4610,7 +4647,7 @@ msgid "Spellings applied: {games} games updated"
 msgstr "Grafie applicate: {games} giochi aggiornati"
 
 #: services/js_i18n_strings.py:1134 templates/_modals/edit_modal.html:50
-#: templates/base.html:1087 templates/game_detail.html:4059
+#: templates/base.html:1100 templates/game_detail.html:4059
 #: templates/game_detail.html:4070
 msgid "Standalone"
 msgstr "Autonomo"
@@ -4714,7 +4751,7 @@ msgid "System"
 msgstr "Sistema"
 
 #: services/js_i18n_strings.py:1154 templates/achievements_system.html:50
-#: templates/base.html:132 templates/controllers.html:199
+#: templates/base.html:135 templates/controllers.html:199
 #: templates/controllers.html:280 templates/dashboard.html:16
 #: templates/game_detail.html:24 templates/system_games.html:15
 msgid "Systems"
@@ -4986,7 +5023,7 @@ msgstr "Carica"
 msgid "Upload Controller Image"
 msgstr "Carica immagine del controller"
 
-#: services/js_i18n_strings.py:1205 templates/settings.html:3955
+#: services/js_i18n_strings.py:1205 templates/settings.html:3956
 msgid "Upload failed"
 msgstr "Caricamento non riuscito"
 
@@ -5471,7 +5508,7 @@ msgstr "RetroAchievements non ti ha fatto accedere."
 msgid "Enter your RetroAchievements username and password."
 msgstr "Inserisci nome utente e password di RetroAchievements."
 
-#: services/ra_sign_in.py:96
+#: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "Accedi prima a RetroAchievements."
 
@@ -5674,7 +5711,7 @@ msgid "Only fields changed from \"Don't change\" will be updated."
 msgstr "Verranno aggiornati solo i campi modificati da \"Non modificare\"."
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
-#: templates/analytics.html:1752 templates/base.html:999
+#: templates/analytics.html:1752 templates/base.html:1012
 #: templates/dashboard.html:500 templates/game_detail.html:300
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
@@ -5698,23 +5735,23 @@ msgid "ESRB Rating"
 msgstr "Classificazione ESRB"
 
 #: templates/_bulk_edit_modal.html:84 templates/_modals/edit_modal.html:245
-#: templates/base.html:1244
+#: templates/base.html:1257
 msgid "E - Everyone"
 msgstr "E - Per tutti"
 
 #: templates/_bulk_edit_modal.html:85 templates/_modals/edit_modal.html:246
-#: templates/base.html:1245
+#: templates/base.html:1258
 msgid "E10+ - Everyone 10+"
 msgstr "E10+ - Per tutti dai 10 anni"
 
 #: templates/_bulk_edit_modal.html:86 templates/_modals/edit_modal.html:247
-#: templates/base.html:1246
+#: templates/base.html:1259
 msgid "T - Teen"
 msgstr "T - Adolescenti"
 
 #: templates/_bulk_edit_modal.html:87 templates/_modals/edit_modal.html:248
-#: templates/_modals/edit_modal.html:292 templates/base.html:1247
-#: templates/base.html:1291
+#: templates/_modals/edit_modal.html:292 templates/base.html:1260
+#: templates/base.html:1304
 msgid "M - Mature"
 msgstr "M - Adulti"
 
@@ -5743,7 +5780,7 @@ msgid "PEGI 18"
 msgstr "PEGI 18"
 
 #: templates/_bulk_edit_modal.html:177 templates/_settings_tabs/data.html:100
-#: templates/base.html:929 templates/compare_games.html:74
+#: templates/base.html:942 templates/compare_games.html:74
 #: templates/local_trophy_detail.html:106 templates/psn_trophy_detail.html:102
 msgid "Franchise"
 msgstr "Franchise"
@@ -5854,7 +5891,7 @@ msgstr "Controlla le tue credenziali RetroAchievements nelle Impostazioni."
 msgid "How Long to Beat"
 msgstr "How Long to Beat"
 
-#: templates/achievement_game.html:153 templates/base.html:1012
+#: templates/achievement_game.html:153 templates/base.html:1025
 #: templates/game_detail.html:604 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:126
@@ -5862,7 +5899,7 @@ msgstr "How Long to Beat"
 msgid "Search game title..."
 msgstr "Cerca titolo di gioco..."
 
-#: templates/achievement_game.html:156 templates/base.html:1015
+#: templates/achievement_game.html:156 templates/base.html:1028
 #: templates/game_detail.html:608 templates/local_trophy_detail.html:194
 #: templates/psn_trophy_detail.html:163
 #: templates/steam_achievement_game.html:127
@@ -5871,7 +5908,7 @@ msgid "Lookup HLTB"
 msgstr "Cerca HLTB"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:177
-#: templates/achievement_game.html:253 templates/base.html:1043
+#: templates/achievement_game.html:253 templates/base.html:1056
 #: templates/game_detail.html:629 templates/local_trophy_detail.html:224
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
@@ -5881,7 +5918,7 @@ msgid "Save"
 msgstr "Salva"
 
 #: templates/achievement_game.html:217 templates/all_games.html:113
-#: templates/base.html:1056 templates/duplicate_finder.html:298
+#: templates/base.html:1069 templates/duplicate_finder.html:298
 #: templates/game_detail.html:131 templates/game_detail.html:670
 #: templates/game_detail.html:5489 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:79 templates/psn_trophy_detail.html:219
@@ -5929,7 +5966,7 @@ msgstr "Input"
 
 #: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:265
 #: templates/achievements_system.html:110 templates/analytics.html:18
-#: templates/base.html:133 templates/dashboard.html:132
+#: templates/base.html:136 templates/dashboard.html:132
 #: templates/dashboard.html:218 templates/steam_achievement_game.html:190
 #: templates/xbox_achievement_game.html:177 templates/xbox_achievements.html:49
 msgid "Achievements"
@@ -6291,7 +6328,7 @@ msgstr "Filtri"
 msgid "Select"
 msgstr "Seleziona"
 
-#: templates/all_games.html:94 templates/settings.html:3589
+#: templates/all_games.html:94 templates/settings.html:3590
 #: templates/system_games.html:85
 msgid "Category"
 msgstr "Categoria"
@@ -6469,7 +6506,7 @@ msgid "Developers"
 msgstr "Sviluppatori"
 
 #: templates/_modals/edit_modal.html:112 templates/analytics.html:13
-#: templates/base.html:987 templates/base.html:1138
+#: templates/base.html:1000 templates/base.html:1151
 msgid "Gameplay"
 msgstr "Gameplay"
 
@@ -6769,8 +6806,8 @@ msgid "Field Completeness"
 msgstr "Completezza dei campi"
 
 #: templates/_modals/edit_modal.html:346 templates/analytics.html:534
-#: templates/analytics.html:2516 templates/base.html:270
-#: templates/base.html:1345 templates/compare_games.html:97
+#: templates/analytics.html:2516 templates/base.html:273
+#: templates/base.html:1358 templates/compare_games.html:97
 #: templates/controllers.html:239 templates/controllers.html:305
 #: templates/settings_emulators.html:264
 msgid "Description"
@@ -6843,7 +6880,7 @@ msgstr "Giochi più grandi"
 msgid "Game"
 msgstr "Gioco"
 
-#: templates/analytics.html:659 templates/settings.html:3591
+#: templates/analytics.html:659 templates/settings.html:3592
 msgid "Size"
 msgstr "Dimensione"
 
@@ -7080,7 +7117,7 @@ msgstr "Elaborati"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:913
 #: templates/controllers.html:1247 templates/game_detail.html:3866
-#: templates/reports.html:510 templates/settings.html:3684
+#: templates/reports.html:510 templates/settings.html:3685
 msgid "Success"
 msgstr "Successo"
 
@@ -7095,7 +7132,7 @@ msgstr "In attesa di iniziare..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
 #: templates/game_detail.html:150 templates/logs.html:740
-#: templates/screenshot_dedup.html:546 templates/settings.html:3612
+#: templates/screenshot_dedup.html:546 templates/settings.html:3613
 #: templates/wishlist.html:660
 msgid "Delete"
 msgstr "Elimina"
@@ -7405,7 +7442,7 @@ msgstr "Vai al contenuto principale"
 msgid "Toggle menu"
 msgstr "Attiva/disattiva menu"
 
-#: templates/base.html:59 templates/base.html:102
+#: templates/base.html:59 templates/base.html:105
 msgid "Search games and systems"
 msgstr "Cerca giochi e sistemi"
 
@@ -7427,350 +7464,350 @@ msgstr "Successivo: %(next_name)s @ %(next_threshold)s pti"
 msgid "Max rank reached!"
 msgstr "Grado massimo raggiunto!"
 
-#: templates/base.html:96
+#: templates/base.html:98
 msgid "Logout"
 msgstr "Disconnetti"
 
-#: templates/base.html:101
+#: templates/base.html:104
 msgid "Search games and systems…"
 msgstr "Cerca giochi e sistemi…"
 
-#: templates/base.html:106
+#: templates/base.html:109
 msgid "Search results"
 msgstr "Risultati della ricerca"
 
-#: templates/base.html:111 templates/login.html:4 templates/login.html:245
+#: templates/base.html:114 templates/login.html:4 templates/login.html:245
 #: templates/login.html:255
 msgid "Login"
 msgstr "Accedi"
 
-#: templates/base.html:130 templates/dashboard.html:70
+#: templates/base.html:133 templates/dashboard.html:70
 msgid "Dashboard"
 msgstr "Dashboard"
 
-#: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:131
+#: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:134
 #: templates/controllers.html:136 templates/game_detail.html:17
 #: templates/setup.html:19
 msgid "Library"
 msgstr "Libreria"
 
-#: templates/base.html:139
+#: templates/base.html:142
 msgid "Main"
 msgstr "Principale"
 
-#: templates/base.html:148
+#: templates/base.html:151
 msgid "Analytics"
 msgstr "Analisi"
 
-#: templates/base.html:153
+#: templates/base.html:156
 msgid "My Collection"
 msgstr "La mia raccolta"
 
-#: templates/base.html:156 templates/tags.html:4 templates/tags.html:11
+#: templates/base.html:159 templates/tags.html:4 templates/tags.html:11
 msgid "Tags"
 msgstr "Etichette"
 
-#: templates/base.html:160 templates/list_detail.html:5
+#: templates/base.html:163 templates/list_detail.html:5
 #: templates/list_detail.html:11
 msgid "Lists"
 msgstr "Liste"
 
-#: templates/base.html:164 templates/wishlist.html:4 templates/wishlist.html:11
+#: templates/base.html:167 templates/wishlist.html:4 templates/wishlist.html:11
 msgid "Wishlist"
 msgstr "Lista dei desideri"
 
-#: templates/base.html:168 templates/collector_trophies.html:4
+#: templates/base.html:171 templates/collector_trophies.html:4
 #: templates/collector_trophies.html:11
 msgid "Collector Trophies"
 msgstr "Trofei del collezionista"
 
-#: templates/base.html:173
+#: templates/base.html:176
 msgid "Tools"
 msgstr "Strumenti"
 
-#: templates/base.html:180 templates/game_imports.html:161
+#: templates/base.html:183 templates/game_imports.html:161
 msgid "Game Imports"
 msgstr "Importazioni giochi"
 
-#: templates/base.html:185 templates/rom_tools_hub.html:455
+#: templates/base.html:188 templates/rom_tools_hub.html:455
 msgid "Configuration"
 msgstr "Configurazione"
 
-#: templates/base.html:193 templates/logs.html:706
+#: templates/base.html:196 templates/logs.html:706
 msgid "Log Viewer"
 msgstr "Visualizzatore di log"
 
-#: templates/base.html:200 templates/base.html:989
+#: templates/base.html:203 templates/base.html:1002
 msgid "Info"
 msgstr "Info"
 
-#: templates/base.html:203
+#: templates/base.html:206
 msgid "Museum"
 msgstr "Museo"
 
-#: templates/base.html:207 templates/base.html:284
+#: templates/base.html:210 templates/base.html:287
 msgid "Help"
 msgstr "Aiuto"
 
-#: templates/base.html:211 templates/base.html:281 templates/changelog.html:11
+#: templates/base.html:214 templates/base.html:284 templates/changelog.html:11
 msgid "Changelog"
 msgstr "Changelog"
 
-#: templates/base.html:223
+#: templates/base.html:226
 msgid "Improving images"
 msgstr "Miglioramento immagini"
 
-#: templates/base.html:224
+#: templates/base.html:227
 msgid "Games left:"
 msgstr "Giochi rimanenti:"
 
-#: templates/base.html:228
+#: templates/base.html:231
 msgid "Some data and images from RAWG"
 msgstr "Alcuni dati e immagini da RAWG"
 
-#: templates/base.html:229
+#: templates/base.html:232
 msgid "Click for more info"
 msgstr "Fai clic per maggiori informazioni"
 
-#: templates/base.html:237
+#: templates/base.html:240
 msgid "Quick links"
 msgstr "Link rapidi"
 
-#: templates/base.html:252
+#: templates/base.html:255
 msgid "About"
 msgstr "Informazioni"
 
-#: templates/base.html:262
+#: templates/base.html:265
 msgid "Version"
 msgstr "Versione"
 
-#: templates/base.html:266 templates/psn_trophy_detail.html:259
+#: templates/base.html:269 templates/psn_trophy_detail.html:259
 msgid "Last Updated"
 msgstr "Ultimo aggiornamento"
 
-#: templates/base.html:274
+#: templates/base.html:277
 msgid "Disclaimer"
 msgstr "Esclusione di responsabilità"
 
-#: templates/base.html:286
+#: templates/base.html:289
 msgid "Support RetroDB's development on GitHub Sponsors"
 msgstr "Sostieni lo sviluppo di RetroDB su GitHub Sponsors"
 
-#: templates/base.html:287
+#: templates/base.html:290
 msgid "Sponsor RetroDB"
 msgstr "Sponsorizza RetroDB"
 
-#: templates/base.html:289
+#: templates/base.html:292
 msgid "Support RetroDB's development on Patreon"
 msgstr "Sostieni lo sviluppo di RetroDB su Patreon"
 
-#: templates/base.html:290
+#: templates/base.html:293
 msgid "Support RetroDB"
 msgstr "Sostieni RetroDB"
 
-#: templates/base.html:328
+#: templates/base.html:331
 msgid "Back to top"
 msgstr "Torna su"
 
-#: templates/base.html:336 templates/base.html:534
+#: templates/base.html:339 templates/base.html:547
 msgid "Alert"
 msgstr "Avviso"
 
-#: templates/base.html:353 templates/base.html:577
+#: templates/base.html:356 templates/base.html:590
 msgid "Browse Folders"
 msgstr "Sfoglia cartelle"
 
-#: templates/base.html:362
+#: templates/base.html:365
 msgid "Select This Folder"
 msgstr "Seleziona questa cartella"
 
-#: templates/base.html:576
+#: templates/base.html:589
 msgid "Choose a File"
 msgstr "Scegli un file"
 
-#: templates/base.html:734
+#: templates/base.html:747
 msgid "Queue Manager"
 msgstr "Gestore della coda"
 
-#: templates/base.html:735
+#: templates/base.html:748
 msgid "Close queue manager"
 msgstr "Chiudi il gestore della coda"
 
-#: templates/base.html:758
+#: templates/base.html:771
 msgid "Could not change the queue"
 msgstr "Impossibile modificare la coda"
 
-#: templates/base.html:815
+#: templates/base.html:828
 #, python-brace-format
 msgid "{current} / {total} games"
 msgstr "{current} / {total} giochi"
 
-#: templates/base.html:816
+#: templates/base.html:829
 msgid "complete"
 msgstr "completato"
 
-#: templates/base.html:819
+#: templates/base.html:832
 msgid "No queued jobs to swap with"
 msgstr "Nessun lavoro in coda con cui scambiare"
 
-#: templates/base.html:819
+#: templates/base.html:832
 msgid "Swap with next in queue"
 msgstr "Scambia con il successivo in coda"
 
-#: templates/base.html:820 templates/base.html:850
+#: templates/base.html:833 templates/base.html:863
 msgid "Demote"
 msgstr "Posticipa"
 
-#: templates/base.html:840
+#: templates/base.html:853
 #, python-brace-format
 msgid "#{position} in Queue"
 msgstr "N. {position} in coda"
 
-#: templates/base.html:842
+#: templates/base.html:855
 #, python-brace-format
 msgid "{count} games waiting"
 msgstr "{count} giochi in attesa"
 
-#: templates/base.html:846
+#: templates/base.html:859
 msgid "Run now (swap with running)"
 msgstr "Esegui ora (scambia con quello in esecuzione)"
 
-#: templates/base.html:846
+#: templates/base.html:859
 msgid "Run Now"
 msgstr "Esegui ora"
 
-#: templates/base.html:847
+#: templates/base.html:860
 msgid "Run sooner"
 msgstr "Esegui prima"
 
-#: templates/base.html:847
+#: templates/base.html:860
 msgid "Promote"
 msgstr "Anticipa"
 
-#: templates/base.html:849
+#: templates/base.html:862
 msgid "Already last in queue"
 msgstr "Già ultimo in coda"
 
-#: templates/base.html:849
+#: templates/base.html:862
 msgid "Run later"
 msgstr "Esegui dopo"
 
-#: templates/base.html:852
+#: templates/base.html:865
 msgid "Cancel this queued scrape"
 msgstr "Annulla questa scansione in coda"
 
-#: templates/base.html:860
+#: templates/base.html:873
 msgid "No bulk scrape jobs running or queued."
 msgstr "Nessuna scansione di massa in esecuzione o in coda."
 
-#: templates/base.html:862
+#: templates/base.html:875
 msgid "No jobs in queue."
 msgstr "Nessun lavoro in coda."
 
-#: templates/base.html:893
+#: templates/base.html:906
 msgid "Game details"
 msgstr "Dettagli del gioco"
 
-#: templates/base.html:894
+#: templates/base.html:907
 msgid "Close game details"
 msgstr "Chiudi i dettagli del gioco"
 
-#: templates/base.html:899
+#: templates/base.html:912
 msgid "Loading game details..."
 msgstr "Caricamento dei dettagli del gioco in corso..."
 
-#: templates/base.html:942 templates/game_detail.html:554
+#: templates/base.html:955 templates/game_detail.html:554
 msgid "Your browser does not support the video tag."
 msgstr "Il tuo browser non supporta il tag video."
 
-#: templates/base.html:949
+#: templates/base.html:962
 msgid "View Full Page"
 msgstr "Visualizza pagina intera"
 
-#: templates/base.html:951 templates/game_detail.html:139
+#: templates/base.html:964 templates/game_detail.html:139
 msgid "Fill missing metadata with AI"
 msgstr "Riempi i metadati mancanti con l'AI"
 
-#: templates/base.html:952 templates/game_detail.html:141
+#: templates/base.html:965 templates/game_detail.html:141
 msgid "AI Fill"
 msgstr "Riempimento AI"
 
-#: templates/base.html:955 templates/game_detail.html:146
+#: templates/base.html:968 templates/game_detail.html:146
 msgid "Scrape"
 msgstr "Scansiona"
 
-#: templates/_modals/screenshot_modal.html:2 templates/base.html:967
+#: templates/_modals/screenshot_modal.html:2 templates/base.html:980
 msgid "Screenshot viewer"
 msgstr "Visualizzatore di screenshot"
 
-#: templates/_modals/screenshot_modal.html:3 templates/base.html:968
+#: templates/_modals/screenshot_modal.html:3 templates/base.html:981
 msgid "Close screenshot viewer"
 msgstr "Chiudi il visualizzatore di screenshot"
 
-#: templates/_modals/screenshot_modal.html:4 templates/base.html:969
+#: templates/_modals/screenshot_modal.html:4 templates/base.html:982
 msgid "Previous screenshot"
 msgstr "Screenshot precedente"
 
-#: templates/base.html:970
+#: templates/base.html:983
 msgid "Screenshot"
 msgstr "Screenshot"
 
-#: templates/_modals/screenshot_modal.html:6 templates/base.html:971
+#: templates/_modals/screenshot_modal.html:6 templates/base.html:984
 msgid "Next screenshot"
 msgstr "Screenshot successivo"
 
-#: templates/base.html:972
+#: templates/base.html:985
 msgid "Use &#8592; &#8594; arrow keys to navigate &bull; ESC to close"
 msgstr "Usa i tasti freccia &#8592; &#8594; per navigare &bull; ESC per chiudere"
 
-#: templates/_modals/edit_modal.html:7 templates/base.html:979
+#: templates/_modals/edit_modal.html:7 templates/base.html:992
 msgid "Close edit modal"
 msgstr "Chiudi la finestra di modifica"
 
-#: templates/base.html:982
+#: templates/base.html:995
 msgid "Edit Game"
 msgstr "Modifica gioco"
 
-#: templates/base.html:983
+#: templates/base.html:996
 msgid "Edit game sections"
 msgstr "Modifica sezioni del gioco"
 
-#: templates/base.html:984
+#: templates/base.html:997
 msgid "Quick"
 msgstr "Rapido"
 
-#: templates/_modals/edit_modal.html:25 templates/base.html:985
-#: templates/base.html:1063
+#: templates/_modals/edit_modal.html:25 templates/base.html:998
+#: templates/base.html:1076
 msgid "Identity"
 msgstr "Identità"
 
-#: templates/base.html:986
+#: templates/base.html:999
 msgid "Release"
 msgstr "Uscita"
 
-#: templates/_modals/edit_modal.html:192 templates/base.html:988
-#: templates/base.html:1199
+#: templates/_modals/edit_modal.html:192 templates/base.html:1001
+#: templates/base.html:1212
 msgid "Technical"
 msgstr "Tecnico"
 
-#: templates/base.html:995
+#: templates/base.html:1008
 msgid "Quick edit"
 msgstr "Modifica rapida"
 
-#: templates/base.html:1008
+#: templates/base.html:1021
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1022 templates/hltb_review.html:205
+#: templates/base.html:1035 templates/hltb_review.html:206
 msgid "Searching HowLongToBeat..."
 msgstr "Ricerca su HowLongToBeat..."
 
-#: templates/base.html:1053 templates/local_trophy_detail.html:190
+#: templates/base.html:1066 templates/local_trophy_detail.html:190
 msgid "No playtime data"
 msgstr "Nessun dato sul tempo di gioco"
 
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
-#: templates/base.html:1066 templates/dashboard.html:329
+#: templates/base.html:1079 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
 #: templates/dashboard.html:531 templates/game_detail.html:823
 #: templates/list_detail.html:45 templates/reports.html:1183
@@ -7778,150 +7815,150 @@ msgstr "Nessun dato sul tempo di gioco"
 msgid "Title"
 msgstr "Titolo"
 
-#: templates/_modals/edit_modal.html:32 templates/base.html:1070
+#: templates/_modals/edit_modal.html:32 templates/base.html:1083
 msgid "Keep this title when scraping"
 msgstr "Mantieni questo titolo durante la scansione"
 
-#: templates/_modals/edit_modal.html:36 templates/base.html:1074
+#: templates/_modals/edit_modal.html:36 templates/base.html:1087
 msgid "Sort Title"
 msgstr "Titolo di ordinamento"
 
-#: templates/_modals/edit_modal.html:38 templates/base.html:1076
+#: templates/_modals/edit_modal.html:38 templates/base.html:1089
 msgid "Auto-generated from title"
 msgstr "Generato automaticamente dal titolo"
 
-#: templates/_modals/edit_modal.html:39 templates/base.html:1077
+#: templates/_modals/edit_modal.html:39 templates/base.html:1090
 msgid "Generate from title"
 msgstr "Genera dal titolo"
 
-#: templates/_modals/edit_modal.html:47 templates/base.html:1084
+#: templates/_modals/edit_modal.html:47 templates/base.html:1097
 msgid "Toggle franchise status"
 msgstr "Attiva/disattiva stato del franchise"
 
-#: templates/_modals/edit_modal.html:52 templates/base.html:1089
+#: templates/_modals/edit_modal.html:52 templates/base.html:1102
 msgid "e.g., Final Fantasy, Crash Bandicoot"
 msgstr "es. Final Fantasy, Crash Bandicoot"
 
-#: templates/_modals/edit_modal.html:57 templates/base.html:1093
+#: templates/_modals/edit_modal.html:57 templates/base.html:1106
 msgid "Game 1, Game 2, Game 3"
 msgstr "Gioco 1, Gioco 2, Gioco 3"
 
-#: templates/base.html:1097
+#: templates/base.html:1110
 msgid "Standard, Collector&#39;s, GOTY"
 msgstr "Standard, Collector&#39;s, GOTY"
 
-#: templates/base.html:1103
+#: templates/base.html:1116
 msgid "Release info"
 msgstr "Informazioni sull'uscita"
 
-#: templates/base.html:1108
+#: templates/base.html:1121
 msgid "YYYY-MM-DD"
 msgstr "AAAA-MM-GG"
 
-#: templates/_modals/edit_modal.html:80 templates/base.html:1110
+#: templates/_modals/edit_modal.html:80 templates/base.html:1123
 msgid "Pick date"
 msgstr "Scegli data"
 
-#: templates/_modals/edit_modal.html:87 templates/base.html:1116
+#: templates/_modals/edit_modal.html:87 templates/base.html:1129
 msgid "— Select —"
 msgstr "— Seleziona —"
 
-#: templates/_modals/edit_modal.html:95 templates/base.html:1124
+#: templates/_modals/edit_modal.html:95 templates/base.html:1137
 msgid "Sony, Nintendo"
 msgstr "Sony, Nintendo"
 
-#: templates/base.html:1128
+#: templates/base.html:1141
 msgid "Naughty Dog, Insomniac"
 msgstr "Naughty Dog, Insomniac"
 
-#: templates/_modals/edit_modal.html:106 templates/base.html:1132
+#: templates/_modals/edit_modal.html:106 templates/base.html:1145
 msgid "Lifetime copies sold on this system, from published sales figures"
 msgstr ""
 "Copie vendute in totale su questo sistema, secondo i dati di vendita "
 "pubblicati"
 
-#: templates/_modals/edit_modal.html:119 templates/base.html:1144
+#: templates/_modals/edit_modal.html:119 templates/base.html:1157
 msgid "Add genre"
 msgstr "Aggiungi genere"
 
-#: templates/_modals/edit_modal.html:120 templates/base.html:1145
+#: templates/_modals/edit_modal.html:120 templates/base.html:1158
 msgid "+ Add genre..."
 msgstr "+ Aggiungi genere..."
 
-#: templates/_modals/edit_modal.html:130 templates/base.html:1152
+#: templates/_modals/edit_modal.html:130 templates/base.html:1165
 msgid "Add play mode"
 msgstr "Aggiungi modalità di gioco"
 
-#: templates/_modals/edit_modal.html:131 templates/base.html:1153
+#: templates/_modals/edit_modal.html:131 templates/base.html:1166
 msgid "+ Add mode..."
 msgstr "+ Aggiungi modalità..."
 
-#: templates/_modals/edit_modal.html:160 templates/base.html:1164
+#: templates/_modals/edit_modal.html:160 templates/base.html:1177
 msgid "Add game structure"
 msgstr "Aggiungi struttura di gioco"
 
-#: templates/_modals/edit_modal.html:161 templates/base.html:1165
+#: templates/_modals/edit_modal.html:161 templates/base.html:1178
 msgid "+ Add structure..."
 msgstr "+ Aggiungi struttura..."
 
-#: templates/_modals/edit_modal.html:171 templates/base.html:1172
+#: templates/_modals/edit_modal.html:171 templates/base.html:1185
 msgid "Add perspective"
 msgstr "Aggiungi prospettiva"
 
-#: templates/_modals/edit_modal.html:172 templates/base.html:1173
+#: templates/_modals/edit_modal.html:172 templates/base.html:1186
 msgid "+ Add perspective..."
 msgstr "+ Aggiungi prospettiva..."
 
-#: templates/_modals/edit_modal.html:182 templates/base.html:1180
+#: templates/_modals/edit_modal.html:182 templates/base.html:1193
 msgid "Add dimension"
 msgstr "Aggiungi dimensione"
 
-#: templates/_modals/edit_modal.html:183 templates/base.html:1181
+#: templates/_modals/edit_modal.html:183 templates/base.html:1194
 msgid "+ Add dimension..."
 msgstr "+ Aggiungi dimensione..."
 
-#: templates/_modals/edit_modal.html:141 templates/base.html:1185
+#: templates/_modals/edit_modal.html:141 templates/base.html:1198
 msgid "Campaign Mode"
 msgstr "Modalità campagna"
 
-#: templates/_modals/edit_modal.html:145 templates/base.html:1188
+#: templates/_modals/edit_modal.html:145 templates/base.html:1201
 msgid "Toggle campaign mode"
 msgstr "Attiva/disattiva modalità campagna"
 
-#: templates/_modals/edit_modal.html:199 templates/base.html:1206
+#: templates/_modals/edit_modal.html:199 templates/base.html:1219
 msgid "Add controller"
 msgstr "Aggiungi controller"
 
-#: templates/_modals/edit_modal.html:200 templates/base.html:1207
+#: templates/_modals/edit_modal.html:200 templates/base.html:1220
 msgid "+ Add controller..."
 msgstr "+ Aggiungi controller..."
 
-#: templates/_modals/edit_modal.html:204 templates/base.html:1209
+#: templates/_modals/edit_modal.html:204 templates/base.html:1222
 msgid "Custom controller name"
 msgstr "Nome controller personalizzato"
 
-#: templates/base.html:1209
+#: templates/base.html:1222
 msgid "Or type custom..."
 msgstr "Oppure digita personalizzato..."
 
-#: templates/_modals/edit_modal.html:215 templates/base.html:1216
+#: templates/_modals/edit_modal.html:215 templates/base.html:1229
 msgid "Add save type"
 msgstr "Aggiungi tipo di salvataggio"
 
-#: templates/_modals/edit_modal.html:216 templates/base.html:1217
+#: templates/_modals/edit_modal.html:216 templates/base.html:1230
 msgid "+ Add save type..."
 msgstr "+ Aggiungi tipo di salvataggio..."
 
-#: templates/_modals/edit_modal.html:225 templates/base.html:1231
+#: templates/_modals/edit_modal.html:225 templates/base.html:1244
 msgid "Toggle platform exclusivity"
 msgstr "Attiva/disattiva esclusività della piattaforma"
 
-#: templates/base.html:1236
+#: templates/base.html:1249
 msgid "Xbox 360, PC, Switch"
 msgstr "Xbox 360, PC, Switch"
 
 #: templates/_modals/edit_modal.html:241
-#: templates/_settings_tabs/library.html:118 templates/base.html:1240
+#: templates/_settings_tabs/library.html:118 templates/base.html:1253
 msgid "ESRB (North America)"
 msgstr "ESRB (Nord America)"
 
@@ -7929,138 +7966,138 @@ msgstr "ESRB (Nord America)"
 #: templates/_modals/edit_modal.html:267 templates/_modals/edit_modal.html:278
 #: templates/_modals/edit_modal.html:289 templates/_modals/edit_modal.html:300
 #: templates/_modals/edit_modal.html:314 templates/_modals/edit_modal.html:324
-#: templates/_modals/edit_modal.html:336 templates/base.html:1242
-#: templates/base.html:1255 templates/base.html:1266 templates/base.html:1277
-#: templates/base.html:1288 templates/base.html:1299 templates/base.html:1313
-#: templates/base.html:1323 templates/base.html:1335
+#: templates/_modals/edit_modal.html:336 templates/base.html:1255
+#: templates/base.html:1268 templates/base.html:1279 templates/base.html:1290
+#: templates/base.html:1301 templates/base.html:1312 templates/base.html:1326
+#: templates/base.html:1336 templates/base.html:1348
 msgid "-- None --"
 msgstr "-- Nessuno --"
 
-#: templates/_modals/edit_modal.html:244 templates/base.html:1243
+#: templates/_modals/edit_modal.html:244 templates/base.html:1256
 msgid "EC - Early Childhood"
 msgstr "EC - Prima infanzia"
 
-#: templates/_modals/edit_modal.html:249 templates/base.html:1248
+#: templates/_modals/edit_modal.html:249 templates/base.html:1261
 msgid "AO - Adults Only"
 msgstr "AO - Solo adulti"
 
-#: templates/_modals/edit_modal.html:250 templates/base.html:1249
+#: templates/_modals/edit_modal.html:250 templates/base.html:1262
 msgid "RP - Rating Pending"
 msgstr "RP - Classificazione in attesa"
 
 #: templates/_modals/edit_modal.html:254
-#: templates/_settings_tabs/library.html:119 templates/base.html:1253
+#: templates/_settings_tabs/library.html:119 templates/base.html:1266
 msgid "PEGI (Europe)"
 msgstr "PEGI (Europa)"
 
 #: templates/_modals/edit_modal.html:265
-#: templates/_settings_tabs/library.html:120 templates/base.html:1264
+#: templates/_settings_tabs/library.html:120 templates/base.html:1277
 msgid "CERO (Japan)"
 msgstr "CERO (Giappone)"
 
 #: templates/_modals/edit_modal.html:268 templates/_modals/edit_modal.html:301
-#: templates/base.html:1267 templates/base.html:1300
+#: templates/base.html:1280 templates/base.html:1313
 msgid "A - All Ages"
 msgstr "A - Tutte le età"
 
-#: templates/_modals/edit_modal.html:269 templates/base.html:1268
+#: templates/_modals/edit_modal.html:269 templates/base.html:1281
 msgid "B - Ages 12+"
 msgstr "B - Dai 12 anni"
 
-#: templates/_modals/edit_modal.html:270 templates/base.html:1269
+#: templates/_modals/edit_modal.html:270 templates/base.html:1282
 msgid "C - Ages 15+"
 msgstr "C - Dai 15 anni"
 
-#: templates/_modals/edit_modal.html:271 templates/base.html:1270
+#: templates/_modals/edit_modal.html:271 templates/base.html:1283
 msgid "D - Ages 17+"
 msgstr "D - Dai 17 anni"
 
-#: templates/_modals/edit_modal.html:272 templates/base.html:1271
+#: templates/_modals/edit_modal.html:272 templates/base.html:1284
 msgid "Z - Ages 18+"
 msgstr "Z - Dai 18 anni"
 
 #: templates/_modals/edit_modal.html:276
-#: templates/_settings_tabs/library.html:121 templates/base.html:1275
+#: templates/_settings_tabs/library.html:121 templates/base.html:1288
 msgid "USK (Germany)"
 msgstr "USK (Germania)"
 
 #: templates/_modals/edit_modal.html:287
-#: templates/_settings_tabs/library.html:122 templates/base.html:1286
+#: templates/_settings_tabs/library.html:122 templates/base.html:1299
 msgid "ACB (Australia)"
 msgstr "ACB (Australia)"
 
-#: templates/_modals/edit_modal.html:290 templates/base.html:1289
+#: templates/_modals/edit_modal.html:290 templates/base.html:1302
 msgid "G - General"
 msgstr "G - Generale"
 
 #: templates/_modals/edit_modal.html:291 templates/_modals/edit_modal.html:302
-#: templates/base.html:1290
+#: templates/base.html:1303
 msgid "PG - Parental Guidance"
 msgstr "PG - Con la guida dei genitori"
 
-#: templates/_modals/edit_modal.html:293 templates/base.html:1292
+#: templates/_modals/edit_modal.html:293 templates/base.html:1305
 msgid "MA15+ - Restricted"
 msgstr "MA15+ - Riservato"
 
-#: templates/_modals/edit_modal.html:294 templates/base.html:1293
+#: templates/_modals/edit_modal.html:294 templates/base.html:1306
 msgid "R18+ - Restricted"
 msgstr "R18+ - Riservato"
 
 #: templates/_modals/edit_modal.html:298
-#: templates/_settings_tabs/library.html:123 templates/base.html:1297
+#: templates/_settings_tabs/library.html:123 templates/base.html:1310
 msgid "FPB (South Africa)"
 msgstr "FPB (Sudafrica)"
 
 #: templates/_modals/edit_modal.html:312
-#: templates/_settings_tabs/library.html:124 templates/base.html:1311
+#: templates/_settings_tabs/library.html:124 templates/base.html:1324
 msgid "GRAC (South Korea)"
 msgstr "GRAC (Corea del Sud)"
 
-#: templates/_modals/edit_modal.html:315 templates/base.html:1314
+#: templates/_modals/edit_modal.html:315 templates/base.html:1327
 msgid "ALL - All Ages"
 msgstr "ALL - Tutte le età"
 
 #: templates/_modals/edit_modal.html:322
-#: templates/_settings_tabs/library.html:125 templates/base.html:1321
+#: templates/_settings_tabs/library.html:125 templates/base.html:1334
 msgid "ClassInd (Brazil)"
 msgstr "ClassInd (Brasile)"
 
-#: templates/_modals/edit_modal.html:325 templates/base.html:1324
+#: templates/_modals/edit_modal.html:325 templates/base.html:1337
 msgid "L - General"
 msgstr "L - Generale"
 
 #: templates/_modals/edit_modal.html:334
-#: templates/_settings_tabs/library.html:126 templates/base.html:1333
+#: templates/_settings_tabs/library.html:126 templates/base.html:1346
 msgid "CADPA (China)"
 msgstr "CADPA (Cina)"
 
-#: templates/_modals/edit_modal.html:337 templates/base.html:1336
+#: templates/_modals/edit_modal.html:337 templates/base.html:1349
 msgid "8+ - Ages 8 and up"
 msgstr "8+ - Dagli 8 anni in su"
 
-#: templates/_modals/edit_modal.html:338 templates/base.html:1337
+#: templates/_modals/edit_modal.html:338 templates/base.html:1350
 msgid "12+ - Ages 12 and up"
 msgstr "12+ - Dai 12 anni in su"
 
-#: templates/_modals/edit_modal.html:339 templates/base.html:1338
+#: templates/_modals/edit_modal.html:339 templates/base.html:1351
 msgid "16+ - Ages 16 and up"
 msgstr "16+ - Dai 16 anni in su"
 
-#: templates/base.html:1348
+#: templates/base.html:1361
 msgid "Enter game description..."
 msgstr "Inserisci la descrizione del gioco..."
 
-#: templates/base.html:1355
+#: templates/base.html:1368
 msgid "Images/Video"
 msgstr "Immagini/Video"
 
-#: templates/_modals/edit_modal.html:15 templates/base.html:1360
+#: templates/_modals/edit_modal.html:15 templates/base.html:1373
 #: templates/controllers.html:313 templates/tags.html:487
 #: templates/wishlist.html:718
 msgid "Save Changes"
 msgstr "Salva modifiche"
 
-#: templates/base.html:1403
+#: templates/base.html:1416
 msgid "running"
 msgstr "in esecuzione"
 
@@ -8933,7 +8970,7 @@ msgstr "Disponibile"
 #: templates/dashboard.html:612 templates/dashboard.html:622
 #: templates/dashboard.html:642 templates/dashboard.html:652
 #: templates/game_imports.html:368 templates/settings.html:2251
-#: templates/settings.html:2366
+#: templates/settings.html:2367
 msgid "Checking..."
 msgstr "Verifica in corso..."
 
@@ -9170,17 +9207,15 @@ msgstr "File eliminati"
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "File eliminati: {deleted}. Spazio liberato: {size}"
 
+#: templates/_settings_tabs/account.html:254
+#: templates/_settings_tabs/account.html:276
 #: templates/force_change_password.html:10
-msgid "Change Default Password"
-msgstr "Cambia la password predefinita"
+msgid "Change Password"
+msgstr "Cambia password"
 
 #: templates/force_change_password.html:13
-msgid ""
-"You are using the default admin password. For security, you must set a "
-"new password before continuing."
+msgid "Please choose a new password of your own before continuing."
 msgstr ""
-"Stai usando la password admin predefinita. Per motivi di sicurezza, devi "
-"impostare una nuova password prima di continuare."
 
 #: templates/_settings_tabs/account.html:265
 #: templates/force_change_password.html:20
@@ -9351,7 +9386,7 @@ msgid "From the AI, not checked against a review site."
 msgstr "Dato dell'IA, non verificato su un sito di recensioni."
 
 #: templates/game_detail.html:274 templates/game_detail.html:279
-#: templates/game_detail.html:284 templates/settings.html:2613
+#: templates/game_detail.html:284 templates/settings.html:2614
 msgid "AI"
 msgstr "IA"
 
@@ -10312,33 +10347,33 @@ msgstr ""
 "Esegui una ricerca HLTB in blocco dall'Hub Strumenti ROM per mettere in "
 "coda le corrispondenze da esaminare qui."
 
-#: templates/hltb_review.html:196
+#: templates/hltb_review.html:197
 msgid "Not listed for this system"
 msgstr "Non presente per questo sistema"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:198
 msgid "Came out years after this game"
 msgstr "Uscito anni dopo questo gioco"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:199
 msgid "Saved, but not listed for this system"
 msgstr "Salvato, ma non presente per questo sistema"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:200
 msgid "Saved, but the title differs"
 msgstr "Salvato, ma il titolo è diverso"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} su un'altra piattaforma o in un altro anno"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} già salvati"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:203
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -10347,7 +10382,7 @@ msgstr ""
 "Verrà cancellato il tempo di gioco di {count} giochi che ne hanno già "
 "uno. Una ricerca in blocco può recuperare di nuovo i tempi."
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:204
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -10356,51 +10391,51 @@ msgstr ""
 "Gli altri {count} abbinamenti in coda vengono scartati e questi giochi "
 "mantengono ciò che hanno."
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:205
 msgid "Other matches"
 msgstr "Altre corrispondenze"
 
-#: templates/hltb_review.html:206
+#: templates/hltb_review.html:207
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr "HowLongToBeat ora trova un altro gioco per questo. Scegli quello giusto:"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:208
 msgid "HowLongToBeat has no other game with this name."
 msgstr "HowLongToBeat non ha altri giochi con questo nome."
 
-#: templates/hltb_review.html:247
+#: templates/hltb_review.html:248
 msgid "No pending matches under this filter."
 msgstr "Nessuna corrispondenza in sospeso con questo filtro."
 
-#: templates/hltb_review.html:352
+#: templates/hltb_review.html:353
 msgid "Match approved"
 msgstr "Corrispondenza approvata"
 
-#: templates/hltb_review.html:354
+#: templates/hltb_review.html:355
 msgid "Failed to approve"
 msgstr "Impossibile approvare"
 
-#: templates/hltb_review.html:357
+#: templates/hltb_review.html:358
 msgid "Approve failed"
 msgstr "Approvazione non riuscita"
 
-#: templates/hltb_review.html:368
+#: templates/hltb_review.html:369
 msgid "Match rejected"
 msgstr "Corrispondenza rifiutata"
 
-#: templates/hltb_review.html:370
+#: templates/hltb_review.html:371
 msgid "Failed to reject"
 msgstr "Impossibile rifiutare"
 
-#: templates/hltb_review.html:373
+#: templates/hltb_review.html:374
 msgid "Reject failed"
 msgstr "Rifiuto non riuscito"
 
-#: templates/hltb_review.html:381
+#: templates/hltb_review.html:382
 msgid "Approve all visible matches?"
 msgstr "Approvare tutte le corrispondenze visibili?"
 
-#: templates/hltb_review.html:382
+#: templates/hltb_review.html:383
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -10409,20 +10444,20 @@ msgstr ""
 "Corrispondenze HLTB in attesa da applicare ai tuoi giochi: {count}. Non "
 "si può annullare senza un Azzera manuale su ogni gioco."
 
-#: templates/hltb_review.html:392
+#: templates/hltb_review.html:393
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Corrispondenze approvate: {count}"
 
-#: templates/hltb_review.html:395 templates/hltb_review.html:398
+#: templates/hltb_review.html:396 templates/hltb_review.html:399
 msgid "Bulk approve failed"
 msgstr "Approvazione multipla non riuscita"
 
-#: templates/hltb_review.html:409
+#: templates/hltb_review.html:410
 msgid "Reject all visible matches?"
 msgstr "Rifiutare tutte le corrispondenze visibili?"
 
-#: templates/hltb_review.html:414
+#: templates/hltb_review.html:415
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -10431,12 +10466,12 @@ msgstr ""
 "Corrispondenze HLTB in coda da scartare: {count}. Non viene scritto nulla"
 " nei tuoi giochi, che mantengono i dati attuali."
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:425
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Corrispondenze rifiutate: {count}"
 
-#: templates/hltb_review.html:427 templates/hltb_review.html:430
+#: templates/hltb_review.html:428 templates/hltb_review.html:431
 msgid "Bulk reject failed"
 msgstr "Rifiuto multiplo non riuscito"
 
@@ -10704,8 +10739,8 @@ msgstr "Nessuna corrispondenza trovata."
 #: templates/settings.html:1809 templates/settings.html:1834
 #: templates/settings.html:1837 templates/settings.html:1857
 #: templates/settings.html:1901 templates/settings.html:1923
-#: templates/settings.html:2673 templates/settings.html:2736
-#: templates/settings.html:3568 templates/steam_achievement_game.html:302
+#: templates/settings.html:2674 templates/settings.html:2737
+#: templates/settings.html:3569 templates/steam_achievement_game.html:302
 #: templates/xbox_achievement_game.html:293
 #, python-brace-format
 msgid "Error: {error}"
@@ -10789,7 +10824,7 @@ msgid "Game name..."
 msgstr "Nome del gioco..."
 
 #: templates/logs.html:792 templates/reports.html:556
-#: templates/settings.html:3607
+#: templates/settings.html:3608
 msgid "View"
 msgstr "Visualizza"
 
@@ -12351,7 +12386,7 @@ msgstr "Nessun pattern definito"
 msgid "No paths excluded"
 msgstr "Nessun percorso escluso"
 
-#: templates/rom_tools_settings.html:540 templates/settings.html:2666
+#: templates/rom_tools_settings.html:540 templates/settings.html:2667
 msgid "Settings saved successfully!"
 msgstr "Impostazioni salvate con successo!"
 
@@ -12667,7 +12702,7 @@ msgstr "Clicca per aggiungere"
 msgid "All tags in use"
 msgstr "Tutti i tag sono in uso"
 
-#: templates/settings.html:1450 templates/settings.html:2875
+#: templates/settings.html:1450 templates/settings.html:2876
 msgid "Preview:"
 msgstr "Anteprima:"
 
@@ -12988,246 +13023,246 @@ msgid "Resets soon"
 msgstr "Si reimposta a breve"
 
 #: templates/settings.html:2311 templates/settings.html:2313
-#: templates/settings.html:2398 templates/settings.html:2422
-#: templates/settings.html:2519 templates/settings.html:2569
-#: templates/settings.html:2571
+#: templates/settings.html:2399 templates/settings.html:2423
+#: templates/settings.html:2520 templates/settings.html:2570
+#: templates/settings.html:2572
 #, python-brace-format
 msgid "Resets: {when}"
 msgstr "Reimpostazione: {when}"
 
-#: templates/settings.html:2344
+#: templates/settings.html:2345
 msgid "Testing…"
 msgstr "Test in corso…"
 
-#: templates/settings.html:2349
+#: templates/settings.html:2350
 #, python-format
 msgid "The key works: %(provider)s answered, using %(model)s."
 msgstr "La chiave funziona: %(provider)s ha risposto usando %(model)s."
 
-#: templates/settings.html:2354
+#: templates/settings.html:2355
 msgid "The key test failed."
 msgstr "Il test della chiave non è riuscito."
 
-#: templates/settings.html:2367
+#: templates/settings.html:2368
 msgid "Checking rate limits..."
 msgstr "Verifica dei limiti in corso..."
 
-#: templates/settings.html:2396 templates/settings.html:2418
+#: templates/settings.html:2397 templates/settings.html:2419
 msgid "remaining (monthly)"
 msgstr "rimanenti (mensili)"
 
-#: templates/settings.html:2397 templates/settings.html:2403
-#: templates/settings.html:2405 templates/settings.html:2407
-#: templates/settings.html:2410
+#: templates/settings.html:2398 templates/settings.html:2404
+#: templates/settings.html:2406 templates/settings.html:2408
+#: templates/settings.html:2411
 #, python-brace-format
 msgid "Public key: {status}"
 msgstr "Chiave pubblica: {status}"
 
-#: templates/settings.html:2399 templates/settings.html:2423
+#: templates/settings.html:2400 templates/settings.html:2424
 #, python-brace-format
 msgid "Extra: {n}"
 msgstr "Extra: {n}"
 
-#: templates/settings.html:2403
+#: templates/settings.html:2404
 msgid "Active"
 msgstr "Attivo"
 
-#: templates/settings.html:2405
+#: templates/settings.html:2406
 msgid "Allowance exhausted"
 msgstr "Quota esaurita"
 
-#: templates/settings.html:2410 templates/settings.html:2428
-#: templates/settings.html:2489 templates/settings.html:2495
-#: templates/settings.html:2529 templates/settings.html:2619
-#: templates/settings.html:2625
+#: templates/settings.html:2411 templates/settings.html:2429
+#: templates/settings.html:2490 templates/settings.html:2496
+#: templates/settings.html:2530 templates/settings.html:2620
+#: templates/settings.html:2626
 msgid "Not configured"
 msgstr "Non configurato"
 
-#: templates/settings.html:2419 templates/settings.html:2428
+#: templates/settings.html:2420 templates/settings.html:2429
 #, python-brace-format
 msgid "Private key: {status}"
 msgstr "Chiave privata: {status}"
 
-#: templates/settings.html:2455
+#: templates/settings.html:2456
 msgid "Error checking"
 msgstr "Errore durante la verifica"
 
-#: templates/settings.html:2461 templates/settings.html:2535
+#: templates/settings.html:2462 templates/settings.html:2536
 msgid "Connection error"
 msgstr "Errore di connessione"
 
-#: templates/settings.html:2476
+#: templates/settings.html:2477
 msgid "requests remaining today"
 msgstr "richieste rimanenti oggi"
 
-#: templates/settings.html:2479
+#: templates/settings.html:2480
 #, python-brace-format
 msgid "Per-minute limit: {n}"
 msgstr "Limite al minuto: {n}"
 
-#: templates/settings.html:2480
+#: templates/settings.html:2481
 #, python-brace-format
 msgid "Level: {level}"
 msgstr "Livello: {level}"
 
-#: templates/settings.html:2481
+#: templates/settings.html:2482
 #, python-brace-format
 msgid "Threads: {n}"
 msgstr "Thread: {n}"
 
-#: templates/settings.html:2482
+#: templates/settings.html:2483
 #, python-brace-format
 msgid "Speed: {n} KB/s"
 msgstr "Velocità: {n} KB/s"
 
-#: templates/settings.html:2483
+#: templates/settings.html:2484
 msgid "Resets daily at midnight (UTC)"
 msgstr "Si reimposta ogni giorno a mezzanotte (UTC)"
 
-#: templates/settings.html:2504
+#: templates/settings.html:2505
 #, python-brace-format
 msgid "{n} requests/second (OAuth token-based)"
 msgstr "{n} richieste/secondo (basato su token OAuth)"
 
-#: templates/settings.html:2505
+#: templates/settings.html:2506
 msgid "Token-based authentication — no daily quota"
 msgstr "Autenticazione con token — nessuna quota giornaliera"
 
-#: templates/settings.html:2516
+#: templates/settings.html:2517
 msgid "requests remaining"
 msgstr "richieste rimanenti"
 
-#: templates/settings.html:2517
+#: templates/settings.html:2518
 #, python-brace-format
 msgid "{n} requests/month (free tier)"
 msgstr "{n} richieste/mese (piano gratuito)"
 
-#: templates/settings.html:2520
+#: templates/settings.html:2521
 msgid "No live usage tracking from API"
 msgstr "Nessun monitoraggio dell'uso in tempo reale dall'API"
 
-#: templates/settings.html:2544
+#: templates/settings.html:2545
 msgid "No published rate limits"
 msgstr "Nessun limite pubblicato"
 
-#: templates/settings.html:2563
+#: templates/settings.html:2564
 #, python-brace-format
 msgid "Requests: {used} remaining ({pct})"
 msgstr "Richieste: {used} rimanenti ({pct})"
 
-#: templates/settings.html:2582
+#: templates/settings.html:2583
 #, python-brace-format
 msgid "Tokens: {used} remaining ({pct})"
 msgstr "Token: {used} rimanenti ({pct})"
 
-#: templates/settings.html:2591
+#: templates/settings.html:2592
 #, python-brace-format
 msgid "Input tokens: {used} remaining ({pct})"
 msgstr "Token in ingresso: {used} rimanenti ({pct})"
 
-#: templates/settings.html:2596
+#: templates/settings.html:2597
 #, python-brace-format
 msgid "Rate: {rpm} requests/min"
 msgstr "Frequenza: {rpm} richieste/min"
 
-#: templates/settings.html:2596
+#: templates/settings.html:2597
 #, python-brace-format
 msgid "{rpd} requests/day (free tier)"
 msgstr "{rpd} richieste/giorno (piano gratuito)"
 
-#: templates/settings.html:2601
+#: templates/settings.html:2602
 msgid "API online — no rate limit data returned"
 msgstr "API online — nessun dato sui limiti restituito"
 
-#: templates/settings.html:2614
+#: templates/settings.html:2615
 #, python-brace-format
 msgid "Model: {model}"
 msgstr "Modello: {model}"
 
-#: templates/settings.html:2618 templates/settings.html:2624
+#: templates/settings.html:2619 templates/settings.html:2625
 msgid "AI Provider"
 msgstr "Provider IA"
 
-#: templates/settings.html:2631
+#: templates/settings.html:2632
 #, python-brace-format
 msgid "Last checked: {time}"
 msgstr "Ultima verifica: {time}"
 
-#: templates/settings.html:2635
+#: templates/settings.html:2636
 msgid "No rate limit information available"
 msgstr "Nessuna informazione sui limiti disponibile"
 
-#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2639
+#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2640
 msgid "Check Rate Limits"
 msgstr "Controlla i limiti"
 
-#: templates/settings.html:2661
+#: templates/settings.html:2662
 msgid "Settings saved! Checking scraper status..."
 msgstr "Impostazioni salvate! Verifica dello stato degli scraper..."
 
-#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2677
+#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2678
 msgid "Save Scraper Settings"
 msgstr "Salva impostazioni dello scraper"
 
-#: templates/settings.html:2724
+#: templates/settings.html:2725
 msgid "API keys saved! Checking scraper status..."
 msgstr "Chiavi API salvate! Verifica dello stato degli scraper..."
 
-#: templates/settings.html:2729
+#: templates/settings.html:2730
 msgid "API keys saved successfully!"
 msgstr "Chiavi API salvate!"
 
-#: templates/settings.html:2733
+#: templates/settings.html:2734
 msgid "Failed to save API keys"
 msgstr "Salvataggio delle chiavi API non riuscito"
 
-#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2740
+#: templates/_settings_tabs/scraping.html:478 templates/settings.html:2741
 msgid "Save API Keys"
 msgstr "Salva chiavi API"
 
-#: templates/settings.html:2755
+#: templates/settings.html:2756
 msgid "Defaults filled in. Press Save Scraper Settings to keep them."
 msgstr ""
 "Valori predefiniti inseriti. Premi Salva impostazioni di scansione per "
 "mantenerli."
 
-#: templates/settings.html:2803
+#: templates/settings.html:2804
 msgid "Invalid Input"
 msgstr "Input non valido"
 
-#: templates/settings.html:2803
+#: templates/settings.html:2804
 msgid "Please enter a value"
 msgstr "Inserisci un valore"
 
-#: templates/settings.html:2820 templates/settings.html:2824
+#: templates/settings.html:2821 templates/settings.html:2825
 msgid "Failed to add option"
 msgstr "Impossibile aggiungere l'opzione"
 
-#: templates/settings.html:2830
+#: templates/settings.html:2831
 msgid "Delete Option"
 msgstr "Elimina opzione"
 
-#: templates/settings.html:2831
+#: templates/settings.html:2832
 msgid "Are you sure you want to delete this option?"
 msgstr "Vuoi davvero eliminare questa opzione?"
 
-#: templates/settings.html:2843 templates/settings.html:2847
+#: templates/settings.html:2844 templates/settings.html:2848
 msgid "Failed to delete option"
 msgstr "Impossibile eliminare l'opzione"
 
-#: templates/settings.html:2876
+#: templates/settings.html:2877
 #, python-brace-format
 msgid "This will clear scraped data from {count} games in {system}."
 msgstr "Verranno cancellati i dati scansionati di {count} giochi in {system}."
 
-#: templates/settings.html:2877
+#: templates/settings.html:2878
 #, python-brace-format
 msgid "This will clear scraped data from {count} games (all systems)."
 msgstr ""
 "Verranno cancellati i dati scansionati di {count} giochi (tutti i "
 "sistemi)."
 
-#: templates/settings.html:2878
+#: templates/settings.html:2879
 msgid ""
 "Fields: description, genre, publisher, developer, players, modes, "
 "ratings, scores, images, etc."
@@ -13235,84 +13270,84 @@ msgstr ""
 "Campi: descrizione, genere, editore, sviluppatore, giocatori, modalità, "
 "classificazioni, punteggi, immagini, ecc."
 
-#: templates/settings.html:2885
+#: templates/settings.html:2886
 msgid "Failed to preview"
 msgstr "Anteprima non riuscita"
 
-#: templates/settings.html:2908
+#: templates/settings.html:2909
 msgid "ALL SYSTEMS"
 msgstr "TUTTI I SISTEMI"
 
-#: templates/_settings_tabs/system.html:82 templates/settings.html:2912
-#: templates/settings.html:2957
+#: templates/_settings_tabs/system.html:82 templates/settings.html:2913
+#: templates/settings.html:2958
 msgid "Clear Scraped Data"
 msgstr "Cancella dati scansionati"
 
-#: templates/settings.html:2913
+#: templates/settings.html:2914
 #, python-brace-format
 msgid "This will clear all scraped metadata from games in {system}."
 msgstr "Verranno cancellati tutti i metadati scansionati dai giochi in {system}."
 
-#: templates/settings.html:2914
+#: templates/settings.html:2915
 msgid "Downloaded images will also be deleted!"
 msgstr "Anche le immagini scaricate verranno eliminate!"
 
-#: templates/settings.html:2915
+#: templates/settings.html:2916
 msgid "This cannot be undone. Are you sure?"
 msgstr "Questa azione non può essere annullata. Continuare?"
 
-#: templates/settings.html:2936
+#: templates/settings.html:2937
 #, python-brace-format
 msgid "Cleared scraped data from {count} games."
 msgstr "Dati scansionati cancellati per {count} giochi."
 
-#: templates/settings.html:2936
+#: templates/settings.html:2937
 #, python-brace-format
 msgid "Deleted {count} image files."
 msgstr "Eliminati {count} file immagine."
 
-#: templates/settings.html:2943
+#: templates/settings.html:2944
 msgid "Failed to clear data"
 msgstr "Impossibile cancellare i dati"
 
-#: templates/settings.html:2989
+#: templates/settings.html:2990
 msgid "No orphaned media files found. All files are linked to existing games."
 msgstr ""
 "Nessun file multimediale orfano trovato. Tutti i file sono collegati a "
 "giochi esistenti."
 
-#: templates/settings.html:3002 templates/setup.html:413
+#: templates/settings.html:3003 templates/setup.html:413
 #, python-brace-format
 msgid "{count} files"
 msgstr "{count} file"
 
-#: templates/settings.html:3007
+#: templates/settings.html:3008
 #, python-brace-format
 msgid "Found {count} orphaned files ({size} MB)"
 msgstr "Trovati {count} file orfani ({size} MB)"
 
-#: templates/settings.html:3019
+#: templates/settings.html:3020
 msgid "Failed to scan for orphaned files"
 msgstr "Ricerca dei file orfani non riuscita"
 
-#: templates/_settings_tabs/system.html:98 templates/settings.html:3033
+#: templates/_settings_tabs/system.html:98 templates/settings.html:3034
 msgid "Scan for Orphaned Files"
 msgstr "Cerca file orfani"
 
-#: templates/settings.html:3039
+#: templates/settings.html:3040
 msgid "No Files"
 msgstr "Nessun file"
 
-#: templates/settings.html:3039
+#: templates/settings.html:3040
 msgid "Please scan for orphaned files first."
 msgstr "Cerca prima i file orfani."
 
-#: templates/_settings_tabs/system.html:102 templates/settings.html:3044
-#: templates/settings.html:3090
+#: templates/_settings_tabs/system.html:102 templates/settings.html:3045
+#: templates/settings.html:3091
 msgid "Delete Orphaned Files"
 msgstr "Elimina file orfani"
 
-#: templates/settings.html:3045
+#: templates/settings.html:3046
 #, python-brace-format
 msgid ""
 "Orphaned media files to delete permanently: {count}. This action cannot "
@@ -13321,35 +13356,35 @@ msgstr ""
 "File multimediali orfani da eliminare definitivamente: {count}. Questa "
 "azione non può essere annullata.<br><br>Procedere?"
 
-#: templates/settings.html:3051
+#: templates/settings.html:3052
 msgid "Deleting..."
 msgstr "Eliminazione in corso..."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "Deleted {count} orphaned files."
 msgstr "Eliminati {count} file orfani."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "Freed {size} MB of disk space."
 msgstr "Liberati {size} MB di spazio su disco."
 
-#: templates/settings.html:3069
+#: templates/settings.html:3070
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "Impossibile eliminare {count} file."
 
-#: templates/settings.html:3077
+#: templates/settings.html:3078
 msgid "Failed to delete files"
 msgstr "Impossibile eliminare i file"
 
-#: templates/settings.html:3128
+#: templates/settings.html:3129
 #, python-brace-format
 msgid "{count} reference(s)"
 msgstr "{count} riferimento/i"
 
-#: templates/settings.html:3132
+#: templates/settings.html:3133
 msgid ""
 "Some media folders look missing or empty (possibly an unmounted drive or "
 "a bulk deletion). Their references were <strong>kept, not "
@@ -13361,17 +13396,17 @@ msgstr ""
 "<strong>mantenuti, non cancellati</strong>, per evitare di svuotare per "
 "errore l'intera libreria:"
 
-#: templates/settings.html:3134
+#: templates/settings.html:3135
 msgid "Re-mount the media folder (or re-scrape) and scan again."
 msgstr ""
 "Monta di nuovo la cartella multimediale (o ripeti lo scraping) e ripeti "
 "la scansione."
 
-#: templates/settings.html:3141
+#: templates/settings.html:3142
 msgid "No clearable missing-media references found."
 msgstr "Nessun riferimento a media mancanti che si possa cancellare."
 
-#: templates/settings.html:3146
+#: templates/settings.html:3147
 #, python-brace-format
 msgid ""
 "Found {refs} stale reference(s) across {games} game(s) pointing to files "
@@ -13380,28 +13415,28 @@ msgstr ""
 "Trovati {refs} riferimento/i obsoleto/i in {games} gioco/giochi che "
 "puntano a file non più presenti su disco."
 
-#: templates/settings.html:3154
+#: templates/settings.html:3155
 msgid "Failed to scan for missing media references"
 msgstr "Ricerca dei riferimenti a media mancanti non riuscita"
 
-#: templates/_settings_tabs/system.html:117 templates/settings.html:3164
+#: templates/_settings_tabs/system.html:117 templates/settings.html:3165
 msgid "Scan for Missing Media"
 msgstr "Cerca media mancanti"
 
-#: templates/settings.html:3170
+#: templates/settings.html:3171
 msgid "Nothing to Clear"
 msgstr "Niente da cancellare"
 
-#: templates/settings.html:3170
+#: templates/settings.html:3171
 msgid "Please scan for missing media references first."
 msgstr "Cerca prima i riferimenti multimediali mancanti."
 
-#: templates/_settings_tabs/system.html:121 templates/settings.html:3175
-#: templates/settings.html:3215
+#: templates/_settings_tabs/system.html:121 templates/settings.html:3176
+#: templates/settings.html:3216
 msgid "Clear Missing References"
 msgstr "Cancella riferimenti mancanti"
 
-#: templates/settings.html:3176
+#: templates/settings.html:3177
 #, python-brace-format
 msgid ""
 "Database references to clear: {count}. They point to media files that no "
@@ -13413,104 +13448,104 @@ msgstr ""
 "scaricarli di nuovo. I tuoi giochi non vengono "
 "modificati.<br><br>Procedere?"
 
-#: templates/settings.html:3195
+#: templates/settings.html:3196
 #, python-brace-format
 msgid "{count} reference(s) in missing/empty folders were preserved."
 msgstr "{count} riferimento/i in cartelle mancanti o vuote sono stati mantenuti."
 
-#: templates/settings.html:3199
+#: templates/settings.html:3200
 #, python-brace-format
 msgid "Cleared {refs} stale reference(s) across {games} game(s)."
 msgstr "Cancellati {refs} riferimento/i obsoleto/i in {games} gioco/giochi."
 
-#: templates/settings.html:3206
+#: templates/settings.html:3207
 msgid "Failed to clear references"
 msgstr "Impossibile cancellare i riferimenti"
 
-#: templates/settings.html:3227
+#: templates/settings.html:3228
 msgid "Optimizing..."
 msgstr "Ottimizzazione in corso..."
 
-#: templates/settings.html:3239
+#: templates/settings.html:3240
 #, python-brace-format
 msgid "Database optimized successfully in {seconds}s."
 msgstr "Database ottimizzato con successo in {seconds} s."
 
-#: templates/settings.html:3240
+#: templates/settings.html:3241
 #, python-brace-format
 msgid "Size: {before} MB → {after} MB"
 msgstr "Dimensione: {before} MB → {after} MB"
 
-#: templates/settings.html:3241
+#: templates/settings.html:3242
 #, python-brace-format
 msgid "(saved {size} MB)"
 msgstr "({size} MB risparmiati)"
 
-#: templates/settings.html:3247
+#: templates/settings.html:3248
 msgid "Failed to optimize database"
 msgstr "Impossibile ottimizzare il database"
 
-#: templates/_settings_tabs/system.html:149 templates/settings.html:3261
+#: templates/_settings_tabs/system.html:149 templates/settings.html:3262
 msgid "Optimize Database"
 msgstr "Ottimizza database"
 
-#: templates/settings.html:3384
+#: templates/settings.html:3385
 msgid "Logos Refreshed"
 msgstr "Logo aggiornati"
 
-#: templates/settings.html:3385
+#: templates/settings.html:3386
 #, python-brace-format
 msgid "Logos copied from ES-DE: {imported}. System logos updated: {count}."
 msgstr "Loghi copiati da ES-DE: {imported}. Loghi dei sistemi aggiornati: {count}."
 
-#: templates/settings.html:3388
+#: templates/settings.html:3389
 msgid "Failed to refresh logos"
 msgstr "Impossibile aggiornare i logo"
 
-#: templates/settings.html:3392
+#: templates/settings.html:3393
 msgid "Failed to refresh system logos"
 msgstr "Impossibile aggiornare i logo dei sistemi"
 
-#: templates/settings.html:3414
+#: templates/settings.html:3415
 msgid "Names Refreshed"
 msgstr "Nomi aggiornati"
 
-#: templates/settings.html:3415
+#: templates/settings.html:3416
 #, python-brace-format
 msgid "System names updated: {count}. Click OK to refresh the page."
 msgstr ""
 "Nomi dei sistemi aggiornati: {count}. Clicca su OK per aggiornare la "
 "pagina."
 
-#: templates/settings.html:3418
+#: templates/settings.html:3419
 msgid "Failed to refresh names"
 msgstr "Impossibile aggiornare i nomi"
 
-#: templates/settings.html:3422
+#: templates/settings.html:3423
 msgid "Failed to refresh system names"
 msgstr "Impossibile aggiornare i nomi dei sistemi"
 
-#: templates/settings.html:3563
+#: templates/settings.html:3564
 msgid "Logging settings saved!"
 msgstr "Impostazioni di log salvate!"
 
-#: templates/settings.html:3565
+#: templates/settings.html:3566
 msgid "Failed to save"
 msgstr "Salvataggio non riuscito"
 
-#: templates/_settings_tabs/system.html:422 templates/settings.html:3571
+#: templates/_settings_tabs/system.html:422 templates/settings.html:3572
 msgid "Save Logging Settings"
 msgstr "Salva impostazioni di log"
 
-#: templates/settings.html:3578
+#: templates/settings.html:3579
 msgid "Loading log files..."
 msgstr "Caricamento dei file di log..."
 
-#: templates/settings.html:3590
+#: templates/settings.html:3591
 msgid "Date"
 msgstr "Data"
 
-#: templates/settings.html:3623
+#: templates/settings.html:3624
 msgid ""
 "No log files found. Logs will appear here after scraping or ROM "
 "operations."
@@ -13518,95 +13553,95 @@ msgstr ""
 "Nessun file di log trovato. I log appariranno qui dopo lo scraping o le "
 "operazioni sulle ROM."
 
-#: templates/settings.html:3626
+#: templates/settings.html:3627
 #, python-brace-format
 msgid "Error loading log files: {error}"
 msgstr "Errore durante il caricamento dei file di log: {error}"
 
-#: templates/settings.html:3643
+#: templates/settings.html:3644
 #, python-brace-format
 msgid "Log: {filename}"
 msgstr "Log: {filename}"
 
-#: templates/settings.html:3644
+#: templates/settings.html:3645
 msgid "Log file is empty"
 msgstr "Il file di log è vuoto"
 
-#: templates/settings.html:3647
+#: templates/settings.html:3648
 msgid "Failed to load log file"
 msgstr "Impossibile caricare il file di log"
 
-#: templates/settings.html:3650
+#: templates/settings.html:3651
 #, python-brace-format
 msgid "Error loading log file: {error}"
 msgstr "Errore nel caricamento del file di log: {error}"
 
-#: templates/settings.html:3669
+#: templates/settings.html:3670
 msgid "Failed to delete log file"
 msgstr "Impossibile eliminare il file di log"
 
-#: templates/settings.html:3672
+#: templates/settings.html:3673
 #, python-brace-format
 msgid "Error deleting log file: {error}"
 msgstr "Errore durante l'eliminazione del file di log: {error}"
 
-#: templates/settings.html:3678
+#: templates/settings.html:3679
 msgid "Clear Old Logs"
 msgstr "Cancella i log vecchi"
 
-#: templates/settings.html:3678
+#: templates/settings.html:3679
 msgid "This will delete all log files older than 5 days. Continue?"
 msgstr "Verranno eliminati tutti i file di log più vecchi di 5 giorni. Continuare?"
 
-#: templates/settings.html:3684
+#: templates/settings.html:3685
 #, python-brace-format
 msgid "Old log files removed: {count}"
 msgstr "File di log vecchi rimossi: {count}"
 
-#: templates/settings.html:3687
+#: templates/settings.html:3688
 msgid "Failed to clear old logs"
 msgstr "Impossibile cancellare i log vecchi"
 
-#: templates/settings.html:3690
+#: templates/settings.html:3691
 #, python-brace-format
 msgid "Error clearing old logs: {error}"
 msgstr "Errore nella cancellazione dei log vecchi: {error}"
 
-#: templates/settings.html:3735
+#: templates/settings.html:3736
 msgid "Token extracted from the pasted page"
 msgstr "Token estratto dalla pagina incollata"
 
-#: templates/settings.html:3737
+#: templates/settings.html:3738
 msgid "Token detected"
 msgstr "Token rilevato"
 
-#: templates/settings.html:3739
+#: templates/settings.html:3740
 msgid "Could not detect a valid NPSSO token"
 msgstr "Impossibile rilevare un token NPSSO valido"
 
-#: templates/settings.html:3751
+#: templates/settings.html:3752
 msgid "Now press Ctrl+V to paste."
 msgstr "Ora premi Ctrl+V per incollare."
 
-#: templates/settings.html:3759 templates/settings.html:3839
+#: templates/settings.html:3760 templates/settings.html:3840
 msgid "Saving and connecting..."
 msgstr "Salvataggio e connessione in corso..."
 
-#: templates/settings.html:3770 templates/settings.html:3848
+#: templates/settings.html:3771 templates/settings.html:3849
 #, python-format
 msgid "Connected as %(name)s"
 msgstr "Connesso come %(name)s"
 
-#: templates/settings.html:3778 templates/settings.html:3852
+#: templates/settings.html:3779 templates/settings.html:3853
 msgid "Connection failed"
 msgstr "Connessione non riuscita"
 
-#: templates/settings.html:3780 templates/settings.html:3855
+#: templates/settings.html:3781 templates/settings.html:3856
 #, python-format
 msgid "Error: %(msg)s"
 msgstr "Errore: %(msg)s"
 
-#: templates/settings.html:3797
+#: templates/settings.html:3798
 #, python-format
 msgid ""
 "Sony refused your saved NPSSO token on %(date)s. Get a new one with the "
@@ -13615,7 +13650,7 @@ msgstr ""
 "Sony ha rifiutato il tuo token NPSSO salvato il %(date)s. Ottienine uno "
 "nuovo con i passaggi qui sotto."
 
-#: templates/settings.html:3800
+#: templates/settings.html:3801
 msgid ""
 "Connected to PSN. RetroDB keeps the sign-in going by itself. You need a "
 "new token only if Sony refuses this one."
@@ -13623,47 +13658,47 @@ msgstr ""
 "Connesso a PSN. RetroDB mantiene l'accesso da solo. Ti serve un nuovo "
 "token solo se Sony rifiuta questo."
 
-#: templates/settings.html:3829
+#: templates/settings.html:3830
 #, python-format
 msgid "Key saved. Connected as %(name)s."
 msgstr "Chiave salvata. Connesso come %(name)s."
 
-#: templates/settings.html:3830
+#: templates/settings.html:3831
 msgid "No key saved."
 msgstr "Nessuna chiave salvata."
 
-#: templates/settings.html:3860
+#: templates/settings.html:3861
 msgid "Remove Xbox key"
 msgstr "Rimuovi chiave Xbox"
 
-#: templates/settings.html:3860
+#: templates/settings.html:3861
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr ""
 "Rimuovere la tua chiave OpenXBL? I giochi e gli obiettivi importati "
 "restano."
 
-#: templates/settings.html:3865
+#: templates/settings.html:3866
 msgid "Could not remove the Xbox key."
 msgstr "Impossibile rimuovere la chiave Xbox."
 
-#: templates/settings.html:3953 templates/settings.html:4000
+#: templates/settings.html:3954 templates/settings.html:4001
 msgid "Avatar updated!"
 msgstr "Avatar aggiornato!"
 
-#: templates/settings.html:3958
+#: templates/settings.html:3959
 #, python-brace-format
 msgid "Upload failed: {error}"
 msgstr "Caricamento non riuscito: {error}"
 
-#: templates/settings.html:3975
+#: templates/settings.html:3976
 msgid "Avatar removed"
 msgstr "Avatar rimosso"
 
-#: templates/settings.html:3977 templates/settings.html:3980
+#: templates/settings.html:3978 templates/settings.html:3981
 msgid "Failed to remove avatar"
 msgstr "Impossibile rimuovere l'avatar"
 
-#: templates/settings.html:4002 templates/settings.html:4005
+#: templates/settings.html:4003 templates/settings.html:4006
 msgid "Failed to save avatar"
 msgstr "Impossibile salvare l'avatar"
 
@@ -15864,11 +15899,6 @@ msgstr ""
 #: templates/_settings_tabs/account.html:250
 msgid "Save My Profile"
 msgstr "Salva il mio profilo"
-
-#: templates/_settings_tabs/account.html:254
-#: templates/_settings_tabs/account.html:276
-msgid "Change Password"
-msgstr "Cambia password"
 
 #: templates/_settings_tabs/account.html:256
 #: templates/_settings_tabs/account.html:533

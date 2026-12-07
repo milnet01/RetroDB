@@ -237,13 +237,11 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.build_standalone }}
     needs: build-and-release
 
-    # Attaches assets to the draft release build-and-release already created.
-    # Each zip is cosign-signed like the source zips (`id-token` for the OIDC
-    # exchange); there is no attestation here, so no `attestations`
-    # (zizmor excessive-permissions).
+    # Read-only: the build runs package code (pip installs, PyInstaller hooks),
+    # so it holds no release write and no signing token (PASS-59-365). It hands
+    # each zip to sign-standalone as an artifact.
     permissions:
-      contents: write
-      id-token: write
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -255,8 +253,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
-          # Nothing here pushes — the release is published through
-          # action-gh-release's own token, not through git (zizmor artipacked).
+          # Nothing here pushes (zizmor artipacked).
           persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
@@ -276,39 +273,62 @@ jobs:
           # producing the portable ~600 MB CPU bundle. CI runners have no AMD
           # GPU, so the CPU variant is the only sensible one to ship from here;
           # the flag also keeps the artifact name (-CPU) unambiguous against a
-          # maintainer's locally-built GPU bundle.
+          # maintainer's locally-built GPU bundle. The venv installs only from
+          # the hashed requirements.lock + requirements-build.lock.
           python build_dist.py --standalone --cpu-only
           ls -la "$RETRODB_STAGING_DIR"
 
+      - name: Hand the zip to the signing job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: standalone-${{ matrix.os }}
+          path: ${{ runner.temp }}/staging/RetroDB-*-Standalone.zip
+          if-no-files-found: error
+          retention-days: 1
+          # The zip is already compressed.
+          compression-level: 0
+
+  # Signs and attaches the zips build-standalone made. It runs no package code:
+  # no checkout, no Python install, only the artifact download, sha256sum,
+  # cosign and the release upload. Runs on whatever OS builds succeeded (the
+  # matrix is fail-fast: false), so one OS failing still ships the others.
+  sign-standalone:
+    if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.build_standalone }}
+    needs: build-standalone
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Attaches assets to the draft release build-and-release already created.
+    # Each zip is cosign-signed like the source zips (`id-token` for the OIDC
+    # exchange); there is no attestation here, so no `attestations`
+    # (zizmor excessive-permissions).
+    permissions:
+      contents: write
+      id-token: write
+
+    steps:
+      - name: Fetch the built zips
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          pattern: standalone-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/staging
+
       - name: Emit SHA-256 checksum per zip
-        shell: bash
-        env:
-          RETRODB_STAGING_DIR: ${{ runner.temp }}/staging
-          # Env-var block scalar + `python -c` — the repo's standard idiom for
-          # inline Python in this workflow (see the build job's Pass 45.19 note:
-          # bash heredocs inherit the YAML indent and break with IndentationError).
-          # Python is used over sha256sum/shasum so the step is identical on all
-          # three runner OSes.
-          CHECKSUM_SCRIPT: |
-            import hashlib, glob, os
-            staging = os.environ['RETRODB_STAGING_DIR']
-            for z in sorted(glob.glob(os.path.join(staging, 'RetroDB-*-Standalone.zip'))):
-                h = hashlib.sha256()
-                with open(z, 'rb') as f:
-                    for chunk in iter(lambda: f.read(1 << 20), b''):
-                        h.update(chunk)
-                with open(z + '.sha256', 'w') as out:
-                    out.write(h.hexdigest() + '  ' + os.path.basename(z) + '\n')
-                print(z + '.sha256')
-        run: python -c "$CHECKSUM_SCRIPT"
+        working-directory: ${{ runner.temp }}/staging
+        run: |
+          for f in RetroDB-*-Standalone.zip; do
+            sha256sum "$f" > "$f.sha256"
+            cat "$f.sha256"
+          done
 
       - name: Install cosign (keyless signing)
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab  # v4.1.4
 
       # The self-updater refuses a download without a valid signature by this
-      # workflow on this tag (PASS-59-170), so every zip gets its bundle.
+      # workflow on this tag (PASS-59-170), so every zip gets its bundle. The
+      # certificate names this workflow file and tag, whichever job signs.
       - name: Sign standalone zips with cosign (keyless OIDC)
-        shell: bash
         working-directory: ${{ runner.temp }}/staging
         run: |
           for f in RetroDB-*-Standalone.zip; do

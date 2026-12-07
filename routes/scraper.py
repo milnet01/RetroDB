@@ -78,7 +78,11 @@ SECRET_API_KEY_FIELDS = frozenset({
     'steam_api_key',
     'screenscraper_password',
     'screenscraper_devpassword',
+    'screenscraper_devid',
 })
+
+# Passwords show no characters at all, not even the last four (PASS-59-362).
+PASSWORD_FIELDS = frozenset({'screenscraper_password', 'screenscraper_devpassword'})
 
 MASKED_SENTINEL_PREFIX = '***'
 
@@ -110,7 +114,9 @@ def mask_api_keys_for_response(api_keys):
         return api_keys
     masked = {}
     for key, value in api_keys.items():
-        if key in SECRET_API_KEY_FIELDS:
+        if key in PASSWORD_FIELDS:
+            masked[key] = MASKED_SENTINEL_PREFIX if value else ''
+        elif key in SECRET_API_KEY_FIELDS:
             masked[key] = mask_api_key(value)
         else:
             masked[key] = value
@@ -516,8 +522,9 @@ def api_check_scraper(scraper):
                     ])
                     
                     url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
-                    # Pass 33.11: raw devid is credential material.
-                    logger.debug(f"ScreenScraper checking with devid={ss_devid}")
+                    # Pass 33.11: raw devid is credential material, so it is
+                    # not logged (PASS-59-362).
+                    logger.debug("ScreenScraper checking with a developer id")
 
                     # Use requests library with 30 second timeout
                     response = requests.get(url, params=params, timeout=30, headers={'User-Agent': 'RetroDB/1.0'})

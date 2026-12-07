@@ -139,6 +139,8 @@ def ensure_user_tables():
         # is the per-boot bootstrap that owns the users/user_settings tables
         # AND has to run before migrations 005-009 see rows to backfill.
         _add_column_if_missing(cursor, 'users', 'force_password_change', 'BOOLEAN DEFAULT 0')
+        # PASS-59-361: sign-out raises it, ending the account's every session.
+        _add_column_if_missing(cursor, 'users', 'session_epoch', 'INTEGER DEFAULT 0')
         for _col, _defn in (
             ('avatar', "TEXT DEFAULT ''"),
             ('timezone', "TEXT DEFAULT 'UTC'"),
@@ -169,10 +171,13 @@ def ensure_user_tables():
         ):
             _add_column_if_missing(cursor, 'user_settings', _col, _defn)
 
-        cursor.execute("SELECT id FROM users WHERE role = 'admin' LIMIT 1")
-        admin_row = cursor.fetchone()
+        # PASS-59-360: only an empty install gets the bootstrap admin/admin.
+        # Re-seeding whenever no admin row existed put a well-known login
+        # back on a LAN-bound server that had users.
+        cursor.execute("SELECT 1 FROM users LIMIT 1")
+        any_user = cursor.fetchone()
 
-        if not admin_row:
+        if not any_user:
             default_password_hash = hash_password('admin')
             cursor.execute("""
                 INSERT INTO users (username, display_name, password_hash, role, force_password_change)
@@ -194,9 +199,12 @@ def ensure_user_tables():
                 "set the password on first login or via README bootstrap"
             )
         else:
-            admin_id = admin_row['id']
+            cursor.execute("SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1")
+            admin_row = cursor.fetchone()
+            admin_id = admin_row['id'] if admin_row else None
 
-        _backfill_null_owner_ids(cursor, admin_id)
+        if admin_id is not None:
+            _backfill_null_owner_ids(cursor, admin_id)
 
         conn.commit()
     finally:

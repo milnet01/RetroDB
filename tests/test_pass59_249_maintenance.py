@@ -21,13 +21,10 @@ def test_a_failed_extraction_can_be_retried(tmp_path, monkeypatch):
     with zipfile.ZipFile(archive, 'w') as zf:
         zf.writestr('Game (Disc 1).bin', b'x')
         zf.writestr('Game (Disc 2).bin', b'x')
-    real_run = rom_tools.subprocess.run
 
     def run(cmd, *a, **k):          # listing works; the unpack fails
-        if cmd[0] in ('unzip', '7z', 'unrar') and ('-d' in cmd or 'x' in cmd):
-            return types.SimpleNamespace(returncode=2, stderr='disk full', stdout='')
-        return real_run(cmd, *a, **k)
-    monkeypatch.setattr(rom_tools.subprocess, 'run', run)
+        return types.SimpleNamespace(returncode=2, stderr='disk full', stdout='')
+    monkeypatch.setattr(rom_tools, '_run_extract', run)
     scanner = ArchiveScanner(ROMToolsConfig())
     first = scanner.create_m3u_playlist(str(archive), move_to_staging=False)
     assert not first['success'] and 'disk full' in first['error'], first

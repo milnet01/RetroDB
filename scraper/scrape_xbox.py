@@ -212,6 +212,8 @@ def get_achievements(api_key, xuid, title_id, xbox360=False):
     contract-1 shape; it is converted to contract 2 (X2). The modern path has
     no '/title/': with it, OpenXBL answers 200 with no achievements. The
     Xbox 360 path is not yet confirmed against a live reply."""
+    if not (str(xuid).isdigit() and str(title_id).isdigit()):
+        return None  # both are numbers; anything else would change the path
     path = (f'/achievements/x360/{xuid}/title/{title_id}' if xbox360
             else f'/achievements/player/{xuid}/{title_id}')
     data = _json(_get(api_key, path))

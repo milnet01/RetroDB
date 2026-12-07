@@ -12,7 +12,7 @@ from flask import Blueprint, render_template, request
 from flask_babel import gettext as _
 
 from services.api_helpers import handle_api_errors, success, error
-from services.auth import login_required
+from services.auth import login_required, permission_required
 from services.database import query
 from services.game_query import escape_like, listed_sql, whole_value_param, whole_value_sql
 from services.normalization import split_names
@@ -31,7 +31,7 @@ except ImportError:
 
 
 @bp.route('/api/games/search')
-@login_required
+@permission_required('scrape')   # asks every scraper: spends their allowance (PASS-59-363)
 @handle_api_errors
 def api_search_games():
     """Search games API for scraping."""

@@ -156,7 +156,10 @@ def test_refused_renewal_says_so_and_marks_the_session_expired(monkeypatch):
         _client, err = trophies.create_psn_client(
             "npsso-refused", user_id=7005, allow_npsso_fallback=False,
         )
-    assert "Invalid refresh token" in err
+    # Sony's own wording stays in the log; the caller gets a generic sentence
+    # (PASS-59-364 A12#10).
+    assert "Invalid refresh token" not in err
+    assert "Check the log" in err
     assert "has no attribute" not in err
     # Recorded as expired, so the next sync signs in from the NPSSO instead.
     assert _stored_expiry(7005) == 0

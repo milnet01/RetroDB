@@ -361,9 +361,21 @@
     box-shadow: 0 0 8px rgba(247, 37, 133, 0.35);
 }
 
+/* PASS-59-361: sign-out is a POST, so the button sits in a form. */
+.user-logout-form {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+}
+
 .user-logout-btn {
     font-size: 1.1rem;
     padding: 0.25rem;
+    background: none;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
     opacity: 0.6;
     transition: all var(--transition-fast);
     text-decoration: none;

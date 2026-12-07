@@ -22,6 +22,68 @@ from services.disc_files import repoint_playlists, sheet_tracks, sheets_naming
 
 logger = logging.getLogger(__name__)
 
+# The most an archive may unpack to, however its header lies about sizes
+# (PASS-59-364). Disc images run to several GB; a bomb runs to terabytes.
+MAX_EXTRACT_BYTES = 64 * 1024 ** 3
+_FREE_SPACE_RESERVE = 1024 ** 3
+
+
+def _folder_bytes(folder):
+    """Bytes held by the files under `folder` (what extraction has written so far)."""
+    total = 0
+    for root, _dirs, names in os.walk(folder):
+        for name in names:
+            try:
+                total += os.lstat(os.path.join(root, name)).st_size
+            except OSError:
+                pass
+    return total
+
+
+def _run_extract(cmd, folder, max_bytes=None, timeout=300):
+    """Run an extraction command, stopping it when it writes too much.
+
+    Returns an object with returncode, stdout and stderr, like subprocess.run.
+    The command is killed (with its children) when `folder` grows past
+    `max_bytes` (default: MAX_EXTRACT_BYTES, and never more than the free space
+    less 1 GB) or when `timeout` seconds pass. The check reads what is on disk,
+    so an archive whose header lies about its sizes is still stopped.
+    """
+    import signal
+    import types
+    if max_bytes is None:
+        max_bytes = MAX_EXTRACT_BYTES
+        try:
+            max_bytes = min(max_bytes, max(0, shutil.disk_usage(folder).free - _FREE_SPACE_RESERVE))
+        except OSError:
+            pass
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, start_new_session=True)
+    collected = []
+    reader = threading.Thread(target=lambda: collected.append(proc.communicate()), daemon=True)
+    reader.start()
+    deadline = time.monotonic() + timeout
+    reason = None
+    while reader.is_alive():
+        reader.join(0.2)
+        if not reader.is_alive():
+            break
+        if time.monotonic() > deadline:
+            reason = f'Extraction timed out after {timeout} seconds'
+        elif _folder_bytes(folder) > max_bytes:
+            reason = f'Extraction stopped: the archive unpacks past the size limit ({max_bytes} bytes)'
+        if reason:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                proc.kill()
+            reader.join(10)
+            break
+    out, err = collected[0] if collected else ('', '')
+    if reason:
+        return types.SimpleNamespace(returncode=-9, stdout=out or '', stderr=reason)
+    return types.SimpleNamespace(returncode=proc.returncode, stdout=out or '', stderr=err or '')
+
 
 def convert_one_to_chd(
     src_path: str,
@@ -879,7 +941,7 @@ class ArchiveScanner:
                 return {"success": False, "error": f"Extraction not supported for {ext}"}
             
             logger.info(f"Extracting archive to {extract_folder}")
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+            result = _run_extract(cmd, extract_folder)
             
             if result.returncode != 0:
                 error_msg = result.stderr or result.stdout or "Unknown extraction error"

@@ -600,7 +600,7 @@ async function loadControllerLibrary() {
                                  role="button" tabindex="0" aria-expanded="false" data-on-click="toggleControllerDetails" data-args="${actionArgs('$this')}" data-controller-id="${c.id}">
                                 <div style="flex: 1;">
                                     <span style="font-size: 0.9rem; color: var(--text-primary);">${escapeHtml(c.name)}</span>
-                                    ${c.release_year ? `<span class="text-muted" style="font-size: 0.75rem; margin-left: 8px;">(${c.release_year})</span>` : ''}
+                                    ${c.release_year ? `<span class="text-muted" style="font-size: 0.75rem; margin-left: 8px;">(${escapeHtml(String(c.release_year))})</span>` : ''}
                                     ${c.edited ? `<span class="badge badge-warning controller-edited" title="${escapeHtml(EDITED_HINT)}">${escapeHtml(EDITED_LABEL)}</span>` : ''}
                                     ${renderSystemBadges(c)}
                                 </div>

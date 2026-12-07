@@ -16,17 +16,22 @@ on:
     branches: [main]
     paths:
       - "requirements.txt"
+      - "requirements-build.in"
 
-# Allow this workflow to push a commit back to the Dependabot PR branch.
+# Read-only by default; only push-lockfile widens to contents: write.
 # Nothing here calls the PR API, so no `pull-requests` permission.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: dependabot-lockfile-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
+  # Compiles the locks. `uv pip compile` may build a bumped package's sdist,
+  # which runs that package's code, so this job holds no write token and keeps
+  # no credential in .git/config (PASS-59-365). It hands the locks to
+  # push-lockfile as an artifact.
   regenerate-lockfile:
     # Only run for Dependabot PRs that actually touched requirements.txt;
     # human-authored PRs already include the regenerated lockfile, and the
@@ -40,20 +45,13 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          # The default GITHUB_TOKEN cannot trigger downstream workflows on
-          # the resulting push, so CI must be re-run by hand (see the top of
-          # this file). Keep the default token; no PAT required.
-          #
-          # persist-credentials MUST stay on here: the last step does a real
-          # `git push`, which reads the credential this checkout leaves in
-          # .git/config. This is the one checkout in the repo that cannot take
-          # `persist-credentials: false` — zizmor's artipacked finding on this
-          # line is accepted, not overlooked.
-          persist-credentials: true
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.ref }}
           repository: ${{ github.event.pull_request.head.repo.full_name }}
 
@@ -69,24 +67,72 @@ jobs:
         # Pinned in requirements-ci.txt, the same uv ci.yml uses.
         run: pip install -c requirements-ci.txt uv
 
-      - name: Regenerate requirements.lock with hashes
+      - name: Regenerate requirements.lock and requirements-build.lock with hashes
         run: |
-          # Match exactly the recipe baked into the lockfile header so the
+          # Match exactly the recipe baked into each lockfile header so the
           # CI drift check stays comparable. Pass 39.4 added --generate-hashes;
           # without it the resulting lockfile won't satisfy `pip install
           # --require-hashes` in the installers. Pass 57.3 moved the compiler
           # from pip-tools to uv — see the note in ci.yml's drift job.
           uv pip compile requirements.txt --strip-extras --generate-hashes --universal \
             --quiet -o requirements.lock
+          uv pip compile requirements-build.in -c requirements.lock --strip-extras \
+            --generate-hashes --universal --quiet -o requirements-build.lock
+
+      - name: Hand the locks to push-lockfile
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: lockfiles
+          path: |
+            requirements.lock
+            requirements-build.lock
+          if-no-files-found: error
+          retention-days: 1
+
+  # Commits the two lockfiles and pushes. It runs no package code: no Python,
+  # no install, only git. It takes the two named files from the artifact and
+  # nothing else.
+  push-lockfile:
+    needs: regenerate-lockfile
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Push a commit back to the Dependabot PR branch.
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # The default GITHUB_TOKEN cannot trigger downstream workflows on
+          # the resulting push, so CI must be re-run by hand (see the top of
+          # this file). Keep the default token; no PAT required.
+          #
+          # persist-credentials MUST stay on here: the last step does a real
+          # `git push`, which reads the credential this checkout leaves in
+          # .git/config. This job runs no package code, which is why the
+          # compile is a separate job — zizmor's artipacked finding on this
+          # line is accepted, not overlooked.
+          persist-credentials: true
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+
+      - name: Fetch the regenerated locks
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: lockfiles
+          path: ${{ runner.temp }}/lockfiles
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- requirements.lock; then
+          cp "$RUNNER_TEMP/lockfiles/requirements.lock" requirements.lock
+          cp "$RUNNER_TEMP/lockfiles/requirements-build.lock" requirements-build.lock
+          if git diff --quiet -- requirements.lock requirements-build.lock; then
             echo "No lockfile changes — Dependabot bump didn't move pinned versions."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add requirements.lock
-          git commit -m "deps: regenerate requirements.lock for Dependabot bump"
+          git add requirements.lock requirements-build.lock
+          git commit -m "deps: regenerate lockfiles for Dependabot bump"
           git push

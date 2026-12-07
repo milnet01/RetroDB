@@ -269,6 +269,10 @@ def search_games(title, system_folder=None, limit=10):
 
 def get_game_details(game_id):
     """Get detailed information about a specific game by ID or slug"""
+    # A RAWG id is a number or a slug; anything else would change the path.
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', str(game_id)):
+        logger.warning(f"RAWG game id refused: {str(game_id)[:40]!r}")
+        return None
     data = _make_request(f'games/{game_id}')
     
     if not data:

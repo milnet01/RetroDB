@@ -26,6 +26,10 @@ from services.database import query, execute
 
 logger = logging.getLogger(__name__)
 
+# PASS-59-363: how many alternate titles one search tries, and how long each.
+_MAX_ALT_TITLES = 10
+_MAX_ALT_TITLE_LEN = 200
+
 # Queue reasons for a match the bulk job did not apply.
 OTHER_GAME_REASONS = ('wrong_platform', 'wrong_year')
 # Queue reasons for a match already on the game: rejecting one clears it.
@@ -262,7 +266,10 @@ class HLTBLookup:
         if not q:
             raise HLTBError(_('No search query provided'))
 
-        alts = [str(t).strip() for t in alternate_titles if str(t).strip()] \
+        # Capped (PASS-59-363): each title is an HLTB request, and any
+        # signed-in user can send the list.
+        alts = [str(t).strip()[:_MAX_ALT_TITLE_LEN]
+                for t in alternate_titles if str(t).strip()][:_MAX_ALT_TITLES] \
             if isinstance(alternate_titles, list) else []
 
         if not alts and game_id is not None:

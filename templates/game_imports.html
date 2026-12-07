@@ -248,7 +248,7 @@
         <div class="config-section" id="steamConfig">
             <h2>🔑 {{ _('Steam Credentials') }}</h2>
             <div class="config-row">
-                <div class="config-field"><label for="steamApiKey">{{ _('Steam Web API Key') }}</label><input type="text" id="steamApiKey" placeholder="{{ _('Your Steam Web API Key') }}"></div>
+                <div class="config-field"><label for="steamApiKey">{{ _('Steam Web API Key') }}</label><input type="password" autocomplete="off" id="steamApiKey" placeholder="{{ _('Your Steam Web API Key') }}"></div>
                 <div class="config-field"><label for="steamId">{{ _('Steam ID or Vanity URL') }}</label><input type="text" id="steamId" placeholder="{{ _('76561198012345678 or custom URL name') }}"></div>
                 <button type="button" class="btn btn-primary" data-on-click="fetchSteamLibrary" id="steamFetchBtn">📡 {{ _('Fetch Library') }}</button>
             </div>

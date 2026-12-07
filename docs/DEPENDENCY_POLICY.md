@@ -56,10 +56,16 @@ Dependabot config: `.github/dependabot.yml` (weekly Monday scan, grouped PRs,
    (`--universal` keeps Windows-only deps in a lock compiled on Linux, Pass 59.99).
    (Pass 57.3 — was `pip-compile`; pip-tools imports a pip internal that pip 26
    removed, so it dies on any current pip. uv reproduces the lock byte-for-byte.)
+   The Standalone build's tools (PyInstaller) have their own exact pin in
+   `requirements-build.in` and hashed `requirements-build.lock`, held to the app
+   lock's versions:
+   `uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal -o requirements-build.lock`.
+   Recompile it after regenerating `requirements.lock`; `build_dist.py` installs
+   both locks with `--require-hashes` (PASS-59-365).
 3. **CI gates** (`scripts/ci_local.sh`, which `.github/workflows/ci.yml` calls
    and the pre-push hook runs):
    - `pip-audit --requirement requirements.lock --strict` — fails on any known CVE.
-   - `lockfile-drift` — fails if `requirements.txt` changed without recompiling the lock.
+   - `lockfile-drift` — fails if `requirements.txt` or `requirements-build.in` changed without recompiling its lock.
 4. **Sweep posture** (global §5c): at the start of a release cycle, or whenever
    you touch `requirements.txt` / a workflow for any other reason, check what is
    behind and bump it:

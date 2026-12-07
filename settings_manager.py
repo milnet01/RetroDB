@@ -251,6 +251,12 @@ def load_settings():
         return settings
 
 
+def last_read_failed():
+    """True when the last load could not parse settings.json, so the settings
+    in hand are defaults (PASS-59-360: setup must not reopen on that)."""
+    return _settings_read_failed
+
+
 def _settings_file_parses():
     try:
         with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:

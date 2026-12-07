@@ -80,7 +80,7 @@ def validate_settings_path(user_path, *, allow_empty=True):
         return False, f'could not resolve path: {e}'
     # Symlink-escape check: accept canonical (follow-through) but reject
     # the input itself being a distinct symlink target outside the tree.
-    if os.path.normpath(stripped.rstrip('/')) != canonical.rstrip('/') and os.path.islink(stripped):
+    if os.path.normpath(stripped.rstrip('/')) != canonical.rstrip('/') and os.path.islink(stripped.rstrip('/') or '/'):
         return False, 'path is a symlink that resolves elsewhere'
     if canonical in _FORBIDDEN_ROOTS or canonical.rstrip('/') in _FORBIDDEN_ROOTS:
         return False, 'path is a protected system directory'

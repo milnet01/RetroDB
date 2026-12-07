@@ -315,6 +315,9 @@ def api_rom_tools_browse_folders():
     """Browse folders within the ROMs directory"""
     data = request.get_json() or {}
     base_path = _get_rom_path()
+    if not base_path:
+        # An empty root would resolve to the server's own folder (PASS-59-364).
+        return error(_('Set the ROM folder in Settings first'), 400)
     current_path = data.get('path') or base_path
 
     # Security: Ensure path is within base_path
@@ -636,6 +639,8 @@ def api_archive_scanner_create_m3u():
     data = request.get_json() or {}
     path = data.get('path')
     move_to_staging = data.get('move_to_staging', True)
+    if not isinstance(move_to_staging, bool):
+        return error(_('move_to_staging must be true or false'), 400)
 
     if not path:
         return error(_('No path provided'), 400)
@@ -669,6 +674,8 @@ def api_archive_scanner_batch_create_m3u():
     data = request.get_json() or {}
     paths = data.get('paths', [])
     delete_archives = data.get('delete_archives', False)
+    if not isinstance(delete_archives, bool):
+        return error(_('delete_archives must be true or false'), 400)
 
     if not paths:
         return error(_('No paths provided'), 400)

@@ -244,6 +244,16 @@ job_lockfile_drift() {
     tail -n 3 "$errlog"
     fail "uv pip compile failed to run — drift NOT checked (see error above)"
   fi
+  # The Standalone build's tool lock (PASS-59-365), held to the app lock's pins.
+  cp requirements-build.lock "$fresh"
+  if uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes \
+       --universal --quiet -o "$fresh" >/dev/null 2>"$errlog"; then
+    if diff -u <(grep -v '^#' requirements-build.lock) <(grep -v '^#' "$fresh"); then ok "build lockfile in sync"
+    else fail "build lockfile drift — run: uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal -o requirements-build.lock"; fi
+  else
+    tail -n 3 "$errlog"
+    fail "uv pip compile failed to run — build lock drift NOT checked (see error above)"
+  fi
   rm -f "$fresh" "$errlog"
 }
 

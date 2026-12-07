@@ -13,6 +13,7 @@ import logging
 import os
 import json
 import time
+import re
 import threading
 import requests
 from datetime import datetime, timezone
@@ -214,28 +215,72 @@ def _download_psn_avatar(username, avatar_url):
     try:
         os.makedirs(dest_dir, exist_ok=True)
         # PSN CDN rejects the default python-requests UA.
-        with requests.get(
-            avatar_url,
-            timeout=15,
-            headers={'User-Agent': 'Mozilla/5.0 (RetroDB)'},
-            stream=True,
-        ) as resp:
-            if resp.status_code != 200:
-                logger.warning(f"PSN avatar download returned {resp.status_code} for {username}")
-                return None
-            bytes_written = 0
-            with open(dest_path, 'wb') as f:
-                for chunk in resp.iter_content(chunk_size=8192):
-                    if chunk:
-                        f.write(chunk)
-                        bytes_written += len(chunk)
-            if bytes_written == 0:
-                return None
+        if _fetch_psn_image(avatar_url, dest_path, headers={'User-Agent': 'Mozilla/5.0 (RetroDB)'}):
             cache_bust = int(time.time())
             return f'/static/images/avatars/{filename}?t={cache_bust}'
     except Exception as e:
         logger.warning(f"Failed to download PSN avatar for {username}: {e}")
     return None
+
+
+_NPWR_ID_RE = re.compile(r'[A-Za-z0-9_]+')
+
+
+def is_valid_npwr_id(npwr_id):
+    """True for a PSN title id such as NPWR12345_00: letters, digits, underscore.
+
+    The id names a folder under the image path, so nothing that could climb
+    out of it (a dot, a slash) is accepted (PASS-59-364).
+    """
+    return isinstance(npwr_id, str) and _NPWR_ID_RE.fullmatch(npwr_id) is not None
+
+
+def _fetch_psn_image(url, dest_path, headers=None):
+    """Download one PSN image to `dest_path`; True when a non-empty file landed.
+
+    The URL comes from Sony's reply, so it goes through the SSRF gate (public
+    hosts only, the address pinned), redirects are not followed, and the body
+    stops at MAX_MEDIA_DOWNLOAD_BYTES. A refused or oversize download leaves
+    no file behind (PASS-59-364).
+    """
+    from services.ssrf import validate_and_pin_url, pin_host_ip
+    from urllib.parse import urlparse
+    max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
+    safe_url, pinned_ip, err = validate_and_pin_url(requests, url)
+    if err:
+        logger.warning(f"PSN image URL refused ({err})")
+        return False
+    tmp_path = dest_path + '.part'
+    try:
+        with pin_host_ip(urlparse(safe_url).hostname, pinned_ip), requests.get(
+            safe_url, timeout=15, stream=True, allow_redirects=False, headers=headers,
+        ) as resp:
+            if resp.status_code != 200:
+                return False
+            try:
+                declared = int(resp.headers.get('Content-Length') or 0)
+            except (TypeError, ValueError):
+                declared = 0
+            if declared > max_bytes:
+                logger.warning(f"PSN image refused: declared {declared} bytes exceeds {max_bytes}")
+                return False
+            written = 0
+            with open(tmp_path, 'wb') as f:
+                for chunk in resp.iter_content(chunk_size=8192):
+                    if not chunk:
+                        continue
+                    written += len(chunk)
+                    if written > max_bytes:
+                        logger.warning(f"PSN image aborted: more than {max_bytes} bytes")
+                        return False
+                    f.write(chunk)
+            if written == 0:
+                return False
+        os.replace(tmp_path, dest_path)
+        return True
+    finally:
+        if os.path.exists(tmp_path):
+            os.remove(tmp_path)
 
 
 def _download_psn_trophy_image(npwr_id, image_url, trophy_id=None):
@@ -249,7 +294,7 @@ def _download_psn_trophy_image(npwr_id, image_url, trophy_id=None):
     Returns:
         Filename on success, None on failure.
     """
-    if not image_url or not npwr_id:
+    if not image_url or not is_valid_npwr_id(npwr_id):
         return None
 
     dest_dir = os.path.join(config.IMAGE_PATH, 'trophies', npwr_id)
@@ -266,17 +311,7 @@ def _download_psn_trophy_image(npwr_id, image_url, trophy_id=None):
 
     try:
         os.makedirs(dest_dir, exist_ok=True)
-        with requests.get(image_url, timeout=15, stream=True) as resp:
-            if resp.status_code != 200:
-                return None
-            bytes_written = 0
-            with open(dest_path, 'wb') as f:
-                for chunk in resp.iter_content(chunk_size=8192):
-                    if chunk:
-                        f.write(chunk)
-                        bytes_written += len(chunk)
-            if bytes_written == 0:
-                return None
+        if _fetch_psn_image(image_url, dest_path):
             return filename
     except Exception as e:
         logger.warning(f"Failed to download PSN trophy image {filename} for {npwr_id}: {e}")

@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 
 from services.database import query, execute
 from services.media_cleanup import delete_unshared_media
-from services.auth import login_required
+from services.auth import login_required, permission_required, has_permission
 from services.api_helpers import handle_api_errors, success, error
 
 logger = logging.getLogger(__name__)
@@ -651,6 +651,9 @@ def api_add_to_wishlist():
     priority = data.get('priority', 2)
     game_id = data.get('game_id')
     scrape_now = bool(data.get('scrape'))
+    # Scraping spends the owner's scraper allowance (PASS-59-363).
+    if scrape_now and not has_permission('scrape'):
+        return error(_('Scraping needs editor or admin rights'), 403)
 
     # Validate priority range
     if not isinstance(priority, int) or priority < 1 or priority > 5:
@@ -776,7 +779,7 @@ def api_delete_wishlist_item(item_id):
 
 
 @bp.route('/api/wishlist/<int:item_id>/scrape', methods=['POST'])
-@login_required
+@permission_required('scrape')
 @handle_api_errors
 def api_scrape_wishlist_item(item_id):
     """Kick off a background scrape for a single wishlist item.
@@ -798,7 +801,7 @@ def api_scrape_wishlist_item(item_id):
 
 
 @bp.route('/api/wishlist/scrape-all', methods=['POST'])
-@login_required
+@permission_required('scrape')
 @handle_api_errors
 def api_scrape_all_wishlist():
     """Background-scrape every wishlist item with scrape_status NULL /

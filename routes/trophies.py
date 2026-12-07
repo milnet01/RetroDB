@@ -14,9 +14,10 @@ import threading
 
 import config
 from services.database import query, execute, execute_many
-from services.api_helpers import success, error, job_reply
+from services.api_helpers import success, error, job_reply, json_body
 from services.auth import login_required, admin_required, editor_required, get_user_settings
 from services.jobs.base import _download_psn_trophy_image as download_psn_trophy_image
+from services.jobs.base import is_valid_npwr_id
 
 # PSN API imports
 try:
@@ -176,7 +177,7 @@ def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=
                     # keep-alive asking Sony on every server start.
                     _save_psn_tokens({**cached_tokens, 'refresh_token_expires_at': 0},
                                      user_id=user_id)
-                return None, _('PSN cached-token refresh failed: %(error)s') % {'error': e}
+                return None, _('PSN cached-token refresh failed. Check the log for details.')
             logger.info("Falling back to NPSSO")
             _clear_psn_tokens(user_id)
 
@@ -206,7 +207,7 @@ def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=
         return None, _('PSN authentication failed. Your NPSSO may have expired.')
     except Exception as e:
         logger.error(f"PSN connection error: {e}")
-        return None, _('PSN connection error: %(error)s') % {'error': e}
+        return None, _('PSN connection error. Check the log for details.')
 
 
 def get_psn_client():
@@ -1321,6 +1322,8 @@ def _run_psn_full_sync(psnawp, user_id):
 @login_required
 def api_psn_sync_game(npwr_id):
     """Sync trophies for a specific PSN game"""
+    if not is_valid_npwr_id(npwr_id):
+        return error(_('Invalid npwr_id'), 400)
     psnawp, psn_error = get_psn_client()
     
     if psn_error:
@@ -1632,7 +1635,7 @@ def api_psn_sync_game(npwr_id):
 @editor_required
 def api_psn_link_game():
     """Link a PSN game to a RetroDB game (Pass 31.6 — owner-scoped)."""
-    data = request.get_json()
+    data = json_body()
     npwr_id = data.get('npwr_id')
     game_id = data.get('game_id')
 
@@ -1701,7 +1704,7 @@ def api_psn_search_games():
 @editor_required
 def api_psn_save_hltb():
     """Save HLTB match for a PSN game (Pass 31.6 — owner-scoped)."""
-    data = request.get_json()
+    data = json_body()
     npwr_id = data.get('npwr_id')
     hltb_id = data.get('hltb_id')
     hltb_title = data.get('hltb_title')
@@ -1729,7 +1732,7 @@ def api_psn_save_hltb():
 @editor_required
 def api_psn_edit_group_name():
     """Edit a trophy group name (Pass 31.6 — owner-scoped)."""
-    data = request.get_json()
+    data = json_body()
     npwr_id = data.get('npwr_id')
     group_id = data.get('group_id')
     new_name = data.get('name', '').strip()
@@ -1858,7 +1861,7 @@ def api_psn_token_info():
 @login_required
 def api_psn_save_npsso():
     """Quick-save NPSSO token from the setup wizard (saves + tests in one step)."""
-    data = request.get_json()
+    data = json_body()
     npsso = (data.get('npsso') or '').strip()
     username = (data.get('username') or '').strip()
 
@@ -1908,7 +1911,7 @@ def api_psn_bulk_refresh_start():
     """Start a bulk PSN trophy refresh job"""
     from services.jobs import psn_refresh_job
 
-    data = request.get_json()
+    data = json_body()
     npwr_ids = data.get('npwr_ids', [])
     return_url = data.get('return_url', '/psn-trophies')
 
