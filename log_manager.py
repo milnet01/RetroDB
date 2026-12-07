@@ -53,7 +53,9 @@ def install_request_id_factory():
 # than _internal/logs/ next to the bundled assets.
 import config as _config
 BASE_DIR = _config.BASE_DIR
-LOGS_DIR = os.path.join(BASE_DIR, 'logs')
+# config.LOGS_DIR carries the test suite's override (PASS-59-374); an older
+# config.py without it gets the default.
+LOGS_DIR = getattr(_config, 'LOGS_DIR', None) or os.path.join(BASE_DIR, 'logs')
 
 # Logger categories. Pass 41.3.C — `'system'` was historically listed but had
 # no entry in CATEGORY_LOGGERS, so each daily sweep created an empty

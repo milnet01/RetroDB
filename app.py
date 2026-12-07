@@ -1239,7 +1239,7 @@ def get_api_status():
 
     # Load scraper settings for API keys
     scraper_settings = {}
-    settings_path = os.path.join(config.BASE_DIR, 'data', 'scraper_settings.json')
+    settings_path = config.SCRAPER_SETTINGS_FILE
     if os.path.exists(settings_path):
         try:
             with open(settings_path, 'r', encoding='utf-8') as f:
@@ -1834,7 +1834,7 @@ def setup_api():
         user_settings['esde_downloaded_media_path'] = data['esde_media_path']
 
     # 3. Save API keys to scraper_settings.json
-    scraper_path = os.path.join(config.BASE_DIR, 'data', 'scraper_settings.json')
+    scraper_path = config.SCRAPER_SETTINGS_FILE
     scraper_settings = {}
     if os.path.exists(scraper_path):
         try:

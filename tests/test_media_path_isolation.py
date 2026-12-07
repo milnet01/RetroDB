@@ -77,6 +77,7 @@ def _live_paths():
         "routes.scraper.SCRAPER_SETTINGS_FILE": routes_scraper.SCRAPER_SETTINGS_FILE,
         "scraper_manager.SCRAPER_SETTINGS_FILE": scraper_manager.SCRAPER_SETTINGS_FILE,
         "scrape_ai.SCRAPER_SETTINGS_FILE": scrape_ai.SCRAPER_SETTINGS_FILE,
+        "LOGS_DIR": config.LOGS_DIR,
     }
 
 
@@ -101,6 +102,7 @@ def test_inherited_paths_from_the_shell_are_not_trusted():
         "RETRODB_STATIC_PATH": f"{bogus}/static",
         "RETRODB_SETTINGS_FILE": f"{bogus}/settings.json",
         "RETRODB_SCRAPER_SETTINGS_FILE": f"{bogus}/scraper_settings.json",
+        "RETRODB_LOGS_DIR": f"{bogus}/logs",
     })
     result = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
@@ -116,5 +118,5 @@ def test_ci_import_smoke_isolates_every_live_path():
         source = fh.read()
     smoke = source[source.index("Import smoke"):source.index("import app;")]
     for var in ("RETRODB_DB_PATH", "RETRODB_IMAGE_PATH", "RETRODB_STATIC_PATH",
-                "RETRODB_SETTINGS_FILE", "RETRODB_SCRAPER_SETTINGS_FILE"):
+                "RETRODB_SETTINGS_FILE", "RETRODB_SCRAPER_SETTINGS_FILE", "RETRODB_LOGS_DIR"):
         assert var in smoke, f"ci_local.sh import smoke does not isolate {var}"

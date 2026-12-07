@@ -10,13 +10,15 @@ import log_manager
 
 
 def _written(category, logger_name, monkeypatch):
+    # Stubbed before the handler is built: its constructor opens today's log
+    # file (PASS-59-374).
+    monkeypatch.setattr(log_manager.CategoryFileHandler, '_setup_handler', lambda self: None)
     handler = log_manager.CategoryFileHandler(category)
     out = []
 
     class _Sink:
         def emit(self, record):
             out.append(record.name)
-    monkeypatch.setattr(handler, '_setup_handler', lambda: None)
     handler.file_handler = _Sink()
     monkeypatch.setattr(log_manager, 'get_logging_settings', lambda: {})
     handler.emit(logging.LogRecord(logger_name, logging.INFO, __file__, 1, 'm', None, None))

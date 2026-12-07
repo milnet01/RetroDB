@@ -229,7 +229,8 @@ def _role_client(monkeypatch, role):
     return app_module.app.test_client()
 
 
-def test_admin_lists_mappings_with_resolves_and_bios(monkeypatch, mapping):
+def test_admin_lists_mappings_with_resolves_and_bios(monkeypatch, mapping, tmp_path):
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     rv = _role_client(monkeypatch, 'admin').get('/api/system_emulators')
     assert rv.status_code == 200, rv.data
     row = next(m for m in rv.get_json()['mappings'] if m['id'] == mapping)
@@ -338,7 +339,8 @@ def test_choosing_the_offered_player_links_it(monkeypatch, unlinked_system):
     assert rows[0]['emulator_id'] == unlinked_system['player'] and rows[0]['is_default'] == 1
 
 
-def test_player_is_not_offered_where_it_cannot_run(monkeypatch, mapping):
+def test_player_is_not_offered_where_it_cannot_run(monkeypatch, mapping, tmp_path):
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     from services import player_cores
     client = _role_client(monkeypatch, 'admin')
     sys_id = next(m['system_id'] for m in client.get('/api/system_emulators').get_json()['mappings']

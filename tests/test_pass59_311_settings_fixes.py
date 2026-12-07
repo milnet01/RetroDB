@@ -288,7 +288,8 @@ def test_plain_words_on_scraping_and_data(setup_complete, monkeypatch):
     assert 'Also delete the picture and video files' in html
 
 
-def test_plain_words_on_the_emulators_page(setup_complete, monkeypatch):
+def test_plain_words_on_the_emulators_page(setup_complete, monkeypatch, tmp_path):
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     import app as app_module
     monkeypatch.setitem(app_module.app.config, 'TESTING', True)
     client, _ = _signed_in_client(_make_user('pass59311-emu'), '10.59.311.32')

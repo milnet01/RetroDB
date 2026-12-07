@@ -52,6 +52,9 @@ SETTINGS_FILE = os.environ.get(
     'RETRODB_SETTINGS_FILE', os.path.join(BASE_DIR, "data", "settings.json"))
 SCRAPER_SETTINGS_FILE = os.environ.get(
     'RETRODB_SCRAPER_SETTINGS_FILE', os.path.join(BASE_DIR, "data", "scraper_settings.json"))
+# The logs folder, for the same reason: a test must not write the real logs
+# (PASS-59-374).
+LOGS_DIR = os.environ.get('RETRODB_LOGS_DIR', os.path.join(BASE_DIR, "logs"))
 
 # Path defaults (empty — set via Settings page, stored in data/settings.json)
 ROM_PATH = ""

@@ -216,7 +216,14 @@ def test_route_refuses_a_computer_libretro_does_not_build_for(admin_client, monk
 
 def test_route_needs_manage_settings(monkeypatch):
     import app as mod
+    from services.jobs import player_cores_job
     from tests.test_routes_launch import _make_authed_client
+    # A broken permission check must not queue a real download (PASS-59-374).
+    calls = []
+    monkeypatch.setattr(player_install, 'host', lambda: 'linux')
+    monkeypatch.setattr(player_cores_job, 'request',
+                        lambda items, force=False: calls.append(items) or 'job-1')
     monkeypatch.setitem(mod.app.config, 'TESTING', True)
     client = _make_authed_client(mod, monkeypatch, 'player')
     assert client.post('/api/player/retroarch/install', headers=CSRF).status_code == 403
+    assert calls == []

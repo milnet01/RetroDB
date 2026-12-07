@@ -58,12 +58,29 @@ os.makedirs(_test_data, exist_ok=True)
 os.environ["RETRODB_SETTINGS_FILE"] = os.path.join(_test_data, "settings.json")
 os.environ["RETRODB_SCRAPER_SETTINGS_FILE"] = os.path.join(_test_data, "scraper_settings.json")
 
+# The logs folder and the home folder, too (PASS-59-374): a CategoryFileHandler
+# opens today's log file when it is built, and the launch resolver merges pad
+# defaults into RetroArch's files under ~/.config/retroarch. Every variable
+# Path.home() or an XDG lookup reads points into the temp root.
+os.environ["RETRODB_LOGS_DIR"] = os.path.join(_test_media_dir, "logs")
+# Child Python processes still need the packages installed under the real
+# ~/.local, so their location is pinned before HOME moves.
+import site  # noqa: E402
+os.environ.setdefault("PYTHONUSERBASE", site.getuserbase())
+_test_home = os.path.join(_test_media_dir, "home")
+os.makedirs(_test_home, exist_ok=True)
+os.environ["HOME"] = _test_home
+os.environ["USERPROFILE"] = _test_home
+os.environ["XDG_CONFIG_HOME"] = os.path.join(_test_home, ".config")
+os.environ["XDG_DATA_HOME"] = os.path.join(_test_home, ".local", "share")
+
 # Refuse to run at all if config resolves any of them outside the temp root —
 # e.g. a config.py copied from an older config.example.py, which lacks the
 # settings-file overrides.
 import config as _config  # noqa: E402
 _temp_root = os.path.realpath(tempfile.gettempdir())
-for _name in ("DB_PATH", "IMAGE_PATH", "STATIC_PATH", "SETTINGS_FILE", "SCRAPER_SETTINGS_FILE"):
+for _name in ("DB_PATH", "IMAGE_PATH", "STATIC_PATH", "SETTINGS_FILE", "SCRAPER_SETTINGS_FILE",
+              "LOGS_DIR"):
     _path = getattr(_config, _name, None)
     if not _path or os.path.commonpath([_temp_root, os.path.realpath(_path)]) != _temp_root:
         raise SystemExit(
@@ -89,6 +106,28 @@ def _migrated_test_db():
     from services.database_init import ensure_user_tables, init_database
     ensure_user_tables()
     init_database()
+
+
+def _inside_temp_root(path):
+    return os.path.commonpath([_temp_root, os.path.realpath(path)]) == _temp_root
+
+
+@pytest.fixture(autouse=True)
+def _no_real_cheats_or_player_profile(monkeypatch):
+    """The cheat store and the player profile sit under config.BASE_DIR,
+    which stays the real install so tests can read shipped files. A test that
+    forgets to move BASE_DIR fails here instead of writing the user's cheat
+    packs or player profile (PASS-59-374)."""
+    from services import cheats, player
+    for module, name in ((cheats, 'store_dir'), (player, 'profile_dir')):
+        def _guarded(_original=getattr(module, name), _label=f'{module.__name__}.{name}'):
+            path = _original()
+            if not _inside_temp_root(path):
+                raise AssertionError(
+                    f'{_label}() is {path}, outside the temp root: move config.BASE_DIR '
+                    'to tmp_path first (PASS-59-374)')
+            return path
+        monkeypatch.setattr(module, name, _guarded)
 
 
 @pytest.fixture(autouse=True)

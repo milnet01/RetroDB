@@ -42,6 +42,7 @@ def test_duckstation_bios_missing_then_ok_and_nothing_written(tmp_path):
 
 def test_retroarch_lists_only_required_firmware(tmp_path, monkeypatch):
     """INV-5."""
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     app = _exe(tmp_path / 'RetroArch-Linux-x86_64.AppImage')
     cfg_dir = tmp_path / 'RetroArch-Linux-x86_64.AppImage.home' / '.config' / 'retroarch'
     cfg_dir.mkdir(parents=True)

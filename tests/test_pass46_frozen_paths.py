@@ -53,7 +53,7 @@ class TestPass46_3_DevModeInvariant:
 
 _PATH_OVERRIDES = (
     "RETRODB_DB_PATH", "RETRODB_STATIC_PATH", "RETRODB_IMAGE_PATH",
-    "RETRODB_SETTINGS_FILE", "RETRODB_SCRAPER_SETTINGS_FILE",
+    "RETRODB_SETTINGS_FILE", "RETRODB_SCRAPER_SETTINGS_FILE", "RETRODB_LOGS_DIR",
 )
 
 
@@ -157,7 +157,7 @@ class TestPass46_3_DependentModulesFollowConfig:
     def test_log_manager_anchored_to_config_base_dir(self):
         import config
         import log_manager
-        assert log_manager.LOGS_DIR == os.path.join(config.BASE_DIR, "logs")
+        assert log_manager.LOGS_DIR == config.LOGS_DIR
 
     def test_scraper_settings_file_follows_config(self):
         import config

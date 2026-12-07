@@ -172,6 +172,7 @@ job_lint_and_smoke() {
        RETRODB_STATIC_PATH="$smoke_dir/static" RETRODB_IMAGE_PATH="$smoke_dir/static/images" \
        RETRODB_SETTINGS_FILE="$smoke_dir/settings.json" \
        RETRODB_SCRAPER_SETTINGS_FILE="$smoke_dir/scraper_settings.json" \
+       RETRODB_LOGS_DIR="$smoke_dir/logs" \
        python -c "import app; print('app imports cleanly')"; then ok "import smoke (Python $py)"
   else fail "import smoke (Python $py)"; fi
   rm -rf "$smoke_dir"

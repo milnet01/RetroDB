@@ -113,7 +113,7 @@ def test_default_scan_folders_per_os(monkeypatch, platform, sep, expected):
     ('win32', r'C:\RetroArch-Win64\retroarch.exe', r'C:\RetroArch-Win64\cores'),
     ('darwin', '/Applications/RetroArch.app/Contents/MacOS/RetroArch',
      str(Path('~/Library/Application Support/RetroArch/cores').expanduser())),
-])
+], ids=['win32', 'darwin'])  # the home folder differs per test worker
 def test_retroarch_probe_per_os(monkeypatch, platform, binary, cores):
     from routes import launch_settings as ls
     monkeypatch.setattr(sys, 'platform', platform)
