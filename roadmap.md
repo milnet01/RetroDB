@@ -5612,9 +5612,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-374] **Tests never touch the user's real emulator files or logs (test, HIGH).**
+- ✅ [PASS-59-374] **Tests never touch the user's real emulator files or logs (test, HIGH).**
   - **Review type**: Test (review-tests 2026-12-07, theme T-1).
-  - **Status**: planned. Verified on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (64f6f836). Verified on 2026-12-07.
   - **Kind**: test.
   - **Findings**:
     - `tests/test_launch_resolver.py` keyboard-focus test (VICE row): sets
@@ -5636,6 +5636,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   L11#1, L13#2, L30#4. Details in
   .review-reports/2026-12-07/close-findings-review-tests-docs.json
   (local only).
+  Fixed in 64f6f836 (2026-12-07): conftest pins HOME, the XDG folders
+  and RETRODB_LOGS_DIR into the temp root and refuses a real cheat-store
+  or player-profile path; app.py reads config.SCRAPER_SETTINGS_FILE;
+  tests/test_real_files_isolation.py is the safety net. Full suite 5007
+  passed; no real file changed during the run.
   **Layman:** Running the tests can no longer change your real RetroArch settings or add false lines to the app's logs.
   Kind: test.
   Source: review 2026-12-07.
