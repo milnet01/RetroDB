@@ -26,6 +26,25 @@ updates:
       - "dependencies"
       - "python"
 
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 4
+    open-pull-requests-limit: 5
+    groups:
+      npm-dev-tools:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "javascript"
+
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

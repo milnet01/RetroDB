@@ -41,7 +41,7 @@ def test_each_workflow_job_calls_the_gate_for_itself(job):
 def test_workflow_jobs_hold_no_copy_of_a_check(job):
     """Only setting up the machine and calling the gate belong in a job."""
     runs = '\n'.join(_run_lines(job))
-    for tool in ('ruff check', 'pytest', 'semgrep ', 'pip-audit --', 'node --check',
+    for tool in ('ruff check', 'pytest', 'semgrep ', 'pip-audit --', 'node --check', 'eslint',
                  'pip compile', 'check_i18n_fresh'):
         assert tool not in runs, f'{job} runs {tool} itself'
 

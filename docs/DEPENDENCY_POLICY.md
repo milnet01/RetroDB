@@ -34,6 +34,7 @@ Every one of these is in scope:
 | Surface | Where it lives | Who bumps it |
 |---|---|---|
 | Python packages | `requirements.txt` (ranges) + `requirements.lock` (exact + hashes) | Dependabot `pip` group, weekly |
+| JS lint tools (ESLint) | `package.json` (exact) + `package-lock.json`; development only, nothing ships | Dependabot `npm` group, weekly |
 | CI tools | `requirements-ci.txt` (exact; GitHub and the local gate install from it) | Dependabot `pip` group, weekly |
 | GitHub Actions | `.github/workflows/*.yml` (SHA-pinned + `# vX.Y.Z` comment) | Dependabot `github-actions` group, weekly |
 | pre-commit hooks | `.pre-commit-config.yaml` (ruff, gitleaks, …) | Dependabot `pre-commit` group, weekly |

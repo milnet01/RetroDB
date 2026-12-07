@@ -84,7 +84,7 @@ EXCLUDE_FILES = {
 
 EXCLUDE_DIRS = {
     '__pycache__', '.claude', '.git', '.vscode', '.idea',
-    'demo', 'dist', 'venv', '.venv',
+    'demo', 'dist', 'venv', '.venv', 'node_modules',
     'database', 'logs',  # .gitkeep files added explicitly
     '.update',  # self-updater work folder (PASS-59-169)
 }

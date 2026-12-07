@@ -156,12 +156,15 @@ job_lint_and_smoke() {
   step "Ruff lint  ·  Python $py  ·  ruff check ."
   ruff check . && ok "ruff (Python $py)" || fail "ruff (Python $py)"
 
-  # PASS-58-1: no linter covers static/js, so at least catch a syntax error.
-  step "JS syntax  ·  node --check static/js/*.js"
-  if have node; then
-    for f in static/js/*.js; do node --check "$f" || js_bad=1; done
-    [ "$js_bad" -eq 0 ] && ok "node --check" || fail "node --check"
-  else missing "node" "install Node.js"; fi
+  # ESLint (rules in eslint.config.js, version in package-lock.json). It
+  # also fails on a syntax error, so no separate syntax check is needed.
+  step "JS lint  ·  eslint static/js"
+  if have npm; then
+    if [ ! -x node_modules/.bin/eslint ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+      npm ci --ignore-scripts --no-audit --no-fund --loglevel=error || js_bad=1
+    fi
+    [ "$js_bad" -eq 0 ] && node_modules/.bin/eslint static/js && ok "eslint" || fail "eslint"
+  else missing "npm" "install Node.js"; fi
 
   step "Import smoke  ·  Python $py  ·  import app"
   smoke_dir="$(mktemp -d)"

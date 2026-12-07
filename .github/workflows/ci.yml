@@ -38,7 +38,7 @@ permissions:
 # from requirements.lock and requirements-ci.txt.
 jobs:
   # ---------------------------------------------------------------------------
-  # lint-and-smoke — per-interpreter ruff + JS syntax + import smoke + pytest.
+  # lint-and-smoke — per-interpreter ruff + ESLint + import smoke + pytest.
   # Heavy checks have dedicated jobs below, so the matrix lanes finish faster.
   # ---------------------------------------------------------------------------
   lint-and-smoke:
@@ -87,7 +87,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -c requirements-ci.txt uv
 
-      - name: Ruff, JS syntax, import smoke, pytest
+      - name: Ruff, ESLint, import smoke, pytest
         env:
           PYTHON_LEG: ${{ matrix.python-version }}
         run: ./scripts/ci_local.sh --job lint-and-smoke --python "$PYTHON_LEG"
