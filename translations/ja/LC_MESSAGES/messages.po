@@ -795,20 +795,18 @@ msgid "One of those games no longer exists."
 msgstr "それらのゲームの1つがもう存在しません。"
 
 #: routes/duplicate_entries.py:23
-#, fuzzy
 msgid "Duplicates must be on the same system."
-msgstr "バージョンはすべて同じシステムである必要があります。"
+msgstr "重複は同じシステム上のゲームである必要があります。"
 
 #: routes/duplicate_entries.py:24
 msgid ""
 "Both games have their own ROM file. Use the Duplicate Finder for copies "
 "of a file."
-msgstr ""
+msgstr "両方のゲームにそれぞれROMファイルがあります。ファイルのコピーには重複ファインダーを使用してください。"
 
 #: routes/duplicate_entries.py:26
-#, fuzzy
 msgid "Those games cannot be merged."
-msgstr "それらのゲームはリンクできません。"
+msgstr "これらのゲームは統合できません。"
 
 #: routes/emulators.py:114
 msgid "name, binary_name, args_template are required"
@@ -2514,9 +2512,8 @@ msgid "CLZ Imports"
 msgstr "CLZインポート"
 
 #: services/js_i18n_strings.py:707
-#, fuzzy
 msgid "CLZ list"
-msgstr "CLZインポート"
+msgstr "CLZリスト"
 
 #: services/js_i18n_strings.py:708
 msgid "CRT screen"
@@ -2775,9 +2772,8 @@ msgid "Could not link these versions."
 msgstr "これらのバージョンをリンクできませんでした。"
 
 #: services/js_i18n_strings.py:759
-#, fuzzy
 msgid "Could not load duplicates."
-msgstr "ゲームを読み込めませんでした。"
+msgstr "重複を読み込めませんでした。"
 
 #: services/js_i18n_strings.py:760
 msgid "Could not load suggestions."
@@ -2792,9 +2788,8 @@ msgid "Could not load the log files"
 msgstr "ログファイルを読み込めませんでした"
 
 #: services/js_i18n_strings.py:763
-#, fuzzy
 msgid "Could not merge these entries."
-msgstr "これらのバージョンをリンクできませんでした。"
+msgstr "これらのエントリを統合できませんでした。"
 
 #: services/js_i18n_strings.py:764
 msgid "Could not open this manual. Use \"Open PDF in a new tab\" instead."
@@ -3022,7 +3017,7 @@ msgstr "フォルダーのパスを 1 つ入力してください。"
 
 #: services/js_i18n_strings.py:817
 msgid "Entries merged."
-msgstr ""
+msgstr "エントリを統合しました。"
 
 #: services/js_i18n_strings.py:818 templates/archive_scanner.html:1171
 #: templates/archive_scanner.html:1175 templates/archive_scanner.html:1405
@@ -3496,9 +3491,9 @@ msgid "Just synced"
 msgstr "同期したばかり"
 
 #: services/js_i18n_strings.py:916
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Keep {title}"
-msgstr "編集: {title}"
+msgstr "{title}を残す"
 
 #: services/js_i18n_strings.py:917
 msgid "Keyboard Shortcuts"
@@ -3562,9 +3557,8 @@ msgid "Log file deleted"
 msgstr "ログファイルを削除しました"
 
 #: services/js_i18n_strings.py:931
-#, fuzzy
 msgid "Looking for duplicates…"
-msgstr "バージョンを探しています…"
+msgstr "重複を検索しています…"
 
 #: services/js_i18n_strings.py:932
 msgid "Looking for versions…"
@@ -3601,9 +3595,8 @@ msgid "Main Story"
 msgstr "メインストーリー"
 
 #: services/js_i18n_strings.py:936
-#, fuzzy
 msgid "Marked as not duplicates."
-msgstr "バージョンではないとマークしました。"
+msgstr "重複ではないとしてマークしました。"
 
 #: services/js_i18n_strings.py:937
 msgid "Marked as not versions."
@@ -3635,20 +3628,19 @@ msgid "Merge"
 msgstr "統合"
 
 #: services/js_i18n_strings.py:943
-#, fuzzy
 msgid "Merge entries"
-msgstr "詳細を表示"
+msgstr "エントリを統合"
 
 #: services/js_i18n_strings.py:944
 #, python-brace-format
 msgid ""
 "Merge into \"{title}\" and remove the other entries? This cannot be "
 "undone."
-msgstr ""
+msgstr "「{title}」に統合し、他のエントリを削除しますか?この操作は元に戻せません。"
 
 #: services/js_i18n_strings.py:945
 msgid "Merge into the ticked entry"
-msgstr ""
+msgstr "チェックしたエントリに統合"
 
 #: services/js_i18n_strings.py:946
 msgid "Missing box art"
@@ -3766,9 +3758,8 @@ msgid "No description available."
 msgstr "説明はありません。"
 
 #: services/js_i18n_strings.py:971
-#, fuzzy
 msgid "No duplicate entries found."
-msgstr "PSNトロフィーが見つかりません"
+msgstr "重複するエントリは見つかりませんでした。"
 
 #: services/js_i18n_strings.py:972
 msgid "No emulator AppImages found in the scan paths."
@@ -3872,9 +3863,8 @@ msgid "Not downloaded"
 msgstr "未ダウンロード"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy
 msgid "Not duplicates"
-msgstr "重複総数"
+msgstr "重複ではない"
 
 #: services/js_i18n_strings.py:998
 msgid "Not versions"
@@ -3964,9 +3954,8 @@ msgid "Play"
 msgstr "プレイ"
 
 #: services/js_i18n_strings.py:1018
-#, fuzzy
 msgid "PlayStation"
-msgstr "Sony PlayStation 3"
+msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1019 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1752 templates/base.html:1001
@@ -4042,7 +4031,6 @@ msgid "ROM Tools"
 msgstr "ROMツール"
 
 #: services/js_i18n_strings.py:1035
-#, fuzzy
 msgid "ROM file"
 msgstr "ROMファイル"
 
@@ -4673,7 +4661,7 @@ msgstr "スイッチは新しいリスト自身の設定に戻ります。"
 
 #: services/js_i18n_strings.py:1168
 msgid "The ticked entry is kept."
-msgstr ""
+msgstr "チェックしたエントリが残ります。"
 
 #: services/js_i18n_strings.py:1169
 msgid "The update could not be started. See logs/update.log."
@@ -5018,7 +5006,7 @@ msgstr "{count}件の実績"
 #: services/js_i18n_strings.py:1241
 #, python-brace-format
 msgid "{count} games are listed more than once."
-msgstr ""
+msgstr "{count}件のゲームが複数回登録されています。"
 
 #: services/js_i18n_strings.py:1242
 #, python-brace-format
@@ -8780,9 +8768,8 @@ msgstr "新しいトークンを取得"
 
 #: templates/_macros/nav_tabs.html:41 templates/duplicate_entries.html:5
 #: templates/duplicate_entries.html:18 templates/rom_tools_hub.html:193
-#, fuzzy
 msgid "Duplicate Entries"
-msgstr "重複ファイル"
+msgstr "重複エントリ"
 
 #: templates/duplicate_entries.html:21
 msgid ""
@@ -8791,12 +8778,11 @@ msgid ""
 "Choose the entry to keep and merge: it takes the other entry's trophies, "
 "play time, store links, file and any details it is missing, then the "
 "other entry is removed. Nothing changes until you press a button."
-msgstr ""
+msgstr "同じシステムに2回登録されているゲームです。多くは、インポート(CLZ、Steam、Xbox、PlayStation)と、別のインポートまたはROMファイルからの登録です。残すエントリを選んで統合してください。もう一方のエントリのトロフィー、プレイ時間、ストアリンク、ファイル、不足している詳細が引き継がれ、その後もう一方のエントリは削除されます。ボタンを押すまで何も変更されません。"
 
 #: templates/duplicate_entries.html:32
-#, fuzzy
 msgid "Find duplicates"
-msgstr "重複 ROM を探す"
+msgstr "重複を検索"
 
 #: templates/duplicate_finder.html:173
 msgid "Careful Review Recommended"
@@ -11278,7 +11264,7 @@ msgid ""
 "Find games listed twice on one system, such as once from CLZ and once "
 "from PlayStation, and merge each pair into one entry that keeps both "
 "entries' trophies, play time and details."
-msgstr ""
+msgstr "同じシステムに2回登録されているゲーム(例:CLZとPlayStationから1回ずつ)を検索し、両方のエントリのトロフィー、プレイ時間、詳細を引き継いで、各ペアを1つのエントリに統合します。"
 
 #: templates/rom_tools_hub.html:211
 msgid ""
