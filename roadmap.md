@@ -121,7 +121,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Progress (2026-12-07, session 3): review-readability and the rest of
   verify-delivery are filed as PASS-59-518 to PASS-59-676 (1,067
   findings: 949 in new items, 97 joined earlier items, 16 duplicates,
-  4 false, 1 with nothing to check). Next: fix batches by area.
+  4 false, 1 with nothing to check). Next: 70 fix batches by area,
+  one per session, in the order in
+  `.review-reports/2026-12-07/fix-batches.md` (local only).
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
