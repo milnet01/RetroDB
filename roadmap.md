@@ -5192,24 +5192,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-12-03.
 
-- 📋 [PASS-59-360] **First-run setup and the starting admin account need closing up (security, MEDIUM).**
+- ✅ [PASS-59-360] **First-run setup and the starting admin account need closing up (security, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A01#1, A01#2, A02#1, A01#7
   - **Files**: app.py, services/database_init.py, routes/auth.py
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). Setup done is read from the database
+  too; admin login required; passwords kept as typed; admin/admin only
+  into an empty users table. tests/test_pass59_360_setup_gate.py.
   **Layman:** Stops someone else on the network from taking over the admin account before or after setup.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-361] **Sign-in and sign-out hardening (security, MEDIUM).**
+- ✅ [PASS-59-361] **Sign-in and sign-out hardening (security, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A01#4, A01#5, VD-M1, A01#13, A01#10, A01#8, B05a#1,
     B05a#5, B05a#6
@@ -5219,14 +5222,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). Login needs the CSRF token; sign-out is
+  a POST that ends the account on every device (user, 2026-12-07).
+  B05a#1 dismissed: roles stay on the sign-in page (user, 2026-12-07).
+  tests/test_pass59_361_signin.py.
   **Layman:** Signing out really signs you out, and other websites cannot sign you in or out.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-362] **Keys, passwords and error text kept out of sight (security, LOW).**
+- ✅ [PASS-59-362] **Keys, passwords and error text kept out of sight (security, LOW).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A02#4, A14#7, A14#18, A09b#6, A04#7, B05b#8,
     B10a#13, L01-C02, A03#5, A12#10, A04#5, A04#6, A07#6
@@ -5240,14 +5247,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). Owner-only settings files, wider
+  redaction, passwords masked as ***, RA token clean-up, generic error
+  text. tests/test_pass59_362_secrets.py.
   **Layman:** API keys, passwords and internal error text stay hidden from other people and from log files.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-363] **Role checks: viewers cannot use what only editors and admins should (security, MEDIUM).**
+- ✅ [PASS-59-363] **Role checks: viewers cannot use what only editors and admins should (security, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A13#1, A11#8, A16#15, A07#12, A10#15
   - **Files**: routes/collections.py, routes/games_search.py,
@@ -5256,14 +5266,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). Viewers lose wishlist scrapes, scraper
+  search and emulator paths; HLTB alternate titles capped. The buttons
+  viewers still see are PASS-59-456 / PASS-59-669.
+  tests/test_pass59_363_role_checks.py.
   **Layman:** Viewer accounts can no longer spend scraper allowances or see server settings.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-364] **Untrusted input and downloaded files are checked before use (security, LOW).**
+- ✅ [PASS-59-364] **Untrusted input and downloaded files are checked before use (security, LOW).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A05#1, A09a#3, A08#8, A03#12, A10#9, A09a#6, A09b#7,
     B10b#1, B05b#7, L08-C01, A12#11, A03#11, VD-L20,
@@ -5279,14 +5293,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). All 20 findings fixed.
+  tests/test_pass59_364_untrusted_input.py.
   **Layman:** Odd files, odd answers from outside services and hand-made requests can no longer slip past the checks.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-365] **Release builds use only pinned, checked packages (security, MEDIUM).**
+- ✅ [PASS-59-365] **Release builds use only pinned, checked packages (security, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (9aeaecf8). Verified against the code on 2026-12-07.
   - **Kind**: security.
   - **Findings**: A06#12, B11#5, B11#13
   - **Files**: build_dist.py, .github/workflows/release.yml,
@@ -5294,6 +5310,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: kept out of this public file on purpose. Evidence and
     fix per finding: `.review-reports/2026-12-07/close-findings-security-dataloss.json`
     (gitignored, local only).
+  shipped 2026-12-07 (9aeaecf8). Hashed requirements-build.lock, signing
+  in its own job, Dependabot job split. Runs for real only at the next
+  release. tests/test_pass59_365_hashed_build.py.
   **Layman:** The downloadable app is built only from packages whose exact versions are checked.
   Kind: security.
   Source: review 2026-12-07.
