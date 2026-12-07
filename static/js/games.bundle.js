@@ -1967,7 +1967,14 @@ const GameEditModal = {
         document.getElementById('gemEdition').value = game.edition || '';
 
         document.getElementById('gemReleaseDate').value = game.release_date || '';
-        document.getElementById('gemRegion').value = game.region || '';
+        const regionSelect = document.getElementById('gemRegion');
+        regionSelect.querySelectorAll('option[data-stored-only]').forEach(o => o.remove());
+        if (game.region && ![...regionSelect.options].some(o => o.value === game.region)) {
+            const option = new Option(game.region, game.region);
+            option.dataset.storedOnly = '1';
+            regionSelect.add(option);
+        }
+        regionSelect.value = game.region || '';
         document.getElementById('gemPublisher').value = game.publisher || '';
         document.getElementById('gemDeveloper').value = game.developer || '';
         document.getElementById('gemUnitsSold').value = game.units_sold || '';
@@ -2726,6 +2733,7 @@ const GameEditModal = {
         const hidden = document.getElementById('gemOtherPlatformsHidden');
 
         const isExclusive = !otherPlatforms || otherPlatforms.toLowerCase() === 'exclusive';
+        this._otherPlatformsUnknown = !otherPlatforms;
 
         toggle.checked = isExclusive;
         label.textContent = isExclusive ? t('Exclusive') : t('Multi-platform');
@@ -2740,6 +2748,7 @@ const GameEditModal = {
         const input = document.getElementById('gemOtherPlatforms');
         const hidden = document.getElementById('gemOtherPlatformsHidden');
 
+        this._otherPlatformsUnknown = false;
         if (toggle.checked) {
             label.textContent = t('Exclusive');
             input.style.display = 'none';
@@ -2754,7 +2763,7 @@ const GameEditModal = {
     getOtherPlatformsValue() {
         const toggle = document.getElementById('gemExclusiveToggle');
         if (toggle.checked) {
-            return 'Exclusive';
+            return this._otherPlatformsUnknown ? '' : 'Exclusive';
         }
         return document.getElementById('gemOtherPlatforms').value.trim();
     },

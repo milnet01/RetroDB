@@ -1787,6 +1787,12 @@ const AllGamesController = (function() {
                 if (!oldWrapper) continue;
 
                 const newWrapper = renderGameCard(game);
+                // The scrape changed this game: an Edit opened next must load
+                // it fresh, or Save would post the old values back (B02#3).
+                if (window.GameDetailModal) {
+                    GameDetailModal.cache.delete(game.id);
+                    GameDetailModal.cache.delete(String(game.id));
+                }
 
                 // Preserve bulk selection state
                 if (oldWrapper.classList.contains('selected')) {

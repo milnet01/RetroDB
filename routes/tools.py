@@ -128,9 +128,26 @@ def rom_tools_defaults():
     }
 
 
+def _rom_tools_config_path():
+    return os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'rom_tools_config.json')
+
+
+def rom_tools_config_unreadable():
+    """True when the saved file exists but is not a JSON object. Saving over
+    it would replace every saved setting with the defaults (A10#17)."""
+    path = _rom_tools_config_path()
+    if not os.path.exists(path):
+        return False
+    try:
+        with open(path, 'r') as f:
+            return not isinstance(json.load(f), dict)
+    except (OSError, ValueError):
+        return True
+
+
 def load_rom_tools_config():
     """Load ROM Tools configuration from JSON file"""
-    config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'rom_tools_config.json')
+    config_path = _rom_tools_config_path()
     defaults = rom_tools_defaults()
 
     try:
@@ -163,7 +180,7 @@ def _rom_tools_config():
 
 def save_rom_tools_config(settings):
     """Save ROM Tools configuration to JSON file"""
-    config_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'rom_tools_config.json')
+    config_path = _rom_tools_config_path()
     try:
         atomic_write_json(config_path, settings)
         return True
@@ -285,6 +302,10 @@ def api_rom_tools_settings():
     incoming = request.get_json() or {}
     if not isinstance(incoming, dict):
         return error(_('Settings payload must be an object'), 400)
+
+    if rom_tools_config_unreadable():
+        return error(_('The saved ROM Tools settings could not be read, so nothing was '
+                       'saved. Fix or remove data/rom_tools_config.json.'), 409)
 
     valid_keys = known_rom_tools_keys()
     current = load_rom_tools_config()

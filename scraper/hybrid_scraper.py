@@ -612,7 +612,7 @@ def _apply_retroachievements_check(db_game_id, title, system_folder):
         return False
 
 
-def _normalize_players_and_sort_title(metadata):
+def _normalize_players_and_sort_title(metadata, game=None):
     """Final pre-save normalization for two derived fields.
 
     - players: scraper/AI sources hand back ranges ("1-2", "1-4") or prose
@@ -632,7 +632,11 @@ def _normalize_players_and_sort_title(metadata):
         else:
             metadata['players'] = None
 
-    if metadata.get('title'):
+    # A stored sort title is regenerated only when the title changed: one the
+    # user typed for the same title stays (A08#6).
+    stored = game or {}
+    if metadata.get('title') and (not stored.get('sort_title')
+                                  or metadata['title'] != stored.get('title')):
         metadata['sort_title'] = generate_sort_title(metadata['title'])
 
 
@@ -648,7 +652,8 @@ def source_game_id(data):
         return None
 
 
-_KEPT_MEDIA_FIELDS = ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'manual', 'video', 'screenshots')
+_KEPT_MEDIA_FIELDS = ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'manual', 'video',
+                      'screenshots', 'box_scans')
 
 
 def _seed_kept_media(metadata, game, stale_fields):
@@ -1897,7 +1902,12 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
 
         # Pass 38.1 — players range→max + sort_title regen extracted to
         # _normalize_players_and_sort_title.
-        _normalize_players_and_sort_title(metadata)
+        _normalize_players_and_sort_title(metadata, game)
+        if force_overwrite and game.get('box_scans'):
+            # Full Re-scrape starts box_scans empty: a source that answered
+            # replaces only its own scans, and the others stay (A08#2).
+            from services.box_scans import merged as _merged_scans
+            metadata['box_scans'] = _merged_scans(game['box_scans'], metadata.get('box_scans'))
 
         # One set of names, whichever source or older scrape filled each field.
         # A stored value is renamed but never emptied (PASS-59-242).

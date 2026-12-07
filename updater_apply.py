@@ -19,6 +19,7 @@
 import json
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -30,7 +31,8 @@ EXIT_WAIT = 120
 HEALTH_WAIT = 180
 
 # Never written from the archive, whatever it holds (spec §5.2). config.py
-# is replaced, but only from the new config.example.py (swap_source).
+# is rebuilt from the new config.example.py, keeping the user's keys
+# (swap_source).
 PROTECTED = frozenset({
     'config.py',
     'data/settings.json', 'data/scraper_settings.json',
@@ -267,8 +269,61 @@ def read_manifest(install_dir):
 def write_manifest(install_dir, files, version):
     path = os.path.join(install_dir, MANIFEST)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8') as f:
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
         json.dump({'version': version, 'files': files}, f)
+    os.replace(tmp, path)
+
+
+# config.py values a user may have set by hand (config.example.py's
+# "user" block). A new config.py keeps each one the old file set as a
+# literal, so an update never drops a key kept there.
+USER_CONFIG_KEYS = frozenset({
+    'ROM_PATH', 'ESDE_GAMELISTS_PATH', 'ESDE_DOWNLOADED_MEDIA_PATH',
+    'THEGAMESDB_API_KEY', 'THEGAMESDB_PUBLIC_API_KEY',
+    'IGDB_CLIENT_ID', 'IGDB_CLIENT_SECRET', 'RAWG_API_KEY',
+    'RETROACHIEVEMENTS_USERNAME', 'RETROACHIEVEMENTS_API_KEY',
+    'AI_METADATA_PROVIDER', 'AI_GEMINI_API_KEY', 'AI_OPENAI_API_KEY',
+    'AI_CLAUDE_API_KEY',
+    'SCRAPER_ESDE_ENABLED', 'SCRAPER_TGDB_ENABLED', 'SCRAPER_IGDB_ENABLED',
+    'SCRAPER_RAWG_ENABLED',
+})
+
+
+def _user_config_values(path):
+    """The USER_CONFIG_KEYS the config.py at path sets to a literal."""
+    import ast
+    try:
+        with open(path, encoding='utf-8') as f:
+            tree = ast.parse(f.read())
+    except (OSError, SyntaxError, ValueError):
+        return {}
+    out = {}
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id in USER_CONFIG_KEYS
+                and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, (str, bool))):
+            out[node.targets[0].id] = node.value.value
+    return out
+
+
+def merged_config(example, old_config, out_path):
+    """Write the new config.py to out_path: example with the user's values
+    from old_config and the old file's permissions."""
+    import re
+    with open(example, encoding='utf-8') as f:
+        text = f.read()
+    for key, value in _user_config_values(old_config).items():
+        text = re.sub(rf'^({key}[ \t]*=[ \t]*)(?:"[^"\n]*"|\'[^\'\n]*\'|True|False)',
+                      lambda m, v=value: m.group(1) + repr(v), text, count=1, flags=re.M)
+    with open(out_path, 'w', encoding='utf-8') as f:
+        f.write(text)
+    try:
+        os.chmod(out_path, stat.S_IMODE(os.stat(old_config).st_mode))
+    except OSError:
+        os.chmod(out_path, 0o600)
 
 
 def swap_source(plan, swap):
@@ -277,12 +332,14 @@ def swap_source(plan, swap):
     new_set = set(new_files)
     for rel in new_files:
         swap.put(rel, os.path.join(staging, rel))
-    # config.py is the installer's copy of config.example.py: app constants
-    # only, APP_VERSION among them (user settings live in data/*.json). It
-    # follows the new example deliberately; the old one stays in rollback_dir.
+    # config.py is rebuilt from the new config.example.py, so APP_VERSION and
+    # new constants follow the release, keeping the user's own keys and the
+    # old file's permissions; the old one stays in rollback_dir.
     example = os.path.join(staging, 'config.example.py')
     if os.path.isfile(example):
-        swap.put('config.py', example)
+        merged = os.path.join(plan['staging_root'], '.config.py.new')
+        merged_config(example, os.path.join(plan['install_dir'], 'config.py'), merged)
+        swap.put('config.py', merged)
     # Files the previous update installed that this version dropped.
     for rel in read_manifest(plan['install_dir']):
         if rel not in new_set and not is_protected(rel) and '..' not in rel.split('/'):
@@ -378,6 +435,7 @@ def backup_database(plan, log):
         if not ok or ok[0] != 'ok':
             raise UpdateFailed('the database copy failed its integrity check')
         os.replace(tmp, backup)
+        _fsync_dir(folder)
     except BaseException:
         try:
             os.remove(tmp)
@@ -396,8 +454,29 @@ def restore_database(plan, log):
             os.remove(db + suffix)
         except OSError:
             pass
-    shutil.copy2(backup, db)
+    # Copied beside the database, then renamed over it, so a crash mid-copy
+    # never leaves a half-written roms.db.
+    tmp = db + '.restore-partial'
+    shutil.copy2(backup, tmp)
+    os.replace(tmp, db)
+    _fsync_dir(os.path.dirname(db) or '.')
     log(f'database restored from {os.path.basename(backup)}')
+
+
+def _fsync_dir(folder):
+    """Make a rename in folder survive a power cut (POSIX only)."""
+    if sys.platform == 'win32':
+        return
+    try:
+        fd = os.open(folder, os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:
+        pass
+    finally:
+        os.close(fd)
 
 
 def write_status(plan, result, **extra):
@@ -427,8 +506,24 @@ def start_app(plan):
     return spawn_detached(plan['restart_argv'], plan['restart_cwd'], plan['log_path'], env)
 
 
+def prune_rollbacks(plan):
+    """Keep only this update's rollback folder (spec §5.2 step 6)."""
+    keep = os.path.abspath(plan['rollback_dir'])
+    parent = os.path.dirname(keep)
+    try:
+        names = os.listdir(parent)
+    except OSError:
+        return
+    for name in names:
+        path = os.path.join(parent, name)
+        if (name.startswith('rollback-') and os.path.abspath(path) != keep
+                and os.path.isdir(path) and not os.path.islink(path)):
+            shutil.rmtree(path, ignore_errors=True)
+
+
 def cleanup_after_success(plan):
     shutil.rmtree(plan['download_dir'], ignore_errors=True)
+    prune_rollbacks(plan)
     if sys.platform != 'win32':
         # Windows cannot delete the tree this helper runs from; the app
         # removes it once this process is gone (spec §5.2, last paragraph).
@@ -521,7 +616,12 @@ def apply(plan):
 
     if new_files is not None:
         # Only now: a rolled-back update must leave the old list in place.
-        write_manifest(plan['install_dir'], new_files, plan['to_version'])
+        # The new version is already running: a failed write is logged, never
+        # raised past the success below.
+        try:
+            write_manifest(plan['install_dir'], new_files, plan['to_version'])
+        except OSError as e:
+            log(f'could not write the update manifest: {e}')
     log('update finished')
     write_status(plan, 'updated')
     cleanup_after_success(plan)

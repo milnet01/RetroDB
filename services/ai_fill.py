@@ -159,7 +159,7 @@ def fill_game(game, fields=None):
 
         if not current:
             should_apply = True
-        elif field == 'similar_games':
+        elif field == 'similar_games' and field not in hand_edited:
             should_apply = True
         elif (field == 'other_platforms' and current.lower() == 'exclusive'
               and field not in hand_edited):
@@ -182,7 +182,7 @@ def fill_game(game, fields=None):
             elif field in _int_fields:
                 try:
                     value = int(float(value))
-                except (ValueError, TypeError):
+                except (ValueError, TypeError, OverflowError):
                     continue
                 # Pass 45.3: AI returning 0 for an int field is "unknown",
                 # not a legitimate score/count of zero — skip so curated

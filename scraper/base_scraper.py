@@ -256,6 +256,41 @@ def http_post(url, data=None, json_data=None, headers=None, timeout=30, retries=
     return None
 
 
+_IMAGE_EXTS = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp')
+_MAGIC = {
+    '.mp4': lambda b: b[4:8] == b'ftyp',
+    '.m4v': lambda b: b[4:8] == b'ftyp',
+    '.mov': lambda b: b[4:8] in (b'ftyp', b'moov', b'mdat', b'wide'),
+    '.webm': lambda b: b[:4] == b'\x1a\x45\xdf\xa3',
+    '.mkv': lambda b: b[:4] == b'\x1a\x45\xdf\xa3',
+    '.pdf': lambda b: b[:5] == b'%PDF-',
+}
+
+
+def downloaded_media_ok(tmp_path, dest_path):
+    """True when the bytes at tmp_path are the kind of file dest_path names.
+    A source can answer 200 with an error page or ScreenScraper's NOMEDIA
+    text; checked before the rename, so such a reply never replaces good
+    media (A08#1). An extension with no check passes."""
+    ext = os.path.splitext(dest_path)[1].lower()
+    if ext in _IMAGE_EXTS:
+        try:
+            from PIL import Image
+            with Image.open(tmp_path) as img:
+                img.verify()
+            return True
+        except Exception:
+            return False
+    check = _MAGIC.get(ext)
+    if check is None:
+        return True
+    try:
+        with open(tmp_path, 'rb') as f:
+            return check(f.read(16))
+    except OSError:
+        return False
+
+
 def download_image(url, dest_path, timeout=15, screenshot_of=None):
     """
     Download an image from a URL to a local path. Skips download if the
@@ -376,6 +411,9 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
                     os.fsync(f.fileno())
                 except OSError:
                     pass
+        if not downloaded_media_ok(tmp_path, dest_path):
+            logger.warning(f"Image download rejected: not a usable file - {safe_url}")
+            return False  # the finally below drops the tempfile
         if screenshot_of and screenshot_impossible_for_game(tmp_path, screenshot_of):
             return False  # the finally below drops the tempfile
         # Atomic promote — between this point and the next line, dest_path

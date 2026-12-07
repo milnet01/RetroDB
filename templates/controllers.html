@@ -1000,9 +1000,12 @@ async function addDefaultController(systemId, controllerId) {
         const getResp = await fetch(`/api/systems/${systemId}/controllers`);
         const getData = await getResp.json();
         
-        const currentIds = getData.success && getData.default_controllers 
-            ? getData.default_controllers.map(c => c.id) 
-            : [];
+        // Without the current list, saving would replace it (B10b#2).
+        if (!getResp.ok || !getData.success) {
+            showModal('❌ ' + {{ _('Error')|tojson }}, getData.error || {{ _('Failed to add default controller')|tojson }});
+            return;
+        }
+        const currentIds = (getData.default_controllers || []).map(c => c.id);
         
         // Add new controller to the list
         currentIds.push(parseInt(controllerId));
@@ -1033,9 +1036,12 @@ async function removeDefaultController(systemId, controllerId) {
         const getResp = await fetch(`/api/systems/${systemId}/controllers`);
         const getData = await getResp.json();
         
-        const currentIds = getData.success && getData.default_controllers 
-            ? getData.default_controllers.map(c => c.id).filter(id => id !== controllerId)
-            : [];
+        // Without the current list, saving would replace it (B10b#2).
+        if (!getResp.ok || !getData.success) {
+            showModal('❌ ' + {{ _('Error')|tojson }}, getData.error || {{ _('Failed to remove default controller')|tojson }});
+            return;
+        }
+        const currentIds = (getData.default_controllers || []).map(c => c.id).filter(id => id !== controllerId);
         
         // Save updated list
         const response = await fetch(`/api/systems/${systemId}/default-controllers`, {

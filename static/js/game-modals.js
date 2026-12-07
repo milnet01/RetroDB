@@ -1055,7 +1055,16 @@ const GameEditModal = {
 
         // Populate Release tab
         document.getElementById('gemReleaseDate').value = game.release_date || '';
-        document.getElementById('gemRegion').value = game.region || '';
+        // A stored region the dropdown lacks gets its own option, so Save
+        // does not post it as blank (B02#2).
+        const regionSelect = document.getElementById('gemRegion');
+        regionSelect.querySelectorAll('option[data-stored-only]').forEach(o => o.remove());
+        if (game.region && ![...regionSelect.options].some(o => o.value === game.region)) {
+            const option = new Option(game.region, game.region);
+            option.dataset.storedOnly = '1';
+            regionSelect.add(option);
+        }
+        regionSelect.value = game.region || '';
         document.getElementById('gemPublisher').value = game.publisher || '';
         document.getElementById('gemDeveloper').value = game.developer || '';
         document.getElementById('gemUnitsSold').value = game.units_sold || '';
@@ -1882,6 +1891,9 @@ const GameEditModal = {
 
         // Check if game is exclusive (no other platforms or "Exclusive")
         const isExclusive = !otherPlatforms || otherPlatforms.toLowerCase() === 'exclusive';
+        // A blank value is unknown, not exclusive: it stays blank on save
+        // until the user flips the switch (B02#1).
+        this._otherPlatformsUnknown = !otherPlatforms;
 
         toggle.checked = isExclusive;
         label.textContent = isExclusive ? t('Exclusive') : t('Multi-platform');
@@ -1896,6 +1908,7 @@ const GameEditModal = {
         const input = document.getElementById('gemOtherPlatforms');
         const hidden = document.getElementById('gemOtherPlatformsHidden');
 
+        this._otherPlatformsUnknown = false;
         if (toggle.checked) {
             label.textContent = t('Exclusive');
             input.style.display = 'none';
@@ -1910,7 +1923,7 @@ const GameEditModal = {
     getOtherPlatformsValue() {
         const toggle = document.getElementById('gemExclusiveToggle');
         if (toggle.checked) {
-            return 'Exclusive';
+            return this._otherPlatformsUnknown ? '' : 'Exclusive';
         }
         return document.getElementById('gemOtherPlatforms').value.trim();
     },

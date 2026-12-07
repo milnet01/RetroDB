@@ -4020,7 +4020,9 @@ function initEditExclusiveToggle() {
     toggle.checked = isExclusive;
     label.textContent = isExclusive ? {{ _('Exclusive')|tojson }} : {{ _('Multi-platform')|tojson }};
     input.style.display = isExclusive ? 'none' : 'block';
-    if (isExclusive) input.value = 'Exclusive';
+    // A blank value is unknown, not exclusive: it stays blank on save until
+    // the user flips the switch (B06#2).
+    if (isExclusive && currentValue) input.value = 'Exclusive';
 }
 
 function updateEditExclusiveToggle() {
@@ -4390,10 +4392,18 @@ async function populateEmulatorOverrides() {
     const current = sel.dataset.currentOverride;
     // Reset to (auto) only — the option from server-rendered HTML.
     while (sel.options.length > 1) sel.remove(1);
+    // The saved choice stays selected until the list arrives, and if it never
+    // does, so a save meanwhile keeps it instead of clearing it (B06#4).
+    let placeholder = null;
+    if (current) {
+        placeholder = new Option({{ _('Saved emulator')|tojson }}, String(current), true, true);
+        sel.appendChild(placeholder);
+    }
     try {
         const rv = await fetch(`/api/emulators/for-system/${sysId}`);
         const body = await rv.json();
         if (!body.success) return;
+        if (placeholder) placeholder.remove();
         for (const e of (body.emulators || [])) {
             const opt = document.createElement('option');
             opt.value = String(e.id);
@@ -4854,8 +4864,13 @@ function deleteGame(gameId) {
     // Remember where user came from (for redirect after delete)
     // Only a page of this site: a referrer merely naming our host elsewhere in
     // its address must not send the user off-site after the delete.
+    // Never back to this game's own page, which no longer exists (B06#9).
     const sameSite = (() => {
-        try { return new URL(document.referrer).origin === window.location.origin; }
+        try {
+            const ref = new URL(document.referrer);
+            return ref.origin === window.location.origin
+                && !new RegExp('^/game/' + gameId + '(/|$)').test(ref.pathname);
+        }
         catch (e) { return false; }
     })();
     const returnUrl = sameSite ? document.referrer : {{ url_for("games.all_games")|tojson }};
@@ -5228,6 +5243,8 @@ function generateSortTitle() {
 let currentFilterType = '';
 let currentFilterValue = '';
 let currentFilterSort = 'title';
+// Each request's number: a slower, older reply never overwrites a newer one (B06#10).
+let filterRequestSeq = 0;
 
 function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
     const modal = document.getElementById('filterModal');
@@ -5269,9 +5286,11 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
 
     // Fetch filtered games with sort parameter
     const fetchUrl = `/api/filter-games?type=${encodeURIComponent(filterType)}&value=${encodeURIComponent(filterValue)}&sort=${sortBy}`;
+    const seq = ++filterRequestSeq;
     fetch(fetchUrl)
         .then(response => response.json())
         .then(data => {
+            if (seq !== filterRequestSeq) return;
             if (data.games && data.games.length > 0) {
                 let html = `<div class="filter-count">Found ${data.games.length} game${data.games.length !== 1 ? 's' : ''}</div>`;
                 
@@ -5303,6 +5322,7 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
             }
         })
         .catch(error => {
+            if (seq !== filterRequestSeq) return;
             console.error('Filter error:', error);
             resultsEl.innerHTML = '<div class="scrape-results-placeholder">Error loading games.</div>';
         });

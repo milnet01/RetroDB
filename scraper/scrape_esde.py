@@ -912,7 +912,15 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
                 if os.path.getsize(src_path) > cap:
                     logger.warning(f"  Not copying {dest_folder}: {src_path} is over {cap} bytes")
                     return None
-                shutil.copy2(src_path, dest_path)
+                # Copied beside the target, then renamed over it: a failed
+                # copy never truncates the art already there (A09a#7).
+                tmp_path = os.path.join(dest_dir, f'.{filename}.part')
+                try:
+                    shutil.copy2(src_path, tmp_path)
+                    os.replace(tmp_path, dest_path)
+                finally:
+                    if os.path.exists(tmp_path):
+                        os.remove(tmp_path)
                 # Standardize image size for supported types
                 if dest_folder in ('boxart', 'screenshots', 'boxart_3d', 'boxart_back'):
                     try:

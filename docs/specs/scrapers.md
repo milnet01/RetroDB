@@ -171,7 +171,7 @@ The hybrid orchestrator's UPDATE (`hybrid_scraper.py::_save_game_row`) is the sa
 
 - **AI Fill corrects scraped values** (PASS-59-211). In `services/ai_fill.py`, a field in `scrape_ai.VALIDATE_FIELDS` that was not edited by hand takes the AI's value when it differs. The old value is kept under `replaced` in that run's `scrape_history` entry.
 - **An own-region date fills out a stored one** (PASS-59-207). `metadata_merger._fill_release_date` lets an IGDB or ScreenScraper date for the game's own region replace a stored year or month it agrees with (§12 "How exact a date is").
-- **Full Re-scrape** (`force_overwrite=True` in `hybrid_scraper`) overwrites any field a source provides; the user opted in. A field no source fills keeps its value (PASS-59-214). ES-DE in this mode deletes old box art only once it has copied a replacement.
+- **Full Re-scrape** (`force_overwrite=True` in `hybrid_scraper`) overwrites any field a source provides; the user opted in. A field no source fills keeps its value (PASS-59-214). ES-DE in this mode deletes old box art only once it has copied a replacement. Box scans are replaced per source: a source that answers replaces its own scans, and the others stay. A sort title is regenerated only when the title changes or none is stored, so a typed one stays.
 - **AI Fill renames to the official title** (§12 "Official title"). The replaced name is kept as an alternate title.
 - **A locked title is never written** (Title lock above). With `title_locked = 1`, no scrape writes `title` or `sort_title`, Full Re-scrape included.
 

@@ -152,6 +152,19 @@ def with_source(value, source, entry):
     return json.dumps(record)
 
 
+def merged(old_value, new_value):
+    """The stored record with each source the new record holds replaced by
+    the new one's entry, as JSON; the stored record when the new holds none."""
+    new = _record(new_value)
+    sources = {k: v for k, v in new.items() if isinstance(v, dict)}
+    if not sources:
+        return old_value
+    record = _record(old_value)
+    record.update(sources)
+    record.setdefault('version', new.get('version', VERSION))
+    return json.dumps(record)
+
+
 def media_name(game_id, token):
     """The file name of a source's one disc or cartridge picture."""
     return f'{game_id}_media_0_{token}.webp'

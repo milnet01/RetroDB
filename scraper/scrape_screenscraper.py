@@ -854,25 +854,12 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
         Dictionary with game data or None if not found
     """
     try:
-        # Build params with correct order - devid/devpassword BEFORE ssid/sspassword
-        params = []
-        if dev_id and dev_password:
-            params.append(("devid", dev_id))
-            params.append(("devpassword", dev_password))
-        params.extend([
-            ("softname", SOFTWARE_NAME),
-            ("ssid", username),
-            ("sspassword", password),
-            ("output", "json"),
-            ("gameid", str(game_id)),
-        ])
-        
-        # Add system ID if provided
+        extra = [("gameid", str(game_id))]
         if system_id:
-            params.append(("systemeid", str(system_id)))
-        
+            extra.append(("systemeid", str(system_id)))
         logger.debug(f"ScreenScraper fetching game ID: {game_id}, system ID: {system_id}")
-        response = _ss_request_with_retry(GAME_INFO_URL, params, timeout=60)
+        response = _request_with_dev_fallback(GAME_INFO_URL, username, password,
+                                              dev_id, dev_password, extra)
 
         if response is None:
             logger.warning(f"ScreenScraper request failed for game ID: {game_id}")
@@ -912,10 +899,9 @@ def identify_by_file(rom_path, system_folder, serial, username, password,
         return None
 
     def ask(**search):
-        params = _auth_params(username, password, dev_id, dev_password)
-        params.append(("systemeid", str(system_id)))
-        params.extend(search.items())
-        return _jeu_from_reply(_ss_request_with_retry(GAME_INFO_URL, params, timeout=60))
+        extra = [("systemeid", str(system_id)), *search.items()]
+        return _jeu_from_reply(_request_with_dev_fallback(
+            GAME_INFO_URL, username, password, dev_id, dev_password, extra))
 
     if is_arcade_set(system_folder):
         # A set is many files, so it has no one CRC; MAME's file names are its identity.
@@ -948,6 +934,29 @@ def _auth_params(username, password, dev_id, dev_password):
     params.extend([("softname", SOFTWARE_NAME), ("ssid", username),
                    ("sspassword", password), ("output", "json")])
     return params
+
+
+def _dev_creds_rejected(response):
+    """True for ScreenScraper's plain-text refusal of the developer login."""
+    if response is None or response.status_code not in (200, 401, 403):
+        return False
+    text = (response.text or '').strip()
+    if text.startswith(('{', '[')):
+        return False
+    low = text.lower()
+    return 'identifiants développeur' in low or 'developer' in low
+
+
+def _request_with_dev_fallback(url, username, password, dev_id, dev_password, extra):
+    """One call, asked again without the developer login when the service
+    refuses it, as the search does (A09b#2). A not-found is never retried."""
+    response = _ss_request_with_retry(
+        url, _auth_params(username, password, dev_id, dev_password) + list(extra), timeout=60)
+    if dev_id and dev_password and _dev_creds_rejected(response):
+        logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+        response = _ss_request_with_retry(
+            url, _auth_params(username, password, None, None) + list(extra), timeout=60)
+    return response
 
 
 def _jeu_from_reply(response):

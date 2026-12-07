@@ -130,19 +130,16 @@ _SETTINGS_VALIDATORS = {
 def validate_scraper_settings(data):
     """Validate the body for /api/scraper-settings POST.
 
-    Returns (ok, reason, cleaned). `api_keys` is intentionally NOT validated
-    here — the route preserves the existing api_keys block from disk.
-    Top-level unknown keys are rejected.
+    Returns (ok, reason, cleaned). A posted `api_keys` block is dropped: the
+    page echoes the masked keys it was shown, and keys are saved only through
+    /api/scraper-api-keys, which validates them. Top-level unknown keys are
+    rejected.
     """
     if not isinstance(data, dict):
         return False, 'request body must be a JSON object', None
     cleaned = {}
     for key, value in data.items():
         if key == 'api_keys':
-            # Preserved by the route; passthrough untouched.
-            if not isinstance(value, dict):
-                return False, 'api_keys must be an object', None
-            cleaned['api_keys'] = value
             continue
         validator = _SETTINGS_VALIDATORS.get(key)
         if validator is None:

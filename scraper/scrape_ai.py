@@ -1231,6 +1231,10 @@ def _validate_field(field_name, value):
     if isinstance(value, (list, tuple)):
         value = ', '.join(str(v) for v in value if v is not None)
 
+    # An object here is no answer: its repr is never stored (A09a#12).
+    if isinstance(value, dict):
+        return ''
+
     # Convert to string
     value = str(value).strip()
 
@@ -1286,7 +1290,7 @@ def _validate_field(field_name, value):
         try:
             count = int(float(value))
             return str(count) if count > 0 else ''
-        except (ValueError, TypeError):
+        except (ValueError, TypeError, OverflowError):
             return ''
     if field_name == 'units_sold':
         count = parse_units_sold(value)

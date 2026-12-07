@@ -1,5 +1,5 @@
 - version: 4.0.0
-  date: '2026-12-05'
+  date: '2026-12-07'
   tags:
   - type: security
     label: "设置文件损坏或丢失时，首次运行设置不会再重新打开，并且现在需要管理员名称和密码。密码为 admin 的初始管理员账户只会在全新安装时创建，之后不会再次创建。以空格开头或结尾的密码现在会按你输入的原样保存，所以你始终可以用它登录"
@@ -19,6 +19,18 @@
   - type: security
     label: "发布版本现在只安装指纹与锁定列表相符的软件包，为应用签名或更新软件包列表的步骤也不再以可修改项目的权限运行软件包代码"
     en: "Release builds now install only packages whose fingerprints match a locked list, and the steps that sign the app or update the list of packages no longer run package code with permission to change the project"
+  - type: fix
+    label: "恢复备份和更新 RetroDB 现在更安全了。放在名字里带有 # 或 ? 的文件夹中的备份,现在能正确恢复,而不是恢复出一个空库,不是 RetroDB 库的文件会被拒绝。更新现在会保留你在 config.py 中设置的密钥和文件夹,并让该文件保持私密。为撤销更新而保留的旧副本,会在更新成功后删除;被中断的更新或撤销,也不会再让库或它的文件列表停在写了一半的状态"
+    en: "Restoring a backup and updating RetroDB are safer. A backup kept in a folder whose name has a # or ? in it now restores properly, instead of restoring an empty library, and a file that is not a RetroDB library is refused. An update now keeps the keys and folders you set in config.py, and keeps that file private. Old copies kept for undoing updates are removed after a successful update, and an interrupted update or undo can no longer leave the library or its file list half-written"
+  - type: fix
+    label: "保存设置不再清掉其他设置。保存 API 密钥时会保留 remove.bg 的密钥,而且这个密钥现在和其他密钥一样会被隐藏。在设置页面保存抓取器列表时,不再把密钥的隐藏版本存到真实密钥上。如果 ROM 工具的设置文件已损坏,保存会带着提示停下,而不是把你所有的 ROM 工具设置替换成默认值;Steam 导入无论设置文件放在哪里,都能找到你的 Steam 密钥"
+    en: "Saving settings no longer wipes other settings. Saving your API keys keeps the remove.bg key, and that key is now hidden like the others. Saving the scraper list on the Settings page no longer stores the hidden versions of your keys over the real ones. If the ROM Tools settings file is damaged, saving stops with a message instead of replacing all your ROM Tools settings with the defaults, and the Steam import finds your Steam key wherever the settings file is kept"
+  - type: fix
+    label: "抓取不再替换好的图片或你输入的内容。来源如果返回错误页面或没有媒体,而不是图片、视频或手册,就不再覆盖你原有的那一个。完整重新抓取在只有其他来源发来扫描图时,会保留 MobyGames 的包装盒扫描图,保留现有媒体则会保留所有包装盒扫描图。你输入的排序标题会一直保留,除非游戏标题改变;你输入的相似游戏不再被 AI 填充替换。侧着拍的照片会保持正确方向。按文件或游戏编号查询 ScreenScraper 时,如果服务拒绝开发者登录,现在会像搜索一样改用不带开发者登录的方式重试;AI 的异常回答也不再保存乱码文字,或丢掉整个回答"
+    en: "Scraping no longer replaces good pictures or what you typed. A source that answers with an error page or no media, instead of a picture, video or manual, no longer overwrites the one you had. Full Re-scrape keeps the MobyGames box scans when only another source sends a scan, and Keep existing media keeps every box scan. A sort title you typed stays unless the game's title changes, and similar games you typed are no longer replaced by AI Fill. Photos taken on their side stay the right way up. ScreenScraper lookups by file or by game number now try again without the developer login when the service refuses it, as searches already did, and an odd answer from the AI no longer stores junk text or loses the whole answer"
+  - type: fix
+    label: "编辑窗口不再擦除或编造数据。没有平台列表的游戏,不会再因为你编辑了别的内容而被保存为独占。下拉列表中没有的地区,比如巴西,会被保留。批量抓取之后,编辑会加载新的详细信息,而不是把旧的存回去。当模拟器列表加载缓慢或失败时,为游戏选择的模拟器会保持选中。窗口打开时,键盘快捷键不会有任何作用,因此不会丢掉你的编辑。从奖杯页面保存 How Long to Beat 匹配时,会保留它的链接和玩家人数;在当前列表加载失败时,添加或移除主机的默认手柄也不再替换整个列表。删除游戏后不再回到它自己的页面,较旧的搜索结果也不再替换较新的结果"
+    en: "Edit windows no longer erase or invent data. A game with no platform list is no longer saved as Exclusive because you edited something else. A region missing from your dropdown list, such as Brazil, is kept. After a bulk scrape, Edit loads the new details instead of saving the old ones back. The emulator chosen for a game stays chosen when the list of emulators is slow or fails to load. Keyboard shortcuts do nothing while a window is open, so they cannot throw away your edits. Saving a How Long to Beat match from a trophies page keeps its link and player count, and adding or removing a console's default controller no longer replaces the whole list when the current list fails to load. Deleting a game no longer returns you to its own page, and older search results no longer replace newer ones"
   - type: fix
     label: "How Long to Beat 查询现在会先找适用于你主机的版本，再找年份最接近的版本。PlayStation 2 版 Altered Beast 以前拿到的是 1988 年街机版的时长，因为该网站以另一个名字 Project Altered Beast 收录 PS2 版；现在 RetroDB 也会读取这些别名。如果有多款同名游戏且没有一款属于你的主机，你可以从列表中选出正确的一款。在 ROM 工具的 HLTB 审核页面上，新的“其他匹配”按钮也会为在那里等待的游戏显示同一个列表。在游戏自己的奖杯页面上，匹配度不再总是显示为 100%，保存后也会保留指向 How Long to Beat 的链接"
     en: "How Long to Beat lookups now find the version of a game for your console, then the one from the nearest year. Altered Beast on PlayStation 2 used to get the 1988 arcade game's times, because the site lists the PS2 game under another name, Project Altered Beast; RetroDB now reads those other names too. When several games share the name and none is on your console, you pick the right one from a list. On a game's own trophies page a match no longer always shows as 100%, and saving it keeps its link to How Long to Beat"

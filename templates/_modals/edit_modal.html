@@ -85,9 +85,14 @@
                             <label for="edit_region">{{ _('Region') }}</label>
                             <select name="edit_region" id="edit_region">
                                 <option value="">{{ _('— Select —') }}</option>
-                                {% for r in user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                                {% set region_list = user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                                {% for r in region_list %}
                                 <option value="{{ r }}"{% if r == (game.region or '') %} selected{% endif %}>{{ r }}</option>
                                 {% endfor %}
+                                {# A stored region the list lacks keeps its own option, so Save does not blank it (B02#2). #}
+                                {% if game.region and game.region not in region_list %}
+                                <option value="{{ game.region }}" selected>{{ game.region }}</option>
+                                {% endif %}
                             </select>
                         </div>
                         <div class="edit-field">

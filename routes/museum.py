@@ -655,7 +655,8 @@ def _persist_controller_image(controller_id, image_data):
     import io
     try:
         img = Image.open(io.BytesIO(bytes(image_data)))
-        img = img.convert('RGBA')
+        from services.image_utils import _upright
+        img = _upright(img).convert('RGBA')
         img = _crop_to_content(img)
 
         controllers_dir = _controller_dirs()[0]

@@ -43,7 +43,9 @@ from services.release_dates import (
     screenscraper_regional_dates,
     source_date,
 )
-from scraper.base_scraper import per_game_screenshots_fit, screenshot_impossible_for_game
+from scraper.base_scraper import (
+    downloaded_media_ok, per_game_screenshots_fit, screenshot_impossible_for_game,
+)
 from scraper.image_dedup import (
     compute_dhash,
     get_existing_screenshot_hashes,
@@ -170,6 +172,9 @@ def _download_and_finalize(url, local_path, image_type, *, timeout=15, screensho
                         return False
                     f.write(chunk)
                     dl.received(written)
+        if not downloaded_media_ok(tmp_path, local_path):
+            logger.warning(f"Download rejected: not a usable file — {safe_url}")
+            return False
         if screenshot_of and screenshot_impossible_for_game(tmp_path, screenshot_of):
             return False
         os.replace(tmp_path, local_path)

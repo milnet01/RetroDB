@@ -136,7 +136,8 @@ def test_download_image_deletes_and_fails_on_finalize_error(tmp_path, monkeypatc
         url = 'https://example.com/x.webp'
 
         def iter_content(self, chunk_size=8192):
-            yield b'not-an-image'
+            # Real WebP bytes reach finalize; text is refused before it (A08#1).
+            yield b'RIFF$\x00\x00\x00WEBPVP8 \x18\x00\x00\x000\x01\x00\x9d\x01*\x01\x00\x01\x00\x01@&%\xa4\x00\x03p\x00\xfe\xfd6h\x00'
 
         def __enter__(self):
             return self

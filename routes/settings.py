@@ -392,17 +392,24 @@ def api_restore(filename):
         # truncated/corrupt backup os.replace'd over the live DB is unrecoverable
         # short of the pre_restore_* copy. Open read-only so we don't spawn
         # -wal/-shm side files next to the backup.
+        # as_uri() percent-encodes the path: a raw '#' or '?' in it would end
+        # the URI early, drop mode=ro and open a new, empty database (A14#1).
+        from pathlib import Path as _Path
+        backup_uri = _Path(backup_path).resolve().as_uri() + '?mode=ro'
         try:
             import sqlite3 as _sqlite3
-            chk = _sqlite3.connect(f"file:{backup_path}?mode=ro", uri=True)
+            chk = _sqlite3.connect(backup_uri, uri=True)
             try:
                 integrity = chk.execute('PRAGMA integrity_check').fetchone()
+                has_games = chk.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'games'"
+                ).fetchone()
             finally:
                 chk.close()
         except Exception as e:
             logger.warning(f"Restore aborted — backup unreadable: {e}")
             integrity = None
-        if not integrity or integrity[0] != 'ok':
+        if not integrity or integrity[0] != 'ok' or not has_games:
             return error(
                 _('Backup failed its integrity check; restore aborted.'),
                 400,
@@ -421,7 +428,7 @@ def api_restore(filename):
         # under open connections, as this did before, could corrupt it. The
         # copy is one transaction: if it fails, the live database is unchanged.
         import sqlite3 as _sqlite3
-        src = _sqlite3.connect(f"file:{backup_path}?mode=ro", uri=True)
+        src = _sqlite3.connect(backup_uri, uri=True)
         dst = _sqlite3.connect(config.DB_PATH, timeout=30)
         try:
             src.backup(dst)

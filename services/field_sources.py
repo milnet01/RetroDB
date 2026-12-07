@@ -26,7 +26,8 @@ _GUESS_CREDITS = ('AI', 'inferred')
 # and the controller a scrape would otherwise set to the system default
 # (PASS-59-242).
 HAND_EDITED_FIELDS = tuple(dict.fromkeys(
-    _RATING_COLUMNS + ('units_sold', 'controller_support') + tuple(sorted(VALIDATE_FIELDS))))
+    _RATING_COLUMNS + ('units_sold', 'controller_support', 'similar_games')
+    + tuple(sorted(VALIDATE_FIELDS))))
 
 
 def _entries(history):

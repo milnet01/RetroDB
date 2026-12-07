@@ -157,9 +157,11 @@ database.
      are new. Files the previous update installed (`.update/manifest.json`)
      that the new version no longer has are moved to `rollback_dir` too.
      Afterwards write the new manifest.
-   - **Never written, whatever the archive holds:** `config.py`,
-     `database/`, `logs/`, `.update/`, `data/settings.json`,
-     `data/scraper_settings.json`, `data/rom_tools_config.json`,
+   - **`config.py`** is rebuilt from the new `config.example.py`, keeping
+     each key of `updater_apply.USER_CONFIG_KEYS` the old file set and the
+     old file's permissions; the archive's own `config.py` is never used.
+   - **Never written, whatever the archive holds:** `database/`, `logs/`,
+     `.update/`, `data/settings.json`, `data/scraper_settings.json`, `data/rom_tools_config.json`,
      `data/psn_tokens.json`, `data/xbox_tokens.json`, `data/.secret_key`,
      and every file under `static/images/` and `static/videos/` that the
      new tree does not itself ship.
@@ -176,11 +178,13 @@ database.
    `to_version`.
 6. **Success:** write `status_path` `{"result": "updated", ...}`, delete the
    download, and on Linux/macOS the staging tree. `rollback_dir` stays until
-   the next update, for a manual revert.
+   the next update, for a manual revert; every other `rollback-*` folder
+   beside it is deleted.
 7. **Failure** (swap error, dependency install error, no healthy start):
    stop the new process, put every recorded file back, remove files the
    update added, reinstall the old `requirements.lock` if step 3 ran,
-   restore the database from `db_backup` (removing `-wal` / `-shm`) if the
+   restore the database from `db_backup` (removing `-wal` / `-shm`, copying
+   beside it and renaming over it) if the
    new version was started, start the old version the same way, and write
    `{"result": "rolled_back", "reason": ...}`.
 

@@ -40,10 +40,10 @@ def _say(message):
 
 
 def _shared_steam_credentials():
-    """(key, id) from the install-wide data/scraper_settings.json, or ('', '')."""
+    """(key, id) from the install-wide scraper settings file, or ('', '')."""
     import os, json
-    settings_file = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__)))), 'data', 'scraper_settings.json')
+    import config
+    settings_file = config.SCRAPER_SETTINGS_FILE
     try:
         if os.path.exists(settings_file):
             with open(settings_file, 'r') as f:

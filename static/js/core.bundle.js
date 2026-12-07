@@ -4150,6 +4150,11 @@ const KeyboardShortcuts = {
             return;
         }
 
+        if (window.ModalFocusTrap && ModalFocusTrap._stack.length) {
+            this.clearPending();
+            return;
+        }
+
         if (e.ctrlKey || e.metaKey || e.altKey) return;
 
         if (this.pendingKey) {

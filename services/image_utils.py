@@ -607,6 +607,26 @@ def preferred_image_extension(image_type, original_ext='.jpg'):
     return original_ext if original_ext in ('.jpg', '.jpeg') else '.jpg'
 
 
+def _orientation(img):
+    """The EXIF orientation tag, 1 (upright) when there is none."""
+    try:
+        return img.getexif().get(0x0112, 1) or 1
+    except Exception:
+        return 1
+
+
+def _upright(img):
+    """img turned the way its EXIF orientation says. A re-encode drops EXIF,
+    so a photo saved without this would show on its side (A05#5)."""
+    if _orientation(img) == 1:
+        return img
+    from PIL import ImageOps
+    try:
+        return ImageOps.exif_transpose(img)
+    except Exception:
+        return img
+
+
 def _ensure_format_matches_extension(path):
     """If the on-disk bytes at `path` don't match the filename extension
     (e.g. JPEG bytes written to a `.webp` filename because the caller chose
@@ -623,12 +643,14 @@ def _ensure_format_matches_extension(path):
     try:
         with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
             current = (img.format or '').upper()
-            if current == target:
+            if current == target and _orientation(img) == 1:
                 return
             # Copy the decoded pixels so we can close the source handle
             # before overwriting it (Windows file-lock safety).
             img.load()
-            buffer = img.copy()
+            buffer = _upright(img)
+            if buffer is img:
+                buffer = img.copy()
         _save_image(buffer, path)
         buffer.close()
     except Image.DecompressionBombError as e:
@@ -695,8 +717,9 @@ def _make_responsive_variants(path, image_type):
         return
 
     try:
-        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
-            img.load()
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as opened:
+            opened.load()
+            img = _upright(opened)
             src_w, src_h = img.size
             for suffix, target_w in sizes:
                 variant_file = _variant_path(path, suffix)
@@ -903,7 +926,9 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
     try:
         with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as src:
             src.load()
-            img = src.copy()
+            img = _upright(src)
+            if img is src:
+                img = src.copy()
     except Image.DecompressionBombError as e:
         logger.warning(f"Image standardize: decompression bomb rejected for {path} ({e})")
         return

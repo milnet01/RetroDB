@@ -79,6 +79,7 @@ SECRET_API_KEY_FIELDS = frozenset({
     'screenscraper_password',
     'screenscraper_devpassword',
     'screenscraper_devid',
+    'removebg_api_key',
 })
 
 # Passwords show no characters at all, not even the last four (PASS-59-362).
@@ -242,8 +243,8 @@ def api_save_scraper_settings():
         with open(SCRAPER_SETTINGS_FILE, 'r') as f:
             existing = json.load(f)
 
-    # Merge new settings with existing (preserve api_keys if not in new data)
-    if 'api_keys' in existing and 'api_keys' not in data:
+    # Keys are kept from disk: this route never writes them (A14#3).
+    if 'api_keys' in existing:
         data['api_keys'] = existing['api_keys']
 
     # Preserve match filtering settings if not in new data
@@ -297,8 +298,10 @@ def api_save_api_keys():
     # New keys may be what a stopped service was waiting for.
     service_limits.clear_stops()
 
-    # Update API keys
-    existing['api_keys'] = data
+    # Merge, so a key this form does not post (removebg_api_key) survives.
+    if not isinstance(existing.get('api_keys'), dict):
+        existing['api_keys'] = {}
+    existing['api_keys'].update(data)
 
     # Save to file
     atomic_write_json(SCRAPER_SETTINGS_FILE, existing)

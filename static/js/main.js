@@ -1511,6 +1511,13 @@ const KeyboardShortcuts = {
             return;
         }
 
+        // An open dialog owns the keyboard: a shortcut that navigates away
+        // would drop its unsaved edits (B01#5).
+        if (window.ModalFocusTrap && ModalFocusTrap._stack.length) {
+            this.clearPending();
+            return;
+        }
+
         // PASS-59-63: Ctrl/Cmd/Alt combinations belong to the browser
         // (Ctrl+D bookmarks, Ctrl+G finds next). Shift stays allowed: '?'.
         if (e.ctrlKey || e.metaKey || e.altKey) return;

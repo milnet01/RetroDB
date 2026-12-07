@@ -377,7 +377,7 @@ class TestPass45_2DnsRebindingPin:
             headers = {'Content-Length': '5', 'Content-Type': 'image/png'}
 
             def iter_content(self, chunk_size=8192):
-                yield b'PNG\x89\x00'
+                yield b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82'  # a real 1x1 PNG: text is refused (A08#1)
 
             def raise_for_status(self):
                 return None
