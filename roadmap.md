@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=517 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=676 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -117,7 +117,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   false. Tests, readability and the smaller reports follow.
   Progress (2026-12-07, session 2): review-tests, review-readme,
   review-ledger, check-doc-facts and check-code are filed as PASS-59-463
-  to PASS-59-517. Readability and the rest of verify-delivery follow.
+  to PASS-59-517.
+  Progress (2026-12-07, session 3): review-readability and the rest of
+  verify-delivery are filed as PASS-59-518 to PASS-59-676 (1,067
+  findings: 949 in new items, 97 joined earlier items, 16 duplicates,
+  4 false, 1 with nothing to check). Next: fix batches by area.
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
@@ -7617,11 +7621,2210 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: list and raw tool output in
     `.review-reports/2026-12-07/check-code.md` (local only).
   - **Findings**: CC-typos, CC-typos-config, CC-SC2015, CC-yamllint, CC-B324, CC-B103,
-    CC-B113
+    CC-B113,
+    ShellCheck 0.12 (2026-12-07): 5 new SC2337 warnings (grep -q in
+    a pipe under pipefail)
   - **Files**: scripts/ci_local.sh, setup.sh, .github/, services/box3d/build.py,
     services/player_cores.py, services/updater.py
   **Layman:** Small warnings from the code-checking tools are fixed or explained, so real problems stand out.
   Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-518] **Setup finished-check and the scraper settings path each live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F03, L01-F04, L01-F07
+  - **Files**: app.py, services/jobs/platform_sync.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Changing how setup is detected or where scraper settings live now means one edit, not four.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-519] **The job banner and job-type tables are kept in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F05, L01-F10, L01-F11
+  - **Files**: app.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Adding a new background job means one entry, and its banner shows a proper name.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-520] **Comments and docstrings in app.py say what the code does (docs, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F01, L01-F09, L01-F12, L01-F23, L01-F24, L01-F25,
+    L01-F26, L01-F27, L01-F30
+  - **Files**: app.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The rate-limit comment and other wrong comments in app.py stop misleading the next person.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-521] **Logging and redaction code and comments say what is true (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F15, L01-F19, L01-F21, L01-F22, L01-F28, L01-C06
+  - **Files**: log_manager.py, services/log_redactor.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Log redaction and log reading are easier to change without leaking secrets or losing output.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-522] **Database connection and backup copies point at each other (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F08, L01-F13, L01-F14, L01-F20
+  - **Files**: services/database.py, services/jobs/base.py,
+    scraper/base_scraper.py, updater_apply.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A fix to database setup or backup is not missed in a second copy.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-523] **Hand-kept settings lists name each other or share one source (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F06, L01-F16, L04-F01, L04-F02, L04-F04, L04-F11,
+    L04-F12, L04-F13
+  - **Files**: services/settings_validators.py,
+    services/scraper_settings_validators.py, routes/scraper.py,
+    routes/settings.py, settings_manager.py, docs/specs/themes.md
+  - **Fix needs a decision first**: L01-F06
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Adding a theme, secret key field, rating board or log category no longer fails to save or leaks to the browser.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-524] **Config, port and settings defaults are documented truthfully (docs, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-F02, L01-F17, L01-F18, L01-F29
+  - **Files**: server_port.py, config.example.py, settings_manager.py,
+    app.py
+  - **Fix needs a decision first**: L01-F02
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Someone changing a default or reading config.example.py is not told something false.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-525] **Migration comments and shared helpers are true and warn about traps (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L04-F05, L04-F06, L04-F07, L04-F08, L04-F09, L04-F10,
+    L04-F14, L04-F15, L04-F16, L04-F17, L04-F18, L04-F19, L04-F20
+  - **Files**: services/migrations/_helpers.py,
+    services/migrations/scripts/
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Someone writing the next migration copies a safe pattern, not a trap.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-526] **Trademark signs are stripped by one shared list (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L04-F03
+  - **Files**: services/achievement_linking.py, routes/platform_import.py,
+    services/game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Titles are cleaned the same way on import, in matching and in the duplicate finder.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-527] **Small core bugs: sign stripping, TGDB key name, settings cache copy, partial 007 indexes (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L01-C03, L04-C01, L04-C02, L04-C04
+  - **Files**: routes/platform_import.py, services/game_query.py,
+    routes/settings.py, settings_manager.py,
+    services/migrations/scripts/007_psn_user_id.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Imported titles match trophies, the settings page shows the TGDB key, and cached settings cannot be changed by a caller.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-528] **Installer and launcher checks live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02-F01, L02-F02, L02-F07, L02-F10
+  - **Files**: start.sh, install.py, install_gui.py, installer_core.py
+  - **Fix needs a decision first**: L02-F01, L02-F07
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** One rule for the graphics override, bundle check, folder list and pip hint, so installers cannot drift apart.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-529] **build_dist reads the version and the exclusion rules from one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02-F04, L02-F05, L02-F06
+  - **Files**: build_dist.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The ZIP builder uses the same version source and exclusion rules with or without git.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-530] **Updater comments say what is a contract between releases (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02-F03, L02-F11, L02-F12, L02-F13, L02-F14, L02-F15
+  - **Files**: updater_apply.py, services/updater.py,
+    release-standalone.sh
+  - **Fix needs a decision first**: L02-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments on the update plan version, asset order, protected paths and backup copy tell the next editor what must not change.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-531] **Launcher install script and install window failure path are explained and safe (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02-F08, L02-F09
+  - **Files**: packaging/standalone/install-launcher.sh, install_gui.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Desktop-entry installers agree and the failed-launch code says why it looks odd.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-532] **The CI gate, workflows and configs name one source for each setting (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L03-F01, L03-F02, L03-F09, L03-F10, L03-F12, L03-F13,
+    L03-F17, L03-F21, L03-F22, L03-F23, L03-F24, L03-F25, L03-F26
+  - **Files**: scripts/ci_local.sh, .github/workflows/release.yml,
+    .semgrep.yml, .pre-commit-config.yaml, .githooks/pre-push,
+    pyproject.toml, .github/workflows/ci.yml, .github/dependabot.yml
+  - **Fix needs a decision first**: L03-F13, L03-F25
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Job lists, Python version, semgrep command and hook comments no longer disagree.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-533] **Asset build scripts have true comments and one file list (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L03-F03, L03-F07, L03-F18, L03-F19, L03-F20, L03-F04
+  - **Files**: build_js.py, build_css.py
+  - **Fix needs a decision first**: L03-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The JS and CSS build scripts describe what they really do.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-534] **Helper scripts have one rule per idea and honest comments (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L03-F05, L03-F08, L03-F14, L03-F15, L03-F16, L03-F27,
+    L03-F28, L03-F29, L03-F30
+  - **Files**: scripts/audit_contrast.py,
+    scripts/apply_po_translations.py, scripts/export_museum_seed.py,
+    scripts/retrodb_launcher.py, scripts/gen_pseudolocale.py,
+    scripts/translate_release.py
+  - **Fix needs a decision first**: L03-F08
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Contrast audit, seed export, launcher and translation helpers stop keeping copies of rules.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-535] **The two onnxruntime repair scripts point at each other (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L03-F11
+  - **Files**: scripts/fix_onnxruntime_rocm_rocsolver.sh,
+    scripts/fix_onnxruntime_rocm_libhipblas.sh
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Users know which script to run.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-536] **Installer, ZIP builder and updater edge cases fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L02-C01, L02-C02, L02-C04, L02-C06, L02-C07
+  - **Files**: build_dist.py, install_gui.py,
+    packaging/standalone/install-launcher.sh, updater_apply.py,
+    services/updater.py
+  - **Fix needs a decision first**: L02-C01, L02-C02, L02-C07
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Correct ZIP version, no-git builds from any folder name, quoted launcher paths, protected credential file.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-537] **Build and helper scripts no longer go stale or misreport (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L03-C03, L03-C06, L03-C07, L03-C09
+  - **Files**: scripts/hook-on-static-asset-edit.sh, build_css.py,
+    build_js.py, scripts/translate_release.py,
+    scripts/export_museum_seed.py, scripts/audit_contrast.py,
+    scripts/retrodb_launcher.py, scripts/fix_onnxruntime_rocm_rocsolver.sh
+  - **Fix needs a decision first**: L03-C06, L03-C07
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Reminder hook, font and vendor freshness, seed ids, contrast audit and translation retry behave as described.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-538] **Reset, bulk clear and delete use one shared column and unlink list (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-F01, L05-F09, L05-F14, L07-F25, L14-F06, L14-F07,
+    L14-F22
+  - **Files**: routes/games.py, routes/games_media.py,
+    routes/maintenance.py, services/game_cleanup.py,
+    services/game_utils.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Today three places each keep their own list of what to wipe or unlink when a game is reset or deleted, and the lists have drifted apart.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-539] **Single-game scrape and manual search share one match picker, and the unused route is retired (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-F02, L05-F03, L05-F08, L14-F03
+  - **Files**: routes/bulk_scrape.py, routes/games_search.py,
+    services/game_metadata_service.py
+  - **Fix needs a decision first**: L05-F02
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** One live copy of the match-picking and filename-cleaning rules, so a fix reaches every screen.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-540] **Bonus-disc auto-link uses the same matcher and escaping as the manual link (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-F04, L05-F12, L05-F13, L14-F24
+  - **Files**: routes/bonus_discs.py, routes/games.py,
+    services/game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The sweep follows the same parent-matching rules as the helpers, so improving one improves both.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-541] **Game page code in routes/games.py has one list of editable fields, one card query and no stale comments (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-F05, L05-F06, L05-F07, L05-F10, L05-F11, L05-F15,
+    L05-F16, L05-F17, L05-F18, L05-F19, L05-F20, L05-F21, L05-F22, L14-F05
+  - **Files**: routes/games.py, routes/collections.py, routes/versions.py,
+    services/game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Fewer copies of the field list and card query, and comments and dead flags that no longer mislead.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-542] **Reports and filename suggestions share one region vocabulary and one suggestion builder (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07-F02, L07-F04, L07-F05, L07-F06, L07-F07, L07-F08,
+    L07-F09, L07-F10, L07-F11, L14-F04, L14-F01
+  - **Files**: routes/reports.py, services/game_metadata_service.py,
+    services/game_utils.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Region tags, the filename builder and the import-prefix list each live in one place, so the reports stop disagreeing.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-543] **ROM Tools has one duplicate finder, one image-hash copy and one task start-up (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07-F03, L07-F12, L07-F13, L07-F14, L07-F15, L07-F16,
+    L07-F17, L07-F18, L07-F19, L07-F20, L07-F21, L07-F22, L07-F23
+  - **Files**: routes/tools.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The route and the class stop being two diverging copies of the same finder, and repeated guards collapse to one.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-544] **Maintenance, log and analytics code say what they do and keep rules in one place (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07-F24, L07-F27, L07-F28, L07-F29, L07-F30, L07-F32,
+    L07-F26, L07-F31, L07-F33, L07-F34
+  - **Files**: routes/maintenance.py, services/analytics.py,
+    routes/scrape_logs.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Cache clearing, score scaling, filename guards and similar rules are written once or explained.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-545] **Rating, platform and franchise tables in game_utils.py derive from one source (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L14-F08, L14-F09, L14-F10, L14-F14, L14-F15, L14-F18,
+    L14-F19, L14-F20, L14-F23, L14-F25, L14-F26
+  - **Files**: services/game_metadata_service.py, services/game_utils.py,
+    services/game_query.py, services/normalization.py,
+    services/version_groups.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Adding a rating board or system means one edit, and table headings match their entries.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-546] **Game services have true header comments and no duplicate checkers (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L14-F02, L14-F11, L14-F12, L14-F13, L14-F16, L14-F17,
+    L14-F21, L14-F27
+  - **Files**: services/version_groups.py, services/play_sessions.py,
+    services/game_query.py, services/normalization.py,
+    services/duplicate_entries.py, services/game_media_service.py,
+    services/game_metadata_service.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments such as "only module that writes" are corrected and small duplicate rules are merged.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-547] **Renaming ROMs and the region check treat multi-region tags, arcade sets and placeholders correctly (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L07-F01, L07-C01, L07-C02, L07-C04, L07-C05
+  - **Files**: routes/reports.py, routes/games_media.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Some rename paths can write the word Publisher into a file name, rename arcade sets MAME needs, and miss "(USA, Europe)".
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-548] **Resetting or clearing games keeps arcade titles, removes media, and runs as one step; bonus-disc sweep respects existing discs (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-C01, L05-C02, L14-C02, L14-C03, L14-C04
+  - **Files**: routes/bonus_discs.py, services/game_utils.py,
+    services/game_cleanup.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Clearing data can turn MAME titles into set names, leave orphan files, or half-apply.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-549] **Filter counts, local search, wishlist priority, bulk append and video uploads handle edge cases (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-C03, L05-C04, L05-C08, L14-C01, L14-C05, L14-C06
+  - **Files**: routes/games.py, routes/collections.py,
+    routes/games_search.py, services/game_media_service.py,
+    services/normalization.py, services/game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several small wrong results: hidden bonus discs shown in search and counts, a duplicated name, a true priority, owner-only video files.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-550] **Game page messages are translated, logging and job-control replies match their docs, and dead rating code is removed (i18n, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L05-C05, L05-C06, L05-C07, L14-C07
+  - **Files**: routes/games.py, routes/maintenance.py,
+    services/analytics.py, services/game_utils.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Untranslated messages, unlogged edits, refused job controls answering 200, and an unused buggy function.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-551] **PSN trophy rows and RA progress are each written by one shared function (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L06-F01, L06-F03
+  - **Files**: routes/trophies.py, services/jobs/psn_refresh.py,
+    routes/achievements.py, services/jobs/ra_sync.py
+  - **Fix needs a decision first**: L06-F01
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Two code paths save the same data with different rules; they should share one.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-552] **Comments in the trophy routes and PSN/RA jobs say what the code really does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L06-F02, L06-F06, L06-F07, L06-F08, L06-F09, L06-F17,
+    L06-F18, L06-F19, L06-F20, L06-F21, L20-F05, L20-F06, L20-F07,
+    L20-F08, L31-F18, L31-F19
+  - **Files**: routes/trophies.py, routes/achievements.py,
+    routes/collector_trophies.py, services/achievement_linking.py,
+    services/jobs/psn_refresh.py, services/jobs/psn_keepalive.py,
+    services/jobs/ra_sync.py, services/jobs/webp_migrate.py,
+    templates/psn_trophy_detail.html, templates/achievements_system.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments say something false or old; fix them so the next editor is not misled.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-553] **Trophy and achievement routes keep each shared rule in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L06-F10, L06-F11, L06-F12, L06-F13, L06-F14, L06-F15,
+    L06-F16, L06-F22, L06-F23
+  - **Files**: routes/trophies.py, routes/achievements.py,
+    routes/ra_sync.py, routes/collector_trophies.py
+  - **Fix needs a decision first**: L06-F15, L06-F23
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Filters, folder lists and settings reads are copied; each should live once.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-554] **Background jobs keep shared rules in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L20-F04, L20-F09, L20-F10, L20-F11, L20-F14, L20-F15,
+    L20-F16, L20-F17
+  - **Files**: services/jobs/ra_queue.py, services/jobs/ra_sync.py,
+    services/jobs/ra_refresh.py, services/jobs/webp_migrate.py,
+    services/jobs/museum.py, services/jobs/platform_sync.py,
+    services/jobs/psn_refresh.py
+  - **Fix needs a decision first**: L20-F04
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The RA queue matches English text, and provider tables and checkpoints are copied across jobs.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-555] **The long museum and PSN job functions are split into readable steps (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L20-F12, L20-F13
+  - **Files**: services/jobs/museum.py, services/jobs/psn_refresh.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Two very long job functions are hard to follow; split them.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-556] **Trophy and achievement pages share their playtime panel, sync script, colours and header (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L31-F03, L31-F04, L31-F06, L31-F07, L31-F08, L31-F09,
+    L31-F10, L31-F11, L31-F12, L31-F13, L31-F14, L31-F16, L31-F17,
+    L31-F15, L31-F05
+  - **Files**: templates/psn_trophy_detail.html,
+    templates/psn_trophies.html, templates/steam_achievements.html,
+    templates/xbox_achievements.html, templates/local_trophy_detail.html,
+    templates/local_trophies.html, templates/achievement_game.html,
+    templates/achievements_system.html
+  - **Fix needs a decision first**: L31-F06
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Copied page code has drifted; share it so a fix lands everywhere.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-557] **Unused trophy and achievement code is removed (dead code, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L06-F05, L31-F20, L31-F21, L06-C05
+  - **Files**: scraper/retroachievements.py,
+    templates/achievements_system.html, templates/psn_trophies.html,
+    routes/trophies.py
+  - **Fix needs a decision first**: L06-C05
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Delete code and saved values nothing uses.
+  Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-558] **RA aliases, PSN refresh errors, emoji and small trophy page faults are fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L06-C04, L06-C02, L20-C01, L20-C03, L31-C02, L31-C03,
+    L31-C05, L31-C08
+  - **Files**: services/achievement_linking.py,
+    services/jobs/psn_refresh.py, templates/collector_trophies.html,
+    templates/psn_trophies.html, routes/trophies.py,
+    templates/psn_trophy_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Some Mega Drive and 32X games miss file matching; a few small visible and error-text faults.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-559] **Default-controller code in controllers.py says what it does and has no dead table or twin endpoint (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-F01, L08-F03, L08-F10, L08-F20
+  - **Files**: routes/controllers.py
+  - **Fix needs a decision first**: L08-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Removes an unused table and a misleading "legacy" comment so an edit to the default controllers has an effect.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-560] **Comments on roles, sign-in tokens and launch permissions match the code (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-F05, L08-F06, L08-F19, L08-F23, L08-F24, L08-F27
+  - **Files**: routes/auth.py, services/auth.py, routes/launch.py,
+    routes/emulators.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Fixes comments that claim things the code does not do, so nobody deletes needed lines.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-561] **Sign-in session, password rule and last-admin rule each live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-F07, L08-F08, L08-F09, L08-F16, L08-F30
+  - **Files**: routes/auth.py, services/security.py, app.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Three copies of the session reset and several of the password rule have drifted apart.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-562] **Settings and launch routes have true comments and one backup-folder helper (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-F11, L08-F12, L08-F17, L08-F18, L08-F21, L08-F22,
+    L08-F25, L08-F26
+  - **Files**: routes/settings.py, routes/systems.py,
+    routes/launch_settings.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments about restore, routes and imports describe code that is gone.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-563] **Security helper comments name what the code really checks (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-F13, L08-F14, L08-F15, L08-F28, L08-F29, L08-F31
+  - **Files**: services/security.py, services/ssrf.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments in the path check, login limiter and outbound-URL check describe lists and calls that do not exist.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-564] **The Museum controller card is built from one source (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L24-F01, L24-F02, L24-F09, L24-F10, L24-F11
+  - **Files**: static/js/museum.js,
+    templates/museum/_parts/controllers.html
+  - **Fix needs a decision first**: L24-F01
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The JavaScript copy of the card has drifted from the template; limits are typed several times.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-565] **Shared page JavaScript helpers are used instead of hand copies (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L24-F03, L24-F04, L24-F05, L24-F06, L24-F07, L24-F08,
+    L24-F12, L24-F13, L24-F14
+  - **Files**: static/js/rom-tools.js, static/js/emulators-settings.js,
+    static/js/achievements.js, static/js/settings-page.js,
+    static/js/hardware-model.js, static/js/ra-sign-in.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Progress bars, status polling and button resets are written by hand many times with drift.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-566] **Settings page has no dead code and no misleading banners (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L28-F03, L28-F20, L28-F21, L28-F22, L28-F23, L28-F24
+  - **Files**: templates/settings.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Removes an unused scroll-highlight block, unused CSS and wrong comments.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-567] **Settings page repeated rules are written once (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L28-F04, L28-F05, L28-F06, L28-F07, L28-F08, L28-F09,
+    L28-F10, L28-F11, L28-F12, L28-F13, L28-F15, L28-F16, L28-F25
+  - **Files**: templates/settings.html, templates/_settings_tabs/*.html,
+    templates/scraping.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Scraper lists, limits, defaults, role icons and button resets are typed many times in the page.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-568] **First-run setup shares the folder browser and its rules with the rest of the app (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L28-F01, L28-F02, L28-F17, L28-F18, L28-F19
+  - **Files**: templates/setup.html, templates/base.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Setup has its own copy of the folder browser, which has drifted from the shared one.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-569] **Auto-assign of default controllers handles hand-set defaults and 32x/tg16 folders (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-C02, L08-C03
+  - **Files**: routes/controllers.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Auto-assign counts hand-set defaults as missing and skips two folders.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-570] **Small server slips in settings, launch and emulator routes are fixed (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L08-C05, L08-C08, L08-C09, L08-C10, L08-C11, L08-C12,
+    L08-C13
+  - **Files**: routes/settings.py, routes/auth.py, routes/emulators.py,
+    routes/launch.py, routes/launch_settings.py, services/auth.py,
+    services/ssrf.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Unreliable saved ids, stuck permissions, untranslated message and loose redirect check.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-571] **Settings and setup page small bugs are fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L24-C05, L24-C07, L28-C02, L28-C03, L28-C04, L28-C05,
+    L28-C06
+  - **Files**: templates/settings.html, templates/setup.html,
+    templates/_settings_tabs/system.html, static/js/achievements.js,
+    static/js/hardware-model.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** System Logs switches do nothing; setup and rate-limit checks have small slips.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-572] **Names, comments and guards in the museum, scraper and import routes say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F01, L09-F11, L09-F12, L09-F13, L09-F14, L09-F21,
+    L09-F22, L09-F23, L09-F24
+  - **Files**: routes/museum.py, routes/scraper.py,
+    routes/platform_import.py, routes/clz_import.py,
+    services/museum_views.py, services/museum_seed.py
+  - **Fix needs a decision first**: L09-F23
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several names and comments say the opposite of what the code does. They are corrected so the next person is not misled.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-573] **Storing a museum controller photo and its credit goes through one helper (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F02, L09-F03
+  - **Files**: routes/museum.py, services/jobs/museum_images.py,
+    tests/test_pass59_350_controller_catalog.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Today three places write the controller photo and decide about its credit differently. After this, one helper does it and the caller says whether the credit travels.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-574] **The list of arcade and system types lives in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F04, L34-F06
+  - **Files**: routes/museum.py, services/game_utils.py,
+    templates/museum/gallery.html, templates/museum/_parts/filters.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The museum keeps its own lists of arcade systems and system types, so some arcade boards show as consoles. After this, the shared system map decides.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-575] **AI provider tables and probe requests are written once (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F05, L09-F09, L09-F10, L09-F19, L09-F20, L09-F25,
+    L09-F26
+  - **Files**: routes/scraper.py, routes/settings.py, routes/museum.py,
+    services/jobs/museum.py, scraper/scrape_ai.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The provider list, defaults and test-call code are copied in several files and have already drifted. After this, adding a provider is one edit.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-576] **Steam, Xbox and PSN imports share one routine and one permission rule (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F07, L09-F08
+  - **Files**: routes/platform_import.py, routes/clz_import.py
+  - **Fix needs a decision first**: L09-F08
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Three copies of the import steps have drifted apart. One routine means a fix lands everywhere.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-577] **The longest route functions are split into readable steps (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-F15, L09-F16, L09-F17, L09-F18
+  - **Files**: routes/scraper.py, routes/clz_import.py, routes/museum.py
+  - **Fix needs a decision first**: L09-F18
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Very long functions with deep nesting hide the flow of the code. They are split into named steps.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-578] **System catalog facts and makers are kept in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15-F01, L15-F02, L15-F03, L15-F11, L15-C02
+  - **Files**: services/system_catalog.py, services/formatters.py,
+    services/museum_views.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The same hardware facts are typed several times and a second maker table overrides the catalog. After this, a correction is made once and parsed fields are marked as such.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-579] **Small helper services state plainly what they do (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15-F05, L15-F07, L15-F08, L15-F09, L15-F10, L15-F16,
+    L15-F17, L15-F04
+  - **Files**: services/template_filters.py, services/i18n_labels.py,
+    services/i18n.py, services/action_names.py,
+    services/platform_tokens.py, templates/psn_trophy_detail.html,
+    templates/game_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Date, trophy-name, language and token helpers have copies, misleading comments or missing notes. They are tidied up.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-580] **The MAME set-name and BIOS rules are written once (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15-F12, L15-F13, L15-F14, L15-F15
+  - **Files**: services/mame_names.py, services/cheats.py,
+    routes/games.py, services/game_query.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The rule for a MAME set name and the BIOS marker are typed in several files. A change would need all of them.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-581] **The Controllers page keeps each list and sequence in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L34-F01, L34-F02, L34-F04, L34-F05, L34-F15, L34-F16,
+    L34-F17, L34-F18, L34-F19, L34-F20
+  - **Files**: templates/controllers.html,
+    docs/mockups/series-timeline/2-family-tree.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The maker list, jump letters and reload steps are copied inside one page and already differ. Wrong comments also point at tabs and tables that do not exist.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-582] **The museum console pages share their repeated blocks (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L34-F07, L34-F08, L34-F09, L34-F10, L34-F13, L34-F11,
+    L34-F12, L34-F14
+  - **Files**: templates/museum/gallery_system.html,
+    templates/museum/hall_system.html,
+    templates/museum/encyclopedia_system.html,
+    templates/museum/_parts/browse_foot.html,
+    templates/museum/_parts/dialogs.html,
+    templates/museum/_parts/model_credit.html
+  - **Fix needs a decision first**: L34-F13
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** History, specs, controllers, editor check and the lightbox are copied across the gallery, hall and encyclopedia pages and already differ. Shared parts remove that.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-583] **Small settings, import and logging mistakes are fixed (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L09-C02, L09-C09, L15-C04
+  - **Files**: routes/settings.py, routes/museum.py,
+    routes/platform_import.py, services/i18n.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A missing config key, a log line that always says system_id None, an unknown PSN console getting no duplicate check, and a language list that can stay stale.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-584] **Museum lists, makers and dates show the right things (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L15-C01, L15-C03, L34-C03, L34-C04
+  - **Files**: services/system_catalog.py, services/formatters.py,
+    templates/museum/_parts/item_attrs.html, templates/controllers.html,
+    services/template_filters.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Some makers split into separate lines, undated systems sort as newest, the # jump button stays off, and Steam last-played can be a day out.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-585] **Small scraper download and fallback faults are fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10-C01
+  - **Files**: scraper/metadata_merger.py, scraper/base_scraper.py,
+    scraper/hybrid_scraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Picture files get normal permissions, a Full Re-scrape replaces old TheGamesDB art, and fallback ScreenScraper matches use all names.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-586] **AI Fill bulk reports progress correctly and does not pay twice for the same game (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L19-F01, L19-F04, L19-F05
+  - **Files**: services/jobs/ai_fill_bulk.py, services/ai_fill.py
+  - **Fix needs a decision first**: L19-F01, L19-F05
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The progress reply stops reporting failure early, and games the AI had nothing to add for are not asked again.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-587] **Comments in the scraper core say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10-F01, L10-F03, L10-F14, L10-F16, L10-F18, L10-F22,
+    L10-F25, L10-F26, L10-F27, L10-F28, L10-F29, L10-F30, L10-F31, L10-F32
+  - **Files**: scraper/hybrid_scraper.py, scraper/scraper_manager.py,
+    scraper/metadata_merger.py, scraper/base_scraper.py,
+    scraper/title_normalizer.py, scraper/match_scorer.py
+  - **Fix needs a decision first**: L10-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Wrong or stale comments and docstrings in the scraper are corrected, and the apostrophe rule is stated once.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-588] **The scrape function names its flags truthfully and fails on unknown sources (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10-F02, L10-F08, L10-F11, L10-F17
+  - **Files**: scraper/hybrid_scraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** media_force is named as such, unknown fallback sources raise, and the long function is easier to follow.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-589] **The scraper core keeps one copy of each repeated rule (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10-F04, L10-F05, L10-F06, L10-F07, L10-F12, L10-F13,
+    L10-F15, L10-F23, L10-F24
+  - **Files**: scraper/metadata_merger.py, scraper/base_scraper.py,
+    scraper/hybrid_scraper.py, scraper/match_scorer.py
+  - **Fix needs a decision first**: L10-F04
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Downloaders, retry loops, screenshot blocks, title cleaners, ratings and credentials each live in one place.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-590] **Settings constants and connection setup live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L10-F09, L10-F10, L10-F19, L10-F20, L10-F21, L19-F15
+  - **Files**: scraper/scraper_manager.py, scraper/match_scorer.py,
+    scraper/hybrid_scraper.py, services/wishlist_scraper.py,
+    services/jobs/base.py, scraper/base_scraper.py, routes/settings.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The match score default, exact score, IGDB fields, wishlist seed dict and database connection settings are each defined once.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-591] **Job code comments and docs match the code (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L19-F03, L19-F06, L19-F09, L19-F17, L19-F18, L19-F19,
+    L19-F20, L19-F21, L19-F22, L19-F23
+  - **Files**: services/jobs/bulk_scrape.py, services/jobs/base.py,
+    services/jobs/__init__.py, services/jobs/ss_region_repair.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments about job snapshots, locks, statuses and counters are corrected.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-592] **Job code shares one copy of repeated logic (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L19-F02, L19-F07, L19-F10, L19-F11, L19-F13, L19-F14,
+    L19-F16, L19-F08, L19-F12
+  - **Files**: services/jobs/bulk_scrape.py, services/jobs/hltb_bulk.py,
+    services/jobs/alt_titles_backfill.py, services/jobs/base.py,
+    routes/bulk_scrape.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Queue swap/demote, HLTB helpers, worker skeleton and source-name map each exist once.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-593] **One AI-reply reader, one provider list and one failure path (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F02, L11-F07, L11-F15, L11-F20
+  - **Files**: scraper/scrape_ai.py, routes/scraper.py,
+    services/jobs/museum.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The AI code reads replies three ways and lists providers in many places.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-594] **ScreenScraper replies and login are handled in one place each (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F03, L11-F04, L11-F14, L11-F17, L11-F30, L11-F31,
+    L11-F32
+  - **Files**: scraper/scrape_screenscraper.py, routes/scraper.py
+  - **Fix needs a decision first**: L11-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Reading a ScreenScraper reply and building its login are done several ways.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-595] **IGDB search and detail queries share one definition and clear comments (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F05, L11-F09, L11-F11, L11-F29
+  - **Files**: scraper/scrape_igdb.py, scraper/hybrid_scraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The IGDB detail query and retry scoring are copied elsewhere.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-596] **AI fill reads clearly: honest names, one game query, no stray calls (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F10, L11-F12, L11-F18, L11-F21, L11-F22, L11-F23,
+    L11-F24
+  - **Files**: services/ai_fill.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** AI fill mixes many fix-ups with misleading names.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-597] **The allowed-values vocabulary and ESRB mapping live in one place (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F08, L11-F26
+  - **Files**: scraper/scrape_ai.py, scraper/scrape_screenscraper.py,
+    services/metadata_normalizer.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** ESRB spellings and allowed values are kept apart from each other.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-598] **Comments in the AI scraper and MobyGames say what the code does (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F13, L11-F16, L11-F19, L11-F25, L11-F27, L11-F28
+  - **Files**: scraper/scrape_ai.py, scraper/scrape_mobygames.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments in the AI scraper no longer match the code.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-599] **Small scraper-source bugs fixed: curly quotes, backcover tag, hidden files, filter, count, ratings (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F06, L12-F01, L11-C02, L11-C05, L12-C01, L12-C02,
+    L12-C03, L12-C05, L12-C07
+  - **Files**: scraper/scrape_igdb.py, scraper/scrape_esde.py,
+    services/hltb_service.py, services/wishlist_scraper.py,
+    services/ai_fill.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A handful of small bugs in the IGDB, ES-DE, HLTB, wishlist and AI-fill code.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-600] **The ES-DE importer is split and its comments are true (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12-F08, L12-F09, L12-F14, L12-F15, L12-F18, L12-F19
+  - **Files**: scraper/scrape_esde.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The ES-DE importer has oversized functions and comments that disagree with the code.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-601] **One writer for an HLTB match and one playtime text (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12-F03, L12-F04, L12-F16, L12-F02
+  - **Files**: services/hltb_service.py, services/jobs/hltb_bulk.py,
+    routes/games.py, static/js/game-modals.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** HLTB match saving and playtime text are written in several copies.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-602] **The HLTB lookup reads clearly and its comments are true (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12-F10, L12-F11, L12-F13, L12-F22
+  - **Files**: scraper/hltb_lookup.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The HLTB lookup has a stale comment and a long chain of closures.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-603] **The wishlist scraper shares one metadata seed and has true comments (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12-F05, L12-F12, L12-F20, L12-F21, L12-F23
+  - **Files**: services/wishlist_scraper.py, scraper/scrape_thegamesdb.py,
+    scraper/scrape_rawg.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The wishlist scraper copies the main metadata seed and has wrong comments.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-604] **Platform and region tables each have one copy (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L12-F06, L12-F07, L12-F17
+  - **Files**: scraper/scrape_esde.py, scraper/scrape_thegamesdb.py,
+    services/game_utils.py, config.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Platform-name, region and TheGamesDB tables are copied.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-605] **Unused scraper code removed (dead-code, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L11-F33, L12-F25, L11-C06
+  - **Files**: scraper/scrape_screenscraper.py, scraper/scrape_esde.py,
+    services/wishlist_scraper.py
+  - **Fix needs a decision first**: L11-F33
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Unreached scraper functions and redundant imports remain.
+  Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-606] **Archive and ROM-type rules live in one place in the ROM Tools engine (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13-F02, L13-F03, L13-F04, L13-F07, L13-F27, L13-F28,
+    L13-F01
+  - **Files**: scraper/rom_tools.py, routes/tools.py,
+    templates/archive_scanner.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The same command tables, file-type lists and junk-file lists are typed in several places and have drifted. Fixing one copy leaves the others.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-607] **The ROM scan has one copy of each shared rule (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13-F05, L13-F06, L13-F08, L13-F09, L13-F10, L13-F23
+  - **Files**: scraper/scan_roms.py, services/rom_scanner.py,
+    services/disc_serial.py, services/game_utils.py
+  - **Fix needs a decision first**: L13-F06
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Scanning, renaming and launching each carry their own copy of the type-list, title and disc-sheet rules, and they disagree.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-608] **Comments in the ROM Tools engine and scanner say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13-F11, L13-F12, L13-F13, L13-F14, L13-F15, L13-F16,
+    L13-F17, L13-F18, L13-F19, L13-F20, L13-F24, L13-F25, L13-F26, L13-F29
+  - **Files**: scraper/rom_tools.py, scraper/scan_roms.py,
+    services/rom_scanner.py, services/path_browser.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments and unused settings promise things the code does not do.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-609] **Swapping a folder into place is one helper that restores the old one on failure (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L18-F01
+  - **Files**: services/cheats.py, services/player_cores.py,
+    services/player_install.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Three copies of the folder swap behave differently when something fails.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-610] **Launch code comments and docstrings are true (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L18-F02, L18-F04, L18-F05, L18-F06, L18-F07, L18-F08,
+    L18-F09, L18-F10, L18-F15, L18-F16, L18-F17
+  - **Files**: services/launch_resolver.py, services/player.py,
+    services/emulator_adapters.py, services/launcher/base.py,
+    services/launcher/local.py
+  - **Fix needs a decision first**: L18-F09
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments name wrong callers or promise no side effects, so a change could break a running game session.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-611] **Launch settings rules are written once (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L18-F03, L18-F11, L18-F12, L18-F13, L18-F14, L18-F18
+  - **Files**: services/standalone_settings.py, services/ra_standalone.py,
+    services/cheats.py, services/player.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Game/system/default choice, settings file names and key patterns are repeated and could drift.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-612] **The Archive Scanner page shares its copies of folder, batch and junk-file logic (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L33-F01, L33-F02, L33-F04, L33-F07, L33-F08, L33-F14,
+    L33-F15, L33-F18
+  - **Files**: templates/archive_scanner.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The page keeps its own copies of rules that exist elsewhere, and the batch path lacks a warning the single path has.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-613] **The ROM Tools pages share their save-restore, preview and heading code (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L33-F05, L33-F06, L33-F09, L33-F10, L33-F11, L33-F12,
+    L33-F13, L33-F16, L33-F17
+  - **Files**: templates/duplicate_finder.html,
+    templates/chd_converter.html, templates/chd_verify.html,
+    templates/screenshot_dedup.html, templates/rom_tools_hub.html,
+    templates/multi_disc_organizer.html, templates/rom_tools_settings.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The same flows are copied across five or more pages and have already drifted.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-614] **ROM Tools settings Save stops overwriting keys it does not control (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L33-F03
+  - **Files**: templates/rom_tools_settings.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Each Save resets five archive settings to fixed values.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-615] **Unused ROM Tools and launch code is removed (dead-code, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13-F21, L13-F22, L33-F19, L33-F20, L18-C08
+  - **Files**: scraper/rom_tools.py, templates/archive_scanner.html,
+    templates/chd_converter.html, services/player_bios.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A few methods, fields and CSS rules are never used.
+  Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-616] **ROM Tools and scan edge cases behave correctly (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L13-C02, L13-C03, L13-C04, L13-C05, L13-C06
+  - **Files**: scraper/rom_tools.py, scraper/scan_roms.py,
+    services/rom_scanner.py, routes/tools.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Playlists, titles with (vol, missing folders and PS3 isos have small wrong behaviours.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-617] **Cheat import and launch edge cases behave correctly (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L18-C01, L18-C02, L18-C03, L18-C04, L18-C06, L18-C07
+  - **Files**: services/cheats.py, services/player_install.py,
+    services/launch_resolver.py, services/ra_standalone.py,
+    services/emulator_adapters.py
+  - **Fix needs a decision first**: L18-C04, L18-C06
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Network failures, .ini imports and a few launch hints misbehave.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-618] **ROM Tools pages show correct progress, text and labels (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L33-C02, L33-C03, L33-C04, L33-C05
+  - **Files**: templates/duplicate_finder.html,
+    templates/archive_scanner.html, templates/chd_converter.html,
+    templates/rom_tools_settings.html, static/js/rom-tools.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Log counts, resume after pause, pending status, English text and unnamed toggles on the tool pages.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-619] **Picture resize and GPU provider rules each live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16-F01, L16-F05, L16-F09, L16-F10
+  - **Files**: services/image_utils.py, services/jobs/image_resize.py,
+    services/rembg_worker.py
+  - **Fix needs a decision first**: L16-F10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The same rules are copied in several spots in the picture code, so a fix in one spot misses the other.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-620] **The list of media folders, the safe-write and the safe-path rules live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16-F02, L16-F04, L16-F06
+  - **Files**: services/media_cleanup.py, services/box_scans.py,
+    services/box_faces.py, routes/maintenance.py, services/game_cleanup.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Media types and file-safety rules are typed out in many places; missing one could make cleanup skip or wrongly delete files.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-621] **Comments in the picture and media code say what the code does (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16-F03, L16-F07, L16-F08, L16-F11, L16-F12, L16-F13,
+    L16-F14, L16-F15, L16-F16, L16-F17, L16-F18, L16-F19, L16-C03
+  - **Files**: services/image_utils.py, services/media_cleanup.py,
+    services/box_faces.py, services/screenshot_fit.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments and names in the picture code describe something other than what happens.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-622] **The 3D box builder keeps each repeated rule in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L17-F02, L17-F03, L17-F04, L17-F05, L17-F06, L17-F07,
+    L17-F16, L17-F17
+  - **Files**: services/box3d/jewel.py, services/box3d/overlays.py,
+    services/box3d/spine.py, services/box3d/cases.py,
+    services/box3d/build.py, services/box3d/faces.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Booklet position, raised lettering, paper sizes and similar values are copied around the 3D box code.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-623] **Comments in the 3D box code are true for RetroDB (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L17-F01, L17-F08, L17-F09, L17-F10, L17-F11, L17-F12,
+    L17-F13, L17-F14, L17-F15, L17-F18, L17-F19, L17-F20, L17-F21, L17-F24
+  - **Files**: services/box3d/image_ops.py, services/box3d/spine.py,
+    services/box3d/jewel.py, services/box3d/overlays.py,
+    services/box3d/cases.py, services/box3d/build.py
+  - **Fix needs a decision first**: L17-F24
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Comments describe Slipcase windows, wrong offset directions and tests that do not exist here.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-624] **Unused code in the picture and 3D box files is removed (dead-code, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L17-F22, L17-F23, L17-F25, L17-F26, L16-C06, L16-C07,
+    L16-C08
+  - **Files**: services/image_utils.py, services/box3d/jewel.py,
+    services/box3d/cases.py, services/box3d/spine.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A few leftover definitions and imports are never used.
+  Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-625] **Picture and 3D box edge-case bugs are fixed (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L16-C01, L16-C02, L16-C04, L17-C02, L17-C03
+  - **Files**: services/image_utils.py, services/box3d/build.py,
+    services/box3d/spine.py
+  - **Fix needs a decision first**: L16-C04
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Transparent margins are not saved, a failed custom model installs the default, year-only dates pick the wrong case, long names overflow the spine.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-626] **Library card and filter rules live in one place each (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-F01, L21-F02, L21-F03, L21-F04, L21-F05, L21-F06,
+    L21-F07
+  - **Files**: static/js/all-games-controller.js, static/js/game-modals.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Score colours, progress badges, rating columns and toggle filters are each written several times in the Library scripts, so a change reaches only some copies.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-627] **Shared script helpers and job-start steps exist once (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-F08, L21-F09, L21-F10, L21-F11, L21-F12, L21-F13,
+    L21-F14, L21-F15, L21-F16
+  - **Files**: static/js/bulk-edit.js, static/js/ai-fill-bulk.js,
+    static/js/mame-names.js, static/js/game-list.js,
+    static/js/bulk-scrape.js, static/js/utils.js, static/js/versions.js,
+    static/js/duplicate-entries.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Error messages, job status loops, bulk-mode exit, API helpers and bulk-edit loaders are copied between scripts and have already drifted.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-628] **Comments and names in the Library scripts say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-F22, L21-F23, L21-F17, L21-F18, L21-F19, L21-F20,
+    L21-F21, L21-F24, L21-F25, L21-F26, L21-F27, L21-F28, L21-F29,
+    L21-F30, L21-F31
+  - **Files**: static/js/all-games-controller.js,
+    static/js/bulk-scrape.js, static/js/utils.js, static/js/filters.js,
+    static/js/bulk-edit.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Wrong, garbled or misleading comments and names in the Library scripts would send the next editor to the wrong place.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-629] **Unused code in the Library scripts is removed (dead-code, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-F32, L21-F33, L21-F34
+  - **Files**: static/js/versions.js, static/js/all-games-controller.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** An unused parameter, an unused variable and a repeated check clutter the Library scripts.
+  Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-630] **Page scripts for search, saving, tags and priorities are shared, not pasted (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30-F01, L30-F02, L30-F06, L30-F07, L30-F08, L30-F09,
+    L30-F10
+  - **Files**: templates/list_detail.html, templates/compare_games.html,
+    templates/_bulk_edit_modal.html, templates/tags.html,
+    templates/lists.html, templates/wishlist.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The list and compare searches, the failed-load and save code, tag colours and wishlist priorities are copied between pages and have drifted.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-631] **Page markup and styles repeated across templates become shared pieces (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30-F03, L30-F04, L30-F05, L30-F11, L30-F12, L30-F13,
+    L30-F14
+  - **Files**: templates/all_games.html, templates/system_games.html,
+    templates/systems.html, templates/wishlist.html, templates/tags.html,
+    templates/settings.html, templates/_bulk_edit_modal.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The Library header and filters, form and dropdown styles, system types, the switch and the ROM Tools header are pasted into many templates.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-632] **Template comments and names are accurate (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30-F15, L30-F16, L30-F17, L30-F18, L30-F19, L30-F20,
+    L30-F21, L30-F22, L30-F23, L30-F24, L30-F25
+  - **Files**: templates/systems.html, templates/tags.html,
+    templates/system_games.html, templates/wishlist.html,
+    templates/mame_names.html, templates/duplicate_entries.html,
+    templates/compare_games.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Unexplained numbers, stale or unfinished comments and borrowed class names in page templates mislead the next editor.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-633] **The Library system dropdowns call the Library filter (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-C01
+  - **Files**: templates/all_games.html,
+    static/js/all-games-controller.js, static/js/main.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** On the Library page the system and type dropdowns may run the wrong function and filter nothing.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-634] **Library and bulk scripts handle hangs, closed windows and refusals (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-C02, L21-C05, L21-C07, L21-C09
+  - **Files**: static/js/all-games-controller.js, static/js/bulk-edit.js,
+    static/js/bulk-scrape.js, static/js/versions.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A hung Library load spins forever, a bulk-edit close can free another window's focus, and the versions count is not updated.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-635] **Bulk-edit labels and relative times are translated (i18n, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L21-C08, L21-C10
+  - **Files**: static/js/bulk-edit.js, static/js/utils.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Bulk-edit dropdown labels and "2 days ago" times stay English on translated pages.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-636] **List search, bulk ratings, wishlist titles, Systems scroll and dates behave (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30-C01, L30-C02, L30-C04, L30-C07, L30-C09
+  - **Files**: templates/list_detail.html,
+    templates/_bulk_edit_modal.html, templates/wishlist.html,
+    templates/systems.html, templates/lists.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Slow list searches overwrite newer ones, bulk edit lacks three ratings, odd titles break the confirm text, and the Systems scroll and bad dates are wrong.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-637] **The Lists page pickers announce the chosen option (accessibility, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L30-C08
+  - **Files**: templates/lists.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Screen reader users cannot tell which icon, priority or tab is chosen on the Lists page.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-638] **Sort titles and the play-time panel are built in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F01, L22-F02, L27-F01, L27-F03
+  - **Files**: templates/game_detail.html, static/js/game-modals.js
+  - **Fix needs a decision first**: L22-F02, L27-F03
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The game page and the pop-up each make sort titles and the play-time panel their own way, so a fix reaches only one.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-639] **The seven "pick several tags" fields share one helper (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F04, L27-F04, L27-F07
+  - **Files**: templates/game_detail.html, static/js/game-modals.js
+  - **Fix needs a decision first**: L22-F04
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Genre, mode, save type and four more tag fields are written out seven times in two places.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-640] **Rating systems, completion labels, badges and the CSRF helper live in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F05, L22-F06, L22-F07, L22-F18
+  - **Files**: static/js/game-modals.js,
+    static/js/all-games-controller.js, static/js/game-launch.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Lists repeated across files have already drifted.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-641] **The 3D box viewer code and comments match what it does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F03, L22-F08, L22-F10, L22-F11, L22-F12, L22-F16
+  - **Files**: static/js/box-viewer.js, services/box3d/cases.py
+  - **Fix needs a decision first**: L22-F10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Name patterns and a false comment mislead whoever adds a case.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-642] **Launch and relaunch share one reply handler (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F09
+  - **Files**: static/js/game-launch.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The relaunch repeats the launch code and is missing a branch.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-643] **PS3 budget cases, relaunch after core install and play-time data after save/clear behave (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-C02, L22-C03, L22-C05, L27-C03
+  - **Files**: static/js/box-viewer.js, static/js/game-launch.js,
+    static/js/game-modals.js, templates/game_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Four small wrong behaviours in the game pop-up, game page and box viewer.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-644] **The game page style sheet has no duplicate, empty or mislabelled rules (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L27-F05, L27-F06, L27-F11, L27-F12, L27-F13, L27-F14
+  - **Files**: templates/game_detail.html,
+    templates/_modals/filter_modal.html,
+    templates/_modals/select_filter_modal.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Duplicate and misleading CSS on the game page.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-645] **The game page script uses the server platform names and one reset warning (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L27-F02, L27-F08, L27-F09, L27-F10, L27-F15, L27-F16,
+    L27-F17, L27-F18
+  - **Files**: templates/game_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Stale copies and unexplained differences in the game page script.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-646] **Small naming and dead-code traps in the game pop-up files are cleared (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L22-F13, L22-F14, L22-F15, L22-F17, L22-F19, L22-F20
+  - **Files**: static/js/game-modals.js, static/js/game-box-faces.js
+  - **Fix needs a decision first**: L22-F19
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Unused variables and exports mislead readers.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-647] **Job cards, confirm dialogs and filters in the page shell work as described (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23-F05, L23-C01, L23-C03, L23-C05, L23-C08
+  - **Files**: static/js/main.js, static/js/toast-controller.js,
+    templates/rom_tools_hub.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Two background jobs show no progress card, and a few small shell quirks.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-648] **Small dashboard, login and base-page slips are fixed (bug, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L29-C01, L29-C02, L29-C04, L29-C08, L29-C09
+  - **Files**: templates/dashboard.html, templates/login.html,
+    templates/base.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Wrong button label after failed resume, silent empty password, unlit nav tab, unused code.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-649] **Help page names Settings sections that exist (docs, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L29-F21
+  - **Files**: templates/help.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Help sends readers to Settings pages that do not exist.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-650] **Reports batch rename, tab icons and unused code are fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32-F20, L32-F21, L32-C01, L32-C05
+  - **Files**: templates/reports.html, templates/analytics.html,
+    templates/hltb_review.html, templates/logs.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A cancelled batch can overwrite a new one; Sales and Charts share an icon; leftovers.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-651] **Toast job types are described in one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23-F02, L23-F03, L23-F04, L23-F13, L23-F19
+  - **Files**: static/js/toast-controller.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Adding a background job means editing many lists that have already drifted.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-652] **Comments in the app-shell scripts say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23-F07, L23-F09, L23-F10, L23-F11, L23-F12, L23-F15,
+    L23-F16, L23-F17, L23-F18, L23-F23
+  - **Files**: static/js/main.js, static/js/toast-controller.js,
+    static/js/theme.js, static/js/log-viewer.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments in main.js, toast-controller.js, theme.js and log-viewer.js are wrong or stale.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-653] **Notification styles live only in toasts.css (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23-F01
+  - **Files**: static/js/main.js, static/css/components/toasts.css
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A second injected copy overrides the real stylesheet.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-654] **Repeated shell rules are kept in one place each (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L23-F06, L23-F14, L23-F20, L23-F21, L23-F22
+  - **Files**: static/js/main.js, static/js/theme.js,
+    static/js/apply-progress.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Job start sequence, preview cap, Matrix sizes and fetch headers are copied several times.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-655] **Repeated page blocks become shared macros (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L29-F03, L29-F04, L29-F05, L29-F06, L32-F06, L32-F08,
+    L32-F13, L32-F14
+  - **Files**: templates/dashboard.html, templates/analytics.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Box-art cell, scraper rows, score bands, scroll highlight and chart options are copied.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-656] **Base and login lists have one copy (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L29-F13, L29-F14, L29-F15, L29-F16, L29-F22, L29-F01
+  - **Files**: templates/base.html, templates/login.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Age ratings, platforms, regions, avatar URL and error handling are retyped; base.html is oversized.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-657] **Reports page has one batch-rename path and one issue-type list (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32-F01, L32-F02, L32-F03, L32-F04, L32-F15, L32-F16
+  - **Files**: templates/reports.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Near-copy rename functions and hand-kept lists drift.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-658] **Imports, analytics and HLTB review lists have one copy (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32-F05, L32-F07, L32-F09, L32-F11, L32-F12
+  - **Files**: templates/game_imports.html, templates/analytics.html,
+    templates/hltb_review.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Row cells, fetch steps, radar fields and the 85 threshold are repeated.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-659] **Comments in base and dashboard templates are true (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L29-F07, L29-F08, L29-F09, L29-F10, L29-F11, L29-F12,
+    L29-F17, L29-F19, L29-F20
+  - **Files**: templates/base.html, templates/dashboard.html,
+    templates/login.html, templates/_macros/nav_tabs.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Stale comments mislead.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-660] **Comments and class names in reports, imports and logs templates are true (readability, LOW).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L32-F10, L32-F17, L32-F18, L32-F19
+  - **Files**: templates/game_imports.html, templates/logs.html,
+    templates/hltb_review.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Stale comments and shared class names mislead.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-661] **Each shared style rule is defined once, so edits take effect (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L25-F01, L25-F03, L25-F06, L25-F07, L25-F12, L25-F14,
+    L25-F15, L26-F04, L26-F05, L26-F08, L26-F09, L26-F18
+  - **Files**: static/css/components/forms.css,
+    static/css/features/filters.css, static/css/components/toasts.css,
+    static/css/components/tabs.css, static/css/components/modals.css,
+    static/css/components/progress.css,
+    static/css/features/game-cards.css, static/css/pages/game-list.css,
+    static/css/pages/pages.css, templates/systems.html
+  - **Fix needs a decision first**: L25-F03, L26-F05
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several page styles are written two or three times, and the last copy silently wins, so changing the first does nothing.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-662] **PSN, achievement and trophy pages use the shared styles instead of their own copies (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L26-F01, L26-F02, L26-F03, L26-F06, L26-F07, L26-F10,
+    L26-F17
+  - **Files**: static/css/features/trophies.css,
+    static/css/features/stat-boxes.css,
+    static/css/features/achievements.css, static/css/pages/pages.css,
+    templates/psn_trophies.html, templates/psn_trophy_detail.html,
+    templates/achievements_system.html, templates/game_detail.html
+  - **Fix needs a decision first**: L26-F17
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Some pages carry a private copy of styles that also exist in the shared files, so restyling the shared file misses them.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-663] **Comments in the stylesheets say what the code does (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L25-F04, L25-F05, L25-F08, L25-F09, L25-F13, L25-F16,
+    L25-F17, L25-F18, L25-F19, L26-F11, L26-F12, L26-F13, L26-F14,
+    L26-F15, L26-F16
+  - **Files**: static/css/components/queue-manager.css,
+    static/css/layout/responsive.css, static/css/core/variables.css,
+    static/css/core/reset.css, static/css/core/themes.css,
+    static/css/core/fonts.css, static/css/core/typography.css,
+    static/css/effects/backgrounds.css,
+    static/css/components/progress.css, static/css/pages/game-list.css,
+    static/css/pages/pages.css, static/css/features/game-modals.css
+  - **Fix needs a decision first**: L26-F14
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Several comments in the CSS files are wrong or missing, so a stranger would trust false statements.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-664] **Theme colours and their tints follow the theme from one place (readability, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L25-F10, L25-F11
+  - **Files**: static/css/core/themes.css, static/css/core/variables.css,
+    static/css/components/badges.css
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Some colours are hand-typed copies, so changing a theme colour leaves parts of the screen on the old one.
+  Kind: refactor.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-665] **Small visible style and text glitches fixed (bug, MEDIUM).**
+  - **Review type**: Readability (review-readability, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: L25-C02, L25-C03, L25-C05, L26-C01, L26-C02, L26-C03
+  - **Files**: static/css/layout/layout.css,
+    static/css/components/forms.css, static/css/components/tags.css,
+    static/css/pages/pages.css, templates/game_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A collapsed sidebar leaves a gap on phones, some dropdowns may lack an arrow, and one label cannot be translated.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-666] **Cheats are found for games whose name starts with "The" (bug, MEDIUM).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M3
+  - **Files**: services/cheats.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Games like "The Itchy and Scratchy Game" now get their cheats.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-667] **The Emulators page checks the built-in player's BIOS folder (bug, MEDIUM).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M2
+  - **Files**: services/emulator_adapters.py
+  - **Fix needs a decision first**: VD-M2
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The BIOS check on the Emulators page now covers the built-in player.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-668] **Edit is reachable from an unscraped game's page (bug, MEDIUM).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M6
+  - **Files**: templates/game_detail.html
+  - **Fix needs a decision first**: VD-M6
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A new game can be edited, and its 3D box imported, before it is scraped.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-669] **Editors see only buttons they may use, or may use them (bug, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M7, VD-L11, VD-L12, VD-L13
+  - **Files**: routes/games_hltb.py, routes/settings.py,
+    routes/maintenance.py, templates/ss_region_repair.html
+  - **Fix needs a decision first**: VD-M7, VD-L11, VD-L12, VD-L13
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Editors no longer click buttons that answer "not allowed".
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-670] **Update release notes show as readable text (bug, MEDIUM).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M4
+  - **Files**: static/js/updates.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** The next update's notes show without raw HTML tags.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-671] **Small bugs from the delivery run are fixed (bug, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-L1, VD-L2, VD-L3, VD-L4, VD-L5, VD-L14, VD-L17,
+    VD-L18, VD-L19, VD-L21
+  - **Files**: routes/achievements.py, routes/platform_import.py,
+    routes/games.py, routes/auth.py, routes/tools.py, routes/trophies.py,
+    services/settings_validators.py, services/jobs/platform_sync.py,
+    static/js/main.js
+  - **Fix needs a decision first**: VD-L3, VD-L4
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** A set of rare errors, silent failures and misleading success messages are fixed.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-672] **Lists either support drag-and-drop ordering or help stops promising it (docs, MEDIUM).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-M5
+  - **Files**: templates/help.html, routes/collections.py,
+    templates/list_detail.html
+  - **Fix needs a decision first**: VD-M5
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Help matches what Lists can do.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-673] **Help and specs match the app (docs, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-L10, VD-L24, VD-L25, VD-L26, VD-L27, VD-L28, VD-L29,
+    VD-L30
+  - **Files**: templates/help.html, docs/specs/api-contracts.md
+  - **Fix needs a decision first**: VD-L29
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Help text and specs say what the app really does.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-674] **Small promised features exist or the promise is dropped (bug, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-L6, VD-L7, VD-L8, VD-L9, VD-L15, VD-L16
+  - **Files**: routes/collections.py, routes/games.py,
+    templates/system_games.html, templates/steam_achievement_game.html,
+    routes/tools.py, routes/scraper.py
+  - **Fix needs a decision first**: VD-L6, VD-L7, VD-L8, VD-L9, VD-L15,
+    VD-L16
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Wishlist link, game popup fields, badges and similar match their promises.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-675] **Hard-coded English and a missing singular are translated (i18n, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-L22
+  - **Files**: templates/systems.html, templates/settings.html,
+    static/js/duplicate-entries.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Systems, Settings and Duplicate Entries show in the chosen language.
+  Kind: fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-676] **Settings logos and Box Regions pages load faster (performance, LOW).**
+  - **Review type**: Delivery run (verify-delivery, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: VD-L31, VD-L32, VD-L33
+  - **Files**: templates/settings.html, templates/ss_region_repair.html
+  - **Fix needs a decision first**: VD-L31, VD-L32, VD-L33
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-readability-delivery.json`
+    (gitignored, local only).
+  **Layman:** Big pages open quicker on a large library.
+  Kind: perf.
   Source: review 2026-12-07.
 
 ## 4.0.x — Fixes and new features for the web version

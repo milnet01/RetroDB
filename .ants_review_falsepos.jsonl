@@ -28,3 +28,11 @@
 {"claim":"PF03b#16 scraper/retroachievements.py: RA console cache grows without bound / holds expired lists","lane":"PF03b","logged_by":"cc-session","rationale":"Bounded: _RA_CACHE_MAX_ENTRIES = 64 with LRU eviction in _ra_cache_set; expired entries are replaced on next use. Memory is small and capped.","review_kind":"indie-review","timestamp":"2026-12-07","topic":"bounded-cache"}
 
 {"claim":"PF03b#17 scraper/scrape_mobygames.py: MobyGames record cache grows without bound","lane":"PF03b","logged_by":"cc-session","rationale":"Bounded: _keep evicts the oldest once _RECORD_LIMIT (200) records are held.","review_kind":"indie-review","timestamp":"2026-12-07","topic":"bounded-cache"}
+
+{"claim":"L04-C05 (review-readability 2026-12-07): services/migrations/scripts/012_emulators.py:67 — migration commits before the runner bumps the version, so a crash between could re-run it.","logged_by":"cc-session","rationale":"Every step in 012 is idempotent and docs/specs/migrations.md §6 records the trap; a re-run is safe.","review_kind":"indie-review","timestamp":"2026-12-07"}
+
+{"claim":"L15-F06 (review-readability 2026-12-07): services/template_filters.py:73 — simplifying the user_settings row-shape branch would break dates.","logged_by":"cc-session","rationale":"g.user_settings comes from query(one=True), which returns dict(rows[0]); the live app takes the .get branch (services/database.py query, services/auth.py).","review_kind":"indie-review","timestamp":"2026-12-07"}
+
+{"claim":"L09-C01 (review-readability 2026-12-07): routes/scraper.py:962 — AI probe URLs log the API key in ?key=.","logged_by":"cc-session","rationale":"The global log redactor (services/log_redactor.py) rewrites ?key= and ?apikey= values to <redacted> before writing.","review_kind":"indie-review","timestamp":"2026-12-07"}
+
+{"claim":"L26-C04 (review-readability 2026-12-07): static/css/features/review-groups.css:67 — --border-color is undefined in some themes.","logged_by":"cc-session","rationale":"--border-color is defined in every theme in core/variables.css, with the same value as --card-border.","review_kind":"indie-review","timestamp":"2026-12-07"}
