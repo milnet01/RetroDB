@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=375 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=462 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -111,6 +111,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   PASS-59-366 to PASS-59-373 (data loss), PASS-59-374 (tests touching
   real files) and PASS-59-375 (ESLint, blocks pushing). Other bugs,
   tests and readability findings are filed in later sessions.
+  Progress (2026-12-07, session 2): the rest of review-code (bug and
+  performance lanes, 450 real findings) is filed as PASS-59-376 to
+  PASS-59-462, by area; 17 joined PASS-59-278 and PASS-59-279; 6 were
+  false. Tests, readability and the smaller reports follow.
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
@@ -649,6 +653,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   3D", ja "3Dボックス"), so the ROM Tools button names the wrong thing. The
   changelogs already use the right name (e.g. de "3D-Boxen bauen"); fix
   the catalog to match.
+  Review 2026-12-07 (review-code) found more strings this item covers:
+  B05a#7, B05b#9, B06#6, B07#4, B07#5, B07#6, B08#6, B08#7, B09#27,
+  B09#29, B10a#4, B10a#5. Details in
+  .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json
+  (local only).
   **Layman:** The Lists, Settings, achievements, trophies, reports and dashboard pages show in your language.
   Kind: implement.
 
@@ -662,6 +671,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - Open questions (answer first): templates/game_detail.html:46; docs/specs/i18n.md §6; templates/_bulk_edit_modal.html:30; static/js/emulators-settings.js:644; templates/chd_converter.html:75; templates/achievements_system.html:421; templates/dashboard.html:303; templates/systems.html:83; docs/specs/i18n.md; docs/specs/i18n.md
 
   ---
+  Review 2026-12-07 (review-code) found more strings this item covers:
+  B05a#8, B07#7, B07#8, B09#24, B09#26. Details in
+  .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json
+  (local only).
   **Layman:** Small leftover English words, plurals and dates get translated.
   Kind: implement.
 
@@ -5624,6 +5637,1179 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     used). Read each before deleting it; rebuild the JS bundle after.
   **Layman:** Tidies 13 small slips in the page scripts that the new code checker flags, so changes can be pushed again.
   Kind: chore.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-376] **Library page and Previous/Next stay fast on big libraries (performance, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF01#2, PF01#6, PF01#7, PF01#3, PF01#8
+  - **Files**: services/game_query.py, routes/games.py, services/image_utils.py,
+      services/launch_resolver.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The library list ranks, scans and lists far more than the hundred games on screen; trimming that keeps it quick at 30,000 games.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-377] **Images, the dashboard and the changelog load quickly (performance, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF01#4, PF01#5, PF01#9
+  - **Files**: app.py
+  - **Fix needs a decision first**: PF01#5
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Box images skip sign-in lookups, the landing page stops reading every game history, and the changelog parses faster after a restart.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-378] **Scraping a game and the alternate-titles backfill ask only the sources that matter (performance, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF02#1, PF02#3, PF02#4, PF02#5, PF02#6, PF02#7
+  - **Files**: scraper/hybrid_scraper.py, scraper/scraper_manager.py,
+      scraper/match_scorer.py, services/jobs/alt_titles_backfill.py,
+      services/jobs/bulk_scrape.py
+  - **Fix needs a decision first**: PF02#1, PF02#5, PF02#6, PF02#7
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Each scrape waits on slow sources and re-asks others; on a big library this adds hours. Several changes cut the waiting and the repeated requests.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-379] **Create M3U lists whole discs only, and two runs cannot clobber each other (bug, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A10#1, A10#4, A10#5
+  - **Files**: scraper/rom_tools.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Making a playlist from a disc archive stops listing the raw track files as separate discs, and running the tool twice at once can no longer delete a half-built game folder or keep a half-written disc file.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-380] **ROM tools stay fast on big libraries (performance, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF06#3, PF06#6, PF06#7, PF06#8, PF06#9, PF06#10, PF06#11
+  - **Files**: routes/tools.py, scraper/rom_tools.py
+  - **Fix needs a decision first**: PF06#6, PF06#8, PF06#11
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Duplicate Finder, archive scan, CHD scan, screenshot tools and task polling do far less disk reading and repeat work on a library of tens of thousands of games.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-381] **Trophy and achievement syncs report what really happened and stop locking the database (bug, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A12#1, A12#3, A12#4, A12#5
+  - **Files**: routes/trophies.py, routes/xbox_achievements.py,
+      routes/steam_achievements.py, routes/achievements.py
+  - **Fix needs a decision first**: A12#4
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A PSN sync can freeze other saves in the app, and several single-game syncs say "done" or "no achievements" when they failed or wiped progress.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-382] **Search and filters work on the achievements and Game Imports pages (bug, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B01#1, B01#2
+  - **Files**: static/js/main.js, templates/game_imports.html,
+      templates/achievements_system.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A shared script replaces each page's own search function, so searching on those pages errors or does nothing.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-383] **Edit button and console RA refresh button recover after use (bug, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B02#4, B02#8
+  - **Files**: static/js/game-modals.js, static/js/game-list.js, static/js/main.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Edit does nothing after a save, and the RA button stays stuck on Running.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-384] **Keyboard users can use every dialog, the screenshot viewer and the scraper order list (accessibility, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B05a#2, B05a#3, B05b#1, B06#1, B06#12
+  - **Files**: templates/setup.html, templates/base.html,
+      templates/game_detail.html, templates/settings.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** People who use only the keyboard can open screenshots, reorder scrapers and are never stuck in a message box.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-385] **The log viewer opens big logs without freezing (performance, HIGH).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF08#2, PF08#3, PF08#9, B03#7
+  - **Files**: static/js/log-viewer.js
+  - **Fix needs a decision first**: PF08#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Large scraping logs put hundreds of thousands of lines on the page at once.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-386] **Upgrading an old database cannot get stuck, and migrations are safe to run twice (data-loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A02#2, A02#3, A02#8, A02#9
+  - **Files**: services/migrations/scripts/007_psn_user_id.py,
+      services/migrations/scripts/009_achievement_tables_user_id.py,
+      services/migrations/scripts/020_player.py,
+      services/migrations/scripts/027_games_ra_title.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** An old library with leftover rows for deleted games could fail every start-up after an upgrade; this makes the upgrade skip those rows and tidies two re-run slips.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-387] **Editor actions do not make people wait as long (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF01#1, PF01#10
+  - **Files**: routes/games_search.py, scraper/scraper_manager.py, routes/games.py
+  - **Fix needs a decision first**: PF01#1, PF01#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The online game search waits for its slowest source and a case change redraws the 3D box during the save; both could be made to respond sooner.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-388] **RetroAchievements sync never zeroes saved progress and keeps its queue honest (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A04#1, A04#8, A04#9, A04#10, A04#11, PF05#11
+  - **Files**: services/jobs/ra_sync.py, routes/ra_sync.py,
+      services/jobs/ra_queue.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A bad reply from RetroAchievements could wipe a game's saved achievement progress; the queue could also start two jobs or say a running job was cancelled.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-389] **Steam and PlayStation syncs no longer lock the database during downloads (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A04#3, PF05#3, PF05#4, PF05#5
+  - **Files**: services/jobs/platform_sync.py, routes/trophies.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** While Steam or PlayStation syncs download images or schemas, the rest of the app can stall; the downloads move outside the saving step.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-390] **PlayStation refresh skips needless calls and waits, and records a cancel as a cancel (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A04#13, PF05#8, PF05#9, PF05#14
+  - **Files**: services/jobs/psn_refresh.py, routes/trophies.py
+  - **Fix needs a decision first**: PF05#8
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The PlayStation refresh makes an extra call and pauses for games that need neither, and a cancel at the start looks like a failure.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-391] **Bulk scrape bookkeeping stays cheap on big libraries (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF02#2, PF02#8, PF02#10, PF02#12
+  - **Files**: services/jobs/bulk_scrape.py, scraper/hybrid_scraper.py
+  - **Fix needs a decision first**: PF02#10, PF02#12
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Status polling and skipped games open many database connections, and ROMs are re-read each scrape; cheaper bookkeeping keeps long runs smooth.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-392] **Achievement and trophy pages open fast on big libraries (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF05#1, PF05#2, PF05#10
+  - **Files**: routes/achievements.py, routes/trophies.py
+  - **Fix needs a decision first**: PF05#1, PF05#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The achievements pages rescan the whole library and wait for RetroAchievements on every visit; profiling then fixing keeps them quick.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-393] **RetroAchievements refresh, Xbox sync and museum generation do less repeated work (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF05#6, PF05#7, PF05#12, PF05#13
+  - **Files**: services/achievement_linking.py, services/jobs/platform_sync.py,
+      routes/museum.py
+  - **Fix needs a decision first**: PF05#12
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Refreshing RetroAchievements links rebuilds lists and reads each ROM twice; Xbox and museum jobs also repeat avoidable calls.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-394] **Picture upscaling and background removal stay within memory (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A05#2, PF04#3, A05#3, PF04#4
+  - **Files**: services/image_utils.py, services/rembg_worker.py,
+      services/upscale_worker.py
+  - **Fix needs a decision first**: PF04#4
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** One huge or very stretched picture can use up the computer's memory while it is being enlarged or having its background removed.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-395] **Bulk image jobs and the upscale queue waste less work and go easy on games (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF04#1, PF04#2, PF04#5, PF04#6, PF04#8, PF04#9
+  - **Files**: services/jobs/image_resize.py, services/image_utils.py,
+      services/upscale_queue.py, services/jobs/box_build.py,
+      scraper/image_dedup.py
+  - **Fix needs a decision first**: PF04#1, PF04#5
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Image jobs decode pictures they do not need to change and can slow a game being played.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-396] **Library page, delete and cleanup stay fast on big libraries (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF04#7, PF04#10, PF04#11, PF04#12
+  - **Files**: services/image_utils.py, services/media_cleanup.py, routes/games.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Several everyday actions read the whole library or whole folders each time.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-397] **3D boxes keep your case choice, update with region and survive bad box files (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A15#2, A15#8, A15#10, A15#11, A15#13
+  - **Files**: services/box3d/build.py, services/box3d/cut3d.py,
+      services/box3d/jewel.py, services/box_faces.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The 3D box builder overrides a case you picked and misses a few updates and bad inputs.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-398] **Museum photo and facts screens report failures honestly (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A15#5, A15#15, A15#16, A15#17
+  - **Files**: routes/museum.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Background removal can claim success when it did nothing, and some bad requests give server errors.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-399] **3D viewers and the Edit window use less graphics memory and fewer requests (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF08#1, PF08#4, PF08#5, PF08#6, PF08#7, PF08#8
+  - **Files**: static/js/hardware-model.js, static/js/box-viewer.js,
+      static/js/game-modals.js
+  - **Fix needs a decision first**: PF08#5, PF08#7
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The spinning console model never rests, and the box viewer and Edit window do work for parts you are not looking at.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-400] **A failed or interrupted update cleans up after itself (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A06#3, A06#4, A06#5, A06#6, A06#13
+  - **Files**: updater_apply.py, services/updater.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** If an update runs out of disk or fails, it no longer leaves half-written files or huge leftovers behind, and a damaged status file cannot break the check.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-401] **Progress buttons and long requests tell the truth and recover (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B04#1, B04#2, B04#3, B04#4, B04#8, B04#9
+  - **Files**: static/js/achievements.js, static/js/versions.js,
+      static/js/updates.js, static/js/ai-fill-bulk.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The RetroAchievements sync shows real progress, reports failure as failure, and the Sync, update and AI buttons come back after a hiccup; the AI summary is given enough time.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-402] **Normalisation page applies only what the user chose (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B04#5, B04#6
+  - **Files**: static/js/settings-page.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Switching the filter or the field no longer resets ticks and typed values or mixes up fields before Apply.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-403] **Duplicate, help and update pages work for screen readers and every language (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B04#7, B04#10, B04#11, B04#12, B04#13
+  - **Files**: static/js/duplicate-entries.js, static/js/versions.js,
+      static/js/updates.js, static/js/bulk-scrape.js,
+      static/js/help-search.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Screen reader users can tell duplicate entries apart and keep their place; the install overlay is announced; one toast and the CJK help search are fixed.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-404] **Translation scripts reject broken translations and retry failed ones (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B11#2, B11#3, B11#4, B11#8, B11#9, B11#10, B11#12
+  - **Files**: scripts/translate_release.py, scripts/apply_po_translations.py
+  - **Fix needs a decision first**: B11#2, B11#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A translation with a stray percent sign or wrong placeholders is refused, and failed or stale changelog and catalog work is picked up again.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-405] **ROM tool scans cope with odd folder names and bad settings, and report errors (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A10#6, A10#7, A10#12, A10#18, A10#19, A10#20
+  - **Files**: routes/tools.py, scraper/rom_tools.py, scraper/scan_roms.py
+  - **Fix needs a decision first**: A10#7, A10#20
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The CHD scan works in folders with brackets in their names, the Duplicate Finder stops treating different discs with identical cue sheets as copies, and failed scans and old settings are handled and reported.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-406] **Library cards, naming reports and analytics stay fast on big libraries (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF06#1, PF06#2, PF06#4, PF06#5, PF06#12
+  - **Files**: services/launch_resolver.py, routes/reports.py,
+      services/analytics.py, scraper/scan_roms.py
+  - **Fix needs a decision first**: PF06#4, PF06#12
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The Play-button check, the naming report and the Analytics page do their lookups once instead of once per game, and a library scan no longer holds the database for its whole walk.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-407] **RetroArch portable installs and player mappings resolve the right core and emulator (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A07#2, A07#8, A07#14
+  - **Files**: services/launch_resolver.py, services/emulator_adapters.py,
+      services/player_cores.py
+  - **Fix needs a decision first**: A07#2, A07#8, A07#14
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A portable RetroArch finds its own cores without the admin typing the folder, a launcher script pairs with the right program, and the player default is decided one way everywhere.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-408] **Scraper failures are told apart from "not found" and never saved as success (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A08#3, A08#9, A09a#2, A09a#8, A09b#5, A09b#8, A09b#9, PF03b#9
+  - **Files**: scraper/hybrid_scraper.py, scraper/scrape_igdb.py,
+      scraper/scrape_rawg.py, scraper/scrape_ai.py,
+      scraper/hltb_lookup.py, services/jobs/hltb_bulk.py,
+      scraper/scrape_thegamesdb.py, scraper/scrape_esde.py
+  - **Fix needs a decision first**: A09a#2
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** When a service is down or a lookup fails, RetroDB says so, skips the dead service, and does not mark the game as scraped.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-409] **ES-DE gamelists are read and matched correctly (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A09a#1, A09a#4, A09a#9, A09a#10
+  - **Files**: scraper/scrape_esde.py, scraper/hybrid_scraper.py
+  - **Fix needs a decision first**: A09a#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** ES-DE text and pictures come from the right game and are no longer lost for systems with an alternative emulator.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-410] **Scrapers pick the right game, refresh media and stop on quota (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A08#4, A08#5, A08#7, A09a#5, A09a#11, A09b#3, A09b#10
+  - **Files**: scraper/hybrid_scraper.py, scraper/base_scraper.py,
+      scraper/service_limits.py, scraper/scrape_ai.py,
+      scraper/scrape_screenscraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Fallback matching, Full Re-scrape of TheGamesDB art, Claude model settings and ScreenScraper quota handling behave as described.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-411] **Page checks, AI calls and RAWG requests cost less quota, money and waiting (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF03a#1, PF03a#2, PF03a#3, PF03a#4, PF03a#9, PF03b#7
+  - **Files**: routes/scraper.py, scraper/scrape_ai.py, scraper/scrape_rawg.py,
+      scraper/scrape_screenscraper.py, scraper/service_limits.py
+  - **Fix needs a decision first**: PF03a#2, PF03a#3, PF03a#9
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Opening Dashboard or Settings no longer spends quota every time, and AI and RAWG calls waste less.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-412] **Picture downloads are faster and not repeated (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF03b#2, PF03b#3, PF03b#8, PF03b#14, PF03a#7
+  - **Files**: scraper/metadata_merger.py, scraper/scrape_esde.py, services/ssrf.py
+  - **Fix needs a decision first**: PF03b#2, PF03b#3, PF03b#8
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Applying a scrape downloads fewer and faster, with no repeat of screenshots that were already judged.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-413] **HLTB lookups and review buttons are quicker (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF03b#1, PF03b#12, PF03b#13
+  - **Files**: scraper/hltb_lookup.py, services/hltb_service.py
+  - **Fix needs a decision first**: PF03b#1, PF03b#13
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** An HLTB lookup tries fewer pointless searches and the bulk review buttons finish sooner.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-414] **Searches and wishlist scraping do less needless work (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF03a#5, PF03a#6, PF03a#8, PF03b#4, PF03b#5, PF03b#6, PF03b#10,
+      PF03b#11, PF03b#15
+  - **Files**: scraper/scrape_igdb.py, scraper/scrape_esde.py,
+      scraper/scrape_mobygames.py, services/wishlist_scraper.py,
+      services/jobs/platform_sync.py, scraper/retroachievements.py
+  - **Fix needs a decision first**: PF03a#8, PF03b#6, PF03b#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** IGDB, ES-DE, MobyGames, wishlist, Steam and RetroAchievements lookups waste fewer requests and CPU.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-415] **Clear Scraped Data wipes the same fields as per-game Reset (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A11#2
+  - **Files**: services/game_cleanup.py, routes/games.py
+  - **Fix needs a decision first**: A11#2
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Clear Scraped Data leaves some scraped details (HLTB match, alternate titles, rating) behind that Reset removes. Make both use one list.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-416] **Reports and playlist renames stay correct and complete (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A13#3, A13#5, A13#8, A13#9
+  - **Files**: routes/reports.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Fixes the naming reports so they skip arcade sets and do not miss real ROMs, and makes a playlist rename tell you when it fails instead of leaving a broken playlist.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-417] **Wishlist scrapes retry after failures and never run twice at once (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A13#6, A13#13
+  - **Files**: services/wishlist_scraper.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A wish whose scrape failed is retried later instead of being marked done, and double clicks no longer start two scrapes.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-418] **Settings saves are safe and accept real paths (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A14#4, A14#6, A14#20, A14#21
+  - **Files**: routes/settings.py, services/settings_validators.py,
+      settings_manager.py
+  - **Fix needs a decision first**: A14#21
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Saving settings at the same moment no longer loses one, Windows and accented folders can be used for RetroArch, and a restore checks the backup matches this version.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-419] **Regional-version summary and suggestions respect source terms and rejections (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A16#4, A16#7, A16#8
+  - **Files**: services/version_groups.py, scraper/scrape_ai.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The version AI summary stops sending MobyGames data and no longer saves a stale summary, and rejected pairs stay rejected.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-420] **Failures show a clear message instead of false success or silence (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B01#3, B01#9, B02#7, B02#17, B02#18, B03#12
+  - **Files**: static/js/main.js, static/js/all-games-controller.js,
+      static/js/game-cheats.js, static/js/museum.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Several actions hide the server's reason or claim success when refused.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-421] **Toasts, tabs, filters and the 3D viewers work for keyboard and screen-reader users (accessibility, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B01#4, B01#6, B01#8, B02#5, B02#9, B02#10, B02#12, B02#13, B03#5
+  - **Files**: static/js/toast-controller.js, static/js/game-modals.js,
+      static/js/all-games-controller.js, static/js/box-viewer.js,
+      static/js/hardware-model.js, static/js/main.js,
+      static/js/game-cheats.js, static/js/game-launch.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Several controls cannot be reached or understood without a mouse, and the 3D viewers block browser zoom.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-422] **Back/forward navigation keeps the Library and job toasts working (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B01#10, B02#6
+  - **Files**: static/js/toast-controller.js, static/js/all-games-controller.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Pages restored from the browser cache stay switched off.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-423] **PS1 boxes show discs and the box open button behaves (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B03#1, B03#8
+  - **Files**: static/js/box-viewer.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Multi-disc PS1 cases show a cartridge, and Close mid-animation keeps opening.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-424] **Museum, ROM tools and log viewer pages handle long jobs and filters correctly (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B03#2, B03#3, B03#4, B03#6, B03#13
+  - **Files**: static/js/museum.js, static/js/rom-tools.js, static/js/log-viewer.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Long museum jobs time out falsely, polls misbehave, a log filter hides lines invisibly.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-425] **Library page and job toasts stay fast on big libraries (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF07#1, PF07#2, PF07#3, PF07#4, PF07#5, PF07#6, PF07#7
+  - **Files**: static/js/all-games-controller.js, static/js/toast-controller.js,
+      static/js/theme.js
+  - **Fix needs a decision first**: PF07#1, PF07#3, PF07#4, PF07#7
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Scrolling and page loads do more work than needed with thousands of cards.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-426] **Screen readers can name switches, key boxes, section links, charts and filters (accessibility, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B05b#4, B05b#5, B07#2, B07#3, B07#14, B07#15, B07#16, B07#18
+  - **Files**: templates/rom_tools_settings.html,
+      templates/_settings_tabs/scraping.html,
+      templates/_settings_tabs/data.html, templates/dashboard.html,
+      templates/analytics.html, templates/systems.html,
+      templates/all_games.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Controls and charts have readable names and say whether they are on or open.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-427] **Settings pages never save over stored values after a failed load or quick clicks (data loss, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B05b#2, B05b#3, B05b#6
+  - **Files**: templates/settings.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** If settings did not load, Save no longer wipes your paths or naming rules.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-428] **Pages tell the truth: errors show as errors, renames match, sort titles and dates are right (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B05a#4, B05a#9, B06#3, B06#5, B06#8, B06#11, B07#1, B07#9, B07#13
+  - **Files**: templates/game_detail.html, templates/reports.html,
+      templates/analytics.html, templates/dashboard.html,
+      templates/base.html, templates/setup.html
+  - **Fix needs a decision first**: B07#1
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Failed saves and searches say so, and a few small wrong results are fixed.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-429] **Game page loads only what it needs (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF09a#1, PF09a#2, PF09a#3, PF09a#4, PF09a#5, PF09a#6, PF09a#7
+  - **Files**: templates/game_detail.html, routes/games_search.py
+  - **Fix needs a decision first**: PF09a#5
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Opening a game does fewer background requests and searches.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-430] **Dashboard, Settings and Analytics stop re-checking outside services and loading unseen parts (performance, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: PF09b#1, PF09b#2, PF09b#3, PF09b#4, PF09b#5, PF09b#6, PF09b#7
+  - **Files**: templates/dashboard.html, templates/settings.html,
+      templates/analytics.html, routes/scraper.py
+  - **Fix needs a decision first**: PF09b#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Fewer outside calls and requests when these pages open, and no paid AI call just from visiting.
+  Kind: perf.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-431] **PlayStation trophy pages show bulk-refresh progress, link games by keyboard and look up the right platform (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B08#1, B08#3, B08#4, B08#8, B08#10, B08#11
+  - **Files**: templates/psn_trophies.html, templates/psn_trophy_detail.html,
+      templates/local_trophies.html, routes/trophies.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The PlayStation trophy pages stop stalling when games fail, work from the keyboard, search the right console on HowLongToBeat and speak their status to screen readers.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-432] **The archive scanner and CHD pickers use the live ROM folder and report results truthfully (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B09#2, B09#6, B09#7, B09#8, B09#9, B09#10, B09#11, B09#12
+  - **Files**: templates/archive_scanner.html, templates/chd_converter.html,
+      templates/chd_verify.html, templates/duplicate_finder.html,
+      routes/tools.py
+  - **Fix needs a decision first**: B09#10
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The archive scanner stops using an old saved ROM folder, restores your choices reliably and reports exactly what it removed or cleaned.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-433] **ROM tools: delete choices and results are spoken by screen readers (accessibility, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B09#4, B09#5, B09#19, B09#20
+  - **Files**: templates/duplicate_finder.html, templates/screenshot_dedup.html,
+      templates/rom_tools_hub.html, templates/logs.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Screen reader users hear which file the keep/delete choice belongs to, what a maintenance card finished doing and what the log time boxes are.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-434] **Game imports, lists and wishlist keep your ticks, filters and failure state (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B10a#1, B10a#2, B10a#3, B10a#10, B10a#11, B10a#12, B10a#14
+  - **Files**: templates/game_imports.html, templates/wishlist.html,
+      routes/collections.py, templates/lists.html
+  - **Fix needs a decision first**: B10a#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Importing from CLZ, Steam, Xbox and PlayStation keeps what you ticked, keeps the platform filter, leaves failed games retryable and shows correct counts; a missing list says so.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-435] **Bulk edit, wishlist, HLTB review, Controllers and Museum controls are named and show their selected state to screen readers (accessibility, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B10a#6, B10a#7, B10a#9, B10b#14, B10b#15, B10b#16, B10b#17
+  - **Files**: templates/_bulk_edit_modal.html, templates/_bulk_scrape_modal.html,
+      templates/wishlist.html, templates/hltb_review.html,
+      templates/controllers.html, templates/museum/hall.html,
+      templates/museum/encyclopedia.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Switches, tabs, filters and checkboxes say what they are and which one is chosen; the Museum image zoom works from the keyboard.
+  Kind: accessibility.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-436] **Small service fixes: Windows time zones, genres, analytics labels and scores, names and dates (bug, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A16#2, A16#3, A16#5, A16#6, A16#9, A16#10, A16#11, A16#12, A16#13,
+      A16#14
+  - **Files**: requirements.txt, requirements.lock, services/template_filters.py,
+      build_dist.py, services/normalization.py, services/analytics.py,
+      templates/analytics.html, services/release_dates.py,
+      services/ai_fill.py, services/hltb_service.py, routes/settings.py
+  - **Fix needs a decision first**: A16#3
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A handful of small slips in how RetroDB stores and shows names, dates, genres and chart numbers are put right.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-437] **Remaining English text in scripts and pages is translated (i18n, MEDIUM).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B01#7, B02#11, B09#25, B09#28, B10a#8, B10b#3, B10b#4, B10b#18
+  - **Files**: static/js/toast-controller.js, static/js/game-modals.js,
+      static/js/game-list.js, templates/controllers.html,
+      templates/hltb_review.html, templates/chd_converter.html,
+      templates/multi_disc_organizer.html, templates/compare_games.html,
+      templates/changelog.html, templates/museum/_parts/dialogs.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Messages and labels that still show in English appear in your chosen language.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-438] **Sign-in limits and account edits hold up under simultaneous requests and bad input (security, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A01#3, A01#6, A01#9, A01#11
+  - **Files**: app.py, services/security.py, routes/auth.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Closes small gaps: setup accepts a bad folder, a burst of wrong passwords gets extra tries, two admin edits at once can remove the last admin, and a bad settings request gives an error.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-439] **Start-up and file saves fail loudly instead of silently (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A02#10, A02#11
+  - **Files**: services/database_init.py, services/atomic_io.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Two copies starting together no longer crash on a clash, and a disk write error while saving settings is no longer hidden.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-440] **Scrape queue hand-offs stay correct and never freeze the page (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A03#3, A03#7, A03#8, A03#9, A03#10, A03#14, PF02#9, PF02#11
+  - **Files**: services/jobs/bulk_scrape.py, routes/bulk_scrape.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Starting, swapping or cancelling queued bulk scrapes could occasionally refuse a job, redo one game or freeze the screen for a moment; these small cases get closed.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-441] **Region repair, image jobs and museum facts job handle odd data and rate limits (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A05#7, A05#9, A15#14
+  - **Files**: services/jobs/ss_region_repair.py, services/jobs/image_resize.py,
+      services/jobs/webp_migrate.py, services/jobs/museum.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Three background jobs fail or misbehave in rare situations.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-442] **Build scripts rebuild when they must and fail when files are missing (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B04#14, B04#15, B04#16, A06#11
+  - **Files**: build_css.py, build_js.py, build_dist.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Editing only the fonts or a vendor script now refreshes the cache hash, the verify option fails honestly, and local builds name the right version.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-443] **Maintainer scripts and hooks report their problems (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B11#1, B11#6, B11#7, B11#16, B11#18, B11#20
+  - **Files**: scripts/hook-on-static-asset-edit.sh,
+      scripts/fix_onnxruntime_rocm_rocsolver.sh,
+      scripts/fix_onnxruntime_rocm_libhipblas.sh,
+      scripts/audit_contrast.py, scripts/setup-hooks.sh
+  - **Fix needs a decision first**: B11#20
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The ROCm fix scripts, hook setup, contrast audit and the rebuild reminder say what went wrong instead of failing quietly.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-444] **Launchers start RetroDB reliably on every system (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A06#9, A06#10, B11#14, B11#15
+  - **Files**: start.bat, packaging/standalone/install-launcher.sh,
+      scripts/retrodb_launcher.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Windows with only python3, standalone folders with spaces, and a server that crashes or answers with an error are all handled by the launchers.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-445] **Reading disc serial numbers stays inside the library and stays small (security, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A10#13, A10#14
+  - **Files**: services/disc_serial.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A damaged or hostile disc file can no longer make the serial reader open other files or write a huge temporary file.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-446] **A finished game finishes its clean-up before the next launch, and a clock jump cannot kill a save (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A07#1, A07#10
+  - **Files**: services/launcher/local.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Pressing Play right after a game ends waits for the old session clean-up, and closing a game uses a steady timer.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-447] **Player install, launch checks and cheat copies fail safely and say why (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A07#5, A07#7, A07#9, A07#11, A07#15
+  - **Files**: services/player_install.py, services/launch_resolver.py,
+      services/cheats.py, services/player.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A failed player update keeps the old player, a refused launch changes nothing, arcade cheat copies stay out of your own folders, and bad launch templates give a clear message.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-448] **Game, HLTB and media routes answer errors the way the API contract says (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A11#3, A11#4, A11#5, A11#6, A11#13
+  - **Files**: routes/games_hltb.py, routes/games_media.py, routes/games.py,
+      routes/games_search.py, services/game_metadata_service.py
+  - **Fix needs a decision first**: A11#6
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Small clean-ups so errors give the right status, no server paths, no 500 on odd input and a log trace when similar games fail.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-449] **Trophy and achievement pages handle rare cases cleanly (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A12#7, A12#9, A12#12, A12#14, A12#15
+  - **Files**: routes/trophies.py, services/achievement_linking.py,
+      routes/achievements.py, routes/collector_trophies.py
+  - **Fix needs a decision first**: A12#9
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Small fixes: a stuck PSN sync after a database error, library-card matching, a stale Achievements link, a double-click error and a missing log line.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-450] **Steam, Xbox, PSN and CLZ imports behave the same and survive bad input (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A13#10, A13#11, A13#12
+  - **Files**: routes/platform_import.py, routes/clz_import.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Makes all imports sort titles the same way, refresh statistics, and not drop a whole batch on one bad entry.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-451] **Collection text and PDF uploads have sensible limits (security, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A13#14, A13#15
+  - **Files**: routes/collections.py, routes/clz_import.py
+  - **Fix needs a decision first**: A13#15
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Puts size limits on tag, list and note text, and on how long a PDF import may work.
+  Kind: security.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-452] **Settings and maintenance replies follow the API rules (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A14#8, A14#9, A14#10, A14#11, A14#19
+  - **Files**: routes/settings.py, routes/maintenance.py, routes/scraper.py,
+      routes/scrape_logs.py
+  - **Fix needs a decision first**: A14#11
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Bad requests and refused job actions get the right answers, and errors are logged.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-453] **Logs and backup lists report honestly and safely (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A14#12, A14#13, A14#14, A14#15, A14#16, A14#17
+  - **Files**: log_manager.py, routes/settings.py, routes/scrape_logs.py
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Log errors no longer show folder paths, damaged logs open, failures to delete are reported, huge logs are capped and times agree.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-454] **Game edit and bulk edit windows handle closing, repeat opens and unknown values correctly (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B02#14, B02#15, B02#16, B02#19, B02#20, B02#21
+  - **Files**: static/js/game-modals.js, static/js/bulk-edit.js,
+      static/js/all-games-controller.js
+  - **Fix needs a decision first**: B02#19
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Small edit-window slips: false errors, stacked focus, wrong labels, reset sort.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-455] **3D model viewer recovers from overlapping loads, failed builds and lost graphics (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B03#9, B03#10, B03#11
+  - **Files**: static/js/hardware-model.js, static/js/box-viewer.js
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Rare viewer slips leak memory or stay blank.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-456] **Viewers and editors see only the buttons they can use (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B07#11, B07#12
+  - **Files**: templates/systems.html, templates/all_games.html,
+      templates/system_games.html
+  - **Fix needs a decision first**: B07#12
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Buttons that would fail for your role are hidden.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-457] **Small display fixes: translated dropdowns and genres, theme colours (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B06#7, B06#13, B07#10
+  - **Files**: templates/game_detail.html, templates/dashboard.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** A few labels and colours follow your language and theme.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-458] **Achievement pages show times in your timezone, hide buttons you cannot use and never say "null%" (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B08#5, B08#9, B08#14
+  - **Files**: templates/achievement_game.html,
+      templates/steam_achievement_game.html,
+      templates/xbox_achievement_game.html,
+      templates/local_trophy_detail.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Achievement and trophy detail pages show times the way the rest of the app does and only offer buttons your role can use.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-459] **ROM tool pages keep progress, logs and buttons in step with the job (bug, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B09#15, B09#16, B09#17, B09#18, B10b#13
+  - **Files**: templates/duplicate_finder.html, templates/screenshot_dedup.html,
+      templates/screenshot_review.html, templates/ss_region_repair.html,
+      templates/controllers.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Log lines, Show more, progress updates and error messages on the maintenance pages and the Controllers page behave and report failures instead of freezing or staying silent.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-460] **Pages use the shared theme colours and styles (style, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B08#12, B08#13, B09#21, B09#22, B09#23, B10b#12
+  - **Files**: templates/psn_trophies.html, templates/achievements_system.html,
+      templates/archive_scanner.html, templates/logs.html,
+      templates/multi_disc_organizer.html, templates/controllers.html,
+      templates/hltb_review.html
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** Hard-coded colours and duplicated style blocks give way to the theme variables and shared CSS, so every theme looks right and phone tab strips swipe.
+  Kind: review-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-461] **Help page matches where settings and tools really are (docs, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: B10b#5, B10b#6, B10b#7, B10b#8, B10b#9, B10b#10, B10b#11
+  - **Files**: templates/help.html, templates/help.*.html (locale copies)
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The manual stops pointing at settings tabs, cards and options that do not exist, and states the real 7-day sign-in length.
+  Kind: doc-fix.
+  Source: review 2026-12-07.
+
+- 📋 [PASS-59-462] **Specs match what the code does (docs, LOW).**
+  - **Review type**: Codebase (review-code, 2026-12-07).
+  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Findings**: A01#14, A01#15, A02#5, A02#6, A02#7, A03#15, A05#14, A05#15, A15#12,
+      A06#14, A07#16, A09a#14, A09b#1, A11#7, A12#16, A12#17, A14#22,
+      B01#11, B01#12, B05a#10, B05b#10
+  - **Files**: docs/specs/api-contracts.md, docs/specs/auth.md,
+      docs/specs/migrations.md, routes/auth.py, docs/specs/jobs.md,
+      services/jobs/ai_fill_bulk.py, docs/specs/image-pipeline.md,
+      docs/specs/PASS-59-326-auto-3d-box.md,
+      docs/specs/PASS-59-169-self-updater.md,
+      docs/specs/PASS-59-64-launcher.md, services/launcher/base.py,
+      docs/specs/PASS-59-183-mobygames-source.md,
+      scraper/scrape_thegamesdb.py, docs/specs/trophies.md,
+      docs/specs/settings.md, config.example.py, docs/specs/themes.md,
+      .claude/rules/js-template-contracts.md
+  - **Fix needs a decision first**: A02#5, A09b#1, B01#11
+  - **Details**: evidence, impact and fix per finding in
+    `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
+    (gitignored, local only).
+  **Layman:** The design documents describe what RetroDB really does, so later work is not built on a wrong picture.
+  Kind: doc-fix.
   Source: review 2026-12-07.
 
 ## 4.0.x — Fixes and new features for the web version
