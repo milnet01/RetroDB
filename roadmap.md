@@ -5317,10 +5317,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-366] **Restore and update never damage the library or settings (data loss, MEDIUM).**
+- ✅ [PASS-59-366] **Restore and update never damage the library or settings (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (7b8fd1ae). Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A14#1 `routes/settings.py:397,424`: A restore from a folder
@@ -5340,14 +5340,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       pre-update DB copy might be absent. This is rare.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  shipped 2026-12-07 (7b8fd1ae). Restore opens the backup by an encoded
+  URI and refuses one with no games table; config.py keeps the user's
+  keys and mode; old rollback folders pruned; manifest and rollback
+  restore written via rename. tests/test_pass59_366_restore_update.py.
   **Layman:** Restoring a backup or updating RetroDB can no longer wipe the library, lose keys or fill the disk.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-367] **Saving settings never wipes other saved settings (data loss, MEDIUM).**
+- ✅ [PASS-59-367] **Saving settings never wipes other saved settings (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (7b8fd1ae). Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A14#2 `routes/scraper.py:295`: Saving API keys in Settings
@@ -5365,14 +5369,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       shared key is missing.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  shipped 2026-12-07 (7b8fd1ae). API-key save merges and masks removebg;
+  scraper-settings never writes posted keys; a corrupt ROM Tools file
+  refuses the save; Steam reads the configured settings file.
+  tests/test_pass59_367_settings_saves.py.
   **Layman:** Saving one setting no longer deletes others, such as the remove.bg key.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-368] **Scraping never replaces good pictures or hand-typed data with worse (data loss, HIGH).**
+- ✅ [PASS-59-368] **Scraping never replaces good pictures or hand-typed data with worse (data loss, HIGH).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (7b8fd1ae). Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A08#1 `scraper/metadata_merger.py:175-199`: A 200 reply that is
@@ -5404,14 +5412,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       and by id fail every time, while name search still works.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  shipped 2026-12-07 (7b8fd1ae). Non-media replies refused before
+  replace; box scans replaced per source; typed sort title and similar
+  games kept; EXIF orientation kept; ScreenScraper retries without a
+  refused dev login. tests/test_pass59_368_scrape_keeps_data.py.
   **Layman:** A scrape no longer deletes box scans, saves broken pictures or overwrites what you typed.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-369] **Edit dialogs never erase or invent data on save (data loss, HIGH).**
+- ✅ [PASS-59-369] **Edit dialogs never erase or invent data on save (data loss, HIGH).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped 2026-12-07 (7b8fd1ae). Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - B02#1 `static/js/game-modals.js:1884 and 1910-1915`: Editing any
@@ -5447,6 +5459,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       count flash in a reopened batch-rename dialog.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  shipped 2026-12-07 (7b8fd1ae). Blank platforms and off-list regions
+  kept in both edit windows; edit cache dropped after bulk scrape;
+  override, shortcuts, PSN HLTB, controller defaults, delete redirect
+  and stale replies fixed. tests/test_pass59_369_edit_dialogs.py.
   **Layman:** Saving an edit no longer marks games 'Exclusive', clears regions or brings back old data.
   Kind: review-fix.
   Source: review 2026-12-07.
