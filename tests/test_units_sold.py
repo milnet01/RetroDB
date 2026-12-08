@@ -76,7 +76,6 @@ def _fake_ai(monkeypatch, replies):
     calls = []
     monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': True})
-    monkeypatch.setattr(scrape_ai, 'rate_limit', lambda **k: None)
     monkeypatch.setattr(scrape_ai, '_official_title_context', lambda game_id: None)
 
     def call(prompt, key, model, web_search=False, **k):

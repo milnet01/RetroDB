@@ -118,6 +118,11 @@ SEQUEL_SCORE_CAP = 0.5
 YEAR_MISMATCH_GAP = 1
 
 
+class HLTBUnavailable(Exception):
+    """HowLongToBeat could not be asked (no token, no reply, an error status),
+    which is not the same as it having no match."""
+
+
 def _stop_if_told(response):
     if response is not None and response.status_code == 429:
         service_limits.stop(service_limits.HOWLONGTOBEAT, TOO_MANY_REQUESTS_WAIT_SECONDS)
@@ -337,7 +342,8 @@ def _seconds_to_hours(seconds):
     return round(seconds / 3600, 1)
 
 
-def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=None):
+def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=None,
+                    raise_unavailable=False):
     """
     Look up playtime data from HowLongToBeat.
 
@@ -356,7 +362,9 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
             if the primary title's best match falls below GOOD_MATCH.
 
     Returns:
-        dict with playtime data or None if not found.
+        dict with playtime data or None if not found. A search that could not
+        reach HLTB stops the ladder at once; with `raise_unavailable` and no
+        match found, that raises HLTBUnavailable instead of returning None.
     """
     try:
         # Resolve HLTB platform from system folder
@@ -397,6 +405,8 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
             search_steps.append(('year', '', year))
         search_steps.append(('unfiltered', '', None))
 
+        unreachable = []
+
         def _run_search_for_title(search_title):
             """Run graduated-fallback search for one title.
 
@@ -407,7 +417,12 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
             seen = {}
             best = None
             for label, plat, yr in search_steps:
-                for r in _search_hltb(search_title, platform=plat, year=yr) or []:
+                rows = _search_hltb(search_title, platform=plat, year=yr)
+                if rows is None:
+                    # HLTB did not answer: a wider step would only ask again.
+                    unreachable.append(label)
+                    break
+                for r in rows:
                     key = r.get('game_id') or id(r)
                     if key in seen:
                         continue
@@ -434,6 +449,8 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
             primary_lower = game_title.lower()
             tried = {primary_lower}
             for alt in alternate_titles:
+                if unreachable:
+                    break
                 if not alt:
                     continue
                 alt_clean = str(alt).strip()
@@ -455,6 +472,8 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                     break
 
         if not result:
+            if unreachable and raise_unavailable:
+                raise HLTBUnavailable(f"HLTB did not answer for '{game_title}'")
             logger.info(f"HLTB: No results for '{game_title}'"
                         + (f" or {len(alternate_titles)} alternate(s)" if alternate_titles else ""))
             return None
@@ -498,6 +517,8 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                     f"year={found['release_world']})")
         return found
 
+    except HLTBUnavailable:
+        raise
     except Exception as e:
         logger.error(f"HLTB lookup error for '{game_title}': {e}")
         return None

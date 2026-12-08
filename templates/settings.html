@@ -2239,7 +2239,12 @@ function toggleScraper(scraper, enabled, checkbox) {
 }
 
 // Check API status for each scraper
-async function checkScraperStatus() {
+// Status results are reused for ten minutes; the button asks each service again.
+function recheckScraperStatus() {
+    return checkScraperStatus(true);
+}
+
+async function checkScraperStatus(force) {
     if (!window.IS_ADMIN) return;  // admin-only route (PASS-59-297)
     // Set all to checking first
     ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper', 'ai'].forEach(scraper => {
@@ -2253,12 +2258,10 @@ async function checkScraperStatus() {
     });
 
     // Check each scraper
-    checkApiStatus('tgdb', '/api/check-scraper/tgdb');
-    checkApiStatus('igdb', '/api/check-scraper/igdb');
-    checkApiStatus('rawg', '/api/check-scraper/rawg');
-    checkApiStatus('mobygames', '/api/check-scraper/mobygames');
-    checkApiStatus('screenscraper', '/api/check-scraper/screenscraper');
-    checkApiStatus('ai', '/api/check-scraper/ai');
+    const suffix = force === true ? '?force=1' : '';
+    ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper', 'ai'].forEach(scraper => {
+        checkApiStatus(scraper, '/api/check-scraper/' + scraper + suffix);
+    });
 }
 
 async function checkApiStatus(scraper, url) {

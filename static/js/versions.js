@@ -224,7 +224,7 @@
                 try {
                     await API.post(url, { game_ids: ids });
                     showNotification(done, 'success');
-                    card.remove();
+                    DOM.keepFocus(card.parentElement, () => card.remove());
                     showCount();
                 } catch (err) {
                     showNotification(failMessage(err, fail), 'error');

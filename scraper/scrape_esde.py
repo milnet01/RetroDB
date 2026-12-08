@@ -17,7 +17,7 @@ import config
 from config import IMAGE_PATH, STATIC_PATH
 from scraper.base_scraper import get_scraper_conn
 from scraper.image_dedup import get_existing_screenshot_hashes, keep_screenshot_if_unique
-from scraper.match_scorer import sequel_numbers_agree
+from scraper.match_scorer import sequel_agreement_checker
 from scraper.title_normalizer import retry_without_accents
 
 # Import settings_manager for dynamic path resolution
@@ -359,6 +359,17 @@ def find_gamelist_xml(system_folder):
     return None
 
 
+def _media_ref_relative(media_path):
+    """A gamelist media reference ready to join to a base: "~/x" expands to the
+    home folder, and only a literal leading "./" goes ("./.hidden" keeps its
+    dot) (A09a#9, L12-C03)."""
+    if media_path.startswith('~'):
+        return os.path.expanduser(media_path)
+    if media_path.startswith('./'):
+        return media_path[2:]
+    return media_path
+
+
 def _sanitize_xml(raw_xml):
     """Sanitize common XML issues in gamelist.xml files.
 
@@ -367,6 +378,11 @@ def _sanitize_xml(raw_xml):
     - Unescaped '&' characters in text content (e.g. "Tom & Jerry")
     """
     import re
+    # ES-DE writes an <alternativeEmulator> block beside <gameList>, outside any
+    # single root, so the parser stops on "junk after document element" and the
+    # whole gamelist is lost (A09a#1). The block holds no game data.
+    raw_xml = re.sub(r'<alternativeEmulator\b[^>]*?/>|<alternativeEmulator\b.*?</alternativeEmulator>',
+                     '', raw_xml, flags=re.DOTALL)
     raw_xml = raw_xml.replace('<3dbox>', '<_3dbox>').replace('</3dbox>', '</_3dbox>')
     # Fix unescaped '&' that aren't already part of an entity (&amp; &lt; &gt; &quot; &apos; &#..;)
     raw_xml = re.sub(r'&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;)', '&amp;', raw_xml)
@@ -527,14 +543,14 @@ def search_esde_games(title, system_folder, limit=10):
     title_normalized = normalize_roman_numerals(title_normalized)
     title_words = set(title_normalized.split())
     results = []
-    
+    # The search title is normalised once, and only a scoring entry is checked
+    # (PASS-59-378).
+    sequel_ok = sequel_agreement_checker(title)
+
     for game in games:
         game_name = game.get('name', '')
         game_path = game.get('path', '')
 
-        if not sequel_numbers_agree(game_name, title):
-            continue
-        
         # Get filename from path for matching
         filename = os.path.basename(game_path) if game_path else ''
         filename_no_ext = os.path.splitext(filename)[0]
@@ -592,7 +608,7 @@ def search_esde_games(title, system_folder, limit=10):
         elif title_lower in filename_no_ext.lower():
             score += 30
         
-        if score > 0:
+        if score > 0 and sequel_ok(game_name):
             # Format release date
             release_date = esde_date(game.get('releasedate'))
             
@@ -651,9 +667,10 @@ def fetch_esde_game_details(game_path, system_folder=None):
     games = parse_gamelist_xml(xml_path)
     logger.info(f"Parsed {len(games)} games from gamelist.xml")
     
-    # URL-decode the game_path in case it was encoded
-    from urllib.parse import unquote
-    decoded_game_path = unquote(game_path)
+    # No decoding here: every caller passes a real path (a gamelist row's path
+    # or a ROM file name); the web layer has already decoded a URL. Decoding
+    # again altered a literal "%20" in a ROM name (A09a#10).
+    decoded_game_path = game_path
     
     logger.info(f"Looking for path: {game_path}")
     logger.info(f"Decoded path: {decoded_game_path}")
@@ -670,7 +687,7 @@ def fetch_esde_game_details(game_path, system_folder=None):
     search_normalized = decoded_game_path.replace('./', '').strip()
     search_filename = os.path.basename(decoded_game_path)
     match = None
-    filename_match = None
+    filename_matches = []
     for game in games:
         stored_path = game.get('path') or ''
         stored_normalized = stored_path.replace('./', '').strip()
@@ -679,11 +696,14 @@ def fetch_esde_game_details(game_path, system_folder=None):
             logger.info(f"Found path match: {decoded_game_path}")
             match = game
             break
-        if filename_match is None and os.path.basename(stored_path) == search_filename:
-            filename_match = game
-    if match is None and filename_match is not None:
+        if os.path.basename(stored_path) == search_filename:
+            filename_matches.append(game)
+    # A bare file name decides only when one row has it; "disc1.chd" in two
+    # folders is ambiguous, and the caller falls through to a title search
+    # (A09a#4).
+    if match is None and len(filename_matches) == 1:
         logger.info(f"Found match by filename: {search_filename}")
-        match = filename_match
+        match = filename_matches[0]
 
     if match is not None:
         game = match
@@ -872,8 +892,11 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
                     )
                 return None
 
-            if media_path.startswith('./') or media_path.startswith('~'):
-                media_path = media_path.lstrip('./')
+            media_path = _media_ref_relative(media_path)
+            if media_path.startswith('/'):
+                if os.path.exists(media_path) and _check_allowed(media_path):
+                    return media_path
+                return None
 
             # Try relative to gamelist directory
             possible_bases = []
@@ -926,8 +949,8 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
                     try:
                         from services.image_utils import standardize_downloaded_image
                         standardize_downloaded_image(dest_path, dest_folder)
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        logger.warning(f"  Could not resize {dest_folder} image {filename}: {e}")
                 logger.info(f"  Copied to {dest_folder}: {filename}")
                 return filename
             except Exception as e:

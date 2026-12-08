@@ -291,7 +291,7 @@ def downloaded_media_ok(tmp_path, dest_path):
         return False
 
 
-def download_image(url, dest_path, timeout=15, screenshot_of=None):
+def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=False):
     """
     Download an image from a URL to a local path. Skips download if the
     destination file already exists.
@@ -303,6 +303,10 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
         screenshot_of: Game id when this is that game's screenshot; a shot that
             cannot be from the game's system is refused (PASS-59-161).
 
+        overwrite: Replace a file already there. For Full Re-scrape only, never
+            under "Keep existing media". The new bytes are checked before they
+            replace the old, so a bad reply keeps the old file (A08#4).
+
     Returns:
         True if the image was downloaded (or already exists), False on failure.
     """
@@ -310,7 +314,7 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
         return False
 
     # Skip if already downloaded
-    if os.path.exists(dest_path):
+    if os.path.exists(dest_path) and not overwrite:
         logger.debug(f"Image already exists, skipping: {dest_path}")
         return True
 
@@ -361,6 +365,7 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
     import tempfile as _tempfile
     tmp_fd = None
     tmp_path = None
+    old_path = None
     try:
         # Walk the redirect chain manually so every hop goes through the
         # SSRF validator. If no redirect is returned, safe_url == url.
@@ -416,6 +421,11 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
             return False  # the finally below drops the tempfile
         if screenshot_of and screenshot_impossible_for_game(tmp_path, screenshot_of):
             return False  # the finally below drops the tempfile
+        # An overwrite keeps the old file aside until the new one is
+        # finalized, so a failed finalize puts it back (A08#4).
+        if overwrite and os.path.exists(dest_path):
+            old_path = dest_path + '.old'
+            os.replace(dest_path, old_path)
         # Atomic promote — between this point and the next line, dest_path
         # either stays absent or contains the complete tempfile bytes;
         # never a half-written body.
@@ -442,7 +452,16 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
                 os.remove(dest_path)
             except OSError:
                 pass
+            if old_path:
+                os.replace(old_path, dest_path)
+                old_path = None
             return False
+        if old_path:
+            try:
+                os.remove(old_path)
+            except OSError:
+                pass
+            old_path = None
         logger.debug(f"Downloaded image: {dest_path}")
         return True
     except Exception as e:
@@ -459,6 +478,12 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None):
         if tmp_path is not None:
             try:
                 os.remove(tmp_path)
+            except OSError:
+                pass
+        if old_path is not None:
+            # Failed between moving the old file aside and finishing: put it back.
+            try:
+                os.replace(old_path, dest_path)
             except OSError:
                 pass
 

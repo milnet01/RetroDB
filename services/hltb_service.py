@@ -61,6 +61,10 @@ class NoHLTBMatch(HLTBError):
     status_code = 404
 
 
+class HLTBNotAnswering(HLTBError):
+    status_code = 503
+
+
 class MissingPlaytime(HLTBError):
     status_code = 400
 
@@ -207,7 +211,7 @@ class HLTBLookup:
         Raises GameNotFound if the game row doesn't exist.
         Raises NoHLTBMatch if HLTB has no match for the search title.
         """
-        from scraper.hltb_lookup import lookup_playtime, release_year
+        from scraper.hltb_lookup import HLTBUnavailable, lookup_playtime, release_year
 
         game = query("""
             SELECT g.*, s.folder AS system_folder
@@ -222,9 +226,12 @@ class HLTBLookup:
         title = search_title or game['title']
         alt_titles = extract_alt_titles(game.get('alternate_titles'))
 
-        result = lookup_playtime(title, game['system_folder'],
-                                 year=release_year(game.get('release_date')),
-                                 alternate_titles=alt_titles)
+        try:
+            result = lookup_playtime(title, game['system_folder'],
+                                     year=release_year(game.get('release_date')),
+                                     alternate_titles=alt_titles, raise_unavailable=True)
+        except HLTBUnavailable:
+            raise HLTBNotAnswering(_('HowLongToBeat is not answering. Try again later.')) from None
 
         if not result:
             raise NoHLTBMatch(_('No HLTB match found for "%(title)s"') % {'title': title})
@@ -266,7 +273,7 @@ class HLTBLookup:
         Raises HLTBError(400) if no search query is provided.
         Raises NoHLTBMatch if HLTB has no match.
         """
-        from scraper.hltb_lookup import lookup_playtime
+        from scraper.hltb_lookup import HLTBUnavailable, lookup_playtime
 
         q = str(search_query or '').strip()
         if not q:
@@ -294,8 +301,11 @@ class HLTBLookup:
         folder = (str(system_folder) if system_folder is not None else '').strip() or 'ps4'
         year_str = (str(year) if year is not None else '').strip() or None
 
-        result = lookup_playtime(q, folder, year=year_str,
-                                 alternate_titles=alts or None)
+        try:
+            result = lookup_playtime(q, folder, year=year_str,
+                                     alternate_titles=alts or None, raise_unavailable=True)
+        except HLTBUnavailable:
+            raise HLTBNotAnswering(_('HowLongToBeat is not answering. Try again later.')) from None
 
         if not result:
             raise NoHLTBMatch(_('No HLTB match found for "%(query)s"') % {'query': q})

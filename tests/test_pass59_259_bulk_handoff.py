@@ -26,7 +26,7 @@ def test_a_replaced_worker_does_not_count_its_game_in_flight(db_path):
     job.game_ids = [1]
     job.scrape_mode = 'full_rescrape'
 
-    def swap_during_the_search(title, system_name, system_folder):
+    def swap_during_the_search(title, system_name, system_folder, **_kwargs):
         with job._lock:              # a swap that gave up waiting for this worker
             job.reset()
             job.job_id, job.running = 'new', True

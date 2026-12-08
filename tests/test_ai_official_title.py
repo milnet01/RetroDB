@@ -134,7 +134,6 @@ def _stub_provider(monkeypatch, reply):
     import scraper.scrape_ai as scrape_ai
     monkeypatch.setattr(scrape_ai, '_get_active_provider',
                         lambda: {'provider': 'claude', 'api_key': 'k', 'model': 'm'})
-    monkeypatch.setattr(scrape_ai, 'rate_limit', lambda **k: None)
     monkeypatch.setattr(scrape_ai, '_call_claude', lambda *a, **k: json.dumps(reply))
 
 

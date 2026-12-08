@@ -18,7 +18,7 @@ import time
 
 import config
 from scraper import service_limits
-from scraper.base_scraper import http_post, rate_limit, safe_json
+from scraper.base_scraper import http_post, safe_json
 
 logger = logging.getLogger(__name__)
 
@@ -402,9 +402,13 @@ def _get_active_provider():
         if not api_key:
             return None
 
-        # Fall back to default model if none selected
-        if not model:
-            provider_info = PROVIDERS.get(provider, {})
+        # Fall back to the default when none is saved, or the saved one is no
+        # longer offered: a model dropped from the list may answer every call
+        # with an error until the settings are saved again (A09a#5).
+        provider_info = PROVIDERS.get(provider, {})
+        if not model or model not in provider_info.get('models', {}):
+            if model:
+                logger.warning(f"AI model {model!r} is not offered for {provider}; using the default")
             model = provider_info.get('default_model', '')
 
         # Gemini GCP project ID for billing (optional)
@@ -1077,14 +1081,9 @@ def _parse_ai_response(raw_text):
         pass
 
     # Try to find JSON object in text
-    match = re.search(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', text, re.DOTALL)
-    if match:
-        try:
-            data = json.loads(match.group())
-            if isinstance(data, dict):
-                return _validate_all_fields(data)
-        except json.JSONDecodeError:
-            pass
+    data = _json_object(text)
+    if data:
+        return _validate_all_fields(data)
 
     logger.warning(f"Failed to parse AI response as JSON: {text[:200]}")
     return {}
@@ -1402,7 +1401,7 @@ def _parse_sales(raw_text, title):
 
 
 def get_game_details(game_id, title, system_name, system_folder=None, existing_metadata=None,
-                     only_fields=None):
+                     only_fields=None, raise_on_failure=False):
     """Fetch AI-generated metadata for a game.
 
     Args:
@@ -1413,6 +1412,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         existing_metadata: Dict of current field values (to determine gaps)
         only_fields: Columns the AI may be asked about ('title' for the
             official name); None asks about every field
+        raise_on_failure: Raise ConnectionError when no call was answered and
+            the provider is not stopped (service_limits), so a circuit
+            breaker can skip a provider that is down (A09a#2)
 
     Returns:
         dict of metadata fields filled by AI, or None on failure.
@@ -1493,7 +1495,6 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         # for pays for no searches.
         search = (can_search and provider == 'claude'
                   and bool(_SEARCHED_FIELDS & set(missing_fields)))
-        rate_limit(delay=1.0)
         raw_text = call_fn(prompt, api_key, model, **kwargs, **({'web_search': True} if search else {}))
         if raw_text:
             answered = True
@@ -1513,7 +1514,6 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         result.pop('old_title_region', None)
 
     if ask_sales:
-        rate_limit(delay=1.0)
         raw_text = call_fn(_sales_prompt(title, system_name, can_search), api_key, model,
                            **kwargs, **({'web_search': True} if can_search and provider == 'claude' else {}))
         if raw_text:
@@ -1524,6 +1524,8 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         missing_fields.append('units_sold')
 
     if not answered:
+        if raise_on_failure and not service_limits.stopped(provider):
+            raise ConnectionError(f"AI provider {provider} did not answer")
         return None
 
     if result:
@@ -1599,12 +1601,19 @@ def _json_object(raw_text):
     try:
         data = json.loads(text)
     except json.JSONDecodeError:
-        match = re.search(r'\{.*\}', text, re.DOTALL)
-        if not match:
-            return None
-        try:
-            data = json.loads(match.group())
-        except json.JSONDecodeError:
+        # Words around the JSON may hold braces of their own: try each
+        # opening brace until an object parses.
+        decoder = json.JSONDecoder()
+        data = None
+        for start in (m.start() for m in re.finditer(r'\{', text)):
+            try:
+                found, _ = decoder.raw_decode(text, start)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(found, dict):
+                data = found
+                break
+        if data is None:
             return None
     return data if isinstance(data, dict) else None
 
@@ -1636,7 +1645,6 @@ def summarize_version_differences(system_name, versions):
     kwargs = {}
     if provider_config.get('project_id'):
         kwargs['project_id'] = provider_config['project_id']
-    rate_limit(delay=1.0)
     raw_text = call_fn(_build_versions_prompt(system_name, versions),
                        provider_config['api_key'], provider_config['model'], **kwargs)
     result = _parse_differences(raw_text)

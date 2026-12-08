@@ -69,8 +69,9 @@ def test_esde_full_path_match_beats_earlier_filename_match(monkeypatch):
     monkeypatch.setattr(scrape_esde, 'parse_gamelist_xml', lambda p: list(games))
     got = scrape_esde.fetch_esde_game_details('./Game B/disc1.chd', 'psx')
     assert got['name'] == 'Game B'
-    # A bare filename still finds the first holder of that name.
-    assert scrape_esde.fetch_esde_game_details('disc1.chd', 'psx')['name'] == 'Game A'
+    # A bare filename shared by two rows is ambiguous: no row (A09a#4).
+    assert scrape_esde.fetch_esde_game_details('disc1.chd', 'psx') is None
+    assert scrape_esde.fetch_esde_game_details('./Game A/disc1.chd', 'psx')['name'] == 'Game A'
     assert got['players'] == ''
 
 

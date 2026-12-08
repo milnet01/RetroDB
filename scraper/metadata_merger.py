@@ -363,7 +363,8 @@ def _fill_regional_dates(metadata, found, label, result):
 # TGDB METADATA APPLICATION
 # =============================================================================
 
-def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=False):
+def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=False,
+                           media_force=False):
     """Apply TGDB data to metadata dict"""
     from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image
 
@@ -440,7 +441,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if not metadata['boxart']:
         boxart_url = tgdb_data.get('boxart_url')
         if boxart_url:
-            filename = download_tgdb_image(db_game_id, boxart_url, 'boxart')
+            filename = download_tgdb_image(db_game_id, boxart_url, 'boxart', overwrite=media_force)
             if filename:
                 metadata['boxart'] = filename
                 metadata['_boxart_source'] = 'tgdb'
@@ -450,7 +451,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if _wants(metadata, 'boxart_back'):
         back_url = tgdb_data.get('boxart_back_url')
         if back_url:
-            filename = download_tgdb_image(db_game_id, back_url, 'boxart_back', suffix='_back')
+            filename = download_tgdb_image(db_game_id, back_url, 'boxart_back', suffix='_back', overwrite=media_force)
             if filename:
                 metadata['boxart_back'] = filename
                 result['filled_fields'].append('boxart_back (TGDB)')
@@ -469,7 +470,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
             # the dedup (return None) when the name collides with an existing
             # shot, so a same-name re-download is never treated as a duplicate
             # and deleted — preserving the old `if filename in existing: continue`.
-            fn = download_tgdb_image(db_game_id, url, 'screenshots', suffix=suffix)
+            fn = download_tgdb_image(db_game_id, url, 'screenshots', suffix=suffix, overwrite=media_force)
             return fn if (fn and fn not in existing_screenshots) else None
 
         _jobs = [
@@ -489,7 +490,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if not metadata['fanart']:
         fanart_urls = tgdb_data.get('fanart_urls', [])
         if fanart_urls:
-            filename = download_tgdb_image(db_game_id, fanart_urls[0], 'fanart', suffix='_fanart')
+            filename = download_tgdb_image(db_game_id, fanart_urls[0], 'fanart', suffix='_fanart', overwrite=media_force)
             if filename:
                 metadata['fanart'] = filename
                 result['filled_fields'].append('fanart (TGDB)')
@@ -498,7 +499,7 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if _wants(metadata, 'game_logo'):
         logo_urls = tgdb_data.get('logo_urls', [])
         if logo_urls:
-            filename = download_tgdb_image(db_game_id, logo_urls[0], 'game_logo', suffix='_logo')
+            filename = download_tgdb_image(db_game_id, logo_urls[0], 'game_logo', suffix='_logo', overwrite=media_force)
             if filename:
                 metadata['game_logo'] = filename
                 result['filled_fields'].append('game_logo (TGDB)')

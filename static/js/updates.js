@@ -225,10 +225,18 @@
     function waitForRestart(current) {
         const overlay = document.createElement('div');
         overlay.className = 'update-overlay';
+        // It covers the page while the server restarts: a dialog that holds focus
+        overlay.setAttribute('role', 'alertdialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'updateOverlayMsg');
+        overlay.tabIndex = -1;
         const msg = document.createElement('p');
         msg.textContent = t('Installing the update and restarting RetroDB…');
+        msg.id = 'updateOverlayMsg';
         overlay.append(msg);
         document.body.append(overlay);
+        if (window.ModalFocusTrap) ModalFocusTrap.activate(overlay, document.activeElement, {autoFocus: false});
+        overlay.focus();
 
         const started = Date.now();
         let wentDown = false;

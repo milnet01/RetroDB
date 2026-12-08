@@ -351,7 +351,8 @@ class ScraperManager:
         pass
 
     def search_games(self, title, system_name=None, system_folder=None, limit=10,
-                     deadline=None, late=None):
+                     deadline=None, late=None, sources=None, searched_empty=None,
+                     mobygames_when=None):
         """
         Search games using ALL available sources simultaneously
         Shows results from TheGamesDB, IGDB, ES-DE, RAWG, and ScreenScraper so user can choose
@@ -360,6 +361,14 @@ class ScraperManager:
         each source still searching to the list `late`; its results are
         dropped, though the source still spends its request allowance. None
         waits for every source (PASS-59-387).
+
+        `sources` names the sources to ask ('esde', 'tgdb', 'igdb', 'rawg',
+        'screenscraper', 'mobygames'); None asks every enabled one.
+        `searched_empty`, a list, gets the name of each source that was asked
+        and answered with nothing, so a later search for the same title can
+        skip it. `mobygames_when` asks MobyGames only after the others, and
+        only when it returns True for their results (priority boost
+        included); None asks it with the rest.
         """
         all_results = []
 
@@ -368,6 +377,16 @@ class ScraperManager:
 
         logger.info(f"Searching for: '{title}' on system: {system_name} (folder: {system_folder})")
         logger.info(f"Enabled scrapers: {enabled}")
+
+        def _note(name, found):
+            # A source asked that answered with nothing. Only sources whose
+            # search raises on a failure are noted: TheGamesDB, MobyGames and
+            # ScreenScraper answer a failure as they answer "nothing found", so
+            # noting them would skip a source that merely failed (PASS-59-694).
+            if name not in ('esde', 'igdb', 'rawg'):
+                return
+            if not found and searched_empty is not None:
+                searched_empty.append(name)
 
         # Each source below is a self-contained worker that returns its list of
         # normalised candidates (or [] on failure — every worker swallows and
@@ -387,6 +406,7 @@ class ScraperManager:
             if ESDE_AVAILABLE and enabled.get('esde', True) and system_folder:
                 try:
                     esde_results = search_esde(title, system_folder, limit)
+                    _note('esde', esde_results)
                     if esde_results:
                         logger.info(f"ES-DE found {len(esde_results)} results")
                         # ES-DE results already have score calculated; store as
@@ -403,6 +423,7 @@ class ScraperManager:
             if enabled.get('tgdb', True):
                 try:
                     tgdb_results = _tgdb_breaker(search_tgdb)(title, system_name, limit)
+                    _note('tgdb', tgdb_results)
                     if tgdb_results:
                         logger.info(f"TheGamesDB found {len(tgdb_results)} results")
                         for result in tgdb_results:
@@ -421,6 +442,7 @@ class ScraperManager:
             if enabled.get('igdb', True):
                 try:
                     igdb_results = _igdb_breaker(search_igdb)(title, system_name, limit)
+                    _note('igdb', igdb_results)
                     if igdb_results:
                         logger.info(f"IGDB found {len(igdb_results)} results")
                         for result in igdb_results:
@@ -439,6 +461,7 @@ class ScraperManager:
             if RAWG_AVAILABLE and enabled.get('rawg', True):
                 try:
                     rawg_results = _rawg_breaker(search_rawg)(title, system_folder, limit)
+                    _note('rawg', rawg_results)
                     if rawg_results:
                         logger.info(f"RAWG found {len(rawg_results)} results")
                         for result in rawg_results:
@@ -457,6 +480,7 @@ class ScraperManager:
             if enabled.get('mobygames', True) and get_api_key('mobygames_apikey'):
                 try:
                     moby_results = _mobygames_breaker(search_mobygames)(title, system_folder, limit)
+                    _note('mobygames', moby_results)
                     for result in moby_results:
                         result['score'] = calculate_mobygames_score(result, title)
                     results = moby_results
@@ -496,6 +520,7 @@ class ScraperManager:
                             ss_username, ss_password,
                             ss_devid, ss_devpassword
                         )
+                        _note('screenscraper', ss_results)
                         if ss_results:
                             logger.info(f"ScreenScraper found {len(ss_results)} results")
                             for result in ss_results:
@@ -514,44 +539,7 @@ class ScraperManager:
                     logger.error(traceback.format_exc())
             return results
 
-        # Canonical order preserved on reassembly (ES-DE, TGDB, IGDB, RAWG, SS).
-        _source_workers = [
-            ('esde', _src_esde),
-            ('tgdb', _src_tgdb),
-            ('igdb', _src_igdb),
-            ('rawg', _src_rawg),
-            ('screenscraper', _src_screenscraper),
-            ('mobygames', _src_mobygames),
-        ]
-        _results_by_name = {}
-        _ex = ThreadPoolExecutor(max_workers=len(_source_workers),
-                                 thread_name_prefix='src-search')
-        try:
-            _future_to_name = {_ex.submit(fn): name for name, fn in _source_workers}
-            try:
-                for _fut in as_completed(_future_to_name, timeout=deadline):
-                    _name = _future_to_name[_fut]
-                    try:
-                        _results_by_name[_name] = _fut.result()
-                    except Exception as e:
-                        # Workers already swallow their own errors; this is a
-                        # belt-and-braces guard so one crashing source can't sink
-                        # the whole search.
-                        logger.error(f"{_name} search worker crashed: {e}")
-                        _results_by_name[_name] = []
-            except TimeoutError:
-                _missed = [n for n, _ in _source_workers if n not in _results_by_name]
-                logger.info(f"Search answered after {deadline}s without: {', '.join(_missed)}")
-                if late is not None:
-                    late.extend(_missed)
-        finally:
-            # With a deadline, a late source finishes in the background and
-            # its answer is dropped.
-            _ex.shutdown(wait=deadline is None, cancel_futures=True)
-        for _name, _ in _source_workers:
-            all_results.extend(_results_by_name.get(_name, []))
-
-        # Load priority settings and apply priority boost
+        # Load priority settings for the priority boost
         priority = load_scraper_priority()
         source_map = {
             'esde': 'esde',
@@ -563,17 +551,77 @@ class ScraperManager:
             'ai': 'ai'
         }
 
-        # Apply priority boost (higher priority = higher boost)
-        # Each priority position adds 10 points (max 50 for first position)
-        # With sort-by-score-only in bulk scrape, this is the sole mechanism for
-        # scraper preference — meaningful enough to break ties, not override better matches
-        for result in all_results:
-            result_source = result.get('source', '')
-            for idx, prio_key in enumerate(priority):
-                if source_map.get(prio_key) == result_source:
-                    priority_boost = (len(priority) - idx) * 10  # First = 50, second = 40, etc.
-                    result['score'] = result.get('score', 0) + priority_boost
-                    break
+        def _boost(results):
+            # Apply priority boost (higher priority = higher boost)
+            # Each priority position adds 10 points (max 50 for first position)
+            # With sort-by-score-only in bulk scrape, this is the sole mechanism for
+            # scraper preference — meaningful enough to break ties, not override better matches
+            for result in results:
+                result_source = result.get('source', '')
+                for idx, prio_key in enumerate(priority):
+                    if source_map.get(prio_key) == result_source:
+                        priority_boost = (len(priority) - idx) * 10  # First = 50, second = 40, etc.
+                        result['score'] = result.get('score', 0) + priority_boost
+                        break
+
+        # Canonical order preserved on reassembly (ES-DE, TGDB, IGDB, RAWG, SS).
+        _source_workers = [
+            ('esde', _src_esde),
+            ('tgdb', _src_tgdb),
+            ('igdb', _src_igdb),
+            ('rawg', _src_rawg),
+            ('screenscraper', _src_screenscraper),
+            ('mobygames', _src_mobygames),
+        ]
+        if sources is not None:
+            _source_workers = [(n, fn) for n, fn in _source_workers if n in sources]
+        # MobyGames' pace is the slowest, so with `mobygames_when` it waits for
+        # the others and is asked only when they found no good match (PF02#5).
+        _moby_later = mobygames_when is not None
+        _first = [(n, fn) for n, fn in _source_workers
+                  if not (_moby_later and n == 'mobygames')]
+        _results_by_name = {}
+        _started = time.monotonic()
+
+        def _collect(workers, timeout):
+            _future_to_name = {_ex.submit(fn): name for name, fn in workers}
+            try:
+                for _fut in as_completed(_future_to_name, timeout=timeout):
+                    _name = _future_to_name[_fut]
+                    try:
+                        _results_by_name[_name] = _fut.result()
+                    except Exception as e:
+                        # Workers already swallow their own errors; this is a
+                        # belt-and-braces guard so one crashing source can't sink
+                        # the whole search.
+                        logger.error(f"{_name} search worker crashed: {e}")
+                        _results_by_name[_name] = []
+                    _boost(_results_by_name[_name])
+            except TimeoutError:
+                _missed = [n for n, _ in workers if n not in _results_by_name]
+                logger.info(f"Search answered after {deadline}s without: {', '.join(_missed)}")
+                if late is not None:
+                    late.extend(_missed)
+
+        _ex = ThreadPoolExecutor(max_workers=max(len(_source_workers), 1),
+                                 thread_name_prefix='src-search')
+        try:
+            _collect(_first, deadline)
+            _moby = [(n, fn) for n, fn in _source_workers if n == 'mobygames']
+            if _moby_later and _moby:
+                _found = [r for n, _ in _first for r in _results_by_name.get(n, [])]
+                if mobygames_when(_found):
+                    _left = (None if deadline is None
+                             else max(0.0, deadline - (time.monotonic() - _started)))
+                    _collect(_moby, _left)
+                else:
+                    logger.info("MobyGames not asked: another source found a good match")
+        finally:
+            # With a deadline, a late source finishes in the background and
+            # its answer is dropped.
+            _ex.shutdown(wait=deadline is None, cancel_futures=True)
+        for _name, _ in _source_workers:
+            all_results.extend(_results_by_name.get(_name, []))
 
         # Sort by score (keeps best matches at top, with priority boost applied)
         all_results.sort(key=lambda x: x.get('score', 0), reverse=True)

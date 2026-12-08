@@ -138,6 +138,8 @@ def api_bulk_scrape():
             automatic_pick=True,
         )
 
+        if result.get('no_source'):
+            return error(_('No source answered. Try again later.'), code=503)
         if result.get('success'):
             return success(
                 updated=True,

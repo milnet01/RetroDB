@@ -135,8 +135,8 @@ def _tgdb_request(url, params=None, timeout=30):
                             _key_spent(key_type,
                                        int(data.get('allowance_refresh_timer') or _KEY_RECHECK_SECONDS),
                                        service_limits.LIMIT_REACHED, keys_to_try)
-            except Exception:
-                pass
+            except (TypeError, ValueError) as e:
+                logger.warning(f"TGDB allowance reply unreadable, limit tracking skipped: {e}")
             return response
         elif response.status_code in (403, 429):
             logger.warning(f"TGDB {key_type} key returned {response.status_code}, trying next key...")
@@ -621,7 +621,7 @@ def _search_platform(title, system_name, system_id, limit):
 
                 logger.info(f"TGDB found {len(results)} results")
                 return results
-        elif response:
+        elif response is not None:
             logger.warning(f"TGDB API returned status {response.status_code}")
         else:
             logger.warning("TGDB API request failed (no keys available)")
@@ -1074,7 +1074,7 @@ def fetch_platform_images(platform_id):
 # IMAGE DOWNLOAD
 # =============================================================================
 
-def _download_tgdb_image(db_game_id, image_url, image_type, suffix=''):
+def _download_tgdb_image(db_game_id, image_url, image_type, suffix='', overwrite=False):
     """Download a TGDB image to IMAGE_PATH/<image_type>/.
 
     Pass 40.7 — delegates the actual fetch to base_scraper.download_image,
@@ -1113,7 +1113,8 @@ def _download_tgdb_image(db_game_id, image_url, image_type, suffix=''):
         # download_image: SSRF-gated, redirect-validated, size-capped,
         # auto-finalizes (format normalize + responsive variants).
         screenshot_of = db_game_id if image_type == 'screenshots' else None
-        if download_image(image_url, local_path, timeout=30, screenshot_of=screenshot_of):
+        if download_image(image_url, local_path, timeout=30, screenshot_of=screenshot_of,
+                          overwrite=overwrite):
             logger.info(f"Downloaded {image_type} for game {db_game_id}: {filename}")
             return filename
         return None

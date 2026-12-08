@@ -19,7 +19,9 @@
 
     // Fold one string for matching: lower case, accents removed.
     function fold(s) {
-        return s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+        // Only the accents of Latin, Greek and Cyrillic letters go; the marks that
+        // make kana voiced are part of the letter.
+        return s.normalize('NFD').replace(/(?<=[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}]\p{M}*)\p{M}/gu, '').toLowerCase();
     }
 
     // Fold a text node's text, keeping where each folded character came from,
@@ -113,7 +115,8 @@
 
         function run() {
             const query = fold(input.value.trim());
-            const words = query.length >= MIN_LENGTH ? query.split(/\s+/).filter(Boolean) : [];
+            const minLength = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(query) ? 1 : MIN_LENGTH;
+            const words = query.length >= minLength ? query.split(/\s+/).filter(Boolean) : [];
             const has = text => words.every(w => text.includes(w));
             let found = 0;
             for (const s of sections) {

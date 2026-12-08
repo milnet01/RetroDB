@@ -14,6 +14,9 @@
 from scraper import service_limits
 import os
 import json
+import hashlib
+import threading
+import time
 import urllib.request
 import urllib.error
 import requests
@@ -297,6 +300,7 @@ def api_save_api_keys():
 
     # New keys may be what a stopped service was waiting for.
     service_limits.clear_stops()
+    clear_status_cache()
 
     # Merge, so a key this form does not post (removebg_api_key) survives.
     if not isinstance(existing.get('api_keys'), dict):
@@ -312,10 +316,56 @@ def api_save_api_keys():
     return success(message='API keys saved')
 
 
+# A status check spends the outside service's allowance (TheGamesDB) or a small
+# paid call (the AI), so a result is served again for this long. Saving keys
+# clears it; `?force=1` (the Settings "Check now" action) skips it.
+STATUS_CACHE_SECONDS = 600
+_status_cache = {}
+_status_cache_lock = threading.Lock()
+
+
+def clear_status_cache():
+    """Forget every stored status result, e.g. after the keys change."""
+    with _status_cache_lock:
+        _status_cache.clear()
+
+
+def _status_cache_key(scraper, api_keys):
+    """The scraper plus a fingerprint of the saved keys, so a changed key misses."""
+    blob = json.dumps(api_keys, sort_keys=True, default=str)
+    return (scraper, hashlib.sha256(blob.encode('utf-8')).hexdigest())
+
+
+def _is_settled(payload):
+    """A result worth keeping: not an internal error or a passing network fault."""
+    if not isinstance(payload, dict) or 'error' in payload:
+        return False
+    reason = str(payload.get('reason') or '')
+    return not reason.startswith(('Connection', 'Timeout', 'Error:', 'HTTP 5'))
+
+
 @scraper_bp.route('/api/check-scraper/<scraper>')
 @admin_required
 def api_check_scraper(scraper):
-    """Check if a scraper API is online"""
+    """Check if a scraper API is online, reusing a result under ten minutes old."""
+    force = request.args.get('force') in ('1', 'true')
+    key = _status_cache_key(scraper, get_saved_api_keys())
+    now = time.time()
+    if not force:
+        with _status_cache_lock:
+            hit = _status_cache.get(key)
+        if hit and now - hit[0] < STATUS_CACHE_SECONDS:
+            return jsonify({**hit[1], 'cached': True, 'checked_at': int(hit[0])})
+    response = _check_scraper_live(scraper)
+    payload = response.get_json(silent=True)
+    if _is_settled(payload):
+        with _status_cache_lock:
+            _status_cache[key] = (now, payload)
+    return response
+
+
+def _check_scraper_live(scraper):
+    """One live call to the scraper's own service."""
     # Get API keys from saved settings
     api_keys = get_saved_api_keys()
     

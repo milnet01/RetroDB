@@ -61,7 +61,7 @@ from scraper.metadata_normalizer import (
     normalize_title,
     normalize_esrb_rating,
 )
-from scraper.match_scorer import MIN_TITLE_SCORE, calculate_title_match_score
+from scraper.match_scorer import MIN_TITLE_SCORE, calculate_title_match_score, canonical_title
 from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
 from scraper.ss_regions import own_region as game_own_region
 from scraper.scrape_rawg import platform_id as rawg_platform_id
@@ -100,37 +100,33 @@ def _pick_best_fallback(results, game_title, min_title_score=MIN_TITLE_SCORE):
 
     best = None
     best_score = -1
+    best_name = ''
     for r in results:
         if r.get('platform_match') is False:
             continue
-        name = r.get('name', r.get('game_title', ''))
-        # ScreenScraper raw results use 'noms' list instead of 'name'
-        if not name and 'noms' in r:
-            noms = r.get('noms', [])
-            for region in ['us', 'eu', 'wor', 'ss']:
-                for item in noms:
-                    if isinstance(item, dict) and item.get('region', '').lower() == region and item.get('text'):
-                        name = item['text']
-                        break
-                if name:
-                    break
-            if not name and noms and isinstance(noms[0], dict):
-                name = noms[0].get('text', '')
-        score = calculate_title_match_score(name, game_title)
-        if score > best_score:
-            best_score = score
-            best = r
+        # Every regional name counts, as in calculate_ss_score: a ROM named
+        # by its Japanese title matches a record that also has a US name (A08#5).
+        for name in _result_names(r):
+            score = calculate_title_match_score(name, game_title)
+            if score > best_score:
+                best_score, best, best_name = score, r, name
     if best:
-        best_name = best.get('name', best.get('game_title', ''))
-        if not best_name and 'noms' in best:
-            noms = best.get('noms', [])
-            if noms and isinstance(noms[0], dict):
-                best_name = noms[0].get('text', '')
         if best_score < min_title_score:
             logger.info(f"  Rejecting fallback match '{best_name}' (title_score={best_score} < {min_title_score})")
             return None
         logger.info(f"  Best fallback match: '{best_name}' (title_score={best_score})")
     return best
+
+
+def _result_names(result):
+    """Every name a search result goes by: its own, or each regional name of
+    a raw ScreenScraper record ('noms')."""
+    name = result.get('name', result.get('game_title', ''))
+    if name or 'noms' not in result:
+        return [name]
+    names = [item['text'] for item in result.get('noms') or []
+             if isinstance(item, dict) and item.get('text')]
+    return names or ['']
 
 
 def _pick_best_secondary(candidates, target_title, min_title_score=100):
@@ -911,7 +907,8 @@ def _fallback_order(primary_source, sources_data, restrict_to_selected,
 
 def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
                    primary_source, system_folder, secondary_sources,
-                   restrict_to_selected, force_overwrite, c, only_source=None):
+                   restrict_to_selected, force_overwrite, c, only_source=None,
+                   searched_empty=None):
     """Fill still-empty metadata fields from secondary scrapers.
 
     Iterates the user's configured scraper priority (minus the primary and
@@ -997,6 +994,7 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
             'secondary_sources': secondary_sources or [],
             'user_ticked': restrict_to_selected,
             'api_keys': fallback_settings.get('api_keys', {}),
+            'searched_empty': searched_empty or {},
         }
         fetchable = [s for s in fallback_scrapers if s in _FALLBACK_FETCHERS]
         # One copied context per task: the progress tracker and step timer
@@ -1071,6 +1069,12 @@ def _fallback_id(source, label, lookup, search):
     picked = _secondary_for(source, lookup)
     if picked and picked['id']:
         return picked['id']
+    # The bulk search already asked this source for the same title and it
+    # had nothing: asking again would only spend a request (PF02#6).
+    empty_for = lookup.get('searched_empty', {}).get(source)
+    if empty_for is not None and canonical_title(empty_for) == canonical_title(title):
+        logger.info(f"{label} fallback: not asked again, nothing found for '{title}'")
+        return None
     match = _pick_best_fallback(search(), title)
     if match:
         logger.info(f"Found {label} match: {match.get('name')} (ID: {match.get('id')})")
@@ -1129,7 +1133,7 @@ def _fetch_rawg(lookup):
     logger.info(f"Trying RAWG fallback for: '{title}'")
     rawg_id = _fallback_id('rawg', 'RAWG', lookup,
                            lambda: search_rawg(title, lookup['system_folder'], limit=5))
-    return fetch_rawg(rawg_id) if rawg_id else None
+    return fetch_rawg(rawg_id, db_game_id=lookup['game_id']) if rawg_id else None
 
 
 def _fetch_mobygames(lookup):
@@ -1345,7 +1349,8 @@ def _apply_fallback(source, data, metadata, result, sources_data, db_game_id,
                     force_overwrite, fill_only=True)
         label = 'ES-DE'
     elif source == 'tgdb':
-        apply_tgdb_to_metadata(metadata, data, db_game_id, result, fill_only=True)
+        apply_tgdb_to_metadata(metadata, data, db_game_id, result, fill_only=True,
+                               media_force=force_overwrite)
         label = 'TheGamesDB'
     elif source == 'igdb':
         apply_igdb_to_metadata(metadata, data, db_game_id, result, fill_only=True,
@@ -1388,12 +1393,19 @@ def _run_ai_fallback(metadata, result, sources_data, db_game_id, lookup,
     # for the recovery window instead of hitting the API
     # on every gap-fill attempt.
     from scraper.scraper_manager import _ai_breaker
-    ai_data = _ai_breaker(fetch_ai_metadata)(
-        db_game_id, game_title, lookup['system_name'],
-        lookup['system_folder'], existing_metadata=ai_existing,
-        # Filled fields are not asked about: a gap-fill ignores those answers.
-        only_fields=[f for f in AI_FILLABLE_FIELDS if not ai_existing.get(f)] + ['title'],
-    )
+    try:
+        ai_data = _ai_breaker(fetch_ai_metadata)(
+            db_game_id, game_title, lookup['system_name'],
+            lookup['system_folder'], existing_metadata=ai_existing,
+            # Filled fields are not asked about: a gap-fill ignores those answers.
+            only_fields=[f for f in AI_FILLABLE_FIELDS if not ai_existing.get(f)] + ['title'],
+            # A provider that does not answer raises, so the breaker skips it
+            # for its recovery window (A09a#2); an open breaker raises too.
+            raise_on_failure=True,
+        )
+    except Exception as ai_error:
+        logger.warning(f"AI fallback skipped: {ai_error}")
+        return
     if ai_data:
         sources_data['ai'] = ai_data
         apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True)
@@ -1430,6 +1442,12 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
     Returns:
         dict with 'success', 'filled_fields', 'missing_fields'
     """
+    # A bulk search's note of each source it asked that found nothing
+    # (PF02#6): not a result to fetch, so the fallbacks get it apart.
+    searched_empty = {s['source']: s['searched_empty']
+                      for s in secondary_sources or [] if s.get('searched_empty')}
+    if searched_empty:
+        secondary_sources = [s for s in secondary_sources if not s.get('searched_empty')]
     conn = get_scraper_conn()
     c = conn.cursor()
 
@@ -1743,7 +1761,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                 tgdb_data = fetch_tgdb_extended(primary_id)
                 if tgdb_data:
                     sources_data['tgdb'] = tgdb_data
-                    apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result)
+                    apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result,
+                                           media_force=media_force)
                     result['sources_used'].append('TheGamesDB')
             except Exception as e:
                 logger.warning(f"Primary TGDB fetch/apply failed for {primary_id}: {e}; "
@@ -1765,7 +1784,7 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
         elif primary_source == 'rawg':
             try:
                 from scraper.scrape_rawg import get_game_details as fetch_rawg
-                rawg_data = fetch_rawg(primary_id)
+                rawg_data = fetch_rawg(primary_id, db_game_id=db_game_id)
                 if rawg_data:
                     sources_data['rawg'] = rawg_data
                     apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result,
@@ -1833,8 +1852,17 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                 metadata, result, sources_data, game, db_game_id,
                 primary_source, system_folder, secondary_sources,
                 restrict_to_selected, media_force, c, only_source=only_source,
+                searched_empty=searched_empty,
             )
         _use_esde_rating(metadata, result)
+
+        if not result['sources_used']:
+            # Every source failed or found nothing: what is saved below is
+            # only derived or guessed, so the game is not marked scraped and
+            # later runs still ask about it (A08#3).
+            logger.warning(f"No source answered for game {db_game_id}; not marked scraped")
+            mark_scraped = False
+            result['no_source'] = True
 
         # =============================================
         # DETECT ADDITIONAL METADATA
@@ -1971,7 +1999,7 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
         return result
 
     except Exception as e:
-        logger.error(f"Error applying hybrid metadata: {e}")
+        logger.exception(f"Error applying hybrid metadata: {e}")
         conn.rollback()
         result['success'] = False
         return result

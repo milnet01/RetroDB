@@ -333,6 +333,7 @@ def search_queries(game_title):
 
 def _search_once(sanitized_title, system_id, username, password, dev_id, dev_password):
     """One ScreenScraper search for one spelling; the list of games, or None."""
+    dev_id, dev_password = _usable_dev_creds(dev_id, dev_password)
     # Try with dev credentials first, then without if they fail
     for attempt, use_dev_creds in enumerate([(True, dev_id, dev_password), (False, None, None)]):
         use_dev, current_dev_id, current_dev_pass = use_dev_creds
@@ -379,14 +380,13 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
                     if "aucun jeu" in response_lower or "no game" in response_lower:
                         logger.info("ScreenScraper: No game found")
                         return None
-                    elif "quota" in response_lower or "maximum" in response_lower or "api fermé" in response_lower:
-                        logger.warning("ScreenScraper: API quota/rate limit reached")
-                        service_limits.stop(service_limits.SCREENSCRAPER, _LIMIT_RECHECK_SECONDS)
+                    elif _stop_on_quota_words(response_lower):
                         return None
                     elif "identifiants développeur" in response_lower or "developer" in response_lower:
                         # Dev credentials rejected - retry without them
                         if attempt == 0 and dev_id:
                             logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+                            service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
                             continue  # Try again without dev credentials
                         else:
                             logger.warning(f"ScreenScraper: Credentials error: {response_text[:100]}")
@@ -438,7 +438,7 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
                 else:
                     logger.info("ScreenScraper: No 'jeux' in response")
             else:
-                logger.warning(f"ScreenScraper API returned status {response.status_code}: {response.text[:200]}")
+                logger.warning(f"ScreenScraper API returned status {response.status_code}: {_body_start(response)}")
             
             return None
 
@@ -487,6 +487,7 @@ def get_game_info(rom_path, system_folder, username, password, dev_id=None, dev_
     if use_checksums and os.path.isfile(rom_path):
         checksums = calculate_checksums(rom_path)
     
+    dev_id, dev_password = _usable_dev_creds(dev_id, dev_password)
     # Try with dev credentials first, then without if they fail
     for attempt, use_dev_creds in enumerate([(True, dev_id, dev_password), (False, None, None)]):
         use_dev, current_dev_id, current_dev_pass = use_dev_creds
@@ -547,13 +548,12 @@ def get_game_info(rom_path, system_folder, username, password, dev_id=None, dev_
                     response_lower = response_text.lower()
                     # The search's rule (PASS-59-247): a reply in words
                     # naming a quota stops the service.
-                    if "quota" in response_lower or "maximum" in response_lower or "api fermé" in response_lower:
-                        logger.warning("ScreenScraper: API quota/rate limit reached")
-                        service_limits.stop(service_limits.SCREENSCRAPER, _LIMIT_RECHECK_SECONDS)
+                    if _stop_on_quota_words(response_lower):
                         return None
                     if "identifiants développeur" in response_lower or "developer" in response_lower:
                         if attempt == 0 and dev_id:
                             logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+                            service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
                             continue  # Try again without dev credentials
                         else:
                             logger.warning(f"ScreenScraper: Credentials error: {response_text[:100]}")
@@ -873,6 +873,8 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
             logger.warning(f"ScreenScraper API error: {response.status_code}")
             return None
 
+        if _stop_on_quota_words(_plain_text_reply(response)):
+            return None
         data = response.json()
         _note_account_limits(data)
 
@@ -936,6 +938,56 @@ def _auth_params(username, password, dev_id, dev_password):
     return params
 
 
+# Developer credentials the service refused are not sent again for an hour, or
+# until the keys are saved (service_limits.clear_stops), PASS-59-411 PF03a#9.
+_DEV_REJECTED = 'screenscraper_dev_rejected'
+_DEV_REJECTED_SECONDS = 3600
+
+
+def _dev_note(dev_id):
+    """The remembered-refusal note for this developer id, so a refusal of an
+    old id cannot hold back a new one saved meanwhile."""
+    import hashlib
+    return f"{_DEV_REJECTED}:{hashlib.sha256(str(dev_id).encode()).hexdigest()[:16]}"
+
+
+def _usable_dev_creds(dev_id, dev_password):
+    """The developer login, or none while a recent refusal is remembered."""
+    if dev_id and service_limits.remembered(_dev_note(dev_id)):
+        return None, None
+    return dev_id, dev_password
+
+
+def _stop_on_quota_words(response_lower):
+    """True, after stopping the service, when a plain-text reply names the
+    quota (PASS-59-247). Every reader of a reply shares this (A09b#3)."""
+    if response_lower and ("quota" in response_lower or "maximum" in response_lower
+                           or "api fermé" in response_lower):
+        logger.warning("ScreenScraper: API quota/rate limit reached")
+        service_limits.stop(service_limits.SCREENSCRAPER, _LIMIT_RECHECK_SECONDS)
+        return True
+    return False
+
+
+def _plain_text_reply(response):
+    """The lower-cased body of a 200 reply that is not JSON, else ''."""
+    text = (getattr(response, 'text', '') or '').strip()
+    if not text or text.startswith(('{', '[')):
+        return ''
+    return text.lower()
+
+
+def _body_start(response, limit=200):
+    """The first characters of a reply's body, reading no more than a chunk of
+    it: an error page can be any size (A09b#10)."""
+    try:
+        chunk = next(iter(response.iter_content(chunk_size=limit)), b'')
+        response.close()
+        return chunk.decode('utf-8', 'replace')[:limit]
+    except Exception:
+        return str(getattr(response, 'text', '') or '')[:limit]
+
+
 def _dev_creds_rejected(response):
     """True for ScreenScraper's plain-text refusal of the developer login."""
     if response is None or response.status_code not in (200, 401, 403):
@@ -950,10 +1002,12 @@ def _dev_creds_rejected(response):
 def _request_with_dev_fallback(url, username, password, dev_id, dev_password, extra):
     """One call, asked again without the developer login when the service
     refuses it, as the search does (A09b#2). A not-found is never retried."""
+    dev_id, dev_password = _usable_dev_creds(dev_id, dev_password)
     response = _ss_request_with_retry(
         url, _auth_params(username, password, dev_id, dev_password) + list(extra), timeout=60)
     if dev_id and dev_password and _dev_creds_rejected(response):
         logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+        service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
         response = _ss_request_with_retry(
             url, _auth_params(username, password, None, None) + list(extra), timeout=60)
     return response
@@ -962,6 +1016,8 @@ def _request_with_dev_fallback(url, username, password, dev_id, dev_password, ex
 def _jeu_from_reply(response):
     """A jeuInfos reply's game record, or None for anything else."""
     if response is None or response.status_code != 200:
+        return None
+    if _stop_on_quota_words(_plain_text_reply(response)):
         return None
     try:
         data = response.json()

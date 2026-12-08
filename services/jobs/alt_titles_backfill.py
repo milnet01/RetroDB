@@ -202,14 +202,16 @@ class AltTitlesBackfillJob:
                             except (ValueError, TypeError):
                                 existing = []
 
-                        # Unified search — returns results from every enabled
-                        # scraper, already sorted by score. IGDB + ScreenScraper
-                        # both carry alt titles in their result dicts.
+                        # Unified search over IGDB and ScreenScraper, the two
+                        # sources whose results carry alt titles, already
+                        # sorted by score.
                         results = scraper_manager.search_games(
                             game['title'],
                             system_name=game.get('system_name'),
                             system_folder=game.get('system_folder'),
                             limit=5,
+                            # Only these two carry alternate titles (PF02#3).
+                            sources=('igdb', 'screenscraper'),
                         )
 
                         if not results:

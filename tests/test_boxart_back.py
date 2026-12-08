@@ -100,7 +100,7 @@ def test_tgdb_front_and_back(monkeypatch, sides, front, back):
 def test_tgdb_back_is_downloaded(monkeypatch):
     saved = []
     monkeypatch.setattr('scraper.scrape_thegamesdb._download_tgdb_image',
-                        lambda gid, url, kind, suffix='': saved.append((url, kind, suffix)) or f'{gid}_tgdb{suffix}.webp')
+                        lambda gid, url, kind, suffix='', overwrite=False: saved.append((url, kind, suffix)) or f'{gid}_tgdb{suffix}.webp')
     metadata = _metadata(boxart='b', fanart='f', game_logo='l', boxart_back=None)
     metadata_merger.apply_tgdb_to_metadata(
         metadata, {'boxart_back_url': 'http://cdn/back.jpg'}, 3, {'filled_fields': []})

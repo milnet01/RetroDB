@@ -31,6 +31,16 @@ from services.jobs.base import (
 
 logger = logging.getLogger(__name__)
 
+def N_(message):
+    """Mark a message for the catalog; it is translated when shown."""
+    return message
+
+
+# HowLongToBeat not answering for this many games in a row ends the run.
+_UNREACHABLE_LIMIT = 3
+_UNREACHABLE_MESSAGE = N_('HowLongToBeat is not answering, so the lookup was stopped. '
+                          'Try again later.')
+
 # classify_match's verdict -> hltb_pending_matches.reason
 _QUEUE_REASONS = {
     'queue_platform': 'wrong_platform',
@@ -178,13 +188,24 @@ class HLTBBulkLookupJob:
                 'current_system': self.current_system,
                 'confidence_threshold': self.confidence_threshold,
                 'only_missing': self.only_missing,
-                'error': self.error_message,
+                'error': self._shown_error(),
             }
+
+    def _shown_error(self):
+        """The error text, in the reader's language where it is a marked message."""
+        message = self.error_message
+        if message != _UNREACHABLE_MESSAGE:
+            return message
+        from flask import has_request_context
+        if not has_request_context():
+            return message
+        from flask_babel import gettext
+        return gettext(message)
 
     def _worker(self):
         persist_id = None
         try:
-            from scraper.hltb_lookup import lookup_playtime, release_year
+            from scraper.hltb_lookup import HLTBUnavailable, lookup_playtime, release_year
 
             conn = _get_conn()
             c = conn.cursor()
@@ -222,6 +243,7 @@ class HLTBBulkLookupJob:
 
             write_conn = _get_conn()
             last_persist = time.time()
+            unreachable_run = 0  # games in a row HLTB did not answer for
 
             try:
                 for i, game in enumerate(games):
@@ -258,12 +280,28 @@ class HLTBBulkLookupJob:
 
                         alt_titles = _extract_alt_titles_list(game.get('alternate_titles'))
 
-                        result = lookup_playtime(
-                            game['title'],
-                            system_folder=game.get('system_folder'),
-                            year=release_year(game.get('release_date')),
-                            alternate_titles=alt_titles or None,
-                        )
+                        try:
+                            result = lookup_playtime(
+                                game['title'],
+                                system_folder=game.get('system_folder'),
+                                year=release_year(game.get('release_date')),
+                                alternate_titles=alt_titles or None,
+                                raise_unavailable=True,
+                            )
+                        except HLTBUnavailable:
+                            # Down is not "no match": the game is not counted
+                            # as unmatched, and a run of them ends the job.
+                            if service_limits.stopped(service_limits.HOWLONGTOBEAT):
+                                break
+                            unreachable_run += 1
+                            with self._lock:
+                                self.failed_count += 1
+                            if unreachable_run >= _UNREACHABLE_LIMIT:
+                                with self._lock:
+                                    self.error_message = _UNREACHABLE_MESSAGE
+                                break
+                            continue
+                        unreachable_run = 0
 
                         # Every game after this would come back empty unasked.
                         if service_limits.stopped(service_limits.HOWLONGTOBEAT):
@@ -362,6 +400,8 @@ class HLTBBulkLookupJob:
                 self.completed = True
                 self.running = False
                 final_status = resolve_terminal_status(self.cancelled)
+                if self.error_message == _UNREACHABLE_MESSAGE:
+                    final_status = 'failed'
                 logger.info(
                     f"HLTB bulk done: {self.auto_applied_count} auto-applied, "
                     f"{self.queued_count} queued for review, "
@@ -370,7 +410,9 @@ class HLTBBulkLookupJob:
             release_singleton_fd(self)
 
             if persist_id:
-                persist_job_complete(persist_id, status=final_status)
+                persist_job_complete(
+                    persist_id, status=final_status,
+                    error=(_UNREACHABLE_MESSAGE if final_status == 'failed' else None))
 
         except Exception as e:
             logger.error(f"HLTB bulk error: {e}", exc_info=True)

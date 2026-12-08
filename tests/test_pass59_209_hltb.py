@@ -305,7 +305,8 @@ class TestBulkJob:
         from services.jobs.hltb_bulk import HLTBBulkLookupJob
         calls = []
 
-        def lookup(title, system_folder=None, year=None, alternate_titles=None):
+        def lookup(title, system_folder=None, year=None, alternate_titles=None,
+                   raise_unavailable=False):
             calls.append((title, year))
             return results.get(title)
 
@@ -376,7 +377,8 @@ class TestSearchAlternates:
                         alternate_titles='[{"title": "Sonic 3"}]')
         seen = {}
 
-        def lookup(title, system_folder=None, year=None, alternate_titles=None):
+        def lookup(title, system_folder=None, year=None, alternate_titles=None,
+                   raise_unavailable=False):
             seen['alts'] = alternate_titles
             return {'game_id': 1, 'match_name': title, 'match_confidence': 100}
 

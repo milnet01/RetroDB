@@ -42,7 +42,7 @@ def _connect(path):
 def test_bulk_scrape_searches_by_filename_title(db_path, scrape_mode):
     searched = []
 
-    def fake_search(title, system_name, system_folder):
+    def fake_search(title, system_name, system_folder, **_kwargs):
         searched.append(title)
         return []
 

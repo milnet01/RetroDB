@@ -166,7 +166,7 @@ def test_library_load_has_its_own_timeout():
 
 def test_versions_count_follows_a_removed_card():
     src = read_source('static/js/versions.js')
-    after = src[src.index('card.remove();'):][:200]
+    after = src[src.index('card.remove()'):][:200]
     assert 'showCount(' in after
 
 

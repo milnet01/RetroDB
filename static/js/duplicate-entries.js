@@ -72,7 +72,6 @@
                 radio.value = game.id;
                 radio.className = 'duplicate-keep';
                 radio.checked = game.id === group.suggested_keep;
-                radio.setAttribute('aria-label', t('Keep {title}', { title: game.title }));
                 const link = document.createElement('a');
                 link.href = `/game/${game.id}`;
                 link.textContent = game.title;
@@ -109,7 +108,7 @@
                 try {
                     await API.post(url, body);
                     showNotification(done, 'success');
-                    card.remove();
+                    DOM.keepFocus(card.parentElement, () => card.remove());
                     shown -= 1;
                     setCount();
                 } catch (err) {

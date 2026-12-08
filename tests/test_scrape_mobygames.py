@@ -344,7 +344,7 @@ def test_settings_and_dashboard_show_mobygames(admin_test_client, monkeypatch):
     assert 'data-scraper="mobygames"' in page and 'id="apikey-mobygames"' in page
     home = client.get('/dashboard')
     assert home.status_code == 200 and 'id="status-mobygames"' in home.get_data(as_text=True)
-    check = client.get('/api/check-scraper/mobygames').get_json()
+    check = client.get('/api/check-scraper/mobygames?force=1').get_json()
     assert check['online'] is False and sent == []
 
 
@@ -426,12 +426,12 @@ def test_the_online_check_takes_a_place_in_line(moby, monkeypatch, admin_test_cl
     sleeps = []
     monkeypatch.setattr(service_limits.time, 'sleep', sleeps.append)
     client, _csrf = admin_test_client()
-    assert client.get('/api/check-scraper/mobygames').get_json()['online'] is True
+    assert client.get('/api/check-scraper/mobygames?force=1').get_json()['online'] is True
     scrape_mobygames.search_games('Final Fantasy VII', 'psx')
     assert sleeps and sleeps[-1] > 4
     # A stop does not hold the check back.
     service_limits.stop(service_limits.MOBYGAMES, 600)
-    assert client.get('/api/check-scraper/mobygames').get_json()['online'] is True
+    assert client.get('/api/check-scraper/mobygames?force=1').get_json()['online'] is True
 
 
 def test_the_online_check_asks_for_the_light_reply(moby, monkeypatch, admin_test_client):
@@ -443,7 +443,7 @@ def test_the_online_check_asks_for_the_light_reply(moby, monkeypatch, admin_test
     sent = []
     monkeypatch.setattr(requests, 'get', lambda url, params=None, **k: sent.append(params) or Reply({'games': []}))
     client, _csrf = admin_test_client()
-    assert client.get('/api/check-scraper/mobygames').get_json()['online'] is True
+    assert client.get('/api/check-scraper/mobygames?force=1').get_json()['online'] is True
     assert sent[0]['include'] == 'game_id'
 
 

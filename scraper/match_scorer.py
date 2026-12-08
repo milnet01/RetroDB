@@ -133,6 +133,16 @@ def sequel_numbers_agree(result_title, search_title):
                                       _comparable(search_title).split())
 
 
+def sequel_agreement_checker(search_title):
+    """sequel_numbers_agree(result, search_title) as a function of the result
+    alone, with the search title normalised once (PASS-59-378)."""
+    search_words = _comparable(search_title).split()
+
+    def agrees(result_title):
+        return not _sequel_numbers_differ(_comparable(result_title).split(), search_words)
+    return agrees
+
+
 def calculate_title_match_score(result_title, search_title):
     """Title-similarity score between a result and the search query.
 

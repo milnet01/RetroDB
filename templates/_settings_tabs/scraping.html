@@ -192,6 +192,10 @@
                 <span class="btn-icon">📊</span>
                 {{ _('Check Rate Limits') }}
             </button>
+            <button type="button" data-on-click="recheckScraperStatus" class="btn btn-secondary" id="recheckScraperStatusBtn" title="{{ _('Status results are reused for ten minutes. This asks each service again.') }}">
+                <span class="btn-icon">🔌</span>
+                {{ _('Check Status Now') }}
+            </button>
         </div>
         <div id="scraperSettingsResult" role="status" aria-live="polite" style="margin-top: var(--spacing-md);"></div>
         <div id="rateLimitsResult" role="status" aria-live="polite" style="margin-top: var(--spacing-md);"></div>

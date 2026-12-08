@@ -142,7 +142,7 @@ const BulkScrapeController = {
                             running: true,
                             completed: false,
                             job_id: data.job_id,
-                            current_game: data.first_game || 'Starting...',
+                            current_game: data.first_game || t('Starting...'),
                             system_name: data.system_name || null,
                             total: gameIds.length,
                             current: 0,

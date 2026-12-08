@@ -40,8 +40,9 @@ inside the box.
 - **Take everything MobyGames offers**, spine scans included, so the
   box is built from the real box (user, 2026-11-21).
 - **Order: the last online source, before AI Fill** (user, 2026-11-21).
-- **A bulk scrape waits its turn for MobyGames.** It skips MobyGames
-  only once the hour's allowance is spent (user, 2026-11-21: a game
+- **A bulk scrape asks MobyGames only when no other source passes the
+  match filter** (2026-12-08), and then waits its turn. It skips it
+  once the hour's allowance is spent (user, 2026-11-21: a game
   takes longer than five seconds to scrape anyway).
 - **Skipped games catch up by themselves.** A game a scrape passed over
   because the hour was spent is asked about again after the reset, with

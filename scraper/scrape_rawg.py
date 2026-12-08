@@ -14,7 +14,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scraper import service_limits
-from scraper.base_scraper import http_get, on_one_platform, safe_json
+from scraper.base_scraper import http_get, on_one_platform, per_game_screenshots_fit, safe_json
 from scraper.title_normalizer import retry_without_accents
 import config as _config
 
@@ -220,6 +220,11 @@ def search_games(title, system_folder=None, limit=10):
         params.pop('search_precise', None)
         data = _make_request('games', params)
 
+    if data is None and _get_api_key() and not service_limits.stopped(service_limits.RAWG):
+        # No reply, or an HTTP error: raised, so the caller's circuit breaker
+        # can skip RAWG for a while (A09a#2). No key or a spent allowance is
+        # "nothing found", as before.
+        raise ConnectionError(f"RAWG search failed for '{title}'")
     if not data or 'results' not in data:
         logger.warning(f"RAWG search returned no data for '{title}'")
         return results
@@ -267,8 +272,12 @@ def search_games(title, system_folder=None, limit=10):
     return results
 
 
-def get_game_details(game_id):
-    """Get detailed information about a specific game by ID or slug"""
+def get_game_details(game_id, db_game_id=None):
+    """Get detailed information about a specific game by ID or slug.
+
+    `db_game_id` is the library game being filled. With it, the screenshots
+    request is skipped when the merger would refuse the pictures anyway
+    (PASS-59-161), so the call is not spent against RAWG's monthly allowance."""
     # A RAWG id is a number or a slug; anything else would change the path.
     if not re.fullmatch(r'[A-Za-z0-9_-]+', str(game_id)):
         logger.warning(f"RAWG game id refused: {str(game_id)[:40]!r}")
@@ -317,7 +326,11 @@ def get_game_details(game_id):
     # Get screenshots
     screenshot_urls = []
     # Need separate API call for screenshots
-    screenshots_data = _make_request(f'games/{game_id}/screenshots')
+    # unless the merger will refuse them (per_game_screenshots_fit): the first
+    # reply already lists the platforms, so that is known before asking.
+    screenshots_data = None
+    if db_game_id is None or per_game_screenshots_fit(game, db_game_id):
+        screenshots_data = _make_request(f'games/{game_id}/screenshots')
     if screenshots_data and 'results' in screenshots_data:
         screenshot_urls = [s.get('image') for s in screenshots_data['results'][:5] if s.get('image')]
     

@@ -234,7 +234,6 @@ def test_ai_fill_passes_the_switch_on(on, monkeypatch):
 
     monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': on})
-    monkeypatch.setattr(scrape_ai, 'rate_limit', lambda **k: None)
     monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
     scrape_ai.get_game_details(None, 'Grand Theft Auto IV', 'Microsoft Xbox 360',
                                existing_metadata={'genre': ''})

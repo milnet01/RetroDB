@@ -612,8 +612,15 @@ def search_games(title, system_name=None, limit=10):
         
         logger.info(f"IGDB found {len(formatted)} results")
         return formatted
-        
+
+    except OSError as e:
+        # IGDB down, timing out or answering with an HTTP error: raised, so
+        # the caller's circuit breaker can skip it for a while (A09a#2).
+        # requests' errors are OSErrors too.
+        logger.error(f"IGDB search failed: {e}")
+        raise
     except Exception as e:
+        # Missing credentials or a reply we could not read: nothing found.
         logger.error(f"IGDB search error: {e}")
         return []
 

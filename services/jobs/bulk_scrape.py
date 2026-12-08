@@ -5,6 +5,7 @@
 # =============================================================================
 
 import itertools
+import json
 import threading
 import time
 import sqlite3
@@ -45,10 +46,32 @@ def missing_fields(game):
     return [field for field in FILL_MISSING_FIELDS if not game.get(field)]
 
 
+# Fill Missing asks again about a game whose last scrape filled nothing only
+# after this many days (user, 2026-12-08, PF02#7): its gap is likely one no
+# source can fill. Other games wait the usual 24 hours.
+NOTHING_NEW_COOLDOWN_DAYS = 30
+
+
+def nothing_new_days(game):
+    """Days since the game's last scrape when that scrape filled nothing;
+    None when it filled something or no scrape is recorded."""
+    try:
+        last = json.loads(game.get('scrape_history') or '[]')[-1]
+        # A scrape no source answered is no verdict on the game.
+        if last.get('fields_filled') or not last.get('sources_used'):
+            return None
+        when = datetime.fromisoformat(last['timestamp'])
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+        return None
+    # Scrape entries carry local time, AI Fill's UTC.
+    now = datetime.now(timezone.utc) if when.tzinfo else datetime.now()
+    return (now - when).total_seconds() / 86400
+
+
 # Why a game was failed or skipped (PASS-59-338). The browser words each one
 # (static/js/bulk-scrape-outcomes.js); `detail` carries an error's own text.
-OUTCOME_REASONS = ('not_found', 'cooldown', 'all_filled', 'no_results',
-                   'no_match', 'source_limit', 'no_updates', 'error')
+OUTCOME_REASONS = ('not_found', 'cooldown', 'nothing_new', 'all_filled', 'no_results',
+                   'no_match', 'source_limit', 'no_updates', 'no_source', 'error')
 
 
 def _outcomes_sql(sql, params=(), fetch=False):
@@ -1078,6 +1101,12 @@ class BulkScrapeJob:
                             self._stamp_bulk_scraped(game_id)
                             _count('skipped_count', game_id, 'all_filled', title)
                             continue
+                        days = nothing_new_days(game_dict)
+                        if days is not None and days < NOTHING_NEW_COOLDOWN_DAYS:
+                            logger.info(f"Skipping {title} - its last scrape {days:.0f} days ago "
+                                        f"found nothing new (cooldown {NOTHING_NEW_COOLDOWN_DAYS} days)")
+                            _count('skipped_count', game_id, 'nothing_new', title)
+                            continue
                         logger.info(f"Fill-missing for {title} - missing: {', '.join(missing)}")
 
                     system_folder = game_dict.get('system_folder', '').lower()
@@ -1097,8 +1126,15 @@ class BulkScrapeJob:
                     logger.info(f"Scraping: {search_title} for {system_name}")
 
                     apply_progress.timing_start(f"{search_title} (game {game_id})")
+                    searched_empty = []
                     with apply_progress.timed('search'):
-                        results = scraper_manager.search_games(search_title, system_name, system_folder)
+                        results = scraper_manager.search_games(
+                            search_title, system_name, system_folder,
+                            searched_empty=searched_empty,
+                            # MobyGames only when no other source matched well
+                            # (user, 2026-12-08, PF02#5).
+                            mobygames_when=lambda found: not any(
+                                passes_match_filter(r, match_settings) for r in found))
 
                     # --- Filename-hint disambiguation ---
                     # When identical titles compete (e.g. two "Cabal" games on C64),
@@ -1159,6 +1195,10 @@ class BulkScrapeJob:
                                     'name': r.get('name', ''),
                                     'title_score': r.get('title_score', 0),
                                 })
+                        # Each source that found nothing for this title, so the
+                        # gap-fill does not ask it the same again (PF02#6).
+                        secondary_sources += [{'source': src, 'id': None, 'searched_empty': search_title}
+                                              for src in searched_empty]
 
                         # Apply hybrid metadata via the shared orchestrator.
                         result = apply_hybrid_metadata_to_game(
@@ -1174,7 +1214,7 @@ class BulkScrapeJob:
                             secondary_sources=secondary_sources,
                         )
 
-                        if result.get('success'):
+                        if result.get('success') and not result.get('no_source'):
                             filled = len(result.get('filled_fields', []))
                             sources_used = ', '.join(result.get('sources_used', []))
                             logger.info(f"Updated {title} with {filled} fields from {sources_used}")
@@ -1183,7 +1223,8 @@ class BulkScrapeJob:
                         else:
                             logger.info(f"No updates for {title}")
                             self._stamp_bulk_scraped(game_id)
-                            _count('skipped_count', game_id, 'no_updates', title)
+                            _count('skipped_count', game_id,
+                                   'no_source' if result.get('no_source') else 'no_updates', title)
                     else:
                         logger.info(f"No results for {title}")
                         _no_match(game_id, title, 'no_results')

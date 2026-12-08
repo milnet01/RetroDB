@@ -55,7 +55,7 @@ def test_a_source_with_nothing_keeps_every_value(library, force):  # noqa: F811
 @pytest.fixture
 def tgdb_downloads(downloads, monkeypatch):  # noqa: F811
     monkeypatch.setattr(scrape_thegamesdb, '_download_tgdb_image',
-                        lambda db_id, url, kind, suffix='': f'{db_id}_{kind}{suffix}.webp')
+                        lambda db_id, url, kind, suffix='', overwrite=False: f'{db_id}_{kind}{suffix}.webp')
 
 
 @pytest.mark.parametrize('merge, answer', [

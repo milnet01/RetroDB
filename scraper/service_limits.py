@@ -68,6 +68,11 @@ _DEFAULT_PACE = {
     MOBYGAMES: 5.5,
     HOWLONGTOBEAT: 1.0,
     STEAM_STORE: 1.5,
+    # The AI providers: a gap from the last call, replacing a fixed sleep
+    # before each one (PF03a#3). Each call itself takes seconds.
+    GEMINI: 1.0,
+    OPENAI: 1.0,
+    CLAUDE: 1.0,
 }
 SLOWEST_PACE = 8.0
 
@@ -76,6 +81,7 @@ _pace = dict(_DEFAULT_PACE)
 _next_turn = {}
 _stops = {}
 _slowed = set()
+_remembered = {}
 
 
 def stop(source, seconds, reason=LIMIT_REACHED):
@@ -104,7 +110,8 @@ def wait_for_turn(source):
     if stopped(source):
         return False
     take_turn(source)
-    return True
+    # A call that queued behind a stop set during its wait must not go out (A08#7).
+    return not stopped(source)
 
 
 def take_turn(source):
@@ -145,11 +152,29 @@ def slow_down(source):
         _pace[source] = min(max(_pace.get(source, 0) * 2, 0.5), SLOWEST_PACE)
 
 
+def remember(note, seconds):
+    """Keep a note (such as a refused developer login) for this many seconds."""
+    with _lock:
+        _remembered[note] = time.time() + seconds
+
+
+def remembered(note):
+    """True while the note is kept."""
+    with _lock:
+        until = _remembered.get(note)
+        if until is not None and until <= time.time():
+            del _remembered[note]
+            return False
+        return until is not None
+
+
 def clear_stops():
-    """Lift every stop, after keys are saved. The line stays: a call already
-    waiting its turn would otherwise be refused for one sent at once."""
+    """Lift every stop and remembered refusal, after keys are saved. The line
+    stays: a call already waiting its turn would otherwise be refused for one
+    sent at once."""
     with _lock:
         _stops.clear()
+        _remembered.clear()
 
 
 def clear():
@@ -160,3 +185,4 @@ def clear():
         _next_turn.clear()
         _stops.clear()
         _slowed.clear()
+        _remembered.clear()

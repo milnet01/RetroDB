@@ -15,11 +15,13 @@ const BulkScrapeOutcomes = {
         const texts = {
             not_found: t('The game is no longer in the library'),
             cooldown: t('Bulk scraped in the last 24 hours'),
+            nothing_new: t('Its last scrape found nothing new; asked again after 30 days'),
             all_filled: t('Every field is already filled'),
             no_results: t('No source found the game'),
             no_match: t('No result was close enough to pass the match filter'),
             source_limit: t('A source had reached its limit; the next bulk scrape asks again'),
             no_updates: t('Found, but there was nothing new to add'),
+            no_source: t('No source answered; the next bulk scrape asks again'),
             error: t('An error stopped the scrape'),
         };
         return texts[reason] || reason;
