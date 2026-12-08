@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=679 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=680 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5794,7 +5794,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-382] **Search and filters work on the achievements and Game Imports pages (bug, HIGH).**
+- ✅ [PASS-59-382] **Search and filters work on the achievements and Game Imports pages (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B01#1, B01#2
@@ -5803,6 +5803,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** A shared script replaces each page's own search function, so searching on those pages errors or does nothing.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6430,7 +6431,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-428] **Pages tell the truth: errors show as errors, renames match, sort titles and dates are right (bug, MEDIUM).**
+- ✅ [PASS-59-428] **Pages tell the truth: errors show as errors, renames match, sort titles and dates are right (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B05a#4, B05a#9, B06#3, B06#5, B06#8, B06#11, B07#1, B07#9, B07#13
@@ -6441,11 +6442,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** Failed saves and searches say so, and a few small wrong results are fixed.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-429] **Game page loads only what it needs (performance, MEDIUM).**
+- ✅ [PASS-59-429] **Game page loads only what it needs (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF09a#1, PF09a#2, PF09a#3, PF09a#4, PF09a#5, PF09a#6, PF09a#7
@@ -6454,6 +6456,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** Opening a game does fewer background requests and searches.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6513,7 +6516,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-434] **Game imports, lists and wishlist keep your ticks, filters and failure state (bug, MEDIUM).**
+- ✅ [PASS-59-434] **Game imports, lists and wishlist keep your ticks, filters and failure state (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B10a#1, B10a#2, B10a#3, B10a#10, B10a#11, B10a#12, B10a#14
@@ -6523,11 +6526,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** Importing from CLZ, Steam, Xbox and PlayStation keeps what you ticked, keeps the platform filter, leaves failed games retryable and shows correct counts; a missing list says so.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-435] **Bulk edit, wishlist, HLTB review, Controllers and Museum controls are named and show their selected state to screen readers (accessibility, MEDIUM).**
+- ✅ [PASS-59-435] **Bulk edit, wishlist, HLTB review, Controllers and Museum controls are named and show their selected state to screen readers (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B10a#6, B10a#7, B10a#9, B10b#14, B10b#15, B10b#16, B10b#17
@@ -6538,6 +6542,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** Switches, tabs, filters and checkboxes say what they are and which one is chosen; the Museum image zoom works from the keyboard.
   Kind: accessibility.
   Source: review 2026-12-07.
@@ -9319,7 +9324,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-633] **The Library system dropdowns call the Library filter (bug, MEDIUM).**
+- ✅ [PASS-59-633] **The Library system dropdowns call the Library filter (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21-C01
@@ -9328,6 +9333,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** On the Library page the system and type dropdowns may run the wrong function and filter nothing.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9357,7 +9363,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-636] **List search, bulk ratings, wishlist titles, Systems scroll and dates behave (bug, MEDIUM).**
+- ✅ [PASS-59-636] **List search, bulk ratings, wishlist titles, Systems scroll and dates behave (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L30-C01, L30-C02, L30-C04, L30-C07, L30-C09
@@ -9367,6 +9373,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** Slow list searches overwrite newer ones, bulk edit lacks three ratings, odd titles break the confirm text, and the Systems scroll and bad dates are wrong.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9915,7 +9922,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-678] **PSN syncs keep a trophy group name you typed, and still take Sony's renames (data loss, LOW).**
+- ✅ [PASS-59-678] **PSN syncs keep a trophy group name you typed, and still take Sony's renames (data loss, LOW).**
   - **Problem**: psn_trophies has no flag for a name set by hand, so
     trophy_group_name() (routes/trophies.py) treats any non-placeholder
     name as the user's. A Sony rename never lands, and a hand rename of
@@ -9923,11 +9930,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Fix**: a migration adding group_name_set_by_hand, set by
     api_psn_edit_group_name and read by trophy_group_name().
   - Found by the batch 4 cold review, 2026-12-08.
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** If you rename a PlayStation trophy group, a later sync keeps your name; a name Sony changes still updates.
   Kind: fix.
   Source: review-2026-12-08-batch-4.
 
-- 📋 [PASS-59-679] **ROM tool pages: small leftovers from batch 4 (bug, LOW).**
+- ✅ [PASS-59-679] **ROM tool pages: small leftovers from batch 4 (bug, LOW).**
   - Archive Scanner scrolls sideways at 375 px (scrollWidth 642, the
     tool-tab strip); seen 2026-12-08 on a scratch walk.
   - Duplicate Finder titles "Files Deleted" when every file failed; the
@@ -9935,6 +9943,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - Duplicate Finder lists the server's English failure reasons.
   - Log viewer: after clearing today's log the dropdown size label can
     stay stale until a reload (seen once, not confirmed).
+  Shipped in 6048d0bc (Batch 7).
   **Layman:** A few ROM tool messages and the Archive Scanner page on phones get small fixes.
   Kind: fix.
   Source: review-2026-12-08-batch-4.
@@ -10162,6 +10171,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Make your own colour theme in Settings, save it as a file, and share it with others who can import it.
   Kind: feature.
   Source: user-request-2026-12-08.
+
+- 📋 [PASS-59-680] **Game page: move its inline CSS and JS into cached files (perf, M).**
+  game_detail.html carries large inline style and script blocks, re-sent on every game page view. Move them into static/css and static/js files the bundlers build, so the browser caches them. Check: desktop and 375px walk, no console errors.
+  **Layman:** Game pages would load a little faster, because the browser could keep their styles and scripts between visits.
+  Kind: perf.
+  Source: PF09a#5, 2026-12-07 review (PASS-59-429); user chose after 4.0.0, 2026-12-08.
 
 ## Desktop milestone 1 — browse and play
 
