@@ -403,7 +403,10 @@ const AllGamesController = (function() {
 
         try {
             const qs = buildQueryString(page);
-            const data = await API.get(`/api/games?${qs}`, { signal: controller.signal });
+            // A signal of our own turns off API's 30 s timeout, so add it back:
+            // a hung server would otherwise leave the spinner up for good.
+            const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(30000)]);
+            const data = await API.get(`/api/games?${qs}`, { signal });
 
             if (data.error) throw new Error(data.error);
 
@@ -431,6 +434,7 @@ const AllGamesController = (function() {
         } catch (err) {
             if (err.name === 'AbortError') return; // Cancelled by newer request
             console.error('Failed to fetch games:', err);
+            showNotification(t('Could not load the games. Try again.'), 'error');
         } finally {
             // Only clear loading state if this is still the active request
             if (currentFetchController === controller) {

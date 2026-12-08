@@ -59,8 +59,9 @@ def _settings_page(monkeypatch, role, addr):
     return r.get_data(as_text=True)
 
 
+# Dropdowns left this list when editors were given them (PASS-59-669, user 2026-12-08).
 ADMIN_ONLY = ('id="tab-scraping"', 'id="library"', 'id="rom-naming"', 'id="backup"',
-              'id="dropdowns"', 'id="logos"', 'id="logging"', 'id="display"',
+              'id="normalization"', 'id="logos"', 'id="logging"', 'id="display"',
               'id="preferredBoxartSelect"')
 
 
@@ -128,6 +129,7 @@ def test_message_times_outside_one_to_sixty_are_refused(setup_complete, monkeypa
 def test_editor_sees_the_cards_an_editor_can_use(setup_complete, monkeypatch):
     html = _settings_page(monkeypatch, 'editor', '10.59.311.4')
     assert 'id="controllers"' in html and 'id="bonus-discs"' in html
+    assert 'id="dropdowns"' in html
     for marker in ADMIN_ONLY:
         assert marker not in html, marker
 

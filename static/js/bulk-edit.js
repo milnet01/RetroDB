@@ -84,7 +84,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -112,7 +112,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -140,7 +140,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -168,7 +168,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -300,6 +300,9 @@ const BulkEditController = (function() {
      */
     function close() {
         const modal = document.getElementById('bulkEditModal');
+        // Only an open window holds the focus trap; deactivating otherwise
+        // pops another modal's trap.
+        const wasOpen = !!modal && modal.classList.contains('active');
         if (modal) modal.classList.remove('active');
         gameIds = [];
         _openSeq++;
@@ -307,7 +310,7 @@ const BulkEditController = (function() {
             _abortController.abort();
             _abortController = null;
         }
-        if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
+        if (wasOpen && window.ModalFocusTrap) ModalFocusTrap.deactivate();
     }
 
     // Expose globally

@@ -9,7 +9,7 @@ from scraper.service_limits import HOWLONGTOBEAT
 from services.service_stop_text import stop_sentences
 from flask import Blueprint, render_template, request
 
-from services.auth import login_required, admin_required, permission_required
+from services.auth import login_required, admin_required, editor_required, permission_required
 from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.hltb_service import (
     lookup_service, pending_queue, bulk_orchestrator,
@@ -85,7 +85,7 @@ def api_hltb_search():
 # =============================================================================
 
 @bp.route('/hltb/review')
-@login_required
+@editor_required
 def hltb_review_page():
     """Render the HLTB pending-matches review page."""
     return render_template('hltb_review.html')
@@ -122,7 +122,7 @@ def api_hltb_bulk_cancel():
 
 
 @bp.route('/api/hltb/stored-check/preview', methods=['GET'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_stored_check_preview():
     """How many saved matches look wrong. Changes nothing."""
@@ -130,7 +130,7 @@ def api_hltb_stored_check_preview():
 
 
 @bp.route('/api/hltb/stored-check/queue', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_stored_check_queue():
     """Send saved matches that look wrong to the review queue."""
@@ -146,7 +146,7 @@ def api_hltb_pending_list():
 
 
 @bp.route('/api/hltb/pending/<int:pending_id>/approve', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_pending_approve(pending_id):
     """Approve a single pending match — write it to the game row. A `choice`
@@ -161,7 +161,7 @@ def api_hltb_pending_approve(pending_id):
 
 
 @bp.route('/api/hltb/pending/<int:pending_id>/reject', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_pending_reject(pending_id):
     """Reject a single pending match — drop it from the queue."""
@@ -170,7 +170,7 @@ def api_hltb_pending_reject(pending_id):
 
 
 @bp.route('/api/hltb/pending/approve-all', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_pending_approve_all():
     """Approve every pending match matching the current filter."""
@@ -180,7 +180,7 @@ def api_hltb_pending_approve_all():
 
 
 @bp.route('/api/hltb/pending/reject-all', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_hltb_pending_reject_all():
     """Drop every pending match matching the current filter."""

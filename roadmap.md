@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=683 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=684 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9971,6 +9971,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Translated release notes match the English ones again.
   Kind: doc-fix.
   Source: Batch 8 session, 2026-12-08.
+
+- 📋 [PASS-59-684] **ROM Tools page: check each card against the role that sees it (bug, LOW).**
+  templates/rom_tools_hub.html is login_required and shows most tool cards to every role (Tidy Release Dates, Clear RAWG Pictures, Normalize Images and others). Batch 9 gated only the How Long to Beat cards (PASS-59-669). Check each remaining card against its route's decorator and hide, or open, as PASS-59-456 and 681 did. Check: viewer and editor walk of /tools/.
+  **Layman:** Viewers and editors stop seeing ROM Tools cards that only refuse them.
+  Kind: review-fix.
+  Source: Batch 9 session, 2026-12-08.
 
 ## 4.0.x — Fixes and new features for the web version
 

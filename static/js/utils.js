@@ -886,10 +886,13 @@ const DateUtils = {
         const days = Math.floor(hours / 24);
 
         if (days > 30) return this.formatReadable(date);
-        if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`;
-        if (hours > 0) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
-        if (minutes > 0) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
-        return 'Just now';
+        if (days > 1) return t('{count} days ago', { count: days });
+        if (days === 1) return t('1 day ago');
+        if (hours > 1) return t('{count} hours ago', { count: hours });
+        if (hours === 1) return t('1 hour ago');
+        if (minutes > 1) return t('{count} minutes ago', { count: minutes });
+        if (minutes === 1) return t('1 minute ago');
+        return t('Just now');
     }
 };
 

@@ -546,7 +546,9 @@ read-only is not the criterion:
 
 `@admin_required` is the strictest gate in `services/auth.py`'s role
 hierarchy. Only the admin role can reach a settings mutation; editor,
-player and viewer requests get 403. CSRF protection is **hand-rolled, not Flask-WTF or any
+player and viewer requests get 403. The one exception is the dropdown-options
+POST and DELETE, which are `@editor_required`: they are the words an editor
+picks when editing games (PASS-59-669). CSRF protection is **hand-rolled, not Flask-WTF or any
 session middleware**: an `@app.before_request` hook (`app.py:validate_csrf`)
 compares an `X-CSRF-Token` header or `_csrf_token` form field against the
 session token with `secrets.compare_digest` on every POST/PUT/DELETE. It skips

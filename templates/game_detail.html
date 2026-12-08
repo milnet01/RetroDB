@@ -125,7 +125,8 @@
             {{ _('Manual') }}
         </a>
         {% endif %}
-        {% if game.scraped %}
+        {# Each button shows only to a role its route lets in (PASS-59-681). #}
+        {% if game.scraped and has_perm('edit') %}
         <button type="button" class="btn btn-danger-outline" data-on-click="confirmClearMetadata">
             <span class="btn-icon">🗑️</span>
             {{ _('Clear') }}
@@ -145,14 +146,18 @@
             {{ _('AI Fill') }}
         </button>
         {% endif %}
+        {% if has_perm('scrape') %}
         <button type="button" class="btn btn-primary" data-on-click="openScrapeModal">
             <span class="btn-icon">⬇️</span>
             {{ _('Scrape') }}
         </button>
+        {% endif %}
+        {% if has_perm('edit') %}
         <button type="button" class="btn btn-danger" data-on-click="deleteGame" data-args='[{{ game.id|tojson }}]' title="{{ _('Delete game from database') }}">
             <span class="btn-icon">🗑️</span>
             {{ _('Delete') }}
         </button>
+        {% endif %}
     </div>
 </div>
 
@@ -4873,6 +4878,8 @@ document.getElementById('editModal')?.addEventListener('click', function(e) {
 // ============================================
 
 function openScrapeModal() {
+    // The S key and ?scrape=1 reach here too; a role that cannot scrape gets nothing.
+    if (!{{ 'true' if has_perm('scrape') else 'false' }}) return;
     document.getElementById('scrapeModal').classList.add('active');
     document.getElementById('scrapeSearchInput').focus();
     document.body.style.overflow = 'hidden';

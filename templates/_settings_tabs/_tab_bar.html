@@ -7,7 +7,7 @@
     ('account', '👤', _('Account'), True),
     ('library', '📁', _('Library'), has_perm('edit')),
     ('scraping', '🔍', pgettext('settings tab', 'Scraping'), has_perm('manage_settings')),
-    ('data', '📊', _('Data'), has_perm('manage_settings')),
+    ('data', '📊', _('Data'), has_perm('edit')),
     ('customization', '🎨', _('Customization'), has_perm('edit')),
     ('system', '⚙️', _('System'), has_perm('manage_settings')),
 ] | selectattr(3) | list %}

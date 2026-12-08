@@ -80,6 +80,18 @@
     label: "在遊戲頁面上，編輯視窗中類型、遊戲結構、視角、維度和模式的選項現在以你的語言顯示，儀表板上的類型也是如此，褒貶不一的評價的分數徽章會跟隨你的主題。標籤、清單和願望單的文字現在有長度限制，CLZ 的 PDF 匯入在檔案讀取耗時過長時會帶著提示停止"
     en: "On a game page, the Edit window's choices for genre, game structure, perspective, dimension and modes now show in your language, as do genres on the Dashboard, and the score badge for mixed reviews follows your theme. Tag, list and wishlist text now has a length limit, and a CLZ PDF import stops with a message when the file takes too long to read"
   - type: fix
+    label: "按鈕現在與每個帳號能做的事一致。檢視者在遊戲頁面上不再看到清除、抓取或刪除。編輯者現在可以審核 How Long to Beat 的比對結果、執行檢查已儲存的遊玩時間、在設定中新增和移除下拉選項，以及啟動、暫停和停止修復包裝盒與說明書地區。說明現在指出只有管理員才能掃描遊戲庫"
+    en: "Buttons now match what each account can do. Viewers no longer see Clear, Scrape or Delete on a game page. Editors can now review How Long to Beat matches, run Check Saved Play Times, add and remove Dropdown Options in Settings, and start, pause and stop Fix Box and Manual Regions. The help now says that only admins can scan the library"
+  - type: fix
+    label: "額外光碟和 BIOS 集不再計入遊戲庫的篩選清單，也不再出現在清單所用的遊戲搜尋中。在批量編輯中，附加 Name, Inc. 這樣的開發商或發行商不再重複加入。願望單優先順序必須是 1 到 5 的數字，上傳的影片也像其他媒體一樣可以被其他程式讀取。新值不是已知值的標準化規則現在會被拒絕並顯示訊息，而不是在抓取忽略它的情況下修改遊戲"
+    en: "Bonus discs and BIOS sets no longer count in the Library's filter lists, or show in the game search that lists use. In bulk edit, appending a developer or publisher such as Name, Inc. no longer adds it twice. A wishlist priority must be a number from 1 to 5, and an uploaded video can be read by other programs, like other media. A Normalization rule whose new value is not a known one is now refused with a message, instead of changing games while scrapes ignore it"
+  - type: fix
+    label: "更多文字已翻譯：搜尋、編輯或重設之後遊戲頁面上的訊息、批量編輯下拉選單中的選項，以及 2 天前 這樣的時間。遊戲頁面的搜尋現在統計所有來源的結果，因此各部分加起來等於總數"
+    en: "More text is translated: the messages on a game page after a search, an edit or a reset, the choices in bulk edit's dropdowns, and times such as 2 days ago. A game page search now counts the results from every source, so the parts add up to the total"
+  - type: fix
+    label: "如果伺服器不再回應，遊戲庫現在會在 30 秒後停止載入動畫，並提示無法載入遊戲。連結或拒絕群組時，地區版本的數量會隨之減少；被拒絕的批量抓取一定會說明原因；在批量編輯未開啟時關閉它，不再釋放另一個視窗的鍵盤焦點陷阱。螢幕閱讀器現在會讀出為清單選擇了哪個圖示"
+    en: "If the server stops answering, the Library now stops its loading spinner after 30 seconds and says it could not load the games. The Regional Versions count goes down as you link or reject groups, a refused bulk scrape always says why, and closing bulk edit when it is not open no longer frees another window's keyboard trap. Screen readers now hear which icon is chosen for a list"
+  - type: fix
     label: "How Long to Beat 查詢現在會先找適用於你主機的版本，再找年份最接近的版本。PlayStation 2 版 Altered Beast 以前拿到的是 1988 年街機版的時長，因為該網站以另一個名字 Project Altered Beast 收錄 PS2 版；現在 RetroDB 也會讀取這些別名。如果有多款同名遊戲且沒有一款屬於你的主機，你可以從清單中選出正確的一款。在 ROM 工具的 HLTB 審核頁面上，新的「其他比對」按鈕也會為在那裡等待的遊戲顯示同一個清單。在遊戲自己的獎盃頁面上，匹配度不再總是顯示為 100%，儲存後也會保留指向 How Long to Beat 的連結"
     en: "How Long to Beat lookups now find the version of a game for your console, then the one from the nearest year. Altered Beast on PlayStation 2 used to get the 1988 arcade game's times, because the site lists the PS2 game under another name, Project Altered Beast; RetroDB now reads those other names too. When several games share the name and none is on your console, you pick the right one from a list. On a game's own trophies page a match no longer always shows as 100%, and saving it keeps its link to How Long to Beat"
   - type: feature

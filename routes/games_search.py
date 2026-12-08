@@ -102,11 +102,11 @@ def api_local_search_games():
         return success(games=[])
 
     escaped_q = escape_like(q)
-    games_list = query("""
+    games_list = query(f"""
         SELECT g.id, g.title, g.boxart, s.name AS system_name
         FROM games g
         LEFT JOIN systems s ON g.system_id = s.id
-        WHERE g.title LIKE ? ESCAPE '\\' COLLATE NOCASE
+        WHERE g.title LIKE ? ESCAPE '\\' COLLATE NOCASE AND {listed_sql('g')}
         ORDER BY g.title COLLATE NOCASE
         LIMIT ?
     """, (f'%{escaped_q}%', limit))

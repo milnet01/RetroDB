@@ -23,7 +23,7 @@ from services.analytics import invalidate_analytics_cache
 from services.game_query import invalidate_filter_cache
 from services.api_helpers import error, handle_api_errors, success, job_reply
 from services.database import get_db, query
-from services.auth import admin_required, login_required
+from services.auth import admin_required, editor_required, login_required
 from services.game_cleanup import (
     count_ai_region_mismatches,
     count_label_changes,
@@ -511,7 +511,7 @@ def api_release_dates_fix():
 # =============================================================================
 
 @bp.route('/api/maintenance/ss-region-repair/start', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_ss_region_repair_start():
     """Start swapping ScreenScraper boxes and manuals from the wrong region."""
@@ -537,7 +537,7 @@ def api_ss_region_repair_status():
 
 
 @bp.route('/api/maintenance/ss-region-repair/cancel', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_ss_region_repair_cancel():
     """Stop the region repair job after the game it is on."""
@@ -546,7 +546,7 @@ def api_ss_region_repair_cancel():
 
 
 @bp.route('/api/maintenance/ss-region-repair/pause', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_ss_region_repair_pause():
     """Hold the region repair job after the game it is on."""
@@ -555,7 +555,7 @@ def api_ss_region_repair_pause():
 
 
 @bp.route('/api/maintenance/ss-region-repair/resume', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_ss_region_repair_resume():
     """Carry on a paused region repair job."""

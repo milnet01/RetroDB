@@ -235,6 +235,8 @@ const BulkScrapeController = {
                         UnifiedToastController.broadcast('job-started', 'bulk-scrape', initialData);
                     }
                 }
+            } else {
+                showNotification(data.error || t('Could not start the scrape'), 'error');
             }
         } catch (error) {
             console.error('Error starting bulk scrape:', error);
@@ -595,7 +597,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -623,7 +625,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -651,7 +653,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -679,7 +681,7 @@ const BulkEditController = (function() {
                 data.options.forEach(opt => {
                     const option = document.createElement('option');
                     option.value = opt.value;
-                    option.textContent = opt.value;
+                    option.textContent = tField(opt.value);
                     select.appendChild(option);
                 });
             }
@@ -798,6 +800,7 @@ const BulkEditController = (function() {
      */
     function close() {
         const modal = document.getElementById('bulkEditModal');
+        const wasOpen = !!modal && modal.classList.contains('active');
         if (modal) modal.classList.remove('active');
         gameIds = [];
         _openSeq++;
@@ -805,7 +808,7 @@ const BulkEditController = (function() {
             _abortController.abort();
             _abortController = null;
         }
-        if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
+        if (wasOpen && window.ModalFocusTrap) ModalFocusTrap.deactivate();
     }
 
     window.closeBulkEditModal = close;

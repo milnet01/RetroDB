@@ -158,6 +158,9 @@ const BulkScrapeController = {
                         UnifiedToastController.broadcast('job-started', 'bulk-scrape', initialData);
                     }
                 }
+            } else {
+                // A refusal is a 4xx today; a 200 saying no must not be silent.
+                showNotification(data.error || t('Could not start the scrape'), 'error');
             }
         } catch (error) {
             console.error('Error starting bulk scrape:', error);

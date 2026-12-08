@@ -152,15 +152,21 @@
             try {
                 const qs = new URLSearchParams(systemSelect.value ? { system_id: systemSelect.value } : {});
                 const data = await API.get(`/api/versions/suggestions?${qs}`);
-                status.textContent = data.suggestions.length
-                    ? t('{count} suggested groups. Untick any game that does not belong, then link.', { count: data.suggestions.length })
-                    : t('No suggestions. Run Backfill Alternate Titles in Maintenance to find more.');
                 data.suggestions.forEach(s => list.appendChild(renderSuggestion(s)));
+                showCount();
             } catch (err) {
                 status.textContent = failMessage(err, t('Could not load suggestions.'));
             } finally {
                 findBtn.disabled = false;
             }
+        }
+
+        // The count follows the list as linked or rejected groups leave it.
+        function showCount() {
+            const count = list.children.length;
+            status.textContent = count
+                ? t('{count} suggested groups. Untick any game that does not belong, then link.', { count })
+                : t('No suggestions. Run Backfill Alternate Titles in Maintenance to find more.');
         }
 
         function renderSuggestion(suggestion) {
@@ -219,6 +225,7 @@
                     await API.post(url, { game_ids: ids });
                     showNotification(done, 'success');
                     card.remove();
+                    showCount();
                 } catch (err) {
                     showNotification(failMessage(err, fail), 'error');
                     linkBtn.disabled = rejectBtn.disabled = false;

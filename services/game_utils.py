@@ -384,18 +384,6 @@ ROMAN_NUMERAL_MAP = {
     'XVI': '16', 'XVII': '17', 'XVIII': '18', 'XIX': '19', 'XX': '20'
 }
 
-# ESRB to PEGI rating mapping (legacy — prefer map_rating() and the tier tables for new code)
-ESRB_TO_PEGI_MAP = {
-    'E': 'PEGI 3',      # Everyone -> PEGI 3
-    'EC': 'PEGI 3',     # Early Childhood -> PEGI 3
-    'E10+': 'PEGI 7',   # Everyone 10+ -> PEGI 7
-    'E10': 'PEGI 7',    # Everyone 10+ (alternate format)
-    'T': 'PEGI 12',     # Teen -> PEGI 12
-    'M': 'PEGI 16',     # Mature -> PEGI 16
-    'AO': 'PEGI 18',    # Adults Only -> PEGI 18
-    'RP': None,          # Rating Pending - no mapping
-}
-
 # =============================================================================
 # MULTI-RATING SYSTEM SUPPORT
 # =============================================================================
@@ -1522,39 +1510,6 @@ def generate_sort_title(title):
     sort_title = re.sub(r'\b(\d+)\b', pad_number, sort_title)
     
     return sort_title
-
-
-# =============================================================================
-# RATING MAPPING FUNCTIONS
-# =============================================================================
-
-def map_esrb_to_pegi(esrb_rating):
-    """
-    Map an ESRB rating to its PEGI equivalent.
-    
-    Args:
-        esrb_rating: ESRB rating string (e.g., 'E', 'T', 'M')
-    
-    Returns:
-        str: PEGI rating or None if no mapping exists
-    """
-    if not esrb_rating:
-        return None
-    
-    # Normalize the ESRB rating
-    esrb_clean = esrb_rating.upper().strip()
-    
-    # Try exact match first
-    if esrb_clean in ESRB_TO_PEGI_MAP:
-        return ESRB_TO_PEGI_MAP[esrb_clean]
-    
-    # Try partial match (e.g., "ESRB-M" or "Mature 17+")
-    # Sort by key length descending so 'E10+' matches before 'E'
-    for key, value in sorted(ESRB_TO_PEGI_MAP.items(), key=lambda x: len(x[0]), reverse=True):
-        if key in esrb_clean:
-            return value
-    
-    return None
 
 
 # =============================================================================

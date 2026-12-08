@@ -167,10 +167,11 @@ def _get_filter_options(system_id=None):
     # (PASS-59-376: they were nine more scans).
     rating_cols = {k: RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS
                    if RATING_SYSTEMS[k]['db_column'].isidentifier()}
-    where = "WHERE system_id = ?" if system_id else ""
+    # Counted over the rows the lists show: no bonus discs or BIOS sets.
+    where = f"WHERE {listed_sql('g')}" + (" AND g.system_id = ?" if system_id else "")
     rows = query(f"""
         SELECT {', '.join(MULTI_FILTER_FIELDS)}, {', '.join(rating_cols.values())}
-        FROM games {where}
+        FROM games g {where}
     """, params)
 
     field_counts = {f: {} for f in MULTI_FILTER_FIELDS}

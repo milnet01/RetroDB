@@ -60,22 +60,22 @@
             <div class="form-group">
                 <div class="form-label" id="listIconLabel">Icon</div>
                 <div class="list-icon-picker" id="listIconPicker" role="group" aria-labelledby="listIconLabel">
-                    <button type="button" class="list-icon-option active" data-icon="📋" data-on-click="selectListIcon" data-args='["$this"]'>📋</button>
-                    <button type="button" class="list-icon-option" data-icon="🎮" data-on-click="selectListIcon" data-args='["$this"]'>🎮</button>
-                    <button type="button" class="list-icon-option" data-icon="⭐" data-on-click="selectListIcon" data-args='["$this"]'>⭐</button>
-                    <button type="button" class="list-icon-option" data-icon="🏆" data-on-click="selectListIcon" data-args='["$this"]'>🏆</button>
-                    <button type="button" class="list-icon-option" data-icon="🔥" data-on-click="selectListIcon" data-args='["$this"]'>🔥</button>
-                    <button type="button" class="list-icon-option" data-icon="💎" data-on-click="selectListIcon" data-args='["$this"]'>💎</button>
-                    <button type="button" class="list-icon-option" data-icon="🎯" data-on-click="selectListIcon" data-args='["$this"]'>🎯</button>
-                    <button type="button" class="list-icon-option" data-icon="🕹️" data-on-click="selectListIcon" data-args='["$this"]'>🕹️</button>
-                    <button type="button" class="list-icon-option" data-icon="💀" data-on-click="selectListIcon" data-args='["$this"]'>💀</button>
-                    <button type="button" class="list-icon-option" data-icon="🌟" data-on-click="selectListIcon" data-args='["$this"]'>🌟</button>
-                    <button type="button" class="list-icon-option" data-icon="🎵" data-on-click="selectListIcon" data-args='["$this"]'>🎵</button>
-                    <button type="button" class="list-icon-option" data-icon="🏁" data-on-click="selectListIcon" data-args='["$this"]'>🏁</button>
-                    <button type="button" class="list-icon-option" data-icon="👾" data-on-click="selectListIcon" data-args='["$this"]'>👾</button>
-                    <button type="button" class="list-icon-option" data-icon="🗡️" data-on-click="selectListIcon" data-args='["$this"]'>🗡️</button>
-                    <button type="button" class="list-icon-option" data-icon="🚀" data-on-click="selectListIcon" data-args='["$this"]'>🚀</button>
-                    <button type="button" class="list-icon-option" data-icon="❤️" data-on-click="selectListIcon" data-args='["$this"]'>❤️</button>
+                    <button type="button" class="list-icon-option active" aria-pressed="true" data-icon="📋" data-on-click="selectListIcon" data-args='["$this"]'>📋</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🎮" data-on-click="selectListIcon" data-args='["$this"]'>🎮</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="⭐" data-on-click="selectListIcon" data-args='["$this"]'>⭐</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🏆" data-on-click="selectListIcon" data-args='["$this"]'>🏆</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🔥" data-on-click="selectListIcon" data-args='["$this"]'>🔥</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="💎" data-on-click="selectListIcon" data-args='["$this"]'>💎</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🎯" data-on-click="selectListIcon" data-args='["$this"]'>🎯</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🕹️" data-on-click="selectListIcon" data-args='["$this"]'>🕹️</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="💀" data-on-click="selectListIcon" data-args='["$this"]'>💀</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🌟" data-on-click="selectListIcon" data-args='["$this"]'>🌟</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🎵" data-on-click="selectListIcon" data-args='["$this"]'>🎵</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🏁" data-on-click="selectListIcon" data-args='["$this"]'>🏁</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="👾" data-on-click="selectListIcon" data-args='["$this"]'>👾</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🗡️" data-on-click="selectListIcon" data-args='["$this"]'>🗡️</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="🚀" data-on-click="selectListIcon" data-args='["$this"]'>🚀</button>
+                    <button type="button" class="list-icon-option" aria-pressed="false" data-icon="❤️" data-on-click="selectListIcon" data-args='["$this"]'>❤️</button>
                 </div>
             </div>
         </div>
@@ -388,9 +388,7 @@ function openCreateListModal() {
     document.getElementById('listNameInput').value = '';
     document.getElementById('listDescInput').value = '';
     selectedListIcon = '📋';
-    document.querySelectorAll('.list-icon-option').forEach(o => {
-        o.classList.toggle('active', o.dataset.icon === selectedListIcon);
-    });
+    markListIcon();
     const modal = document.getElementById('listModal');
     modal.classList.add('active');
     document.getElementById('listNameInput').focus();
@@ -410,9 +408,7 @@ function openEditListModal(listId) {
     document.getElementById('listNameInput').value = list.name;
     document.getElementById('listDescInput').value = list.description || '';
     selectedListIcon = list.icon || '📋';
-    document.querySelectorAll('.list-icon-option').forEach(o => {
-        o.classList.toggle('active', o.dataset.icon === selectedListIcon);
-    });
+    markListIcon();
     const modal = document.getElementById('listModal');
     modal.classList.add('active');
     document.getElementById('listNameInput').focus();
@@ -426,10 +422,19 @@ function closeListModal() {
     if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
 }
 
+// The chosen icon is marked for sight (active) and for screen readers
+// (aria-pressed), which a class alone does not reach.
+function markListIcon() {
+    document.querySelectorAll('.list-icon-option').forEach(o => {
+        const chosen = o.dataset.icon === selectedListIcon;
+        o.classList.toggle('active', chosen);
+        o.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    });
+}
+
 function selectListIcon(el) {
     selectedListIcon = el.dataset.icon;
-    document.querySelectorAll('.list-icon-option').forEach(o => o.classList.remove('active'));
-    el.classList.add('active');
+    markListIcon();
 }
 
 async function saveList() {

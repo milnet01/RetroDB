@@ -104,7 +104,7 @@
 <div class="card">
     <div class="card-body">
         <p id="regionFixStatus" role="status" aria-live="polite">{{ _('Needs a ScreenScraper account') }}</p>
-        {% if current_user and current_user.role == 'admin' %}
+        {% if has_perm('edit') %}
         <div class="region-fix-actions">
             <button type="button" class="btn btn-primary" id="regionFixStart" data-on-click="regionFix.start">{{ _('Start') }}</button>
             <button type="button" class="btn btn-secondary" id="regionFixPause" data-on-click="regionFix.pause" hidden>{{ _('Pause') }}</button>

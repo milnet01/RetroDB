@@ -295,6 +295,10 @@ const NormalizationManager = {
                         : t('Normalization applied: {games} games updated, {rules} rules saved', {games: formatNumber(result.games_updated), rules: formatNumber(result.rules_saved)}),
                     'success'
                 );
+                if (result.skipped && result.skipped.length) {
+                    showNotification(t('Not applied, as these are not known values: {values}',
+                        {values: result.skipped.join(', ')}), 'warning');
+                }
                 // Reload to show updated data
                 await this.load();
             } else {

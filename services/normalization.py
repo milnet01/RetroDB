@@ -711,12 +711,16 @@ def apply_normalization(field, mappings):
         mappings: list of {old: str, new: str}
 
     Returns:
-        dict with games_updated and rules_saved counts
+        dict with games_updated and rules_saved counts, and `skipped`: the
+        new values that are not one of the field's names, which are not
+        applied, because _get_combined_map drops such a rule, so scrapes ignore it.
     """
     _validate_field(field)
 
     games_updated = 0
     rules_saved = 0
+    skipped = []
+    canonical = _canonical_values(field)
 
     with get_db_with_context() as conn:
         cursor = conn.cursor()
@@ -725,6 +729,9 @@ def apply_normalization(field, mappings):
             old_val = mapping.get('old', '').strip()
             new_val = mapping.get('new', '').strip()
             if not old_val or not new_val or old_val.lower() == new_val.lower():
+                continue
+            if not all(t.strip().lower() in canonical for t in new_val.split(',')):
+                skipped.append(new_val)
                 continue
 
             # field is validated against _ALLOWED_FIELDS whitelist — safe for SQL interpolation
@@ -778,7 +785,7 @@ def apply_normalization(field, mappings):
     # Invalidate cached maps since rules changed
     invalidate_normalization_cache()
     logger.info(f"Normalization applied for {field}: {games_updated} games updated, {rules_saved} rules saved")
-    return {'games_updated': games_updated, 'rules_saved': rules_saved}
+    return {'games_updated': games_updated, 'rules_saved': rules_saved, 'skipped': skipped}
 
 
 # =============================================================================

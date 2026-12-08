@@ -18,12 +18,13 @@ import settings_manager
 import log_manager
 from services.api_helpers import handle_api_errors, success, error
 from services.database import query, execute, get_db, backup_database
-from services.auth import login_required, admin_required
+from services.auth import login_required, admin_required, editor_required
 from services.security import safe_filename, validate_settings_path
 from services.settings_validators import validate_settings_value, known_keys
 from services.normalization import (
     COMPANY_FIELDS, NAME_FIELDS, apply_normalization, apply_spellings, case_twin_groups,
-    company_lookalike_groups, get_unique_values, merge_companies,
+    company_lookalike_groups, get_unique_values, invalidate_normalization_cache,
+    merge_companies,
 )
 
 logger = logging.getLogger(__name__)
@@ -224,7 +225,7 @@ def api_get_dropdown_options(category):
 
 
 @bp.route('/api/dropdown-options/<category>', methods=['POST'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_add_dropdown_option(category):
     """Add a new dropdown option"""
@@ -236,6 +237,10 @@ def api_add_dropdown_option(category):
 
         if not value:
             return error(_('Value is required'), 400)
+        # Editors may add options too (PASS-59-669); a line's cap, as on tags.
+        if len(value) > 200:
+            return error(_('This text is too long (at most %(max)s characters)') % {'max': 200},
+                         422, field='value')
 
         # Use a single connection for the read+write to avoid "database is locked"
         # when a background job holds a write lock between two separate connections
@@ -254,6 +259,8 @@ def api_add_dropdown_option(category):
             conn.commit()
         finally:
             conn.close()
+        # Normalization checks new values against the options (_canonical_values).
+        invalidate_normalization_cache()
 
         return success(message=f'Added "{value}" to {category}')
     except sqlite3.IntegrityError:
@@ -261,11 +268,12 @@ def api_add_dropdown_option(category):
 
 
 @bp.route('/api/dropdown-options/<int:option_id>', methods=['DELETE'])
-@admin_required
+@editor_required
 @handle_api_errors
 def api_delete_dropdown_option(option_id):
     """Delete a dropdown option"""
     execute("DELETE FROM dropdown_options WHERE id = ?", (option_id,))
+    invalidate_normalization_cache()
     return success()
 
 
@@ -701,6 +709,7 @@ def api_normalize_apply():
     return success(
         games_updated=result['games_updated'],
         rules_saved=result['rules_saved'],
+        skipped=result['skipped'],
     )
 
 

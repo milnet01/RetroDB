@@ -27,7 +27,7 @@
 {% if has_perm('manage_settings') %}{% include "_settings_tabs/scraping.html" %}{% endif %}
 
 <!-- ==================== TAB: DATA ==================== -->
-{% if has_perm('manage_settings') %}{% include "_settings_tabs/data.html" %}{% endif %}
+{% if has_perm('edit') %}{% include "_settings_tabs/data.html" %}{% endif %}
 
 <!-- ==================== TAB: CUSTOMIZATION ==================== -->
 {% if has_perm('edit') %}{% include "_settings_tabs/customization.html" %}{% endif %}

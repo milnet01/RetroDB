@@ -231,6 +231,12 @@ def save_upload(file_storage, dest_dir, game_id, prefix, allowed_ext, image_type
                         return None
                     out.write(chunk)
                     remaining -= len(chunk)
+            # mkstemp makes the file owner-only; media is 0644, as atomic_io
+            # writes it. A disk that refuses chmod keeps the upload, as there.
+            try:
+                os.chmod(tmp_path, 0o644)
+            except OSError as e:
+                logger.warning(f"Could not make {new_filename} readable: {e}")
             os.replace(tmp_path, dest)
         except Exception:
             if os.path.exists(tmp_path):

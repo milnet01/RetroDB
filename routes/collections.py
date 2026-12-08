@@ -683,7 +683,7 @@ def api_add_to_wishlist():
         return error(_('Scraping needs editor or admin rights'), 403)
 
     # Validate priority range
-    if not isinstance(priority, int) or priority < 1 or priority > 5:
+    if not isinstance(priority, int) or isinstance(priority, bool) or not 1 <= priority <= 5:
         return error(_('Priority must be an integer between 1 and 5'), 400)
     too_long = _length_error(title=title, system_name=system_name, notes=notes)
     if too_long:
@@ -755,7 +755,7 @@ def api_update_wishlist_item(item_id):
     priority = data.get('priority', item['priority'])
     game_id = data.get('game_id', item['game_id'])
 
-    if not isinstance(priority, int) or priority < 1 or priority > 5:
+    if not isinstance(priority, int) or isinstance(priority, bool) or not 1 <= priority <= 5:
         return error(_('Priority must be an integer between 1 and 5'), 400)
     too_long = _length_error(title=title, system_name=system_name, notes=notes)
     if too_long:

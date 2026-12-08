@@ -391,6 +391,8 @@
         </div>
     </button>
 
+    {# Editors review play times; only an admin starts the bulk lookup (PASS-59-669). #}
+    {% if has_perm('edit') %}
     <button type="button" class="tool-card" data-on-click="checkSavedPlayTimes">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#9201;</div>
@@ -403,6 +405,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
     <button type="button" class="tool-card" data-on-click="clearRawgCovers">
         <div class="tool-card-header">
@@ -417,6 +420,7 @@
         </div>
     </button>
 
+    {% if current_user and current_user.role == 'admin' %}
     <button type="button" class="tool-card" data-on-click="startHltbBulk">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#9201;</div>
@@ -429,7 +433,9 @@
             <span class="status-dot no-deps"></span> {{ _('Uses stored alternate titles') }}
         </div>
     </button>
+    {% endif %}
 
+    {% if has_perm('edit') %}
     <a href="{{ url_for('games_hltb.hltb_review_page') }}" class="tool-card" id="hltbReviewCard" style="display:none;">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128214;</div>
@@ -442,6 +448,7 @@
             <span class="status-dot no-deps"></span> {{ _('Requires review') }}
         </div>
     </a>
+    {% endif %}
 
     <a href="{{ url_for('tools.rom_tools_settings') }}" class="tool-card">
         <div class="tool-card-header">

@@ -2,11 +2,11 @@
 <div class="settings-tab-panel" id="tab-data" role="tabpanel" aria-label="{{ _('Data settings') }}">
     {% call tab_subnav('data') %}
         {{ subnav_link('dropdowns', '📋 ' ~ _('Dropdowns'), active=True) }}
-        {{ subnav_link('normalization', '🔄 ' ~ _('Normalization')) }}
+        {% if has_perm('manage_settings') %}{{ subnav_link('normalization', '🔄 ' ~ _('Normalization')) }}{% endif %}
     {% endcall %}
 
-<!-- Dropdown Options Management -->
-{% if has_perm('manage_settings') %}
+<!-- Dropdown Options Management: editors too, as they edit games (PASS-59-669) -->
+{% if has_perm('edit') %}
 <section class="card mb-xl" id="dropdowns">
     <div class="card-header">
         <h2 class="card-title">📋 {{ _('Dropdown Options') }}</h2>

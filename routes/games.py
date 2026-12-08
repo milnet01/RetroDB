@@ -10,6 +10,7 @@ from scraper.service_limits import AI_SOURCES
 from services.service_stop_text import stop_sentences
 import hashlib
 import os
+from collections import Counter
 import json
 import logging
 from datetime import datetime, timezone
@@ -36,6 +37,7 @@ from services.game_query import (
     listed_sql, one_row_per_group, whole_value_param, whole_value_sql,
 )
 from services.analytics import invalidate_analytics_cache
+from services.normalization import split_names
 from services.box_faces import faces_for
 from services.box_scans import scans_for
 from services.release_dates import display_release_dates
@@ -53,6 +55,14 @@ from services import apply_progress, game_status, rpcs3_compat, upscale_queue
 # (api_update_completion) and bulk edit (Pass 48.5). Each person's status
 # lives in user_game_status (PASS-59-332).
 VALID_COMPLETION_STATUSES = game_status.STATUSES
+
+# How the game page's search message names each source a result came from.
+_SOURCE_NAMES = {
+    'esde': 'ES-DE', 'thegamesdb': 'TGDB', 'igdb': 'IGDB', 'rawg': 'RAWG',
+    'mobygames': 'MobyGames', 'screenscraper': 'ScreenScraper',
+    # scrape_screenscraper.py labels its own results 'ScreenScraper'.
+    'ScreenScraper': 'ScreenScraper',
+}
 from services.achievement_linking import (
     build_rpcs3_trophy_map, lookup_rpcs3_info,
 )
@@ -438,15 +448,17 @@ def game_detail(game_id):
                     search_results = search_games(title, system_name, limit=10)
 
                     if not search_results:
-                        message = "No results found. Try modifying the search title."
+                        message = _("No results found. Try modifying the search title.")
                         message_category = 'warning'
                     else:
-                        tgdb_count = sum(1 for r in search_results if r.get('source') == 'thegamesdb')
-                        igdb_count = sum(1 for r in search_results if r.get('source') == 'igdb')
-                        esde_count = sum(1 for r in search_results if r.get('source') == 'esde')
-                        message = f"Found {len(search_results)} results (ES-DE: {esde_count}, TGDB: {tgdb_count}, IGDB: {igdb_count})"
+                        # Every source that answered, so the parts add up to the total.
+                        by_source = Counter(_SOURCE_NAMES.get(r.get('source'), r.get('source') or '?')
+                                            for r in search_results)
+                        message = _('Found %(count)s results (%(sources)s)',
+                                    count=len(search_results),
+                                    sources=', '.join(f'{name}: {n}' for name, n in by_source.items()))
                 except Exception as e:
-                    message = "An error occurred during search"
+                    message = _("An error occurred during search")
                     message_category = 'error'
                     logger.error(f"Search error: {e}")
 
@@ -709,7 +721,12 @@ def game_detail(game_id):
                     if upscale_after_save:
                         upscale_queue.enqueue(game_id)
 
-                    message = "Metadata updated successfully!"
+                    # The form sends every field; log the ones it changed.
+                    _log_game_edit(game_id, game['title'],
+                                   [k for k, v in _normalized.items()
+                                    if k in game.keys()
+                                    and str(game[k] or '') != str(v or '')])
+                    message = _("Metadata updated successfully!")
 
                     # Pass 42.1 — match api_game_edit's cache discipline.  The
                     # filter + analytics caches were stale until the next
@@ -726,7 +743,7 @@ def game_detail(game_id):
                     """, (game_id,), one=True)
 
                 except Exception as e:
-                    message = "An error occurred updating metadata"
+                    message = _("An error occurred updating metadata")
                     message_category = 'error'
                     logger.error(f"Edit metadata error: {e}", exc_info=True)
 
@@ -761,7 +778,7 @@ def game_detail(game_id):
                         "game_reset game_id=%s title=%r user_id=%s",
                         game_id, game['title'], user_id,
                     )
-                    message = f"All metadata cleared. Title reset to: {new_title}"
+                    message = _("All metadata cleared. Title reset to: %(title)s", title=new_title)
 
                     game = query("""
                         SELECT g.*, s.name AS system_name, s.folder AS system_folder
@@ -771,7 +788,7 @@ def game_detail(game_id):
                     """, (game_id,), one=True)
 
                 except Exception as e:
-                    message = "An error occurred resetting metadata"
+                    message = _("An error occurred resetting metadata")
                     message_category = 'error'
                     logger.error(f"Reset error: {e}")
 
@@ -1160,6 +1177,15 @@ def _box_case_options(game):
     return box_build.case_choices(game['system_folder'])
 
 
+def _log_game_edit(game_id, title, fields):
+    """One `game_edit` log line for every metadata edit, form or JSON (Pass
+    34.7), so "who changed this game?" has an answer. Field names only: the
+    values stay out of the log, to keep personal data out and lines short."""
+    user = getattr(g, 'user', None)
+    logger.info("game_edit game_id=%s title=%r user_id=%s fields=%s",
+                game_id, title, user.get('id') if user else None, sorted(fields))
+
+
 def _note_hand_edits(game_id, new_values, conn=None):
     """Credit a person for the marked fields this edit changes, so a corrected
     AI rating stops showing as a guess (PASS-59-211). Pass `conn` to write
@@ -1232,18 +1258,7 @@ def api_game_edit(game_id):
     if not updates:
         return error(_('No fields to update'), 400)
 
-    # Pass 34.7: structured observability on every mutation. Without this,
-    # "who scrambled this game's metadata?" debugging has nothing to go on.
-    # Fields only — values themselves stay out of logs to avoid PII leaks
-    # and to keep lines bounded. user_id is resolved from g.user when the
-    # caller is authenticated (editor_required guards this route).
-    from flask import g as _flask_g
-    user_id = getattr(_flask_g, 'user', None) and _flask_g.user.get('id')
-    logger.info(
-        "game_edit game_id=%s title=%r user_id=%s fields=%s",
-        game_id, game['title'], user_id,
-        [u.split(' = ')[0] for u in updates],
-    )
+    _log_game_edit(game_id, game['title'], [u.split(' = ')[0] for u in updates])
 
     values.append(game_id)
 
@@ -1401,7 +1416,8 @@ def api_games_bulk_edit():
                 updates = []
                 for row in rows:
                     current = row[1]
-                    existing = [v.strip().lower() for v in current.split(',') if v.strip()]
+                    # split_names keeps "Name, Inc." whole, so it is not appended twice.
+                    existing = [v.lower() for v in split_names(current)]
                     if new_value.lower() not in existing:
                         updates.append((f"{current}, {new_value}", row[0]))
 
