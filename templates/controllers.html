@@ -320,6 +320,9 @@
 
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
+// Each system's picker is named for its system (B10b#14).
+const ADD_DEFAULT_LABEL = {{ _('Add a default controller for {system}')|tojson }};
+
 function scrollToSection(sectionId) {
     const section = document.getElementById(sectionId);
     if (!section) return;
@@ -426,7 +429,8 @@ async function loadSystemControllersTable() {
                     <div class="default-controller-tags" style="display: flex; flex-wrap: wrap; gap: 4px; min-height: 28px; margin-bottom: 8px;">
                         ${defaultTags}
                     </div>
-                    <select class="form-select form-select-sm" style="width: 100%;" 
+                    <select class="form-select form-select-sm" style="width: 100%;"
+                            aria-label="${escapeHtml(ADD_DEFAULT_LABEL.replace('{system}', () => system.name))}"
                             data-on-change="addDefaultController" data-args="${actionArgs(system.id, '$this.value')}" data-clear-value>
                         <option value="">+ Add default controller...</option>
                         ${dropdownOptions}

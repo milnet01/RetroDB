@@ -185,3 +185,17 @@ def test_rename_to_a_listed_type_still_works(admin_client, game_in_system, route
     resp = _rename(admin_client, route, game_id, 'Typed Game (Europe).SFC')
     assert resp.status_code == 200, resp.get_json()
     assert (system_dir / 'Typed Game (Europe).SFC').exists()
+
+
+# ---------------------------------------------------------------------------
+# PASS-59-428 (B07#1) — rename to the scraped name refuses a name nobody saw
+# ---------------------------------------------------------------------------
+
+def test_rename_to_scraped_refuses_a_name_other_than_the_one_shown(admin_client, game_in_system):
+    game_id, rom, system_dir = game_in_system
+    resp = admin_client.post('/api/reports/rename-to-scraped',
+                             json={'game_id': game_id, 'expected_name': 'Old Scan Name (USA).sfc'},
+                             headers=HEADERS)
+    assert resp.status_code == 409, resp.get_json()
+    assert rom.exists()
+    assert sorted(p.name for p in system_dir.iterdir()) == ['Typed Game (USA).sfc', 'systeminfo.txt']

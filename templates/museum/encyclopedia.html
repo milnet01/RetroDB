@@ -14,6 +14,7 @@
 {% macro compare_box(sys) -%}
 <label class="museum-compare-tick">
     <input type="checkbox" value="{{ sys.id }}" data-on-change="toggleMuseumCompare" data-args='["$this"]'
+           aria-label="{{ _('Compare %(name)s', name=sys.name) }}"
            data-name="{{ sys.name }}" data-tone="{{ sys.tone }}" data-cpu="{{ sys.cpu_mhz or '' }}" data-ram="{{ sys.ram_kb or '' }}"
            data-units="{{ sys.units_sold or '' }}" data-start="{{ sys.first_year or '' }}" data-end="{{ sys.discontinued or '' }}">
     {{ _('Compare') }}

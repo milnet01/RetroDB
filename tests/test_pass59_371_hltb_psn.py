@@ -122,13 +122,17 @@ class _Client:
             for gid, name in self._groups.items()])
 
 
-def _stored_groups(conn, names):
+def _stored_groups(conn, names, by_hand=()):
+    """Store one trophy per group; groups named in `by_hand` carry a typed name."""
     psn_game_id = conn.execute("SELECT id FROM psn_games WHERE npwr_id = ?", (NPWR,)).fetchone()['id']
     conn.execute("DELETE FROM psn_trophies WHERE psn_game_id = ?", (psn_game_id,))
     for trophy_id, (gid, name) in enumerate(names.items(), start=1):
         conn.execute("""INSERT INTO psn_trophies (psn_game_id, user_id, trophy_id, group_id,
                                                   group_name, name, trophy_type)
                         VALUES (?, 1, ?, ?, ?, 'old', 'B')""", (psn_game_id, trophy_id, gid, name))
+        if gid in by_hand:
+            conn.execute("UPDATE psn_trophies SET group_name_set_by_hand = 1 "
+                         "WHERE psn_game_id = ? AND group_id = ?", (psn_game_id, gid))
     conn.commit()
     return psn_game_id
 
@@ -151,9 +155,38 @@ def _bulk_refresh(conn, client):
 
 
 def test_bulk_refresh_keeps_a_renamed_dlc_group(psn_db):  # noqa: F811
-    _stored_groups(psn_db, {'001': 'My Expansion'})
+    _stored_groups(psn_db, {'001': 'My Expansion'}, by_hand={'001'})
     names = _bulk_refresh(psn_db, _Client([_trophy(1, '001')], {'001': 'Official Name'}))
     assert names['001'] == 'My Expansion'
+
+
+def test_bulk_refresh_takes_a_name_sony_changed(psn_db):  # noqa: F811
+    # PASS-59-678: a stored name nobody typed is Sony's old one.
+    _stored_groups(psn_db, {'001': 'Old Sony Name'})
+    names = _bulk_refresh(psn_db, _Client([_trophy(1, '001')], {'001': 'New Sony Name'}))
+    assert names['001'] == 'New Sony Name'
+
+
+def test_bulk_refresh_keeps_a_typed_name_for_the_main_set(psn_db):  # noqa: F811
+    # PASS-59-678: the main set's typed name used to go back to Base Game.
+    _stored_groups(psn_db, {'default': 'Main Campaign'}, by_hand={'default'})
+    names = _bulk_refresh(psn_db, _Client([_trophy(1, 'default')], {}))
+    assert names['default'] == 'Main Campaign'
+
+
+def test_editing_a_group_name_marks_it_typed(psn_db, admin_test_client):  # noqa: F811
+    psn_game_id = _stored_groups(psn_db, {'001': 'Old Sony Name'})
+    try:
+        client, csrf = admin_test_client()
+        resp = client.post('/api/psn/edit-group-name', headers={'X-CSRF-Token': csrf},
+                           json={'npwr_id': NPWR, 'group_id': '001', 'name': 'Mine'})
+        assert resp.status_code == 200, resp.get_json()
+        row = psn_db.execute("SELECT group_name, group_name_set_by_hand FROM psn_trophies "
+                             "WHERE psn_game_id = ? AND group_id = '001'", (psn_game_id,)).fetchone()
+        assert (row['group_name'], row['group_name_set_by_hand']) == ('Mine', 1)
+    finally:
+        psn_db.execute("DELETE FROM psn_trophies WHERE psn_game_id = ?", (psn_game_id,))
+        psn_db.commit()
 
 
 def test_bulk_refresh_with_no_summary_does_not_write_a_bare_dlc(psn_db):  # noqa: F811

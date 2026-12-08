@@ -143,7 +143,7 @@ const BulkScrapeController = {
         }
         el.total.textContent = formatNumber(totalGames);
         el.progress.textContent = '1';  // Show 1/x immediately (we're about to scrape game 1)
-        el.progressFill.style.setProperty('--progress', '0%');
+        this.setProgress(el, 0);
         el.successLive.textContent = '0';
         el.failedLive.textContent = '0';
         el.skippedLive.textContent = '0';
@@ -287,7 +287,7 @@ const BulkScrapeController = {
         el.skippedLive.textContent = formatNumber(data.skipped || 0);
 
         const percent = data.percent || 0;
-        el.progressFill.style.setProperty('--progress', percent + '%');
+        this.setProgress(el, percent);
 
         const processed = data.processed || 0;
 
@@ -309,6 +309,12 @@ const BulkScrapeController = {
         }
     },
 
+    setProgress(el, percent) {
+        el.progressFill.style.setProperty('--progress', percent + '%');
+        const bar = el.progressFill.parentElement;
+        if (bar) bar.setAttribute('aria-valuenow', String(Math.round(percent) || 0));
+    },
+
     /**
      * Show final results
      * @param {Object} data - Final status data
@@ -317,7 +323,7 @@ const BulkScrapeController = {
         const el = this.getElements();
 
         const finalPercent = data.cancelled ? (data.percent || 0) : 100;
-        el.progressFill.style.setProperty('--progress', finalPercent + '%');
+        this.setProgress(el, finalPercent);
         el.progress.textContent = formatNumber(data.processed || data.total || 0);
         el.total.textContent = formatNumber(data.total || 0);
 
@@ -1901,6 +1907,40 @@ const HLTBManager = {
     }
 };
 
+/**
+ * A title's sort form, as services/game_utils.generate_sort_title makes it:
+ * Roman numerals become padded numbers and single digits gain a zero.
+ * The one copy the edit window and the game page's Auto button share.
+ */
+function sortTitleFor(title) {
+    let sortTitle = title;
+    const romanMap = [
+        ['XVIII', '18'],
+        ['XVII', '17'], ['XIII', '13'], ['VIII', '8'],
+        ['XVI', '16'], ['XIV', '14'], ['XII', '12'], ['XIX', '19'], ['VII', '7'], ['III', '3'],
+        ['XV', '15'], ['XI', '11'], ['XX', '20'], ['VI', '6'], ['IV', '4'], ['IX', '9'], ['II', '2'],
+        ['X', '10'], ['V', '5'], ['I', '1']
+    ];
+
+    const singleLetterRomans = new Set(['I', 'V', 'X']);
+
+    for (const [roman, arabic] of romanMap) {
+        const padded = arabic.padStart(2, '0');
+        if (singleLetterRomans.has(roman)) {
+            sortTitle = sortTitle.replace(new RegExp('(?<![-\\w])' + roman + '(?=\\s*$|\\s*[:(\\[]|\\s+\\d)', 'g'), padded);
+        } else {
+            sortTitle = sortTitle.replace(new RegExp('\\b' + roman + '\\b', 'g'), padded);
+        }
+    }
+
+    sortTitle = sortTitle.replace(/\b(\d+)\b/g, (match) => {
+        return match.length === 1 ? match.padStart(2, '0') : match;
+    });
+
+    return sortTitle;
+}
+window.sortTitleFor = sortTitleFor;
+
 const GameEditModal = {
     currentData: null,
     pendingHltbData: null,
@@ -2101,28 +2141,7 @@ const GameEditModal = {
             }
         }
 
-        const romanMap = [
-            ['XVIII', '18'],
-            ['XVII', '17'], ['XIII', '13'], ['VIII', '8'],
-            ['XVI', '16'], ['XIV', '14'], ['XII', '12'], ['XIX', '19'], ['VII', '7'], ['III', '3'],
-            ['XV', '15'], ['XI', '11'], ['XX', '20'], ['VI', '6'], ['IV', '4'], ['IX', '9'], ['II', '2'],
-            ['X', '10'], ['V', '5'], ['I', '1']
-        ];
-
-        const singleLetterRomans = new Set(['I', 'V', 'X']);
-
-        for (const [roman, arabic] of romanMap) {
-            const padded = arabic.padStart(2, '0');
-            if (singleLetterRomans.has(roman)) {
-                sortTitle = sortTitle.replace(new RegExp('(?<![-\\w])' + roman + '(?=\\s*$|\\s*[:(\\[]|\\s+\\d)', 'g'), padded);
-            } else {
-                sortTitle = sortTitle.replace(new RegExp('\\b' + roman + '\\b', 'g'), padded);
-            }
-        }
-
-        sortTitle = sortTitle.replace(/\b(\d+)\b/g, (match) => {
-            return match.length === 1 ? match.padStart(2, '0') : match;
-        });
+        sortTitle = sortTitleFor(sortTitle);
 
         sortTitleField.value = sortTitle;
     },

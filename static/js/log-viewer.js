@@ -264,6 +264,8 @@ const LogViewer = {
                     // Today's log is emptied, not removed: it stays listed.
                     showNotification(t("Today's log cleared"), 'success');
                     await this.loadFile(filename);
+                    // The list too, so its size label shows the emptied file.
+                    await this.loadFileList();
                 } else if (data.success) {
                     showNotification(t('Log file deleted'), 'success');
                     this.currentFile = null;

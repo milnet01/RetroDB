@@ -164,16 +164,16 @@
 
     <!-- Tabs -->
     <div class="platform-tabs">
-        <button type="button" class="platform-tab{% if active_tab == 'clz' %} active{% endif %}" data-on-click="switchTab" data-args='["clz"]' id="tab-clz">
+        <button type="button" class="platform-tab{% if active_tab == 'clz' %} active{% endif %}" aria-pressed="{{ 'true' if active_tab == 'clz' else 'false' }}" data-on-click="switchTab" data-args='["clz"]' id="tab-clz">
             <span class="tab-icon">📄</span> {{ _('CLZ Import') }}
         </button>
-        <button type="button" class="platform-tab{% if active_tab == 'steam' %} active{% endif %}" data-on-click="switchTab" data-args='["steam"]' id="tab-steam">
+        <button type="button" class="platform-tab{% if active_tab == 'steam' %} active{% endif %}" aria-pressed="{{ 'true' if active_tab == 'steam' else 'false' }}" data-on-click="switchTab" data-args='["steam"]' id="tab-steam">
             <span class="tab-icon">🟦</span> {{ _('Steam') }}
         </button>
-        <button type="button" class="platform-tab{% if active_tab == 'xbox' %} active{% endif %}" data-on-click="switchTab" data-args='["xbox"]' id="tab-xbox">
+        <button type="button" class="platform-tab{% if active_tab == 'xbox' %} active{% endif %}" aria-pressed="{{ 'true' if active_tab == 'xbox' else 'false' }}" data-on-click="switchTab" data-args='["xbox"]' id="tab-xbox">
             <span class="tab-icon">🟢</span> {{ _('Xbox') }}
         </button>
-        <button type="button" class="platform-tab{% if active_tab == 'psn' %} active{% endif %}" data-on-click="switchTab" data-args='["psn"]' id="tab-psn">
+        <button type="button" class="platform-tab{% if active_tab == 'psn' %} active{% endif %}" aria-pressed="{{ 'true' if active_tab == 'psn' else 'false' }}" data-on-click="switchTab" data-args='["psn"]' id="tab-psn">
             <span class="tab-icon">🔵</span> {{ _('PSN') }}
         </button>
     </div>
@@ -219,7 +219,7 @@
             <div class="preview-table-container">
                 <table class="data-table">
                     <thead><tr>
-                        <th class="checkbox-cell"><input type="checkbox" id="clzSelectAll" data-on-change="toggleSelectAll" data-args='["clz"]'></th>
+                        <th class="checkbox-cell"><input type="checkbox" id="clzSelectAll" aria-label="{{ _('Select all') }}" data-on-change="toggleSelectAll" data-args='["clz"]'></th>
                         <th>{{ _('Game') }}</th>
                         <th>{{ _('Platform') }}</th>
                         <th>{{ _('Status') }}</th>
@@ -274,7 +274,7 @@
             <div class="preview-table-container">
                 <table class="data-table">
                     <thead><tr>
-                        <th class="checkbox-cell"><input type="checkbox" id="steamSelectAll" data-on-change="toggleSelectAll" data-args='["steam"]'></th>
+                        <th class="checkbox-cell"><input type="checkbox" id="steamSelectAll" aria-label="{{ _('Select all') }}" data-on-change="toggleSelectAll" data-args='["steam"]'></th>
                         <th class="icon-cell"></th><th>{{ _('Game') }}</th><th>{{ _('Playtime') }}</th><th>{{ _('Last Played') }}</th><th>{{ _('Status') }}</th>
                     </tr></thead>
                     <tbody id="steamTableBody"></tbody>
@@ -327,16 +327,16 @@
                        style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
             </div>
             <div class="import-platform-filters" id="xboxPlatformFilters">
-                <button type="button" class="import-platform-filter-btn active" data-platform="all" data-on-click="setPlatformFilter" data-args='["xbox", "all"]'>{{ _('All') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="xbox360" data-on-click="setPlatformFilter" data-args='["xbox", "xbox360"]'>{{ _('Xbox 360') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="xboxone" data-on-click="setPlatformFilter" data-args='["xbox", "xboxone"]'>{{ _('Xbox One') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="xboxseriesx" data-on-click="setPlatformFilter" data-args='["xbox", "xboxseriesx"]'>{{ _('Xbox Series') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="windows" data-on-click="setPlatformFilter" data-args='["xbox", "windows"]'>{{ _('PC') }}</button>
+                <button type="button" class="import-platform-filter-btn active" aria-pressed="true" data-platform="all" data-on-click="setPlatformFilter" data-args='["xbox", "all"]'>{{ _('All') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="xbox360" data-on-click="setPlatformFilter" data-args='["xbox", "xbox360"]'>{{ _('Xbox 360') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="xboxone" data-on-click="setPlatformFilter" data-args='["xbox", "xboxone"]'>{{ _('Xbox One') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="xboxseriesx" data-on-click="setPlatformFilter" data-args='["xbox", "xboxseriesx"]'>{{ _('Xbox Series') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="windows" data-on-click="setPlatformFilter" data-args='["xbox", "windows"]'>{{ _('PC') }}</button>
             </div>
             <div class="preview-table-container">
                 <table class="data-table">
                     <thead><tr>
-                        <th class="checkbox-cell"><input type="checkbox" id="xboxSelectAll" data-on-change="toggleSelectAll" data-args='["xbox"]'></th>
+                        <th class="checkbox-cell"><input type="checkbox" id="xboxSelectAll" aria-label="{{ _('Select all') }}" data-on-change="toggleSelectAll" data-args='["xbox"]'></th>
                         <th>{{ _('Game') }}</th><th>{{ _('Platform') }}</th><th>{{ _('Gamerscore') }}</th><th>{{ _('Status') }}</th>
                     </tr></thead>
                     <tbody id="xboxTableBody"></tbody>
@@ -390,16 +390,16 @@
                        style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
             </div>
             <div class="import-platform-filters" id="psnPlatformFilters">
-                <button type="button" class="import-platform-filter-btn active" data-platform="all" data-on-click="setPlatformFilter" data-args='["psn", "all"]'>{{ _('All') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="ps5" data-on-click="setPlatformFilter" data-args='["psn", "ps5"]'>{{ _('PS5') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="ps4" data-on-click="setPlatformFilter" data-args='["psn", "ps4"]'>{{ _('PS4') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="ps3" data-on-click="setPlatformFilter" data-args='["psn", "ps3"]'>{{ _('PS3') }}</button>
-                <button type="button" class="import-platform-filter-btn" data-platform="psvita" data-on-click="setPlatformFilter" data-args='["psn", "psvita"]'>{{ _('PS Vita') }}</button>
+                <button type="button" class="import-platform-filter-btn active" aria-pressed="true" data-platform="all" data-on-click="setPlatformFilter" data-args='["psn", "all"]'>{{ _('All') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="ps5" data-on-click="setPlatformFilter" data-args='["psn", "ps5"]'>{{ _('PS5') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="ps4" data-on-click="setPlatformFilter" data-args='["psn", "ps4"]'>{{ _('PS4') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="ps3" data-on-click="setPlatformFilter" data-args='["psn", "ps3"]'>{{ _('PS3') }}</button>
+                <button type="button" class="import-platform-filter-btn" aria-pressed="false" data-platform="psvita" data-on-click="setPlatformFilter" data-args='["psn", "psvita"]'>{{ _('PS Vita') }}</button>
             </div>
             <div class="preview-table-container">
                 <table class="data-table">
                     <thead><tr>
-                        <th class="checkbox-cell"><input type="checkbox" id="psnSelectAll" data-on-change="toggleSelectAll" data-args='["psn"]'></th>
+                        <th class="checkbox-cell"><input type="checkbox" id="psnSelectAll" aria-label="{{ _('Select all') }}" data-on-change="toggleSelectAll" data-args='["psn"]'></th>
                         <th class="icon-cell"></th><th>{{ _('Game') }}</th><th>{{ _('Platform') }}</th><th>{{ _('Trophy Progress') }}</th><th>{{ _('Status') }}</th>
                     </tr></thead>
                     <tbody id="psnTableBody"></tbody>
@@ -435,9 +435,12 @@ const state = {
 // TABS
 // =============================================================================
 function switchTab(tab) {
-    document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+    // aria-pressed says which tab is open, for screen readers (B10a#7).
+    document.querySelectorAll('.platform-tab').forEach(t => {
+        t.classList.toggle('active', t.id === 'tab-' + tab);
+        t.setAttribute('aria-pressed', t.id === 'tab-' + tab ? 'true' : 'false');
+    });
     document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    document.getElementById('tab-' + tab).classList.add('active');
     document.getElementById('content-' + tab).classList.add('active');
     if (tab === 'xbox') checkXboxStatus();
     if (tab === 'psn') checkPsnStatus();
@@ -454,10 +457,10 @@ function setPlatformFilter(platform, value) {
     state[platform].platformFilter = value;
     document.querySelectorAll('#' + platform + 'PlatformFilters .import-platform-filter-btn').forEach(function(btn) {
         btn.classList.toggle('active', btn.dataset.platform === value);
+        btn.setAttribute('aria-pressed', btn.dataset.platform === value ? 'true' : 'false');
     });
     savePlatformFilters();
     applyPlatformVisibility(platform);
-    updateSelection(platform);
 }
 
 function applyPlatformVisibility(platform) {
@@ -474,6 +477,8 @@ function applyPlatformVisibility(platform) {
             if (cb) cb.checked = false;
         }
     });
+    // The count follows what the filter now shows (B10a#10).
+    updateSelection(platform);
 }
 
 function savePlatformFilters() {
@@ -496,6 +501,7 @@ function restorePlatformFilters() {
                 state[platform].platformFilter = parsed[platform];
                 document.querySelectorAll('#' + platform + 'PlatformFilters .import-platform-filter-btn').forEach(function(btn) {
                     btn.classList.toggle('active', btn.dataset.platform === parsed[platform]);
+                    btn.setAttribute('aria-pressed', btn.dataset.platform === parsed[platform] ? 'true' : 'false');
                 });
             }
         });
@@ -534,8 +540,7 @@ async function uploadClzFile(input) {
         const total = data.games.length;
         const existing = data.games.filter(g => g.existing).length;
         document.getElementById('clzTotal').textContent = formatNumber(total);
-        document.getElementById('clzNew').textContent = formatNumber(total - existing);
-        document.getElementById('clzExisting').textContent = formatNumber(existing);
+        updateClzCounts();
 
         renderClzTable();
         document.getElementById('clzPreview').classList.add('active');
@@ -551,13 +556,41 @@ async function uploadClzFile(input) {
     }
 }
 
+// "New" counts only rows that can be ticked: a game with no matching
+// system cannot be imported (B10a#11).
+function clzImportable(game) {
+    return !game.existing && !!(game.system_id || game.new_system);
+}
+
+function updateClzCounts() {
+    const games = state.clz.games;
+    document.getElementById('clzNew').textContent = formatNumber(games.filter(clzImportable).length);
+    document.getElementById('clzExisting').textContent = formatNumber(games.filter(g => g.existing).length);
+}
+
+// Keep the user's ticks across re-renders (each search keystroke re-renders),
+// including rows a search hides for a while. A new fetch starts clean.
+function keepTicks(platform, tbody) {
+    const s = state[platform];
+    if (s._tickedFor !== s.games) {
+        s.ticked = new Set();
+        s._tickedFor = s.games;
+    } else {
+        tbody.querySelectorAll('.' + platform + '-checkbox').forEach(cb => {
+            if (cb.checked) s.ticked.add(cb.dataset.index); else s.ticked.delete(cb.dataset.index);
+        });
+    }
+    return s.ticked;
+}
+
 function renderClzTable() {
     const tbody = document.getElementById('clzTableBody');
     const games = state.clz.filtered;
+    const ticked = keepTicks('clz', tbody);
     tbody.innerHTML = '';
     games.forEach((game, i) => {
         const tr = document.createElement('tr');
-        const isNew = !game.existing && (game.system_id || game.new_system);
+        const isNew = clzImportable(game);
         const idx = state.clz.games.indexOf(game);
         tr.innerHTML = `
             <td class="checkbox-cell"><input type="checkbox" class="clz-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.title || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs('clz')}"></td>
@@ -565,6 +598,8 @@ function renderClzTable() {
             <td>${game.system_name ? '<span class="platform-badge">' + escapeHtml(game.system_name) + '</span>' : '<span style="color:var(--neon-orange)">' + escapeHtml(game.clz_platform || '?') + '</span>'}</td>
             <td>${game.existing ? '<span class="status-existing">Already imported</span>' : (isNew ? '<span class="status-new">New</span>' : '<span style="color:var(--neon-orange)">No system match</span>')}</td>
         `;
+        const cb = tr.querySelector('.clz-checkbox');
+        if (cb && !cb.disabled && ticked.has(String(idx))) cb.checked = true;
         tbody.appendChild(tr);
     });
     updateSelection('clz');
@@ -595,12 +630,16 @@ async function importClzGames() {
             if (data.imported > 0) parts.push(t({{ _('Imported: {count}')|tojson }}, {count: data.imported}));
             if (data.skipped > 0) parts.push(t({{ _('Already in library: {count}')|tojson }}, {count: data.skipped}));
             if (data.failed > 0) parts.push(t({{ _('Failed: {count}')|tojson }}, {count: data.failed}));
+            // Any failure leaves every row as it was, ticks kept, so a retry
+            // can send them again: the server answers "Already in library"
+            // for the ones that did go in (B10a#3).
+            if (data.failed > 0) {
+                showNotification(parts.join(', '), 'warning');
+                return;
+            }
             showNotification(parts.join(', ') || {{ _('Import complete')|tojson }}, 'success');
             selected.forEach(g => g.existing = true);
-            const total = state.clz.games.length;
-            const existing = state.clz.games.filter(g => g.existing).length;
-            document.getElementById('clzNew').textContent = formatNumber(total - existing);
-            document.getElementById('clzExisting').textContent = formatNumber(existing);
+            updateClzCounts();
             renderClzTable();
         } else {
             showNotification(data.error || {{ _('Import failed')|tojson }}, 'error');
@@ -739,18 +778,7 @@ async function fetchXboxLibrary() {
 function renderTable(platform) {
     const tbody = document.getElementById(platform + 'TableBody');
     const games = state[platform].filtered;
-    // Keep the user's ticks across re-renders (each search keystroke runs
-    // this), including rows a search hides for a while. A new fetch starts clean.
-    const s = state[platform];
-    if (s._tickedFor !== s.games) {
-        s.ticked = new Set();
-        s._tickedFor = s.games;
-    } else {
-        tbody.querySelectorAll('.' + platform + '-checkbox').forEach(cb => {
-            if (cb.checked) s.ticked.add(cb.dataset.index); else s.ticked.delete(cb.dataset.index);
-        });
-    }
-    const ticked = s.ticked;
+    const ticked = keepTicks(platform, tbody);
     tbody.innerHTML = '';
     games.forEach((game, i) => {
         const tr = document.createElement('tr');
@@ -866,6 +894,11 @@ async function importGames(platform) {
             if (data.skipped > 0) parts.push(t({{ _('Already in library: {count}')|tojson }}, {count: data.skipped}));
             if (data.failed > 0) parts.push(t({{ _('Failed: {count}')|tojson }}, {count: data.failed}));
             if (data.details_coming) parts.push({{ _('Details are arriving from Steam in the background')|tojson }});
+            // As for CLZ: a failure leaves the rows and ticks for a retry (B10a#3).
+            if (data.failed > 0) {
+                showNotification(parts.join(', '), 'warning');
+                return;
+            }
             showNotification(parts.join(', ') || {{ _('Import complete')|tojson }}, 'success');
             selected.forEach(g => { g.already_imported = true; g.will_link = false; });
             const total = state[platform].games.length;
@@ -874,6 +907,8 @@ async function importGames(platform) {
             document.getElementById(platform + 'New').textContent = formatNumber(total - already);
             document.getElementById(platform + 'Existing').textContent = formatNumber(already);
             renderTable(platform);
+            // The platform filter still holds (B10a#2).
+            applyPlatformVisibility(platform);
         } else { showNotification(data.error || {{ _('Import failed')|tojson }}, 'error'); }
     } catch (e) { showNotification(t({{ _('Import error: {error}')|tojson }}, {error: e.message}), 'error'); }
     finally { overlay.classList.remove('active'); }

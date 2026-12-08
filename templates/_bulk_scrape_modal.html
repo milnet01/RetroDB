@@ -16,10 +16,11 @@
                     <span id="bulkProgress">0</span> / <span id="bulkTotal">0</span>
                 </div>
             </div>
-            <div class="bulk-progress-bar">
+            <div class="bulk-progress-bar" id="bulkProgressBar" role="progressbar" aria-labelledby="bulkScrapeTitle"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <div class="bulk-progress-fill" id="bulkProgressFill"></div>
             </div>
-            <div class="bulk-status" id="bulkStatus">
+            <div class="bulk-status" id="bulkStatus" role="status" aria-live="polite">
                 {{ _('Initializing...') }}
             </div>
             <!-- Live Results - shown during processing -->

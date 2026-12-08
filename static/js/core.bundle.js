@@ -4436,7 +4436,7 @@ window.openModal = openModal;
 window.closeScreenshotModal = closeScreenshotModal;
 window.syncScreenshotModal = syncScreenshotModal;
 window.filterSystems = filterSystems;
-window.filterGames = filterGames;
+if (typeof window.filterGames !== 'function') window.filterGames = filterGames;
 window.sortItems = sortItems;
 window.KeyboardShortcuts = KeyboardShortcuts;
 window.updateCompletionStatus = updateCompletionStatus;

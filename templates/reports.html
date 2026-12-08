@@ -1217,7 +1217,7 @@ function renameToScraped(item) {
             const response = await fetch('/api/reports/rename-to-scraped', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ game_id: item.game_id })
+                body: JSON.stringify({ game_id: item.game_id, expected_name: suggestedName })
             });
 
             const data = await response.json();

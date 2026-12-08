@@ -382,9 +382,13 @@ function debounceGameSearch() {
     gameSearchTimeout = setTimeout(searchGamesForList, 300);
 }
 
+// Each search's number: a slower, older reply never overwrites a newer one (L30-C01).
+let listSearchSeq = 0;
+
 async function searchGamesForList() {
     const query = document.getElementById('addGameSearchInput').value.trim();
     const results = document.getElementById('addGameResults');
+    const seq = ++listSearchSeq;
 
     if (query.length < 2) {
         results.innerHTML = '<div class="add-game-hint">' + {{ _('Type at least 2 characters to search.')|tojson }} + '</div>';
@@ -396,6 +400,7 @@ async function searchGamesForList() {
     try {
         const resp = await fetch(`/api/games/find?q=${encodeURIComponent(query)}&limit=20`);
         const data = await resp.json();
+        if (seq !== listSearchSeq) return;
 
         if (!data.success || !data.games || data.games.length === 0) {
             results.innerHTML = '<div class="add-game-hint">' + {{ _('No games found matching your search.')|tojson }} + '</div>';
@@ -422,6 +427,7 @@ async function searchGamesForList() {
             `;
         }).join('');
     } catch (e) {
+        if (seq !== listSearchSeq) return;
         console.error('Error searching games:', e);
         results.innerHTML = '<div class="add-game-hint" style="color: var(--neon-red);">' + {{ _('Error searching games.')|tojson }} + '</div>';
     }

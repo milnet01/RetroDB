@@ -394,6 +394,14 @@ function renderSetupFolderBrowser(data) {
 
     let html = '';
 
+    // Windows' other drives, as the shared browser in base.html lists them.
+    for (const drive of data.drives || []) {
+        html += '<button type="button" class="folder-item folder-parent" data-path="' + escapeHtml(drive) + '" data-on-click="navigateSetupFolder" data-args="' + actionArgs('$this.dataset.path') + '">' +
+                '<span class="folder-icon">\u{1F4BD}</span>' +
+                '<span class="folder-name">' + escapeHtml(drive) + '</span>' +
+                '</button>';
+    }
+
     if (data.parent_path) {
         html += '<button type="button" class="folder-item folder-parent" data-path="' + escapeHtml(data.parent_path) + '" data-on-click="navigateSetupFolder" data-args="' + actionArgs('$this.dataset.path') + '">' +
                 '<span class="folder-icon">\u{1F4C1}</span>' +

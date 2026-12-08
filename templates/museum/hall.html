@@ -70,8 +70,11 @@
 
         <div class="museum-systems-grid">
             {% for sys in gen_systems %}
+            {# The slot carries the filter marks, so the zoom button can sit
+               beside the card link rather than inside it (B10b#15). #}
+            <div class="museum-card-slot" {% include 'museum/_parts/item_attrs.html' %}>
             <a href="{{ url_for('museum.museum_system', system_id=sys.id) }}"
-               class="museum-system-card glass-panel" {% include 'museum/_parts/item_attrs.html' %}>
+               class="museum-system-card glass-panel">
                 <div class="museum-card-image">
                     {% if sys.hw_image %}
                     <img src="{{ url_for('static', filename=sys.hw_image) }}" alt="{{ sys.name }}" loading="lazy" data-on-click="openHardwareLightbox" data-args='["$this"]' data-stop data-prevent style="cursor:zoom-in">
@@ -98,6 +101,13 @@
                 <span class="museum-content-indicator" title="{{ _('Content generated') }}">&#10003;</span>
                 {% endif %}
             </a>
+            {% if sys.hw_image %}
+            <button type="button" class="btn btn-sm btn-secondary museum-card-zoom" data-on-click="openHardwareLightbox" data-args='["$this"]'
+                    data-src="{{ url_for('static', filename=sys.hw_image) }}" data-title="{{ sys.name }}">
+                {{ _('Enlarge %(name)s', name=sys.name) }}
+            </button>
+            {% endif %}
+            </div>
             {% endfor %}
         </div>
     </section>

@@ -41,7 +41,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="genre">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="genre" aria-label="{{ _('Genre') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -55,7 +55,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="publisher">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="publisher" aria-label="{{ _('Publisher') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -69,7 +69,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="developer">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="developer" aria-label="{{ _('Developer') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -81,10 +81,13 @@
                     <label for="bulkEditEsrb">{{ _('ESRB Rating') }}</label>
                     <select id="bulkEditEsrb" class="form-select" data-field="esrb_rating">
                         <option value="">{{ _("-- Don't change --") }}</option>
+                        <option value="EC">{{ _('EC - Early Childhood') }}</option>
                         <option value="E">{{ _('E - Everyone') }}</option>
                         <option value="E10+">{{ _('E10+ - Everyone 10+') }}</option>
                         <option value="T">{{ _('T - Teen') }}</option>
                         <option value="M">{{ _('M - Mature') }}</option>
+                        <option value="AO">{{ _('AO - Adults Only') }}</option>
+                        <option value="RP">{{ _('RP - Rating Pending') }}</option>
                     </select>
                 </div>
 
@@ -123,7 +126,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="game_structure">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="game_structure" aria-label="{{ _('Game Structure') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -139,7 +142,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="perspective">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="perspective" aria-label="{{ _('Perspective') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -155,7 +158,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="dimension">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="dimension" aria-label="{{ _('Dimension') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
@@ -179,7 +182,7 @@
                     <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
                         <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="franchise">
+                            <input type="checkbox" class="bulk-append-toggle" data-field="franchise" aria-label="{{ _('Franchise') }}: {{ _('Append') }}">
                             <span class="toggle-slider"></span>
                         </label>
                         <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>

@@ -943,8 +943,9 @@ function restorePageState() {
         if (state.searchTerm) {
             const searchInput = document.getElementById('systemSearch');
             searchInput.value = state.searchTerm;
-            // Trigger search filter
-            searchInput.dispatchEvent(new Event('input'));
+            // At once, not through the typing delay, so the scroll restore
+            // below lands on the filtered page (L30-C07).
+            searchSystems(state.searchTerm);
         }
         
         // Restore type filter

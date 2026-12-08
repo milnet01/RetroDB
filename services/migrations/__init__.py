@@ -78,6 +78,7 @@ MIGRATIONS = [
     '051_system_museum_facts',
     '052_controller_catalog',
     '053_duplicate_entries',
+    '054_psn_group_name_by_hand',
 ]
 
 

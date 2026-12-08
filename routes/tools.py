@@ -1282,22 +1282,22 @@ def api_duplicate_finder_delete():
     for fp in files:
         if fp not in grouped:
             results['failed'] += 1
-            results['errors'].append(f'Not in the scan results: {fp}')
+            results['errors'].append(_('Not in the scan results: %(path)s', path=fp))
             continue
         if safe_path(fp, _get_rom_path()) is None:
             results['failed'] += 1
-            results['errors'].append(f'Invalid path: {fp}')
+            results['errors'].append(_('Invalid path: %(path)s', path=fp))
             continue
         # PASS-59-237 — a disc a playlist lists is the game's own copy.
         if playlists_naming(fp):
             results['failed'] += 1
-            results['errors'].append(f'A playlist lists this disc: {fp}')
+            results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
             continue
         kept = next(f for g in groups if fp in g for f in sorted(g - requested))
         # PASS-59-370 — a file its folder will not let go keeps its game.
         if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
             results['failed'] += 1
-            results['errors'].append(f'Cannot delete (folder is read-only): {fp}')
+            results['errors'].append(_('Cannot delete (folder is read-only): %(path)s', path=fp))
             continue
         try:
             if os.path.exists(fp):
@@ -1310,10 +1310,11 @@ def api_duplicate_finder_delete():
                 results['freed_space'] += size
             else:
                 results['failed'] += 1
+                results['errors'].append(_('File not found: %(path)s', path=fp))
         except Exception as e:
             results['failed'] += 1
             logger.error(f"Error deleting duplicate file: {e}")
-            results['errors'].append('An error occurred during processing')
+            results['errors'].append(_('An error occurred during processing'))
 
     return success(results=results)
 

@@ -23,12 +23,12 @@
 
 <!-- Priority Filter Tabs -->
 <div class="wishlist-filters">
-    <button type="button" class="filter-tab active" data-filter="all" data-on-click="filterWishlist" data-args='["all", "$this"]'>{{ _('All') }}</button>
-    <button type="button" class="filter-tab" data-filter="1" data-on-click="filterWishlist" data-args='["1", "$this"]'>{{ _('Must Have') }}</button>
-    <button type="button" class="filter-tab" data-filter="2" data-on-click="filterWishlist" data-args='["2", "$this"]'>{{ _('High') }}</button>
-    <button type="button" class="filter-tab" data-filter="3" data-on-click="filterWishlist" data-args='["3", "$this"]'>{{ _('Medium') }}</button>
-    <button type="button" class="filter-tab" data-filter="4" data-on-click="filterWishlist" data-args='["4", "$this"]'>{{ _('Low') }}</button>
-    <button type="button" class="filter-tab" data-filter="5" data-on-click="filterWishlist" data-args='["5", "$this"]'>{{ _('Someday') }}</button>
+    <button type="button" class="filter-tab active" aria-pressed="true" data-filter="all" data-on-click="filterWishlist" data-args='["all", "$this"]'>{{ _('All') }}</button>
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="1" data-on-click="filterWishlist" data-args='["1", "$this"]'>{{ _('Must Have') }}</button>
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="2" data-on-click="filterWishlist" data-args='["2", "$this"]'>{{ _('High') }}</button>
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="3" data-on-click="filterWishlist" data-args='["3", "$this"]'>{{ _('Medium') }}</button>
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="4" data-on-click="filterWishlist" data-args='["4", "$this"]'>{{ _('Low') }}</button>
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="5" data-on-click="filterWishlist" data-args='["5", "$this"]'>{{ _('Someday') }}</button>
 </div>
 
 <!-- Wishlist Items -->
@@ -79,19 +79,19 @@
             <div class="form-group">
                 <div class="form-label" id="wishlistPriorityLabel">{{ _('Priority') }}</div>
                 <div class="priority-picker" id="priorityPicker" role="group" aria-labelledby="wishlistPriorityLabel">
-                    <button type="button" class="priority-option" data-priority="1" data-on-click="selectPriority" data-args='["$this"]'>
+                    <button type="button" class="priority-option" aria-pressed="false" data-priority="1" data-on-click="selectPriority" data-args='["$this"]'>
                         <span class="priority-dot" style="background: var(--neon-red);"></span> {{ _('Must Have') }}
                     </button>
-                    <button type="button" class="priority-option active" data-priority="2" data-on-click="selectPriority" data-args='["$this"]'>
+                    <button type="button" class="priority-option active" aria-pressed="true" data-priority="2" data-on-click="selectPriority" data-args='["$this"]'>
                         <span class="priority-dot" style="background: var(--neon-orange);"></span> {{ _('High') }}
                     </button>
-                    <button type="button" class="priority-option" data-priority="3" data-on-click="selectPriority" data-args='["$this"]'>
+                    <button type="button" class="priority-option" aria-pressed="false" data-priority="3" data-on-click="selectPriority" data-args='["$this"]'>
                         <span class="priority-dot" style="background: var(--primary-cyan);"></span> {{ _('Medium') }}
                     </button>
-                    <button type="button" class="priority-option" data-priority="4" data-on-click="selectPriority" data-args='["$this"]'>
+                    <button type="button" class="priority-option" aria-pressed="false" data-priority="4" data-on-click="selectPriority" data-args='["$this"]'>
                         <span class="priority-dot" style="background: var(--text-secondary);"></span> {{ _('Low') }}
                     </button>
-                    <button type="button" class="priority-option" data-priority="5" data-on-click="selectPriority" data-args='["$this"]'>
+                    <button type="button" class="priority-option" aria-pressed="false" data-priority="5" data-on-click="selectPriority" data-args='["$this"]'>
                         <span class="priority-dot" style="background: var(--text-muted);"></span> {{ _('Someday') }}
                     </button>
                 </div>
@@ -588,6 +588,9 @@ function renderWishlist() {
         ? allItems
         : allItems.filter(i => String(i.priority) === activeFilter);
 
+    // Before the early return below, so an emptied view updates it too (B10a#12).
+    updateScrapeAllBtn();
+
     if (filtered.length === 0) {
         grid.style.display = 'none';
         empty.style.display = allItems.length === 0 ? '' : 'none';
@@ -602,9 +605,6 @@ function renderWishlist() {
     empty.style.display = 'none';
 
     DOM.keepFocus(grid, () => { grid.innerHTML = filtered.map(renderWishlistCard).join(''); });
-
-    // Refresh the "Scrape All" button's enabled state
-    updateScrapeAllBtn();
 }
 
 function renderWishlistCard(item) {
@@ -675,10 +675,19 @@ function updateScrapeAllBtn() {
         : '<span class="btn-icon">&#128270;</span> ' + {{ _('Scrape All')|tojson }};
 }
 
+// Marks the one chosen button of a set, for sight (.active) and for screen
+// readers (aria-pressed), which a class alone does not reach (B10a#7).
+function markChosen(selector, isChosen) {
+    document.querySelectorAll(selector).forEach(b => {
+        const chosen = isChosen(b);
+        b.classList.toggle('active', chosen);
+        b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    });
+}
+
 function filterWishlist(filter, btn) {
     activeFilter = filter;
-    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
+    markChosen('.filter-tab', t => t === btn);
     renderWishlist();
 }
 
@@ -698,9 +707,7 @@ function openAddWishlistModal() {
     document.getElementById('wishlistScrapeCheckbox').checked = true;
     document.getElementById('wishlistScrapeCheckRow').style.display = '';
     selectedPriority = 2;
-    document.querySelectorAll('.priority-option').forEach(o => {
-        o.classList.toggle('active', o.dataset.priority === '2');
-    });
+    markChosen('.priority-option', o => o.dataset.priority === '2');
     const modal = document.getElementById('wishlistModal');
     modal.classList.add('active');
     document.getElementById('wishlistTitleInput').focus();
@@ -723,9 +730,7 @@ function openEditWishlistModal(itemId) {
     document.getElementById('wishlistNotesInput').value = item.notes || '';
     document.getElementById('wishlistScrapeCheckRow').style.display = 'none';
     selectedPriority = item.priority || 2;
-    document.querySelectorAll('.priority-option').forEach(o => {
-        o.classList.toggle('active', o.dataset.priority === String(selectedPriority));
-    });
+    markChosen('.priority-option', o => o.dataset.priority === String(selectedPriority));
     const modal = document.getElementById('wishlistModal');
     modal.classList.add('active');
     document.getElementById('wishlistTitleInput').focus();
@@ -741,8 +746,7 @@ function closeWishlistModal() {
 
 function selectPriority(el) {
     selectedPriority = parseInt(el.dataset.priority);
-    document.querySelectorAll('.priority-option').forEach(o => o.classList.remove('active'));
-    el.classList.add('active');
+    markChosen('.priority-option', o => o === el);
 }
 
 function resolveSystemId(systemName) {
@@ -873,7 +877,7 @@ function truncate(s, n) {
 function confirmDeleteWishlistItem(itemId, title) {
     showConfirm(
         {{ _('Remove from Wishlist')|tojson }},
-        {{ _('Are you sure you want to remove "{title}" from your wishlist?')|tojson }}.replace('{title}', title),
+        {{ _('Are you sure you want to remove "{title}" from your wishlist?')|tojson }}.replace('{title}', () => title),
         () => deleteWishlistItem(itemId)
     );
 }
@@ -895,12 +899,10 @@ async function deleteWishlistItem(itemId) {
 }
 
 function formatDate(dateStr) {
-    try {
-        const d = new Date(dateStr);
-        return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-    } catch (e) {
-        return dateStr;
-    }
+    // A bad date makes an Invalid Date, not an error (L30-C09).
+    const d = new Date(dateStr);
+    if (isNaN(d)) return dateStr || '';
+    return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 

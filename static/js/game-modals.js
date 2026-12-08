@@ -953,6 +953,47 @@ const HLTBManager = {
 // GAME EDIT MODAL
 // =============================================================================
 
+/**
+ * A title's sort form, as services/game_utils.generate_sort_title makes it:
+ * Roman numerals become padded numbers and single digits gain a zero.
+ * The one copy the edit window and the game page's Auto button share.
+ */
+function sortTitleFor(title) {
+    let sortTitle = title;
+    // Roman numeral map — strictly longest first to prevent partial matches
+    const romanMap = [
+        ['XVIII', '18'],
+        ['XVII', '17'], ['XIII', '13'], ['VIII', '8'],
+        ['XVI', '16'], ['XIV', '14'], ['XII', '12'], ['XIX', '19'], ['VII', '7'], ['III', '3'],
+        ['XV', '15'], ['XI', '11'], ['XX', '20'], ['VI', '6'], ['IV', '4'], ['IX', '9'], ['II', '2'],
+        ['X', '10'], ['V', '5'], ['I', '1']
+    ];
+
+    // Single-letter Romans that could be part of game names (V-Rally, X-Men, I-Ninja)
+    const singleLetterRomans = new Set(['I', 'V', 'X']);
+
+    for (const [roman, arabic] of romanMap) {
+        const padded = arabic.padStart(2, '0');
+        if (singleLetterRomans.has(roman)) {
+            // As services/game_utils.generate_sort_title (Pass 41.9.C): a lone
+            // I, V or X is a numeral only at the end, before a subtitle mark
+            // or before a number. "I Have No Mouth" keeps its pronoun; a
+            // hyphen or letter beside it (V-Rally, X-Men) is part of a name.
+            sortTitle = sortTitle.replace(new RegExp('(?<![-\\w])' + roman + '(?=\\s*$|\\s*[:(\\[]|\\s+\\d)', 'g'), padded);
+        } else {
+            sortTitle = sortTitle.replace(new RegExp('\\b' + roman + '\\b', 'g'), padded);
+        }
+    }
+
+    // Pad any remaining single-digit numbers (e.g. "3" -> "03")
+    sortTitle = sortTitle.replace(/\b(\d+)\b/g, (match) => {
+        return match.length === 1 ? match.padStart(2, '0') : match;
+    });
+
+    return sortTitle;
+}
+window.sortTitleFor = sortTitleFor;
+
 const GameEditModal = {
     currentData: null,
     pendingHltbData: null,
@@ -1178,35 +1219,7 @@ const GameEditModal = {
             }
         }
 
-        // Roman numeral map — strictly longest first to prevent partial matches
-        const romanMap = [
-            ['XVIII', '18'],
-            ['XVII', '17'], ['XIII', '13'], ['VIII', '8'],
-            ['XVI', '16'], ['XIV', '14'], ['XII', '12'], ['XIX', '19'], ['VII', '7'], ['III', '3'],
-            ['XV', '15'], ['XI', '11'], ['XX', '20'], ['VI', '6'], ['IV', '4'], ['IX', '9'], ['II', '2'],
-            ['X', '10'], ['V', '5'], ['I', '1']
-        ];
-
-        // Single-letter Romans that could be part of game names (V-Rally, X-Men, I-Ninja)
-        const singleLetterRomans = new Set(['I', 'V', 'X']);
-
-        for (const [roman, arabic] of romanMap) {
-            const padded = arabic.padStart(2, '0');
-            if (singleLetterRomans.has(roman)) {
-                // As services/game_utils.generate_sort_title (Pass 41.9.C): a lone
-                // I, V or X is a numeral only at the end, before a subtitle mark
-                // or before a number. "I Have No Mouth" keeps its pronoun; a
-                // hyphen or letter beside it (V-Rally, X-Men) is part of a name.
-                sortTitle = sortTitle.replace(new RegExp('(?<![-\\w])' + roman + '(?=\\s*$|\\s*[:(\\[]|\\s+\\d)', 'g'), padded);
-            } else {
-                sortTitle = sortTitle.replace(new RegExp('\\b' + roman + '\\b', 'g'), padded);
-            }
-        }
-
-        // Pad any remaining single-digit numbers (e.g. "3" -> "03")
-        sortTitle = sortTitle.replace(/\b(\d+)\b/g, (match) => {
-            return match.length === 1 ? match.padStart(2, '0') : match;
-        });
+        sortTitle = sortTitleFor(sortTitle);
 
         sortTitleField.value = sortTitle;
     },

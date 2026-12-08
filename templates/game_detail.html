@@ -43,7 +43,7 @@
 
 <!-- Message Display -->
 {% if message %}
-<div class="alert {% if 'Error' in message or 'Failed' in message or '❌' in message %}alert-error{% elif '⚠' in message %}alert-warning{% else %}alert-success{% endif %}">
+<div class="alert alert-{{ message_category or 'success' }}">
     {{ message }}
 </div>
 {% endif %}
@@ -178,8 +178,9 @@
                      class="game-boxart-image clickable boxart-2d"
                      role="button" tabindex="0" aria-label="{{ _('Enlarge %(name)s', name=game.title) }}"
                      id="boxart2d"
+                     {# A hidden picture loads only when shown (PF09a#3). #}
+                     {% if show_3d_initially %}loading="lazy"{% else %}fetchpriority="high"{% endif %}
                      decoding="async"
-                     fetchpriority="high"
                      style="{% if show_3d_initially %}display: none;{% endif %}"
                      data-zoom-url="{{ url_for('static', filename='images/boxart/' + game.boxart) }}" data-on-click="openBoxartZoom" data-args='["$this.dataset.zoomUrl"]'
                      title="{{ _('Click to zoom') }}"
@@ -193,6 +194,7 @@
                      class="game-boxart-image clickable boxart-3d"
                      role="button" tabindex="0" aria-label="{{ _('Enlarge %(name)s', name=game.title ~ ' (3D)') }}"
                      id="boxart3d"
+                     {% if not show_3d_initially and game.boxart %}loading="lazy"{% endif %} decoding="async"
                      style="{% if not show_3d_initially and game.boxart %}display: none;{% endif %}"
                      data-zoom-url="{{ url_for('static', filename='images/boxart_3d/' + game.boxart_3d) }}" data-on-click="openBoxartZoom" data-args='["$this.dataset.zoomUrl"]'
                      title="{{ _('Click to zoom') }}"
@@ -3943,8 +3945,7 @@ function addGameStructureFromDropdown() {
 }
 
 function loadGameStructureDropdown() {
-    fetch('/api/dropdown-options/game_structure')
-        .then(response => response.json())
+    fetchDropdownOptions('game_structure')
         .then(data => {
             const dropdown = document.getElementById('gameStructureDropdown');
             if (!dropdown) return;
@@ -4137,8 +4138,7 @@ function addPerspectiveFromDropdown() {
 }
 
 function loadPerspectiveDropdown() {
-    fetch('/api/dropdown-options/perspective')
-        .then(response => response.json())
+    fetchDropdownOptions('perspective')
         .then(data => {
             const dropdown = document.getElementById('perspectiveDropdown');
             if (!dropdown) return;
@@ -4219,8 +4219,7 @@ function addDimensionFromDropdown() {
 }
 
 function loadDimensionDropdown() {
-    fetch('/api/dropdown-options/dimension')
-        .then(response => response.json())
+    fetchDropdownOptions('dimension')
         .then(data => {
             const dropdown = document.getElementById('dimensionDropdown');
             if (!dropdown) return;
@@ -4244,10 +4243,6 @@ function loadDimensionDropdown() {
 
 // Load dropdowns when page loads
 document.addEventListener('DOMContentLoaded', function() {
-    initializeGameStructureTags();
-    initializePerspectiveTags();
-    initializeDimensionTags();
-    loadControllerOptions();
     initEditExclusiveToggle();
     initEditFranchiseToggle();
 
@@ -4353,7 +4348,34 @@ function triggerPageAiFill(btn) {
 // EDIT MODAL
 // ============================================
 
+// Each dropdown's options, fetched once and kept: adding or removing a tag
+// redraws from this copy instead of asking again (PF09a#6). A failed fetch
+// is forgotten, so the next try asks again.
+const _dropdownOptions = {};
+function fetchDropdownOptions(field) {
+    if (!_dropdownOptions[field]) {
+        _dropdownOptions[field] = fetch('/api/dropdown-options/' + field)
+            .then(response => response.json().then(data => {
+                if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
+                return data;
+            }))
+            .catch(error => { delete _dropdownOptions[field]; throw error; });
+    }
+    return _dropdownOptions[field];
+}
+
+// The edit window's lists load on its first opening, not with every page
+// view, since most views never open it (PF09a#1, #2).
+let editModalListsLoaded = false;
+
 function openEditModal() {
+    if (!editModalListsLoaded) {
+        editModalListsLoaded = true;
+        initializeGameStructureTags();
+        initializePerspectiveTags();
+        initializeDimensionTags();
+        loadControllerOptions();
+    }
     document.getElementById('editModal').classList.add('active');
     document.body.style.overflow = 'hidden';
     
@@ -4482,8 +4504,7 @@ function addGenreFromDropdown() {
 }
 
 function loadGenreDropdown() {
-    fetch('/api/dropdown-options/genre')
-        .then(response => response.json())
+    fetchDropdownOptions('genre')
         .then(data => {
             const dropdown = document.getElementById('genreDropdown');
             if (!dropdown) return;
@@ -4568,8 +4589,7 @@ function addModeFromDropdown() {
 }
 
 function loadModesDropdown() {
-    fetch('/api/dropdown-options/game_modes')
-        .then(response => response.json())
+    fetchDropdownOptions('game_modes')
         .then(data => {
             const dropdown = document.getElementById('modesDropdown');
             if (!dropdown) return;
@@ -4784,8 +4804,7 @@ function addSaveTypeFromDropdown() {
 }
 
 function loadSaveTypeDropdown() {
-    fetch('/api/dropdown-options/save_type')
-        .then(response => response.json())
+    fetchDropdownOptions('save_type')
         .then(data => {
             const dropdown = document.getElementById('saveTypeDropdown');
             if (!dropdown) return;
@@ -4822,7 +4841,9 @@ function initializeCampaignToggle() {
     toggle.checked = currentValue === 'Yes';
     updateCampaignLabel();
     
-    // Add change listener
+    // One listener, however often the window opens (PF09a#7).
+    if (toggle.dataset.bound) return;
+    toggle.dataset.bound = '1';
     toggle.addEventListener('change', function() {
         hiddenInput.value = this.checked ? 'Yes' : 'No';
         updateCampaignLabel();
@@ -4979,7 +5000,9 @@ async function performSearch(event) {
         const systemName = {{ game.system_name|tojson }};
         const response = await fetch(`/api/games/search?title=${encodeURIComponent(title)}&system=${encodeURIComponent(systemName)}&folder=${encodeURIComponent(systemFolder)}&rom_path=${encodeURIComponent(currentRomPath || '')}`);
         const data = await response.json();
-        
+        // An error reply is not "no results" (B06#8): the catch below says so.
+        if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
+
         if (data.results && data.results.length > 0) {
             // Scraper config for display
             const scraperConfig = {
@@ -5208,34 +5231,14 @@ function applyMetadata(gameSource) {
 // SORT TITLE GENERATION
 // ============================================
 
-const ROMAN_NUMERAL_MAP = {
-    'XX': '20', 'XIX': '19', 'XVIII': '18', 'XVII': '17', 'XVI': '16',
-    'XV': '15', 'XIV': '14', 'XIII': '13', 'XII': '12', 'XI': '11',
-    'X': '10', 'IX': '9', 'VIII': '8', 'VII': '7', 'VI': '6',
-    'V': '5', 'IV': '4', 'III': '3', 'II': '2', 'I': '1'
-};
-
 function generateSortTitle() {
     const titleInput = document.getElementById('edit_title');
     const sortTitleInput = document.getElementById('edit_sort_title');
-    
+
     if (!titleInput || !sortTitleInput) return;
-    
-    let title = titleInput.value;
-    let sortTitle = title;
-    
-    // Replace Roman numerals with padded Arabic numerals (sorted by length, longest first)
-    for (const [roman, arabic] of Object.entries(ROMAN_NUMERAL_MAP)) {
-        const regex = new RegExp('\\b' + roman + '\\b', 'g');
-        if (regex.test(sortTitle)) {
-            const padded = arabic.padStart(2, '0');
-            sortTitle = sortTitle.replace(regex, padded);
-        }
-    }
-    
-    // Pad any existing single-digit Arabic numerals
-    sortTitle = sortTitle.replace(/\b(\d)\b/g, '0$1');
-    
+
+    // The edit window's rule (game-modals.js), so both agree with the server.
+    const sortTitle = sortTitleFor(titleInput.value);
     sortTitleInput.value = sortTitle;
     
     // Show a brief notification
@@ -5297,7 +5300,11 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
     const fetchUrl = `/api/filter-games?type=${encodeURIComponent(filterType)}&value=${encodeURIComponent(filterValue)}&sort=${sortBy}`;
     const seq = ++filterRequestSeq;
     fetch(fetchUrl)
-        .then(response => response.json())
+        .then(response => response.json().then(data => {
+            // An error reply is not an empty list (B06#8).
+            if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
+            return data;
+        }))
         .then(data => {
             if (seq !== filterRequestSeq) return;
             if (data.games && data.games.length > 0) {
@@ -5539,8 +5546,10 @@ function cancelHLTB() {
     document.getElementById('hltbPending').style.display = 'none';
     // Show saved section if there was previously saved data
     const savedSection = document.getElementById('hltbSaved');
-    const hasData = savedSection.querySelector('.hltb-results .hltb-value');
-    if (hasData && hasData.textContent !== '--') {
+    // Any saved time counts, not only Main Story (B06#11).
+    const hasData = [...savedSection.querySelectorAll('.hltb-results .hltb-value')]
+        .some(el => el.textContent.trim() !== '--');
+    if (hasData) {
         savedSection.style.display = 'block';
     }
     showNotification({{ _('HLTB lookup cancelled')|tojson }}, 'info');
@@ -5771,9 +5780,21 @@ document.querySelectorAll('.filter-link').forEach(link => {
 
 // Fetch similar game recommendations
 // After DOMContentLoaded: core.bundle.js (escapeHtml) loads deferred (PASS-59-327).
-document.addEventListener('DOMContentLoaded', async function loadSimilarGames() {
+// Asked only when the panel comes near the screen: the search scans the
+// whole library, and many views never scroll that far (PF09a#4).
+document.addEventListener('DOMContentLoaded', function watchSimilarGames() {
     const grid = document.getElementById('similarGamesGrid');
     if (!grid) return;
+    if (!('IntersectionObserver' in window)) { loadSimilarGames(grid); return; }
+    const observer = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        observer.disconnect();
+        loadSimilarGames(grid);
+    }, { rootMargin: '300px' });
+    observer.observe(grid);
+});
+
+async function loadSimilarGames(grid) {
     try {
         const resp = await fetch('/api/games/{{ game.id }}/similar');
         const data = await resp.json();
@@ -5795,7 +5816,7 @@ document.addEventListener('DOMContentLoaded', async function loadSimilarGames() 
         console.error('Similar games failed to load:', e);
         grid.innerHTML = '<span style="color: var(--text-muted); font-size: 0.85rem;">' + escapeHtml({{ _('Could not load similar games.')|tojson }}) + '</span>';
     }
-});
+}
 </script>
 
 <!-- Pass 44 — multi-emulator launch -->

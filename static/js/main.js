@@ -1845,7 +1845,10 @@ window.openModal = openModal;
 window.closeScreenshotModal = closeScreenshotModal;
 window.syncScreenshotModal = syncScreenshotModal;
 window.filterSystems = filterSystems;
-window.filterGames = filterGames;
+// A page's own filterGames (Library, achievements, Game Imports) loads
+// first, since this bundle is deferred; overwriting it broke their search
+// and dropdowns (PASS-59-382, PASS-59-633).
+if (typeof window.filterGames !== 'function') window.filterGames = filterGames;
 window.sortItems = sortItems;
 window.KeyboardShortcuts = KeyboardShortcuts;
 window.updateCompletionStatus = updateCompletionStatus;

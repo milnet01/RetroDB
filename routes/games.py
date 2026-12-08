@@ -414,6 +414,7 @@ def game_detail(game_id):
 
         search_results = None
         message = None
+        message_category = 'success'
 
         if request.method == 'POST':
             action = request.form.get('action')
@@ -438,6 +439,7 @@ def game_detail(game_id):
 
                     if not search_results:
                         message = "No results found. Try modifying the search title."
+                        message_category = 'warning'
                     else:
                         tgdb_count = sum(1 for r in search_results if r.get('source') == 'thegamesdb')
                         igdb_count = sum(1 for r in search_results if r.get('source') == 'igdb')
@@ -445,6 +447,7 @@ def game_detail(game_id):
                         message = f"Found {len(search_results)} results (ES-DE: {esde_count}, TGDB: {tgdb_count}, IGDB: {igdb_count})"
                 except Exception as e:
                     message = "An error occurred during search"
+                    message_category = 'error'
                     logger.error(f"Search error: {e}")
 
             elif action == 'edit_metadata':
@@ -724,6 +727,7 @@ def game_detail(game_id):
 
                 except Exception as e:
                     message = "An error occurred updating metadata"
+                    message_category = 'error'
                     logger.error(f"Edit metadata error: {e}", exc_info=True)
 
             elif action == 'reset':
@@ -768,6 +772,7 @@ def game_detail(game_id):
 
                 except Exception as e:
                     message = "An error occurred resetting metadata"
+                    message_category = 'error'
                     logger.error(f"Reset error: {e}")
 
         # Parse scrape_history JSON if present
@@ -914,6 +919,7 @@ def game_detail(game_id):
                              system=system,
                              search_results=search_results,
                              message=message,
+                             message_category=message_category,
                              bonus_discs=bonus_discs,
                              parent_game=parent_game,
                              versions=versions,

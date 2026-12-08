@@ -410,7 +410,7 @@
                         {% endif %}
                     </td>
                     <td>
-                        <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title">
+                        <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title" data-on-click data-stop>
                             {{ game.title }}
                         </a>
                     </td>

@@ -9,7 +9,6 @@ from flask_babel import gettext as _
 import json
 import os
 import logging
-import re
 import requests
 import threading
 
@@ -1080,20 +1079,16 @@ _PSN_COUNT_COLUMNS = (
 )
 
 
-# A stored group name an older sync wrote, not a person: it gives way to Sony's.
-_SYNC_GROUP_NAME_RE = re.compile(r'(Base Game|DLC|DLC Trophy Pack \d+|DLC Set \d+)')
-
-
-def trophy_group_name(group_id, stored, from_api, made_up):
+def trophy_group_name(group_id, by_hand, from_api, made_up):
     """The name a trophy group gets at a sync, shared by the single sync and the
-    bulk refresh (PASS-59-371): Base Game for the main set, then a name a
-    person gave it, then Sony's, then one made from the id. `stored` maps
-    group id to the name stored now; `made_up` collects names made this sync."""
+    bulk refresh (PASS-59-371): a name a person typed, then Base Game for the
+    main set, then Sony's, then one made from the id. `by_hand` maps group id
+    to a typed name (group_name_set_by_hand, PASS-59-678); `made_up` collects
+    names made this sync."""
+    if by_hand.get(group_id):
+        return by_hand[group_id]
     if group_id == 'default':
         return 'Base Game'
-    kept = stored.get(group_id)
-    if kept and not _SYNC_GROUP_NAME_RE.fullmatch(kept):
-        return kept
     if group_id in from_api:
         return from_api[group_id]
     if group_id not in made_up:
@@ -1475,7 +1470,7 @@ def api_psn_sync_game(npwr_id):
             # Check for existing custom names (user-edited)
             existing_groups = query("""
                 SELECT DISTINCT group_id, group_name FROM psn_trophies
-                WHERE psn_game_id = ? AND group_id != 'default'
+                WHERE psn_game_id = ? AND group_name_set_by_hand = 1
             """, (psn_game['id'],))
             # Pass 41.8 — `tg` instead of `g` to avoid shadowing flask.g.
             custom_group_names = {tg['group_id']: tg['group_name'] for tg in existing_groups} if existing_groups else {}
@@ -1761,7 +1756,7 @@ def api_psn_edit_group_name():
         # Update all trophies in this group with the new name
         execute("""
             UPDATE psn_trophies
-            SET group_name = ?
+            SET group_name = ?, group_name_set_by_hand = 1
             WHERE psn_game_id = ? AND group_id = ? AND user_id = ?
         """, (new_name, psn_game_id, group_id, user_id))
         

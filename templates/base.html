@@ -805,9 +805,10 @@
 
         try {
             const response = await fetch('/api/bulk-scrape-job/status');
-            if (!response.ok) return;
+            // A failed load says so, not an empty box (B05a#9).
+            if (!response.ok) throw new Error('HTTP ' + response.status);
             const data = await response.json();
-            if (!data.success) return;
+            if (!data.success) throw new Error(data.error || 'HTTP ' + response.status);
 
             const queue = data.queue || [];
             const queueLength = queue.length;
@@ -878,6 +879,8 @@
             body.innerHTML = html;
         } catch (e) {
             console.error('Error rendering queue manager:', e);
+            body.innerHTML = '<div class="alert alert-error">' +
+                escapeHtml({{ _('Could not load the queue. Close this window and try again.')|tojson }}) + '</div>';
         }
     }
 

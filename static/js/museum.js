@@ -676,8 +676,9 @@ function openHardwareLightbox(imgEl) {
     var lbTitle = document.getElementById('museumHwLightboxTitle');
     if (!lb || !lbImg) return;
 
-    lbImg.src = imgEl.src;
-    if (lbTitle) lbTitle.textContent = imgEl.alt || '';
+    // A hall card's zoom button names its picture in data-src / data-title.
+    lbImg.src = imgEl.dataset.src || imgEl.src;
+    if (lbTitle) lbTitle.textContent = imgEl.dataset.title || imgEl.alt || '';
     lb.classList.add('active');
     if (window.ModalFocusTrap) {
         ModalFocusTrap.activate(lb, imgEl, { onEscape: closeHardwareLightbox });

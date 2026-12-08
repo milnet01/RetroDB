@@ -588,10 +588,14 @@ async function deleteSelected() {
                 let message = t({{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: results.deleted, size: formatBytes(results.freed_space)});
                 // PASS-59-370 — a file that stayed is said, with the server's reasons.
                 if (results.failed > 0) {
-                    message += '\n\n' + t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(results.failed)});
+                    message += '\n\n' + (results.failed === 1
+                        ? {{ _('One file could not be deleted.')|tojson }}
+                        : t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(results.failed)}));
                     (results.errors || []).slice(0, 10).forEach(e => { message += '\n• ' + e; });
                 }
-                showModal((results.failed > 0 ? '⚠️ ' : '✅ ') + {{ _('Files Deleted')|tojson }}, message);
+                // A run where every file failed does not say "Files Deleted".
+                const title = results.deleted > 0 ? {{ _('Files Deleted')|tojson }} : {{ _('No Files Deleted')|tojson }};
+                showModal((results.failed > 0 ? '⚠️ ' : '✅ ') + title, message);
                 startScan();
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error);

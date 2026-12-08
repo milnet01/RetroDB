@@ -945,6 +945,12 @@ def api_reports_rename_to_scraped():
     if not safe_filename(new_name):
         return error(_('Generated filename contains invalid characters'), 400)
 
+    # The page sends the name it showed; a game edited since the scan would
+    # get another, so refuse rather than rename to a name nobody confirmed.
+    expected = data.get('expected_name')
+    if expected is not None and expected != new_name:
+        return error(_('This game changed since the scan, so its new name would be %(name)s. Scan again, then rename.', name=new_name), 409)
+
     # CLZ imports have virtual paths — just update the database
     if is_virtual:
         new_path = os.path.join(os.path.dirname(old_path), new_name)

@@ -29,11 +29,11 @@
 </div>
 
 <div class="hltb-review-filters">
-    <button type="button" class="filter-btn active" data-filter="all" data-on-click="hltbFilterReview" data-args='["all", "$this"]'>{{ _('All') }}</button>
-    <button type="button" class="filter-btn" data-filter="alt_title" data-on-click="hltbFilterReview" data-args='["alt_title", "$this"]'>{{ _('Alt-title matches') }}</button>
-    <button type="button" class="filter-btn" data-filter="low_confidence" data-on-click="hltbFilterReview" data-args='["low_confidence", "$this"]'>{{ _('Low confidence') }}</button>
-    <button type="button" class="filter-btn" data-filter="other_game" data-on-click="hltbFilterReview" data-args='["other_game", "$this"]'>{{ _('Other platform or year') }}</button>
-    <button type="button" class="filter-btn" data-filter="stored" data-on-click="hltbFilterReview" data-args='["stored", "$this"]'>{{ _('Already saved') }}</button>
+    <button type="button" class="filter-btn active" aria-pressed="true" data-filter="all" data-on-click="hltbFilterReview" data-args='["all", "$this"]'>{{ _('All') }}</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="alt_title" data-on-click="hltbFilterReview" data-args='["alt_title", "$this"]'>{{ _('Alt-title matches') }}</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="low_confidence" data-on-click="hltbFilterReview" data-args='["low_confidence", "$this"]'>{{ _('Low confidence') }}</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="other_game" data-on-click="hltbFilterReview" data-args='["other_game", "$this"]'>{{ _('Other platform or year') }}</button>
+    <button type="button" class="filter-btn" aria-pressed="false" data-filter="stored" data-on-click="hltbFilterReview" data-args='["stored", "$this"]'>{{ _('Already saved') }}</button>
 </div>
 
 <div class="hltb-review-list" id="hltbReviewList">
@@ -291,8 +291,11 @@ function hltbRenderPending() {
 
 function hltbFilterReview(filter, btn) {
     activeFilter = filter;
-    document.querySelectorAll('.hltb-review-filters .filter-btn').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
+    // aria-pressed tells screen readers which filter Approve All acts on (B10a#17).
+    document.querySelectorAll('.hltb-review-filters .filter-btn').forEach(t => {
+        t.classList.toggle('active', t === btn);
+        t.setAttribute('aria-pressed', t === btn ? 'true' : 'false');
+    });
     hltbRenderPending();
 }
 

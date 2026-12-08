@@ -59,7 +59,7 @@ const BulkScrapeController = {
         }
         el.total.textContent = formatNumber(totalGames);
         el.progress.textContent = '1';  // Show 1/x immediately (we're about to scrape game 1)
-        el.progressFill.style.setProperty('--progress', '0%');
+        this.setProgress(el, 0);
         el.successLive.textContent = '0';
         el.failedLive.textContent = '0';
         el.skippedLive.textContent = '0';
@@ -214,7 +214,7 @@ const BulkScrapeController = {
         el.skippedLive.textContent = formatNumber(data.skipped || 0);
         
         const percent = data.percent || 0;
-        el.progressFill.style.setProperty('--progress', percent + '%');
+        this.setProgress(el, percent);
         
         // Use processed count (completed games) for the status line
         const processed = data.processed || 0;
@@ -237,6 +237,13 @@ const BulkScrapeController = {
         }
     },
     
+    // The bar's width, and the number a screen reader reads from it (B10a#9).
+    setProgress(el, percent) {
+        el.progressFill.style.setProperty('--progress', percent + '%');
+        const bar = el.progressFill.parentElement;
+        if (bar) bar.setAttribute('aria-valuenow', String(Math.round(percent) || 0));
+    },
+
     /**
      * Show final results
      * @param {Object} data - Final status data
@@ -246,7 +253,7 @@ const BulkScrapeController = {
 
         // Set progress bar to final state BEFORE layout changes to prevent visual shift
         const finalPercent = data.cancelled ? (data.percent || 0) : 100;
-        el.progressFill.style.setProperty('--progress', finalPercent + '%');
+        this.setProgress(el, finalPercent);
         el.progress.textContent = formatNumber(data.processed || data.total || 0);
         el.total.textContent = formatNumber(data.total || 0);
 
