@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=684 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=688 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6576,6 +6576,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Also (noticed 2026-12-08, Batch 10): the Settings rate-limit card for
+  RetroAchievements shows the server's English note 'RetroAchievements
+  does not publish rate limits.' (routes/scraper.py
+  api_scraper_allowance); wrap it or render it client-side.
   **Layman:** Messages and labels that still show in English appear in your chosen language.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9896,7 +9900,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-674] **Small promised features exist or the promise is dropped (bug, LOW).**
+- ✅ [PASS-59-674] **Small promised features exist or the promise is dropped (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-L6, VD-L7, VD-L8, VD-L9, VD-L15, VD-L16
@@ -9908,11 +9912,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-08 in 80d00fa6 (Batch 10). User decisions 2026-12-08:
+  VD-L6 wishlist auto-link, VD-L7 popup tags/size/path, VD-L8 system
+  type badge built; VD-L9 Steam global unlock % dropped from Help,
+  building it is PASS-59-686; VD-L15 zip added to the ROM Tools status
+  check (spec was already right); VD-L16 MobyGames card added with no
+  request spent.
   **Layman:** Wishlist link, game popup fields, badges and similar match their promises.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-675] **Hard-coded English and a missing singular are translated (i18n, LOW).**
+- ✅ [PASS-59-675] **Hard-coded English and a missing singular are translated (i18n, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-L22
@@ -9921,6 +9931,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-08 in 80d00fa6 (Batch 10): VD-L22 singular, plus the
+  Systems filter count and Settings logo-list strings.
   **Layman:** Systems, Settings and Duplicate Entries show in the chosen language.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10218,6 +10230,49 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Game pages would load a little faster, because the browser could keep their styles and scripts between visits.
   Kind: perf.
   Source: PF09a#5, 2026-12-07 review (PASS-59-429); user chose after 4.0.0, 2026-12-08.
+
+- 💭 [PASS-59-685] **Parental controls for child accounts.**
+  Idea from the user, 2026-12-08. A child account sees and plays only
+  what its parent allows. Candidate controls (the 2026-04-25
+  multi-emulator launch spec listed them as future work, F9):
+  age-rating limit per account (ESRB / PEGI etc. already stored),
+  hide-from-children flag per game, allow-list mode, daily play-time
+  cap and allowed hours (play_sessions already records time),
+  and a parent PIN to change them. Needs a spec (role and data-flow
+  change). The user chose 4.0.x, after 4.0.0 (2026-12-08).
+  **Layman:** Parents can limit what a child's account sees and plays: by age rating, hidden games, and play-time limits.
+  Kind: feature.
+  Source: user-request-2026-12-08.
+
+- 📋 [PASS-59-686] **Steam achievement pages show the global unlock percentage.**
+  Help promised this but the app never stored it (VD-L9, PASS-59-674).
+  The user chose (2026-12-08) to drop the promise from Help for 4.0.0
+  and build it later. Steam's public
+  GetGlobalAchievementPercentagesForApp needs no key; store the rate
+  per achievement at sync and show it on the Steam game page, then
+  restore the Help line.
+  **Layman:** Each Steam achievement shows what share of all Steam players earned it.
+  Kind: feature.
+  Source: user-decision-2026-12-08.
+
+- 📋 [PASS-59-687] **Counted messages use each language's plural forms (i18n, LOW).**
+  The JS t() helper has no plural support, so count messages use
+  '{count} game(s)' or a hand-made singular (Batch 10's Duplicate
+  Entries line). Polish, Russian, Ukrainian and Hebrew need more than
+  two forms. Add an ngettext-style helper on both sides (Flask-Babel
+  ngettext, a JS tn()) and move counted messages to it.
+  **Layman:** Messages like '3 games' read correctly in languages with several plural forms.
+  Kind: fix.
+  Source: noticed-2026-12-08-batch-10.
+
+- 📋 [PASS-59-688] **Help's install lines name the zip program (docs, LOW).**
+  ROM Tools now checks for zip (Batch 10, PASS-59-674), but
+  templates/help.html's install lines and its tools table still list
+  only unzip, 7z, unrar and chdman. Add zip there and in the locale
+  manuals.
+  **Layman:** The help says to install zip, which removing files from a .zip needs.
+  Kind: fix.
+  Source: noticed-2026-12-08-batch-10.
 
 ## Desktop milestone 1 — browse and play
 
