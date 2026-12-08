@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=676 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=677 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10073,6 +10073,25 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** On the How Long to Beat review page, an Other matches button now shows the games that share the name, so you can pick the right one.
   Kind: enhancement.
   Source: follow-up-of-PASS-59-358-2026-12-06.
+
+- 📋 [PASS-59-677] **User-made themes: build, export and import theme files safely (feature, L).**
+  - **Decisions** (user, 2026-12-08): build after v4.0.0 ships; a theme
+    file holds data only, never CSS or JS; the animated background is
+    chosen from the built-in effects, never user code.
+  - **Shape**: a small text file with name, author, the colour tokens
+    every theme must set (docs/specs/themes.md §3), one built-in
+    canvas effect, optional background picture.
+  - **Import checks**: known keys only (rest ignored); each value a
+    valid colour; capped, escaped name and author; size limits; normal
+    image types only; contrast check reusing scripts/audit_contrast.py
+    logic, warning or refusing unreadable text.
+  - **Editor**: Settings theme editor with live preview, Export and
+    Import; a short help page on the file and what the checks refuse.
+  - **Desktop**: use the same file format as the 5.0.0 app's simple
+    skins (PASS-59-270), so themes carry over.
+  **Layman:** Make your own colour theme in Settings, save it as a file, and share it with others who can import it.
+  Kind: feature.
+  Source: user-request-2026-12-08.
 
 ## Desktop milestone 1 — browse and play
 
