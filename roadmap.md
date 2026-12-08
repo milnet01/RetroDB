@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=688 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=694 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5740,7 +5740,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-378] **Scraping a game and the alternate-titles backfill ask only the sources that matter (performance, HIGH).**
+- ✅ [PASS-59-378] **Scraping a game and the alternate-titles backfill ask only the sources that matter (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF02#1, PF02#3, PF02#4, PF02#5, PF02#6, PF02#7
@@ -5751,6 +5751,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed PF02#3 (alt-titles backfill asks IGDB and
+  ScreenScraper only), PF02#4 (sequel check normalises the search title
+  once), PF02#5 (bulk asks MobyGames only when no other source passes
+  the match filter; user 2026-12-08), PF02#6 (no repeat fallback search
+  for a source that found nothing for the same title; ES-DE, IGDB, RAWG
+  only), PF02#7 (Fill Missing skips for 30 days a game whose last scrape
+  filled nothing; user 2026-12-08). PF02#1 queued as PASS-59-689 (user
+  chose measure first).
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** Each scrape waits on slow sources and re-asks others; on a big library this adds hours. Several changes cut the waiting and the repeated requests.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6085,7 +6094,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-403] **Duplicate, help and update pages work for screen readers and every language (bug, MEDIUM).**
+- ✅ [PASS-59-403] **Duplicate, help and update pages work for screen readers and every language (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B04#7, B04#10, B04#11, B04#12, B04#13
@@ -6095,6 +6104,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed L21-C06/B04#10 (bulk scrape Starting
+  translated), B04#7 (duplicate radio reads its label), B04#11 (help
+  search: one CJK character, kana marks kept), B04#12 (focus moves to
+  the next card after merge or link, duplicates and regional versions),
+  B04#13 (update overlay is an alertdialog with a focus trap). Timeout
+  recovery of that overlay filed as PASS-59-690.
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** Screen reader users can tell duplicate entries apart and keep their place; the install overlay is announced; one toast and the CJK help search are fixed.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6153,7 +6169,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-408] **Scraper failures are told apart from "not found" and never saved as success (bug, MEDIUM).**
+- ✅ [PASS-59-408] **Scraper failures are told apart from "not found" and never saved as success (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A08#3, A08#9, A09a#2, A09a#8, A09b#5, A09b#8, A09b#9, PF03b#9
@@ -6165,11 +6181,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed A08#3 (no source answered: not marked
+  scraped, no_source outcome; one-game route answers 503), A08#9 (failed
+  save logs a traceback), A09a#2 (IGDB/RAWG/AI searches raise on outage
+  so breakers skip a dead source 2 min; user 2026-12-08), A09a#8, A09b#5
+  and PF03b#9 (HLTB down stops the ladder; bulk job ends after 3; single
+  lookups say HLTB is not answering), A09b#9, L12-C04/A09b#8 (TGDB HTTP
+  errors). Other sources: PASS-59-694; AI empty vs down: PASS-59-693.
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** When a service is down or a lookup fails, RetroDB says so, skips the dead service, and does not mark the game as scraped.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-409] **ES-DE gamelists are read and matched correctly (bug, MEDIUM).**
+- ✅ [PASS-59-409] **ES-DE gamelists are read and matched correctly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A09a#1, A09a#4, A09a#9, A09a#10
@@ -6178,11 +6202,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed A09a#1 (alternativeEmulator block
+  stripped before parsing), A09a#4 (bare file-name match only when one
+  row has it), A09a#9 and L12-C03 (~ expanded, only a literal ./
+  removed), A09a#10 (no unquote of real file names; callers checked).
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** ES-DE text and pictures come from the right game and are no longer lost for systems with an alternative emulator.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-410] **Scrapers pick the right game, refresh media and stop on quota (bug, MEDIUM).**
+- ✅ [PASS-59-410] **Scrapers pick the right game, refresh media and stop on quota (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A08#4, A08#5, A08#7, A09a#5, A09a#11, A09b#3, A09b#10
@@ -6192,11 +6221,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed L10-C02/A08#4 (Full Re-scrape without
+  Keep existing media replaces TheGamesDB pictures; old file kept until
+  the new one is finalized), L10-C03/A08#5 (best score over every
+  regional name), L11-C03/A09b#3 (quota words stop ScreenScraper in
+  every lookup), A08#7 (stop re-checked after the wait), A09a#5 (unknown
+  saved Claude model falls back to the default; 400 claim not tested
+  with a real key), A09a#11 (AI replies parsed with _json_object),
+  A09b#10 (bounded error-body read).
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** Fallback matching, Full Re-scrape of TheGamesDB art, Claude model settings and ScreenScraper quota handling behave as described.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-411] **Page checks, AI calls and RAWG requests cost less quota, money and waiting (performance, MEDIUM).**
+- ✅ [PASS-59-411] **Page checks, AI calls and RAWG requests cost less quota, money and waiting (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF03a#1, PF03a#2, PF03a#3, PF03a#4, PF03a#9, PF03b#7
@@ -6206,6 +6244,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 11 (2026-12-08). Fixed PF03a#1 and PF03a#4 (status checks cached
+  10 min, cleared on key save, Check Status Now on Settings; Dashboard
+  button filed as PASS-59-691), PF03a#3 (AI providers paced by
+  service_limits, sleeps dropped), PF03a#9 (refused developer login
+  remembered 1 h per developer id; word match filed as PASS-59-692),
+  PF03b#7 (RAWG screenshots skipped when the merger would refuse them).
+  PF03a#2 dismissed: user kept the units-sold question in series
+  (2026-12-08).
+  Shipped 2026-12-08 in 8bd21c50 (Batch 11).
   **Layman:** Opening Dashboard or Settings no longer spends quota every time, and AI and RAWG calls waste less.
   Kind: perf.
   Source: review 2026-12-07.
@@ -10001,6 +10048,36 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 9 session, 2026-12-08.
 
+- 📋 [PASS-59-690] **The update screen recovers when the server does not come back (bug, LOW).**
+  static/js/updates.js waitForRestart: the overlay has no timeout path and never releases its focus trap. Noted by Batch 11 (PASS-59-403 B04#13).
+  **Layman:** If the server never restarts after an update, the installing screen stays forever and keeps keyboard focus; it should say so after a while and let you reload.
+  Kind: review-fix.
+  Source: Batch 11 fixes, 2026-12-08.
+
+- 📋 [PASS-59-691] **Dashboard scraper status badges get a Check now action (enhancement, LOW).**
+  templates/dashboard.html scraper status badges call /api/check-scraper without force. Noted by Batch 11 (PASS-59-411 PF03a#1).
+  **Layman:** The Dashboard reuses scraper status answers for ten minutes like Settings, but only Settings has a button to check again at once.
+  Kind: review-fix.
+  Source: Batch 11 fixes, 2026-12-08.
+
+- 📋 [PASS-59-692] **ScreenScraper refused-developer-login check matches any reply with the word developer, and reads the whole error body (bug, LOW).**
+  scraper/scrape_screenscraper.py _search_once and _dev_creds_rejected: plain word match on "developer"; _dev_creds_rejected reads response.text whole on 401/403 (same class as A09b#10). Noted by Batch 11 (PASS-59-411 PF03a#9).
+  **Layman:** A ScreenScraper error that merely mentions developers is taken as a refused developer login and now remembered for an hour; and that check reads the whole error page however large.
+  Kind: review-fix.
+  Source: Batch 11 fixes, 2026-12-08.
+
+- 📋 [PASS-59-693] **AI calls tell a provider outage apart from an empty answer (bug, LOW).**
+  scraper/scrape_ai.py _call_* and _post_to_ai return None for both; get_game_details(raise_on_failure=True) raises on both. Noted by Batch 11 (PASS-59-408 A09a#2).
+  **Layman:** An AI answer that is empty, such as a safety block, counts as the provider being down, so a few such answers can make RetroDB skip the AI for two minutes.
+  Kind: review-fix.
+  Source: Batch 11 fixes, 2026-12-08.
+
+- 📋 [PASS-59-694] **TheGamesDB, MobyGames and ScreenScraper searches raise on outage so their breakers can open (bug, MEDIUM).**
+  Check whether scrape_thegamesdb, scrape_mobygames and scrape_screenscraper search functions return [] on transport or HTTP failure; if so, raise as IGDB and RAWG now do (Batch 11, A09a#2), keeping [] for not found and for service_limits stops.
+  **Layman:** When TheGamesDB, MobyGames or ScreenScraper is down, a bulk scrape may keep asking it for every game, as IGDB and RAWG used to.
+  Kind: review-fix.
+  Source: Batch 11 fixes, 2026-12-08.
+
 ## 4.0.x — Fixes and new features for the web version
 
 After 4.0.0 the web version still gets bug fixes and, now and then, a good new feature (user, 2026-11-21), always as 4.0.x: the 4.0 updater treats 4.1.0 and up as the desktop app. Most work after 4.0.0 goes to the desktop app.
@@ -10273,6 +10350,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The help says to install zip, which removing files from a .zip needs.
   Kind: fix.
   Source: noticed-2026-12-08-batch-10.
+
+- 📋 [PASS-59-689] **Time each scrape step before reordering the backup sources (investigate, MEDIUM).**
+  Use the apply_progress timers to split a single-game and a bulk scrape into primary fetch, media download, AI and fallback stages. Ledger: .review-reports/2026-12-07/close-findings-review-code-bugs-perf.json PF02#1.
+  **Layman:** Backup sources wait for the main source to finish before they start. Time each step of a scrape first, then decide with real numbers whether starting them earlier is worth the risk of different matches.
+  Kind: investigate.
+  Source: Batch 11, finding PF02#1 (user chose measure first, 2026-12-08).
 
 ## Desktop milestone 1 — browse and play
 
