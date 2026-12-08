@@ -834,6 +834,8 @@ window.RetroDB = window.RetroDB || {};
 const FanartController = {
     element: null,
     timeout: null,
+    pending: null,     // a show waiting out SHOW_DELAY_MS
+    SHOW_DELAY_MS: 150,
 
     /**
      * Initialize fanart controller
@@ -849,9 +851,13 @@ const FanartController = {
     show(fanartPath) {
         if (!fanartPath || !this.element) return;
         clearTimeout(this.timeout);
-        const file = encodeURIComponent(fanartPath).replace(/'/g, '%27');
-        this.element.style.backgroundImage = `url('/static/images/fanart/${file}')`;
-        this.element.classList.add('active');
+        clearTimeout(this.pending);
+        this.pending = setTimeout(() => {
+            this.pending = null;
+            const file = encodeURIComponent(fanartPath).replace(/'/g, '%27');
+            this.element.style.backgroundImage = `url('/static/images/fanart/${file}')`;
+            this.element.classList.add('active');
+        }, this.SHOW_DELAY_MS);
     },
 
     /**
@@ -859,6 +865,8 @@ const FanartController = {
      */
     hide() {
         if (!this.element) return;
+        clearTimeout(this.pending);
+        this.pending = null;
         this.timeout = setTimeout(() => {
             this.element.classList.remove('active');
         }, 300);
@@ -935,6 +943,7 @@ const RARefreshController = {
 
         const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ starting: '\u23F3', queued: '\uD83D\uDCCB', running: '\u23F3', error: '\u274C' }[k] || k);
         const originalText = btn.innerHTML;
+        btn.dataset.idleHtml = originalText;
         btn.innerHTML = `<span class="filter-icon">${_ti('starting')}</span> ${t('Starting...')}`;
         btn.disabled = true;
 
@@ -943,6 +952,7 @@ const RARefreshController = {
 
             if (data.success) {
                 if (data.queued) {
+                    btn.dataset.raState = 'queued';
                     btn.innerHTML = `<span class="filter-icon">${_ti('queued')}</span> ${t('Queued')}`;
                     if (typeof UnifiedToastController !== 'undefined') {
                         UnifiedToastController.raJobQueued(data);
@@ -992,6 +1002,21 @@ const RARefreshController = {
 
 window.refreshRAForSystem = (systemId, systemName) => RARefreshController.refreshForSystem(systemId, systemName);
 
+document.addEventListener('retrodb:job-status', (e) => {
+    const {type, data} = e.detail || {};
+    if (type !== 'ra-refresh' || !data) return;
+    const btn = document.getElementById('refreshRABtn');
+    if (!btn || btn.dataset.onClick !== 'refreshRAForSystem' || !btn.disabled) return;
+    if (data.running && !data.completed) {
+        if (btn.dataset.raState === 'queued') btn.dataset.raState = 'running';
+        return;
+    }
+    if (btn.dataset.raState === 'queued') return;
+    delete btn.dataset.raState;
+    if (btn.dataset.idleHtml) btn.innerHTML = btn.dataset.idleHtml;
+    btn.disabled = false;
+});
+
 RetroDB.FanartController = FanartController;
 RetroDB.BackToTopController = BackToTopController;
 RetroDB.RARefreshController = RARefreshController;
@@ -1005,6 +1030,7 @@ window.addEventListener('beforeunload', () => {
         clearTimeout(FanartController.timeout);
         FanartController.timeout = null;
     }
+    clearTimeout(FanartController.pending);
     BackToTopController.destroy();
 });
 
@@ -1937,10 +1963,20 @@ const GameEditModal = {
         if (!GameDetailModal.currentId) return;
 
         const editModal = document.getElementById('gameEditModal');
-        const game = GameDetailModal.cache.get(GameDetailModal.currentId);
+        const gameId = GameDetailModal.currentId;
+        const game = GameDetailModal.cache.get(gameId);
 
         if (!game) {
-            console.error('Game data not in cache');
+            API.get(`/api/game/${gameId}/detail`)
+                .then(data => {
+                    if (!data.success) {
+                        showNotification(data.error || t('Failed to load game'), 'error');
+                        return;
+                    }
+                    GameDetailModal.cache.set(gameId, data.game);
+                    if (GameDetailModal.currentId === gameId) this.open();
+                })
+                .catch(() => showNotification(t('Network error'), 'error'));
             return;
         }
 
@@ -1979,23 +2015,23 @@ const GameEditModal = {
         document.getElementById('gemDeveloper').value = game.developer || '';
         document.getElementById('gemUnitsSold').value = game.units_sold || '';
 
+        this._tabLoads = {
+            gameplay: [() => this.loadGenreDropdown(), () => this.loadModesDropdown(),
+                () => this.loadGameStructureDropdown(), () => this.loadPerspectiveDropdown(),
+                () => this.loadDimensionDropdown()],
+            technical: [() => this.loadControllerDropdown(game.system_id),
+                () => this.loadSaveTypeDropdown()],
+        };
         this.initGenreTags(game.genre || '');
-        this.loadGenreDropdown();
         this.initModesTags(game.modes || '');
-        this.loadModesDropdown();
         document.getElementById('gemPlayers').value = game.players || '';
         this.initGameStructureTags(game.game_structure || '');
-        this.loadGameStructureDropdown();
         this.initPerspectiveTags(game.perspective || '');
-        this.loadPerspectiveDropdown();
         this.initDimensionTags(game.dimension || '');
-        this.loadDimensionDropdown();
         this.initCampaignToggle(game.campaign);
 
         this.initControllerTags(game.controller_support || '');
-        this.loadControllerDropdown(game.system_id);
         this.initSaveTypeTags(game.save_type || '');
-        this.loadSaveTypeDropdown();
         this.initExclusiveToggle(game.other_platforms || '');
         document.getElementById('gemEsrbRating').value = game.esrb_rating || '';
         document.getElementById('gemPegiRating').value = game.pegi_rating || '';
@@ -2030,6 +2066,12 @@ const GameEditModal = {
      * @param {string} tabId - The tab ID to switch to
      */
     switchTab(tabId) {
+        const loads = this._tabLoads && this._tabLoads[tabId];
+        if (loads) {
+            delete this._tabLoads[tabId];
+            loads.forEach(load => load());
+        }
+
         document.querySelectorAll('.gem-tab').forEach(tab => {
             tab.classList.toggle('active', tab.dataset.tab === tabId);
         });

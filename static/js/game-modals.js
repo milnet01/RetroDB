@@ -1018,10 +1018,22 @@ const GameEditModal = {
         if (!GameDetailModal.currentId) return;
 
         const editModal = document.getElementById('gameEditModal');
-        const game = GameDetailModal.cache.get(GameDetailModal.currentId);
+        const gameId = GameDetailModal.currentId;
+        const game = GameDetailModal.cache.get(gameId);
 
+        // A save drops the cached copy so the next view is fresh, and the
+        // cache evicts old games: fetch it, then open (PASS-59-383).
         if (!game) {
-            console.error('Game data not in cache');
+            API.get(`/api/game/${gameId}/detail`)
+                .then(data => {
+                    if (!data.success) {
+                        showNotification(data.error || t('Failed to load game'), 'error');
+                        return;
+                    }
+                    GameDetailModal.cache.set(gameId, data.game);
+                    if (GameDetailModal.currentId === gameId) this.open();
+                })
+                .catch(() => showNotification(t('Network error'), 'error'));
             return;
         }
 
@@ -1070,24 +1082,26 @@ const GameEditModal = {
         document.getElementById('gemUnitsSold').value = game.units_sold || '';
 
         // Populate Gameplay tab
+        // A tab's "+ Add" lists are fetched when it is first shown
+        // (PASS-59-399); switchTab runs these.
+        this._tabLoads = {
+            gameplay: [() => this.loadGenreDropdown(), () => this.loadModesDropdown(),
+                () => this.loadGameStructureDropdown(), () => this.loadPerspectiveDropdown(),
+                () => this.loadDimensionDropdown()],
+            technical: [() => this.loadControllerDropdown(game.system_id),
+                () => this.loadSaveTypeDropdown()],
+        };
         this.initGenreTags(game.genre || '');
-        this.loadGenreDropdown();
         this.initModesTags(game.modes || '');
-        this.loadModesDropdown();
         document.getElementById('gemPlayers').value = game.players || '';
         this.initGameStructureTags(game.game_structure || '');
-        this.loadGameStructureDropdown();
         this.initPerspectiveTags(game.perspective || '');
-        this.loadPerspectiveDropdown();
         this.initDimensionTags(game.dimension || '');
-        this.loadDimensionDropdown();
         this.initCampaignToggle(game.campaign);
 
         // Populate Technical tab
         this.initControllerTags(game.controller_support || '');
-        this.loadControllerDropdown(game.system_id);
         this.initSaveTypeTags(game.save_type || '');
-        this.loadSaveTypeDropdown();
         this.initExclusiveToggle(game.other_platforms || '');
         document.getElementById('gemEsrbRating').value = game.esrb_rating || '';
         document.getElementById('gemPegiRating').value = game.pegi_rating || '';
@@ -1126,6 +1140,12 @@ const GameEditModal = {
      * @param {string} tabId - The tab ID to switch to
      */
     switchTab(tabId) {
+        const loads = this._tabLoads && this._tabLoads[tabId];
+        if (loads) {
+            delete this._tabLoads[tabId];
+            loads.forEach(load => load());
+        }
+
         // Update tab buttons
         document.querySelectorAll('.gem-tab').forEach(tab => {
             tab.classList.toggle('active', tab.dataset.tab === tabId);

@@ -276,6 +276,8 @@ def find_orphaned_media(games, wishlist=()):
         # PASS-59-183 — MobyGames box scans, <game_id>_<kind>_<n>_<token>.
         # A replaced record's files are deleted when it is replaced.
         (os.path.join(config.IMAGE_PATH, 'box_scans'),   'box_scans',   image_base),
+        # PASS-59-399 — the strip's small copies, under their scan's name.
+        (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
     )
 
     orphaned = []

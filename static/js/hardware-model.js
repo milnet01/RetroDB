@@ -131,9 +131,12 @@
 
     let root, stage, canvas, statusEl, gl = null, prog = null, loc = {};
     let model = null;           // {draws, centre, radius, textures, buffers, vaos}
-    let loading = null;         // the url being fetched; a newer show() wins
+    let loading = null;         // the ticket of the load under way; a newer show() wins
+    let loads = 0;              // tickets: two loads of one url are still two (PASS-59-399)
     let yaw = START_YAW, pitch = START_PITCH, zoom = 1;
     let spinning = false;       // the gallery's plinth turns it until touched
+    let onScreen = true;        // the turn pauses while the stage is scrolled away
+    let spinQueued = false;     // one animation frame asked for at a time
 
     // --- The file ----------------------------------------------------------
 
@@ -502,20 +505,21 @@
         sizeToStage();
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         setStatus(root.dataset.loading);
-        loading = url;
+        const ticket = ++loads;
+        loading = ticket;
         try {
             const reply = await fetch(url, {credentials: 'same-origin'});
             if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
             const file = parseGlb(await reply.arrayBuffer());
-            if (loading !== url) return false;
+            if (loading !== ticket) return false;
             const built = await build(file);
-            if (loading !== url) {
+            if (loading !== ticket) {
                 free(built);
                 return false;
             }
             model = built;
         } catch (e) {
-            if (loading === url) {
+            if (loading === ticket) {
                 console.error('3D model could not be shown:', url, e);
                 setStatus(root.dataset.failed);
             }
@@ -526,16 +530,25 @@
         if (opts.focus !== false) stage.focus({preventScroll: true});
         if (opts.spin && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             spinning = true;
-            requestAnimationFrame(spin);
+            queueSpin();
         }
         return true;
     }
 
+    function queueSpin() {
+        if (spinQueued) return;
+        spinQueued = true;
+        requestAnimationFrame(spin);
+    }
+
+    // Off screen the turn stops asking for frames; it picks up again when
+    // the stage scrolls back into view (PASS-59-399).
     function spin() {
-        if (!spinning || !model || root.hidden) return;
+        spinQueued = false;
+        if (!spinning || !model || root.hidden || !onScreen) return;
         yaw += SPIN_STEP;
         draw();
-        requestAnimationFrame(spin);
+        queueSpin();
     }
 
     function hide() {
@@ -612,6 +625,12 @@
             model = null;
         });
         wireControls();
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(entries => {
+                onScreen = entries[entries.length - 1].isIntersecting;
+                if (onScreen && spinning) queueSpin();
+            }).observe(stage);
+        }
         window.addEventListener('resize', () => {
             if (!root.hidden && model) {
                 sizeToStage();

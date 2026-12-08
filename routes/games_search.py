@@ -30,6 +30,11 @@ except ImportError:
         return []
 
 
+# The editor's search answers after this long and names the sources still
+# searching (PASS-59-387, user 2026-12-08).
+SEARCH_DEADLINE_S = 5
+
+
 @bp.route('/api/games/search')
 @permission_required('scrape')   # asks every scraper: spends their allowance (PASS-59-363)
 @handle_api_errors
@@ -65,7 +70,9 @@ def api_search_games():
     if is_arcade_set(folder):
         clean_title = arcade_search_title(clean_title)
 
-    results = search_games(clean_title, system, system_folder=folder, limit=15)
+    late = []
+    results = search_games(clean_title, system, system_folder=folder, limit=15,
+                           deadline=SEARCH_DEADLINE_S, late=late)
 
     rom_path = request.args.get('rom_path', '')
     if rom_path and results:
@@ -79,7 +86,7 @@ def api_search_games():
                 if result_year and result_year == hint_year:
                     r['score'] = r.get('score', 0) + 50
 
-    return success(results=results)
+    return success(results=results, late=late)
 
 
 @bp.route('/api/games/find')

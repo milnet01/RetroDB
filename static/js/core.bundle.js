@@ -1719,6 +1719,7 @@ const UnifiedToastController = {
      * @param {string} type - Operation type
      */
     _startActivePolling(type) {
+        if (document.hidden) return;
         if (this.pollingIntervals.has(type)) {
             clearInterval(this.pollingIntervals.get(type));
         }

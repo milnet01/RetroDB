@@ -481,21 +481,31 @@ def rom_launch_problem(rom_path):
     type check, since a PS3 disc game is a `.PS3` folder (PASS-59-91).
     Shared with the library cards' Play button, so a card offers Play only
     where the launch would get past them."""
-    rom_path_obj = Path(rom_path or '')
-    if not rom_path or not rom_path_obj.exists():
-        return _('ROM file not found: %(path)s', path=rom_path_obj)
-    if not (rom_path_obj.is_file() or rom_path_obj.is_dir()):
-        return _('ROM path is not a file or folder: %(path)s', path=rom_path_obj)
+    return rom_problem_checker()(rom_path)
+
+
+def rom_problem_checker():
+    """rom_launch_problem for one request's many ROMs: the scan roots are
+    read, and each system's systeminfo.txt parsed, once (PASS-59-376)."""
     roots = _allowed_rom_roots()
-    if roots:
-        root = next((r for r in roots if _resolve_under(rom_path_obj, [r])), None)
-        if root is None:
-            return _('ROM path is outside the configured scan folders: %(path)s', path=rom_path_obj)
-        # PASS-59-95 — only a file type the system's own list allows.
-        problem = rom_type_problem(str(rom_path_obj), str(root))
-        if problem:
-            return _('Not launching %(name)s: %(problem)s', name=rom_path_obj.name, problem=problem)
-    return None
+    extensions = {}
+
+    def problem_of(rom_path):
+        rom_path_obj = Path(rom_path or '')
+        if not rom_path or not rom_path_obj.exists():
+            return _('ROM file not found: %(path)s', path=rom_path_obj)
+        if not (rom_path_obj.is_file() or rom_path_obj.is_dir()):
+            return _('ROM path is not a file or folder: %(path)s', path=rom_path_obj)
+        if roots:
+            root = next((r for r in roots if _resolve_under(rom_path_obj, [r])), None)
+            if root is None:
+                return _('ROM path is outside the configured scan folders: %(path)s', path=rom_path_obj)
+            # PASS-59-95 — only a file type the system's own list allows.
+            problem = rom_type_problem(str(rom_path_obj), str(root), extensions)
+            if problem:
+                return _('Not launching %(name)s: %(problem)s', name=rom_path_obj.name, problem=problem)
+        return None
+    return problem_of
 
 
 def launch_checker():

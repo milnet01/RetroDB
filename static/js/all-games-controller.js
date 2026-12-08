@@ -485,17 +485,61 @@ const AllGamesController = (function() {
     // only drawn once scrolled to. Waiting for every image never finished
     // (lazy box art below the fold), so the card ran over the one beneath
     // (PASS-59-323). Re-place the cards whenever one's height changes.
+    // Only the cards below a grown card, in its own column, move: a full
+    // re-layout of 1,600 cards took 1.4 s, this 12 ms (PASS-59-425).
+    const _resizedCards = new Set();
     const _cardResizeObserver = typeof ResizeObserver === 'undefined' ? null
         : new ResizeObserver(entries => {
-            const changed = entries.some(e => {
+            entries.forEach(e => {
                 const placed = e.target.dataset.masonryHeight;
-                return placed !== undefined
-                    && Math.ceil(e.target.getBoundingClientRect().height) !== Number(placed);
+                if (placed !== undefined
+                    && Math.ceil(e.target.getBoundingClientRect().height) !== Number(placed)) {
+                    _resizedCards.add(e.target);
+                }
             });
-            if (!changed) return;
+            if (_resizedCards.size === 0) return;
             clearTimeout(_imageRelayoutTimer);
-            _imageRelayoutTimer = setTimeout(() => window.relayoutMasonry(), 50);
+            _imageRelayoutTimer = setTimeout(() => {
+                const cards = Array.from(_resizedCards);
+                _resizedCards.clear();
+                if (!cards.every(shiftColumnBelow)) window.relayoutMasonry();
+            }, 50);
         });
+
+    // Grow or shrink one placed card's rows and move the cards under it in
+    // its column by the same amount. Cards go round the columns in page
+    // order, so those are every `columns`-th card after it. False when the
+    // grid is not as placed (one column, or a card out of turn): the caller
+    // then re-lays out everything.
+    function shiftColumnBelow(card) {
+        const grid = document.getElementById('gamesGrid');
+        const wrapper = card.closest('.game-card-wrapper');
+        const columns = masonryColumnEnds.length;
+        if (!grid || !wrapper || !card.isConnected) return true;
+        if (!wrapper.style.gridColumn || columns <= 1) return false;
+        const gap = 16;
+        const h = Math.ceil(card.getBoundingClientRect().height);
+        const start = Number(wrapper.style.gridRowStart);
+        const end = Number(wrapper.style.gridRowEnd);
+        const delta = (h > 0 ? h + gap : 296) - (end - start);
+        card.dataset.masonryHeight = String(h);
+        if (delta === 0) return true;
+        const wrappers = Array.from(grid.querySelectorAll('.game-card-wrapper'));
+        const index = wrappers.indexOf(wrapper);
+        const column = wrapper.style.gridColumn;
+        const below = [];
+        for (let i = index + columns; i < wrappers.length; i += columns) {
+            if (wrappers[i].style.gridColumn !== column) return false;
+            below.push(wrappers[i]);
+        }
+        wrapper.style.gridRowEnd = String(end + delta);
+        below.forEach(w => {
+            w.style.gridRowStart = String(Number(w.style.gridRowStart) + delta);
+            w.style.gridRowEnd = String(Number(w.style.gridRowEnd) + delta);
+        });
+        masonryColumnEnds[Number(column) - 1] += delta;
+        return true;
+    }
 
     function layoutMasonryItems(items, append) {
         const grid = document.getElementById('gamesGrid');

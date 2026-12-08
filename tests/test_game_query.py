@@ -69,7 +69,9 @@ class TestBuildGamesQuery:
         assert "NOT BETWEEN 'A' AND 'Z'" in sql
 
     def test_letter_alpha_binds_upper(self):
-        sql, vals = _build_games_query({'letter': 'z'}, user_id=1)
+        # Without version grouping: grouping repeats the whole filter inside
+        # its ranking (PASS-59-376), so each filter value binds twice there.
+        sql, vals = _build_games_query({'letter': 'z'}, user_id=1, group_versions=False)
         # The SUT does `values.append(letter.upper())` — the bound value
         # must be the literal string 'Z'. `'Z' in vals` alone would pass
         # for a vals list with 'ZERO' or duplicate 'Z' entries; pin the
@@ -84,6 +86,13 @@ class TestBuildGamesQuery:
         sql, vals = _build_games_query({}, count_only=True, group_versions=False)
         assert "SELECT COUNT(*)" in sql
         assert "ORDER BY" not in sql  # counts don't need ordering
+
+    def test_grouped_count_counts_groups_without_ranking(self):
+        # PASS-59-376: the card count is the number of groups with a match;
+        # ranking which row wins does not change it and cost most of the time.
+        sql, _vals = _build_games_query({}, count_only=True)
+        assert "COUNT(DISTINCT COALESCE(g.version_group_id, -g.id))" in sql
+        assert "ROW_NUMBER" not in sql
 
     def test_ids_only_emits_id_column(self):
         sql, vals = _build_games_query({}, ids_only=True)

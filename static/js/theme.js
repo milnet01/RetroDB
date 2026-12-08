@@ -368,7 +368,12 @@ void main() {
         const key = `${type}_${color[0]}_${color[1]}_${color[2]}_${roundedSize}`;
 
         let cached = this._gradientCache.get(key);
-        if (cached) return cached;
+        if (cached) {
+            // Most recently used last, so the cap drops a retired blob's.
+            this._gradientCache.delete(key);
+            this._gradientCache.set(key, cached);
+            return cached;
+        }
 
         const offCanvas = document.createElement('canvas');
         offCanvas.width = roundedSize;
@@ -393,8 +398,9 @@ void main() {
         offCtx.fillRect(0, 0, roundedSize, roundedSize);
 
         // Enforce max cache size to prevent unbounded growth during long sessions
-        // (each fallback ball reset generates a random neon color = unique key)
-        if (this._gradientCache.size >= 60) {
+        // (each fallback ball reset generates a random neon color = unique key).
+        // Six blobs show at once; twice that is room enough (PASS-59-425).
+        if (this._gradientCache.size >= 12) {
             const oldestKey = this._gradientCache.keys().next().value;
             const oldCanvas = this._gradientCache.get(oldestKey);
             oldCanvas.width = 0;   // Release bitmap backing store

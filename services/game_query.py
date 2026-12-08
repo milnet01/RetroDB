@@ -161,39 +161,36 @@ def _get_filter_options(system_id=None):
         if cache_key in _filter_cache and (now - _filter_cache_time.get(cache_key, 0)) < _FILTER_CACHE_TTL:
             return _filter_cache[cache_key]
 
-    system_filter = ""
-    params = ()
-    if system_id:
-        system_filter = " AND system_id = ?"
-        params = (system_id,)
+    params = (system_id,) if system_id else ()
 
+    # One pass over the games for every list, the rating boards included
+    # (PASS-59-376: they were nine more scans).
+    rating_cols = {k: RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS
+                   if RATING_SYSTEMS[k]['db_column'].isidentifier()}
+    where = "WHERE system_id = ?" if system_id else ""
     rows = query(f"""
-        SELECT genre, franchise, developer, publisher, modes, perspective, dimension,
-               arcade_category
-        FROM games
-        WHERE (genre IS NOT NULL OR franchise IS NOT NULL
-           OR developer IS NOT NULL OR publisher IS NOT NULL
-           OR modes IS NOT NULL OR perspective IS NOT NULL
-           OR dimension IS NOT NULL OR arcade_category IS NOT NULL){system_filter}
+        SELECT {', '.join(MULTI_FILTER_FIELDS)}, {', '.join(rating_cols.values())}
+        FROM games {where}
     """, params)
 
     field_counts = {f: {} for f in MULTI_FILTER_FIELDS}
+    rating_counts = {k: {} for k in rating_cols}
     for row in rows:
-        for field in field_counts:
+        for field, counts in field_counts.items():
             raw = row[field]
             if raw:
                 for v in split_names(raw):
-                    field_counts[field][v] = field_counts[field].get(v, 0) + 1
+                    counts[v] = counts.get(v, 0) + 1
+        for key, col in rating_cols.items():
+            value = row[col]
+            if value:
+                rating_counts[key][value] = rating_counts[key].get(value, 0) + 1
 
     options = {f: sorted(counts.items(), key=lambda x: x[0].lower())
                for f, counts in field_counts.items()}
-
-    for sys_key in RATING_SYSTEM_KEYS:
-        col = RATING_SYSTEMS[sys_key]['db_column']
-        if not col.isidentifier():
-            continue
-        rows = query(f"SELECT {col}, COUNT(*) as cnt FROM games WHERE {col} IS NOT NULL AND {col} != ''{system_filter} GROUP BY {col} ORDER BY {col}", params)
-        options[sys_key] = [(r[col], r['cnt']) for r in rows]
+    # Ordered by value, as the GROUP BY ... ORDER BY it replaces.
+    for key, counts in rating_counts.items():
+        options[key] = sorted(counts.items())
 
     with _filter_cache_lock:
         if len(_filter_cache) >= _FILTER_CACHE_MAX:
@@ -224,17 +221,22 @@ def listed_sql(alias='g'):
 
 def one_row_per_group(where, values):
     """`where` narrowed to each version group's preferred row (PASS-59-106
-    §4.3), over `games g JOIN systems s`. Returns (where, values)."""
+    §4.3), over `games g JOIN systems s`. Returns (where, values).
+    Only grouped rows are ranked: a game in no group is its own group, and
+    ranking every row cost the library list most of its time (PASS-59-376)."""
     from services.version_groups import preferred_rank_sql
     rank_sql, rank_values = preferred_rank_sql('g')
-    return f"""g.id IN (
+    return f"""(({where}) AND (g.version_group_id IS NULL OR g.id IN (
             SELECT id FROM (
                 SELECT g.id, ROW_NUMBER() OVER (
-                         PARTITION BY COALESCE(g.version_group_id, -g.id)
+                         PARTITION BY g.version_group_id
                          ORDER BY {rank_sql}, g.id) AS version_rank
                 FROM games g JOIN systems s ON g.system_id = s.id
-                WHERE {where}
-            ) WHERE version_rank = 1)""", [*rank_values, *values]
+                WHERE g.version_group_id IS NOT NULL AND ({where})
+            ) WHERE version_rank = 1)))""", [*values, *rank_values, *values]
+
+
+GROUP_KEY_SQL = "COALESCE(g.version_group_id, -g.id)"
 
 
 # PASS-53-2 — the Library sort control's choices. A `sort` param not in this
@@ -358,14 +360,19 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
         where = f"(({where}) OR g.id = ?)"
         values.append(params['_keep_id'])
 
-    if group_versions:
-        where, values = one_row_per_group(where, values)
-
     order_by = GAME_SORTS.get(params.get('sort'), GAME_SORTS['name'])
 
     if count_only:
-        sql = f"SELECT COUNT(*) as total FROM games g JOIN systems s ON g.system_id = s.id WHERE {where}"
-    elif ids_only:
+        # One card per group that has a matching row: counting the groups
+        # gives the same number without ranking (PASS-59-376).
+        counted = f"COUNT(DISTINCT {GROUP_KEY_SQL})" if group_versions else "COUNT(*)"
+        sql = f"SELECT {counted} as total FROM games g JOIN systems s ON g.system_id = s.id WHERE {where}"
+        return sql, values
+
+    if group_versions:
+        where, values = one_row_per_group(where, values)
+
+    if ids_only:
         sql = f"SELECT g.id FROM games g JOIN systems s ON g.system_id = s.id WHERE {where} ORDER BY {order_by}"
     else:
         # Pass 31.1 / 31.2 — psn and gap joins scope by user_id, so each

@@ -8,7 +8,7 @@
 import logging
 import os
 
-from flask import Blueprint, request
+from flask import Blueprint, abort, request, send_file
 from flask_babel import gettext as _
 
 import config
@@ -187,6 +187,19 @@ def api_delete_screenshot(game_id):
         remaining=len(screenshots),
         screenshots=screenshots,
     )
+
+
+@bp.route('/api/box-scans/<name>/thumb')
+@login_required
+def api_box_scan_thumb(name):
+    """A small copy of one stored box scan, for the open box's strip
+    (PASS-59-399); made on the first ask."""
+    from services import box_scans
+    path = box_scans.thumb_of(name)
+    if path is None:
+        abort(404)
+    # Short: a scan cut out again gets a new copy under the same address.
+    return send_file(path, mimetype='image/webp', max_age=300)
 
 
 @bp.route('/api/upscale-queue/status', methods=['GET'])

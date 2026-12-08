@@ -350,10 +350,16 @@ class ScraperManager:
         # Sources are determined dynamically now
         pass
 
-    def search_games(self, title, system_name=None, system_folder=None, limit=10):
+    def search_games(self, title, system_name=None, system_folder=None, limit=10,
+                     deadline=None, late=None):
         """
         Search games using ALL available sources simultaneously
         Shows results from TheGamesDB, IGDB, ES-DE, RAWG, and ScreenScraper so user can choose
+
+        `deadline` (seconds) answers with what has arrived by then, adding
+        each source still searching to the list `late`; its results are
+        dropped, though the source still spends its request allowance. None
+        waits for every source (PASS-59-387).
         """
         all_results = []
 
@@ -518,19 +524,30 @@ class ScraperManager:
             ('mobygames', _src_mobygames),
         ]
         _results_by_name = {}
-        with ThreadPoolExecutor(max_workers=len(_source_workers),
-                                thread_name_prefix='src-search') as _ex:
+        _ex = ThreadPoolExecutor(max_workers=len(_source_workers),
+                                 thread_name_prefix='src-search')
+        try:
             _future_to_name = {_ex.submit(fn): name for name, fn in _source_workers}
-            for _fut in as_completed(_future_to_name):
-                _name = _future_to_name[_fut]
-                try:
-                    _results_by_name[_name] = _fut.result()
-                except Exception as e:
-                    # Workers already swallow their own errors; this is a
-                    # belt-and-braces guard so one crashing source can't sink
-                    # the whole search.
-                    logger.error(f"{_name} search worker crashed: {e}")
-                    _results_by_name[_name] = []
+            try:
+                for _fut in as_completed(_future_to_name, timeout=deadline):
+                    _name = _future_to_name[_fut]
+                    try:
+                        _results_by_name[_name] = _fut.result()
+                    except Exception as e:
+                        # Workers already swallow their own errors; this is a
+                        # belt-and-braces guard so one crashing source can't sink
+                        # the whole search.
+                        logger.error(f"{_name} search worker crashed: {e}")
+                        _results_by_name[_name] = []
+            except TimeoutError:
+                _missed = [n for n, _ in _source_workers if n not in _results_by_name]
+                logger.info(f"Search answered after {deadline}s without: {', '.join(_missed)}")
+                if late is not None:
+                    late.extend(_missed)
+        finally:
+            # With a deadline, a late source finishes in the background and
+            # its answer is dropped.
+            _ex.shutdown(wait=deadline is None, cancel_futures=True)
         for _name, _ in _source_workers:
             all_results.extend(_results_by_name.get(_name, []))
 

@@ -339,12 +339,52 @@ def _delete_files(names):
         if path is None:
             logger.warning(f'Box scan {name!r} not deleted: outside {scans_dir()} or a symlink')
             continue
-        try:
-            os.remove(path)
-        except FileNotFoundError:
-            pass
-        except OSError as e:
-            logger.warning(f'Could not delete box scan {path}: {e}')
+        # The strip's small copy goes with its scan (PASS-59-399).
+        for target in (path, os.path.join(thumbs_dir(), os.path.basename(path))):
+            try:
+                os.remove(target)
+            except FileNotFoundError:
+                pass
+            except OSError as e:
+                logger.warning(f'Could not delete box scan {target}: {e}')
+
+
+# The open box's strip of scans shows small copies, made the first time each
+# is asked for and kept in thumbs/ under the scan's own name (PASS-59-399).
+THUMB_EDGE = 240
+
+
+def thumbs_dir():
+    return os.path.join(scans_dir(), 'thumbs')
+
+
+def thumb_of(name):
+    """Path of the small copy of the stored scan `name`, made when missing
+    or older than the scan; None when `name` is not a scan on disk."""
+    import io
+    from PIL import Image
+    from services.atomic_io import atomic_write_bytes
+    if not isinstance(name, str) or not name or os.path.basename(name) != name:
+        return None
+    source = _scan_path(name)
+    if source is None or not os.path.isfile(source):
+        return None
+    target = os.path.join(thumbs_dir(), name)
+    if os.path.islink(thumbs_dir()) or os.path.islink(target):
+        return None
+    if os.path.isfile(target) and os.path.getmtime(target) >= os.path.getmtime(source):
+        return target
+    try:
+        with Image.open(source, formats=('WEBP', 'PNG', 'JPEG')) as image:
+            image.thumbnail((THUMB_EDGE, THUMB_EDGE))
+            data = io.BytesIO()
+            image.save(data, 'WEBP', quality=80)
+    except Exception as e:  # noqa: BLE001 - an unreadable scan has no copy
+        logger.warning(f'Box scan {name!r}: no small copy: {e}')
+        return None
+    os.makedirs(thumbs_dir(), exist_ok=True)
+    atomic_write_bytes(target, data.getvalue())
+    return target
 
 
 def drop_replaced(old_value, new_value):

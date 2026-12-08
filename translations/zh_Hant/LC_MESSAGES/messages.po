@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 09:39+0200\n"
+"POT-Creation-Date: 2026-12-08 11:55+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -200,11 +200,11 @@ msgstr "未找到系統，或該系統沒有包含成就的遊戲"
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
-#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
-#: routes/games.py:996 routes/games.py:1115 routes/games.py:1205
-#: routes/games.py:1368 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:215
-#: routes/games_media.py:248 routes/launch.py:274 routes/reports.py:740
+#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
+#: routes/games.py:982 routes/games.py:1101 routes/games.py:1191
+#: routes/games.py:1356 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:274 routes/reports.py:740
 #: routes/reports.py:886 routes/trophies.py:1368 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
@@ -559,7 +559,7 @@ msgstr "無需更改密碼"
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:632 routes/museum.py:804
+#: routes/auth.py:632 routes/museum.py:809
 msgid "No file selected"
 msgstr "未選擇檔案"
 
@@ -577,7 +577,7 @@ msgid ""
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:676 routes/museum.py:836
+#: routes/auth.py:676 routes/museum.py:841
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -597,8 +597,8 @@ msgstr "附贈光碟與主遊戲必須屬於同一系統"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1494
-#: routes/games.py:1542 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1482
+#: routes/games.py:1530 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1050
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
 #: routes/scrape_logs.py:232 routes/scraper.py:220 routes/scraper.py:589
@@ -790,8 +790,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "手把「%(name)s」已存在"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:721
-#: routes/museum.py:797 routes/museum.py:867
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:726
+#: routes/museum.py:802 routes/museum.py:872
 msgid "Controller not found"
 msgstr "未找到手把"
 
@@ -862,90 +862,90 @@ msgstr "RetroDB 僅為 DuckStation、PCSX2 和 RPCS3 管理個別遊戲的設定
 msgid "Emulator not found"
 msgstr "未找到模擬器"
 
-#: routes/games.py:275 routes/games.py:313
+#: routes/games.py:277 routes/games.py:315
 msgid "No IDs provided"
 msgstr "未提供 ID"
 
-#: routes/games.py:321
+#: routes/games.py:323
 msgid "Provide 1-50 valid IDs"
 msgstr "請提供 1-50 個有效 ID"
 
-#: routes/games.py:608
+#: routes/games.py:610
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "影片未儲存：必須是不超過 %(mb)s MB 的 MP4、WebM 或 OGG 檔案。"
 
-#: routes/games.py:621
+#: routes/games.py:623
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "因與該遊戲已有的截圖相同而未新增的截圖：%(count)s"
 
-#: routes/games.py:789
+#: routes/games.py:775
 msgid "Game not found after update"
 msgstr "更新後未找到該遊戲"
 
-#: routes/games.py:1119
+#: routes/games.py:1105
 msgid "No game selected."
 msgstr "未選擇遊戲。"
 
-#: routes/games.py:1143
+#: routes/games.py:1129
 msgid "This metadata apply is no longer running."
 msgstr "此中繼資料套用已不再執行。"
 
-#: routes/games.py:1152
+#: routes/games.py:1138
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
 " still missing)"
 msgstr "已從 %(sources)s 套用中繼資料！（已填寫 %(filled)d 個欄位，仍缺少 %(missing)d 個）"
 
-#: routes/games.py:1161
+#: routes/games.py:1147
 msgid "Failed to apply metadata."
 msgstr "套用中繼資料失敗。"
 
-#: routes/games.py:1241 routes/games.py:1296
+#: routes/games.py:1227 routes/games.py:1284
 msgid "No fields to update"
 msgstr "沒有可更新的欄位"
 
-#: routes/games.py:1289 routes/platform_import.py:264
+#: routes/games.py:1275 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
 #: routes/trophies.py:1923 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "未選擇任何遊戲"
 
-#: routes/games.py:1293
+#: routes/games.py:1281
 msgid "Invalid game selection"
 msgstr "遊戲選擇無效"
 
-#: routes/games.py:1305
+#: routes/games.py:1293
 msgid "Invalid completion status"
 msgstr "完成狀態無效"
 
-#: routes/games.py:1348 services/api_helpers.py:114
+#: routes/games.py:1336 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s 必須是文字"
 
-#: routes/games.py:1360
+#: routes/games.py:1348
 msgid "No valid fields to update"
 msgstr "沒有可更新的有效欄位"
 
-#: routes/games.py:1486
+#: routes/games.py:1474
 msgid "Invalid status"
 msgstr "狀態無效"
 
-#: routes/games.py:1530
+#: routes/games.py:1518
 msgid "Not authenticated"
 msgstr "未通過身分驗證"
 
-#: routes/games.py:1561
+#: routes/games.py:1549
 msgid "Filter type and value required"
 msgstr "需要篩選類型和值"
 
-#: routes/games.py:1574
+#: routes/games.py:1562
 msgid "Invalid filter type"
 msgstr "篩選類型無效"
 
@@ -1007,52 +1007,52 @@ msgstr "螢幕截圖檔案名稱無效"
 msgid "Screenshot not found"
 msgstr "未找到螢幕截圖"
 
-#: routes/games_media.py:206 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "請選擇 Slipcase 儲存的 .box.json 檔案，以及它的圖片。"
 
-#: routes/games_media.py:207
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "一次只能選擇一個 .box.json 檔案。"
 
-#: routes/games_media.py:208
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr "無法讀取 .box.json 檔案。"
 
-#: routes/games_media.py:209
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "這不是 RetroDB 能讀取的 Slipcase 包裝盒檔案。"
 
-#: routes/games_media.py:210
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "包裝盒檔案指定了一張 RetroDB 不會開啟的圖片。"
 
-#: routes/games_media.py:211
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "包裝盒檔案需要的部分圖片沒有被選擇：%(names)s"
 
-#: routes/games_media.py:213
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "有一張圖片超過 10 MB。"
 
-#: routes/games_media.py:214
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "有一張圖片無法讀取。"
 
-#: routes/games_media.py:216
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "這個遊戲已經有 3D 包裝盒的各面圖片。"
 
-#: routes/games_media.py:217
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "無法儲存各面圖片。請檢查磁碟是否有足夠空間。"
 
-#: routes/games_media.py:219 services/js_i18n_strings.py:1158
+#: routes/games_media.py:231 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "無法匯入包裝盒檔案。"
 
-#: routes/games_search.py:43
+#: routes/games_search.py:48
 msgid "Title required"
 msgstr "必須填寫標題"
 
@@ -1258,49 +1258,49 @@ msgstr "銷售數量必須是整數。"
 msgid "Keep this to %(limit)d characters."
 msgstr "請限制在 %(limit)d 個字元以內。"
 
-#: routes/museum.py:744
+#: routes/museum.py:749
 msgid "Could not find a suitable image for this controller"
 msgstr "未能為此手把找到合適的圖片"
 
-#: routes/museum.py:761
+#: routes/museum.py:766
 msgid "No controllers found"
 msgstr "未找到任何手把"
 
-#: routes/museum.py:764
+#: routes/museum.py:769
 msgid "An image fetch is already running"
 msgstr "圖片擷取已在執行"
 
-#: routes/museum.py:800
+#: routes/museum.py:805
 msgid "No image file provided"
 msgstr "未提供圖片檔案"
 
-#: routes/museum.py:816
+#: routes/museum.py:821
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "檔案過大（%(size)s MB）。上限為 %(max)s MB。"
 
-#: routes/museum.py:826
+#: routes/museum.py:831
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "檔案過大（> %(max)s MB）。"
 
-#: routes/museum.py:829
+#: routes/museum.py:834
 msgid "File is too small"
 msgstr "檔案太小"
 
-#: routes/museum.py:847
+#: routes/museum.py:852
 msgid "Failed to process image"
 msgstr "處理圖片失敗"
 
-#: routes/museum.py:870
+#: routes/museum.py:875
 msgid "No image to process"
 msgstr "沒有可處理的圖片"
 
-#: routes/museum.py:874
+#: routes/museum.py:879
 msgid "Image file not found"
 msgstr "未找到圖片檔案"
 
-#: routes/museum.py:884 routes/museum.py:888 services/js_i18n_strings.py:698
+#: routes/museum.py:889 routes/museum.py:893 services/js_i18n_strings.py:698
 msgid "Background removal failed"
 msgstr "背景移除失敗"
 
@@ -1728,7 +1728,7 @@ msgstr "未找到 chdman"
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重複偵測方式：%(method)s"
 
-#: routes/tools.py:1272 routes/tools.py:1628
+#: routes/tools.py:1272 routes/tools.py:1633
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "這些掃描結果已過期。請重新掃描後再刪除。"
 
@@ -1736,11 +1736,11 @@ msgstr "這些掃描結果已過期。請重新掃描後再刪除。"
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每個遊戲至少保留一份副本。未刪除任何內容。"
 
-#: routes/tools.py:1537
+#: routes/tools.py:1542
 msgid "This system has no screenshot check"
 msgstr "此系統沒有螢幕截圖檢查"
 
-#: routes/tools.py:1638
+#: routes/tools.py:1643
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每張螢幕截圖請至少保留一份。沒有刪除任何項目。"
 
@@ -2623,7 +2623,7 @@ msgstr "清理缺失的 ROM"
 msgid "Clear CLZ Imports"
 msgstr "清除 CLZ 匯入"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5541
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5550
 msgid "Clear HLTB data for this game?"
 msgstr "清除該遊戲的 HLTB 資料？"
 
@@ -2727,7 +2727,7 @@ msgstr "完成狀態已更新"
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
 #: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
-#: templates/game_detail.html:5504 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3092,7 +3092,7 @@ msgstr "項目已合併。"
 msgid "Error"
 msgstr "錯誤"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5565
 msgid "Error clearing HLTB data"
 msgstr "清除 HLTB 資料時出錯"
 
@@ -3112,7 +3112,7 @@ msgstr "載入檔案出錯"
 msgid "Error loading log file"
 msgstr "載入日誌檔案出錯"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5447
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5456
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "查詢 HowLongToBeat 出錯"
@@ -3122,7 +3122,7 @@ msgstr "查詢 HowLongToBeat 出錯"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "重新整理 RetroAchievements 時發生錯誤:{error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5523
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5532
 msgid "Error saving HLTB data"
 msgstr "儲存 HLTB 資料時出錯"
 
@@ -3426,15 +3426,15 @@ msgstr "前往設定"
 msgid "Go to Systems"
 msgstr "前往系統"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5551
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5560
 msgid "HLTB data cleared"
 msgstr "HLTB 資料已清除"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5517
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5526
 msgid "HLTB data saved"
 msgstr "HowLongToBeat 資料已儲存"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5537
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5546
 msgid "HLTB lookup cancelled"
 msgstr "已取消 HLTB 查詢"
 
@@ -3606,7 +3606,7 @@ msgstr "與 RetroDB 失去聯繫。請重新載入頁面以查看產生進度。
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
 #: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
-#: templates/game_detail.html:5500 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3619,7 +3619,7 @@ msgstr "主線 + 額外"
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
 #: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
-#: templates/game_detail.html:5496 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5505 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3636,11 +3636,11 @@ msgstr "已標記為非重複項目。"
 msgid "Marked as not versions."
 msgstr "已標記為非版本。"
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5441
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5450
 msgid "Match found - please confirm to save"
 msgstr "已找到匹配 - 請確認後儲存"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5374
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5383
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3773,7 +3773,7 @@ msgstr "無更改"
 msgid "No Games Selected"
 msgstr "未選擇任何遊戲"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5444
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5453
 msgid "No HLTB data found"
 msgstr "未找到 HowLongToBeat 資料"
 
@@ -3977,8 +3977,8 @@ msgstr "暫停"
 msgid "Paused - Click Resume to continue"
 msgstr "已暫停 - 點擊「繼續」以恢復"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5365
-#: templates/game_detail.html:5486
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5374
+#: templates/game_detail.html:5495
 msgid "Platform not found"
 msgstr "未找到平台"
 
@@ -4006,7 +4006,7 @@ msgstr "計時過的玩家:{count}"
 msgid "Please change at least one field before applying."
 msgstr "請在套用前至少更改一個欄位。"
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5396
 msgid "Please enter a game title"
 msgstr "請輸入遊戲標題"
 
@@ -5251,63 +5251,63 @@ msgstr "系統 %(system)s 未設定模擬器"
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s 必須是 args_template 中的一個完整引數，而不是 %(token)s 的一部分"
 
-#: services/launch_resolver.py:486
+#: services/launch_resolver.py:496
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "找不到 ROM 檔案：%(path)s"
 
-#: services/launch_resolver.py:488
+#: services/launch_resolver.py:498
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM 路徑既不是檔案也不是資料夾：%(path)s"
 
-#: services/launch_resolver.py:493
+#: services/launch_resolver.py:502
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM 路徑在已設定的掃描資料夾之外：%(path)s"
 
-#: services/launch_resolver.py:497
+#: services/launch_resolver.py:506
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "不啟動 %(name)s：%(problem)s"
 
-#: services/launch_resolver.py:568
+#: services/launch_resolver.py:578
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "播放器沒有系統 %(system)s 的核心"
 
-#: services/launch_resolver.py:573
+#: services/launch_resolver.py:583
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "沒有為這台電腦建置的 %(system)s 核心。"
 
-#: services/launch_resolver.py:591 services/player.py:332
+#: services/launch_resolver.py:601 services/player.py:332
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "無法寫入播放器設定（%(file)s）：%(error)s"
 
-#: services/launch_resolver.py:637
+#: services/launch_resolver.py:647
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "找不到遊戲 %(id)s"
 
-#: services/launch_resolver.py:643
+#: services/launch_resolver.py:653
 msgid "The emulator chosen for this game no longer exists"
 msgstr "為這個遊戲選擇的模擬器已不存在"
 
-#: services/launch_resolver.py:645
+#: services/launch_resolver.py:655
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "模擬器 %(name)s 已關閉"
 
-#: services/launch_resolver.py:660
+#: services/launch_resolver.py:670
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "系統 %(system)s 選擇了 RetroArch，但沒有為它設定 RetroArch 核心"
 
-#: services/launch_resolver.py:665
+#: services/launch_resolver.py:675
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "找不到 RetroArch 核心：%(path)s"
@@ -5723,7 +5723,7 @@ msgstr "儲存"
 #: templates/achievement_game.html:217 templates/all_games.html:113
 #: templates/base.html:1069 templates/duplicate_finder.html:298
 #: templates/game_detail.html:131 templates/game_detail.html:670
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:5518 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:79 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
 #: templates/steam_achievement_game.html:163 templates/system_games.html:104
@@ -9498,11 +9498,11 @@ msgid ""
 "undone."
 msgstr "要重設所有中繼資料(包括封面和螢幕截圖)嗎?此操作無法復原。"
 
-#: templates/game_detail.html:3846 templates/game_detail.html:5708
+#: templates/game_detail.html:3846 templates/game_detail.html:5717
 msgid "Session expired — please log in again"
 msgstr "工作階段已過期,請重新登入"
 
-#: templates/game_detail.html:3847 templates/game_detail.html:5711
+#: templates/game_detail.html:3847 templates/game_detail.html:5720
 msgid "Server error — please try again"
 msgstr "伺服器錯誤,請再試一次"
 
@@ -9574,77 +9574,89 @@ msgstr "選取以進行混合抓取"
 msgid "Apply"
 msgstr "套用"
 
-#: templates/game_detail.html:5154
+#: templates/game_detail.html:5155
+#, python-brace-format
+msgid "{source} did not answer in time"
+msgstr "{source} 未及時回應"
+
+#: templates/game_detail.html:5156
 #, python-brace-format
 msgid "No {source} results"
 msgstr "沒有 {source} 的結果"
 
-#: templates/game_detail.html:5166
+#: templates/game_detail.html:5172
+#, python-brace-format
+msgid ""
+"No results yet. Still searching when the time ran out: {sources}. Try "
+"again."
+msgstr "暫無結果。時間用完時以下來源仍在搜尋：{sources}。請再試一次。"
+
+#: templates/game_detail.html:5175
 msgid "No results found. Try a different search term."
 msgstr "找不到結果。請換個關鍵字試試。"
 
-#: templates/game_detail.html:5169
+#: templates/game_detail.html:5178
 msgid "Error searching. Please try again."
 msgstr "搜尋時發生錯誤。請再試一次。"
 
-#: templates/game_detail.html:5234
+#: templates/game_detail.html:5243
 msgid "Sort title generated"
 msgstr "已產生排序標題"
 
-#: templates/game_detail.html:5371 templates/game_detail.html:5488
+#: templates/game_detail.html:5380 templates/game_detail.html:5497
 msgid "match"
 msgstr "相符"
 
-#: templates/game_detail.html:5374
+#: templates/game_detail.html:5383
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "透過「{term}」"
 
-#: templates/game_detail.html:5436
+#: templates/game_detail.html:5445
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
 "Confirm before saving."
 msgstr "已透過替代標題「{term}」配對,HLTB 顯示為「{name}」。儲存前請先確認。"
 
-#: templates/game_detail.html:5520
+#: templates/game_detail.html:5529
 msgid "Failed to save HLTB data"
 msgstr "儲存 HLTB 資料失敗"
 
-#: templates/game_detail.html:5541 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5550 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "清除 HLTB 資料"
 
-#: templates/game_detail.html:5553
+#: templates/game_detail.html:5562
 msgid "Failed to clear HLTB data"
 msgstr "清除 HLTB 資料失敗"
 
-#: templates/game_detail.html:5694
+#: templates/game_detail.html:5703
 msgid "Delete Screenshot"
 msgstr "刪除螢幕截圖"
 
-#: templates/game_detail.html:5695
+#: templates/game_detail.html:5704
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "確定要刪除這張螢幕截圖嗎?"
 
-#: templates/game_detail.html:5739
+#: templates/game_detail.html:5748
 msgid "Screenshot deleted"
 msgstr "螢幕截圖已刪除"
 
-#: templates/game_detail.html:5741
+#: templates/game_detail.html:5750
 msgid "Failed to delete screenshot"
 msgstr "刪除螢幕截圖失敗"
 
-#: templates/game_detail.html:5745
+#: templates/game_detail.html:5754
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "刪除螢幕截圖失敗:{error}"
 
-#: templates/game_detail.html:5783
+#: templates/game_detail.html:5792
 msgid "No similar games found in library"
 msgstr "收藏庫中未找到相似遊戲"
 
-#: templates/game_detail.html:5787
+#: templates/game_detail.html:5796
 msgid "Could not load similar games."
 msgstr "無法載入相似遊戲。"
 

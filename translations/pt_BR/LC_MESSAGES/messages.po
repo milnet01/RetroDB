@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 09:39+0200\n"
+"POT-Creation-Date: 2026-12-08 11:55+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -210,11 +210,11 @@ msgstr "Sistema não encontrado ou sem jogos com conquistas"
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
-#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
-#: routes/games.py:996 routes/games.py:1115 routes/games.py:1205
-#: routes/games.py:1368 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:215
-#: routes/games_media.py:248 routes/launch.py:274 routes/reports.py:740
+#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
+#: routes/games.py:982 routes/games.py:1101 routes/games.py:1191
+#: routes/games.py:1356 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:274 routes/reports.py:740
 #: routes/reports.py:886 routes/trophies.py:1368 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
@@ -573,7 +573,7 @@ msgstr "Alteração de senha não necessária"
 msgid "No file provided"
 msgstr "Nenhum arquivo fornecido"
 
-#: routes/auth.py:632 routes/museum.py:804
+#: routes/auth.py:632 routes/museum.py:809
 msgid "No file selected"
 msgstr "Nenhum arquivo selecionado"
 
@@ -593,7 +593,7 @@ msgstr ""
 "O envio de avatares requer o Pillow; peça ao operador para instalar os "
 "requisitos do projeto."
 
-#: routes/auth.py:676 routes/museum.py:836
+#: routes/auth.py:676 routes/museum.py:841
 msgid "Invalid image file"
 msgstr "Arquivo de imagem inválido"
 
@@ -613,8 +613,8 @@ msgstr "O disco bônus e o jogo principal devem estar no mesmo sistema"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Um disco bônus se vincula a um jogo principal, apenas um nível"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1494
-#: routes/games.py:1542 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1482
+#: routes/games.py:1530 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1050
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
 #: routes/scrape_logs.py:232 routes/scraper.py:220 routes/scraper.py:589
@@ -810,8 +810,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "O controle \"%(name)s\" já existe"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:721
-#: routes/museum.py:797 routes/museum.py:867
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:726
+#: routes/museum.py:802 routes/museum.py:872
 msgid "Controller not found"
 msgstr "Controle não encontrado"
 
@@ -886,20 +886,20 @@ msgstr ""
 msgid "Emulator not found"
 msgstr "Emulador não encontrado"
 
-#: routes/games.py:275 routes/games.py:313
+#: routes/games.py:277 routes/games.py:315
 msgid "No IDs provided"
 msgstr "Nenhum ID fornecido"
 
-#: routes/games.py:321
+#: routes/games.py:323
 msgid "Provide 1-50 valid IDs"
 msgstr "Forneça de 1 a 50 IDs válidos"
 
-#: routes/games.py:608
+#: routes/games.py:610
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "Vídeo não salvo: deve ser um arquivo MP4, WebM ou OGG de até %(mb)s MB."
 
-#: routes/games.py:621
+#: routes/games.py:623
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
@@ -908,19 +908,19 @@ msgstr ""
 "Capturas de tela não adicionadas por serem iguais às que o jogo já tem: "
 "%(count)s"
 
-#: routes/games.py:789
+#: routes/games.py:775
 msgid "Game not found after update"
 msgstr "Jogo não encontrado após a atualização"
 
-#: routes/games.py:1119
+#: routes/games.py:1105
 msgid "No game selected."
 msgstr "Nenhum jogo selecionado."
 
-#: routes/games.py:1143
+#: routes/games.py:1129
 msgid "This metadata apply is no longer running."
 msgstr "Esta aplicação de metadados não está mais em execução."
 
-#: routes/games.py:1152
+#: routes/games.py:1138
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -929,51 +929,51 @@ msgstr ""
 "Metadados aplicados de %(sources)s! (%(filled)d campos preenchidos, "
 "%(missing)d ainda faltando)"
 
-#: routes/games.py:1161
+#: routes/games.py:1147
 msgid "Failed to apply metadata."
 msgstr "Falha ao aplicar os metadados."
 
-#: routes/games.py:1241 routes/games.py:1296
+#: routes/games.py:1227 routes/games.py:1284
 msgid "No fields to update"
 msgstr "Nenhum campo para atualizar"
 
-#: routes/games.py:1289 routes/platform_import.py:264
+#: routes/games.py:1275 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
 #: routes/trophies.py:1923 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "Nenhum jogo selecionado"
 
-#: routes/games.py:1293
+#: routes/games.py:1281
 msgid "Invalid game selection"
 msgstr "Seleção de jogo inválida"
 
-#: routes/games.py:1305
+#: routes/games.py:1293
 msgid "Invalid completion status"
 msgstr "Status de conclusão inválido"
 
-#: routes/games.py:1348 services/api_helpers.py:114
+#: routes/games.py:1336 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s deve ser texto"
 
-#: routes/games.py:1360
+#: routes/games.py:1348
 msgid "No valid fields to update"
 msgstr "Nenhum campo válido para atualizar"
 
-#: routes/games.py:1486
+#: routes/games.py:1474
 msgid "Invalid status"
 msgstr "Status inválido"
 
-#: routes/games.py:1530
+#: routes/games.py:1518
 msgid "Not authenticated"
 msgstr "Não autenticado"
 
-#: routes/games.py:1561
+#: routes/games.py:1549
 msgid "Filter type and value required"
 msgstr "Tipo e valor de filtro são obrigatórios"
 
-#: routes/games.py:1574
+#: routes/games.py:1562
 msgid "Invalid filter type"
 msgstr "Tipo de filtro inválido"
 
@@ -1039,56 +1039,56 @@ msgstr "Nome de arquivo de captura de tela inválido"
 msgid "Screenshot not found"
 msgstr "Captura de tela não encontrada"
 
-#: routes/games_media.py:206 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr ""
 "Escolha o arquivo .box.json que o Slipcase salvou, junto com as imagens "
 "dele."
 
-#: routes/games_media.py:207
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "Escolha só um arquivo .box.json por vez."
 
-#: routes/games_media.py:208
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr "Não foi possível ler o arquivo .box.json."
 
-#: routes/games_media.py:209
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Este não é um arquivo de caixa do Slipcase que o RetroDB consiga ler."
 
-#: routes/games_media.py:210
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "O arquivo de caixa cita uma imagem que o RetroDB não vai abrir."
 
-#: routes/games_media.py:211
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr ""
 "Algumas imagens de que o arquivo de caixa precisa não foram escolhidas: "
 "%(names)s"
 
-#: routes/games_media.py:213
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "Uma imagem tem mais de 10 MB."
 
-#: routes/games_media.py:214
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "Uma imagem não pôde ser lida."
 
-#: routes/games_media.py:216
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "Este jogo já tem faces de caixa 3D."
 
-#: routes/games_media.py:217
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "Não foi possível salvar as faces. Verifique se há espaço no disco."
 
-#: routes/games_media.py:219 services/js_i18n_strings.py:1158
+#: routes/games_media.py:231 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "Não foi possível importar o arquivo de caixa."
 
-#: routes/games_search.py:43
+#: routes/games_search.py:48
 msgid "Title required"
 msgstr "Título obrigatório"
 
@@ -1296,49 +1296,49 @@ msgstr "As unidades vendidas devem ser um número inteiro."
 msgid "Keep this to %(limit)d characters."
 msgstr "Use no máximo %(limit)d caracteres."
 
-#: routes/museum.py:744
+#: routes/museum.py:749
 msgid "Could not find a suitable image for this controller"
 msgstr "Não foi possível encontrar uma imagem adequada para este controle"
 
-#: routes/museum.py:761
+#: routes/museum.py:766
 msgid "No controllers found"
 msgstr "Nenhum controle encontrado"
 
-#: routes/museum.py:764
+#: routes/museum.py:769
 msgid "An image fetch is already running"
 msgstr "Uma busca de imagens já está em andamento"
 
-#: routes/museum.py:800
+#: routes/museum.py:805
 msgid "No image file provided"
 msgstr "Nenhum arquivo de imagem fornecido"
 
-#: routes/museum.py:816
+#: routes/museum.py:821
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Arquivo muito grande (%(size)s MB). O máximo é %(max)s MB."
 
-#: routes/museum.py:826
+#: routes/museum.py:831
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Arquivo muito grande (> %(max)s MB)."
 
-#: routes/museum.py:829
+#: routes/museum.py:834
 msgid "File is too small"
 msgstr "O arquivo é muito pequeno"
 
-#: routes/museum.py:847
+#: routes/museum.py:852
 msgid "Failed to process image"
 msgstr "Falha ao processar a imagem"
 
-#: routes/museum.py:870
+#: routes/museum.py:875
 msgid "No image to process"
 msgstr "Nenhuma imagem para processar"
 
-#: routes/museum.py:874
+#: routes/museum.py:879
 msgid "Image file not found"
 msgstr "Arquivo de imagem não encontrado"
 
-#: routes/museum.py:884 routes/museum.py:888 services/js_i18n_strings.py:698
+#: routes/museum.py:889 routes/museum.py:893 services/js_i18n_strings.py:698
 msgid "Background removal failed"
 msgstr "Falha na remoção do plano de fundo"
 
@@ -1792,7 +1792,7 @@ msgstr "chdman não encontrado"
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Método de duplicatas desconhecido: %(method)s"
 
-#: routes/tools.py:1272 routes/tools.py:1628
+#: routes/tools.py:1272 routes/tools.py:1633
 msgid "These scan results have expired. Scan again, then delete."
 msgstr ""
 "Estes resultados da verificação expiraram. Verifique novamente e depois "
@@ -1802,11 +1802,11 @@ msgstr ""
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Mantenha pelo menos uma cópia de cada jogo. Nada foi excluído."
 
-#: routes/tools.py:1537
+#: routes/tools.py:1542
 msgid "This system has no screenshot check"
 msgstr "Este sistema não tem verificação de capturas de tela"
 
-#: routes/tools.py:1638
+#: routes/tools.py:1643
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Mantenha pelo menos uma cópia de cada captura de tela. Nada foi excluído."
 
@@ -2705,7 +2705,7 @@ msgstr "Limpar ROMs ausentes"
 msgid "Clear CLZ Imports"
 msgstr "Limpar importações CLZ"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5541
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5550
 msgid "Clear HLTB data for this game?"
 msgstr "Limpar dados de HLTB deste jogo?"
 
@@ -2809,7 +2809,7 @@ msgstr "Status de conclusão atualizado"
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
 #: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
-#: templates/game_detail.html:5504 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3178,7 +3178,7 @@ msgstr "Entradas mescladas."
 msgid "Error"
 msgstr "Erro"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5565
 msgid "Error clearing HLTB data"
 msgstr "Erro ao limpar dados de HLTB"
 
@@ -3198,7 +3198,7 @@ msgstr "Erro ao carregar o arquivo"
 msgid "Error loading log file"
 msgstr "Erro ao carregar o arquivo de log"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5447
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5456
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Erro ao consultar o HLTB"
@@ -3208,7 +3208,7 @@ msgstr "Erro ao consultar o HLTB"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Erro ao atualizar o RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5523
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5532
 msgid "Error saving HLTB data"
 msgstr "Erro ao salvar dados de HLTB"
 
@@ -3518,15 +3518,15 @@ msgstr "Ir para Configurações"
 msgid "Go to Systems"
 msgstr "Ir para Sistemas"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5551
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5560
 msgid "HLTB data cleared"
 msgstr "Dados de HLTB limpos"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5517
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5526
 msgid "HLTB data saved"
 msgstr "Dados de HLTB salvos"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5537
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5546
 msgid "HLTB lookup cancelled"
 msgstr "Consulta ao HLTB cancelada"
 
@@ -3700,7 +3700,7 @@ msgstr ""
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
 #: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
-#: templates/game_detail.html:5500 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3713,7 +3713,7 @@ msgstr "Principal + Extras"
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
 #: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
-#: templates/game_detail.html:5496 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5505 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3730,11 +3730,11 @@ msgstr "Marcado como não duplicatas."
 msgid "Marked as not versions."
 msgstr "Marcados como não versões."
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5441
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5450
 msgid "Match found - please confirm to save"
 msgstr "Correspondência encontrada - confirme para salvar"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5374
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5383
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3873,7 +3873,7 @@ msgstr "Sem Alterações"
 msgid "No Games Selected"
 msgstr "Nenhum Jogo Selecionado"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5444
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5453
 msgid "No HLTB data found"
 msgstr "Nenhum dado de HLTB encontrado"
 
@@ -4083,8 +4083,8 @@ msgstr "Pausar"
 msgid "Paused - Click Resume to continue"
 msgstr "Pausado - Clique em Retomar para continuar"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5365
-#: templates/game_detail.html:5486
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5374
+#: templates/game_detail.html:5495
 msgid "Platform not found"
 msgstr "Plataforma não encontrada"
 
@@ -4112,7 +4112,7 @@ msgstr "Jogadores que cronometraram: {count}"
 msgid "Please change at least one field before applying."
 msgstr "Altere pelo menos um campo antes de aplicar."
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5396
 msgid "Please enter a game title"
 msgstr "Insira um título de jogo"
 
@@ -5420,56 +5420,56 @@ msgstr ""
 "%(name)s deve ser um argumento inteiro em args_template, não parte de "
 "%(token)s"
 
-#: services/launch_resolver.py:486
+#: services/launch_resolver.py:496
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Arquivo de ROM não encontrado: %(path)s"
 
-#: services/launch_resolver.py:488
+#: services/launch_resolver.py:498
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "O caminho da ROM não é um arquivo nem uma pasta: %(path)s"
 
-#: services/launch_resolver.py:493
+#: services/launch_resolver.py:502
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "O caminho da ROM está fora das pastas de varredura configuradas: %(path)s"
 
-#: services/launch_resolver.py:497
+#: services/launch_resolver.py:506
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s não será iniciado: %(problem)s"
 
-#: services/launch_resolver.py:568
+#: services/launch_resolver.py:578
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "O player não tem core para o sistema %(system)s"
 
-#: services/launch_resolver.py:573
+#: services/launch_resolver.py:583
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Nenhum core de %(system)s foi compilado para este computador."
 
-#: services/launch_resolver.py:591 services/player.py:332
+#: services/launch_resolver.py:601 services/player.py:332
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Não é possível gravar as configurações do player (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:637
+#: services/launch_resolver.py:647
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Jogo %(id)s não encontrado"
 
-#: services/launch_resolver.py:643
+#: services/launch_resolver.py:653
 msgid "The emulator chosen for this game no longer exists"
 msgstr "O emulador escolhido para este jogo não existe mais"
 
-#: services/launch_resolver.py:645
+#: services/launch_resolver.py:655
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "O emulador %(name)s está desativado"
 
-#: services/launch_resolver.py:660
+#: services/launch_resolver.py:670
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -5478,7 +5478,7 @@ msgstr ""
 "O RetroArch foi escolhido para o sistema %(system)s, mas nenhum core do "
 "RetroArch foi definido para ele"
 
-#: services/launch_resolver.py:665
+#: services/launch_resolver.py:675
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Core do RetroArch não encontrado: %(path)s"
@@ -5922,7 +5922,7 @@ msgstr "Salvar"
 #: templates/achievement_game.html:217 templates/all_games.html:113
 #: templates/base.html:1069 templates/duplicate_finder.html:298
 #: templates/game_detail.html:131 templates/game_detail.html:670
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:5518 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:79 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
 #: templates/steam_achievement_game.html:163 templates/system_games.html:104
@@ -9776,11 +9776,11 @@ msgstr ""
 "Redefinir todos os metadados, incluindo capa e capturas de tela? Isso não"
 " pode ser desfeito."
 
-#: templates/game_detail.html:3846 templates/game_detail.html:5708
+#: templates/game_detail.html:3846 templates/game_detail.html:5717
 msgid "Session expired — please log in again"
 msgstr "Sessão expirada — faça login novamente"
 
-#: templates/game_detail.html:3847 templates/game_detail.html:5711
+#: templates/game_detail.html:3847 templates/game_detail.html:5720
 msgid "Server error — please try again"
 msgstr "Erro no servidor — tente novamente"
 
@@ -9856,33 +9856,47 @@ msgstr "Selecionar para busca híbrida de metadados"
 msgid "Apply"
 msgstr "Aplicar"
 
-#: templates/game_detail.html:5154
+#: templates/game_detail.html:5155
+#, python-brace-format
+msgid "{source} did not answer in time"
+msgstr "{source} não respondeu a tempo"
+
+#: templates/game_detail.html:5156
 #, python-brace-format
 msgid "No {source} results"
 msgstr "Nenhum resultado em {source}"
 
-#: templates/game_detail.html:5166
+#: templates/game_detail.html:5172
+#, python-brace-format
+msgid ""
+"No results yet. Still searching when the time ran out: {sources}. Try "
+"again."
+msgstr ""
+"Ainda sem resultados. Estas fontes ainda estavam buscando quando o tempo "
+"acabou: {sources}. Tente novamente."
+
+#: templates/game_detail.html:5175
 msgid "No results found. Try a different search term."
 msgstr "Nenhum resultado encontrado. Tente outro termo de busca."
 
-#: templates/game_detail.html:5169
+#: templates/game_detail.html:5178
 msgid "Error searching. Please try again."
 msgstr "Erro na busca. Tente novamente."
 
-#: templates/game_detail.html:5234
+#: templates/game_detail.html:5243
 msgid "Sort title generated"
 msgstr "Título de ordenação gerado"
 
-#: templates/game_detail.html:5371 templates/game_detail.html:5488
+#: templates/game_detail.html:5380 templates/game_detail.html:5497
 msgid "match"
 msgstr "correspondência"
 
-#: templates/game_detail.html:5374
+#: templates/game_detail.html:5383
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "via “{term}”"
 
-#: templates/game_detail.html:5436
+#: templates/game_detail.html:5445
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
@@ -9891,44 +9905,44 @@ msgstr ""
 "Correspondência encontrada pelo título alternativo \"{term}\" — o HLTB "
 "mostra como \"{name}\". Confirme antes de salvar."
 
-#: templates/game_detail.html:5520
+#: templates/game_detail.html:5529
 msgid "Failed to save HLTB data"
 msgstr "Falha ao salvar os dados do HLTB"
 
-#: templates/game_detail.html:5541 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5550 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "Limpar dados do HLTB"
 
-#: templates/game_detail.html:5553
+#: templates/game_detail.html:5562
 msgid "Failed to clear HLTB data"
 msgstr "Falha ao limpar os dados do HLTB"
 
-#: templates/game_detail.html:5694
+#: templates/game_detail.html:5703
 msgid "Delete Screenshot"
 msgstr "Excluir Captura de Tela"
 
-#: templates/game_detail.html:5695
+#: templates/game_detail.html:5704
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "Tem certeza de que deseja excluir esta captura de tela?"
 
-#: templates/game_detail.html:5739
+#: templates/game_detail.html:5748
 msgid "Screenshot deleted"
 msgstr "Captura de tela excluída"
 
-#: templates/game_detail.html:5741
+#: templates/game_detail.html:5750
 msgid "Failed to delete screenshot"
 msgstr "Falha ao excluir a captura de tela"
 
-#: templates/game_detail.html:5745
+#: templates/game_detail.html:5754
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "Falha ao excluir a captura de tela: {error}"
 
-#: templates/game_detail.html:5783
+#: templates/game_detail.html:5792
 msgid "No similar games found in library"
 msgstr "Nenhum jogo semelhante encontrado na biblioteca"
 
-#: templates/game_detail.html:5787
+#: templates/game_detail.html:5796
 msgid "Could not load similar games."
 msgstr "Não foi possível carregar os jogos semelhantes."
 

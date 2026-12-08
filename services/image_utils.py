@@ -814,12 +814,44 @@ def boxart_srcset(filename, sizes=None, image_type='boxart', existing=None):
     return ', '.join(candidates)
 
 
+# PASS-59-376: a folder's listing is kept until the folder changes, so a
+# library page does not list every box image on disk. Adding, removing or
+# renaming a file changes the folder's mtime. A listing taken within two
+# seconds of that mtime is not trusted: the filesystem clock is coarse
+# enough that a second change in the same tick keeps the same mtime. Some
+# filesystems (FAT, some network shares) never change a folder's mtime, so
+# a listing is also taken again after a minute.
+_LISTING_CACHE = {}
+_LISTING_SETTLE_NS = 2_000_000_000
+_LISTING_MAX_AGE_NS = 60_000_000_000
+
+
+def _listing_until_folder_changes(directory):
+    try:
+        mtime = os.stat(directory).st_mtime_ns
+    except OSError:
+        _LISTING_CACHE.pop(directory, None)
+        return set()
+    now = time.time_ns()
+    cached = _LISTING_CACHE.get(directory)
+    if cached and cached[0] == mtime and now - cached[2] < _LISTING_MAX_AGE_NS:
+        return cached[1]
+    try:
+        listing = frozenset(entry.name for entry in os.scandir(directory) if entry.is_file())
+    except OSError:
+        return set()
+    if now - mtime > _LISTING_SETTLE_NS:
+        _LISTING_CACHE[directory] = (mtime, listing, now)
+    return listing
+
+
 def boxart_dir_listing(image_type='boxart'):
     """Return the set of filenames in `static/images/<image_type>/`.
 
     Used by `build_game_card()` to batch-check boxart existence across many
     cards per request (one `os.scandir` instead of N `os.path.exists` + N
-    `PIL.Image.open` calls). The result is cached on `flask.g` for the
+    `PIL.Image.open` calls). The listing is kept until the folder changes
+    (`_listing_until_folder_changes`), and cached on `flask.g` for the
     lifetime of the request — call this once before a card-rendering loop and
     pass the returned set to `boxart_srcset(filename, existing=...)`.
 
@@ -840,10 +872,7 @@ def boxart_dir_listing(image_type='boxart'):
         has_request_context = lambda: False  # noqa: E731
 
     directory = os.path.join(config.IMAGE_PATH, image_type)
-    try:
-        listing = {entry.name for entry in os.scandir(directory) if entry.is_file()}
-    except (FileNotFoundError, NotADirectoryError, PermissionError, OSError):
-        listing = set()
+    listing = _listing_until_folder_changes(directory)
 
     try:
         from flask import g, has_request_context

@@ -5151,7 +5151,9 @@ async function performSearch(event) {
                             <span class="column-count">${results.length}</span>
                         </div>
                         <div class="scrape-column-results">
-                            ${renderResults(results, t({{ _('No {source} results')|tojson }}, {source: config.title}))}
+                            ${renderResults(results, (data.late || []).includes(scraperKey)
+                                ? t({{ _('{source} did not answer in time')|tojson }}, {source: config.title})
+                                : t({{ _('No {source} results')|tojson }}, {source: config.title}))}
                         </div>
                     </div>
                 `;
@@ -5162,6 +5164,13 @@ async function performSearch(event) {
                     ${columnsHtml}
                 </div>
             `;
+        } else if (data.late && data.late.length) {
+            // PASS-59-387: the search stops waiting after a few seconds.
+            const SOURCE_TITLES = {esde: 'ES-DE', tgdb: 'TheGamesDB', igdb: 'IGDB', rawg: 'RAWG',
+                                   mobygames: 'MobyGames', screenscraper: 'ScreenScraper'};
+            resultsDiv.innerHTML = '<div class="scrape-results-placeholder">' + escapeHtml(
+                t({{ _('No results yet. Still searching when the time ran out: {sources}. Try again.')|tojson }},
+                  {sources: data.late.map(k => SOURCE_TITLES[k] || k).join(', ')})) + '</div>';
         } else {
             resultsDiv.innerHTML = '<div class="scrape-results-placeholder">' + escapeHtml({{ _('No results found. Try a different search term.')|tojson }}) + '</div>';
         }

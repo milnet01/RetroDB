@@ -35,7 +35,17 @@ _SCRAPED_FIELDS = (
     'save_type', 'critic_score', 'critic_score_count', 'user_score',
     'user_score_count', 'units_sold', 'sales_all_platforms', 'release_dates', 'boxart', 'boxart_3d', 'screenshots', 'fanart',
     'game_logo', 'boxart_back', 'video', 'manual', 'moby_score', 'mobygames_id', 'box_scans',
+    'rating', 'campaign', 'edition', 'other_platforms', 'alternate_titles',
+    'hltb_match_name', 'hltb_match_platform', 'hltb_match_confidence', 'hltb_id',
+    'hltb_players',
 )
+
+
+def scraped_fields_null_clause():
+    """The SET list that empties every scraped field: bulk Clear Scraped Data
+    and the game page's Reset both use it, so they clear the same fields
+    (PASS-59-415). The names are this module's constants, never input."""
+    return ', '.join(f"{field} = NULL" for field in _SCRAPED_FIELDS)
 
 
 def _is_empty_dir(path):
@@ -177,8 +187,7 @@ def clear_scraped_data(system_id=None, delete_images=False):
 
     Returns (cleared_count, images_deleted).
     """
-    set_clause = ', '.join(f"{field} = NULL" for field in _SCRAPED_FIELDS)
-    set_clause += ", scraped = 0, scrape_history = NULL"
+    set_clause = scraped_fields_null_clause() + ", scraped = 0, scrape_history = NULL"
 
     images_deleted = 0
 

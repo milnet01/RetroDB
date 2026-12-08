@@ -206,6 +206,8 @@ Per-source extras layer on top via `calculate_<src>_score`:
 
 No source earns more for being richer (PASS-59-208), so equal titles on one platform are decided by the user's order.
 
+The editor's match search (`/api/games/search`) waits at most `SEARCH_DEADLINE_S` (`routes/games_search.py`) and returns, as `late`, the sources still searching; the page names them (PASS-59-387). The scrape jobs pass no deadline and wait for every source.
+
 After per-source scoring, `ScraperManager.search_games` adds a **priority boost** based on the user's `priority` list: `boost = (len(priority) - idx) * 10` — first source +50, second +40, third +30, etc. for a five-source priority list. Meaningful enough to break ties, not large enough to override a clear title/platform mismatch.
 
 Selection thresholds:

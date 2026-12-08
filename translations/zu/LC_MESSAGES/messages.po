@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 09:39+0200\n"
+"POT-Creation-Date: 2026-12-08 11:55+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -209,11 +209,11 @@ msgstr "Isistimu ayitholakali noma ayinamidlalo yezimpumelelo"
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
-#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
-#: routes/games.py:996 routes/games.py:1115 routes/games.py:1205
-#: routes/games.py:1368 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:215
-#: routes/games_media.py:248 routes/launch.py:274 routes/reports.py:740
+#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
+#: routes/games.py:982 routes/games.py:1101 routes/games.py:1191
+#: routes/games.py:1356 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:274 routes/reports.py:740
 #: routes/reports.py:886 routes/trophies.py:1368 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
@@ -570,7 +570,7 @@ msgstr "Ukushintsha iphasiwedi akudingeki"
 msgid "No file provided"
 msgstr "Alikho ifayela elinikeziwe"
 
-#: routes/auth.py:632 routes/museum.py:804
+#: routes/auth.py:632 routes/museum.py:809
 msgid "No file selected"
 msgstr "Alikho ifayela elikhethiwe"
 
@@ -590,7 +590,7 @@ msgstr ""
 "Ukulayisha kwe-avatar kudinga i-Pillow; sicela ucele umqhubi ukuba afake "
 "izidingo zephrojekthi."
 
-#: routes/auth.py:676 routes/museum.py:836
+#: routes/auth.py:676 routes/museum.py:841
 msgid "Invalid image file"
 msgstr "Ifayela lesithombe elingavumelekile"
 
@@ -612,8 +612,8 @@ msgstr ""
 "Idiski eyisibonelelo ixhunyaniswa nomdlalo oyinhloko,ileveli eyodwa "
 "kuphela"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1494
-#: routes/games.py:1542 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1482
+#: routes/games.py:1530 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1050
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
 #: routes/scrape_logs.py:232 routes/scraper.py:220 routes/scraper.py:589
@@ -807,8 +807,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Isilawuli \"%(name)s\" sesivele sikhona"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:721
-#: routes/museum.py:797 routes/museum.py:867
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:726
+#: routes/museum.py:802 routes/museum.py:872
 msgid "Controller not found"
 msgstr "Isilawuli asitholakali"
 
@@ -885,22 +885,22 @@ msgstr ""
 msgid "Emulator not found"
 msgstr "I-emulator ayitholakali"
 
-#: routes/games.py:275 routes/games.py:313
+#: routes/games.py:277 routes/games.py:315
 msgid "No IDs provided"
 msgstr "Azikho ama-ID anikeziwe"
 
-#: routes/games.py:321
+#: routes/games.py:323
 msgid "Provide 1-50 valid IDs"
 msgstr "Nikeza ama-ID avumelekile angu-1-50"
 
-#: routes/games.py:608
+#: routes/games.py:610
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr ""
 "Ividiyo ayilondolozwanga: kufanele ibe ifayela le-MP4, WebM noma OGG "
 "elingafika ku-%(mb)s MB."
 
-#: routes/games.py:621
+#: routes/games.py:623
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
@@ -909,19 +909,19 @@ msgstr ""
 "Imifanekiso-skrini engengezwanga ngoba ifana naleyo umdlalo osunayo: "
 "%(count)s"
 
-#: routes/games.py:789
+#: routes/games.py:775
 msgid "Game not found after update"
 msgstr "Umdlalo awutholakali ngemva kokubuyekeza"
 
-#: routes/games.py:1119
+#: routes/games.py:1105
 msgid "No game selected."
 msgstr "Awukho umdlalo okhethiwe."
 
-#: routes/games.py:1143
+#: routes/games.py:1129
 msgid "This metadata apply is no longer running."
 msgstr "Lokhu kufakwa kwemethadatha akusaqhubeki."
 
-#: routes/games.py:1152
+#: routes/games.py:1138
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -930,51 +930,51 @@ msgstr ""
 "Imethadatha ifakiwe isuka ku-%(sources)s! (%(filled)d izinkambu "
 "zigcwalisiwe, %(missing)d zisashoda)"
 
-#: routes/games.py:1161
+#: routes/games.py:1147
 msgid "Failed to apply metadata."
 msgstr "Ukufakwa kwemethadatha kwehlulekile."
 
-#: routes/games.py:1241 routes/games.py:1296
+#: routes/games.py:1227 routes/games.py:1284
 msgid "No fields to update"
 msgstr "Akukho zinkambu zokubuyekeza"
 
-#: routes/games.py:1289 routes/platform_import.py:264
+#: routes/games.py:1275 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
 #: routes/trophies.py:1923 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "Ayikho imidlalo ekhethiwe"
 
-#: routes/games.py:1293
+#: routes/games.py:1281
 msgid "Invalid game selection"
 msgstr "Ukukhetha umdlalo okungavumelekile"
 
-#: routes/games.py:1305
+#: routes/games.py:1293
 msgid "Invalid completion status"
 msgstr "Isimo sokuqeda esingavumelekile"
 
-#: routes/games.py:1348 services/api_helpers.py:114
+#: routes/games.py:1336 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s kumele kube umbhalo"
 
-#: routes/games.py:1360
+#: routes/games.py:1348
 msgid "No valid fields to update"
 msgstr "Akukho zinkambu ezivumelekile zokubuyekeza"
 
-#: routes/games.py:1486
+#: routes/games.py:1474
 msgid "Invalid status"
 msgstr "Isimo esingavumelekile"
 
-#: routes/games.py:1530
+#: routes/games.py:1518
 msgid "Not authenticated"
 msgstr "Akuqinisekisiwe"
 
-#: routes/games.py:1561
+#: routes/games.py:1549
 msgid "Filter type and value required"
 msgstr "Kudingeka uhlobo lwesihlungi nenani"
 
-#: routes/games.py:1574
+#: routes/games.py:1562
 msgid "Invalid filter type"
 msgstr "Uhlobo lwesihlungi olungavumelekile"
 
@@ -1041,52 +1041,52 @@ msgstr "Igama lefayela lomfanekiso-skrini elingavumelekile"
 msgid "Screenshot not found"
 msgstr "Umfanekiso-skrini awutholakali"
 
-#: routes/games_media.py:206 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "Khetha ifayela le-.box.json eligcinwe yi-Slipcase, kanye nezithombe zalo."
 
-#: routes/games_media.py:207
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "Khetha ifayela elilodwa kuphela le-.box.json ngesikhathi."
 
-#: routes/games_media.py:208
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr "Ifayela le-.box.json alikwazanga ukufundwa."
 
-#: routes/games_media.py:209
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Leli akulona ifayela lebhokisi le-Slipcase i-RetroDB engalifunda."
 
-#: routes/games_media.py:210
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Ifayela lebhokisi libala isithombe i-RetroDB engeke isivule."
 
-#: routes/games_media.py:211
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "Ezinye izithombe ifayela lebhokisi elizidingayo azikhethwanga: %(names)s"
 
-#: routes/games_media.py:213
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "Esinye isithombe sikhulu kuno-10 MB."
 
-#: routes/games_media.py:214
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "Esinye isithombe asikwazi ukufundwa."
 
-#: routes/games_media.py:216
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "Lo mdlalo usunazo izinhlangothi zebhokisi le-3D."
 
-#: routes/games_media.py:217
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "Izinhlangothi azikwazanga ukugcinwa. Hlola ukuthi idiski inesikhala."
 
-#: routes/games_media.py:219 services/js_i18n_strings.py:1158
+#: routes/games_media.py:231 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "Ifayela lebhokisi alikwazanga ukungeniswa."
 
-#: routes/games_search.py:43
+#: routes/games_search.py:48
 msgid "Title required"
 msgstr "Kudingeka isihloko"
 
@@ -1294,49 +1294,49 @@ msgstr "Amayunithi adayiswe kumele abe inombolo ephelele."
 msgid "Keep this to %(limit)d characters."
 msgstr "Gcina lokhu kube nezinhlamvu ezingaphezu kwe-%(limit)d."
 
-#: routes/museum.py:744
+#: routes/museum.py:749
 msgid "Could not find a suitable image for this controller"
 msgstr "Ayikwazanga ukuthola isithombe esifanele lesi silawuli"
 
-#: routes/museum.py:761
+#: routes/museum.py:766
 msgid "No controllers found"
 msgstr "Akukho zilawuli ezitholakele"
 
-#: routes/museum.py:764
+#: routes/museum.py:769
 msgid "An image fetch is already running"
 msgstr "Ukulanda izithombe sekuvele kuyaqhubeka"
 
-#: routes/museum.py:800
+#: routes/museum.py:805
 msgid "No image file provided"
 msgstr "Alikho ifayela lesithombe elinikeziwe"
 
-#: routes/museum.py:816
+#: routes/museum.py:821
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Ifayela likhulu kakhulu (%(size)s MB). Ubukhulu obukhulu ngu-%(max)s MB."
 
-#: routes/museum.py:826
+#: routes/museum.py:831
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Ifayela likhulu kakhulu (> %(max)s MB)."
 
-#: routes/museum.py:829
+#: routes/museum.py:834
 msgid "File is too small"
 msgstr "Ifayela lincane kakhulu"
 
-#: routes/museum.py:847
+#: routes/museum.py:852
 msgid "Failed to process image"
 msgstr "Yehlulekile ukucubungula isithombe"
 
-#: routes/museum.py:870
+#: routes/museum.py:875
 msgid "No image to process"
 msgstr "Asikho isithombe esizocutshungulwa"
 
-#: routes/museum.py:874
+#: routes/museum.py:879
 msgid "Image file not found"
 msgstr "Ifayela lesithombe alitholakali"
 
-#: routes/museum.py:884 routes/museum.py:888 services/js_i18n_strings.py:698
+#: routes/museum.py:889 routes/museum.py:893 services/js_i18n_strings.py:698
 msgid "Background removal failed"
 msgstr "Ukukhishwa kwesizinda kwehlulekile"
 
@@ -1794,7 +1794,7 @@ msgstr "I-chdman ayitholakali"
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Indlela yokuthola okuphindiwe engaziwa: %(method)s"
 
-#: routes/tools.py:1272 routes/tools.py:1628
+#: routes/tools.py:1272 routes/tools.py:1633
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Le miphumela yokuskena isiphelelwe yisikhathi. Skena futhi, bese ususa."
 
@@ -1802,11 +1802,11 @@ msgstr "Le miphumela yokuskena isiphelelwe yisikhathi. Skena futhi, bese ususa."
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Gcina okungenani ikhophi eyodwa yomdlalo ngamunye. Akukho okususiwe."
 
-#: routes/tools.py:1537
+#: routes/tools.py:1542
 msgid "This system has no screenshot check"
 msgstr "Le sistimu ayinakho ukuhlola imifanekiso-skrini"
 
-#: routes/tools.py:1638
+#: routes/tools.py:1643
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr ""
 "Gcina okungenani ikhophi eyodwa yesithombe-skrini ngasinye. Akukho "
@@ -2711,7 +2711,7 @@ msgstr "Hlanza ama-ROM Angekho"
 msgid "Clear CLZ Imports"
 msgstr "Sula Okungeniswe kwe-CLZ"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5541
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5550
 msgid "Clear HLTB data for this game?"
 msgstr "Sula idatha ye-HLTB yalo mdlalo?"
 
@@ -2815,7 +2815,7 @@ msgstr "Isimo sokuqeda sibuyekeziwe"
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
 #: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
-#: templates/game_detail.html:5504 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3188,7 +3188,7 @@ msgstr "Okufakiwe kuhlanganisiwe."
 msgid "Error"
 msgstr "Iphutha"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5565
 msgid "Error clearing HLTB data"
 msgstr "Iphutha ekususeni idatha ye-HLTB"
 
@@ -3208,7 +3208,7 @@ msgstr "Iphutha ekulayisheni ifayela"
 msgid "Error loading log file"
 msgstr "Iphutha ekulayisheni ifayela lelogi"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5447
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5456
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Iphutha ekubhekeni i-HLTB"
@@ -3218,7 +3218,7 @@ msgstr "Iphutha ekubhekeni i-HLTB"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Iphutha ekuvuseleleni i-RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5523
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5532
 msgid "Error saving HLTB data"
 msgstr "Iphutha ekulondolozeni idatha ye-HLTB"
 
@@ -3532,15 +3532,15 @@ msgstr "Iya Ezilungiselelweni"
 msgid "Go to Systems"
 msgstr "Iya Kuzistimu"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5551
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5560
 msgid "HLTB data cleared"
 msgstr "Idatha ye-HLTB isuliwe"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5517
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5526
 msgid "HLTB data saved"
 msgstr "Idatha ye-HLTB ilondoloziwe"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5537
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5546
 msgid "HLTB lookup cancelled"
 msgstr "Ukubheka i-HLTB kukhanseliwe"
 
@@ -3714,7 +3714,7 @@ msgstr ""
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
 #: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
-#: templates/game_detail.html:5500 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3727,7 +3727,7 @@ msgstr "Okuyinhloko + Okwengeziwe"
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
 #: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
-#: templates/game_detail.html:5496 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5505 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3744,11 +3744,11 @@ msgstr "Kumakwe njengokungaphindiwe."
 msgid "Marked as not versions."
 msgstr "Kumakwe njengokungezona izinguqulo."
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5441
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5450
 msgid "Match found - please confirm to save"
 msgstr "Kutholakale okufanayo - sicela uqinisekise ukuze ulondoloze"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5374
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5383
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3887,7 +3887,7 @@ msgstr "Azikho Izinguquko"
 msgid "No Games Selected"
 msgstr "Ayikho Imidlalo Ekhethiwe"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5444
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5453
 msgid "No HLTB data found"
 msgstr "Ayikho idatha ye-HLTB etholakele"
 
@@ -4097,8 +4097,8 @@ msgstr "Misa"
 msgid "Paused - Click Resume to continue"
 msgstr "Kumisiwe - Chofoza Qhubeka ukuze uqhubeke"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5365
-#: templates/game_detail.html:5486
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5374
+#: templates/game_detail.html:5495
 msgid "Platform not found"
 msgstr "Ipulatifomu ayitholakali"
 
@@ -4126,7 +4126,7 @@ msgstr "Abadlali abawubalile isikhathi: {count}"
 msgid "Please change at least one field before applying."
 msgstr "Sicela ushintshe okungenani inkambu eyodwa ngaphambi kokusebenzisa."
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5396
 msgid "Please enter a game title"
 msgstr "Sicela ufake isihloko somdlalo"
 
@@ -5431,56 +5431,56 @@ msgstr ""
 "%(name)s kumele ibe i-argument ephelele ku-args_template, hhayi ingxenye "
 "ye-%(token)s"
 
-#: services/launch_resolver.py:486
+#: services/launch_resolver.py:496
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "Ifayela le-ROM alitholakalanga: %(path)s"
 
-#: services/launch_resolver.py:488
+#: services/launch_resolver.py:498
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "Indlela ye-ROM akulona ifayela noma ifolda: %(path)s"
 
-#: services/launch_resolver.py:493
+#: services/launch_resolver.py:502
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "Indlela ye-ROM ingaphandle kwamafolda okuskena alungiselelwe: %(path)s"
 
-#: services/launch_resolver.py:497
+#: services/launch_resolver.py:506
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "Ayiqali i-%(name)s: %(problem)s"
 
-#: services/launch_resolver.py:568
+#: services/launch_resolver.py:578
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Isidlali asinayo i-core yesistimu %(system)s"
 
-#: services/launch_resolver.py:573
+#: services/launch_resolver.py:583
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Ayikho i-core ye-%(system)s eyakhelwe le khompyutha."
 
-#: services/launch_resolver.py:591 services/player.py:332
+#: services/launch_resolver.py:601 services/player.py:332
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Ayikwazi ukubhala izilungiselelo zesidlali (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:637
+#: services/launch_resolver.py:647
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Umdlalo %(id)s awutholakalanga"
 
-#: services/launch_resolver.py:643
+#: services/launch_resolver.py:653
 msgid "The emulator chosen for this game no longer exists"
 msgstr "I-emulator ekhethelwe lo mdlalo ayisekho"
 
-#: services/launch_resolver.py:645
+#: services/launch_resolver.py:655
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "I-emulator %(name)s ivaliwe"
 
-#: services/launch_resolver.py:660
+#: services/launch_resolver.py:670
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -5489,7 +5489,7 @@ msgstr ""
 "I-RetroArch ikhethelwe isistimu %(system)s, kodwa ayikho i-core ye-"
 "RetroArch esethelwe yona"
 
-#: services/launch_resolver.py:665
+#: services/launch_resolver.py:675
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "I-core ye-RetroArch ayitholakalanga: %(path)s"
@@ -5934,7 +5934,7 @@ msgstr "Londoloza"
 #: templates/achievement_game.html:217 templates/all_games.html:113
 #: templates/base.html:1069 templates/duplicate_finder.html:298
 #: templates/game_detail.html:131 templates/game_detail.html:670
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:5518 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:79 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
 #: templates/steam_achievement_game.html:163 templates/system_games.html:104
@@ -9802,11 +9802,11 @@ msgstr ""
 "Setha kabusha yonke i-metadata kuhlanganise ne-boxart nemifanekiso-"
 "skrini? Lokhu akunakuhlehliswa."
 
-#: templates/game_detail.html:3846 templates/game_detail.html:5708
+#: templates/game_detail.html:3846 templates/game_detail.html:5717
 msgid "Session expired — please log in again"
 msgstr "Isikhathi siphelile — sicela ungene futhi"
 
-#: templates/game_detail.html:3847 templates/game_detail.html:5711
+#: templates/game_detail.html:3847 templates/game_detail.html:5720
 msgid "Server error — please try again"
 msgstr "Iphutha leseva — sicela uzame futhi"
 
@@ -9882,33 +9882,47 @@ msgstr "Khetha ukuscrapha okuxubile"
 msgid "Apply"
 msgstr "Sebenzisa"
 
-#: templates/game_detail.html:5154
+#: templates/game_detail.html:5155
+#, python-brace-format
+msgid "{source} did not answer in time"
+msgstr "I-{source} ayiphendulanga ngesikhathi"
+
+#: templates/game_detail.html:5156
 #, python-brace-format
 msgid "No {source} results"
 msgstr "Ayikho imiphumela ye-{source}"
 
-#: templates/game_detail.html:5166
+#: templates/game_detail.html:5172
+#, python-brace-format
+msgid ""
+"No results yet. Still searching when the time ran out: {sources}. Try "
+"again."
+msgstr ""
+"Ayikabikho imiphumela. Le mithombo ibisasesha lapho isikhathi siphela: "
+"{sources}. Sicela uzame futhi."
+
+#: templates/game_detail.html:5175
 msgid "No results found. Try a different search term."
 msgstr "Ayikho imiphumela etholakele. Zama enye inkulumo yokusesha."
 
-#: templates/game_detail.html:5169
+#: templates/game_detail.html:5178
 msgid "Error searching. Please try again."
 msgstr "Iphutha ngenkathi kusesha. Sicela uzame futhi."
 
-#: templates/game_detail.html:5234
+#: templates/game_detail.html:5243
 msgid "Sort title generated"
 msgstr "Isihloko sokuhlunga senziwe"
 
-#: templates/game_detail.html:5371 templates/game_detail.html:5488
+#: templates/game_detail.html:5380 templates/game_detail.html:5497
 msgid "match"
 msgstr "ukufana"
 
-#: templates/game_detail.html:5374
+#: templates/game_detail.html:5383
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "nge-“{term}”"
 
-#: templates/game_detail.html:5436
+#: templates/game_detail.html:5445
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
@@ -9917,44 +9931,44 @@ msgstr ""
 "Kufanisiwe ngesihloko esinye \"{term}\" — i-HLTB iyibonisa ngokuthi "
 "\"{name}\". Qinisekisa ngaphambi kokulondoloza."
 
-#: templates/game_detail.html:5520
+#: templates/game_detail.html:5529
 msgid "Failed to save HLTB data"
 msgstr "Ukulondoloza idatha ye-HLTB kuhlulekile"
 
-#: templates/game_detail.html:5541 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5550 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "Cisha Idatha ye-HLTB"
 
-#: templates/game_detail.html:5553
+#: templates/game_detail.html:5562
 msgid "Failed to clear HLTB data"
 msgstr "Ukucisha idatha ye-HLTB kuhlulekile"
 
-#: templates/game_detail.html:5694
+#: templates/game_detail.html:5703
 msgid "Delete Screenshot"
 msgstr "Susa Umfanekiso-skrini"
 
-#: templates/game_detail.html:5695
+#: templates/game_detail.html:5704
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "Uqinisekile ukuthi ufuna ukususa lo mfanekiso-skrini?"
 
-#: templates/game_detail.html:5739
+#: templates/game_detail.html:5748
 msgid "Screenshot deleted"
 msgstr "Umfanekiso-skrini ususiwe"
 
-#: templates/game_detail.html:5741
+#: templates/game_detail.html:5750
 msgid "Failed to delete screenshot"
 msgstr "Ukususa umfanekiso-skrini kuhlulekile"
 
-#: templates/game_detail.html:5745
+#: templates/game_detail.html:5754
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "Ukususa umfanekiso-skrini kuhlulekile: {error}"
 
-#: templates/game_detail.html:5783
+#: templates/game_detail.html:5792
 msgid "No similar games found in library"
 msgstr "Ayikho imidlalo efanayo etholakele emtapweni"
 
-#: templates/game_detail.html:5787
+#: templates/game_detail.html:5796
 msgid "Could not load similar games."
 msgstr "Ayikwazanga ukulayisha imidlalo efanayo."
 

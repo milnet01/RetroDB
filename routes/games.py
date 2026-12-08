@@ -40,7 +40,8 @@ from services.box_faces import faces_for
 from services.box_scans import scans_for
 from services.release_dates import display_release_dates
 from services.launch_resolver import (has_achievements, keyboard_core, launch_checker,
-                                     launch_emulator_name, rom_launch_problem)
+                                     launch_emulator_name, rom_launch_problem,
+                                     rom_problem_checker)
 from services.game_metadata_service import (
     build_game_card,
     apply_hybrid_metadata_to_game,
@@ -156,12 +157,13 @@ def _add_can_launch(games, rows):
     parallel lists."""
     allowed = has_permission(settings_manager.get_setting('launch_required_permission', 'launch'))
     can_launch = launch_checker() if allowed else None
+    rom_problem = rom_problem_checker()
     for card, row in zip(games, rows):
         card['can_launch'] = bool(
             can_launch
             and can_launch(row['system_id'], row['emulator_override_id'],
                            has_achievements(row))
-            and not rom_launch_problem(row['rom_path']))
+            and not rom_problem(row['rom_path']))
 
 
 def _filter_params(extra=()):
@@ -727,28 +729,12 @@ def game_detail(game_id):
             elif action == 'reset':
                 try:
                     # Reset all metadata
-                    execute("""
-                        UPDATE games SET
-                            publisher = NULL, developer = NULL, release_date = NULL,
-                            genre = NULL, rating = NULL, esrb_rating = NULL, pegi_rating = NULL,
-                            cero_rating = NULL, usk_rating = NULL, acb_rating = NULL,
-                            fpb_rating = NULL, grac_rating = NULL, classind_rating = NULL,
-                            china_rating = NULL,
-                            players = NULL, modes = NULL, description = NULL,
-                            boxart = NULL, boxart_3d = NULL, screenshots = NULL,
-                            fanart = NULL, game_logo = NULL, boxart_back = NULL, video = NULL, manual = NULL,
-                            region = NULL, franchise = NULL, similar_games = NULL,
-                            playtime_estimate = NULL, controller_support = NULL, save_type = NULL,
-                            scrape_history = NULL, critic_score = NULL, critic_score_count = NULL,
-                            user_score = NULL, user_score_count = NULL, units_sold = NULL,
-                            sales_all_platforms = NULL,
-                            release_dates = NULL,
-                            hltb_match_name = NULL, hltb_match_platform = NULL, hltb_match_confidence = NULL,
-                            hltb_id = NULL, hltb_players = NULL,
-                            perspective = NULL, dimension = NULL, game_structure = NULL,
-                            campaign = NULL, edition = NULL, other_platforms = NULL,
-                            alternate_titles = NULL, sort_title = NULL,
-                            moby_score = NULL, mobygames_id = NULL, box_scans = NULL,
+                    # The scraped fields are bulk Clear Scraped Data's list
+                    # (PASS-59-415); Reset also drops the hand choices.
+                    from services.game_cleanup import scraped_fields_null_clause
+                    execute(f"""
+                        UPDATE games SET {scraped_fields_null_clause()},
+                            scrape_history = NULL, sort_title = NULL,
                             scraped = 0, title_locked = 0, box_case = NULL
                         WHERE id = ?
                     """, (game_id,))

@@ -189,7 +189,9 @@ and `games.box_scans TEXT` (NULL = none). The record:
   `_download_and_finalize`. At most 40 items per game. A `media` picture,
   from any source, is cut off a plain backdrop and trimmed to the disc or
   cartridge as it arrives (`box_scans.cut_out`); Build 3D Boxes does the
-  same to those stored before.
+  same to those stored before. The open box's strip shows small copies
+  in `box_scans/thumbs/`, under the scan's name, made on first ask
+  (`box_scans.thumb_of`) and deleted with their scan (PASS-59-399).
 - **Choosing one cover group.** Every item comes from one group, so the
   front, spine and back belong to the same box. Keep the groups whose
   `platforms` include this platform. Drop packaging `Electronic` and

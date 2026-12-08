@@ -376,8 +376,10 @@ original → empty string, so templates can `{% if srcset %}` cleanly.
 Pass 18.3 wired this into the detail-page hero. **FU.2 (v3.6.18)
 extended it to the card grid.** The grid path uses a request-scoped batch
 existence cache to avoid 500-cards × per-card `stat`:
-`services/image_utils.py::boxart_dir_listing()` memoizes a single
-`os.scandir()` per request against `flask.g`, and
+`services/image_utils.py::boxart_dir_listing()` keeps a folder's
+`os.scandir()` until the folder's mtime changes, or for at most a
+minute (PASS-59-376), and per
+request against `flask.g`, and
 `boxart_srcset(filename, existing=…)` skips the PIL width-read in batch
 mode (falls back to a 760 px width descriptor).
 `services/game_metadata_service.py::build_game_card()` emits

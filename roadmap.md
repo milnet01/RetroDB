@@ -5704,7 +5704,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-376] **Library page and Previous/Next stay fast on big libraries (performance, HIGH).**
+- ✅ [PASS-59-376] **Library page and Previous/Next stay fast on big libraries (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF01#2, PF01#6, PF01#7, PF01#3, PF01#8
@@ -5713,6 +5713,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). Library count groups versions with
+  COUNT(DISTINCT) instead of ranking: 390 ms to 30 ms on a 35,858-game
+  scratch library; ids query 305 to 121 ms (same rows); Previous/Next
+  548 to 153 ms (a window-function rewrite measured slower and was
+  dropped); filter options one pass, 556 to 432 ms cold; Play checks
+  read roots and systeminfo once per request; box-art folder listing
+  kept until the folder changes (re-listed after a minute for
+  FAT/network shares). PF01#10: the 3D box build inside a save measured
+  about 450 ms and left as is. Tests:
+  tests/test_pass59_376_list_speed.py, tests/test_game_query.py.
   **Layman:** The library list ranks, scans and lists far more than the hundred games on screen; trimming that keeps it quick at 30,000 games.
   Kind: perf.
   Source: review 2026-12-07.
@@ -5797,7 +5807,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-383] **Edit button and console RA refresh button recover after use (bug, HIGH).**
+- ✅ [PASS-59-383] **Edit button and console RA refresh button recover after use (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B02#4, B02#8
@@ -5805,6 +5815,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). Edit fetches the game when its
+  cache misses, so it reopens after a save; the console page Refresh RA
+  button comes back when the job ends, and stays Queued while a queued
+  refresh waits. Walked in a headless browser, old code then new.
   **Layman:** Edit does nothing after a save, and the RA button stays stuck on Running.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -5850,7 +5864,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-387] **Editor actions do not make people wait as long (performance, MEDIUM).**
+- ✅ [PASS-59-387] **Editor actions do not make people wait as long (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF01#1, PF01#10
@@ -5859,6 +5873,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). The editor match search waits at
+  most 5 s (SEARCH_DEADLINE_S) and names the sources still searching;
+  scrape jobs still wait for every source. A late source still spends
+  its request allowance. Tests:
+  tests/test_pass59_387_search_deadline.py.
   **Layman:** The online game search waits for its slowest source and a case change redraws the 3D box during the save; both could be made to respond sooner.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6007,7 +6026,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-399] **3D viewers and the Edit window use less graphics memory and fewer requests (performance, MEDIUM).**
+- ✅ [PASS-59-399] **3D viewers and the Edit window use less graphics memory and fewer requests (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF08#1, PF08#4, PF08#5, PF08#6, PF08#7, PF08#8
@@ -6017,6 +6036,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). The open box strip shows small
+  copies (box_scans/thumbs/, made on first ask, deleted with their scan,
+  swept as orphans; links refused): 77 KB to 10.8 KB per picture. The
+  hardware model stops spinning off screen and loads are ticketed. Edit
+  loads Gameplay and Technical lists on first tab show (6 requests on
+  open to 0). PF08#4 and PF08#7 left unchanged, not measured. Tests:
+  tests/test_pass59_399_scan_thumbs.py.
   **Layman:** The spinning console model never rests, and the box viewer and Edit window do work for parts you are not looking at.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6225,7 +6251,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-415] **Clear Scraped Data wipes the same fields as per-game Reset (bug, MEDIUM).**
+- ✅ [PASS-59-415] **Clear Scraped Data wipes the same fields as per-game Reset (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A11#2
@@ -6234,6 +6260,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). Bulk Clear Scraped Data and
+  per-game Reset clear one shared list (game_cleanup._SCRAPED_FIELDS,
+  now with rating, campaign, edition, other platforms, alternate titles
+  and the HLTB match); Clear keeps locked titles and chosen box cases,
+  Reset clears those too. Tests: tests/test_pass59_415_clear_scraped.py.
   **Layman:** Clear Scraped Data leaves some scraped details (HLTB match, alternate titles, rating) behind that Reset removes. Make both use one list.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6352,7 +6383,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-425] **Library page and job toasts stay fast on big libraries (performance, MEDIUM).**
+- ✅ [PASS-59-425] **Library page and job toasts stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF07#1, PF07#2, PF07#3, PF07#4, PF07#5, PF07#6, PF07#7
@@ -6362,6 +6393,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-08 (v4.0.0, open). Fan art shows after a 150 ms hover
+  (4 requests to 1 on a quick sweep); a hidden tab starts no active
+  polling; gradient cache capped at 12 with LRU refresh; a card that
+  changes height shifts only its own column (1,364 ms full relayout of
+  1,600 cards to 12 ms). PF07#3, #4 and #7 measured and left as is.
   **Layman:** Scrolling and page loads do more work than needed with thousands of cards.
   Kind: perf.
   Source: review 2026-12-07.

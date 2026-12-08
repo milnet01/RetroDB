@@ -591,6 +591,9 @@ const UnifiedToastController = {
      * @param {string} type - Operation type
      */
     _startActivePolling(type) {
+        // A hidden tab waits: the visibility handler starts it when shown
+        // (PASS-59-425).
+        if (document.hidden) return;
         // Clear existing interval (idempotent)
         if (this.pollingIntervals.has(type)) {
             clearInterval(this.pollingIntervals.get(type));

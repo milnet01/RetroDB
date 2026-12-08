@@ -1713,7 +1713,8 @@
             button.className = 'box-viewer-thumb';
             button.title = label;
             const img = document.createElement('img');
-            img.src = scanUrl(scan);
+            // A small copy, made by the server on first ask (PASS-59-399).
+            img.src = `/api/box-scans/${encodeURIComponent(scan.url.split('/').pop())}/thumb`;
             img.alt = label;
             img.loading = 'lazy';
             img.decoding = 'async';
