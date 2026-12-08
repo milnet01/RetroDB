@@ -1512,11 +1512,11 @@ const UnifiedToastController = {
      * Stop all polling intervals and abort in-flight requests
      */
     stopAllPolling() {
-        for (const [type, intervalId] of this.pollingIntervals) {
+        for (const intervalId of this.pollingIntervals.values()) {
             clearInterval(intervalId);
         }
         this.pollingIntervals.clear();
-        for (const [type, ac] of this._pollAbortControllers) {
+        for (const ac of this._pollAbortControllers.values()) {
             ac.abort();
         }
         this._pollAbortControllers.clear();
@@ -2471,14 +2471,16 @@ const UnifiedToastController = {
         try {
             let endpoint;
             switch(type) {
-                case 'bulk-scrape':
+                case 'bulk-scrape': {
                     const status = await API.get('/api/bulk-scrape-job/status');
                     endpoint = status.paused ? '/api/bulk-scrape-job/resume' : '/api/bulk-scrape-job/pause';
                     break;
-                case 'psn-refresh':
+                }
+                case 'psn-refresh': {
                     const psnStatus = await API.get('/api/psn/bulk-refresh/status');
                     endpoint = psnStatus.paused ? '/api/psn/bulk-refresh/resume' : '/api/psn/bulk-refresh/pause';
                     break;
+                }
             }
 
             if (endpoint) {

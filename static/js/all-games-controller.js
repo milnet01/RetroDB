@@ -12,7 +12,6 @@ const AllGamesController = (function() {
     // STATE
     // =========================================================================
     let currentPage = 0;
-    let totalPages = 1;
     let totalFiltered = 0;
     let loadedCount = 0;
     let isLoading = false;
@@ -407,7 +406,6 @@ const AllGamesController = (function() {
             if (data.error) throw new Error(data.error);
 
             currentPage = data.page;
-            totalPages = data.total_pages;
             totalFiltered = data.total;
             hasMore = data.has_more;
 
@@ -1790,8 +1788,8 @@ const AllGamesController = (function() {
                 // The scrape changed this game: an Edit opened next must load
                 // it fresh, or Save would post the old values back (B02#3).
                 if (window.GameDetailModal) {
-                    GameDetailModal.cache.delete(game.id);
-                    GameDetailModal.cache.delete(String(game.id));
+                    window.GameDetailModal.cache.delete(game.id);
+                    window.GameDetailModal.cache.delete(String(game.id));
                 }
 
                 // Preserve bulk selection state

@@ -139,7 +139,7 @@
         alternate_title: () => t('Regional name matches'),
     };
 
-    function initReviewPage(root) {
+    function initReviewPage() {
         const list = document.getElementById('versionSuggestions');
         const status = document.getElementById('versionSuggestionsStatus');
         const systemSelect = document.getElementById('versionSystem');
@@ -241,6 +241,6 @@
         const section = document.getElementById('versionsSection');
         if (section) initGamePage(section);
         const review = document.getElementById('versionsReview');
-        if (review) initReviewPage(review);
+        if (review) initReviewPage();
     });
 })();

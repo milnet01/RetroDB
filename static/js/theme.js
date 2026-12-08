@@ -1010,11 +1010,11 @@ void main() {
         this._smokeColorRegions = new Array(bw);
         for (let col = 0; col < bw; col++) {
             // Find two nearest anchors (wrap around)
-            let leftIdx = 0, rightIdx = 0;
+            let leftIdx = 0;
             for (let i = 0; i < anchors.length; i++) {
                 if (anchors[i].x <= col) leftIdx = i;
             }
-            rightIdx = (leftIdx + 1) % anchors.length;
+            const rightIdx = (leftIdx + 1) % anchors.length;
             const left = anchors[leftIdx];
             const right = anchors[rightIdx];
 

@@ -1254,7 +1254,7 @@ const GameDetailModal = {
                     this.showError(data.error || t('Failed to load game'));
                 }
             })
-            .catch(err => { if (isCurrent()) this.showError(t('Network error')); });
+            .catch(() => { if (isCurrent()) this.showError(t('Network error')); });
     },
 
     /**
@@ -1778,7 +1778,7 @@ const HLTBManager = {
                 showNotification(t('Failed to save HLTB: {error}', {error: data.error || t('Unknown error')}), 'error');
             }
         })
-        .catch(err => showNotification(t('Error saving HLTB data'), 'error'));
+        .catch(() => showNotification(t('Error saving HLTB data'), 'error'));
     },
 
     /**
@@ -1870,7 +1870,7 @@ const HLTBManager = {
                     showNotification(t('Failed to clear HLTB: {error}', {error: data.error || t('Unknown error')}), 'error');
                 }
             })
-            .catch(err => showNotification(t('Error clearing HLTB data'), 'error'));
+            .catch(() => showNotification(t('Error clearing HLTB data'), 'error'));
         });
     }
 };

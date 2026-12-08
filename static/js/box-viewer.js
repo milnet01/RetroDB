@@ -491,7 +491,7 @@
         // per scan, captioned Left (behind the lid) and Right (behind the tray).
         const insides = scans.filter(s => s.kind === 'inside');
         const pageOf = side => insides.find(s => s.caption === side) || null;
-        let inside = null, insideLeft = null;
+        let inside, insideLeft = null;
         if (insides.length > 1) {
             inside = pageOf('Right') || insides[1];
             insideLeft = pageOf('Left') || insides[0];
@@ -1704,7 +1704,7 @@
     // only when the strip first shows.
     function buildStrip() {
         strip.replaceChildren();
-        let labels = {};
+        let labels;
         try { labels = JSON.parse(strip.dataset.kindLabels || '{}'); } catch (e) { labels = {}; }
         for (const scan of scans) {
             const label = [labels[scan.kind] || scan.kind, scan.caption].filter(Boolean).join(' — ');
