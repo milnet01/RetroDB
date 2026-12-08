@@ -328,6 +328,11 @@ const GameDetailModal = {
         document.getElementById('gdmReleaseDatesRow').style.display = releaseDates.length ? '' : 'none';
         document.getElementById('gdmGenre').textContent = tField(game.genre) || '-';
         document.getElementById('gdmFranchise').textContent = game.franchise || '-';
+        document.getElementById('gdmFileSize').textContent = game.file_size ? formatBytes(game.file_size) : '';
+        document.getElementById('gdmFileSizeRow').style.display = game.file_size ? '' : 'none';
+        document.getElementById('gdmRomPath').textContent = game.rom_path || '';
+        document.getElementById('gdmRomPathRow').style.display = game.rom_path ? '' : 'none';
+        this._showTags(game.id);
 
         // Ratings — admin sees all age ratings, users see preferred only
         const ratingsEl = document.getElementById('gdmRatings');
@@ -452,6 +457,22 @@ const GameDetailModal = {
 
         loading.style.display = 'none';
         content.style.display = 'block';
+    },
+
+    /** The viewer's tags on this game, fetched fresh each open (tags change
+     * without the cached detail knowing). */
+    async _showTags(gameId) {
+        const row = document.getElementById('gdmTagsRow');
+        row.style.display = 'none';
+        let tags;
+        try {
+            tags = (await API.get(`/api/games/${gameId}/tags`)).tags || [];
+        } catch (e) {
+            return; // the row stays hidden; the rest of the popup is unaffected
+        }
+        if (this.currentId !== gameId) return; // another game opened meanwhile
+        document.getElementById('gdmTags').textContent = tags.map(tag => tag.name).join(', ');
+        row.style.display = tags.length ? '' : 'none';
     },
 
     /**

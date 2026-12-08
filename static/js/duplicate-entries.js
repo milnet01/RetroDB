@@ -28,9 +28,9 @@
         let shown = 0;
 
         function setCount() {
-            status.textContent = shown
-                ? t('{count} games are listed more than once.', { count: shown })
-                : t('No duplicate entries found.');
+            if (!shown) status.textContent = t('No duplicate entries found.');
+            else if (shown === 1) status.textContent = t('1 game is listed more than once.');
+            else status.textContent = t('{count} games are listed more than once.', { count: formatNumber(shown) });
         }
 
         async function load() {

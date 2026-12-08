@@ -396,8 +396,9 @@
 
 /* =============================================================================
    SYSTEM TYPE BADGES
-   .system-type-badge (dashboard, settings) and .system-type-tag (systems
-   page). Each page sets the size; the colours live here.
+   .system-type-badge (dashboard, settings) sets its size per page.
+   .system-type-tag (Systems page cards, a system's game list header) is
+   sized here.
    ============================================================================= */
 
 .system-type-badge, .system-type-tag {
@@ -405,6 +406,17 @@
     background: color-mix(in srgb, var(--type-color) 20%, transparent);
     color: var(--type-color);
     border: 1px solid color-mix(in srgb, var(--type-color) 40%, transparent);
+}
+
+.system-type-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: uppercase;
 }
 
 .system-type-badge.console, .system-type-tag.console { --type-color: var(--primary-cyan); }

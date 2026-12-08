@@ -215,6 +215,7 @@ def check_rom_tools_availability():
     instructions = get_tool_install_instructions()
     tools = {
         'unzip': shutil.which('unzip') is not None,
+        'zip': shutil.which('zip') is not None,
         '7z': shutil.which('7z') is not None,
         'unrar': shutil.which('unrar') is not None or shutil.which('rar') is not None,
         'chdman': shutil.which('chdman') is not None

@@ -812,6 +812,16 @@ def api_scraper_allowance(scraper):
                 limit_type='unknown',
             )
 
+        elif scraper == 'mobygames':
+            # No allowance to ask for: MobyGames sets a pace per plan, which
+            # each reply states and service_limits keeps to. Asking would
+            # spend a request.
+            return success(
+                scraper='mobygames',
+                key_configured=bool(api_keys.get('mobygames_apikey')),
+                limit_type='pace',
+            )
+
         elif scraper == 'ai':
             # Check AI provider rate limits by making a minimal API call
             # and reading rate limit headers from the response

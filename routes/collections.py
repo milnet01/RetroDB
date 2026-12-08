@@ -17,6 +17,7 @@ import re
 from datetime import datetime, timezone
 
 from services.database import query, execute
+from services.game_query import listed_sql
 from services.media_cleanup import delete_unshared_media
 from services.auth import login_required, permission_required, has_permission
 from services.api_helpers import handle_api_errors, success, error
@@ -699,6 +700,17 @@ def api_add_to_wishlist():
         # If caller didn't send a system_name, use the canonical one
         if not system_name:
             system_name = sys_row['name']
+
+    # Link to the library copy when exactly one game on this system has the
+    # title; with several (regional versions) the user picks.
+    if game_id is None and system_id is not None:
+        matches = query(
+            f"SELECT id FROM games g WHERE g.title = ? COLLATE NOCASE AND g.system_id = ?"
+            f" AND {listed_sql('g')} LIMIT 2",
+            (title, system_id),
+        )
+        if len(matches) == 1:
+            game_id = matches[0]['id']
 
     # Duplicate check is per-owner: two users may both wishlist the same game.
     existing = query(

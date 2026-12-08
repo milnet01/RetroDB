@@ -48,6 +48,7 @@ from services.game_metadata_service import (
     build_game_card,
     apply_hybrid_metadata_to_game,
     normalize_game_edit, cross_map_ratings, edit_title_lock,
+    import_source_for_rom_path,
 )
 from services import apply_progress, game_status, rpcs3_compat, upscale_queue
 
@@ -1094,6 +1095,9 @@ def api_game_detail(game_id):
             'rpcs3_earned': rpcs3_info['earned'] if rpcs3_info else None,
             'rpcs3_total': rpcs3_info['total'] if rpcs3_info else None,
             'bonus_disc_count': bonus_count,
+            'file_size': game['file_size'],
+            # An imported game's path is a made-up key, not a file.
+            'rom_path': None if import_source_for_rom_path(game['rom_path']) else game['rom_path'],
             'scraped': game['scraped'],
             'playtime_estimate': game['playtime_estimate'],
             'hltb_match_name': game['hltb_match_name'],

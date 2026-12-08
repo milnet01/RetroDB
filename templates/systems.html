@@ -659,17 +659,6 @@
     padding: 10px;
 }
 
-/* System Type Tags */
-.system-type-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 12px;
-    border-radius: var(--radius-full);
-    font-size: 0.85rem;
-    font-weight: 600;
-    line-height: 1;
-    text-transform: uppercase;
-}
 </style>
 {% endblock %}
 
@@ -907,7 +896,7 @@ function applyFilters() {
     
     if (hasActiveFilter && resultsBar) {
         resultsBar.style.display = 'flex';
-        resultsText.textContent = `Showing ${visibleCount} of ${totalCount} systems`;
+        resultsText.textContent = t({{ _('Showing {shown} of {total} systems')|tojson }}, {shown: formatNumber(visibleCount), total: formatNumber(totalCount)});
     } else if (resultsBar) {
         resultsBar.style.display = 'none';
     }

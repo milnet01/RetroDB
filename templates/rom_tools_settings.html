@@ -211,6 +211,15 @@
             </div>
         </div>
         <div class="tool-status-item">
+            <span class="tool-icon">📦</span>
+            <div class="tool-info">
+                <h4>zip</h4>
+                <span class="status {% if tool_status.tools.zip %}available{% else %}missing{% endif %}">
+                    {% if tool_status.tools.zip %}✓ {{ _('Available') }}{% else %}✗ {{ _('Not Found') }}{% endif %}
+                </span>
+            </div>
+        </div>
+        <div class="tool-status-item">
             <span class="tool-icon">🗜️</span>
             <div class="tool-info">
                 <h4>7-Zip (7z)</h4>
@@ -239,7 +248,7 @@
         </div>
     </div>
 
-    {% set any_missing = not tool_status.tools.unzip or not tool_status.tools['7z'] or not tool_status.tools.unrar or not tool_status.tools.chdman %}
+    {% set any_missing = not tool_status.tools.unzip or not tool_status.tools.zip or not tool_status.tools['7z'] or not tool_status.tools.unrar or not tool_status.tools.chdman %}
     {% if any_missing %}
     <div class="info-banner" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(247, 37, 133, 0.1)); border-color: rgba(255, 193, 7, 0.3);">
         <span class="info-icon">⚠️</span>

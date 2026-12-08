@@ -45,14 +45,16 @@ def get_tool_install_instructions():
     if IS_LINUX:
         return {
             'unzip': 'sudo apt install unzip',
+            'zip': 'sudo apt install zip',
             '7z': 'sudo apt install p7zip-full',
             'unrar': 'sudo apt install unrar',
             'chdman': 'sudo apt install mame-tools',
-            'all': 'sudo apt install p7zip-full unrar mame-tools',
+            'all': 'sudo apt install zip p7zip-full unrar mame-tools',
         }
     elif IS_MACOS:
         return {
             'unzip': 'Built-in on macOS',
+            'zip': 'Built-in on macOS',
             '7z': 'brew install p7zip',
             'unrar': 'brew install unrar',
             'chdman': 'brew install rom-tools  (or build from MAME source)',
@@ -61,6 +63,7 @@ def get_tool_install_instructions():
     else:  # Windows
         return {
             'unzip': 'Built-in on Windows (PowerShell) or install 7-Zip',
+            'zip': 'Info-ZIP zip.exe on PATH (only to remove files from a .zip)',
             '7z': 'Download 7-Zip from https://www.7-zip.org/',
             'unrar': 'Download WinRAR from https://www.win-rar.com/',
             'chdman': 'Download MAME from https://www.mamedev.org/ (includes chdman)',

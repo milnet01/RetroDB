@@ -2374,12 +2374,13 @@ async function checkRateLimits() {
     let cards = [];
 
     // Fetch all in parallel
-    const [tgdbRes, ssRes, igdbRes, rawgRes, raRes, aiRes] = await Promise.allSettled([
+    const [tgdbRes, ssRes, igdbRes, rawgRes, raRes, mobyRes, aiRes] = await Promise.allSettled([
         fetch('/api/scraper-allowance/tgdb').then(r => r.json()),
         fetch('/api/scraper-allowance/screenscraper').then(r => r.json()),
         fetch('/api/scraper-allowance/igdb').then(r => r.json()),
         fetch('/api/scraper-allowance/rawg').then(r => r.json()),
         fetch('/api/scraper-allowance/retroachievements').then(r => r.json()),
+        fetch('/api/scraper-allowance/mobygames').then(r => r.json()),
         fetch('/api/scraper-allowance/ai').then(r => r.json())
     ]);
 
@@ -2544,6 +2545,16 @@ async function checkRateLimits() {
             <strong>🏆 RetroAchievements</strong>
             <span class="rate-limit-value">${t({{ _('No published rate limits')|tojson }})}</span>
             <span class="rate-limit-detail">${escapeHtml(d.note)}</span>
+        </div>`);
+    }
+
+    // MobyGames: no allowance to ask for, only a pace each reply states.
+    if (mobyRes.status === 'fulfilled' && mobyRes.value.success) {
+        const configured = mobyRes.value.key_configured;
+        cards.push(`<div class="rate-limit-item ${configured ? 'status-green' : 'status-gray'}">
+            <strong>📚 MobyGames</strong>
+            <span class="rate-limit-value${configured ? '' : ' text-muted'}">${escapeHtml(configured ? t({{ _('Paced by MobyGames')|tojson }}) : t({{ _('Not configured')|tojson }}))}</span>
+            ${configured ? `<span class="rate-limit-detail">${escapeHtml(t({{ _('No allowance to check. RetroDB reads the pace from each reply and waits its turn.')|tojson }}))}</span>` : ''}
         </div>`);
     }
 
@@ -3279,7 +3290,7 @@ async function loadLogoReference(systems) {
     
     if (!systems || !Array.isArray(systems) || systems.length === 0) {
         console.warn('No systems provided to loadLogoReference');
-        tbody.innerHTML = '<tr><td colspan="6" class="text-muted" style="text-align: center; padding: 2rem;">No systems found in database</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted" style="text-align: center; padding: 2rem;">${escapeHtml({{ _('No systems found in database')|tojson }})}</td></tr>`;
         return;
     }
     
@@ -3301,10 +3312,10 @@ async function loadLogoReference(systems) {
                         <td>${escapeHtml(system.folder || 'N/A')}</td>
                         <td>${escapeHtml(logoResult.filename || `${system.folder}.png`)}</td>
                         <td class="${logoResult.exists ? 'status-ok' : 'status-missing'}">
-                            ${logoResult.exists ? '✓ Found' : '✗ Missing'}
+                            ${escapeHtml(logoResult.exists ? '✓ ' + {{ _('Found')|tojson }} : '✗ ' + {{ _('Missing')|tojson }})}
                         </td>
                         <td class="${hardwareResult.exists ? 'status-ok' : 'status-missing'}">
-                            ${hardwareResult.exists ? '✓ Found' : '✗ Missing'}
+                            ${escapeHtml(hardwareResult.exists ? '✓ ' + {{ _('Found')|tojson }} : '✗ ' + {{ _('Missing')|tojson }})}
                         </td>
                     </tr>
                 `;
@@ -3370,7 +3381,7 @@ async function refreshSystemLogos() {
     const originalText = btn.innerHTML;
     
     btn.disabled = true;
-    btn.innerHTML = '⏳ Refreshing...';
+    btn.textContent = '⏳ ' + {{ _('Refreshing...')|tojson }};
     
     try {
         const response = await fetch('/api/refresh-system-logos', {
@@ -3402,7 +3413,7 @@ async function refreshSystemNames() {
     const originalText = btn.innerHTML;
     
     btn.disabled = true;
-    btn.innerHTML = '⏳ Refreshing...';
+    btn.textContent = '⏳ ' + {{ _('Refreshing...')|tojson }};
     
     try {
         const response = await fetch('/api/refresh-system-names', {
