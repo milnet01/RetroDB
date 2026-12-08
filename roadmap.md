@@ -6707,7 +6707,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-448] **Game, HLTB and media routes answer errors the way the API contract says (bug, LOW).**
+- ✅ [PASS-59-448] **Game, HLTB and media routes answer errors the way the API contract says (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A11#3, A11#4, A11#5, A11#6, A11#13
@@ -6717,6 +6717,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** Small clean-ups so errors give the right status, no server paths, no 500 on odd input and a log trace when similar games fail.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6747,7 +6748,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-451] **Collection text and PDF uploads have sensible limits (security, LOW).**
+- ✅ [PASS-59-451] **Collection text and PDF uploads have sensible limits (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A13#14, A13#15
@@ -6756,6 +6757,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** Puts size limits on tag, list and note text, and on how long a PDF import may work.
   Kind: security.
   Source: review 2026-12-07.
@@ -6786,7 +6788,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-454] **Game edit and bulk edit windows handle closing, repeat opens and unknown values correctly (bug, LOW).**
+- ✅ [PASS-59-454] **Game edit and bulk edit windows handle closing, repeat opens and unknown values correctly (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B02#14, B02#15, B02#16, B02#19, B02#20, B02#21
@@ -6796,6 +6798,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** Small edit-window slips: false errors, stacked focus, wrong labels, reset sort.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6812,7 +6815,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-456] **Viewers and editors see only the buttons they can use (bug, LOW).**
+- ✅ [PASS-59-456] **Viewers and editors see only the buttons they can use (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B07#11, B07#12
@@ -6822,11 +6825,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** Buttons that would fail for your role are hidden.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-457] **Small display fixes: translated dropdowns and genres, theme colours (bug, LOW).**
+- ✅ [PASS-59-457] **Small display fixes: translated dropdowns and genres, theme colours (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B06#7, B06#13, B07#10
@@ -6834,6 +6838,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** A few labels and colours follow your language and theme.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9796,7 +9801,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-668] **Edit is reachable from an unscraped game's page (bug, MEDIUM).**
+- ✅ [PASS-59-668] **Edit is reachable from an unscraped game's page (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M6
@@ -9805,6 +9810,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in 8ee35d91 (Batch 8).
   **Layman:** A new game can be edited, and its 3D box imported, before it is scraped.
   Kind: fix.
   Source: review 2026-12-07.
