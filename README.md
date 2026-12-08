@@ -4,7 +4,7 @@
 
 > **4.0 is the last big web version of RetroDB.** New versions will be a desktop app for Windows, Linux and macOS, and an Android app, and will open your existing library. The web version stays available and still gets bug fixes, and now and then a new feature.
 
-> **Status:** Solo-developed; releases on a best-effort cadence. See [`SECURITY.md`](SECURITY.md) for the security disclosure policy and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the developer setup.
+> **Status:** Solo-developed; releases on a best-effort cadence. See [`SECURITY.md`](SECURITY.md) for the security disclosure policy and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the developer setup. Bug reports, ideas and pull requests are welcome: [open an issue](https://github.com/milnet01/RetroDB/issues/new/choose) or send a pull request from your fork.
 
 ## Features
 

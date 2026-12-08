@@ -72,17 +72,21 @@ RetroDB follows the conventions documented in [docs/RETRODB_DESIGN_STANDARDS.md]
 
 ### Issues
 
+- Open one from [New issue](https://github.com/milnet01/RetroDB/issues/new/choose) and pick a form: Bug report, Feature request or 3D model.
+- Ask questions in [Discussions](https://github.com/milnet01/RetroDB/discussions). Report a security problem privately, as [SECURITY.md](SECURITY.md) says.
 - Search existing issues before creating a new one
 - Include steps to reproduce for bugs
 - Include system info (OS, Python version, browser)
 
 ### Pull Requests
 
-1. Create a feature branch from `main`
-2. Make your changes with clear commit messages
-3. Test on at least one platform (Linux preferred)
-4. Ensure no personal data (API keys, paths) is included
-5. Submit a PR with a description of what changed and why
+1. Fork the repository on GitHub and clone your fork
+2. Create a feature branch from `main`
+3. Make your changes with clear commit messages
+4. Test on at least one platform (Linux preferred)
+5. Ensure no personal data (API keys, paths) is included
+6. Leave the version number and `data/changelog.yaml` alone; the maintainer adds them at release
+7. Open a PR from your branch with a description of what changed and why. CI runs on it; a first-time contributor's first run waits for the maintainer's approval
 
 ### What to Work On
 
@@ -145,7 +149,7 @@ RetroDB's museum lets you turn and zoom a 3D model of each console, controller a
 
 **How to send it**
 
-Open a GitHub issue titled `Model: <device name>`, with a link to the model (Sketchfab or a download) and the licence. We'll reply before we add it.
+Open a GitHub issue with the **3D model** form, with a link to the model (Sketchfab or a download) and the licence. We'll reply before we add it.
 
 ## Questions?
 

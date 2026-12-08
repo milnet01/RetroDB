@@ -27,17 +27,17 @@ Mention any non-obvious trade-offs or things you considered and
 rejected. Skip otherwise.
 -->
 
-## Mandatory-workflow checklist
+## Checklist
 
-<!-- See `CLAUDE.md` § Mandatory Workflow. Tick what applies. -->
+<!-- Tick what applies. Leave the version number and data/changelog.yaml
+alone: the maintainer adds them at release. -->
 
-- [ ] **Version bumped** in `config.py` + `config.example.py` (`APP_VERSION` + `APP_LAST_UPDATE`)
-- [ ] **Changelog entry** added at the top of `data/changelog.yaml`
+- [ ] **Tests pass** (`python3 -m pytest`); new code in `services/` or `scraper/` has tests
 - [ ] **CSS rebuilt** (`python3 build_css.py`) — if any `static/css/**.css` changed
 - [ ] **JS rebuilt** (`python3 build_js.py`) — if any bundled `static/js/*.js` changed
-- [ ] **Tests run** (`python3 -m pytest`) — if `services/*.py` or `scraper/*.py` changed
-- [ ] **Lockfile regenerated** (`uv pip compile … --generate-hashes`) — if `requirements.txt` changed
-- [ ] **CLAUDE.md updated** — if routes / templates / bundled JS / CSS files / page-asset wiring changed
+- [ ] **New on-screen text wrapped for translation** — see `docs/specs/i18n.md`
+- [ ] **Lockfiles regenerated** — if `requirements.txt` changed (command in `docs/DEPENDENCY_POLICY.md`)
+- [ ] **No API keys, passwords or personal paths** in the change
 
 ## Verification
 
