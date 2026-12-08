@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=677 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=679 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5467,7 +5467,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-370] **ROM tools and renames keep files and game records in step (data loss, MEDIUM).**
+- ✅ [PASS-59-370] **ROM tools and renames keep files and game records in step (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
@@ -5521,11 +5521,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       rescan.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  Shipped 2026-12-08 in 9a8f2c7a (Data loss batch 2). Every finding
+  fixed, each with a red-then-green test; full suite 5237 passed.
   **Layman:** Deleting, converting or renaming ROMs no longer leaves games pointing at missing files.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-371] **Sync jobs never overwrite what you set by hand (data loss, MEDIUM).**
+- ✅ [PASS-59-371] **Sync jobs never overwrite what you set by hand (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
@@ -5575,11 +5577,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   streams straight into its final file, so a failed download can cut the
   old good avatar short. Fix it with A03#1, and add the test M1#3 asks
   for.
+  Shipped 2026-12-08 in 9a8f2c7a (Data loss batch 2). Every finding
+  fixed, each with a red-then-green test; full suite 5237 passed.
   **Layman:** PlayStation, Steam, RetroAchievements and HLTB syncs keep your own edits and choices.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-372] **Museum and 3D box jobs never overwrite your photos, text or imports (data loss, MEDIUM).**
+- ✅ [PASS-59-372] **Museum and 3D box jobs never overwrite your photos, text or imports (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
@@ -5606,11 +5610,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       overwritten. The window is a few seconds.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  Shipped 2026-12-08 in 9a8f2c7a (Data loss batch 2). Every finding
+  fixed, each with a red-then-green test; full suite 5237 passed.
   **Layman:** Your own controller photos, museum text and imported 3D boxes stay as you left them.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-373] **Files are written safely, so a crash cannot leave them half-written (data loss, MEDIUM).**
+- ✅ [PASS-59-373] **Files are written safely, so a crash cannot leave them half-written (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
@@ -5643,6 +5649,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
       different commits can fail spuriously.
   - **Details**: evidence and fix per finding:
     `.review-reports/2026-12-07/close-findings-security-dataloss.json` (gitignored).
+  Shipped 2026-12-08 in 9a8f2c7a (Data loss batch 2). Every finding
+  fixed, each with a red-then-green test; full suite 5237 passed.
   **Layman:** A crash or full disk no longer leaves settings, emulator files or pictures broken.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6869,7 +6877,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-463] **Clean Missing ROMs never deletes games on an unplugged drive (data loss, MEDIUM).**
+- ✅ [PASS-59-463] **Clean Missing ROMs never deletes games on an unplugged drive (data loss, MEDIUM).**
   - **Review type**: Test (review-tests missing-test lane, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Problem**: the offline-drive guard skips a game only when its folder
@@ -6881,6 +6889,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped 2026-12-08 in 9a8f2c7a (Data loss batch 2). Every finding
+  fixed, each with a red-then-green test; full suite 5237 passed.
   **Layman:** If a USB or network drive is unplugged, Clean Missing ROMs leaves its games alone instead of deleting them.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9868,6 +9878,30 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Big pages open quicker on a large library.
   Kind: perf.
   Source: review 2026-12-07.
+
+- 📋 [PASS-59-678] **PSN syncs keep a trophy group name you typed, and still take Sony's renames (data loss, LOW).**
+  - **Problem**: psn_trophies has no flag for a name set by hand, so
+    trophy_group_name() (routes/trophies.py) treats any non-placeholder
+    name as the user's. A Sony rename never lands, and a hand rename of
+    the main group ('default') is reset to Base Game by every sync.
+  - **Fix**: a migration adding group_name_set_by_hand, set by
+    api_psn_edit_group_name and read by trophy_group_name().
+  - Found by the batch 4 cold review, 2026-12-08.
+  **Layman:** If you rename a PlayStation trophy group, a later sync keeps your name; a name Sony changes still updates.
+  Kind: fix.
+  Source: review-2026-12-08-batch-4.
+
+- 📋 [PASS-59-679] **ROM tool pages: small leftovers from batch 4 (bug, LOW).**
+  - Archive Scanner scrolls sideways at 375 px (scrollWidth 642, the
+    tool-tab strip); seen 2026-12-08 on a scratch walk.
+  - Duplicate Finder titles "Files Deleted" when every file failed; the
+    shared "{count} files could not be deleted." has no plural form.
+  - Duplicate Finder lists the server's English failure reasons.
+  - Log viewer: after clearing today's log the dropdown size label can
+    stay stale until a reload (seen once, not confirmed).
+  **Layman:** A few ROM tool messages and the Archive Scanner page on phones get small fixes.
+  Kind: fix.
+  Source: review-2026-12-08-batch-4.
 
 ## 4.0.x — Fixes and new features for the web version
 
