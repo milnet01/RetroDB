@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=680 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=683 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9953,6 +9953,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A few ROM tool messages and the Archive Scanner page on phones get small fixes.
   Kind: fix.
   Source: review-2026-12-08-batch-4.
+
+- 📋 [PASS-59-681] **Game page: viewers see Clear, Scrape and Delete, which fail for them (bug, LOW).**
+  templates/game_detail.html header-buttons: Clear (game.scraped only), Scrape and Delete show for every role; only Edit is gated (has_perm('edit'), PASS-59-668). Gate each on the permission its route needs (delete_metadata, scrape, delete_rom). Same kind as PASS-59-456. Check: viewer and editor walk, desktop and 375px.
+  **Layman:** Viewers stop seeing game-page buttons that only fail for them.
+  Kind: review-fix.
+  Source: Batch 8 session, 2026-12-08.
+
+- 📋 [PASS-59-682] **Code comments cite review-report ids no one can look up (readability, LOW).**
+  Comments such as (B06#8), (B02#2), (B07#17) in templates/game_detail.html, static/js/game-modals.js, static/js/all-games-controller.js, templates/_modals/edit_modal.html and templates/reports.html point into the gitignored .review-reports ledgers. Replace each with its roadmap id (PASS-59-NNN) or drop it where the comment already says why.
+  **Layman:** Code comments point to records anyone can find.
+  Kind: refactor.
+  Source: Batch 8 session, 2026-12-08.
+
+- 📋 [PASS-59-683] **Locale changelogs: 4.0.0 tags whose English copy no longer matches (docs, LOW).**
+  In every data/changelog.<locale>.yaml, the 4.0.0 entry lacks the en: text of four English tags: the How Long to Beat versions line and the museum 3D models line (English reworded since), and the Duplicate Entries page and trademark-sign import lines (no matching en: copy). test_i18n_longform counts tag types only, so it passes. Bring the en: copies and translations in line.
+  **Layman:** Translated release notes match the English ones again.
+  Kind: doc-fix.
+  Source: Batch 8 session, 2026-12-08.
 
 ## 4.0.x — Fixes and new features for the web version
 
