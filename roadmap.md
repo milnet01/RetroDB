@@ -8155,7 +8155,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-549] **Filter counts, local search, wishlist priority, bulk append and video uploads handle edge cases (bug, LOW).**
+- ✅ [PASS-59-549] **Filter counts, local search, wishlist priority, bulk append and video uploads handle edge cases (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-C03, L05-C04, L05-C08, L14-C01, L14-C05, L14-C06
@@ -8165,11 +8165,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9).
   **Layman:** Several small wrong results: hidden bonus discs shown in search and counts, a duplicated name, a true priority, owner-only video files.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-550] **Game page messages are translated, logging and job-control replies match their docs, and dead rating code is removed (i18n, LOW).**
+- ✅ [PASS-59-550] **Game page messages are translated, logging and job-control replies match their docs, and dead rating code is removed (i18n, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-C05, L05-C06, L05-C07, L14-C07
@@ -8178,6 +8179,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9). The four ledger findings; no
+  job-control or analytics finding was in the ledger for this item.
   **Layman:** Untranslated messages, unlogged edits, refused job controls answering 200, and an unused buggy function.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9343,7 +9346,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-634] **Library and bulk scripts handle hangs, closed windows and refusals (bug, LOW).**
+- ✅ [PASS-59-634] **Library and bulk scripts handle hangs, closed windows and refusals (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21-C02, L21-C05, L21-C07, L21-C09
@@ -9352,11 +9355,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9).
   **Layman:** A hung Library load spins forever, a bulk-edit close can free another window's focus, and the versions count is not updated.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-635] **Bulk-edit labels and relative times are translated (i18n, LOW).**
+- ✅ [PASS-59-635] **Bulk-edit labels and relative times are translated (i18n, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21-C08, L21-C10
@@ -9364,6 +9368,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9).
   **Layman:** Bulk-edit dropdown labels and "2 days ago" times stay English on translated pages.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9383,7 +9388,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-637] **The Lists page pickers announce the chosen option (accessibility, LOW).**
+- ✅ [PASS-59-637] **The Lists page pickers announce the chosen option (accessibility, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L30-C08
@@ -9391,6 +9396,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9). The wishlist pickers already set
+  aria-pressed; the Lists icon picker now does.
   **Layman:** Screen reader users cannot tell which icon, priority or tab is chosen on the Lists page.
   Kind: accessibility.
   Source: review 2026-12-07.
@@ -9815,7 +9822,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-669] **Editors see only buttons they may use, or may use them (bug, LOW).**
+- ✅ [PASS-59-669] **Editors see only buttons they may use, or may use them (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M7, VD-L11, VD-L12, VD-L13
@@ -9825,6 +9832,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in f618eff2 (Batch 9). User, 2026-12-08: editors get HLTB
+  review, dropdown options and Box Regions; Scan stays admin-only, with
+  help saying so.
   **Layman:** Editors no longer click buttons that answer "not allowed".
   Kind: fix.
   Source: review 2026-12-07.
@@ -9954,8 +9964,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review-2026-12-08-batch-4.
 
-- 📋 [PASS-59-681] **Game page: viewers see Clear, Scrape and Delete, which fail for them (bug, LOW).**
+- ✅ [PASS-59-681] **Game page: viewers see Clear, Scrape and Delete, which fail for them (bug, LOW).**
   templates/game_detail.html header-buttons: Clear (game.scraped only), Scrape and Delete show for every role; only Edit is gated (has_perm('edit'), PASS-59-668). Gate each on the permission its route needs (delete_metadata, scrape, delete_rom). Same kind as PASS-59-456. Check: viewer and editor walk, desktop and 375px.
+  Shipped in f618eff2 (Batch 9).
   **Layman:** Viewers stop seeing game-page buttons that only fail for them.
   Kind: review-fix.
   Source: Batch 8 session, 2026-12-08.
