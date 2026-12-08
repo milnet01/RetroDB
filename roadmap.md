@@ -5688,10 +5688,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-375] **Clear the 13 ESLint errors so the pre-push gate is green (chore, MEDIUM).**
+- ✅ [PASS-59-375] **Clear the 13 ESLint errors so the pre-push gate is green (chore, MEDIUM).**
   - **Review type**: Codebase (ESLint first run, 2026-12-07; added in
     1a134a9f).
-  - **Status**: planned. Blocks every push until done.
+  - **Status**: shipped 2026-12-08 (818b89f9). Verified on 2026-12-08: `npx eslint .` exits 0 (15 errors at fix time).
   - **Kind**: chore.
   - **Findings**: unused values or arguments in `achievements.js:124`,
     `all-games-controller.js:15`, `box-viewer.js:494` and `:1707`,
