@@ -22,7 +22,7 @@ CASES = [
      f'/api/bonus-discs/potential-parents/{MISSING}', None, 404),
     ('bonus_discs: mark without game_id', 'post', '/api/bonus-discs/mark', {}, 400),
     ('games: invalid completion status', 'post', f'/api/game/{MISSING}/completion',
-     {'status': 'not-a-status'}, 400),
+     {'status': 'not-a-status'}, 422),
     ('scraper: allowance for an unknown scraper', 'get',
      '/api/scraper-allowance/no-such-scraper', None, 404),
     ('scrape_logs: delete a missing log', 'delete',

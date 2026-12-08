@@ -7,10 +7,10 @@
 
 from scraper.service_limits import HOWLONGTOBEAT
 from services.service_stop_text import stop_sentences
-from flask import Blueprint, jsonify, render_template, request
+from flask import Blueprint, render_template, request
 
 from services.auth import login_required, admin_required, permission_required
-from services.api_helpers import handle_api_errors, success, error
+from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.hltb_service import (
     lookup_service, pending_queue, bulk_orchestrator,
     HLTBError,
@@ -98,8 +98,8 @@ def api_hltb_bulk_start():
     """Kick off a bulk HLTB lookup across the library."""
     data = request.get_json(silent=True) or {}
     # The job class already returns a canonical {'success': ..., ...} dict;
-    # pass through verbatim rather than reshape through success()/error().
-    return jsonify(bulk_orchestrator.start(
+    # job_reply passes it through and answers 409 on a refusal.
+    return job_reply(bulk_orchestrator.start(
         only_missing=bool(data.get('only_missing', True)),
         confidence_threshold=int(data.get('confidence_threshold', 95)),
     ))
@@ -118,7 +118,7 @@ def api_hltb_bulk_status():
 @handle_api_errors
 def api_hltb_bulk_cancel():
     """Cancel the running bulk HLTB lookup."""
-    return jsonify(bulk_orchestrator.cancel())
+    return job_reply(bulk_orchestrator.cancel())
 
 
 @bp.route('/api/hltb/stored-check/preview', methods=['GET'])

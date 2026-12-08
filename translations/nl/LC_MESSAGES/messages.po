@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:35+0200\n"
+"POT-Creation-Date: 2026-12-08 13:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -164,8 +164,8 @@ msgstr "De installatie is al voltooid"
 msgid "Permission denied"
 msgstr "Toegang geweigerd"
 
-#: app.py:1813 routes/collections.py:209 routes/collections.py:290
-#: routes/collections.py:459 routes/collections.py:709
+#: app.py:1813 routes/collections.py:227 routes/collections.py:311
+#: routes/collections.py:483 routes/collections.py:739
 msgid "No data provided"
 msgstr "Geen gegevens opgegeven"
 
@@ -208,13 +208,13 @@ msgstr "Systeem niet gevonden of heeft geen games met prestaties"
 
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
+#: routes/cheats.py:51 routes/collections.py:316 routes/collections.py:585
 #: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
 #: routes/games.py:988 routes/games.py:1107 routes/games.py:1197
 #: routes/games.py:1362 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:228
-#: routes/games_media.py:261 routes/launch.py:274 routes/reports.py:740
-#: routes/reports.py:886 routes/trophies.py:1364 services/cheats.py:1063
+#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/games_media.py:262 routes/launch.py:274 routes/reports.py:740
+#: routes/reports.py:886 routes/trophies.py:1363 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
 msgstr "Game niet gevonden"
@@ -280,27 +280,27 @@ msgstr "Gamebeschrijving"
 #: templates/_bulk_edit_modal.html:36 templates/_bulk_edit_modal.html:44
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
 #: templates/_settings_tabs/data.html:98 templates/achievement_game.html:241
-#: templates/all_games.html:72 templates/analytics.html:536
+#: templates/all_games.html:75 templates/analytics.html:536
 #: templates/analytics.html:2516 templates/base.html:944
 #: templates/base.html:1157 templates/compare_games.html:73
-#: templates/dashboard.html:390 templates/game_detail.html:351
+#: templates/dashboard.html:390 templates/game_detail.html:355
 #: templates/local_trophy_detail.html:100 templates/psn_trophy_detail.html:96
 #: templates/psn_trophy_detail.html:264 templates/reports.html:1182
 #: templates/settings.html:1394 templates/steam_achievement_game.html:178
-#: templates/system_games.html:63 templates/xbox_achievement_game.html:171
+#: templates/system_games.html:66 templates/xbox_achievement_game.html:171
 msgid "Genre"
 msgstr "Genre"
 
 #: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:790
 #: templates/_bulk_edit_modal.html:67 templates/_bulk_edit_modal.html:72
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
-#: templates/achievement_game.html:87 templates/all_games.html:81
+#: templates/achievement_game.html:87 templates/all_games.html:84
 #: templates/analytics.html:537 templates/analytics.html:2516
 #: templates/base.html:942 templates/base.html:1143
-#: templates/compare_games.html:70 templates/game_detail.html:341
+#: templates/compare_games.html:70 templates/game_detail.html:345
 #: templates/local_trophy_detail.html:94 templates/psn_trophy_detail.html:90
 #: templates/reports.html:1182 templates/settings.html:1393
-#: templates/steam_achievement_game.html:84 templates/system_games.html:72
+#: templates/steam_achievement_game.html:84 templates/system_games.html:75
 #: templates/xbox_achievement_game.html:73
 msgid "Developer"
 msgstr "Ontwikkelaar"
@@ -308,14 +308,14 @@ msgstr "Ontwikkelaar"
 #: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1032
 #: templates/_bulk_edit_modal.html:53 templates/_bulk_edit_modal.html:58
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
-#: templates/achievement_game.html:81 templates/all_games.html:78
+#: templates/achievement_game.html:81 templates/all_games.html:81
 #: templates/analytics.html:538 templates/analytics.html:2516
 #: templates/base.html:943 templates/base.html:1139
-#: templates/compare_games.html:71 templates/game_detail.html:331
-#: templates/game_detail.html:827 templates/local_trophy_detail.html:88
+#: templates/compare_games.html:71 templates/game_detail.html:335
+#: templates/game_detail.html:831 templates/local_trophy_detail.html:88
 #: templates/psn_trophy_detail.html:84 templates/reports.html:1182
 #: templates/settings.html:1392 templates/steam_achievement_game.html:78
-#: templates/system_games.html:69 templates/xbox_achievement_game.html:67
+#: templates/system_games.html:72 templates/xbox_achievement_game.html:67
 msgid "Publisher"
 msgstr "Uitgever"
 
@@ -327,7 +327,7 @@ msgid "Release Date"
 msgstr "Releasedatum"
 
 #: routes/ai_fill_bulk.py:43 templates/base.html:946
-#: templates/game_detail.html:369
+#: templates/game_detail.html:373
 msgid "Release dates"
 msgstr "Releasedata"
 
@@ -338,9 +338,9 @@ msgstr "Verkochte exemplaren"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:115
 #: templates/_modals/edit_modal.html:142 templates/achievement_game.html:271
-#: templates/all_games.html:84 templates/base.html:1173
-#: templates/compare_games.html:76 templates/game_detail.html:270
-#: templates/system_games.html:75
+#: templates/all_games.html:87 templates/base.html:1173
+#: templates/compare_games.html:76 templates/game_detail.html:274
+#: templates/system_games.html:78
 msgid "Players"
 msgstr "Spelers"
 
@@ -352,7 +352,7 @@ msgstr "Spelmodi"
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:109
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
 #: templates/analytics.html:2516 templates/base.html:1130
-#: templates/compare_games.html:75 templates/game_detail.html:824
+#: templates/compare_games.html:75 templates/game_detail.html:828
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1390
 msgid "Region"
@@ -365,7 +365,7 @@ msgstr "Franchise / reeks"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
 #: templates/base.html:1108 templates/compare_games.html:96
-#: templates/game_detail.html:584
+#: templates/game_detail.html:588
 msgid "Similar Games"
 msgstr "Vergelijkbare games"
 
@@ -393,17 +393,17 @@ msgstr "Gamestructuur"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:138
 #: templates/_bulk_edit_modal.html:145 templates/_modals/edit_modal.html:172
-#: templates/_settings_tabs/data.html:41 templates/all_games.html:87
+#: templates/_settings_tabs/data.html:41 templates/all_games.html:90
 #: templates/analytics.html:200 templates/base.html:1185
-#: templates/compare_games.html:78 templates/system_games.html:78
+#: templates/compare_games.html:78 templates/system_games.html:81
 msgid "Perspective"
 msgstr "Perspectief"
 
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:154
 #: templates/_bulk_edit_modal.html:161 templates/_modals/edit_modal.html:183
-#: templates/_settings_tabs/data.html:51 templates/all_games.html:90
+#: templates/_settings_tabs/data.html:51 templates/all_games.html:93
 #: templates/analytics.html:208 templates/base.html:1193
-#: templates/compare_games.html:79 templates/system_games.html:81
+#: templates/compare_games.html:79 templates/system_games.html:84
 msgid "Dimension"
 msgstr "Dimensie"
 
@@ -620,9 +620,9 @@ msgstr "Een bonusdisc is gekoppeld aan één hoofdgame, slechts één niveau die
 #: routes/settings.py:449 routes/settings.py:531 routes/settings.py:560
 #: routes/settings.py:604 routes/settings.py:617 routes/settings.py:653
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:585 routes/trophies.py:783 routes/trophies.py:831
-#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
-#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
+#: routes/trophies.py:584 routes/trophies.py:782 routes/trophies.py:830
+#: routes/trophies.py:1630 routes/trophies.py:1654 routes/trophies.py:1699
+#: routes/trophies.py:1727 routes/trophies.py:1769 routes/trophies.py:1836
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Er is een interne fout opgetreden"
@@ -674,7 +674,7 @@ msgstr "Dit cheatpakket bestaat niet."
 msgid "Enter a folder to import."
 msgstr "Voer een map in om te importeren."
 
-#: routes/clz_import.py:255
+#: routes/clz_import.py:256
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -682,29 +682,33 @@ msgstr ""
 "pdfplumber-module niet geïnstalleerd. Voer uit: pip install pdfplumber "
 "--break-system-packages"
 
-#: routes/clz_import.py:260
+#: routes/clz_import.py:261
 msgid "No file uploaded"
 msgstr "Geen bestand geüpload"
 
-#: routes/clz_import.py:264
+#: routes/clz_import.py:265
 msgid "File must be a PDF"
 msgstr "Bestand moet een PDF zijn"
 
-#: routes/clz_import.py:271
+#: routes/clz_import.py:272
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "Bestand te groot (%(size)sMB). Maximale grootte is 50MB"
 
-#: routes/clz_import.py:274
+#: routes/clz_import.py:275
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "Ongeldig PDF-bestand (onjuiste magic bytes)"
 
-#: routes/clz_import.py:298
+#: routes/clz_import.py:302
 #, python-format
 msgid "PDF has %(pages)s pages; maximum is %(max)s."
 msgstr "PDF heeft %(pages)s pagina's; maximum is %(max)s."
 
-#: routes/clz_import.py:554
+#: routes/clz_import.py:310
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr "Deze pdf duurt te lang om te lezen. Exporteer een kleinere vanuit CLZ."
+
+#: routes/clz_import.py:561
 msgid "No games to import"
 msgstr "Geen games om te importeren"
 
@@ -712,83 +716,88 @@ msgstr "Geen games om te importeren"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "Een tagkleur wordt geschreven als #4cc9f0"
 
-#: routes/collections.py:116 routes/collections.py:467
-#: routes/collections.py:502 routes/collections.py:524
-#: routes/collections.py:554 routes/collections.py:593
+#: routes/collections.py:55
+#, python-format
+msgid "This text is too long (at most %(max)s characters)"
+msgstr "Deze tekst is te lang (maximaal %(max)s tekens)"
+
+#: routes/collections.py:131 routes/collections.py:491
+#: routes/collections.py:529 routes/collections.py:551
+#: routes/collections.py:581 routes/collections.py:620
 msgid "List not found"
 msgstr "Lijst niet gevonden"
 
-#: routes/collections.py:176 routes/collections.py:221
+#: routes/collections.py:191 routes/collections.py:239
 msgid "Tag name is required"
 msgstr "Tagnaam is vereist"
 
-#: routes/collections.py:192 routes/collections.py:234
+#: routes/collections.py:210 routes/collections.py:255
 msgid "A tag with that name already exists"
 msgstr "Er bestaat al een tag met die naam"
 
-#: routes/collections.py:217 routes/collections.py:252
-#: routes/collections.py:313 routes/collections.py:378
+#: routes/collections.py:235 routes/collections.py:273
+#: routes/collections.py:334 routes/collections.py:399
 msgid "Tag not found"
 msgstr "Tag niet gevonden"
 
-#: routes/collections.py:301
+#: routes/collections.py:322
 msgid "Either tag_id or tag_name is required"
 msgstr "tag_id of tag_name is vereist"
 
-#: routes/collections.py:357
+#: routes/collections.py:378
 msgid "Tag is not assigned to this game"
 msgstr "Tag is niet toegewezen aan deze game"
 
-#: routes/collections.py:425 routes/collections.py:471
+#: routes/collections.py:446 routes/collections.py:495
 msgid "List name is required"
 msgstr "Lijstnaam is vereist"
 
-#: routes/collections.py:431 routes/collections.py:475
+#: routes/collections.py:452 routes/collections.py:499
 msgid "A list description and icon are text"
 msgstr "De beschrijving en het pictogram van een lijst zijn tekst"
 
-#: routes/collections.py:478
+#: routes/collections.py:505
 msgid "A list position is a whole number"
 msgstr "De positie van een lijst is een geheel getal"
 
-#: routes/collections.py:544
+#: routes/collections.py:571
 msgid "game_id is required"
 msgstr "game_id is vereist"
 
-#: routes/collections.py:600
+#: routes/collections.py:627
 msgid "Game is not in this list"
 msgstr "Game staat niet in deze lijst"
 
-#: routes/collections.py:645 routes/collections.py:721
+#: routes/collections.py:672 routes/collections.py:751
 msgid "Title is required"
 msgstr "Titel is vereist"
 
-#: routes/collections.py:656
+#: routes/collections.py:683
 msgid "Scraping needs editor or admin rights"
 msgstr "Scrapen vereist bewerker- of beheerdersrechten"
 
-#: routes/collections.py:660 routes/collections.py:729
+#: routes/collections.py:687 routes/collections.py:759
 msgid "Priority must be an integer between 1 and 5"
 msgstr "Prioriteit moet een geheel getal tussen 1 en 5 zijn"
 
-#: routes/collections.py:665 routes/collections.py:743
+#: routes/collections.py:695 routes/collections.py:776
 msgid "system_id must be an integer"
 msgstr "system_id moet een geheel getal zijn"
 
-#: routes/collections.py:668 routes/collections.py:746
+#: routes/collections.py:698 routes/collections.py:779
 msgid "Unknown system_id"
 msgstr "Onbekende system_id"
 
-#: routes/collections.py:679 routes/collections.py:738
+#: routes/collections.py:709 routes/collections.py:771
 msgid "This game is already on your wishlist"
 msgstr "Deze game staat al op je verlanglijst"
 
-#: routes/collections.py:717 routes/collections.py:773
-#: routes/collections.py:796
+#: routes/collections.py:747 routes/collections.py:806
+#: routes/collections.py:829
 msgid "Wishlist item not found"
 msgstr "Verlanglijst-item niet gevonden"
 
-#: routes/collections.py:830
+#: routes/collections.py:863
 msgid "A scrape of these wishlist items is already running."
 msgstr "Deze verlanglijstitems worden al gescrapet."
 
@@ -937,7 +946,7 @@ msgstr "Geen velden om bij te werken"
 
 #: routes/games.py:1281 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1919 templates/game_imports.html:615
+#: routes/trophies.py:1918 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Geen games geselecteerd"
@@ -994,12 +1003,11 @@ msgstr "Geen bestandsnaam opgegeven"
 msgid "Invalid filename"
 msgstr "Ongeldige bestandsnaam"
 
-#: routes/games_media.py:94
-#, python-format
-msgid "ROM file not found on disk: %(path)s"
-msgstr "ROM-bestand niet gevonden op schijf: %(path)s"
+#: routes/games_media.py:95
+msgid "ROM file not found on disk"
+msgstr "ROM-bestand niet gevonden op schijf"
 
-#: routes/games_media.py:98 routes/reports.py:771 routes/reports.py:901
+#: routes/games_media.py:99 routes/reports.py:771 routes/reports.py:901
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1008,84 +1016,84 @@ msgstr ""
 "wijzigt, werkt die schijf niet meer. Wijzig in plaats daarvan de naam van"
 " het .cue- of .gdi-bestand."
 
-#: routes/games_media.py:113 routes/reports.py:780 routes/reports.py:972
+#: routes/games_media.py:114 routes/reports.py:780 routes/reports.py:972
 msgid "Destination is outside the configured ROM root"
 msgstr "Bestemming ligt buiten de geconfigureerde ROM-hoofdmap"
 
-#: routes/games_media.py:117 routes/reports.py:784
+#: routes/games_media.py:118 routes/reports.py:784
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Kan niet hernoemen: %(reason)s"
 
-#: routes/games_media.py:122 routes/reports.py:790 routes/reports.py:978
+#: routes/games_media.py:123 routes/reports.py:790 routes/reports.py:978
 msgid "A file with that name already exists"
 msgstr "Er bestaat al een bestand met die naam"
 
-#: routes/games_media.py:129 routes/games_media.py:138 routes/reports.py:848
+#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:848
 #: routes/reports.py:1026
 msgid "Failed to rename file"
 msgstr "Bestand hernoemen mislukt"
 
-#: routes/games_media.py:156
+#: routes/games_media.py:157
 msgid "No screenshot specified"
 msgstr "Geen screenshot opgegeven"
 
-#: routes/games_media.py:159
+#: routes/games_media.py:160
 msgid "Invalid screenshot filename"
 msgstr "Ongeldige screenshot-bestandsnaam"
 
-#: routes/games_media.py:169
+#: routes/games_media.py:170
 msgid "Screenshot not found"
 msgstr "Screenshot niet gevonden"
 
-#: routes/games_media.py:219 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr ""
 "Kies het .box.json-bestand dat Slipcase heeft opgeslagen, samen met de "
 "afbeeldingen."
 
-#: routes/games_media.py:220
+#: routes/games_media.py:221
 msgid "Pick only one .box.json file at a time."
 msgstr "Kies maar één .box.json-bestand tegelijk."
 
-#: routes/games_media.py:221
+#: routes/games_media.py:222
 msgid "The .box.json file could not be read."
 msgstr "Het .box.json-bestand kon niet worden gelezen."
 
-#: routes/games_media.py:222
+#: routes/games_media.py:223
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Dit is geen Slipcase-doosbestand dat RetroDB kan lezen."
 
-#: routes/games_media.py:223
+#: routes/games_media.py:224
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Het doosbestand noemt een afbeelding die RetroDB niet opent."
 
-#: routes/games_media.py:224
+#: routes/games_media.py:225
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr ""
 "Sommige afbeeldingen die het doosbestand nodig heeft, zijn niet gekozen: "
 "%(names)s"
 
-#: routes/games_media.py:226
+#: routes/games_media.py:227
 msgid "A picture is larger than 10 MB."
 msgstr "Een afbeelding is groter dan 10 MB."
 
-#: routes/games_media.py:227
+#: routes/games_media.py:228
 msgid "A picture is not a readable image."
 msgstr "Een afbeelding is geen leesbaar beeldbestand."
 
-#: routes/games_media.py:229
+#: routes/games_media.py:230
 msgid "This game already has 3D box faces."
 msgstr "Dit spel heeft al zijden voor een 3D-doos."
 
-#: routes/games_media.py:230
+#: routes/games_media.py:231
 msgid "The faces could not be saved. Check the disk has space."
 msgstr ""
 "De zijden konden niet worden opgeslagen. Controleer of er ruimte op de "
 "schijf is."
 
-#: routes/games_media.py:232 services/js_i18n_strings.py:1158
+#: routes/games_media.py:233 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "Het doosbestand kon niet worden geïmporteerd."
 
@@ -1852,33 +1860,33 @@ msgstr ""
 "Bewaar minstens één kopie van elke schermafbeelding. Er is niets "
 "verwijderd."
 
-#: routes/trophies.py:144 routes/trophies.py:1782
+#: routes/trophies.py:143 routes/trophies.py:1781
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP-bibliotheek niet geïnstalleerd. Voer uit: pip install psnawp"
 
-#: routes/trophies.py:147
+#: routes/trophies.py:146
 msgid "PSN NPSSO cookie not configured"
 msgstr "PSN NPSSO-cookie is niet ingesteld"
 
-#: routes/trophies.py:170 routes/trophies.py:190
+#: routes/trophies.py:169 routes/trophies.py:189
 msgid "PSN refresh token expired"
 msgstr "PSN-vernieuwingstoken is verlopen"
 
-#: routes/trophies.py:181
+#: routes/trophies.py:180
 msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr ""
 "Vernieuwen van het gecachete PSN-token mislukt. Bekijk het logboek voor "
 "details."
 
-#: routes/trophies.py:211
+#: routes/trophies.py:210
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN-authenticatie is mislukt. Je NPSSO is mogelijk verlopen."
 
-#: routes/trophies.py:214
+#: routes/trophies.py:213
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN-verbindingsfout. Bekijk het logboek voor details."
 
-#: routes/trophies.py:470
+#: routes/trophies.py:469
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1886,60 +1894,60 @@ msgstr ""
 "Configureer je RPCS3-trofeeënpad in je profielinstellingen om trofeeën te"
 " bekijken"
 
-#: routes/trophies.py:502
+#: routes/trophies.py:501
 msgid "Trophy set not found"
 msgstr "Trofeeënset niet gevonden"
 
-#: routes/trophies.py:550
+#: routes/trophies.py:549
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH niet geconfigureerd"
 
-#: routes/trophies.py:553
+#: routes/trophies.py:552
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Trofeeënpad niet gevonden: %(path)s"
 
-#: routes/trophies.py:844 routes/trophies.py:1753
+#: routes/trophies.py:843 routes/trophies.py:1752
 msgid "PSN game not found"
 msgstr "PSN-game niet gevonden"
 
-#: routes/trophies.py:1159
+#: routes/trophies.py:1158
 msgid "Sync already in progress"
 msgstr "Synchronisatie al bezig"
 
-#: routes/trophies.py:1350
+#: routes/trophies.py:1349
 msgid "Invalid npwr_id"
 msgstr "Ongeldige npwr_id"
 
-#: routes/trophies.py:1382
+#: routes/trophies.py:1381
 msgid "Game not found in your PSN trophy list"
 msgstr "Game niet gevonden in je PSN-trofeeënlijst"
 
-#: routes/trophies.py:1628
+#: routes/trophies.py:1627
 msgid "Game not found on PSN"
 msgstr "Game niet gevonden op PSN"
 
-#: routes/trophies.py:1643 routes/trophies.py:1716
+#: routes/trophies.py:1642 routes/trophies.py:1715
 msgid "Missing npwr_id"
 msgstr "npwr_id ontbreekt"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1740
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_id of group_id ontbreekt"
 
-#: routes/trophies.py:1744
+#: routes/trophies.py:1743
 msgid "Name cannot be empty"
 msgstr "Naam mag niet leeg zijn"
 
-#: routes/trophies.py:1869 routes/trophies.py:1881
+#: routes/trophies.py:1868 routes/trophies.py:1880
 msgid "No NPSSO token provided"
 msgstr "Geen NPSSO-token opgegeven"
 
-#: routes/trophies.py:1901
+#: routes/trophies.py:1900
 msgid "Could not connect to PSN"
 msgstr "Kon geen verbinding maken met PSN"
 
-#: routes/trophies.py:1928
+#: routes/trophies.py:1927
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO niet geconfigureerd"
 
@@ -2464,16 +2472,16 @@ msgstr ""
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "Een bron had zijn limiet bereikt; de volgende bulkscrape vraagt opnieuw"
 
-#: services/js_i18n_strings.py:663 templates/game_detail.html:4335
+#: services/js_i18n_strings.py:663 templates/game_detail.html:4339
 msgid "AI fill failed"
 msgstr "AI-aanvulling is mislukt"
 
-#: services/js_i18n_strings.py:664 templates/game_detail.html:4339
+#: services/js_i18n_strings.py:664 templates/game_detail.html:4343
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "AI-aanvullingsverzoek is mislukt: {error}"
 
-#: services/js_i18n_strings.py:665 templates/game_detail.html:4332
+#: services/js_i18n_strings.py:665 templates/game_detail.html:4336
 msgid "AI found no missing fields to fill"
 msgstr "De AI heeft geen ontbrekende velden gevonden om aan te vullen"
 
@@ -2685,7 +2693,7 @@ msgstr "CRT-scherm"
 #: templates/archive_scanner.html:798 templates/base.html:346
 #: templates/base.html:364 templates/base.html:867 templates/base.html:1060
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
-#: templates/controllers.html:310 templates/game_detail.html:632
+#: templates/controllers.html:310 templates/game_detail.html:636
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:298
@@ -2747,7 +2755,7 @@ msgstr "Ontbrekende ROM's opschonen"
 msgid "Clear CLZ Imports"
 msgstr "CLZ-imports wissen"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5563
 msgid "Clear HLTB data for this game?"
 msgstr "HLTB-gegevens voor deze game wissen?"
 
@@ -2806,7 +2814,7 @@ msgstr "Klik om te filteren, Shift+klik om uit te sluiten"
 #: templates/compare_games.html:180 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
-#: templates/systems.html:123 templates/tags.html:43 templates/tags.html:82
+#: templates/systems.html:126 templates/tags.html:43 templates/tags.html:82
 #: templates/wishlist.html:56
 msgid "Close"
 msgstr "Sluiten"
@@ -2830,7 +2838,7 @@ msgstr "Voltooid!"
 
 #: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:29
 #: templates/analytics.html:1752 templates/base.html:1018
-#: templates/dashboard.html:506 templates/game_detail.html:305
+#: templates/dashboard.html:506 templates/game_detail.html:309
 msgid "Completed"
 msgstr "Voltooid"
 
@@ -2839,7 +2847,7 @@ msgstr "Voltooid"
 msgid "Completion Status"
 msgstr "Voltooiingsstatus"
 
-#: services/js_i18n_strings.py:741 templates/game_detail.html:301
+#: services/js_i18n_strings.py:741 templates/game_detail.html:305
 msgid "Completion status"
 msgstr "Voltooiingsstatus"
 
@@ -2849,9 +2857,9 @@ msgstr "Voltooiingsstatus bijgewerkt"
 
 #: services/js_i18n_strings.py:743 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
-#: templates/base.html:1055 templates/game_detail.html:626
-#: templates/game_detail.html:652 templates/game_detail.html:666
-#: templates/game_detail.html:5517 templates/local_trophy_detail.html:176
+#: templates/base.html:1055 templates/game_detail.html:630
+#: templates/game_detail.html:656 templates/game_detail.html:670
+#: templates/game_detail.html:5524 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3058,9 +3066,9 @@ msgid "Detecting…"
 msgstr "Bezig met detecteren…"
 
 #: services/js_i18n_strings.py:791 templates/_bulk_scrape_modal.html:72
-#: templates/all_games.html:229 templates/psn_trophies.html:248
+#: templates/all_games.html:232 templates/psn_trophies.html:248
 #: templates/psn_trophies.html:308 templates/reports.html:547
-#: templates/system_games.html:209
+#: templates/system_games.html:212
 msgid "Done"
 msgstr "Klaar"
 
@@ -3151,7 +3159,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation negeert cheats in de hardcore-modus."
 
 #: services/js_i18n_strings.py:812 templates/_settings_tabs/account.html:595
-#: templates/base.html:974 templates/game_detail.html:135
+#: templates/base.html:974 templates/game_detail.html:139
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "Bewerken"
@@ -3199,7 +3207,7 @@ msgstr "Items samengevoegd."
 #: templates/controllers.html:1199 templates/controllers.html:1259
 #: templates/controllers.html:1263 templates/dashboard.html:1295
 #: templates/duplicate_finder.html:601 templates/duplicate_finder.html:604
-#: templates/game_detail.html:4916 templates/game_detail.html:4920
+#: templates/game_detail.html:4923 templates/game_detail.html:4927
 #: templates/local_trophy_detail.html:366
 #: templates/local_trophy_detail.html:447
 #: templates/local_trophy_detail.html:464
@@ -3222,7 +3230,7 @@ msgstr "Items samengevoegd."
 msgid "Error"
 msgstr "Fout"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5571
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5578
 msgid "Error clearing HLTB data"
 msgstr "Fout bij wissen van HLTB-gegevens"
 
@@ -3242,7 +3250,7 @@ msgstr "Fout bij laden van bestand"
 msgid "Error loading log file"
 msgstr "Fout bij laden van logbestand"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5460
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5467
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Fout bij opzoeken van HLTB"
@@ -3252,7 +3260,7 @@ msgstr "Fout bij opzoeken van HLTB"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Fout bij vernieuwen van RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5536
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5543
 msgid "Error saving HLTB data"
 msgstr "Fout bij opslaan van HLTB-gegevens"
 
@@ -3279,8 +3287,8 @@ msgid "Every field is already filled"
 msgstr "Elk veld is al ingevuld"
 
 #: services/js_i18n_strings.py:833 templates/_modals/edit_modal.html:233
-#: templates/base.html:1250 templates/game_detail.html:4022
-#: templates/game_detail.html:4035
+#: templates/base.html:1250 templates/game_detail.html:4026
+#: templates/game_detail.html:4039
 msgid "Exclusive"
 msgstr "Exclusief"
 
@@ -3391,7 +3399,7 @@ msgstr "Bezig met ophalen van {source}…"
 msgid "Fetching images: {done} of {total}"
 msgstr "Afbeeldingen ophalen: {done} van {total}"
 
-#: services/js_i18n_strings.py:858 templates/game_detail.html:4329
+#: services/js_i18n_strings.py:858 templates/game_detail.html:4333
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "Velden die de AI heeft aangevuld ({count}): {fields}"
@@ -3562,15 +3570,15 @@ msgstr "Naar Instellingen"
 msgid "Go to Systems"
 msgstr "Naar Systemen"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5566
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5573
 msgid "HLTB data cleared"
 msgstr "HLTB-gegevens gewist"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5530
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5537
 msgid "HLTB data saved"
 msgstr "HLTB-gegevens opgeslagen"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5552
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5559
 msgid "HLTB lookup cancelled"
 msgstr "HLTB-opzoeking geannuleerd"
 
@@ -3582,8 +3590,8 @@ msgstr "Handheld-lcd"
 msgid "Has 1 bonus disc"
 msgstr "Heeft 1 bonusdisc"
 
-#: services/js_i18n_strings.py:900 templates/all_games.html:104
-#: templates/system_games.html:95
+#: services/js_i18n_strings.py:900 templates/all_games.html:107
+#: templates/system_games.html:98
 msgid "Has Achievements"
 msgstr "Heeft prestaties"
 
@@ -3616,7 +3624,7 @@ msgstr "Bezig met importeren…"
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
 #: templates/base.html:1016 templates/dashboard.html:362
-#: templates/dashboard.html:502 templates/game_detail.html:303
+#: templates/dashboard.html:502 templates/game_detail.html:307
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
 msgstr "Bezig"
@@ -3742,9 +3750,9 @@ msgstr ""
 
 #: services/js_i18n_strings.py:935 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
-#: templates/base.html:1051 templates/game_detail.html:622
-#: templates/game_detail.html:652 templates/game_detail.html:662
-#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
+#: templates/base.html:1051 templates/game_detail.html:626
+#: templates/game_detail.html:656 templates/game_detail.html:666
+#: templates/game_detail.html:5520 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3755,9 +3763,9 @@ msgstr "Hoofdgame + extra's"
 
 #: services/js_i18n_strings.py:936 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
-#: templates/base.html:1047 templates/game_detail.html:618
-#: templates/game_detail.html:652 templates/game_detail.html:658
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
+#: templates/base.html:1047 templates/game_detail.html:622
+#: templates/game_detail.html:656 templates/game_detail.html:662
+#: templates/game_detail.html:5516 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3774,11 +3782,11 @@ msgstr "Gemarkeerd als geen duplicaten."
 msgid "Marked as not versions."
 msgstr "Gemarkeerd als geen versies."
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5454
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5461
 msgid "Match found - please confirm to save"
 msgstr "Overeenkomst gevonden - bevestig om op te slaan"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5394
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3834,8 +3842,8 @@ msgstr "Ontbreekt: {files}"
 msgid "Multi-System"
 msgstr "Multisysteem"
 
-#: services/js_i18n_strings.py:950 templates/game_detail.html:4022
-#: templates/game_detail.html:4039
+#: services/js_i18n_strings.py:950 templates/game_detail.html:4026
+#: templates/game_detail.html:4043
 msgid "Multi-platform"
 msgstr "Multiplatform"
 
@@ -3896,8 +3904,8 @@ msgstr "Volgend spel"
 
 #: services/js_i18n_strings.py:963 templates/_bulk_edit_modal.html:174
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:314
-#: templates/game_detail.html:781 templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:318
+#: templates/game_detail.html:785 templates/game_detail.html:853
 msgid "No"
 msgstr "Nee"
 
@@ -3917,7 +3925,7 @@ msgstr "Geen wijzigingen"
 msgid "No Games Selected"
 msgstr "Geen games geselecteerd"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5457
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5464
 msgid "No HLTB data found"
 msgstr "Geen HLTB-gegevens gevonden"
 
@@ -4029,7 +4037,7 @@ msgstr ""
 "Geen suggesties. Voer Alternatieve titels aanvullen uit in Onderhoud om "
 "er meer te vinden."
 
-#: services/js_i18n_strings.py:994 templates/game_detail.html:955
+#: services/js_i18n_strings.py:994 templates/game_detail.html:959
 msgid "None"
 msgstr "Geen"
 
@@ -4113,8 +4121,8 @@ msgstr "PSN-imports"
 msgid "Page:"
 msgstr "Pagina:"
 
-#: services/js_i18n_strings.py:1014 templates/game_detail.html:4062
-#: templates/game_detail.html:4077
+#: services/js_i18n_strings.py:1014 templates/game_detail.html:4066
+#: templates/game_detail.html:4081
 msgid "Part of a Series"
 msgstr "Onderdeel van een reeks"
 
@@ -4129,8 +4137,8 @@ msgstr "Pauzeren"
 msgid "Paused - Click Resume to continue"
 msgstr "Gepauzeerd - klik op Hervatten om door te gaan"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5378
-#: templates/game_detail.html:5499
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5385
+#: templates/game_detail.html:5506
 msgid "Platform not found"
 msgstr "Platform niet gevonden"
 
@@ -4145,7 +4153,7 @@ msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1752 templates/base.html:1017
-#: templates/dashboard.html:504 templates/game_detail.html:304
+#: templates/dashboard.html:504 templates/game_detail.html:308
 msgid "Played"
 msgstr "Gespeeld"
 
@@ -4158,7 +4166,7 @@ msgstr "Spelers die het uitspeelden: {count}"
 msgid "Please change at least one field before applying."
 msgstr "Wijzig ten minste één veld voordat je toepast."
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5400
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5407
 msgid "Please enter a game title"
 msgstr "Voer een gametitel in"
 
@@ -4264,10 +4272,10 @@ msgid "Remove the 3D box?"
 msgstr "De 3D-doos verwijderen?"
 
 #: services/js_i18n_strings.py:1046 templates/controllers.html:407
-#: templates/controllers.html:809 templates/game_detail.html:3915
-#: templates/game_detail.html:4109 templates/game_detail.html:4190
-#: templates/game_detail.html:4471 templates/game_detail.html:4556
-#: templates/game_detail.html:4641 templates/game_detail.html:4771
+#: templates/controllers.html:809 templates/game_detail.html:3919
+#: templates/game_detail.html:4113 templates/game_detail.html:4194
+#: templates/game_detail.html:4478 templates/game_detail.html:4563
+#: templates/game_detail.html:4648 templates/game_detail.html:4778
 #: templates/rom_tools_settings.html:424 templates/rom_tools_settings.html:465
 #: templates/settings.html:1432
 #, python-brace-format
@@ -4606,8 +4614,8 @@ msgid "Selected {count} unscraped games across all pages"
 msgstr "{count} niet-gescrapete games geselecteerd op alle pagina's"
 
 #: services/js_i18n_strings.py:1117 templates/achievement_game.html:93
-#: templates/all_games.html:75 templates/game_detail.html:363
-#: templates/system_games.html:66
+#: templates/all_games.html:78 templates/game_detail.html:367
+#: templates/system_games.html:69
 msgid "Series"
 msgstr "Reeks"
 
@@ -4694,8 +4702,8 @@ msgid "Spellings applied: {games} games updated"
 msgstr "Spellingen toegepast: {games} games bijgewerkt"
 
 #: services/js_i18n_strings.py:1135 templates/_modals/edit_modal.html:50
-#: templates/base.html:1103 templates/game_detail.html:4062
-#: templates/game_detail.html:4073
+#: templates/base.html:1103 templates/game_detail.html:4066
+#: templates/game_detail.html:4077
 msgid "Standalone"
 msgstr "Standalone"
 
@@ -5034,8 +5042,8 @@ msgstr "Er is een onbekende fout opgetreden."
 msgid "Unpacking {item}…"
 msgstr "Bezig met uitpakken van {item}…"
 
-#: services/js_i18n_strings.py:1200 templates/all_games.html:107
-#: templates/system_games.html:98 templates/wishlist.html:506
+#: services/js_i18n_strings.py:1200 templates/all_games.html:110
+#: templates/system_games.html:101 templates/wishlist.html:506
 msgid "Unscraped"
 msgstr "Niet gescraped"
 
@@ -5154,7 +5162,7 @@ msgstr "Verandert?"
 msgid "Works"
 msgstr "Werkt"
 
-#: services/js_i18n_strings.py:1225 templates/game_detail.html:870
+#: services/js_i18n_strings.py:1225 templates/game_detail.html:874
 msgid "Write again with AI"
 msgstr "Opnieuw schrijven met AI"
 
@@ -5183,9 +5191,9 @@ msgstr "Jaren in de verkoop"
 
 #: services/js_i18n_strings.py:1231 templates/_bulk_edit_modal.html:173
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:313
-#: templates/game_detail.html:724 templates/game_detail.html:781
-#: templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:317
+#: templates/game_detail.html:728 templates/game_detail.html:785
+#: templates/game_detail.html:853
 msgid "Yes"
 msgstr "Ja"
 
@@ -5756,7 +5764,7 @@ msgstr ""
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
 #: templates/analytics.html:1752 templates/base.html:1015
-#: templates/dashboard.html:500 templates/game_detail.html:302
+#: templates/dashboard.html:500 templates/game_detail.html:306
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
 msgstr "Niet gestart"
@@ -5909,7 +5917,7 @@ msgstr "Er is nog niets verwisseld."
 #: templates/achievements_ra_empty.html:8
 #: templates/achievements_ra_empty.html:16
 #: templates/achievements_system.html:16 templates/game_detail.html:21
-#: templates/game_detail.html:400 templates/game_detail.html:832
+#: templates/game_detail.html:404 templates/game_detail.html:836
 #: templates/systems.html:45
 msgid "RetroAchievements"
 msgstr "RetroAchievements"
@@ -5947,7 +5955,7 @@ msgstr "Kon prestatiegegevens niet laden"
 msgid "Check your RetroAchievements credentials in Settings."
 msgstr "Controleer je RetroAchievements-inloggegevens bij Instellingen."
 
-#: templates/achievement_game.html:146 templates/game_detail.html:599
+#: templates/achievement_game.html:146 templates/game_detail.html:603
 #: templates/local_trophy_detail.html:159 templates/psn_trophy_detail.html:151
 #: templates/steam_achievement_game.html:123
 #: templates/xbox_achievement_game.html:116
@@ -5955,7 +5963,7 @@ msgid "How Long to Beat"
 msgstr "How Long to Beat"
 
 #: templates/achievement_game.html:153 templates/base.html:1028
-#: templates/game_detail.html:606 templates/psn_trophy_detail.html:160
+#: templates/game_detail.html:610 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:126
 #: templates/xbox_achievement_game.html:119
@@ -5963,7 +5971,7 @@ msgid "Search game title..."
 msgstr "Gametitel zoeken..."
 
 #: templates/achievement_game.html:156 templates/base.html:1031
-#: templates/game_detail.html:610 templates/local_trophy_detail.html:194
+#: templates/game_detail.html:614 templates/local_trophy_detail.html:194
 #: templates/psn_trophy_detail.html:163
 #: templates/steam_achievement_game.html:127
 #: templates/xbox_achievement_game.html:120
@@ -5972,7 +5980,7 @@ msgstr "HLTB opzoeken"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:177
 #: templates/achievement_game.html:253 templates/base.html:1059
-#: templates/game_detail.html:631 templates/local_trophy_detail.html:224
+#: templates/game_detail.html:635 templates/local_trophy_detail.html:224
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
 #: templates/steam_achievement_game.html:137
@@ -5980,18 +5988,18 @@ msgstr "HLTB opzoeken"
 msgid "Save"
 msgstr "Opslaan"
 
-#: templates/achievement_game.html:217 templates/all_games.html:113
+#: templates/achievement_game.html:217 templates/all_games.html:116
 #: templates/base.html:1072 templates/duplicate_finder.html:298
-#: templates/game_detail.html:131 templates/game_detail.html:672
-#: templates/game_detail.html:5522 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:131 templates/game_detail.html:676
+#: templates/game_detail.html:5529 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
-#: templates/steam_achievement_game.html:163 templates/system_games.html:104
+#: templates/steam_achievement_game.html:163 templates/system_games.html:107
 #: templates/systems.html:54 templates/xbox_achievement_game.html:156
 msgid "Clear"
 msgstr "Wissen"
 
-#: templates/achievement_game.html:225 templates/game_detail.html:680
+#: templates/achievement_game.html:225 templates/game_detail.html:684
 #: templates/local_trophy_detail.html:204 templates/psn_trophy_detail.html:240
 #: templates/steam_achievement_game.html:170
 #: templates/xbox_achievement_game.html:163
@@ -6212,10 +6220,10 @@ msgstr "Alle games"
 msgid "Completed (100%)"
 msgstr "Voltooid (100%)"
 
-#: templates/achievements_system.html:216 templates/all_games.html:120
+#: templates/achievements_system.html:216 templates/all_games.html:123
 #: templates/controllers.html:172 templates/local_trophies.html:100
 #: templates/psn_trophies.html:179 templates/steam_achievements.html:91
-#: templates/system_games.html:111 templates/xbox_achievements.html:91
+#: templates/system_games.html:114 templates/xbox_achievements.html:91
 msgid "Jump to:"
 msgstr "Ga naar:"
 
@@ -6224,12 +6232,12 @@ msgstr "Ga naar:"
 msgid "Back to the first game"
 msgstr "Terug naar de eerste game"
 
-#: templates/achievements_system.html:218 templates/all_games.html:122
+#: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
-#: templates/steam_achievements.html:93 templates/system_games.html:113
+#: templates/steam_achievements.html:93 templates/system_games.html:116
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
 msgid "All"
 msgstr "Alle"
@@ -6385,157 +6393,157 @@ msgstr "Engine"
 msgid "Filters"
 msgstr "Filters"
 
-#: templates/all_games.html:65 templates/psn_trophies.html:160
-#: templates/system_games.html:56
+#: templates/all_games.html:67 templates/psn_trophies.html:160
+#: templates/system_games.html:58
 msgid "Select"
 msgstr "Selecteren"
 
-#: templates/all_games.html:94 templates/settings.html:3590
-#: templates/system_games.html:85
+#: templates/all_games.html:97 templates/settings.html:3590
+#: templates/system_games.html:88
 msgid "Category"
 msgstr "Categorie"
 
-#: templates/all_games.html:98 templates/compare_games.html:89
-#: templates/system_games.html:89
+#: templates/all_games.html:101 templates/compare_games.html:89
+#: templates/system_games.html:92
 msgid "Rating"
 msgstr "Classificatie"
 
-#: templates/all_games.html:101 templates/logs.html:768
-#: templates/system_games.html:92
+#: templates/all_games.html:104 templates/logs.html:768
+#: templates/system_games.html:95
 msgid "Source"
 msgstr "Bron"
 
-#: templates/all_games.html:106 templates/system_games.html:97
+#: templates/all_games.html:109 templates/system_games.html:100
 msgid "Show only games that have not been scraped yet"
 msgstr "Toon alleen games die nog niet zijn gescraped"
 
-#: templates/all_games.html:109 templates/system_games.html:100
+#: templates/all_games.html:112 templates/system_games.html:103
 msgid "Show/hide bonus discs (hidden by default)"
 msgstr "Bonusschijven tonen/verbergen (standaard verborgen)"
 
-#: templates/_settings_tabs/library.html:10 templates/all_games.html:110
-#: templates/analytics.html:569 templates/system_games.html:101
+#: templates/_settings_tabs/library.html:10 templates/all_games.html:113
+#: templates/analytics.html:569 templates/system_games.html:104
 msgid "Bonus Discs"
 msgstr "Bonusschijven"
 
-#: templates/all_games.html:119 templates/psn_trophies.html:178
-#: templates/system_games.html:110
+#: templates/all_games.html:122 templates/psn_trophies.html:178
+#: templates/system_games.html:113
 msgid "Alphabetical jump navigation"
 msgstr "Alfabetische sprongnavigatie"
 
-#: templates/all_games.html:122 templates/psn_trophies.html:181
-#: templates/system_games.html:113
+#: templates/all_games.html:125 templates/psn_trophies.html:181
+#: templates/system_games.html:116
 msgid "Show every game again"
 msgstr "Toon weer alle games"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "SHOWING"
 msgstr "WEERGEGEVEN"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "OF"
 msgstr "VAN"
 
-#: templates/all_games.html:155 templates/list_detail.html:26
-#: templates/psn_trophies.html:214 templates/system_games.html:146
+#: templates/all_games.html:158 templates/list_detail.html:26
+#: templates/psn_trophies.html:214 templates/system_games.html:149
 msgid "GAMES"
 msgstr "GAMES"
 
-#: templates/all_games.html:156 templates/system_games.html:147
+#: templates/all_games.html:159 templates/system_games.html:150
 msgid "Active filters"
 msgstr "Actieve filters"
 
-#: templates/all_games.html:158 templates/system_games.html:149
+#: templates/all_games.html:161 templates/system_games.html:152
 msgid "Sort by"
 msgstr "Sorteren op"
 
-#: templates/all_games.html:160 templates/settings_emulators.html:197
-#: templates/settings_emulators.html:242 templates/system_games.html:151
+#: templates/all_games.html:163 templates/settings_emulators.html:197
+#: templates/settings_emulators.html:242 templates/system_games.html:154
 msgid "Name"
 msgstr "Naam"
 
-#: templates/all_games.html:161 templates/system_games.html:152
+#: templates/all_games.html:164 templates/system_games.html:155
 msgid "Newest release"
 msgstr "Nieuwste release"
 
-#: templates/all_games.html:162 templates/system_games.html:153
+#: templates/all_games.html:165 templates/system_games.html:156
 msgid "Oldest release"
 msgstr "Oudste release"
 
-#: templates/all_games.html:163 templates/system_games.html:154
+#: templates/all_games.html:166 templates/system_games.html:157
 msgid "Critic score"
 msgstr "Recensiescore"
 
-#: templates/all_games.html:164 templates/system_games.html:155
+#: templates/all_games.html:167 templates/system_games.html:158
 msgid "User score"
 msgstr "Gebruikersscore"
 
-#: templates/all_games.html:165 templates/system_games.html:156
+#: templates/all_games.html:168 templates/system_games.html:159
 msgid "Recently added"
 msgstr "Recent toegevoegd"
 
-#: templates/all_games.html:175 templates/system_games.html:166
+#: templates/all_games.html:178 templates/system_games.html:169
 msgid "No games match these filters"
 msgstr "Geen games komen overeen met deze filters"
 
-#: templates/all_games.html:177 templates/dashboard.html:93
+#: templates/all_games.html:180 templates/dashboard.html:93
 msgid "Your library is empty"
 msgstr "Je bibliotheek is leeg"
 
-#: templates/all_games.html:179 templates/dashboard.html:95
+#: templates/all_games.html:182 templates/dashboard.html:95
 msgid "Scan your ROM folder to add your games."
 msgstr "Scan je ROM-map om je games toe te voegen."
 
-#: templates/_settings_tabs/library.html:88 templates/all_games.html:182
+#: templates/_settings_tabs/library.html:88 templates/all_games.html:185
 #: templates/dashboard.html:83 templates/dashboard.html:99
-#: templates/systems.html:113
+#: templates/systems.html:115
 msgid "Scan Library"
 msgstr "Bibliotheek scannen"
 
-#: templates/all_games.html:185 templates/dashboard.html:104
+#: templates/all_games.html:188 templates/dashboard.html:104
 msgid "Ask an admin to scan the ROM folder."
 msgstr "Vraag een beheerder om de ROM-map te scannen."
 
-#: templates/all_games.html:189 templates/system_games.html:169
+#: templates/all_games.html:192 templates/system_games.html:172
 msgid "Clear filters"
 msgstr "Filters wissen"
 
-#: templates/_modals/filter_modal.html:18 templates/all_games.html:196
-#: templates/psn_trophies.html:223 templates/system_games.html:176
+#: templates/_modals/filter_modal.html:18 templates/all_games.html:199
+#: templates/psn_trophies.html:223 templates/system_games.html:179
 msgid "Loading games..."
 msgstr "Games laden..."
 
-#: templates/all_games.html:201 templates/system_games.html:181
+#: templates/all_games.html:204 templates/system_games.html:184
 msgid "Selected games"
 msgstr "Geselecteerde games"
 
-#: templates/all_games.html:203 templates/system_games.html:183
+#: templates/all_games.html:206 templates/system_games.html:186
 msgid "Select All"
 msgstr "Alles selecteren"
 
-#: templates/all_games.html:206 templates/system_games.html:186
+#: templates/all_games.html:209 templates/system_games.html:189
 msgid "Select Unscraped"
 msgstr "Niet-gescrapete selecteren"
 
-#: templates/all_games.html:210 templates/game_detail.html:923
-#: templates/system_games.html:190
+#: templates/all_games.html:213 templates/game_detail.html:927
+#: templates/system_games.html:193
 msgid "Full Re-scrape"
 msgstr "Volledige herscrape"
 
-#: templates/all_games.html:212 templates/system_games.html:192
+#: templates/all_games.html:215 templates/system_games.html:195
 msgid "Toggle between full re-scrape and fill missing mode"
 msgstr ""
 "Schakelen tussen volledige herscrape en modus ontbrekende gegevens "
 "aanvullen"
 
-#: templates/all_games.html:215 templates/game_detail.html:923
-#: templates/system_games.html:195
+#: templates/all_games.html:218 templates/game_detail.html:927
+#: templates/system_games.html:198
 msgid "Fill Missing"
 msgstr "Ontbrekende aanvullen"
 
-#: templates/all_games.html:217 templates/system_games.html:197
+#: templates/all_games.html:220 templates/system_games.html:200
 msgid ""
 "Full Re-scrape keeps the art, videos and manuals already downloaded "
 "instead of fetching them again"
@@ -6543,15 +6551,15 @@ msgstr ""
 "Volledig opnieuw scrapen behoudt al gedownloade afbeeldingen, video's en "
 "handleidingen in plaats van ze opnieuw op te halen"
 
-#: templates/all_games.html:219 templates/system_games.html:199
+#: templates/all_games.html:222 templates/system_games.html:202
 msgid "Keep existing media"
 msgstr "Bestaande media behouden"
 
-#: templates/all_games.html:223 templates/system_games.html:203
+#: templates/all_games.html:226 templates/system_games.html:206
 msgid "Scrape Selected"
 msgstr "Geselecteerde scrapen"
 
-#: templates/all_games.html:226 templates/system_games.html:206
+#: templates/all_games.html:229 templates/system_games.html:209
 msgid "Edit Selected"
 msgstr "Geselecteerde bewerken"
 
@@ -6780,7 +6788,7 @@ msgid "Best-Selling Games"
 msgstr "Bestverkochte games"
 
 #: templates/analytics.html:390 templates/analytics.html:409
-#: templates/game_detail.html:286
+#: templates/game_detail.html:290
 #, python-format
 msgid "%(count)s sold"
 msgstr "%(count)s verkocht"
@@ -6891,7 +6899,7 @@ msgid "Fanart"
 msgstr "Fanart"
 
 #: templates/analytics.html:542 templates/analytics.html:2516
-#: templates/game_detail.html:552
+#: templates/game_detail.html:556
 msgid "Video"
 msgstr "Video"
 
@@ -7178,7 +7186,7 @@ msgid "Processed"
 msgstr "Verwerkt"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:917
-#: templates/controllers.html:1257 templates/game_detail.html:3868
+#: templates/controllers.html:1257 templates/game_detail.html:3872
 #: templates/reports.html:510 templates/settings.html:3688
 msgid "Success"
 msgstr "Gelukt"
@@ -7193,7 +7201,7 @@ msgid "Waiting to start..."
 msgstr "Wachten op start..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
-#: templates/game_detail.html:150 templates/logs.html:740
+#: templates/game_detail.html:154 templates/logs.html:740
 #: templates/screenshot_dedup.html:546 templates/settings.html:3613
 #: templates/wishlist.html:660
 msgid "Delete"
@@ -7784,7 +7792,7 @@ msgstr "Gamedetails sluiten"
 msgid "Loading game details..."
 msgstr "Gamedetails laden..."
 
-#: templates/base.html:958 templates/game_detail.html:556
+#: templates/base.html:958 templates/game_detail.html:560
 msgid "Your browser does not support the video tag."
 msgstr "Je browser ondersteunt de video-tag niet."
 
@@ -7792,15 +7800,15 @@ msgstr "Je browser ondersteunt de video-tag niet."
 msgid "View Full Page"
 msgstr "Volledige pagina bekijken"
 
-#: templates/base.html:967 templates/game_detail.html:139
+#: templates/base.html:967 templates/game_detail.html:143
 msgid "Fill missing metadata with AI"
 msgstr "Ontbrekende metadata aanvullen met AI"
 
-#: templates/base.html:968 templates/game_detail.html:141
+#: templates/base.html:968 templates/game_detail.html:145
 msgid "AI Fill"
 msgstr "AI-aanvulling"
 
-#: templates/base.html:971 templates/game_detail.html:146
+#: templates/base.html:971 templates/game_detail.html:150
 msgid "Scrape"
 msgstr "Scrapen"
 
@@ -7879,7 +7887,7 @@ msgstr "Geen speeltijdgegevens"
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
 #: templates/base.html:1082 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
-#: templates/dashboard.html:531 templates/game_detail.html:825
+#: templates/dashboard.html:531 templates/game_detail.html:829
 #: templates/list_detail.html:45 templates/reports.html:1183
 #: templates/settings.html:1427
 msgid "Title"
@@ -9379,7 +9387,7 @@ msgstr "Regionale versies"
 msgid "Versions:"
 msgstr "Versies:"
 
-#: templates/game_detail.html:100 templates/game_detail.html:839
+#: templates/game_detail.html:100 templates/game_detail.html:843
 msgid "Unknown region"
 msgstr "Onbekende regio"
 
@@ -9395,12 +9403,12 @@ msgstr "Toetsenbordspel: druk op Scroll Lock voor de RetroArch-toetsen"
 msgid "View Manual (PDF)"
 msgstr "Handleiding bekijken (PDF)"
 
-#: templates/game_detail.html:148
+#: templates/game_detail.html:152
 msgid "Delete game from database"
 msgstr "Game verwijderen uit database"
 
-#: templates/game_detail.html:179 templates/game_detail.html:195
-#: templates/game_detail.html:216 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:183 templates/game_detail.html:199
+#: templates/game_detail.html:220 templates/museum/_parts/controllers.html:29
 #: templates/museum/_parts/hw_picture.html:17
 #: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:24
@@ -9409,42 +9417,42 @@ msgstr "Game verwijderen uit database"
 msgid "Enlarge %(name)s"
 msgstr "%(name)s vergroten"
 
-#: templates/game_detail.html:186 templates/game_detail.html:200
-#: templates/game_detail.html:221
+#: templates/game_detail.html:190 templates/game_detail.html:204
+#: templates/game_detail.html:225
 msgid "Click to zoom"
 msgstr "Klik om in te zoomen"
 
-#: templates/game_detail.html:205
+#: templates/game_detail.html:209
 msgid "Switch between 2D and 3D boxart"
 msgstr "Schakelen tussen 2D- en 3D-boxart"
 
-#: templates/game_detail.html:214 templates/game_detail.html:216
+#: templates/game_detail.html:218 templates/game_detail.html:220
 msgid "Back of the box"
 msgstr "Achterkant van de doos"
 
-#: templates/game_detail.html:223 templates/game_detail.html:224
+#: templates/game_detail.html:227 templates/game_detail.html:228
 msgid "Show the back of the box"
 msgstr "Toon de achterkant van de doos"
 
-#: templates/game_detail.html:224 templates/game_detail.html:226
+#: templates/game_detail.html:228 templates/game_detail.html:230
 #: templates/setup.html:130 templates/setup.html:155 templates/setup.html:201
 #: templates/setup.html:289 templates/setup.html:305
 msgid "Back"
 msgstr "Achterkant"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Front"
 msgstr "Voorkant"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Show the front of the box"
 msgstr "Toon de voorkant van de doos"
 
-#: templates/game_detail.html:252
+#: templates/game_detail.html:256
 msgid "Click the cover to turn the 3D box"
 msgstr "Klik op de cover om de 3D-doos te draaien"
 
-#: templates/game_detail.html:259
+#: templates/game_detail.html:263
 msgid ""
 "Sharper images for this game are still being made. They'll appear on "
 "their own."
@@ -9452,40 +9460,40 @@ msgstr ""
 "Scherpere afbeeldingen voor deze game worden nog gemaakt. Ze verschijnen "
 "vanzelf."
 
-#: templates/game_detail.html:270
+#: templates/game_detail.html:274
 msgid "Player"
 msgstr "Speler"
 
-#: templates/game_detail.html:275
+#: templates/game_detail.html:279
 #, python-format
 msgid "Critic Score (%(count)s reviews)"
 msgstr "Criticusscore (%(count)s reviews)"
 
-#: templates/game_detail.html:275 templates/game_detail.html:280
+#: templates/game_detail.html:279 templates/game_detail.html:284
 msgid "From the AI, not checked against a review site."
 msgstr "Van de AI, niet gecontroleerd met een reviewsite."
 
-#: templates/game_detail.html:276 templates/game_detail.html:281
-#: templates/game_detail.html:286 templates/settings.html:2614
+#: templates/game_detail.html:280 templates/game_detail.html:285
+#: templates/game_detail.html:290 templates/settings.html:2614
 msgid "AI"
 msgstr "AI"
 
-#: templates/game_detail.html:280
+#: templates/game_detail.html:284
 #, python-format
 msgid "User Score (%(count)s ratings)"
 msgstr "Gebruikersscore (%(count)s classificaties)"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from the AI, not checked"
 msgstr "Verkochte exemplaren op %(system)s, van de AI, niet gecontroleerd"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from published sales figures"
 msgstr "Verkochte exemplaren op %(system)s, volgens gepubliceerde verkoopcijfers"
 
-#: templates/game_detail.html:294
+#: templates/game_detail.html:298
 msgid ""
 "RetroDB reads PS3 compatibility from your RPCS3. In RPCS3, choose Manage "
 "> Databases > Download Compatibility Database."
@@ -9493,94 +9501,94 @@ msgstr ""
 "RetroDB leest de PS3-compatibiliteit uit je RPCS3. Kies in RPCS3 Manage >"
 " Databases > Download Compatibility Database."
 
-#: templates/game_detail.html:295
+#: templates/game_detail.html:299
 msgid "RPCS3: no compatibility list"
 msgstr "RPCS3: geen compatibiliteitslijst"
 
-#: templates/game_detail.html:312
+#: templates/game_detail.html:316
 #, python-format
 msgid "You played this for %(minutes)s min. Mark it In Progress?"
 msgstr "Je hebt dit %(minutes)s min gespeeld. Markeren als Bezig?"
 
-#: templates/game_detail.html:323
+#: templates/game_detail.html:327
 msgid "No description available. Click \"Scrape\" to fetch metadata."
 msgstr ""
 "Geen beschrijving beschikbaar. Klik op \"Scrapen\" om metadata op te "
 "halen."
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(hours)s h %(minutes)s min"
 msgstr "Gespeeld in RetroDB: %(hours)s u %(minutes)s min"
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(minutes)s min"
 msgstr "Gespeeld in RetroDB: %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(hours)s h %(minutes)s min"
 msgstr "Gespeeld op Steam: %(hours)s u %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(minutes)s min"
 msgstr "Gespeeld op Steam: %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Last played: %(date)s"
 msgstr "Laatst gespeeld: %(date)s"
 
-#: templates/game_detail.html:402
+#: templates/game_detail.html:406
 msgid "Your copy earns achievements"
 msgstr "Jouw exemplaar levert prestaties op"
 
-#: templates/game_detail.html:403
+#: templates/game_detail.html:407
 msgid "RetroAchievements does not list your copy, so it may not earn achievements"
 msgstr ""
 "RetroAchievements vermeldt jouw exemplaar niet, dus het levert mogelijk "
 "geen prestaties op"
 
-#: templates/game_detail.html:411
+#: templates/game_detail.html:415
 msgid "View on RetroAchievements.org"
 msgstr "Bekijk op RetroAchievements.org"
 
-#: templates/game_detail.html:413
+#: templates/game_detail.html:417
 msgid "RA Site"
 msgstr "RA-site"
 
-#: templates/game_detail.html:425 templates/steam_achievement_game.html:17
+#: templates/game_detail.html:429 templates/steam_achievement_game.html:17
 #: templates/steam_achievements.html:7 templates/steam_achievements.html:15
 #: templates/steam_achievements.html:21
 msgid "Steam Achievements"
 msgstr "Steam-prestaties"
 
-#: templates/game_detail.html:441 templates/xbox_achievement_game.html:17
+#: templates/game_detail.html:445 templates/xbox_achievement_game.html:17
 #: templates/xbox_achievements.html:7 templates/xbox_achievements.html:15
 #: templates/xbox_achievements.html:21
 msgid "Xbox Achievements"
 msgstr "Xbox-prestaties"
 
-#: templates/game_detail.html:456 templates/psn_trophies.html:6
+#: templates/game_detail.html:460 templates/psn_trophies.html:6
 #: templates/psn_trophies.html:15 templates/psn_trophy_detail.html:19
 msgid "PSN Trophies"
 msgstr "PSN-trofeeën"
 
-#: templates/game_detail.html:481 templates/local_trophy_detail.html:17
+#: templates/game_detail.html:485 templates/local_trophy_detail.html:17
 msgid "RPCS3 Trophies"
 msgstr "RPCS3-trofeeën"
 
-#: templates/game_detail.html:509 templates/game_detail.html:517
+#: templates/game_detail.html:513 templates/game_detail.html:521
 msgid "AI guess"
 msgstr "AI-schatting"
 
-#: templates/game_detail.html:515
+#: templates/game_detail.html:519
 msgid "(cross-mapped)"
 msgstr "(kruislings gekoppeld)"
 
-#: templates/game_detail.html:522
+#: templates/game_detail.html:526
 msgid ""
 "AI guess: a guess based on the game's content, not an official rating. "
 "The game may be older than the board."
@@ -9588,261 +9596,261 @@ msgstr ""
 "AI-schatting: een schatting op basis van de inhoud van de game, geen "
 "officiële classificatie. De game kan ouder zijn dan de keuringsinstantie."
 
-#: templates/game_detail.html:523
+#: templates/game_detail.html:527
 #, python-format
 msgid "Year each board started rating games: %(boards)s."
 msgstr ""
 "Jaar waarin elke keuringsinstantie begon met het beoordelen van games: "
 "%(boards)s."
 
-#: templates/game_detail.html:533
+#: templates/game_detail.html:537
 #, python-format
 msgid "Screenshots (%(count)s)"
 msgstr "Screenshots (%(count)s)"
 
-#: templates/game_detail.html:535
+#: templates/game_detail.html:539
 msgid "Previous screenshots"
 msgstr "Vorige screenshots"
 
-#: templates/game_detail.html:540
+#: templates/game_detail.html:544
 #, python-format
 msgid "Screenshot %(n)s"
 msgstr "Screenshot %(n)s"
 
-#: templates/game_detail.html:541
+#: templates/game_detail.html:545
 msgid "Delete screenshot"
 msgstr "Screenshot verwijderen"
 
-#: templates/game_detail.html:545
+#: templates/game_detail.html:549
 msgid "Next screenshots"
 msgstr "Volgende screenshots"
 
-#: templates/game_detail.html:564
+#: templates/game_detail.html:568
 msgid "Also Known As"
 msgstr "Ook bekend als"
 
-#: templates/game_detail.html:568
+#: templates/game_detail.html:572
 #, python-format
 msgid "Source: %(source)s"
 msgstr "Bron: %(source)s"
 
-#: templates/game_detail.html:593
+#: templates/game_detail.html:597
 msgid "Loading recommendations..."
 msgstr "Aanbevelingen laden..."
 
-#: templates/game_detail.html:607
+#: templates/game_detail.html:611
 msgid "Game title to look up"
 msgstr "Gametitel om op te zoeken"
 
-#: templates/game_detail.html:642
+#: templates/game_detail.html:646
 #, python-format
 msgid "%(pct)s%% match"
 msgstr "%(pct)s%% overeenkomst"
 
-#: templates/game_detail.html:643
+#: templates/game_detail.html:647
 #, python-format
 msgid "Players who timed it: %(count)s"
 msgstr "Spelers die het uitspeelden: %(count)s"
 
-#: templates/game_detail.html:684
+#: templates/game_detail.html:688
 msgid "Source:"
 msgstr "Bron:"
 
-#: templates/game_detail.html:687
+#: templates/game_detail.html:691
 msgid "CLZ Games Import (No ROM file)"
 msgstr "CLZ Games Import (geen ROM-bestand)"
 
-#: templates/game_detail.html:689
+#: templates/game_detail.html:693
 msgid "Steam Import (No ROM file)"
 msgstr "Steam-import (geen ROM-bestand)"
 
-#: templates/game_detail.html:691
+#: templates/game_detail.html:695
 msgid "Xbox Import (No ROM file)"
 msgstr "Xbox-import (geen ROM-bestand)"
 
-#: templates/game_detail.html:693
+#: templates/game_detail.html:697
 msgid "PSN Import (No ROM file)"
 msgstr "PSN-import (geen ROM-bestand)"
 
-#: templates/game_detail.html:699
+#: templates/game_detail.html:703
 msgid "Original Title:"
 msgstr "Oorspronkelijke titel:"
 
-#: templates/game_detail.html:705
+#: templates/game_detail.html:709
 msgid "File:"
 msgstr "Bestand:"
 
-#: templates/game_detail.html:707 templates/reports.html:557
+#: templates/game_detail.html:711 templates/reports.html:557
 msgid "Rename ROM file"
 msgstr "ROM-bestand hernoemen"
 
-#: templates/game_detail.html:710
+#: templates/game_detail.html:714
 msgid "Path:"
 msgstr "Pad:"
 
-#: templates/game_detail.html:716
+#: templates/game_detail.html:720
 msgid "Edition:"
 msgstr "Editie:"
 
-#: templates/game_detail.html:723
+#: templates/game_detail.html:727
 msgid "Exclusive:"
 msgstr "Exclusief:"
 
-#: templates/game_detail.html:726
+#: templates/game_detail.html:730
 msgid "Also On:"
 msgstr "Ook op:"
 
-#: templates/game_detail.html:733
+#: templates/game_detail.html:737
 msgid "Modes:"
 msgstr "Modi:"
 
-#: templates/game_detail.html:739
+#: templates/game_detail.html:743
 msgid "Players:"
 msgstr "Spelers:"
 
-#: templates/game_detail.html:745
+#: templates/game_detail.html:749
 msgid "Campaign:"
 msgstr "Campagne:"
 
-#: templates/game_detail.html:751
+#: templates/game_detail.html:755
 msgid "Structure:"
 msgstr "Structuur:"
 
-#: templates/game_detail.html:757
+#: templates/game_detail.html:761
 msgid "Perspective:"
 msgstr "Perspectief:"
 
-#: templates/game_detail.html:763
+#: templates/game_detail.html:767
 msgid "Dimension:"
 msgstr "Dimensie:"
 
-#: templates/game_detail.html:769
+#: templates/game_detail.html:773
 msgid "Save:"
 msgstr "Save:"
 
-#: templates/game_detail.html:775
+#: templates/game_detail.html:779
 msgid "Input:"
 msgstr "Invoer:"
 
-#: templates/game_detail.html:780
+#: templates/game_detail.html:784
 msgid "Scraped:"
 msgstr "Gescraped:"
 
-#: templates/game_detail.html:789
+#: templates/game_detail.html:793
 msgid "Bonus Content"
 msgstr "Bonusinhoud"
 
-#: templates/game_detail.html:808
+#: templates/game_detail.html:812
 msgid "Emulator settings"
 msgstr "Emulatorinstellingen"
 
-#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:818
+#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:822
 #: templates/rom_tools_hub.html:208 templates/versions_review.html:5
 #: templates/versions_review.html:18
 msgid "Regional Versions"
 msgstr "Regionale versies"
 
-#: templates/game_detail.html:826 templates/museum/_parts/facts.html:4
+#: templates/game_detail.html:830 templates/museum/_parts/facts.html:4
 #: templates/museum/_parts/specs.html:9
 msgid "Released"
 msgstr "Uitgebracht"
 
-#: templates/game_detail.html:828
+#: templates/game_detail.html:832
 msgid "File size"
 msgstr "Bestandsgrootte"
 
-#: templates/game_detail.html:829
+#: templates/game_detail.html:833
 msgid "Revision"
 msgstr "Revisie"
 
-#: templates/game_detail.html:830
+#: templates/game_detail.html:834
 msgid "Languages"
 msgstr "Talen"
 
-#: templates/game_detail.html:831
+#: templates/game_detail.html:835
 msgid "Scores"
 msgstr "Scores"
 
-#: templates/game_detail.html:840
+#: templates/game_detail.html:844
 msgid "(this page)"
 msgstr "(deze pagina)"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "Known differences"
 msgstr "Bekende verschillen"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "AI-written"
 msgstr "Door AI geschreven"
 
-#: templates/game_detail.html:859
+#: templates/game_detail.html:863
 msgid "Written by AI from what it knows about these releases. It can be wrong."
 msgstr ""
 "Door AI geschreven op basis van wat het weet over deze releases. Het kan "
 "fout zijn."
 
-#: templates/game_detail.html:861
+#: templates/game_detail.html:865
 msgid "The AI knows of no differences between these versions."
 msgstr "De AI kent geen verschillen tussen deze versies."
 
-#: templates/game_detail.html:864
+#: templates/game_detail.html:868
 msgid "No other regional versions are linked to this game."
 msgstr "Er zijn geen andere regionale versies aan deze game gekoppeld."
 
-#: templates/game_detail.html:869
+#: templates/game_detail.html:873
 msgid "Unlink this version"
 msgstr "Deze versie ontkoppelen"
 
-#: templates/game_detail.html:870
+#: templates/game_detail.html:874
 msgid "Summarise differences with AI"
 msgstr "Verschillen samenvatten met AI"
 
-#: templates/game_detail.html:872
+#: templates/game_detail.html:876
 msgid "Link a version"
 msgstr "Een versie koppelen"
 
-#: templates/game_detail.html:873
+#: templates/game_detail.html:877
 msgid "Link a version: search this system"
 msgstr "Een versie koppelen: zoek in dit systeem"
 
-#: templates/game_detail.html:889 templates/settings_emulators.html:22
+#: templates/game_detail.html:893 templates/settings_emulators.html:22
 #: templates/settings_emulators.html:127
 msgid "Cheats"
 msgstr "Cheats"
 
-#: templates/game_detail.html:896
+#: templates/game_detail.html:900
 msgid "Cheat list"
 msgstr "Cheatlijst"
 
-#: templates/game_detail.html:899
+#: templates/game_detail.html:903
 msgid "Find a cheat"
 msgstr "Cheat zoeken"
 
-#: templates/game_detail.html:911
+#: templates/game_detail.html:915
 msgid "Scrape History"
 msgstr "Scrapegeschiedenis"
 
-#: templates/game_detail.html:938
+#: templates/game_detail.html:942
 msgid "Primary scraper"
 msgstr "Primaire scraper"
 
-#: templates/game_detail.html:940
+#: templates/game_detail.html:944
 msgid "Fallback scraper"
 msgstr "Fallback-scraper"
 
-#: templates/game_detail.html:947
+#: templates/game_detail.html:951
 msgid "Fields filled:"
 msgstr "Ingevulde velden:"
 
-#: templates/game_detail.html:960
+#: templates/game_detail.html:964
 msgid "Still missing:"
 msgstr "Nog ontbrekend:"
 
-#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3751
+#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3755
 msgid "Reset Metadata"
 msgstr "Metadata resetten"
 
-#: templates/game_detail.html:3751
+#: templates/game_detail.html:3755
 msgid ""
 "Reset all metadata including boxart and screenshots? This cannot be "
 "undone."
@@ -9850,23 +9858,23 @@ msgstr ""
 "Alle metadata, inclusief boxart en screenshots, resetten? Dit kan niet "
 "ongedaan worden gemaakt."
 
-#: templates/game_detail.html:3848 templates/game_detail.html:5723
+#: templates/game_detail.html:3852 templates/game_detail.html:5730
 msgid "Session expired — please log in again"
 msgstr "Sessie verlopen — log opnieuw in"
 
-#: templates/game_detail.html:3849 templates/game_detail.html:5726
+#: templates/game_detail.html:3853 templates/game_detail.html:5733
 msgid "Server error — please try again"
 msgstr "Serverfout — probeer het opnieuw"
 
-#: templates/game_detail.html:3868
+#: templates/game_detail.html:3872
 msgid "ROM file renamed successfully!"
 msgstr "ROM-bestand succesvol hernoemd!"
 
-#: templates/game_detail.html:4300
+#: templates/game_detail.html:4304
 msgid "Clear Metadata"
 msgstr "Metadata wissen"
 
-#: templates/game_detail.html:4301
+#: templates/game_detail.html:4305
 msgid ""
 "Clear all metadata including boxart, screenshots, and videos? This cannot"
 " be undone."
@@ -9874,20 +9882,20 @@ msgstr ""
 "Alle metadata, inclusief boxart, screenshots en video's, wissen? Dit kan "
 "niet ongedaan worden gemaakt."
 
-#: templates/game_detail.html:4418
+#: templates/game_detail.html:4425
 msgid "Saved emulator"
 msgstr "Opgeslagen emulator"
 
-#: templates/game_detail.html:4897
+#: templates/game_detail.html:4904
 msgid "Delete Game"
 msgstr "Game verwijderen"
 
-#: templates/game_detail.html:4898
+#: templates/game_detail.html:4905
 #, python-brace-format
 msgid "Are you sure you want to delete \"{title}\" from the database?"
 msgstr "Weet je zeker dat je \"{title}\" uit de database wilt verwijderen?"
 
-#: templates/game_detail.html:4899
+#: templates/game_detail.html:4906
 msgid ""
 "This will remove the game entry from RetroDB but will NOT delete the "
 "actual ROM file."
@@ -9895,52 +9903,52 @@ msgstr ""
 "Hiermee wordt de game uit RetroDB verwijderd, maar het ROM-bestand zelf "
 "wordt NIET verwijderd."
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 msgid "Game Deleted"
 msgstr "Game verwijderd"
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 #, python-brace-format
 msgid "Game \"{title}\" has been removed from the database."
 msgstr "Game \"{title}\" is uit de database verwijderd."
 
-#: templates/game_detail.html:4916
+#: templates/game_detail.html:4923
 msgid "Failed to delete game"
 msgstr "Game verwijderen mislukt"
 
-#: templates/game_detail.html:4920
+#: templates/game_detail.html:4927
 msgid "An error occurred while deleting the game."
 msgstr "Er is een fout opgetreden bij het verwijderen van de game."
 
-#: templates/game_detail.html:4973
+#: templates/game_detail.html:4980
 msgid "Searching all sources..."
 msgstr "Alle bronnen doorzoeken..."
 
-#: templates/game_detail.html:4994
+#: templates/game_detail.html:5001
 #, python-brace-format
 msgid "Search {sources} for metadata and boxart."
 msgstr "Zoek in {sources} naar metadata en boxart."
 
-#: templates/game_detail.html:5125 templates/game_detail.html:5126
+#: templates/game_detail.html:5132 templates/game_detail.html:5133
 msgid "Select for hybrid scraping"
 msgstr "Selecteren voor hybride scrapen"
 
 #: templates/_modals/select_filter_modal.html:29
-#: templates/game_detail.html:5141
+#: templates/game_detail.html:5148
 msgid "Apply"
 msgstr "Toepassen"
 
-#: templates/game_detail.html:5175
+#: templates/game_detail.html:5182
 #, python-brace-format
 msgid "{source} did not answer in time"
 msgstr "{source} heeft niet op tijd geantwoord"
 
-#: templates/game_detail.html:5176
+#: templates/game_detail.html:5183
 #, python-brace-format
 msgid "No {source} results"
 msgstr "Geen resultaten van {source}"
 
-#: templates/game_detail.html:5192
+#: templates/game_detail.html:5199
 #, python-brace-format
 msgid ""
 "No results yet. Still searching when the time ran out: {sources}. Try "
@@ -9949,28 +9957,28 @@ msgstr ""
 "Nog geen resultaten. Deze bronnen zochten nog toen de tijd om was: "
 "{sources}. Probeer het opnieuw."
 
-#: templates/game_detail.html:5195
+#: templates/game_detail.html:5202
 msgid "No results found. Try a different search term."
 msgstr "Geen resultaten gevonden. Probeer een andere zoekterm."
 
-#: templates/game_detail.html:5198
+#: templates/game_detail.html:5205
 msgid "Error searching. Please try again."
 msgstr "Fout bij zoeken. Probeer het opnieuw."
 
-#: templates/game_detail.html:5243
+#: templates/game_detail.html:5250
 msgid "Sort title generated"
 msgstr "Sorteertitel gegenereerd"
 
-#: templates/game_detail.html:5384 templates/game_detail.html:5501
+#: templates/game_detail.html:5391 templates/game_detail.html:5508
 msgid "match"
 msgstr "overeenkomst"
 
-#: templates/game_detail.html:5387
+#: templates/game_detail.html:5394
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "via “{term}”"
 
-#: templates/game_detail.html:5449
+#: templates/game_detail.html:5456
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
@@ -9979,44 +9987,44 @@ msgstr ""
 "Gevonden via alternatieve titel \"{term}\" — HLTB toont deze als "
 "\"{name}\". Controleer dit voordat je opslaat."
 
-#: templates/game_detail.html:5533
+#: templates/game_detail.html:5540
 msgid "Failed to save HLTB data"
 msgstr "HLTB-gegevens opslaan mislukt"
 
-#: templates/game_detail.html:5556 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5563 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "HLTB-gegevens wissen"
 
-#: templates/game_detail.html:5568
+#: templates/game_detail.html:5575
 msgid "Failed to clear HLTB data"
 msgstr "HLTB-gegevens wissen mislukt"
 
-#: templates/game_detail.html:5709
+#: templates/game_detail.html:5716
 msgid "Delete Screenshot"
 msgstr "Screenshot verwijderen"
 
-#: templates/game_detail.html:5710
+#: templates/game_detail.html:5717
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "Weet je zeker dat je deze screenshot wilt verwijderen?"
 
-#: templates/game_detail.html:5754
+#: templates/game_detail.html:5761
 msgid "Screenshot deleted"
 msgstr "Screenshot verwijderd"
 
-#: templates/game_detail.html:5756
+#: templates/game_detail.html:5763
 msgid "Failed to delete screenshot"
 msgstr "Screenshot verwijderen mislukt"
 
-#: templates/game_detail.html:5760
+#: templates/game_detail.html:5767
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "Screenshot verwijderen mislukt: {error}"
 
-#: templates/game_detail.html:5810
+#: templates/game_detail.html:5817
 msgid "No similar games found in library"
 msgstr "Geen vergelijkbare games gevonden in de bibliotheek"
 
-#: templates/game_detail.html:5814
+#: templates/game_detail.html:5821
 msgid "Could not load similar games."
 msgstr "Kon vergelijkbare games niet laden."
 
@@ -14657,7 +14665,7 @@ msgstr "games in je collectie"
 msgid "Refresh RetroAchievements data for this system"
 msgstr "RetroAchievements-gegevens voor dit systeem vernieuwen"
 
-#: templates/system_games.html:167
+#: templates/system_games.html:170
 msgid "No games here yet"
 msgstr "Hier zijn nog geen games"
 
@@ -14733,7 +14741,7 @@ msgstr "Geen systemen gevonden"
 msgid "Scan your ROM library to add systems."
 msgstr "Scan je ROM-bibliotheek om systemen toe te voegen."
 
-#: templates/systems.html:122
+#: templates/systems.html:125
 msgid "System Specifications"
 msgstr "Systeemspecificaties"
 

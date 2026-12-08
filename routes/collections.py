@@ -42,6 +42,21 @@ def _colour_error():
     return error(_('A tag colour is written like #4cc9f0'), 400)
 
 
+# Longest text a tag, list or wish keeps (PASS-59-451): a name fits a line,
+# a description or note a few paragraphs.
+_LINE_MAX, _NOTE_MAX = 200, 4000
+
+
+def _length_error(**fields):
+    """A 422 naming the first field longer than its cap, else None."""
+    for field, value in fields.items():
+        cap = _NOTE_MAX if field in ('description', 'notes') else _LINE_MAX
+        if isinstance(value, str) and len(value) > cap:
+            return error(_('This text is too long (at most %(max)s characters)') % {'max': cap},
+                         422, field=field)
+    return None
+
+
 def _utcnow_iso():
     """Return current UTC time as ISO 8601 string."""
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -179,6 +194,9 @@ def api_create_tag():
     color = _text(data.get('color', '#4cc9f0'))
     if not color or not _COLOUR.match(color):
         return _colour_error()
+    too_long = _length_error(name=name)
+    if too_long:
+        return too_long
 
     # Tag-name uniqueness is per-owner — two users can each have a "Favourites"
     # tag; the schema says the same since migration 039. (Admins still see
@@ -222,6 +240,9 @@ def api_update_tag(tag_id):
     color = _text(data.get('color', tag['color']))
     if not color or not _COLOUR.match(color):
         return _colour_error()
+    too_long = _length_error(name=name)
+    if too_long:
+        return too_long
 
     # Conflict check is scoped to the same owner so two users with the same
     # tag name don't collide on an admin's edit.
@@ -429,6 +450,9 @@ def api_create_list():
     icon = _text(data.get('icon') or '')
     if description is None or icon is None:
         return error(_('A list description and icon are text'), 400)
+    too_long = _length_error(name=name, description=description, icon=icon)
+    if too_long:
+        return too_long
 
     # sort_order is per-owner so two users' lists don't fight for slot 1.
     max_order = query(
@@ -473,6 +497,9 @@ def api_update_list(list_id):
     icon = _text(data.get('icon', lst['icon']) or '')
     if description is None or icon is None:
         return error(_('A list description and icon are text'), 400)
+    too_long = _length_error(name=name, description=description, icon=icon)
+    if too_long:
+        return too_long
     sort_order = data.get('sort_order', lst['sort_order'])
     if not isinstance(sort_order, int) or isinstance(sort_order, bool):
         return error(_('A list position is a whole number'), 400)
@@ -658,6 +685,9 @@ def api_add_to_wishlist():
     # Validate priority range
     if not isinstance(priority, int) or priority < 1 or priority > 5:
         return error(_('Priority must be an integer between 1 and 5'), 400)
+    too_long = _length_error(title=title, system_name=system_name, notes=notes)
+    if too_long:
+        return too_long
 
     # Validate system_id (if provided) resolves to a real system
     if system_id is not None:
@@ -727,6 +757,9 @@ def api_update_wishlist_item(item_id):
 
     if not isinstance(priority, int) or priority < 1 or priority > 5:
         return error(_('Priority must be an integer between 1 and 5'), 400)
+    too_long = _length_error(title=title, system_name=system_name, notes=notes)
+    if too_long:
+        return too_long
 
     # The same per-owner duplicate check adding a wish makes.
     if title.lower() != (item['title'] or '').lower():

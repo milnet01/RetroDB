@@ -11,6 +11,10 @@ const BulkEditController = (function() {
 
     let gameIds = [];
     let _abortController = null;
+    // Each open, and each close, takes a new number; an open whose options
+    // finish loading after a newer open or a close stops there, so a double
+    // click shows the window and its focus trap once (PASS-59-454).
+    let _openSeq = 0;
 
     /**
      * Open the bulk edit modal with the given game IDs
@@ -23,6 +27,7 @@ const BulkEditController = (function() {
         }
 
         gameIds = ids;
+        const openSeq = ++_openSeq;
 
         // Abort any in-flight dropdown fetches from a previous open
         if (_abortController) _abortController.abort();
@@ -50,6 +55,7 @@ const BulkEditController = (function() {
             loadPerspectiveOptions(),
             loadDimensionOptions()
         ]);
+        if (openSeq !== _openSeq) return;
 
         // Show modal
         modal.classList.add('active');
@@ -296,6 +302,7 @@ const BulkEditController = (function() {
         const modal = document.getElementById('bulkEditModal');
         if (modal) modal.classList.remove('active');
         gameIds = [];
+        _openSeq++;
         if (_abortController) {
             _abortController.abort();
             _abortController = null;

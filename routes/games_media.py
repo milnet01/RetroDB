@@ -82,7 +82,7 @@ def api_rename_rom(game_id):
     # path separators), and safe_filename failure is the single canonical
     # reject path.
     if safe_filename(new_filename) is None:
-        return error(_('Invalid filename'), 400)
+        return error(_('Invalid filename'), 422, field='new_filename')
 
     game = query("SELECT id, title, rom_path FROM games WHERE id = ?", (game_id,), one=True)
     if not game:
@@ -91,7 +91,8 @@ def api_rename_rom(game_id):
     old_path = game['rom_path']
 
     if not os.path.exists(old_path):
-        return error(_('ROM file not found on disk: %(path)s') % {'path': old_path}, 404)
+        logger.warning("rename_rom: file missing on disk game_id=%s path=%s", game_id, old_path)
+        return error(_('ROM file not found on disk'), 404)
 
     # PASS-59-237 — a sheet finds its tracks by name.
     if sheets_naming(old_path):

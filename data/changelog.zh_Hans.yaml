@@ -71,6 +71,15 @@
     label: "如果你重命名 PlayStation 奖杯组，之后的同步会保留你的名称（包括主集），而 Sony 更改的组名现在会更新。重复查找器在没有删除任何文件时不再把一次运行标为“文件已删除”，它说明无法删除某个文件的原因也已翻译"
     en: "If you rename a PlayStation trophy group, later syncs keep your name, the main set's included, while a group name Sony changes now updates. Duplicate Finder no longer titles a run Files Deleted when nothing was deleted, and its reasons for a file it could not delete are translated"
   - type: fix
+    label: "尚未抓取的游戏，其页面现在也有“编辑”按钮，你可以在抓取之前编辑它、导入它的 3D 盒子或选择它的模拟器。对你来说只会失败的按钮已被隐藏：只读用户不再在游戏库和主机页面看到“选择”，也不再在游戏页面看到“编辑”，只有管理员才能看到“扫描游戏库”"
+    en: "A game you have not scraped yet now has an Edit button on its page, so you can edit it, import its 3D box or choose its emulator before scraping. Buttons that would only fail for you are hidden: viewers no longer see Select on the Library and console pages, or Edit on a game page, and only admins see Scan Library"
+  - type: fix
+    label: "编辑窗口的表现更好了。保存时关闭它不再显示错误的报错，How Long to Beat 的迟到回复不再显示在另一款游戏下面，双击“编辑所选”不再卡住键盘，未知的战役模式显示为“未知”而不是“否”。排序标题按钮现在会像抓取一样，把 The、A 或 An 留在你的标题原有的位置，因此你的“冠词位置”设置对两者都有效。从搜索打开游戏库时会保留你选择的排序方式"
+    en: "The Edit window behaves better. Closing it while it saves no longer shows a false error, a slow How Long to Beat answer no longer shows under a different game, double-clicking Edit Selected no longer traps the keyboard, and an unknown Campaign Mode shows as Unknown instead of No. The sort-title button now leaves The, A or An where your title has it, as scraping does, so your Article placement setting decides for both. Opening the Library from a search keeps your chosen sort order"
+  - type: fix
+    label: "在游戏页面上，编辑窗口中类型、游戏结构、视角、维度和模式的选项现在以你的语言显示，仪表盘上的类型也是如此，褒贬不一的评价的分数徽章会跟随你的主题。标签、列表和愿望单的文字现在有长度限制，CLZ 的 PDF 导入在文件读取耗时过长时会带着提示停止"
+    en: "On a game page, the Edit window's choices for genre, game structure, perspective, dimension and modes now show in your language, as do genres on the Dashboard, and the score badge for mixed reviews follows your theme. Tag, list and wishlist text now has a length limit, and a CLZ PDF import stops with a message when the file takes too long to read"
+  - type: fix
     label: "How Long to Beat 查询现在会先找适用于你主机的版本，再找年份最接近的版本。PlayStation 2 版 Altered Beast 以前拿到的是 1988 年街机版的时长，因为该网站以另一个名字 Project Altered Beast 收录 PS2 版；现在 RetroDB 也会读取这些别名。如果有多款同名游戏且没有一款属于你的主机，你可以从列表中选出正确的一款。在 ROM 工具的 HLTB 审核页面上，新的“其他匹配”按钮也会为在那里等待的游戏显示同一个列表。在游戏自己的奖杯页面上，匹配度不再总是显示为 100%，保存后也会保留指向 How Long to Beat 的链接"
     en: "How Long to Beat lookups now find the version of a game for your console, then the one from the nearest year. Altered Beast on PlayStation 2 used to get the 1988 arcade game's times, because the site lists the PS2 game under another name, Project Altered Beast; RetroDB now reads those other names too. When several games share the name and none is on your console, you pick the right one from a list. On a game's own trophies page a match no longer always shows as 100%, and saving it keeps its link to How Long to Beat"
   - type: feature

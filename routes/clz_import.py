@@ -9,6 +9,7 @@ from flask_babel import gettext as _
 import os
 import re
 import tempfile
+import time
 import logging
 from datetime import datetime, timezone
 
@@ -291,6 +292,10 @@ def api_clz_parse():
     # and subsequently in SQLite inserts.
     MAX_CELL_LEN = getattr(config, 'CLZ_PDF_MAX_CELL_BYTES', 4096)
     MAX_GAMES = getattr(config, 'CLZ_PDF_MAX_GAMES', 50_000)
+    # PASS-59-451: page and size caps still let one crafted page keep the
+    # worker busy, so the whole read also has a time budget. It is checked
+    # between pages, so one slow page can still run past it.
+    deadline = time.monotonic() + getattr(config, 'CLZ_PDF_MAX_SECONDS', 120)
     try:
         with pdfplumber.open(tmp_path) as pdf:
             if len(pdf.pages) > max_pages:
@@ -302,6 +307,9 @@ def api_clz_parse():
             persistent_col_map = None
 
             for page_num, page in enumerate(pdf.pages):
+                if time.monotonic() > deadline:
+                    return error(_('This PDF takes too long to read. Export a smaller one from CLZ.'),
+                                 422, field='file')
                 # Extract tables from the page
                 tables = page.extract_tables()
 

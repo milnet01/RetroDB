@@ -422,7 +422,7 @@
                     <td class="game-row-genre">
                         {% if game.genre %}
                             {% for tag in game.genre.split(',')[:2] %}
-                                <span class="genre-tag">{{ tag.strip() }}</span>
+                                <span class="genre-tag">{{ display_field_value('genre', tag.strip()) }}</span>
                             {% endfor %}
                         {% else %}
                             <span class="text-muted">—</span>

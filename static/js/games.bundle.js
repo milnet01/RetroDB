@@ -533,6 +533,7 @@ const BulkEditController = (function() {
 
     let gameIds = [];
     let _abortController = null;
+    let _openSeq = 0;
 
     /**
      * Open the bulk edit modal with the given game IDs
@@ -545,6 +546,7 @@ const BulkEditController = (function() {
         }
 
         gameIds = ids;
+        const openSeq = ++_openSeq;
 
         if (_abortController) _abortController.abort();
         _abortController = new AbortController();
@@ -565,6 +567,7 @@ const BulkEditController = (function() {
             loadPerspectiveOptions(),
             loadDimensionOptions()
         ]);
+        if (openSeq !== _openSeq) return;
 
         modal.classList.add('active');
         if (window.ModalFocusTrap) {
@@ -797,6 +800,7 @@ const BulkEditController = (function() {
         const modal = document.getElementById('bulkEditModal');
         if (modal) modal.classList.remove('active');
         gameIds = [];
+        _openSeq++;
         if (_abortController) {
             _abortController.abort();
             _abortController = null;
@@ -1578,13 +1582,15 @@ const HLTBManager = {
         if (resultDiv) resultDiv.style.display = 'none';
         if (errorDiv) errorDiv.style.display = 'none';
 
+        const askedFor = ctx.gameId;
         API.post('/api/hltb/search', {
             query: query,
             system_folder: ctx.systemFolder || '',
             year: ctx.year || '',
-            game_id: ctx.gameId || null
+            game_id: askedFor || null
         })
         .then(data => {
+            if (ctx.gameId !== askedFor) return;
             if (searchingDiv) searchingDiv.style.display = 'none';
             if (btn) {
                 btn.disabled = false;
@@ -2130,18 +2136,7 @@ const GameEditModal = {
 
         if (!titleField.value) return;
 
-        let sortTitle = titleField.value.trim();
-
-        const articles = ['the ', 'a ', 'an '];
-        const lowerTitle = sortTitle.toLowerCase();
-        for (const article of articles) {
-            if (lowerTitle.startsWith(article)) {
-                sortTitle = sortTitle.substring(article.length);
-                break;
-            }
-        }
-
-        sortTitle = sortTitleFor(sortTitle);
+        const sortTitle = sortTitleFor(titleField.value.trim());
 
         sortTitleField.value = sortTitle;
     },
@@ -2151,6 +2146,7 @@ const GameEditModal = {
      */
     save() {
         if (!this.currentData) return;
+        const game = this.currentData;
 
         const formData = {
             title: document.getElementById('gemTitle_field').value.trim(),
@@ -2191,13 +2187,13 @@ const GameEditModal = {
         saveBtn.innerHTML = `<span class="btn-icon">⏳</span> ${t('Saving...')}`;
         saveBtn.disabled = true;
 
-        API.post(`/api/game/${this.currentData.id}/edit`, formData)
+        API.post(`/api/game/${game.id}/edit`, formData)
         .then(data => {
             saveBtn.innerHTML = originalText;
             saveBtn.disabled = false;
 
             if (data.success) {
-                GameDetailModal.cache.delete(this.currentData.id);
+                GameDetailModal.cache.delete(game.id);
 
                 document.getElementById('gdmTitle').textContent = formData.title;
                 document.getElementById('gdmDeveloper').textContent = formData.developer || '-';
@@ -2211,10 +2207,10 @@ const GameEditModal = {
 
                 const ratingsEl = document.getElementById('gdmRatings');
                 ratingsEl.innerHTML = _buildAgeRatingBadgesHtml(formData)
-                    + _buildScoreBadgesHtml(this.currentData);
+                    + _buildScoreBadgesHtml(game);
 
                 if (typeof AllGamesController !== 'undefined' && AllGamesController.refreshCards) {
-                    AllGamesController.refreshCards(this.currentData.id);
+                    AllGamesController.refreshCards(game.id);
                 }
 
                 this.close();
@@ -2763,8 +2759,8 @@ const GameEditModal = {
             label.textContent = t('No');
         } else {
             toggle.checked = false;
-            toggle.indeterminate = false;
-            label.textContent = t('No');
+            toggle.indeterminate = true;
+            label.textContent = t('Unknown');
         }
     },
 

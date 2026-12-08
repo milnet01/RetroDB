@@ -61,9 +61,12 @@
             <button type="button" class="filter-btn filters-toggle-btn" data-on-click="toggleFilterButtons" id="filtersToggleBtn" aria-expanded="false" aria-controls="filterButtons">
                 <span class="filter-icon">🎛️</span> {{ _('Filters') }}
             </button>
+            {# Select only leads to editing and scraping (PASS-59-456). #}
+            {% if has_permission('edit') %}
             <button type="button" class="filter-btn bulk-btn" data-on-click="toggleBulkMode" id="bulkModeBtn" aria-pressed="false">
                 <span class="filter-icon">☑️</span> {{ _('Select') }}
             </button>
+            {% endif %}
         </div>
     </div>
 

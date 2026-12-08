@@ -130,6 +130,10 @@
             <span class="btn-icon">🗑️</span>
             {{ _('Clear') }}
         </button>
+        {% endif %}
+        {# Edit holds Import 3D box and the emulator choice, which an
+           unscraped game needs too (PASS-59-668). #}
+        {% if has_perm('edit') %}
         <button type="button" class="btn btn-secondary" data-on-click="openEditModal">
             <span class="btn-icon">✏️</span>
             {{ _('Edit') }}
@@ -1072,8 +1076,8 @@
 }
 
 .score-badge.score-mixed {
-    border-color: #eab308;
-    color: #eab308;
+    border-color: var(--neon-orange);
+    color: var(--neon-orange);
 }
 
 .critic-score {
@@ -3960,7 +3964,7 @@ function loadGameStructureDropdown() {
                     if (!selectedGameStructures.includes(structureValue)) {
                         const opt = document.createElement('option');
                         opt.value = structureValue;
-                        opt.textContent = structureValue;
+                        opt.textContent = tField(structureValue);
                         dropdown.appendChild(opt);
                     }
                 });
@@ -4151,7 +4155,7 @@ function loadPerspectiveDropdown() {
                     if (!selectedPerspectives.includes(perspectiveValue)) {
                         const opt = document.createElement('option');
                         opt.value = perspectiveValue;
-                        opt.textContent = perspectiveValue;
+                        opt.textContent = tField(perspectiveValue);
                         dropdown.appendChild(opt);
                     }
                 });
@@ -4232,7 +4236,7 @@ function loadDimensionDropdown() {
                     if (!selectedDimensions.includes(dimensionValue)) {
                         const opt = document.createElement('option');
                         opt.value = dimensionValue;
-                        opt.textContent = dimensionValue;
+                        opt.textContent = tField(dimensionValue);
                         dropdown.appendChild(opt);
                     }
                 });
@@ -4519,7 +4523,7 @@ function loadGenreDropdown() {
                     if (!selectedGenres.includes(genreValue)) {
                         const opt = document.createElement('option');
                         opt.value = genreValue;
-                        opt.textContent = genreValue;
+                        opt.textContent = tField(genreValue);
                         dropdown.appendChild(opt);
                     }
                 });
@@ -4604,7 +4608,7 @@ function loadModesDropdown() {
                     if (!selectedModes.includes(modeValue)) {
                         const opt = document.createElement('option');
                         opt.value = modeValue;
-                        opt.textContent = modeValue;
+                        opt.textContent = tField(modeValue);
                         dropdown.appendChild(opt);
                     }
                 });

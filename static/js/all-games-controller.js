@@ -304,12 +304,14 @@ const AllGamesController = (function() {
             filters.search = urlSearch;
             searchInput.value = urlSearch;
             history.replaceState(null, '', window.location.pathname);
+            keepSavedSort();
             saveState();
         } else if (urlParams.get('no_boxart') === '1') {
             for (const k of Object.keys(filters)) delete filters[k];
             for (const k of Object.keys(excludeFilters)) delete excludeFilters[k];
             filters.no_boxart = '1';
             history.replaceState(null, '', window.location.pathname);
+            keepSavedSort();
             saveState();
         } else {
             restoreState();
@@ -1628,6 +1630,20 @@ const AllGamesController = (function() {
         } catch (e) { /* ignore */ }
     }
 
+    function applySort(sort) {
+        const ss = document.getElementById('gamesSort');
+        // An unknown saved value leaves the select on Name; follow it
+        if (ss) { ss.value = sort; sortOrder = ss.value || 'name'; ss.value = sortOrder; }
+        updateAlphabetVisibility();
+    }
+
+    // A ?q= or ?no_boxart visit replaces the saved filters but keeps the
+    // saved sort (PASS-59-454).
+    function keepSavedSort() {
+        const state = safeParseJSON(getStateKey(), null, sessionStorage);
+        if (state && state.sort) applySort(state.sort);
+    }
+
     function restoreState() {
         try {
             // Pass 36.5 — route through safeParseJSON so a corrupt entry
@@ -1674,12 +1690,7 @@ const AllGamesController = (function() {
                 updateFilterDisplay();
             }
 
-            if (state.sort) {
-                const ss = document.getElementById('gamesSort');
-                // An unknown saved value leaves the select on Name; follow it
-                if (ss) { ss.value = state.sort; sortOrder = ss.value || 'name'; ss.value = sortOrder; }
-                updateAlphabetVisibility();
-            }
+            if (state.sort) applySort(state.sort);
 
             // Restore scroll after data loads
             if (state.scrollY) {

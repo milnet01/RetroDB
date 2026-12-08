@@ -119,6 +119,10 @@ def normalize_game_edit(payload):
 
     # release_date — accept slashes; a year, or a year and month, is kept as
     # scrapers store it when that is all a source knows (PASS-59-164).
+    # A non-text value (only a hand-made JSON body sends one) is invalid
+    # like a bad date, not a 500 (PASS-59-448).
+    if out.get('release_date') and not isinstance(out['release_date'], str):
+        out['release_date'] = None
     if out.get('release_date'):
         rd = out['release_date'].replace('/', '-')
         fmt = {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}.get(len(rd))
@@ -139,6 +143,8 @@ def normalize_game_edit(payload):
         out['units_sold'] = parse_units_sold(out['units_sold'])
 
     # similar_games — re-join with single space after comma, drop empties.
+    if out.get('similar_games') and not isinstance(out['similar_games'], str):
+        out['similar_games'] = None
     if out.get('similar_games'):
         out['similar_games'] = ', '.join(
             part.strip() for part in out['similar_games'].split(',')

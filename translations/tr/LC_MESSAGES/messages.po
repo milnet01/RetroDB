@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:35+0200\n"
+"POT-Creation-Date: 2026-12-08 13:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -163,8 +163,8 @@ msgstr "Kurulum zaten tamamlandı"
 msgid "Permission denied"
 msgstr "İzin reddedildi"
 
-#: app.py:1813 routes/collections.py:209 routes/collections.py:290
-#: routes/collections.py:459 routes/collections.py:709
+#: app.py:1813 routes/collections.py:227 routes/collections.py:311
+#: routes/collections.py:483 routes/collections.py:739
 msgid "No data provided"
 msgstr "Veri sağlanmadı"
 
@@ -205,13 +205,13 @@ msgstr "Sistem bulunamadı veya başarım içeren oyunu yok"
 
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
+#: routes/cheats.py:51 routes/collections.py:316 routes/collections.py:585
 #: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
 #: routes/games.py:988 routes/games.py:1107 routes/games.py:1197
 #: routes/games.py:1362 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:228
-#: routes/games_media.py:261 routes/launch.py:274 routes/reports.py:740
-#: routes/reports.py:886 routes/trophies.py:1364 services/cheats.py:1063
+#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/games_media.py:262 routes/launch.py:274 routes/reports.py:740
+#: routes/reports.py:886 routes/trophies.py:1363 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
 msgstr "Oyun bulunamadı"
@@ -277,27 +277,27 @@ msgstr "Oyun Açıklaması"
 #: templates/_bulk_edit_modal.html:36 templates/_bulk_edit_modal.html:44
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
 #: templates/_settings_tabs/data.html:98 templates/achievement_game.html:241
-#: templates/all_games.html:72 templates/analytics.html:536
+#: templates/all_games.html:75 templates/analytics.html:536
 #: templates/analytics.html:2516 templates/base.html:944
 #: templates/base.html:1157 templates/compare_games.html:73
-#: templates/dashboard.html:390 templates/game_detail.html:351
+#: templates/dashboard.html:390 templates/game_detail.html:355
 #: templates/local_trophy_detail.html:100 templates/psn_trophy_detail.html:96
 #: templates/psn_trophy_detail.html:264 templates/reports.html:1182
 #: templates/settings.html:1394 templates/steam_achievement_game.html:178
-#: templates/system_games.html:63 templates/xbox_achievement_game.html:171
+#: templates/system_games.html:66 templates/xbox_achievement_game.html:171
 msgid "Genre"
 msgstr "Tür"
 
 #: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:790
 #: templates/_bulk_edit_modal.html:67 templates/_bulk_edit_modal.html:72
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
-#: templates/achievement_game.html:87 templates/all_games.html:81
+#: templates/achievement_game.html:87 templates/all_games.html:84
 #: templates/analytics.html:537 templates/analytics.html:2516
 #: templates/base.html:942 templates/base.html:1143
-#: templates/compare_games.html:70 templates/game_detail.html:341
+#: templates/compare_games.html:70 templates/game_detail.html:345
 #: templates/local_trophy_detail.html:94 templates/psn_trophy_detail.html:90
 #: templates/reports.html:1182 templates/settings.html:1393
-#: templates/steam_achievement_game.html:84 templates/system_games.html:72
+#: templates/steam_achievement_game.html:84 templates/system_games.html:75
 #: templates/xbox_achievement_game.html:73
 msgid "Developer"
 msgstr "Geliştirici"
@@ -305,14 +305,14 @@ msgstr "Geliştirici"
 #: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1032
 #: templates/_bulk_edit_modal.html:53 templates/_bulk_edit_modal.html:58
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
-#: templates/achievement_game.html:81 templates/all_games.html:78
+#: templates/achievement_game.html:81 templates/all_games.html:81
 #: templates/analytics.html:538 templates/analytics.html:2516
 #: templates/base.html:943 templates/base.html:1139
-#: templates/compare_games.html:71 templates/game_detail.html:331
-#: templates/game_detail.html:827 templates/local_trophy_detail.html:88
+#: templates/compare_games.html:71 templates/game_detail.html:335
+#: templates/game_detail.html:831 templates/local_trophy_detail.html:88
 #: templates/psn_trophy_detail.html:84 templates/reports.html:1182
 #: templates/settings.html:1392 templates/steam_achievement_game.html:78
-#: templates/system_games.html:69 templates/xbox_achievement_game.html:67
+#: templates/system_games.html:72 templates/xbox_achievement_game.html:67
 msgid "Publisher"
 msgstr "Yayıncı"
 
@@ -324,7 +324,7 @@ msgid "Release Date"
 msgstr "Çıkış Tarihi"
 
 #: routes/ai_fill_bulk.py:43 templates/base.html:946
-#: templates/game_detail.html:369
+#: templates/game_detail.html:373
 msgid "Release dates"
 msgstr "Çıkış tarihleri"
 
@@ -335,9 +335,9 @@ msgstr "Satılan kopya"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:115
 #: templates/_modals/edit_modal.html:142 templates/achievement_game.html:271
-#: templates/all_games.html:84 templates/base.html:1173
-#: templates/compare_games.html:76 templates/game_detail.html:270
-#: templates/system_games.html:75
+#: templates/all_games.html:87 templates/base.html:1173
+#: templates/compare_games.html:76 templates/game_detail.html:274
+#: templates/system_games.html:78
 msgid "Players"
 msgstr "Oyuncular"
 
@@ -349,7 +349,7 @@ msgstr "Oynanış Modları"
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:109
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
 #: templates/analytics.html:2516 templates/base.html:1130
-#: templates/compare_games.html:75 templates/game_detail.html:824
+#: templates/compare_games.html:75 templates/game_detail.html:828
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1390
 msgid "Region"
@@ -362,7 +362,7 @@ msgstr "Seri / Franchise"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
 #: templates/base.html:1108 templates/compare_games.html:96
-#: templates/game_detail.html:584
+#: templates/game_detail.html:588
 msgid "Similar Games"
 msgstr "Benzer Oyunlar"
 
@@ -390,17 +390,17 @@ msgstr "Oyun Yapısı"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:138
 #: templates/_bulk_edit_modal.html:145 templates/_modals/edit_modal.html:172
-#: templates/_settings_tabs/data.html:41 templates/all_games.html:87
+#: templates/_settings_tabs/data.html:41 templates/all_games.html:90
 #: templates/analytics.html:200 templates/base.html:1185
-#: templates/compare_games.html:78 templates/system_games.html:78
+#: templates/compare_games.html:78 templates/system_games.html:81
 msgid "Perspective"
 msgstr "Bakış Açısı"
 
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:154
 #: templates/_bulk_edit_modal.html:161 templates/_modals/edit_modal.html:183
-#: templates/_settings_tabs/data.html:51 templates/all_games.html:90
+#: templates/_settings_tabs/data.html:51 templates/all_games.html:93
 #: templates/analytics.html:208 templates/base.html:1193
-#: templates/compare_games.html:79 templates/system_games.html:81
+#: templates/compare_games.html:79 templates/system_games.html:84
 msgid "Dimension"
 msgstr "Boyut"
 
@@ -617,9 +617,9 @@ msgstr "Bonus disk, yalnızca bir seviye olacak şekilde bir ana Oyun'a bağlan�
 #: routes/settings.py:449 routes/settings.py:531 routes/settings.py:560
 #: routes/settings.py:604 routes/settings.py:617 routes/settings.py:653
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:585 routes/trophies.py:783 routes/trophies.py:831
-#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
-#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
+#: routes/trophies.py:584 routes/trophies.py:782 routes/trophies.py:830
+#: routes/trophies.py:1630 routes/trophies.py:1654 routes/trophies.py:1699
+#: routes/trophies.py:1727 routes/trophies.py:1769 routes/trophies.py:1836
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Bir dahili hata oluştu"
@@ -671,7 +671,7 @@ msgstr "Böyle bir hile paketi yok."
 msgid "Enter a folder to import."
 msgstr "İçe aktarılacak bir klasör girin."
 
-#: routes/clz_import.py:255
+#: routes/clz_import.py:256
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -679,29 +679,35 @@ msgstr ""
 "pdfplumber modülü kurulu değil. Lütfen çalıştırın: pip install pdfplumber"
 " --break-system-packages"
 
-#: routes/clz_import.py:260
+#: routes/clz_import.py:261
 msgid "No file uploaded"
 msgstr "Dosya yüklenmedi"
 
-#: routes/clz_import.py:264
+#: routes/clz_import.py:265
 msgid "File must be a PDF"
 msgstr "Dosya bir PDF olmalıdır"
 
-#: routes/clz_import.py:271
+#: routes/clz_import.py:272
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "Dosya çok büyük (%(size)sMB). Maksimum boyut 50MB'dir"
 
-#: routes/clz_import.py:274
+#: routes/clz_import.py:275
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "Geçersiz PDF dosyası (hatalı sihirli baytlar)"
 
-#: routes/clz_import.py:298
+#: routes/clz_import.py:302
 #, python-format
 msgid "PDF has %(pages)s pages; maximum is %(max)s."
 msgstr "PDF %(pages)s sayfa içeriyor; maksimum %(max)s."
 
-#: routes/clz_import.py:554
+#: routes/clz_import.py:310
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr ""
+"Bu PDF'in okunması çok uzun sürüyor. CLZ'den daha küçük bir tane dışa "
+"aktarın."
+
+#: routes/clz_import.py:561
 msgid "No games to import"
 msgstr "İçe aktarılacak oyun yok"
 
@@ -709,83 +715,88 @@ msgstr "İçe aktarılacak oyun yok"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "Etiket rengi #4cc9f0 gibi yazılır"
 
-#: routes/collections.py:116 routes/collections.py:467
-#: routes/collections.py:502 routes/collections.py:524
-#: routes/collections.py:554 routes/collections.py:593
+#: routes/collections.py:55
+#, python-format
+msgid "This text is too long (at most %(max)s characters)"
+msgstr "Bu metin çok uzun (en fazla %(max)s karakter)"
+
+#: routes/collections.py:131 routes/collections.py:491
+#: routes/collections.py:529 routes/collections.py:551
+#: routes/collections.py:581 routes/collections.py:620
 msgid "List not found"
 msgstr "Liste bulunamadı"
 
-#: routes/collections.py:176 routes/collections.py:221
+#: routes/collections.py:191 routes/collections.py:239
 msgid "Tag name is required"
 msgstr "Etiket adı gerekli"
 
-#: routes/collections.py:192 routes/collections.py:234
+#: routes/collections.py:210 routes/collections.py:255
 msgid "A tag with that name already exists"
 msgstr "Bu isimde bir etiket zaten mevcut"
 
-#: routes/collections.py:217 routes/collections.py:252
-#: routes/collections.py:313 routes/collections.py:378
+#: routes/collections.py:235 routes/collections.py:273
+#: routes/collections.py:334 routes/collections.py:399
 msgid "Tag not found"
 msgstr "Etiket bulunamadı"
 
-#: routes/collections.py:301
+#: routes/collections.py:322
 msgid "Either tag_id or tag_name is required"
 msgstr "tag_id veya tag_name gereklidir"
 
-#: routes/collections.py:357
+#: routes/collections.py:378
 msgid "Tag is not assigned to this game"
 msgstr "Etiket bu oyuna atanmamış"
 
-#: routes/collections.py:425 routes/collections.py:471
+#: routes/collections.py:446 routes/collections.py:495
 msgid "List name is required"
 msgstr "Liste adı gerekli"
 
-#: routes/collections.py:431 routes/collections.py:475
+#: routes/collections.py:452 routes/collections.py:499
 msgid "A list description and icon are text"
 msgstr "Liste açıklaması ve simgesi metindir"
 
-#: routes/collections.py:478
+#: routes/collections.py:505
 msgid "A list position is a whole number"
 msgstr "Liste konumu bir tam sayıdır"
 
-#: routes/collections.py:544
+#: routes/collections.py:571
 msgid "game_id is required"
 msgstr "game_id gerekli"
 
-#: routes/collections.py:600
+#: routes/collections.py:627
 msgid "Game is not in this list"
 msgstr "Oyun bu listede değil"
 
-#: routes/collections.py:645 routes/collections.py:721
+#: routes/collections.py:672 routes/collections.py:751
 msgid "Title is required"
 msgstr "Başlık gerekli"
 
-#: routes/collections.py:656
+#: routes/collections.py:683
 msgid "Scraping needs editor or admin rights"
 msgstr "Scrape işlemi için editör veya yönetici yetkisi gerekir"
 
-#: routes/collections.py:660 routes/collections.py:729
+#: routes/collections.py:687 routes/collections.py:759
 msgid "Priority must be an integer between 1 and 5"
 msgstr "Öncelik 1 ile 5 arasında bir tamsayı olmalıdır"
 
-#: routes/collections.py:665 routes/collections.py:743
+#: routes/collections.py:695 routes/collections.py:776
 msgid "system_id must be an integer"
 msgstr "system_id bir tamsayı olmalıdır"
 
-#: routes/collections.py:668 routes/collections.py:746
+#: routes/collections.py:698 routes/collections.py:779
 msgid "Unknown system_id"
 msgstr "Bilinmeyen system_id"
 
-#: routes/collections.py:679 routes/collections.py:738
+#: routes/collections.py:709 routes/collections.py:771
 msgid "This game is already on your wishlist"
 msgstr "Bu oyun zaten istek listenizde"
 
-#: routes/collections.py:717 routes/collections.py:773
-#: routes/collections.py:796
+#: routes/collections.py:747 routes/collections.py:806
+#: routes/collections.py:829
 msgid "Wishlist item not found"
 msgstr "İstek listesi öğesi bulunamadı"
 
-#: routes/collections.py:830
+#: routes/collections.py:863
 msgid "A scrape of these wishlist items is already running."
 msgstr "Bu istek listesi öğeleri zaten kazınıyor."
 
@@ -934,7 +945,7 @@ msgstr "Güncellenecek alan yok"
 
 #: routes/games.py:1281 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1919 templates/game_imports.html:615
+#: routes/trophies.py:1918 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Oyun seçilmedi"
@@ -991,12 +1002,11 @@ msgstr "Dosya adı sağlanmadı"
 msgid "Invalid filename"
 msgstr "Geçersiz dosya adı"
 
-#: routes/games_media.py:94
-#, python-format
-msgid "ROM file not found on disk: %(path)s"
-msgstr "ROM dosyası diskte bulunamadı: %(path)s"
+#: routes/games_media.py:95
+msgid "ROM file not found on disk"
+msgstr "ROM dosyası diskte bulunamadı"
 
-#: routes/games_media.py:98 routes/reports.py:771 routes/reports.py:901
+#: routes/games_media.py:99 routes/reports.py:771 routes/reports.py:901
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1005,78 +1015,78 @@ msgstr ""
 "adlandırmak o diski bozar. Bunun yerine .cue veya .gdi dosyasını yeniden "
 "adlandırın."
 
-#: routes/games_media.py:113 routes/reports.py:780 routes/reports.py:972
+#: routes/games_media.py:114 routes/reports.py:780 routes/reports.py:972
 msgid "Destination is outside the configured ROM root"
 msgstr "Hedef, yapılandırılmış ROM kök dizininin dışında"
 
-#: routes/games_media.py:117 routes/reports.py:784
+#: routes/games_media.py:118 routes/reports.py:784
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Yeniden adlandırılamıyor: %(reason)s"
 
-#: routes/games_media.py:122 routes/reports.py:790 routes/reports.py:978
+#: routes/games_media.py:123 routes/reports.py:790 routes/reports.py:978
 msgid "A file with that name already exists"
 msgstr "Bu isimde bir dosya zaten mevcut"
 
-#: routes/games_media.py:129 routes/games_media.py:138 routes/reports.py:848
+#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:848
 #: routes/reports.py:1026
 msgid "Failed to rename file"
 msgstr "Dosya yeniden adlandırılamadı"
 
-#: routes/games_media.py:156
+#: routes/games_media.py:157
 msgid "No screenshot specified"
 msgstr "Ekran görüntüsü belirtilmedi"
 
-#: routes/games_media.py:159
+#: routes/games_media.py:160
 msgid "Invalid screenshot filename"
 msgstr "Geçersiz ekran görüntüsü dosya adı"
 
-#: routes/games_media.py:169
+#: routes/games_media.py:170
 msgid "Screenshot not found"
 msgstr "Ekran görüntüsü bulunamadı"
 
-#: routes/games_media.py:219 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "Slipcase'in kaydettiği .box.json dosyasını resimleriyle birlikte seçin."
 
-#: routes/games_media.py:220
+#: routes/games_media.py:221
 msgid "Pick only one .box.json file at a time."
 msgstr "Bir seferde yalnızca bir .box.json dosyası seçin."
 
-#: routes/games_media.py:221
+#: routes/games_media.py:222
 msgid "The .box.json file could not be read."
 msgstr ".box.json dosyası okunamadı."
 
-#: routes/games_media.py:222
+#: routes/games_media.py:223
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Bu, RetroDB'nin okuyabileceği bir Slipcase kutu dosyası değil."
 
-#: routes/games_media.py:223
+#: routes/games_media.py:224
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Kutu dosyası, RetroDB'nin açmayacağı bir resmi gösteriyor."
 
-#: routes/games_media.py:224
+#: routes/games_media.py:225
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "Kutu dosyasının ihtiyaç duyduğu bazı resimler seçilmedi: %(names)s"
 
-#: routes/games_media.py:226
+#: routes/games_media.py:227
 msgid "A picture is larger than 10 MB."
 msgstr "Bir resim 10 MB'tan büyük."
 
-#: routes/games_media.py:227
+#: routes/games_media.py:228
 msgid "A picture is not a readable image."
 msgstr "Bir resim okunabilir bir görüntü değil."
 
-#: routes/games_media.py:229
+#: routes/games_media.py:230
 msgid "This game already has 3D box faces."
 msgstr "Bu oyunun zaten 3D kutu yüzleri var."
 
-#: routes/games_media.py:230
+#: routes/games_media.py:231
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "Yüzler kaydedilemedi. Diskte yer olup olmadığını kontrol edin."
 
-#: routes/games_media.py:232 services/js_i18n_strings.py:1158
+#: routes/games_media.py:233 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "Kutu dosyası içe aktarılamadı."
 
@@ -1831,31 +1841,31 @@ msgstr "Bu sistem için ekran görüntüsü kontrolü yok"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Her ekran görüntüsünün en az bir kopyasını tutun. Hiçbir şey silinmedi."
 
-#: routes/trophies.py:144 routes/trophies.py:1782
+#: routes/trophies.py:143 routes/trophies.py:1781
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP kütüphanesi kurulu değil. Çalıştırın: pip install psnawp"
 
-#: routes/trophies.py:147
+#: routes/trophies.py:146
 msgid "PSN NPSSO cookie not configured"
 msgstr "PSN NPSSO çerezi yapılandırılmamış"
 
-#: routes/trophies.py:170 routes/trophies.py:190
+#: routes/trophies.py:169 routes/trophies.py:189
 msgid "PSN refresh token expired"
 msgstr "PSN yenileme jetonunun süresi doldu"
 
-#: routes/trophies.py:181
+#: routes/trophies.py:180
 msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr "Önbellekteki PSN belirteci yenilenemedi. Ayrıntılar için günlüğe bakın."
 
-#: routes/trophies.py:211
+#: routes/trophies.py:210
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN kimlik doğrulaması başarısız oldu. NPSSO süresi dolmuş olabilir."
 
-#: routes/trophies.py:214
+#: routes/trophies.py:213
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN bağlantı hatası. Ayrıntılar için günlüğe bakın."
 
-#: routes/trophies.py:470
+#: routes/trophies.py:469
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1863,60 +1873,60 @@ msgstr ""
 "Kupaları görüntülemek için profil ayarlarınızdan RPCS3 Kupa Yolunu "
 "yapılandırın"
 
-#: routes/trophies.py:502
+#: routes/trophies.py:501
 msgid "Trophy set not found"
 msgstr "Kupa seti bulunamadı"
 
-#: routes/trophies.py:550
+#: routes/trophies.py:549
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH yapılandırılmamış"
 
-#: routes/trophies.py:553
+#: routes/trophies.py:552
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Kupa yolu bulunamadı: %(path)s"
 
-#: routes/trophies.py:844 routes/trophies.py:1753
+#: routes/trophies.py:843 routes/trophies.py:1752
 msgid "PSN game not found"
 msgstr "PSN oyunu bulunamadı"
 
-#: routes/trophies.py:1159
+#: routes/trophies.py:1158
 msgid "Sync already in progress"
 msgstr "Senkronizasyon zaten devam ediyor"
 
-#: routes/trophies.py:1350
+#: routes/trophies.py:1349
 msgid "Invalid npwr_id"
 msgstr "Geçersiz npwr_id"
 
-#: routes/trophies.py:1382
+#: routes/trophies.py:1381
 msgid "Game not found in your PSN trophy list"
 msgstr "Oyun PSN kupa listenizde bulunamadı"
 
-#: routes/trophies.py:1628
+#: routes/trophies.py:1627
 msgid "Game not found on PSN"
 msgstr "Oyun PSN'de bulunamadı"
 
-#: routes/trophies.py:1643 routes/trophies.py:1716
+#: routes/trophies.py:1642 routes/trophies.py:1715
 msgid "Missing npwr_id"
 msgstr "npwr_id eksik"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1740
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_id veya group_id eksik"
 
-#: routes/trophies.py:1744
+#: routes/trophies.py:1743
 msgid "Name cannot be empty"
 msgstr "Ad boş olamaz"
 
-#: routes/trophies.py:1869 routes/trophies.py:1881
+#: routes/trophies.py:1868 routes/trophies.py:1880
 msgid "No NPSSO token provided"
 msgstr "NPSSO token'ı sağlanmadı"
 
-#: routes/trophies.py:1901
+#: routes/trophies.py:1900
 msgid "Could not connect to PSN"
 msgstr "PSN'ye bağlanılamadı"
 
-#: routes/trophies.py:1928
+#: routes/trophies.py:1927
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO yapılandırılmamış"
 
@@ -2437,16 +2447,16 @@ msgstr "Açık bir hile, o oturum için RetroAchievements hardcore modunu durakl
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "Bir kaynak sınırına ulaşmıştı; sonraki toplu kazıma yeniden sorar"
 
-#: services/js_i18n_strings.py:663 templates/game_detail.html:4335
+#: services/js_i18n_strings.py:663 templates/game_detail.html:4339
 msgid "AI fill failed"
 msgstr "Yapay Zeka Doldur başarısız oldu"
 
-#: services/js_i18n_strings.py:664 templates/game_detail.html:4339
+#: services/js_i18n_strings.py:664 templates/game_detail.html:4343
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "Yapay Zeka Doldur isteği başarısız oldu: {error}"
 
-#: services/js_i18n_strings.py:665 templates/game_detail.html:4332
+#: services/js_i18n_strings.py:665 templates/game_detail.html:4336
 msgid "AI found no missing fields to fill"
 msgstr "Yapay zeka doldurulacak eksik alan bulamadı"
 
@@ -2656,7 +2666,7 @@ msgstr "CRT ekran"
 #: templates/archive_scanner.html:798 templates/base.html:346
 #: templates/base.html:364 templates/base.html:867 templates/base.html:1060
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
-#: templates/controllers.html:310 templates/game_detail.html:632
+#: templates/controllers.html:310 templates/game_detail.html:636
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:298
@@ -2718,7 +2728,7 @@ msgstr "Eksik ROM'ları Temizle"
 msgid "Clear CLZ Imports"
 msgstr "CLZ İçe Aktarmalarını Temizle"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5563
 msgid "Clear HLTB data for this game?"
 msgstr "Bu oyun için HLTB verisi temizlensin mi?"
 
@@ -2777,7 +2787,7 @@ msgstr "Filtrelemek için tıklayın, hariç tutmak için Shift+tıklayın"
 #: templates/compare_games.html:180 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
-#: templates/systems.html:123 templates/tags.html:43 templates/tags.html:82
+#: templates/systems.html:126 templates/tags.html:43 templates/tags.html:82
 #: templates/wishlist.html:56
 msgid "Close"
 msgstr "Kapat"
@@ -2801,7 +2811,7 @@ msgstr "Tamamlandı!"
 
 #: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:29
 #: templates/analytics.html:1752 templates/base.html:1018
-#: templates/dashboard.html:506 templates/game_detail.html:305
+#: templates/dashboard.html:506 templates/game_detail.html:309
 msgid "Completed"
 msgstr "Tamamlandı"
 
@@ -2810,7 +2820,7 @@ msgstr "Tamamlandı"
 msgid "Completion Status"
 msgstr "Tamamlanma Durumu"
 
-#: services/js_i18n_strings.py:741 templates/game_detail.html:301
+#: services/js_i18n_strings.py:741 templates/game_detail.html:305
 msgid "Completion status"
 msgstr "Tamamlanma durumu"
 
@@ -2820,9 +2830,9 @@ msgstr "Tamamlanma durumu güncellendi"
 
 #: services/js_i18n_strings.py:743 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
-#: templates/base.html:1055 templates/game_detail.html:626
-#: templates/game_detail.html:652 templates/game_detail.html:666
-#: templates/game_detail.html:5517 templates/local_trophy_detail.html:176
+#: templates/base.html:1055 templates/game_detail.html:630
+#: templates/game_detail.html:656 templates/game_detail.html:670
+#: templates/game_detail.html:5524 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3027,9 +3037,9 @@ msgid "Detecting…"
 msgstr "Algılanıyor…"
 
 #: services/js_i18n_strings.py:791 templates/_bulk_scrape_modal.html:72
-#: templates/all_games.html:229 templates/psn_trophies.html:248
+#: templates/all_games.html:232 templates/psn_trophies.html:248
 #: templates/psn_trophies.html:308 templates/reports.html:547
-#: templates/system_games.html:209
+#: templates/system_games.html:212
 msgid "Done"
 msgstr "Tamamlandı"
 
@@ -3120,7 +3130,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation hardcore modda hileleri yok sayar."
 
 #: services/js_i18n_strings.py:812 templates/_settings_tabs/account.html:595
-#: templates/base.html:974 templates/game_detail.html:135
+#: templates/base.html:974 templates/game_detail.html:139
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "Düzenle"
@@ -3168,7 +3178,7 @@ msgstr "Kayıtlar birleştirildi."
 #: templates/controllers.html:1199 templates/controllers.html:1259
 #: templates/controllers.html:1263 templates/dashboard.html:1295
 #: templates/duplicate_finder.html:601 templates/duplicate_finder.html:604
-#: templates/game_detail.html:4916 templates/game_detail.html:4920
+#: templates/game_detail.html:4923 templates/game_detail.html:4927
 #: templates/local_trophy_detail.html:366
 #: templates/local_trophy_detail.html:447
 #: templates/local_trophy_detail.html:464
@@ -3191,7 +3201,7 @@ msgstr "Kayıtlar birleştirildi."
 msgid "Error"
 msgstr "Hata"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5571
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5578
 msgid "Error clearing HLTB data"
 msgstr "HLTB verisi temizlenirken hata"
 
@@ -3211,7 +3221,7 @@ msgstr "Dosya yüklenirken hata"
 msgid "Error loading log file"
 msgstr "Günlük dosyası yüklenirken hata"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5460
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5467
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "HLTB aranırken hata"
@@ -3221,7 +3231,7 @@ msgstr "HLTB aranırken hata"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "RetroAchievements yenilenirken hata oluştu: {error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5536
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5543
 msgid "Error saving HLTB data"
 msgstr "HLTB verisi kaydedilirken hata"
 
@@ -3248,8 +3258,8 @@ msgid "Every field is already filled"
 msgstr "Her alan zaten dolu"
 
 #: services/js_i18n_strings.py:833 templates/_modals/edit_modal.html:233
-#: templates/base.html:1250 templates/game_detail.html:4022
-#: templates/game_detail.html:4035
+#: templates/base.html:1250 templates/game_detail.html:4026
+#: templates/game_detail.html:4039
 msgid "Exclusive"
 msgstr "Özel"
 
@@ -3360,7 +3370,7 @@ msgstr "{source} kaynağından alınıyor…"
 msgid "Fetching images: {done} of {total}"
 msgstr "Görseller indiriliyor: {done} / {total}"
 
-#: services/js_i18n_strings.py:858 templates/game_detail.html:4329
+#: services/js_i18n_strings.py:858 templates/game_detail.html:4333
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "Yapay zekanın doldurduğu alanlar ({count}): {fields}"
@@ -3533,15 +3543,15 @@ msgstr "Ayarlar'a git"
 msgid "Go to Systems"
 msgstr "Sistemler'e git"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5566
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5573
 msgid "HLTB data cleared"
 msgstr "HLTB verisi temizlendi"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5530
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5537
 msgid "HLTB data saved"
 msgstr "HLTB verisi kaydedildi"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5552
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5559
 msgid "HLTB lookup cancelled"
 msgstr "HLTB araması iptal edildi"
 
@@ -3553,8 +3563,8 @@ msgstr "El konsolu LCD'si"
 msgid "Has 1 bonus disc"
 msgstr "1 bonus diski var"
 
-#: services/js_i18n_strings.py:900 templates/all_games.html:104
-#: templates/system_games.html:95
+#: services/js_i18n_strings.py:900 templates/all_games.html:107
+#: templates/system_games.html:98
 msgid "Has Achievements"
 msgstr "Başarımları Var"
 
@@ -3587,7 +3597,7 @@ msgstr "İçe aktarılıyor…"
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
 #: templates/base.html:1016 templates/dashboard.html:362
-#: templates/dashboard.html:502 templates/game_detail.html:303
+#: templates/dashboard.html:502 templates/game_detail.html:307
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
 msgstr "Devam Ediyor"
@@ -3713,9 +3723,9 @@ msgstr ""
 
 #: services/js_i18n_strings.py:935 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
-#: templates/base.html:1051 templates/game_detail.html:622
-#: templates/game_detail.html:652 templates/game_detail.html:662
-#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
+#: templates/base.html:1051 templates/game_detail.html:626
+#: templates/game_detail.html:656 templates/game_detail.html:666
+#: templates/game_detail.html:5520 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3726,9 +3736,9 @@ msgstr "Ana Oyun + Ekstralar"
 
 #: services/js_i18n_strings.py:936 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
-#: templates/base.html:1047 templates/game_detail.html:618
-#: templates/game_detail.html:652 templates/game_detail.html:658
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
+#: templates/base.html:1047 templates/game_detail.html:622
+#: templates/game_detail.html:656 templates/game_detail.html:662
+#: templates/game_detail.html:5516 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3745,11 +3755,11 @@ msgstr "Kopya değil olarak işaretlendi."
 msgid "Marked as not versions."
 msgstr "Sürüm değil olarak işaretlendi."
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5454
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5461
 msgid "Match found - please confirm to save"
 msgstr "Eşleşme bulundu - kaydetmek için lütfen onaylayın"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5394
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3805,8 +3815,8 @@ msgstr "Eksik: {files}"
 msgid "Multi-System"
 msgstr "Çoklu Sistem"
 
-#: services/js_i18n_strings.py:950 templates/game_detail.html:4022
-#: templates/game_detail.html:4039
+#: services/js_i18n_strings.py:950 templates/game_detail.html:4026
+#: templates/game_detail.html:4043
 msgid "Multi-platform"
 msgstr "Çoklu Platform"
 
@@ -3867,8 +3877,8 @@ msgstr "Sonraki oyun"
 
 #: services/js_i18n_strings.py:963 templates/_bulk_edit_modal.html:174
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:314
-#: templates/game_detail.html:781 templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:318
+#: templates/game_detail.html:785 templates/game_detail.html:853
 msgid "No"
 msgstr "Hayır"
 
@@ -3888,7 +3898,7 @@ msgstr "Değişiklik Yok"
 msgid "No Games Selected"
 msgstr "Oyun Seçilmedi"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5457
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5464
 msgid "No HLTB data found"
 msgstr "HLTB verisi bulunamadı"
 
@@ -3998,7 +4008,7 @@ msgstr ""
 "Öneri yok. Daha fazlasını bulmak için Bakım bölümünde Alternatif "
 "Başlıkları Geriye Dönük Doldur'u çalıştırın."
 
-#: services/js_i18n_strings.py:994 templates/game_detail.html:955
+#: services/js_i18n_strings.py:994 templates/game_detail.html:959
 msgid "None"
 msgstr "Yok"
 
@@ -4082,8 +4092,8 @@ msgstr "PSN İçe Aktarmaları"
 msgid "Page:"
 msgstr "Sayfa:"
 
-#: services/js_i18n_strings.py:1014 templates/game_detail.html:4062
-#: templates/game_detail.html:4077
+#: services/js_i18n_strings.py:1014 templates/game_detail.html:4066
+#: templates/game_detail.html:4081
 msgid "Part of a Series"
 msgstr "Bir Serinin Parçası"
 
@@ -4098,8 +4108,8 @@ msgstr "Duraklat"
 msgid "Paused - Click Resume to continue"
 msgstr "Duraklatıldı - Devam etmek için Sürdür'e tıklayın"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5378
-#: templates/game_detail.html:5499
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5385
+#: templates/game_detail.html:5506
 msgid "Platform not found"
 msgstr "Platform bulunamadı"
 
@@ -4114,7 +4124,7 @@ msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1752 templates/base.html:1017
-#: templates/dashboard.html:504 templates/game_detail.html:304
+#: templates/dashboard.html:504 templates/game_detail.html:308
 msgid "Played"
 msgstr "Oynandı"
 
@@ -4127,7 +4137,7 @@ msgstr "Süresini ölçen oyuncular: {count}"
 msgid "Please change at least one field before applying."
 msgstr "Uygulamadan önce en az bir alanı değiştirin."
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5400
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5407
 msgid "Please enter a game title"
 msgstr "Lütfen bir oyun başlığı girin"
 
@@ -4233,10 +4243,10 @@ msgid "Remove the 3D box?"
 msgstr "3D kutu kaldırılsın mı?"
 
 #: services/js_i18n_strings.py:1046 templates/controllers.html:407
-#: templates/controllers.html:809 templates/game_detail.html:3915
-#: templates/game_detail.html:4109 templates/game_detail.html:4190
-#: templates/game_detail.html:4471 templates/game_detail.html:4556
-#: templates/game_detail.html:4641 templates/game_detail.html:4771
+#: templates/controllers.html:809 templates/game_detail.html:3919
+#: templates/game_detail.html:4113 templates/game_detail.html:4194
+#: templates/game_detail.html:4478 templates/game_detail.html:4563
+#: templates/game_detail.html:4648 templates/game_detail.html:4778
 #: templates/rom_tools_settings.html:424 templates/rom_tools_settings.html:465
 #: templates/settings.html:1432
 #, python-brace-format
@@ -4574,8 +4584,8 @@ msgid "Selected {count} unscraped games across all pages"
 msgstr "Tüm sayfalarda {count} kazınmamış oyun seçildi"
 
 #: services/js_i18n_strings.py:1117 templates/achievement_game.html:93
-#: templates/all_games.html:75 templates/game_detail.html:363
-#: templates/system_games.html:66
+#: templates/all_games.html:78 templates/game_detail.html:367
+#: templates/system_games.html:69
 msgid "Series"
 msgstr "Seri"
 
@@ -4662,8 +4672,8 @@ msgid "Spellings applied: {games} games updated"
 msgstr "Yazımlar uygulandı: {games} oyun güncellendi"
 
 #: services/js_i18n_strings.py:1135 templates/_modals/edit_modal.html:50
-#: templates/base.html:1103 templates/game_detail.html:4062
-#: templates/game_detail.html:4073
+#: templates/base.html:1103 templates/game_detail.html:4066
+#: templates/game_detail.html:4077
 msgid "Standalone"
 msgstr "Bağımsız"
 
@@ -5004,8 +5014,8 @@ msgstr "Bilinmeyen bir hata oluştu."
 msgid "Unpacking {item}…"
 msgstr "{item} açılıyor…"
 
-#: services/js_i18n_strings.py:1200 templates/all_games.html:107
-#: templates/system_games.html:98 templates/wishlist.html:506
+#: services/js_i18n_strings.py:1200 templates/all_games.html:110
+#: templates/system_games.html:101 templates/wishlist.html:506
 msgid "Unscraped"
 msgstr "Kazınmamış"
 
@@ -5124,7 +5134,7 @@ msgstr "Değişecek mi?"
 msgid "Works"
 msgstr "Çalışıyor"
 
-#: services/js_i18n_strings.py:1225 templates/game_detail.html:870
+#: services/js_i18n_strings.py:1225 templates/game_detail.html:874
 msgid "Write again with AI"
 msgstr "Yapay zeka ile yeniden yaz"
 
@@ -5153,9 +5163,9 @@ msgstr "Satışta olduğu yıllar"
 
 #: services/js_i18n_strings.py:1231 templates/_bulk_edit_modal.html:173
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:313
-#: templates/game_detail.html:724 templates/game_detail.html:781
-#: templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:317
+#: templates/game_detail.html:728 templates/game_detail.html:785
+#: templates/game_detail.html:853
 msgid "Yes"
 msgstr "Evet"
 
@@ -5727,7 +5737,7 @@ msgstr ""
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
 #: templates/analytics.html:1752 templates/base.html:1015
-#: templates/dashboard.html:500 templates/game_detail.html:302
+#: templates/dashboard.html:500 templates/game_detail.html:306
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
 msgstr "Başlanmadı"
@@ -5880,7 +5890,7 @@ msgstr "Henüz hiçbir şey değiştirilmedi."
 #: templates/achievements_ra_empty.html:8
 #: templates/achievements_ra_empty.html:16
 #: templates/achievements_system.html:16 templates/game_detail.html:21
-#: templates/game_detail.html:400 templates/game_detail.html:832
+#: templates/game_detail.html:404 templates/game_detail.html:836
 #: templates/systems.html:45
 msgid "RetroAchievements"
 msgstr "RetroAchievements"
@@ -5918,7 +5928,7 @@ msgstr "Başarım verisi yüklenemedi"
 msgid "Check your RetroAchievements credentials in Settings."
 msgstr "Ayarlar bölümünden RetroAchievements kimlik bilgilerinizi kontrol edin."
 
-#: templates/achievement_game.html:146 templates/game_detail.html:599
+#: templates/achievement_game.html:146 templates/game_detail.html:603
 #: templates/local_trophy_detail.html:159 templates/psn_trophy_detail.html:151
 #: templates/steam_achievement_game.html:123
 #: templates/xbox_achievement_game.html:116
@@ -5926,7 +5936,7 @@ msgid "How Long to Beat"
 msgstr "How Long to Beat"
 
 #: templates/achievement_game.html:153 templates/base.html:1028
-#: templates/game_detail.html:606 templates/psn_trophy_detail.html:160
+#: templates/game_detail.html:610 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:126
 #: templates/xbox_achievement_game.html:119
@@ -5934,7 +5944,7 @@ msgid "Search game title..."
 msgstr "Oyun başlığı ara..."
 
 #: templates/achievement_game.html:156 templates/base.html:1031
-#: templates/game_detail.html:610 templates/local_trophy_detail.html:194
+#: templates/game_detail.html:614 templates/local_trophy_detail.html:194
 #: templates/psn_trophy_detail.html:163
 #: templates/steam_achievement_game.html:127
 #: templates/xbox_achievement_game.html:120
@@ -5943,7 +5953,7 @@ msgstr "HLTB Ara"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:177
 #: templates/achievement_game.html:253 templates/base.html:1059
-#: templates/game_detail.html:631 templates/local_trophy_detail.html:224
+#: templates/game_detail.html:635 templates/local_trophy_detail.html:224
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
 #: templates/steam_achievement_game.html:137
@@ -5951,18 +5961,18 @@ msgstr "HLTB Ara"
 msgid "Save"
 msgstr "Kaydet"
 
-#: templates/achievement_game.html:217 templates/all_games.html:113
+#: templates/achievement_game.html:217 templates/all_games.html:116
 #: templates/base.html:1072 templates/duplicate_finder.html:298
-#: templates/game_detail.html:131 templates/game_detail.html:672
-#: templates/game_detail.html:5522 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:131 templates/game_detail.html:676
+#: templates/game_detail.html:5529 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
-#: templates/steam_achievement_game.html:163 templates/system_games.html:104
+#: templates/steam_achievement_game.html:163 templates/system_games.html:107
 #: templates/systems.html:54 templates/xbox_achievement_game.html:156
 msgid "Clear"
 msgstr "Temizle"
 
-#: templates/achievement_game.html:225 templates/game_detail.html:680
+#: templates/achievement_game.html:225 templates/game_detail.html:684
 #: templates/local_trophy_detail.html:204 templates/psn_trophy_detail.html:240
 #: templates/steam_achievement_game.html:170
 #: templates/xbox_achievement_game.html:163
@@ -6183,10 +6193,10 @@ msgstr "Tüm Oyunlar"
 msgid "Completed (100%)"
 msgstr "Tamamlandı (%100)"
 
-#: templates/achievements_system.html:216 templates/all_games.html:120
+#: templates/achievements_system.html:216 templates/all_games.html:123
 #: templates/controllers.html:172 templates/local_trophies.html:100
 #: templates/psn_trophies.html:179 templates/steam_achievements.html:91
-#: templates/system_games.html:111 templates/xbox_achievements.html:91
+#: templates/system_games.html:114 templates/xbox_achievements.html:91
 msgid "Jump to:"
 msgstr "Şuraya git:"
 
@@ -6195,12 +6205,12 @@ msgstr "Şuraya git:"
 msgid "Back to the first game"
 msgstr "İlk oyuna dön"
 
-#: templates/achievements_system.html:218 templates/all_games.html:122
+#: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
-#: templates/steam_achievements.html:93 templates/system_games.html:113
+#: templates/steam_achievements.html:93 templates/system_games.html:116
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
 msgid "All"
 msgstr "Tümü"
@@ -6356,155 +6366,155 @@ msgstr "Motor"
 msgid "Filters"
 msgstr "Filtreler"
 
-#: templates/all_games.html:65 templates/psn_trophies.html:160
-#: templates/system_games.html:56
+#: templates/all_games.html:67 templates/psn_trophies.html:160
+#: templates/system_games.html:58
 msgid "Select"
 msgstr "Seç"
 
-#: templates/all_games.html:94 templates/settings.html:3590
-#: templates/system_games.html:85
+#: templates/all_games.html:97 templates/settings.html:3590
+#: templates/system_games.html:88
 msgid "Category"
 msgstr "Kategori"
 
-#: templates/all_games.html:98 templates/compare_games.html:89
-#: templates/system_games.html:89
+#: templates/all_games.html:101 templates/compare_games.html:89
+#: templates/system_games.html:92
 msgid "Rating"
 msgstr "Derecelendirme"
 
-#: templates/all_games.html:101 templates/logs.html:768
-#: templates/system_games.html:92
+#: templates/all_games.html:104 templates/logs.html:768
+#: templates/system_games.html:95
 msgid "Source"
 msgstr "Kaynak"
 
-#: templates/all_games.html:106 templates/system_games.html:97
+#: templates/all_games.html:109 templates/system_games.html:100
 msgid "Show only games that have not been scraped yet"
 msgstr "Yalnızca henüz kazınmamış oyunları göster"
 
-#: templates/all_games.html:109 templates/system_games.html:100
+#: templates/all_games.html:112 templates/system_games.html:103
 msgid "Show/hide bonus discs (hidden by default)"
 msgstr "Bonus diskleri göster/gizle (varsayılan olarak gizli)"
 
-#: templates/_settings_tabs/library.html:10 templates/all_games.html:110
-#: templates/analytics.html:569 templates/system_games.html:101
+#: templates/_settings_tabs/library.html:10 templates/all_games.html:113
+#: templates/analytics.html:569 templates/system_games.html:104
 msgid "Bonus Discs"
 msgstr "Bonus Diskler"
 
-#: templates/all_games.html:119 templates/psn_trophies.html:178
-#: templates/system_games.html:110
+#: templates/all_games.html:122 templates/psn_trophies.html:178
+#: templates/system_games.html:113
 msgid "Alphabetical jump navigation"
 msgstr "Alfabetik atlama gezinmesi"
 
-#: templates/all_games.html:122 templates/psn_trophies.html:181
-#: templates/system_games.html:113
+#: templates/all_games.html:125 templates/psn_trophies.html:181
+#: templates/system_games.html:116
 msgid "Show every game again"
 msgstr "Tüm oyunları tekrar göster"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "SHOWING"
 msgstr "GÖSTERİLEN"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "OF"
 msgstr "/"
 
-#: templates/all_games.html:155 templates/list_detail.html:26
-#: templates/psn_trophies.html:214 templates/system_games.html:146
+#: templates/all_games.html:158 templates/list_detail.html:26
+#: templates/psn_trophies.html:214 templates/system_games.html:149
 msgid "GAMES"
 msgstr "OYUN"
 
-#: templates/all_games.html:156 templates/system_games.html:147
+#: templates/all_games.html:159 templates/system_games.html:150
 msgid "Active filters"
 msgstr "Etkin filtreler"
 
-#: templates/all_games.html:158 templates/system_games.html:149
+#: templates/all_games.html:161 templates/system_games.html:152
 msgid "Sort by"
 msgstr "Sıralama"
 
-#: templates/all_games.html:160 templates/settings_emulators.html:197
-#: templates/settings_emulators.html:242 templates/system_games.html:151
+#: templates/all_games.html:163 templates/settings_emulators.html:197
+#: templates/settings_emulators.html:242 templates/system_games.html:154
 msgid "Name"
 msgstr "Ad"
 
-#: templates/all_games.html:161 templates/system_games.html:152
+#: templates/all_games.html:164 templates/system_games.html:155
 msgid "Newest release"
 msgstr "En yeni çıkış"
 
-#: templates/all_games.html:162 templates/system_games.html:153
+#: templates/all_games.html:165 templates/system_games.html:156
 msgid "Oldest release"
 msgstr "En eski çıkış"
 
-#: templates/all_games.html:163 templates/system_games.html:154
+#: templates/all_games.html:166 templates/system_games.html:157
 msgid "Critic score"
 msgstr "Eleştirmen puanı"
 
-#: templates/all_games.html:164 templates/system_games.html:155
+#: templates/all_games.html:167 templates/system_games.html:158
 msgid "User score"
 msgstr "Kullanıcı puanı"
 
-#: templates/all_games.html:165 templates/system_games.html:156
+#: templates/all_games.html:168 templates/system_games.html:159
 msgid "Recently added"
 msgstr "Son eklenenler"
 
-#: templates/all_games.html:175 templates/system_games.html:166
+#: templates/all_games.html:178 templates/system_games.html:169
 msgid "No games match these filters"
 msgstr "Bu filtrelerle eşleşen oyun yok"
 
-#: templates/all_games.html:177 templates/dashboard.html:93
+#: templates/all_games.html:180 templates/dashboard.html:93
 msgid "Your library is empty"
 msgstr "Kütüphaneniz boş"
 
-#: templates/all_games.html:179 templates/dashboard.html:95
+#: templates/all_games.html:182 templates/dashboard.html:95
 msgid "Scan your ROM folder to add your games."
 msgstr "Oyunlarınızı eklemek için ROM klasörünüzü tarayın."
 
-#: templates/_settings_tabs/library.html:88 templates/all_games.html:182
+#: templates/_settings_tabs/library.html:88 templates/all_games.html:185
 #: templates/dashboard.html:83 templates/dashboard.html:99
-#: templates/systems.html:113
+#: templates/systems.html:115
 msgid "Scan Library"
 msgstr "Kütüphaneyi Tara"
 
-#: templates/all_games.html:185 templates/dashboard.html:104
+#: templates/all_games.html:188 templates/dashboard.html:104
 msgid "Ask an admin to scan the ROM folder."
 msgstr "ROM klasörünü taraması için bir yöneticiye başvurun."
 
-#: templates/all_games.html:189 templates/system_games.html:169
+#: templates/all_games.html:192 templates/system_games.html:172
 msgid "Clear filters"
 msgstr "Filtreleri temizle"
 
-#: templates/_modals/filter_modal.html:18 templates/all_games.html:196
-#: templates/psn_trophies.html:223 templates/system_games.html:176
+#: templates/_modals/filter_modal.html:18 templates/all_games.html:199
+#: templates/psn_trophies.html:223 templates/system_games.html:179
 msgid "Loading games..."
 msgstr "Oyunlar yükleniyor..."
 
-#: templates/all_games.html:201 templates/system_games.html:181
+#: templates/all_games.html:204 templates/system_games.html:184
 msgid "Selected games"
 msgstr "Seçilen oyunlar"
 
-#: templates/all_games.html:203 templates/system_games.html:183
+#: templates/all_games.html:206 templates/system_games.html:186
 msgid "Select All"
 msgstr "Tümünü Seç"
 
-#: templates/all_games.html:206 templates/system_games.html:186
+#: templates/all_games.html:209 templates/system_games.html:189
 msgid "Select Unscraped"
 msgstr "Kazınmamışları Seç"
 
-#: templates/all_games.html:210 templates/game_detail.html:923
-#: templates/system_games.html:190
+#: templates/all_games.html:213 templates/game_detail.html:927
+#: templates/system_games.html:193
 msgid "Full Re-scrape"
 msgstr "Tam Yeniden Kazıma"
 
-#: templates/all_games.html:212 templates/system_games.html:192
+#: templates/all_games.html:215 templates/system_games.html:195
 msgid "Toggle between full re-scrape and fill missing mode"
 msgstr "Tam yeniden kazıma ile eksikleri doldurma modu arasında geçiş yap"
 
-#: templates/all_games.html:215 templates/game_detail.html:923
-#: templates/system_games.html:195
+#: templates/all_games.html:218 templates/game_detail.html:927
+#: templates/system_games.html:198
 msgid "Fill Missing"
 msgstr "Eksikleri Doldur"
 
-#: templates/all_games.html:217 templates/system_games.html:197
+#: templates/all_games.html:220 templates/system_games.html:200
 msgid ""
 "Full Re-scrape keeps the art, videos and manuals already downloaded "
 "instead of fetching them again"
@@ -6512,15 +6522,15 @@ msgstr ""
 "Tam yeniden tarama, zaten indirilmiş görselleri, videoları ve kılavuzları"
 " yeniden almak yerine korur"
 
-#: templates/all_games.html:219 templates/system_games.html:199
+#: templates/all_games.html:222 templates/system_games.html:202
 msgid "Keep existing media"
 msgstr "Mevcut medyayı koru"
 
-#: templates/all_games.html:223 templates/system_games.html:203
+#: templates/all_games.html:226 templates/system_games.html:206
 msgid "Scrape Selected"
 msgstr "Seçilenleri Kazı"
 
-#: templates/all_games.html:226 templates/system_games.html:206
+#: templates/all_games.html:229 templates/system_games.html:209
 msgid "Edit Selected"
 msgstr "Seçilenleri Düzenle"
 
@@ -6749,7 +6759,7 @@ msgid "Best-Selling Games"
 msgstr "En çok satan oyunlar"
 
 #: templates/analytics.html:390 templates/analytics.html:409
-#: templates/game_detail.html:286
+#: templates/game_detail.html:290
 #, python-format
 msgid "%(count)s sold"
 msgstr "%(count)s satış"
@@ -6860,7 +6870,7 @@ msgid "Fanart"
 msgstr "Hayran Sanatı"
 
 #: templates/analytics.html:542 templates/analytics.html:2516
-#: templates/game_detail.html:552
+#: templates/game_detail.html:556
 msgid "Video"
 msgstr "Video"
 
@@ -7147,7 +7157,7 @@ msgid "Processed"
 msgstr "İşlendi"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:917
-#: templates/controllers.html:1257 templates/game_detail.html:3868
+#: templates/controllers.html:1257 templates/game_detail.html:3872
 #: templates/reports.html:510 templates/settings.html:3688
 msgid "Success"
 msgstr "Başarılı"
@@ -7162,7 +7172,7 @@ msgid "Waiting to start..."
 msgstr "Başlaması bekleniyor..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
-#: templates/game_detail.html:150 templates/logs.html:740
+#: templates/game_detail.html:154 templates/logs.html:740
 #: templates/screenshot_dedup.html:546 templates/settings.html:3613
 #: templates/wishlist.html:660
 msgid "Delete"
@@ -7751,7 +7761,7 @@ msgstr "Oyun ayrıntılarını kapat"
 msgid "Loading game details..."
 msgstr "Oyun ayrıntıları yükleniyor..."
 
-#: templates/base.html:958 templates/game_detail.html:556
+#: templates/base.html:958 templates/game_detail.html:560
 msgid "Your browser does not support the video tag."
 msgstr "Tarayıcınız video etiketini desteklemiyor."
 
@@ -7759,15 +7769,15 @@ msgstr "Tarayıcınız video etiketini desteklemiyor."
 msgid "View Full Page"
 msgstr "Tam Sayfayı Görüntüle"
 
-#: templates/base.html:967 templates/game_detail.html:139
+#: templates/base.html:967 templates/game_detail.html:143
 msgid "Fill missing metadata with AI"
 msgstr "Eksik meta veriyi yapay zeka ile doldur"
 
-#: templates/base.html:968 templates/game_detail.html:141
+#: templates/base.html:968 templates/game_detail.html:145
 msgid "AI Fill"
 msgstr "Yapay Zeka Doldur"
 
-#: templates/base.html:971 templates/game_detail.html:146
+#: templates/base.html:971 templates/game_detail.html:150
 msgid "Scrape"
 msgstr "Kazı"
 
@@ -7846,7 +7856,7 @@ msgstr "Oynama süresi verisi yok"
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
 #: templates/base.html:1082 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
-#: templates/dashboard.html:531 templates/game_detail.html:825
+#: templates/dashboard.html:531 templates/game_detail.html:829
 #: templates/list_detail.html:45 templates/reports.html:1183
 #: templates/settings.html:1427
 msgid "Title"
@@ -9340,7 +9350,7 @@ msgstr "Bölgesel sürümler"
 msgid "Versions:"
 msgstr "Sürümler:"
 
-#: templates/game_detail.html:100 templates/game_detail.html:839
+#: templates/game_detail.html:100 templates/game_detail.html:843
 msgid "Unknown region"
 msgstr "Bilinmeyen bölge"
 
@@ -9356,12 +9366,12 @@ msgstr "Klavye oyunu: RetroArch tuşları için Scroll Lock'a basın"
 msgid "View Manual (PDF)"
 msgstr "Kılavuzu Görüntüle (PDF)"
 
-#: templates/game_detail.html:148
+#: templates/game_detail.html:152
 msgid "Delete game from database"
 msgstr "Oyunu veritabanından sil"
 
-#: templates/game_detail.html:179 templates/game_detail.html:195
-#: templates/game_detail.html:216 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:183 templates/game_detail.html:199
+#: templates/game_detail.html:220 templates/museum/_parts/controllers.html:29
 #: templates/museum/_parts/hw_picture.html:17
 #: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:24
@@ -9370,42 +9380,42 @@ msgstr "Oyunu veritabanından sil"
 msgid "Enlarge %(name)s"
 msgstr "%(name)s öğesini büyüt"
 
-#: templates/game_detail.html:186 templates/game_detail.html:200
-#: templates/game_detail.html:221
+#: templates/game_detail.html:190 templates/game_detail.html:204
+#: templates/game_detail.html:225
 msgid "Click to zoom"
 msgstr "Yakınlaştırmak için tıklayın"
 
-#: templates/game_detail.html:205
+#: templates/game_detail.html:209
 msgid "Switch between 2D and 3D boxart"
 msgstr "2D ve 3D kutu kapağı arasında geçiş yap"
 
-#: templates/game_detail.html:214 templates/game_detail.html:216
+#: templates/game_detail.html:218 templates/game_detail.html:220
 msgid "Back of the box"
 msgstr "Kutunun arka yüzü"
 
-#: templates/game_detail.html:223 templates/game_detail.html:224
+#: templates/game_detail.html:227 templates/game_detail.html:228
 msgid "Show the back of the box"
 msgstr "Kutunun arka yüzünü göster"
 
-#: templates/game_detail.html:224 templates/game_detail.html:226
+#: templates/game_detail.html:228 templates/game_detail.html:230
 #: templates/setup.html:130 templates/setup.html:155 templates/setup.html:201
 #: templates/setup.html:289 templates/setup.html:305
 msgid "Back"
 msgstr "Arka"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Front"
 msgstr "Ön"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Show the front of the box"
 msgstr "Kutunun ön yüzünü göster"
 
-#: templates/game_detail.html:252
+#: templates/game_detail.html:256
 msgid "Click the cover to turn the 3D box"
 msgstr "3D kutuyu döndürmek için kapağa tıklayın"
 
-#: templates/game_detail.html:259
+#: templates/game_detail.html:263
 msgid ""
 "Sharper images for this game are still being made. They'll appear on "
 "their own."
@@ -9413,40 +9423,40 @@ msgstr ""
 "Bu oyun için daha net görüntüler hâlâ hazırlanıyor. Kendiliğinden "
 "görünecekler."
 
-#: templates/game_detail.html:270
+#: templates/game_detail.html:274
 msgid "Player"
 msgstr "Oyuncu"
 
-#: templates/game_detail.html:275
+#: templates/game_detail.html:279
 #, python-format
 msgid "Critic Score (%(count)s reviews)"
 msgstr "Eleştirmen Puanı (%(count)s inceleme)"
 
-#: templates/game_detail.html:275 templates/game_detail.html:280
+#: templates/game_detail.html:279 templates/game_detail.html:284
 msgid "From the AI, not checked against a review site."
 msgstr "Yapay zekadan geldi, bir inceleme sitesiyle karşılaştırılmadı."
 
-#: templates/game_detail.html:276 templates/game_detail.html:281
-#: templates/game_detail.html:286 templates/settings.html:2614
+#: templates/game_detail.html:280 templates/game_detail.html:285
+#: templates/game_detail.html:290 templates/settings.html:2614
 msgid "AI"
 msgstr "YZ"
 
-#: templates/game_detail.html:280
+#: templates/game_detail.html:284
 #, python-format
 msgid "User Score (%(count)s ratings)"
 msgstr "Kullanıcı Puanı (%(count)s derecelendirme)"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from the AI, not checked"
 msgstr "%(system)s sistemindeki satış adedi, yapay zekadan, kontrol edilmedi"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from published sales figures"
 msgstr "%(system)s için satılan kopya sayısı, yayımlanmış satış rakamlarından"
 
-#: templates/game_detail.html:294
+#: templates/game_detail.html:298
 msgid ""
 "RetroDB reads PS3 compatibility from your RPCS3. In RPCS3, choose Manage "
 "> Databases > Download Compatibility Database."
@@ -9454,92 +9464,92 @@ msgstr ""
 "RetroDB, PS3 uyumluluğunu RPCS3'ünüzden okur. RPCS3'te Manage > Databases"
 " > Download Compatibility Database seçeneğini seçin."
 
-#: templates/game_detail.html:295
+#: templates/game_detail.html:299
 msgid "RPCS3: no compatibility list"
 msgstr "RPCS3: uyumluluk listesi yok"
 
-#: templates/game_detail.html:312
+#: templates/game_detail.html:316
 #, python-format
 msgid "You played this for %(minutes)s min. Mark it In Progress?"
 msgstr "Bunu %(minutes)s dk oynadınız. Devam Ediyor olarak işaretlensin mi?"
 
-#: templates/game_detail.html:323
+#: templates/game_detail.html:327
 msgid "No description available. Click \"Scrape\" to fetch metadata."
 msgstr "Açıklama mevcut değil. Meta veri almak için \"Kazı\"ya tıklayın."
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(hours)s h %(minutes)s min"
 msgstr "RetroDB'de oynandı: %(hours)s sa %(minutes)s dk"
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(minutes)s min"
 msgstr "RetroDB'de oynandı: %(minutes)s dk"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(hours)s h %(minutes)s min"
 msgstr "Steam'de oynanan: %(hours)s sa %(minutes)s dk"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(minutes)s min"
 msgstr "Steam'de oynanan: %(minutes)s dk"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Last played: %(date)s"
 msgstr "Son oynama: %(date)s"
 
-#: templates/game_detail.html:402
+#: templates/game_detail.html:406
 msgid "Your copy earns achievements"
 msgstr "Kopyanız başarım kazandırır"
 
-#: templates/game_detail.html:403
+#: templates/game_detail.html:407
 msgid "RetroAchievements does not list your copy, so it may not earn achievements"
 msgstr ""
 "RetroAchievements kopyanızı listelemiyor, bu yüzden başarım "
 "kazandırmayabilir"
 
-#: templates/game_detail.html:411
+#: templates/game_detail.html:415
 msgid "View on RetroAchievements.org"
 msgstr "RetroAchievements.org'da görüntüle"
 
-#: templates/game_detail.html:413
+#: templates/game_detail.html:417
 msgid "RA Site"
 msgstr "RA Sitesi"
 
-#: templates/game_detail.html:425 templates/steam_achievement_game.html:17
+#: templates/game_detail.html:429 templates/steam_achievement_game.html:17
 #: templates/steam_achievements.html:7 templates/steam_achievements.html:15
 #: templates/steam_achievements.html:21
 msgid "Steam Achievements"
 msgstr "Steam Başarımları"
 
-#: templates/game_detail.html:441 templates/xbox_achievement_game.html:17
+#: templates/game_detail.html:445 templates/xbox_achievement_game.html:17
 #: templates/xbox_achievements.html:7 templates/xbox_achievements.html:15
 #: templates/xbox_achievements.html:21
 msgid "Xbox Achievements"
 msgstr "Xbox Başarımları"
 
-#: templates/game_detail.html:456 templates/psn_trophies.html:6
+#: templates/game_detail.html:460 templates/psn_trophies.html:6
 #: templates/psn_trophies.html:15 templates/psn_trophy_detail.html:19
 msgid "PSN Trophies"
 msgstr "PSN Kupaları"
 
-#: templates/game_detail.html:481 templates/local_trophy_detail.html:17
+#: templates/game_detail.html:485 templates/local_trophy_detail.html:17
 msgid "RPCS3 Trophies"
 msgstr "RPCS3 Kupaları"
 
-#: templates/game_detail.html:509 templates/game_detail.html:517
+#: templates/game_detail.html:513 templates/game_detail.html:521
 msgid "AI guess"
 msgstr "YZ tahmini"
 
-#: templates/game_detail.html:515
+#: templates/game_detail.html:519
 msgid "(cross-mapped)"
 msgstr "(çapraz eşlemeli)"
 
-#: templates/game_detail.html:522
+#: templates/game_detail.html:526
 msgid ""
 "AI guess: a guess based on the game's content, not an official rating. "
 "The game may be older than the board."
@@ -9547,259 +9557,259 @@ msgstr ""
 "YZ tahmini: oyunun içeriğine dayanan bir tahmindir, resmî bir "
 "derecelendirme değildir. Oyun kurulundan daha eski olabilir."
 
-#: templates/game_detail.html:523
+#: templates/game_detail.html:527
 #, python-format
 msgid "Year each board started rating games: %(boards)s."
 msgstr "Kurulların oyunları derecelendirmeye başladığı yıl: %(boards)s."
 
-#: templates/game_detail.html:533
+#: templates/game_detail.html:537
 #, python-format
 msgid "Screenshots (%(count)s)"
 msgstr "Ekran Görüntüleri (%(count)s)"
 
-#: templates/game_detail.html:535
+#: templates/game_detail.html:539
 msgid "Previous screenshots"
 msgstr "Önceki ekran görüntüleri"
 
-#: templates/game_detail.html:540
+#: templates/game_detail.html:544
 #, python-format
 msgid "Screenshot %(n)s"
 msgstr "Ekran görüntüsü %(n)s"
 
-#: templates/game_detail.html:541
+#: templates/game_detail.html:545
 msgid "Delete screenshot"
 msgstr "Ekran görüntüsünü sil"
 
-#: templates/game_detail.html:545
+#: templates/game_detail.html:549
 msgid "Next screenshots"
 msgstr "Sonraki ekran görüntüleri"
 
-#: templates/game_detail.html:564
+#: templates/game_detail.html:568
 msgid "Also Known As"
 msgstr "Diğer adları"
 
-#: templates/game_detail.html:568
+#: templates/game_detail.html:572
 #, python-format
 msgid "Source: %(source)s"
 msgstr "Kaynak: %(source)s"
 
-#: templates/game_detail.html:593
+#: templates/game_detail.html:597
 msgid "Loading recommendations..."
 msgstr "Öneriler yükleniyor..."
 
-#: templates/game_detail.html:607
+#: templates/game_detail.html:611
 msgid "Game title to look up"
 msgstr "Aranacak oyun adı"
 
-#: templates/game_detail.html:642
+#: templates/game_detail.html:646
 #, python-format
 msgid "%(pct)s%% match"
 msgstr "%%%(pct)s eşleşme"
 
-#: templates/game_detail.html:643
+#: templates/game_detail.html:647
 #, python-format
 msgid "Players who timed it: %(count)s"
 msgstr "Süresini ölçen oyuncular: %(count)s"
 
-#: templates/game_detail.html:684
+#: templates/game_detail.html:688
 msgid "Source:"
 msgstr "Kaynak:"
 
-#: templates/game_detail.html:687
+#: templates/game_detail.html:691
 msgid "CLZ Games Import (No ROM file)"
 msgstr "CLZ Games İçe Aktarma (ROM dosyası yok)"
 
-#: templates/game_detail.html:689
+#: templates/game_detail.html:693
 msgid "Steam Import (No ROM file)"
 msgstr "Steam İçe Aktarma (ROM dosyası yok)"
 
-#: templates/game_detail.html:691
+#: templates/game_detail.html:695
 msgid "Xbox Import (No ROM file)"
 msgstr "Xbox İçe Aktarma (ROM dosyası yok)"
 
-#: templates/game_detail.html:693
+#: templates/game_detail.html:697
 msgid "PSN Import (No ROM file)"
 msgstr "PSN İçe Aktarma (ROM dosyası yok)"
 
-#: templates/game_detail.html:699
+#: templates/game_detail.html:703
 msgid "Original Title:"
 msgstr "Orijinal Başlık:"
 
-#: templates/game_detail.html:705
+#: templates/game_detail.html:709
 msgid "File:"
 msgstr "Dosya:"
 
-#: templates/game_detail.html:707 templates/reports.html:557
+#: templates/game_detail.html:711 templates/reports.html:557
 msgid "Rename ROM file"
 msgstr "ROM dosyasını yeniden adlandır"
 
-#: templates/game_detail.html:710
+#: templates/game_detail.html:714
 msgid "Path:"
 msgstr "Yol:"
 
-#: templates/game_detail.html:716
+#: templates/game_detail.html:720
 msgid "Edition:"
 msgstr "Sürüm:"
 
-#: templates/game_detail.html:723
+#: templates/game_detail.html:727
 msgid "Exclusive:"
 msgstr "Özel:"
 
-#: templates/game_detail.html:726
+#: templates/game_detail.html:730
 msgid "Also On:"
 msgstr "Ayrıca Şurada:"
 
-#: templates/game_detail.html:733
+#: templates/game_detail.html:737
 msgid "Modes:"
 msgstr "Modlar:"
 
-#: templates/game_detail.html:739
+#: templates/game_detail.html:743
 msgid "Players:"
 msgstr "Oyuncular:"
 
-#: templates/game_detail.html:745
+#: templates/game_detail.html:749
 msgid "Campaign:"
 msgstr "Kampanya:"
 
-#: templates/game_detail.html:751
+#: templates/game_detail.html:755
 msgid "Structure:"
 msgstr "Yapı:"
 
-#: templates/game_detail.html:757
+#: templates/game_detail.html:761
 msgid "Perspective:"
 msgstr "Bakış Açısı:"
 
-#: templates/game_detail.html:763
+#: templates/game_detail.html:767
 msgid "Dimension:"
 msgstr "Boyut:"
 
-#: templates/game_detail.html:769
+#: templates/game_detail.html:773
 msgid "Save:"
 msgstr "Kayıt:"
 
-#: templates/game_detail.html:775
+#: templates/game_detail.html:779
 msgid "Input:"
 msgstr "Giriş:"
 
-#: templates/game_detail.html:780
+#: templates/game_detail.html:784
 msgid "Scraped:"
 msgstr "Kazındı:"
 
-#: templates/game_detail.html:789
+#: templates/game_detail.html:793
 msgid "Bonus Content"
 msgstr "Bonus İçerik"
 
-#: templates/game_detail.html:808
+#: templates/game_detail.html:812
 msgid "Emulator settings"
 msgstr "Emülatör ayarları"
 
-#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:818
+#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:822
 #: templates/rom_tools_hub.html:208 templates/versions_review.html:5
 #: templates/versions_review.html:18
 msgid "Regional Versions"
 msgstr "Bölgesel Sürümler"
 
-#: templates/game_detail.html:826 templates/museum/_parts/facts.html:4
+#: templates/game_detail.html:830 templates/museum/_parts/facts.html:4
 #: templates/museum/_parts/specs.html:9
 msgid "Released"
 msgstr "Çıkış"
 
-#: templates/game_detail.html:828
+#: templates/game_detail.html:832
 msgid "File size"
 msgstr "Dosya boyutu"
 
-#: templates/game_detail.html:829
+#: templates/game_detail.html:833
 msgid "Revision"
 msgstr "Revizyon"
 
-#: templates/game_detail.html:830
+#: templates/game_detail.html:834
 msgid "Languages"
 msgstr "Diller"
 
-#: templates/game_detail.html:831
+#: templates/game_detail.html:835
 msgid "Scores"
 msgstr "Puanlar"
 
-#: templates/game_detail.html:840
+#: templates/game_detail.html:844
 msgid "(this page)"
 msgstr "(bu sayfa)"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "Known differences"
 msgstr "Bilinen farklar"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "AI-written"
 msgstr "Yapay zeka yazdı"
 
-#: templates/game_detail.html:859
+#: templates/game_detail.html:863
 msgid "Written by AI from what it knows about these releases. It can be wrong."
 msgstr ""
 "Yapay zeka tarafından bu sürümler hakkında bildiklerine göre yazıldı. "
 "Yanlış olabilir."
 
-#: templates/game_detail.html:861
+#: templates/game_detail.html:865
 msgid "The AI knows of no differences between these versions."
 msgstr "Yapay zeka bu sürümler arasında bir fark bilmiyor."
 
-#: templates/game_detail.html:864
+#: templates/game_detail.html:868
 msgid "No other regional versions are linked to this game."
 msgstr "Bu oyuna bağlı başka bölgesel sürüm yok."
 
-#: templates/game_detail.html:869
+#: templates/game_detail.html:873
 msgid "Unlink this version"
 msgstr "Bu sürümün bağlantısını kaldır"
 
-#: templates/game_detail.html:870
+#: templates/game_detail.html:874
 msgid "Summarise differences with AI"
 msgstr "Farkları yapay zeka ile özetle"
 
-#: templates/game_detail.html:872
+#: templates/game_detail.html:876
 msgid "Link a version"
 msgstr "Bir sürüm bağla"
 
-#: templates/game_detail.html:873
+#: templates/game_detail.html:877
 msgid "Link a version: search this system"
 msgstr "Bir sürüm bağla: bu sistemde ara"
 
-#: templates/game_detail.html:889 templates/settings_emulators.html:22
+#: templates/game_detail.html:893 templates/settings_emulators.html:22
 #: templates/settings_emulators.html:127
 msgid "Cheats"
 msgstr "Hileler"
 
-#: templates/game_detail.html:896
+#: templates/game_detail.html:900
 msgid "Cheat list"
 msgstr "Hile listesi"
 
-#: templates/game_detail.html:899
+#: templates/game_detail.html:903
 msgid "Find a cheat"
 msgstr "Hile bul"
 
-#: templates/game_detail.html:911
+#: templates/game_detail.html:915
 msgid "Scrape History"
 msgstr "Kazıma Geçmişi"
 
-#: templates/game_detail.html:938
+#: templates/game_detail.html:942
 msgid "Primary scraper"
 msgstr "Birincil kazıyıcı"
 
-#: templates/game_detail.html:940
+#: templates/game_detail.html:944
 msgid "Fallback scraper"
 msgstr "Yedek kazıyıcı"
 
-#: templates/game_detail.html:947
+#: templates/game_detail.html:951
 msgid "Fields filled:"
 msgstr "Doldurulan alanlar:"
 
-#: templates/game_detail.html:960
+#: templates/game_detail.html:964
 msgid "Still missing:"
 msgstr "Hala eksik:"
 
-#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3751
+#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3755
 msgid "Reset Metadata"
 msgstr "Meta Veriyi Sıfırla"
 
-#: templates/game_detail.html:3751
+#: templates/game_detail.html:3755
 msgid ""
 "Reset all metadata including boxart and screenshots? This cannot be "
 "undone."
@@ -9807,23 +9817,23 @@ msgstr ""
 "Kutu kapağı ve ekran görüntüleri dahil tüm meta veriler sıfırlansın mı? "
 "Bu işlem geri alınamaz."
 
-#: templates/game_detail.html:3848 templates/game_detail.html:5723
+#: templates/game_detail.html:3852 templates/game_detail.html:5730
 msgid "Session expired — please log in again"
 msgstr "Oturum süresi doldu — lütfen tekrar giriş yapın"
 
-#: templates/game_detail.html:3849 templates/game_detail.html:5726
+#: templates/game_detail.html:3853 templates/game_detail.html:5733
 msgid "Server error — please try again"
 msgstr "Sunucu hatası — lütfen tekrar deneyin"
 
-#: templates/game_detail.html:3868
+#: templates/game_detail.html:3872
 msgid "ROM file renamed successfully!"
 msgstr "ROM dosyasının adı başarıyla değiştirildi!"
 
-#: templates/game_detail.html:4300
+#: templates/game_detail.html:4304
 msgid "Clear Metadata"
 msgstr "Meta Verileri Temizle"
 
-#: templates/game_detail.html:4301
+#: templates/game_detail.html:4305
 msgid ""
 "Clear all metadata including boxart, screenshots, and videos? This cannot"
 " be undone."
@@ -9831,20 +9841,20 @@ msgstr ""
 "Kutu kapağı, ekran görüntüleri ve videolar dahil tüm meta veriler "
 "temizlensin mi? Bu işlem geri alınamaz."
 
-#: templates/game_detail.html:4418
+#: templates/game_detail.html:4425
 msgid "Saved emulator"
 msgstr "Kayıtlı emülatör"
 
-#: templates/game_detail.html:4897
+#: templates/game_detail.html:4904
 msgid "Delete Game"
 msgstr "Oyunu Sil"
 
-#: templates/game_detail.html:4898
+#: templates/game_detail.html:4905
 #, python-brace-format
 msgid "Are you sure you want to delete \"{title}\" from the database?"
 msgstr "\"{title}\" oyununu veri tabanından silmek istediğinizden emin misiniz?"
 
-#: templates/game_detail.html:4899
+#: templates/game_detail.html:4906
 msgid ""
 "This will remove the game entry from RetroDB but will NOT delete the "
 "actual ROM file."
@@ -9852,52 +9862,52 @@ msgstr ""
 "Bu işlem oyun kaydını RetroDB'den kaldırır ancak gerçek ROM dosyasını "
 "SİLMEZ."
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 msgid "Game Deleted"
 msgstr "Oyun Silindi"
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 #, python-brace-format
 msgid "Game \"{title}\" has been removed from the database."
 msgstr "\"{title}\" oyunu veri tabanından kaldırıldı."
 
-#: templates/game_detail.html:4916
+#: templates/game_detail.html:4923
 msgid "Failed to delete game"
 msgstr "Oyun silinemedi"
 
-#: templates/game_detail.html:4920
+#: templates/game_detail.html:4927
 msgid "An error occurred while deleting the game."
 msgstr "Oyun silinirken bir hata oluştu."
 
-#: templates/game_detail.html:4973
+#: templates/game_detail.html:4980
 msgid "Searching all sources..."
 msgstr "Tüm kaynaklar aranıyor..."
 
-#: templates/game_detail.html:4994
+#: templates/game_detail.html:5001
 #, python-brace-format
 msgid "Search {sources} for metadata and boxart."
 msgstr "Meta veriler ve kutu kapakları için {sources} kaynağında ara."
 
-#: templates/game_detail.html:5125 templates/game_detail.html:5126
+#: templates/game_detail.html:5132 templates/game_detail.html:5133
 msgid "Select for hybrid scraping"
 msgstr "Karma kazıma için seç"
 
 #: templates/_modals/select_filter_modal.html:29
-#: templates/game_detail.html:5141
+#: templates/game_detail.html:5148
 msgid "Apply"
 msgstr "Uygula"
 
-#: templates/game_detail.html:5175
+#: templates/game_detail.html:5182
 #, python-brace-format
 msgid "{source} did not answer in time"
 msgstr "{source} zamanında yanıt vermedi"
 
-#: templates/game_detail.html:5176
+#: templates/game_detail.html:5183
 #, python-brace-format
 msgid "No {source} results"
 msgstr "{source} sonucu yok"
 
-#: templates/game_detail.html:5192
+#: templates/game_detail.html:5199
 #, python-brace-format
 msgid ""
 "No results yet. Still searching when the time ran out: {sources}. Try "
@@ -9906,28 +9916,28 @@ msgstr ""
 "Henüz sonuç yok. Süre dolduğunda bu kaynaklar hâlâ arıyordu: {sources}. "
 "Lütfen tekrar deneyin."
 
-#: templates/game_detail.html:5195
+#: templates/game_detail.html:5202
 msgid "No results found. Try a different search term."
 msgstr "Sonuç bulunamadı. Farklı bir arama terimi deneyin."
 
-#: templates/game_detail.html:5198
+#: templates/game_detail.html:5205
 msgid "Error searching. Please try again."
 msgstr "Arama hatası. Lütfen tekrar deneyin."
 
-#: templates/game_detail.html:5243
+#: templates/game_detail.html:5250
 msgid "Sort title generated"
 msgstr "Sıralama başlığı oluşturuldu"
 
-#: templates/game_detail.html:5384 templates/game_detail.html:5501
+#: templates/game_detail.html:5391 templates/game_detail.html:5508
 msgid "match"
 msgstr "eşleşme"
 
-#: templates/game_detail.html:5387
+#: templates/game_detail.html:5394
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "“{term}” ile"
 
-#: templates/game_detail.html:5449
+#: templates/game_detail.html:5456
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
@@ -9936,44 +9946,44 @@ msgstr ""
 "\"{term}\" alternatif başlığıyla eşleşti — HLTB bunu \"{name}\" olarak "
 "gösteriyor. Kaydetmeden önce onaylayın."
 
-#: templates/game_detail.html:5533
+#: templates/game_detail.html:5540
 msgid "Failed to save HLTB data"
 msgstr "HLTB verileri kaydedilemedi"
 
-#: templates/game_detail.html:5556 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5563 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "HLTB Verilerini Temizle"
 
-#: templates/game_detail.html:5568
+#: templates/game_detail.html:5575
 msgid "Failed to clear HLTB data"
 msgstr "HLTB verileri temizlenemedi"
 
-#: templates/game_detail.html:5709
+#: templates/game_detail.html:5716
 msgid "Delete Screenshot"
 msgstr "Ekran Görüntüsünü Sil"
 
-#: templates/game_detail.html:5710
+#: templates/game_detail.html:5717
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "Bu ekran görüntüsünü silmek istediğinizden emin misiniz?"
 
-#: templates/game_detail.html:5754
+#: templates/game_detail.html:5761
 msgid "Screenshot deleted"
 msgstr "Ekran görüntüsü silindi"
 
-#: templates/game_detail.html:5756
+#: templates/game_detail.html:5763
 msgid "Failed to delete screenshot"
 msgstr "Ekran görüntüsü silinemedi"
 
-#: templates/game_detail.html:5760
+#: templates/game_detail.html:5767
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "Ekran görüntüsü silinemedi: {error}"
 
-#: templates/game_detail.html:5810
+#: templates/game_detail.html:5817
 msgid "No similar games found in library"
 msgstr "Kütüphanede benzer oyun bulunamadı"
 
-#: templates/game_detail.html:5814
+#: templates/game_detail.html:5821
 msgid "Could not load similar games."
 msgstr "Benzer oyunlar yüklenemedi."
 
@@ -14599,7 +14609,7 @@ msgstr "koleksiyonunuzdaki oyun"
 msgid "Refresh RetroAchievements data for this system"
 msgstr "Bu sistem için RetroAchievements verisini yenile"
 
-#: templates/system_games.html:167
+#: templates/system_games.html:170
 msgid "No games here yet"
 msgstr "Burada henüz oyun yok"
 
@@ -14675,7 +14685,7 @@ msgstr "Sistem Bulunamadı"
 msgid "Scan your ROM library to add systems."
 msgstr "Sistem eklemek için ROM kütüphanenizi tarayın."
 
-#: templates/systems.html:122
+#: templates/systems.html:125
 msgid "System Specifications"
 msgstr "Sistem Teknik Özellikleri"
 

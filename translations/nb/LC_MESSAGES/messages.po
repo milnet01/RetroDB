@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-08 12:35+0200\n"
+"POT-Creation-Date: 2026-12-08 13:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -164,8 +164,8 @@ msgstr "Oppsettet er allerede fullført"
 msgid "Permission denied"
 msgstr "Tilgang nektet"
 
-#: app.py:1813 routes/collections.py:209 routes/collections.py:290
-#: routes/collections.py:459 routes/collections.py:709
+#: app.py:1813 routes/collections.py:227 routes/collections.py:311
+#: routes/collections.py:483 routes/collections.py:739
 msgid "No data provided"
 msgstr "Ingen data angitt"
 
@@ -206,13 +206,13 @@ msgstr "System ikke funnet eller har ingen spill med prestasjoner"
 
 #: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
+#: routes/cheats.py:51 routes/collections.py:316 routes/collections.py:585
 #: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:409
 #: routes/games.py:988 routes/games.py:1107 routes/games.py:1197
 #: routes/games.py:1362 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:228
-#: routes/games_media.py:261 routes/launch.py:274 routes/reports.py:740
-#: routes/reports.py:886 routes/trophies.py:1364 services/cheats.py:1063
+#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/games_media.py:262 routes/launch.py:274 routes/reports.py:740
+#: routes/reports.py:886 routes/trophies.py:1363 services/cheats.py:1063
 #: services/hltb_service.py:220
 msgid "Game not found"
 msgstr "Spill ikke funnet"
@@ -278,27 +278,27 @@ msgstr "Spillbeskrivelse"
 #: templates/_bulk_edit_modal.html:36 templates/_bulk_edit_modal.html:44
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
 #: templates/_settings_tabs/data.html:98 templates/achievement_game.html:241
-#: templates/all_games.html:72 templates/analytics.html:536
+#: templates/all_games.html:75 templates/analytics.html:536
 #: templates/analytics.html:2516 templates/base.html:944
 #: templates/base.html:1157 templates/compare_games.html:73
-#: templates/dashboard.html:390 templates/game_detail.html:351
+#: templates/dashboard.html:390 templates/game_detail.html:355
 #: templates/local_trophy_detail.html:100 templates/psn_trophy_detail.html:96
 #: templates/psn_trophy_detail.html:264 templates/reports.html:1182
 #: templates/settings.html:1394 templates/steam_achievement_game.html:178
-#: templates/system_games.html:63 templates/xbox_achievement_game.html:171
+#: templates/system_games.html:66 templates/xbox_achievement_game.html:171
 msgid "Genre"
 msgstr "Sjanger"
 
 #: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:790
 #: templates/_bulk_edit_modal.html:67 templates/_bulk_edit_modal.html:72
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
-#: templates/achievement_game.html:87 templates/all_games.html:81
+#: templates/achievement_game.html:87 templates/all_games.html:84
 #: templates/analytics.html:537 templates/analytics.html:2516
 #: templates/base.html:942 templates/base.html:1143
-#: templates/compare_games.html:70 templates/game_detail.html:341
+#: templates/compare_games.html:70 templates/game_detail.html:345
 #: templates/local_trophy_detail.html:94 templates/psn_trophy_detail.html:90
 #: templates/reports.html:1182 templates/settings.html:1393
-#: templates/steam_achievement_game.html:84 templates/system_games.html:72
+#: templates/steam_achievement_game.html:84 templates/system_games.html:75
 #: templates/xbox_achievement_game.html:73
 msgid "Developer"
 msgstr "Utvikler"
@@ -306,14 +306,14 @@ msgstr "Utvikler"
 #: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1032
 #: templates/_bulk_edit_modal.html:53 templates/_bulk_edit_modal.html:58
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
-#: templates/achievement_game.html:81 templates/all_games.html:78
+#: templates/achievement_game.html:81 templates/all_games.html:81
 #: templates/analytics.html:538 templates/analytics.html:2516
 #: templates/base.html:943 templates/base.html:1139
-#: templates/compare_games.html:71 templates/game_detail.html:331
-#: templates/game_detail.html:827 templates/local_trophy_detail.html:88
+#: templates/compare_games.html:71 templates/game_detail.html:335
+#: templates/game_detail.html:831 templates/local_trophy_detail.html:88
 #: templates/psn_trophy_detail.html:84 templates/reports.html:1182
 #: templates/settings.html:1392 templates/steam_achievement_game.html:78
-#: templates/system_games.html:69 templates/xbox_achievement_game.html:67
+#: templates/system_games.html:72 templates/xbox_achievement_game.html:67
 msgid "Publisher"
 msgstr "Utgiver"
 
@@ -325,7 +325,7 @@ msgid "Release Date"
 msgstr "Utgivelsesdato"
 
 #: routes/ai_fill_bulk.py:43 templates/base.html:946
-#: templates/game_detail.html:369
+#: templates/game_detail.html:373
 msgid "Release dates"
 msgstr "Utgivelsesdatoer"
 
@@ -336,9 +336,9 @@ msgstr "Solgte eksemplarer"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:115
 #: templates/_modals/edit_modal.html:142 templates/achievement_game.html:271
-#: templates/all_games.html:84 templates/base.html:1173
-#: templates/compare_games.html:76 templates/game_detail.html:270
-#: templates/system_games.html:75
+#: templates/all_games.html:87 templates/base.html:1173
+#: templates/compare_games.html:76 templates/game_detail.html:274
+#: templates/system_games.html:78
 msgid "Players"
 msgstr "Spillere"
 
@@ -350,7 +350,7 @@ msgstr "Spillmoduser"
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:109
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
 #: templates/analytics.html:2516 templates/base.html:1130
-#: templates/compare_games.html:75 templates/game_detail.html:824
+#: templates/compare_games.html:75 templates/game_detail.html:828
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1390
 msgid "Region"
@@ -363,7 +363,7 @@ msgstr "Franchise / serie"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
 #: templates/base.html:1108 templates/compare_games.html:96
-#: templates/game_detail.html:584
+#: templates/game_detail.html:588
 msgid "Similar Games"
 msgstr "Lignende spill"
 
@@ -391,17 +391,17 @@ msgstr "Spillstruktur"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:138
 #: templates/_bulk_edit_modal.html:145 templates/_modals/edit_modal.html:172
-#: templates/_settings_tabs/data.html:41 templates/all_games.html:87
+#: templates/_settings_tabs/data.html:41 templates/all_games.html:90
 #: templates/analytics.html:200 templates/base.html:1185
-#: templates/compare_games.html:78 templates/system_games.html:78
+#: templates/compare_games.html:78 templates/system_games.html:81
 msgid "Perspective"
 msgstr "Perspektiv"
 
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:154
 #: templates/_bulk_edit_modal.html:161 templates/_modals/edit_modal.html:183
-#: templates/_settings_tabs/data.html:51 templates/all_games.html:90
+#: templates/_settings_tabs/data.html:51 templates/all_games.html:93
 #: templates/analytics.html:208 templates/base.html:1193
-#: templates/compare_games.html:79 templates/system_games.html:81
+#: templates/compare_games.html:79 templates/system_games.html:84
 msgid "Dimension"
 msgstr "Dimensjon"
 
@@ -618,9 +618,9 @@ msgstr "En bonusplate kobles til ett hovedspill, bare ett nivå"
 #: routes/settings.py:449 routes/settings.py:531 routes/settings.py:560
 #: routes/settings.py:604 routes/settings.py:617 routes/settings.py:653
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:585 routes/trophies.py:783 routes/trophies.py:831
-#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
-#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
+#: routes/trophies.py:584 routes/trophies.py:782 routes/trophies.py:830
+#: routes/trophies.py:1630 routes/trophies.py:1654 routes/trophies.py:1699
+#: routes/trophies.py:1727 routes/trophies.py:1769 routes/trophies.py:1836
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "En intern feil oppstod"
@@ -672,7 +672,7 @@ msgstr "Ingen slik juksekodepakke."
 msgid "Enter a folder to import."
 msgstr "Skriv inn en mappe å importere."
 
-#: routes/clz_import.py:255
+#: routes/clz_import.py:256
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -680,29 +680,33 @@ msgstr ""
 "pdfplumber-modulen er ikke installert. Kjør: pip install pdfplumber "
 "--break-system-packages"
 
-#: routes/clz_import.py:260
+#: routes/clz_import.py:261
 msgid "No file uploaded"
 msgstr "Ingen fil lastet opp"
 
-#: routes/clz_import.py:264
+#: routes/clz_import.py:265
 msgid "File must be a PDF"
 msgstr "Filen må være en PDF"
 
-#: routes/clz_import.py:271
+#: routes/clz_import.py:272
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "Filen er for stor (%(size)s MB). Maksimal størrelse er 50 MB"
 
-#: routes/clz_import.py:274
+#: routes/clz_import.py:275
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "Ugyldig PDF-fil (feil magiske byte)"
 
-#: routes/clz_import.py:298
+#: routes/clz_import.py:302
 #, python-format
 msgid "PDF has %(pages)s pages; maximum is %(max)s."
 msgstr "PDF-en har %(pages)s sider; maksimum er %(max)s."
 
-#: routes/clz_import.py:554
+#: routes/clz_import.py:310
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr "Denne PDF-en tar for lang tid å lese. Eksporter en mindre fra CLZ."
+
+#: routes/clz_import.py:561
 msgid "No games to import"
 msgstr "Ingen spill å importere"
 
@@ -710,83 +714,88 @@ msgstr "Ingen spill å importere"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "En merkefarge skrives som #4cc9f0"
 
-#: routes/collections.py:116 routes/collections.py:467
-#: routes/collections.py:502 routes/collections.py:524
-#: routes/collections.py:554 routes/collections.py:593
+#: routes/collections.py:55
+#, python-format
+msgid "This text is too long (at most %(max)s characters)"
+msgstr "Denne teksten er for lang (høyst %(max)s tegn)"
+
+#: routes/collections.py:131 routes/collections.py:491
+#: routes/collections.py:529 routes/collections.py:551
+#: routes/collections.py:581 routes/collections.py:620
 msgid "List not found"
 msgstr "Listen ble ikke funnet"
 
-#: routes/collections.py:176 routes/collections.py:221
+#: routes/collections.py:191 routes/collections.py:239
 msgid "Tag name is required"
 msgstr "Merkelappnavn kreves"
 
-#: routes/collections.py:192 routes/collections.py:234
+#: routes/collections.py:210 routes/collections.py:255
 msgid "A tag with that name already exists"
 msgstr "En merkelapp med det navnet finnes allerede"
 
-#: routes/collections.py:217 routes/collections.py:252
-#: routes/collections.py:313 routes/collections.py:378
+#: routes/collections.py:235 routes/collections.py:273
+#: routes/collections.py:334 routes/collections.py:399
 msgid "Tag not found"
 msgstr "Merkelappen ble ikke funnet"
 
-#: routes/collections.py:301
+#: routes/collections.py:322
 msgid "Either tag_id or tag_name is required"
 msgstr "Enten tag_id eller tag_name kreves"
 
-#: routes/collections.py:357
+#: routes/collections.py:378
 msgid "Tag is not assigned to this game"
 msgstr "Merkelappen er ikke tilordnet dette spillet"
 
-#: routes/collections.py:425 routes/collections.py:471
+#: routes/collections.py:446 routes/collections.py:495
 msgid "List name is required"
 msgstr "Listenavn kreves"
 
-#: routes/collections.py:431 routes/collections.py:475
+#: routes/collections.py:452 routes/collections.py:499
 msgid "A list description and icon are text"
 msgstr "Beskrivelsen og ikonet til en liste er tekst"
 
-#: routes/collections.py:478
+#: routes/collections.py:505
 msgid "A list position is a whole number"
 msgstr "Plasseringen i en liste er et heltall"
 
-#: routes/collections.py:544
+#: routes/collections.py:571
 msgid "game_id is required"
 msgstr "game_id kreves"
 
-#: routes/collections.py:600
+#: routes/collections.py:627
 msgid "Game is not in this list"
 msgstr "Spillet er ikke i denne listen"
 
-#: routes/collections.py:645 routes/collections.py:721
+#: routes/collections.py:672 routes/collections.py:751
 msgid "Title is required"
 msgstr "Tittel kreves"
 
-#: routes/collections.py:656
+#: routes/collections.py:683
 msgid "Scraping needs editor or admin rights"
 msgstr "Skraping krever redaktør- eller administratorrettigheter"
 
-#: routes/collections.py:660 routes/collections.py:729
+#: routes/collections.py:687 routes/collections.py:759
 msgid "Priority must be an integer between 1 and 5"
 msgstr "Prioritet må være et heltall mellom 1 og 5"
 
-#: routes/collections.py:665 routes/collections.py:743
+#: routes/collections.py:695 routes/collections.py:776
 msgid "system_id must be an integer"
 msgstr "system_id må være et heltall"
 
-#: routes/collections.py:668 routes/collections.py:746
+#: routes/collections.py:698 routes/collections.py:779
 msgid "Unknown system_id"
 msgstr "Ukjent system_id"
 
-#: routes/collections.py:679 routes/collections.py:738
+#: routes/collections.py:709 routes/collections.py:771
 msgid "This game is already on your wishlist"
 msgstr "Dette spillet er allerede på ønskelisten din"
 
-#: routes/collections.py:717 routes/collections.py:773
-#: routes/collections.py:796
+#: routes/collections.py:747 routes/collections.py:806
+#: routes/collections.py:829
 msgid "Wishlist item not found"
 msgstr "Ønskelisteelementet ble ikke funnet"
 
-#: routes/collections.py:830
+#: routes/collections.py:863
 msgid "A scrape of these wishlist items is already running."
 msgstr "Disse ønskelisteelementene skrapes allerede."
 
@@ -935,7 +944,7 @@ msgstr "Ingen felt å oppdatere"
 
 #: routes/games.py:1281 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1919 templates/game_imports.html:615
+#: routes/trophies.py:1918 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Ingen spill valgt"
@@ -992,12 +1001,11 @@ msgstr "Ingen filnavn angitt"
 msgid "Invalid filename"
 msgstr "Ugyldig filnavn"
 
-#: routes/games_media.py:94
-#, python-format
-msgid "ROM file not found on disk: %(path)s"
-msgstr "ROM-filen ble ikke funnet på disk: %(path)s"
+#: routes/games_media.py:95
+msgid "ROM file not found on disk"
+msgstr "Fant ikke ROM-filen på disken"
 
-#: routes/games_media.py:98 routes/reports.py:771 routes/reports.py:901
+#: routes/games_media.py:99 routes/reports.py:771 routes/reports.py:901
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1006,78 +1014,78 @@ msgstr ""
 "navnet, slutter platen å fungere. Endre navnet på .cue- eller .gdi-filen "
 "i stedet."
 
-#: routes/games_media.py:113 routes/reports.py:780 routes/reports.py:972
+#: routes/games_media.py:114 routes/reports.py:780 routes/reports.py:972
 msgid "Destination is outside the configured ROM root"
 msgstr "Målet er utenfor den konfigurerte ROM-rotmappen"
 
-#: routes/games_media.py:117 routes/reports.py:784
+#: routes/games_media.py:118 routes/reports.py:784
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Kan ikke gi nytt navn: %(reason)s"
 
-#: routes/games_media.py:122 routes/reports.py:790 routes/reports.py:978
+#: routes/games_media.py:123 routes/reports.py:790 routes/reports.py:978
 msgid "A file with that name already exists"
 msgstr "En fil med det navnet finnes allerede"
 
-#: routes/games_media.py:129 routes/games_media.py:138 routes/reports.py:848
+#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:848
 #: routes/reports.py:1026
 msgid "Failed to rename file"
 msgstr "Kunne ikke endre navn på filen"
 
-#: routes/games_media.py:156
+#: routes/games_media.py:157
 msgid "No screenshot specified"
 msgstr "Ingen skjermbilde angitt"
 
-#: routes/games_media.py:159
+#: routes/games_media.py:160
 msgid "Invalid screenshot filename"
 msgstr "Ugyldig filnavn for skjermbilde"
 
-#: routes/games_media.py:169
+#: routes/games_media.py:170
 msgid "Screenshot not found"
 msgstr "Skjermbildet ble ikke funnet"
 
-#: routes/games_media.py:219 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "Velg .box.json-filen Slipcase lagret, sammen med bildene som hører til."
 
-#: routes/games_media.py:220
+#: routes/games_media.py:221
 msgid "Pick only one .box.json file at a time."
 msgstr "Velg bare én .box.json-fil om gangen."
 
-#: routes/games_media.py:221
+#: routes/games_media.py:222
 msgid "The .box.json file could not be read."
 msgstr "Kunne ikke lese .box.json-filen."
 
-#: routes/games_media.py:222
+#: routes/games_media.py:223
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Dette er ikke en Slipcase-boksfil RetroDB kan lese."
 
-#: routes/games_media.py:223
+#: routes/games_media.py:224
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Boksfilen viser til et bilde RetroDB ikke vil åpne."
 
-#: routes/games_media.py:224
+#: routes/games_media.py:225
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "Noen bilder boksfilen trenger ble ikke valgt: %(names)s"
 
-#: routes/games_media.py:226
+#: routes/games_media.py:227
 msgid "A picture is larger than 10 MB."
 msgstr "Et bilde er større enn 10 MB."
 
-#: routes/games_media.py:227
+#: routes/games_media.py:228
 msgid "A picture is not a readable image."
 msgstr "Et bilde er ikke et lesbart bilde."
 
-#: routes/games_media.py:229
+#: routes/games_media.py:230
 msgid "This game already has 3D box faces."
 msgstr "Dette spillet har allerede 3D-boksflater."
 
-#: routes/games_media.py:230
+#: routes/games_media.py:231
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "Kunne ikke lagre flatene. Sjekk at disken har plass."
 
-#: routes/games_media.py:232 services/js_i18n_strings.py:1158
+#: routes/games_media.py:233 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "Kunne ikke importere boksfilen."
 
@@ -1826,90 +1834,90 @@ msgstr "Dette systemet har ingen kontroll av skjermbilder"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert skjermbilde. Ingenting ble slettet."
 
-#: routes/trophies.py:144 routes/trophies.py:1782
+#: routes/trophies.py:143 routes/trophies.py:1781
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP-biblioteket er ikke installert. Kjør: pip install psnawp"
 
-#: routes/trophies.py:147
+#: routes/trophies.py:146
 msgid "PSN NPSSO cookie not configured"
 msgstr "PSN NPSSO-cookie er ikke konfigurert"
 
-#: routes/trophies.py:170 routes/trophies.py:190
+#: routes/trophies.py:169 routes/trophies.py:189
 msgid "PSN refresh token expired"
 msgstr "PSN-oppdateringstokenet er utløpt"
 
-#: routes/trophies.py:181
+#: routes/trophies.py:180
 msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr "Oppdatering av det bufrede PSN-tokenet mislyktes. Se loggen for detaljer."
 
-#: routes/trophies.py:211
+#: routes/trophies.py:210
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN-autentisering mislyktes. NPSSO-en din kan ha utløpt."
 
-#: routes/trophies.py:214
+#: routes/trophies.py:213
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN-tilkoblingsfeil. Se loggen for detaljer."
 
-#: routes/trophies.py:470
+#: routes/trophies.py:469
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "Konfigurer RPCS3-trofésti i profilinnstillingene dine for å se trofeer"
 
-#: routes/trophies.py:502
+#: routes/trophies.py:501
 msgid "Trophy set not found"
 msgstr "Trofésettet ble ikke funnet"
 
-#: routes/trophies.py:550
+#: routes/trophies.py:549
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH er ikke konfigurert"
 
-#: routes/trophies.py:553
+#: routes/trophies.py:552
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Trofésti ikke funnet: %(path)s"
 
-#: routes/trophies.py:844 routes/trophies.py:1753
+#: routes/trophies.py:843 routes/trophies.py:1752
 msgid "PSN game not found"
 msgstr "PSN-spillet ble ikke funnet"
 
-#: routes/trophies.py:1159
+#: routes/trophies.py:1158
 msgid "Sync already in progress"
 msgstr "Synkronisering pågår allerede"
 
-#: routes/trophies.py:1350
+#: routes/trophies.py:1349
 msgid "Invalid npwr_id"
 msgstr "Ugyldig npwr_id"
 
-#: routes/trophies.py:1382
+#: routes/trophies.py:1381
 msgid "Game not found in your PSN trophy list"
 msgstr "Spillet ble ikke funnet i PSN-trofélisten din"
 
-#: routes/trophies.py:1628
+#: routes/trophies.py:1627
 msgid "Game not found on PSN"
 msgstr "Spillet ble ikke funnet på PSN"
 
-#: routes/trophies.py:1643 routes/trophies.py:1716
+#: routes/trophies.py:1642 routes/trophies.py:1715
 msgid "Missing npwr_id"
 msgstr "Mangler npwr_id"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1740
 msgid "Missing npwr_id or group_id"
 msgstr "Mangler npwr_id eller group_id"
 
-#: routes/trophies.py:1744
+#: routes/trophies.py:1743
 msgid "Name cannot be empty"
 msgstr "Navnet kan ikke være tomt"
 
-#: routes/trophies.py:1869 routes/trophies.py:1881
+#: routes/trophies.py:1868 routes/trophies.py:1880
 msgid "No NPSSO token provided"
 msgstr "Ingen NPSSO-token angitt"
 
-#: routes/trophies.py:1901
+#: routes/trophies.py:1900
 msgid "Could not connect to PSN"
 msgstr "Kunne ikke koble til PSN"
 
-#: routes/trophies.py:1928
+#: routes/trophies.py:1927
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO er ikke konfigurert"
 
@@ -2434,16 +2442,16 @@ msgstr ""
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "En kilde hadde nådd grensen sin; neste masseskraping spør på nytt"
 
-#: services/js_i18n_strings.py:663 templates/game_detail.html:4335
+#: services/js_i18n_strings.py:663 templates/game_detail.html:4339
 msgid "AI fill failed"
 msgstr "AI-utfylling mislyktes"
 
-#: services/js_i18n_strings.py:664 templates/game_detail.html:4339
+#: services/js_i18n_strings.py:664 templates/game_detail.html:4343
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "Forespørselen om AI-utfylling mislyktes: {error}"
 
-#: services/js_i18n_strings.py:665 templates/game_detail.html:4332
+#: services/js_i18n_strings.py:665 templates/game_detail.html:4336
 msgid "AI found no missing fields to fill"
 msgstr "AI fant ingen manglende felt å fylle ut"
 
@@ -2653,7 +2661,7 @@ msgstr "CRT-skjerm"
 #: templates/archive_scanner.html:798 templates/base.html:346
 #: templates/base.html:364 templates/base.html:867 templates/base.html:1060
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
-#: templates/controllers.html:310 templates/game_detail.html:632
+#: templates/controllers.html:310 templates/game_detail.html:636
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:298
@@ -2715,7 +2723,7 @@ msgstr "Rydd opp manglende ROM-er"
 msgid "Clear CLZ Imports"
 msgstr "Fjern CLZ-importer"
 
-#: services/js_i18n_strings.py:723 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5563
 msgid "Clear HLTB data for this game?"
 msgstr "Fjerne HLTB-data for dette spillet?"
 
@@ -2774,7 +2782,7 @@ msgstr "Klikk for å filtrere, Shift+klikk for å utelukke"
 #: templates/compare_games.html:180 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
-#: templates/systems.html:123 templates/tags.html:43 templates/tags.html:82
+#: templates/systems.html:126 templates/tags.html:43 templates/tags.html:82
 #: templates/wishlist.html:56
 msgid "Close"
 msgstr "Lukk"
@@ -2798,7 +2806,7 @@ msgstr "Fullført!"
 
 #: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:29
 #: templates/analytics.html:1752 templates/base.html:1018
-#: templates/dashboard.html:506 templates/game_detail.html:305
+#: templates/dashboard.html:506 templates/game_detail.html:309
 msgid "Completed"
 msgstr "Fullført"
 
@@ -2807,7 +2815,7 @@ msgstr "Fullført"
 msgid "Completion Status"
 msgstr "Fullføringsstatus"
 
-#: services/js_i18n_strings.py:741 templates/game_detail.html:301
+#: services/js_i18n_strings.py:741 templates/game_detail.html:305
 msgid "Completion status"
 msgstr "Fullføringsstatus"
 
@@ -2817,9 +2825,9 @@ msgstr "Fullføringsstatus oppdatert"
 
 #: services/js_i18n_strings.py:743 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
-#: templates/base.html:1055 templates/game_detail.html:626
-#: templates/game_detail.html:652 templates/game_detail.html:666
-#: templates/game_detail.html:5517 templates/local_trophy_detail.html:176
+#: templates/base.html:1055 templates/game_detail.html:630
+#: templates/game_detail.html:656 templates/game_detail.html:670
+#: templates/game_detail.html:5524 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:134
 #: templates/steam_achievement_game.html:156
@@ -3024,9 +3032,9 @@ msgid "Detecting…"
 msgstr "Oppdager…"
 
 #: services/js_i18n_strings.py:791 templates/_bulk_scrape_modal.html:72
-#: templates/all_games.html:229 templates/psn_trophies.html:248
+#: templates/all_games.html:232 templates/psn_trophies.html:248
 #: templates/psn_trophies.html:308 templates/reports.html:547
-#: templates/system_games.html:209
+#: templates/system_games.html:212
 msgid "Done"
 msgstr "Ferdig"
 
@@ -3117,7 +3125,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation overser juksekoder i hardcore-modus."
 
 #: services/js_i18n_strings.py:812 templates/_settings_tabs/account.html:595
-#: templates/base.html:974 templates/game_detail.html:135
+#: templates/base.html:974 templates/game_detail.html:139
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "Rediger"
@@ -3165,7 +3173,7 @@ msgstr "Oppføringene er slått sammen."
 #: templates/controllers.html:1199 templates/controllers.html:1259
 #: templates/controllers.html:1263 templates/dashboard.html:1295
 #: templates/duplicate_finder.html:601 templates/duplicate_finder.html:604
-#: templates/game_detail.html:4916 templates/game_detail.html:4920
+#: templates/game_detail.html:4923 templates/game_detail.html:4927
 #: templates/local_trophy_detail.html:366
 #: templates/local_trophy_detail.html:447
 #: templates/local_trophy_detail.html:464
@@ -3188,7 +3196,7 @@ msgstr "Oppføringene er slått sammen."
 msgid "Error"
 msgstr "Feil"
 
-#: services/js_i18n_strings.py:820 templates/game_detail.html:5571
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5578
 msgid "Error clearing HLTB data"
 msgstr "Feil ved fjerning av HLTB-data"
 
@@ -3208,7 +3216,7 @@ msgstr "Feil ved lasting av fil"
 msgid "Error loading log file"
 msgstr "Feil ved lasting av loggfil"
 
-#: services/js_i18n_strings.py:825 templates/game_detail.html:5460
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5467
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Feil ved oppslag i HLTB"
@@ -3218,7 +3226,7 @@ msgstr "Feil ved oppslag i HLTB"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Feil ved oppdatering av RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:827 templates/game_detail.html:5536
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5543
 msgid "Error saving HLTB data"
 msgstr "Feil ved lagring av HLTB-data"
 
@@ -3245,8 +3253,8 @@ msgid "Every field is already filled"
 msgstr "Alle felt er allerede fylt ut"
 
 #: services/js_i18n_strings.py:833 templates/_modals/edit_modal.html:233
-#: templates/base.html:1250 templates/game_detail.html:4022
-#: templates/game_detail.html:4035
+#: templates/base.html:1250 templates/game_detail.html:4026
+#: templates/game_detail.html:4039
 msgid "Exclusive"
 msgstr "Eksklusiv"
 
@@ -3357,7 +3365,7 @@ msgstr "Henter fra {source}…"
 msgid "Fetching images: {done} of {total}"
 msgstr "Henter bilder: {done} av {total}"
 
-#: services/js_i18n_strings.py:858 templates/game_detail.html:4329
+#: services/js_i18n_strings.py:858 templates/game_detail.html:4333
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "Felt AI fylte ut ({count}): {fields}"
@@ -3528,15 +3536,15 @@ msgstr "Gå til Innstillinger"
 msgid "Go to Systems"
 msgstr "Gå til Systemer"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5566
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5573
 msgid "HLTB data cleared"
 msgstr "HLTB-data fjernet"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5530
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5537
 msgid "HLTB data saved"
 msgstr "HLTB-data lagret"
 
-#: services/js_i18n_strings.py:897 templates/game_detail.html:5552
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5559
 msgid "HLTB lookup cancelled"
 msgstr "HLTB-oppslag avbrutt"
 
@@ -3548,8 +3556,8 @@ msgstr "Håndholdt LCD"
 msgid "Has 1 bonus disc"
 msgstr "Har 1 bonusplate"
 
-#: services/js_i18n_strings.py:900 templates/all_games.html:104
-#: templates/system_games.html:95
+#: services/js_i18n_strings.py:900 templates/all_games.html:107
+#: templates/system_games.html:98
 msgid "Has Achievements"
 msgstr "Har prestasjoner"
 
@@ -3582,7 +3590,7 @@ msgstr "Importerer…"
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
 #: templates/base.html:1016 templates/dashboard.html:362
-#: templates/dashboard.html:502 templates/game_detail.html:303
+#: templates/dashboard.html:502 templates/game_detail.html:307
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
 msgstr "Pågår"
@@ -3708,9 +3716,9 @@ msgstr ""
 
 #: services/js_i18n_strings.py:935 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
-#: templates/base.html:1051 templates/game_detail.html:622
-#: templates/game_detail.html:652 templates/game_detail.html:662
-#: templates/game_detail.html:5513 templates/local_trophy_detail.html:176
+#: templates/base.html:1051 templates/game_detail.html:626
+#: templates/game_detail.html:656 templates/game_detail.html:666
+#: templates/game_detail.html:5520 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:133
 #: templates/steam_achievement_game.html:156
@@ -3721,9 +3729,9 @@ msgstr "Hovedspill + ekstrainnhold"
 
 #: services/js_i18n_strings.py:936 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
-#: templates/base.html:1047 templates/game_detail.html:618
-#: templates/game_detail.html:652 templates/game_detail.html:658
-#: templates/game_detail.html:5509 templates/local_trophy_detail.html:176
+#: templates/base.html:1047 templates/game_detail.html:622
+#: templates/game_detail.html:656 templates/game_detail.html:662
+#: templates/game_detail.html:5516 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:132
 #: templates/steam_achievement_game.html:156
@@ -3740,11 +3748,11 @@ msgstr "Markert som ikke duplikater."
 msgid "Marked as not versions."
 msgstr "Merket som ikke versjoner."
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5454
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5461
 msgid "Match found - please confirm to save"
 msgstr "Treff funnet - bekreft for å lagre"
 
-#: services/js_i18n_strings.py:940 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5394
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3800,8 +3808,8 @@ msgstr "Mangler: {files}"
 msgid "Multi-System"
 msgstr "Flere systemer"
 
-#: services/js_i18n_strings.py:950 templates/game_detail.html:4022
-#: templates/game_detail.html:4039
+#: services/js_i18n_strings.py:950 templates/game_detail.html:4026
+#: templates/game_detail.html:4043
 msgid "Multi-platform"
 msgstr "Flerplattform"
 
@@ -3862,8 +3870,8 @@ msgstr "Neste spill"
 
 #: services/js_i18n_strings.py:963 templates/_bulk_edit_modal.html:174
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:314
-#: templates/game_detail.html:781 templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:318
+#: templates/game_detail.html:785 templates/game_detail.html:853
 msgid "No"
 msgstr "Nei"
 
@@ -3883,7 +3891,7 @@ msgstr "Ingen endringer"
 msgid "No Games Selected"
 msgstr "Ingen spill valgt"
 
-#: services/js_i18n_strings.py:968 templates/game_detail.html:5457
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5464
 msgid "No HLTB data found"
 msgstr "Ingen HLTB-data funnet"
 
@@ -3993,7 +4001,7 @@ msgstr ""
 "Ingen forslag. Kjør Etterfyll alternative titler i Vedlikehold for å "
 "finne flere."
 
-#: services/js_i18n_strings.py:994 templates/game_detail.html:955
+#: services/js_i18n_strings.py:994 templates/game_detail.html:959
 msgid "None"
 msgstr "Ingen"
 
@@ -4075,8 +4083,8 @@ msgstr "PSN-importer"
 msgid "Page:"
 msgstr "Side:"
 
-#: services/js_i18n_strings.py:1014 templates/game_detail.html:4062
-#: templates/game_detail.html:4077
+#: services/js_i18n_strings.py:1014 templates/game_detail.html:4066
+#: templates/game_detail.html:4081
 msgid "Part of a Series"
 msgstr "Del av en serie"
 
@@ -4091,8 +4099,8 @@ msgstr "Pause"
 msgid "Paused - Click Resume to continue"
 msgstr "Pause - klikk Fortsett for å fortsette"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:5378
-#: templates/game_detail.html:5499
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5385
+#: templates/game_detail.html:5506
 msgid "Platform not found"
 msgstr "Plattformen ble ikke funnet"
 
@@ -4107,7 +4115,7 @@ msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1752 templates/base.html:1017
-#: templates/dashboard.html:504 templates/game_detail.html:304
+#: templates/dashboard.html:504 templates/game_detail.html:308
 msgid "Played"
 msgstr "Spilt"
 
@@ -4120,7 +4128,7 @@ msgstr "Spillere som tidtok det: {count}"
 msgid "Please change at least one field before applying."
 msgstr "Endre minst ett felt før du bruker det."
 
-#: services/js_i18n_strings.py:1023 templates/game_detail.html:5400
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5407
 msgid "Please enter a game title"
 msgstr "Skriv inn en spilltittel"
 
@@ -4226,10 +4234,10 @@ msgid "Remove the 3D box?"
 msgstr "Fjerne 3D-boksen?"
 
 #: services/js_i18n_strings.py:1046 templates/controllers.html:407
-#: templates/controllers.html:809 templates/game_detail.html:3915
-#: templates/game_detail.html:4109 templates/game_detail.html:4190
-#: templates/game_detail.html:4471 templates/game_detail.html:4556
-#: templates/game_detail.html:4641 templates/game_detail.html:4771
+#: templates/controllers.html:809 templates/game_detail.html:3919
+#: templates/game_detail.html:4113 templates/game_detail.html:4194
+#: templates/game_detail.html:4478 templates/game_detail.html:4563
+#: templates/game_detail.html:4648 templates/game_detail.html:4778
 #: templates/rom_tools_settings.html:424 templates/rom_tools_settings.html:465
 #: templates/settings.html:1432
 #, python-brace-format
@@ -4568,8 +4576,8 @@ msgid "Selected {count} unscraped games across all pages"
 msgstr "Valgte {count} uskrapede spill på tvers av alle sider"
 
 #: services/js_i18n_strings.py:1117 templates/achievement_game.html:93
-#: templates/all_games.html:75 templates/game_detail.html:363
-#: templates/system_games.html:66
+#: templates/all_games.html:78 templates/game_detail.html:367
+#: templates/system_games.html:69
 msgid "Series"
 msgstr "Serie"
 
@@ -4656,8 +4664,8 @@ msgid "Spellings applied: {games} games updated"
 msgstr "Skrivemåter tatt i bruk: {games} spill oppdatert"
 
 #: services/js_i18n_strings.py:1135 templates/_modals/edit_modal.html:50
-#: templates/base.html:1103 templates/game_detail.html:4062
-#: templates/game_detail.html:4073
+#: templates/base.html:1103 templates/game_detail.html:4066
+#: templates/game_detail.html:4077
 msgid "Standalone"
 msgstr "Frittstående"
 
@@ -4993,8 +5001,8 @@ msgstr "En ukjent feil oppstod."
 msgid "Unpacking {item}…"
 msgstr "Pakker ut {item}…"
 
-#: services/js_i18n_strings.py:1200 templates/all_games.html:107
-#: templates/system_games.html:98 templates/wishlist.html:506
+#: services/js_i18n_strings.py:1200 templates/all_games.html:110
+#: templates/system_games.html:101 templates/wishlist.html:506
 msgid "Unscraped"
 msgstr "Uskrapet"
 
@@ -5113,7 +5121,7 @@ msgstr "Endres?"
 msgid "Works"
 msgstr "Fungerer"
 
-#: services/js_i18n_strings.py:1225 templates/game_detail.html:870
+#: services/js_i18n_strings.py:1225 templates/game_detail.html:874
 msgid "Write again with AI"
 msgstr "Skriv på nytt med AI"
 
@@ -5142,9 +5150,9 @@ msgstr "År på markedet"
 
 #: services/js_i18n_strings.py:1231 templates/_bulk_edit_modal.html:173
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
-#: templates/compare_games.html:122 templates/game_detail.html:313
-#: templates/game_detail.html:724 templates/game_detail.html:781
-#: templates/game_detail.html:849
+#: templates/compare_games.html:122 templates/game_detail.html:317
+#: templates/game_detail.html:728 templates/game_detail.html:785
+#: templates/game_detail.html:853
 msgid "Yes"
 msgstr "Ja"
 
@@ -5709,7 +5717,7 @@ msgstr "Kun felt endret fra «Ikke endre» vil bli oppdatert."
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
 #: templates/analytics.html:1752 templates/base.html:1015
-#: templates/dashboard.html:500 templates/game_detail.html:302
+#: templates/dashboard.html:500 templates/game_detail.html:306
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
 msgstr "Ikke startet"
@@ -5862,7 +5870,7 @@ msgstr "Ingenting er byttet ut ennå."
 #: templates/achievements_ra_empty.html:8
 #: templates/achievements_ra_empty.html:16
 #: templates/achievements_system.html:16 templates/game_detail.html:21
-#: templates/game_detail.html:400 templates/game_detail.html:832
+#: templates/game_detail.html:404 templates/game_detail.html:836
 #: templates/systems.html:45
 msgid "RetroAchievements"
 msgstr "RetroAchievements"
@@ -5900,7 +5908,7 @@ msgstr "Kunne ikke laste prestasjonsdata"
 msgid "Check your RetroAchievements credentials in Settings."
 msgstr "Kontroller RetroAchievements-legitimasjonen din i Innstillinger."
 
-#: templates/achievement_game.html:146 templates/game_detail.html:599
+#: templates/achievement_game.html:146 templates/game_detail.html:603
 #: templates/local_trophy_detail.html:159 templates/psn_trophy_detail.html:151
 #: templates/steam_achievement_game.html:123
 #: templates/xbox_achievement_game.html:116
@@ -5908,7 +5916,7 @@ msgid "How Long to Beat"
 msgstr "How Long to Beat"
 
 #: templates/achievement_game.html:153 templates/base.html:1028
-#: templates/game_detail.html:606 templates/psn_trophy_detail.html:160
+#: templates/game_detail.html:610 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:126
 #: templates/xbox_achievement_game.html:119
@@ -5916,7 +5924,7 @@ msgid "Search game title..."
 msgstr "Søk spilltittel..."
 
 #: templates/achievement_game.html:156 templates/base.html:1031
-#: templates/game_detail.html:610 templates/local_trophy_detail.html:194
+#: templates/game_detail.html:614 templates/local_trophy_detail.html:194
 #: templates/psn_trophy_detail.html:163
 #: templates/steam_achievement_game.html:127
 #: templates/xbox_achievement_game.html:120
@@ -5925,7 +5933,7 @@ msgstr "Slå opp HLTB"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:177
 #: templates/achievement_game.html:253 templates/base.html:1059
-#: templates/game_detail.html:631 templates/local_trophy_detail.html:224
+#: templates/game_detail.html:635 templates/local_trophy_detail.html:224
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
 #: templates/steam_achievement_game.html:137
@@ -5933,18 +5941,18 @@ msgstr "Slå opp HLTB"
 msgid "Save"
 msgstr "Lagre"
 
-#: templates/achievement_game.html:217 templates/all_games.html:113
+#: templates/achievement_game.html:217 templates/all_games.html:116
 #: templates/base.html:1072 templates/duplicate_finder.html:298
-#: templates/game_detail.html:131 templates/game_detail.html:672
-#: templates/game_detail.html:5522 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:131 templates/game_detail.html:676
+#: templates/game_detail.html:5529 templates/local_trophy_detail.html:186
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
-#: templates/steam_achievement_game.html:163 templates/system_games.html:104
+#: templates/steam_achievement_game.html:163 templates/system_games.html:107
 #: templates/systems.html:54 templates/xbox_achievement_game.html:156
 msgid "Clear"
 msgstr "Fjern"
 
-#: templates/achievement_game.html:225 templates/game_detail.html:680
+#: templates/achievement_game.html:225 templates/game_detail.html:684
 #: templates/local_trophy_detail.html:204 templates/psn_trophy_detail.html:240
 #: templates/steam_achievement_game.html:170
 #: templates/xbox_achievement_game.html:163
@@ -6165,10 +6173,10 @@ msgstr "Alle spill"
 msgid "Completed (100%)"
 msgstr "Fullført (100 %)"
 
-#: templates/achievements_system.html:216 templates/all_games.html:120
+#: templates/achievements_system.html:216 templates/all_games.html:123
 #: templates/controllers.html:172 templates/local_trophies.html:100
 #: templates/psn_trophies.html:179 templates/steam_achievements.html:91
-#: templates/system_games.html:111 templates/xbox_achievements.html:91
+#: templates/system_games.html:114 templates/xbox_achievements.html:91
 msgid "Jump to:"
 msgstr "Hopp til:"
 
@@ -6177,12 +6185,12 @@ msgstr "Hopp til:"
 msgid "Back to the first game"
 msgstr "Tilbake til det første spillet"
 
-#: templates/achievements_system.html:218 templates/all_games.html:122
+#: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
 #: templates/logs.html:712 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
-#: templates/steam_achievements.html:93 templates/system_games.html:113
+#: templates/steam_achievements.html:93 templates/system_games.html:116
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
 msgid "All"
 msgstr "Alle"
@@ -6338,155 +6346,155 @@ msgstr "Motor"
 msgid "Filters"
 msgstr "Filtre"
 
-#: templates/all_games.html:65 templates/psn_trophies.html:160
-#: templates/system_games.html:56
+#: templates/all_games.html:67 templates/psn_trophies.html:160
+#: templates/system_games.html:58
 msgid "Select"
 msgstr "Velg"
 
-#: templates/all_games.html:94 templates/settings.html:3590
-#: templates/system_games.html:85
+#: templates/all_games.html:97 templates/settings.html:3590
+#: templates/system_games.html:88
 msgid "Category"
 msgstr "Kategori"
 
-#: templates/all_games.html:98 templates/compare_games.html:89
-#: templates/system_games.html:89
+#: templates/all_games.html:101 templates/compare_games.html:89
+#: templates/system_games.html:92
 msgid "Rating"
 msgstr "Aldersgrense"
 
-#: templates/all_games.html:101 templates/logs.html:768
-#: templates/system_games.html:92
+#: templates/all_games.html:104 templates/logs.html:768
+#: templates/system_games.html:95
 msgid "Source"
 msgstr "Kilde"
 
-#: templates/all_games.html:106 templates/system_games.html:97
+#: templates/all_games.html:109 templates/system_games.html:100
 msgid "Show only games that have not been scraped yet"
 msgstr "Vis bare spill som ikke er skrapet ennå"
 
-#: templates/all_games.html:109 templates/system_games.html:100
+#: templates/all_games.html:112 templates/system_games.html:103
 msgid "Show/hide bonus discs (hidden by default)"
 msgstr "Vis/skjul bonusplater (skjult som standard)"
 
-#: templates/_settings_tabs/library.html:10 templates/all_games.html:110
-#: templates/analytics.html:569 templates/system_games.html:101
+#: templates/_settings_tabs/library.html:10 templates/all_games.html:113
+#: templates/analytics.html:569 templates/system_games.html:104
 msgid "Bonus Discs"
 msgstr "Bonusplater"
 
-#: templates/all_games.html:119 templates/psn_trophies.html:178
-#: templates/system_games.html:110
+#: templates/all_games.html:122 templates/psn_trophies.html:178
+#: templates/system_games.html:113
 msgid "Alphabetical jump navigation"
 msgstr "Alfabetisk hopp-navigasjon"
 
-#: templates/all_games.html:122 templates/psn_trophies.html:181
-#: templates/system_games.html:113
+#: templates/all_games.html:125 templates/psn_trophies.html:181
+#: templates/system_games.html:116
 msgid "Show every game again"
 msgstr "Vis alle spill igjen"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "SHOWING"
 msgstr "VISER"
 
-#: templates/all_games.html:155 templates/psn_trophies.html:214
-#: templates/system_games.html:146
+#: templates/all_games.html:158 templates/psn_trophies.html:214
+#: templates/system_games.html:149
 msgid "OF"
 msgstr "AV"
 
-#: templates/all_games.html:155 templates/list_detail.html:26
-#: templates/psn_trophies.html:214 templates/system_games.html:146
+#: templates/all_games.html:158 templates/list_detail.html:26
+#: templates/psn_trophies.html:214 templates/system_games.html:149
 msgid "GAMES"
 msgstr "SPILL"
 
-#: templates/all_games.html:156 templates/system_games.html:147
+#: templates/all_games.html:159 templates/system_games.html:150
 msgid "Active filters"
 msgstr "Aktive filtre"
 
-#: templates/all_games.html:158 templates/system_games.html:149
+#: templates/all_games.html:161 templates/system_games.html:152
 msgid "Sort by"
 msgstr "Sorter etter"
 
-#: templates/all_games.html:160 templates/settings_emulators.html:197
-#: templates/settings_emulators.html:242 templates/system_games.html:151
+#: templates/all_games.html:163 templates/settings_emulators.html:197
+#: templates/settings_emulators.html:242 templates/system_games.html:154
 msgid "Name"
 msgstr "Navn"
 
-#: templates/all_games.html:161 templates/system_games.html:152
+#: templates/all_games.html:164 templates/system_games.html:155
 msgid "Newest release"
 msgstr "Nyeste utgivelse"
 
-#: templates/all_games.html:162 templates/system_games.html:153
+#: templates/all_games.html:165 templates/system_games.html:156
 msgid "Oldest release"
 msgstr "Eldste utgivelse"
 
-#: templates/all_games.html:163 templates/system_games.html:154
+#: templates/all_games.html:166 templates/system_games.html:157
 msgid "Critic score"
 msgstr "Kritikerpoeng"
 
-#: templates/all_games.html:164 templates/system_games.html:155
+#: templates/all_games.html:167 templates/system_games.html:158
 msgid "User score"
 msgstr "Brukerpoeng"
 
-#: templates/all_games.html:165 templates/system_games.html:156
+#: templates/all_games.html:168 templates/system_games.html:159
 msgid "Recently added"
 msgstr "Nylig lagt til"
 
-#: templates/all_games.html:175 templates/system_games.html:166
+#: templates/all_games.html:178 templates/system_games.html:169
 msgid "No games match these filters"
 msgstr "Ingen spill samsvarer med disse filtrene"
 
-#: templates/all_games.html:177 templates/dashboard.html:93
+#: templates/all_games.html:180 templates/dashboard.html:93
 msgid "Your library is empty"
 msgstr "Biblioteket ditt er tomt"
 
-#: templates/all_games.html:179 templates/dashboard.html:95
+#: templates/all_games.html:182 templates/dashboard.html:95
 msgid "Scan your ROM folder to add your games."
 msgstr "Skann ROM-mappen din for å legge til spillene dine."
 
-#: templates/_settings_tabs/library.html:88 templates/all_games.html:182
+#: templates/_settings_tabs/library.html:88 templates/all_games.html:185
 #: templates/dashboard.html:83 templates/dashboard.html:99
-#: templates/systems.html:113
+#: templates/systems.html:115
 msgid "Scan Library"
 msgstr "Skann bibliotek"
 
-#: templates/all_games.html:185 templates/dashboard.html:104
+#: templates/all_games.html:188 templates/dashboard.html:104
 msgid "Ask an admin to scan the ROM folder."
 msgstr "Be en administrator om å skanne ROM-mappen."
 
-#: templates/all_games.html:189 templates/system_games.html:169
+#: templates/all_games.html:192 templates/system_games.html:172
 msgid "Clear filters"
 msgstr "Fjern filtre"
 
-#: templates/_modals/filter_modal.html:18 templates/all_games.html:196
-#: templates/psn_trophies.html:223 templates/system_games.html:176
+#: templates/_modals/filter_modal.html:18 templates/all_games.html:199
+#: templates/psn_trophies.html:223 templates/system_games.html:179
 msgid "Loading games..."
 msgstr "Laster spill..."
 
-#: templates/all_games.html:201 templates/system_games.html:181
+#: templates/all_games.html:204 templates/system_games.html:184
 msgid "Selected games"
 msgstr "Valgte spill"
 
-#: templates/all_games.html:203 templates/system_games.html:183
+#: templates/all_games.html:206 templates/system_games.html:186
 msgid "Select All"
 msgstr "Velg alle"
 
-#: templates/all_games.html:206 templates/system_games.html:186
+#: templates/all_games.html:209 templates/system_games.html:189
 msgid "Select Unscraped"
 msgstr "Velg uskrapede"
 
-#: templates/all_games.html:210 templates/game_detail.html:923
-#: templates/system_games.html:190
+#: templates/all_games.html:213 templates/game_detail.html:927
+#: templates/system_games.html:193
 msgid "Full Re-scrape"
 msgstr "Full reskraping"
 
-#: templates/all_games.html:212 templates/system_games.html:192
+#: templates/all_games.html:215 templates/system_games.html:195
 msgid "Toggle between full re-scrape and fill missing mode"
 msgstr "Bytt mellom full reskraping og fyll manglende-modus"
 
-#: templates/all_games.html:215 templates/game_detail.html:923
-#: templates/system_games.html:195
+#: templates/all_games.html:218 templates/game_detail.html:927
+#: templates/system_games.html:198
 msgid "Fill Missing"
 msgstr "Fyll manglende"
 
-#: templates/all_games.html:217 templates/system_games.html:197
+#: templates/all_games.html:220 templates/system_games.html:200
 msgid ""
 "Full Re-scrape keeps the art, videos and manuals already downloaded "
 "instead of fetching them again"
@@ -6494,15 +6502,15 @@ msgstr ""
 "Full ny skraping beholder bilder, videoer og manualer som allerede er "
 "lastet ned, i stedet for å hente dem på nytt"
 
-#: templates/all_games.html:219 templates/system_games.html:199
+#: templates/all_games.html:222 templates/system_games.html:202
 msgid "Keep existing media"
 msgstr "Behold eksisterende medier"
 
-#: templates/all_games.html:223 templates/system_games.html:203
+#: templates/all_games.html:226 templates/system_games.html:206
 msgid "Scrape Selected"
 msgstr "Skrap valgte"
 
-#: templates/all_games.html:226 templates/system_games.html:206
+#: templates/all_games.html:229 templates/system_games.html:209
 msgid "Edit Selected"
 msgstr "Rediger valgte"
 
@@ -6731,7 +6739,7 @@ msgid "Best-Selling Games"
 msgstr "Bestselgende spill"
 
 #: templates/analytics.html:390 templates/analytics.html:409
-#: templates/game_detail.html:286
+#: templates/game_detail.html:290
 #, python-format
 msgid "%(count)s sold"
 msgstr "%(count)s solgt"
@@ -6842,7 +6850,7 @@ msgid "Fanart"
 msgstr "Fankunst"
 
 #: templates/analytics.html:542 templates/analytics.html:2516
-#: templates/game_detail.html:552
+#: templates/game_detail.html:556
 msgid "Video"
 msgstr "Video"
 
@@ -7129,7 +7137,7 @@ msgid "Processed"
 msgstr "Behandlet"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:917
-#: templates/controllers.html:1257 templates/game_detail.html:3868
+#: templates/controllers.html:1257 templates/game_detail.html:3872
 #: templates/reports.html:510 templates/settings.html:3688
 msgid "Success"
 msgstr "Vellykket"
@@ -7144,7 +7152,7 @@ msgid "Waiting to start..."
 msgstr "Venter på å starte..."
 
 #: templates/_settings_tabs/account.html:597 templates/archive_scanner.html:809
-#: templates/game_detail.html:150 templates/logs.html:740
+#: templates/game_detail.html:154 templates/logs.html:740
 #: templates/screenshot_dedup.html:546 templates/settings.html:3613
 #: templates/wishlist.html:660
 msgid "Delete"
@@ -7733,7 +7741,7 @@ msgstr "Lukk spilldetaljer"
 msgid "Loading game details..."
 msgstr "Laster spilldetaljer..."
 
-#: templates/base.html:958 templates/game_detail.html:556
+#: templates/base.html:958 templates/game_detail.html:560
 msgid "Your browser does not support the video tag."
 msgstr "Nettleseren din støtter ikke video-taggen."
 
@@ -7741,15 +7749,15 @@ msgstr "Nettleseren din støtter ikke video-taggen."
 msgid "View Full Page"
 msgstr "Vis hele siden"
 
-#: templates/base.html:967 templates/game_detail.html:139
+#: templates/base.html:967 templates/game_detail.html:143
 msgid "Fill missing metadata with AI"
 msgstr "Fyll manglende metadata med AI"
 
-#: templates/base.html:968 templates/game_detail.html:141
+#: templates/base.html:968 templates/game_detail.html:145
 msgid "AI Fill"
 msgstr "AI-utfylling"
 
-#: templates/base.html:971 templates/game_detail.html:146
+#: templates/base.html:971 templates/game_detail.html:150
 msgid "Scrape"
 msgstr "Skrap"
 
@@ -7826,7 +7834,7 @@ msgstr "Ingen spilletidsdata"
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
 #: templates/base.html:1082 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
-#: templates/dashboard.html:531 templates/game_detail.html:825
+#: templates/dashboard.html:531 templates/game_detail.html:829
 #: templates/list_detail.html:45 templates/reports.html:1183
 #: templates/settings.html:1427
 msgid "Title"
@@ -9318,7 +9326,7 @@ msgstr "Regionale versjoner"
 msgid "Versions:"
 msgstr "Versjoner:"
 
-#: templates/game_detail.html:100 templates/game_detail.html:839
+#: templates/game_detail.html:100 templates/game_detail.html:843
 msgid "Unknown region"
 msgstr "Ukjent region"
 
@@ -9334,12 +9342,12 @@ msgstr "Tastaturspill: trykk Scroll Lock for RetroArch-tastene"
 msgid "View Manual (PDF)"
 msgstr "Vis manual (PDF)"
 
-#: templates/game_detail.html:148
+#: templates/game_detail.html:152
 msgid "Delete game from database"
 msgstr "Slett spill fra databasen"
 
-#: templates/game_detail.html:179 templates/game_detail.html:195
-#: templates/game_detail.html:216 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:183 templates/game_detail.html:199
+#: templates/game_detail.html:220 templates/museum/_parts/controllers.html:29
 #: templates/museum/_parts/hw_picture.html:17
 #: templates/museum/encyclopedia_system.html:99
 #: templates/museum/gallery_system.html:24
@@ -9348,42 +9356,42 @@ msgstr "Slett spill fra databasen"
 msgid "Enlarge %(name)s"
 msgstr "Forstørr %(name)s"
 
-#: templates/game_detail.html:186 templates/game_detail.html:200
-#: templates/game_detail.html:221
+#: templates/game_detail.html:190 templates/game_detail.html:204
+#: templates/game_detail.html:225
 msgid "Click to zoom"
 msgstr "Klikk for å zoome"
 
-#: templates/game_detail.html:205
+#: templates/game_detail.html:209
 msgid "Switch between 2D and 3D boxart"
 msgstr "Bytt mellom 2D- og 3D-omslagsbilde"
 
-#: templates/game_detail.html:214 templates/game_detail.html:216
+#: templates/game_detail.html:218 templates/game_detail.html:220
 msgid "Back of the box"
 msgstr "Baksiden av esken"
 
-#: templates/game_detail.html:223 templates/game_detail.html:224
+#: templates/game_detail.html:227 templates/game_detail.html:228
 msgid "Show the back of the box"
 msgstr "Vis baksiden av esken"
 
-#: templates/game_detail.html:224 templates/game_detail.html:226
+#: templates/game_detail.html:228 templates/game_detail.html:230
 #: templates/setup.html:130 templates/setup.html:155 templates/setup.html:201
 #: templates/setup.html:289 templates/setup.html:305
 msgid "Back"
 msgstr "Bakside"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Front"
 msgstr "Forside"
 
-#: templates/game_detail.html:225
+#: templates/game_detail.html:229
 msgid "Show the front of the box"
 msgstr "Vis forsiden av esken"
 
-#: templates/game_detail.html:252
+#: templates/game_detail.html:256
 msgid "Click the cover to turn the 3D box"
 msgstr "Klikk på omslaget for å snu 3D-boksen"
 
-#: templates/game_detail.html:259
+#: templates/game_detail.html:263
 msgid ""
 "Sharper images for this game are still being made. They'll appear on "
 "their own."
@@ -9391,40 +9399,40 @@ msgstr ""
 "Skarpere bilder av dette spillet lages fortsatt. De dukker opp av seg "
 "selv."
 
-#: templates/game_detail.html:270
+#: templates/game_detail.html:274
 msgid "Player"
 msgstr "Spiller"
 
-#: templates/game_detail.html:275
+#: templates/game_detail.html:279
 #, python-format
 msgid "Critic Score (%(count)s reviews)"
 msgstr "Kritikerpoeng (%(count)s anmeldelser)"
 
-#: templates/game_detail.html:275 templates/game_detail.html:280
+#: templates/game_detail.html:279 templates/game_detail.html:284
 msgid "From the AI, not checked against a review site."
 msgstr "Fra AI-en, ikke sjekket mot et anmeldelsesnettsted."
 
-#: templates/game_detail.html:276 templates/game_detail.html:281
-#: templates/game_detail.html:286 templates/settings.html:2614
+#: templates/game_detail.html:280 templates/game_detail.html:285
+#: templates/game_detail.html:290 templates/settings.html:2614
 msgid "AI"
 msgstr "AI"
 
-#: templates/game_detail.html:280
+#: templates/game_detail.html:284
 #, python-format
 msgid "User Score (%(count)s ratings)"
 msgstr "Brukerpoeng (%(count)s vurderinger)"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from the AI, not checked"
 msgstr "Solgte eksemplarer på %(system)s, fra AI-en, ikke sjekket"
 
-#: templates/game_detail.html:285
+#: templates/game_detail.html:289
 #, python-format
 msgid "Copies sold on %(system)s, from published sales figures"
 msgstr "Solgte eksemplarer på %(system)s, etter publiserte salgstall"
 
-#: templates/game_detail.html:294
+#: templates/game_detail.html:298
 msgid ""
 "RetroDB reads PS3 compatibility from your RPCS3. In RPCS3, choose Manage "
 "> Databases > Download Compatibility Database."
@@ -9432,92 +9440,92 @@ msgstr ""
 "RetroDB leser PS3-kompatibilitet fra RPCS3-en din. I RPCS3 velger du "
 "Manage > Databases > Download Compatibility Database."
 
-#: templates/game_detail.html:295
+#: templates/game_detail.html:299
 msgid "RPCS3: no compatibility list"
 msgstr "RPCS3: ingen kompatibilitetsliste"
 
-#: templates/game_detail.html:312
+#: templates/game_detail.html:316
 #, python-format
 msgid "You played this for %(minutes)s min. Mark it In Progress?"
 msgstr "Du spilte dette i %(minutes)s min. Merke det som Pågår?"
 
-#: templates/game_detail.html:323
+#: templates/game_detail.html:327
 msgid "No description available. Click \"Scrape\" to fetch metadata."
 msgstr "Ingen beskrivelse tilgjengelig. Klikk «Skrap» for å hente metadata."
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(hours)s h %(minutes)s min"
 msgstr "Spilt i RetroDB: %(hours)s t %(minutes)s min"
 
-#: templates/game_detail.html:381
+#: templates/game_detail.html:385
 #, python-format
 msgid "Played in RetroDB: %(minutes)s min"
 msgstr "Spilt i RetroDB: %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(hours)s h %(minutes)s min"
 msgstr "Spilt på Steam: %(hours)s t %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Played on Steam: %(minutes)s min"
 msgstr "Spilt på Steam: %(minutes)s min"
 
-#: templates/game_detail.html:384
+#: templates/game_detail.html:388
 #, python-format
 msgid "Last played: %(date)s"
 msgstr "Sist spilt: %(date)s"
 
-#: templates/game_detail.html:402
+#: templates/game_detail.html:406
 msgid "Your copy earns achievements"
 msgstr "Din kopi gir prestasjoner"
 
-#: templates/game_detail.html:403
+#: templates/game_detail.html:407
 msgid "RetroAchievements does not list your copy, so it may not earn achievements"
 msgstr ""
 "RetroAchievements har ikke din kopi oppført, så den gir kanskje ikke "
 "prestasjoner"
 
-#: templates/game_detail.html:411
+#: templates/game_detail.html:415
 msgid "View on RetroAchievements.org"
 msgstr "Vis på RetroAchievements.org"
 
-#: templates/game_detail.html:413
+#: templates/game_detail.html:417
 msgid "RA Site"
 msgstr "RA-nettsted"
 
-#: templates/game_detail.html:425 templates/steam_achievement_game.html:17
+#: templates/game_detail.html:429 templates/steam_achievement_game.html:17
 #: templates/steam_achievements.html:7 templates/steam_achievements.html:15
 #: templates/steam_achievements.html:21
 msgid "Steam Achievements"
 msgstr "Steam-prestasjoner"
 
-#: templates/game_detail.html:441 templates/xbox_achievement_game.html:17
+#: templates/game_detail.html:445 templates/xbox_achievement_game.html:17
 #: templates/xbox_achievements.html:7 templates/xbox_achievements.html:15
 #: templates/xbox_achievements.html:21
 msgid "Xbox Achievements"
 msgstr "Xbox-prestasjoner"
 
-#: templates/game_detail.html:456 templates/psn_trophies.html:6
+#: templates/game_detail.html:460 templates/psn_trophies.html:6
 #: templates/psn_trophies.html:15 templates/psn_trophy_detail.html:19
 msgid "PSN Trophies"
 msgstr "PSN-trofeer"
 
-#: templates/game_detail.html:481 templates/local_trophy_detail.html:17
+#: templates/game_detail.html:485 templates/local_trophy_detail.html:17
 msgid "RPCS3 Trophies"
 msgstr "RPCS3-trofeer"
 
-#: templates/game_detail.html:509 templates/game_detail.html:517
+#: templates/game_detail.html:513 templates/game_detail.html:521
 msgid "AI guess"
 msgstr "AI-gjetning"
 
-#: templates/game_detail.html:515
+#: templates/game_detail.html:519
 msgid "(cross-mapped)"
 msgstr "(krysskoblet)"
 
-#: templates/game_detail.html:522
+#: templates/game_detail.html:526
 msgid ""
 "AI guess: a guess based on the game's content, not an official rating. "
 "The game may be older than the board."
@@ -9525,257 +9533,257 @@ msgstr ""
 "AI-gjetning: et anslag basert på innholdet i spillet, ikke en offisiell "
 "aldersgrense. Spillet kan være eldre enn ordningen."
 
-#: templates/game_detail.html:523
+#: templates/game_detail.html:527
 #, python-format
 msgid "Year each board started rating games: %(boards)s."
 msgstr "Året hver ordning begynte å gi spill aldersgrense: %(boards)s."
 
-#: templates/game_detail.html:533
+#: templates/game_detail.html:537
 #, python-format
 msgid "Screenshots (%(count)s)"
 msgstr "Skjermbilder (%(count)s)"
 
-#: templates/game_detail.html:535
+#: templates/game_detail.html:539
 msgid "Previous screenshots"
 msgstr "Forrige skjermbilder"
 
-#: templates/game_detail.html:540
+#: templates/game_detail.html:544
 #, python-format
 msgid "Screenshot %(n)s"
 msgstr "Skjermbilde %(n)s"
 
-#: templates/game_detail.html:541
+#: templates/game_detail.html:545
 msgid "Delete screenshot"
 msgstr "Slett skjermbilde"
 
-#: templates/game_detail.html:545
+#: templates/game_detail.html:549
 msgid "Next screenshots"
 msgstr "Neste skjermbilder"
 
-#: templates/game_detail.html:564
+#: templates/game_detail.html:568
 msgid "Also Known As"
 msgstr "Også kjent som"
 
-#: templates/game_detail.html:568
+#: templates/game_detail.html:572
 #, python-format
 msgid "Source: %(source)s"
 msgstr "Kilde: %(source)s"
 
-#: templates/game_detail.html:593
+#: templates/game_detail.html:597
 msgid "Loading recommendations..."
 msgstr "Laster anbefalinger..."
 
-#: templates/game_detail.html:607
+#: templates/game_detail.html:611
 msgid "Game title to look up"
 msgstr "Spilltittel å slå opp"
 
-#: templates/game_detail.html:642
+#: templates/game_detail.html:646
 #, python-format
 msgid "%(pct)s%% match"
 msgstr "%(pct)s %% treff"
 
-#: templates/game_detail.html:643
+#: templates/game_detail.html:647
 #, python-format
 msgid "Players who timed it: %(count)s"
 msgstr "Spillere som tidtok det: %(count)s"
 
-#: templates/game_detail.html:684
+#: templates/game_detail.html:688
 msgid "Source:"
 msgstr "Kilde:"
 
-#: templates/game_detail.html:687
+#: templates/game_detail.html:691
 msgid "CLZ Games Import (No ROM file)"
 msgstr "CLZ Games-import (ingen ROM-fil)"
 
-#: templates/game_detail.html:689
+#: templates/game_detail.html:693
 msgid "Steam Import (No ROM file)"
 msgstr "Steam-import (ingen ROM-fil)"
 
-#: templates/game_detail.html:691
+#: templates/game_detail.html:695
 msgid "Xbox Import (No ROM file)"
 msgstr "Xbox-import (ingen ROM-fil)"
 
-#: templates/game_detail.html:693
+#: templates/game_detail.html:697
 msgid "PSN Import (No ROM file)"
 msgstr "PSN-import (ingen ROM-fil)"
 
-#: templates/game_detail.html:699
+#: templates/game_detail.html:703
 msgid "Original Title:"
 msgstr "Originaltittel:"
 
-#: templates/game_detail.html:705
+#: templates/game_detail.html:709
 msgid "File:"
 msgstr "Fil:"
 
-#: templates/game_detail.html:707 templates/reports.html:557
+#: templates/game_detail.html:711 templates/reports.html:557
 msgid "Rename ROM file"
 msgstr "Endre navn på ROM-fil"
 
-#: templates/game_detail.html:710
+#: templates/game_detail.html:714
 msgid "Path:"
 msgstr "Sti:"
 
-#: templates/game_detail.html:716
+#: templates/game_detail.html:720
 msgid "Edition:"
 msgstr "Utgave:"
 
-#: templates/game_detail.html:723
+#: templates/game_detail.html:727
 msgid "Exclusive:"
 msgstr "Eksklusiv:"
 
-#: templates/game_detail.html:726
+#: templates/game_detail.html:730
 msgid "Also On:"
 msgstr "Også på:"
 
-#: templates/game_detail.html:733
+#: templates/game_detail.html:737
 msgid "Modes:"
 msgstr "Moduser:"
 
-#: templates/game_detail.html:739
+#: templates/game_detail.html:743
 msgid "Players:"
 msgstr "Spillere:"
 
-#: templates/game_detail.html:745
+#: templates/game_detail.html:749
 msgid "Campaign:"
 msgstr "Kampanje:"
 
-#: templates/game_detail.html:751
+#: templates/game_detail.html:755
 msgid "Structure:"
 msgstr "Struktur:"
 
-#: templates/game_detail.html:757
+#: templates/game_detail.html:761
 msgid "Perspective:"
 msgstr "Perspektiv:"
 
-#: templates/game_detail.html:763
+#: templates/game_detail.html:767
 msgid "Dimension:"
 msgstr "Dimensjon:"
 
-#: templates/game_detail.html:769
+#: templates/game_detail.html:773
 msgid "Save:"
 msgstr "Lagring:"
 
-#: templates/game_detail.html:775
+#: templates/game_detail.html:779
 msgid "Input:"
 msgstr "Inndata:"
 
-#: templates/game_detail.html:780
+#: templates/game_detail.html:784
 msgid "Scraped:"
 msgstr "Skrapet:"
 
-#: templates/game_detail.html:789
+#: templates/game_detail.html:793
 msgid "Bonus Content"
 msgstr "Bonusinnhold"
 
-#: templates/game_detail.html:808
+#: templates/game_detail.html:812
 msgid "Emulator settings"
 msgstr "Emulatorinnstillinger"
 
-#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:818
+#: templates/_macros/nav_tabs.html:40 templates/game_detail.html:822
 #: templates/rom_tools_hub.html:208 templates/versions_review.html:5
 #: templates/versions_review.html:18
 msgid "Regional Versions"
 msgstr "Regionale versjoner"
 
-#: templates/game_detail.html:826 templates/museum/_parts/facts.html:4
+#: templates/game_detail.html:830 templates/museum/_parts/facts.html:4
 #: templates/museum/_parts/specs.html:9
 msgid "Released"
 msgstr "Utgitt"
 
-#: templates/game_detail.html:828
+#: templates/game_detail.html:832
 msgid "File size"
 msgstr "Filstørrelse"
 
-#: templates/game_detail.html:829
+#: templates/game_detail.html:833
 msgid "Revision"
 msgstr "Revisjon"
 
-#: templates/game_detail.html:830
+#: templates/game_detail.html:834
 msgid "Languages"
 msgstr "Språk"
 
-#: templates/game_detail.html:831
+#: templates/game_detail.html:835
 msgid "Scores"
 msgstr "Poeng"
 
-#: templates/game_detail.html:840
+#: templates/game_detail.html:844
 msgid "(this page)"
 msgstr "(denne siden)"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "Known differences"
 msgstr "Kjente forskjeller"
 
-#: templates/game_detail.html:858
+#: templates/game_detail.html:862
 msgid "AI-written"
 msgstr "AI-skrevet"
 
-#: templates/game_detail.html:859
+#: templates/game_detail.html:863
 msgid "Written by AI from what it knows about these releases. It can be wrong."
 msgstr "Skrevet av AI ut fra det den vet om disse utgivelsene. Det kan være feil."
 
-#: templates/game_detail.html:861
+#: templates/game_detail.html:865
 msgid "The AI knows of no differences between these versions."
 msgstr "AI-en kjenner ikke til noen forskjeller mellom disse versjonene."
 
-#: templates/game_detail.html:864
+#: templates/game_detail.html:868
 msgid "No other regional versions are linked to this game."
 msgstr "Ingen andre regionale versjoner er koblet til dette spillet."
 
-#: templates/game_detail.html:869
+#: templates/game_detail.html:873
 msgid "Unlink this version"
 msgstr "Fjern koblingen for denne versjonen"
 
-#: templates/game_detail.html:870
+#: templates/game_detail.html:874
 msgid "Summarise differences with AI"
 msgstr "Oppsummer forskjeller med AI"
 
-#: templates/game_detail.html:872
+#: templates/game_detail.html:876
 msgid "Link a version"
 msgstr "Koble en versjon"
 
-#: templates/game_detail.html:873
+#: templates/game_detail.html:877
 msgid "Link a version: search this system"
 msgstr "Koble en versjon: søk i dette systemet"
 
-#: templates/game_detail.html:889 templates/settings_emulators.html:22
+#: templates/game_detail.html:893 templates/settings_emulators.html:22
 #: templates/settings_emulators.html:127
 msgid "Cheats"
 msgstr "Juksekoder"
 
-#: templates/game_detail.html:896
+#: templates/game_detail.html:900
 msgid "Cheat list"
 msgstr "Juksekodeliste"
 
-#: templates/game_detail.html:899
+#: templates/game_detail.html:903
 msgid "Find a cheat"
 msgstr "Finn en juksekode"
 
-#: templates/game_detail.html:911
+#: templates/game_detail.html:915
 msgid "Scrape History"
 msgstr "Skrapehistorikk"
 
-#: templates/game_detail.html:938
+#: templates/game_detail.html:942
 msgid "Primary scraper"
 msgstr "Primær skraper"
 
-#: templates/game_detail.html:940
+#: templates/game_detail.html:944
 msgid "Fallback scraper"
 msgstr "Reserveskraper"
 
-#: templates/game_detail.html:947
+#: templates/game_detail.html:951
 msgid "Fields filled:"
 msgstr "Felt fylt:"
 
-#: templates/game_detail.html:960
+#: templates/game_detail.html:964
 msgid "Still missing:"
 msgstr "Mangler fortsatt:"
 
-#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3751
+#: templates/_modals/scrape_modal.html:39 templates/game_detail.html:3755
 msgid "Reset Metadata"
 msgstr "Tilbakestill metadata"
 
-#: templates/game_detail.html:3751
+#: templates/game_detail.html:3755
 msgid ""
 "Reset all metadata including boxart and screenshots? This cannot be "
 "undone."
@@ -9783,23 +9791,23 @@ msgstr ""
 "Tilbakestille alle metadata, inkludert omslagsbilde og skjermbilder? "
 "Dette kan ikke angres."
 
-#: templates/game_detail.html:3848 templates/game_detail.html:5723
+#: templates/game_detail.html:3852 templates/game_detail.html:5730
 msgid "Session expired — please log in again"
 msgstr "Økten har utløpt – logg inn igjen"
 
-#: templates/game_detail.html:3849 templates/game_detail.html:5726
+#: templates/game_detail.html:3853 templates/game_detail.html:5733
 msgid "Server error — please try again"
 msgstr "Serverfeil – prøv igjen"
 
-#: templates/game_detail.html:3868
+#: templates/game_detail.html:3872
 msgid "ROM file renamed successfully!"
 msgstr "ROM-filen ble omdøpt!"
 
-#: templates/game_detail.html:4300
+#: templates/game_detail.html:4304
 msgid "Clear Metadata"
 msgstr "Fjern metadata"
 
-#: templates/game_detail.html:4301
+#: templates/game_detail.html:4305
 msgid ""
 "Clear all metadata including boxart, screenshots, and videos? This cannot"
 " be undone."
@@ -9807,20 +9815,20 @@ msgstr ""
 "Fjerne alle metadata, inkludert omslagsbilde, skjermbilder og videoer? "
 "Dette kan ikke angres."
 
-#: templates/game_detail.html:4418
+#: templates/game_detail.html:4425
 msgid "Saved emulator"
 msgstr "Lagret emulator"
 
-#: templates/game_detail.html:4897
+#: templates/game_detail.html:4904
 msgid "Delete Game"
 msgstr "Slett spill"
 
-#: templates/game_detail.html:4898
+#: templates/game_detail.html:4905
 #, python-brace-format
 msgid "Are you sure you want to delete \"{title}\" from the database?"
 msgstr "Er du sikker på at du vil slette «{title}» fra databasen?"
 
-#: templates/game_detail.html:4899
+#: templates/game_detail.html:4906
 msgid ""
 "This will remove the game entry from RetroDB but will NOT delete the "
 "actual ROM file."
@@ -9828,52 +9836,52 @@ msgstr ""
 "Dette fjerner spilloppføringen fra RetroDB, men sletter IKKE selve ROM-"
 "filen."
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 msgid "Game Deleted"
 msgstr "Spillet er slettet"
 
-#: templates/game_detail.html:4912
+#: templates/game_detail.html:4919
 #, python-brace-format
 msgid "Game \"{title}\" has been removed from the database."
 msgstr "Spillet «{title}» er fjernet fra databasen."
 
-#: templates/game_detail.html:4916
+#: templates/game_detail.html:4923
 msgid "Failed to delete game"
 msgstr "Kunne ikke slette spillet"
 
-#: templates/game_detail.html:4920
+#: templates/game_detail.html:4927
 msgid "An error occurred while deleting the game."
 msgstr "Det oppstod en feil under sletting av spillet."
 
-#: templates/game_detail.html:4973
+#: templates/game_detail.html:4980
 msgid "Searching all sources..."
 msgstr "Søker i alle kilder ..."
 
-#: templates/game_detail.html:4994
+#: templates/game_detail.html:5001
 #, python-brace-format
 msgid "Search {sources} for metadata and boxart."
 msgstr "Søk i {sources} etter metadata og omslagsbilder."
 
-#: templates/game_detail.html:5125 templates/game_detail.html:5126
+#: templates/game_detail.html:5132 templates/game_detail.html:5133
 msgid "Select for hybrid scraping"
 msgstr "Velg for hybrid skraping"
 
 #: templates/_modals/select_filter_modal.html:29
-#: templates/game_detail.html:5141
+#: templates/game_detail.html:5148
 msgid "Apply"
 msgstr "Bruk"
 
-#: templates/game_detail.html:5175
+#: templates/game_detail.html:5182
 #, python-brace-format
 msgid "{source} did not answer in time"
 msgstr "{source} svarte ikke i tide"
 
-#: templates/game_detail.html:5176
+#: templates/game_detail.html:5183
 #, python-brace-format
 msgid "No {source} results"
 msgstr "Ingen resultater fra {source}"
 
-#: templates/game_detail.html:5192
+#: templates/game_detail.html:5199
 #, python-brace-format
 msgid ""
 "No results yet. Still searching when the time ran out: {sources}. Try "
@@ -9882,28 +9890,28 @@ msgstr ""
 "Ingen resultater ennå. Disse kildene søkte fortsatt da tiden gikk ut: "
 "{sources}. Prøv igjen."
 
-#: templates/game_detail.html:5195
+#: templates/game_detail.html:5202
 msgid "No results found. Try a different search term."
 msgstr "Ingen resultater funnet. Prøv et annet søkeord."
 
-#: templates/game_detail.html:5198
+#: templates/game_detail.html:5205
 msgid "Error searching. Please try again."
 msgstr "Feil under søk. Prøv igjen."
 
-#: templates/game_detail.html:5243
+#: templates/game_detail.html:5250
 msgid "Sort title generated"
 msgstr "Sorteringstittel er generert"
 
-#: templates/game_detail.html:5384 templates/game_detail.html:5501
+#: templates/game_detail.html:5391 templates/game_detail.html:5508
 msgid "match"
 msgstr "samsvar"
 
-#: templates/game_detail.html:5387
+#: templates/game_detail.html:5394
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "via «{term}»"
 
-#: templates/game_detail.html:5449
+#: templates/game_detail.html:5456
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{name}\". "
@@ -9912,44 +9920,44 @@ msgstr ""
 "Funnet via alternativ tittel «{term}» – HLTB viser det som «{name}». "
 "Bekreft før du lagrer."
 
-#: templates/game_detail.html:5533
+#: templates/game_detail.html:5540
 msgid "Failed to save HLTB data"
 msgstr "Kunne ikke lagre HLTB-data"
 
-#: templates/game_detail.html:5556 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5563 templates/local_trophy_detail.html:457
 msgid "Clear HLTB Data"
 msgstr "Fjern HLTB-data"
 
-#: templates/game_detail.html:5568
+#: templates/game_detail.html:5575
 msgid "Failed to clear HLTB data"
 msgstr "Kunne ikke fjerne HLTB-data"
 
-#: templates/game_detail.html:5709
+#: templates/game_detail.html:5716
 msgid "Delete Screenshot"
 msgstr "Slett skjermbilde"
 
-#: templates/game_detail.html:5710
+#: templates/game_detail.html:5717
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "Er du sikker på at du vil slette dette skjermbildet?"
 
-#: templates/game_detail.html:5754
+#: templates/game_detail.html:5761
 msgid "Screenshot deleted"
 msgstr "Skjermbildet er slettet"
 
-#: templates/game_detail.html:5756
+#: templates/game_detail.html:5763
 msgid "Failed to delete screenshot"
 msgstr "Kunne ikke slette skjermbildet"
 
-#: templates/game_detail.html:5760
+#: templates/game_detail.html:5767
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "Kunne ikke slette skjermbildet: {error}"
 
-#: templates/game_detail.html:5810
+#: templates/game_detail.html:5817
 msgid "No similar games found in library"
 msgstr "Ingen lignende spill funnet i biblioteket"
 
-#: templates/game_detail.html:5814
+#: templates/game_detail.html:5821
 msgid "Could not load similar games."
 msgstr "Kunne ikke laste inn lignende spill."
 
@@ -14549,7 +14557,7 @@ msgstr "spill i samlingen din"
 msgid "Refresh RetroAchievements data for this system"
 msgstr "Oppdater RetroAchievements-data for dette systemet"
 
-#: templates/system_games.html:167
+#: templates/system_games.html:170
 msgid "No games here yet"
 msgstr "Ingen spill her ennå"
 
@@ -14625,7 +14633,7 @@ msgstr "Ingen systemer funnet"
 msgid "Scan your ROM library to add systems."
 msgstr "Skann ROM-biblioteket ditt for å legge til systemer."
 
-#: templates/systems.html:122
+#: templates/systems.html:125
 msgid "System Specifications"
 msgstr "Systemspesifikasjoner"
 

@@ -1296,7 +1296,7 @@ def api_games_bulk_edit():
     if 'completion_status' in fields:
         cs = fields['completion_status']
         if cs not in ('', None) and cs not in VALID_COMPLETION_STATUSES:
-            return error(_('Invalid completion status'), 400)
+            return error(_('Invalid completion status'), 422, field='completion_status')
 
     # Pass 32.12: gate this set at a single safe_column() call site per
     # interpolation; the allowlist itself is frozen below so a future edit
@@ -1477,7 +1477,7 @@ def api_update_completion(game_id):
         status = data.get('status', 'not_started')
 
         if status not in VALID_COMPLETION_STATUSES:
-            return error(_('Invalid status'), 400)
+            return error(_('Invalid status'), 422, field='status')
 
         game_status.set_by_hand(g.user['id'], [game_id], status)
         invalidate_analytics_cache()

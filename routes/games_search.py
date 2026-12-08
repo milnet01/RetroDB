@@ -193,7 +193,7 @@ def api_similar_games(game_id):
 
         return success(games=similar[:8])
     except Exception as e:
-        logger.error(f"Similar games error: {e}")
+        logger.error("Similar games error: %s", e, exc_info=True)
         return success(games=[])
 
 

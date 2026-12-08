@@ -108,10 +108,13 @@
     <div class="empty-state-text">
         {{ _('Scan your ROM library to add systems.') }}
     </div>
+    {# Scanning is admin-only (routes/maintenance.py, PASS-59-456). #}
+    {% if current_user and current_user.role == 'admin' %}
     <button type="button" class="btn btn-primary" data-on-click="scanLibrary" data-args='["$this"]'>
         <span class="btn-icon">🔍</span>
         {{ _('Scan Library') }}
     </button>
+    {% endif %}
 </div>
 {% endif %}
 

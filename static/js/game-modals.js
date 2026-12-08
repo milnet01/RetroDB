@@ -597,13 +597,17 @@ const HLTBManager = {
         if (resultDiv) resultDiv.style.display = 'none';
         if (errorDiv) errorDiv.style.display = 'none';
 
+        // A reply that lands after the window moved to another game is
+        // dropped, so it is never offered for saving there (PASS-59-454).
+        const askedFor = ctx.gameId;
         API.post('/api/hltb/search', {
             query: query,
             system_folder: ctx.systemFolder || '',
             year: ctx.year || '',
-            game_id: ctx.gameId || null
+            game_id: askedFor || null
         })
         .then(data => {
+            if (ctx.gameId !== askedFor) return;
             if (searchingDiv) searchingDiv.style.display = 'none';
             if (btn) {
                 btn.disabled = false;
@@ -1207,19 +1211,9 @@ const GameEditModal = {
 
         if (!titleField.value) return;
 
-        let sortTitle = titleField.value.trim();
-
-        // Strip leading articles
-        const articles = ['the ', 'a ', 'an '];
-        const lowerTitle = sortTitle.toLowerCase();
-        for (const article of articles) {
-            if (lowerTitle.startsWith(article)) {
-                sortTitle = sortTitle.substring(article.length);
-                break;
-            }
-        }
-
-        sortTitle = sortTitleFor(sortTitle);
+        // Same as the server's generate_sort_title: the article stays where
+        // the title has it, which the article_placement setting decides (PASS-59-454).
+        const sortTitle = sortTitleFor(titleField.value.trim());
 
         sortTitleField.value = sortTitle;
     },
@@ -1229,6 +1223,8 @@ const GameEditModal = {
      */
     save() {
         if (!this.currentData) return;
+        // Closing the window mid-save empties currentData (PASS-59-454).
+        const game = this.currentData;
 
         // Collect all form data
         const formData = {
@@ -1271,14 +1267,14 @@ const GameEditModal = {
         saveBtn.innerHTML = `<span class="btn-icon">⏳</span> ${t('Saving...')}`;
         saveBtn.disabled = true;
 
-        API.post(`/api/game/${this.currentData.id}/edit`, formData)
+        API.post(`/api/game/${game.id}/edit`, formData)
         .then(data => {
             saveBtn.innerHTML = originalText;
             saveBtn.disabled = false;
 
             if (data.success) {
                 // Invalidate cache so next open re-fetches fresh data
-                GameDetailModal.cache.delete(this.currentData.id);
+                GameDetailModal.cache.delete(game.id);
 
                 // Update the detail modal display (live update for current view)
                 document.getElementById('gdmTitle').textContent = formData.title;
@@ -1295,11 +1291,11 @@ const GameEditModal = {
                 // Update ratings in detail modal — admin sees all, users see preferred
                 const ratingsEl = document.getElementById('gdmRatings');
                 ratingsEl.innerHTML = _buildAgeRatingBadgesHtml(formData)
-                    + _buildScoreBadgesHtml(this.currentData);
+                    + _buildScoreBadgesHtml(game);
 
                 // Refresh the game card in the list page with fresh data
                 if (typeof AllGamesController !== 'undefined' && AllGamesController.refreshCards) {
-                    AllGamesController.refreshCards(this.currentData.id);
+                    AllGamesController.refreshCards(game.id);
                 }
 
                 // Close edit modal
@@ -1887,8 +1883,8 @@ const GameEditModal = {
             label.textContent = t('No');
         } else {
             toggle.checked = false;
-            toggle.indeterminate = false;
-            label.textContent = t('No');
+            toggle.indeterminate = true;
+            label.textContent = t('Unknown');
         }
     },
 
