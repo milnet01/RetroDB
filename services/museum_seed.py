@@ -14,6 +14,7 @@
 # Runs at startup (app.py) and after a scan adds systems.
 # =============================================================================
 
+import filecmp
 import json
 import logging
 import os
@@ -88,10 +89,19 @@ def _photo_for(controller_id, item):
         return name
     own = f"{controller_id}{os.path.splitext(name)[1]}"
     folder = os.path.join(config.IMAGE_PATH, 'controllers')
+    source = os.path.join(config.STATIC_PATH, 'images', 'controllers', name)
+    target = os.path.join(folder, own)
     try:
+        # A file already there is someone's photo, or in a source install a
+        # shipped one: never written over (PASS-59-372).
+        if os.path.exists(target):
+            if filecmp.cmp(source, target, shallow=False):
+                return own
+            logger.warning("Museum seed: photo for controller %s not copied: %s exists",
+                           controller_id, target)
+            return None
         os.makedirs(folder, exist_ok=True)
-        shutil.copyfile(os.path.join(config.STATIC_PATH, 'images', 'controllers', name),
-                        os.path.join(folder, own))
+        shutil.copyfile(source, target)
     except OSError as e:
         logger.warning("Museum seed: photo for controller %s not copied: %s", controller_id, e)
         return None
@@ -131,7 +141,17 @@ def _differs(row, values, fields=CONTROLLER_FIELDS):
     return any(row[k] != values[k] for k in fields)
 
 
-def _correct(conn, row, item):
+def _seed_photo(row, item, shipped):
+    """Whether the row's photo is one the seed gave it: a name the seed ships.
+    A name that is the row's own id is a photo saved for it (a fetch or an
+    upload), since in a source install the user's photos and the shipped ones
+    share a folder, unless the row is stored under that shipped key."""
+    name = row['image']
+    return name in shipped and (os.path.splitext(name)[0] != str(row['id'])
+                                or item.get('key') == row['id'])
+
+
+def _correct(conn, row, item, shipped):
     """Bring a controller nobody edited up to the release. True when it changed."""
     values = _values(item)
     changed = _differs(row, values)
@@ -140,7 +160,7 @@ def _correct(conn, row, item):
                      (*values.values(), row['id']))
     image = item.get('image')
     # A shipped photo replaces nothing but another shipped photo, or none.
-    if image and image != row['image'] and (not row['image'] or _shipped_photo(row['image'])):
+    if image and image != row['image'] and (not row['image'] or _seed_photo(row, item, shipped)):
         photo = _photo_for(row['id'], item)
         if photo:
             conn.execute("UPDATE controllers SET image = ? WHERE id = ?", (photo, row['id']))
@@ -174,6 +194,7 @@ def _seed_controllers(conn, controllers, folder_ids):
     by_key = {r['catalog_id']: r for r in rows if r['catalog_id']}
     by_name = {r['name']: r for r in rows}
     removed = {k for (k,) in conn.execute("SELECT catalog_id FROM controllers_removed")}
+    shipped = {item['image'] for item in controllers if item.get('image')}
     added = corrected = 0
     for item in controllers:
         key = item.get('catalog_id')
@@ -192,7 +213,7 @@ def _seed_controllers(conn, controllers, folder_ids):
         elif row['catalog_id'] != key or row['edited']:
             continue                # another item has this name, or someone edited it
         else:
-            corrected += _correct(conn, row, item)
+            corrected += _correct(conn, row, item, shipped)
         for link in item.get('links') or []:
             system_id = folder_ids.get(link['folder'])
             if system_id is not None:

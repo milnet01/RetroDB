@@ -350,7 +350,8 @@ contain `|`.
   RetroDB wrote, or that was absorbed from an override, becomes a user-set
   key and marks the game *customised*. From then on RetroDB regenerates
   only the keys that are not user-set.
-- **Reset to recommended** deletes the game's `.cfg`, `.opt` and `.json`.
+- **Reset to recommended** deletes the game's `.cfg`, `.opt` and `.json`,
+  and the FBNeo cheat copy that `.json` names (PASS-59-155 §4.9).
   The next launch writes fresh ones. It is
   `POST /api/games/<game_id>/player-settings/reset`, gated on `edit`
   (author's choice).

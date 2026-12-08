@@ -11,6 +11,7 @@
 #   after_session() absorb menu saves, mark user-set keys, drop the run layer,
 #                   keep the in-game cheat switches (PASS-59-155)
 #   reset()         Reset to recommended: delete the game's .cfg/.opt/.json
+#                   and the FBNeo cheat copy its record names
 #
 # The recommended settings come from services/player_cores.py (PASS-59-81).
 # =============================================================================
@@ -29,6 +30,7 @@ from typing import Optional
 
 import config
 from flask_babel import gettext as _
+from services.atomic_io import atomic_write_text
 from services.launcher.base import LaunchResolutionError
 
 logger = logging.getLogger(__name__)
@@ -168,10 +170,9 @@ def _read(path: Path) -> Optional[dict]:
     return out
 
 
-def _write(path: Path, values: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(''.join(f'{k} = "{v}"\n' for k, v in values.items()),
-                    encoding='utf-8')
+def _write(path: Path, values: dict, mode: int = 0o644) -> None:
+    atomic_write_text(path, ''.join(f'{k} = "{v}"\n' for k, v in values.items()),
+                      mode=mode)
 
 
 def _set_keys(path: Path, values: dict) -> None:
@@ -187,8 +188,7 @@ def _set_keys(path: Path, values: dict) -> None:
     if lines and not lines[-1].endswith('\n'):
         lines[-1] += '\n'
     lines += [f'{k} = "{v}"\n' for k, v in todo.items()]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(''.join(lines), encoding='utf-8')
+    atomic_write_text(path, ''.join(lines))
 
 
 # -----------------------------------------------------------------------------
@@ -199,7 +199,11 @@ def _record(game_id: int) -> dict:
     path = _game_file(game_id, 'json')
     try:
         rec = json.loads(path.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+    except FileNotFoundError:
+        rec = {}
+    except (OSError, ValueError) as e:
+        logger.warning("Player settings of game %s unreadable (%s); starting from "
+                       "the recommended ones", game_id, e)
         rec = {}
     for part in ('written', 'user'):
         rec.setdefault(part, {}).setdefault('cfg', {})
@@ -210,9 +214,7 @@ def _record(game_id: int) -> dict:
 
 def _save_record(game_id: int, rec: dict) -> None:
     rec['customised'] = bool(rec['user']['cfg'] or rec['user']['opt'])
-    path = _game_file(game_id, 'json')
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(rec, indent=1, sort_keys=True), encoding='utf-8')
+    atomic_write_text(_game_file(game_id, 'json'), json.dumps(rec, indent=1, sort_keys=True))
 
 
 def _regenerate(game_id: int, rec: dict, part: str, recommended: dict) -> None:
@@ -241,7 +243,11 @@ def is_customised(game_id: int) -> bool:
 
 
 def reset(game_id: int) -> None:
-    """Reset to recommended: the next launch writes fresh files."""
+    """Reset to recommended: the next launch writes fresh files. The FBNeo
+    cheat copy the record names goes first, as only the record finds it."""
+    placed = _record(game_id).get('fbneo_cheats')
+    if placed:
+        Path(placed).unlink(missing_ok=True)
     for ext in ('cfg', 'opt', 'json'):
         _game_file(game_id, ext).unlink(missing_ok=True)
 
@@ -319,9 +325,7 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
             run_keys.update(network_cmd_enable='true', network_cmd_port=str(port))
         if run_keys:
             run_cfg = profile / 'run' / f'{token}.cfg'
-            run_cfg.parent.mkdir(parents=True, exist_ok=True)
-            run_cfg.touch(mode=0o600)   # it can hold a sign-in token
-            _write(run_cfg, run_keys)
+            _write(run_cfg, run_keys, mode=0o600)   # it can hold a sign-in token
             layers.append(str(run_cfg))
     except OSError as e:
         raise LaunchResolutionError(

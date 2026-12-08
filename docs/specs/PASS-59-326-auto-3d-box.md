@@ -182,8 +182,9 @@ with a new token, the row is updated, then the old files are deleted.
 `build.build_for_game(game_id) -> str` returns one of `built`,
 `unchanged`, `imported`, `no_case`, `no_front`, `failed`:
 
-- `imported` — `faces_for` reads a record without `source: auto`. Nothing
-  is written.
+- `imported` — the stored record lacks `source: auto`, even when a face
+  file is missing, or an import landed while the box was being built.
+  Nothing is kept from the build.
 - `unchanged` — the stored built record's `inputs` match.
 - `failed` — any error. It is logged; the row and folder are unchanged.
 

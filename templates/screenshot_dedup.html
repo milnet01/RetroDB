@@ -640,11 +640,14 @@ async function deleteSelected() {
                 var data = await response.json();
 
                 if (data.success) {
-                    showNotification(
-                        t({{ _('Files deleted: {deleted}. Space freed: {size}. Games updated: {updated}')|tojson }},
-                          {deleted: data.results.deleted, size: formatBytes(data.results.freed_space), updated: data.results.db_updated}),
-                        'success'
-                    );
+                    var message = t({{ _('Files deleted: {deleted}. Space freed: {size}. Games updated: {updated}')|tojson }},
+                          {deleted: data.results.deleted, size: formatBytes(data.results.freed_space), updated: data.results.db_updated});
+                    // PASS-59-370 — screenshots that stayed are said too.
+                    var failed = data.results.failed || 0;
+                    if (failed > 0) {
+                        message += ' ' + t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(failed)});
+                    }
+                    showNotification(message, failed > 0 ? 'warning' : 'success');
                     // Re-scan to refresh results
                     startScan();
                 } else {

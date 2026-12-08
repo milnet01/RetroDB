@@ -31,6 +31,7 @@ catalog is still written (partial progress is kept); the non-zero exit is the
 signal to fix and re-run.
 """
 
+import io
 import json
 import os
 import re
@@ -39,6 +40,9 @@ import sys
 from babel.messages.pofile import read_po, write_po
 
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, _REPO_ROOT)
+
+from services.atomic_io import atomic_write_bytes  # noqa: E402
 
 # gettext-named %(x)s / %(x)d, bare printf %s %d %i %f, and brace {name}.
 _PLACEHOLDER_RE = re.compile(r'%\([^)]+\)[sdifgx]|%[sdifgx]|\{[a-zA-Z0-9_]+\}')
@@ -104,8 +108,10 @@ def main():
         msg.previous_id = []
         filled += 1
 
-    with open(po_path, 'wb') as f:
-        write_po(f, catalog, width=76)
+    # Whole or not at all: a crash must not lose the catalog (PASS-59-373).
+    buf = io.BytesIO()
+    write_po(buf, catalog, width=76)
+    atomic_write_bytes(po_path, buf.getvalue())
 
     print(f'[{locale}] {filled}/{total} filled, {missing} missing, '
           f'{len(ph_bad)} placeholder-mismatch, {len(empty_forms)} empty-plural-form')

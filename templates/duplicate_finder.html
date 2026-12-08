@@ -584,7 +584,14 @@ async function deleteSelected() {
             const data = await response.json();
             
             if (data.success) {
-                showModal('✅ ' + {{ _('Files Deleted')|tojson }}, t({{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: data.results.deleted, size: formatBytes(data.results.freed_space)}));
+                const results = data.results;
+                let message = t({{ _('Files deleted: {deleted}. Space freed: {size}')|tojson }}, {deleted: results.deleted, size: formatBytes(results.freed_space)});
+                // PASS-59-370 — a file that stayed is said, with the server's reasons.
+                if (results.failed > 0) {
+                    message += '\n\n' + t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(results.failed)});
+                    (results.errors || []).slice(0, 10).forEach(e => { message += '\n• ' + e; });
+                }
+                showModal((results.failed > 0 ? '⚠️ ' : '✅ ') + {{ _('Files Deleted')|tojson }}, message);
                 startScan();
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error);

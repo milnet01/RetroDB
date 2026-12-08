@@ -178,6 +178,12 @@ def _search_reply(found):
     }
 
 
+def _drop_queued(game_id):
+    """Drop a game's queued match once a person sets or clears its match, so a
+    stale row cannot later clear or replace that choice (PASS-59-371)."""
+    execute("DELETE FROM hltb_pending_matches WHERE game_id = ?", (game_id,))
+
+
 def stored_match_problem(game):
     """Why a saved match looks wrong: a queue reason, or None."""
     from scraper.hltb_lookup import SYSTEM_TO_HLTB_PLATFORM, on_platform, title_score
@@ -329,6 +335,7 @@ class HLTBLookup:
             WHERE id = ?
         """, (playtime, match_name, match_platform, confidence,
               _whole_number(payload.get('hltb_id')), _whole_number(payload.get('players')), game_id))
+        _drop_queued(game_id)
 
     def clear(self, game_id):
         """Clear HLTB playtime + match fields on a games row."""
@@ -343,6 +350,7 @@ class HLTBLookup:
                 hltb_players = NULL
             WHERE id = ?
         """, (game_id,))
+        _drop_queued(game_id)
 
 
 class HLTBPendingQueue:

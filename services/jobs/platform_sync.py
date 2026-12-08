@@ -245,15 +245,18 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
         if not apiname:
             continue
         schema_entry = schema_map.get(apiname, {})
+        # A failed or partial schema call keeps the stored name, text and
+        # icons rather than blanking them (PASS-59-371).
+        from_schema = 1 if schema_entry else 0
         cursor.execute("""
             INSERT INTO steam_achievements
                 (game_id, user_id, apiname, name, description, icon_url, icon_locked_url, achieved, unlock_time)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(game_id, apiname, user_id) DO UPDATE SET
-                name = excluded.name,
-                description = excluded.description,
-                icon_url = excluded.icon_url,
-                icon_locked_url = excluded.icon_locked_url,
+                name = CASE WHEN ? THEN excluded.name ELSE steam_achievements.name END,
+                description = CASE WHEN ? THEN excluded.description ELSE steam_achievements.description END,
+                icon_url = CASE WHEN ? THEN excluded.icon_url ELSE steam_achievements.icon_url END,
+                icon_locked_url = CASE WHEN ? THEN excluded.icon_locked_url ELSE steam_achievements.icon_locked_url END,
                 achieved = excluded.achieved,
                 unlock_time = excluded.unlock_time
         """, (
@@ -266,6 +269,7 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
             schema_entry.get('icongray', ''),
             1 if ach.get('achieved') else 0,
             ach.get('unlocktime', 0),
+            *([from_schema] * 4),
         ))
         count += 1
     return count

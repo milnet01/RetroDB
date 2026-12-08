@@ -605,7 +605,8 @@ def save_museum_content(conn, system_id, history, summary, top_games_json, provi
     """Store one console's AI-written museum content; the caller commits.
 
     The facts are written only while no editor has corrected them
-    (facts_manual = 0); a fact the AI did not give is stored empty.
+    (facts_manual = 0); a fact the AI did not give is stored empty. A history,
+    summary or top games list the AI did not give keeps the stored one.
     """
     now = datetime.now(timezone.utc).isoformat()
     conn.execute("""
@@ -613,9 +614,9 @@ def save_museum_content(conn, system_id, history, summary, top_games_json, provi
                                    generated_by, discontinued, units_sold, launch_price, rival)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(system_id) DO UPDATE SET
-            history = excluded.history,
-            summary = excluded.summary,
-            top_games = excluded.top_games,
+            history = COALESCE(NULLIF(excluded.history, ''), history),
+            summary = COALESCE(NULLIF(excluded.summary, ''), summary),
+            top_games = COALESCE(NULLIF(NULLIF(excluded.top_games, ''), '[]'), top_games),
             generated_at = excluded.generated_at,
             generated_by = excluded.generated_by,
             discontinued = CASE WHEN facts_manual = 1 THEN discontinued ELSE excluded.discontinued END,

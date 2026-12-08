@@ -260,7 +260,11 @@ const LogViewer = {
                     method: 'DELETE'
                 });
                 const data = await resp.json();
-                if (data.success) {
+                if (data.cleared) {
+                    // Today's log is emptied, not removed: it stays listed.
+                    showNotification(t("Today's log cleared"), 'success');
+                    await this.loadFile(filename);
+                } else if (data.success) {
                     showNotification(t('Log file deleted'), 'success');
                     this.currentFile = null;
                     document.getElementById('fileActions').style.display = 'none';

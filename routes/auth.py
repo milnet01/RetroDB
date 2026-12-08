@@ -667,7 +667,10 @@ def api_upload_avatar():
         img = Image.open(io.BytesIO(file_data))
         img = img.convert('RGB') if ext in ('jpg', 'jpeg') else img.convert('RGBA')
         img.thumbnail((200, 200), Image.LANCZOS)
-        img.save(avatar_path, quality=90)
+        # Saved whole or not at all, so a failed save keeps the current one
+        # (PASS-59-373).
+        from services.image_utils import _atomic_save
+        _atomic_save(img, avatar_path, Image.registered_extensions()[f'.{ext}'], quality=90)
     except Exception:
         # PIL.verify() failed or decode error — treat as invalid upload.
         return error(_('Invalid image file'), code=422)

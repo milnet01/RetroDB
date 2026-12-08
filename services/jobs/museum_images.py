@@ -10,9 +10,11 @@
 # and a restart loses nothing a second click does not redo.
 # =============================================================================
 
+import logging
+import os
+import secrets
 import threading
 import time
-import logging
 
 from services.jobs.base import (
     _get_conn, _commit_with_retry, shutdown_requested,
@@ -100,7 +102,8 @@ class MuseumImageFetchJob:
         try:
             # Lazy import: the fetch helpers live with the Museum routes.
             from routes.museum import (
-                _fetch_and_process_image, _get_removebg_key, _propagate_controller_image,
+                _controller_dirs, _fetch_and_process_image, _get_removebg_key,
+                _propagate_controller_image,
             )
             conn = _get_conn()
             controllers = conn.execute(
@@ -126,14 +129,36 @@ class MuseumImageFetchJob:
                         self.skipped_count += 1
                     continue
                 try:
+                    # Saved under its own name, so an upload for this
+                    # controller meanwhile is never replaced on disk.
                     result = _fetch_and_process_image(
                         ctrl['id'], ctrl['name'], ctrl['manufacturer'] or '',
-                        system_name, removebg_key)
+                        system_name, removebg_key,
+                        f".fetch-{ctrl['id']}-{secrets.token_hex(4)}.webp")
                     if result:
-                        conn.execute("UPDATE controllers SET image = ? WHERE id = ?",
-                                     (result, ctrl['id']))
-                        _commit_with_retry(conn)
-                        _propagate_controller_image(conn, ctrl['id'], result)
+                        folder = _controller_dirs()[0]
+                        fetched, final = os.path.join(folder, result), f"{ctrl['id']}.webp"
+                        try:
+                            # Fill-only: a photo the user set while this one
+                            # was fetched is kept, and the file moves into
+                            # place only with the row. Marked edited, as the
+                            # single fetch is, so a release never replaces it
+                            # (PASS-59-372).
+                            filled = conn.execute(
+                                "UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 "
+                                "WHERE id = ? AND COALESCE(image, '') = ''",
+                                (final, ctrl['id'])).rowcount
+                            if filled:
+                                os.replace(fetched, os.path.join(folder, final))
+                            _commit_with_retry(conn)
+                        except Exception:
+                            conn.rollback()
+                            raise
+                        finally:
+                            if os.path.exists(fetched):
+                                os.remove(fetched)
+                        if filled:
+                            _propagate_controller_image(conn, ctrl['id'], final, only_empty=True)
                     with self._lock:
                         if result:
                             self.success_count += 1

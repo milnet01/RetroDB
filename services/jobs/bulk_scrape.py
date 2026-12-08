@@ -775,7 +775,9 @@ class BulkScrapeJob:
         `start()` calls will acquire a fresh lock.
         """
         with self._lock:
-            if not self._queue:
+            # On shutdown the queued rows stay for mark_jobs_interrupted, so a
+            # restart offers them back (PASS-59-371).
+            if not self._queue or shutdown_requested.is_set():
                 fd = getattr(self, '_singleton_fd', None)
                 if fd is not None:
                     release_job_singleton_lock(fd)

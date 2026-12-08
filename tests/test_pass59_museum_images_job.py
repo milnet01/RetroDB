@@ -59,8 +59,19 @@ def test_start_replies_at_once_and_the_job_fills_missing_images(
         museum_db, no_pause, monkeypatch, admin_test_client):
     conn, sys_id, (a, b, c) = museum_db
     calls = []
-    monkeypatch.setattr(no_pause, '_fetch_and_process_image',
-                        lambda cid, *rest: calls.append(cid) or f'ctrl_{cid}.webp')
+    from routes.museum import _controller_dirs
+
+    def fetch(cid, *rest):
+        # The job names the file it wants (PASS-59-372); write it, as the
+        # real fetch does, so the job can move it into place.
+        calls.append(cid)
+        folder = _controller_dirs()[0]
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, rest[-1]), 'wb') as f:
+            f.write(b'fetched')
+        return rest[-1]
+
+    monkeypatch.setattr(no_pause, '_fetch_and_process_image', fetch)
     client, csrf = admin_test_client()
     body = client.post(f'/api/museum/controller-images-bulk/{sys_id}',
                        headers={'X-CSRF-Token': csrf}).get_json()
@@ -70,7 +81,7 @@ def test_start_replies_at_once_and_the_job_fills_missing_images(
     assert sorted(calls) == sorted([a, c])
     images = dict(conn.execute("SELECT id, image FROM controllers WHERE id IN (?, ?, ?)",
                                (a, b, c)).fetchall())
-    assert images == {a: f'ctrl_{a}.webp', b: 'have.webp', c: f'ctrl_{c}.webp'}
+    assert images == {a: f'{a}.webp', b: 'have.webp', c: f'{c}.webp'}
 
 
 def test_cancel_stops_the_fetch(museum_db, no_pause, monkeypatch, admin_test_client):

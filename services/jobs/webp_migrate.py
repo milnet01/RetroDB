@@ -11,6 +11,7 @@
 
 import os
 import shutil
+import sqlite3
 import threading
 import logging
 import time
@@ -379,7 +380,7 @@ def _migrate_one(item):
     if adopt:
         original_size = os.path.getsize(full_path) if os.path.isfile(full_path) else 0
         if _update_db_filename(item, new_filename):
-            if original_size:
+            if original_size and not _wishlist_names(item['filename']):
                 try:
                     os.remove(full_path)
                 except OSError as e:
@@ -435,10 +436,13 @@ def _migrate_one(item):
             pass
         return ('failed', 0)
 
-    try:
-        os.remove(full_path)
-    except OSError as e:
-        logger.warning(f"WebP migration: could not delete original {full_path}: {e}")
+    # PASS-59-370 — the work list comes from games alone; a wishlist item
+    # that names the original keeps it.
+    if not _wishlist_names(item['filename']):
+        try:
+            os.remove(full_path)
+        except OSError as e:
+            logger.warning(f"WebP migration: could not delete original {full_path}: {e}")
 
     # Clean up sibling responsive variants for the OLD extension; regenerate
     # them against the new .webp so card srcset stays in sync.
@@ -463,6 +467,24 @@ def _migrate_one(item):
         pass
     saved = max(0, original_size - new_size)
     return ('converted', saved)
+
+
+def _wishlist_names(filename):
+    """PASS-59-370 — True when a wishlist row names `filename`, or when the
+    wishlist cannot be read (the original then stays)."""
+    from services.media_cleanup import _collect_referenced_files
+    conn = _get_conn()
+    try:
+        if not conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' "
+                            "AND name = 'wishlist'").fetchone():
+            return False
+        rows = conn.execute("SELECT * FROM wishlist").fetchall()
+    except sqlite3.Error as e:
+        logger.warning(f"WebP migration: wishlist not readable, keeping {filename}: {e}")
+        return True
+    finally:
+        conn.close()
+    return filename in {os.path.basename(v) for v in _collect_referenced_files(rows)}
 
 
 def _update_db_filename(item, new_filename):

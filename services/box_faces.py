@@ -370,11 +370,17 @@ def import_box_file(game_id, uploads, replace=False):
     return faces_for({'box_faces': json.dumps(record)})
 
 
-def store_faces(game_id, encoded, record, old):
+_ANY = object()
+
+
+def store_faces(game_id, encoded, record, old, expected=_ANY):
     """Write `encoded` (face -> WebP bytes) under a new token, store `record`
     with their names as the game's row, then delete the files of `old`, the
     record it replaces. A failed write deletes what it wrote, leaves the row
-    unchanged and raises BoxImportError('write_failed'). Returns the record."""
+    unchanged and raises BoxImportError('write_failed'). Returns the record.
+
+    With `expected`, the row is written only while its box_faces still holds
+    that value; otherwise what was written is deleted and None returned."""
     from services.atomic_io import atomic_write_bytes
     token = secrets.token_hex(4)
     stored = {face: None for face in FACES}
@@ -388,7 +394,12 @@ def store_faces(game_id, encoded, record, old):
             written.append(path)
             stored[face] = filename
         record = {**record, 'faces': stored}
-        execute('UPDATE games SET box_faces = ? WHERE id = ?', (json.dumps(record), game_id))
+        value = json.dumps(record)
+        if expected is _ANY:
+            execute('UPDATE games SET box_faces = ? WHERE id = ?', (value, game_id))
+        else:
+            execute('UPDATE games SET box_faces = ? WHERE id = ? AND box_faces IS ?',
+                    (value, game_id, expected))
     except Exception as e:
         for path in written:
             try:
@@ -397,6 +408,14 @@ def store_faces(game_id, encoded, record, old):
                 pass
         logger.error(f'Box faces for game {game_id} failed while writing: {e}')
         raise BoxImportError('write_failed', str(e)) from e
+
+    # The new names carry a fresh token, so the row holds this value only
+    # when this write landed.
+    if expected is not _ANY:
+        now = query('SELECT box_faces FROM games WHERE id = ?', (game_id,), one=True)
+        if now is None or now['box_faces'] != value:
+            _delete_faces(record)
+            return None
 
     # Only now, with the row pointing at the new files, drop the old ones.
     # A failed delete leaks a file under a live game's prefix; it never

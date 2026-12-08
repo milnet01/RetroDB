@@ -556,15 +556,12 @@ def game_detail(game_id):
                     # Files go only once the UPDATE below no longer points
                     # at them, so a failed save loses no picture (PASS-59-175):
                     # a ticked removal, and the file an upload replaces. A
-                    # file another game also names stays (PASS-59-303).
+                    # file another game or a wishlist item also names stays
+                    # (PASS-59-303, PASS-59-370: delete_unshared_media checks).
                     to_delete = []
 
                     def _drop_later(filename, media_type):
-                        if not query(
-                                f"SELECT 1 FROM games WHERE "
-                                f"{safe_column(media_type, ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'video'))} = ? AND id != ?",
-                                (filename, game_id), one=True):
-                            to_delete.append((filename, media_type))
+                        to_delete.append((filename, media_type))
 
                     def _remove(field, media_type, current):
                         if request.form.get(field) == '1' and current:
@@ -688,8 +685,18 @@ def game_detail(game_id):
                         box_case,
                         game_id
                     ))
+                    if to_delete:
+                        # The same "still named" set delete_unshared_media builds.
+                        from services.media_cleanup import _collect_referenced_files
+                        others = list(query(
+                            "SELECT boxart, boxart_3d, screenshots, fanart, game_logo, "
+                            "boxart_back, video, manual FROM games"))
+                        others += list(query(
+                            "SELECT boxart, boxart_3d, screenshots, fanart, video, manual FROM wishlist"))
+                        still_named = {os.path.basename(v) for v in _collect_referenced_files(others)}
                     for old_file, media_type in to_delete:
-                        remove_media_file(old_file, media_type)
+                        if os.path.basename(old_file) not in still_named:
+                            remove_media_file(old_file, media_type)
                     # A built box follows a new case or edition at once; an
                     # imported one is left alone (build_for_game never raises).
                     if rebuild_box:
@@ -1281,7 +1288,9 @@ def api_games_bulk_edit():
     if not game_ids:
         return error(_('No games selected'), 400)
     # A string would be walked character by character: "12" edits games 1 and 2.
-    if not isinstance(game_ids, list) or not all(
+    # PASS-59-370 — never more than Select all can pick, which also keeps the
+    # id list under SQLite's parameter limit.
+    if not isinstance(game_ids, list) or len(game_ids) > _select_all_cap() or not all(
             isinstance(i, int) and not isinstance(i, bool) for i in game_ids):
         return error(_('Invalid game selection'), 400)
 
@@ -1351,8 +1360,14 @@ def api_games_bulk_edit():
 
     if not replace_updates and not append_fields and not hand_status:
         return error(_('No valid fields to update'), 400)
-    if hand_status:
-        game_status.set_by_hand(g.user['id'], game_ids, hand_status)
+
+    # PASS-59-370 — only games that exist; a game deleted since the page
+    # loaded is skipped rather than failing the edit partway.
+    game_ids = [r['id'] for r in query(
+        f"SELECT id FROM games WHERE id IN ({','.join('?' * len(game_ids))})",
+        tuple(game_ids))]
+    if not game_ids:
+        return error(_('Game not found'), 404)
 
     from services.database import get_db_with_context
 
@@ -1436,6 +1451,11 @@ def api_games_bulk_edit():
                     )
 
         conn.commit()
+
+    # PASS-59-370 — after the shared fields commit, so a bulk edit that fails
+    # leaves every status as it was.
+    if hand_status:
+        game_status.set_by_hand(g.user['id'], game_ids, hand_status)
 
     # Pass 34.7: keep structured — user_id + field names + count only.
     from flask import g as _flask_g

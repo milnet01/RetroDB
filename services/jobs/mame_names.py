@@ -100,8 +100,10 @@ class MameNamesJob:
             changes = mame_names.changes_for(row, machine or {}, category)
             if changes:
                 mame_names.apply_changes(conn, row['id'], changes)
-                if (i + 1) % _COMMIT_EVERY == 0:
-                    _commit_with_retry(conn)
+            # Counted over every row, so a few early changes do not hold the
+            # write lock for the whole apply (PASS-59-371).
+            if (i + 1) % _COMMIT_EVERY == 0 and conn.in_transaction:
+                _commit_with_retry(conn)
             with self._lock:
                 self.current_index = i + 1
                 self.not_listed_count += machine is None

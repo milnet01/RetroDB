@@ -907,9 +907,11 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
         image_type: 'boxart', 'screenshots', 'boxart_3d', or 'controllers'.
         target: Target size in pixels.
         preserve_rgba: If True, handle alpha channel during upscale.
-        still_wanted: Optional callable, asked just before the save. False
-            skips the save: the file was cleared while it was being resized,
-            and saving would recreate it as an orphan (PASS-59-163).
+        still_wanted: Optional callable, asked before the encode and again
+            just before the new file replaces the old. False skips the save:
+            the file was cleared while it was being resized, and saving would
+            recreate it as an orphan (PASS-59-163), or a newer one was written
+            over it, which must win (PASS-59-373).
     """
     import config
     from PIL import Image
@@ -976,7 +978,7 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
         if img is not None:
             if still_wanted is not None and not still_wanted():
                 return
-            _save_image(img, path)
+            _save_image(img, path, still_wanted)
     finally:
         try:
             if img is not None:
@@ -1083,7 +1085,7 @@ def _downscale_image(img, image_type, target):
     return img.resize((new_w, new_h), Image.LANCZOS)
 
 
-def _atomic_save(img, path, fmt, **save_kwargs):
+def _atomic_save(img, path, fmt, still_wanted=None, **save_kwargs):
     """Pass 32.9 / 45.5 — save `img` to `path` atomically.
 
     Writes to a temp file in the same directory, fsyncs the file *and* the
@@ -1091,6 +1093,9 @@ def _atomic_save(img, path, fmt, **save_kwargs):
     OOM / I/O error / client-disconnect can no longer leave a truncated
     file at `path`; a power loss after the rename can no longer lose the
     directory entry on XFS or `nobarrier` mounts.
+
+    A `still_wanted` callable that answers False just before the swap
+    leaves `path` as it is: a newer file written there meanwhile wins.
     """
     dirname = os.path.dirname(path) or '.'
     os.makedirs(dirname, exist_ok=True)
@@ -1113,6 +1118,9 @@ def _atomic_save(img, path, fmt, **save_kwargs):
         # PASS-59-238 — mkstemp makes the file 0600; an image must stay
         # readable by a web server or another account, as a plain save is.
         os.chmod(tmp_path, 0o644)
+        if still_wanted is not None and not still_wanted():
+            os.remove(tmp_path)
+            return
         os.replace(tmp_path, path)
         tmp_path = None
         # Fsync the directory so the rename is durable on next mount.
@@ -1130,11 +1138,12 @@ def _atomic_save(img, path, fmt, **save_kwargs):
         raise
 
 
-def _save_image(img, path):
+def _save_image(img, path, still_wanted=None):
     """Save image preserving format with appropriate quality settings.
 
     Returns False when the save failed (logged), True otherwise. A GIF is
-    left as it is on disk and counts as True.
+    left as it is on disk and counts as True. `still_wanted`: see
+    _atomic_save.
     """
     ext = os.path.splitext(path)[1].lower()
 
@@ -1148,20 +1157,20 @@ def _save_image(img, path):
     try:
         if ext == '.webp':
             if img.mode == 'RGBA':
-                _atomic_save(img, path, 'WEBP', quality=85, lossless=False)
+                _atomic_save(img, path, 'WEBP', still_wanted, quality=85, lossless=False)
             else:
-                _atomic_save(img, path, 'WEBP', quality=85)
+                _atomic_save(img, path, 'WEBP', still_wanted, quality=85)
         elif ext in ('.jpg', '.jpeg'):
             # JPEG holds only RGB / L / CMYK; a palette or alpha PNG (P, LA,
             # PA, RGBA...) otherwise raises "cannot write mode P as JPEG".
             if img.mode not in ('RGB', 'L', 'CMYK'):
                 img = img.convert('RGB')
-            _atomic_save(img, path, 'JPEG', quality=90)
+            _atomic_save(img, path, 'JPEG', still_wanted, quality=90)
         elif ext == '.png':
-            _atomic_save(img, path, 'PNG')
+            _atomic_save(img, path, 'PNG', still_wanted)
         else:
             # Unknown format — save as PNG
-            _atomic_save(img, path, 'PNG')
+            _atomic_save(img, path, 'PNG', still_wanted)
     except Exception as e:
         logger.error(f"Image standardize: failed to save {path}: {e}")
         return False

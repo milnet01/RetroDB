@@ -298,9 +298,11 @@ def api_sync_game_achievements(game_id):
         execute("""
             INSERT INTO game_achievement_progress
             (game_id, user_id, ra_game_id, earned_achievements, total_achievements,
-             earned_points, total_points, completion_percentage, last_synced)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+             earned_points, total_points, completion_percentage, last_synced, source)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'ra')
             ON CONFLICT(game_id, user_id) DO UPDATE SET
+                ra_game_id = excluded.ra_game_id,
+                source = 'ra',
                 earned_achievements = excluded.earned_achievements,
                 total_achievements = excluded.total_achievements,
                 earned_points = excluded.earned_points,

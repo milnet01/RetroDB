@@ -16,7 +16,7 @@ import logging
 import config
 
 # Import services layer
-from services.database import query, execute
+from services.database import query, execute, get_db_with_context
 from services.disc_files import rename_disc, sheets_naming, tracks_in
 from services.game_utils import ARCADE_SET_FOLDERS, get_system_type, build_filename, is_arcade_set
 from services.api_helpers import handle_api_errors, success, error
@@ -686,6 +686,37 @@ def api_reports_organize_multidisc():
 # API ROUTES - Rename ROM
 # =============================================================================
 
+def _record_rename(game_id, new_path, done):
+    """PASS-59-370 — point the game, and the disc games inside a renamed
+    playlist folder, at their new paths in one transaction. A game left
+    naming a missing file is deleted by Clean Missing ROMs, so when the
+    database refuses, every file change in `done` is undone and this
+    returns False. `done`: 'folder' and 'file' (old, new) pairs, and
+    'contents', the playlist text before its rewrite."""
+    try:
+        with get_db_with_context() as conn:
+            if 'folder' in done:
+                old, new = (p + os.sep for p in done['folder'])
+                conn.execute("UPDATE games SET rom_path = ? || substr(rom_path, ?) "
+                             "WHERE substr(rom_path, 1, ?) = ?",
+                             (new, len(old) + 1, len(old), old))
+            conn.execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
+        return True
+    except Exception as e:
+        logger.error(f"Rename undone, the database refused it: {e}")
+    try:
+        if 'file' in done:
+            rename_disc(done['file'][1], done['file'][0])
+        if 'contents' in done:
+            with open(done.get('file', (new_path,))[0], 'w', encoding='utf-8') as f:
+                f.write(done['contents'])
+        if 'folder' in done:
+            os.rename(done['folder'][1], done['folder'][0])
+    except OSError as e:
+        logger.error(f"Could not undo the rename of {new_path}: {e}")
+    return False
+
+
 @reports_bp.route('/api/reports/rename-rom', methods=['POST'])
 @editor_required
 @handle_api_errors
@@ -768,6 +799,7 @@ def api_reports_rename_rom():
         return error(_('M3U files must keep the .m3u extension'), 400)
 
     # Handle M3U files specially - need to rename folder and update M3U contents
+    done = {}
     if is_m3u:
         old_base_name = os.path.splitext(os.path.basename(old_path))[0]
         new_base_name = os.path.splitext(new_name)[0]
@@ -785,6 +817,7 @@ def api_reports_rename_rom():
             # Rename the folder first
             if new_folder != old_folder:
                 os.rename(old_folder, new_folder)
+                done['folder'] = (old_folder, new_folder)
                 logger.info(f"Renamed M3U folder: {old_folder} -> {new_folder}")
 
             # Update M3U contents to reference new folder name
@@ -799,6 +832,7 @@ def api_reports_rename_rom():
                     # Write updated contents
                     with open(old_path, 'w', encoding='utf-8') as f:
                         f.write(updated_contents)
+                    done['contents'] = m3u_contents
 
                     logger.info(f"Updated M3U contents: {old_base_name}/ -> {new_base_name}/")
                 except Exception as e:
@@ -807,9 +841,11 @@ def api_reports_rename_rom():
     # Rename the main file (ROM or M3U)
     if new_path != old_path:
         rename_disc(old_path, new_path)
+        done['file'] = (old_path, new_path)
 
     # Update database
-    execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
+    if not _record_rename(game_id, new_path, done):
+        return error(_('Failed to rename file'), 500)
 
     logger.info(f"Renamed ROM: {old_path} -> {new_path}")
 
@@ -936,6 +972,7 @@ def api_reports_rename_to_scraped():
         return error(_('A file with that name already exists'), 400)
 
     # Handle M3U files specially - need to rename folder and update M3U contents
+    done = {}
     if is_m3u:
         old_base_name = os.path.splitext(os.path.basename(old_path))[0]
         old_folder = os.path.join(dir_path, old_base_name)
@@ -952,6 +989,7 @@ def api_reports_rename_to_scraped():
             # Rename the folder first
             if new_folder != old_folder:
                 os.rename(old_folder, new_folder)
+                done['folder'] = (old_folder, new_folder)
                 logger.info(f"Renamed M3U folder: {old_folder} -> {new_folder}")
             
             # Update M3U contents to reference new folder name
@@ -966,6 +1004,7 @@ def api_reports_rename_to_scraped():
                     # Write to new location (or same if just updating contents)
                     with open(old_path, 'w', encoding='utf-8') as f:
                         f.write(updated_contents)
+                    done['contents'] = m3u_contents
                     
                     logger.info(f"Updated M3U contents: {old_base_name}/ -> {new_base_name}/")
                 except Exception as e:
@@ -974,9 +1013,11 @@ def api_reports_rename_to_scraped():
     # Rename the main file (ROM or M3U)
     if new_path != old_path:
         rename_disc(old_path, new_path)
-        
+        done['file'] = (old_path, new_path)
+    if done:
         # Update database
-        execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
+        if not _record_rename(game_id, new_path, done):
+            return error(_('Failed to rename file'), 500)
         
         logger.info(f"Renamed ROM to scraped title: {old_path} -> {new_path}")
     

@@ -640,7 +640,7 @@ def cleanup_controller_images():
 # API ROUTES — Controller Images
 # =============================================================================
 
-def _persist_controller_image(controller_id, image_data):
+def _persist_controller_image(controller_id, image_data, filename=None):
     """Save image_data as ``controllers/<controller_id>.webp`` (RGBA, cropped, standardized).
 
     Pass 42.5 — extracted from three near-identical 30-line blocks
@@ -648,6 +648,9 @@ def _persist_controller_image(controller_id, image_data):
     the DB UPDATE and ``_propagate_controller_image`` call (the upload
     and removebg routes do them; ``_fetch_and_process_image`` returns
     the filename to its caller, which decides).
+
+    ``filename`` saves under another name (the bulk fetch's own, moved into
+    place only when it fills the row).
 
     Returns the saved filename on success, None on failure.
     """
@@ -662,36 +665,49 @@ def _persist_controller_image(controller_id, image_data):
         controllers_dir = _controller_dirs()[0]
         os.makedirs(controllers_dir, exist_ok=True)
 
-        filename = f"{controller_id}.webp"
+        filename = filename or f"{controller_id}.webp"
         filepath = os.path.join(controllers_dir, filename)
-        img.save(filepath, 'WEBP', quality=85)
-
+        # Written beside it and moved into place, so a full disk or a crash
+        # never leaves a broken picture where the old one was (PASS-59-372).
+        import secrets
+        partial = os.path.join(controllers_dir, f".{controller_id}-{secrets.token_hex(4)}.webp")
         try:
-            from services.image_utils import standardize_downloaded_image
-            standardize_downloaded_image(filepath, 'controllers')
-        except Exception:
-            pass
+            img.save(partial, 'WEBP', quality=85)
 
+            try:
+                from services.image_utils import standardize_downloaded_image
+                standardize_downloaded_image(partial, 'controllers')
+            except Exception:
+                pass
+
+            os.replace(partial, filepath)
+        finally:
+            if os.path.exists(partial):
+                os.remove(partial)
         return filename
     except Exception as e:
         logger.error(f"Museum: Failed to persist controller image for {controller_id}: {e}")
         return None
 
 
-def _propagate_controller_image(db, controller_id, image_filename):
-    """Share a controller image with all sibling controllers (same name, different systems)."""
+def _propagate_controller_image(db, controller_id, image_filename, only_empty=False):
+    """Share a controller image with all sibling controllers (same name,
+    different systems), with the credit the source row holds for it.
+    only_empty (the bulk fetch) leaves a sibling that has a photo alone."""
     controller = db.execute(
         "SELECT name FROM controllers WHERE id = ?", (controller_id,)
     ).fetchone()
     if not controller:
         return
     siblings = db.execute(
-        "SELECT id FROM controllers WHERE name = ? AND id != ?",
+        "SELECT id FROM controllers WHERE name = ? AND id != ?"
+        + (" AND COALESCE(image, '') = ''" if only_empty else ""),
         (controller['name'], controller_id)
     ).fetchall()
     for sib in siblings:
-        db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?",
-                   (image_filename, sib['id']))
+        db.execute("UPDATE controllers SET image = ?, edited = 1, photo_credit = "
+                   "(SELECT photo_credit FROM controllers WHERE id = ?) WHERE id = ?",
+                   (image_filename, controller_id, sib['id']))
     if siblings:
         db.commit()
         logger.info(f"Museum: Propagated image to {len(siblings)} sibling controller(s) for '{controller['name']}'")
@@ -1077,7 +1093,7 @@ def _build_controller_search_queries(controller_name, manufacturer, system_name)
 
 
 def _fetch_and_process_image(controller_id, controller_name, manufacturer,
-                             system_name, removebg_key):
+                             system_name, removebg_key, filename=None):
     """Search for a controller image, remove background, save as webp.
 
     Uses Bing Image Search to find real image URLs, downloads the best one,
@@ -1183,4 +1199,4 @@ def _fetch_and_process_image(controller_id, controller_name, manufacturer,
     # Remove background (rembg local AI, or remove.bg API if key configured)
     processed = _remove_background(image_data, removebg_key)
 
-    return _persist_controller_image(controller_id, processed)
+    return _persist_controller_image(controller_id, processed, filename)

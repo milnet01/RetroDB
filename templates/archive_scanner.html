@@ -1308,7 +1308,12 @@ function formatTimestamp(date) {
     return date.toISOString().slice(0, 16).replace('T', ' ');
 }
 
+// PASS-59-370 — a reply for an archive closed or replaced since is dropped,
+// so Remove Selected never acts on one archive with another's file list.
+let archiveRequest = 0;
+
 async function viewArchive(path, type) {
+    const request = ++archiveRequest;
     currentArchivePath = path;
     currentArchiveType = type || 'unknown';
     document.getElementById('archiveModalTitle').textContent = `📦 ${path.split('/').pop()}`;
@@ -1331,6 +1336,7 @@ async function viewArchive(path, type) {
         });
         
         const data = await response.json();
+        if (request !== archiveRequest) return;
         
         if (data.success && data.files) {
             const fileList = document.getElementById('archiveFileList');
@@ -1362,11 +1368,13 @@ async function viewArchive(path, type) {
             document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">Error: ${escapeHtml(data.error || 'Could not read archive')}</li>`;
         }
     } catch (error) {
+        if (request !== archiveRequest) return;
         document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">Error: ${escapeHtml(error.message || 'An error occurred')}</li>`;
     }
 }
 
 function closeArchiveModal() {
+    archiveRequest++;
     document.getElementById('archiveModal').classList.remove('active');
     currentArchivePath = null;
     currentArchiveType = null;
@@ -1424,6 +1432,7 @@ async function removeUnwanted(path) {
             if (data.success) {
                 showModal('✅ ' + {{ _('Cleaned')|tojson }}, t({{ _('Unwanted files removed: {count}')|tojson }}, {count: formatNumber(data.removed_count)}));
                 scanResults = scanResults.filter(r => r.path !== path);
+                saveSessionState();  // PASS-59-370 — a reload must not bring it back
                 updateResultsTable();
                 updateStats();
             } else {
@@ -1475,6 +1484,7 @@ async function createM3U(path) {
                     
                     // Remove from scan results since it's been processed
                     scanResults = scanResults.filter(r => r.path !== path);
+                    saveSessionState();
                     updateResultsTable();
                     updateStats();
                 } else {
@@ -1583,6 +1593,7 @@ async function processBatchRemove() {
     
     // Update scan results - remove successful ones
     scanResults = scanResults.filter(r => !successfulPaths.includes(r.path));
+    saveSessionState();
     updateResultsTable();
     updateStats();
     document.getElementById('batchRemoveBtn').disabled = scanResults.filter(r => r.type === 'unwanted').length === 0;
@@ -1759,6 +1770,7 @@ async function processBatchM3U() {
     
     // Update scan results - remove successful ones
     scanResults = scanResults.filter(r => !successfulPaths.includes(r.path));
+    saveSessionState();
     updateResultsTable();
     updateStats();
     document.getElementById('batchM3uBtn').disabled = scanResults.filter(r => r.type === 'multi-file').length === 0;

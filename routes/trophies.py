@@ -9,6 +9,7 @@ from flask_babel import gettext as _
 import json
 import os
 import logging
+import re
 import requests
 import threading
 
@@ -179,7 +180,10 @@ def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=
                                      user_id=user_id)
                 return None, _('PSN cached-token refresh failed. Check the log for details.')
             logger.info("Falling back to NPSSO")
-            _clear_psn_tokens(user_id)
+            if isinstance(e, (PSNAWPBadRequestError, PSNAWPUnauthorizedError)):
+                # Only a session Sony refused is dead; a network blip leaves a
+                # valid one in place (PASS-59-371).
+                _clear_psn_tokens(user_id)
 
     if not allow_npsso_fallback:
         # No usable cache and the keep-alive must not ping Sony with the NPSSO.
@@ -551,8 +555,7 @@ def api_scan_trophies():
     try:
         # Clear cache to force fresh scan
         cache_key = trophy_path
-        if cache_key in _trophy_cache:
-            del _trophy_cache[cache_key]
+        _trophy_cache.pop(cache_key, None)
 
         # Load all trophy sets
         from scraper.trophy_parser import TrophyManager
@@ -1077,6 +1080,31 @@ _PSN_COUNT_COLUMNS = (
 )
 
 
+# A stored group name an older sync wrote, not a person: it gives way to Sony's.
+_SYNC_GROUP_NAME_RE = re.compile(r'(Base Game|DLC|DLC Trophy Pack \d+|DLC Set \d+)')
+
+
+def trophy_group_name(group_id, stored, from_api, made_up):
+    """The name a trophy group gets at a sync, shared by the single sync and the
+    bulk refresh (PASS-59-371): Base Game for the main set, then a name a
+    person gave it, then Sony's, then one made from the id. `stored` maps
+    group id to the name stored now; `made_up` collects names made this sync."""
+    if group_id == 'default':
+        return 'Base Game'
+    kept = stored.get(group_id)
+    if kept and not _SYNC_GROUP_NAME_RE.fullmatch(kept):
+        return kept
+    if group_id in from_api:
+        return from_api[group_id]
+    if group_id not in made_up:
+        if group_id.isdigit() and len(group_id) == 3:
+            made_up[group_id] = f"DLC Trophy Pack {int(group_id)}"
+        else:
+            sets = sum(1 for name in made_up.values() if name.startswith('DLC Set '))
+            made_up[group_id] = f"DLC Set {sets + 1}"
+    return made_up[group_id]
+
+
 def _psn_trophy_counts(title):
     """Map a PSN trophy title to the count columns; None where PSN sent nothing."""
     earned, defined = title.earned_trophies, title.defined_trophies
@@ -1442,10 +1470,8 @@ def api_psn_sync_game(npwr_id):
             except Exception as ge:
                 logger.warning(f"Could not fetch trophy groups summary: {ge}")
             
-            # Track DLC groups for auto-naming
-            dlc_group_counter = 0
-            seen_groups = {}  # group_id -> group_name
-            
+            seen_groups = {}  # group_id -> name made up this sync
+
             # Check for existing custom names (user-edited)
             existing_groups = query("""
                 SELECT DISTINCT group_id, group_name FROM psn_trophies
@@ -1477,30 +1503,8 @@ def api_psn_sync_game(npwr_id):
                         api_name = group_names_from_api.get(group_id, 'NOT_FOUND')
                         logger.info(f"Trophy {trophy_id}: group_id={group_id!r}, api_name={api_name!r}")
                     
-                    # Determine final group name - priority order:
-                    # 1. User-edited custom name
-                    # 2. API-provided group name (from trophy_groups_summary)
-                    # 3. Auto-generated DLC name
-                    if group_id == 'default':
-                        group_name = 'Base Game'
-                    elif group_id in custom_group_names and custom_group_names[group_id] != 'Base Game':
-                        # Preserve user-edited name (but not stale "Base Game" from old sync)
-                        group_name = custom_group_names[group_id]
-                    elif group_id in group_names_from_api:
-                        # Use API-provided name from trophy_groups_summary
-                        group_name = group_names_from_api[group_id]
-                    elif group_id in seen_groups:
-                        # Already assigned a name this sync
-                        group_name = seen_groups[group_id]
-                    else:
-                        # Auto-generate name for unnamed DLC based on group_id pattern
-                        if group_id.isdigit() and len(group_id) == 3:
-                            dlc_num = int(group_id)
-                            group_name = f"DLC Trophy Pack {dlc_num}"
-                        else:
-                            dlc_group_counter += 1
-                            group_name = f"DLC Set {dlc_group_counter}"
-                        seen_groups[group_id] = group_name
+                    group_name = trophy_group_name(group_id, custom_group_names,
+                                                   group_names_from_api, seen_groups)
                     
                     # Get trophy details
                     trophy_name = getattr(trophy, 'trophy_name', '') or ''

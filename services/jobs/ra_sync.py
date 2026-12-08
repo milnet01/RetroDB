@@ -131,6 +131,14 @@ class RASyncJob:
         Uses persisted game_ids and progress to continue from where it left off,
         prepending None placeholders for already-processed items and restoring counts.
         """
+        # RA Refresh shares the RetroAchievements account and rows: a resume
+        # bypasses ra_queue, so it waits until the refresh ends (PASS-59-371).
+        from services.jobs import ra_refresh_job
+        refresh = ra_refresh_job.get_status()
+        if refresh.get('running') and not refresh.get('completed'):
+            logger.info("RA sync resume refused: an RA refresh is running")
+            return False
+
         system_id = params.get('system_id')
         if not system_id:
             return False

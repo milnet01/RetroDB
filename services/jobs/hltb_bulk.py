@@ -126,7 +126,8 @@ class HLTBBulkLookupJob:
         Args:
             only_missing: If True (default), skip games that already have a
                 play time, so a time the site adds later is still fetched for a
-                game matched without one. Re-run everything if False.
+                game matched without one. Re-run everything if False, except a match
+                a person approved or picked.
             confidence_threshold: Primary-title matches at or above this
                 percent are auto-applied; everything else is queued.
         """
@@ -188,12 +189,14 @@ class HLTBBulkLookupJob:
             conn = _get_conn()
             c = conn.cursor()
             where_missing = "AND (g.playtime_estimate IS NULL OR g.playtime_estimate = '')" if self.only_missing else ""
+            # A match a person approved or picked is theirs: a re-run leaves it.
             c.execute(f"""
                 SELECT g.id, g.title, g.alternate_titles, g.release_date,
                        s.name AS system_name, s.folder AS system_folder
                 FROM games g
                 JOIN systems s ON g.system_id = s.id
                 WHERE g.rom_path NOT LIKE 'clz_import/%'
+                  AND COALESCE(g.hltb_match_reviewed, 0) = 0
                   {where_missing}
                 ORDER BY g.id
             """)
@@ -287,14 +290,14 @@ class HLTBBulkLookupJob:
                                 match_platform = ', '.join(str(p) for p in match_platform) or None
                             write_conn.execute("""
                                 UPDATE games SET
-                                    playtime_estimate = ?,
+                                    playtime_estimate = COALESCE(?, playtime_estimate),
                                     hltb_match_name = ?,
                                     hltb_match_platform = ?,
                                     hltb_match_confidence = ?,
                                     hltb_match_reviewed = 0,
-                                    hltb_id = ?,
-                                    hltb_players = ?
-                                WHERE id = ?
+                                    hltb_id = COALESCE(?, hltb_id),
+                                    hltb_players = COALESCE(?, hltb_players)
+                                WHERE id = ? AND COALESCE(hltb_match_reviewed, 0) = 0
                             """, (playtime_str, result.get('match_name'),
                                   match_platform, confidence_frac,
                                   result.get('game_id'), result.get('players'),

@@ -384,7 +384,8 @@ def build_for_game(game_id):
             return 'failed'
         old = box_faces.stored_record(row['box_faces'])
         current = box_faces.faces_for(row)
-        if current is not None and not box_faces.is_built(old):
+        # An import, even one with a face file lost, is the user's to fix.
+        if old is not None and not box_faces.is_built(old):
             return 'imported'
         found = inputs(row)
         if found['front'] is None and found['full'] is None:
@@ -421,7 +422,12 @@ def build_for_game(game_id):
         if latest['box_faces'] != row['box_faces']:
             built = box_faces.is_built(box_faces.stored_record(latest['box_faces']))
             return 'unchanged' if built else 'imported'
-        box_faces.store_faces(game_id, encoded, record, old)
+        # The write matches the value read, so an import saved since still wins.
+        if box_faces.store_faces(game_id, encoded, record, old, expected=row['box_faces']) is None:
+            latest = _game(game_id)
+            built = latest is not None and box_faces.is_built(
+                box_faces.stored_record(latest['box_faces']))
+            return 'unchanged' if built else 'imported'
         logger.info(f'Built a 3D box for game {game_id}: {case.name}')
         return 'built'
     except Exception as e:  # a build must never stop a scrape or the job

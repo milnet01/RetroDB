@@ -38,6 +38,15 @@ _SCRAPED_FIELDS = (
 )
 
 
+def _is_empty_dir(path):
+    """True when path is a directory with no entries (or cannot be listed)."""
+    try:
+        with os.scandir(path) as it:
+            return next(it, None) is None
+    except OSError:
+        return True
+
+
 def clean_missing_roms():
     """Remove games from the DB whose rom_path is not a real, present file.
 
@@ -67,8 +76,14 @@ def clean_missing_roms():
             # Only apply the guard when there IS a parent dir to test — a bare
             # filename (dirname == '') has no mount to check, so fall through
             # and treat its absence as genuinely-missing.
+            #
+            # The same ambiguity holds when the parent exists but is empty: an
+            # unplugged drive leaves its empty mount folder behind, so a ROM
+            # kept directly in the drive's top folder looks just like a
+            # deleted one. A folder that still holds other files is a live
+            # folder, so a ROM missing from it is genuinely gone.
             parent = os.path.dirname(rom_path)
-            if parent and not os.path.isdir(parent):
+            if parent and (not os.path.isdir(parent) or _is_empty_dir(parent)):
                 continue
             missing.append({
                 'id': game['id'],

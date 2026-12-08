@@ -72,10 +72,14 @@ def export_controllers(conn):
                                ORDER BY s.folder"""):
         links.setdefault(row['controller_id'], []).append(
             {'folder': row['folder'], 'is_default': bool(row['is_default'])})
-    controllers, missing, used = [], 0, set()
-    for row in conn.execute("""SELECT c.*, s.folder AS system FROM controllers c
-                               LEFT JOIN systems s ON s.id = c.system_id ORDER BY c.id"""):
-        row = dict(row)
+    rows = [dict(row) for row in conn.execute(
+        """SELECT c.*, s.folder AS system FROM controllers c
+           LEFT JOIN systems s ON s.id = c.system_id ORDER BY c.id""")]
+    # Every stored id is taken before any is made up, so a made-up one never
+    # repeats a later row's (PASS-59-373).
+    controllers, missing = [], 0
+    used = {row['catalog_id'] for row in rows if row.get('catalog_id')}
+    for row in rows:
         image = row['image']
         if image and not os.path.isfile(os.path.join(PHOTOS, image)):
             image, missing = None, missing + 1

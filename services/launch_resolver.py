@@ -37,6 +37,7 @@ import re
 import secrets
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -45,6 +46,7 @@ from typing import Optional
 from flask import g, has_request_context
 from flask_babel import gettext as _
 
+from services.atomic_io import atomic_write_text
 from services.database import query
 from services.launcher.base import LaunchContext, LaunchResolutionError
 from services import cheats, player, player_cores, player_install, ra_sign_in
@@ -168,8 +170,11 @@ def _merge_pad_defaults(target: Path) -> None:
     lines += [f'{k} = "{v}"\n' for k, v in todo.items()]
     text = ''.join(lines)
     if not target.is_file() or target.read_text(encoding='utf-8') != text:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding='utf-8')
+        # The user's own file: replaced whole, never left half-written, with
+        # its mode kept and a link followed (PASS-59-373).
+        real = target.resolve()
+        mode = stat.S_IMODE(real.stat().st_mode) if real.is_file() else 0o644
+        atomic_write_text(real, text, mode=mode)
 
 
 def _vice_pad_defaults(binary_str: str, core_path: str, rom_path: Path) -> None:

@@ -111,13 +111,18 @@ enter_env() {
   (
     # Two pushes at once must not build the same environment together.
     flock 9
-    [ -f "$dir/.ready" ] && exit 0
+    # Touch under the lock, so a cleanup in another run never sees it as unused.
+    [ -f "$dir/.ready" ] && { touch "$dir"; exit 0; }
     step "Building the $job environment (Python $python)"
     # Older environments for this job and Python are stale: a version changed.
-    rm -rf "$ENV_ROOT/$job-py$python-"*
+    # Only one unused for a day goes, since a run on another commit may still
+    # be in one (each run touches its own, below).
+    find "$ENV_ROOT" -mindepth 1 -maxdepth 1 -name "$job-py$python-*" ! -name "${dir##*/}" \
+      -mmin +1440 -exec rm -rf {} +
+    rm -rf "$dir"
     uv venv --quiet --seed --python "$python" "$dir" \
       && VIRTUAL_ENV="$dir" install_job "$job" \
-      && touch "$dir/.ready"
+      && touch "$dir/.ready" "$dir"
   ) 9> "$ENV_ROOT/.lock" || { fail "$job environment (Python $python) did not build"; return 1; }
   export VIRTUAL_ENV="$dir"
   export PATH="$dir/bin:$BASE_PATH"

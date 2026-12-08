@@ -134,6 +134,12 @@ def convert_one_to_chd(
     if dst.exists() and skip_existing:
         result["status"] = "skipped"
         return result
+    # PASS-59-370 — a .chd source would be its own output, and deleting the
+    # "original" would then delete the new CHD.
+    if src.suffix.lower() == ".chd":
+        result["status"] = "failed"
+        result["error"] = "Already a CHD"
+        return result
 
     try:
         # Pass 40.11 — clean any stale tempfile from a prior failed run.
@@ -194,14 +200,21 @@ def convert_one_to_chd(
                 pass
 
 
+_NOT_TRACKS = ('.cue', '.gdi', '.m3u', '.chd')
+
+
 def _delete_converted_source(src: Path, chd: Path) -> None:
     """PASS-59-237 — a .cue or .gdi is the whole disc with its tracks, so
     they go too, except a track another sheet in the folder still names.
-    A playlist that listed the source lists the .chd instead."""
+    A playlist that listed the source lists the .chd instead. A sheet that
+    names a sheet, a playlist or a CHD as a track is malformed: that file
+    stays (PASS-59-370)."""
     tracks = sheet_tracks(str(src))
     repoint_playlists(str(src), str(chd))
     src.unlink()
     for track in tracks:
+        if os.path.splitext(track)[1].lower() in _NOT_TRACKS:
+            continue
         if os.path.isfile(track) and not sheets_naming(track):
             os.remove(track)
 

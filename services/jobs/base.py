@@ -305,8 +305,9 @@ def _download_psn_trophy_image(npwr_id, image_url, trophy_id=None):
 
     dest_path = os.path.join(dest_dir, filename)
 
-    # Skip if already downloaded
-    if os.path.exists(dest_path):
+    # Skip if already downloaded; an empty file left by an older failed
+    # download is fetched again (PASS-59-371).
+    if os.path.exists(dest_path) and os.path.getsize(dest_path) > 0:
         return filename
 
     try:

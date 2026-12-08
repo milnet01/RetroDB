@@ -3665,6 +3665,9 @@ async function deleteLogFile(filename) {
             const data = await response.json();
 
             if (data.success) {
+                if (data.cleared) {
+                    showNotification({{ _("Today's log cleared")|tojson }}, 'success');
+                }
                 loadLogFiles(); // Refresh the list
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to delete log file')|tojson }});

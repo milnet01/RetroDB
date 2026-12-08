@@ -11,7 +11,8 @@
 # lists, store links), and its title as an alternate title. Where both hold a
 # row that may exist once (one status per person), the kept game's stays.
 # Two games that both have a real ROM file are two copies, not one entry: the
-# ROM Duplicate Finder and Regional Versions handle those, and merge refuses.
+# ROM Duplicate Finder and Regional Versions handle those, and merge refuses,
+# unless a ROM tool deleted or replaced one copy (`copies`, PASS-59-370).
 # =============================================================================
 
 import json
@@ -147,10 +148,13 @@ def _alternate_titles(keep, removed):
     return json.dumps(alts) if alts else None
 
 
-def merge(keep_id, remove_ids):
+def merge(keep_id, remove_ids, copies=False):
     """Merge each game of `remove_ids` into `keep_id`, then delete it.
     Returns the number merged. Raises MergeError before writing anything when
-    a game is missing, on another system, or both games have a ROM file."""
+    a game is missing, on another system, or both games have a ROM file.
+    `copies`: the removed games' files are copies of the kept game's file
+    that a ROM tool deleted or replaced, so two ROM files are no reason to
+    refuse (PASS-59-370)."""
     from services.media_cleanup import delete_unshared_media
     from services import upscale_queue
     from services.analytics import invalidate_analytics_cache
@@ -173,7 +177,7 @@ def merge(keep_id, remove_ids):
             raise MergeError('not_found')
         if len({r['system_id'] for r in rows.values()}) != 1:
             raise MergeError('systems')
-        if sum(1 for r in rows.values() if not _is_import(r['rom_path'])) > 1:
+        if not copies and sum(1 for r in rows.values() if not _is_import(r['rom_path'])) > 1:
             raise MergeError('two_files')
 
         columns = [c[1] for c in conn.execute("PRAGMA table_info(games)")]
@@ -199,6 +203,9 @@ def merge(keep_id, remove_ids):
                          (keep_id, gone_id, keep_id))
             if keep.get('parent_game_id') == gone_id:
                 sets['parent_game_id'] = None
+            # PASS-59-370 — never the kept game itself, nor a game this merge removes.
+            if sets.get('parent_game_id') in (keep_id, *remove):
+                sets.pop('parent_game_id')
 
             conn.execute("DELETE FROM games WHERE id = ?", (gone_id,))
             if _is_import(keep['rom_path']) and not _is_import(gone['rom_path']):

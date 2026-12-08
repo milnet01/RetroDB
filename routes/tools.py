@@ -104,6 +104,26 @@ def _guarded_worker(task, body):
 # HELPER FUNCTIONS
 # =============================================================================
 
+def _game_follows(old_path, new_path):
+    """PASS-59-370 — the game that was `old_path` is `new_path` now. When
+    `new_path` is a game already, the old game merges into it (its status,
+    play time and the fields it lacks) instead of clashing on rom_path.
+    Raises MergeError when the two cannot merge (another system)."""
+    from services.duplicate_entries import merge
+    old = (old_path, os.path.realpath(old_path))
+    new = (new_path, os.path.realpath(new_path))
+    kept = query("SELECT id FROM games WHERE rom_path IN (?, ?)", new, one=True)
+    gone = [r['id'] for r in query("SELECT id FROM games WHERE rom_path IN (?, ?)", old)
+            if not kept or r['id'] != kept['id']]
+    if not gone:
+        return
+    if kept is None:
+        execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, gone[0]))
+        kept, gone = {'id': gone[0]}, gone[1:]
+    if gone:
+        merge(kept['id'], gone, copies=True)
+
+
 def rom_tools_defaults():
     """The ROM Tools settings before any save: what the page's Reset restores
     (PASS-59-285: it kept its own copy, with a Linux-only ROM path)."""
@@ -856,8 +876,14 @@ def api_chd_converter_convert():
             if status == 'success':
                 if not os.path.exists(file_path):
                     # PASS-59-237 — the game that was the source is the .chd now.
-                    execute("UPDATE games SET rom_path = ? WHERE rom_path = ?",
-                            (file_result['destination'], file_path))
+                    # PASS-59-370 — one file's record never stops the run.
+                    try:
+                        _game_follows(file_path, file_result['destination'])
+                    except Exception as e:
+                        logger.error(f"CHD conversion: game record not moved for {file_path}: {e}")
+                        task['logs'].append(
+                            f"[{datetime.now().strftime('%H:%M:%S')}] ✗ Converted, but the game "
+                            f"record still names {os.path.basename(file_path)}")
                 task['results']['converted'] += 1
                 task['results']['original_size'] += file_result['original_size']
                 task['results']['compressed_size'] += file_result['compressed_size']
@@ -1268,13 +1294,18 @@ def api_duplicate_finder_delete():
             results['errors'].append(f'A playlist lists this disc: {fp}')
             continue
         kept = next(f for g in groups if fp in g for f in sorted(g - requested))
+        # PASS-59-370 — a file its folder will not let go keeps its game.
+        if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
+            results['failed'] += 1
+            results['errors'].append(f'Cannot delete (folder is read-only): {fp}')
+            continue
         try:
             if os.path.exists(fp):
                 size = os.path.getsize(fp)
+                # The game that was this file is now the copy kept. The record
+                # moves first: a file whose game cannot follow stays.
+                _game_follows(fp, kept)
                 os.remove(fp)
-                # The game that was this file is now the copy kept.
-                execute("UPDATE games SET rom_path = ? WHERE rom_path IN (?, ?)",
-                        (kept, fp, os.path.realpath(fp)))
                 results['deleted'] += 1
                 results['freed_space'] += size
             else:

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-07 17:53+0200\n"
+"POT-Creation-Date: 2026-12-08 09:39+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -93,7 +93,7 @@ msgstr "盒裝與說明書地區修正"
 msgid "AI fill run"
 msgstr "AI 填充執行"
 
-#: app.py:1480 services/js_i18n_strings.py:1194 templates/analytics.html:638
+#: app.py:1480 services/js_i18n_strings.py:1196 templates/analytics.html:638
 #: templates/base.html:1204 templates/local_trophy_detail.html:221
 #: templates/local_trophy_detail.html:225
 msgid "Unknown"
@@ -120,8 +120,8 @@ msgstr "%(job)s 已中斷"
 msgid "%(job)s was queued"
 msgstr "%(job)s 已加入佇列"
 
-#: app.py:1505 services/js_i18n_strings.py:1058
-#: templates/archive_scanner.html:1630 templates/dashboard.html:1144
+#: app.py:1505 services/js_i18n_strings.py:1059
+#: templates/archive_scanner.html:1641 templates/dashboard.html:1144
 #: templates/dashboard.html:1149 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "繼續"
@@ -155,7 +155,7 @@ msgstr "遊戲庫中沒有遊戲"
 msgid "Setup has already been completed"
 msgstr "設定已經完成"
 
-#: app.py:1796 routes/settings.py:546 routes/tools.py:397
+#: app.py:1796 routes/settings.py:546 routes/tools.py:417
 msgid "Permission denied"
 msgstr "權限被拒絕"
 
@@ -169,9 +169,8 @@ msgid "You must accept the license and terms before completing setup"
 msgstr "完成設定前,必須先接受授權與條款"
 
 #: app.py:1825
-#, fuzzy
 msgid "Choose an admin username and password"
-msgstr "請選擇安全的密碼"
+msgstr "請設定管理員使用者名稱和密碼"
 
 #: app.py:1828 routes/auth.py:230 routes/auth.py:288 routes/auth.py:538
 #: routes/auth.py:584 templates/force_change_password.html:49
@@ -198,16 +197,16 @@ msgstr "在您的遊戲庫中未找到含 RetroAchievements 的遊戲"
 msgid "System not found or has no achievement games"
 msgstr "未找到系統，或該系統沒有包含成就的遊戲"
 
-#: routes/achievements.py:177 routes/achievements.py:468
+#: routes/achievements.py:177 routes/achievements.py:470
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:295 routes/collections.py:558
 #: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:407
-#: routes/games.py:989 routes/games.py:1108 routes/games.py:1198
-#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
-#: routes/games_media.py:156 routes/games_media.py:207
-#: routes/games_media.py:240 routes/launch.py:274 routes/reports.py:709
-#: routes/reports.py:850 routes/trophies.py:1340 services/cheats.py:1063
-#: services/hltb_service.py:214
+#: routes/games.py:996 routes/games.py:1115 routes/games.py:1205
+#: routes/games.py:1368 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games_media.py:89 routes/games_media.py:163 routes/games_media.py:215
+#: routes/games_media.py:248 routes/launch.py:274 routes/reports.py:740
+#: routes/reports.py:886 routes/trophies.py:1368 services/cheats.py:1063
+#: services/hltb_service.py:220
 msgid "Game not found"
 msgstr "未找到遊戲"
 
@@ -227,35 +226,35 @@ msgstr "遊戲未關聯到 RetroAchievements"
 msgid "RetroAchievements not configured"
 msgstr "未配置 RetroAchievements"
 
-#: routes/achievements.py:325
+#: routes/achievements.py:327
 msgid "Could not fetch achievement data"
 msgstr "無法取得成就資料"
 
-#: routes/achievements.py:338 routes/controllers.py:458
+#: routes/achievements.py:340 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
 #: routes/museum.py:551 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "未找到系統"
 
-#: routes/achievements.py:349
+#: routes/achievements.py:351
 msgid "No games with RetroAchievements in this system"
 msgstr "此系統中沒有帶 RetroAchievements 的遊戲"
 
-#: routes/achievements.py:359
+#: routes/achievements.py:361
 #, python-format
 msgid "Sync already in progress for %(name)s"
 msgstr "%(name)s 的同步已在進行中"
 
-#: routes/achievements.py:392 routes/platform_import.py:395
+#: routes/achievements.py:394 routes/platform_import.py:395
 #: routes/platform_import.py:698 routes/ra_sync.py:146
 msgid "That job belongs to another user"
 msgstr "該工作屬於其他使用者"
 
-#: routes/achievements.py:474
+#: routes/achievements.py:476
 msgid "Could not get an answer from RetroAchievements"
 msgstr "無法從 RetroAchievements 取得回應"
 
-#: routes/achievements.py:488
+#: routes/achievements.py:490
 msgid "No RetroAchievements found for this game"
 msgstr "未找到該遊戲的 RetroAchievements 成就"
 
@@ -263,13 +262,13 @@ msgstr "未找到該遊戲的 RetroAchievements 成就"
 msgid "Official name"
 msgstr "官方名稱"
 
-#: routes/ai_fill_bulk.py:38 templates/_modals/edit_modal.html:348
+#: routes/ai_fill_bulk.py:38 templates/_modals/edit_modal.html:353
 #: templates/base.html:1360
 msgid "Game Description"
 msgstr "遊戲描述"
 
-#: routes/ai_fill_bulk.py:39 services/js_i18n_strings.py:885
-#: templates/_bulk_edit_modal.html:36 templates/_modals/edit_modal.html:115
+#: routes/ai_fill_bulk.py:39 services/js_i18n_strings.py:886
+#: templates/_bulk_edit_modal.html:36 templates/_modals/edit_modal.html:120
 #: templates/_settings_tabs/data.html:21 templates/_settings_tabs/data.html:98
 #: templates/achievement_game.html:241 templates/all_games.html:72
 #: templates/analytics.html:536 templates/analytics.html:2516
@@ -283,8 +282,8 @@ msgstr "遊戲描述"
 msgid "Genre"
 msgstr "類型"
 
-#: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:789
-#: templates/_bulk_edit_modal.html:67 templates/_modals/edit_modal.html:99
+#: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:790
+#: templates/_bulk_edit_modal.html:67 templates/_modals/edit_modal.html:104
 #: templates/_settings_tabs/data.html:102 templates/achievement_game.html:87
 #: templates/all_games.html:81 templates/analytics.html:537
 #: templates/analytics.html:2516 templates/base.html:939
@@ -296,8 +295,8 @@ msgstr "類型"
 msgid "Developer"
 msgstr "開發商"
 
-#: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1031
-#: templates/_bulk_edit_modal.html:53 templates/_modals/edit_modal.html:94
+#: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1032
+#: templates/_bulk_edit_modal.html:53 templates/_modals/edit_modal.html:99
 #: templates/_settings_tabs/data.html:101 templates/achievement_game.html:81
 #: templates/all_games.html:78 templates/analytics.html:538
 #: templates/analytics.html:2516 templates/base.html:940
@@ -322,20 +321,20 @@ msgstr "發行日期"
 msgid "Release dates"
 msgstr "發行日期"
 
-#: routes/ai_fill_bulk.py:44 templates/_modals/edit_modal.html:104
+#: routes/ai_fill_bulk.py:44 templates/_modals/edit_modal.html:109
 #: templates/base.html:1144
 msgid "Copies sold"
 msgstr "銷量"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:112
-#: templates/_modals/edit_modal.html:137 templates/achievement_game.html:271
+#: templates/_modals/edit_modal.html:142 templates/achievement_game.html:271
 #: templates/all_games.html:84 templates/base.html:1170
 #: templates/compare_games.html:76 templates/game_detail.html:268
 #: templates/system_games.html:75
 msgid "Players"
 msgstr "玩家人數"
 
-#: routes/ai_fill_bulk.py:46 templates/_modals/edit_modal.html:126
+#: routes/ai_fill_bulk.py:46 templates/_modals/edit_modal.html:131
 #: templates/_settings_tabs/data.html:61 templates/base.html:1162
 msgid "Play Modes"
 msgstr "遊玩模式"
@@ -360,30 +359,30 @@ msgstr "系列 / 子系列"
 msgid "Similar Games"
 msgstr "相似遊戲"
 
-#: routes/ai_fill_bulk.py:50 templates/_modals/edit_modal.html:222
+#: routes/ai_fill_bulk.py:50 templates/_modals/edit_modal.html:227
 #: templates/base.html:1234
 msgid "Platform Availability"
 msgstr "平台可用性"
 
-#: routes/ai_fill_bulk.py:51 templates/_modals/edit_modal.html:195
+#: routes/ai_fill_bulk.py:51 templates/_modals/edit_modal.html:200
 #: templates/base.html:1215 templates/compare_games.html:91
 msgid "Controller Support"
 msgstr "手把支援"
 
-#: routes/ai_fill_bulk.py:52 templates/_modals/edit_modal.html:211
+#: routes/ai_fill_bulk.py:52 templates/_modals/edit_modal.html:216
 #: templates/_settings_tabs/data.html:71 templates/base.html:1226
 #: templates/compare_games.html:92
 msgid "Save Type"
 msgstr "存檔類型"
 
 #: routes/ai_fill_bulk.py:53 templates/_bulk_edit_modal.html:118
-#: templates/_modals/edit_modal.html:154 templates/_settings_tabs/data.html:31
+#: templates/_modals/edit_modal.html:159 templates/_settings_tabs/data.html:31
 #: templates/base.html:1174
 msgid "Game Structure"
 msgstr "遊戲結構"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:135
-#: templates/_modals/edit_modal.html:167 templates/_settings_tabs/data.html:41
+#: templates/_modals/edit_modal.html:172 templates/_settings_tabs/data.html:41
 #: templates/all_games.html:87 templates/analytics.html:200
 #: templates/base.html:1182 templates/compare_games.html:78
 #: templates/system_games.html:78
@@ -391,7 +390,7 @@ msgid "Perspective"
 msgstr "視角"
 
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:151
-#: templates/_modals/edit_modal.html:178 templates/_settings_tabs/data.html:51
+#: templates/_modals/edit_modal.html:183 templates/_settings_tabs/data.html:51
 #: templates/all_games.html:90 templates/analytics.html:208
 #: templates/base.html:1190 templates/compare_games.html:79
 #: templates/system_games.html:81
@@ -407,7 +406,7 @@ msgstr "戰役"
 msgid "Edition"
 msgstr "版本"
 
-#: routes/ai_fill_bulk.py:58 templates/_modals/edit_modal.html:237
+#: routes/ai_fill_bulk.py:58 templates/_modals/edit_modal.html:242
 #: templates/analytics.html:17
 msgid "Age Ratings"
 msgstr "年齡分級"
@@ -434,7 +433,7 @@ msgstr "請選擇一個系統，或全部系統。"
 msgid "Set up an AI provider in Settings > Scraping first."
 msgstr "請先在 設定 > 抓取 中設定 AI 提供方。"
 
-#: routes/ai_fill_bulk.py:120 services/js_i18n_strings.py:1190
+#: routes/ai_fill_bulk.py:120 services/js_i18n_strings.py:1192
 msgid "Turn on at least one field."
 msgstr "請至少開啟一個欄位。"
 
@@ -560,7 +559,7 @@ msgstr "無需更改密碼"
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:632 routes/museum.py:793
+#: routes/auth.py:632 routes/museum.py:804
 msgid "No file selected"
 msgstr "未選擇檔案"
 
@@ -578,7 +577,7 @@ msgid ""
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:673 routes/museum.py:825
+#: routes/auth.py:676 routes/museum.py:836
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -598,18 +597,18 @@ msgstr "附贈光碟與主遊戲必須屬於同一系統"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1476
-#: routes/games.py:1524 routes/platform_import.py:358
-#: routes/platform_import.py:663 routes/platform_import.py:1047
-#: routes/scrape_logs.py:89 routes/scrape_logs.py:174 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:225 routes/scraper.py:220 routes/scraper.py:589
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1494
+#: routes/games.py:1542 routes/platform_import.py:358
+#: routes/platform_import.py:663 routes/platform_import.py:1050
+#: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
+#: routes/scrape_logs.py:232 routes/scraper.py:220 routes/scraper.py:589
 #: routes/scraper.py:980 routes/settings.py:330 routes/settings.py:354
 #: routes/settings.py:449 routes/settings.py:531 routes/settings.py:560
 #: routes/settings.py:604 routes/settings.py:617 routes/settings.py:653
 #: routes/steam_achievements.py:138 routes/systems.py:165 routes/systems.py:332
-#: routes/trophies.py:582 routes/trophies.py:780 routes/trophies.py:828
-#: routes/trophies.py:1631 routes/trophies.py:1655 routes/trophies.py:1700
-#: routes/trophies.py:1728 routes/trophies.py:1770 routes/trophies.py:1837
+#: routes/trophies.py:585 routes/trophies.py:783 routes/trophies.py:831
+#: routes/trophies.py:1635 routes/trophies.py:1659 routes/trophies.py:1704
+#: routes/trophies.py:1732 routes/trophies.py:1774 routes/trophies.py:1841
 #: routes/xbox_achievements.py:157 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "發生內部錯誤"
@@ -625,7 +624,7 @@ msgstr "請求正文必須是 JSON 物件"
 msgid "Missing bonus_id or parent_id"
 msgstr "缺少 bonus_id 或 parent_id"
 
-#: routes/bonus_discs.py:325 routes/reports.py:838
+#: routes/bonus_discs.py:325 routes/reports.py:874
 msgid "Missing game_id"
 msgstr "缺少 game_id"
 
@@ -646,9 +645,8 @@ msgid "No game IDs provided"
 msgstr "未提供遊戲 ID"
 
 #: routes/bulk_scrape.py:171
-#, fuzzy
 msgid "Unknown scrape mode"
-msgstr "未知的時區"
+msgstr "未知的擷取模式"
 
 #: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:996
 msgid "Send the names of the cheats to switch on."
@@ -751,7 +749,7 @@ msgstr "標題為必填項"
 
 #: routes/collections.py:656
 msgid "Scraping needs editor or admin rights"
-msgstr ""
+msgstr "擷取需要編輯者或管理員權限"
 
 #: routes/collections.py:660 routes/collections.py:729
 msgid "Priority must be an integer between 1 and 5"
@@ -783,9 +781,8 @@ msgid "Controller name is required"
 msgstr "必須填寫手把名稱"
 
 #: routes/controllers.py:260 routes/controllers.py:330
-#, fuzzy
 msgid "Release year must be a whole number"
-msgstr "銷售數量必須是整數。"
+msgstr "發行年份必須為整數"
 
 #: routes/controllers.py:265
 #, python-format
@@ -793,8 +790,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "手把「%(name)s」已存在"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:710
-#: routes/museum.py:786 routes/museum.py:856
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:721
+#: routes/museum.py:797 routes/museum.py:867
 msgid "Controller not found"
 msgstr "未找到手把"
 
@@ -873,82 +870,82 @@ msgstr "未提供 ID"
 msgid "Provide 1-50 valid IDs"
 msgstr "請提供 1-50 個有效 ID"
 
-#: routes/games.py:611
+#: routes/games.py:608
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "影片未儲存：必須是不超過 %(mb)s MB 的 MP4、WebM 或 OGG 檔案。"
 
-#: routes/games.py:624
+#: routes/games.py:621
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "因與該遊戲已有的截圖相同而未新增的截圖：%(count)s"
 
-#: routes/games.py:782
+#: routes/games.py:789
 msgid "Game not found after update"
 msgstr "更新後未找到該遊戲"
 
-#: routes/games.py:1112
+#: routes/games.py:1119
 msgid "No game selected."
 msgstr "未選擇遊戲。"
 
-#: routes/games.py:1136
+#: routes/games.py:1143
 msgid "This metadata apply is no longer running."
 msgstr "此中繼資料套用已不再執行。"
 
-#: routes/games.py:1145
+#: routes/games.py:1152
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
 " still missing)"
 msgstr "已從 %(sources)s 套用中繼資料！（已填寫 %(filled)d 個欄位，仍缺少 %(missing)d 個）"
 
-#: routes/games.py:1154
+#: routes/games.py:1161
 msgid "Failed to apply metadata."
 msgstr "套用中繼資料失敗。"
 
-#: routes/games.py:1234 routes/games.py:1289
+#: routes/games.py:1241 routes/games.py:1296
 msgid "No fields to update"
 msgstr "沒有可更新的欄位"
 
-#: routes/games.py:1282 routes/platform_import.py:264
+#: routes/games.py:1289 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1919 templates/game_imports.html:580
+#: routes/trophies.py:1923 templates/game_imports.html:580
 #: templates/game_imports.html:853
 msgid "No games selected"
 msgstr "未選擇任何遊戲"
 
-#: routes/games.py:1286
+#: routes/games.py:1293
 msgid "Invalid game selection"
 msgstr "遊戲選擇無效"
 
-#: routes/games.py:1298
+#: routes/games.py:1305
 msgid "Invalid completion status"
 msgstr "完成狀態無效"
 
-#: routes/games.py:1341 services/api_helpers.py:114
+#: routes/games.py:1348 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s 必須是文字"
 
-#: routes/games.py:1353
+#: routes/games.py:1360
 msgid "No valid fields to update"
 msgstr "沒有可更新的有效欄位"
 
-#: routes/games.py:1468
+#: routes/games.py:1486
 msgid "Invalid status"
 msgstr "狀態無效"
 
-#: routes/games.py:1512
+#: routes/games.py:1530
 msgid "Not authenticated"
 msgstr "未通過身分驗證"
 
-#: routes/games.py:1543
+#: routes/games.py:1561
 msgid "Filter type and value required"
 msgstr "需要篩選類型和值"
 
-#: routes/games.py:1556
+#: routes/games.py:1574
 msgid "Invalid filter type"
 msgstr "篩選類型無效"
 
@@ -964,8 +961,8 @@ msgstr "AI 抓取模組不可用"
 msgid "No filename provided"
 msgstr "未提供檔名"
 
-#: routes/games_media.py:85 routes/reports.py:702 routes/scrape_logs.py:134
-#: routes/scrape_logs.py:160 routes/scrape_logs.py:209 routes/settings.py:363
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:134
+#: routes/scrape_logs.py:160 routes/scrape_logs.py:216 routes/settings.py:363
 msgid "Invalid filename"
 msgstr "無效的檔案名稱"
 
@@ -974,83 +971,84 @@ msgstr "無效的檔案名稱"
 msgid "ROM file not found on disk: %(path)s"
 msgstr "磁碟上未找到 ROM 檔案：%(path)s"
 
-#: routes/games_media.py:98 routes/reports.py:740 routes/reports.py:865
+#: routes/games_media.py:98 routes/reports.py:771 routes/reports.py:901
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
 msgstr ".cue 或 .gdi 檔案已指定這個音軌的名稱,所以重新命名會讓該光碟無法使用。請改為重新命名 .cue 或 .gdi 檔案。"
 
-#: routes/games_media.py:113 routes/reports.py:749 routes/reports.py:930
+#: routes/games_media.py:113 routes/reports.py:780 routes/reports.py:966
 msgid "Destination is outside the configured ROM root"
 msgstr "目標位置在已設定的 ROM 根目錄之外"
 
-#: routes/games_media.py:117 routes/reports.py:753
+#: routes/games_media.py:117 routes/reports.py:784
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "無法重新命名：%(reason)s"
 
-#: routes/games_media.py:122 routes/reports.py:759 routes/reports.py:936
+#: routes/games_media.py:122 routes/reports.py:790 routes/reports.py:972
 msgid "A file with that name already exists"
 msgstr "已存在同名檔案"
 
-#: routes/games_media.py:129
+#: routes/games_media.py:129 routes/games_media.py:138 routes/reports.py:848
+#: routes/reports.py:1020
 msgid "Failed to rename file"
 msgstr "重新命名檔案失敗"
 
-#: routes/games_media.py:149
+#: routes/games_media.py:156
 msgid "No screenshot specified"
 msgstr "未指定螢幕截圖"
 
-#: routes/games_media.py:152
+#: routes/games_media.py:159
 msgid "Invalid screenshot filename"
 msgstr "螢幕截圖檔案名稱無效"
 
-#: routes/games_media.py:162
+#: routes/games_media.py:169
 msgid "Screenshot not found"
 msgstr "未找到螢幕截圖"
 
-#: routes/games_media.py:198 templates/_modals/edit_modal.html:389
+#: routes/games_media.py:206 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "請選擇 Slipcase 儲存的 .box.json 檔案，以及它的圖片。"
 
-#: routes/games_media.py:199
+#: routes/games_media.py:207
 msgid "Pick only one .box.json file at a time."
 msgstr "一次只能選擇一個 .box.json 檔案。"
 
-#: routes/games_media.py:200
+#: routes/games_media.py:208
 msgid "The .box.json file could not be read."
 msgstr "無法讀取 .box.json 檔案。"
 
-#: routes/games_media.py:201
+#: routes/games_media.py:209
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "這不是 RetroDB 能讀取的 Slipcase 包裝盒檔案。"
 
-#: routes/games_media.py:202
+#: routes/games_media.py:210
 msgid "The box file names a picture RetroDB will not open."
 msgstr "包裝盒檔案指定了一張 RetroDB 不會開啟的圖片。"
 
-#: routes/games_media.py:203
+#: routes/games_media.py:211
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "包裝盒檔案需要的部分圖片沒有被選擇：%(names)s"
 
-#: routes/games_media.py:205
+#: routes/games_media.py:213
 msgid "A picture is larger than 10 MB."
 msgstr "有一張圖片超過 10 MB。"
 
-#: routes/games_media.py:206
+#: routes/games_media.py:214
 msgid "A picture is not a readable image."
 msgstr "有一張圖片無法讀取。"
 
-#: routes/games_media.py:208
+#: routes/games_media.py:216
 msgid "This game already has 3D box faces."
 msgstr "這個遊戲已經有 3D 包裝盒的各面圖片。"
 
-#: routes/games_media.py:209
+#: routes/games_media.py:217
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "無法儲存各面圖片。請檢查磁碟是否有足夠空間。"
 
-#: routes/games_media.py:211 services/js_i18n_strings.py:1157
+#: routes/games_media.py:219 services/js_i18n_strings.py:1158
 msgid "The box file could not be imported."
 msgstr "無法匯入包裝盒檔案。"
 
@@ -1260,49 +1258,49 @@ msgstr "銷售數量必須是整數。"
 msgid "Keep this to %(limit)d characters."
 msgstr "請限制在 %(limit)d 個字元以內。"
 
-#: routes/museum.py:733
+#: routes/museum.py:744
 msgid "Could not find a suitable image for this controller"
 msgstr "未能為此手把找到合適的圖片"
 
-#: routes/museum.py:750
+#: routes/museum.py:761
 msgid "No controllers found"
 msgstr "未找到任何手把"
 
-#: routes/museum.py:753
+#: routes/museum.py:764
 msgid "An image fetch is already running"
 msgstr "圖片擷取已在執行"
 
-#: routes/museum.py:789
+#: routes/museum.py:800
 msgid "No image file provided"
 msgstr "未提供圖片檔案"
 
-#: routes/museum.py:805
+#: routes/museum.py:816
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "檔案過大（%(size)s MB）。上限為 %(max)s MB。"
 
-#: routes/museum.py:815
+#: routes/museum.py:826
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "檔案過大（> %(max)s MB）。"
 
-#: routes/museum.py:818
+#: routes/museum.py:829
 msgid "File is too small"
 msgstr "檔案太小"
 
-#: routes/museum.py:836
+#: routes/museum.py:847
 msgid "Failed to process image"
 msgstr "處理圖片失敗"
 
-#: routes/museum.py:859
+#: routes/museum.py:870
 msgid "No image to process"
 msgstr "沒有可處理的圖片"
 
-#: routes/museum.py:863
+#: routes/museum.py:874
 msgid "Image file not found"
 msgstr "未找到圖片檔案"
 
-#: routes/museum.py:873 routes/museum.py:877 services/js_i18n_strings.py:697
+#: routes/museum.py:884 routes/museum.py:888 services/js_i18n_strings.py:698
 msgid "Background removal failed"
 msgstr "背景移除失敗"
 
@@ -1350,7 +1348,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL 沒有回應。請稍後再試。"
 
 #: routes/platform_import.py:478 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:786
+#: services/jobs/platform_sync.py:790
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "請先在「設定 > 我的資料」中新增你的 OpenXBL 金鑰。"
 
@@ -1373,7 +1371,7 @@ msgid ""
 "Place in line: %(num)s."
 msgstr "%(name)s 將在目前的 RetroAchievements 工作完成後開始。排隊順位:%(num)s。"
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:669
+#: routes/ra_sync.py:75 services/js_i18n_strings.py:670
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
@@ -1401,8 +1399,8 @@ msgstr "未設定 ROM 路徑。請前往「設定 → 路徑」進行設定。"
 msgid "Missing required parameters"
 msgstr "缺少必填參數"
 
-#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:566
-#: routes/tools.py:623 routes/tools.py:670
+#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:586
+#: routes/tools.py:643 routes/tools.py:690
 msgid "Invalid path"
 msgstr "路徑無效"
 
@@ -1416,57 +1414,57 @@ msgstr "%(name)s 已經存在。請先移動或重新命名它。"
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "資料夾不存在：%(folder_path)s"
 
-#: routes/reports.py:699
+#: routes/reports.py:730
 msgid "Missing game_id or new_name"
 msgstr "缺少 game_id 或 new_name"
 
-#: routes/reports.py:711 routes/reports.py:852
+#: routes/reports.py:742 routes/reports.py:888
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME 是靠檔案名稱來找遊戲的,所以這個檔案不能改名。"
 
-#: routes/reports.py:715 routes/reports.py:856
+#: routes/reports.py:746 routes/reports.py:892
 msgid "No ROM path set"
 msgstr "未設定 ROM 路徑"
 
-#: routes/reports.py:721
+#: routes/reports.py:752
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "此檔案在上次掃描後已被重新命名。請重新掃描後再重新命名。"
 
-#: routes/reports.py:736 routes/reports.py:861
+#: routes/reports.py:767 routes/reports.py:897
 msgid "ROM file not found"
 msgstr "未找到 ROM 檔案"
 
-#: routes/reports.py:768
+#: routes/reports.py:799
 msgid "M3U files must keep the .m3u extension"
 msgstr "M3U 檔案必須保留 .m3u 副檔名"
 
-#: routes/reports.py:783 routes/reports.py:950
+#: routes/reports.py:815 routes/reports.py:987
 msgid "A folder with the new name already exists"
 msgstr "已存在同名的資料夾"
 
-#: routes/reports.py:869
+#: routes/reports.py:905
 msgid "No scraped title available"
 msgstr "沒有可用的抓取標題"
 
-#: routes/reports.py:887
+#: routes/reports.py:923
 msgid "Title is empty after sanitization"
 msgstr "清理後標題為空"
 
-#: routes/reports.py:910
+#: routes/reports.py:946
 msgid "Generated filename contains invalid characters"
 msgstr "產生的檔案名稱包含無效字元"
 
 #: routes/scrape_logs.py:102 routes/scrape_logs.py:137
-#: routes/scrape_logs.py:163 routes/scrape_logs.py:214
+#: routes/scrape_logs.py:163 routes/scrape_logs.py:221
 msgid "Invalid log file"
 msgstr "日誌檔案無效"
 
-#: routes/scrape_logs.py:106 routes/tools.py:569
+#: routes/scrape_logs.py:106 routes/tools.py:589
 msgid "File not found"
 msgstr "未找到檔案"
 
 #: routes/scrape_logs.py:143 routes/scrape_logs.py:168
-#: routes/scrape_logs.py:220
+#: routes/scrape_logs.py:227
 msgid "Log file not found"
 msgstr "未找到日誌檔案"
 
@@ -1576,17 +1574,17 @@ msgid "Invalid %(field)s: %(result)s"
 msgstr "無效的 %(field)s：%(result)s"
 
 #: routes/settings.py:527 routes/settings.py:601 routes/settings.py:650
-#: routes/tools.py:322 services/js_i18n_strings.py:847
+#: routes/tools.py:342 services/js_i18n_strings.py:848
 #: templates/settings.html:969 templates/settings.html:2671
 msgid "Failed to save settings"
 msgstr "儲存設定失敗"
 
-#: routes/settings.py:580 routes/tools.py:314
+#: routes/settings.py:580 routes/tools.py:334
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的設定鍵：%(key)s"
 
-#: routes/settings.py:586 routes/tools.py:317
+#: routes/settings.py:586 routes/tools.py:337
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值無效：%(reason)s"
@@ -1640,200 +1638,196 @@ msgstr "此遊戲沒有成就"
 msgid "System ID required"
 msgstr "需要系統 ID"
 
-#: routes/tools.py:300
+#: routes/tools.py:320
 msgid "Administrator privileges required"
 msgstr "需要管理員權限"
 
-#: routes/tools.py:304
+#: routes/tools.py:324
 msgid "Settings payload must be an object"
 msgstr "設定資料必須為物件"
 
-#: routes/tools.py:307
+#: routes/tools.py:327
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
-msgstr ""
+msgstr "無法讀取已儲存的 ROM Tools 設定，因此未儲存任何內容。請修復或刪除 data/rom_tools_config.json。"
 
-#: routes/tools.py:341
-#, fuzzy
+#: routes/tools.py:361
 msgid "Set the ROM folder in Settings first"
-msgstr "請先在 設定 > 抓取 中設定 AI 提供方。"
+msgstr "請先在設定中指定 ROM 資料夾"
 
-#: routes/tools.py:360 routes/tools.py:1038
+#: routes/tools.py:380 routes/tools.py:1064
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路徑不存在：%(path)s"
 
-#: routes/tools.py:425
+#: routes/tools.py:445
 msgid "Task not found"
 msgstr "未找到任務"
 
-#: routes/tools.py:454 routes/tools.py:472 routes/tools.py:494
+#: routes/tools.py:474 routes/tools.py:492 routes/tools.py:514
 msgid "Only an admin or the person who started this task can change it"
 msgstr "只有管理員或啟動此任務的人才能變更"
 
-#: routes/tools.py:464 routes/tools.py:486
+#: routes/tools.py:484 routes/tools.py:506
 msgid "Task not found or not running"
 msgstr "未找到任務或任務未執行"
 
-#: routes/tools.py:508
+#: routes/tools.py:528
 msgid "Task not found or not paused"
 msgstr "未找到任務或任務未暫停"
 
-#: routes/tools.py:525 routes/tools.py:734 routes/tools.py:910
-#: routes/tools.py:1027
+#: routes/tools.py:545 routes/tools.py:754 routes/tools.py:936
+#: routes/tools.py:1053
 msgid "Invalid scan path"
 msgstr "掃描路徑無效"
 
-#: routes/tools.py:563 routes/tools.py:620 routes/tools.py:667
+#: routes/tools.py:583 routes/tools.py:640 routes/tools.py:687
 msgid "No path provided"
 msgstr "未提供路徑"
 
-#: routes/tools.py:591
+#: routes/tools.py:611
 msgid "No archive path provided"
 msgstr "未提供歸檔路徑"
 
-#: routes/tools.py:594
+#: routes/tools.py:614
 msgid "Invalid archive path"
 msgstr "壓縮檔路徑無效"
 
-#: routes/tools.py:597
+#: routes/tools.py:617
 msgid "No files to remove"
 msgstr "沒有可移除的檔案"
 
-#: routes/tools.py:664
+#: routes/tools.py:684
 msgid "move_to_staging must be true or false"
-msgstr ""
+msgstr "move_to_staging 必須為 true 或 false"
 
-#: routes/tools.py:699
+#: routes/tools.py:719
 msgid "delete_archives must be true or false"
-msgstr ""
+msgstr "delete_archives 必須為 true 或 false"
 
-#: routes/tools.py:702
+#: routes/tools.py:722
 msgid "No paths provided"
 msgstr "未提供路徑"
 
-#: routes/tools.py:708
+#: routes/tools.py:728
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "路徑無效：%(path)s"
 
-#: routes/tools.py:783
+#: routes/tools.py:803
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。請安裝 MAME 工具。"
 
-#: routes/tools.py:933
+#: routes/tools.py:959
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1032
+#: routes/tools.py:1058
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重複偵測方式：%(method)s"
 
-#: routes/tools.py:1246 routes/tools.py:1602
+#: routes/tools.py:1272 routes/tools.py:1628
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "這些掃描結果已過期。請重新掃描後再刪除。"
 
-#: routes/tools.py:1251
+#: routes/tools.py:1277
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每個遊戲至少保留一份副本。未刪除任何內容。"
 
-#: routes/tools.py:1511
+#: routes/tools.py:1537
 msgid "This system has no screenshot check"
 msgstr "此系統沒有螢幕截圖檢查"
 
-#: routes/tools.py:1612
+#: routes/tools.py:1638
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每張螢幕截圖請至少保留一份。沒有刪除任何項目。"
 
-#: routes/trophies.py:143 routes/trophies.py:1782
+#: routes/trophies.py:144 routes/trophies.py:1786
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "未安裝 PSNAWP 程式庫。請執行：pip install psnawp"
 
-#: routes/trophies.py:146
+#: routes/trophies.py:147
 msgid "PSN NPSSO cookie not configured"
 msgstr "尚未設定 PSN NPSSO cookie"
 
-#: routes/trophies.py:169 routes/trophies.py:186
+#: routes/trophies.py:170 routes/trophies.py:190
 msgid "PSN refresh token expired"
 msgstr "PSN 更新權杖已過期"
 
-#: routes/trophies.py:180
-#, fuzzy
+#: routes/trophies.py:181
 msgid "PSN cached-token refresh failed. Check the log for details."
-msgstr "PSN 快取權杖更新失敗:%(error)s"
+msgstr "重新整理快取的 PSN 權杖失敗。詳情請查看記錄。"
 
-#: routes/trophies.py:207
+#: routes/trophies.py:211
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "PSN 驗證失敗。你的 NPSSO 可能已過期。"
 
-#: routes/trophies.py:210
-#, fuzzy
+#: routes/trophies.py:214
 msgid "PSN connection error. Check the log for details."
-msgstr "PSN 連線錯誤:%(error)s"
+msgstr "PSN 連線錯誤。詳情請查看記錄。"
 
-#: routes/trophies.py:466
+#: routes/trophies.py:470
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "請在您的個人資料設定中設定 RPCS3 獎盃路徑以檢視獎盃"
 
-#: routes/trophies.py:498
+#: routes/trophies.py:502
 msgid "Trophy set not found"
 msgstr "找不到獎盃組"
 
-#: routes/trophies.py:546
+#: routes/trophies.py:550
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "未設定 RPCS3_TROPHY_PATH"
 
-#: routes/trophies.py:549
+#: routes/trophies.py:553
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "未找到獎盃路徑：%(path)s"
 
-#: routes/trophies.py:841 routes/trophies.py:1753
+#: routes/trophies.py:844 routes/trophies.py:1757
 msgid "PSN game not found"
 msgstr "未找到 PSN 遊戲"
 
-#: routes/trophies.py:1135
+#: routes/trophies.py:1163
 msgid "Sync already in progress"
 msgstr "同步已在進行中"
 
-#: routes/trophies.py:1326
-#, fuzzy
+#: routes/trophies.py:1354
 msgid "Invalid npwr_id"
-msgstr "密碼錯誤"
+msgstr "無效的 npwr_id"
 
-#: routes/trophies.py:1358
+#: routes/trophies.py:1386
 msgid "Game not found in your PSN trophy list"
 msgstr "在你的 PSN 獎盃列表中未找到該遊戲"
 
-#: routes/trophies.py:1628
+#: routes/trophies.py:1632
 msgid "Game not found on PSN"
 msgstr "在 PSN 上未找到該遊戲"
 
-#: routes/trophies.py:1643 routes/trophies.py:1716
+#: routes/trophies.py:1647 routes/trophies.py:1720
 msgid "Missing npwr_id"
 msgstr "缺少 npwr_id"
 
-#: routes/trophies.py:1741
+#: routes/trophies.py:1745
 msgid "Missing npwr_id or group_id"
 msgstr "缺少 npwr_id 或 group_id"
 
-#: routes/trophies.py:1744
+#: routes/trophies.py:1748
 msgid "Name cannot be empty"
 msgstr "名稱不能為空"
 
-#: routes/trophies.py:1869 routes/trophies.py:1881
+#: routes/trophies.py:1873 routes/trophies.py:1885
 msgid "No NPSSO token provided"
 msgstr "未提供 NPSSO 權杖"
 
-#: routes/trophies.py:1901
+#: routes/trophies.py:1905
 msgid "Could not connect to PSN"
 msgstr "無法連線到 PSN"
 
-#: routes/trophies.py:1928
+#: routes/trophies.py:1932
 msgid "PSN NPSSO not configured"
 msgstr "未設定 PSN NPSSO"
 
@@ -1944,25 +1938,25 @@ msgstr "金手指可用於播放器、DuckStation、PCSX2 和 MAME。"
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr "FinalBurn Neo 的金手指要在遊玩時,從 RetroArch 的選單開啟。"
 
-#: services/hltb_service.py:224
+#: services/hltb_service.py:230
 #, python-format
 msgid "No HLTB match found for \"%(title)s\""
 msgstr "未找到「%(title)s」的 HLTB 匹配結果"
 
-#: services/hltb_service.py:267
+#: services/hltb_service.py:273
 msgid "No search query provided"
 msgstr "未提供搜尋關鍵詞"
 
-#: services/hltb_service.py:295
+#: services/hltb_service.py:301
 #, python-format
 msgid "No HLTB match found for \"%(query)s\""
 msgstr "未找到與「%(query)s」匹配的 HLTB 結果"
 
-#: services/hltb_service.py:311
+#: services/hltb_service.py:317
 msgid "No playtime provided"
 msgstr "未提供遊玩時長"
 
-#: services/hltb_service.py:399
+#: services/hltb_service.py:407
 msgid "Pending match not found"
 msgstr "未找到待處理的符合項目"
 
@@ -2290,19 +2284,19 @@ msgstr "沙盒"
 msgid "Turn-Based"
 msgstr "回合制"
 
-#: services/js_i18n_strings.py:648
+#: services/js_i18n_strings.py:649
 msgid "(Paused)"
 msgstr "（已暫停）"
 
-#: services/js_i18n_strings.py:649
+#: services/js_i18n_strings.py:650
 msgid "(none)"
 msgstr "（無）"
 
-#: services/js_i18n_strings.py:650
+#: services/js_i18n_strings.py:651
 msgid "(not set)"
 msgstr "（未設定）"
 
-#: services/js_i18n_strings.py:651 templates/_bulk_edit_modal.html:25
+#: services/js_i18n_strings.py:652 templates/_bulk_edit_modal.html:25
 #: templates/_bulk_edit_modal.html:38 templates/_bulk_edit_modal.html:83
 #: templates/_bulk_edit_modal.html:95 templates/_bulk_edit_modal.html:120
 #: templates/_bulk_edit_modal.html:137 templates/_bulk_edit_modal.html:153
@@ -2310,149 +2304,149 @@ msgstr "（未設定）"
 msgid "-- Don't change --"
 msgstr "-- 不更改 --"
 
-#: services/js_i18n_strings.py:652
+#: services/js_i18n_strings.py:653
 msgid "-- Select log file --"
 msgstr "-- 選擇日誌檔案 --"
 
-#: services/js_i18n_strings.py:653
+#: services/js_i18n_strings.py:654
 #, python-brace-format
 msgid "... and {n} more"
 msgstr "……還有 {n} 項"
 
-#: services/js_i18n_strings.py:654
+#: services/js_i18n_strings.py:655
 msgid "1 game running"
 msgstr "1 個遊戲正在執行"
 
-#: services/js_i18n_strings.py:655 templates/_bulk_edit_modal.html:30
+#: services/js_i18n_strings.py:656 templates/_bulk_edit_modal.html:30
 #: templates/base.html:1016
 msgid "100%"
 msgstr "100%"
 
-#: services/js_i18n_strings.py:656 templates/_modals/edit_modal.html:390
+#: services/js_i18n_strings.py:657 templates/_modals/edit_modal.html:395
 msgid "3D box built from the scans:"
 msgstr "根據掃描圖建立的 3D 包裝盒："
 
-#: services/js_i18n_strings.py:657
+#: services/js_i18n_strings.py:658
 msgid "3D box imported."
 msgstr "3D 包裝盒已匯入。"
 
-#: services/js_i18n_strings.py:658 templates/_modals/edit_modal.html:390
+#: services/js_i18n_strings.py:659 templates/_modals/edit_modal.html:395
 msgid "3D box imported:"
 msgstr "已匯入 3D 包裝盒："
 
-#: services/js_i18n_strings.py:659
+#: services/js_i18n_strings.py:660
 msgid "3D box removed."
 msgstr "3D 包裝盒已移除。"
 
-#: services/js_i18n_strings.py:660
+#: services/js_i18n_strings.py:661
 msgid ""
 "A cheat that is on pauses RetroAchievements hardcore mode for that "
 "session."
 msgstr "開啟金手指後，該次遊玩會暫停 RetroAchievements 硬核模式。"
 
-#: services/js_i18n_strings.py:661
+#: services/js_i18n_strings.py:662
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "有來源已達到上限；下次批次抓取會再次詢問"
 
-#: services/js_i18n_strings.py:662 templates/game_detail.html:4340
+#: services/js_i18n_strings.py:663 templates/game_detail.html:4340
 msgid "AI fill failed"
 msgstr "AI 填充失敗"
 
-#: services/js_i18n_strings.py:663 templates/game_detail.html:4344
+#: services/js_i18n_strings.py:664 templates/game_detail.html:4344
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "AI 填充請求失敗:{error}"
 
-#: services/js_i18n_strings.py:664 templates/game_detail.html:4337
+#: services/js_i18n_strings.py:665 templates/game_detail.html:4337
 msgid "AI found no missing fields to fill"
 msgstr "AI 找不到需要填充的缺漏欄位"
 
-#: services/js_i18n_strings.py:665 templates/_settings_tabs/account.html:550
+#: services/js_i18n_strings.py:666 templates/_settings_tabs/account.html:550
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:217 templates/reports.html:385
 #: templates/reports.html:468 templates/settings.html:3593
 msgid "Actions"
 msgstr "操作"
 
-#: services/js_i18n_strings.py:666
+#: services/js_i18n_strings.py:667
 msgid "Added to queue - will start when current operation completes"
 msgstr "已加入佇列——將在目前操作完成後開始"
 
-#: services/js_i18n_strings.py:667
+#: services/js_i18n_strings.py:668
 msgid "All ROMs accounted for!"
 msgstr "所有 ROM 均已核對！"
 
-#: services/js_i18n_strings.py:668 templates/logs.html:770
+#: services/js_i18n_strings.py:669 templates/logs.html:770
 msgid "All Sources"
 msgstr "所有來源"
 
-#: services/js_i18n_strings.py:670
+#: services/js_i18n_strings.py:671
 msgid "Already Syncing"
 msgstr "正在同步中"
 
-#: services/js_i18n_strings.py:671
+#: services/js_i18n_strings.py:672
 msgid "Always on while cheats are on"
 msgstr "開啟金手指時一律開啟"
 
-#: services/js_i18n_strings.py:672
+#: services/js_i18n_strings.py:673
 msgid "An error stopped the scrape"
 msgstr "發生錯誤，抓取已停止"
 
-#: services/js_i18n_strings.py:673
+#: services/js_i18n_strings.py:674
 msgid "An update is already being downloaded."
 msgstr "已有一個更新正在下載。"
 
-#: services/js_i18n_strings.py:674
+#: services/js_i18n_strings.py:675
 #, python-brace-format
 msgid "Applied when you press Play, in the {emulator} settings for this game."
 msgstr "按下遊玩時，套用到此遊戲的 {emulator} 設定中。"
 
-#: services/js_i18n_strings.py:675
+#: services/js_i18n_strings.py:676
 #, python-brace-format
 msgid "Applied {n} update(s)."
 msgstr "已套用 {n} 項更新。"
 
-#: services/js_i18n_strings.py:676 templates/_bulk_edit_modal.html:193
+#: services/js_i18n_strings.py:677 templates/_bulk_edit_modal.html:193
 msgid "Apply Changes"
 msgstr "套用變更"
 
-#: services/js_i18n_strings.py:677
+#: services/js_i18n_strings.py:678
 msgid "Apply Normalization"
 msgstr "套用規範化"
 
-#: services/js_i18n_strings.py:678
+#: services/js_i18n_strings.py:679
 #, python-brace-format
 msgid "Apply failed: {error}"
 msgstr "套用失敗：{error}"
 
-#: services/js_i18n_strings.py:679 templates/_settings_tabs/data.html:144
+#: services/js_i18n_strings.py:680 templates/_settings_tabs/data.html:144
 #, python-brace-format
 msgid "Apply {n} Selected"
 msgstr "套用已選的 {n} 項"
 
-#: services/js_i18n_strings.py:680
+#: services/js_i18n_strings.py:681
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgstr "要套用 {n} 條正規化規則嗎？"
 
-#: services/js_i18n_strings.py:681
+#: services/js_i18n_strings.py:682
 #, python-brace-format
 msgid "Apply {n} normalization rules?"
 msgstr "套用 {n} 條正規化規則？"
 
-#: services/js_i18n_strings.py:682
+#: services/js_i18n_strings.py:683
 msgid "Applying Metadata"
 msgstr "正在套用中繼資料"
 
-#: services/js_i18n_strings.py:683
+#: services/js_i18n_strings.py:684
 msgid "Applying..."
 msgstr "正在套用……"
 
-#: services/js_i18n_strings.py:684
+#: services/js_i18n_strings.py:685
 msgid "Applying…"
 msgstr "正在套用…"
 
-#: services/js_i18n_strings.py:685
+#: services/js_i18n_strings.py:686
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
@@ -2464,101 +2458,101 @@ msgstr ""
 "\n"
 "注意：當前遊戲會先完成抓取（通常需要 10–60 秒）後，取消才會生效——在此期間進度提示會持續更新。"
 
-#: services/js_i18n_strings.py:686
+#: services/js_i18n_strings.py:687
 msgid "Are you sure you want to cancel?"
 msgstr "確定要取消嗎？"
 
-#: services/js_i18n_strings.py:687 templates/settings.html:3660
+#: services/js_i18n_strings.py:688 templates/settings.html:3660
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "確定要刪除「{filename}」嗎？"
 
-#: services/js_i18n_strings.py:688
+#: services/js_i18n_strings.py:689
 msgid ""
 "Are you sure you want to reset all metadata for this game? This will "
 "delete boxart and screenshots."
 msgstr "確定要重置此遊戲的所有中繼資料嗎？這將刪除封面和螢幕截圖。"
 
-#: services/js_i18n_strings.py:689
+#: services/js_i18n_strings.py:690
 msgid "Are you sure you want to restart the server?"
 msgstr "確定要重新啟動伺服器嗎？"
 
-#: services/js_i18n_strings.py:690
+#: services/js_i18n_strings.py:691
 msgid ""
 "Are you sure you want to shut down the server? You will need to start it "
 "again manually."
 msgstr "確定要關閉伺服器嗎？之後需要手動重新啟動。"
 
-#: services/js_i18n_strings.py:691
+#: services/js_i18n_strings.py:692
 msgid "Are you sure?"
 msgstr "確定嗎？"
 
-#: services/js_i18n_strings.py:692
+#: services/js_i18n_strings.py:693
 msgid "As the core sets it"
 msgstr "依核心設定"
 
-#: services/js_i18n_strings.py:693
+#: services/js_i18n_strings.py:694
 msgid "Asking AI…"
 msgstr "正在詢問 AI…"
 
-#: services/js_i18n_strings.py:694
+#: services/js_i18n_strings.py:695
 msgid "Asking the AI. This can take up to a minute."
 msgstr "正在詢問 AI。最多可能需要一分鐘。"
 
-#: services/js_i18n_strings.py:695
+#: services/js_i18n_strings.py:696
 msgid "Aspect ratio"
 msgstr "長寬比"
 
-#: services/js_i18n_strings.py:696
+#: services/js_i18n_strings.py:697
 msgid "BIOS"
 msgstr "BIOS"
 
-#: services/js_i18n_strings.py:698
+#: services/js_i18n_strings.py:699
 msgid "Background removed"
 msgstr "背景已移除"
 
-#: services/js_i18n_strings.py:699
+#: services/js_i18n_strings.py:700
 msgid "Bonus/Extra Disc"
 msgstr "額外/附贈光碟"
 
-#: services/js_i18n_strings.py:700
+#: services/js_i18n_strings.py:701
 msgid "Bulk fetch failed"
 msgstr "批次取得失敗"
 
-#: services/js_i18n_strings.py:701
+#: services/js_i18n_strings.py:702
 msgid "Bulk fetch request failed"
 msgstr "批次擷取請求失敗"
 
-#: services/js_i18n_strings.py:702
+#: services/js_i18n_strings.py:703
 #, python-brace-format
 msgid "Bulk scrape finished: {failed} failed, {skipped} skipped"
 msgstr "批次抓取已結束：失敗 {failed} 個，已略過 {skipped} 個"
 
-#: services/js_i18n_strings.py:703
+#: services/js_i18n_strings.py:704
 msgid "Bulk scraped in the last 24 hours"
 msgstr "過去 24 小時內批次抓取過"
 
-#: services/js_i18n_strings.py:704
+#: services/js_i18n_strings.py:705
 msgid "Bulk scraping complete!"
 msgstr "批次抓取完成！"
 
-#: services/js_i18n_strings.py:705
+#: services/js_i18n_strings.py:706
 msgid "CLZ Import (No ROM file)"
 msgstr "CLZ 匯入(無 ROM 檔案)"
 
-#: services/js_i18n_strings.py:706
+#: services/js_i18n_strings.py:707
 msgid "CLZ Imports"
 msgstr "CLZ 匯入"
 
-#: services/js_i18n_strings.py:707
+#: services/js_i18n_strings.py:708
 msgid "CLZ list"
 msgstr "CLZ 清單"
 
-#: services/js_i18n_strings.py:708
+#: services/js_i18n_strings.py:709
 msgid "CRT screen"
 msgstr "CRT 螢幕"
 
-#: services/js_i18n_strings.py:709 templates/_bulk_edit_modal.html:191
+#: services/js_i18n_strings.py:710 templates/_bulk_edit_modal.html:191
 #: templates/_bulk_scrape_modal.html:49 templates/_modals/edit_modal.html:12
 #: templates/_modals/rename_modal.html:19
 #: templates/_settings_tabs/account.html:75
@@ -2579,105 +2573,105 @@ msgstr "CRT 螢幕"
 msgid "Cancel"
 msgstr "取消"
 
-#: services/js_i18n_strings.py:710
+#: services/js_i18n_strings.py:711
 msgid "Cancel Bulk Scrape"
 msgstr "取消批次抓取"
 
-#: services/js_i18n_strings.py:711
+#: services/js_i18n_strings.py:712
 msgid "Cancel failed"
 msgstr "取消失敗"
 
-#: services/js_i18n_strings.py:712
+#: services/js_i18n_strings.py:713
 msgid "Cancel request failed"
 msgstr "取消請求失敗"
 
-#: services/js_i18n_strings.py:713
+#: services/js_i18n_strings.py:714
 msgid "Cancellation requested"
 msgstr "已請求取消"
 
-#: services/js_i18n_strings.py:714 templates/archive_scanner.html:1572
-#: templates/archive_scanner.html:1745
+#: services/js_i18n_strings.py:715 templates/archive_scanner.html:1582
+#: templates/archive_scanner.html:1756
 msgid "Cancelled"
 msgstr "已取消"
 
-#: services/js_i18n_strings.py:715
+#: services/js_i18n_strings.py:716
 msgid "Cancelled by user"
 msgstr "已被使用者取消"
 
-#: services/js_i18n_strings.py:716
+#: services/js_i18n_strings.py:717
 #, python-brace-format
 msgid "Change these names to \"{name}\" on every game?"
 msgstr "要在所有遊戲中把這些名稱改為 \"{name}\" 嗎？"
 
-#: services/js_i18n_strings.py:717
+#: services/js_i18n_strings.py:718
 msgid "Cheat list changed."
 msgstr "金手指清單已更換。"
 
-#: services/js_i18n_strings.py:718
+#: services/js_i18n_strings.py:719
 msgid "Cheats saved."
 msgstr "金手指已儲存。"
 
-#: services/js_i18n_strings.py:719
+#: services/js_i18n_strings.py:720
 msgid "Checking RetroAchievements…"
 msgstr "正在檢查 RetroAchievements…"
 
-#: services/js_i18n_strings.py:720 templates/_settings_tabs/system.html:24
+#: services/js_i18n_strings.py:721 templates/_settings_tabs/system.html:24
 msgid "Clean Missing ROMs"
 msgstr "清理缺失的 ROM"
 
-#: services/js_i18n_strings.py:721 templates/_settings_tabs/system.html:46
+#: services/js_i18n_strings.py:722 templates/_settings_tabs/system.html:46
 msgid "Clear CLZ Imports"
 msgstr "清除 CLZ 匯入"
 
-#: services/js_i18n_strings.py:722 templates/game_detail.html:5541
+#: services/js_i18n_strings.py:723 templates/game_detail.html:5541
 msgid "Clear HLTB data for this game?"
 msgstr "清除該遊戲的 HLTB 資料？"
 
-#: services/js_i18n_strings.py:723 templates/achievements_system.html:170
+#: services/js_i18n_strings.py:724 templates/achievements_system.html:170
 msgid "Clear My Progress"
 msgstr "清除我的進度"
 
-#: services/js_i18n_strings.py:724 templates/achievements_system.html:182
+#: services/js_i18n_strings.py:725 templates/achievements_system.html:182
 msgid "Clear RA Data"
 msgstr "清除 RA 資料"
 
-#: services/js_i18n_strings.py:725 templates/_macros/ra_tools.html:28
+#: services/js_i18n_strings.py:726 templates/_macros/ra_tools.html:28
 msgid "Clear RA Data for All Systems"
 msgstr "清除所有系統的 RA 資料"
 
-#: services/js_i18n_strings.py:726
+#: services/js_i18n_strings.py:727
 msgid "Clear RetroAchievements Data"
 msgstr "清除 RetroAchievements 資料"
 
-#: services/js_i18n_strings.py:727
+#: services/js_i18n_strings.py:728
 #, python-brace-format
 msgid "Cleared RA data for {count} games in {system}"
 msgstr "已清除 {system} 中 {count} 個遊戲的 RA 資料"
 
-#: services/js_i18n_strings.py:728
+#: services/js_i18n_strings.py:729
 #, python-brace-format
 msgid "Cleared RA data for {n} games"
 msgstr "已清除 {n} 個遊戲的 RA 資料"
 
-#: services/js_i18n_strings.py:729
+#: services/js_i18n_strings.py:730
 #, python-brace-format
 msgid "Cleared your progress for {count} games"
 msgstr "已清除你在 {count} 個遊戲中的進度"
 
-#: services/js_i18n_strings.py:730 templates/settings.html:2919
+#: services/js_i18n_strings.py:731 templates/settings.html:2919
 #: templates/settings.html:3183
 msgid "Clearing..."
 msgstr "正在清除…"
 
-#: services/js_i18n_strings.py:731
+#: services/js_i18n_strings.py:732
 msgid "Click again to remove"
 msgstr "再按一次以移除"
 
-#: services/js_i18n_strings.py:732
+#: services/js_i18n_strings.py:733
 msgid "Click to filter, Shift+click to exclude"
 msgstr "點擊以篩選,Shift+點擊以排除"
 
-#: services/js_i18n_strings.py:733 templates/_bulk_edit_modal.html:8
+#: services/js_i18n_strings.py:734 templates/_bulk_edit_modal.html:8
 #: templates/_bulk_scrape_modal.html:8
 #: templates/_modals/boxart_zoom_modal.html:5
 #: templates/_modals/manual_reader_modal.html:11
@@ -2693,43 +2687,43 @@ msgstr "點擊以篩選,Shift+點擊以排除"
 msgid "Close"
 msgstr "關閉"
 
-#: services/js_i18n_strings.py:734
+#: services/js_i18n_strings.py:735
 msgid "Close keyboard shortcuts"
 msgstr "關閉鍵盤快速鍵"
 
-#: services/js_i18n_strings.py:735
+#: services/js_i18n_strings.py:736
 msgid "Close modal / cancel"
 msgstr "關閉對話框 / 取消"
 
-#: services/js_i18n_strings.py:736 templates/dashboard.html:188
+#: services/js_i18n_strings.py:737 templates/dashboard.html:188
 #: templates/multi_disc_organizer.html:409 templates/setup.html:20
 msgid "Complete"
 msgstr "完成"
 
-#: services/js_i18n_strings.py:737
+#: services/js_i18n_strings.py:738
 msgid "Complete!"
 msgstr "完成！"
 
-#: services/js_i18n_strings.py:738 templates/_bulk_edit_modal.html:29
+#: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:29
 #: templates/analytics.html:1752 templates/base.html:1015
 #: templates/dashboard.html:506 templates/game_detail.html:303
 msgid "Completed"
 msgstr "已完成"
 
-#: services/js_i18n_strings.py:739 templates/_bulk_edit_modal.html:23
+#: services/js_i18n_strings.py:740 templates/_bulk_edit_modal.html:23
 #: templates/analytics.html:138 templates/base.html:1010
 msgid "Completion Status"
 msgstr "完成狀態"
 
-#: services/js_i18n_strings.py:740 templates/game_detail.html:299
+#: services/js_i18n_strings.py:741 templates/game_detail.html:299
 msgid "Completion status"
 msgstr "完成狀態"
 
-#: services/js_i18n_strings.py:741
+#: services/js_i18n_strings.py:742
 msgid "Completion status updated"
 msgstr "完成狀態已更新"
 
-#: services/js_i18n_strings.py:742 templates/achievement_game.html:172
+#: services/js_i18n_strings.py:743 templates/achievement_game.html:172
 #: templates/achievement_game.html:197 templates/achievement_game.html:211
 #: templates/base.html:1052 templates/game_detail.html:624
 #: templates/game_detail.html:650 templates/game_detail.html:664
@@ -2742,327 +2736,327 @@ msgstr "完成狀態已更新"
 msgid "Completionist"
 msgstr "全成就達成者"
 
-#: services/js_i18n_strings.py:743
+#: services/js_i18n_strings.py:744
 msgid "Confirm Action"
 msgstr "確認操作"
 
-#: services/js_i18n_strings.py:744
+#: services/js_i18n_strings.py:745
 msgid "Confirm Bulk Edit"
 msgstr "確認批次編輯"
 
-#: services/js_i18n_strings.py:745
+#: services/js_i18n_strings.py:746
 msgid "Content generated successfully"
 msgstr "內容生成成功"
 
-#: services/js_i18n_strings.py:746
+#: services/js_i18n_strings.py:747
 msgid "Controller"
 msgstr "手把"
 
-#: services/js_i18n_strings.py:747
+#: services/js_i18n_strings.py:748
 msgid "Controller image saved"
 msgstr "手把圖片已儲存"
 
-#: services/js_i18n_strings.py:748
+#: services/js_i18n_strings.py:749
 msgid "Controller image uploaded"
 msgstr "手把圖片已上傳"
 
-#: services/js_i18n_strings.py:749
+#: services/js_i18n_strings.py:750
 #, python-brace-format
 msgid "Copied {copied} files; {unchanged} were already there; {skipped} skipped."
 msgstr "已複製 {copied} 個檔案；{unchanged} 個原本就在；已略過 {skipped} 個。"
 
-#: services/js_i18n_strings.py:750
+#: services/js_i18n_strings.py:751
 msgid "Core"
 msgstr "核心"
 
-#: services/js_i18n_strings.py:751
+#: services/js_i18n_strings.py:752
 msgid "Could not apply metadata."
 msgstr "無法套用中繼資料。"
 
-#: services/js_i18n_strings.py:752
+#: services/js_i18n_strings.py:753
 msgid "Could not cancel it"
 msgstr "無法取消"
 
-#: services/js_i18n_strings.py:753
+#: services/js_i18n_strings.py:754
 msgid "Could not change the cheat list."
 msgstr "無法更換金手指清單。"
 
-#: services/js_i18n_strings.py:754
+#: services/js_i18n_strings.py:755
 msgid "Could not check for updates."
 msgstr "無法檢查更新。"
 
-#: services/js_i18n_strings.py:755
+#: services/js_i18n_strings.py:756
 msgid "Could not count the games."
 msgstr "無法計算遊戲數量。"
 
-#: services/js_i18n_strings.py:756
+#: services/js_i18n_strings.py:757
 msgid "Could not download the update."
 msgstr "無法下載更新。"
 
-#: services/js_i18n_strings.py:757
+#: services/js_i18n_strings.py:758
 #, python-brace-format
 msgid ""
 "Could not download the {system} core. Check the internet connection and "
 "try again."
 msgstr "無法下載 {system} 核心。請檢查網路連線後再試一次。"
 
-#: services/js_i18n_strings.py:758
+#: services/js_i18n_strings.py:759
 msgid "Could not link these versions."
 msgstr "無法連結這些版本。"
 
-#: services/js_i18n_strings.py:759
+#: services/js_i18n_strings.py:760
 msgid "Could not load duplicates."
 msgstr "無法載入重複項目。"
 
-#: services/js_i18n_strings.py:760
+#: services/js_i18n_strings.py:761
 msgid "Could not load suggestions."
 msgstr "無法載入建議。"
 
-#: services/js_i18n_strings.py:761
+#: services/js_i18n_strings.py:762
 msgid "Could not load the list of games."
 msgstr "無法載入遊戲清單。"
 
-#: services/js_i18n_strings.py:762
+#: services/js_i18n_strings.py:763
 msgid "Could not load the log files"
 msgstr "無法載入日誌檔案"
 
-#: services/js_i18n_strings.py:763
+#: services/js_i18n_strings.py:764
 msgid "Could not merge these entries."
 msgstr "無法合併這些項目。"
 
-#: services/js_i18n_strings.py:764
+#: services/js_i18n_strings.py:765
 msgid "Could not open this manual. Use \"Open PDF in a new tab\" instead."
 msgstr "無法開啟此手冊。請改用「在新分頁中開啟 PDF」。"
 
-#: services/js_i18n_strings.py:765
+#: services/js_i18n_strings.py:766
 msgid "Could not pause or resume it"
 msgstr "無法暫停或繼續"
 
-#: services/js_i18n_strings.py:766
+#: services/js_i18n_strings.py:767
 msgid "Could not read the run status."
 msgstr "無法讀取工作狀態。"
 
-#: services/js_i18n_strings.py:767
+#: services/js_i18n_strings.py:768
 msgid "Could not reconnect to server. Please refresh manually."
 msgstr "無法重新連接伺服器。請手動重新整理。"
 
-#: services/js_i18n_strings.py:768
+#: services/js_i18n_strings.py:769
 msgid "Could not remove it from the queue"
 msgstr "無法從佇列中移除"
 
-#: services/js_i18n_strings.py:769
+#: services/js_i18n_strings.py:770
 msgid "Could not save that setting."
 msgstr "無法儲存該設定。"
 
-#: services/js_i18n_strings.py:770
+#: services/js_i18n_strings.py:771
 msgid "Could not save that."
 msgstr "無法儲存。"
 
-#: services/js_i18n_strings.py:771
+#: services/js_i18n_strings.py:772
 msgid "Could not save the cheats."
 msgstr "無法儲存金手指。"
 
-#: services/js_i18n_strings.py:772
+#: services/js_i18n_strings.py:773
 msgid "Could not save the screen lines setting."
 msgstr "無法儲存「螢幕線條」設定。"
 
-#: services/js_i18n_strings.py:773
+#: services/js_i18n_strings.py:774
 msgid "Could not save the theme; it will reset on the next page."
 msgstr "無法儲存主題；到下一個頁面時會重設。"
 
-#: services/js_i18n_strings.py:774
+#: services/js_i18n_strings.py:775
 msgid "Could not save your answer. Try again."
 msgstr "無法儲存你的回答。請再試一次。"
 
-#: services/js_i18n_strings.py:775
+#: services/js_i18n_strings.py:776
 msgid "Could not show this page of the manual."
 msgstr "無法顯示手冊的這一頁。"
 
-#: services/js_i18n_strings.py:776
+#: services/js_i18n_strings.py:777
 msgid "Could not start the run."
 msgstr "無法啟動工作。"
 
-#: services/js_i18n_strings.py:777
+#: services/js_i18n_strings.py:778
 msgid "Could not stop the game"
 msgstr "無法停止遊戲"
 
-#: services/js_i18n_strings.py:778
+#: services/js_i18n_strings.py:779
 msgid "Could not stop the run."
 msgstr "無法停止工作。"
 
-#: services/js_i18n_strings.py:779
+#: services/js_i18n_strings.py:780
 msgid "Could not stop the running instance."
 msgstr "無法停止正在執行的執行個體。"
 
-#: services/js_i18n_strings.py:780
+#: services/js_i18n_strings.py:781
 msgid "Could not unlink this version."
 msgstr "無法取消連結此版本。"
 
-#: services/js_i18n_strings.py:781
+#: services/js_i18n_strings.py:782
 msgid "Could not write the summary."
 msgstr "無法撰寫摘要。"
 
-#: services/js_i18n_strings.py:782
+#: services/js_i18n_strings.py:783
 #, python-brace-format
 msgid "Critic Score ({count} reviews)"
 msgstr "媒體評分（{count} 篇評測）"
 
-#: services/js_i18n_strings.py:783
+#: services/js_i18n_strings.py:784
 msgid "Currently set"
 msgstr "目前設定"
 
-#: services/js_i18n_strings.py:784
+#: services/js_i18n_strings.py:785
 #, python-brace-format
 msgid "Default emulator for {system}"
 msgstr "{system} 的預設模擬器"
 
-#: services/js_i18n_strings.py:785 templates/settings.html:3660
+#: services/js_i18n_strings.py:786 templates/settings.html:3660
 msgid "Delete Log File"
 msgstr "刪除日誌檔案"
 
-#: services/js_i18n_strings.py:786
+#: services/js_i18n_strings.py:787
 #, python-brace-format
 msgid "Detect failed: {error}"
 msgstr "偵測失敗：{error}"
 
-#: services/js_i18n_strings.py:787
+#: services/js_i18n_strings.py:788
 msgid "Detected path"
 msgstr "偵測到的路徑"
 
-#: services/js_i18n_strings.py:788
+#: services/js_i18n_strings.py:789
 msgid "Detecting…"
 msgstr "正在偵測…"
 
-#: services/js_i18n_strings.py:790 templates/_bulk_scrape_modal.html:71
+#: services/js_i18n_strings.py:791 templates/_bulk_scrape_modal.html:71
 #: templates/all_games.html:229 templates/psn_trophies.html:248
 #: templates/psn_trophies.html:308 templates/reports.html:547
 #: templates/system_games.html:209
 msgid "Done"
 msgstr "完成"
 
-#: services/js_i18n_strings.py:791
+#: services/js_i18n_strings.py:792
 msgid "Done."
 msgstr "完成。"
 
-#: services/js_i18n_strings.py:792 templates/logs.html:739
+#: services/js_i18n_strings.py:793 templates/logs.html:739
 #: templates/settings.html:3611
 msgid "Download"
 msgstr "下載"
 
-#: services/js_i18n_strings.py:793
+#: services/js_i18n_strings.py:794
 msgid "Download again"
 msgstr "重新下載"
 
-#: services/js_i18n_strings.py:794
+#: services/js_i18n_strings.py:795
 msgid "Download the update first."
 msgstr "請先下載更新。"
 
-#: services/js_i18n_strings.py:795
+#: services/js_i18n_strings.py:796
 #, python-brace-format
 msgid "Downloaded {date}, {n} files"
 msgstr "已於 {date} 下載，共 {n} 個檔案"
 
-#: services/js_i18n_strings.py:796
+#: services/js_i18n_strings.py:797
 msgid "Downloading 3D box art…"
 msgstr "正在下載 3D 封面…"
 
-#: services/js_i18n_strings.py:797
+#: services/js_i18n_strings.py:798
 msgid "Downloading box art…"
 msgstr "正在下載封面…"
 
-#: services/js_i18n_strings.py:798
+#: services/js_i18n_strings.py:799
 msgid "Downloading fan art…"
 msgstr "正在下載同人圖…"
 
-#: services/js_i18n_strings.py:799
+#: services/js_i18n_strings.py:800
 msgid "Downloading logo…"
 msgstr "正在下載標誌…"
 
-#: services/js_i18n_strings.py:800
+#: services/js_i18n_strings.py:801
 msgid "Downloading manual…"
 msgstr "正在下載說明書…"
 
-#: services/js_i18n_strings.py:801
+#: services/js_i18n_strings.py:802
 msgid "Downloading media…"
 msgstr "正在下載媒體…"
 
-#: services/js_i18n_strings.py:802
+#: services/js_i18n_strings.py:803
 msgid "Downloading screenshots…"
 msgstr "正在下載螢幕截圖…"
 
-#: services/js_i18n_strings.py:803
+#: services/js_i18n_strings.py:804
 msgid "Downloading the back of the box…"
 msgstr "正在下載盒子背面…"
 
-#: services/js_i18n_strings.py:804
+#: services/js_i18n_strings.py:805
 #, python-brace-format
 msgid "Downloading the {system} core…"
 msgstr "正在下載 {system} 核心…"
 
-#: services/js_i18n_strings.py:805
+#: services/js_i18n_strings.py:806
 msgid "Downloading video…"
 msgstr "正在下載影片…"
 
-#: services/js_i18n_strings.py:806
+#: services/js_i18n_strings.py:807
 #, python-brace-format
 msgid "Downloading {core} ({done} of {total})… {percent}%"
 msgstr "正在下載 {core}（{done}/{total}）… {percent}%"
 
-#: services/js_i18n_strings.py:807
+#: services/js_i18n_strings.py:808
 #, python-brace-format
 msgid "Downloading {item}… {percent}%"
 msgstr "正在下載 {item}… {percent}%"
 
-#: services/js_i18n_strings.py:808
+#: services/js_i18n_strings.py:809
 #, python-brace-format
 msgid "Downloading {item}… {size}"
 msgstr "正在下載 {item}… {size}"
 
-#: services/js_i18n_strings.py:809
+#: services/js_i18n_strings.py:810
 msgid "DuckStation cheats"
 msgstr "DuckStation 金手指"
 
-#: services/js_i18n_strings.py:810
+#: services/js_i18n_strings.py:811
 msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation 在硬核模式下會忽略金手指。"
 
-#: services/js_i18n_strings.py:811 templates/_settings_tabs/account.html:595
+#: services/js_i18n_strings.py:812 templates/_settings_tabs/account.html:595
 #: templates/base.html:971 templates/game_detail.html:135
 #: templates/wishlist.html:659
 msgid "Edit"
 msgstr "編輯"
 
-#: services/js_i18n_strings.py:812
+#: services/js_i18n_strings.py:813
 msgid "Edit game"
 msgstr "編輯遊戲"
 
-#: services/js_i18n_strings.py:813
+#: services/js_i18n_strings.py:814
 #, python-brace-format
 msgid "Edit: {title}"
 msgstr "編輯：{title}"
 
-#: services/js_i18n_strings.py:814
+#: services/js_i18n_strings.py:815
 msgid "Emulator"
 msgstr "模擬器"
 
-#: services/js_i18n_strings.py:815
+#: services/js_i18n_strings.py:816
 #, python-brace-format
 msgid "Enlarge {name}"
 msgstr "放大 {name}"
 
-#: services/js_i18n_strings.py:816
+#: services/js_i18n_strings.py:817
 msgid "Enter one folder path."
 msgstr "請輸入一個資料夾路徑。"
 
-#: services/js_i18n_strings.py:817
+#: services/js_i18n_strings.py:818
 msgid "Entries merged."
 msgstr "項目已合併。"
 
-#: services/js_i18n_strings.py:818 templates/archive_scanner.html:1171
-#: templates/archive_scanner.html:1175 templates/archive_scanner.html:1405
-#: templates/archive_scanner.html:1408 templates/archive_scanner.html:1430
-#: templates/archive_scanner.html:1433 templates/archive_scanner.html:1481
-#: templates/archive_scanner.html:1484 templates/chd_converter.html:318
+#: services/js_i18n_strings.py:819 templates/archive_scanner.html:1171
+#: templates/archive_scanner.html:1175 templates/archive_scanner.html:1413
+#: templates/archive_scanner.html:1416 templates/archive_scanner.html:1439
+#: templates/archive_scanner.html:1442 templates/archive_scanner.html:1491
+#: templates/archive_scanner.html:1494 templates/chd_converter.html:318
 #: templates/chd_converter.html:388 templates/chd_converter.html:392
 #: templates/chd_verify.html:285 templates/chd_verify.html:358
 #: templates/chd_verify.html:362 templates/controllers.html:915
@@ -3074,7 +3068,7 @@ msgstr "項目已合併。"
 #: templates/controllers.html:1146 templates/controllers.html:1164
 #: templates/controllers.html:1195 templates/controllers.html:1255
 #: templates/controllers.html:1259 templates/dashboard.html:1295
-#: templates/duplicate_finder.html:590 templates/duplicate_finder.html:593
+#: templates/duplicate_finder.html:597 templates/duplicate_finder.html:600
 #: templates/game_detail.html:4898 templates/game_detail.html:4902
 #: templates/local_trophy_detail.html:366
 #: templates/local_trophy_detail.html:447
@@ -3092,211 +3086,211 @@ msgstr "項目已合併。"
 #: templates/settings.html:2848 templates/settings.html:3389
 #: templates/settings.html:3393 templates/settings.html:3419
 #: templates/settings.html:3423 templates/settings.html:3648
-#: templates/settings.html:3651 templates/settings.html:3670
-#: templates/settings.html:3673 templates/settings.html:3688
-#: templates/settings.html:3691
+#: templates/settings.html:3651 templates/settings.html:3673
+#: templates/settings.html:3676 templates/settings.html:3691
+#: templates/settings.html:3694
 msgid "Error"
 msgstr "錯誤"
 
-#: services/js_i18n_strings.py:819 templates/game_detail.html:5556
+#: services/js_i18n_strings.py:820 templates/game_detail.html:5556
 msgid "Error clearing HLTB data"
 msgstr "清除 HLTB 資料時出錯"
 
-#: services/js_i18n_strings.py:820
+#: services/js_i18n_strings.py:821
 msgid "Error connecting to HowLongToBeat"
 msgstr "連接 HowLongToBeat 時出錯"
 
-#: services/js_i18n_strings.py:821
+#: services/js_i18n_strings.py:822
 msgid "Error deleting log file"
 msgstr "刪除日誌檔案時出錯"
 
-#: services/js_i18n_strings.py:822
+#: services/js_i18n_strings.py:823
 msgid "Error loading file"
 msgstr "載入檔案出錯"
 
-#: services/js_i18n_strings.py:823
+#: services/js_i18n_strings.py:824
 msgid "Error loading log file"
 msgstr "載入日誌檔案出錯"
 
-#: services/js_i18n_strings.py:824 templates/game_detail.html:5447
+#: services/js_i18n_strings.py:825 templates/game_detail.html:5447
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "查詢 HowLongToBeat 出錯"
 
-#: services/js_i18n_strings.py:825
+#: services/js_i18n_strings.py:826
 #, python-brace-format
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "重新整理 RetroAchievements 時發生錯誤:{error}"
 
-#: services/js_i18n_strings.py:826 templates/game_detail.html:5523
+#: services/js_i18n_strings.py:827 templates/game_detail.html:5523
 msgid "Error saving HLTB data"
 msgstr "儲存 HLTB 資料時出錯"
 
-#: services/js_i18n_strings.py:827
+#: services/js_i18n_strings.py:828
 #, python-brace-format
 msgid "Error saving game: {error}"
 msgstr "儲存遊戲時發生錯誤:{error}"
 
-#: services/js_i18n_strings.py:828
+#: services/js_i18n_strings.py:829
 #, python-brace-format
 msgid "Error scanning library: {error}"
 msgstr "掃描遊戲庫時出錯：{error}"
 
-#: services/js_i18n_strings.py:829
+#: services/js_i18n_strings.py:830
 msgid "Error updating completion status"
 msgstr "更新完成狀態出錯"
 
-#: services/js_i18n_strings.py:830
+#: services/js_i18n_strings.py:831
 msgid "Error updating status"
 msgstr "更新狀態出錯"
 
-#: services/js_i18n_strings.py:831
+#: services/js_i18n_strings.py:832
 msgid "Every field is already filled"
 msgstr "所有欄位都已填寫"
 
-#: services/js_i18n_strings.py:832 templates/_modals/edit_modal.html:228
+#: services/js_i18n_strings.py:833 templates/_modals/edit_modal.html:233
 #: templates/base.html:1247 templates/game_detail.html:4021
 #: templates/game_detail.html:4034
 msgid "Exclusive"
 msgstr "獨佔"
 
-#: services/js_i18n_strings.py:833 templates/archive_scanner.html:786
+#: services/js_i18n_strings.py:834 templates/archive_scanner.html:786
 #: templates/game_imports.html:653 templates/game_imports.html:716
 #: templates/game_imports.html:926 templates/logs.html:782
 #: templates/reports.html:514 templates/wishlist.html:509
 msgid "Failed"
 msgstr "失敗"
 
-#: services/js_i18n_strings.py:834
+#: services/js_i18n_strings.py:835
 #, python-brace-format
 msgid "Failed ({count})"
 msgstr "失敗（{count}）"
 
-#: services/js_i18n_strings.py:835
+#: services/js_i18n_strings.py:836
 msgid "Failed to apply bulk edit. Check console for details."
 msgstr "批次編輯套用失敗。請查看主控台了解詳情。"
 
-#: services/js_i18n_strings.py:836
+#: services/js_i18n_strings.py:837
 msgid "Failed to apply normalization"
 msgstr "套用正規化失敗"
 
-#: services/js_i18n_strings.py:837
+#: services/js_i18n_strings.py:838
 msgid "Failed to clean missing ROMs"
 msgstr "清理缺失的 ROM 失敗"
 
-#: services/js_i18n_strings.py:838
+#: services/js_i18n_strings.py:839
 msgid "Failed to clear CLZ imports"
 msgstr "清除 CLZ 匯入失敗"
 
-#: services/js_i18n_strings.py:839
+#: services/js_i18n_strings.py:840
 #, python-brace-format
 msgid "Failed to clear HLTB: {error}"
 msgstr "清除 HLTB 失敗:{error}"
 
-#: services/js_i18n_strings.py:840
+#: services/js_i18n_strings.py:841
 msgid "Failed to clear RA data"
 msgstr "清除 RA 資料失敗"
 
-#: services/js_i18n_strings.py:841 templates/screenshot_dedup.html:651
+#: services/js_i18n_strings.py:842 templates/screenshot_dedup.html:654
 msgid "Failed to delete"
 msgstr "刪除失敗"
 
-#: services/js_i18n_strings.py:842
+#: services/js_i18n_strings.py:843
 msgid "Failed to fetch controller image"
 msgstr "取得手把圖片失敗"
 
-#: services/js_i18n_strings.py:843
+#: services/js_i18n_strings.py:844
 msgid "Failed to fetch image"
 msgstr "取得圖片失敗"
 
-#: services/js_i18n_strings.py:844
+#: services/js_i18n_strings.py:845
 msgid "Failed to load game"
 msgstr "載入遊戲失敗"
 
-#: services/js_i18n_strings.py:845
+#: services/js_i18n_strings.py:846
 msgid "Failed to load normalization data"
 msgstr "載入正規化資料失敗"
 
-#: services/js_i18n_strings.py:846
+#: services/js_i18n_strings.py:847
 #, python-brace-format
 msgid "Failed to save HLTB: {error}"
 msgstr "儲存 HLTB 失敗:{error}"
 
-#: services/js_i18n_strings.py:848 templates/settings.html:1332
+#: services/js_i18n_strings.py:849 templates/settings.html:1332
 #: templates/settings.html:1376 templates/settings.html:1583
 #: templates/settings.html:1637 templates/settings.html:2057
 #, python-brace-format
 msgid "Failed to save: {error}"
 msgstr "儲存失敗:{error}"
 
-#: services/js_i18n_strings.py:849
+#: services/js_i18n_strings.py:850
 msgid "Failed to start RetroAchievements refresh"
 msgstr "啟動 RetroAchievements 重新整理失敗"
 
-#: services/js_i18n_strings.py:850
+#: services/js_i18n_strings.py:851
 msgid "Failed to start generation"
 msgstr "啟動生成失敗"
 
-#: services/js_i18n_strings.py:851
+#: services/js_i18n_strings.py:852
 #, python-brace-format
 msgid "Failed to update completion status: {error}"
 msgstr "更新完成狀態失敗:{error}"
 
-#: services/js_i18n_strings.py:852
+#: services/js_i18n_strings.py:853
 #, python-brace-format
 msgid "Failed to update status: {error}"
 msgstr "更新狀態失敗：{error}"
 
-#: services/js_i18n_strings.py:853 templates/settings.html:1806
+#: services/js_i18n_strings.py:854 templates/settings.html:1806
 #: templates/settings.html:1854 templates/settings.html:1918
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "失敗：{error}"
 
-#: services/js_i18n_strings.py:854
+#: services/js_i18n_strings.py:855
 msgid "Fetch All Controller Images"
 msgstr "取得全部手把圖片"
 
-#: services/js_i18n_strings.py:855
+#: services/js_i18n_strings.py:856
 #, python-brace-format
 msgid "Fetching from {source}…"
 msgstr "正在從 {source} 取得…"
 
-#: services/js_i18n_strings.py:856
+#: services/js_i18n_strings.py:857
 #, python-brace-format
 msgid "Fetching images: {done} of {total}"
 msgstr "正在擷取圖片：{done} / {total}"
 
-#: services/js_i18n_strings.py:857 templates/game_detail.html:4334
+#: services/js_i18n_strings.py:858 templates/game_detail.html:4334
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "AI 已填充的欄位({count}):{fields}"
 
-#: services/js_i18n_strings.py:858 templates/ai_fill_bulk.html:99
+#: services/js_i18n_strings.py:859 templates/ai_fill_bulk.html:99
 #: templates/ai_fill_bulk.html:104
 msgid "Fill with AI"
 msgstr "用 AI 填充"
 
-#: services/js_i18n_strings.py:859
+#: services/js_i18n_strings.py:860
 #, python-brace-format
 msgid "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr "用 AI 填充 {count} 個遊戲？你的 AI 服務商按每個遊戲收費。"
 
-#: services/js_i18n_strings.py:860
+#: services/js_i18n_strings.py:861
 #, python-brace-format
 msgid "Filling game {current} of {total}: {title}. Filled so far: {filled}."
 msgstr "正在填充第 {current} 個遊戲，共 {total} 個：{title}。已填充：{filled}。"
 
-#: services/js_i18n_strings.py:861
+#: services/js_i18n_strings.py:862
 #, python-brace-format
 msgid "Filter by {field}: {value}"
 msgstr "依{field}篩選：{value}"
 
-#: services/js_i18n_strings.py:862
+#: services/js_i18n_strings.py:863
 msgid "FinalBurn Neo arcade cheats"
 msgstr "FinalBurn Neo 街機金手指"
 
-#: services/js_i18n_strings.py:863
+#: services/js_i18n_strings.py:864
 msgid ""
 "FinalBurn Neo turns every cheat off each time the game starts. To switch "
 "one on while you play, press F1 (or the PS or Xbox button on most "
@@ -3305,44 +3299,44 @@ msgstr ""
 "FinalBurn Neo 每次啟動遊戲都會關閉所有金手指。若要在遊玩時開啟,請按 F1(多數手把則按 PS 或 Xbox 鍵)開啟 "
 "RetroArch 選單,然後選擇「核心選項」,再選擇「金手指」。"
 
-#: services/js_i18n_strings.py:864 templates/_macros/ra_tools.html:16
+#: services/js_i18n_strings.py:865 templates/_macros/ra_tools.html:16
 msgid "Find Games with Achievements"
 msgstr "尋找有成就的遊戲"
 
-#: services/js_i18n_strings.py:865
+#: services/js_i18n_strings.py:866
 msgid "Focus search box"
 msgstr "聚焦搜尋框"
 
-#: services/js_i18n_strings.py:866
+#: services/js_i18n_strings.py:867
 msgid "Found, but there was nothing new to add"
 msgstr "已找到，但沒有可新增的新內容"
 
-#: services/js_i18n_strings.py:867 templates/logs.html:748
+#: services/js_i18n_strings.py:868 templates/logs.html:748
 msgid "From"
 msgstr "從"
 
-#: services/js_i18n_strings.py:868
+#: services/js_i18n_strings.py:869
 msgid "From the system setting"
 msgstr "來自系統設定"
 
-#: services/js_i18n_strings.py:869
+#: services/js_i18n_strings.py:870
 msgid "Fullscreen"
 msgstr "全螢幕"
 
-#: services/js_i18n_strings.py:870
+#: services/js_i18n_strings.py:871
 msgid "Game Page"
 msgstr "遊戲頁面"
 
-#: services/js_i18n_strings.py:871
+#: services/js_i18n_strings.py:872
 msgid "Game details updated successfully."
 msgstr "遊戲詳情已成功更新。"
 
-#: services/js_i18n_strings.py:872
+#: services/js_i18n_strings.py:873
 #, python-brace-format
 msgid "Game {id}"
 msgstr "遊戲 {id}"
 
-#: services/js_i18n_strings.py:873 templates/_settings_tabs/data.html:131
+#: services/js_i18n_strings.py:874 templates/_settings_tabs/data.html:131
 #: templates/achievements_system.html:103 templates/analytics.html:626
 #: templates/analytics.html:1672 templates/analytics.html:1713
 #: templates/analytics.html:2035 templates/analytics.html:2210
@@ -3352,137 +3346,137 @@ msgstr "遊戲 {id}"
 msgid "Games"
 msgstr "遊戲"
 
-#: services/js_i18n_strings.py:874
+#: services/js_i18n_strings.py:875
 msgid "Games the bulk scrape failed or skipped"
 msgstr "批次抓取失敗或略過的遊戲"
 
-#: services/js_i18n_strings.py:875
+#: services/js_i18n_strings.py:876
 #, python-brace-format
 msgid "Games to fill: {count}."
 msgstr "要填充的遊戲：{count}。"
 
-#: services/js_i18n_strings.py:876
+#: services/js_i18n_strings.py:877
 msgid "Games with this name"
 msgstr "同名遊戲"
 
-#: services/js_i18n_strings.py:877
+#: services/js_i18n_strings.py:878
 msgid "Generate All Museum Content"
 msgstr "產生全部博物館內容"
 
-#: services/js_i18n_strings.py:878 templates/museum/_parts/edit_buttons.html:4
+#: services/js_i18n_strings.py:879 templates/museum/_parts/edit_buttons.html:4
 msgid "Generate Content"
 msgstr "生成內容"
 
-#: services/js_i18n_strings.py:879 templates/museum/_parts/browse_head.html:25
+#: services/js_i18n_strings.py:880 templates/museum/_parts/browse_head.html:25
 msgid "Generating content..."
 msgstr "正在生成內容…"
 
-#: services/js_i18n_strings.py:880
+#: services/js_i18n_strings.py:881
 msgid "Generating..."
 msgstr "正在產生……"
 
-#: services/js_i18n_strings.py:881
+#: services/js_i18n_strings.py:882
 msgid "Generation cancelled"
 msgstr "生成已取消"
 
-#: services/js_i18n_strings.py:882
+#: services/js_i18n_strings.py:883
 #, python-brace-format
 msgid ""
 "Generation complete: {generated} generated, {skipped} skipped, {failed} "
 "failed"
 msgstr "生成完成：已生成 {generated} 項，已略過 {skipped} 項，失敗 {failed} 項"
 
-#: services/js_i18n_strings.py:883
+#: services/js_i18n_strings.py:884
 msgid "Generation failed"
 msgstr "生成失敗"
 
-#: services/js_i18n_strings.py:884
+#: services/js_i18n_strings.py:885
 msgid "Generation request failed"
 msgstr "產生請求失敗"
 
-#: services/js_i18n_strings.py:886
+#: services/js_i18n_strings.py:887
 msgid "Get cheats in Settings > Emulators"
 msgstr "請在 設定 > 模擬器 中取得金手指"
 
-#: services/js_i18n_strings.py:887
+#: services/js_i18n_strings.py:888
 msgid "Go to Analytics"
 msgstr "前往分析"
 
-#: services/js_i18n_strings.py:888
+#: services/js_i18n_strings.py:889
 msgid "Go to Changelog"
 msgstr "前往更新日誌"
 
-#: services/js_i18n_strings.py:889
+#: services/js_i18n_strings.py:890
 msgid "Go to Dashboard"
 msgstr "前往儀表板"
 
-#: services/js_i18n_strings.py:890
+#: services/js_i18n_strings.py:891
 msgid "Go to Help"
 msgstr "前往幫助"
 
-#: services/js_i18n_strings.py:891
+#: services/js_i18n_strings.py:892
 msgid "Go to Library"
 msgstr "前往遊戲庫"
 
-#: services/js_i18n_strings.py:892
+#: services/js_i18n_strings.py:893
 msgid "Go to Settings"
 msgstr "前往設定"
 
-#: services/js_i18n_strings.py:893
+#: services/js_i18n_strings.py:894
 msgid "Go to Systems"
 msgstr "前往系統"
 
-#: services/js_i18n_strings.py:894 templates/game_detail.html:5551
+#: services/js_i18n_strings.py:895 templates/game_detail.html:5551
 msgid "HLTB data cleared"
 msgstr "HLTB 資料已清除"
 
-#: services/js_i18n_strings.py:895 templates/game_detail.html:5517
+#: services/js_i18n_strings.py:896 templates/game_detail.html:5517
 msgid "HLTB data saved"
 msgstr "HowLongToBeat 資料已儲存"
 
-#: services/js_i18n_strings.py:896 templates/game_detail.html:5537
+#: services/js_i18n_strings.py:897 templates/game_detail.html:5537
 msgid "HLTB lookup cancelled"
 msgstr "已取消 HLTB 查詢"
 
-#: services/js_i18n_strings.py:897
+#: services/js_i18n_strings.py:898
 msgid "Handheld LCD"
 msgstr "掌機 LCD"
 
-#: services/js_i18n_strings.py:898
+#: services/js_i18n_strings.py:899
 msgid "Has 1 bonus disc"
 msgstr "有 1 張附贈光碟"
 
-#: services/js_i18n_strings.py:899 templates/all_games.html:104
+#: services/js_i18n_strings.py:900 templates/all_games.html:104
 #: templates/system_games.html:95
 msgid "Has Achievements"
 msgstr "有成就"
 
-#: services/js_i18n_strings.py:900
+#: services/js_i18n_strings.py:901
 msgid "Has RetroAchievements"
 msgstr "有 RetroAchievements"
 
-#: services/js_i18n_strings.py:901
+#: services/js_i18n_strings.py:902
 #, python-brace-format
 msgid "Has {count} bonus discs"
 msgstr "有 {count} 張附贈光碟"
 
-#: services/js_i18n_strings.py:902 templates/logs.html:724
+#: services/js_i18n_strings.py:903 templates/logs.html:724
 msgid "Image Resize"
 msgstr "圖片縮放"
 
-#: services/js_i18n_strings.py:903
+#: services/js_i18n_strings.py:904
 msgid "Image fetch cancelled."
 msgstr "已取消圖片擷取。"
 
-#: services/js_i18n_strings.py:904
+#: services/js_i18n_strings.py:905
 msgid "Image must be under 10MB"
 msgstr "圖片大小必須小於 10MB"
 
-#: services/js_i18n_strings.py:905
+#: services/js_i18n_strings.py:906
 msgid "Importing…"
 msgstr "正在匯入…"
 
-#: services/js_i18n_strings.py:906 templates/_bulk_edit_modal.html:27
+#: services/js_i18n_strings.py:907 templates/_bulk_edit_modal.html:27
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1752
 #: templates/base.html:1013 templates/dashboard.html:362
@@ -3491,124 +3485,124 @@ msgstr "正在匯入…"
 msgid "In Progress"
 msgstr "進行中"
 
-#: services/js_i18n_strings.py:907
+#: services/js_i18n_strings.py:908
 msgid "Initializing bulk scrape..."
 msgstr "正在初始化批次抓取…"
 
-#: services/js_i18n_strings.py:908 templates/_bulk_scrape_modal.html:23
+#: services/js_i18n_strings.py:909 templates/_bulk_scrape_modal.html:23
 #: templates/duplicate_finder.html:247 templates/screenshot_dedup.html:289
 msgid "Initializing..."
 msgstr "正在初始化…"
 
-#: services/js_i18n_strings.py:909
+#: services/js_i18n_strings.py:910
 msgid "Input lag reduction"
 msgstr "降低輸入延遲"
 
-#: services/js_i18n_strings.py:910
+#: services/js_i18n_strings.py:911
 msgid "Install update"
 msgstr "安裝更新"
 
-#: services/js_i18n_strings.py:911
+#: services/js_i18n_strings.py:912
 #, python-brace-format
 msgid "Installed {n} cores."
 msgstr "已安裝 {n} 個核心。"
 
-#: services/js_i18n_strings.py:912
+#: services/js_i18n_strings.py:913
 #, python-brace-format
 msgid "Installed {n} cores. Failed: {failed}"
 msgstr "已安裝 {n} 個核心。失敗：{failed}"
 
-#: services/js_i18n_strings.py:913
+#: services/js_i18n_strings.py:914
 msgid "Installing the update and restarting RetroDB…"
 msgstr "正在安裝更新並重新啟動 RetroDB…"
 
-#: services/js_i18n_strings.py:914
+#: services/js_i18n_strings.py:915
 msgid "Integer scaling"
 msgstr "整數縮放"
 
-#: services/js_i18n_strings.py:915
+#: services/js_i18n_strings.py:916
 msgid "Just synced"
 msgstr "剛剛已同步"
 
-#: services/js_i18n_strings.py:916
+#: services/js_i18n_strings.py:917
 #, python-brace-format
 msgid "Keep {title}"
 msgstr "保留 {title}"
 
-#: services/js_i18n_strings.py:917
+#: services/js_i18n_strings.py:918
 msgid "Keyboard Shortcuts"
 msgstr "鍵盤快速鍵"
 
-#: services/js_i18n_strings.py:918
+#: services/js_i18n_strings.py:919
 msgid "Kill"
 msgstr "強制結束"
 
-#: services/js_i18n_strings.py:919
+#: services/js_i18n_strings.py:920
 #, python-brace-format
 msgid "Kill {game}"
 msgstr "強制結束 {game}"
 
-#: services/js_i18n_strings.py:920
+#: services/js_i18n_strings.py:921
 #, python-brace-format
 msgid "Launch failed: {error}"
 msgstr "啟動失敗：{error}"
 
-#: services/js_i18n_strings.py:921
+#: services/js_i18n_strings.py:922
 #, python-brace-format
 msgid "Launched (pid {pid})"
 msgstr "已啟動（pid {pid}）"
 
-#: services/js_i18n_strings.py:922
+#: services/js_i18n_strings.py:923
 msgid "Launched (replaced previous instance)"
 msgstr "已啟動（已取代先前的執行個體）"
 
-#: services/js_i18n_strings.py:923
+#: services/js_i18n_strings.py:924
 msgid "Launching…"
 msgstr "正在啟動…"
 
-#: services/js_i18n_strings.py:924
+#: services/js_i18n_strings.py:925
 #, python-brace-format
 msgid "Library scan complete! Found {n} new games."
 msgstr "遊戲庫掃描完成！找到 {n} 個新遊戲。"
 
-#: services/js_i18n_strings.py:925 templates/settings.html:1702
+#: services/js_i18n_strings.py:926 templates/settings.html:1702
 msgid "Link"
 msgstr "連結"
 
-#: services/js_i18n_strings.py:926
+#: services/js_i18n_strings.py:927
 msgid "Link ticked games"
 msgstr "連結已勾選的遊戲"
 
-#: services/js_i18n_strings.py:927
+#: services/js_i18n_strings.py:928
 msgid "Loading log file..."
 msgstr "正在載入日誌檔案…"
 
-#: services/js_i18n_strings.py:928
+#: services/js_i18n_strings.py:929
 msgid "Loading the manual…"
 msgstr "正在載入手冊…"
 
-#: services/js_i18n_strings.py:929 templates/_settings_tabs/library.html:248
+#: services/js_i18n_strings.py:930 templates/_settings_tabs/library.html:248
 #: templates/settings_emulators.html:207 templates/settings_emulators.html:225
 msgid "Loading…"
 msgstr "載入中…"
 
-#: services/js_i18n_strings.py:930
+#: services/js_i18n_strings.py:931
 msgid "Log file deleted"
 msgstr "日誌檔案已刪除"
 
-#: services/js_i18n_strings.py:931
+#: services/js_i18n_strings.py:932
 msgid "Looking for duplicates…"
 msgstr "正在尋找重複項目…"
 
-#: services/js_i18n_strings.py:932
+#: services/js_i18n_strings.py:933
 msgid "Looking for versions…"
 msgstr "正在尋找版本…"
 
-#: services/js_i18n_strings.py:933
+#: services/js_i18n_strings.py:934
 msgid "Lost contact with RetroDB. Reload the page to see the generation progress."
 msgstr "與 RetroDB 失去聯繫。請重新載入頁面以查看產生進度。"
 
-#: services/js_i18n_strings.py:934 templates/achievement_game.html:168
+#: services/js_i18n_strings.py:935 templates/achievement_game.html:168
 #: templates/achievement_game.html:197 templates/achievement_game.html:207
 #: templates/base.html:1048 templates/game_detail.html:620
 #: templates/game_detail.html:650 templates/game_detail.html:660
@@ -3621,7 +3615,7 @@ msgstr "與 RetroDB 失去聯繫。請重新載入頁面以查看產生進度。
 msgid "Main + Extras"
 msgstr "主線 + 額外"
 
-#: services/js_i18n_strings.py:935 templates/achievement_game.html:164
+#: services/js_i18n_strings.py:936 templates/achievement_game.html:164
 #: templates/achievement_game.html:197 templates/achievement_game.html:203
 #: templates/base.html:1044 templates/game_detail.html:616
 #: templates/game_detail.html:650 templates/game_detail.html:656
@@ -3634,100 +3628,100 @@ msgstr "主線 + 額外"
 msgid "Main Story"
 msgstr "主線"
 
-#: services/js_i18n_strings.py:936
+#: services/js_i18n_strings.py:937
 msgid "Marked as not duplicates."
 msgstr "已標記為非重複項目。"
 
-#: services/js_i18n_strings.py:937
+#: services/js_i18n_strings.py:938
 msgid "Marked as not versions."
 msgstr "已標記為非版本。"
 
-#: services/js_i18n_strings.py:938 templates/game_detail.html:5441
+#: services/js_i18n_strings.py:939 templates/game_detail.html:5441
 msgid "Match found - please confirm to save"
 msgstr "已找到匹配 - 請確認後儲存"
 
-#: services/js_i18n_strings.py:939 templates/game_detail.html:5374
+#: services/js_i18n_strings.py:940 templates/game_detail.html:5374
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
 msgstr "使用此別名/地區標題匹配 — 儲存前請確認它指向同一遊戲。"
 
-#: services/js_i18n_strings.py:940
+#: services/js_i18n_strings.py:941
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{match}\". "
 "Confirm before saving."
 msgstr "透過別名標題「{term}」比對 — HLTB 將其顯示為「{match}」。儲存前請確認。"
 
-#: services/js_i18n_strings.py:941 templates/museum/encyclopedia_system.html:57
+#: services/js_i18n_strings.py:942 templates/museum/encyclopedia_system.html:57
 msgid "Memory"
 msgstr "記憶體"
 
-#: services/js_i18n_strings.py:942
+#: services/js_i18n_strings.py:943
 msgid "Merge"
 msgstr "合併"
 
-#: services/js_i18n_strings.py:943
+#: services/js_i18n_strings.py:944
 msgid "Merge entries"
 msgstr "合併項目"
 
-#: services/js_i18n_strings.py:944
+#: services/js_i18n_strings.py:945
 #, python-brace-format
 msgid ""
 "Merge into \"{title}\" and remove the other entries? This cannot be "
 "undone."
 msgstr "合併到「{title}」並刪除其他項目?此操作無法復原。"
 
-#: services/js_i18n_strings.py:945
+#: services/js_i18n_strings.py:946
 msgid "Merge into the ticked entry"
 msgstr "合併到已勾選的項目"
 
-#: services/js_i18n_strings.py:946
+#: services/js_i18n_strings.py:947
 msgid "Missing box art"
 msgstr "缺少封面"
 
-#: services/js_i18n_strings.py:947
+#: services/js_i18n_strings.py:948
 #, python-brace-format
 msgid "Missing: {files}"
 msgstr "缺少：{files}"
 
-#: services/js_i18n_strings.py:948 templates/base.html:827
+#: services/js_i18n_strings.py:949 templates/base.html:827
 #: templates/base.html:847
 msgid "Multi-System"
 msgstr "多系統"
 
-#: services/js_i18n_strings.py:949 templates/game_detail.html:4021
+#: services/js_i18n_strings.py:950 templates/game_detail.html:4021
 #: templates/game_detail.html:4038
 msgid "Multi-platform"
 msgstr "多平台"
 
-#: services/js_i18n_strings.py:950
+#: services/js_i18n_strings.py:951
 msgid "Museum generation started"
 msgstr "博物館生成已開始"
 
-#: services/js_i18n_strings.py:951
+#: services/js_i18n_strings.py:952
 msgid "NOT"
 msgstr "非"
 
-#: services/js_i18n_strings.py:952
+#: services/js_i18n_strings.py:953
 msgid "Name to keep"
 msgstr "要保留的名稱"
 
-#: services/js_i18n_strings.py:953
+#: services/js_i18n_strings.py:954
 #, python-brace-format
 msgid "Names merged: {games} games updated"
 msgstr "名稱已合併：已更新 {games} 個遊戲"
 
-#: services/js_i18n_strings.py:954
+#: services/js_i18n_strings.py:955
 #, python-brace-format
 msgid "Naming game {current} of {total}."
 msgstr "正在為第 {current} 個遊戲命名,共 {total} 個。"
 
-#: services/js_i18n_strings.py:955
+#: services/js_i18n_strings.py:956
 msgid "Navigation"
 msgstr "導覽"
 
-#: services/js_i18n_strings.py:956 templates/psn_trophy_detail.html:947
+#: services/js_i18n_strings.py:957 templates/psn_trophy_detail.html:947
 #: templates/psn_trophy_detail.html:967 templates/settings.html:2895
 #: templates/settings.html:2953 templates/settings.html:3029
 #: templates/settings.html:3086 templates/settings.html:3162
@@ -3735,330 +3729,330 @@ msgstr "導覽"
 msgid "Network error"
 msgstr "網路錯誤"
 
-#: services/js_i18n_strings.py:957
+#: services/js_i18n_strings.py:958
 msgid "Network error starting bulk scrape"
 msgstr "啟動批量抓取時發生網路錯誤"
 
-#: services/js_i18n_strings.py:958
+#: services/js_i18n_strings.py:959
 msgid "Next disk"
 msgstr "下一張光碟"
 
-#: services/js_i18n_strings.py:959
+#: services/js_i18n_strings.py:960
 msgid "Next disk failed"
 msgstr "切換下一張光碟失敗"
 
-#: services/js_i18n_strings.py:960
+#: services/js_i18n_strings.py:961
 #, python-brace-format
 msgid "Next disk: {game}"
 msgstr "下一張光碟：{game}"
 
-#: services/js_i18n_strings.py:961
+#: services/js_i18n_strings.py:962
 msgid "Next game"
 msgstr "下一個遊戲"
 
-#: services/js_i18n_strings.py:962 templates/_bulk_edit_modal.html:171
-#: templates/_modals/edit_modal.html:148 templates/compare_games.html:111
+#: services/js_i18n_strings.py:963 templates/_bulk_edit_modal.html:171
+#: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
 #: templates/compare_games.html:122 templates/game_detail.html:312
 #: templates/game_detail.html:779 templates/game_detail.html:847
 msgid "No"
 msgstr "否"
 
-#: services/js_i18n_strings.py:963
+#: services/js_i18n_strings.py:964
 msgid "No (already set)"
 msgstr "否（已設定）"
 
-#: services/js_i18n_strings.py:964
+#: services/js_i18n_strings.py:965
 msgid "No CLZ Import games found"
 msgstr "未找到 CLZ 匯入的遊戲"
 
-#: services/js_i18n_strings.py:965
+#: services/js_i18n_strings.py:966
 msgid "No Changes"
 msgstr "無更改"
 
-#: services/js_i18n_strings.py:966
+#: services/js_i18n_strings.py:967
 msgid "No Games Selected"
 msgstr "未選擇任何遊戲"
 
-#: services/js_i18n_strings.py:967 templates/game_detail.html:5444
+#: services/js_i18n_strings.py:968 templates/game_detail.html:5444
 msgid "No HLTB data found"
 msgstr "未找到 HowLongToBeat 資料"
 
-#: services/js_i18n_strings.py:968
+#: services/js_i18n_strings.py:969
 msgid "No achievements found"
 msgstr "未找到成就"
 
-#: services/js_i18n_strings.py:969
+#: services/js_i18n_strings.py:970
 msgid "No answer from RetroDB"
 msgstr "RetroDB 沒有回應"
 
-#: services/js_i18n_strings.py:970 templates/achievement_game.html:72
+#: services/js_i18n_strings.py:971 templates/achievement_game.html:72
 #: templates/steam_achievement_game.html:69
 #: templates/xbox_achievement_game.html:59
 msgid "No description available."
 msgstr "暫無描述。"
 
-#: services/js_i18n_strings.py:971
+#: services/js_i18n_strings.py:972
 msgid "No duplicate entries found."
 msgstr "未發現重複項目。"
 
-#: services/js_i18n_strings.py:972
+#: services/js_i18n_strings.py:973
 msgid "No emulator AppImages found in the scan paths."
 msgstr "在掃描路徑中未找到模擬器 AppImage。"
 
-#: services/js_i18n_strings.py:973
+#: services/js_i18n_strings.py:974
 msgid "No emulators registered."
 msgstr "尚未登錄任何模擬器。"
 
-#: services/js_i18n_strings.py:974
+#: services/js_i18n_strings.py:975
 msgid "No folders yet."
 msgstr "尚無資料夾。"
 
-#: services/js_i18n_strings.py:975
+#: services/js_i18n_strings.py:976
 msgid "No game here has those fields empty, or AI Fill has done them all."
 msgstr "這裡沒有遊戲的這些欄位為空，或 AI 填充已全部處理。"
 
-#: services/js_i18n_strings.py:976
+#: services/js_i18n_strings.py:977
 msgid "No games or systems match"
 msgstr "沒有符合的遊戲或系統"
 
-#: services/js_i18n_strings.py:977
+#: services/js_i18n_strings.py:978
 msgid "No games running"
 msgstr "沒有正在執行的遊戲"
 
-#: services/js_i18n_strings.py:978
+#: services/js_i18n_strings.py:979
 msgid "No log files in this category"
 msgstr "此類別中沒有日誌檔案"
 
-#: services/js_i18n_strings.py:979
+#: services/js_i18n_strings.py:980
 msgid "No log lines match current filters"
 msgstr "沒有日誌行符合目前的篩選條件"
 
-#: services/js_i18n_strings.py:980
+#: services/js_i18n_strings.py:981
 msgid "No mappings yet. Add an emulator folder above."
 msgstr "尚無對應。請在上方新增模擬器資料夾。"
 
-#: services/js_i18n_strings.py:981
+#: services/js_i18n_strings.py:982
 msgid "No matching games on this system."
 msgstr "此系統中沒有符合的遊戲。"
 
-#: services/js_i18n_strings.py:982
+#: services/js_i18n_strings.py:983
 msgid "No missing ROM files found."
 msgstr "未發現缺失的 ROM 檔案。"
 
-#: services/js_i18n_strings.py:983
+#: services/js_i18n_strings.py:984
 msgid "No newer version is available."
 msgstr "沒有可用的新版本。"
 
-#: services/js_i18n_strings.py:984
+#: services/js_i18n_strings.py:985
 msgid "No options available"
 msgstr "沒有可用選項"
 
-#: services/js_i18n_strings.py:985
+#: services/js_i18n_strings.py:986
 msgid "No ratings available"
 msgstr "無可用分級"
 
-#: services/js_i18n_strings.py:986
+#: services/js_i18n_strings.py:987
 msgid "No result was close enough to pass the match filter"
 msgstr "沒有足夠接近的結果通過比對篩選"
 
-#: services/js_i18n_strings.py:987
+#: services/js_i18n_strings.py:988
 msgid "No results"
 msgstr "無結果"
 
-#: services/js_i18n_strings.py:988
+#: services/js_i18n_strings.py:989
 msgid "No results found"
 msgstr "未找到結果"
 
-#: services/js_i18n_strings.py:989
+#: services/js_i18n_strings.py:990
 msgid "No results found on HowLongToBeat"
 msgstr "在 HowLongToBeat 上未找到結果"
 
-#: services/js_i18n_strings.py:990
+#: services/js_i18n_strings.py:991
 msgid "No sessions match current filters"
 msgstr "沒有工作階段符合目前的篩選條件"
 
-#: services/js_i18n_strings.py:991
+#: services/js_i18n_strings.py:992
 msgid "No source found the game"
 msgstr "沒有來源找到這個遊戲"
 
-#: services/js_i18n_strings.py:992
+#: services/js_i18n_strings.py:993
 msgid "No suggestions. Run Backfill Alternate Titles in Maintenance to find more."
 msgstr "沒有建議。在維護中執行「回填別名標題」可以找到更多。"
 
-#: services/js_i18n_strings.py:993 templates/game_detail.html:953
+#: services/js_i18n_strings.py:994 templates/game_detail.html:953
 msgid "None"
 msgstr "無"
 
-#: services/js_i18n_strings.py:994
+#: services/js_i18n_strings.py:995
 msgid "None of these numbers are known for the systems you ticked."
 msgstr "你勾選的系統都沒有這些數字的資料。"
 
-#: services/js_i18n_strings.py:995
+#: services/js_i18n_strings.py:996
 #, python-brace-format
 msgid "Normalization applied: {games} games updated, {rules} rules saved"
 msgstr "已套用規範化：更新了 {games} 個遊戲，儲存了 {rules} 條規則"
 
-#: services/js_i18n_strings.py:996
+#: services/js_i18n_strings.py:997
 msgid "Not downloaded"
 msgstr "未下載"
 
-#: services/js_i18n_strings.py:997
+#: services/js_i18n_strings.py:998
 msgid "Not duplicates"
 msgstr "非重複項目"
 
-#: services/js_i18n_strings.py:998
+#: services/js_i18n_strings.py:999
 msgid "Not versions"
 msgstr "非版本"
 
-#: services/js_i18n_strings.py:999
+#: services/js_i18n_strings.py:1000
 #, python-brace-format
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "手冊中沒有符合「{query}」的內容。"
 
-#: services/js_i18n_strings.py:1000 templates/base.html:1413
+#: services/js_i18n_strings.py:1001 templates/base.html:1413
 msgid "Now playing"
 msgstr "正在遊玩"
 
-#: services/js_i18n_strings.py:1001 templates/base.html:347
+#: services/js_i18n_strings.py:1002 templates/base.html:347
 msgid "OK"
 msgstr "確定"
 
-#: services/js_i18n_strings.py:1002
+#: services/js_i18n_strings.py:1003
 msgid "Off"
 msgstr "關"
 
-#: services/js_i18n_strings.py:1003
+#: services/js_i18n_strings.py:1004
 msgid "On"
 msgstr "開"
 
-#: services/js_i18n_strings.py:1004
+#: services/js_i18n_strings.py:1005
 msgid "Operation completed"
 msgstr "操作已完成"
 
-#: services/js_i18n_strings.py:1005
+#: services/js_i18n_strings.py:1006
 msgid "Operation failed"
 msgstr "操作失敗"
 
-#: services/js_i18n_strings.py:1006 templates/_modals/boxart_zoom_modal.html:20
+#: services/js_i18n_strings.py:1007 templates/_modals/boxart_zoom_modal.html:20
 msgid "Other"
 msgstr "其他"
 
-#: services/js_i18n_strings.py:1007
+#: services/js_i18n_strings.py:1008
 msgid "PCSX2 applies these lines whenever any cheat is on."
 msgstr "只要有任何金手指開啟，PCSX2 就會套用這些行。"
 
-#: services/js_i18n_strings.py:1008
+#: services/js_i18n_strings.py:1009
 msgid "PCSX2 cheats (community collection)"
 msgstr "PCSX2 金手指（社群合集）"
 
-#: services/js_i18n_strings.py:1009
+#: services/js_i18n_strings.py:1010
 msgid "PCSX2 ignores cheats in hardcore mode."
 msgstr "PCSX2 在硬核模式下會忽略金手指。"
 
-#: services/js_i18n_strings.py:1010 templates/game_detail.html:78
+#: services/js_i18n_strings.py:1011 templates/game_detail.html:78
 msgid "PSN Import"
 msgstr "PSN 匯入"
 
-#: services/js_i18n_strings.py:1011
+#: services/js_i18n_strings.py:1012
 msgid "PSN Imports"
 msgstr "PSN 匯入"
 
-#: services/js_i18n_strings.py:1012
+#: services/js_i18n_strings.py:1013
 msgid "Page:"
 msgstr "頁面："
 
-#: services/js_i18n_strings.py:1013 templates/game_detail.html:4061
+#: services/js_i18n_strings.py:1014 templates/game_detail.html:4061
 #: templates/game_detail.html:4076
 msgid "Part of a Series"
 msgstr "系列作品之一"
 
-#: services/js_i18n_strings.py:1014 templates/_bulk_scrape_modal.html:46
+#: services/js_i18n_strings.py:1015 templates/_bulk_scrape_modal.html:46
 #: templates/archive_scanner.html:658 templates/archive_scanner.html:795
-#: templates/archive_scanner.html:1603 templates/archive_scanner.html:1634
+#: templates/archive_scanner.html:1614 templates/archive_scanner.html:1645
 #: templates/psn_trophies.html:295 templates/ss_region_repair.html:110
 msgid "Pause"
 msgstr "暫停"
 
-#: services/js_i18n_strings.py:1015
+#: services/js_i18n_strings.py:1016
 msgid "Paused - Click Resume to continue"
 msgstr "已暫停 - 點擊「繼續」以恢復"
 
-#: services/js_i18n_strings.py:1016 templates/game_detail.html:5365
+#: services/js_i18n_strings.py:1017 templates/game_detail.html:5365
 #: templates/game_detail.html:5486
 msgid "Platform not found"
 msgstr "未找到平台"
 
-#: services/js_i18n_strings.py:1017 templates/game_detail.html:112
+#: services/js_i18n_strings.py:1018 templates/game_detail.html:112
 #: templates/game_detail.html:115
 msgid "Play"
 msgstr "遊玩"
 
-#: services/js_i18n_strings.py:1018
+#: services/js_i18n_strings.py:1019
 msgid "PlayStation"
 msgstr "PlayStation"
 
-#: services/js_i18n_strings.py:1019 templates/_bulk_edit_modal.html:28
+#: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1752 templates/base.html:1014
 #: templates/dashboard.html:504 templates/game_detail.html:302
 msgid "Played"
 msgstr "已遊玩"
 
-#: services/js_i18n_strings.py:1020
+#: services/js_i18n_strings.py:1021
 #, python-brace-format
 msgid "Players who timed it: {count}"
 msgstr "計時過的玩家:{count}"
 
-#: services/js_i18n_strings.py:1021
+#: services/js_i18n_strings.py:1022
 msgid "Please change at least one field before applying."
 msgstr "請在套用前至少更改一個欄位。"
 
-#: services/js_i18n_strings.py:1022 templates/game_detail.html:5387
+#: services/js_i18n_strings.py:1023 templates/game_detail.html:5387
 msgid "Please enter a game title"
 msgstr "請輸入遊戲標題"
 
-#: services/js_i18n_strings.py:1023
+#: services/js_i18n_strings.py:1024
 msgid "Please select at least one game to edit."
 msgstr "請至少選擇一個要編輯的遊戲。"
 
-#: services/js_i18n_strings.py:1024
+#: services/js_i18n_strings.py:1025
 msgid "Please select at least one game to scrape."
 msgstr "請至少選擇一個遊戲進行抓取。"
 
-#: services/js_i18n_strings.py:1025
+#: services/js_i18n_strings.py:1026
 msgid "Pre-session log entries"
 msgstr "工作階段前的日誌項目"
 
-#: services/js_i18n_strings.py:1026
+#: services/js_i18n_strings.py:1027
 msgid "Previous game"
 msgstr "上一個遊戲"
 
-#: services/js_i18n_strings.py:1027
+#: services/js_i18n_strings.py:1028
 msgid "Processing images…"
 msgstr "正在處理圖片…"
 
-#: services/js_i18n_strings.py:1028 templates/game_imports.html:418
+#: services/js_i18n_strings.py:1029 templates/game_imports.html:418
 msgid "Processing..."
 msgstr "正在處理…"
 
-#: services/js_i18n_strings.py:1029
+#: services/js_i18n_strings.py:1030
 #, python-brace-format
 msgid "Processing: {file}"
 msgstr "正在處理：{file}"
 
-#: services/js_i18n_strings.py:1030
+#: services/js_i18n_strings.py:1031
 #: templates/museum/encyclopedia_system.html:57
 msgid "Processor speed"
 msgstr "處理器速度"
 
-#: services/js_i18n_strings.py:1032
+#: services/js_i18n_strings.py:1033
 msgid "Queued"
 msgstr "已排隊"
 
-#: services/js_i18n_strings.py:1033
+#: services/js_i18n_strings.py:1034
 msgid "ROM Files"
 msgstr "ROM 檔案"
 
-#: services/js_i18n_strings.py:1034 templates/_macros/nav_tabs.html:34
+#: services/js_i18n_strings.py:1035 templates/_macros/nav_tabs.html:34
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
@@ -4070,33 +4064,33 @@ msgstr "ROM 檔案"
 msgid "ROM Tools"
 msgstr "ROM 工具"
 
-#: services/js_i18n_strings.py:1035
+#: services/js_i18n_strings.py:1036
 msgid "ROM file"
 msgstr "ROM 檔案"
 
-#: services/js_i18n_strings.py:1036
+#: services/js_i18n_strings.py:1037
 msgid "Reading the lists. This can take a few minutes."
 msgstr "正在讀取清單,可能需要幾分鐘。"
 
-#: services/js_i18n_strings.py:1037
+#: services/js_i18n_strings.py:1038
 msgid "Ready"
 msgstr "就緒"
 
-#: services/js_i18n_strings.py:1038
+#: services/js_i18n_strings.py:1039
 #, python-brace-format
 msgid "Refresh: {system}"
 msgstr "重新整理：{system}"
 
-#: services/js_i18n_strings.py:1039
+#: services/js_i18n_strings.py:1040
 #, python-brace-format
 msgid "Refreshing RA for {system}..."
 msgstr "正在為 {system} 重新整理 RA…"
 
-#: services/js_i18n_strings.py:1040
+#: services/js_i18n_strings.py:1041
 msgid "Regional name matches"
 msgstr "地區名稱符合"
 
-#: services/js_i18n_strings.py:1041 templates/_modals/edit_modal.html:386
+#: services/js_i18n_strings.py:1042 templates/_modals/edit_modal.html:391
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:174 templates/compare_games.html:24
 #: templates/compare_games.html:40 templates/rom_tools_settings.html:424
@@ -4105,19 +4099,19 @@ msgstr "地區名稱符合"
 msgid "Remove"
 msgstr "移除"
 
-#: services/js_i18n_strings.py:1042
+#: services/js_i18n_strings.py:1043
 msgid "Remove background from the uploaded image?"
 msgstr "是否從上傳的圖片中移除背景？"
 
-#: services/js_i18n_strings.py:1043
+#: services/js_i18n_strings.py:1044
 msgid "Remove from queue"
 msgstr "從佇列移除"
 
-#: services/js_i18n_strings.py:1044
+#: services/js_i18n_strings.py:1045
 msgid "Remove the 3D box?"
 msgstr "要移除 3D 包裝盒嗎？"
 
-#: services/js_i18n_strings.py:1045 templates/controllers.html:404
+#: services/js_i18n_strings.py:1046 templates/controllers.html:404
 #: templates/controllers.html:805 templates/game_detail.html:3913
 #: templates/game_detail.html:4108 templates/game_detail.html:4190
 #: templates/game_detail.html:4452 templates/game_detail.html:4538
@@ -4128,223 +4122,223 @@ msgstr "要移除 3D 包裝盒嗎？"
 msgid "Remove {name}"
 msgstr "移除 {name}"
 
-#: services/js_i18n_strings.py:1046
+#: services/js_i18n_strings.py:1047
 #, python-brace-format
 msgid "Removed {n} CLZ Import games"
 msgstr "已移除 {n} 個 CLZ 匯入遊戲"
 
-#: services/js_i18n_strings.py:1047
+#: services/js_i18n_strings.py:1048
 #, python-brace-format
 msgid "Removed {n} CLZ Import games:"
 msgstr "已移除 {n} 個 CLZ 匯入遊戲："
 
-#: services/js_i18n_strings.py:1048
+#: services/js_i18n_strings.py:1049
 #, python-brace-format
 msgid "Removed {n} games with missing ROMs"
 msgstr "已移除 {n} 個缺失 ROM 的遊戲"
 
-#: services/js_i18n_strings.py:1049
+#: services/js_i18n_strings.py:1050
 #, python-brace-format
 msgid "Removed {n} games:"
 msgstr "已移除 {n} 個遊戲："
 
-#: services/js_i18n_strings.py:1050
+#: services/js_i18n_strings.py:1051
 msgid "Removing background…"
 msgstr "正在移除背景…"
 
-#: services/js_i18n_strings.py:1051
+#: services/js_i18n_strings.py:1052
 msgid "Removing..."
 msgstr "正在移除……"
 
-#: services/js_i18n_strings.py:1052
+#: services/js_i18n_strings.py:1053
 msgid "Reorder queue"
 msgstr "調整佇列順序"
 
-#: services/js_i18n_strings.py:1053 templates/_bulk_edit_modal.html:42
+#: services/js_i18n_strings.py:1054 templates/_bulk_edit_modal.html:42
 #: templates/_bulk_edit_modal.html:56 templates/_bulk_edit_modal.html:70
 #: templates/_bulk_edit_modal.html:124 templates/_bulk_edit_modal.html:140
 #: templates/_bulk_edit_modal.html:156 templates/_bulk_edit_modal.html:180
 msgid "Replace"
 msgstr "取代"
 
-#: services/js_i18n_strings.py:1054
+#: services/js_i18n_strings.py:1055
 msgid "Replace the 3D box?"
 msgstr "要取代 3D 包裝盒嗎？"
 
-#: services/js_i18n_strings.py:1055 templates/logs.html:721
+#: services/js_i18n_strings.py:1056 templates/logs.html:721
 msgid "Reports"
 msgstr "報告"
 
-#: services/js_i18n_strings.py:1056
+#: services/js_i18n_strings.py:1057
 msgid "Resolution scale"
 msgstr "解析度縮放"
 
-#: services/js_i18n_strings.py:1057
+#: services/js_i18n_strings.py:1058
 msgid "Restarting server..."
 msgstr "正在重新啟動伺服器..."
 
-#: services/js_i18n_strings.py:1059
+#: services/js_i18n_strings.py:1060
 msgid "RetroArch cheats (libretro)"
 msgstr "RetroArch 金手指（libretro）"
 
-#: services/js_i18n_strings.py:1060
+#: services/js_i18n_strings.py:1061
 msgid "RetroArch is installed."
 msgstr "RetroArch 已安裝。"
 
-#: services/js_i18n_strings.py:1061
+#: services/js_i18n_strings.py:1062
 msgid "RetroArch was not installed."
 msgstr "RetroArch 未安裝。"
 
-#: services/js_i18n_strings.py:1062
+#: services/js_i18n_strings.py:1063
 #, python-brace-format
 msgid "RetroArch was not installed: {error}"
 msgstr "RetroArch 未安裝：{error}"
 
-#: services/js_i18n_strings.py:1063
+#: services/js_i18n_strings.py:1064
 msgid "RetroDB default"
 msgstr "RetroDB 預設值"
 
-#: services/js_i18n_strings.py:1064
+#: services/js_i18n_strings.py:1065
 msgid "RetroDB has not come back yet. See logs/update.log, then reload this page."
 msgstr "RetroDB 尚未恢復。請查看 logs/update.log，然後重新載入此頁面。"
 
-#: services/js_i18n_strings.py:1065
+#: services/js_i18n_strings.py:1066
 msgid ""
 "RetroDB is run by a process manager here. Download the release and "
 "install it yourself."
 msgstr "此處的 RetroDB 由程序管理員執行。請下載該版本並自行安裝。"
 
-#: services/js_i18n_strings.py:1066
+#: services/js_i18n_strings.py:1067
 msgid ""
 "RetroDB will back up its database, install the update and restart. Anyone"
 " using it will be disconnected for a minute or two."
 msgstr "RetroDB 將備份其資料庫、安裝更新並重新啟動。正在使用它的人會中斷連線一兩分鐘。"
 
-#: services/js_i18n_strings.py:1067
+#: services/js_i18n_strings.py:1068
 #, python-brace-format
 msgid "RetroDB {version} is available."
 msgstr "RetroDB {version} 已可用。"
 
-#: services/js_i18n_strings.py:1068
+#: services/js_i18n_strings.py:1069
 #, python-brace-format
 msgid "RetroDB {version} is out as a desktop app."
 msgstr "RetroDB {version} 桌面版現已推出。"
 
-#: services/js_i18n_strings.py:1069
+#: services/js_i18n_strings.py:1070
 msgid "Run-ahead, 1 frame"
 msgstr "預先執行（Run-ahead），1 影格"
 
-#: services/js_i18n_strings.py:1070 templates/base.html:826
+#: services/js_i18n_strings.py:1071 templates/base.html:826
 msgid "Running"
 msgstr "執行中"
 
-#: services/js_i18n_strings.py:1071
+#: services/js_i18n_strings.py:1072
 msgid "Running..."
 msgstr "執行中…"
 
-#: services/js_i18n_strings.py:1072
+#: services/js_i18n_strings.py:1073
 msgid "Same IGDB game"
 msgstr "相同的 IGDB 遊戲"
 
-#: services/js_i18n_strings.py:1073
+#: services/js_i18n_strings.py:1074
 msgid "Same ScreenScraper game"
 msgstr "相同的 ScreenScraper 遊戲"
 
-#: services/js_i18n_strings.py:1074
+#: services/js_i18n_strings.py:1075
 msgid "Same title, different region"
 msgstr "同名，不同地區"
 
-#: services/js_i18n_strings.py:1075
+#: services/js_i18n_strings.py:1076
 msgid "Save Failed"
 msgstr "儲存失敗"
 
-#: services/js_i18n_strings.py:1076
+#: services/js_i18n_strings.py:1077
 #, python-brace-format
 msgid "Save failed: {error}"
 msgstr "儲存失敗：{error}"
 
-#: services/js_i18n_strings.py:1077
+#: services/js_i18n_strings.py:1078
 msgid "Saved"
 msgstr "已儲存"
 
-#: services/js_i18n_strings.py:1078
+#: services/js_i18n_strings.py:1079
 msgid ""
 "Saved in the emulator's settings for this game. Changes made inside the "
 "emulator show here."
 msgstr "儲存在模擬器中這個遊戲的設定裡。在模擬器內所做的變更也會顯示在這裡。"
 
-#: services/js_i18n_strings.py:1079
+#: services/js_i18n_strings.py:1080
 msgid "Saved."
 msgstr "已儲存。"
 
-#: services/js_i18n_strings.py:1080
+#: services/js_i18n_strings.py:1081
 msgid "Saved. It applies the next time you press Play."
 msgstr "已儲存。下次按下遊玩時生效。"
 
-#: services/js_i18n_strings.py:1081
+#: services/js_i18n_strings.py:1082
 msgid "Saving to the database…"
 msgstr "正在儲存到資料庫…"
 
-#: services/js_i18n_strings.py:1082 templates/settings.html:1564
+#: services/js_i18n_strings.py:1083 templates/settings.html:1564
 #: templates/settings.html:1604 templates/settings.html:2649
 #: templates/settings.html:2687 templates/settings.html:3524
 #: templates/setup.html:492
 msgid "Saving..."
 msgstr "正在儲存…"
 
-#: services/js_i18n_strings.py:1083
+#: services/js_i18n_strings.py:1084
 msgid "Saving…"
 msgstr "正在儲存…"
 
-#: services/js_i18n_strings.py:1084
+#: services/js_i18n_strings.py:1085
 #, python-brace-format
 msgid "Scan failed (HTTP {status})"
 msgstr "掃描失敗（HTTP {status}）"
 
-#: services/js_i18n_strings.py:1085
+#: services/js_i18n_strings.py:1086
 #, python-brace-format
 msgid "Scan failed: {error}"
 msgstr "掃描失敗：{error}"
 
-#: services/js_i18n_strings.py:1086
+#: services/js_i18n_strings.py:1087
 #, python-brace-format
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "已掃描 {paths} 個路徑 · 找到 {found} 個相符項目。"
 
-#: services/js_i18n_strings.py:1087 templates/multi_disc_organizer.html:204
+#: services/js_i18n_strings.py:1088 templates/multi_disc_organizer.html:204
 #: templates/settings.html:1670 templates/settings.html:2974
 #: templates/settings.html:3113
 msgid "Scanning..."
 msgstr "正在掃描..."
 
-#: services/js_i18n_strings.py:1088
+#: services/js_i18n_strings.py:1089
 msgid "Scanning…"
 msgstr "正在掃描…"
 
-#: services/js_i18n_strings.py:1089
+#: services/js_i18n_strings.py:1090
 msgid "Scrape game"
 msgstr "抓取遊戲"
 
-#: services/js_i18n_strings.py:1090
+#: services/js_i18n_strings.py:1091
 #, python-brace-format
 msgid "Scraped 0/{total} - 0%"
 msgstr "已抓取 0/{total} - 0%"
 
-#: services/js_i18n_strings.py:1091
+#: services/js_i18n_strings.py:1092
 #, python-brace-format
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "已抓取 {processed} / {total} - {percent}%"
 
-#: services/js_i18n_strings.py:1092 templates/logs.html:715
+#: services/js_i18n_strings.py:1093 templates/logs.html:715
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "抓取中"
 
-#: services/js_i18n_strings.py:1093
+#: services/js_i18n_strings.py:1094
 msgid "Screen effect"
 msgstr "螢幕效果"
 
-#: services/js_i18n_strings.py:1094 templates/compare_games.html:188
+#: services/js_i18n_strings.py:1095 templates/compare_games.html:188
 #: templates/list_detail.html:99 templates/logs.html:802
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
@@ -4352,274 +4346,274 @@ msgstr "螢幕效果"
 msgid "Search"
 msgstr "搜尋"
 
-#: services/js_i18n_strings.py:1095
+#: services/js_i18n_strings.py:1096
 msgid "Search failed."
 msgstr "搜尋失敗。"
 
-#: services/js_i18n_strings.py:1096
+#: services/js_i18n_strings.py:1097
 msgid "Search failed. Try again."
 msgstr "搜尋失敗。請重試。"
 
-#: services/js_i18n_strings.py:1097
+#: services/js_i18n_strings.py:1098
 msgid "Searching & removing background..."
 msgstr "正在搜尋並移除背景……"
 
-#: services/js_i18n_strings.py:1098
+#: services/js_i18n_strings.py:1099
 #, python-brace-format
 msgid "Searching {source}…"
 msgstr "正在搜尋 {source}…"
 
-#: services/js_i18n_strings.py:1099
+#: services/js_i18n_strings.py:1100
 #, python-brace-format
 msgid "Sections found: {count}"
 msgstr "找到的章節：{count}"
 
-#: services/js_i18n_strings.py:1100
+#: services/js_i18n_strings.py:1101
 #, python-brace-format
 msgid "See all {n} results"
 msgstr "查看全部 {n} 個結果"
 
-#: services/js_i18n_strings.py:1101
+#: services/js_i18n_strings.py:1102
 msgid "Select Category"
 msgstr "選擇分類"
 
-#: services/js_i18n_strings.py:1102
+#: services/js_i18n_strings.py:1103
 msgid "Select Developer"
 msgstr "選擇開發商"
 
-#: services/js_i18n_strings.py:1103
+#: services/js_i18n_strings.py:1104
 msgid "Select Dimension"
 msgstr "選擇維度"
 
-#: services/js_i18n_strings.py:1104
+#: services/js_i18n_strings.py:1105
 #: templates/_modals/select_filter_modal.html:15
 msgid "Select Filter"
 msgstr "選擇篩選"
 
-#: services/js_i18n_strings.py:1105
+#: services/js_i18n_strings.py:1106
 msgid "Select Genre"
 msgstr "選擇類型"
 
-#: services/js_i18n_strings.py:1106
+#: services/js_i18n_strings.py:1107
 msgid "Select Perspective"
 msgstr "選擇視角"
 
-#: services/js_i18n_strings.py:1107
+#: services/js_i18n_strings.py:1108
 msgid "Select Play Mode"
 msgstr "選擇遊玩模式"
 
-#: services/js_i18n_strings.py:1108
+#: services/js_i18n_strings.py:1109
 msgid "Select Publisher"
 msgstr "選擇發行商"
 
-#: services/js_i18n_strings.py:1109
+#: services/js_i18n_strings.py:1110
 msgid "Select Rating"
 msgstr "選擇分級"
 
-#: services/js_i18n_strings.py:1110
+#: services/js_i18n_strings.py:1111
 msgid "Select Series"
 msgstr "選擇系列"
 
-#: services/js_i18n_strings.py:1111
+#: services/js_i18n_strings.py:1112
 msgid "Select Source"
 msgstr "選擇來源"
 
-#: services/js_i18n_strings.py:1112 templates/chd_converter.html:216
+#: services/js_i18n_strings.py:1113 templates/chd_converter.html:216
 #: templates/chd_verify.html:172 templates/game_imports.html:422
 #: templates/psn_trophies.html:866
 #, python-brace-format
 msgid "Select {name}"
 msgstr "選取 {name}"
 
-#: services/js_i18n_strings.py:1113
+#: services/js_i18n_strings.py:1114
 #, python-brace-format
 msgid ""
 "Selected the first {count} of {total} games. Narrow the filters to select"
 " the rest."
 msgstr "已選取 {total} 款遊戲中的前 {count} 款。請縮小篩選範圍以選取其餘遊戲。"
 
-#: services/js_i18n_strings.py:1114
+#: services/js_i18n_strings.py:1115
 #, python-brace-format
 msgid "Selected {count} games across all pages"
 msgstr "已跨所有頁面選擇 {count} 個遊戲"
 
-#: services/js_i18n_strings.py:1115
+#: services/js_i18n_strings.py:1116
 #, python-brace-format
 msgid "Selected {count} unscraped games across all pages"
 msgstr "已選擇所有頁面中 {count} 個未抓取的遊戲"
 
-#: services/js_i18n_strings.py:1116 templates/achievement_game.html:93
+#: services/js_i18n_strings.py:1117 templates/achievement_game.html:93
 #: templates/all_games.html:75 templates/game_detail.html:361
 #: templates/system_games.html:66
 msgid "Series"
 msgstr "系列"
 
-#: services/js_i18n_strings.py:1117
+#: services/js_i18n_strings.py:1118
 msgid "Server restarted successfully!"
 msgstr "伺服器重啟成功！"
 
-#: services/js_i18n_strings.py:1118
+#: services/js_i18n_strings.py:1119
 msgid "Server stopped. You can close this tab."
 msgstr "伺服器已停止。可以關閉此分頁。"
 
-#: services/js_i18n_strings.py:1119
+#: services/js_i18n_strings.py:1120
 msgid "Set for this game"
 msgstr "為此遊戲設定"
 
-#: services/js_i18n_strings.py:1120
+#: services/js_i18n_strings.py:1121
 msgid "Set inside the emulator; RetroDB leaves it alone"
 msgstr "在模擬器內設定；RetroDB 不會變更"
 
-#: services/js_i18n_strings.py:1121
+#: services/js_i18n_strings.py:1122
 msgid "Set per system, in Settings > Emulators"
 msgstr "依系統設定，位於 設定 > 模擬器"
 
-#: services/js_i18n_strings.py:1122
+#: services/js_i18n_strings.py:1123
 msgid ""
 "Set this one in MAME while you play: press Tab, then Plugin Options, then"
 " Cheat."
 msgstr "請在遊玩時於 MAME 中設定:按 Tab,然後選擇「外掛選項」,再選擇「金手指」。"
 
-#: services/js_i18n_strings.py:1123 templates/_macros/nav_tabs.html:50
+#: services/js_i18n_strings.py:1124 templates/_macros/nav_tabs.html:50
 #: templates/base.html:191 templates/rom_tools_hub.html:119
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
 msgid "Settings"
 msgstr "設定"
 
-#: services/js_i18n_strings.py:1124
+#: services/js_i18n_strings.py:1125
 msgid ""
 "Several games on HowLongToBeat have this name, and none is on this "
 "console. Pick the right one:"
 msgstr "HowLongToBeat 上有多款同名遊戲，但沒有一款屬於此主機。請選擇正確的一款："
 
-#: services/js_i18n_strings.py:1125
+#: services/js_i18n_strings.py:1126
 msgid "Show keyboard shortcuts"
 msgstr "顯示鍵盤快速鍵"
 
-#: services/js_i18n_strings.py:1126
+#: services/js_i18n_strings.py:1127
 msgid "Show the games"
 msgstr "查看遊戲"
 
-#: services/js_i18n_strings.py:1127
+#: services/js_i18n_strings.py:1128
 msgid "Showing Bonus Discs"
 msgstr "顯示附贈光碟"
 
-#: services/js_i18n_strings.py:1128
+#: services/js_i18n_strings.py:1129
 msgid "Shutting down server..."
 msgstr "正在關閉伺服器..."
 
-#: services/js_i18n_strings.py:1129
+#: services/js_i18n_strings.py:1130
 #, python-brace-format
 msgid "Signed in as {name}"
 msgstr "已登入為 {name}"
 
-#: services/js_i18n_strings.py:1130
+#: services/js_i18n_strings.py:1131
 msgid "Signing in…"
 msgstr "正在登入…"
 
-#: services/js_i18n_strings.py:1131 templates/logs.html:781
+#: services/js_i18n_strings.py:1132 templates/logs.html:781
 msgid "Skipped"
 msgstr "已略過"
 
-#: services/js_i18n_strings.py:1132
+#: services/js_i18n_strings.py:1133
 #, python-brace-format
 msgid "Skipped ({count})"
 msgstr "已略過（{count}）"
 
-#: services/js_i18n_strings.py:1133
+#: services/js_i18n_strings.py:1134
 #, python-brace-format
 msgid "Spellings applied: {games} games updated"
 msgstr "寫法已套用：已更新 {games} 個遊戲"
 
-#: services/js_i18n_strings.py:1134 templates/_modals/edit_modal.html:50
+#: services/js_i18n_strings.py:1135 templates/_modals/edit_modal.html:50
 #: templates/base.html:1100 templates/game_detail.html:4061
 #: templates/game_detail.html:4072
 msgid "Standalone"
 msgstr "獨立版"
 
-#: services/js_i18n_strings.py:1135
+#: services/js_i18n_strings.py:1136
 #, python-brace-format
 msgid "Starting {title}"
 msgstr "正在啟動 {title}"
 
-#: services/js_i18n_strings.py:1136 templates/archive_scanner.html:1601
+#: services/js_i18n_strings.py:1137 templates/archive_scanner.html:1612
 msgid "Starting..."
 msgstr "正在啟動……"
 
-#: services/js_i18n_strings.py:1137
+#: services/js_i18n_strings.py:1138
 msgid "Starting…"
 msgstr "正在啟動…"
 
-#: services/js_i18n_strings.py:1138 templates/_settings_tabs/account.html:229
+#: services/js_i18n_strings.py:1139 templates/_settings_tabs/account.html:229
 #: templates/game_imports.html:171
 msgid "Steam"
 msgstr "Steam"
 
-#: services/js_i18n_strings.py:1139 templates/game_detail.html:74
+#: services/js_i18n_strings.py:1140 templates/game_detail.html:74
 msgid "Steam Import"
 msgstr "Steam 匯入"
 
-#: services/js_i18n_strings.py:1140
+#: services/js_i18n_strings.py:1141
 msgid "Steam Imports"
 msgstr "Steam 匯入"
 
-#: services/js_i18n_strings.py:1141
+#: services/js_i18n_strings.py:1142
 msgid "Stopped."
 msgstr "已停止。"
 
-#: services/js_i18n_strings.py:1142
+#: services/js_i18n_strings.py:1143
 #, python-brace-format
 msgid "Successfully updated {count} games"
 msgstr "已成功更新 {count} 個遊戲"
 
-#: services/js_i18n_strings.py:1143
+#: services/js_i18n_strings.py:1144
 msgid "Summary written."
 msgstr "摘要已撰寫。"
 
-#: services/js_i18n_strings.py:1144
+#: services/js_i18n_strings.py:1145
 msgid "Switched-on cheats apply the next time you press Play."
 msgstr "已開啟的金手指會在你下次按下遊玩時生效。"
 
-#: services/js_i18n_strings.py:1145
+#: services/js_i18n_strings.py:1146
 msgid ""
 "Switched-on cheats apply the next time you press Play. Changes made in "
 "MAME's menu show here after you quit."
 msgstr "已開啟的金手指會在你下次按下「遊玩」時生效。在 MAME 選單中所做的變更會在你退出後顯示於此。"
 
-#: services/js_i18n_strings.py:1146
+#: services/js_i18n_strings.py:1147
 msgid "Sync In Progress"
 msgstr "同步進行中"
 
-#: services/js_i18n_strings.py:1147 templates/achievements_system.html:155
+#: services/js_i18n_strings.py:1148 templates/achievements_system.html:155
 msgid "Sync Progress"
 msgstr "同步進度"
 
-#: services/js_i18n_strings.py:1148
+#: services/js_i18n_strings.py:1149
 msgid "Sync complete! Refresh page to see updated progress."
 msgstr "同步完成！重新整理頁面以查看更新後的進度。"
 
-#: services/js_i18n_strings.py:1149 templates/psn_trophy_detail.html:761
+#: services/js_i18n_strings.py:1150 templates/psn_trophy_detail.html:761
 #: templates/steam_achievement_game.html:297
 #: templates/xbox_achievement_game.html:288
 msgid "Sync failed"
 msgstr "同步失敗"
 
-#: services/js_i18n_strings.py:1150
+#: services/js_i18n_strings.py:1151
 #, python-brace-format
 msgid "Sync: {system}"
 msgstr "同步：{system}"
 
-#: services/js_i18n_strings.py:1151
+#: services/js_i18n_strings.py:1152
 msgid "Syncing..."
 msgstr "正在同步……"
 
-#: services/js_i18n_strings.py:1152
+#: services/js_i18n_strings.py:1153
 #, python-brace-format
 msgid "Syncing: {processed} / {total}"
 msgstr "同步中：{processed} / {total}"
 
-#: services/js_i18n_strings.py:1153 templates/_settings_tabs/_tab_bar.html:12
+#: services/js_i18n_strings.py:1154 templates/_settings_tabs/_tab_bar.html:12
 #: templates/_settings_tabs/customization.html:49
 #: templates/achievement_game.html:228 templates/ai_fill_bulk.html:91
 #: templates/analytics.html:624 templates/analytics.html:658
@@ -4634,124 +4628,124 @@ msgstr "同步中：{processed} / {total}"
 msgid "System"
 msgstr "系統"
 
-#: services/js_i18n_strings.py:1154 templates/achievements_system.html:50
+#: services/js_i18n_strings.py:1155 templates/achievements_system.html:50
 #: templates/base.html:135 templates/controllers.html:199
 #: templates/controllers.html:280 templates/dashboard.html:16
 #: templates/game_detail.html:24 templates/system_games.html:15
 msgid "Systems"
 msgstr "系統"
 
-#: services/js_i18n_strings.py:1155
+#: services/js_i18n_strings.py:1156
 #, python-brace-format
 msgid "That stopped: {error}"
 msgstr "已停止:{error}"
 
-#: services/js_i18n_strings.py:1156
+#: services/js_i18n_strings.py:1157
 msgid "The 3D box could not be removed."
 msgstr "無法移除 3D 包裝盒。"
 
-#: services/js_i18n_strings.py:1158
+#: services/js_i18n_strings.py:1159
 msgid ""
 "The built box is deleted. The next scrape, or Build 3D Boxes in ROM "
 "Tools, builds it again."
 msgstr "已建立的包裝盒已刪除。下次抓取，或在 ROM 工具中執行「建立 3D 包裝盒」，會重新建立。"
 
-#: services/js_i18n_strings.py:1159
+#: services/js_i18n_strings.py:1160
 msgid "The cheats were not downloaded."
 msgstr "金手指沒有下載。"
 
-#: services/js_i18n_strings.py:1160
+#: services/js_i18n_strings.py:1161
 #, python-brace-format
 msgid "The cheats were not downloaded: {error}"
 msgstr "金手指沒有下載：{error}"
 
-#: services/js_i18n_strings.py:1161
+#: services/js_i18n_strings.py:1162
 msgid "The core installed but the game still cannot start."
 msgstr "核心已安裝，但遊戲仍無法啟動。"
 
-#: services/js_i18n_strings.py:1162
+#: services/js_i18n_strings.py:1163
 #, python-brace-format
 msgid "The download failed: {error}"
 msgstr "下載失敗：{error}"
 
-#: services/js_i18n_strings.py:1163
+#: services/js_i18n_strings.py:1164
 msgid "The facts could not be saved."
 msgstr "無法儲存這些資料。"
 
-#: services/js_i18n_strings.py:1164
+#: services/js_i18n_strings.py:1165
 msgid "The game is no longer in the library"
 msgstr "該遊戲已不在遊戲庫中"
 
-#: services/js_i18n_strings.py:1165
+#: services/js_i18n_strings.py:1166
 msgid "The imported faces are deleted. Your Slipcase files are not touched."
 msgstr "匯入的各面圖片會被刪除。你的 Slipcase 檔案不會被改動。"
 
-#: services/js_i18n_strings.py:1166
+#: services/js_i18n_strings.py:1167
 #, python-brace-format
 msgid ""
 "The run stopped: {error}. Check your AI key with Test saved AI key in "
 "Settings > Scraping. Games already filled keep what they got."
 msgstr "工作已停止：{error}。請在 設定 > 抓取 中用「測試已儲存的 AI 金鑰」檢查你的 AI 金鑰。已填充的遊戲會保留已取得的內容。"
 
-#: services/js_i18n_strings.py:1167
+#: services/js_i18n_strings.py:1168
 msgid "The switches go back to the new list's own settings."
 msgstr "開關會恢復為新清單本身的設定。"
 
-#: services/js_i18n_strings.py:1168
+#: services/js_i18n_strings.py:1169
 msgid "The ticked entry is kept."
 msgstr "已勾選的項目將被保留。"
 
-#: services/js_i18n_strings.py:1169
+#: services/js_i18n_strings.py:1170
 msgid "The update could not be started. See logs/update.log."
 msgstr "無法開始更新。請查看 logs/update.log。"
 
-#: services/js_i18n_strings.py:1170
+#: services/js_i18n_strings.py:1171
 msgid "The update is downloaded and checked."
 msgstr "更新已下載並通過驗證。"
 
-#: services/js_i18n_strings.py:1171
+#: services/js_i18n_strings.py:1172
 #, python-brace-format
 msgid ""
 "The update to {to} did not work, so RetroDB went back to {from}. Reason: "
 "{reason}"
 msgstr "更新到 {to} 未成功，因此 RetroDB 已回到 {from}。原因：{reason}"
 
-#: services/js_i18n_strings.py:1172
+#: services/js_i18n_strings.py:1173
 msgid "This copy of RetroDB is a git checkout. Update it with git pull."
 msgstr "這份 RetroDB 是 git 簽出副本。請用 git pull 更新。"
 
-#: services/js_i18n_strings.py:1173
+#: services/js_i18n_strings.py:1174
 #, python-brace-format
 msgid ""
 "This forgets which achievements you have earned in your {system} games. "
 "Sync Progress downloads them again. Continue?"
 msgstr "這會忘記你在 {system} 遊戲中獲得的成就。「同步進度」會重新下載。要繼續嗎？"
 
-#: services/js_i18n_strings.py:1174
+#: services/js_i18n_strings.py:1175
 msgid "This game already has 3D box faces. Replace them with the ones you picked?"
 msgstr "這個遊戲已經有 3D 包裝盒的各面圖片。要用你選擇的圖片取代它們嗎？"
 
-#: services/js_i18n_strings.py:1175
+#: services/js_i18n_strings.py:1176
 msgid "This game is already running.  Kill the existing process and relaunch?"
 msgstr "此遊戲已在執行。要結束現有程序並重新啟動嗎？"
 
-#: services/js_i18n_strings.py:1176
+#: services/js_i18n_strings.py:1177
 msgid "This name holds \"=\", which the emulator's settings cannot hold."
 msgstr "這個名稱含有「=」，模擬器的設定無法儲存這個字元。"
 
-#: services/js_i18n_strings.py:1177
+#: services/js_i18n_strings.py:1178
 msgid "This release has no download for this computer yet."
 msgstr "此版本暫時沒有適用於這台電腦的下載。"
 
-#: services/js_i18n_strings.py:1178
+#: services/js_i18n_strings.py:1179
 msgid "This system is already being synced."
 msgstr "此系統正在同步中。"
 
-#: services/js_i18n_strings.py:1179
+#: services/js_i18n_strings.py:1180
 msgid "This update cannot be installed here."
 msgstr "此更新無法在這裡安裝。"
 
-#: services/js_i18n_strings.py:1180
+#: services/js_i18n_strings.py:1181
 msgid ""
 "This will clear ALL RetroAchievements game IDs and progress data from "
 "your database. You will need to run \"Find Games with Achievements\" "
@@ -4760,94 +4754,98 @@ msgstr ""
 "這會從你的資料庫中清除所有 RetroAchievements 遊戲 ID "
 "和進度資料。之後你需要再次執行「尋找有成就的遊戲」來重新掃描你的遊戲。要繼續嗎?"
 
-#: services/js_i18n_strings.py:1181
+#: services/js_i18n_strings.py:1182
 #, python-brace-format
 msgid "This will remove \"{system}\" from the Achievements page. Continue?"
 msgstr "這將從成就頁面移除“{system}”。是否繼續？"
 
-#: services/js_i18n_strings.py:1182
+#: services/js_i18n_strings.py:1183
 msgid ""
 "This will remove ALL games imported via CLZ Games Import from the "
 "database. This cannot be undone. Continue?"
 msgstr "此操作將從資料庫中移除所有透過 CLZ Games Import 匯入的遊戲。此操作無法復原。是否繼續？"
 
-#: services/js_i18n_strings.py:1183
+#: services/js_i18n_strings.py:1184
 msgid ""
 "This will remove database entries for ROM files that no longer exist on "
 "disk. This cannot be undone. Continue?"
 msgstr "此操作將移除磁碟上已不存在的 ROM 檔案對應的資料庫項目。此操作無法復原。是否繼續？"
 
-#: services/js_i18n_strings.py:1184
+#: services/js_i18n_strings.py:1185
 msgid ""
 "This will scan all games and update their RetroAchievements status. This "
 "may take several minutes for large collections. Continue?"
 msgstr "此操作將掃描所有遊戲並更新其 RetroAchievements 狀態。對於大型收藏，可能需要幾分鐘。是否繼續？"
 
-#: services/js_i18n_strings.py:1185
+#: services/js_i18n_strings.py:1186
 msgid ""
 "This will search for and download images for all controllers without "
 "images. Continue?"
 msgstr "此操作將為所有沒有圖片的手把搜尋並下載圖片。是否繼續？"
 
-#: services/js_i18n_strings.py:1186
+#: services/js_i18n_strings.py:1187
 msgid ""
 "This will use your configured AI provider to generate history and top "
 "games for all systems. This may take several minutes and use API credits."
 " Continue?"
 msgstr "這將使用您設定的 AI 服務商為所有系統生成歷史和熱門遊戲。此過程可能需要幾分鐘並消耗 API 額度。是否繼續？"
 
-#: services/js_i18n_strings.py:1187
+#: services/js_i18n_strings.py:1188
 msgid "Tick at least two games."
 msgstr "請至少勾選兩個遊戲。"
 
-#: services/js_i18n_strings.py:1188 templates/logs.html:750
+#: services/js_i18n_strings.py:1189 templates/logs.html:750
 msgid "To"
 msgstr "到"
 
-#: services/js_i18n_strings.py:1189
+#: services/js_i18n_strings.py:1190 templates/settings.html:3669
+msgid "Today's log cleared"
+msgstr "今日日誌檔案已清空"
+
+#: services/js_i18n_strings.py:1191
 msgid "Try adjusting your search or filters"
 msgstr "嘗試調整你的搜尋或篩選條件"
 
-#: services/js_i18n_strings.py:1191
+#: services/js_i18n_strings.py:1193
 #, python-brace-format
 msgid "Unexpected error: {error}"
 msgstr "未預期的錯誤:{error}"
 
-#: services/js_i18n_strings.py:1192
+#: services/js_i18n_strings.py:1194
 #, python-brace-format
 msgid "Unhandled rejection: {error}"
 msgstr "未處理的拒絕:{error}"
 
-#: services/js_i18n_strings.py:1193 templates/museum/_parts/facts.html:6
+#: services/js_i18n_strings.py:1195 templates/museum/_parts/facts.html:6
 #: templates/museum/encyclopedia_system.html:57
 msgid "Units sold"
 msgstr "銷售數量"
 
-#: services/js_i18n_strings.py:1195 templates/rom_tools_settings.html:542
+#: services/js_i18n_strings.py:1197 templates/rom_tools_settings.html:542
 #: templates/settings.html:1834 templates/setup.html:381
 #: templates/setup.html:441
 msgid "Unknown error"
 msgstr "未知錯誤"
 
-#: services/js_i18n_strings.py:1196
+#: services/js_i18n_strings.py:1198
 msgid "Unknown error occurred."
 msgstr "發生未知錯誤。"
 
-#: services/js_i18n_strings.py:1197
+#: services/js_i18n_strings.py:1199
 #, python-brace-format
 msgid "Unpacking {item}…"
 msgstr "正在解壓縮 {item}…"
 
-#: services/js_i18n_strings.py:1198 templates/all_games.html:107
+#: services/js_i18n_strings.py:1200 templates/all_games.html:107
 #: templates/system_games.html:98 templates/wishlist.html:506
 msgid "Unscraped"
 msgstr "未抓取"
 
-#: services/js_i18n_strings.py:1199
+#: services/js_i18n_strings.py:1201
 msgid "Update Failed"
 msgstr "更新失敗"
 
-#: services/js_i18n_strings.py:1200
+#: services/js_i18n_strings.py:1202
 #, python-brace-format
 msgid ""
 "Update {count} game(s)?\n"
@@ -4858,373 +4856,373 @@ msgstr ""
 "\n"
 "欄位：{fields}"
 
-#: services/js_i18n_strings.py:1201 templates/logs.html:780
+#: services/js_i18n_strings.py:1203 templates/logs.html:780
 msgid "Updated"
 msgstr "已更新"
 
-#: services/js_i18n_strings.py:1202
+#: services/js_i18n_strings.py:1204
 #, python-brace-format
 msgid "Updated from {from} to {to}."
 msgstr "已從 {from} 更新到 {to}。"
 
-#: services/js_i18n_strings.py:1203 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1205 templates/museum/_parts/controllers.html:34
 #: templates/museum/_parts/controllers.html:43
 msgid "Upload"
 msgstr "上傳"
 
-#: services/js_i18n_strings.py:1204
+#: services/js_i18n_strings.py:1206
 msgid "Upload Controller Image"
 msgstr "上傳手把圖片"
 
-#: services/js_i18n_strings.py:1205 templates/settings.html:3956
+#: services/js_i18n_strings.py:1207 templates/settings.html:3959
 msgid "Upload failed"
 msgstr "上傳失敗"
 
-#: services/js_i18n_strings.py:1206
+#: services/js_i18n_strings.py:1208
 msgid "Upload replacement image"
 msgstr "上傳替換圖片"
 
-#: services/js_i18n_strings.py:1207
+#: services/js_i18n_strings.py:1209
 msgid "Uploading & removing background…"
 msgstr "正在上傳並移除背景…"
 
-#: services/js_i18n_strings.py:1208
+#: services/js_i18n_strings.py:1210
 msgid "Uploading…"
 msgstr "正在上傳…"
 
-#: services/js_i18n_strings.py:1209
+#: services/js_i18n_strings.py:1211
 msgid "Use another cheat list?"
 msgstr "要使用另一份金手指清單嗎？"
 
-#: services/js_i18n_strings.py:1210
+#: services/js_i18n_strings.py:1212
 msgid "Use the system setting"
 msgstr "使用系統設定"
 
-#: services/js_i18n_strings.py:1211
+#: services/js_i18n_strings.py:1213
 #, python-brace-format
 msgid "Use these {n} spellings?"
 msgstr "使用這 {n} 個寫法嗎？"
 
-#: services/js_i18n_strings.py:1212
+#: services/js_i18n_strings.py:1214
 msgid "Use this spelling?"
 msgstr "使用這個寫法嗎？"
 
-#: services/js_i18n_strings.py:1213
+#: services/js_i18n_strings.py:1215
 msgid "Use whole numbers for the year and units sold."
 msgstr "年份和銷售數量請使用整數。"
 
-#: services/js_i18n_strings.py:1214
+#: services/js_i18n_strings.py:1216
 #, python-brace-format
 msgid ""
 "Used for every {system} game unless the game sets its own. Applied when "
 "you press Play."
 msgstr "除非遊戲自行設定，否則用於所有 {system} 遊戲。按下遊玩時生效。"
 
-#: services/js_i18n_strings.py:1215
+#: services/js_i18n_strings.py:1217
 #, python-brace-format
 msgid "User Score ({count} ratings)"
 msgstr "使用者評分（{count} 個評分）"
 
-#: services/js_i18n_strings.py:1216
+#: services/js_i18n_strings.py:1218
 msgid "Version unlinked."
 msgstr "已取消連結版本。"
 
-#: services/js_i18n_strings.py:1217
+#: services/js_i18n_strings.py:1219
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "版本 {version} 已可用。"
 
-#: services/js_i18n_strings.py:1218
+#: services/js_i18n_strings.py:1220
 msgid "Versions linked."
 msgstr "已連結版本。"
 
-#: services/js_i18n_strings.py:1219
+#: services/js_i18n_strings.py:1221
 #, python-brace-format
 msgid "What is new in {version}"
 msgstr "{version} 的新內容"
 
-#: services/js_i18n_strings.py:1220
+#: services/js_i18n_strings.py:1222
 #, python-brace-format
 msgid "What is new in {version} ({date})"
 msgstr "{version} 的新內容（{date}）"
 
-#: services/js_i18n_strings.py:1221
+#: services/js_i18n_strings.py:1223
 msgid "Will change?"
 msgstr "會變更？"
 
-#: services/js_i18n_strings.py:1222
+#: services/js_i18n_strings.py:1224
 msgid "Works"
 msgstr "正常"
 
-#: services/js_i18n_strings.py:1223 templates/game_detail.html:868
+#: services/js_i18n_strings.py:1225 templates/game_detail.html:868
 msgid "Write again with AI"
 msgstr "用 AI 重新撰寫"
 
-#: services/js_i18n_strings.py:1224 templates/_settings_tabs/account.html:215
+#: services/js_i18n_strings.py:1226 templates/_settings_tabs/account.html:215
 #: templates/_settings_tabs/scraping.html:362 templates/game_imports.html:174
 msgid "Xbox"
 msgstr "Xbox"
 
-#: services/js_i18n_strings.py:1225 templates/game_detail.html:76
+#: services/js_i18n_strings.py:1227 templates/game_detail.html:76
 msgid "Xbox Import"
 msgstr "Xbox 匯入"
 
-#: services/js_i18n_strings.py:1226
+#: services/js_i18n_strings.py:1228
 msgid "Xbox Imports"
 msgstr "Xbox 匯入"
 
-#: services/js_i18n_strings.py:1227 templates/dashboard.html:391
+#: services/js_i18n_strings.py:1229 templates/dashboard.html:391
 #: templates/reports.html:465 templates/reports.html:1182
 #: templates/settings.html:1391
 msgid "Year"
 msgstr "年份"
 
-#: services/js_i18n_strings.py:1228 templates/museum/hall.html:17
+#: services/js_i18n_strings.py:1230 templates/museum/hall.html:17
 msgid "Years on sale"
 msgstr "發售年份"
 
-#: services/js_i18n_strings.py:1229 templates/_bulk_edit_modal.html:170
-#: templates/_modals/edit_modal.html:148 templates/compare_games.html:111
+#: services/js_i18n_strings.py:1231 templates/_bulk_edit_modal.html:170
+#: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
 #: templates/compare_games.html:122 templates/game_detail.html:311
 #: templates/game_detail.html:722 templates/game_detail.html:779
 #: templates/game_detail.html:847
 msgid "Yes"
 msgstr "是"
 
-#: services/js_i18n_strings.py:1230
+#: services/js_i18n_strings.py:1232
 msgid "You can compare up to three systems."
 msgstr "最多可以比較三個系統。"
 
-#: services/js_i18n_strings.py:1231
+#: services/js_i18n_strings.py:1233
 msgid "You have the latest version."
 msgstr "你使用的是最新版本。"
 
-#: services/js_i18n_strings.py:1232
+#: services/js_i18n_strings.py:1234
 #, python-brace-format
 msgid "You played this for {minutes} min. Mark it In Progress?"
 msgstr "你已玩了 {minutes} 分鐘。要將其標記為「進行中」嗎？"
 
-#: services/js_i18n_strings.py:1233
+#: services/js_i18n_strings.py:1235
 #, python-brace-format
 msgid ""
 "Your bulk scrape has been queued (position {position}). It will start "
 "automatically when the current scrape finishes."
 msgstr "您的批量抓取已加入佇列（位置 {position}）。目前抓取完成後將自動開始。"
 
-#: services/js_i18n_strings.py:1234
+#: services/js_i18n_strings.py:1236
 msgid "found"
 msgstr "已找到"
 
-#: services/js_i18n_strings.py:1235
+#: services/js_i18n_strings.py:1237
 #, python-brace-format
 msgid "game #{id} (pid {pid})"
 msgstr "遊戲 #{id}(pid {pid})"
 
-#: services/js_i18n_strings.py:1236
+#: services/js_i18n_strings.py:1238
 msgid "in queue"
 msgstr "在佇列中"
 
-#: services/js_i18n_strings.py:1237
+#: services/js_i18n_strings.py:1239
 #: templates/museum/encyclopedia_system.html:66
 msgid "not known"
 msgstr "不明"
 
-#: services/js_i18n_strings.py:1238
+#: services/js_i18n_strings.py:1240
 msgid "system"
 msgstr "系統"
 
-#: services/js_i18n_strings.py:1239
+#: services/js_i18n_strings.py:1241
 #, python-brace-format
 msgid "{confidence}% match"
 msgstr "比對度 {confidence}%"
 
-#: services/js_i18n_strings.py:1240
+#: services/js_i18n_strings.py:1242
 #, python-brace-format
 msgid "{count} Achievements"
 msgstr "{count} 項成就"
 
-#: services/js_i18n_strings.py:1241
+#: services/js_i18n_strings.py:1243
 #, python-brace-format
 msgid "{count} games are listed more than once."
 msgstr "有 {count} 個遊戲被重複列出。"
 
-#: services/js_i18n_strings.py:1242
+#: services/js_i18n_strings.py:1244
 #, python-brace-format
 msgid "{count} games running"
 msgstr "{count} 個遊戲正在執行"
 
-#: services/js_i18n_strings.py:1243
+#: services/js_i18n_strings.py:1245
 #, python-brace-format
 msgid "{count} regional versions"
 msgstr "{count} 個地區版本"
 
-#: services/js_i18n_strings.py:1244
+#: services/js_i18n_strings.py:1246
 #, python-brace-format
 msgid "{count} sold"
 msgstr "售出 {count} 套"
 
-#: services/js_i18n_strings.py:1245
+#: services/js_i18n_strings.py:1247
 #, python-brace-format
 msgid "{count} suggested groups. Untick any game that does not belong, then link."
 msgstr "{count} 個建議分組。取消勾選不屬於該組的遊戲，然後連結。"
 
-#: services/js_i18n_strings.py:1246
+#: services/js_i18n_strings.py:1248
 #, python-brace-format
 msgid "{emulator} (not found)"
 msgstr "{emulator}（找不到）"
 
-#: services/js_i18n_strings.py:1247
+#: services/js_i18n_strings.py:1249
 #, python-brace-format
 msgid "{fetched} fetched, {skipped} skipped, {failed} failed"
 msgstr "已取得 {fetched} 項，已略過 {skipped} 項，失敗 {failed} 項"
 
-#: services/js_i18n_strings.py:1248
+#: services/js_i18n_strings.py:1250
 #, python-brace-format
 msgid "{job} cancelled"
 msgstr "{job} 已取消"
 
-#: services/js_i18n_strings.py:1249
+#: services/js_i18n_strings.py:1251
 #, python-brace-format
 msgid "{job} completed ({n} processed)"
 msgstr "{job} 已完成（已處理 {n} 個）"
 
-#: services/js_i18n_strings.py:1250
+#: services/js_i18n_strings.py:1252
 #, python-brace-format
 msgid "{job} failed: {error}"
 msgstr "{job} 失敗：{error}"
 
-#: services/js_i18n_strings.py:1251
+#: services/js_i18n_strings.py:1253
 #, python-brace-format
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}：{total}個中的{current}個 ({percent}%)"
 
-#: services/js_i18n_strings.py:1252
+#: services/js_i18n_strings.py:1254
 #, python-brace-format
 msgid "{n} Player(s)"
 msgstr "{n} 名玩家"
 
-#: services/js_i18n_strings.py:1253
+#: services/js_i18n_strings.py:1255
 #, python-brace-format
 msgid "{n} cores"
 msgstr "{n} 個核心"
 
-#: services/js_i18n_strings.py:1254
+#: services/js_i18n_strings.py:1256
 #, python-brace-format
 msgid "{n} games"
 msgstr "{n} 個遊戲"
 
-#: services/js_i18n_strings.py:1255
+#: services/js_i18n_strings.py:1257
 #, python-brace-format
 msgid "{n} lines"
 msgstr "{n} 行"
 
-#: services/js_i18n_strings.py:1256
+#: services/js_i18n_strings.py:1258
 #, python-brace-format
 msgid "{n} of 3 systems ticked."
 msgstr "已勾選 {n} / 3 個系統。"
 
-#: services/js_i18n_strings.py:1257
+#: services/js_i18n_strings.py:1259
 #, python-brace-format
 msgid "{n} results"
 msgstr "{n} 個結果"
 
-#: services/js_i18n_strings.py:1258
+#: services/js_i18n_strings.py:1260
 #, python-brace-format
 msgid "{points} pts"
 msgstr "{points} 分"
 
-#: services/js_i18n_strings.py:1259
+#: services/js_i18n_strings.py:1261
 #, python-brace-format
 msgid ""
 "{state} Games filled: {filled}. Nothing new: {skipped}. No answer: "
 "{failed}."
 msgstr "{state} 已填充遊戲：{filled}。沒有新內容：{skipped}。沒有回應：{failed}。"
 
-#: services/js_i18n_strings.py:1260
+#: services/js_i18n_strings.py:1262
 #, python-brace-format
 msgid ""
 "{state} Games named: {named}. Games changed: {updated}. Not in the lists:"
 " {missing}."
 msgstr "{state} 已命名的遊戲:{named}。已更動的遊戲:{updated}。不在清單中:{missing}。"
 
-#: services/js_i18n_strings.py:1261
+#: services/js_i18n_strings.py:1263
 #, python-brace-format
 msgid "{system}: {value} (cross-mapped)"
 msgstr "{system}:{value}(交叉對應)"
 
-#: services/js_i18n_strings.py:1262
+#: services/js_i18n_strings.py:1264
 #, python-brace-format
 msgid "{title} ({count} versions)"
 msgstr "{title}（{count} 個版本）"
 
-#: services/js_i18n_strings.py:1263
+#: services/js_i18n_strings.py:1265
 msgid "⏳ Searching..."
 msgstr "⏳ 正在搜尋……"
 
-#: services/js_i18n_strings.py:1264
+#: services/js_i18n_strings.py:1266
 #, python-brace-format
 msgid "⚠️ Cancel {job}"
 msgstr "⚠️ 取消 {job}"
 
-#: services/js_i18n_strings.py:1265
+#: services/js_i18n_strings.py:1267
 msgid "⚠️ Confirm"
 msgstr "⚠️ 確認"
 
-#: services/js_i18n_strings.py:1266
+#: services/js_i18n_strings.py:1268
 msgid "⚡ via"
 msgstr "⚡ 透過"
 
-#: services/js_i18n_strings.py:1267
+#: services/js_i18n_strings.py:1269
 msgid "✕ Clear"
 msgstr "✕ 清除"
 
-#: services/js_i18n_strings.py:1268
+#: services/js_i18n_strings.py:1270
 msgid "📋 Clear CLZ Imports"
 msgstr "📋 清除 CLZ 匯入"
 
-#: services/js_i18n_strings.py:1269
+#: services/js_i18n_strings.py:1271
 msgid "🔄 Restart Server"
 msgstr "🔄 重新啟動伺服器"
 
-#: services/js_i18n_strings.py:1270
+#: services/js_i18n_strings.py:1272
 msgid "🔍 Find Games with Achievements"
 msgstr "🔍 尋找有成就的遊戲"
 
-#: services/js_i18n_strings.py:1271
+#: services/js_i18n_strings.py:1273
 msgid "🔍 Lookup HLTB"
 msgstr "🔍 查詢 HLTB"
 
-#: services/js_i18n_strings.py:1272
+#: services/js_i18n_strings.py:1274
 msgid "🗑️ Clear HLTB Data"
 msgstr "🗑️ 清除 HLTB 資料"
 
-#: services/js_i18n_strings.py:1273
+#: services/js_i18n_strings.py:1275
 msgid "🗑️ Clear RetroAchievements Data"
 msgstr "🗑️ 清除 RetroAchievements 資料"
 
-#: services/js_i18n_strings.py:1274
+#: services/js_i18n_strings.py:1276
 msgid "🗑️ Reset Metadata"
 msgstr "🗑️ 重置中繼資料"
 
-#: services/js_i18n_strings.py:1275
+#: services/js_i18n_strings.py:1277
 msgid "🛑 Shut Down Server"
 msgstr "🛑 關閉伺服器"
 
-#: services/js_i18n_strings.py:1276
+#: services/js_i18n_strings.py:1278
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 清理缺失的 ROM"
 
-#: services/launch_resolver.py:190
+#: services/launch_resolver.py:195
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "未知的範本變數：%(name)s"
 
-#: services/launch_resolver.py:246 services/player.py:280
+#: services/launch_resolver.py:251 services/player.py:286
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "無法解析 %(field)s %(value)s：%(error)s"
 
-#: services/launch_resolver.py:251
+#: services/launch_resolver.py:256
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -5233,88 +5231,88 @@ msgstr ""
 "請在 /settings/emulators "
 "設定路徑（該列的「編輯」→「執行檔路徑覆寫」）或按一下「自動偵測」，或用套件管理員安裝該模擬器，使其位於 PATH 中。"
 
-#: services/launch_resolver.py:265
+#: services/launch_resolver.py:270
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "執行檔路徑覆寫指向的不是可執行的程式：%(path)s。"
 
-#: services/launch_resolver.py:279
+#: services/launch_resolver.py:284
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "在 PATH 中找不到模擬器程式：%(name)s。"
 
-#: services/launch_resolver.py:314
+#: services/launch_resolver.py:319
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "系統 %(system)s 未設定模擬器"
 
-#: services/launch_resolver.py:458
+#: services/launch_resolver.py:463
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s 必須是 args_template 中的一個完整引數，而不是 %(token)s 的一部分"
 
-#: services/launch_resolver.py:481
+#: services/launch_resolver.py:486
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "找不到 ROM 檔案：%(path)s"
 
-#: services/launch_resolver.py:483
+#: services/launch_resolver.py:488
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM 路徑既不是檔案也不是資料夾：%(path)s"
 
-#: services/launch_resolver.py:488
+#: services/launch_resolver.py:493
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM 路徑在已設定的掃描資料夾之外：%(path)s"
 
-#: services/launch_resolver.py:492
+#: services/launch_resolver.py:497
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "不啟動 %(name)s：%(problem)s"
 
-#: services/launch_resolver.py:563
+#: services/launch_resolver.py:568
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "播放器沒有系統 %(system)s 的核心"
 
-#: services/launch_resolver.py:568
+#: services/launch_resolver.py:573
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "沒有為這台電腦建置的 %(system)s 核心。"
 
-#: services/launch_resolver.py:586 services/player.py:328
+#: services/launch_resolver.py:591 services/player.py:332
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "無法寫入播放器設定（%(file)s）：%(error)s"
 
-#: services/launch_resolver.py:632
+#: services/launch_resolver.py:637
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "找不到遊戲 %(id)s"
 
-#: services/launch_resolver.py:638
+#: services/launch_resolver.py:643
 msgid "The emulator chosen for this game no longer exists"
 msgstr "為這個遊戲選擇的模擬器已不存在"
 
-#: services/launch_resolver.py:640
+#: services/launch_resolver.py:645
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "模擬器 %(name)s 已關閉"
 
-#: services/launch_resolver.py:655
+#: services/launch_resolver.py:660
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "系統 %(system)s 選擇了 RetroArch，但沒有為它設定 RetroArch 核心"
 
-#: services/launch_resolver.py:660
+#: services/launch_resolver.py:665
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "找不到 RetroArch 核心：%(path)s"
 
-#: services/player.py:272
+#: services/player.py:278
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "播放器無法使用包含 '|' 的路徑：%(path)s"
@@ -5468,41 +5466,41 @@ msgstr "播放器沒有此系統的核心。"
 msgid "Wait for the WebP migration to finish first."
 msgstr "請先等待 WebP 遷移完成。"
 
-#: services/jobs/platform_sync.py:384 services/jobs/platform_sync.py:695
+#: services/jobs/platform_sync.py:388 services/jobs/platform_sync.py:699
 msgid "Sync already running"
 msgstr "同步已在執行中"
 
-#: services/jobs/platform_sync.py:389
+#: services/jobs/platform_sync.py:393
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:407 services/jobs/platform_sync.py:718
+#: services/jobs/platform_sync.py:411 services/jobs/platform_sync.py:722
 msgid "No running sync to cancel"
 msgstr "沒有可取消的同步"
 
-#: services/jobs/platform_sync.py:501
+#: services/jobs/platform_sync.py:505
 msgid "Steam API key or Steam ID not configured"
 msgstr "尚未設定 Steam API 金鑰或 Steam ID"
 
-#: services/jobs/platform_sync.py:520
+#: services/jobs/platform_sync.py:524
 msgid "No Steam games found to sync"
 msgstr "找不到可同步的 Steam 遊戲"
 
-#: services/jobs/platform_sync.py:700
+#: services/jobs/platform_sync.py:704
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:847
+#: services/jobs/platform_sync.py:851
 msgid "No Xbox games found to sync"
 msgstr "找不到可同步的 Xbox 遊戲"
 
-#: services/jobs/platform_sync.py:890
+#: services/jobs/platform_sync.py:894
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
 msgstr "已達到 OpenXBL 每小時的請求上限。請一小時後再同步：會先從尚未同步的遊戲開始。"
 
-#: services/jobs/webp_migrate.py:86
+#: services/jobs/webp_migrate.py:87
 msgid "Wait for the image resize to finish first."
 msgstr "請先等待圖片縮放完成。"
 
@@ -5543,23 +5541,23 @@ msgstr "不更改"
 msgid "ESRB Rating"
 msgstr "ESRB 分級"
 
-#: templates/_bulk_edit_modal.html:84 templates/_modals/edit_modal.html:245
+#: templates/_bulk_edit_modal.html:84 templates/_modals/edit_modal.html:250
 #: templates/base.html:1257
 msgid "E - Everyone"
 msgstr "E - 所有人"
 
-#: templates/_bulk_edit_modal.html:85 templates/_modals/edit_modal.html:246
+#: templates/_bulk_edit_modal.html:85 templates/_modals/edit_modal.html:251
 #: templates/base.html:1258
 msgid "E10+ - Everyone 10+"
 msgstr "E10+ - 10 歲以上人群"
 
-#: templates/_bulk_edit_modal.html:86 templates/_modals/edit_modal.html:247
+#: templates/_bulk_edit_modal.html:86 templates/_modals/edit_modal.html:252
 #: templates/base.html:1259
 msgid "T - Teen"
 msgstr "T - 青少年"
 
-#: templates/_bulk_edit_modal.html:87 templates/_modals/edit_modal.html:248
-#: templates/_modals/edit_modal.html:292 templates/base.html:1260
+#: templates/_bulk_edit_modal.html:87 templates/_modals/edit_modal.html:253
+#: templates/_modals/edit_modal.html:297 templates/base.html:1260
 #: templates/base.html:1304
 msgid "M - Mature"
 msgstr "M - 成人"
@@ -6287,7 +6285,7 @@ msgstr "圖表"
 msgid "Developers"
 msgstr "開發商"
 
-#: templates/_modals/edit_modal.html:112 templates/analytics.html:13
+#: templates/_modals/edit_modal.html:117 templates/analytics.html:13
 #: templates/base.html:1000 templates/base.html:1151
 msgid "Gameplay"
 msgstr "玩法"
@@ -6585,7 +6583,7 @@ msgstr "完整度概覽"
 msgid "Field Completeness"
 msgstr "欄位完整度"
 
-#: templates/_modals/edit_modal.html:346 templates/analytics.html:534
+#: templates/_modals/edit_modal.html:351 templates/analytics.html:534
 #: templates/analytics.html:2516 templates/base.html:273
 #: templates/base.html:1358 templates/compare_games.html:97
 #: templates/controllers.html:239 templates/controllers.html:305
@@ -6835,11 +6833,11 @@ msgstr "開始掃描"
 msgid "Clear Log"
 msgstr "清除日誌"
 
-#: templates/archive_scanner.html:668 templates/archive_scanner.html:1497
+#: templates/archive_scanner.html:668 templates/archive_scanner.html:1507
 msgid "Batch Remove"
 msgstr "批量移除"
 
-#: templates/archive_scanner.html:671 templates/archive_scanner.html:1654
+#: templates/archive_scanner.html:671 templates/archive_scanner.html:1665
 msgid "Batch M3U"
 msgstr "批量 M3U"
 
@@ -6895,12 +6893,12 @@ msgstr "已處理"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:913
 #: templates/controllers.html:1253 templates/game_detail.html:3866
-#: templates/reports.html:510 templates/settings.html:3685
+#: templates/reports.html:510 templates/settings.html:3688
 msgid "Success"
 msgstr "成功"
 
-#: templates/archive_scanner.html:790 templates/archive_scanner.html:1601
-#: templates/archive_scanner.html:1621
+#: templates/archive_scanner.html:790 templates/archive_scanner.html:1612
+#: templates/archive_scanner.html:1632
 msgid "Current:"
 msgstr "當前："
 
@@ -6915,7 +6913,7 @@ msgstr "等待開始……"
 msgid "Delete"
 msgstr "刪除"
 
-#: templates/archive_scanner.html:810 templates/archive_scanner.html:1442
+#: templates/archive_scanner.html:810 templates/archive_scanner.html:1451
 #: templates/multi_disc_organizer.html:342
 msgid "Create M3U"
 msgstr "建立 M3U"
@@ -6972,239 +6970,239 @@ msgstr "取消掃描"
 msgid "Are you sure you want to cancel the scan?"
 msgstr "確定要取消掃描嗎?"
 
-#: templates/archive_scanner.html:1380 templates/chd_converter.html:359
+#: templates/archive_scanner.html:1388 templates/chd_converter.html:359
 #: templates/chd_verify.html:328 templates/duplicate_finder.html:572
 #: templates/psn_trophies.html:1682
 msgid "No Selection"
 msgstr "未選擇"
 
-#: templates/archive_scanner.html:1380
+#: templates/archive_scanner.html:1388
 msgid "Please select files to remove."
 msgstr "請選擇要移除的檔案。"
 
-#: templates/archive_scanner.html:1384
+#: templates/archive_scanner.html:1392
 msgid "Remove Files"
 msgstr "移除檔案"
 
-#: templates/archive_scanner.html:1384
+#: templates/archive_scanner.html:1392
 #, python-brace-format
 msgid "Files to remove from this archive: {count}. Continue?"
 msgstr "要從此壓縮檔移除的檔案:{count}。要繼續嗎?"
 
-#: templates/archive_scanner.html:1398
+#: templates/archive_scanner.html:1406
 msgid "Files Removed"
 msgstr "檔案已移除"
 
-#: templates/archive_scanner.html:1398
+#: templates/archive_scanner.html:1406
 #, python-brace-format
 msgid "Files removed: {count}"
 msgstr "已移除的檔案:{count}"
 
-#: templates/archive_scanner.html:1405
+#: templates/archive_scanner.html:1413
 msgid "Failed to remove files."
 msgstr "無法移除檔案。"
 
-#: templates/archive_scanner.html:1414
+#: templates/archive_scanner.html:1422
 msgid "Remove Unwanted"
 msgstr "移除不需要的檔案"
 
-#: templates/archive_scanner.html:1414
+#: templates/archive_scanner.html:1422
 msgid "Remove unwanted files from this archive?"
 msgstr "要移除此壓縮檔中不需要的檔案嗎?"
 
-#: templates/archive_scanner.html:1425
+#: templates/archive_scanner.html:1433
 msgid "Cleaned"
 msgstr "已清理"
 
-#: templates/archive_scanner.html:1425
+#: templates/archive_scanner.html:1433
 #, python-brace-format
 msgid "Unwanted files removed: {count}"
 msgstr "已移除不需要的檔案:{count}"
 
-#: templates/archive_scanner.html:1430
+#: templates/archive_scanner.html:1439
 msgid "Failed to clean archive."
 msgstr "無法清理壓縮檔。"
 
-#: templates/archive_scanner.html:1443
+#: templates/archive_scanner.html:1452
 msgid "This will create an ES-DE compatible M3U playlist:"
 msgstr "這會建立與 ES-DE 相容的 M3U 播放清單:"
 
-#: templates/archive_scanner.html:1444
+#: templates/archive_scanner.html:1453
 #, python-brace-format
 msgid "Extract archive to {folder}/ folder"
 msgstr "將壓縮檔解壓縮到 {folder}/ 資料夾"
 
-#: templates/archive_scanner.html:1445
+#: templates/archive_scanner.html:1454
 msgid "Add noload.txt to prevent ES-DE scanning"
 msgstr "加入 noload.txt 以避免 ES-DE 掃描"
 
-#: templates/archive_scanner.html:1446
+#: templates/archive_scanner.html:1455
 #, python-brace-format
 msgid "Create {folder}.m3u playlist file"
 msgstr "建立 {folder}.m3u 播放清單檔案"
 
-#: templates/archive_scanner.html:1447
+#: templates/archive_scanner.html:1456
 msgid "Move original archive to staging folder"
 msgstr "將原始壓縮檔移到暫存資料夾"
 
-#: templates/archive_scanner.html:1448
+#: templates/archive_scanner.html:1457
 msgid "Continue?"
 msgstr "要繼續嗎?"
 
-#: templates/archive_scanner.html:1462
+#: templates/archive_scanner.html:1471
 #, python-brace-format
 msgid "Archive moved to: {path}"
 msgstr "壓縮檔已移到:{path}"
 
-#: templates/archive_scanner.html:1465
+#: templates/archive_scanner.html:1474
 msgid ""
 "The archive holds more than one release. The playlist uses the first; "
 "these disks stay in the folder:"
 msgstr "此壓縮檔包含多個版本。播放清單使用第一個；以下磁碟保留在資料夾中："
 
-#: templates/archive_scanner.html:1469
+#: templates/archive_scanner.html:1478
 msgid "M3U Created"
 msgstr "M3U 已建立"
 
-#: templates/archive_scanner.html:1470
+#: templates/archive_scanner.html:1479
 msgid "Successfully created:"
 msgstr "已成功建立:"
 
-#: templates/archive_scanner.html:1471
+#: templates/archive_scanner.html:1480
 #, python-brace-format
 msgid "M3U: {path}"
 msgstr "M3U:{path}"
 
-#: templates/archive_scanner.html:1472
+#: templates/archive_scanner.html:1481
 #, python-brace-format
 msgid "Folder: {path}"
 msgstr "資料夾:{path}"
 
-#: templates/archive_scanner.html:1473
+#: templates/archive_scanner.html:1482
 #, python-brace-format
 msgid "ROM files: {count}"
 msgstr "ROM 檔案:{count}"
 
-#: templates/archive_scanner.html:1481
+#: templates/archive_scanner.html:1491
 msgid "Failed to create M3U."
 msgstr "無法建立 M3U。"
 
-#: templates/archive_scanner.html:1493 templates/archive_scanner.html:1650
+#: templates/archive_scanner.html:1503 templates/archive_scanner.html:1661
 msgid "No Archives"
 msgstr "沒有壓縮檔"
 
-#: templates/archive_scanner.html:1493
+#: templates/archive_scanner.html:1503
 msgid "No archives with unwanted files to process."
 msgstr "沒有含不需要檔案的壓縮檔可處理。"
 
-#: templates/archive_scanner.html:1497
+#: templates/archive_scanner.html:1507
 #, python-brace-format
 msgid "Archives to remove unwanted files from: {count}. Continue?"
 msgstr "要移除不需要檔案的壓縮檔:{count}。要繼續嗎?"
 
-#: templates/archive_scanner.html:1512
+#: templates/archive_scanner.html:1522
 msgid "Removing Unwanted Files"
 msgstr "正在移除不需要的檔案"
 
-#: templates/archive_scanner.html:1573 templates/archive_scanner.html:1746
+#: templates/archive_scanner.html:1583 templates/archive_scanner.html:1757
 msgid "Batch operation cancelled."
 msgstr "批次作業已取消。"
 
-#: templates/archive_scanner.html:1574 templates/archive_scanner.html:1747
+#: templates/archive_scanner.html:1584 templates/archive_scanner.html:1758
 #, python-brace-format
 msgid "Processed: {done} / {total}"
 msgstr "已處理:{done} / {total}"
 
-#: templates/archive_scanner.html:1575 templates/archive_scanner.html:1580
-#: templates/archive_scanner.html:1748 templates/archive_scanner.html:1754
+#: templates/archive_scanner.html:1585 templates/archive_scanner.html:1590
+#: templates/archive_scanner.html:1759 templates/archive_scanner.html:1765
 #, python-brace-format
 msgid "Success: {count}"
 msgstr "成功:{count}"
 
-#: templates/archive_scanner.html:1576 templates/archive_scanner.html:1581
-#: templates/archive_scanner.html:1749 templates/archive_scanner.html:1755
+#: templates/archive_scanner.html:1586 templates/archive_scanner.html:1591
+#: templates/archive_scanner.html:1760 templates/archive_scanner.html:1766
 #: templates/game_imports.html:597 templates/game_imports.html:867
 #, python-brace-format
 msgid "Failed: {count}"
 msgstr "失敗:{count}"
 
-#: templates/archive_scanner.html:1578 templates/archive_scanner.html:1752
+#: templates/archive_scanner.html:1588 templates/archive_scanner.html:1763
 msgid "Batch Complete"
 msgstr "批次作業完成"
 
-#: templates/archive_scanner.html:1579
+#: templates/archive_scanner.html:1589
 #, python-brace-format
 msgid "Archives cleaned of unwanted files: {count}"
 msgstr "已清除多餘檔案的壓縮檔:{count}"
 
-#: templates/archive_scanner.html:1631 templates/archive_scanner.html:1642
+#: templates/archive_scanner.html:1642 templates/archive_scanner.html:1653
 msgid "Status:"
 msgstr "狀態:"
 
-#: templates/archive_scanner.html:1631
+#: templates/archive_scanner.html:1642
 msgid "Paused..."
 msgstr "已暫停…"
 
-#: templates/archive_scanner.html:1639
+#: templates/archive_scanner.html:1650
 msgid "Cancel Operation"
 msgstr "取消作業"
 
-#: templates/archive_scanner.html:1639
+#: templates/archive_scanner.html:1650
 msgid "Are you sure you want to cancel the batch operation?"
 msgstr "確定要取消批次作業嗎?"
 
-#: templates/archive_scanner.html:1642
+#: templates/archive_scanner.html:1653
 msgid "Cancelling..."
 msgstr "正在取消…"
 
-#: templates/archive_scanner.html:1650
+#: templates/archive_scanner.html:1661
 msgid "No multi-file archives to process."
 msgstr "沒有需要處理的多檔案壓縮檔。"
 
-#: templates/archive_scanner.html:1655
+#: templates/archive_scanner.html:1666
 #, python-brace-format
 msgid "Multi-file archives to give M3U playlists: {count}"
 msgstr "要建立 M3U 播放清單的多檔案壓縮檔:{count}"
 
-#: templates/archive_scanner.html:1656
+#: templates/archive_scanner.html:1667
 msgid "Each archive will be:"
 msgstr "每個壓縮檔將會:"
 
-#: templates/archive_scanner.html:1657
+#: templates/archive_scanner.html:1668
 msgid "Extracted to its own folder"
 msgstr "解壓縮到專屬資料夾"
 
-#: templates/archive_scanner.html:1658
+#: templates/archive_scanner.html:1669
 msgid "Have noload.txt added"
 msgstr "加入 noload.txt"
 
-#: templates/archive_scanner.html:1659
+#: templates/archive_scanner.html:1670
 msgid "Get an M3U playlist created"
 msgstr "建立 M3U 播放清單"
 
-#: templates/archive_scanner.html:1660
+#: templates/archive_scanner.html:1671
 msgid "Have the original archive moved to the staging folder"
 msgstr "將原始壓縮檔移至暫存資料夾"
 
-#: templates/archive_scanner.html:1661
+#: templates/archive_scanner.html:1672
 msgid "This may take a while for large archives."
 msgstr "壓縮檔較大時可能需要一些時間。"
 
-#: templates/archive_scanner.html:1677
+#: templates/archive_scanner.html:1688
 msgid "Creating M3U Playlists"
 msgstr "正在建立 M3U 播放清單"
 
-#: templates/archive_scanner.html:1750 templates/archive_scanner.html:1756
+#: templates/archive_scanner.html:1761 templates/archive_scanner.html:1767
 #, python-brace-format
 msgid "Archives moved to staging: {count}"
 msgstr "已移至暫存區的壓縮檔:{count}"
 
-#: templates/archive_scanner.html:1753
+#: templates/archive_scanner.html:1764
 #, python-brace-format
 msgid "Archives given M3U playlists: {count}"
 msgstr "已建立 M3U 播放清單的壓縮檔:{count}"
 
-#: templates/archive_scanner.html:1757
+#: templates/archive_scanner.html:1768
 msgid "Original archives moved to:"
 msgstr "原始壓縮檔已移至："
 
@@ -7559,7 +7557,7 @@ msgstr "身分"
 msgid "Release"
 msgstr "發行"
 
-#: templates/_modals/edit_modal.html:192 templates/base.html:1001
+#: templates/_modals/edit_modal.html:197 templates/base.html:1001
 #: templates/base.html:1212
 msgid "Technical"
 msgstr "技術資訊"
@@ -7637,7 +7635,7 @@ msgstr "選擇日期"
 msgid "— Select —"
 msgstr "— 選擇 —"
 
-#: templates/_modals/edit_modal.html:95 templates/base.html:1137
+#: templates/_modals/edit_modal.html:100 templates/base.html:1137
 msgid "Sony, Nintendo"
 msgstr "Sony、Nintendo"
 
@@ -7645,67 +7643,67 @@ msgstr "Sony、Nintendo"
 msgid "Naughty Dog, Insomniac"
 msgstr "Naughty Dog、Insomniac"
 
-#: templates/_modals/edit_modal.html:106 templates/base.html:1145
+#: templates/_modals/edit_modal.html:111 templates/base.html:1145
 msgid "Lifetime copies sold on this system, from published sales figures"
 msgstr "在此系統上的累計銷量（依據已公佈的銷售數據）"
 
-#: templates/_modals/edit_modal.html:119 templates/base.html:1157
+#: templates/_modals/edit_modal.html:124 templates/base.html:1157
 msgid "Add genre"
 msgstr "新增類型"
 
-#: templates/_modals/edit_modal.html:120 templates/base.html:1158
+#: templates/_modals/edit_modal.html:125 templates/base.html:1158
 msgid "+ Add genre..."
 msgstr "+ 新增類型…"
 
-#: templates/_modals/edit_modal.html:130 templates/base.html:1165
+#: templates/_modals/edit_modal.html:135 templates/base.html:1165
 msgid "Add play mode"
 msgstr "新增遊玩模式"
 
-#: templates/_modals/edit_modal.html:131 templates/base.html:1166
+#: templates/_modals/edit_modal.html:136 templates/base.html:1166
 msgid "+ Add mode..."
 msgstr "+ 新增模式…"
 
-#: templates/_modals/edit_modal.html:160 templates/base.html:1177
+#: templates/_modals/edit_modal.html:165 templates/base.html:1177
 msgid "Add game structure"
 msgstr "新增遊戲結構"
 
-#: templates/_modals/edit_modal.html:161 templates/base.html:1178
+#: templates/_modals/edit_modal.html:166 templates/base.html:1178
 msgid "+ Add structure..."
 msgstr "+ 新增結構……"
 
-#: templates/_modals/edit_modal.html:171 templates/base.html:1185
+#: templates/_modals/edit_modal.html:176 templates/base.html:1185
 msgid "Add perspective"
 msgstr "新增視角"
 
-#: templates/_modals/edit_modal.html:172 templates/base.html:1186
+#: templates/_modals/edit_modal.html:177 templates/base.html:1186
 msgid "+ Add perspective..."
 msgstr "+ 新增視角…"
 
-#: templates/_modals/edit_modal.html:182 templates/base.html:1193
+#: templates/_modals/edit_modal.html:187 templates/base.html:1193
 msgid "Add dimension"
 msgstr "新增維度"
 
-#: templates/_modals/edit_modal.html:183 templates/base.html:1194
+#: templates/_modals/edit_modal.html:188 templates/base.html:1194
 msgid "+ Add dimension..."
 msgstr "+ 新增維度……"
 
-#: templates/_modals/edit_modal.html:141 templates/base.html:1198
+#: templates/_modals/edit_modal.html:146 templates/base.html:1198
 msgid "Campaign Mode"
 msgstr "戰役模式"
 
-#: templates/_modals/edit_modal.html:145 templates/base.html:1201
+#: templates/_modals/edit_modal.html:150 templates/base.html:1201
 msgid "Toggle campaign mode"
 msgstr "切換戰役模式"
 
-#: templates/_modals/edit_modal.html:199 templates/base.html:1219
+#: templates/_modals/edit_modal.html:204 templates/base.html:1219
 msgid "Add controller"
 msgstr "新增手把"
 
-#: templates/_modals/edit_modal.html:200 templates/base.html:1220
+#: templates/_modals/edit_modal.html:205 templates/base.html:1220
 msgid "+ Add controller..."
 msgstr "+ 新增手把……"
 
-#: templates/_modals/edit_modal.html:204 templates/base.html:1222
+#: templates/_modals/edit_modal.html:209 templates/base.html:1222
 msgid "Custom controller name"
 msgstr "自訂手把名稱"
 
@@ -7713,15 +7711,15 @@ msgstr "自訂手把名稱"
 msgid "Or type custom..."
 msgstr "或輸入自訂…"
 
-#: templates/_modals/edit_modal.html:215 templates/base.html:1229
+#: templates/_modals/edit_modal.html:220 templates/base.html:1229
 msgid "Add save type"
 msgstr "新增存檔類型"
 
-#: templates/_modals/edit_modal.html:216 templates/base.html:1230
+#: templates/_modals/edit_modal.html:221 templates/base.html:1230
 msgid "+ Add save type..."
 msgstr "+ 新增存檔類型……"
 
-#: templates/_modals/edit_modal.html:225 templates/base.html:1244
+#: templates/_modals/edit_modal.html:230 templates/base.html:1244
 msgid "Toggle platform exclusivity"
 msgstr "切換平台獨佔"
 
@@ -7729,129 +7727,129 @@ msgstr "切換平台獨佔"
 msgid "Xbox 360, PC, Switch"
 msgstr "Xbox 360、PC、Switch"
 
-#: templates/_modals/edit_modal.html:241
+#: templates/_modals/edit_modal.html:246
 #: templates/_settings_tabs/library.html:118 templates/base.html:1253
 msgid "ESRB (North America)"
 msgstr "ESRB（北美）"
 
-#: templates/_modals/edit_modal.html:243 templates/_modals/edit_modal.html:256
-#: templates/_modals/edit_modal.html:267 templates/_modals/edit_modal.html:278
-#: templates/_modals/edit_modal.html:289 templates/_modals/edit_modal.html:300
-#: templates/_modals/edit_modal.html:314 templates/_modals/edit_modal.html:324
-#: templates/_modals/edit_modal.html:336 templates/base.html:1255
+#: templates/_modals/edit_modal.html:248 templates/_modals/edit_modal.html:261
+#: templates/_modals/edit_modal.html:272 templates/_modals/edit_modal.html:283
+#: templates/_modals/edit_modal.html:294 templates/_modals/edit_modal.html:305
+#: templates/_modals/edit_modal.html:319 templates/_modals/edit_modal.html:329
+#: templates/_modals/edit_modal.html:341 templates/base.html:1255
 #: templates/base.html:1268 templates/base.html:1279 templates/base.html:1290
 #: templates/base.html:1301 templates/base.html:1312 templates/base.html:1326
 #: templates/base.html:1336 templates/base.html:1348
 msgid "-- None --"
 msgstr "-- 無 --"
 
-#: templates/_modals/edit_modal.html:244 templates/base.html:1256
+#: templates/_modals/edit_modal.html:249 templates/base.html:1256
 msgid "EC - Early Childhood"
 msgstr "EC - 幼兒"
 
-#: templates/_modals/edit_modal.html:249 templates/base.html:1261
+#: templates/_modals/edit_modal.html:254 templates/base.html:1261
 msgid "AO - Adults Only"
 msgstr "AO - 僅限成人"
 
-#: templates/_modals/edit_modal.html:250 templates/base.html:1262
+#: templates/_modals/edit_modal.html:255 templates/base.html:1262
 msgid "RP - Rating Pending"
 msgstr "RP - 分級待定"
 
-#: templates/_modals/edit_modal.html:254
+#: templates/_modals/edit_modal.html:259
 #: templates/_settings_tabs/library.html:119 templates/base.html:1266
 msgid "PEGI (Europe)"
 msgstr "PEGI（歐洲）"
 
-#: templates/_modals/edit_modal.html:265
+#: templates/_modals/edit_modal.html:270
 #: templates/_settings_tabs/library.html:120 templates/base.html:1277
 msgid "CERO (Japan)"
 msgstr "CERO（日本）"
 
-#: templates/_modals/edit_modal.html:268 templates/_modals/edit_modal.html:301
+#: templates/_modals/edit_modal.html:273 templates/_modals/edit_modal.html:306
 #: templates/base.html:1280 templates/base.html:1313
 msgid "A - All Ages"
 msgstr "A - 全年齡"
 
-#: templates/_modals/edit_modal.html:269 templates/base.html:1281
+#: templates/_modals/edit_modal.html:274 templates/base.html:1281
 msgid "B - Ages 12+"
 msgstr "B - 12 歲以上"
 
-#: templates/_modals/edit_modal.html:270 templates/base.html:1282
+#: templates/_modals/edit_modal.html:275 templates/base.html:1282
 msgid "C - Ages 15+"
 msgstr "C - 15 歲以上"
 
-#: templates/_modals/edit_modal.html:271 templates/base.html:1283
+#: templates/_modals/edit_modal.html:276 templates/base.html:1283
 msgid "D - Ages 17+"
 msgstr "D - 17 歲以上"
 
-#: templates/_modals/edit_modal.html:272 templates/base.html:1284
+#: templates/_modals/edit_modal.html:277 templates/base.html:1284
 msgid "Z - Ages 18+"
 msgstr "Z - 18 歲以上"
 
-#: templates/_modals/edit_modal.html:276
+#: templates/_modals/edit_modal.html:281
 #: templates/_settings_tabs/library.html:121 templates/base.html:1288
 msgid "USK (Germany)"
 msgstr "USK（德國）"
 
-#: templates/_modals/edit_modal.html:287
+#: templates/_modals/edit_modal.html:292
 #: templates/_settings_tabs/library.html:122 templates/base.html:1299
 msgid "ACB (Australia)"
 msgstr "ACB（澳洲）"
 
-#: templates/_modals/edit_modal.html:290 templates/base.html:1302
+#: templates/_modals/edit_modal.html:295 templates/base.html:1302
 msgid "G - General"
 msgstr "G - 普遍級"
 
-#: templates/_modals/edit_modal.html:291 templates/_modals/edit_modal.html:302
+#: templates/_modals/edit_modal.html:296 templates/_modals/edit_modal.html:307
 #: templates/base.html:1303
 msgid "PG - Parental Guidance"
 msgstr "PG - 建議家長指導"
 
-#: templates/_modals/edit_modal.html:293 templates/base.html:1305
+#: templates/_modals/edit_modal.html:298 templates/base.html:1305
 msgid "MA15+ - Restricted"
 msgstr "MA15+ - 限制級"
 
-#: templates/_modals/edit_modal.html:294 templates/base.html:1306
+#: templates/_modals/edit_modal.html:299 templates/base.html:1306
 msgid "R18+ - Restricted"
 msgstr "R18+ - 限制級"
 
-#: templates/_modals/edit_modal.html:298
+#: templates/_modals/edit_modal.html:303
 #: templates/_settings_tabs/library.html:123 templates/base.html:1310
 msgid "FPB (South Africa)"
 msgstr "FPB（南非）"
 
-#: templates/_modals/edit_modal.html:312
+#: templates/_modals/edit_modal.html:317
 #: templates/_settings_tabs/library.html:124 templates/base.html:1324
 msgid "GRAC (South Korea)"
 msgstr "GRAC（韓國）"
 
-#: templates/_modals/edit_modal.html:315 templates/base.html:1327
+#: templates/_modals/edit_modal.html:320 templates/base.html:1327
 msgid "ALL - All Ages"
 msgstr "ALL - 全年齡"
 
-#: templates/_modals/edit_modal.html:322
+#: templates/_modals/edit_modal.html:327
 #: templates/_settings_tabs/library.html:125 templates/base.html:1334
 msgid "ClassInd (Brazil)"
 msgstr "ClassInd（巴西）"
 
-#: templates/_modals/edit_modal.html:325 templates/base.html:1337
+#: templates/_modals/edit_modal.html:330 templates/base.html:1337
 msgid "L - General"
 msgstr "L - 大眾級"
 
-#: templates/_modals/edit_modal.html:334
+#: templates/_modals/edit_modal.html:339
 #: templates/_settings_tabs/library.html:126 templates/base.html:1346
 msgid "CADPA (China)"
 msgstr "CADPA（中國）"
 
-#: templates/_modals/edit_modal.html:337 templates/base.html:1349
+#: templates/_modals/edit_modal.html:342 templates/base.html:1349
 msgid "8+ - Ages 8 and up"
 msgstr "8+ - 8 歲以上"
 
-#: templates/_modals/edit_modal.html:338 templates/base.html:1350
+#: templates/_modals/edit_modal.html:343 templates/base.html:1350
 msgid "12+ - Ages 12 and up"
 msgstr "12+ - 12 歲以上"
 
-#: templates/_modals/edit_modal.html:339 templates/base.html:1351
+#: templates/_modals/edit_modal.html:344 templates/base.html:1351
 msgid "16+ - Ages 16 and up"
 msgstr "16+ - 16 歲以上"
 
@@ -8936,14 +8934,20 @@ msgstr ""
 "\n"
 "此操作無法復原!"
 
-#: templates/duplicate_finder.html:587
-msgid "Files Deleted"
-msgstr "檔案已刪除"
-
-#: templates/duplicate_finder.html:587
+#: templates/duplicate_finder.html:588
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "已刪除檔案:{deleted}。釋出空間:{size}"
+
+#: templates/duplicate_finder.html:591 templates/screenshot_dedup.html:648
+#: templates/settings.html:3070
+#, python-brace-format
+msgid "{count} files could not be deleted."
+msgstr "有 {count} 個檔案無法刪除。"
+
+#: templates/duplicate_finder.html:594
+msgid "Files Deleted"
+msgstr "檔案已刪除"
 
 #: templates/_settings_tabs/account.html:254
 #: templates/_settings_tabs/account.html:276
@@ -8953,7 +8957,7 @@ msgstr "更改密碼"
 
 #: templates/force_change_password.html:13
 msgid "Please choose a new password of your own before continuing."
-msgstr ""
+msgstr "繼續之前，請設定你自己的新密碼。"
 
 #: templates/_settings_tabs/account.html:265
 #: templates/force_change_password.html:20
@@ -9517,9 +9521,8 @@ msgid ""
 msgstr "要清除所有中繼資料(包括封面、螢幕截圖和影片)嗎?此操作無法復原。"
 
 #: templates/game_detail.html:4399
-#, fuzzy
 msgid "Saved emulator"
-msgstr "編輯模擬器"
+msgstr "已儲存的模擬器"
 
 #: templates/game_detail.html:4879
 msgid "Delete Game"
@@ -12026,12 +12029,12 @@ msgstr ""
 "\n"
 "檔案將從磁碟移除,資料庫中的參照也會更新。此操作無法復原。"
 
-#: templates/screenshot_dedup.html:644
+#: templates/screenshot_dedup.html:643
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}. Games updated: {updated}"
 msgstr "已刪除檔案:{deleted}。釋出空間:{size}。已更新遊戲:{updated}"
 
-#: templates/screenshot_dedup.html:654
+#: templates/screenshot_dedup.html:657
 #, python-brace-format
 msgid "Failed to delete: {error}"
 msgstr "刪除失敗:{error}"
@@ -12896,11 +12899,6 @@ msgstr "已刪除 {count} 個孤立檔案。"
 msgid "Freed {size} MB of disk space."
 msgstr "已釋放 {size} MB 磁碟空間。"
 
-#: templates/settings.html:3070
-#, python-brace-format
-msgid "{count} files could not be deleted."
-msgstr "有 {count} 個檔案無法刪除。"
-
 #: templates/settings.html:3078
 msgid "Failed to delete files"
 msgstr "刪除檔案失敗"
@@ -13086,123 +13084,123 @@ msgstr "無法載入記錄檔"
 msgid "Error loading log file: {error}"
 msgstr "載入記錄檔時發生錯誤:{error}"
 
-#: templates/settings.html:3670
+#: templates/settings.html:3673
 msgid "Failed to delete log file"
 msgstr "無法刪除記錄檔"
 
-#: templates/settings.html:3673
+#: templates/settings.html:3676
 #, python-brace-format
 msgid "Error deleting log file: {error}"
 msgstr "刪除記錄檔時發生錯誤:{error}"
 
-#: templates/settings.html:3679
+#: templates/settings.html:3682
 msgid "Clear Old Logs"
 msgstr "清除舊記錄"
 
-#: templates/settings.html:3679
+#: templates/settings.html:3682
 msgid "This will delete all log files older than 5 days. Continue?"
 msgstr "這會刪除所有超過 5 天的記錄檔。要繼續嗎?"
 
-#: templates/settings.html:3685
+#: templates/settings.html:3688
 #, python-brace-format
 msgid "Old log files removed: {count}"
 msgstr "已移除的舊記錄檔:{count}"
 
-#: templates/settings.html:3688
+#: templates/settings.html:3691
 msgid "Failed to clear old logs"
 msgstr "無法清除舊記錄"
 
-#: templates/settings.html:3691
+#: templates/settings.html:3694
 #, python-brace-format
 msgid "Error clearing old logs: {error}"
 msgstr "清除舊記錄時發生錯誤:{error}"
 
-#: templates/settings.html:3736
+#: templates/settings.html:3739
 msgid "Token extracted from the pasted page"
 msgstr "已從貼上的頁面擷取權杖"
 
-#: templates/settings.html:3738
+#: templates/settings.html:3741
 msgid "Token detected"
 msgstr "已偵測到權杖"
 
-#: templates/settings.html:3740
+#: templates/settings.html:3743
 msgid "Could not detect a valid NPSSO token"
 msgstr "無法偵測到有效的 NPSSO 權杖"
 
-#: templates/settings.html:3752
+#: templates/settings.html:3755
 msgid "Now press Ctrl+V to paste."
 msgstr "現在請按 Ctrl+V 貼上。"
 
-#: templates/settings.html:3760 templates/settings.html:3840
+#: templates/settings.html:3763 templates/settings.html:3843
 msgid "Saving and connecting..."
 msgstr "正在儲存並連線..."
 
-#: templates/settings.html:3771 templates/settings.html:3849
+#: templates/settings.html:3774 templates/settings.html:3852
 #, python-format
 msgid "Connected as %(name)s"
 msgstr "已連線為 %(name)s"
 
-#: templates/settings.html:3779 templates/settings.html:3853
+#: templates/settings.html:3782 templates/settings.html:3856
 msgid "Connection failed"
 msgstr "連線失敗"
 
-#: templates/settings.html:3781 templates/settings.html:3856
+#: templates/settings.html:3784 templates/settings.html:3859
 #, python-format
 msgid "Error: %(msg)s"
 msgstr "錯誤:%(msg)s"
 
-#: templates/settings.html:3798
+#: templates/settings.html:3801
 #, python-format
 msgid ""
 "Sony refused your saved NPSSO token on %(date)s. Get a new one with the "
 "steps below."
 msgstr "Sony 已在 %(date)s 拒絕你儲存的 NPSSO 權杖。請依照下方步驟取得新的權杖。"
 
-#: templates/settings.html:3801
+#: templates/settings.html:3804
 msgid ""
 "Connected to PSN. RetroDB keeps the sign-in going by itself. You need a "
 "new token only if Sony refuses this one."
 msgstr "已連線到 PSN。RetroDB 會自動維持登入狀態。只有在 Sony 拒絕此權杖時,你才需要新的權杖。"
 
-#: templates/settings.html:3830
+#: templates/settings.html:3833
 #, python-format
 msgid "Key saved. Connected as %(name)s."
 msgstr "金鑰已儲存。已連線為 %(name)s。"
 
-#: templates/settings.html:3831
+#: templates/settings.html:3834
 msgid "No key saved."
 msgstr "尚未儲存金鑰。"
 
-#: templates/settings.html:3861
+#: templates/settings.html:3864
 msgid "Remove Xbox key"
 msgstr "移除 Xbox 金鑰"
 
-#: templates/settings.html:3861
+#: templates/settings.html:3864
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "要移除你的 OpenXBL 金鑰嗎？已匯入的遊戲和成就會保留。"
 
-#: templates/settings.html:3866
+#: templates/settings.html:3869
 msgid "Could not remove the Xbox key."
 msgstr "無法移除 Xbox 金鑰。"
 
-#: templates/settings.html:3954 templates/settings.html:4001
+#: templates/settings.html:3957 templates/settings.html:4004
 msgid "Avatar updated!"
 msgstr "大頭貼已更新!"
 
-#: templates/settings.html:3959
+#: templates/settings.html:3962
 #, python-brace-format
 msgid "Upload failed: {error}"
 msgstr "上傳失敗:{error}"
 
-#: templates/settings.html:3976
+#: templates/settings.html:3979
 msgid "Avatar removed"
 msgstr "大頭貼已移除"
 
-#: templates/settings.html:3978 templates/settings.html:3981
+#: templates/settings.html:3981 templates/settings.html:3984
 msgid "Failed to remove avatar"
 msgstr "無法移除大頭貼"
 
-#: templates/settings.html:4003 templates/settings.html:4006
+#: templates/settings.html:4006 templates/settings.html:4009
 msgid "Failed to save avatar"
 msgstr "無法儲存大頭貼"
 
@@ -14605,228 +14603,228 @@ msgstr "發行資訊"
 msgid "Format: YYYY-MM-DD, or the year alone (e.g., 1996-09-29 or 1996)"
 msgstr "格式：YYYY-MM-DD，或只填年份（例如 1996-09-29 或 1996）"
 
-#: templates/_modals/edit_modal.html:96
+#: templates/_modals/edit_modal.html:101
 msgid "Comma-separated for multiple publishers"
 msgstr "多個發行商請用逗號分隔"
 
-#: templates/_modals/edit_modal.html:100
+#: templates/_modals/edit_modal.html:105
 msgid "Naughty Dog, Insomniac Games"
 msgstr "Naughty Dog, Insomniac Games"
 
-#: templates/_modals/edit_modal.html:101
+#: templates/_modals/edit_modal.html:106
 msgid "Comma-separated for multiple developers"
 msgstr "多個開發商用逗號分隔"
 
-#: templates/_modals/edit_modal.html:123
+#: templates/_modals/edit_modal.html:128
 msgid "Click × to remove, use dropdown to add genres"
 msgstr "點擊 × 移除，使用下拉選單新增類型"
 
-#: templates/_modals/edit_modal.html:134
+#: templates/_modals/edit_modal.html:139
 msgid "Click × to remove, use dropdown to add play modes"
 msgstr "點擊 × 移除，使用下拉選單新增遊戲模式"
 
-#: templates/_modals/edit_modal.html:151
+#: templates/_modals/edit_modal.html:156
 msgid "Does this game have a story campaign?"
 msgstr "這個遊戲有劇情戰役嗎？"
 
-#: templates/_modals/edit_modal.html:164
+#: templates/_modals/edit_modal.html:169
 msgid "Linear, Open World, Level-based, etc."
 msgstr "線性、開放世界、關卡制等"
 
-#: templates/_modals/edit_modal.html:175
+#: templates/_modals/edit_modal.html:180
 msgid "First-Person, Third-Person, Side-Scroller, etc."
 msgstr "第一人稱、第三人稱、橫向捲軸等"
 
-#: templates/_modals/edit_modal.html:186
+#: templates/_modals/edit_modal.html:191
 msgid "2D, 2.5D, 3D, VR, etc."
 msgstr "2D、2.5D、3D、VR 等"
 
-#: templates/_modals/edit_modal.html:205
+#: templates/_modals/edit_modal.html:210
 msgid "Or type custom and press Enter"
 msgstr "或輸入自訂內容並按 Enter"
 
-#: templates/_modals/edit_modal.html:208
+#: templates/_modals/edit_modal.html:213
 msgid "Click ✕ to remove, use dropdown or type custom"
 msgstr "點擊 ✕ 可移除，使用下拉選單或手動輸入"
 
-#: templates/_modals/edit_modal.html:219
+#: templates/_modals/edit_modal.html:224
 msgid "Click × to remove, use dropdown to add save types"
 msgstr "點擊 × 移除，使用下拉選單新增存檔類型"
 
-#: templates/_modals/edit_modal.html:230
+#: templates/_modals/edit_modal.html:235
 msgid "Xbox 360, PC, Nintendo Switch"
 msgstr "Xbox 360、PC、Nintendo Switch"
 
-#: templates/_modals/edit_modal.html:231
+#: templates/_modals/edit_modal.html:236
 msgid "Other systems this game was released on"
 msgstr "此遊戲發行的其他系統"
 
-#: templates/_modals/edit_modal.html:238
+#: templates/_modals/edit_modal.html:243
 msgid "Empty ratings are auto-filled by cross-mapping from any available rating"
 msgstr "空白分級會透過從任一可用分級交叉映射來自動填充"
 
-#: templates/_modals/edit_modal.html:354
+#: templates/_modals/edit_modal.html:359
 msgid "Custom Images"
 msgstr "自訂圖片"
 
-#: templates/_modals/edit_modal.html:357
+#: templates/_modals/edit_modal.html:362
 msgid "Custom Boxart (2D)"
 msgstr "自訂封面（2D）"
 
-#: templates/_modals/edit_modal.html:360 templates/_modals/edit_modal.html:372
-#: templates/_modals/edit_modal.html:410 templates/_modals/edit_modal.html:421
-#: templates/_modals/edit_modal.html:432 templates/_modals/edit_modal.html:457
+#: templates/_modals/edit_modal.html:365 templates/_modals/edit_modal.html:377
+#: templates/_modals/edit_modal.html:415 templates/_modals/edit_modal.html:426
+#: templates/_modals/edit_modal.html:437 templates/_modals/edit_modal.html:462
 #, python-format
 msgid "Current: %(filename)s"
 msgstr "目前：%(filename)s"
 
-#: templates/_modals/edit_modal.html:361 templates/_modals/edit_modal.html:362
+#: templates/_modals/edit_modal.html:366 templates/_modals/edit_modal.html:367
 msgid "Delete Boxart"
 msgstr "刪除封面"
 
-#: templates/_modals/edit_modal.html:361
+#: templates/_modals/edit_modal.html:366
 msgid "Delete boxart? You can re-scrape to get a new one."
 msgstr "刪除封面?你可以重新抓取來取得新的封面。"
 
-#: templates/_modals/edit_modal.html:368
+#: templates/_modals/edit_modal.html:373
 msgid "Custom 3D Boxart"
 msgstr "自訂 3D 封面"
 
-#: templates/_modals/edit_modal.html:370
+#: templates/_modals/edit_modal.html:375
 msgid "One flat picture of the box."
 msgstr "包裝盒的一張平面圖片。"
 
-#: templates/_modals/edit_modal.html:373 templates/_modals/edit_modal.html:374
+#: templates/_modals/edit_modal.html:378 templates/_modals/edit_modal.html:379
 msgid "Delete 3D Boxart"
 msgstr "刪除 3D 封面"
 
-#: templates/_modals/edit_modal.html:373
+#: templates/_modals/edit_modal.html:378
 msgid "Delete 3D boxart? You can re-scrape to get a new one."
 msgstr "刪除 3D 封面?你可以重新抓取來取得新的封面。"
 
-#: templates/_modals/edit_modal.html:383
+#: templates/_modals/edit_modal.html:388
 msgid "3D box from Slipcase"
 msgstr "來自 Slipcase 的 3D 包裝盒"
 
-#: templates/_modals/edit_modal.html:385
+#: templates/_modals/edit_modal.html:390
 msgid "Import 3D box"
 msgstr "匯入 3D 包裝盒"
 
-#: templates/_modals/edit_modal.html:389
+#: templates/_modals/edit_modal.html:394
 msgid "This saves straight away, without Save Changes."
 msgstr "無需按「儲存變更」，會立即儲存。"
 
-#: templates/_modals/edit_modal.html:396
+#: templates/_modals/edit_modal.html:401
 msgid "3D box case"
 msgstr "3D 包裝盒盒型"
 
-#: templates/_modals/edit_modal.html:398
+#: templates/_modals/edit_modal.html:403
 msgid "Automatic"
 msgstr "自動"
 
-#: templates/_modals/edit_modal.html:403
+#: templates/_modals/edit_modal.html:408
 msgid ""
 "The case a 3D box built from the scans is drawn on. Automatic picks it "
 "from the console, region, discs and edition. A box imported from Slipcase"
 " keeps its own."
 msgstr "用於繪製根據掃描圖建立的 3D 包裝盒的盒型。「自動」會依主機、地區、光碟和版本來選擇。從 Slipcase 匯入的包裝盒保留其自身的盒型。"
 
-#: templates/_modals/edit_modal.html:407
+#: templates/_modals/edit_modal.html:412
 msgid "Custom Fanart"
 msgstr "自訂同人圖"
 
-#: templates/_modals/edit_modal.html:411 templates/_modals/edit_modal.html:412
+#: templates/_modals/edit_modal.html:416 templates/_modals/edit_modal.html:417
 msgid "Delete Fanart"
 msgstr "刪除同人圖"
 
-#: templates/_modals/edit_modal.html:411
+#: templates/_modals/edit_modal.html:416
 msgid "Delete fanart? You can re-scrape to get a new one."
 msgstr "刪除同人圖?你可以重新抓取來取得新的同人圖。"
 
-#: templates/_modals/edit_modal.html:418
+#: templates/_modals/edit_modal.html:423
 msgid "Custom Logo"
 msgstr "自訂標誌"
 
-#: templates/_modals/edit_modal.html:422 templates/_modals/edit_modal.html:423
+#: templates/_modals/edit_modal.html:427 templates/_modals/edit_modal.html:428
 msgid "Delete Logo"
 msgstr "刪除標誌"
 
-#: templates/_modals/edit_modal.html:422
+#: templates/_modals/edit_modal.html:427
 msgid "Delete the logo? You can re-scrape to get a new one."
 msgstr "刪除標誌?你可以重新抓取來取得新的標誌。"
 
-#: templates/_modals/edit_modal.html:429
+#: templates/_modals/edit_modal.html:434
 msgid "Custom Box Back"
 msgstr "自訂盒背"
 
-#: templates/_modals/edit_modal.html:433 templates/_modals/edit_modal.html:434
+#: templates/_modals/edit_modal.html:438 templates/_modals/edit_modal.html:439
 msgid "Delete Box Back"
 msgstr "刪除盒背"
 
-#: templates/_modals/edit_modal.html:433
+#: templates/_modals/edit_modal.html:438
 msgid "Delete the back of the box? You can re-scrape to get a new one."
 msgstr "刪除盒子背面?你可以重新抓取來取得新的圖片。"
 
-#: templates/_modals/edit_modal.html:440
+#: templates/_modals/edit_modal.html:445
 msgid "Add Screenshots"
 msgstr "新增螢幕截圖"
 
-#: templates/_modals/edit_modal.html:442
+#: templates/_modals/edit_modal.html:447
 msgid "Hold Ctrl/Cmd to select multiple files"
 msgstr "按住 Ctrl/Cmd 可選擇多個檔案"
 
-#: templates/_modals/edit_modal.html:444
+#: templates/_modals/edit_modal.html:449
 #, python-format
 msgid "Current: %(count)s screenshots"
 msgstr "目前：%(count)s 張螢幕截圖"
 
-#: templates/_modals/edit_modal.html:451
+#: templates/_modals/edit_modal.html:456
 msgid "Video / Trailer"
 msgstr "影片 / 預告片"
 
-#: templates/_modals/edit_modal.html:453
+#: templates/_modals/edit_modal.html:458
 msgid "Video File"
 msgstr "影片檔案"
 
-#: templates/_modals/edit_modal.html:455
+#: templates/_modals/edit_modal.html:460
 msgid "Supported formats: MP4, WebM, OGG"
 msgstr "支援的格式：MP4、WebM、OGG"
 
-#: templates/_modals/edit_modal.html:458 templates/_modals/edit_modal.html:459
+#: templates/_modals/edit_modal.html:463 templates/_modals/edit_modal.html:464
 msgid "Remove Video"
 msgstr "移除影片"
 
-#: templates/_modals/edit_modal.html:458
+#: templates/_modals/edit_modal.html:463
 msgid "Remove video? You can upload a new one later."
 msgstr "移除影片?你之後可以再上傳新的影片。"
 
-#: templates/_modals/edit_modal.html:469
+#: templates/_modals/edit_modal.html:474
 msgid "Launch"
 msgstr "啟動"
 
-#: templates/_modals/edit_modal.html:471
+#: templates/_modals/edit_modal.html:476
 msgid "Emulator override"
 msgstr "模擬器覆蓋"
 
-#: templates/_modals/edit_modal.html:473
+#: templates/_modals/edit_modal.html:478
 msgid "(use system default)"
 msgstr "（使用系統預設）"
 
-#: templates/_modals/edit_modal.html:475
+#: templates/_modals/edit_modal.html:480
 msgid ""
 "Pick a specific emulator for this game.  Leave blank to use the per-"
 "system default."
 msgstr "為此遊戲選擇特定的模擬器。留空則使用各系統的預設設定。"
 
-#: templates/_modals/edit_modal.html:479
+#: templates/_modals/edit_modal.html:484
 msgid "Custom launch args"
 msgstr "自訂啟動參數"
 
-#: templates/_modals/edit_modal.html:480
+#: templates/_modals/edit_modal.html:485
 msgid "e.g.  --renderer vulkan"
 msgstr "例如  --renderer vulkan"
 
-#: templates/_modals/edit_modal.html:481
+#: templates/_modals/edit_modal.html:486
 msgid ""
 "Added after the emulator's command-line options. Put quotes around a "
 "value that contains spaces."

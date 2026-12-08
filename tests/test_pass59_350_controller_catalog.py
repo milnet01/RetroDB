@@ -112,10 +112,11 @@ def test_the_editors_routes_mark_edits_and_deletions():
     assert 'edited = 1' in src
     assert 'INSERT OR IGNORE INTO controllers_removed' in src
     museum = read_source('routes/museum.py')
-    # A new photo (fetched, uploaded, or shared from a same-named item) drops
-    # the old credit; the same photo with its background removed keeps it.
-    assert museum.count('photo_credit = NULL, edited = 1') == 3
-    assert museum.count('SET image = ?, edited = 1') == 1
+    # A new photo (fetched or uploaded) drops the old credit; the same photo
+    # with its background removed keeps it, and sharing to a same-named item
+    # copies the source's credit (PASS-59-372).
+    assert museum.count('photo_credit = NULL, edited = 1') == 2
+    assert museum.count('SET image = ?, edited = 1') == 2
 
 
 def test_the_shipped_catalogue_is_consistent():

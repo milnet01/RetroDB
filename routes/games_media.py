@@ -128,7 +128,14 @@ def api_rename_rom(game_id):
         logger.error(f"Failed to rename ROM file: {e}")
         return error(_('Failed to rename file'), 500)
 
-    execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
+    # PASS-59-370 — a game left naming the old file is deleted by Clean
+    # Missing ROMs, so a rename the database refuses is undone.
+    try:
+        execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
+    except Exception as e:
+        logger.error(f"Rename of {old_path} undone, the database refused it: {e}")
+        rename_disc(new_path, old_path)
+        return error(_('Failed to rename file'), 500)
 
     return success(
         new_path=new_path,
@@ -172,8 +179,9 @@ def api_delete_screenshot(game_id):
     if os.path.exists(screenshot_path):
         # PASS-59-222 — no later scrape brings this picture back.
         remember_removed(game_id, screenshot_path)
-        os.remove(screenshot_path)
-        logger.info(f"Deleted screenshot file: {screenshot_to_delete}")
+        # PASS-59-370 — a file another game or a wishlist item names stays.
+        if delete_unshared_media({'screenshots': screenshot_to_delete}, box_faces=False):
+            logger.info(f"Deleted screenshot file: {screenshot_to_delete}")
 
     return success(
         remaining=len(screenshots),

@@ -963,6 +963,10 @@ def api_psn_import():
             if row['psn_npwr_id']:
                 existing_psn_ids.setdefault(row['psn_npwr_id'], row['id'])
             existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
+        # Trophies this user linked to a game by hand already have their game.
+        hand_linked = {row['npwr_id'] for row in c.execute(
+            "SELECT npwr_id FROM psn_games WHERE user_id = ? AND link_set_by_hand = 1 "
+            "AND linked_game_id IS NOT NULL", (g.user['id'],)).fetchall()}
 
         for game in selected_games:
             try:
@@ -983,6 +987,9 @@ def api_psn_import():
                 # Check duplicates
                 if npwr_id in existing_psn_ids:
                     link_trophies(npwr_id, existing_psn_ids[npwr_id])
+                    skipped += 1
+                    continue
+                if npwr_id in hand_linked:
                     skipped += 1
                     continue
                 match = existing_norm.get((normalize_title(title), system_id))
@@ -1016,11 +1023,7 @@ def api_psn_import():
                 # Pass 31.1 — scope by user so user B's import can't
                 # inadvertently repoint user A's trophy row to a new game.
                 new_game_id = c.lastrowid
-                c.execute(
-                    "UPDATE psn_games SET linked_game_id = ?, link_set_by_hand = 1 "
-                    "WHERE npwr_id = ? AND user_id = ?",
-                    (new_game_id, npwr_id, g.user['id'])
-                )
+                link_trophies(npwr_id, new_game_id)
 
                 imported += 1
                 existing_psn_ids[npwr_id] = new_game_id

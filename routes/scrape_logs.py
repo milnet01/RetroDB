@@ -167,6 +167,13 @@ def api_delete_log(filename):
         if not os.path.exists(filepath):
             return error(_('Log file not found'), 404)
 
+        # Today's file is open for writing: emptied, not unlinked, so the
+        # lines logged after it still land in it (PASS-59-373).
+        today = {os.path.abspath(log_manager.get_log_filename(c))
+                 for c in log_manager.LOGGER_CATEGORIES}
+        if os.path.abspath(filepath) in today:
+            open(filepath, 'w').close()
+            return success(message=f'Cleared {filename}', cleared=True)
         os.remove(filepath)
         return success(message=f'Deleted {filename}')
     except Exception as e:

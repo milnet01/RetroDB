@@ -26,6 +26,7 @@ import json
 import logging
 import os
 import queue
+import signal
 import subprocess
 import sys
 import threading
@@ -122,9 +123,12 @@ class _Remote:
                 except OSError:
                     pass
         flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)   # Windows: no console
+        # Its own session on POSIX, so a Ctrl-C in the server's terminal does
+        # not reach it: it exits when the server's end of its stdin closes.
         self._proc = subprocess.Popen(
             self._argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL, creationflags=flags)
+            stderr=subprocess.DEVNULL, creationflags=flags,
+            start_new_session=os.name == 'posix')
         # Collect its exit status as soon as it ends, idle or not, so it
         # does not linger as a zombie until the next upscale.
         threading.Thread(target=self._proc.wait, daemon=True,
@@ -284,6 +288,9 @@ def serve(handle, log_name=_LOG_NAME):
     replies = _replies = os.fdopen(os.dup(1), 'wb')   # the pipe, before fd 1 moves
     requests = os.fdopen(os.dup(0), 'rb')
     _log_to_file(log_name)
+    # A Ctrl-C ends it through os._exit too (see the end of this function).
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGINT, lambda *_a: os._exit(0))
 
     inbox = queue.Queue()
 

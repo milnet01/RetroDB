@@ -615,6 +615,13 @@ class PSNRefreshJob:
         except (requests.RequestException, OSError, ValueError) as e:
             logger.warning(f"Failed to fetch trophy group names for {npwr_id}: {e}")
 
+        # Names stored now, which may be a person's (a read, so no write lock).
+        from routes.trophies import trophy_group_name
+        stored_names = {r['group_id']: r['group_name'] for r in conn.execute(
+            "SELECT DISTINCT group_id, group_name FROM psn_trophies "
+            "WHERE psn_game_id = ? AND group_id != 'default'", (psn_game['id'],))}
+        made_up_names = {}
+
         # Process each trophy: download icons + prepare DB params (network I/O + CPU, no lock)
         trophy_rows = []
         first_trophy_date = None
@@ -627,7 +634,7 @@ class PSNRefreshJob:
                     continue
 
                 group_id = getattr(trophy, 'trophy_group_id', None) or 'default'
-                group_name = group_names.get(group_id, 'DLC' if group_id != 'default' else 'Base Game')
+                group_name = trophy_group_name(group_id, stored_names, group_names, made_up_names)
 
                 trophy_name = getattr(trophy, 'trophy_name', '') or ''
                 trophy_detail = getattr(trophy, 'trophy_detail', '') or ''
