@@ -5840,7 +5840,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-384] **Keyboard users can use every dialog, the screenshot viewer and the scraper order list (accessibility, HIGH).**
+- ✅ [PASS-59-384] **Keyboard users can use every dialog, the screenshot viewer and the scraper order list (accessibility, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B05a#2, B05a#3, B05b#1, B06#1, B06#12
@@ -5849,6 +5849,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09.
   **Layman:** People who use only the keyboard can open screenshots, reorder scrapers and are never stuck in a message box.
   Kind: accessibility.
   Source: review 2026-12-07.
@@ -6115,7 +6116,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-402] **Normalisation page applies only what the user chose (bug, MEDIUM).**
+- ✅ [PASS-59-402] **Normalisation page applies only what the user chose (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B04#5, B04#6
@@ -6123,6 +6124,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09.
   **Layman:** Switching the filter or the field no longer resets ticks and typed values or mixes up fields before Apply.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6382,7 +6384,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-418] **Settings saves are safe and accept real paths (bug, MEDIUM).**
+- ✅ [PASS-59-418] **Settings saves are safe and accept real paths (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A14#4, A14#6, A14#20, A14#21
@@ -6392,6 +6394,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09. A14#21: user chose to
+  refuse only newer backups (2026-12-09).
   **Layman:** Saving settings at the same moment no longer loses one, Windows and accented folders can be used for RetroArch, and a restore checks the backup matches this version.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6513,7 +6517,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-427] **Settings pages never save over stored values after a failed load or quick clicks (data loss, MEDIUM).**
+- ✅ [PASS-59-427] **Settings pages never save over stored values after a failed load or quick clicks (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B05b#2, B05b#3, B05b#6
@@ -6521,6 +6525,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09.
   **Layman:** If settings did not load, Save no longer wipes your paths or naming rules.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6791,7 +6796,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-445] **Reading disc serial numbers stays inside the library and stays small (security, LOW).**
+- ✅ [PASS-59-445] **Reading disc serial numbers stays inside the library and stays small (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A10#13, A10#14
@@ -6799,6 +6804,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09; m3u entries confined too.
   **Layman:** A damaged or hostile disc file can no longer make the serial reader open other files or write a huge temporary file.
   Kind: security.
   Source: review 2026-12-07.
@@ -8595,7 +8601,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-571] **Settings and setup page small bugs are fixed (bug, MEDIUM).**
+- ✅ [PASS-59-571] **Settings and setup page small bugs are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L24-C05, L24-C07, L28-C02, L28-C03, L28-C04, L28-C05,
@@ -8606,6 +8612,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 18 (b03354ea), 2026-12-09.
   **Layman:** System Logs switches do nothing; setup and rate-limit checks have small slips.
   Kind: fix.
   Source: review 2026-12-07.
