@@ -175,7 +175,10 @@ def api_hltb_pending_reject(pending_id):
 def api_hltb_pending_approve_all():
     """Approve every pending match matching the current filter."""
     data = request.get_json(silent=True) or {}
-    applied = pending_queue.approve_all(data.get('filter', 'all'))
+    try:
+        applied = pending_queue.approve_all(data.get('filter'))
+    except HLTBError as e:
+        return error(e.message, e.status_code)
     return success(applied=applied)
 
 
@@ -185,5 +188,8 @@ def api_hltb_pending_approve_all():
 def api_hltb_pending_reject_all():
     """Drop every pending match matching the current filter."""
     data = request.get_json(silent=True) or {}
-    rejected = pending_queue.reject_all(data.get('filter', 'all'))
+    try:
+        rejected = pending_queue.reject_all(data.get('filter'))
+    except HLTBError as e:
+        return error(e.message, e.status_code)
     return success(rejected=rejected)

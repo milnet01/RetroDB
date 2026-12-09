@@ -68,10 +68,13 @@ def test_bulk_outcomes_name_the_new_skip_reasons():
 from tests.test_batch11_scrape_orchestration import stub_sources  # noqa: F401,E402 — fixture
 
 
-def test_a_source_that_answers_failure_as_empty_is_not_noted(stub_sources, monkeypatch):
+def test_a_stopped_source_that_answers_empty_is_not_noted(stub_sources, monkeypatch):
     from scraper import scraper_manager as sm
     monkeypatch.setattr(sm, 'search_igdb', lambda *a, **k: [])
-    monkeypatch.setattr(sm, 'search_tgdb', lambda *a, **k: [])  # TGDB's failure looks like this
+    # A stop answers empty; an outage raises (PASS-59-694).
+    monkeypatch.setattr(sm, 'search_tgdb', lambda *a, **k: [])
+    monkeypatch.setattr(sm.service_limits, 'stopped',
+                        lambda name: {'reason': 'limit'} if name == 'tgdb' else None)
     empty = []
     sm.ScraperManager().search_games('Zelda', system_name='SNES', system_folder='snes',
                                      searched_empty=empty)

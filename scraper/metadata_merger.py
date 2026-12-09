@@ -168,6 +168,9 @@ def _download_and_finalize(url, local_path, image_type, *, timeout=15, screensho
             if refused is not None:
                 refused.append(url)
             return False
+        # mkstemp makes the file 0600; a picture stays readable by other
+        # accounts, as a plain save is (PASS-59-585).
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, local_path)
     except BlockedURL as e:
         logger.warning(f"SSRF block: refusing to fetch {url} ({e})")

@@ -531,6 +531,10 @@
     label: "The AI summary of how regional versions differ no longer sends details that came from MobyGames, whose terms forbid it, and is no longer saved against versions that were linked or unlinked while it was being written. A pair of versions you rejected no longer comes back as a suggestion through another version in the same group"
   - type: fix
     label: "Analytics labels for player counts, play-time ranges and decades are now translated, the score chart no longer shows a user score of 10 out of 100 as 100, and the all-platform sales list shows each game once. Filters and Analytics show renamed publishers and new play times straight away. On Windows, dates and Steam unlock times now show in your time zone. A description line starting with #1 keeps its #, AI Fill keeps a franchise you typed as Standalone, a region's full release date is no longer replaced by just its year, and Settings no longer suggests a word that is not a genre when splitting an old combined genre"
+  - type: fix
+    label: "When TheGamesDB, MobyGames or ScreenScraper is down, a bulk scrape now skips it for two minutes instead of asking it about every game, as it already did for IGDB and RAWG. An empty AI answer, such as one the AI declined to give, no longer counts as the AI being down"
+  - type: fix
+    label: "Smaller scraper fixes. Downloaded files can be read by other accounts on the computer. IGDB searches ignore curly quotes, ES-DE back covers listed as boxback are read, and with no ROM folder set ES-DE no longer looks in the wrong place. Approve all and Reject all on the How Long to Beat review refuse an unknown filter instead of acting on every match, Scrape all on the Wishlist counts only the wishes it filled, and AI Fill keeps a rating you set by hand, Rating Pending included. A ScreenScraper error that merely mentions developers is no longer taken as a refused developer login"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

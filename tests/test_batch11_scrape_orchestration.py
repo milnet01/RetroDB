@@ -234,7 +234,8 @@ def test_rawg_search_that_finds_nothing_does_not_raise(monkeypatch):
 def silent_ai(monkeypatch):
     monkeypatch.setattr(scrape_ai, '_get_active_provider',
                         lambda: {'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
-    monkeypatch.setattr(scrape_ai, '_call_gemini', lambda *a, **k: None)
+    # Down: no reply at all, as _post_to_ai records it.
+    monkeypatch.setattr(scrape_ai, '_call_gemini', lambda *a, **k: scrape_ai._note_outage(None))
     monkeypatch.setattr(scrape_ai, '_official_title_context', lambda game_id: None)
     monkeypatch.setattr(service_limits, 'stopped', lambda source: None)
 
@@ -274,7 +275,7 @@ def _entry(days_ago, filled=(), sources=('IGDB',)):
     ('not json', None),
     (_entry(5, filled=['genre']), None),     # it found something
     (_entry(5, sources=()), None),           # nothing answered: no verdict
-])
+], ids=['none', 'not-json', 'found-something', 'nothing-answered'])  # fixed ids: the entries hold the time, and xdist workers must agree
 def test_nothing_new_days_needs_a_scrape_that_found_nothing(history, expected):
     assert bulk_scrape_mod.nothing_new_days({'scrape_history': history}) == expected
 

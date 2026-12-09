@@ -1145,17 +1145,24 @@ def _fetch_mobygames(lookup):
         return None
     from scraper.scrape_mobygames import search_games as search_moby, fetch_game_details as fetch_moby
     title, folder = lookup['title'], lookup['system_folder']
+    from scraper.base_scraper import SourceDown
     record = None
+    down = None
     if not service_limits.stopped(service_limits.MOBYGAMES):
         logger.info(f"Trying MobyGames fallback for: '{title}'")
-        moby_id = _fallback_id('mobygames', 'MobyGames', lookup,
-                               lambda: search_moby(title, folder, limit=5))
+        try:
+            moby_id = _fallback_id('mobygames', 'MobyGames', lookup,
+                                   lambda: search_moby(title, folder, limit=5))
+        except SourceDown as e:
+            moby_id, down = None, e
         record = fetch_moby(moby_id, folder) if moby_id else None
     stop = service_limits.stopped(service_limits.MOBYGAMES)
     if record is None and stop and stop['reason'] in (service_limits.LIMIT_REACHED,
                                                       service_limits.UNAVAILABLE):
         from services.jobs.mobygames_catch_up import add_pending
         add_pending(lookup['game_id'])
+    if down:
+        raise down  # after the catch-up note, so the breaker counts it (PASS-59-694)
     return record
 
 

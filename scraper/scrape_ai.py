@@ -15,6 +15,7 @@ import re
 import logging
 import os
 import time
+import threading
 
 import config
 from scraper import service_limits
@@ -803,11 +804,28 @@ _REFUSALS = {
 }
 
 
+# Whether this thread's last AI request went unanswered: no reply, or a server
+# error. An empty answer (a safety block, no text) is not an outage, so only
+# this opens the breaker (PASS-59-693).
+_outage = threading.local()
+
+
+def _note_outage(response):
+    """Record whether this reply means the provider is down."""
+    _outage.down = response is None or response.status_code >= 500
+
+
+def _provider_was_down():
+    return getattr(_outage, 'down', False)
+
+
 def _post_to_ai(provider, url, **kwargs):
     """http_post to an AI provider; None while it is stopped. A refusal stops it."""
+    _outage.down = False
     if not service_limits.wait_for_turn(provider):
         return None
     response = http_post(url, **kwargs)
+    _note_outage(response)
     refusal = _REFUSALS.get(response.status_code) if response is not None else None
     if refusal:
         service_limits.stop(provider, refusal[1], refusal[0])
@@ -1412,9 +1430,10 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         existing_metadata: Dict of current field values (to determine gaps)
         only_fields: Columns the AI may be asked about ('title' for the
             official name); None asks about every field
-        raise_on_failure: Raise ConnectionError when no call was answered and
-            the provider is not stopped (service_limits), so a circuit
-            breaker can skip a provider that is down (A09a#2)
+        raise_on_failure: Raise ConnectionError when no call was answered
+            because the provider sent no reply or a server error, and it is
+            not stopped (service_limits), so a circuit breaker can skip a
+            provider that is down (A09a#2, PASS-59-693)
 
     Returns:
         dict of metadata fields filled by AI, or None on failure.
@@ -1485,6 +1504,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
 
     result = {}
     answered = False
+    down = False
     if missing_fields or official_for:
         prompt = _build_prompt(title, system_name, missing_fields,
                                existing_values=validate_existing,
@@ -1495,7 +1515,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         # for pays for no searches.
         search = (can_search and provider == 'claude'
                   and bool(_SEARCHED_FIELDS & set(missing_fields)))
+        _outage.down = False
         raw_text = call_fn(prompt, api_key, model, **kwargs, **({'web_search': True} if search else {}))
+        down = _provider_was_down()
         if raw_text:
             answered = True
             result = _parse_ai_response(raw_text)
@@ -1514,8 +1536,10 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         result.pop('old_title_region', None)
 
     if ask_sales:
+        _outage.down = False
         raw_text = call_fn(_sales_prompt(title, system_name, can_search), api_key, model,
                            **kwargs, **({'web_search': True} if can_search and provider == 'claude' else {}))
+        down = down or _provider_was_down()
         if raw_text:
             answered = True
             result.update(_parse_sales(raw_text, title))
@@ -1524,7 +1548,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         missing_fields.append('units_sold')
 
     if not answered:
-        if raise_on_failure and not service_limits.stopped(provider):
+        # Only a provider that did not answer raises; an empty answer is
+        # the AI's, not an outage (PASS-59-693).
+        if raise_on_failure and down and not service_limits.stopped(provider):
             raise ConnectionError(f"AI provider {provider} did not answer")
         return None
 

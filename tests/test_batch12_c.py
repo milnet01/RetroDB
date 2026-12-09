@@ -127,6 +127,7 @@ def test_scrape_all_and_single_scrape_never_overlap(monkeypatch):
         seen.append(i)
         if i == 82:  # while scrape-all holds 82, a single start is refused
             assert ws.scrape_wishlist_item_async(82) is None
+        return {'success': True, 'status': 'scraped'}
     monkeypatch.setattr(ws, 'scrape_wishlist_item', scrape)
     with ws._in_flight_lock:
         ws._in_flight.add(81)  # a single-item scrape of 81 is running

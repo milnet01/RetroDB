@@ -19,7 +19,7 @@ from services import rom_identity
 from services.game_utils import is_arcade_set
 
 from . import service_limits
-from .base_scraper import http_get, _http_session
+from .base_scraper import SourceDown, http_get, _http_session
 from .ss_regions import by_region
 from scraper.title_normalizer import retry_without_accents
 
@@ -361,8 +361,12 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
             response = _ss_request_with_retry(GAME_SEARCH_URL, params, timeout=60)
 
             if response is None:
-                logger.warning("ScreenScraper: Request failed after retries")
-                return None
+                if service_limits.stopped(service_limits.SCREENSCRAPER):
+                    return None  # a stop: nothing sent
+                # No reply: raised so the breaker counts it (PASS-59-694).
+                raise SourceDown("ScreenScraper did not answer")
+            if response.status_code >= 500:
+                raise SourceDown(f"ScreenScraper server error {response.status_code}")
 
             logger.info(f"ScreenScraper response status: {response.status_code}")
             
@@ -382,7 +386,7 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
                         return None
                     elif _stop_on_quota_words(response_lower):
                         return None
-                    elif "identifiants développeur" in response_lower or "developer" in response_lower:
+                    elif _names_dev_login(response_lower):
                         # Dev credentials rejected - retry without them
                         if attempt == 0 and dev_id:
                             logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
@@ -442,6 +446,8 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
             
             return None
 
+        except SourceDown:
+            raise
         except Exception as e:
             logger.error(f"ScreenScraper unexpected error: {e}")
             return None
@@ -550,7 +556,7 @@ def get_game_info(rom_path, system_folder, username, password, dev_id=None, dev_
                     # naming a quota stops the service.
                     if _stop_on_quota_words(response_lower):
                         return None
-                    if "identifiants développeur" in response_lower or "developer" in response_lower:
+                    if _names_dev_login(response_lower):
                         if attempt == 0 and dev_id:
                             logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
                             service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
@@ -988,15 +994,39 @@ def _body_start(response, limit=200):
         return str(getattr(response, 'text', '') or '')[:limit]
 
 
+def _names_dev_login(text_lower):
+    """True when a plain-text reply refuses the developer login, not when it
+    merely mentions developers ("Erreur de login : Vérifier vos identifiants
+    développeur !") (PASS-59-692)."""
+    return bool(_DEV_LOGIN_WORDS.search(text_lower))
+
+
+_DEV_LOGIN_WORDS = re.compile(
+    r'identifiants? d[ée]veloppeur|\bdev(?:eloper)?[ _-]?(?:login|credentials?|id|password)\b')
+
+
+def _bounded_text(response, limit=4096):
+    """A reply's body as text, reading no more than `limit` bytes of one not
+    yet read. What was read stays on the reply, so a later .text sees it
+    (PASS-59-692)."""
+    if getattr(response, '_content', False) is False:
+        try:
+            chunk = next(iter(response.iter_content(chunk_size=limit)), b'')
+            response.close()
+        except Exception:
+            chunk = b''
+        response._content = chunk
+    return (response.text or '')[:limit]
+
+
 def _dev_creds_rejected(response):
     """True for ScreenScraper's plain-text refusal of the developer login."""
     if response is None or response.status_code not in (200, 401, 403):
         return False
-    text = (response.text or '').strip()
+    text = _bounded_text(response).strip()
     if text.startswith(('{', '[')):
         return False
-    low = text.lower()
-    return 'identifiants développeur' in low or 'developer' in low
+    return _names_dev_login(text.lower())
 
 
 def _request_with_dev_fallback(url, username, password, dev_id, dev_password, extra):

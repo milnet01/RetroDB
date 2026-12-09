@@ -122,6 +122,19 @@ def _normalize_confidence(confidence):
         return None
 
 
+# The review page's filter buttons. Approve all / Reject all refuse any other
+# value, so a missing or mistyped filter never acts on the whole queue
+# (PASS-59-599).
+REVIEW_FILTERS = ('all', 'alt_title', 'low_confidence', 'other_game', 'stored')
+
+
+def _bulk_filter_clause(filter_value):
+    """_resolve_filter_clause for a bulk approve or reject; refuses an unknown filter."""
+    if filter_value not in REVIEW_FILTERS:
+        raise HLTBError(_('Unknown review filter'))
+    return _resolve_filter_clause(filter_value)
+
+
 def _resolve_filter_clause(filter_value):
     """Map the UI filter to a (where_clause, params) pair."""
     if filter_value == 'alt_title':
@@ -444,7 +457,7 @@ class HLTBPendingQueue:
 
     def approve_all(self, filter_value):
         """Apply every pending match matching the filter. Returns the count applied."""
-        where, params = _resolve_filter_clause(filter_value)
+        where, params = _bulk_filter_clause(filter_value)
         rows = query(f"SELECT * FROM hltb_pending_matches {where}", params)
         applied = 0
         for r in rows or []:
@@ -454,7 +467,7 @@ class HLTBPendingQueue:
 
     def reject_all(self, filter_value):
         """Drop every pending match matching the filter. Returns the count dropped."""
-        where, params = _resolve_filter_clause(filter_value)
+        where, params = _bulk_filter_clause(filter_value)
         rows = query(f"SELECT game_id, reason FROM hltb_pending_matches {where}", params)
         for row in rows or []:
             if row['reason'] in STORED_REASONS:

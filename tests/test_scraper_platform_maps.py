@@ -130,7 +130,7 @@ def _fake_tgdb(monkeypatch, games_by_platform):
     """Answers as the live service does: one platform filter, one list."""
     sent = []
 
-    def fake(url, params=None, timeout=None):
+    def fake(url, params=None, timeout=None, raise_on_outage=False):
         platform = params['filter[platform]']
         sent.append(platform)
         games = [{'id': 1, 'game_title': 'Sonic', 'platform': int(platform)}

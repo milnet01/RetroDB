@@ -22,7 +22,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from scraper import service_limits
-from scraper.base_scraper import http_get, safe_json
+from scraper.base_scraper import SourceDown, http_get, safe_json
 from scraper.title_normalizer import retry_without_accents
 import config as _config
 
@@ -143,9 +143,10 @@ def read_limits(response):
                             _seconds(headers.get('ratelimit-reset'), _LIMIT_SECONDS))
 
 
-def _request(params, include=INCLUDE, timeout=60):
+def _request(params, include=INCLUDE, timeout=60, raise_on_outage=False):
     """One API request; the reply's JSON, or None. The key travels in params, so
-    no logged address carries it."""
+    no logged address carries it. With raise_on_outage, no reply or a server
+    error raises SourceDown after the stop is set (PASS-59-694)."""
     key = _get_api_key()
     if not key:
         logger.info('MobyGames: no API key saved')
@@ -159,6 +160,9 @@ def _request(params, include=INCLUDE, timeout=60):
     if response is None or response.status_code >= 500:
         service_limits.stop(service_limits.MOBYGAMES, _UNAVAILABLE_SECONDS,
                             service_limits.UNAVAILABLE)
+        if raise_on_outage:
+            raise SourceDown('MobyGames did not answer' if response is None
+                             else f'MobyGames server error {response.status_code}')
         return None
     read_limits(response)
     if response.status_code != 200:
@@ -211,20 +215,20 @@ def search_games(title, system_folder=None, limit=10, single_try=False):
     words = re.findall(r'\w+', title or '')
     query = '%'.join(words) or title
     data = _request({'title': query, 'platform': moby_platform, 'limit': limit},
-                    include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT)
+                    include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT, raise_on_outage=True)
     open_vowels = re.sub('%+', '%', re.sub('[aeiouAEIOU]', '%', query))
     if single_try:
         pass
     elif data is not None and not data.get('games') and open_vowels != query:
         data = _request({'title': open_vowels, 'platform': moby_platform, 'limit': limit},
-                        include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT)
+                        include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT, raise_on_outage=True)
     if not single_try and data is not None and not data.get('games') and len(words) > 1:
         first = words[0]
         retry = ('%'.join(first) if first.isalpha() and first.isupper() and len(first) > 1
                  else max(words, key=len))
         data = _request({'title': retry, 'platform': moby_platform,
                          'limit': _WORD_SEARCH_LIMIT},
-                        include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT)
+                        include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT, raise_on_outage=True)
     results = []
     for record in (data or {}).get('games') or []:
         if not record.get('game_id'):

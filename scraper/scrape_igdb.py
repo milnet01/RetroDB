@@ -411,12 +411,13 @@ def _clean_search_title(title):
     
     # Remove/replace all apostrophe variants (ASCII and Unicode curly quotes)
     # IGDB search handles apostrophes poorly
-    apostrophe_chars = ["'", "'", "'", "ʼ", "ʻ", "`", "´", "′"]
+    # Escapes, so an editor cannot fold the curly ones to ASCII (PASS-59-599).
+    apostrophe_chars = ["'", "\u2018", "\u2019", "\u02bc", "\u02bb", "`", "\u00b4", "\u2032"]
     for char in apostrophe_chars:
         search_title = search_title.replace(char, "")
     
     # Remove/replace all quote variants - quotes break the query
-    quote_chars = ['"', '"', '"', '„', '«', '»']
+    quote_chars = ['"', "\u201c", "\u201d", "\u201e", "\u00ab", "\u00bb"]
     for char in quote_chars:
         search_title = search_title.replace(char, "")
     

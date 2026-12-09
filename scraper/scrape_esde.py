@@ -320,11 +320,15 @@ def find_gamelist_xml(system_folder):
         possible_paths.append(os.path.join(esde_gl_path, system_folder, 'gamelist.xml'))
 
     # Add other possible paths
+    if rom_path:
+        # In ROM folder (ES-DE default when "Save gamelists and metadata in
+        # ROM directory" is enabled). No ROM folder set: no relative guess
+        # against the working directory (PASS-59-599).
+        possible_paths.extend([
+            os.path.join(rom_path, system_folder, 'gamelist.xml'),
+            os.path.join(rom_path, system_folder, '.gamelist.xml'),
+        ])
     possible_paths.extend([
-        # In ROM folder (ES-DE default when "Save gamelists and metadata in ROM directory" is enabled)
-        os.path.join(rom_path, system_folder, 'gamelist.xml'),
-        os.path.join(rom_path, system_folder, '.gamelist.xml'),
-        
         # ES-DE default locations (Linux)
         os.path.join(home, '.es-de', 'gamelists', system_folder, 'gamelist.xml'),
         os.path.join(home, 'ES-DE', 'gamelists', system_folder, 'gamelist.xml'),
@@ -444,7 +448,7 @@ def _read_gamelist_xml(xml_path):
                 'favorite', 'hidden', 'kidgame', 'playcount', 'lastplayed',
                 # Media fields
                 'image', 'thumbnail', 'video', 'marquee',
-                'screenshot', 'titlescreen', 'cover', 'boxback',
+                'screenshot', 'titlescreen', 'cover', 'backcover', 'boxback',
                 '_3dbox', 'fanart', 'manual', 'physicalmedia', 'miximage'
             ]
 
@@ -454,6 +458,10 @@ def _read_gamelist_xml(xml_path):
                     # Map sanitised name back to original ES-DE key
                     key = '3dbox' if field == '_3dbox' else field
                     game[key] = elem.text
+            # Some scrapers write the back cover as <boxback>; the media
+            # table reads 'backcover' (PASS-59-599).
+            if 'boxback' in game:
+                game.setdefault('backcover', game.pop('boxback'))
 
             games.append(game)
 
@@ -905,7 +913,8 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
             if esde_base:
                 possible_bases.append(os.path.join(esde_base, 'downloaded_media', system_folder))
                 possible_bases.append(esde_base)
-            possible_bases.append(os.path.join(_get_rom_path(), system_folder))
+            if _get_rom_path():
+                possible_bases.append(os.path.join(_get_rom_path(), system_folder))
 
             for base in possible_bases:
                 full_path = os.path.join(base, media_path)

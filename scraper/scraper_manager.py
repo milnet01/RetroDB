@@ -43,6 +43,7 @@ except ImportError:
 # imports it from this module, and its absence raised an ImportError that the
 # surrounding try/except swallowed, silently disabling ScreenScraper-as-primary
 # scraping entirely.
+from scraper import service_limits
 from scraper.scraper_cache import (
     cache_screenscraper_result,
     get_cached_screenscraper_result,
@@ -342,6 +343,14 @@ else:
     _screenscraper_breaker = _noop_breaker
     _ai_breaker = _noop_breaker
 
+# A source whose search answers a service_limits stop with an empty list, by
+# the name it is stopped under (PASS-59-694).
+_STOP_NAMES = {
+    'tgdb': service_limits.THEGAMESDB,
+    'mobygames': service_limits.MOBYGAMES,
+    'screenscraper': service_limits.SCREENSCRAPER,
+}
+
 
 class ScraperManager:
     """Manages multiple scraping sources"""
@@ -381,11 +390,11 @@ class ScraperManager:
         logger.info(f"Enabled scrapers: {enabled}")
 
         def _note(name, found):
-            # A source asked that answered with nothing. Only sources whose
-            # search raises on a failure are noted: TheGamesDB, MobyGames and
-            # ScreenScraper answer a failure as they answer "nothing found", so
-            # noting them would skip a source that merely failed (PASS-59-694).
-            if name not in ('esde', 'igdb', 'rawg'):
+            # A source asked that answered with nothing. Every search raises
+            # on an outage (PASS-59-694), so an empty list here is "nothing
+            # found" or a service_limits stop; a stopped source is not noted.
+            stop_name = _STOP_NAMES.get(name)
+            if stop_name and service_limits.stopped(stop_name):
                 return
             if not found and searched_empty is not None:
                 searched_empty.append(name)

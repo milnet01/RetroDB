@@ -242,9 +242,12 @@ def fill_game(game, fields=None):
         for k in RATING_SYSTEM_KEYS
     }
     mapped = cross_map_ratings(effective)
+    # A rating the person set by hand, RP included, stays (PASS-59-599).
     for key in RATING_SYSTEM_KEYS:
+        col = RATING_SYSTEMS[key]['db_column']
+        if col in hand_edited:
+            continue
         if mapped[key] and mapped[key] != effective[key]:
-            col = RATING_SYSTEMS[key]['db_column']
             sets[col] = mapped[key]
             filled_fields.append(col)
             logger.info(f"AI fill: auto-mapped {RATING_SYSTEMS[key]['name']} '{mapped[key]}'")
@@ -261,6 +264,8 @@ def fill_game(game, fields=None):
         inferred = infer_rating_from_content(infer_data)
         if inferred:
             for col, val in inferred.items():
+                if col in hand_edited:
+                    continue
                 sets[col] = val
                 filled_fields.append(col)
             logger.info(f"AI fill: inferred ratings from content ({len(inferred)} systems)")

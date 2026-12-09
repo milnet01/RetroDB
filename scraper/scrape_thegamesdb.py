@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import IMAGE_PATH
 
 from scraper import service_limits
-from scraper.base_scraper import http_get, download_image
+from scraper.base_scraper import SourceDown, http_get, download_image
 from scraper.title_normalizer import retry_without_accents
 import config as _config
 
@@ -76,12 +76,14 @@ def _key_spent(key_type, seconds, reason, keys_to_try):
         service_limits.stop(service_limits.THEGAMESDB, soonest - time.time(), reason)
 
 
-def _tgdb_request(url, params=None, timeout=30):
+def _tgdb_request(url, params=None, timeout=30, raise_on_outage=False):
     """Make a TGDB API request with public key first, falling back to private key.
 
     A key passes to the next on 403 or 429, or once a reply shows it spent.
     Tracks API allowance from each reply (PASS-59-215).
     Returns the requests.Response object, or None on total failure or a stop.
+    With raise_on_outage, no reply at all or a server error raises SourceDown
+    instead (PASS-59-694).
     """
     global _allowance_info
 
@@ -104,6 +106,7 @@ def _tgdb_request(url, params=None, timeout=30):
     if service_limits.stopped(service_limits.THEGAMESDB):
         return None
 
+    unanswered = False
     for key_type, key in keys_to_try:
         if service_limits.stopped(_key_stop_name(key_type)):
             continue
@@ -112,6 +115,7 @@ def _tgdb_request(url, params=None, timeout=30):
 
         if response is None:
             logger.error(f"TGDB request failed with {key_type} key (no response)")
+            unanswered = True
             continue
 
         if response.status_code == 200:
@@ -144,8 +148,12 @@ def _tgdb_request(url, params=None, timeout=30):
             continue
         else:
             logger.warning(f"TGDB API returned status {response.status_code} with {key_type} key")
+            if raise_on_outage and response.status_code >= 500:
+                raise SourceDown(f"TheGamesDB server error {response.status_code}")
             return response
 
+    if raise_on_outage and unanswered:
+        raise SourceDown("TheGamesDB did not answer")
     logger.error("All TGDB API keys exhausted")
     return None
 
@@ -570,7 +578,7 @@ def _search_platform(title, system_name, system_id, limit):
 
         logger.info(f"Searching TGDB: '{title}' (System: {system_name}, ID: {system_id})")
 
-        response = _tgdb_request(url, params=params, timeout=30)
+        response = _tgdb_request(url, params=params, timeout=30, raise_on_outage=True)
 
         if response and response.status_code == 200:
             data = response.json()
@@ -626,6 +634,10 @@ def _search_platform(title, system_name, system_id, limit):
         else:
             logger.warning("TGDB API request failed (no keys available)")
 
+    except SourceDown as e:
+        # Raised so the caller's breaker counts it (PASS-59-694).
+        logger.error(f"TGDB search failed: {e}")
+        raise
     except Exception as e:
         logger.error(f"TGDB search error: {e}")
 

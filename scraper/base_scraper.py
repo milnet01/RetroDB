@@ -89,6 +89,13 @@ def _check_response_size_cap(response, max_bytes, url, method):
     return True
 
 
+class SourceDown(OSError):
+    """A source did not answer: no reply, or a server error. A search raises
+    it so the source's circuit breaker counts it, where "not found" and a
+    service_limits stop return nothing (PASS-59-694). An OSError, as requests'
+    own errors are, so IGDB's handler passes it on too."""
+
+
 def http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=None):
     """
     HTTP GET request with retry logic and exponential backoff.
@@ -421,6 +428,9 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
             return False  # the finally below drops the tempfile
         if screenshot_of and screenshot_impossible_for_game(tmp_path, screenshot_of):
             return False  # the finally below drops the tempfile
+        # mkstemp makes the file 0600; a picture stays readable by other
+        # accounts, as a plain save is (PASS-59-585).
+        os.chmod(tmp_path, 0o644)
         # An overwrite keeps the old file aside until the new one is
         # finalized, so a failed finalize puts it back (A08#4).
         if overwrite and os.path.exists(dest_path):

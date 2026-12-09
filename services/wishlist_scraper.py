@@ -438,8 +438,10 @@ def scrape_unscraped_items(owner_id=None):
                 continue
             _in_flight.add(row['id'])
         try:
-            scrape_wishlist_item(row['id'])
-            count += 1
+            result = scrape_wishlist_item(row['id'])
+            # Only a real scrape counts, not no_match or failed (PASS-59-599).
+            if (result or {}).get('success'):
+                count += 1
         except Exception as e:
             logger.error(f"Wishlist bulk scrape: item {row['id']} failed: {e}")
             # Left on 'scraping', scrape-all would never try it again.
