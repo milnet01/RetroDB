@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=709 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=710 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6669,7 +6669,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-437] **Remaining English text in scripts and pages is translated (i18n, MEDIUM).**
+- ✅ [PASS-59-437] **Remaining English text in scripts and pages is translated (i18n, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B01#7, B02#11, B09#25, B09#28, B10a#8, B10b#3, B10b#4, B10b#18
@@ -6692,6 +6692,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     prompt, and " ({confidence} confidence)". Fill them with
     scripts/apply_po_translations.py; it exits 0 only when every locale
     is complete.
+  Shipped in Batch 17 (f06003e8). Script text on Controllers,
+  CHD Converter, Multi-Disc Organizer, HLTB review; job names;
+  compare-page values; changelog title; museum alt text; RA rate-limit
+  note; the four msgids named above, all 20 locales. Duplicate Finder /
+  Screenshot Dedup log lines moved to PASS-59-710.
   **Layman:** Messages and labels that still show in English appear in your chosen language.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9650,7 +9655,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-647] **Job cards, confirm dialogs and filters in the page shell work as described (bug, MEDIUM).**
+- ✅ [PASS-59-647] **Job cards, confirm dialogs and filters in the page shell work as described (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L23-F05, L23-C01, L23-C03, L23-C05, L23-C08
@@ -9659,11 +9664,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 17: HLTB bulk and alt-titles job cards, data-confirm
+  loop, no second search filter, callback poll rate kept, themed
+  notification colours.
   **Layman:** Two background jobs show no progress card, and a few small shell quirks.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-648] **Small dashboard, login and base-page slips are fixed (bug, LOW).**
+- ✅ [PASS-59-648] **Small dashboard, login and base-page slips are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L29-C01, L29-C02, L29-C04, L29-C08, L29-C09
@@ -9672,6 +9680,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 17: resume label restored, empty-password message,
+  Achievements lit from ?from=achievements, unused code removed.
   **Layman:** Wrong button label after failed resume, silent empty password, unlit nav tab, unused code.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9900,7 +9910,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-665] **Small visible style and text glitches fixed (bug, MEDIUM).**
+- ✅ [PASS-59-665] **Small visible style and text glitches fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L25-C02, L25-C03, L25-C05, L26-C01, L26-C02, L26-C03
@@ -9910,6 +9920,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 17: phone margin, filter arrow, None selected via
+  data-empty-label, filter-results-count, back-to-top over game
+  lightbox, glow stop.
   **Layman:** A collapsed sidebar leaves a gap on phones, some dropdowns may lack an arrow, and one label cannot be translated.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10132,14 +10145,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 9 session, 2026-12-08.
 
-- 📋 [PASS-59-690] **The update screen recovers when the server does not come back (bug, LOW).**
+- ✅ [PASS-59-690] **The update screen recovers when the server does not come back (bug, LOW).**
   static/js/updates.js waitForRestart: the overlay has no timeout path and never releases its focus trap. Noted by Batch 11 (PASS-59-403 B04#13).
+  Shipped in Batch 17: after 8 minutes a Reload button takes focus;
+  checks continue every 10 s.
   **Layman:** If the server never restarts after an update, the installing screen stays forever and keeps keyboard focus; it should say so after a while and let you reload.
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
-- 📋 [PASS-59-691] **Dashboard scraper status badges get a Check now action (enhancement, LOW).**
+- ✅ [PASS-59-691] **Dashboard scraper status badges get a Check now action (enhancement, LOW).**
   templates/dashboard.html scraper status badges call /api/check-scraper without force. Noted by Batch 11 (PASS-59-411 PF03a#1).
+  Shipped in Batch 17: admin Check Status Now on the Dashboard sends
+  ?force=1.
   **Layman:** The Dashboard reuses scraper status answers for ten minutes like Settings, but only Settings has a button to check again at once.
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
@@ -10260,6 +10277,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Opening the Customization tab would send one request instead of hundreds of small file checks.
   Kind: perf.
   Source: Batch 16 (PASS-59-430 follow-up), 2026-12-09.
+
+- 📋 [PASS-59-710] **Duplicate Finder and Screenshot Dedup log lines are translated (i18n, LOW).**
+  templates/duplicate_finder.html and templates/screenshot_dedup.html
+  each write eight English lines into the page's log panel with
+  addLogEntry('Starting scan on: ...') and similar. Wrap them with
+  {{ _()|tojson }} and a {placeholder}. Noticed in Batch 17 (PASS-59-437).
+  **Layman:** The progress log on the Duplicate Finder and Screenshot Dedup pages still shows English in other languages.
+  Kind: fix.
+  Source: Batch 17 fixes, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
