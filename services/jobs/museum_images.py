@@ -122,7 +122,7 @@ class MuseumImageFetchJob:
                 with self._lock:
                     if self.cancelled:
                         break
-                    self.current_index = i
+                    self.current_index = i + 1  # 1-based, as the other jobs report
                     self.current_item = ctrl['name']
                 if ctrl['image']:
                     with self._lock:

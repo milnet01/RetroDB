@@ -1356,6 +1356,11 @@ def api_games_bulk_edit():
             value = None
 
         mode = field_modes.get(field, 'replace')
+        # VD-L5 — an append asked of a single-value field is refused, not
+        # quietly turned into a replace.
+        if mode == 'append' and safe_field not in appendable_fields:
+            return error(_('%(field)s cannot be appended to') % {'field': safe_field}, 400,
+                         field=safe_field)
         if mode == 'append' and safe_field in appendable_fields and value:
             if not isinstance(value, str):
                 return error(_('%(field)s must be text', field=safe_field), 400)

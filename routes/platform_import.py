@@ -76,7 +76,7 @@ def _ensure_system_exists(folder, name=None):
 
 
 _PLATFORM_ID_FIELDS = ('steam_app_id', 'xbox_title_id', 'psn_npwr_id')
-_TRADE_MARKS = re.compile('[\u2122\u00ae\u00a9]')
+_TRADE_MARKS = re.compile('[\u2122\u00ae\u00a9\u2120]')
 
 
 def _sent_id(value):

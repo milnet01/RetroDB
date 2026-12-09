@@ -8,7 +8,9 @@ EDITOR = {'id': 3, 'username': 'editor', 'role': 'editor'}
 def _save(monkeypatch, user, codes):
     saved = []
     client, headers = _authed_client(monkeypatch, user=user)
-    monkeypatch.setattr('routes.auth.execute', lambda sql, params: saved.append(params))
+    # Only the UPDATE: the save first makes sure the row exists (VD-L19).
+    monkeypatch.setattr('routes.auth.execute', lambda sql, params: saved.append(params)
+                        if sql.lstrip().startswith('UPDATE') else None)
     resp = client.post('/api/users/settings', json={'read_languages': codes}, headers=headers)
     return resp, saved
 

@@ -26,10 +26,12 @@
             <span class="btn-icon">🎮</span>
             {{ _('View Game') }}
         </a>
+        {% if has_permission('edit') %}
         <button type="button" data-on-click="refreshAchievements" class="btn btn-secondary" id="refreshBtn">
             <span class="btn-icon">🔄</span>
             {{ _('Refresh') }}
         </button>
+        {% endif %}
     </div>
 </div>
 
@@ -115,9 +117,11 @@
         <div class="bottom-section">
             <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
             <div class="hltb-section" id="hltbSection">
+                {% if has_permission('edit') %}
                 <input type="text" id="hltbSearchQuery" class="hltb-search-input"
                        value="{{ game.title }}" placeholder="{{ _('Search game title...') }}">
                 <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="xboxLookupHLTB">🔍 {{ _('Lookup HLTB') }}</button>
+                {% endif %}
 
                 <div id="hltbPending" style="display: none;">
                     <div class="hltb-match-header" id="hltbMatchHeader"></div>
@@ -152,9 +156,11 @@
                         {% endfor %}
                         {% endif %}
                     </div>
+                    {% if has_permission('edit') %}
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                         <button type="button" class="btn btn-sm btn-danger" data-on-click="xboxClearHLTB">✕ {{ _('Clear') }}</button>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -287,12 +293,12 @@ async function refreshAchievements() {
         } else {
             showNotification(data.error || {{ _('Sync failed')|tojson }}, 'error');
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> Refresh';
+            btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh')|tojson }});
         }
     } catch (e) {
         showNotification(t({{ _('Error: {error}')|tojson }}, {error: e.message}), 'error');
         btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🔄</span> Refresh';
+        btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh')|tojson }});
     }
 }
 

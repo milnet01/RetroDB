@@ -11,6 +11,12 @@ import requests
 from datetime import datetime
 from services.log_redactor import redact
 
+try:
+    from psnawp_api.core.psnawp_exceptions import PSNAWPError
+except ImportError:  # no library: the refresh refuses to start anyway
+    class PSNAWPError(Exception):
+        """Stands in for PSNAWP's own error when the library is missing."""
+
 from services.jobs.base import (
     _get_conn, _commit_with_retry, _download_psn_trophy_image,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -550,7 +556,7 @@ class PSNRefreshJob:
                 self.running = False
                 self.error_message = redact(str(e))
             release_singleton_fd(self)
-            persist_job_complete(persist_id, status='failed', error=str(e))
+            persist_job_complete(persist_id, status='failed', error=redact(str(e)))
 
     def _sync_game_trophies(self, client, npwr_id, psn_game, target_title, conn):
         """Sync individual trophies for a game (extracted from trophies.py logic)
@@ -612,7 +618,7 @@ class PSNRefreshJob:
                     gname = getattr(g, 'trophy_group_name', None)
                     if gid and gname:
                         group_names[gid] = gname
-        except (requests.RequestException, OSError, ValueError) as e:
+        except (requests.RequestException, OSError, ValueError, PSNAWPError) as e:
             logger.warning(f"Failed to fetch trophy group names for {npwr_id}: {e}")
 
         # Names a person typed, which a sync keeps (a read, so no write lock).

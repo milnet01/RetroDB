@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 12:29+0200\n"
+"POT-Creation-Date: 2026-12-09 16:57+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -94,8 +94,8 @@ msgid "AI fill run"
 msgstr "AI 填充執行"
 
 #: app.py:1480 services/js_i18n_strings.py:1221 templates/analytics.html:638
-#: templates/base.html:1210 templates/local_trophy_detail.html:221
-#: templates/local_trophy_detail.html:225
+#: templates/base.html:1210 templates/local_trophy_detail.html:223
+#: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "未知"
 
@@ -172,8 +172,8 @@ msgstr "完成設定前,必須先接受授權與條款"
 msgid "Choose an admin username and password"
 msgstr "請設定管理員使用者名稱和密碼"
 
-#: app.py:1828 routes/auth.py:230 routes/auth.py:288 routes/auth.py:538
-#: routes/auth.py:584 templates/force_change_password.html:49
+#: app.py:1828 routes/auth.py:230 routes/auth.py:288 routes/auth.py:541
+#: routes/auth.py:587 templates/force_change_password.html:49
 #: templates/settings.html:1114 templates/settings.html:1223
 #: templates/setup.html:486
 msgid "Password must be at least 12 characters"
@@ -189,72 +189,72 @@ msgid ""
 "then try again."
 msgstr "無法儲存你的設定。請確認資料資料夾可寫入,然後再試一次。"
 
-#: routes/achievements.py:55
+#: routes/achievements.py:59
 msgid "No games with RetroAchievements found in your library"
 msgstr "在您的遊戲庫中未找到含 RetroAchievements 的遊戲"
 
-#: routes/achievements.py:114
+#: routes/achievements.py:120
 msgid "System not found or has no achievement games"
 msgstr "未找到系統，或該系統沒有包含成就的遊戲"
 
-#: routes/achievements.py:176 routes/achievements.py:472
+#: routes/achievements.py:182 routes/achievements.py:478
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
 #: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:420
 #: routes/games.py:1006 routes/games.py:1128 routes/games.py:1227
-#: routes/games.py:1381 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games.py:1386 routes/games_ai.py:43 routes/games_media.py:40
 #: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:274 routes/reports.py:740
-#: routes/reports.py:886 routes/trophies.py:1373 services/cheats.py:1063
+#: routes/reports.py:886 routes/trophies.py:1378 services/cheats.py:1063
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "未找到遊戲"
 
-#: routes/achievements.py:180
+#: routes/achievements.py:186
 msgid "This game does not have RetroAchievements data"
 msgstr "此遊戲沒有 RetroAchievements 資料"
 
-#: routes/achievements.py:275
+#: routes/achievements.py:281
 msgid "No progress data - click Refresh to sync"
 msgstr "暫無進度資料 - 點擊重新整理以同步"
 
-#: routes/achievements.py:289
+#: routes/achievements.py:295
 msgid "Game not linked to RetroAchievements"
 msgstr "遊戲未關聯到 RetroAchievements"
 
-#: routes/achievements.py:293
+#: routes/achievements.py:299
 msgid "RetroAchievements not configured"
 msgstr "未配置 RetroAchievements"
 
-#: routes/achievements.py:329
+#: routes/achievements.py:335
 msgid "Could not fetch achievement data"
 msgstr "無法取得成就資料"
 
-#: routes/achievements.py:342 routes/controllers.py:458
+#: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
 #: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
 msgid "System not found"
 msgstr "未找到系統"
 
-#: routes/achievements.py:353
+#: routes/achievements.py:359
 msgid "No games with RetroAchievements in this system"
 msgstr "此系統中沒有帶 RetroAchievements 的遊戲"
 
-#: routes/achievements.py:363
+#: routes/achievements.py:369
 #, python-format
 msgid "Sync already in progress for %(name)s"
 msgstr "%(name)s 的同步已在進行中"
 
-#: routes/achievements.py:396 routes/platform_import.py:395
+#: routes/achievements.py:402 routes/platform_import.py:395
 #: routes/platform_import.py:698 routes/ra_sync.py:146
 msgid "That job belongs to another user"
 msgstr "該工作屬於其他使用者"
 
-#: routes/achievements.py:478
+#: routes/achievements.py:484
 msgid "Could not get an answer from RetroAchievements"
 msgstr "無法從 RetroAchievements 取得回應"
 
-#: routes/achievements.py:492
+#: routes/achievements.py:498
 msgid "No RetroAchievements found for this game"
 msgstr "未找到該遊戲的 RetroAchievements 成就"
 
@@ -270,43 +270,43 @@ msgstr "遊戲描述"
 #: routes/ai_fill_bulk.py:39 services/js_i18n_strings.py:906
 #: templates/_bulk_edit_modal.html:36 templates/_bulk_edit_modal.html:44
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
-#: templates/_settings_tabs/data.html:98 templates/achievement_game.html:245
+#: templates/_settings_tabs/data.html:98 templates/achievement_game.html:251
 #: templates/all_games.html:75 templates/analytics.html:536
 #: templates/analytics.html:2519 templates/base.html:944
 #: templates/base.html:1160 templates/compare_games.html:73
 #: templates/dashboard.html:390 templates/game_detail.html:360
 #: templates/local_trophy_detail.html:100 templates/psn_trophy_detail.html:96
 #: templates/psn_trophy_detail.html:264 templates/reports.html:1182
-#: templates/settings.html:1394 templates/steam_achievement_game.html:178
-#: templates/system_games.html:67 templates/xbox_achievement_game.html:171
+#: templates/settings.html:1394 templates/steam_achievement_game.html:184
+#: templates/system_games.html:67 templates/xbox_achievement_game.html:177
 msgid "Genre"
 msgstr "類型"
 
 #: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:810
 #: templates/_bulk_edit_modal.html:67 templates/_bulk_edit_modal.html:72
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
-#: templates/achievement_game.html:87 templates/all_games.html:84
+#: templates/achievement_game.html:89 templates/all_games.html:84
 #: templates/analytics.html:537 templates/analytics.html:2519
 #: templates/base.html:942 templates/base.html:1146
 #: templates/compare_games.html:70 templates/game_detail.html:350
 #: templates/local_trophy_detail.html:94 templates/psn_trophy_detail.html:90
 #: templates/reports.html:1182 templates/settings.html:1393
-#: templates/steam_achievement_game.html:84 templates/system_games.html:76
-#: templates/xbox_achievement_game.html:73
+#: templates/steam_achievement_game.html:86 templates/system_games.html:76
+#: templates/xbox_achievement_game.html:75
 msgid "Developer"
 msgstr "開發商"
 
 #: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1056
 #: templates/_bulk_edit_modal.html:53 templates/_bulk_edit_modal.html:58
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
-#: templates/achievement_game.html:81 templates/all_games.html:81
+#: templates/achievement_game.html:83 templates/all_games.html:81
 #: templates/analytics.html:538 templates/analytics.html:2519
 #: templates/base.html:943 templates/base.html:1142
 #: templates/compare_games.html:71 templates/game_detail.html:340
 #: templates/game_detail.html:836 templates/local_trophy_detail.html:88
 #: templates/psn_trophy_detail.html:84 templates/reports.html:1182
-#: templates/settings.html:1392 templates/steam_achievement_game.html:78
-#: templates/system_games.html:73 templates/xbox_achievement_game.html:67
+#: templates/settings.html:1392 templates/steam_achievement_game.html:80
+#: templates/system_games.html:73 templates/xbox_achievement_game.html:69
 msgid "Publisher"
 msgstr "發行商"
 
@@ -328,7 +328,7 @@ msgid "Copies sold"
 msgstr "銷量"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:115
-#: templates/_modals/edit_modal.html:142 templates/achievement_game.html:275
+#: templates/_modals/edit_modal.html:142 templates/achievement_game.html:281
 #: templates/all_games.html:87 templates/base.html:1176
 #: templates/compare_games.html:76 templates/game_detail.html:279
 #: templates/system_games.html:79
@@ -503,7 +503,7 @@ msgstr "無法刪除您自己的帳戶"
 msgid "Cannot delete the last admin user"
 msgstr "無法刪除最後一個管理員使用者"
 
-#: routes/auth.py:389 routes/auth.py:514 routes/auth.py:571
+#: routes/auth.py:389 routes/auth.py:517 routes/auth.py:574
 msgid "Not logged in"
 msgstr "未登入"
 
@@ -540,45 +540,45 @@ msgstr "通知時間必須是 1 到 60 之間的整數秒。"
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "無效的 RPCS3 獎盃資料夾：%(reason)s"
 
-#: routes/auth.py:526
+#: routes/auth.py:529
 msgid "Too many attempts. Please try again later."
 msgstr "嘗試次數過多，請稍後再試。"
 
-#: routes/auth.py:533 routes/auth.py:580
+#: routes/auth.py:536 routes/auth.py:583
 msgid "New password is required"
 msgstr "需要設定新密碼"
 
-#: routes/auth.py:544
+#: routes/auth.py:547
 msgid "Current password is incorrect"
 msgstr "目前密碼不正確"
 
-#: routes/auth.py:574
+#: routes/auth.py:577
 msgid "Password change not required"
 msgstr "無需更改密碼"
 
-#: routes/auth.py:628
+#: routes/auth.py:631
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:632 routes/museum.py:808
+#: routes/auth.py:635 routes/museum.py:808
 msgid "No file selected"
 msgstr "未選擇檔案"
 
-#: routes/auth.py:637
+#: routes/auth.py:640
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "檔案類型無效。允許的類型：jpg、png、gif、webp"
 
-#: routes/auth.py:642
+#: routes/auth.py:645
 msgid "File too large. Maximum size is 2MB"
 msgstr "檔案過大。最大大小為 2MB"
 
-#: routes/auth.py:657
+#: routes/auth.py:660
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:676 routes/museum.py:840
+#: routes/auth.py:679 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -598,26 +598,27 @@ msgstr "附贈光碟與主遊戲必須屬於同一系統"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1508
-#: routes/games.py:1556 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
+#: routes/games.py:1561 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1050
 #: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
 #: routes/scrape_logs.py:232 routes/scraper.py:223 routes/scraper.py:639
 #: routes/scraper.py:1040 routes/settings.py:338 routes/settings.py:362
-#: routes/settings.py:457 routes/settings.py:539 routes/settings.py:568
-#: routes/settings.py:612 routes/settings.py:625 routes/settings.py:661
+#: routes/settings.py:457 routes/settings.py:539 routes/settings.py:571
+#: routes/settings.py:615 routes/settings.py:628 routes/settings.py:664
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:332
 #: routes/trophies.py:593 routes/trophies.py:791 routes/trophies.py:839
-#: routes/trophies.py:1645 routes/trophies.py:1669 routes/trophies.py:1714
-#: routes/trophies.py:1742 routes/trophies.py:1784 routes/trophies.py:1851
-#: routes/xbox_achievements.py:159 services/api_helpers.py:46
+#: routes/trophies.py:1181 routes/trophies.py:1650 routes/trophies.py:1680
+#: routes/trophies.py:1725 routes/trophies.py:1753 routes/trophies.py:1795
+#: routes/trophies.py:1862 routes/xbox_achievements.py:159
+#: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "發生內部錯誤"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
 #: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:494 routes/settings.py:578 routes/systems.py:186
+#: routes/settings.py:494 routes/settings.py:581 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "請求正文必須是 JSON 物件"
 
@@ -955,7 +956,7 @@ msgstr "沒有可更新的欄位"
 
 #: routes/games.py:1300 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:933
-#: routes/trophies.py:1933 templates/game_imports.html:615
+#: routes/trophies.py:1944 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "未選擇任何遊戲"
@@ -968,28 +969,33 @@ msgstr "遊戲選擇無效"
 msgid "Invalid completion status"
 msgstr "完成狀態無效"
 
-#: routes/games.py:1361 services/api_helpers.py:114
+#: routes/games.py:1362
+#, fuzzy, python-format
+msgid "%(field)s cannot be appended to"
+msgstr "%(field)s 必須是文字"
+
+#: routes/games.py:1366 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s 必須是文字"
 
-#: routes/games.py:1373
+#: routes/games.py:1378
 msgid "No valid fields to update"
 msgstr "沒有可更新的有效欄位"
 
-#: routes/games.py:1500
+#: routes/games.py:1505
 msgid "Invalid status"
 msgstr "狀態無效"
 
-#: routes/games.py:1544
+#: routes/games.py:1549
 msgid "Not authenticated"
 msgstr "未通過身分驗證"
 
-#: routes/games.py:1575
+#: routes/games.py:1580
 msgid "Filter type and value required"
 msgstr "需要篩選類型和值"
 
-#: routes/games.py:1588
+#: routes/games.py:1593
 msgid "Invalid filter type"
 msgstr "篩選類型無效"
 
@@ -1391,7 +1397,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL 沒有回應。請稍後再試。"
 
 #: routes/platform_import.py:478 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:813
+#: services/jobs/platform_sync.py:820
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "請先在「設定 > 我的資料」中新增你的 OpenXBL 金鑰。"
 
@@ -1623,52 +1629,52 @@ msgstr "無法複製備份進來,沒有任何變更。"
 msgid "Invalid %(field)s: %(result)s"
 msgstr "無效的 %(field)s：%(result)s"
 
-#: routes/settings.py:535 routes/settings.py:609 routes/settings.py:658
+#: routes/settings.py:535 routes/settings.py:612 routes/settings.py:661
 #: routes/tools.py:343 services/js_i18n_strings.py:868
 #: templates/settings.html:969 templates/settings.html:2685
 msgid "Failed to save settings"
 msgstr "儲存設定失敗"
 
-#: routes/settings.py:588 routes/tools.py:335
+#: routes/settings.py:591 routes/tools.py:335
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的設定鍵：%(key)s"
 
-#: routes/settings.py:594 routes/tools.py:338
+#: routes/settings.py:597 routes/tools.py:338
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值無效：%(reason)s"
 
-#: routes/settings.py:623
+#: routes/settings.py:626
 msgid "Failed to reset settings"
 msgstr "重置設定失敗"
 
-#: routes/settings.py:644
+#: routes/settings.py:647
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "日誌設定無效：%(reason)s"
 
-#: routes/settings.py:674 routes/settings.py:702
+#: routes/settings.py:677 routes/settings.py:705
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "無效的欄位。必須為「genre」或「modes」"
 
-#: routes/settings.py:705
+#: routes/settings.py:708
 msgid "No mappings provided"
 msgstr "未提供對應"
 
-#: routes/settings.py:722 routes/settings.py:735 routes/settings.py:747
+#: routes/settings.py:725 routes/settings.py:738 routes/settings.py:750
 msgid "Invalid field"
 msgstr "欄位無效"
 
-#: routes/settings.py:737
+#: routes/settings.py:740
 msgid "No spellings chosen"
 msgstr "未選擇寫法"
 
-#: routes/settings.py:760
+#: routes/settings.py:763
 msgid "No name to keep"
 msgstr "沒有要保留的名稱"
 
-#: routes/settings.py:762
+#: routes/settings.py:765
 msgid "No names ticked to merge"
 msgstr "未勾選要合併的名稱"
 
@@ -1712,7 +1718,7 @@ msgstr "無法讀取已儲存的 ROM Tools 設定，因此未儲存任何內容�
 msgid "Set the ROM folder in Settings first"
 msgstr "請先在設定中指定 ROM 資料夾"
 
-#: routes/tools.py:381 routes/tools.py:1065
+#: routes/tools.py:381 routes/tools.py:1078
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路徑不存在：%(path)s"
@@ -1733,8 +1739,8 @@ msgstr "未找到任務或任務未執行"
 msgid "Task not found or not paused"
 msgstr "未找到任務或任務未暫停"
 
-#: routes/tools.py:546 routes/tools.py:755 routes/tools.py:937
-#: routes/tools.py:1054
+#: routes/tools.py:546 routes/tools.py:768 routes/tools.py:950
+#: routes/tools.py:1067
 msgid "Invalid scan path"
 msgstr "掃描路徑無效"
 
@@ -1762,69 +1768,69 @@ msgstr "move_to_staging 必須為 true 或 false"
 msgid "delete_archives must be true or false"
 msgstr "delete_archives 必須為 true 或 false"
 
-#: routes/tools.py:723
+#: routes/tools.py:723 routes/tools.py:727
 msgid "No paths provided"
 msgstr "未提供路徑"
 
-#: routes/tools.py:729 routes/tools.py:1290
-#, python-format
-msgid "Invalid path: %(path)s"
-msgstr "路徑無效：%(path)s"
-
-#: routes/tools.py:804
+#: routes/tools.py:817
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。請安裝 MAME 工具。"
 
-#: routes/tools.py:960
+#: routes/tools.py:973
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1059
+#: routes/tools.py:1072
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重複偵測方式：%(method)s"
 
-#: routes/tools.py:1273 routes/tools.py:1635
+#: routes/tools.py:1286 routes/tools.py:1648
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "這些掃描結果已過期。請重新掃描後再刪除。"
 
-#: routes/tools.py:1278
+#: routes/tools.py:1291
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每個遊戲至少保留一份副本。未刪除任何內容。"
 
-#: routes/tools.py:1286
+#: routes/tools.py:1299
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "不在掃描結果中:%(path)s"
 
-#: routes/tools.py:1295
+#: routes/tools.py:1303
+#, python-format
+msgid "Invalid path: %(path)s"
+msgstr "路徑無效：%(path)s"
+
+#: routes/tools.py:1308
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "播放清單包含此光碟:%(path)s"
 
-#: routes/tools.py:1301
+#: routes/tools.py:1314
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "無法刪除(資料夾為唯讀):%(path)s"
 
-#: routes/tools.py:1314
+#: routes/tools.py:1327
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "找不到檔案:%(path)s"
 
-#: routes/tools.py:1318
+#: routes/tools.py:1331
 msgid "An error occurred during processing"
 msgstr "處理過程中發生錯誤"
 
-#: routes/tools.py:1544
+#: routes/tools.py:1557
 msgid "This system has no screenshot check"
 msgstr "此系統沒有螢幕截圖檢查"
 
-#: routes/tools.py:1645
+#: routes/tools.py:1658
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每張螢幕截圖請至少保留一份。沒有刪除任何項目。"
 
-#: routes/trophies.py:143 routes/trophies.py:1796
+#: routes/trophies.py:143 routes/trophies.py:1807
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "未安裝 PSNAWP 程式庫。請執行：pip install psnawp"
 
@@ -1867,53 +1873,53 @@ msgstr "未設定 RPCS3_TROPHY_PATH"
 msgid "Trophy path not found: %(path)s"
 msgstr "未找到獎盃路徑：%(path)s"
 
-#: routes/trophies.py:852 routes/trophies.py:1767
+#: routes/trophies.py:865 routes/trophies.py:1668 routes/trophies.py:1778
 msgid "PSN game not found"
 msgstr "未找到 PSN 遊戲"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1166
 msgid "Sync already in progress"
 msgstr "同步已在進行中"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1364
 msgid "Invalid npwr_id"
 msgstr "無效的 npwr_id"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1396
 msgid "Game not found in your PSN trophy list"
 msgstr "在你的 PSN 獎盃列表中未找到該遊戲"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1635
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
 msgstr "獎盃數量已更新，但無法從 PlayStation 取得獎盃清單。請稍後再試。"
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1647
 msgid "Game not found on PSN"
 msgstr "在 PSN 上未找到該遊戲"
 
-#: routes/trophies.py:1657 routes/trophies.py:1730
+#: routes/trophies.py:1662 routes/trophies.py:1741
 msgid "Missing npwr_id"
 msgstr "缺少 npwr_id"
 
-#: routes/trophies.py:1755
+#: routes/trophies.py:1766
 msgid "Missing npwr_id or group_id"
 msgstr "缺少 npwr_id 或 group_id"
 
-#: routes/trophies.py:1758
+#: routes/trophies.py:1769
 msgid "Name cannot be empty"
 msgstr "名稱不能為空"
 
-#: routes/trophies.py:1883 routes/trophies.py:1895
+#: routes/trophies.py:1894 routes/trophies.py:1906
 msgid "No NPSSO token provided"
 msgstr "未提供 NPSSO 權杖"
 
-#: routes/trophies.py:1915
+#: routes/trophies.py:1926
 msgid "Could not connect to PSN"
 msgstr "無法連線到 PSN"
 
-#: routes/trophies.py:1942
+#: routes/trophies.py:1953
 msgid "PSN NPSSO not configured"
 msgstr "未設定 PSN NPSSO"
 
@@ -2477,7 +2483,7 @@ msgstr "AI 找不到需要填充的缺漏欄位"
 
 #: services/js_i18n_strings.py:684 templates/_settings_tabs/account.html:550
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
-#: templates/multi_disc_organizer.html:217 templates/reports.html:385
+#: templates/multi_disc_organizer.html:178 templates/reports.html:385
 #: templates/reports.html:468 templates/settings.html:3607
 msgid "Actions"
 msgstr "操作"
@@ -2671,7 +2677,7 @@ msgstr "CRT 螢幕"
 #: templates/_modals/rename_modal.html:19
 #: templates/_settings_tabs/account.html:75
 #: templates/_settings_tabs/account.html:650
-#: templates/achievement_game.html:182 templates/archive_scanner.html:661
+#: templates/achievement_game.html:186 templates/archive_scanner.html:661
 #: templates/archive_scanner.html:798 templates/base.html:346
 #: templates/base.html:364 templates/base.html:867 templates/base.html:1063
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
@@ -2682,8 +2688,8 @@ msgstr "CRT 螢幕"
 #: templates/psn_trophy_detail.html:185 templates/psn_trophy_detail.html:334
 #: templates/reports.html:543 templates/screenshot_dedup.html:276
 #: templates/settings_emulators.html:280
-#: templates/steam_achievement_game.html:138 templates/tags.html:68
-#: templates/wishlist.html:114 templates/xbox_achievement_game.html:131
+#: templates/steam_achievement_game.html:142 templates/tags.html:68
+#: templates/wishlist.html:114 templates/xbox_achievement_game.html:135
 msgid "Cancel"
 msgstr "取消"
 
@@ -2810,7 +2816,7 @@ msgid "Close modal / cancel"
 msgstr "關閉對話框 / 取消"
 
 #: services/js_i18n_strings.py:755 templates/dashboard.html:188
-#: templates/multi_disc_organizer.html:409 templates/setup.html:20
+#: templates/multi_disc_organizer.html:370 templates/setup.html:20
 msgid "Complete"
 msgstr "完成"
 
@@ -2837,16 +2843,16 @@ msgstr "完成狀態"
 msgid "Completion status updated"
 msgstr "完成狀態已更新"
 
-#: services/js_i18n_strings.py:761 templates/achievement_game.html:176
-#: templates/achievement_game.html:201 templates/achievement_game.html:215
+#: services/js_i18n_strings.py:761 templates/achievement_game.html:180
+#: templates/achievement_game.html:205 templates/achievement_game.html:219
 #: templates/base.html:1058 templates/game_detail.html:635
 #: templates/game_detail.html:661 templates/game_detail.html:675
 #: templates/game_detail.html:5531 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
-#: templates/steam_achievement_game.html:134
-#: templates/steam_achievement_game.html:156
-#: templates/xbox_achievement_game.html:127
-#: templates/xbox_achievement_game.html:149
+#: templates/steam_achievement_game.html:138
+#: templates/steam_achievement_game.html:160
+#: templates/xbox_achievement_game.html:131
+#: templates/xbox_achievement_game.html:153
 msgid "Completionist"
 msgstr "全成就達成者"
 
@@ -3192,14 +3198,14 @@ msgstr "項目已合併。"
 #: templates/controllers.html:1263 templates/dashboard.html:1295
 #: templates/duplicate_finder.html:601 templates/duplicate_finder.html:604
 #: templates/game_detail.html:4930 templates/game_detail.html:4934
-#: templates/local_trophy_detail.html:366
-#: templates/local_trophy_detail.html:447
-#: templates/local_trophy_detail.html:464
-#: templates/local_trophy_detail.html:477
-#: templates/multi_disc_organizer.html:292
-#: templates/multi_disc_organizer.html:295
-#: templates/multi_disc_organizer.html:368
-#: templates/multi_disc_organizer.html:371 templates/reports.html:1165
+#: templates/local_trophy_detail.html:368
+#: templates/local_trophy_detail.html:449
+#: templates/local_trophy_detail.html:466
+#: templates/local_trophy_detail.html:479
+#: templates/multi_disc_organizer.html:253
+#: templates/multi_disc_organizer.html:256
+#: templates/multi_disc_organizer.html:329
+#: templates/multi_disc_organizer.html:332 templates/reports.html:1165
 #: templates/reports.html:1168 templates/reports.html:1234
 #: templates/reports.html:1237 templates/rom_tools_settings.html:551
 #: templates/rom_tools_settings.html:554 templates/settings.html:2292
@@ -3731,29 +3737,29 @@ msgstr "與 RetroDB 失去聯繫。請重新載入頁面以查看產生進度。
 msgid "Lost contact with the sync. Check the sync status and try again."
 msgstr "與同步失去了聯繫。請檢查同步狀態後再試一次。"
 
-#: services/js_i18n_strings.py:957 templates/achievement_game.html:172
-#: templates/achievement_game.html:201 templates/achievement_game.html:211
+#: services/js_i18n_strings.py:957 templates/achievement_game.html:176
+#: templates/achievement_game.html:205 templates/achievement_game.html:215
 #: templates/base.html:1054 templates/game_detail.html:631
 #: templates/game_detail.html:661 templates/game_detail.html:671
 #: templates/game_detail.html:5527 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
-#: templates/steam_achievement_game.html:133
-#: templates/steam_achievement_game.html:156
-#: templates/xbox_achievement_game.html:126
-#: templates/xbox_achievement_game.html:149
+#: templates/steam_achievement_game.html:137
+#: templates/steam_achievement_game.html:160
+#: templates/xbox_achievement_game.html:130
+#: templates/xbox_achievement_game.html:153
 msgid "Main + Extras"
 msgstr "主線 + 額外"
 
-#: services/js_i18n_strings.py:958 templates/achievement_game.html:168
-#: templates/achievement_game.html:201 templates/achievement_game.html:207
+#: services/js_i18n_strings.py:958 templates/achievement_game.html:172
+#: templates/achievement_game.html:205 templates/achievement_game.html:211
 #: templates/base.html:1050 templates/game_detail.html:627
 #: templates/game_detail.html:661 templates/game_detail.html:667
 #: templates/game_detail.html:5523 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
-#: templates/steam_achievement_game.html:132
-#: templates/steam_achievement_game.html:156
-#: templates/xbox_achievement_game.html:125
-#: templates/xbox_achievement_game.html:149
+#: templates/steam_achievement_game.html:136
+#: templates/steam_achievement_game.html:160
+#: templates/xbox_achievement_game.html:129
+#: templates/xbox_achievement_game.html:153
 msgid "Main Story"
 msgstr "主線"
 
@@ -3914,9 +3920,9 @@ msgstr "未找到成就"
 msgid "No answer from RetroDB"
 msgstr "RetroDB 沒有回應"
 
-#: services/js_i18n_strings.py:993 templates/achievement_game.html:72
-#: templates/steam_achievement_game.html:69
-#: templates/xbox_achievement_game.html:59
+#: services/js_i18n_strings.py:993 templates/achievement_game.html:74
+#: templates/steam_achievement_game.html:71
+#: templates/xbox_achievement_game.html:61
 msgid "No description available."
 msgstr "暫無描述。"
 
@@ -4195,7 +4201,7 @@ msgstr "ROM 檔案"
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
 #: templates/duplicate_finder.html:163 templates/logs.html:718
-#: templates/mame_names.html:26 templates/multi_disc_organizer.html:159
+#: templates/mame_names.html:26 templates/multi_disc_organizer.html:120
 #: templates/rom_tools_hub.html:114 templates/rom_tools_settings.html:187
 #: templates/screenshot_dedup.html:240 templates/screenshot_review.html:56
 #: templates/versions_review.html:10
@@ -4443,7 +4449,7 @@ msgstr "掃描失敗：{error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "已掃描 {paths} 個路徑 · 找到 {found} 個相符項目。"
 
-#: services/js_i18n_strings.py:1112 templates/multi_disc_organizer.html:204
+#: services/js_i18n_strings.py:1112 templates/multi_disc_organizer.html:165
 #: templates/settings.html:1670 templates/settings.html:2988
 #: templates/settings.html:3127
 msgid "Scanning..."
@@ -4580,7 +4586,7 @@ msgstr "已跨所有頁面選擇 {count} 個遊戲"
 msgid "Selected {count} unscraped games across all pages"
 msgstr "已選擇所有頁面中 {count} 個未抓取的遊戲"
 
-#: services/js_i18n_strings.py:1141 templates/achievement_game.html:93
+#: services/js_i18n_strings.py:1141 templates/achievement_game.html:95
 #: templates/all_games.html:78 templates/game_detail.html:372
 #: templates/system_games.html:70
 msgid "Series"
@@ -4736,8 +4742,8 @@ msgid "Sync complete! Refresh page to see updated progress."
 msgstr "同步完成！重新整理頁面以查看更新後的進度。"
 
 #: services/js_i18n_strings.py:1175 templates/psn_trophy_detail.html:761
-#: templates/steam_achievement_game.html:297
-#: templates/xbox_achievement_game.html:288
+#: templates/steam_achievement_game.html:303
+#: templates/xbox_achievement_game.html:294
 msgid "Sync failed"
 msgstr "同步失敗"
 
@@ -4757,16 +4763,16 @@ msgstr "同步中：{processed} / {total}"
 
 #: services/js_i18n_strings.py:1179 templates/_settings_tabs/_tab_bar.html:12
 #: templates/_settings_tabs/customization.html:49
-#: templates/achievement_game.html:232 templates/ai_fill_bulk.html:91
+#: templates/achievement_game.html:238 templates/ai_fill_bulk.html:91
 #: templates/analytics.html:624 templates/analytics.html:658
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
 #: templates/dashboard.html:532 templates/duplicate_entries.html:24
 #: templates/list_detail.html:46 templates/logs.html:727
-#: templates/multi_disc_organizer.html:213 templates/reports.html:376
+#: templates/multi_disc_organizer.html:174 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:71
-#: templates/steam_achievement_game.html:173 templates/versions_review.html:24
-#: templates/wishlist.html:66 templates/xbox_achievement_game.html:166
+#: templates/steam_achievement_game.html:179 templates/versions_review.html:24
+#: templates/wishlist.html:66 templates/xbox_achievement_game.html:172
 msgid "System"
 msgstr "系統"
 
@@ -5629,35 +5635,40 @@ msgstr "HowLongToBeat 沒有回應，因此已停止查詢。請稍後再試。"
 msgid "Wait for the WebP migration to finish first."
 msgstr "請先等待 WebP 遷移完成。"
 
-#: services/jobs/platform_sync.py:394 services/jobs/platform_sync.py:721
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
 msgid "Sync already running"
 msgstr "同步已在執行中"
 
-#: services/jobs/platform_sync.py:399
+#: services/jobs/platform_sync.py:402
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:417 services/jobs/platform_sync.py:744
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
 msgid "No running sync to cancel"
 msgstr "沒有可取消的同步"
 
-#: services/jobs/platform_sync.py:511
+#: services/jobs/platform_sync.py:514
 msgid "Steam API key or Steam ID not configured"
 msgstr "尚未設定 Steam API 金鑰或 Steam ID"
 
-#: services/jobs/platform_sync.py:530
+#: services/jobs/platform_sync.py:533
 msgid "No Steam games found to sync"
 msgstr "找不到可同步的 Steam 遊戲"
 
-#: services/jobs/platform_sync.py:726
+#: services/jobs/platform_sync.py:633
+#, fuzzy
+msgid "Steam API key or Steam ID not configured: only store details were filled."
+msgstr "尚未設定 Steam API 金鑰或 Steam ID"
+
+#: services/jobs/platform_sync.py:733
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox 同步已在另一個工作程序中執行。"
 
-#: services/jobs/platform_sync.py:890
+#: services/jobs/platform_sync.py:897
 msgid "No Xbox games found to sync"
 msgstr "找不到可同步的 Xbox 遊戲"
 
-#: services/jobs/platform_sync.py:933
+#: services/jobs/platform_sync.py:940
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -5827,7 +5838,7 @@ msgstr "%(kind)s 現在來自:%(region)s"
 msgid "Nothing has been swapped yet."
 msgstr "尚未更換任何項目。"
 
-#: templates/achievement_game.html:17 templates/achievement_game.html:37
+#: templates/achievement_game.html:17 templates/achievement_game.html:39
 #: templates/achievements_ra_empty.html:8
 #: templates/achievements_ra_empty.html:16
 #: templates/achievements_system.html:16 templates/game_detail.html:21
@@ -5842,191 +5853,194 @@ msgstr "RetroAchievements"
 msgid "View Game"
 msgstr "檢視遊戲"
 
-#: templates/achievement_game.html:32 templates/system_games.html:49
+#: templates/achievement_game.html:33 templates/achievement_game.html:473
+#: templates/achievement_game.html:480 templates/system_games.html:49
 msgid "Refresh RA"
 msgstr "重新整理 RA"
 
-#: templates/achievement_game.html:108 templates/steam_achievement_game.html:99
-#: templates/xbox_achievement_game.html:88
+#: templates/achievement_game.html:110
+#: templates/steam_achievement_game.html:101
+#: templates/xbox_achievement_game.html:90
 msgid "Achievement Progress"
 msgstr "成就進度"
 
-#: templates/achievement_game.html:120
+#: templates/achievement_game.html:122
 #, python-format
 msgid "%(earned)s / %(total)s Points"
 msgstr "%(earned)s / %(total)s 點"
 
-#: templates/achievement_game.html:125
+#: templates/achievement_game.html:127
 #, python-format
 msgid "%(count)s Hardcore"
 msgstr "%(count)s 硬核"
 
-#: templates/achievement_game.html:136
+#: templates/achievement_game.html:138
 msgid "Could not load achievement data"
 msgstr "無法載入成就資料"
 
-#: templates/achievement_game.html:138
+#: templates/achievement_game.html:140
 msgid ""
 "RetroAchievements did not answer in time, or refused your key. Try again "
 "later, or check your credentials in Settings."
 msgstr "RetroAchievements 未能及時回應，或拒絕了你的金鑰。請稍後再試，或在設定中檢查你的憑證。"
 
-#: templates/achievement_game.html:140
+#: templates/achievement_game.html:142
 msgid "Check your RetroAchievements credentials in Settings."
 msgstr "請在設定中檢查你的 RetroAchievements 憑證。"
 
-#: templates/achievement_game.html:150 templates/game_detail.html:608
+#: templates/achievement_game.html:152 templates/game_detail.html:608
 #: templates/local_trophy_detail.html:159 templates/psn_trophy_detail.html:151
-#: templates/steam_achievement_game.html:123
-#: templates/xbox_achievement_game.html:116
+#: templates/steam_achievement_game.html:125
+#: templates/xbox_achievement_game.html:118
 msgid "How Long to Beat"
 msgstr "通關時長"
 
-#: templates/achievement_game.html:157 templates/base.html:1031
+#: templates/achievement_game.html:160 templates/base.html:1031
 #: templates/game_detail.html:615 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
-#: templates/steam_achievement_game.html:126
-#: templates/xbox_achievement_game.html:119
+#: templates/steam_achievement_game.html:129
+#: templates/xbox_achievement_game.html:122
 msgid "Search game title..."
 msgstr "搜尋遊戲標題…"
 
-#: templates/achievement_game.html:160 templates/base.html:1034
-#: templates/game_detail.html:619 templates/local_trophy_detail.html:194
-#: templates/psn_trophy_detail.html:163
-#: templates/steam_achievement_game.html:127
-#: templates/xbox_achievement_game.html:120
+#: templates/achievement_game.html:163 templates/base.html:1034
+#: templates/game_detail.html:619 templates/local_trophy_detail.html:196
+#: templates/local_trophy_detail.html:445
+#: templates/local_trophy_detail.html:452 templates/psn_trophy_detail.html:163
+#: templates/steam_achievement_game.html:130
+#: templates/xbox_achievement_game.html:123
 msgid "Lookup HLTB"
 msgstr "查詢 HLTB"
 
-#: templates/_settings_tabs/account.html:76 templates/achievement_game.html:181
-#: templates/achievement_game.html:257 templates/base.html:1062
-#: templates/game_detail.html:640 templates/local_trophy_detail.html:224
+#: templates/_settings_tabs/account.html:76 templates/achievement_game.html:185
+#: templates/achievement_game.html:263 templates/base.html:1062
+#: templates/game_detail.html:640 templates/local_trophy_detail.html:226
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
-#: templates/steam_achievement_game.html:137
-#: templates/xbox_achievement_game.html:130
+#: templates/steam_achievement_game.html:141
+#: templates/xbox_achievement_game.html:134
 msgid "Save"
 msgstr "儲存"
 
-#: templates/achievement_game.html:221 templates/all_games.html:116
+#: templates/achievement_game.html:226 templates/all_games.html:116
 #: templates/base.html:1075 templates/duplicate_finder.html:298
 #: templates/game_detail.html:132 templates/game_detail.html:681
-#: templates/game_detail.html:5536 templates/local_trophy_detail.html:186
+#: templates/game_detail.html:5536 templates/local_trophy_detail.html:187
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
-#: templates/steam_achievement_game.html:163 templates/system_games.html:108
-#: templates/systems.html:54 templates/xbox_achievement_game.html:156
+#: templates/steam_achievement_game.html:168 templates/system_games.html:108
+#: templates/systems.html:54 templates/xbox_achievement_game.html:161
 msgid "Clear"
 msgstr "清除"
 
-#: templates/achievement_game.html:229 templates/game_detail.html:689
-#: templates/local_trophy_detail.html:204 templates/psn_trophy_detail.html:240
-#: templates/steam_achievement_game.html:170
-#: templates/xbox_achievement_game.html:163
+#: templates/achievement_game.html:235 templates/game_detail.html:689
+#: templates/local_trophy_detail.html:206 templates/psn_trophy_detail.html:240
+#: templates/steam_achievement_game.html:176
+#: templates/xbox_achievement_game.html:169
 msgid "More Details"
 msgstr "更多詳情"
 
-#: templates/achievement_game.html:236
+#: templates/achievement_game.html:242
 msgid "First Achievement"
 msgstr "首個成就"
 
 #: templates/_settings_tabs/account.html:590
-#: templates/achievement_game.html:237 templates/achievement_game.html:241
-#: templates/local_trophy_detail.html:212
-#: templates/local_trophy_detail.html:216 templates/psn_trophies.html:76
+#: templates/achievement_game.html:243 templates/achievement_game.html:247
+#: templates/local_trophy_detail.html:214
+#: templates/local_trophy_detail.html:218 templates/psn_trophies.html:76
 #: templates/psn_trophy_detail.html:252 templates/psn_trophy_detail.html:256
 #: templates/psn_trophy_detail.html:260
 msgid "Never"
 msgstr "從不"
 
-#: templates/achievement_game.html:240
+#: templates/achievement_game.html:246
 msgid "Last Achievement"
 msgstr "最近成就"
 
-#: templates/_settings_tabs/data.html:99 templates/achievement_game.html:251
+#: templates/_settings_tabs/data.html:99 templates/achievement_game.html:257
 #: templates/analytics.html:546 templates/analytics.html:2519
-#: templates/compare_games.html:77 templates/local_trophy_detail.html:220
+#: templates/compare_games.html:77 templates/local_trophy_detail.html:222
 #: templates/psn_trophy_detail.html:270
-#: templates/steam_achievement_game.html:184
+#: templates/steam_achievement_game.html:190
 msgid "Modes"
 msgstr "模式"
 
-#: templates/achievement_game.html:263 templates/local_trophy_detail.html:228
+#: templates/achievement_game.html:269 templates/local_trophy_detail.html:230
 msgid "Input"
 msgstr "輸入"
 
-#: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:269
+#: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:275
 #: templates/achievements_system.html:110 templates/analytics.html:18
 #: templates/base.html:136 templates/dashboard.html:132
-#: templates/dashboard.html:218 templates/steam_achievement_game.html:190
-#: templates/xbox_achievement_game.html:177 templates/xbox_achievements.html:49
+#: templates/dashboard.html:218 templates/steam_achievement_game.html:196
+#: templates/xbox_achievement_game.html:183 templates/xbox_achievements.html:49
 msgid "Achievements"
 msgstr "成就"
 
-#: templates/achievement_game.html:270 templates/psn_trophy_detail.html:283
-#: templates/steam_achievement_game.html:191
+#: templates/achievement_game.html:276 templates/psn_trophy_detail.html:283
+#: templates/steam_achievement_game.html:197
 #, python-format
 msgid "%(count)s total"
 msgstr "共 %(count)s 個"
 
-#: templates/achievement_game.html:291 templates/local_trophy_detail.html:242
+#: templates/achievement_game.html:297 templates/local_trophy_detail.html:244
 #: templates/psn_trophy_detail.html:349
-#: templates/steam_achievement_game.html:205
-#: templates/xbox_achievement_game.html:192
+#: templates/steam_achievement_game.html:211
+#: templates/xbox_achievement_game.html:198
 #, python-format
 msgid "Unlocked (%(count)s)"
 msgstr "已解鎖（%(count)s）"
 
-#: templates/achievement_game.html:311 templates/achievement_game.html:356
+#: templates/achievement_game.html:317 templates/achievement_game.html:362
 #, python-format
 msgid "Earned by %(pct)s%% of players"
 msgstr "%(pct)s%% 的玩家已獲得"
 
-#: templates/achievement_game.html:314
+#: templates/achievement_game.html:320
 msgid "Hardcore"
 msgstr "硬核"
 
-#: templates/achievement_game.html:324
-#: templates/steam_achievement_game.html:231
-#: templates/xbox_achievement_game.html:219
+#: templates/achievement_game.html:330
+#: templates/steam_achievement_game.html:237
+#: templates/xbox_achievement_game.html:225
 msgid "No achievements unlocked yet"
 msgstr "尚未解鎖任何成就"
 
-#: templates/achievement_game.html:334 templates/local_trophy_detail.html:280
+#: templates/achievement_game.html:340 templates/local_trophy_detail.html:282
 #: templates/psn_trophy_detail.html:435
-#: templates/steam_achievement_game.html:240
-#: templates/xbox_achievement_game.html:228
+#: templates/steam_achievement_game.html:246
+#: templates/xbox_achievement_game.html:234
 #, python-format
 msgid "Locked (%(count)s)"
 msgstr "已鎖定（%(count)s）"
 
-#: templates/achievement_game.html:363
-#: templates/steam_achievement_game.html:263
-#: templates/xbox_achievement_game.html:254
+#: templates/achievement_game.html:369
+#: templates/steam_achievement_game.html:269
+#: templates/xbox_achievement_game.html:260
 msgid "All achievements unlocked!"
 msgstr "已解鎖所有成就！"
 
-#: templates/achievement_game.html:372
+#: templates/achievement_game.html:378
 msgid "Achievement Data Unavailable"
 msgstr "成就資料不可用"
 
-#: templates/achievement_game.html:374
+#: templates/achievement_game.html:380
 msgid "Could not fetch achievement progress from RetroAchievements."
 msgstr "無法從 RetroAchievements 取得成就進度。"
 
-#: templates/achievement_game.html:375
+#: templates/achievement_game.html:381
 msgid "Please check your API credentials in Settings."
 msgstr "請在設定中檢查您的 API 憑據。"
 
-#: templates/achievement_game.html:460
+#: templates/achievement_game.html:466
 msgid "Achievement data refreshed!"
 msgstr "成就資料已重新整理!"
 
-#: templates/achievement_game.html:464
+#: templates/achievement_game.html:470
 msgid "Failed to refresh achievements"
 msgstr "重新整理成就失敗"
 
-#: templates/achievement_game.html:471
+#: templates/achievement_game.html:477
 #, python-brace-format
 msgid "Error refreshing achievements: {error}"
 msgstr "重新整理成就時發生錯誤:{error}"
@@ -6167,7 +6181,7 @@ msgstr "批量 AI 填充"
 #: templates/ai_fill_bulk.html:50 templates/archive_scanner.html:562
 #: templates/chd_converter.html:66 templates/chd_verify.html:82
 #: templates/duplicate_entries.html:11 templates/duplicate_finder.html:164
-#: templates/mame_names.html:27 templates/multi_disc_organizer.html:160
+#: templates/mame_names.html:27 templates/multi_disc_organizer.html:121
 #: templates/rom_tools_settings.html:188 templates/screenshot_dedup.html:241
 #: templates/screenshot_review.html:57 templates/versions_review.html:11
 msgid "Manage, organize, and optimize your ROM collection."
@@ -6546,9 +6560,14 @@ msgid "Data for spreadsheets"
 msgstr "適用於試算表的資料"
 
 #: templates/_settings_tabs/data.html:112 templates/analytics.html:63
-#: templates/local_trophy_detail.html:183 templates/psn_trophy_detail.html:29
-#: templates/steam_achievement_game.html:31
-#: templates/xbox_achievement_game.html:31
+#: templates/local_trophy_detail.html:184
+#: templates/local_trophy_detail.html:439 templates/psn_trophy_detail.html:29
+#: templates/steam_achievement_game.html:32
+#: templates/steam_achievement_game.html:305
+#: templates/steam_achievement_game.html:310
+#: templates/xbox_achievement_game.html:32
+#: templates/xbox_achievement_game.html:296
+#: templates/xbox_achievement_game.html:301
 msgid "Refresh"
 msgstr "重新整理"
 
@@ -7100,7 +7119,7 @@ msgstr "日期與時間"
 msgid "Type"
 msgstr "類型"
 
-#: templates/archive_scanner.html:724 templates/multi_disc_organizer.html:216
+#: templates/archive_scanner.html:724 templates/multi_disc_organizer.html:177
 msgid "Files"
 msgstr "檔案"
 
@@ -7151,7 +7170,7 @@ msgid "Delete"
 msgstr "刪除"
 
 #: templates/archive_scanner.html:810 templates/archive_scanner.html:1451
-#: templates/multi_disc_organizer.html:342
+#: templates/multi_disc_organizer.html:303
 msgid "Create M3U"
 msgstr "建立 M3U"
 
@@ -7824,7 +7843,7 @@ msgstr "HowLongToBeat"
 msgid "Searching HowLongToBeat..."
 msgstr "正在搜尋 HowLongToBeat…"
 
-#: templates/base.html:1072 templates/local_trophy_detail.html:190
+#: templates/base.html:1072 templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "無遊玩時長資料"
 
@@ -8308,7 +8327,8 @@ msgstr "追蹤你的合集里程碑並贏取獎盃"
 msgid "EARNED"
 msgstr "已獲得"
 
-#: templates/collector_trophies.html:22
+#: templates/collector_trophies.html:22 templates/collector_trophies.html:507
+#: templates/collector_trophies.html:513
 msgid "Refresh Progress"
 msgstr "重新整理進度"
 
@@ -9885,7 +9905,7 @@ msgstr "已透過替代標題「{term}」配對,HLTB 顯示為「{name}」。儲
 msgid "Failed to save HLTB data"
 msgstr "儲存 HLTB 資料失敗"
 
-#: templates/game_detail.html:5570 templates/local_trophy_detail.html:457
+#: templates/game_detail.html:5570 templates/local_trophy_detail.html:459
 msgid "Clear HLTB Data"
 msgstr "清除 HLTB 資料"
 
@@ -10645,45 +10665,45 @@ msgstr "%(count)s 名玩家"
 msgid "No description available. Trophy ID: %(trophy_id)s"
 msgstr "暫無描述。獎盃 ID：%(trophy_id)s"
 
-#: templates/local_trophy_detail.html:207
+#: templates/local_trophy_detail.html:209
 msgid "Trophy ID"
 msgstr "獎盃 ID"
 
-#: templates/local_trophy_detail.html:211 templates/psn_trophy_detail.html:251
+#: templates/local_trophy_detail.html:213 templates/psn_trophy_detail.html:251
 msgid "First Trophy"
 msgstr "首個獎盃"
 
-#: templates/local_trophy_detail.html:215 templates/psn_trophy_detail.html:255
+#: templates/local_trophy_detail.html:217 templates/psn_trophy_detail.html:255
 msgid "Last Trophy"
 msgstr "最近獎盃"
 
-#: templates/local_trophy_detail.html:229
+#: templates/local_trophy_detail.html:231
 msgid "Standard Controller"
 msgstr "標準手把"
 
-#: templates/local_trophy_detail.html:271 templates/psn_trophy_detail.html:426
+#: templates/local_trophy_detail.html:273 templates/psn_trophy_detail.html:426
 msgid "No trophies unlocked yet"
 msgstr "尚未解鎖任何獎盃"
 
-#: templates/local_trophy_detail.html:306 templates/psn_trophy_detail.html:506
+#: templates/local_trophy_detail.html:308 templates/psn_trophy_detail.html:506
 msgid "All trophies unlocked!"
 msgstr "已解鎖全部獎盃！"
 
-#: templates/local_trophy_detail.html:336
+#: templates/local_trophy_detail.html:338
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — please verify this is the same "
 "game."
 msgstr "透過別名「{term}」配對,請確認這是同一款遊戲。"
 
-#: templates/local_trophy_detail.html:340
+#: templates/local_trophy_detail.html:342
 msgid "HLTB Match Found"
 msgstr "找到 HLTB 配對"
 
-#: templates/local_trophy_detail.html:341
-#, python-brace-format
+#: templates/local_trophy_detail.html:343
+#, fuzzy, python-brace-format
 msgid ""
-"Found: \"{match}\"{platform} ({confidence} confidence){alt}\n"
+"Found: \"{match}\"{platform}{confidence}{alt}\n"
 "\n"
 "Playtime: {playtime}\n"
 "\n"
@@ -10695,36 +10715,41 @@ msgstr ""
 "\n"
 "要接受此配對嗎?"
 
-#: templates/local_trophy_detail.html:366
+#: templates/local_trophy_detail.html:344
+#, fuzzy, python-brace-format
+msgid " ({confidence} confidence)"
+msgstr "比對度 {confidence}%"
+
+#: templates/local_trophy_detail.html:368
 msgid "Failed to save HLTB data."
 msgstr "儲存 HLTB 資料失敗。"
 
-#: templates/local_trophy_detail.html:440
+#: templates/local_trophy_detail.html:442
 msgid "HLTB Lookup Failed"
 msgstr "HLTB 查詢失敗"
 
-#: templates/local_trophy_detail.html:440
+#: templates/local_trophy_detail.html:442
 msgid "No match found."
 msgstr "找不到配對。"
 
-#: templates/local_trophy_detail.html:447 templates/settings.html:1719
+#: templates/local_trophy_detail.html:449 templates/settings.html:1719
 #: templates/settings.html:1756 templates/settings.html:1790
 #: templates/settings.html:1809 templates/settings.html:1834
 #: templates/settings.html:1837 templates/settings.html:1857
 #: templates/settings.html:1901 templates/settings.html:1923
 #: templates/settings.html:2688 templates/settings.html:2751
-#: templates/settings.html:3583 templates/steam_achievement_game.html:302
-#: templates/xbox_achievement_game.html:293
+#: templates/settings.html:3583 templates/steam_achievement_game.html:308
+#: templates/xbox_achievement_game.html:299
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "錯誤:{error}"
 
-#: templates/local_trophy_detail.html:458
+#: templates/local_trophy_detail.html:460
 msgid "Are you sure you want to remove the HLTB playtime data?"
 msgstr "確定要移除 HLTB 遊玩時間資料嗎?"
 
-#: templates/local_trophy_detail.html:464
-#: templates/local_trophy_detail.html:477
+#: templates/local_trophy_detail.html:466
+#: templates/local_trophy_detail.html:479
 msgid "Failed to clear HLTB data."
 msgstr "無法清除 HLTB 資料。"
 
@@ -10895,88 +10920,88 @@ msgstr "catver.ini 檔案。可用來篩選清單,例如排除老虎機。"
 msgid "Name MAME Games"
 msgstr "為 MAME 遊戲命名"
 
-#: templates/multi_disc_organizer.html:168
+#: templates/multi_disc_organizer.html:129
 msgid "Multi-Disc Game Organizer"
 msgstr "多光碟遊戲整理器"
 
-#: templates/multi_disc_organizer.html:172
+#: templates/multi_disc_organizer.html:133
 msgid "What This Tool Does"
 msgstr "此工具的功能"
 
-#: templates/multi_disc_organizer.html:174
+#: templates/multi_disc_organizer.html:135
 msgid ""
 "Scans for multi-disc game files (Disc 1, Disc 2, etc.) that aren't "
 "properly organized"
 msgstr "掃描未正確整理的多光碟遊戲檔案（Disc 1、Disc 2 等）"
 
-#: templates/multi_disc_organizer.html:175
+#: templates/multi_disc_organizer.html:136
 msgid "Creates a folder for each game with the disc files inside"
 msgstr "為每個遊戲建立一個資料夾，並將光碟檔案放入其中"
 
-#: templates/multi_disc_organizer.html:176
+#: templates/multi_disc_organizer.html:137
 msgid ""
 "Adds a <code>noload.txt</code> file to prevent ES-DE from scanning "
 "individual discs"
 msgstr "新增 <code>noload.txt</code> 檔案以防止 ES-DE 掃描單獨的光碟"
 
-#: templates/multi_disc_organizer.html:177
+#: templates/multi_disc_organizer.html:138
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "建立 M3U 播放清單檔案以相容 ES-DE"
 
-#: templates/multi_disc_organizer.html:183 templates/reports.html:340
+#: templates/multi_disc_organizer.html:144 templates/reports.html:340
 #: templates/reports.html:421 templates/reports.html:498
 #: templates/reports.html:1195
 msgid "System:"
 msgstr "系統："
 
-#: templates/multi_disc_organizer.html:185
+#: templates/multi_disc_organizer.html:146
 msgid "All Disc Systems"
 msgstr "所有光碟系統"
 
-#: templates/multi_disc_organizer.html:192
+#: templates/multi_disc_organizer.html:153
 msgid "Scan for Loose Discs"
 msgstr "掃描散裝光碟"
 
-#: templates/multi_disc_organizer.html:195
-#: templates/multi_disc_organizer.html:380
+#: templates/multi_disc_organizer.html:156
+#: templates/multi_disc_organizer.html:341
 msgid "Organize All"
 msgstr "全部整理"
 
-#: templates/multi_disc_organizer.html:205
+#: templates/multi_disc_organizer.html:166
 msgid "0 found"
 msgstr "找到 0 個"
 
-#: templates/multi_disc_organizer.html:214
+#: templates/multi_disc_organizer.html:175
 msgid "Game Name"
 msgstr "遊戲名稱"
 
-#: templates/multi_disc_organizer.html:215
+#: templates/multi_disc_organizer.html:176
 msgid "Discs"
 msgstr "光碟"
 
-#: templates/multi_disc_organizer.html:225
+#: templates/multi_disc_organizer.html:186
 msgid ""
 "Click \"Scan for Loose Discs\" to find multi-disc games that need to be "
 "organized."
 msgstr "點擊「掃描散落光碟」以查找需要整理的多光碟遊戲。"
 
-#: templates/multi_disc_organizer.html:235
+#: templates/multi_disc_organizer.html:196
 msgid "Systems scanned:"
 msgstr "已掃描系統："
 
-#: templates/multi_disc_organizer.html:239
+#: templates/multi_disc_organizer.html:200
 msgid "Games found:"
 msgstr "找到的遊戲："
 
-#: templates/multi_disc_organizer.html:292
+#: templates/multi_disc_organizer.html:253
 msgid "Failed to scan"
 msgstr "掃描失敗"
 
-#: templates/multi_disc_organizer.html:342
+#: templates/multi_disc_organizer.html:303
 msgid "Organize Multi-Disc"
 msgstr "整理多光碟"
 
-#: templates/multi_disc_organizer.html:344
+#: templates/multi_disc_organizer.html:305
 #, python-brace-format
 msgid ""
 "This will create an M3U playlist for the existing folder:\n"
@@ -10989,7 +11014,7 @@ msgstr ""
 "• 建立 {name}.m3u 播放清單\n"
 "• 若缺少則新增 noload.txt"
 
-#: templates/multi_disc_organizer.html:345
+#: templates/multi_disc_organizer.html:306
 #, python-brace-format
 msgid ""
 "This will:\n"
@@ -11004,16 +11029,16 @@ msgstr ""
 "• 新增 noload.txt\n"
 "• 建立 {name}.m3u 播放清單"
 
-#: templates/multi_disc_organizer.html:362
+#: templates/multi_disc_organizer.html:323
 msgid "Organized"
 msgstr "已整理"
 
-#: templates/multi_disc_organizer.html:362
+#: templates/multi_disc_organizer.html:323
 #, python-brace-format
 msgid "Created {path}"
 msgstr "已建立 {path}"
 
-#: templates/multi_disc_organizer.html:381
+#: templates/multi_disc_organizer.html:342
 #, python-brace-format
 msgid ""
 "Organize every multi-disc game ({count})?\n"
@@ -11024,12 +11049,12 @@ msgstr ""
 "\n"
 "每個遊戲都會有自己的資料夾和 M3U 播放清單。"
 
-#: templates/multi_disc_organizer.html:410
+#: templates/multi_disc_organizer.html:371
 #, python-brace-format
 msgid "Games organized: {count}. Failed: {failed}"
 msgstr "已整理遊戲:{count}。失敗:{failed}"
 
-#: templates/multi_disc_organizer.html:411
+#: templates/multi_disc_organizer.html:372
 #, python-brace-format
 msgid "Games organized: {count}"
 msgstr "已整理遊戲:{count}"
@@ -14200,29 +14225,29 @@ msgstr "已完成。已更換檔案:{replaced}。找不到的遊戲:{no_match}�
 msgid "Stopped. Files swapped: {replaced}."
 msgstr "已停止。已更換檔案:{replaced}。"
 
-#: templates/steam_achievement_game.html:36
+#: templates/steam_achievement_game.html:38
 msgid "Steam Store"
 msgstr "Steam 商店"
 
-#: templates/steam_achievement_game.html:111
-#: templates/xbox_achievement_game.html:104
+#: templates/steam_achievement_game.html:113
+#: templates/xbox_achievement_game.html:106
 #, python-format
 msgid "Last synced: %(synced)s"
 msgstr "上次同步：%(synced)s"
 
-#: templates/steam_achievement_game.html:272
-#: templates/xbox_achievement_game.html:263
+#: templates/steam_achievement_game.html:278
+#: templates/xbox_achievement_game.html:269
 msgid "No Individual Achievement Data"
 msgstr "無單項成就資料"
 
-#: templates/steam_achievement_game.html:274
+#: templates/steam_achievement_game.html:280
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Steam."
 msgstr "點擊上方的<strong>重新整理</strong>以從 Steam 同步各項成就。"
 
-#: templates/steam_achievement_game.html:294
-#: templates/xbox_achievement_game.html:285
+#: templates/steam_achievement_game.html:300
+#: templates/xbox_achievement_game.html:291
 msgid "Achievements synced!"
 msgstr "成就已同步!"
 
@@ -14231,7 +14256,11 @@ msgstr "成就已同步!"
 msgid "%(count)s games with achievement data"
 msgstr "%(count)s 款帶成就資料的遊戲"
 
-#: templates/steam_achievements.html:29 templates/xbox_achievements.html:29
+#: templates/steam_achievements.html:29 templates/steam_achievements.html:175
+#: templates/steam_achievements.html:180 templates/steam_achievements.html:194
+#: templates/steam_achievements.html:215 templates/xbox_achievements.html:29
+#: templates/xbox_achievements.html:175 templates/xbox_achievements.html:180
+#: templates/xbox_achievements.html:194 templates/xbox_achievements.html:210
 msgid "Sync All"
 msgstr "全部同步"
 
@@ -14274,7 +14303,7 @@ msgstr "無法開始同步"
 msgid "Sync error: {error}"
 msgstr "同步錯誤:{error}"
 
-#: templates/steam_achievements.html:199 templates/xbox_achievements.html:199
+#: templates/steam_achievements.html:203 templates/xbox_achievements.html:199
 #, python-brace-format
 msgid "Sync complete: {synced} synced, {skipped} skipped"
 msgstr "同步完成:已同步 {synced} 項,已略過 {skipped} 項"
@@ -14748,17 +14777,17 @@ msgstr "移除失敗。"
 msgid "Error removing item."
 msgstr "移除項目時出錯。"
 
-#: templates/xbox_achievement_game.html:100
+#: templates/xbox_achievement_game.html:102
 #, python-format
 msgid "%(earned)s / %(total)s Gamerscore"
 msgstr "%(earned)s / %(total)s Gamerscore"
 
-#: templates/xbox_achievement_game.html:178
+#: templates/xbox_achievement_game.html:184
 #, python-format
 msgid "%(count)s total (%(gs)s GS)"
 msgstr "共 %(count)s 個（%(gs)s GS）"
 
-#: templates/xbox_achievement_game.html:265
+#: templates/xbox_achievement_game.html:271
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Xbox."

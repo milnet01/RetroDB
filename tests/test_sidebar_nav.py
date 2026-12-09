@@ -176,7 +176,7 @@ def test_achievements_redirect_script_runs_under_the_csp(client, monkeypatch):
     # /achievements answers with an inline script that reopens the last
     # system; without the request's nonce the CSP blocks it and the page
     # stays blank on "Redirecting...".
-    monkeypatch.setattr('routes.achievements.query', lambda *a, **k: {'id': 7})
+    monkeypatch.setattr('routes.achievements.query', lambda *a, **k: [{'id': 7}])
     resp = client.get('/achievements')
     assert resp.status_code == 200
     csp = resp.headers['Content-Security-Policy']

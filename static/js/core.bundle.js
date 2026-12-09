@@ -3721,7 +3721,8 @@ async function shutdownServer() {
             }
 
             showNotification(t('Server stopped. You can close this tab.'), 'success');
-        }
+        },
+        {danger: true}
     );
 }
 

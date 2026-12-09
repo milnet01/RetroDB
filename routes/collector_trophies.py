@@ -245,6 +245,7 @@ def get_current_rank():
             (user_id,),
         )
     except Exception:
+        logger.warning("Collector rank read failed; showing a zero rank", exc_info=True)
         rows = []
     if not rows:
         return {
@@ -530,9 +531,17 @@ def _refresh_trophies(user_id=None):
             )
         if inserts:
             conn.executemany(
+                # A second refresh at the same moment may have written the
+                # row since this one read: update it, keeping its earned date.
                 """INSERT INTO collector_trophies
                    (id, user_id, name, description, icon, tier, category, threshold, earned_at, progress)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                   ON CONFLICT(id, user_id) DO UPDATE SET
+                       name = excluded.name, description = excluded.description,
+                       icon = excluded.icon, tier = excluded.tier,
+                       category = excluded.category, threshold = excluded.threshold,
+                       earned_at = COALESCE(collector_trophies.earned_at, excluded.earned_at),
+                       progress = excluded.progress""",
                 inserts,
             )
 

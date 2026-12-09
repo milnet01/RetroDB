@@ -201,6 +201,9 @@ def test_sync_keeps_play_time_per_user(sync):
 def test_sync_without_an_account_still_fills_from_the_store(sync):
     job = sync.run(('', ''))
     assert sync.filled == [1]
+    # VD-L3 (user, 2026-12-09): it finishes with a note saying why only the
+    # store details were filled.
+    assert 'only store details were filled' in job.note_message
     assert job.error_message is None
     assert sync.conn().execute("SELECT COUNT(*) FROM platform_play_time").fetchone()[0] == 0
 

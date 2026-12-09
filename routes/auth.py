@@ -448,7 +448,7 @@ def api_user_settings():
 
     # Pass 59.38 — the stored theme is emitted into every page's FOUC script,
     # so only a known theme key may be saved.
-    if 'theme_preference' in data and data['theme_preference'] not in ALLOWED_THEMES:
+    if 'theme_preference' in data and data['theme_preference'] not in (ALLOWED_THEMES | {'default'}):
         return error(_('Invalid theme'), code=422, field='theme_preference')
 
     # PASS-59-342 — the scan-line switch stores 1 or 0.
@@ -498,6 +498,9 @@ def api_user_settings():
             old = get_user_settings(g.user['id'])
             npsso_changed = (old['psn_npsso'] if old else None) != data['psn_npsso']
         params.append(g.user['id'])
+        # VD-L19 — an account with no settings row would otherwise match
+        # nothing and still answer 200.
+        execute("INSERT OR IGNORE INTO user_settings (user_id) VALUES (?)", (g.user['id'],))
         execute(f"UPDATE user_settings SET {', '.join(updates)} WHERE user_id = ?", params)
         if npsso_changed:
             from routes.trophies import _clear_psn_tokens

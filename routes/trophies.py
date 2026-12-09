@@ -839,6 +839,19 @@ def api_psn_games_ids():
         return jsonify({'error': _('An internal error occurred')}), 500
 
 
+def _psn_group_label(gid, stored_name):
+    """The heading of a trophy group on the PSN detail page, the same for
+    earned and locked trophies: the main set is Base Game; a DLC pack ('001',
+    '002', ...) keeps its stored name, else is "DLC Trophy Pack N"."""
+    if gid == 'default':
+        return 'Base Game'
+    if gid.isdigit() and len(gid) == 3:
+        if stored_name and stored_name != 'Base Game':
+            return stored_name
+        return f'DLC Trophy Pack {int(gid)}'
+    return stored_name or 'Unknown'
+
+
 @bp.route('/psn-trophies/<npwr_id>')
 @login_required
 def psn_trophy_detail(npwr_id):
@@ -915,7 +928,7 @@ def psn_trophy_detail(npwr_id):
     for t in trophies_list:
         if t.get('earned'):
             gid = t.get('group_id') or 'default'
-            gname = t.get('group_name') or 'Base Game'
+            gname = _psn_group_label(gid, t.get('group_name'))
             if gid not in unlocked_by_group:
                 unlocked_by_group[gid] = {'name': gname, 'trophies': [], 'order': group_order.get(gid, 99)}
             unlocked_by_group[gid]['trophies'].append(t)
@@ -949,21 +962,7 @@ def psn_trophy_detail(npwr_id):
             # - '001' = DLC Pack 1
             # - '002' = DLC Pack 2, etc.
             gid = raw_gid or 'default'
-            
-            # Determine proper group name based on group_id pattern
-            if gid == 'default':
-                gname = 'Base Game'
-            elif gid.isdigit() and len(gid) == 3:
-                # Pattern like '001', '002' - these are DLC packs
-                dlc_num = int(gid)
-                # Use stored name if it's not generic 'Base Game', otherwise auto-name
-                if raw_gname and raw_gname != 'Base Game':
-                    gname = raw_gname
-                else:
-                    gname = f'DLC Trophy Pack {dlc_num}'
-            else:
-                # Unknown pattern, use stored or fallback
-                gname = raw_gname or 'Unknown'
+            gname = _psn_group_label(gid, raw_gname)
             
             if gid not in locked_by_group:
                 locked_by_group[gid] = {'name': gname, 'trophies': [], 'order': group_order.get(gid, 99)}
@@ -1173,7 +1172,13 @@ def api_psn_sync_all():
 
     # Sign in outside the lock: every status poll waits on it (PASS-59-243).
     # `running` is already set, so a second click is refused meanwhile.
-    psnawp, psn_error = get_psn_client()
+    try:
+        psnawp, psn_error = get_psn_client()
+    except Exception:
+        # A locked database while the tokens load or save would otherwise
+        # leave `running` set, refusing every sync until a restart.
+        logger.warning("PSN sign-in for the full sync failed", exc_info=True)
+        psnawp, psn_error = None, _('An internal error occurred')
     if psn_error:
         with _psn_sync_lock:
             state.update({'running': False, 'phase': 'idle', 'current_game': ''})
@@ -1655,6 +1660,12 @@ def api_psn_link_game():
 
     if not npwr_id:
         return error(_('Missing npwr_id'), 400)
+
+    # Only the caller's own row: another person's title changes nothing,
+    # so say so instead of answering success.
+    if not query("SELECT 1 FROM psn_games WHERE npwr_id = ? AND user_id = ?",
+                 (npwr_id, g.user['id']), one=True):
+        return error(_('PSN game not found'), 404)
 
     try:
         execute("""

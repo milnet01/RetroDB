@@ -107,7 +107,12 @@ def clean_title_for_matching(title):
 
 
 def build_rpcs3_trophy_map(rows, trophy_sets=None):
-    """Build a {clean_title: {earned, total}} map for PS3 RPCS3 local trophies.
+    """Build a {game_id: {earned, total}} map for PS3 RPCS3 local trophies.
+
+    Each trophy set is matched to a game once, by the Trophies page's own
+    matcher (`routes.trophies.find_matching_game`: aliases, then the exact
+    title, then a numbered title plus a subtitle), so a card shows the same
+    link that page does. The cost is one match per trophy set, not per row.
 
     Args:
         rows: iterable of sqlite3.Row-like game rows. Used only to detect
@@ -117,7 +122,7 @@ def build_rpcs3_trophy_map(rows, trophy_sets=None):
                      routes.trophies.get_trophy_data). Left None for auto-load.
 
     Returns:
-        dict: clean_title -> {'earned': int, 'total': int}. Empty dict when no
+        dict: game id -> {'earned': int, 'total': int}. Empty dict when no
               PS3 rows or no matchable trophy sets found.
     """
     has_ps3 = any(
@@ -133,28 +138,35 @@ def build_rpcs3_trophy_map(rows, trophy_sets=None):
             trophy_sets, _ = get_trophy_data()
         except Exception:
             return {}
+    if not trophy_sets:
+        return {}
 
+    # Lazy import: routes.trophies imports this module.
+    from routes.trophies import _ps_match_candidates, find_matching_game
+    candidates = _ps_match_candidates()
     trophy_map = {}
     for _, ts in trophy_sets.items():
-        clean = clean_title_for_matching(ts.title)
         total = len(ts.base_game_trophies)
-        earned = sum(1 for t in ts.base_game_trophies if t.unlocked)
-        if total > 0 and clean:
-            trophy_map[clean] = {'earned': earned, 'total': total}
+        if total <= 0:
+            continue
+        game = find_matching_game(ts.title, candidates)
+        if game is not None:
+            earned = sum(1 for t in ts.base_game_trophies if t.unlocked)
+            trophy_map[game['id']] = {'earned': earned, 'total': total}
     return trophy_map
 
 
 def lookup_rpcs3_info(game_row, trophy_map):
     """Look up an RPCS3 trophy-progress entry for a PS3 game row.
 
-    Returns None for non-PS3 rows, empty maps, or title misses.
+    Returns None for non-PS3 rows, empty maps, or games no trophy set matched.
     """
     if not trophy_map:
         return None
     system_folder = game_row['system_folder'] if 'system_folder' in game_row.keys() else None
     if system_folder != 'ps3':
         return None
-    return trophy_map.get(clean_title_for_matching(game_row['title']))
+    return trophy_map.get(game_row['id'])
 
 
 # =============================================================================
@@ -447,8 +459,9 @@ def ra_rom_name(rom_path):
 PLAIN_MD5_FOLDERS = frozenset({
     'atari2600', 'atarijaguar', 'wonderswan', 'wonderswancolor', 'colecovision',
     'channelf', 'vectrex', 'odyssey2', 'videopac', 'intellivision', 'gb', 'gbc', 'gba',
-    'pokemini', 'virtualboy', 'sega32x', 'gamegear', 'mastersystem', 'mark3', 'megadrive',
-    'genesis', 'sg-1000', 'sg1000', 'ngp', 'ngpc', 'supervision', 'megaduck',
+    'pokemini', 'virtualboy', 'sega32x', 'sega32xjp', 'sega32xna', 'gamegear', 'mastersystem',
+    'mark3', 'megadrive', 'megadrivejp', 'genesis', 'sg-1000', 'sg1000', 'ngp', 'ngpc',
+    'supervision', 'megaduck',
 })
 
 

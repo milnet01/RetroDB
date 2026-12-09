@@ -172,12 +172,12 @@ async function syncAll() {
         } else {
             showNotification(data.error || {{ _('Failed to start sync')|tojson }}, 'error');
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">Sync All</span>';
+            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
         }
     } catch (e) {
         showNotification(t({{ _('Sync error: {error}')|tojson }}, {error: e.message}), 'error');
         btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">Sync All</span>';
+        btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
     }
 }
 
@@ -191,7 +191,7 @@ async function pollSyncStatus() {
             clearInterval(syncPollInterval);
             syncPollInterval = null;
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">Sync All</span>';
+            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
 
             if (data.error) {
                 showNotification(t({{ _('Sync error: {error}')|tojson }}, {error: data.error}), 'error');
@@ -207,7 +207,7 @@ async function pollSyncStatus() {
             clearInterval(syncPollInterval);
             syncPollInterval = null;
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">Sync All</span>';
+            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
         }
     } catch (e) {
         console.error('Poll error:', e);

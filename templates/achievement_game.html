@@ -27,10 +27,12 @@
             <span class="btn-icon">🎮</span>
             {{ _('View Game') }}
         </a>
+        {% if has_permission('edit') %}
         <button type="button" data-on-click="refreshRAProgress" class="btn btn-secondary" id="refreshRABtn">
             <span class="btn-icon">🔄</span>
             {{ _('Refresh RA') }}
         </button>
+        {% endif %}
         {% if progress %}
         <a href="{{ progress.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <span class="btn-icon">🔗</span>
@@ -149,6 +151,7 @@
         <div class="bottom-section">
             <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
             <div class="hltb-section" id="hltbSection">
+                {% if has_permission('edit') %}
                 <!-- Search Input -->
                 <input type="text"
                        id="hltbSearchQuery"
@@ -159,6 +162,7 @@
                 <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="achLookupHLTB">
                     🔍 {{ _('Lookup HLTB') }}
                 </button>
+                {% endif %}
 
                 <!-- Pending results (shown before confirmation) -->
                 <div id="hltbPending" style="display: none;">
@@ -217,9 +221,11 @@
                         </div>
                         {% endif %}
                     </div>
+                    {% if has_permission('edit') %}
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                         <button type="button" class="btn btn-sm btn-danger" data-on-click="achClearHLTB">✕ {{ _('Clear') }}</button>
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -234,11 +240,11 @@
                 </div>
                 <div class="md-item">
                     <span class="md-label">{{ _('First Achievement') }}</span>
-                    <span class="md-value">{{ first_achievement_date if first_achievement_date else _('Never') }}</span>
+                    <span class="md-value">{{ first_achievement_date|tz('short') if first_achievement_date else _('Never') }}</span>
                 </div>
                 <div class="md-item">
                     <span class="md-label">{{ _('Last Achievement') }}</span>
-                    <span class="md-value">{{ last_achievement_date if last_achievement_date else _('Never') }}</span>
+                    <span class="md-value">{{ last_achievement_date|tz('short') if last_achievement_date else _('Never') }}</span>
                 </div>
                 {% if game.genre %}
                 <div class="md-item">
@@ -464,14 +470,14 @@ async function refreshRAProgress() {
             showNotification(data.error || {{ _('Failed to refresh achievements')|tojson }}, 'error');
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🔄</span> Refresh RA';
+                btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh RA')|tojson }});
             }
         }
     } catch (error) {
         showNotification(t({{ _('Error refreshing achievements: {error}')|tojson }}, {error: error.message}), 'error');
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> Refresh RA';
+            btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh RA')|tojson }});
         }
     }
 }

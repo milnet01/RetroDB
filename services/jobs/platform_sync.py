@@ -360,6 +360,8 @@ class SteamSyncJob:
         self.skipped_count = 0
         self.current_game_title = ""
         self.error_message = None
+        # A finished run's word to the user that is not a failure (VD-L3).
+        self.note_message = None
         self._resume_game_ids = None  # Set by resume_from_params for proper resume
         self._user_id = None  # Pass 31.4 — caller's user_id for credential lookup
 
@@ -380,6 +382,7 @@ class SteamSyncJob:
                 'skipped': self.skipped_count,
                 'current_game': self.current_game_title,
                 'error': _say(self.error_message),
+                'note': _say(self.note_message),
             }
 
     def start(self, user_id=None):
@@ -625,6 +628,10 @@ class SteamSyncJob:
                 self.completed = True
                 self.running = False
                 _final_status = resolve_terminal_status(self.cancelled)
+                if not has_account:
+                    # The store filled what it could; say why nothing else was.
+                    self.note_message = N_("Steam API key or Steam ID not configured: "
+                                            "only store details were filled.")
             release_singleton_fd(self)
 
             if persist_id:

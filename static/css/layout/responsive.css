@@ -198,7 +198,7 @@
     /* Tab strips and letter rows stay pinned, as one row you swipe sideways. */
     html :is(.tool-tabs, .report-tabs, .settings-tabs, .tab-subnav,
              .dashboard-nav, .analytics-nav, .help-nav,
-             .alphabet-letters, .sticky-nav-letters) {
+             .alphabet-letters, .sticky-nav-letters, .log-category-tabs) {
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: thin;
@@ -206,7 +206,7 @@
 
     html :is(.tool-tabs, .report-tabs, .settings-tabs, .tab-subnav,
              .dashboard-nav, .analytics-nav, .help-nav,
-             .alphabet-letters, .sticky-nav-letters) > * {
+             .alphabet-letters, .sticky-nav-letters, .log-category-tabs) > * {
         flex: 0 0 auto;
     }
 }

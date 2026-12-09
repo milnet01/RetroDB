@@ -239,7 +239,7 @@
             <div class="progress-bar" style="margin-top: 15px;">
                 <div class="progress-fill" id="syncProgress" style="width: 0%"></div>
             </div>
-            <div id="syncStats" style="display: none; margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary); display: flex; justify-content: center; gap: var(--spacing-lg);">
+            <div id="syncStats" style="display: none; margin-top: 12px; font-size: 0.8rem; color: var(--text-secondary); justify-content: center; gap: var(--spacing-lg);">
                 <span>🎮 <span id="syncGameCount">0</span> {{ _('synced') }}</span>
                 <span>🖼️ <span id="syncImageCount">0</span> {{ _('images') }}</span>
             </div>
@@ -437,10 +437,10 @@
     letter-spacing: 1px;
 }
 
-.psn-stat-box .stat-value.platinum { color: #7bb8d4; }
-.psn-stat-box .stat-value.gold { color: #cd9a2a; }
-.psn-stat-box .stat-value.silver { color: #a8a8a8; }
-.psn-stat-box .stat-value.bronze { color: #cd7f32; }
+.psn-stat-box .stat-value.platinum { color: var(--trophy-platinum); }
+.psn-stat-box .stat-value.gold { color: var(--trophy-gold); }
+.psn-stat-box .stat-value.silver { color: var(--trophy-silver); }
+.psn-stat-box .stat-value.bronze { color: var(--trophy-bronze); }
 
 /* ============================================================
    Filter Bar — Platform Buttons & Sort in Filter Bar
@@ -496,7 +496,7 @@
 .psn-sort-wrapper select {
     padding: var(--spacing-sm) var(--spacing-md);
     padding-right: 30px;
-    background-color: #1a1a2e;
+    background-color: var(--bg-light);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
     color: var(--text-primary);
@@ -518,8 +518,8 @@
 }
 
 .psn-sort-wrapper select option {
-    background-color: #1a1a2e;
-    color: #e0e0e0;
+    background-color: var(--bg-light);
+    color: var(--text-primary);
 }
 
 /* ============================================================
@@ -538,15 +538,15 @@
 }
 
 .sync-status-badge.synced {
-    background: rgba(34, 197, 94, 0.2);
+    background: color-mix(in srgb, var(--neon-green) 20%, transparent);
     color: var(--neon-green);
-    border: 1px solid rgba(34, 197, 94, 0.4);
+    border: 1px solid color-mix(in srgb, var(--neon-green) 40%, transparent);
 }
 
 .sync-status-badge.not-synced {
-    background: rgba(255, 171, 0, 0.15);
+    background: color-mix(in srgb, var(--status-warning) 15%, transparent);
     color: var(--status-warning);
-    border: 1px solid rgba(255, 171, 0, 0.3);
+    border: 1px solid color-mix(in srgb, var(--status-warning) 30%, transparent);
 }
 
 .psn-trophy-game-meta {
@@ -691,26 +691,26 @@
 
 .platform-ps4 {
     background: color-mix(in srgb, var(--brand-psn-deep) 20%, transparent);
-    color: #6699ff;
+    color: var(--neon-blue);
     border: 1px solid color-mix(in srgb, var(--brand-psn-deep) 30%, transparent);
 }
 
 .platform-ps5 {
-    background: rgba(255, 255, 255, 0.08);
-    color: #cccccc;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+    color: var(--text-secondary);
+    border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
 }
 
 .platform-vita {
-    background: rgba(0, 150, 200, 0.2);
-    color: #4dc8e8;
-    border: 1px solid rgba(0, 150, 200, 0.3);
+    background: color-mix(in srgb, var(--primary-cyan-dark) 20%, transparent);
+    color: var(--primary-cyan-light);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan-dark) 30%, transparent);
 }
 
 .platform-psvita {
-    background: rgba(0, 150, 200, 0.2);
-    color: #4dc8e8;
-    border: 1px solid rgba(0, 150, 200, 0.3);
+    background: color-mix(in srgb, var(--primary-cyan-dark) 20%, transparent);
+    color: var(--primary-cyan-light);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan-dark) 30%, transparent);
 }
 
 /* Progress Bar */
@@ -737,7 +737,7 @@
 }
 
 .progress-track .progress-fill.complete {
-    background: linear-gradient(90deg, var(--neon-green), #2dd36f);
+    background: linear-gradient(90deg, var(--neon-green), var(--status-success));
 }
 
 .progress-pct {
@@ -780,27 +780,27 @@
 }
 
 .tmb-platinum {
-    background: rgba(123, 184, 212, 0.15);
-    color: #7bb8d4;
-    border: 1px solid rgba(123, 184, 212, 0.25);
+    background: color-mix(in srgb, var(--trophy-platinum) 15%, transparent);
+    color: var(--trophy-platinum);
+    border: 1px solid color-mix(in srgb, var(--trophy-platinum) 25%, transparent);
 }
 
 .tmb-gold {
-    background: rgba(205, 154, 42, 0.15);
-    color: #cd9a2a;
-    border: 1px solid rgba(205, 154, 42, 0.25);
+    background: color-mix(in srgb, var(--trophy-gold) 15%, transparent);
+    color: var(--trophy-gold);
+    border: 1px solid color-mix(in srgb, var(--trophy-gold) 25%, transparent);
 }
 
 .tmb-silver {
-    background: rgba(168, 168, 168, 0.15);
-    color: #a8a8a8;
-    border: 1px solid rgba(168, 168, 168, 0.25);
+    background: color-mix(in srgb, var(--trophy-silver) 15%, transparent);
+    color: var(--trophy-silver);
+    border: 1px solid color-mix(in srgb, var(--trophy-silver) 25%, transparent);
 }
 
 .tmb-bronze {
-    background: rgba(205, 127, 50, 0.15);
-    color: #cd7f32;
-    border: 1px solid rgba(205, 127, 50, 0.25);
+    background: color-mix(in srgb, var(--trophy-bronze) 15%, transparent);
+    color: var(--trophy-bronze);
+    border: 1px solid color-mix(in srgb, var(--trophy-bronze) 25%, transparent);
 }
 
 /* ============================================================

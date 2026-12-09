@@ -6,6 +6,7 @@
 
 from flask import Blueprint, render_template, redirect, url_for, jsonify, flash, g, request
 from flask_babel import gettext as _
+import json
 import logging
 
 from services.analytics import invalidate_analytics_cache
@@ -35,17 +36,20 @@ def system_log(level, message):
 @login_required
 def achievements():
     """RetroAchievements - redirects to last visited or first system with achievement games"""
-    # Get first system as fallback
-    first_system = query("""
+    # Every system with RA games; the first is the fallback. The remembered
+    # system is used only while it is still one of them, or a system that
+    # lost its games would send the link to the dashboard every time.
+    ra_systems = query("""
         SELECT s.id
         FROM systems s
         JOIN games g ON g.system_id = s.id
         WHERE g.ra_game_id IS NOT NULL AND g.ra_game_id != ''
         GROUP BY s.id
         ORDER BY s.name COLLATE NOCASE
-        LIMIT 1
-    """, one=True)
-    
+    """)
+    first_system = ra_systems[0] if ra_systems else None
+    known_ids = json.dumps([int(row['id']) for row in ra_systems or []])
+
     if not first_system:
         # An admin gets the button that links games, or a new library
         # could never reach it (PASS-59-232).
@@ -61,10 +65,12 @@ def achievements():
 <head><title>Redirecting...</title></head>
 <body>
 <script nonce="{g.get('csp_nonce', '')}">
-    const lastSystem = localStorage.getItem('retrodb_last_achievement_system');
-    if (lastSystem) {{
+    const known = {known_ids};
+    const lastSystem = Number(localStorage.getItem('retrodb_last_achievement_system'));
+    if (known.includes(lastSystem)) {{
         window.location.replace('/achievements/system/' + lastSystem);
     }} else {{
+        localStorage.removeItem('retrodb_last_achievement_system');
         window.location.replace('/achievements/system/{first_system["id"]}');
     }}
 </script>
@@ -178,7 +184,7 @@ def achievement_game(game_id):
 
     if not game['ra_game_id']:
         flash(_('This game does not have RetroAchievements data'), 'error')
-        return redirect(url_for('game_detail', game_id=game_id))
+        return redirect(url_for('games.game_detail', game_id=game_id))
     
     username, api_key = get_user_ra_credentials()
     

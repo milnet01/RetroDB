@@ -76,7 +76,7 @@
     <div class="trophy-tier-header">
         <div class="trophy-tier-title-row">
             <span class="trophy-tier-icon trophy-tier-{{ tier_id }}">
-                {% if tier_id == 'platinum' %}&#128142;{% elif tier_id == 'gold' %}&#127942;{% elif tier_id == 'silver' %}&#129351;{% else %}&#129352;{% endif %}
+                {% if tier_id == 'platinum' %}&#128142;{% elif tier_id == 'gold' %}&#129351;{% elif tier_id == 'silver' %}&#129352;{% else %}&#129353;{% endif %}
             </span>
             <div>
                 <h2 class="trophy-tier-name">{{ tier_name }}</h2>
@@ -504,13 +504,13 @@ async function refreshTrophies() {
         } else {
             showNotification(data.error || {{ _('Failed to refresh trophies.')|tojson }}, 'error');
             btn.disabled = false;
-            btn.textContent = 'Refresh Progress';
+            btn.textContent = {{ _('Refresh Progress')|tojson }};
         }
     } catch (e) {
         console.error('Error refreshing trophies:', e);
         showNotification({{ _('Error refreshing trophies.')|tojson }}, 'error');
         btn.disabled = false;
-        btn.textContent = 'Refresh Progress';
+        btn.textContent = {{ _('Refresh Progress')|tojson }};
     }
 }
 </script>

@@ -559,7 +559,10 @@ def api_browse_paths():
 def api_get_all_settings():
     """Get all user settings"""
     try:
-        user_settings = settings_manager.load_settings()
+        # VD-L18 — only keys the save accepts, so a leftover key in an old
+        # settings.json (e.g. "theme") is not sent out to be refused on the way back.
+        valid = known_keys()
+        user_settings = {k: v for k, v in settings_manager.load_settings().items() if k in valid}
         return success(
             settings=user_settings,
             defaults=settings_manager.DEFAULT_SETTINGS,

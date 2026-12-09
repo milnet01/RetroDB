@@ -490,6 +490,11 @@
             });
         }
         document.getElementById('customModalCancel').style.display = showCancel ? 'inline-block' : 'none';
+        // {danger: true} paints OK red for an action that cannot be undone.
+        const danger = !!(options && options.danger);
+        const okBtn = document.getElementById('customModalConfirm');
+        okBtn.classList.toggle('btn-danger', danger);
+        okBtn.classList.toggle('btn-primary', !danger);
         const customModal = document.getElementById('customModal');
         customModal.classList.add('active');
         modalCallback = onConfirm;

@@ -178,6 +178,7 @@
                     </div>
                     {% endfor %}
                 </div>
+                {% if has_permission('edit') %}
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
                         <span class="btn-icon">🔄</span> {{ _('Refresh') }}
@@ -186,9 +187,10 @@
                         <span class="btn-icon">✕</span> {{ _('Clear') }}
                     </button>
                 </div>
+                {% endif %}
                 {% else %}
                 <div class="hltb-empty">{{ _('No playtime data') }}</div>
-                {% if game %}
+                {% if game and has_permission('edit') %}
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
                         <span class="btn-icon">🔍</span> {{ _('Lookup HLTB') }}
@@ -338,8 +340,8 @@ function confirmHltbMatch(data, match) {
 
     showConfirm(
         '✅ ' + {{ _('HLTB Match Found')|tojson }},
-        t({{ _('Found: "{match}"{platform} ({confidence} confidence){alt}\n\nPlaytime: {playtime}\n\nAccept this match?')|tojson }},
-          {match: match.match_name, platform: platformInfo, confidence: confidence + '%', alt: altNotice, playtime: match.playtime}),
+        t({{ _('Found: "{match}"{platform}{confidence}{alt}\n\nPlaytime: {playtime}\n\nAccept this match?')|tojson }},
+          {match: match.match_name, platform: platformInfo, confidence: confidence ? t({{ _(' ({confidence} confidence)')|tojson }}, {confidence: confidence + '%'}) : '', alt: altNotice, playtime: match.playtime}),
         async function() {
             // Save the result; show the page as saved only if it was
             let saved;
@@ -434,20 +436,20 @@ async function lookupHLTB() {
 
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🔄</span> Refresh';
+                btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh')|tojson }});
             }
         } else {
             showModal('❌ ' + {{ _('HLTB Lookup Failed')|tojson }}, data.error || {{ _('No match found.')|tojson }});
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🔍</span> Lookup HLTB';
+                btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Lookup HLTB')|tojson }});
             }
         }
     } catch (error) {
         showModal('❌ ' + {{ _('Error')|tojson }}, t({{ _('Error: {error}')|tojson }}, {error: error.message}));
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔍</span> Lookup HLTB';
+            btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Lookup HLTB')|tojson }});
         }
     }
 }

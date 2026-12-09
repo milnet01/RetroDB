@@ -1042,7 +1042,8 @@ async function shutdownServer() {
 
             // Do NOT poll to reconnect: the server is going down for good.
             showNotification(t('Server stopped. You can close this tab.'), 'success');
-        }
+        },
+        {danger: true}
     );
 }
 
