@@ -245,7 +245,10 @@ select option {
 
 .filter-select {
     padding: var(--spacing-md) var(--spacing-lg);
-    background: var(--card-bg);
+    padding-right: 2.5rem;
+    /* background-color, not the shorthand: the shorthand would clear the
+       select rule's --select-arrow and leave no arrow. */
+    background-color: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
     color: var(--text-primary);

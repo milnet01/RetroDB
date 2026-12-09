@@ -172,8 +172,8 @@ const RARefreshController = {
                     const initialData = {
                         running: true,
                         completed: false,
-                        current_system: systemName || 'Unknown System',
-                        current_game: 'Starting...',
+                        current_system: systemName || t('Unknown System'),
+                        current_game: t('Starting...'),
                         total: data.game_count || 0,
                         current: 0,
                         processed: 0,

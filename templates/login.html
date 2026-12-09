@@ -209,7 +209,7 @@
         {% if users %}
         <div class="user-list">
             {% for user in users %}
-            <div class="user-item {{ user.role }}" role="button" tabindex="0" data-user-id="{{ user.id }}" data-role="{{ user.role }}" data-on-click="selectUser" data-args='[{{ user.id|tojson }}, {{ (user.role)|string|tojson }}]'>
+            <div class="user-item {{ user.role }}" role="button" tabindex="0" data-user-id="{{ user.id }}" data-role="{{ user.role }}" data-on-click="selectUser" data-args='[{{ user.id|tojson }}]'>
                 <div class="user-info">
                     <div class="user-avatar">
                         {% set u_avatar = user.avatar or '' %}
@@ -266,12 +266,18 @@
 {# i18n: Pass 43.3 boundary — JS strings localized separately #}
 <script nonce="{{ csp_nonce }}">
 // Every role signs in with a password (Pass 24.1, auth.md).
-function selectUser(userId, role) {
+function selectUser(userId) {
     document.getElementById('selectedUserId').value = userId;
     document.getElementById('passwordInput').value = '';
     document.getElementById('loginError').classList.remove('show');
     document.getElementById('passwordModal').classList.add('active');
     document.getElementById('passwordInput').focus();
+}
+
+function showLoginError(message) {
+    const errorDiv = document.getElementById('loginError');
+    errorDiv.textContent = message;
+    errorDiv.classList.add('show');
 }
 
 function closePasswordModal() {
@@ -282,6 +288,11 @@ document.getElementById('passwordForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const userId = document.getElementById('selectedUserId').value;
     const password = document.getElementById('passwordInput').value;
+    if (password === '') {
+        showLoginError({{ _('Enter your password')|tojson }});
+        document.getElementById('passwordInput').focus();
+        return;
+    }
     loginUser(userId, password);
 });
 
@@ -312,10 +323,7 @@ function loginUser(userId, password) {
                 document.getElementById('passwordModal').classList.add('active');
                 document.getElementById('passwordInput').focus();
             } else {
-                // Show error
-                const errorDiv = document.getElementById('loginError');
-                errorDiv.textContent = data.error || 'Login failed';
-                errorDiv.classList.add('show');
+                showLoginError(data.error || {{ _('Login failed')|tojson }});
             }
         }
     })

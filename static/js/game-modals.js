@@ -1543,7 +1543,7 @@ const GameEditModal = {
         const dropdown = document.getElementById('gemGenreDropdown');
         const currentGenres = document.getElementById('gemGenreHidden').value.split(',').map(g => g.trim().toLowerCase()).filter(g => g);
 
-        dropdown.innerHTML = '<option value="">+ Add genre...</option>';
+        dropdown.innerHTML = `<option value="">${escapeHtml(t('+ Add genre...'))}</option>`;
         this.genreOptions.forEach(opt => {
             const genreValue = opt.value || opt;
             if (!currentGenres.includes(genreValue.toLowerCase())) {

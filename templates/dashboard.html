@@ -575,6 +575,11 @@
 <section class="card status-section" id="status">
     <div class="card-header">
         <h2 class="card-title"><span>📡</span> {{ _('System Status') }}</h2>
+        {% if current_user and current_user.role == 'admin' %}
+        <button type="button" class="btn btn-sm btn-secondary" id="recheckScrapersBtn" data-on-click="recheckScraperStatus" title="{{ _('Status results are reused for ten minutes. This asks each service again.') }}">
+            {{ _('Check Status Now') }}
+        </button>
+        {% endif %}
     </div>
 
     <div class="status-item">
@@ -1128,7 +1133,9 @@
 function resumeJob(jobId) {
     const item = document.getElementById('recoveryItem' + jobId);
     const btn = item ? item.querySelector('.btn-primary') : null;
-    if (btn) { btn.disabled = true; btn.textContent = 'Resuming...'; }
+    // A failed resume puts back the job's own label (Resume, Continue...).
+    const label = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = {{ _('Resuming...')|tojson }}; }
 
     fetch('/api/jobs/resume/' + jobId, { method: 'POST' })
         .then(r => r.json())
@@ -1141,12 +1148,12 @@ function resumeJob(jobId) {
                 animateOutItem(item);
             } else {
                 showNotification(data.error || {{ _('Failed to resume job')|tojson }}, 'error');
-                if (btn) { btn.disabled = false; btn.textContent = {{ _('Resume')|tojson }}; }
+                if (btn) { btn.disabled = false; btn.textContent = label; }
             }
         })
         .catch(() => {
             showNotification({{ _('Error resuming job')|tojson }}, 'error');
-            if (btn) { btn.disabled = false; btn.textContent = {{ _('Resume')|tojson }}; }
+            if (btn) { btn.disabled = false; btn.textContent = label; }
         });
 }
 
@@ -1241,13 +1248,14 @@ function randomGame() {
 
 // Async API status checking + warning banner
 document.addEventListener('DOMContentLoaded', function() {
-    const scrapers = ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper'];
-    let offlineCount = 0;
-    let checkedCount = 0;
-    const totalToCheck = scrapers.filter(s => {
+    // The configured services: their badges start as "Checking...".
+    const scrapers = ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper'].filter(s => {
         const el = document.getElementById(`status-${s}`);
         return el && el.querySelector('.status-badge.checking');
-    }).length;
+    });
+    let offlineCount = 0;
+    let checkedCount = 0;
+    const totalToCheck = scrapers.length;
 
     // The check calls each outside service, so it is an admin's; anyone else
     // sees "Configured", never a false "offline" banner (PASS-59-284).
@@ -1270,30 +1278,46 @@ document.addEventListener('DOMContentLoaded', function() {
         if (checkedCount === totalToCheck && offlineCount > 0) showBanner();
     }
 
-    scrapers.forEach(scraper => {
-        const statusEl = document.getElementById(`status-${scraper}`);
-        if (!statusEl) return;
+    // force: skip the server's ten-minute reuse of each answer (Check Status Now).
+    // Each run has a number; a reply from an older run is ignored, so a
+    // second click mid-check cannot miscount.
+    let run = 0;
+    function checkScrapers(force) {
+        const thisRun = ++run;
+        offlineCount = 0;
+        checkedCount = 0;
+        const banner = document.getElementById('apiWarningBanner');
+        if (banner) banner.style.display = 'none';
+        scrapers.forEach(scraper => {
+            const statusEl = document.getElementById(`status-${scraper}`);
+            const indicator = statusEl.querySelector('.status-indicator');
+            const badge = statusEl.querySelector('.status-badge');
 
-        const indicator = statusEl.querySelector('.status-indicator');
-        const badge = statusEl.querySelector('.status-badge');
+            if (!window.IS_ADMIN) {
+                indicator.classList.remove('checking');
+                badge.classList.remove('checking');
+                badge.classList.add('connected');
+                badge.textContent = {{ _('Configured')|tojson }};
+                return;
+            }
 
-        if (!badge.classList.contains('checking')) return;
-
-        if (!window.IS_ADMIN) {
-            indicator.classList.remove('checking');
-            badge.classList.remove('checking');
-            badge.classList.add('connected');
-            badge.textContent = {{ _('Configured')|tojson }};
-            return;
-        }
-
-        fetch(`/api/check-scraper/${scraper}`)
-            .then(r => r.json())
-            .then(data => data.online
-                ? settle(indicator, badge, true, {{ _('Online')|tojson }})
-                : settle(indicator, badge, false, data.reason || {{ _('Offline')|tojson }}))
-            .catch(() => settle(indicator, badge, false, {{ _('Error')|tojson }}));
-    });
+            indicator.classList.remove('online', 'offline');
+            indicator.classList.add('checking');
+            badge.classList.remove('connected', 'offline');
+            badge.classList.add('checking');
+            badge.textContent = {{ _('Checking...')|tojson }};
+            fetch(`/api/check-scraper/${scraper}` + (force ? '?force=1' : ''))
+                .then(r => r.json())
+                .then(data => {
+                    if (thisRun !== run) return;
+                    if (data.online) settle(indicator, badge, true, {{ _('Online')|tojson }});
+                    else settle(indicator, badge, false, data.reason || {{ _('Offline')|tojson }});
+                })
+                .catch(() => { if (thisRun === run) settle(indicator, badge, false, {{ _('Error')|tojson }}); });
+        });
+    }
+    checkScrapers(false);
+    window.recheckScraperStatus = () => checkScrapers(true);
 
     // Poll for active background jobs
     function checkJobs() {
@@ -1307,10 +1331,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 // there is no `status` key (Pass 59.82).
                 if (data.running && !data.completed) {
                     const pct = data.total > 0 ? Math.round((data.processed / data.total) * 100) : 0;
-                    const statusLabel = data.paused ? ' (Paused)' : '';
+                    const statusLabel = data.paused ? ' ' + {{ _('(Paused)')|tojson }} : '';
                     container.innerHTML = `
                         <div class="job-progress-card">
-                            <span class="job-progress-label">Bulk Scrape${statusLabel}</span>
+                            <span class="job-progress-label">${escapeHtml({{ _('Bulk Scrape')|tojson }} + statusLabel)}</span>
                             <div class="job-progress-bar-container">
                                 <div class="job-progress-bar-fill" style="width: ${pct}%"></div>
                             </div>

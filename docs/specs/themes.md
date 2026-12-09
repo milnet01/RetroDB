@@ -342,7 +342,7 @@ Pulled from `ThemeIcons` in `toast-controller.js` (~line 72) and CLAUDE.md:
 
 | Category       | Keys                                                                                       |
 |----------------|--------------------------------------------------------------------------------------------|
-| Job types      | `bulk-scrape`, `ra-sync`, `ra-refresh`, `psn-refresh`, `image-resize`                      |
+| Job types      | `bulk-scrape`, `ra-sync`, `ra-refresh`, `psn-refresh`, `image-resize`, `box-build`, `ai-fill`, `hltb-bulk`, `alt-titles-backfill` |
 | Job states     | `paused`, `resume`, `complete`, `queued`, `cancelled`, `background`                        |
 | Notifications  | `success`, `error`, `warning`, `info`                                                      |
 | Stats          | `stat-success`, `stat-failed`, `stat-skipped`                                              |

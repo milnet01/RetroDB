@@ -66,7 +66,6 @@ window.addEventListener('unhandledrejection', function(event) {
 
 document.addEventListener('DOMContentLoaded', function() {
     initializeSidebar();
-    initializeSearch();
     initializeFilters();
     initializeModals();
     initializeScreenshots();
@@ -447,25 +446,6 @@ function initializeSidebar() {
 // =============================================================================
 // SEARCH FUNCTIONALITY
 // =============================================================================
-
-function initializeSearch() {
-    // System search
-    const systemSearch = document.getElementById('systemSearch');
-    if (systemSearch) {
-        systemSearch.addEventListener('input', debounce(function(e) {
-            filterSystems(e.target.value);
-        }, 300));
-    }
-    
-    // Games search
-    const gameSearch = document.getElementById('gameSearch');
-    if (gameSearch) {
-        gameSearch.addEventListener('input', debounce(function(e) {
-            filterGames(e.target.value);
-        }, 300));
-    }
-
-}
 
 function filterSystems(query) {
     const cards = document.querySelectorAll('.system-card');
@@ -939,14 +919,16 @@ function hideTooltip(e) {
 function initializeConfirmDialogs() {
     document.querySelectorAll('[data-confirm]').forEach(el => {
         el.addEventListener('click', function(e) {
+            // The confirmed click below passes through once.
+            if (this._confirmed) {
+                delete this._confirmed;
+                return;
+            }
             e.preventDefault();
-            const message = this.dataset.confirm;
             const target = this;
-            showConfirm(t('⚠️ Confirm'), message, () => {
-                // Re-trigger the action without the confirm listener
-                target.removeAttribute('data-confirm');
+            showConfirm(t('⚠️ Confirm'), this.dataset.confirm, () => {
+                target._confirmed = true;
                 target.click();
-                target.setAttribute('data-confirm', message);
             });
         });
     });
@@ -1404,30 +1386,30 @@ styleSheet.textContent = `
     }
     
     .notification-success {
-        border-color: #00e676;
-        background: linear-gradient(90deg, rgba(0, 230, 118, 0.1) 0%, var(--card-bg, #141a23) 100%);
+        border-color: var(--neon-green);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-green) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
     }
     
     .notification-success .notification-icon {
-        color: #00e676;
+        color: var(--neon-green);
     }
     
     .notification-error {
-        border-color: #ff5252;
-        background: linear-gradient(90deg, rgba(255, 82, 82, 0.1) 0%, var(--card-bg, #141a23) 100%);
+        border-color: var(--neon-red);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-red) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
     }
     
     .notification-error .notification-icon {
-        color: #ff5252;
+        color: var(--neon-red);
     }
     
     .notification-warning {
-        border-color: #ffab00;
-        background: linear-gradient(90deg, rgba(255, 171, 0, 0.1) 0%, var(--card-bg, #141a23) 100%);
+        border-color: var(--neon-orange);
+        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-orange) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
     }
     
     .notification-warning .notification-icon {
-        color: #ffab00;
+        color: var(--neon-orange);
     }
     
     .notification-info {

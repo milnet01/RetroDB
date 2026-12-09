@@ -1583,7 +1583,7 @@ async function syncTrophies() {
             ModalFocusTrap.activate(modal, btn, { onEscape: null, autoFocus: false });
         }
     }
-    if (status) status.textContent = 'Starting PSN sync...';
+    if (status) status.textContent = {{ _('Starting PSN sync...')|tojson }};
     if (progress) progress.style.width = '0%';
     if (currentGame) currentGame.textContent = '';
     if (syncStats) syncStats.style.display = 'none';
@@ -1695,7 +1695,7 @@ async function startBulkRefresh() {
     const modal = document.getElementById('bulkRefreshModal');
 
     // Reset modal UI
-    document.getElementById('bulkRefreshStatus').textContent = 'Starting bulk refresh...';
+    document.getElementById('bulkRefreshStatus').textContent = {{ _('Starting bulk refresh...')|tojson }};
     document.getElementById('bulkCurrentGame').textContent = '--';
     document.getElementById('bulkProgressFill').style.width = '0%';
     document.getElementById('bulkProgressText').textContent = '0 / ' + formatNumber(npwrIds.length);
@@ -1733,7 +1733,7 @@ async function startBulkRefresh() {
             if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.broadcast) {
                 UnifiedToastController.broadcast('job-started', 'psn-refresh', {
                     running: true, completed: false,
-                    current_game: data.first_game || 'Starting...',
+                    current_game: data.first_game || {{ _('Starting...')|tojson }},
                     total: npwrIds.length, current: 0, percent: 0, paused: false
                 });
             }

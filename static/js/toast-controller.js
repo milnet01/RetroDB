@@ -20,7 +20,7 @@ window.RetroDB = window.RetroDB || {};
 const ToastTypes = {
     BULK_SCRAPE: {
         id: 'bulk-scrape',
-        name: 'Bulk Scrape',
+        get name() { return t('Bulk Scrape'); },
         icon: '⏳',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
@@ -29,7 +29,7 @@ const ToastTypes = {
     },
     RA_SYNC: {
         id: 'ra-sync',
-        name: 'RA Sync',
+        get name() { return t('RA Sync'); },
         icon: '🏆',
         activeColor: 'var(--neon-orange)',
         queuedColor: 'color-mix(in srgb, var(--neon-orange) 80%, black)',
@@ -38,7 +38,7 @@ const ToastTypes = {
     },
     RA_REFRESH: {
         id: 'ra-refresh',
-        name: 'RA Refresh',
+        get name() { return t('RA Refresh'); },
         icon: '🔄',
         activeColor: 'var(--neon-purple)',
         queuedColor: 'color-mix(in srgb, var(--neon-purple) 80%, black)',
@@ -47,7 +47,7 @@ const ToastTypes = {
     },
     PSN_REFRESH: {
         id: 'psn-refresh',
-        name: 'PSN Refresh',
+        get name() { return t('PSN Refresh'); },
         icon: '🏆',
         activeColor: 'var(--accent-psn)',
         queuedColor: 'color-mix(in srgb, var(--accent-psn) 70%, black)',
@@ -56,7 +56,7 @@ const ToastTypes = {
     },
     IMAGE_RESIZE: {
         id: 'image-resize',
-        name: 'Image Resize',
+        get name() { return t('Image Resize'); },
         icon: '🖼️',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
@@ -65,7 +65,7 @@ const ToastTypes = {
     },
     BOX_BUILD: {
         id: 'box-build',
-        name: 'Build 3D Boxes',
+        get name() { return t('Build 3D Boxes'); },
         icon: '📦',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
@@ -74,10 +74,28 @@ const ToastTypes = {
     },
     AI_FILL: {
         id: 'ai-fill',
-        name: 'AI Fill',
+        get name() { return t('AI Fill'); },
         icon: '🤖',
         activeColor: 'var(--secondary-magenta)',
         queuedColor: 'var(--secondary-magenta-dark)',
+        completedColor: 'var(--neon-green)',
+        pausedColor: 'var(--neon-orange)'
+    },
+    HLTB_BULK: {
+        id: 'hltb-bulk',
+        get name() { return t('Bulk HLTB Lookup'); },
+        icon: '⏱',
+        activeColor: 'var(--neon-cyan)',
+        queuedColor: 'var(--primary-cyan-dark)',
+        completedColor: 'var(--neon-green)',
+        pausedColor: 'var(--neon-orange)'
+    },
+    ALT_TITLES: {
+        id: 'alt-titles-backfill',
+        get name() { return t('Alternate Titles'); },
+        icon: '🌐',
+        activeColor: 'var(--neon-cyan)',
+        queuedColor: 'var(--primary-cyan-dark)',
         completedColor: 'var(--neon-green)',
         pausedColor: 'var(--neon-orange)'
     }
@@ -93,6 +111,7 @@ const ThemeIcons = {
         // Job types
         'bulk-scrape': '⏳', 'ra-sync': '🏆', 'ra-refresh': '🔄',
         'psn-refresh': '🏆', 'image-resize': '🖼️', 'box-build': '📦', 'ai-fill': '🤖',
+        'hltb-bulk': '⏱', 'alt-titles-backfill': '🌐',
         // Job states
         paused: '⏸️', resume: '▶️', complete: '✅', queued: '📋',
         cancelled: '❌', background: '🔽',
@@ -107,6 +126,7 @@ const ThemeIcons = {
     matrix: {
         'bulk-scrape': '⟩⟩', 'ra-sync': '◈', 'ra-refresh': '⟳',
         'psn-refresh': '◈', 'image-resize': '⊞', 'box-build': '⊞', 'ai-fill': '◎',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
         paused: '▮▮', resume: '▶', complete: '✓', queued: '≡',
         cancelled: '✗', background: '▼',
         success: '✓', error: '✗', warning: '▲', info: '◆',
@@ -117,6 +137,7 @@ const ThemeIcons = {
     amber: {
         'bulk-scrape': '►', 'ra-sync': '★', 'ra-refresh': '↻',
         'psn-refresh': '★', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
         paused: '‖', resume: '►', complete: '●', queued: '░',
         cancelled: '■', background: '▾',
         success: '●', error: '■', warning: '▲', info: '◦',
@@ -127,6 +148,7 @@ const ThemeIcons = {
     ocean: {
         'bulk-scrape': '≋', 'ra-sync': '⚓', 'ra-refresh': '↺',
         'psn-refresh': '⚓', 'image-resize': '◇', 'box-build': '◇', 'ai-fill': '❂',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
         paused: '∿', resume: '▶', complete: '◉', queued: '⊕',
         cancelled: '⊘', background: '▿',
         success: '◉', error: '⊘', warning: '◈', info: '◎',
@@ -137,6 +159,7 @@ const ThemeIcons = {
     christian: {
         'bulk-scrape': '✦', 'ra-sync': '☩', 'ra-refresh': '❋',
         'psn-refresh': '☩', 'image-resize': '✥', 'box-build': '✥', 'ai-fill': '✺',
+        'hltb-bulk': '✠', 'alt-titles-backfill': '✣',
         paused: '◆', resume: '▶', complete: '✧', queued: '⚜',
         cancelled: '✘', background: '▽',
         success: '✧', error: '✘', warning: '◈', info: '✦',
@@ -147,6 +170,7 @@ const ThemeIcons = {
     bladerunner: {
         'bulk-scrape': '▸▸', 'ra-sync': '◆', 'ra-refresh': '⟲',
         'psn-refresh': '◆', 'image-resize': '⬡', 'box-build': '⬡', 'ai-fill': '◬',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
         paused: '▪▪', resume: '▶', complete: '◉', queued: '▫',
         cancelled: '✕', background: '▾',
         success: '◉', error: '✕', warning: '◈', info: '◇',
@@ -157,6 +181,7 @@ const ThemeIcons = {
     elite: {
         'bulk-scrape': '>>>', 'ra-sync': '*', 'ra-refresh': '~',
         'psn-refresh': '*', 'image-resize': '#', 'box-build': '#', 'ai-fill': 'AI',
+        'hltb-bulk': 'T', 'alt-titles-backfill': 'A',
         paused: '||', resume: '>', complete: 'OK', queued: '...',
         cancelled: 'X', background: 'v',
         success: 'OK', error: 'X', warning: '!', info: '>',
@@ -203,6 +228,7 @@ const UnifiedToastController = {
     _visibilityHandler: null,     // Stored for cleanup
     _broadcastChannel: null,      // BroadcastChannel for cross-tab communication
     activePollIntervalMs: 2000,   // 2 seconds when operation is active
+    callbackPollIntervalMs: 1500, // while a page's callback watches the job
 
     /**
      * Initialize the toast controller
@@ -571,6 +597,8 @@ const UnifiedToastController = {
         this.pollingEndpoints.set('psn-refresh', '/api/psn/bulk-refresh/status');
         this.pollingEndpoints.set('image-resize', '/api/maintenance/image-resize/status');
         this.pollingEndpoints.set('box-build', '/api/maintenance/box-build/status');
+        this.pollingEndpoints.set('hltb-bulk', '/api/hltb/bulk/status');
+        this.pollingEndpoints.set('alt-titles-backfill', '/api/maintenance/alt-titles-backfill/status');
         // Editor-only route: a viewer's poll would only log a 403 (PASS-59-297).
         if (window.IS_EDITOR) {
             this.pollingEndpoints.set('ai-fill', '/api/ai-fill-bulk/status');
@@ -610,9 +638,12 @@ const UnifiedToastController = {
         const endpoint = this.pollingEndpoints.get(type);
         if (!endpoint) return;
 
+        // A watching page keeps its faster rate (registerPollCallback).
+        const ms = this.pollCallbacks.has(type)
+            ? this.callbackPollIntervalMs : this.activePollIntervalMs;
         const intervalId = setInterval(() => {
             this.pollStatus(type, endpoint);
-        }, this.activePollIntervalMs);
+        }, ms);
         this.pollingIntervals.set(type, intervalId);
     },
 
@@ -662,14 +693,14 @@ const UnifiedToastController = {
      */
     registerPollCallback(type, callback) {
         this.pollCallbacks.set(type, callback);
-        // Switch to faster polling (1500ms) for responsive modal updates
+        // Switch to faster polling for responsive modal updates
         const endpoint = this.pollingEndpoints.get(type);
         if (endpoint) {
             this._stopTypePolling(type);
             this.pollStatus(type, endpoint);
             this.pollingIntervals.set(type, setInterval(() => {
                 this.pollStatus(type, endpoint);
-            }, 1500));
+            }, this.callbackPollIntervalMs));
         }
     },
 
@@ -941,6 +972,8 @@ const UnifiedToastController = {
             case 'image-resize': return ToastTypes.IMAGE_RESIZE;
             case 'box-build': return ToastTypes.BOX_BUILD;
             case 'ai-fill': return ToastTypes.AI_FILL;
+            case 'hltb-bulk': return ToastTypes.HLTB_BULK;
+            case 'alt-titles-backfill': return ToastTypes.ALT_TITLES;
             default: return null;
         }
     },
@@ -1087,7 +1120,7 @@ const UnifiedToastController = {
                 <div class="toast-main" role="link" tabindex="0" data-toast-action="navigate" data-toast-type="${this.escapeHtml(type)}" data-toast-return-url="${this.escapeHtml(data.return_url || '')}">
                     <div class="toast-icon ${isPaused ? 'paused' : ''}">${isPaused ? getThemedIcon('paused') : getThemedIcon(type)}</div>
                     <div class="toast-info">
-                        <div class="toast-title ${isPaused ? 'paused' : ''}">${config.name} ${isPaused ? t('(Paused)') : t('Running')}</div>
+                        <div class="toast-title ${isPaused ? 'paused' : ''}">${this.escapeHtml(config.name)} ${isPaused ? t('(Paused)') : t('Running')}</div>
                         ${systemNameHTML}
                         <div class="toast-subtitle" data-subtitle>${this.escapeHtml(currentItem)}</div>
                         ${extraLineHTML}
@@ -1504,6 +1537,12 @@ const UnifiedToastController = {
                 case 'ai-fill':
                     endpoint = '/api/ai-fill-bulk/cancel';
                     break;
+                case 'hltb-bulk':
+                    endpoint = '/api/hltb/bulk/cancel';
+                    break;
+                case 'alt-titles-backfill':
+                    endpoint = '/api/maintenance/alt-titles-backfill/cancel';
+                    break;
             }
 
             if (endpoint) {
@@ -1587,6 +1626,8 @@ const UnifiedToastController = {
             window.location.href = '/achievements';
         } else if (type === 'psn-refresh') {
             window.location.href = '/psn-trophies';
+        } else if (type === 'hltb-bulk' || type === 'alt-titles-backfill') {
+            window.location.href = '/tools/';
         }
     },
 

@@ -374,7 +374,6 @@ async function setupBrowseFolder(inputId) {
 
         if (data.success) {
             folderBrowserCurrentPath = data.current_path;
-            folderBrowserBasePath = data.base_path;
             folderBrowserCallback = inputId;
             renderSetupFolderBrowser(data);
         } else {

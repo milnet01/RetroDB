@@ -183,13 +183,13 @@ async function hltbLoadPending() {
         const resp = await fetch('/api/hltb/pending');
         const data = await resp.json();
         if (!data.success) {
-            summary.textContent = data.error || 'Failed to load';
+            summary.textContent = data.error || REVIEW_TEXT.load_failed;
             return;
         }
         pendingMatches = data.items || [];
         hltbRenderPending();
     } catch (err) {
-        summary.textContent = 'Failed to load pending matches';
+        summary.textContent = REVIEW_TEXT.load_pending_failed;
     }
 }
 
@@ -207,6 +207,17 @@ const REVIEW_TEXT = {
     newer_match: {{ _('HowLongToBeat now finds another game for this one. Pick the right one:')|tojson }},
     no_other_match: {{ _('HowLongToBeat has no other game with this name.')|tojson }},
     lookup_failed: {{ _('Error looking up HLTB')|tojson }},
+    load_failed: {{ _('Failed to load')|tojson }},
+    load_pending_failed: {{ _('Failed to load pending matches')|tojson }},
+    summary_pending: {{ _('{count} pending')|tojson }},
+    summary_alt: {{ _('{count} alt-title matches')|tojson }},
+    summary_low: {{ _('{count} low-confidence')|tojson }},
+    alt_chip_title: {{ _("HLTB didn't find '{title}' but matched via alternate title")|tojson }},
+    alt_chip: {{ _('via “{term}”')|tojson }},
+    no_playtime: {{ _('No playtime data')|tojson }},
+    match_word: {{ _('match')|tojson }},
+    approve: {{ _('Approve')|tojson }},
+    reject: {{ _('Reject')|tojson }},
 };
 const REVIEW_FILTERS = {
     other_game: ['wrong_platform', 'wrong_year'],
@@ -230,7 +241,7 @@ function hltbRenderPending() {
     const storedCount = pendingMatches.filter(m => hltbInFilter(m, 'stored')).length;
 
     summary.innerHTML = pendingMatches.length
-        ? `<strong>${pendingMatches.length}</strong> pending &middot; ${altCount} alt-title matches &middot; ${lowCount} low-confidence &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', otherCount)} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', storedCount)}`
+        ? `<strong>${REVIEW_TEXT.summary_pending.replace('{count}', pendingMatches.length)}</strong> &middot; ${REVIEW_TEXT.summary_alt.replace('{count}', altCount)} &middot; ${REVIEW_TEXT.summary_low.replace('{count}', lowCount)} &middot; ${REVIEW_TEXT.other_game_count.replace('{count}', otherCount)} &middot; ${REVIEW_TEXT.stored_count.replace('{count}', storedCount)}`
         : '';
 
     if (!pendingMatches.length) {
@@ -253,12 +264,12 @@ function hltbRenderPending() {
         const conf = Math.round(item.confidence || 0);
         const confClass = conf >= 85 ? 'conf-high' : 'conf-low';
         const altChip = item.matched_via_alternate && item.search_term_used
-            ? `<span class="meta-chip alt" title="HLTB didn't find '${escapeHtml(item.game_title)}' but matched via alternate title">&#9889; via &ldquo;${escapeHtml(item.search_term_used)}&rdquo;</span>`
+            ? `<span class="meta-chip alt" title="${escapeHtml(REVIEW_TEXT.alt_chip_title.replace('{title}', () => item.game_title))}">&#9889; ${escapeHtml(REVIEW_TEXT.alt_chip.replace('{term}', () => item.search_term_used))}</span>`
             : '';
         const platChip = item.match_platform
             ? `<span class="meta-chip">${escapeHtml(item.match_platform)}</span>`
             : '';
-        const playtime = item.playtime || 'No playtime data';
+        const playtime = item.playtime || REVIEW_TEXT.no_playtime;
         const reasonChip = REVIEW_TEXT[item.reason]
             ? `<span class="meta-chip alt">${escapeHtml(REVIEW_TEXT[item.reason])}</span>`
             : '';
@@ -274,14 +285,14 @@ function hltbRenderPending() {
                     <div class="hltb-review-meta">
                         ${reasonChip}
                         ${platChip}
-                        <span class="meta-chip ${confClass}">${conf}% match</span>
+                        <span class="meta-chip ${confClass}">${conf}% ${escapeHtml(REVIEW_TEXT.match_word)}</span>
                         ${altChip}
                         <span class="meta-chip">${escapeHtml(playtime)}</span>
                     </div>
                 </div>
                 <div class="hltb-review-actions">
-                    <button type="button" class="btn btn-success btn-sm" data-on-click="hltbApprove" data-args="${actionArgs(item.id)}">&check; Approve</button>
-                    <button type="button" class="btn btn-danger-outline btn-sm" data-on-click="hltbReject" data-args="${actionArgs(item.id)}">&times; Reject</button>
+                    <button type="button" class="btn btn-success btn-sm" data-on-click="hltbApprove" data-args="${actionArgs(item.id)}">&check; ${escapeHtml(REVIEW_TEXT.approve)}</button>
+                    <button type="button" class="btn btn-danger-outline btn-sm" data-on-click="hltbReject" data-args="${actionArgs(item.id)}">&times; ${escapeHtml(REVIEW_TEXT.reject)}</button>
                     <button type="button" class="btn btn-secondary btn-sm" data-on-click="hltbOtherMatches" data-args="${actionArgs(item.id, '$this')}">${escapeHtml(REVIEW_TEXT.other_matches)}</button>
                 </div>
             </div>

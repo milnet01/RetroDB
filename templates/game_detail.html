@@ -2582,7 +2582,7 @@ body:has(.game-fanart-bg.active)::before {
     margin-top: 2px;
 }
 
-.filter-count {
+.filter-results-count {
     text-align: center;
     color: var(--text-muted);
     padding: var(--spacing-md);
@@ -5319,7 +5319,10 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
         .then(data => {
             if (seq !== filterRequestSeq) return;
             if (data.games && data.games.length > 0) {
-                let html = `<div class="filter-count">Found ${data.games.length} game${data.games.length !== 1 ? 's' : ''}</div>`;
+                const n = data.games.length;
+                const found = n === 1 ? {{ _('Found 1 game')|tojson }}
+                    : {{ _('Found {n} games')|tojson }}.replace('{n}', formatNumber(n));
+                let html = `<div class="filter-results-count">${escapeHtml(found)}</div>`;
                 
                 data.games.forEach(game => {
                     const thumbUrl = game.boxart 
@@ -5333,7 +5336,7 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
                                  data-on-error="hide">
                             <div class="filter-game-info">
                                 <div class="filter-game-title">${escapeHtml(game.title)}</div>
-                                <div class="filter-game-system">${escapeHtml(game.system_name || 'Unknown System')}</div>
+                                <div class="filter-game-system">${escapeHtml(game.system_name || {{ _('Unknown System')|tojson }})}</div>
                                 <div class="filter-game-meta">
                                     ${game.release_date ? '📅 ' + escapeHtml(game.release_date) + ' ' : ''}
                                     ${game.genre ? '• ' + escapeHtml(game.genre) : ''}

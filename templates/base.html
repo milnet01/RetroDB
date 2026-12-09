@@ -133,7 +133,7 @@
                 (url_for('dashboard'), request.endpoint == 'dashboard', '🏠', _('Dashboard')),
                 (url_for('games.all_games'), request.endpoint == 'games.all_games' or (request.endpoint == 'games.game_detail' and request.args.get('from') == 'library'), '📚', _('Library')),
                 (url_for('systems.systems'), request.endpoint in ['systems.systems', 'systems.system_games', 'games.game_detail'] and request.args.get('from') != 'library' and request.args.get('from') != 'achievements' and request.args.get('from') != 'rom_reports', '🖥️', _('Systems')),
-                (session.get('last_achievements_tab') or url_for('achievements.achievements'), request.blueprint in ['achievements', 'trophies', 'steam_achievements', 'xbox_achievements'], '🏆', _('Achievements')),
+                (session.get('last_achievements_tab') or url_for('achievements.achievements'), request.blueprint in ['achievements', 'trophies', 'steam_achievements', 'xbox_achievements'] or (request.endpoint == 'games.game_detail' and request.args.get('from') == 'achievements'), '🏆', _('Achievements')),
             ] %}
             {% endif %}
             <nav class="sidebar-nav">
@@ -572,7 +572,6 @@
     // ==========================================================================
     let folderBrowserCallback = null;
     let folderBrowserCurrentPath = null;
-    let folderBrowserBasePath = null;
     let folderBrowserScope = null;
 
     // POST to the listing for this opening of the browser. With no scope it
@@ -618,7 +617,6 @@
             const data = await response.json();
             
             if (data.success) {
-                folderBrowserBasePath = data.base_path;
                 folderBrowserCurrentPath = data.current_path;
                 renderFolderBrowser(data);
             } else {
@@ -1163,7 +1161,7 @@
                     <div class="gem-grid">
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemGenreFieldLabel">
                             <div class="form-label" id="gemGenreFieldLabel">{{ _('Genre') }}</div>
-                            <div class="gem-tag-container" id="gemGenreContainer"></div>
+                            <div class="gem-tag-container" id="gemGenreContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemGenreHidden">
                             <select id="gemGenreDropdown" class="gem-tag-dropdown" data-on-change="addModalGenre" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add genre') }}">
                                 <option value="">{{ _('+ Add genre...') }}</option>
@@ -1171,7 +1169,7 @@
                         </div>
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemModesFieldLabel">
                             <div class="form-label" id="gemModesFieldLabel">{{ _('Play Modes') }}</div>
-                            <div class="gem-tag-container" id="gemModesContainer"></div>
+                            <div class="gem-tag-container" id="gemModesContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemModesHidden">
                             <select id="gemModesDropdown" class="gem-tag-dropdown" data-on-change="addModalMode" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add play mode') }}">
                                 <option value="">{{ _('+ Add mode...') }}</option>
@@ -1183,7 +1181,7 @@
                         </div>
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemGameStructureFieldLabel">
                             <div class="form-label" id="gemGameStructureFieldLabel">{{ _('Game Structure') }}</div>
-                            <div class="gem-tag-container" id="gemGameStructureContainer"></div>
+                            <div class="gem-tag-container" id="gemGameStructureContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemGameStructureHidden">
                             <select id="gemGameStructureDropdown" class="gem-tag-dropdown" data-on-change="addModalGameStructure" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add game structure') }}">
                                 <option value="">{{ _('+ Add structure...') }}</option>
@@ -1191,7 +1189,7 @@
                         </div>
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemPerspectiveFieldLabel">
                             <div class="form-label" id="gemPerspectiveFieldLabel">{{ _('Perspective') }}</div>
-                            <div class="gem-tag-container" id="gemPerspectiveContainer"></div>
+                            <div class="gem-tag-container" id="gemPerspectiveContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemPerspectiveHidden">
                             <select id="gemPerspectiveDropdown" class="gem-tag-dropdown" data-on-change="addModalPerspective" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add perspective') }}">
                                 <option value="">{{ _('+ Add perspective...') }}</option>
@@ -1199,7 +1197,7 @@
                         </div>
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemDimensionFieldLabel">
                             <div class="form-label" id="gemDimensionFieldLabel">{{ _('Dimension') }}</div>
-                            <div class="gem-tag-container" id="gemDimensionContainer"></div>
+                            <div class="gem-tag-container" id="gemDimensionContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemDimensionHidden">
                             <select id="gemDimensionDropdown" class="gem-tag-dropdown" data-on-change="addModalDimension" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add dimension') }}">
                                 <option value="">{{ _('+ Add dimension...') }}</option>
@@ -1224,7 +1222,7 @@
                     <div class="gem-grid">
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemControllerFieldLabel">
                             <div class="form-label" id="gemControllerFieldLabel">{{ _('Controller Support') }}</div>
-                            <div class="gem-tag-container" id="gemControllerContainer"></div>
+                            <div class="gem-tag-container" id="gemControllerContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemControllerHidden">
                             <div class="gem-controller-inputs">
                                 <select id="gemControllerDropdown" class="gem-tag-dropdown" data-on-change="addModalController" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add controller') }}">
@@ -1235,7 +1233,7 @@
                         </div>
                         <div class="gem-field gem-field-full" role="group" aria-labelledby="gemSaveTypeFieldLabel">
                             <div class="form-label" id="gemSaveTypeFieldLabel">{{ _('Save Type') }}</div>
-                            <div class="gem-tag-container" id="gemSaveTypeContainer"></div>
+                            <div class="gem-tag-container" id="gemSaveTypeContainer" data-empty-label="{{ _('None selected') }}"></div>
                             <input type="hidden" id="gemSaveTypeHidden">
                             <select id="gemSaveTypeDropdown" class="gem-tag-dropdown" data-on-change="addModalSaveType" data-args='["$this.value"]' data-clear-value aria-label="{{ _('Add save type') }}">
                                 <option value="">{{ _('+ Add save type...') }}</option>

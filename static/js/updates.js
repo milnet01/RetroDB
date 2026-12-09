@@ -263,11 +263,20 @@
             } catch (_) {
                 wentDown = true;
             }
-            if (Date.now() - started > 8 * 60 * 1000) {
+            // After 8 minutes say so and offer a reload button, which takes
+            // the focus; keep checking, more slowly, in case it comes back.
+            const late = Date.now() - started > 8 * 60 * 1000;
+            if (late && !overlay.querySelector('button')) {
                 msg.textContent = t('RetroDB has not come back yet. See logs/update.log, then reload this page.');
-                return;
+                const reload = document.createElement('button');
+                reload.type = 'button';
+                reload.className = 'btn btn-primary';
+                reload.textContent = t('Reload page');
+                reload.addEventListener('click', () => window.location.reload());
+                overlay.append(reload);
+                reload.focus();
             }
-            setTimeout(tick, 2000);
+            setTimeout(tick, late ? 10000 : 2000);
         };
         setTimeout(tick, 2000);
     }

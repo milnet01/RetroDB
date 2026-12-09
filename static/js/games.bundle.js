@@ -977,8 +977,8 @@ const RARefreshController = {
                     const initialData = {
                         running: true,
                         completed: false,
-                        current_system: systemName || 'Unknown System',
-                        current_game: 'Starting...',
+                        current_system: systemName || t('Unknown System'),
+                        current_game: t('Starting...'),
                         total: data.game_count || 0,
                         current: 0,
                         processed: 0,
@@ -2443,7 +2443,7 @@ const GameEditModal = {
         const dropdown = document.getElementById('gemGenreDropdown');
         const currentGenres = document.getElementById('gemGenreHidden').value.split(',').map(g => g.trim().toLowerCase()).filter(g => g);
 
-        dropdown.innerHTML = '<option value="">+ Add genre...</option>';
+        dropdown.innerHTML = `<option value="">${escapeHtml(t('+ Add genre...'))}</option>`;
         this.genreOptions.forEach(opt => {
             const genreValue = opt.value || opt;
             if (!currentGenres.includes(genreValue.toLowerCase())) {

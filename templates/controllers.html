@@ -322,6 +322,25 @@
 <script nonce="{{ csp_nonce }}">
 // Each system's picker is named for its system (B10b#14).
 const ADD_DEFAULT_LABEL = {{ _('Add a default controller for {system}')|tojson }};
+const CTRL_TEXT = {
+    noSystems: {{ _('No systems found')|tojson }},
+    noneSet: {{ _('None set')|tojson }},
+    addDefault: {{ _('+ Add default controller...')|tojson }},
+    universal: {{ _('Universal')|tojson }},
+    universalNone: {{ _('Universal (no systems selected)')|tojson }},
+    systemsLabel: {{ _('Systems:')|tojson }},
+    buttonsLabel: {{ _('Buttons:')|tojson }},
+    edit: {{ _('Edit')|tojson }},
+    delete: {{ _('Delete')|tojson }},
+    libraryEmpty: {{ _('No controllers in library. Add some using the form above!')|tojson }},
+    libraryCount: {{ _('{count} controllers across {manufacturers} manufacturers')|tojson }},
+    addSystem: {{ _('+ Add system...')|tojson }},
+    assigning: {{ _('Assigning...')|tojson }},
+    autoAssign: {{ _('Auto-Assign Defaults')|tojson }},
+    assigned: {{ _('Successfully assigned {count} default controllers to systems.')|tojson }},
+    assignFailed: {{ _('Failed to assign controllers')|tojson }},
+    assignNetwork: {{ _('Network error while assigning controllers')|tojson }}
+};
 
 function scrollToSection(sectionId) {
     const section = document.getElementById(sectionId);
@@ -358,7 +377,7 @@ async function loadSystemControllersTable() {
         if (!grid) return;
         
         if (!systemsData.success || !systemsData.systems) {
-            grid.innerHTML = '<div class="text-muted" style="grid-column: span 2;">No systems found</div>';
+            grid.innerHTML = '<div class="text-muted" style="grid-column: span 2;">' + escapeHtml(CTRL_TEXT.noSystems) + '</div>';
             if (navLetters) navLetters.innerHTML = '';
             return;
         }
@@ -407,7 +426,7 @@ async function loadSystemControllersTable() {
                         <button type="button" class="btn-bare" aria-label="${escapeHtml({{ _('Remove {name}')|tojson }}.replace('{name}', c.name))}" data-on-click="removeDefaultController" data-args="${actionArgs(system.id, c.id)}" style="opacity: 0.7;">×</button>
                     </span>
                 `).join('')
-                : '<span class="text-muted" style="font-size: 0.8rem;">None set</span>';
+                : '<span class="text-muted" style="font-size: 0.8rem;">' + escapeHtml(CTRL_TEXT.noneSet) + '</span>';
             
             // Build dropdown options (only system-specific + universal controllers)
             const defaultIds = defaultControllers.map(c => c.id);
@@ -432,7 +451,7 @@ async function loadSystemControllersTable() {
                     <select class="form-select form-select-sm" style="width: 100%;"
                             aria-label="${escapeHtml(ADD_DEFAULT_LABEL.replace('{system}', () => system.name))}"
                             data-on-change="addDefaultController" data-args="${actionArgs(system.id, '$this.value')}" data-clear-value>
-                        <option value="">+ Add default controller...</option>
+                        <option value="">${escapeHtml(CTRL_TEXT.addDefault)}</option>
                         ${dropdownOptions}
                     </select>
                 </div>
@@ -588,7 +607,7 @@ async function loadControllerLibrary() {
                         return `<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px;">${escapeHtml(c.system_names[0])} +${c.system_names.length - 1}</span>`;
                     }
                 }
-                return '<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px; opacity: 0.6;">Universal</span>';
+                return '<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px; opacity: 0.6;">' + escapeHtml(CTRL_TEXT.universal) + '</span>';
             }
             
             // Generate HTML for each manufacturer group
@@ -611,15 +630,15 @@ async function loadControllerLibrary() {
                                 <span class="expand-icon text-muted" style="font-size: 0.8rem;">▼</span>
                             </div>
                             <div class="controller-details" style="display: none; padding: 8px 12px; background: color-mix(in srgb, var(--primary-cyan) 5%, transparent); border-radius: var(--radius-sm); margin-top: -4px; font-size: 0.85rem;">
-                                <p style="margin: 0 0 8px 0; color: var(--neon-cyan);"><strong>Systems:</strong> ${escapeHtml(c.system_name || 'Universal')}</p>
+                                <p style="margin: 0 0 8px 0; color: var(--neon-cyan);"><strong>${escapeHtml(CTRL_TEXT.systemsLabel)}</strong> ${escapeHtml(c.system_name || CTRL_TEXT.universal)}</p>
                                 ${c.description ? `<p style="margin: 0 0 8px 0; color: var(--text-secondary);">${escapeHtml(c.description)}</p>` : ''}
-                                ${c.button_layout ? `<p style="margin: 0; color: var(--text-muted);"><strong>Buttons:</strong> ${escapeHtml(c.button_layout)}</p>` : ''}
+                                ${c.button_layout ? `<p style="margin: 0; color: var(--text-muted);"><strong>${escapeHtml(CTRL_TEXT.buttonsLabel)}</strong> ${escapeHtml(c.button_layout)}</p>` : ''}
                                 <div style="margin-top: 8px; display: flex; gap: 8px;">
                                     <button type="button" class="btn btn-primary btn-sm" data-on-click="openEditControllerModal" data-args="${actionArgs(c.id)}" data-stop>
-                                        ✏️ Edit
+                                        ✏️ ${escapeHtml(CTRL_TEXT.edit)}
                                     </button>
                                     <button type="button" class="btn btn-danger btn-sm" data-name="${escapeHtml(c.name)}" data-on-click="deleteController" data-args="${actionArgs(c.id, '$this.dataset.name')}" data-stop>
-                                        🗑️ Delete
+                                        🗑️ ${escapeHtml(CTRL_TEXT.delete)}
                                     </button>
                                 </div>
                             </div>
@@ -633,14 +652,14 @@ async function loadControllerLibrary() {
                     ${groupsHtml}
                 </div>
                 <p class="text-muted" style="margin-top: var(--spacing-md); font-size: 0.85rem;">
-                    📊 ${data.controllers.length} controllers across ${sortedManufacturers.length} manufacturers
+                    📊 ${escapeHtml(CTRL_TEXT.libraryCount.replace('{count}', data.controllers.length).replace('{manufacturers}', sortedManufacturers.length))}
                 </p>
             `;
             
             // Apply masonry layout after rendering
             requestAnimationFrame(() => applyControllerMasonry());
         } else {
-            container.innerHTML = '<p class="text-muted">No controllers in library. Add some using the form above!</p>';
+            container.innerHTML = '<p class="text-muted">' + escapeHtml(CTRL_TEXT.libraryEmpty) + '</p>';
         }
     } catch (error) {
         console.error('Error loading controller library:', error);
@@ -747,7 +766,7 @@ function populateSystemSelect(selectId) {
     if (!select) return;
     
     // Clear except first option
-    select.innerHTML = '<option value="">+ Add system...</option>';
+    select.innerHTML = '<option value="">' + escapeHtml(CTRL_TEXT.addSystem) + '</option>';
     
     controllerSystemsList.forEach(system => {
         const option = document.createElement('option');
@@ -799,7 +818,7 @@ function renderSystemTags(mode) {
     if (!container) return;
     
     if (selectedSystems.length === 0) {
-        container.innerHTML = '<span class="text-muted" style="font-size: 0.85rem; padding: 4px;">Universal (no systems selected)</span>';
+        container.innerHTML = '<span class="text-muted" style="font-size: 0.85rem; padding: 4px;">' + escapeHtml(CTRL_TEXT.universalNone) + '</span>';
         return;
     }
     
@@ -1072,7 +1091,7 @@ async function autoAssignDefaultControllers() {
     const resultDiv = document.getElementById('autoAssignResult');
     
     btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> Assigning...';
+    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml(CTRL_TEXT.assigning);
     
     try {
         const response = await fetch('/api/systems/assign-default-controllers', {
@@ -1086,7 +1105,7 @@ async function autoAssignDefaultControllers() {
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
                 <div class="alert alert-success" style="margin: 0;">
-                    ✅ Successfully assigned ${data.assigned} default controllers to systems.
+                    ✅ ${escapeHtml(CTRL_TEXT.assigned.replace('{count}', data.assigned))}
                 </div>
             `;
             // Reload the table
@@ -1095,7 +1114,7 @@ async function autoAssignDefaultControllers() {
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
                 <div class="alert alert-error" style="margin: 0;">
-                    ❌ ${escapeHtml(data.error || 'Failed to assign controllers')}
+                    ❌ ${escapeHtml(data.error || CTRL_TEXT.assignFailed)}
                 </div>
             `;
         }
@@ -1104,12 +1123,12 @@ async function autoAssignDefaultControllers() {
         resultDiv.style.display = 'block';
         resultDiv.innerHTML = `
             <div class="alert alert-error" style="margin: 0;">
-                ❌ Network error while assigning controllers
+                ❌ ${escapeHtml(CTRL_TEXT.assignNetwork)}
             </div>
         `;
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🎯</span> Auto-Assign Defaults';
+        btn.innerHTML = '<span class="btn-icon">🎯</span> ' + escapeHtml(CTRL_TEXT.autoAssign);
     }
 }
 

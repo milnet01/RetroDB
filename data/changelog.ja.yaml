@@ -839,6 +839,18 @@
   - type: fix
     label: "ライブラリや他のページに「戻る」しても動作を保ちます。ブラウザーがページを復元しても、無限スクロール、保存されたスクロール位置、ジョブのポップアップ、トップへ戻るボタン、タスクの進捗表示がオフにならなくなりました"
     en: "Going Back to the Library or another page keeps it working: endless scrolling, saved scroll position, job pop-ups, back-to-top and task progress no longer switch off when the browser restores the page"
+  - type: fix
+    label: "一括のHow Long to Beat検索とROMツールの「別名を補充」で、進行状況カードが表示され、他の長時間ジョブと同じように確認や中止ができるようになりました"
+    en: "Bulk How Long to Beat lookup and Backfill Alternate Titles in ROM Tools now show a progress card you can follow and cancel, like the other long jobs"
+  - type: fix
+    label: "細かな不具合を修正しました。折りたたんだサイドバーがスマートフォンで隙間を残さなくなり、フィルターのドロップダウンに矢印が表示され、ページ上部へ戻るボタンがスクリーンショットビューアーに重ならなくなり、ポップアップメッセージがテーマの色を使うようになりました。ダッシュボードでジョブの再開に失敗してもボタン本来のラベルが保たれ、空のパスワードでのログインではその旨が表示され、実績から開いたゲームではメニューの「実績」が強調されたままになります。検索ボックスへの入力で、タイトルだけを理由にカードが二重に非表示になることもなくなりました"
+    en: "Small slips fixed. A collapsed sidebar no longer leaves a gap on phones, filter drop-downs show their arrow, the back-to-top button no longer sits over the screenshot viewer, and pop-up messages use your theme's colours. A failed job resume on the Dashboard keeps the button's own label, signing in with an empty password says so, and a game opened from Achievements keeps Achievements lit in the menu. Typing in a search box no longer also hides cards a second time by their title alone"
+  - type: enhancement
+    label: "ダッシュボードのシステム状態カードに、管理者向けの「今すぐ状態を確認」ボタンが加わりました。10分前の回答を使い回さず、各スクレイパーサービスに改めて問い合わせます。更新後にRetroDBが戻らない場合は、更新画面でその旨を表示し、「再読み込み」ボタンを案内します"
+    en: "The Dashboard's System Status card has a Check Status Now button for admins, which asks each scraper service again instead of reusing an answer from the last ten minutes. If RetroDB does not come back after an update, the update screen now says so and offers a Reload button"
+  - type: fix
+    label: "RetroDBの多くの部分が日本語で表示されるようになりました：ジョブカード、コントローラー、CHDコンバーター、マルチディスクオーガナイザー、クリア時間レビューの各ページ、比較ページのジャンルとモード、RetroAchievementsのレート制限の注記"
+    en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

@@ -839,6 +839,18 @@
   - type: fix
     label: "חזרה אל הספרייה או לדף אחר שומרת עליו פעיל: גלילה אינסופית, מיקום הגלילה השמור, חלונות משימה קופצים, חזרה למעלה והתקדמות משימות כבר אינם נכבים כשהדפדפן משחזר את הדף"
     en: "Going Back to the Library or another page keeps it working: endless scrolling, saved scroll position, job pop-ups, back-to-top and task progress no longer switch off when the browser restores the page"
+  - type: fix
+    label: "חיפוש How Long to Beat המוני ו\"מלא כותרות חלופיות\" בכלי ROM מציגים עכשיו כרטיס התקדמות שאפשר לעקוב אחריו ולבטל, כמו שאר המשימות הארוכות"
+    en: "Bulk How Long to Beat lookup and Backfill Alternate Titles in ROM Tools now show a progress card you can follow and cancel, like the other long jobs"
+  - type: fix
+    label: "תוקנו תקלות קטנות. סרגל צד מקופל כבר לא משאיר רווח בטלפונים, רשימות הסינון הנפתחות מציגות את החץ שלהן, כפתור החזרה למעלה כבר לא מכסה את מציג צילומי המסך, והודעות קופצות משתמשות בצבעי ערכת הנושא שלך. המשך משימה שנכשל בלוח הבקרה משאיר לכפתור את התווית שלו, התחברות עם סיסמה ריקה אומרת זאת, ומשחק שנפתח מהישגים משאיר את הישגים מודגש בתפריט. הקלדה בתיבת חיפוש כבר לא מסתירה כרטיסים פעם שנייה לפי הכותרת בלבד"
+    en: "Small slips fixed. A collapsed sidebar no longer leaves a gap on phones, filter drop-downs show their arrow, the back-to-top button no longer sits over the screenshot viewer, and pop-up messages use your theme's colours. A failed job resume on the Dashboard keeps the button's own label, signing in with an empty password says so, and a game opened from Achievements keeps Achievements lit in the menu. Typing in a search box no longer also hides cards a second time by their title alone"
+  - type: enhancement
+    label: "בכרטיס סטטוס המערכת בלוח הבקרה יש למנהלים כפתור בדוק סטטוס עכשיו, ששואל מחדש כל שירות גירוד במקום להשתמש בתשובה מעשר הדקות האחרונות. אם RetroDB לא חוזר אחרי עדכון, מסך העדכון אומר זאת עכשיו ומציע כפתור טעינה מחדש"
+    en: "The Dashboard's System Status card has a Check Status Now button for admins, which asks each scraper service again instead of reusing an answer from the last ten minutes. If RetroDB does not come back after an update, the update screen now says so and offers a Reload button"
+  - type: fix
+    label: "יותר חלקים של RetroDB מופיעים בשפה שלך: כרטיסי משימות, הדפים בקרים, ממיר CHD, מארגן רב-דיסקים וסקירת How Long to Beat, ז'אנרים ומצבים בדף ההשוואה, והערת מגבלת הקצב של RetroAchievements"
+    en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

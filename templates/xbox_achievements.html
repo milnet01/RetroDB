@@ -159,7 +159,7 @@ let syncPollInterval = null;
 async function syncAll() {
     const btn = document.getElementById('syncAllBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> Starting...';
+    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Starting...')|tojson }});
 
     try {
         const resp = await fetch('/api/xbox-achievements/sync-all', { method: 'POST' });

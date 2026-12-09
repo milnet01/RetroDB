@@ -2458,9 +2458,10 @@ a.museum-top-game-title:hover {
     display: flex;
 }
 
-/* The lightbox sits inside .app-container's stacking context, under the
+/* A lightbox sits inside .app-container's stacking context, under the
    back-to-top button whatever its own z-index. */
-body:has(.museum-lightbox.active) .back-to-top-btn {
+body:has(.museum-lightbox.active) .back-to-top-btn,
+body:has(.gdm-lightbox.active) .back-to-top-btn {
     display: none;
 }
 
@@ -2481,7 +2482,7 @@ body:has(.museum-lightbox.active) .back-to-top-btn {
     transform: translate(-50%, -50%);
     width: 90vmin;
     height: 90vmin;
-    background: radial-gradient(circle at center, color-mix(in srgb, var(--primary-cyan) 19%, transparent) 0%, color-mix(in srgb, var(--primary-cyan) 9%, transparent) 25%, color-mix(in srgb, var(--primary-cyan) 3%, transparent) 45%, transparent 40%);
+    background: radial-gradient(circle at center, color-mix(in srgb, var(--primary-cyan) 19%, transparent) 0%, color-mix(in srgb, var(--primary-cyan) 9%, transparent) 25%, color-mix(in srgb, var(--primary-cyan) 3%, transparent) 45%, transparent 45%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;

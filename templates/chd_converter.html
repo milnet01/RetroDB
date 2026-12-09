@@ -215,6 +215,20 @@
 <script nonce="{{ csp_nonce }}">
 const SELECT_ROW_LABEL = {{ _('Select {name}')|tojson }};
 const SELECT_ALL_LABEL = {{ _('Select all')|tojson }};
+const CHD_TEXT = {
+    scanning: {{ _('Scanning...')|tojson }},
+    unknownError: {{ _('Unknown error')|tojson }},
+    anError: {{ _('An error occurred')|tojson }},
+    errorLine: {{ _('Error: {message}')|tojson }},
+    none: {{ _('No convertible files found')|tojson }},
+    filename: {{ _('Filename')|tojson }},
+    size: {{ _('Size')|tojson }},
+    type: {{ _('Type')|tojson }},
+    status: {{ _('Status')|tojson }},
+    pending: {{ _('Pending')|tojson }},
+    converting: {{ _('Converting: {file}')|tojson }},
+    processing: {{ _('Processing...')|tojson }}
+};
 let foundFiles = [];
 const ROM_PATH = {{ rom_path|tojson }};
 
@@ -240,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 async function scanFiles() {
     const path = getFullPath();
-    document.getElementById('fileList').innerHTML = '<div class="empty-state">Scanning...</div>';
+    document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml(CHD_TEXT.scanning) + '</div>';
     
     try {
         const response = await fetch('/api/rom-tools/chd-converter/scan', {
@@ -256,16 +270,16 @@ async function scanFiles() {
             foundFiles = data.files;
             renderFileList();
         } else {
-            document.getElementById('fileList').innerHTML = `<div class="empty-state">Error: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+            document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(CHD_TEXT.errorLine.replace('{message}', () => data.error || CHD_TEXT.unknownError))}</div>`;
         }
     } catch (error) {
-        document.getElementById('fileList').innerHTML = `<div class="empty-state">Error: ${escapeHtml(error.message || 'An error occurred')}</div>`;
+        document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(CHD_TEXT.errorLine.replace('{message}', () => error.message || CHD_TEXT.anError))}</div>`;
     }
 }
 
 function renderFileList() {
     if (foundFiles.length === 0) {
-        document.getElementById('fileList').innerHTML = '<div class="empty-state">No convertible files found</div>';
+        document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml(CHD_TEXT.none) + '</div>';
         document.getElementById('convertBtn').disabled = true;
         return;
     }
@@ -273,10 +287,10 @@ function renderFileList() {
     let html = `
         <div class="file-list-header">
             <span><input type="checkbox" checked aria-label="${escapeHtml(SELECT_ALL_LABEL)}" data-on-click="toggleAll" data-args="${actionArgs('$this')}"></span>
-            <span>Filename</span>
-            <span>Size</span>
-            <span>Type</span>
-            <span>Status</span>
+            <span>${escapeHtml(CHD_TEXT.filename)}</span>
+            <span>${escapeHtml(CHD_TEXT.size)}</span>
+            <span>${escapeHtml(CHD_TEXT.type)}</span>
+            <span>${escapeHtml(CHD_TEXT.status)}</span>
         </div>
     `;
     
@@ -287,7 +301,7 @@ function renderFileList() {
                 <span class="filename" title="${escapeHtml(f.path)}">${escapeHtml(f.name)}</span>
                 <span class="filesize">${formatBytes(f.size)}</span>
                 <span class="filetype">${escapeHtml(f.type)}</span>
-                <span class="status-pending">Pending</span>
+                <span class="status-pending">${escapeHtml(CHD_TEXT.pending)}</span>
             </div>
         `;
     });
@@ -300,7 +314,7 @@ const taskCallbacks = {
     onProgress(task) {
         document.getElementById('progressBar').style.width = task.percent + '%';
         document.getElementById('progressBar').textContent = task.percent + '%';
-        document.getElementById('progressStatus').textContent = task.current_file ? `Converting: ${task.current_file}` : 'Processing...';
+        document.getElementById('progressStatus').textContent = task.current_file ? CHD_TEXT.converting.replace('{file}', () => task.current_file) : CHD_TEXT.processing;
 
         if (task.results) {
             document.getElementById('statConverted').textContent = formatNumber(task.results.converted || 0);

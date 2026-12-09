@@ -858,7 +858,7 @@ def api_scraper_allowance(scraper):
         elif scraper == 'retroachievements':
             return success(
                 scraper='retroachievements',
-                note='RetroAchievements does not publish rate limits.',
+                note=_('RetroAchievements does not publish rate limits.'),
                 limit_type='unknown',
             )
 

@@ -210,6 +210,17 @@
 <script src="{{ url_for('static', filename='js/rom-tools.js') }}?v={{ config.APP_VERSION }}"></script>
 <script nonce="{{ csp_nonce }}">
 let multiDiscGames = [];
+const MDO_TEXT = {
+    scanning: {{ _('Scanning...')|tojson }},
+    scanningLoose: {{ _('Scanning for loose disc files...')|tojson }},
+    scanComplete: {{ _('Scan complete')|tojson }},
+    gamesFound: {{ _('{count} game(s) found')|tojson }},
+    noneFound: {{ _('No loose multi-disc files found. All multi-disc games are properly organized.')|tojson }},
+    inFolder: {{ _('In Folder')|tojson }},
+    noM3u: {{ _('No M3U')|tojson }},
+    createM3u: {{ _('Create M3U')|tojson }},
+    organize: {{ _('Organize')|tojson }}
+};
 
 // Scan for multi-disc games
 async function scanMultiDisc() {
@@ -221,8 +232,8 @@ async function scanMultiDisc() {
     
     progressDiv.style.display = 'block';
     progressBar.style.width = '0%';
-    progressBar.textContent = 'Scanning...';
-    statusEl.textContent = 'Scanning for loose disc files...';
+    progressBar.textContent = MDO_TEXT.scanning;
+    statusEl.textContent = MDO_TEXT.scanningLoose;
     countEl.textContent = '';
     
     try {
@@ -241,8 +252,8 @@ async function scanMultiDisc() {
             
             progressBar.style.width = '100%';
             progressBar.textContent = '100%';
-            statusEl.textContent = `Scan complete`;
-            countEl.textContent = `${multiDiscGames.length} game(s) found`;
+            statusEl.textContent = MDO_TEXT.scanComplete;
+            countEl.textContent = MDO_TEXT.gamesFound.replace('{count}', multiDiscGames.length);
             
             // Show stats
             const statsDiv = document.getElementById('scan-stats');
@@ -271,7 +282,7 @@ function renderMultiDiscTable(games) {
                 <td colspan="5">
                     <div class="empty-state">
                         <div class="icon">✅</div>
-                        <p>No loose multi-disc files found. All multi-disc games are properly organized.</p>
+                        <p>${escapeHtml(MDO_TEXT.noneFound)}</p>
                     </div>
                 </td>
             </tr>
@@ -284,13 +295,13 @@ function renderMultiDiscTable(games) {
             <td><span class="system-badge">${escapeHtml(game.system)}</span></td>
             <td>
                 ${escapeHtml(game.name)}
-                ${game.in_folder ? '<span class="badge badge-warning" style="margin-left: 8px;">In Folder</span>' : ''}
-                ${game.needs_m3u ? '<span class="badge badge-danger" style="margin-left: 4px;">No M3U</span>' : ''}
+                ${game.in_folder ? `<span class="badge badge-warning" style="margin-left: 8px;">${escapeHtml(MDO_TEXT.inFolder)}</span>` : ''}
+                ${game.needs_m3u ? `<span class="badge badge-danger" style="margin-left: 4px;">${escapeHtml(MDO_TEXT.noM3u)}</span>` : ''}
             </td>
             <td>${escapeHtml(String(game.disc_count))}</td>
             <td class="filename-cell" title="${escapeHtml(game.files.join('\n'))}">${game.files.map(f => escapeHtml(f)).join('<br>')}</td>
             <td class="action-cell">
-                <button type="button" class="action-btn" data-on-click="organizeMultiDisc" data-args="${actionArgs(idx)}">${game.in_folder ? '📝 Create M3U' : '📁 Organize'}</button>
+                <button type="button" class="action-btn" data-on-click="organizeMultiDisc" data-args="${actionArgs(idx)}">${game.in_folder ? '📝 ' + escapeHtml(MDO_TEXT.createM3u) : '📁 ' + escapeHtml(MDO_TEXT.organize)}</button>
             </td>
         </tr>
     `).join('');

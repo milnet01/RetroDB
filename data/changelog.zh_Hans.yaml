@@ -839,6 +839,18 @@
   - type: fix
     label: "返回游戏库或其他页面后仍能正常工作：浏览器恢复页面时，无限滚动、已保存的滚动位置、任务弹窗、回到顶部和任务进度不再失效"
     en: "Going Back to the Library or another page keeps it working: endless scrolling, saved scroll position, job pop-ups, back-to-top and task progress no longer switch off when the browser restores the page"
+  - type: fix
+    label: "ROM 工具中的批量通关时长（How Long to Beat）查询和回填别名标题现在会显示进度卡片，你可以查看进度并取消，与其他耗时任务一致"
+    en: "Bulk How Long to Beat lookup and Backfill Alternate Titles in ROM Tools now show a progress card you can follow and cancel, like the other long jobs"
+  - type: fix
+    label: "修复了一些小问题。折叠的侧边栏在手机上不再留下空白，筛选下拉菜单会显示箭头，返回顶部按钮不再盖住截图查看器，弹出消息会使用你主题的颜色。仪表盘上任务恢复失败时，按钮会保留自己的标签；使用空密码登录时会给出提示；从成就页打开游戏后，菜单中的成就仍会保持高亮。在搜索框中输入时，也不再仅凭标题再次隐藏卡片"
+    en: "Small slips fixed. A collapsed sidebar no longer leaves a gap on phones, filter drop-downs show their arrow, the back-to-top button no longer sits over the screenshot viewer, and pop-up messages use your theme's colours. A failed job resume on the Dashboard keeps the button's own label, signing in with an empty password says so, and a game opened from Achievements keeps Achievements lit in the menu. Typing in a search box no longer also hides cards a second time by their title alone"
+  - type: enhancement
+    label: "仪表盘的系统状态卡片为管理员新增了“立即检查状态”按钮，它会重新询问每个抓取服务，而不是沿用十分钟前的结果。如果更新后 RetroDB 没有重新启动，更新界面现在会提示这一点，并提供“重新加载”按钮"
+    en: "The Dashboard's System Status card has a Check Status Now button for admins, which asks each scraper service again instead of reusing an answer from the last ten minutes. If RetroDB does not come back after an update, the update screen now says so and offers a Reload button"
+  - type: fix
+    label: "RetroDB 有更多内容以你的语言显示：任务卡片，手柄、CHD 转换器、多光盘整理器和通关时长审核页面，对比页面上的类型与模式，以及 RetroAchievements 速率限制说明"
+    en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
