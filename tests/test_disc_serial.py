@@ -207,3 +207,62 @@ def test_ps3_folder_with_bad_sfb_reads_param_sfo(tmp_path):
     (game / 'PS3_DISC.SFB').write_bytes(b'not an sfb')
     (game / 'PS3_GAME' / 'PARAM.SFO').write_bytes(_param_sfo(b'BLES00001'))
     assert read_disc_ids(game, 'ps3') == ('BLES-00001', None)
+
+
+def _raw_bin(path):
+    raw = b''
+    for data in _iso():
+        frame = bytearray(2352)
+        frame[1:11] = b'\xff' * 10
+        frame[15] = 2
+        frame[24:24 + SECTOR] = data
+        raw += bytes(frame)
+    path.write_bytes(raw)
+    return path
+
+
+@pytest.mark.parametrize('name', ['../outside/game.bin', 'ABSOLUTE'])
+def test_cue_naming_a_file_outside_its_folder_is_not_read(tmp_path, name):
+    """PASS-59-445 (A10#13): the serial reader's cue parser keeps to the cue's
+    own folder, as disc_files.sheet_tracks does."""
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    target = _raw_bin(outside / 'game.bin')
+    lib = tmp_path / 'lib'
+    lib.mkdir()
+    cue = lib / 'game.cue'
+    ref = str(target) if name == 'ABSOLUTE' else name
+    cue.write_text(f'FILE "{ref}" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n')
+    assert read_disc_ids(cue, 'psx') == ('', None)
+
+
+def test_huge_directory_extent_is_not_read_whole():
+    """PASS-59-445 (A10#14): a directory size taken from the disc is capped,
+    so a crafted image cannot ask for gigabytes (a CHD writes them to temp)."""
+    from services import disc_serial
+    sectors = _iso()
+    pvd = bytearray(sectors[16])
+    pvd[156:156 + 34] = _dir_record('\x00', 18, 0xFFFFFFF0, True)
+    sectors[16] = bytes(pvd)
+    asked = []
+
+    def read(lba, count):
+        asked.append(count)
+        return b''.join(sectors[n] if n < len(sectors) else bytes(SECTOR)
+                        for n in range(lba, lba + min(count, 64)))
+    disc_serial._find(read, 'SYSTEM.CNF')
+    assert max(asked) * SECTOR <= 1024 * 1024
+
+
+def test_m3u_naming_a_disc_outside_its_folder_is_not_read(tmp_path):
+    """PASS-59-445: a playlist's disc stays inside the playlist's folder."""
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    _write_iso(outside / 'game.iso', _iso())
+    lib = tmp_path / 'lib'
+    lib.mkdir()
+    (lib / 'game.m3u').write_text('../outside/game.iso\n')
+    assert read_disc_ids(lib / 'game.m3u', 'ps2') == ('', None)
+    _write_iso(lib / 'disc1.iso', _iso())
+    (lib / 'ok.m3u').write_text('disc1.iso\n')
+    assert read_disc_ids(lib / 'ok.m3u', 'ps2') == ('SLUS-12345', '33333333')

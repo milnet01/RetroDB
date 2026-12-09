@@ -14,6 +14,8 @@
 # rejected by the caller before reaching this module.
 # =============================================================================
 
+import os
+
 from services.security import validate_settings_path
 
 import settings_manager
@@ -32,6 +34,8 @@ _ALLOWED_RATING_SYSTEMS = {
 }
 _ALLOWED_BOXART_MODES = {'2d', '3d'}
 _ALLOWED_ARTICLE_PLACEMENTS = {'beginning', 'end'}
+# 'system' is retired (log_manager.py) and Settings no longer sends it; it
+# stays allowed so a settings.json that still holds it saves and loads.
 _ALLOWED_LOG_CATEGORIES = {'scraping', 'rom_tools', 'rom_reports', 'image_resize', 'system'}
 _ALLOWED_LOG_LEVELS = {'info', 'warning', 'error'}
 _ALLOWED_NAMING_SYSTEM_TYPES = {'console', 'handheld', 'computer', 'engine'}
@@ -172,7 +176,7 @@ def _logging_validator(value):
 # Pass 44 — launch path validators.
 #
 # retroarch_binary may be empty (resolver fallback chain), an absolute
-# path, or the literal `flatpak run <app-id>` form.  No shell metacharacters
+# path on this computer, or the literal `flatpak run <app-id>` form.  No shell metacharacters
 # are accepted: the resolver passes argv to subprocess.Popen with shell=False
 # and substitutes variables into already-split tokens, so a value cannot
 # become extra arguments (see launch_resolver). Still, defense in depth —
@@ -180,8 +184,15 @@ def _logging_validator(value):
 # can't poison the setting.
 import re as _re
 _FLATPAK_RUN_RE = _re.compile(r'^flatpak run [A-Za-z0-9._\-]+$')
-_ABS_PATH_RE = _re.compile(r'^/[A-Za-z0-9._/\-~ ]+$')
-_DIR_PATH_RE = _re.compile(r'^[A-Za-z0-9._/\-~ ]+$')
+# A list of refused characters, not of allowed ones, so a Windows path or a
+# folder with accents, + or ( in its name saves (PASS-59-418). Absoluteness
+# is judged by os.path on the computer RetroDB runs on, which is where the
+# path is used. The cores folder may be relative, as it always could.
+_PATH_BAD_RE = _re.compile(r'[;&|`$<>"\'\x00-\x1f\x7f]')
+
+
+def _safe_path(value):
+    return bool(value) and not _PATH_BAD_RE.search(value)
 
 
 def _retroarch_binary_validator(value):
@@ -192,7 +203,7 @@ def _retroarch_binary_validator(value):
         return True, None, ''
     if _FLATPAK_RUN_RE.match(stripped):
         return True, None, stripped
-    if _ABS_PATH_RE.match(stripped):
+    if _safe_path(stripped) and os.path.isabs(stripped):
         return True, None, stripped
     return False, 'must be empty, an absolute path, or "flatpak run <app-id>"', None
 
@@ -203,7 +214,7 @@ def _retroarch_cores_dir_validator(value):
     stripped = value.strip()
     if stripped == '':
         return True, None, ''
-    if _DIR_PATH_RE.match(stripped):
+    if _safe_path(stripped):
         return True, None, stripped
     return False, 'must be empty or a directory path', None
 

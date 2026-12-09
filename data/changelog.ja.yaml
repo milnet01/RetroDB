@@ -851,6 +851,24 @@
   - type: fix
     label: "RetroDBの多くの部分が日本語で表示されるようになりました：ジョブカード、コントローラー、CHDコンバーター、マルチディスクオーガナイザー、クリア時間レビューの各ページ、比較ページのジャンルとモード、RetroAchievementsのレート制限の注記"
     en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
+  - type: security
+    label: "壊れた、または悪意のあるディスクファイルによって、ディスクのシリアル番号リーダーがフォルダー外のファイルを開いたり、巨大な一時ファイルを書き込んだりすることはなくなりました"
+    en: "A damaged or hostile disc file can no longer make the disc serial reader open files outside its folder or write a huge temporary file"
+  - type: accessibility
+    label: "キーボード操作で、ゲームのスクリーンショットを実寸で開けるようになり、新しい上下の矢印でスクレイパーの順序を変えられます。また、2つのメッセージが続けて表示されても固まらなくなりました。初回起動のフォルダー選択画面はTabキーが画面内にとどまり、Escapeで閉じます。スクリーンショットの削除ボタンも少し大きくなりました"
+    en: "Keyboard users can open game screenshots at full size and change the scraper order with new up and down arrows, and are no longer stuck when two messages appear one after another. The first-run folder picker keeps Tab inside it and closes with Escape, and the screenshot delete button is a little larger"
+  - type: fix
+    label: "設定が、保存済みの値を誤って上書きすることはなくなりました。パス、表示、名前付けの設定が読み込まれなかった場合、フォルダーや名前付けルールを消す代わりに、保存時にその旨を表示します。2つのスクレイパーのスイッチをすばやく切り替えても両方が保たれ、同時に2回設定を保存しても片方が失われなくなりました"
+    en: "Settings never save over your stored values by mistake. If the paths, display or naming settings did not load, Save now says so instead of clearing your folders or naming rules. Flipping two scraper switches quickly keeps both, and two settings saves at the same moment no longer lose one"
+  - type: fix
+    label: "RetroArchのプログラムとコアのフォルダーを、Windowsでも、名前にアクセント記号、+、括弧を含むフォルダーでも設定できるようになりました。より新しいバージョンのRetroDBで作成したバックアップの復元は、わかりやすいメッセージとともに拒否されます。古いバックアップは、RetroDBの再起動時に引き続きアップグレードされます。設定画面に、config.pyで設定されたTheGamesDBキーが表示されるようになりました"
+    en: "The RetroArch program and cores folder can now be set on Windows, and in folders with accents, + or brackets in their names. Restoring a backup made by a newer version of RetroDB is now refused with a clear message; an older backup is still upgraded when RetroDB restarts. Settings now shows a TheGamesDB key set in config.py"
+  - type: fix
+    label: "正規化ページで、フィルターをオンまたはオフにしてもチェックと入力した値が保たれ、項目をすばやく切り替えても、ある項目の値が別の項目に表示・適用されることはなくなりました"
+    en: "On the Normalisation page, turning the filter on or off keeps your ticks and typed values, and switching fields quickly no longer shows or applies one field's values under another"
+  - type: fix
+    label: "細かな不具合を修正しました。何もしていなかったシステムログのスイッチを削除しました。セットアップで「ES-DEを使用しない」にチェックを入れても、先に入力したES-DEのフォルダーが保存されなくなりました。ScreenScraperまたはAIのレート制限の確認に失敗した場合、「未設定」ではなくその旨を表示し、確認ボタンも必ず元に戻ります。アバター選択画面で選んだばかりのアバターに印が付き、システムのRetroAchievementsデータの消去には赤い警告ボタンを使い、マウスホイールで回転中の3Dモデルを止められます"
+    en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

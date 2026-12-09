@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=710 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=713 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10286,6 +10286,34 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The progress log on the Duplicate Finder and Screenshot Dedup pages still shows English in other languages.
   Kind: fix.
   Source: Batch 17 fixes, 2026-12-09.
+
+- 📋 [PASS-59-711] **The shared folder picker's loading and error text is translated (i18n, LOW).**
+  templates/base.html openFolderBrowser writes 'Loading...' and
+  'Error: ... Unknown error' as English literals (setup.html's copy
+  already wraps them). Wrap them with {{ _()|tojson }}. Noticed in
+  Batch 18 (PASS-59-384).
+  **Layman:** The folder picker says Loading and Unknown error in English in every language.
+  Kind: fix.
+  Source: Batch 18 fixes, 2026-12-09.
+
+- 📋 [PASS-59-712] **Rate-limit check shows a card when IGDB, RetroAchievements or MobyGames cannot be checked (bug, LOW).**
+  templates/settings.html drawRateLimits adds the IGDB, RA and MobyGames
+  cards only on a fulfilled, successful reply; a failed request or
+  success:false leaves no card at all, so the service silently drops off
+  the list. Show a Connection error / reason card as TheGamesDB does.
+  Noticed in Batch 18 (PASS-59-571).
+  **Layman:** If one of three services cannot be checked, it simply vanishes from the rate-limit list instead of saying so.
+  Kind: fix.
+  Source: Batch 18 fixes, 2026-12-09.
+
+- 📋 [PASS-59-713] **Settings page reads scraper keys through get_saved_api_keys (readability, LOW).**
+  routes/settings.py settings() builds its own config.py fallback dict for
+  scraper api_keys, a second copy of routes/scraper.get_saved_api_keys;
+  the two drifted once (TGDB_API_KEY, fixed in Batch 18 PASS-59-418).
+  Share the helper. The same file also imports jsonify and json unused.
+  **Layman:** Two copies of the same key list can drift apart again; keep one.
+  Kind: refactor.
+  Source: Batch 18 fixes, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 

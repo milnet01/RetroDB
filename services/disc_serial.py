@@ -18,6 +18,8 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
+from services.disc_files import _inside
+
 logger = logging.getLogger(__name__)
 
 _SECTOR = 2048
@@ -28,6 +30,10 @@ _SYNC = b'\x00' + b'\xff' * 10 + b'\x00'
 _CHD_OFFSETS = {'MODE1': 0, 'MODE1_RAW': 16, 'MODE2_RAW': 24}
 _BOOT_RE = re.compile(r'^\s*BOOT2?\s*=\s*(\S+)', re.IGNORECASE | re.MULTILINE)
 _MAX_ELF = 64 * 1024 * 1024
+# A directory extent's size comes from the disc; real ones are a few sectors.
+# The cap keeps a crafted image from asking for gigabytes (a CHD read writes
+# them to a temp file).
+_MAX_DIR = 1024 * 1024
 
 SERIAL_RE = re.compile(r'^[A-Z]{4}-\d{5}$')
 CRC_RE = re.compile(r'^[0-9A-F]{8}$')
@@ -66,6 +72,11 @@ def _cue_reader(cue: Path) -> Optional[SectorReader]:
     if not file_m or not track_m:
         return None
     data = cue.parent / file_m.group(1)
+    # Keep to the cue's own folder and to regular files, as
+    # disc_files.sheet_tracks does: a ../ or absolute name must not open
+    # another file, and a named pipe would block the scan.
+    if not _inside(str(data), str(cue.parent)) or not data.is_file():
+        return None
     if track_m.group(2) == '2048':
         return _file_reader(data, _SECTOR, 0)
     return _image_reader(data, track_m.group(1))
@@ -101,6 +112,7 @@ def _chd_reader(chd: Path) -> Optional[SectorReader]:
 
 def _records(read: SectorReader, lba: int, size: int):
     """(name, lba, size, is_dir) for each entry of a directory extent."""
+    size = min(size, _MAX_DIR)
     data = read(lba, max(1, -(-size // _SECTOR)))
     pos = 0
     while pos < min(len(data), size):
@@ -255,7 +267,10 @@ def _read_disc_ids(rom_path, system_folder: str) -> tuple:
         if ext == '.m3u':
             first = next((ln.strip() for ln in path.read_text(errors='replace').splitlines()
                           if ln.strip() and not ln.startswith('#')), '')
-            return read_disc_ids(path.parent / first, system_folder) if first else ('', None)
+            # A playlist's disc stays inside its folder, as a cue's FILE does.
+            if not first or not _inside(str(path.parent / first), str(path.parent)):
+                return '', None
+            return read_disc_ids(path.parent / first, system_folder)
         if ext == '.chd':
             reader = _chd_reader(path)
         elif ext == '.cue':

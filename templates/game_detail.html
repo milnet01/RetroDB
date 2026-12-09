@@ -546,7 +546,8 @@
                     {% for ss in game.screenshots.split(',') if ss %}
                     <div class="screenshot-thumb" data-filename="{{ ss.strip() }}">
                         <img src="{{ url_for('static', filename='images/screenshots/' + ss.strip()) }}"
-                             alt="{{ _('Screenshot %(n)s', n=loop.index) }}" loading="lazy" decoding="async">
+                             alt="{{ _('Screenshot %(n)s', n=loop.index) }}" loading="lazy" decoding="async"
+                             tabindex="0" role="button">
                         <button type="button" class="screenshot-delete-btn" data-filename="{{ ss.strip() }}" data-on-click="deleteScreenshot" data-args='["$this.dataset.filename"]' data-stop title="{{ _('Delete screenshot') }}" aria-label="{{ _('Delete screenshot') }}">×</button>
                     </div>
                     {% endfor %}
@@ -2132,12 +2133,18 @@ body:has(.game-fanart-bg.active)::before {
     object-fit: cover;
 }
 
+/* The thumb clips its children, so the focus ring is drawn inside it. */
+.screenshot-thumb img:focus-visible {
+    outline: 2px solid var(--primary-cyan);
+    outline-offset: -2px;
+}
+
 .screenshot-delete-btn {
     position: absolute;
     top: 4px;
     right: 4px;
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     background: rgba(239, 68, 68, 0.9);
     border: none;
     border-radius: 50%;

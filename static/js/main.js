@@ -736,6 +736,13 @@ function initializeScreenshots() {
                 openScreenshotModal(index);
             }
         });
+        // Each thumbnail's image is a focusable button (PASS-59-384): Enter
+        // or Space opens it, as a click does.
+        container.addEventListener('keydown', function(e) {
+            if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('.screenshot-thumb img')) return;
+            e.preventDefault();
+            e.target.click();
+        });
     }
 
     // Collect initial screenshots

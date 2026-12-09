@@ -286,7 +286,8 @@ const RASync = {
                         btn.innerHTML = '<span class="btn-icon">🗑️</span> ' + t('Clear RA Data');
                     }
                 }
-            }
+            },
+            {danger: true}
         );
     }
 };

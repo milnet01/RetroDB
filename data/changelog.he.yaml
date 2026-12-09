@@ -851,6 +851,24 @@
   - type: fix
     label: "יותר חלקים של RetroDB מופיעים בשפה שלך: כרטיסי משימות, הדפים בקרים, ממיר CHD, מארגן רב-דיסקים וסקירת How Long to Beat, ז'אנרים ומצבים בדף ההשוואה, והערת מגבלת הקצב של RetroAchievements"
     en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
+  - type: security
+    label: "קובץ דיסק פגום או זדוני כבר לא יכול לגרום לקורא המספרים הסידוריים של דיסקים לפתוח קבצים מחוץ לתיקייה שלו או לכתוב קובץ זמני ענק"
+    en: "A damaged or hostile disc file can no longer make the disc serial reader open files outside its folder or write a huge temporary file"
+  - type: accessibility
+    label: "משתמשי מקלדת יכולים לפתוח צילומי מסך של משחקים בגודל מלא ולשנות את סדר הסקרייפרים בעזרת חיצי למעלה ולמטה חדשים, ולא נתקעים עוד כששתי הודעות מופיעות בזו אחר זו. בוחר התיקיות של ההפעלה הראשונה שומר את Tab בתוכו ונסגר ב-Escape, וכפתור מחיקת צילום המסך גדול מעט יותר"
+    en: "Keyboard users can open game screenshots at full size and change the scraper order with new up and down arrows, and are no longer stuck when two messages appear one after another. The first-run folder picker keeps Tab inside it and closes with Escape, and the screenshot delete button is a little larger"
+  - type: fix
+    label: "ההגדרות לעולם לא דורסות בטעות את הערכים ששמרת. אם הגדרות הנתיבים, התצוגה או מתן השמות לא נטענו, שמירה אומרת זאת עכשיו במקום למחוק את התיקיות או את כללי מתן השמות שלך. הפיכת שני מתגי סקרייפרים במהירות שומרת את שניהם, ושתי שמירות הגדרות באותו רגע כבר לא מאבדות אחת"
+    en: "Settings never save over your stored values by mistake. If the paths, display or naming settings did not load, Save now says so instead of clearing your folders or naming rules. Flipping two scraper switches quickly keeps both, and two settings saves at the same moment no longer lose one"
+  - type: fix
+    label: "אפשר עכשיו להגדיר את תיקיית התוכנה והליבות של RetroArch ב-Windows, וגם בתיקיות עם סימני הטעמה, + או סוגריים בשם. שחזור גיבוי שנוצר בגרסה חדשה יותר של RetroDB נדחה עכשיו עם הודעה ברורה; גיבוי ישן יותר עדיין משודרג כש-RetroDB מופעל מחדש. ההגדרות מציגות עכשיו מפתח TheGamesDB שהוגדר ב-config.py"
+    en: "The RetroArch program and cores folder can now be set on Windows, and in folders with accents, + or brackets in their names. Restoring a backup made by a newer version of RetroDB is now refused with a clear message; an older backup is still upgraded when RetroDB restarts. Settings now shows a TheGamesDB key set in config.py"
+  - type: fix
+    label: "בדף נורמליזציה, הפעלה או כיבוי של המסנן שומרים על הסימונים והערכים שהקלדת, והחלפה מהירה בין שדות כבר לא מציגה או מחילה ערכים של שדה אחד תחת אחר"
+    en: "On the Normalisation page, turning the filter on or off keeps your ticks and typed values, and switching fields quickly no longer shows or applies one field's values under another"
+  - type: fix
+    label: "תוקנו תקלות קטנות. המתגים ביומני המערכת, שלא עשו דבר, הוסרו. סימון \"אני לא משתמש ב-ES-DE\" בהגדרה הראשונית כבר לא שומר תיקיות ES-DE שהוקלדו קודם. בדיקת מגבלת קצב של ScreenScraper או של ה-AI שנכשלת אומרת זאת במקום \"לא הוגדר\", וכפתור הבדיקה תמיד חוזר. בוחר האווטרים מסמן את האווטר שבחרת עכשיו, ניקוי נתוני RetroAchievements של מערכת משתמש בכפתור האזהרה האדום, וגלגל העכבר עוצר מודל תלת-ממדי מסתובב"
+    en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

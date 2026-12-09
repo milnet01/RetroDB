@@ -592,6 +592,7 @@
         stage.addEventListener('dblclick', reset);
         stage.addEventListener('wheel', e => {
             e.preventDefault();
+            spinning = false;   // touched, as a drag or a key stops it
             zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom * Math.exp(-e.deltaY * 0.001)));
             draw();
         }, {passive: false});

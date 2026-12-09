@@ -24,6 +24,9 @@ const NormalizationManager = {
     data: [],
     canonicalOptions: [],
     filterChanged: false,
+    // Numbers each load, so a reply for a field the user has since left is
+    // dropped instead of shown, and applied, under the new one (PASS-59-402).
+    loadSeq: 0,
 
     /** Is the current field a name field, listed as spelling groups? */
     isNames() {
@@ -38,6 +41,12 @@ const NormalizationManager = {
         if (field) {
             this.currentField = field;
         }
+        const seq = ++this.loadSeq;
+        this.data = [];
+        const oldRows = document.getElementById('normTableBody');
+        if (oldRows) oldRows.innerHTML = '';
+        this.updateApplyButton();
+        CompanyMerge.load(this.currentField);   // hides its box at once for other fields
 
         // Update button states
         document.querySelectorAll('.norm-field-btn').forEach(btn => {
@@ -63,9 +72,9 @@ const NormalizationManager = {
             const result = await API.get(this.isNames()
                 ? `/api/normalize/spellings/${field}`
                 : `/api/normalize/preview/${field}`);
+            if (seq !== this.loadSeq) return;
 
             if (loading) loading.style.display = 'none';
-            CompanyMerge.load(this.currentField);
 
             if (result.success) {
                 // A spelling group becomes a row: every spelling with its count,
@@ -92,6 +101,7 @@ const NormalizationManager = {
                 showNotification(result.error || t('Failed to load normalization data'), 'error');
             }
         } catch (err) {
+            if (seq !== this.loadSeq) return;
             if (loading) loading.style.display = 'none';
             console.error('Normalization load error:', err);
             showNotification(t('Failed to load normalization data'), 'error');
@@ -162,8 +172,14 @@ const NormalizationManager = {
      * Toggle filter to show only values needing changes
      */
     toggleFilter() {
+        // Hide rows in place: a rebuild would re-tick unticked rows and drop
+        // typed targets (PASS-59-402).
         this.filterChanged = document.getElementById('normFilterChanged')?.checked || false;
-        this.render();
+        document.querySelectorAll('#normTableBody tr[data-idx]').forEach(row => {
+            const item = this.data[parseInt(row.dataset.idx)];
+            row.style.display = this.filterChanged && item && !item.needs_change ? 'none' : '';
+        });
+        this.updateApplyButton();
     },
 
     /**
@@ -197,6 +213,8 @@ const NormalizationManager = {
     getSelectedMappings() {
         const mappings = [];
         document.querySelectorAll('.norm-row-check:checked').forEach(cb => {
+            // A row the filter hides is not applied, as Select All skips it.
+            if (cb.closest('tr')?.style.display === 'none') return;
             const idx = parseInt(cb.dataset.idx);
             const item = this.data[idx];
             if (!item) return;
@@ -325,17 +343,20 @@ const NormalizationManager = {
 // only the user says two names are one company.
 const CompanyMerge = {
     groups: [],
+    loadSeq: 0,    // as NormalizationManager.loadSeq
 
     /** List the look-alikes for publisher or developer; hide the list otherwise. */
     async load(field) {
         const box = document.getElementById('normCompanies');
         if (!box) return;
+        const seq = ++this.loadSeq;
         if (field !== 'publisher' && field !== 'developer') {
             box.style.display = 'none';
             return;
         }
         try {
             const result = await API.get(`/api/normalize/companies/${encodeURIComponent(field)}`);
+            if (seq !== this.loadSeq) return;
             if (!result.success) {
                 showNotification(result.error || t('Failed to load normalization data'), 'error');
                 return;
@@ -344,6 +365,7 @@ const CompanyMerge = {
             box.style.display = '';
             this.render();
         } catch (err) {
+            if (seq !== this.loadSeq) return;
             console.error('Company look-alike load error:', err);
             showNotification(t('Failed to load normalization data'), 'error');
         }

@@ -84,3 +84,38 @@ class TestSettingsManagerHasNewKeys:
         from services.settings_validators import validate_settings_value
         ok, reason, _ = validate_settings_value(k, settings_manager.DEFAULT_SETTINGS[k])
         assert ok, f"{k} default {settings_manager.DEFAULT_SETTINGS[k]!r}: {reason}"
+
+
+class TestRetroArchRealPaths:
+    """PASS-59-418 (A14#6): accented, + and ( folders save; on Windows a
+    drive path does too. Shell metacharacters and control characters still
+    do not."""
+
+    @pytest.mark.parametrize('path', [
+        '/home/zoë/RetroArch/retroarch',
+        '/opt/RetroArch (nightly)/retroarch',
+        '/opt/c++/retroarch',
+    ])
+    def test_binary_accepts_real_absolute_paths(self, path):
+        assert _ok('retroarch_binary', path)
+
+    @pytest.mark.parametrize('path', [
+        '/home/zoë/cores', 'C:\\RetroArch (x86)\\cores', '/opt/cores+extra',
+    ])
+    def test_cores_dir_accepts_real_paths(self, path):
+        assert _ok('retroarch_cores_dir', path)
+
+    def test_binary_accepts_a_windows_path_on_windows(self, monkeypatch):
+        import ntpath
+        import os
+        monkeypatch.setattr(os.path, 'isabs', ntpath.isabs)
+        assert _ok('retroarch_binary', 'C:\\Program Files (x86)\\RetroArch\\retroarch.exe')
+        assert not _ok('retroarch_binary', 'C:retroarch.exe')   # drive-relative
+
+    def test_binary_rejects_relative_path(self):
+        assert not _ok('retroarch_binary', 'retroarch')
+
+    @pytest.mark.parametrize('payload', ['/usr/bin/ra\n--evil', '/usr/bin/ra\x00', '/a/$(x)'])
+    def test_rejects_control_and_shell_characters(self, payload):
+        assert not _ok('retroarch_binary', payload)
+        assert not _ok('retroarch_cores_dir', payload)

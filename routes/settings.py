@@ -130,7 +130,7 @@ def settings():
                 'ai': False
             },
             'api_keys': {
-                'tgdb': getattr(config, 'TGDB_API_KEY', ''),
+                'tgdb': getattr(config, 'THEGAMESDB_API_KEY', ''),
                 'igdb_client_id': getattr(config, 'IGDB_CLIENT_ID', ''),
                 'igdb_client_secret': getattr(config, 'IGDB_CLIENT_SECRET', ''),
                 'rawg': getattr(config, 'RAWG_API_KEY', ''),
@@ -412,6 +412,7 @@ def api_restore(filename):
                 has_games = chk.execute(
                     "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'games'"
                 ).fetchone()
+                backup_version = chk.execute('PRAGMA user_version').fetchone()[0]
             finally:
                 chk.close()
         except Exception as e:
@@ -420,6 +421,15 @@ def api_restore(filename):
         if not integrity or integrity[0] != 'ok' or not has_games:
             return error(
                 _('Backup failed its integrity check; restore aborted.'),
+                400,
+            )
+        # An older backup is upgraded by the migrations at the restart this
+        # asks for; one from a newer RetroDB has tables this version cannot
+        # use, so it is refused (PASS-59-418, user 2026-12-09).
+        from services.migrations import latest_version
+        if backup_version > latest_version():
+            return error(
+                _('This backup comes from a newer version of RetroDB. Update RetroDB first, then restore it.'),
                 400,
             )
 
@@ -492,8 +502,7 @@ def api_update_paths():
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
             return error(_('Request body must be a JSON object'), 400)
-        current_settings = settings_manager.load_settings()
-        changed_keys = []
+        changes = {}
 
         # Pass 32.1: validate every incoming path before persisting. Without
         # this, an admin (or XSRF'd admin session) can set rom_path='/' and
@@ -516,16 +525,14 @@ def api_update_paths():
                     _('Invalid %(field)s: %(result)s') % {'field': incoming_key, 'result': result},
                     400,
                 )
-            current_settings[stored_key] = result
-            changed_keys.append(stored_key)
+            changes[stored_key] = result
 
-        # Save settings
-        if settings_manager.save_settings(current_settings):
+        if settings_manager.update_settings(changes) is not None:
             # Update app config
             current_app.config['ROM_PATH'] = get_rom_path()
             current_app.config['RPCS3_TROPHY_PATH'] = get_rpcs3_trophy_path()
 
-            restart_needed = settings_manager.requires_restart(changed_keys)
+            restart_needed = settings_manager.requires_restart(list(changes))
 
             return success(
                 message='Settings saved to settings.json',
@@ -579,8 +586,7 @@ def api_update_all_settings():
         data = request.get_json()
         if not isinstance(data, dict):
             return error(_('Request body must be a JSON object'), 400)
-        current_settings = settings_manager.load_settings()
-        changed_keys = []
+        changes = {}
 
         # Pass 32.2: validate every (key, value) against the per-key
         # validator map. Reject unknown keys and malformed values with 400.
@@ -597,11 +603,10 @@ def api_update_all_settings():
                     _("Invalid value for '%(key)s': %(reason)s") % {'key': key, 'reason': reason},
                     400,
                 )
-            if current_settings.get(key) != cleaned:
-                changed_keys.append(key)
-            current_settings[key] = cleaned
+            changes[key] = cleaned
 
-        if settings_manager.save_settings(current_settings):
+        changed_keys = settings_manager.update_settings(changes)
+        if changed_keys is not None:
             restart_needed = settings_manager.requires_restart(changed_keys)
             return success(
                 message='Settings saved',
@@ -646,14 +651,7 @@ def api_save_logging_settings():
         if not ok:
             return error(_('invalid logging settings: %(reason)s') % {'reason': reason}, 400)
 
-        # Get current settings
-        settings = settings_manager.load_settings()
-
-        # Update logging section with validator-cleaned value
-        settings['logging'] = cleaned
-
-        # Save settings
-        if settings_manager.save_settings(settings):
+        if settings_manager.update_settings({'logging': cleaned}) is not None:
             # Reinitialize logging with new settings
             log_manager.setup_all_logging()
             return success(message='Logging settings saved')

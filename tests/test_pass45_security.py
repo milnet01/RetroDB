@@ -1444,14 +1444,16 @@ class TestPass45_11SettingsValidators:
         next_def = body.find('\ndef ', idx + 1)
         slice_body = body[idx:next_def] if next_def != -1 else body[idx:]
         v_pos = slice_body.find("validate_settings_value('logging'")
-        assign_pos = slice_body.find("settings['logging']")
+        # PASS-59-418: the save goes through update_settings now.
+        assign_pos = slice_body.find("update_settings({'logging': cleaned")
+        assert assign_pos != -1, "api_save_logging_settings must save the cleaned value"
         assert v_pos != -1, (
             "api_save_logging_settings must call validate_settings_value "
             "('logging', ...) (Pass 45.11)"
         )
         assert v_pos < assign_pos, (
-            "validate_settings_value must run BEFORE settings['logging'] "
-            "is assigned (Pass 45.11)"
+            "validate_settings_value must run BEFORE the logging block "
+            "is saved (Pass 45.11)"
         )
 
     # ------- /api/scraper-settings ----------------------------------------

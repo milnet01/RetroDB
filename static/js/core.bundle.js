@@ -3513,6 +3513,11 @@ function initializeScreenshots() {
                 openScreenshotModal(index);
             }
         });
+        container.addEventListener('keydown', function(e) {
+            if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('.screenshot-thumb img')) return;
+            e.preventDefault();
+            e.target.click();
+        });
     }
 
     RetroDBState.screenshots = thumbSources();

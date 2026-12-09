@@ -323,6 +323,17 @@ def set_setting(key, value):
         return save_settings(settings)
 
 
+def update_settings(changes):
+    """Write `changes` over the saved settings under the write lock, so two
+    saves at once cannot each drop the other's change (PASS-59-418).
+    Returns the keys whose value changed, or None when the save failed."""
+    with _settings_write_lock:
+        settings = load_settings()
+        changed = [k for k, v in changes.items() if settings.get(k) != v]
+        settings.update(changes)
+        return changed if save_settings(settings) else None
+
+
 def get_effective_path(setting_key, config_fallback=''):
     """
     Get the effective path from settings.json.

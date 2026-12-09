@@ -458,8 +458,24 @@
     <script nonce="{{ csp_nonce }}">
     let modalCallback = null;
     let modalCancelCallback = null;
-    
+    // A message that arrives while another is open waits for it to close:
+    // showing it at once would drop the first one's callbacks and stack a
+    // second focus trap that closing pops only once (PASS-59-384). A page
+    // left with messages still queued drops them unseen.
+    const modalQueue = [];
+
+    function showNextModal() {
+        // A callback may have opened a message of its own; the queue then
+        // waits for that one to close, and keeps its order.
+        if (document.getElementById('customModal').classList.contains('active')) return;
+        if (modalQueue.length) showModal(...modalQueue.shift());
+    }
+
     function showModal(title, message, onConfirm, showCancel = false, onCancel = null, options = {}) {
+        if (document.getElementById('customModal').classList.contains('active')) {
+            modalQueue.push([title, message, onConfirm, showCancel, onCancel, options]);
+            return;
+        }
         // Pass 40.13 — default to textContent; require explicit
         // {allowHtml: true} opt-in.  The previous
         // `message.includes('<') && message.includes('>')` heuristic was a
@@ -532,6 +548,7 @@
         modalCallback = null;
         modalCancelCallback = null;
         if (onCancel) onCancel();
+        showNextModal();
     }
 
     function confirmModal() {
@@ -544,6 +561,7 @@
         modalCallback = null;
         modalCancelCallback = null;
         if (onConfirm) onConfirm();
+        showNextModal();
     }
     
     // Override alert

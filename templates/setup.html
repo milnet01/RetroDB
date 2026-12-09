@@ -363,6 +363,13 @@ async function setupBrowseFolder(inputId) {
     list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' + {{ _('Loading...')|tojson }} + '</div>';
     pathEl.textContent = {{ _('Loading...')|tojson }};
     modal.classList.add('active');
+    // Tab stays inside the picker and Escape closes it, as base.html's
+    // openFolderBrowser does (PASS-59-384).
+    if (window.ModalFocusTrap) {
+        ModalFocusTrap.activate(modal.querySelector('.custom-modal-content') || modal,
+                                document.activeElement,
+                                { onEscape: () => closeFolderBrowser() });
+    }
 
     try {
         const response = await fetch('/api/setup/browse-folders', {
@@ -507,13 +514,15 @@ function finishSetup() {
         return;
     }
 
+    const skipEsde = document.getElementById('skipEsde').checked;
     const data = {
         admin_username: username,
         admin_password: pw,
         rom_path: romPath,
         timezone: document.getElementById('timezone_select').value,
-        esde_gamelists_path: document.getElementById('esde_gamelists').value,
-        esde_media_path: document.getElementById('esde_media').value,
+        // "I do not use ES-DE" sends no paths, whatever was typed before.
+        esde_gamelists_path: skipEsde ? '' : document.getElementById('esde_gamelists').value,
+        esde_media_path: skipEsde ? '' : document.getElementById('esde_media').value,
         tgdb_key: document.getElementById('tgdb_key').value,
         tgdb_public_key: document.getElementById('tgdb_public_key').value,
         igdb_client_id: document.getElementById('igdb_client_id').value,

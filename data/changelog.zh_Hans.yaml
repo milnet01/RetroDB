@@ -851,6 +851,24 @@
   - type: fix
     label: "RetroDB 有更多内容以你的语言显示：任务卡片，手柄、CHD 转换器、多光盘整理器和通关时长审核页面，对比页面上的类型与模式，以及 RetroAchievements 速率限制说明"
     en: "More of RetroDB shows in your language: job cards, the Controllers, CHD Converter, Multi-Disc Organizer and How Long to Beat review pages, genres and modes on the compare page, and the RetroAchievements rate-limit note"
+  - type: security
+    label: "损坏或恶意的光盘文件，不能再让光盘序列号读取器打开其文件夹之外的文件，或写入巨大的临时文件"
+    en: "A damaged or hostile disc file can no longer make the disc serial reader open files outside its folder or write a huge temporary file"
+  - type: accessibility
+    label: "使用键盘的用户现在可以全尺寸打开游戏截图，并用新增的上、下箭头调整抓取器顺序；两条消息接连出现时也不会再卡住。首次运行的文件夹选择器会把 Tab 键限制在窗口内，并可用 Esc 关闭；截图删除按钮也略微加大了"
+    en: "Keyboard users can open game screenshots at full size and change the scraper order with new up and down arrows, and are no longer stuck when two messages appear one after another. The first-run folder picker keeps Tab inside it and closes with Escape, and the screenshot delete button is a little larger"
+  - type: fix
+    label: "设置不再会误覆盖你已保存的值。如果路径、显示或命名设置没有加载成功，“保存”现在会如实提示，而不是清空你的文件夹或命名规则。快速切换两个抓取器开关会同时保留两者，同一时刻两次保存设置也不会再丢失其中一次"
+    en: "Settings never save over your stored values by mistake. If the paths, display or naming settings did not load, Save now says so instead of clearing your folders or naming rules. Flipping two scraper switches quickly keeps both, and two settings saves at the same moment no longer lose one"
+  - type: fix
+    label: "现在可以在 Windows 上设置 RetroArch 程序和核心所在的文件夹，名称含重音符号、+ 或括号的文件夹也可以。恢复由更新版本的 RetroDB 生成的备份时，现在会被拒绝并给出清晰的提示；较旧的备份仍会在 RetroDB 重启时升级。设置页现在会显示在 config.py 中设置的 TheGamesDB 密钥"
+    en: "The RetroArch program and cores folder can now be set on Windows, and in folders with accents, + or brackets in their names. Restoring a backup made by a newer version of RetroDB is now refused with a clear message; an older backup is still upgraded when RetroDB restarts. Settings now shows a TheGamesDB key set in config.py"
+  - type: fix
+    label: "在标准化页面，打开或关闭筛选器时会保留你的勾选和已输入的值；快速切换字段也不会再把一个字段的值显示或应用到另一个字段下"
+    en: "On the Normalisation page, turning the filter on or off keeps your ticks and typed values, and switching fields quickly no longer shows or applies one field's values under another"
+  - type: fix
+    label: "修复了一些小问题。没有任何作用的系统日志开关已移除。在设置向导中勾选“我不使用 ES-DE”后，不再保存之前输入的 ES-DE 文件夹。ScreenScraper 或 AI 的速率限制检查失败时，现在会如实说明，而不是显示“未配置”，检查按钮也总会恢复。头像选择器会标出你刚选的头像，清除某个系统的 RetroAchievements 数据时使用红色警告按钮，鼠标滚轮可以停住旋转的 3D 模型"
+    en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
