@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=694 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=703 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6257,7 +6257,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-412] **Picture downloads are faster and not repeated (performance, MEDIUM).**
+- ✅ [PASS-59-412] **Picture downloads are faster and not repeated (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF03b#2, PF03b#3, PF03b#8, PF03b#14, PF03a#7
@@ -6266,11 +6266,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed PF03b#2 (ScreenScraper merger downloads its media in parallel, at most min(3, maxthreads); maxthreads read from each reply; user 2026-12-09), PF03b#3 (ssrf.pinned_get: one request per file, each redirect hop validated and pinned; user), PF03b#8 (migration 055 screenshot_sources skips a judged address before download; user), PF03b#14 and PF03a#7 (existing screenshot hashes computed lazily, once per file version). PF03a#6 was already fixed in 8bd21c50; test added.
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** Applying a scrape downloads fewer and faster, with no repeat of screenshots that were already judged.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-413] **HLTB lookups and review buttons are quicker (performance, MEDIUM).**
+- ✅ [PASS-59-413] **HLTB lookups and review buttons are quicker (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF03b#1, PF03b#12, PF03b#13
@@ -6279,11 +6281,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed PF03b#1 (alternates deduped by canonical_title, capped at 3; user 2026-12-09), PF03b#12 (stored match check stops at the first fitting title). PF03b#13 dismissed (user 2026-12-09): Approve all keeps row-by-row saves, so a failure part-way keeps earlier rows.
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** An HLTB lookup tries fewer pointless searches and the bulk review buttons finish sooner.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-414] **Searches and wishlist scraping do less needless work (performance, MEDIUM).**
+- ✅ [PASS-59-414] **Searches and wishlist scraping do less needless work (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF03a#5, PF03a#6, PF03a#8, PF03b#4, PF03b#5, PF03b#6, PF03b#10,
@@ -6295,6 +6299,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed PF03a#5 (IGDB result names cleaned like the query), PF03b#10 (a manual search asks MobyGames once; user 2026-12-09), PF03b#11 (Steam schema asked only for a row with no icon), PF03b#15 (RA failure stops the source 120 s), PF03b#4, PF03b#5, L12-C06 (wishlist gap-fill asks one source and stops on the fields those sources fill), PF03b#6 (wishlist pictures not upscaled; user). PF03a#6 already fixed in Batch 11. PF03a#8 dismissed (user 2026-12-09): IGDB fallbacks stay in series; multiquery unverified and the order picks the winner.
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** IGDB, ES-DE, MobyGames, wishlist, Steam and RetroAchievements lookups waste fewer requests and CPU.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6329,7 +6335,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-417] **Wishlist scrapes retry after failures and never run twice at once (bug, MEDIUM).**
+- ✅ [PASS-59-417] **Wishlist scrapes retry after failures and never run twice at once (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A13#6, A13#13
@@ -6337,6 +6343,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed A13#6 (a wish no source answered is 'failed' and keeps its earlier source) and A13#13 (per-item in-flight guard, shared by single scrapes and scrape-all).
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** A wish whose scrape failed is retried later instead of being marked done, and double clicks no longer start two scrapes.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6355,7 +6363,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-419] **Regional-version summary and suggestions respect source terms and rejections (bug, MEDIUM).**
+- ✅ [PASS-59-419] **Regional-version summary and suggestions respect source terms and rejections (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A16#4, A16#7, A16#8
@@ -6363,6 +6371,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed A16#4 (fields credited to MobyGames blanked before the AI versions prompt), A16#7 (summary keyed by the ids of the members sent), A16#8 (a rejection holds across each side's whole group, in suggestions and clusters).
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** The version AI summary stops sending MobyGames data and no longer saves a stale summary, and rejected pairs stay rejected.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6594,7 +6604,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-436] **Small service fixes: Windows time zones, genres, analytics labels and scores, names and dates (bug, MEDIUM).**
+- ✅ [PASS-59-436] **Small service fixes: Windows time zones, genres, analytics labels and scores, names and dates (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A16#2, A16#3, A16#5, A16#6, A16#9, A16#10, A16#11, A16#12, A16#13,
@@ -6607,6 +6617,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Batch 12 (2026-12-09). Fixed A16#2 (tzdata on Windows), A16#3 (compound genre suggestion uses split_labels; user 2026-12-09), A16#5 (analytics returns keys, template words them), A16#6 and L07-C07 (score scatter keeps 0-100 scores; user 2026-12-09, after the live library showed 23 ES-DE half-star scores of 10 drawn as 100), A16#9, A16#10, A16#11, A16#12 ("#" before a digit kept; "###Plot" still stripped), A16#13 (:146 only), A16#14.
+  Shipped 2026-12-09 in 5b229c2f (Batch 12).
   **Layman:** A handful of small slips in how RetroDB stores and shows names, dates, genres and chart numbers are put right.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -10078,6 +10090,32 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
+- 📋 [PASS-59-695] **Picture downloads use a connection pool of their own, so a reused connection cannot skip the IP pin (security, LOW).**
+  ssrf.pinned_get and the validate_and_pin_url downloads share
+  base_scraper._http_session with unpinned API calls (base_scraper
+  http_get, scrape_screenscraper _ss_request). A kept-alive connection
+  opened unpinned is reused with no DNS lookup, so the pin checks
+  nothing. Older than Batch 12; found by its cold review.
+  **Layman:** A picture download could reuse a connection that skipped the address safety check; downloads get their own connections.
+  Kind: security.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-696] **ScreenScraper picture downloads and API calls together stay within the account's thread limit (bug, LOW).**
+  Media downloads do not take scrape_screenscraper._one_at_a_time, and
+  the min(3, maxthreads) limit is per merger call, so two scrapes at
+  once, or downloads beside API calls, can pass maxthreads.
+  **Layman:** Two scrapes at once can ask ScreenScraper for more at a time than a free account allows.
+  Kind: fix.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-697] **The German Refresh button fits the Analytics page on a phone (bug, LOW).**
+  Headless walk 2026-12-09, 375 px, de: the Aktualisieren button in the
+  Analytics header reaches 401 px, so the page scrolls sideways.
+  Check other locales and every page with the same button.
+  **Layman:** In German, the Analytics page is slightly wider than a phone screen because of its Refresh button.
+  Kind: fix.
+  Source: Batch 12 fixes, 2026-12-09.
+
 ## 4.0.x — Fixes and new features for the web version
 
 After 4.0.0 the web version still gets bug fixes and, now and then, a good new feature (user, 2026-11-21), always as 4.0.x: the 4.0 updater treats 4.1.0 and up as the desktop app. Most work after 4.0.0 goes to the desktop app.
@@ -10356,6 +10394,55 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Backup sources wait for the main source to finish before they start. Time each step of a scrape first, then decide with real numbers whether starting them earlier is worth the risk of different matches.
   Kind: investigate.
   Source: Batch 11, finding PF02#1 (user chose measure first, 2026-12-08).
+
+- 📋 [PASS-59-698] **The other picture downloaders make one request per file (performance, LOW).**
+  base_scraper.download_image, services/image_utils (validate then GET),
+  services/jobs/base and routes/museum still walk redirects with HEAD
+  and then GET. Move them to ssrf.pinned_get.
+  **Layman:** Some picture downloads still ask the site twice per picture.
+  Kind: perf.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-699] **TheGamesDB, IGDB, RAWG and Steam download their pictures a few at a time (performance, LOW).**
+  Only the ScreenScraper merger downloads its non-screenshot media in
+  parallel (Batch 12, PF03b#2). The other mergers still fetch box art,
+  fanart and logos one after another.
+  **Layman:** Applying a scrape from the other sources still waits for each picture in turn.
+  Kind: perf.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-700] **The wishlist first search asks only the three sources it can use (performance, LOW).**
+  wishlist_scraper._scrape_wishlist_item: the first search_games asks
+  every enabled source, then keeps tgdb, igdb and rawg. Pass
+  sources=list(_SUPPORTED_SCRAPERS).
+  **Layman:** Adding a wish still asks sources whose answers are thrown away.
+  Kind: perf.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-701] **Decide whether linking a rejected pair of versions by hand clears the rejection (investigate, LOW).**
+  version_groups: suggestions now respect rejections across whole
+  groups (A16#8), but the link route does not check rejections. Decide
+  whether a hand link is allowed and clears the rejection, or warns.
+  **Layman:** You can still link two versions you earlier said were not the same game; decide what that should do.
+  Kind: investigate.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-702] **The AI version summary contract gets a spec home (doc, LOW).**
+  Blanking MobyGames-credited fields before the prompt and keying the
+  summary by the members sent (Batch 12, A16#4, A16#7) are stated in no
+  spec; PASS-59-106 lists the AI summary as out of scope (PASS-59-107).
+  **Layman:** The rules for the AI summary of regional versions are written down nowhere yet.
+  Kind: doc.
+  Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-703] **A refused screenshot address is looked at again after a game's console changes (investigate, LOW).**
+  screenshot_sources keeps 'refused' verdicts judged against the game's
+  system (screenshot_impossible_for_game). If the system is corrected
+  later, the address stays skipped. Check whether a system can change
+  with the same game id, and if so drop refused verdicts then.
+  **Layman:** A screenshot refused for the wrong console may never be tried again after the console is corrected.
+  Kind: investigate.
+  Source: Batch 12 fixes, 2026-12-09.
 
 ## Desktop milestone 1 — browse and play
 
