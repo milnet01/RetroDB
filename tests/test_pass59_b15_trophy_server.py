@@ -43,16 +43,14 @@ def _conn():
 def test_a_sign_in_that_raises_does_not_leave_the_sync_running(monkeypatch, admin_test_client):
     import routes.trophies as trophies
 
-    def locked():
+    def locked(*a, **k):
         raise sqlite3.OperationalError('database is locked')
 
-    monkeypatch.setattr(trophies, 'get_psn_client', locked)
+    monkeypatch.setattr(trophies, 'create_psn_client', locked)
     client, csrf = admin_test_client()
     try:
-        try:
-            client.post('/api/psn/sync', headers={'X-CSRF-Token': csrf})
-        except sqlite3.OperationalError:
-            pass  # TESTING propagates an unhandled error
+        resp = client.post('/api/psn/sync', headers={'X-CSRF-Token': csrf})
+        assert resp.status_code == 400, resp.get_json()
         monkeypatch.setattr(trophies, 'get_psn_client', lambda: (None, 'not signed in'))
         resp = client.post('/api/psn/sync', headers={'X-CSRF-Token': csrf})
         assert resp.status_code == 400, resp.get_json()

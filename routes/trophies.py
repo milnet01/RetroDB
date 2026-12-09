@@ -220,7 +220,13 @@ def get_psn_client():
         settings = dict(g.user_settings) if not isinstance(g.user_settings, dict) else g.user_settings
         npsso = settings.get('psn_npsso', '') or ''
 
-    return create_psn_client(npsso)
+    try:
+        return create_psn_client(npsso)
+    except Exception:
+        # Loading or saving the tokens can fail (a locked database); a caller
+        # expects (client, error), and the full sync must clear its "running".
+        logger.warning("PSN sign-in failed", exc_info=True)
+        return None, _('An internal error occurred')
 
 
 def get_psn_username():
@@ -956,11 +962,6 @@ def psn_trophy_detail(npwr_id):
         if not bool(t.get('earned')):
             raw_gid = t.get('group_id')
             raw_gname = t.get('group_name')
-            
-            # PSN group_id scheme:
-            # - 'default' = Base Game
-            # - '001' = DLC Pack 1
-            # - '002' = DLC Pack 2, etc.
             gid = raw_gid or 'default'
             gname = _psn_group_label(gid, raw_gname)
             
@@ -1172,13 +1173,7 @@ def api_psn_sync_all():
 
     # Sign in outside the lock: every status poll waits on it (PASS-59-243).
     # `running` is already set, so a second click is refused meanwhile.
-    try:
-        psnawp, psn_error = get_psn_client()
-    except Exception:
-        # A locked database while the tokens load or save would otherwise
-        # leave `running` set, refusing every sync until a restart.
-        logger.warning("PSN sign-in for the full sync failed", exc_info=True)
-        psnawp, psn_error = None, _('An internal error occurred')
+    psnawp, psn_error = get_psn_client()
     if psn_error:
         with _psn_sync_lock:
             state.update({'running': False, 'phase': 'idle', 'current_game': ''})

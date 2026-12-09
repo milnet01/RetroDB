@@ -719,12 +719,10 @@ def api_archive_scanner_batch_create_m3u():
     if not isinstance(delete_archives, bool):
         return error(_('delete_archives must be true or false'), 400)
 
-    if not paths:
+    if not paths or not isinstance(paths, list):
         return error(_('No paths provided'), 400)
 
     rom_root = _get_rom_path()
-    if not isinstance(paths, list):
-        return error(_('No paths provided'), 400)
 
     # VD-L21 — a path outside the ROM folder counts as one failure and the
     # rest go on, as a failed archive does.
@@ -732,7 +730,7 @@ def api_archive_scanner_batch_create_m3u():
     rejected = []
     for p in paths:
         if not isinstance(p, str) or safe_path(p, rom_root) is None:
-            rejected.append(p)
+            rejected.append({'path': str(p), 'success': False, 'error': 'Invalid path'})
         else:
             valid_paths.append(p)
 
@@ -740,9 +738,7 @@ def api_archive_scanner_batch_create_m3u():
     scanner = ArchiveScanner(rom_config)
     result = scanner.batch_create_m3u(valid_paths, delete_archives, scanner._staging_folder())
     if rejected and 'details' in result:
-        for p in rejected:
-            result['details'].append({'path': p if isinstance(p, str) else str(p),
-                                      'success': False, 'error': 'Invalid path'})
+        result['details'].extend(rejected)
         result['processed'] += len(rejected)
         result['failed'] += len(rejected)
     for detail in result['details']:

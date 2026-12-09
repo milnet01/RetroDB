@@ -31,6 +31,9 @@ bp = Blueprint('auth', __name__)
 # that mask keeps the stored key (routes/scraper.py, Pass 26.5).
 USER_SECRET_FIELDS = ('ra_api_key', 'psn_npsso', 'steam_api_key')
 
+# 'default' is what a new account stores, and means "no theme of its own".
+_SAVEABLE_THEMES = ALLOWED_THEMES | {'default'}
+
 
 def mask_user_keys(settings):
     """A copy of a user_settings dict with USER_SECRET_FIELDS masked."""
@@ -448,7 +451,7 @@ def api_user_settings():
 
     # Pass 59.38 — the stored theme is emitted into every page's FOUC script,
     # so only a known theme key may be saved.
-    if 'theme_preference' in data and data['theme_preference'] not in (ALLOWED_THEMES | {'default'}):
+    if 'theme_preference' in data and data['theme_preference'] not in _SAVEABLE_THEMES:
         return error(_('Invalid theme'), code=422, field='theme_preference')
 
     # PASS-59-342 — the scan-line switch stores 1 or 0.

@@ -46,9 +46,9 @@ def achievements():
         WHERE g.ra_game_id IS NOT NULL AND g.ra_game_id != ''
         GROUP BY s.id
         ORDER BY s.name COLLATE NOCASE
-    """)
+    """) or []
     first_system = ra_systems[0] if ra_systems else None
-    known_ids = json.dumps([int(row['id']) for row in ra_systems or []])
+    known_ids = json.dumps([int(row['id']) for row in ra_systems])
 
     if not first_system:
         # An admin gets the button that links games, or a new library
