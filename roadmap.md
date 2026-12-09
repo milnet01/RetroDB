@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=713 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=714 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6891,7 +6891,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-452] **Settings and maintenance replies follow the API rules (bug, LOW).**
+- ✅ [PASS-59-452] **Settings and maintenance replies follow the API rules (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A14#8, A14#9, A14#10, A14#11, A14#19
@@ -6901,6 +6901,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 19 (45789a04). A14#8: settings saves read
+  the body with get_json(silent=True), so broken JSON answers 400.
+  A14#9: backup list, settings read and reset log the exception. A14#10
+  and L07-C06: region-repair cancel, pause and resume answer through
+  job_reply. A14#11: the scraper-settings read adds success: true beside
+  the settings (user decision 2026-12-09). A14#19: the log routes keep
+  only @permission_required. Tests in
+  tests/test_batch19_settings_routes.py, red on the old code.
   **Layman:** Bad requests and refused job actions get the right answers, and errors are logged.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -8586,7 +8594,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-570] **Small server slips in settings, launch and emulator routes are fixed (bug, LOW).**
+- ✅ [PASS-59-570] **Small server slips in settings, launch and emulator routes are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08-C05, L08-C08, L08-C09, L08-C10, L08-C11, L08-C12,
@@ -8597,6 +8605,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 19 (45789a04). L08-C05: /api/settings
+  applies logging and path changes at once (_apply_live). L08-C08: an
+  unknown role answers 422. L08-C09: the mapping upsert returns its id
+  with RETURNING. L08-C10: a portable script must be runnable to be
+  offered. L08-C11: kill and disk-next follow launch_required_permission
+  (_launch_denied). L08-C12: the sign-in refusal is translated in all 20
+  locales. L08-C13: validate_redirect_chain checks every hop for https
+  when asked. Tests red on the old code.
   **Layman:** Unreliable saved ids, stuck permissions, untranslated message and loose redirect check.
   Kind: fix.
   Source: review 2026-12-07.
@@ -8774,7 +8790,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-583] **Small settings, import and logging mistakes are fixed (bug, LOW).**
+- ✅ [PASS-59-583] **Small settings, import and logging mistakes are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09-C02, L09-C09, L15-C04
@@ -8783,6 +8799,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 19 (45789a04). L09-C02: the museum warning
+  logs the system_id it was given. L09-C09: a PSN game on an unknown
+  console is matched against PS4 games. L15-C04: available_locales()
+  keeps its cache only once every language folder holds its catalog. The
+  missing config key (L09-C06) shipped in Batch 18; its twin key list is
+  PASS-59-713.
   **Layman:** A missing config key, a log line that always says system_id None, an unknown PSN console getting no duplicate check, and a language list that can stay stale.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10088,7 +10110,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-676] **Settings logos and Box Regions pages load faster (performance, LOW).**
+- ✅ [PASS-59-676] **Settings logos and Box Regions pages load faster (performance, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-L31, VD-L32, VD-L33
@@ -10097,6 +10119,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 19 (45789a04), all three as the user
+  decided that day. VD-L31: see PASS-59-709. VD-L32: while the region
+  fix runs, the Box Regions page asks for the games changed after its
+  last count and gets only their cards plus each console's order; it
+  falls back to the whole list when a card is missing (walked in
+  headless Chrome). VD-L33: measured 2.7-4.6 s on the live library
+  (copy); the check now lists each folder once, 0.14 s, with all 77,323
+  references answering as before.
   **Layman:** Big pages open quicker on a large library.
   Kind: perf.
   Source: review 2026-12-07.
@@ -10273,7 +10303,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: investigate.
   Source: Batch 15 /simplify, 2026-12-09.
 
-- 📋 [PASS-59-709] **The Customization tab's logo table asks the server once which logo files exist.**
+- ✅ [PASS-59-709] **The Customization tab's logo table asks the server once which logo files exist.**
   - **Files**: templates/settings.html (loadLogoReference,
     checkLogoExists, checkHardwareExists), a settings route.
   - **Now**: the page sends a HEAD request per file extension per
@@ -10281,6 +10311,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     at once, but the total stays up to roughly 250-500 requests.
   - **Fix**: one endpoint returning, per system folder, which logo
     and hardware files exist; the table reads that.
+  Shipped 2026-12-09 in Batch 19 (45789a04): GET /api/systems/logo-files
+  lists each system's logo and hardware file; the Customization tab's
+  Logos table fills from that one call, with no HEAD probes (walked at
+  1280 and 375 px).
   **Layman:** Opening the Customization tab would send one request instead of hundreds of small file checks.
   Kind: perf.
   Source: Batch 16 (PASS-59-430 follow-up), 2026-12-09.
@@ -10321,6 +10355,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Two copies of the same key list can drift apart again; keep one.
   Kind: refactor.
   Source: Batch 18 fixes, 2026-12-09.
+
+- 📋 [PASS-59-714] **Routes use one sign-in decorator each, as the auth spec says.**
+  - **Files**: routes/emulators.py, routes/cheats.py, routes/launch.py,
+    routes/games.py, routes/launch_settings.py, routes/controllers.py.
+  - **Now**: routes there stack @login_required with @admin_required,
+    @editor_required or @permission_required; docs/specs/auth.md §4 says
+    apply exactly one. Batch 19 fixed the same in routes/scrape_logs.py
+    (A14#19). Harmless today: each second decorator also refuses a stranger.
+  - **Fix**: drop the extra @login_required from each such route; the
+    existing anon-client tests (assert_sign_in_refused) confirm a stranger
+    is still refused.
+  **Layman:** No visible change: the code that checks who may use each page follows the project's own rule, so a later change to one check cannot be undone by the other.
+  Kind: fix.
+  Source: Batch 19 sweep, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
