@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=707 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=708 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10222,6 +10222,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** While a trophy or achievement button is working, its label still shows in English.
   Kind: fix.
   Source: Batch 15 fixes, 2026-12-09.
+
+- 📋 [PASS-59-708] **Measure whether PS3 trophy matching slows the Library page on big libraries.**
+  Since Batch 15 (A12#9), build_rpcs3_trophy_map runs
+  _ps_match_candidates() on each /games and /system page that shows a PS3
+  row, reading every PlayStation-family game, and the game page builds
+  the same set for one game. Time it on a large library; if it costs
+  more than a few ms, cache the candidates or the finished map.
+  **Layman:** Check that showing PS3 trophy progress on Library cards has not made the Library slower.
+  Kind: investigate.
+  Source: Batch 15 /simplify, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
