@@ -1038,7 +1038,8 @@ window.FanartController = FanartController;
 window.BackToTopController = BackToTopController;
 window.RARefreshController = RARefreshController;
 
-window.addEventListener('beforeunload', () => {
+window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return;
     if (FanartController.timeout) {
         clearTimeout(FanartController.timeout);
         FanartController.timeout = null;
@@ -1410,15 +1411,15 @@ const GameDetailModal = {
                 `/static/images/screenshots/${encodeURIComponent(s)}`
             );
             ssEl.innerHTML = this._screenshots.map((src, i) =>
-                `<img src="${src}" alt="" class="gdm-screenshot" data-index="${i}" loading="lazy" decoding="async">`
+                `<button type="button" class="gdm-screenshot-btn" data-index="${i}" aria-label="${escapeHtml(t('Open screenshot {n} of {total}', {n: i + 1, total: this._screenshots.length}))}"><img src="${src}" alt="" class="gdm-screenshot" loading="lazy" decoding="async"></button>`
             ).join('');
             ssEl.style.display = 'flex';
 
             if (!ssEl._delegated) {
                 ssEl.addEventListener('click', (e) => {
-                    const img = e.target.closest('.gdm-screenshot');
-                    if (img && img.dataset.index != null) {
-                        this.openLightbox(parseInt(img.dataset.index));
+                    const btn = e.target.closest('.gdm-screenshot-btn');
+                    if (btn && btn.dataset.index != null) {
+                        this.openLightbox(parseInt(btn.dataset.index));
                     }
                 });
                 ssEl._delegated = true;
@@ -2143,7 +2144,9 @@ const GameEditModal = {
         }
 
         document.querySelectorAll('.gem-tab').forEach(tab => {
-            tab.classList.toggle('active', tab.dataset.tab === tabId);
+            const on = tab.dataset.tab === tabId;
+            tab.classList.toggle('active', on);
+            tab.setAttribute('aria-selected', on ? 'true' : 'false');
         });
 
         document.querySelectorAll('.gem-tab-content').forEach(content => {

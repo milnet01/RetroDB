@@ -1568,6 +1568,14 @@ const UnifiedToastController = {
             }
         });
 
+        this.container.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            const target = e.target.closest('[data-toast-action="navigate"]');
+            if (!target || target !== e.target) return;
+            e.preventDefault();
+            this.navigateTo(target.dataset.toastType, target.dataset.toastReturnUrl || '');
+        });
+
         this.positionContainer();
         this.positionBackToTop();
 
@@ -2160,7 +2168,7 @@ const UnifiedToastController = {
 
         return `
             <div class="toast-content">
-                <div class="toast-main" data-toast-action="navigate" data-toast-type="${this.escapeHtml(type)}" data-toast-return-url="${this.escapeHtml(data.return_url || '')}">
+                <div class="toast-main" role="link" tabindex="0" data-toast-action="navigate" data-toast-type="${this.escapeHtml(type)}" data-toast-return-url="${this.escapeHtml(data.return_url || '')}">
                     <div class="toast-icon ${isPaused ? 'paused' : ''}">${isPaused ? getThemedIcon('paused') : getThemedIcon(type)}</div>
                     <div class="toast-info">
                         <div class="toast-title ${isPaused ? 'paused' : ''}">${config.name} ${isPaused ? t('(Paused)') : t('Running')}</div>
@@ -2178,8 +2186,8 @@ const UnifiedToastController = {
                 </div>
                 <div class="toast-controls">
                     ${type === 'bulk-scrape' || type === 'psn-refresh' ? `
-                    <button class="toast-btn pause" data-toast-action="pause" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}">
-                        <span data-pause-icon>${isPaused ? '▶️' : '⏸️'}</span>
+                    <button class="toast-btn pause" data-toast-action="pause" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}" aria-label="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}">
+                        <span data-pause-icon aria-hidden="true">${getThemedIcon(isPaused ? 'resume' : 'paused')}</span>
                     </button>
                     ` : ''}
                     <button class="toast-btn cancel" data-toast-action="cancel" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(t('Cancel'))}" aria-label="${this.escapeHtml(t('Cancel'))}">
@@ -2316,11 +2324,12 @@ const UnifiedToastController = {
         }
 
         const pauseIcon = toast.querySelector('[data-pause-icon]');
-        if (pauseIcon) pauseIcon.textContent = isPaused ? '▶️' : '⏸️';
+        if (pauseIcon) pauseIcon.textContent = getThemedIcon(isPaused ? 'resume' : 'paused');
 
         const pauseBtn = toast.querySelector('.toast-btn.pause');
         if (pauseBtn) {
             pauseBtn.title = isPaused ? t('Resume') : t('Pause');
+            pauseBtn.setAttribute('aria-label', pauseBtn.title);
             pauseBtn.classList.toggle('is-paused', isPaused);
         }
 
@@ -2717,8 +2726,8 @@ document.addEventListener('DOMContentLoaded', () => {
     UnifiedToastController.init();
 });
 
-window.addEventListener('beforeunload', () => {
-    UnifiedToastController.cleanup();
+window.addEventListener('pagehide', (e) => {
+    if (!e.persisted) UnifiedToastController.cleanup();
 });
 
 RetroDB.UnifiedToastController = UnifiedToastController;
@@ -3695,15 +3704,15 @@ async function restartServer() {
 
             try {
                 await API.post('/api/restart');
-
-                setTimeout(() => {
-                    checkServerStatus();
-                }, 3000);
             } catch (error) {
-                setTimeout(() => {
-                    checkServerStatus();
-                }, 3000);
+                if (error.status) {
+                    showNotification(t('Restart refused: {error}', {error: error.message}), 'error');
+                    return;
+                }
             }
+            setTimeout(() => {
+                checkServerStatus();
+            }, 3000);
         }
     );
 }
@@ -3718,6 +3727,10 @@ async function shutdownServer() {
             try {
                 await API.post('/api/shutdown');
             } catch (error) {
+                if (error.status) {
+                    showNotification(t('Shut down refused: {error}', {error: error.message}), 'error');
+                    return;
+                }
             }
 
             showNotification(t('Server stopped. You can close this tab.'), 'success');
@@ -3795,7 +3808,7 @@ async function cleanMissingRoms() {
                 }
             } catch (error) {
                 console.error('Error cleaning missing ROMs:', error);
-                showNotification(t('Failed to clean missing ROMs'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clean missing ROMs'), 'error');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -3851,7 +3864,7 @@ async function clearClzImports() {
                 }
             } catch (error) {
                 console.error('Error clearing CLZ imports:', error);
-                showNotification(t('Failed to clear CLZ imports'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clear CLZ imports'), 'error');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -3971,7 +3984,7 @@ async function clearRAData() {
                 showNotification(data.error || t('Failed to clear RA data'), 'error');
             } catch (error) {
                 console.error('Error clearing RA data:', error);
-                showNotification(t('Failed to clear RA data'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clear RA data'), 'error');
             }
             if (btn) {
                 btn.disabled = false;
@@ -4122,6 +4135,16 @@ const KeyboardShortcuts = {
     pendingKey: null,
     pendingTimeout: null,
 
+    CHAR_KEYS_STORAGE: 'oneKeyShortcuts',
+    charKeysOn() {
+        return Storage.get(this.CHAR_KEYS_STORAGE, true) !== false;
+    },
+    setCharKeys(on) {
+        Storage.set(this.CHAR_KEYS_STORAGE, !!on);
+        document.querySelectorAll('.one-key-shortcuts-toggle').forEach(box => { box.checked = !!on; });
+        this.clearPending();
+    },
+
     shortcuts: {
         'g d': { action: () => window.location.href = '/dashboard', description: t('Go to Dashboard'), category: t('Navigation') },
         'g s': { action: () => window.location.href = '/systems', description: t('Go to Systems'), category: t('Navigation') },
@@ -4145,6 +4168,8 @@ const KeyboardShortcuts = {
 
     init() {
         document.addEventListener('keydown', (e) => this.handleKeydown(e));
+        const on = this.charKeysOn();
+        document.querySelectorAll('.one-key-shortcuts-toggle').forEach(box => { box.checked = on; });
     },
 
     handleKeydown(e) {
@@ -4165,6 +4190,8 @@ const KeyboardShortcuts = {
         }
 
         if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (key.length === 1 && !this.charKeysOn()) return;
 
         if (this.pendingKey) {
             const combo = `${this.pendingKey} ${key}`;
@@ -4320,7 +4347,11 @@ function _buildShortcutsBody() {
             </div>`
         );
     }
-    return sections.join('');
+    const on = KeyboardShortcuts.charKeysOn() ? ' checked' : '';
+    const toggle = `<label class="shortcut-toggle"><input type="checkbox" class="one-key-shortcuts-toggle"${on}
+        data-on-change="KeyboardShortcuts.setCharKeys" data-args='["$this.checked"]'>
+        ${escapeHtml(t('Use one-key shortcuts (letters and symbols such as / and ?)'))}</label>`;
+    return toggle + sections.join('');
 }
 
 function showShortcutsModal() {
@@ -4360,6 +4391,7 @@ function showShortcutsModal() {
                 text-align: center;
             }
             .shortcut-row span { color: var(--text-secondary, #9aa0a6); margin-left: 8px; }
+            .shortcut-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
         `;
         document.head.appendChild(style);
     } else {
@@ -4450,7 +4482,8 @@ window.trackGameView = trackGameView;
 window.showShortcutsModal = showShortcutsModal;
 window.closeShortcutsModal = closeShortcutsModal;
 
-window.addEventListener('beforeunload', function() {
+window.addEventListener('pagehide', function(e) {
+    if (e.persisted) return;
     if (_animationObserver) { _animationObserver.disconnect(); _animationObserver = null; }
     if (_backToTopScrollHandler) { window.removeEventListener('scroll', _backToTopScrollHandler); _backToTopScrollHandler = null; }
     if (window.BackToTopController && BackToTopController.destroy) BackToTopController.destroy();
@@ -4494,7 +4527,8 @@ function _setupTabbarAriaCurrent() {
 
 document.addEventListener('DOMContentLoaded', _setupTabbarAriaCurrent);
 
-window.addEventListener('beforeunload', function() {
+window.addEventListener('pagehide', function(e) {
+    if (e.persisted) return;
     _ariaCurrentObservers.forEach(o => o.disconnect());
     _ariaCurrentObservers.length = 0;
 });

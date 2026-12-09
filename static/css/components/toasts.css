@@ -123,6 +123,11 @@ body:has(.sidebar.collapsed) .unified-toast-container {
     background: color-mix(in srgb, var(--toast-color, var(--primary-cyan)) 8%, transparent);
 }
 
+/* Inset, so the toast's rounded edge cannot clip the keyboard focus ring. */
+.toast-main:focus-visible {
+    outline-offset: -2px;
+}
+
 /* =============================================================================
    TOAST ICON
    ============================================================================= */

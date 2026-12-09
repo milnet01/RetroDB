@@ -301,14 +301,12 @@ const LogViewer = {
                     timestamp: match[1] + ' ' + match[2],
                     level: match[3],
                     module: match[4],
-                    message: match[5],
-                    raw: raw
+                    message: match[5]
                 });
             } else {
                 // Non-matching lines (continuation, etc.) — attach to previous line
                 if (this.rawLines.length > 0) {
                     this.rawLines[this.rawLines.length - 1].message += '\n' + raw;
-                    this.rawLines[this.rawLines.length - 1].raw += '\n' + raw;
                 }
             }
         }
@@ -471,6 +469,12 @@ const LogViewer = {
     // RENDERING
     // =========================================================================
 
+    // Flat view draws only the newest FLAT_PAGE matching lines; the button
+    // adds older ones. Grouped view draws a session's lines when it opens.
+    FLAT_PAGE: 2000,
+    flatLimit: 2000,
+    groupedView: [],
+
     // A screen reader hears which filter buttons are on (design standards §11)
     syncPressed() {
         document.querySelectorAll('.category-tab, .level-btn, .view-btn').forEach(b =>
@@ -479,6 +483,7 @@ const LogViewer = {
 
     render() {
         this.syncPressed();
+        this.flatLimit = this.FLAT_PAGE;
         if (this.currentView === 'grouped') {
             this.renderGrouped();
         } else {
@@ -486,7 +491,7 @@ const LogViewer = {
         }
     },
 
-    renderFlat() {
+    renderFlat(keepPosition) {
         const filtered = this.getFilteredLines();
         this.updateStats(filtered.length, null);
 
@@ -497,11 +502,34 @@ const LogViewer = {
             return;
         }
 
+        // Lines run oldest to newest, so the newest page is the tail and
+        // the "older" button sits at the top.
+        const start = Math.max(0, filtered.length - this.flatLimit);
         const chunks = [];
-        for (const line of filtered) {
-            chunks.push(this.renderLine(line));
+        if (start > 0) {
+            const next = Math.min(this.FLAT_PAGE, start);
+            chunks.push(`<div class="log-flat-more">` +
+                `<span>${this.escapeHtml(t('Showing newest {shown} of {total}', {shown: formatNumber(filtered.length - start), total: formatNumber(filtered.length)}))}</span> ` +
+                `<button type="button" class="log-file-btn" data-on-click="LogViewer.showOlderLines">${this.escapeHtml(t('Show {n} older lines', {n: formatNumber(next)}))}</button>` +
+                `</div>`);
+        }
+        for (let i = start; i < filtered.length; i++) {
+            chunks.push(this.renderLine(filtered[i]));
         }
         container.innerHTML = chunks.join('');
+
+        // Keep the line that was on top before the older ones were added in view.
+        if (keepPosition) {
+            const lines = container.querySelectorAll('.log-line');
+            const anchor = lines[lines.length - keepPosition.prevShown];
+            if (anchor) anchor.scrollIntoView({block: 'start'});
+        }
+    },
+
+    showOlderLines() {
+        const prevShown = document.querySelectorAll('#logContainer .log-line').length;
+        this.flatLimit += this.FLAT_PAGE;
+        this.renderFlat({prevShown});
     },
 
     renderGrouped() {
@@ -516,6 +544,7 @@ const LogViewer = {
             return;
         }
 
+        this.groupedView = filtered;
         const chunks = [];
         for (let i = 0; i < filtered.length; i++) {
             const session = filtered[i];
@@ -535,11 +564,7 @@ const LogViewer = {
             chunks.push(`<span class="session-line-count">${t('{n} lines', {n: session.filteredLines.length})}</span>`);
             chunks.push(`</button>`);
 
-            chunks.push(`<div class="log-session-body">`);
-            for (const line of session.filteredLines) {
-                chunks.push(this.renderLine(line));
-            }
-            chunks.push(`</div></div>`);
+            chunks.push(`<div class="log-session-body"></div></div>`);
         }
 
         container.innerHTML = chunks.join('');
@@ -707,6 +732,12 @@ const LogViewer = {
         const sessionEl = headerEl.parentElement;
         const open = sessionEl.classList.toggle('open');
         headerEl.setAttribute('aria-expanded', String(open));
+        const body = sessionEl.querySelector('.log-session-body');
+        const session = this.groupedView[Number(sessionEl.dataset.session)];
+        if (!body) return;
+        body.innerHTML = open && session
+            ? session.filteredLines.map(line => this.renderLine(line)).join('')
+            : '';
     },
 
     // =========================================================================

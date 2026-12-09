@@ -192,8 +192,8 @@ function generateContent(systemId) {
                 }
             }
         })
-        .catch(function () {
-            showNotification(t('Generation request failed'), 'error');
+        .catch(function (err) {
+            showNotification(err.status ? err.message : t('Generation request failed'), 'error');
             if (btn) {
                 btn.disabled = false;
                 btn.textContent = t('Generate Content');

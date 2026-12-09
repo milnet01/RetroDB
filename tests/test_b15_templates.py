@@ -61,7 +61,9 @@ def test_failure_labels_translated():
 def test_shutdown_confirm_is_danger():
     s = (ROOT / 'static/js/main.js').read_text(encoding='utf-8')
     i = s.index('async function shutdownServer')
-    assert '{danger: true}' in s[i:i + 900]
+    # The whole function, up to the next top-level declaration.
+    end = s.index('\nasync function ', i + 1)
+    assert '{danger: true}' in s[i:end]
     # The dialog must act on it: the OK button turns red (VD-L14).
     b = _t('base.html')
     j = b.index('function showModal')

@@ -1317,7 +1317,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <span class="job-progress-text">${data.processed}/${data.total} (${pct}%)</span>
                         </div>`;
                     container.style.display = 'block';
-                    setTimeout(checkJobs, 3000);
+                    scheduleJobCheck(3000);
                 } else {
                     container.style.display = 'none';
                     container.innerHTML = '';
@@ -1329,6 +1329,18 @@ document.addEventListener('DOMContentLoaded', function() {
             .catch(() => { if (++jobCheckMisses < 5) setTimeout(checkJobs, 10000); });
     }
     let jobCheckMisses = 0;
+    // The card is its own poller (the toast controller draws a toast, not
+    // this card), so it rests while the tab is hidden and resumes on return.
+    function scheduleJobCheck(delay) {
+        setTimeout(() => {
+            if (!document.hidden) { checkJobs(); return; }
+            document.addEventListener('visibilitychange', function resume() {
+                if (document.hidden) return;
+                document.removeEventListener('visibilitychange', resume);
+                checkJobs();
+            });
+        }, delay);
+    }
     checkJobs();
 });
 

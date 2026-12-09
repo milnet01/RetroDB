@@ -551,6 +551,16 @@
     label: "Small mistakes fixed. A Steam sync with no Steam key now says it filled only the store details. Linking another person's PlayStation game is refused instead of saying done. The ℠ sign is now taken out of imported names too. Bulk edit refuses to add to Region or Players instead of replacing them, and the help manual no longer says Region can be added to. Saving your profile with the default theme works, an account missing its settings record no longer loses what it saves, one bad path no longer stops a whole Create M3U batch, and the Shut Down Server question is red"
   - type: fix
     label: "The trophy, Archive Scanner, Controllers and How Long to Beat review pages follow your theme's colours, and the log category tabs swipe sideways on a phone like the other tab strips"
+  - type: performance
+    label: "The log viewer opens big scraping logs without freezing. The flat view shows the newest 2,000 matching lines with a button for older ones, and search and filters still look through the whole file. The grouped view draws a session's lines only when you open it"
+  - type: performance
+    label: "Opening Settings, the Dashboard or Analytics asks less of outside services. The AI status check now only asks your provider about the model, which costs nothing, and says when the key is rejected or the model name is wrong. Scraper checks run when you open the Scraping tab, the Data tab's lists load when you open it, Analytics draws each chart as you scroll to it, and the Dashboard stops checking jobs while its tab is hidden"
+  - type: fix
+    label: "Failures say what went wrong. A Restart or Shut Down Server that the server refuses now says so instead of claiming it worked. Cleaning missing ROMs, clearing CLZ imports or RetroAchievements data, and generating museum content show the server's reason when they fail. Select all, and the Cheats and emulator settings panels on a game page, now show a message when they cannot load"
+  - type: accessibility
+    label: "More of RetroDB works with a keyboard and a screen reader. You can open a job's page from its pop-up with the keyboard, the pause button is read as Pause or Resume and uses your theme's icon, quick-view screenshots open from the keyboard, the edit window's tabs say which one is open, and the IS and IS NOT filter buttons say which is chosen. Focus stays on a cheat or emulator setting after you change it, and returns to Play after you press Escape during a launch. The 3D box and hardware viewers no longer block Ctrl+plus zoom or Alt+Left. One-key shortcuts such as / and ? can now be turned off, in the shortcuts list or on Settings, Account"
+  - type: fix
+    label: "Going Back to the Library or another page keeps it working: endless scrolling, saved scroll position, job pop-ups, back-to-top and task progress no longer switch off when the browser restores the page"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

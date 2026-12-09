@@ -798,6 +798,26 @@
 // SETTINGS TAB SYSTEM
 // =============================================================================
 
+// Work a tab needs is done the first time that tab shows, not at page load.
+// Deferred a tick so the page's own DOMContentLoaded setup has run first.
+const tabFirstLoadDone = {};
+const TAB_FIRST_LOAD = {
+    scraping: () => { if (typeof checkScraperStatus === 'function') checkScraperStatus(); },
+    data: () => {
+        loadDropdownOptions('genre', 'genreOptions');
+        loadDropdownOptions('game_structure', 'gameStructureOptions');
+        loadDropdownOptions('perspective', 'perspectiveOptions');
+        loadDropdownOptions('dimension', 'dimensionOptions');
+        loadDropdownOptions('game_modes', 'gameModesOptions');
+        loadDropdownOptions('save_type', 'saveTypeOptions');
+    },
+};
+function runTabFirstLoad(tabId) {
+    if (tabFirstLoadDone[tabId] || !TAB_FIRST_LOAD[tabId]) return;
+    tabFirstLoadDone[tabId] = true;
+    setTimeout(TAB_FIRST_LOAD[tabId], 0);
+}
+
 function switchSettingsTab(tabId, skipScroll) {
     // Pass 59.35 — only switch to a tab whose panel exists. A stale saved or
     // linked tab id would otherwise strip `.active` from every panel and leave
@@ -832,6 +852,8 @@ function switchSettingsTab(tabId, skipScroll) {
         setTimeout(reloadLogoReference, 50);
     }
     
+    runTabFirstLoad(tabId);
+
     // Restack sticky navs and recalculate scroll margins for newly visible panel
     if (typeof StickyScroll !== 'undefined') {
         setTimeout(() => {
@@ -2111,7 +2133,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // The Scraping tab is admin-only (PASS-59-311); nothing to set up without it.
     if (!document.getElementById('scraperPriorityList')) return;
     reorderScraperList();
-    checkScraperStatus();
+    // Status checks run when the Scraping tab first shows (runTabFirstLoad).
     initDragAndDrop();
     updateAIProviderFields();
 });
@@ -3301,10 +3323,15 @@ async function loadLogoReference(systems) {
     
     try {
         // Check each system's logo and hardware image status
-        const rows = await Promise.all(systems.map(async (system) => {
+        // At most 6 systems are probed at once; each probe is a HEAD per extension.
+        const probeLimit = 6;
+        const rows = new Array(systems.length);
+        let nextProbe = 0;
+        const probeOne = async (idx) => {
+            const system = systems[idx];
             try {
-                const logoResult = await checkLogoExists(system.folder);
-                const hardwareResult = await checkHardwareExists(system.folder);
+                const [logoResult, hardwareResult] = await Promise.all([
+                    checkLogoExists(system.folder), checkHardwareExists(system.folder)]);
                 const systemType = system.system_type || 'Unknown';
                 const typeClass = systemType.toLowerCase();
                 
@@ -3335,7 +3362,14 @@ async function loadLogoReference(systems) {
                     </tr>
                 `;
             }
-        }));
+        };
+        const probeWorker = async () => {
+            while (nextProbe < systems.length) {
+                const idx = nextProbe++;
+                rows[idx] = await probeOne(idx);
+            }
+        };
+        await Promise.all(Array.from({ length: Math.min(probeLimit, systems.length) }, probeWorker));
         
         tbody.innerHTML = rows.join('');
         console.log('Logo reference table populated');
@@ -3446,15 +3480,8 @@ async function refreshSystemNames() {
 // =============================================================================
 
 // Initialize on page load
-document.addEventListener('DOMContentLoaded', function() {
-    loadDropdownOptions('genre', 'genreOptions');
-    loadDropdownOptions('game_structure', 'gameStructureOptions');
-    loadDropdownOptions('perspective', 'perspectiveOptions');
-    loadDropdownOptions('dimension', 'dimensionOptions');
-    loadDropdownOptions('game_modes', 'gameModesOptions');
-    loadDropdownOptions('save_type', 'saveTypeOptions');
-    // The logo table fills when the Customization tab opens (switchSettingsTab).
-});
+// The dropdown lists load when the Data tab first shows (runTabFirstLoad), and
+// the logo table when the Customization tab opens (switchSettingsTab).
 
 // Settings Navigation - Highlight active section on scroll
 document.addEventListener('DOMContentLoaded', function() {

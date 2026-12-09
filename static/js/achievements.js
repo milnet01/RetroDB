@@ -404,7 +404,9 @@ window.ProgressCalculator = ProgressCalculator;
 window.AchievementCard = AchievementCard;
 
 // Clear poll timeout on page unload to prevent orphaned timeout chains
-window.addEventListener('beforeunload', () => {
+// Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+window.addEventListener('pagehide', (e) => {
+    if (e.persisted) return;
     if (RASync.pollTimeout) {
         clearTimeout(RASync.pollTimeout);
         RASync.pollTimeout = null;

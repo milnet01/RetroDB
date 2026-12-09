@@ -824,6 +824,21 @@
   - type: fix
     label: "奖杯、压缩包扫描器、手柄和通关时长审核页面会跟随你的主题颜色，日志分类标签在手机上可以像其他标签栏一样左右滑动"
     en: "The trophy, Archive Scanner, Controllers and How Long to Beat review pages follow your theme's colours, and the log category tabs swipe sideways on a phone like the other tab strips"
+  - type: performance
+    label: "日志查看器打开大型抓取日志时不再卡死。平铺视图显示最新的 2,000 条匹配行，并带有查看更早行的按钮，搜索和筛选仍会查找整个文件。分组视图只在你展开某次会话时才绘制它的行"
+    en: "The log viewer opens big scraping logs without freezing. The flat view shows the newest 2,000 matching lines with a button for older ones, and search and filters still look through the whole file. The grouped view draws a session's lines only when you open it"
+  - type: performance
+    label: "打开设置、仪表盘或分析时，对外部服务的请求减少了。AI 状态检查现在只向你的提供商询问模型（这不产生费用），并会说明密钥被拒绝或模型名称有误。抓取检查在你打开抓取中标签页时运行，数据标签页的列表在你打开时加载，分析在你滚动到每张图表时才绘制，仪表盘在其标签页隐藏时停止检查任务"
+    en: "Opening Settings, the Dashboard or Analytics asks less of outside services. The AI status check now only asks your provider about the model, which costs nothing, and says when the key is rejected or the model name is wrong. Scraper checks run when you open the Scraping tab, the Data tab's lists load when you open it, Analytics draws each chart as you scroll to it, and the Dashboard stops checking jobs while its tab is hidden"
+  - type: fix
+    label: "失败时会说明出了什么问题。服务器拒绝的重启或关闭服务器，现在会如实说明，而不是声称成功。清理缺失的 ROM、清除 CLZ 导入或 RetroAchievements 数据、生成博物馆内容在失败时会显示服务器给出的原因。全选，以及游戏页面上的金手指和模拟器设置面板，在无法加载时现在会显示提示信息"
+    en: "Failures say what went wrong. A Restart or Shut Down Server that the server refuses now says so instead of claiming it worked. Cleaning missing ROMs, clearing CLZ imports or RetroAchievements data, and generating museum content show the server's reason when they fail. Select all, and the Cheats and emulator settings panels on a game page, now show a message when they cannot load"
+  - type: accessibility
+    label: "RetroDB 更多的部分可以用键盘和屏幕阅读器操作。你可以用键盘从任务的弹窗打开它的页面，暂停按钮会读作暂停或继续并使用你主题的图标，快速查看的截图可用键盘打开，编辑窗口的标签页会说明哪一个已打开，筛选按钮 IS 和不是会说明选中了哪一个。更改金手指或模拟器设置后，焦点会留在该项上，启动过程中按 Escape 后焦点回到游玩。3D 盒子和硬件查看器不再阻止 Ctrl+plus 缩放和 Alt+Left。/ 和 ? 之类的单键快捷键现在可以关闭，在快捷键列表中或在设置、账户中"
+    en: "More of RetroDB works with a keyboard and a screen reader. You can open a job's page from its pop-up with the keyboard, the pause button is read as Pause or Resume and uses your theme's icon, quick-view screenshots open from the keyboard, the edit window's tabs say which one is open, and the IS and IS NOT filter buttons say which is chosen. Focus stays on a cheat or emulator setting after you change it, and returns to Play after you press Escape during a launch. The 3D box and hardware viewers no longer block Ctrl+plus zoom or Alt+Left. One-key shortcuts such as / and ? can now be turned off, in the shortcuts list or on Settings, Account"
+  - type: fix
+    label: "返回游戏库或其他页面后仍能正常工作：浏览器恢复页面时，无限滚动、已保存的滚动位置、任务弹窗、回到顶部和任务进度不再失效"
+    en: "Going Back to the Library or another page keeps it working: endless scrolling, saved scroll position, job pop-ups, back-to-top and task progress no longer switch off when the browser restores the page"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

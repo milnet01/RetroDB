@@ -596,6 +596,9 @@
             draw();
         }, {passive: false});
         stage.addEventListener('keydown', e => {
+            // Ctrl/Alt/Meta keys belong to the browser: Ctrl+plus zooms the
+            // page, Alt+Left goes back.
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
             spinning = false;
             switch (e.key) {
                 case 'ArrowLeft': yaw -= KEY_STEP; break;

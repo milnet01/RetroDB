@@ -14,8 +14,8 @@
         <div class="filter-modal-header">
             <h2 id="filterModalTitle">{{ _('Select Filter') }}</h2>
             <div class="filter-mode-toggle" id="filterModeToggle" style="display:none;">
-                <button type="button" class="filter-mode-btn active" data-mode="include" data-on-click="setFilterMode" data-args='[false]'>{{ _('IS') }}</button>
-                <button type="button" class="filter-mode-btn" data-mode="exclude" data-on-click="setFilterMode" data-args='[true]'>{{ _('IS NOT') }}</button>
+                <button type="button" class="filter-mode-btn active" aria-pressed="true" data-mode="include" data-on-click="setFilterMode" data-args='[false]'>{{ _('IS') }}</button>
+                <button type="button" class="filter-mode-btn" aria-pressed="false" data-mode="exclude" data-on-click="setFilterMode" data-args='[true]'>{{ _('IS NOT') }}</button>
             </div>
             <button type="button" class="modal-close-btn" data-on-click="closeFilterModal" aria-label="{{ _('Close filter') }}">×</button>
         </div>

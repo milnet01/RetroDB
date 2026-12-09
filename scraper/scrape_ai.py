@@ -19,7 +19,7 @@ import threading
 
 import config
 from scraper import service_limits
-from scraper.base_scraper import http_post, safe_json
+from scraper.base_scraper import http_get, http_post, safe_json
 
 logger = logging.getLogger(__name__)
 
@@ -1700,7 +1700,11 @@ def _clean_official_title(value):
 
 
 def check_api_status():
-    """Validate the active AI provider's API key with a minimal test call.
+    """Validate the active AI provider's API key without spending anything.
+
+    Asks the provider for the configured model's info (a free metadata read,
+    not a generation), so a check costs no tokens. 401/403 means the key is
+    rejected; 404 means the model name is unknown to the provider.
 
     Returns:
         dict with 'online' (bool) and optional 'reason' (str).
@@ -1713,54 +1717,31 @@ def check_api_status():
     api_key = provider_config['api_key']
     model = provider_config['model']
 
-    test_prompt = 'Return this exact JSON: {"status": "ok"}'
-
     try:
         if provider == 'gemini':
             # Pass 26.2 — key in header, not querystring (see _call_gemini).
-            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
-            payload = {
-                'contents': [{'parts': [{'text': test_prompt}]}],
-                'generationConfig': {'maxOutputTokens': 20}
-            }
-            headers = {
-                'Content-Type': 'application/json',
-                'x-goog-api-key': api_key,
-            }
+            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}'
+            headers = {'x-goog-api-key': api_key}
             project_id = provider_config.get('project_id', '')
             if project_id:
                 headers['x-goog-user-project'] = project_id
-            response = http_post(url, json_data=payload, headers=headers, timeout=15, retries=0)
-
         elif provider == 'openai':
-            url = 'https://api.openai.com/v1/chat/completions'
-            payload = {
-                'model': model,
-                'messages': [{'role': 'user', 'content': test_prompt}],
-                'max_tokens': 20,
-            }
-            headers = {
-                'Content-Type': 'application/json',
-                'Authorization': f'Bearer {api_key}',
-            }
-            response = http_post(url, json_data=payload, headers=headers, timeout=15, retries=0)
-
+            url = f'https://api.openai.com/v1/models/{model}'
+            headers = {'Authorization': f'Bearer {api_key}'}
         elif provider == 'claude':
-            url = 'https://api.anthropic.com/v1/messages'
-            payload = {
-                'model': model,
-                'max_tokens': 20,
-                'messages': [{'role': 'user', 'content': test_prompt}],
-            }
+            url = f'https://api.anthropic.com/v1/models/{model}'
             headers = {
-                'Content-Type': 'application/json',
                 'x-api-key': api_key,
                 'anthropic-version': '2023-06-01',
             }
-            response = http_post(url, json_data=payload, headers=headers, timeout=15, retries=0)
         else:
             return {'online': False, 'reason': f'Unknown provider: {provider}'}
+        response = http_get(url, headers=headers, timeout=15, retries=0)
 
+        if response is not None and response.status_code in (401, 403):
+            return {'online': False, 'reason': 'API key rejected'}
+        if response is not None and response.status_code == 404:
+            return {'online': False, 'reason': f'Model not found: {model}'[:80]}
         if response is not None and response.status_code == 200:
             provider_name = PROVIDERS.get(provider, {}).get('name', provider)
             return {'online': True, 'provider': provider_name, 'model': model}

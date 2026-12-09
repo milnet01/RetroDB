@@ -1638,9 +1638,38 @@ const chartColors = {
 
 const colorArray = Object.values(chartColors);
 
+// Charts are built when their canvas nears the viewport, not all at open.
+// Without IntersectionObserver every chart builds at once, as before.
+const pendingCharts = new Map();
+const chartObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            chartObserver.unobserve(entry.target);
+            buildPendingChart(entry.target);
+        });
+    }, { rootMargin: '200px 0px' })
+    : null;
+function buildPendingChart(canvas) {
+    const build = pendingCharts.get(canvas);
+    if (!build) return;
+    pendingCharts.delete(canvas);
+    if (chartObserver) chartObserver.unobserve(canvas);
+    build();
+}
+function buildAllPendingCharts() {
+    Array.from(pendingCharts.keys()).forEach(buildPendingChart);
+}
+function whenChartVisible(canvas, build) {
+    if (!canvas) return;
+    if (!chartObserver) { build(); return; }
+    pendingCharts.set(canvas, build);
+    chartObserver.observe(canvas);
+}
+
 // Manufacturer Chart (Doughnut)
 const manufacturerCtx = document.getElementById('manufacturerChart');
-if (manufacturerCtx) {
+whenChartVisible(manufacturerCtx, () => {
     new Chart(manufacturerCtx, {
         type: 'doughnut',
         data: {
@@ -1662,11 +1691,11 @@ if (manufacturerCtx) {
             }
         }
     });
-}
+});
 
 // Decade Chart (Bar)
 const decadeCtx = document.getElementById('decadeChart');
-if (decadeCtx) {
+whenChartVisible(decadeCtx, () => {
     new Chart(decadeCtx, {
         type: 'bar',
         data: {
@@ -1703,11 +1732,11 @@ if (decadeCtx) {
             }
         }
     });
-}
+});
 
 // Genre Chart (Horizontal Bar)
 const genreCtx = document.getElementById('genreChart');
-if (genreCtx) {
+whenChartVisible(genreCtx, () => {
     new Chart(genreCtx, {
         type: 'bar',
         data: {
@@ -1744,11 +1773,11 @@ if (genreCtx) {
             }
         }
     });
-}
+});
 
 // Completion Chart (Doughnut)
 const completionCtx = document.getElementById('completionChart');
-if (completionCtx) {
+whenChartVisible(completionCtx, () => {
     new Chart(completionCtx, {
         type: 'doughnut',
         data: {
@@ -1776,11 +1805,11 @@ if (completionCtx) {
             }
         }
     });
-}
+});
 
 // Year-by-Year Release Timeline (Line)
 const yearTimelineCtx = document.getElementById('yearTimelineChart');
-if (yearTimelineCtx) {
+whenChartVisible(yearTimelineCtx, () => {
     new Chart(yearTimelineCtx, {
         type: 'line',
         data: {
@@ -1827,11 +1856,11 @@ if (yearTimelineCtx) {
             }
         }
     });
-}
+});
 
 // Storage Chart (Horizontal Bar)
 const storageCtx = document.getElementById('storageChart');
-if (storageCtx) {
+whenChartVisible(storageCtx, () => {
     new Chart(storageCtx, {
         type: 'bar',
         data: {
@@ -1873,11 +1902,11 @@ if (storageCtx) {
             }
         }
     });
-}
+});
 
 // RetroAchievements Chart (Horizontal Bar)
 const raCtx = document.getElementById('raChart');
-if (raCtx) {
+whenChartVisible(raCtx, () => {
     new Chart(raCtx, {
         type: 'bar',
         data: {
@@ -1920,7 +1949,7 @@ if (raCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // REVIEW SCORES CHARTS
@@ -1928,7 +1957,7 @@ if (raCtx) {
 
 // Score Distribution Chart (Bar)
 const scoreDistCtx = document.getElementById('scoreDistChart');
-if (scoreDistCtx) {
+whenChartVisible(scoreDistCtx, () => {
     new Chart(scoreDistCtx, {
         type: 'bar',
         data: {
@@ -1975,11 +2004,11 @@ if (scoreDistCtx) {
             }
         }
     });
-}
+});
 
 // Scores by System Chart (Grouped Bar)
 const scoreSystemCtx = document.getElementById('scoreSystemChart');
-if (scoreSystemCtx) {
+whenChartVisible(scoreSystemCtx, () => {
     new Chart(scoreSystemCtx, {
         type: 'bar',
         data: {
@@ -2026,11 +2055,11 @@ if (scoreSystemCtx) {
             }
         }
     });
-}
+});
 
 // Critic vs User Score Scatter Plot
 const scoreScatterCtx = document.getElementById('scoreScatterChart');
-if (scoreScatterCtx) {
+whenChartVisible(scoreScatterCtx, () => {
     new Chart(scoreScatterCtx, {
         type: 'scatter',
         data: {
@@ -2080,7 +2109,7 @@ if (scoreScatterCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // AGE RATINGS CHARTS
@@ -2107,7 +2136,7 @@ function getRatingColors(labels, orderedValues) {
 
 // Rating Distribution Chart (Doughnut)
 const ratingDistCtx = document.getElementById('ratingDistChart');
-if (ratingDistCtx) {
+whenChartVisible(ratingDistCtx, () => {
     const ratingLabels = {{ rating_labels|tojson }};
     const ratingData = {{ rating_data|tojson }};
     const orderedValues = {{ ordered_rating_values|tojson }};
@@ -2140,11 +2169,11 @@ if (ratingDistCtx) {
             }
         }
     });
-}
+});
 
 // Content Maturity by System (Stacked Bar)
 const ageSystemCtx = document.getElementById('ageSystemChart');
-if (ageSystemCtx) {
+whenChartVisible(ageSystemCtx, () => {
     new Chart(ageSystemCtx, {
         type: 'bar',
         data: {
@@ -2196,7 +2225,7 @@ if (ageSystemCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // DEVELOPERS & PUBLISHERS CHARTS
@@ -2204,7 +2233,7 @@ if (ageSystemCtx) {
 
 // Top Developers (Horizontal Bar)
 const devCtx = document.getElementById('devChart');
-if (devCtx) {
+whenChartVisible(devCtx, () => {
     new Chart(devCtx, {
         type: 'bar',
         data: {
@@ -2237,11 +2266,11 @@ if (devCtx) {
             }
         }
     });
-}
+});
 
 // Top Publishers (Horizontal Bar)
 const pubCtx = document.getElementById('pubChart');
-if (pubCtx) {
+whenChartVisible(pubCtx, () => {
     new Chart(pubCtx, {
         type: 'bar',
         data: {
@@ -2274,11 +2303,11 @@ if (pubCtx) {
             }
         }
     });
-}
+});
 
 // Top Franchises (Horizontal Bar)
 const franchiseCtx = document.getElementById('franchiseChart');
-if (franchiseCtx) {
+whenChartVisible(franchiseCtx, () => {
     new Chart(franchiseCtx, {
         type: 'bar',
         data: {
@@ -2311,7 +2340,7 @@ if (franchiseCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // GAMEPLAY CHARTS
@@ -2319,7 +2348,7 @@ if (franchiseCtx) {
 
 // Perspective (Doughnut)
 const perspCtx = document.getElementById('perspChart');
-if (perspCtx) {
+whenChartVisible(perspCtx, () => {
     new Chart(perspCtx, {
         type: 'doughnut',
         data: {
@@ -2341,11 +2370,11 @@ if (perspCtx) {
             }
         }
     });
-}
+});
 
 // Dimension (Doughnut)
 const dimCtx = document.getElementById('dimChart');
-if (dimCtx) {
+whenChartVisible(dimCtx, () => {
     new Chart(dimCtx, {
         type: 'doughnut',
         data: {
@@ -2367,11 +2396,11 @@ if (dimCtx) {
             }
         }
     });
-}
+});
 
 // Game Modes (Horizontal Bar)
 const modesCtx = document.getElementById('modesChart');
-if (modesCtx) {
+whenChartVisible(modesCtx, () => {
     new Chart(modesCtx, {
         type: 'bar',
         data: {
@@ -2402,11 +2431,11 @@ if (modesCtx) {
             }
         }
     });
-}
+});
 
 // Player Count (Bar)
 const playerCtx = document.getElementById('playerChart');
-if (playerCtx) {
+whenChartVisible(playerCtx, () => {
     new Chart(playerCtx, {
         type: 'bar',
         data: {
@@ -2437,11 +2466,11 @@ if (playerCtx) {
             }
         }
     });
-}
+});
 
 // Region Distribution (Doughnut)
 const regionCtx = document.getElementById('regionChart');
-if (regionCtx) {
+whenChartVisible(regionCtx, () => {
     new Chart(regionCtx, {
         type: 'doughnut',
         data: {
@@ -2463,7 +2492,7 @@ if (regionCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // PLAYTIME CHART
@@ -2471,7 +2500,7 @@ if (regionCtx) {
 
 // Game Length Histogram (Bar)
 const lengthCtx = document.getElementById('lengthChart');
-if (lengthCtx) {
+whenChartVisible(lengthCtx, () => {
     new Chart(lengthCtx, {
         type: 'bar',
         data: {
@@ -2503,7 +2532,7 @@ if (lengthCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // DATA QUALITY CHARTS
@@ -2511,7 +2540,7 @@ if (lengthCtx) {
 
 // Metadata Radar Chart
 const metadataRadarCtx = document.getElementById('metadataRadarChart');
-if (metadataRadarCtx) {
+whenChartVisible(metadataRadarCtx, () => {
     const mqData = {{ metadata_quality|tojson }};
     new Chart(metadataRadarCtx, {
         type: 'radar',
@@ -2573,11 +2602,11 @@ if (metadataRadarCtx) {
             }
         }
     });
-}
+});
 
 // Save Type Distribution (Bar)
 const saveTypeCtx = document.getElementById('saveTypeChart');
-if (saveTypeCtx) {
+whenChartVisible(saveTypeCtx, () => {
     new Chart(saveTypeCtx, {
         type: 'bar',
         data: {
@@ -2609,7 +2638,7 @@ if (saveTypeCtx) {
             }
         }
     });
-}
+});
 
 // ============================================
 // GROWTH CHART
@@ -2617,7 +2646,7 @@ if (saveTypeCtx) {
 
 // Collection Growth (Line)
 const growthCtx = document.getElementById('growthChart');
-if (growthCtx) {
+whenChartVisible(growthCtx, () => {
     new Chart(growthCtx, {
         type: 'line',
         data: {
@@ -2664,7 +2693,7 @@ if (growthCtx) {
             }
         }
     });
-}
+});
 
 function refreshAnalytics() {
     location.reload();
@@ -2887,6 +2916,9 @@ function exportAsCSV() {
     Object.entries(stats).forEach(([label, value]) => {
         rows.push([label, /^[\d\s,]+$/.test(value) ? value.replace(/[\s,]/g, '') : value]);
     });
+
+    // A chart not yet scrolled into view is built first so the export has it.
+    buildAllPendingCharts();
 
     // Add genre data if available
     const genreChart = Chart.getChart('genreChart');

@@ -374,6 +374,20 @@
             <span class="form-hint">{{ _('Faint lines over every page, like an old TV screen. Your choice follows you to every device.') }}</span>
         </div>
 
+        {# WCAG 2.1.4: one-key shortcuts can be switched off. Kept in this
+           browser; main.js ticks the box from the saved choice on load. #}
+        <div class="form-group mb-lg">
+            <div class="toggle-item" style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                <label class="toggle-switch" for="oneKeyShortcutsToggle">
+                    <input type="checkbox" id="oneKeyShortcutsToggle" class="one-key-shortcuts-toggle" checked
+                           data-on-change="KeyboardShortcuts.setCharKeys" data-args='["$this.checked"]'>
+                    <span class="toggle-slider"></span>
+                </label>
+                <label class="toggle-label" for="oneKeyShortcutsToggle">{{ _('One-key shortcuts') }}</label>
+            </div>
+            <span class="form-hint">{{ _('Single keys such as / (search) and ? (shortcut list). Turn off if they fire by accident, for example with speech input. Saved in this browser.') }}</span>
+        </div>
+
         {# Pass 43.1 — per-user UI language. Mirrors the Theme control's
            label-div + aria-labelledby pairing for an accessible name. Unlike
            Theme (instant, JS-applied) this is a plain <select> POSTed to

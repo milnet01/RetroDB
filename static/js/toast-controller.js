@@ -417,6 +417,15 @@ const UnifiedToastController = {
             }
         });
 
+        // The navigate area is a role="link": Enter opens it from the keyboard.
+        this.container.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            const target = e.target.closest('[data-toast-action="navigate"]');
+            if (!target || target !== e.target) return;
+            e.preventDefault();
+            this.navigateTo(target.dataset.toastType, target.dataset.toastReturnUrl || '');
+        });
+
         // Position container dynamically - try multiple times to ensure layout is ready
         this.positionContainer();
         this.positionBackToTop();
@@ -1075,7 +1084,7 @@ const UnifiedToastController = {
 
         return `
             <div class="toast-content">
-                <div class="toast-main" data-toast-action="navigate" data-toast-type="${this.escapeHtml(type)}" data-toast-return-url="${this.escapeHtml(data.return_url || '')}">
+                <div class="toast-main" role="link" tabindex="0" data-toast-action="navigate" data-toast-type="${this.escapeHtml(type)}" data-toast-return-url="${this.escapeHtml(data.return_url || '')}">
                     <div class="toast-icon ${isPaused ? 'paused' : ''}">${isPaused ? getThemedIcon('paused') : getThemedIcon(type)}</div>
                     <div class="toast-info">
                         <div class="toast-title ${isPaused ? 'paused' : ''}">${config.name} ${isPaused ? t('(Paused)') : t('Running')}</div>
@@ -1093,8 +1102,8 @@ const UnifiedToastController = {
                 </div>
                 <div class="toast-controls">
                     ${type === 'bulk-scrape' || type === 'psn-refresh' ? `
-                    <button class="toast-btn pause" data-toast-action="pause" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}">
-                        <span data-pause-icon>${isPaused ? '▶️' : '⏸️'}</span>
+                    <button class="toast-btn pause" data-toast-action="pause" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}" aria-label="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}">
+                        <span data-pause-icon aria-hidden="true">${getThemedIcon(isPaused ? 'resume' : 'paused')}</span>
                     </button>
                     ` : ''}
                     <button class="toast-btn cancel" data-toast-action="cancel" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(t('Cancel'))}" aria-label="${this.escapeHtml(t('Cancel'))}">
@@ -1244,11 +1253,12 @@ const UnifiedToastController = {
         
         // Update pause button
         const pauseIcon = toast.querySelector('[data-pause-icon]');
-        if (pauseIcon) pauseIcon.textContent = isPaused ? '▶️' : '⏸️';
-        
+        if (pauseIcon) pauseIcon.textContent = getThemedIcon(isPaused ? 'resume' : 'paused');
+
         const pauseBtn = toast.querySelector('.toast-btn.pause');
         if (pauseBtn) {
             pauseBtn.title = isPaused ? t('Resume') : t('Pause');
+            pauseBtn.setAttribute('aria-label', pauseBtn.title);
             pauseBtn.classList.toggle('is-paused', isPaused);
         }
 
@@ -1665,7 +1675,7 @@ const UnifiedToastController = {
         // Clear callback references
         this.pollCallbacks.clear();
         this.activeOperations.clear();
-        // Allow re-initialization on bfcache restore
+        // Lets init() run again if anything calls it after cleanup
         this._initialized = false;
         this._containerListenersSet = false;
         this._visibilityHandlerSet = false;
@@ -1702,9 +1712,9 @@ document.addEventListener('DOMContentLoaded', () => {
     UnifiedToastController.init();
 });
 
-// Cleanup on page unload
-window.addEventListener('beforeunload', () => {
-    UnifiedToastController.cleanup();
+// Cleanup on page unload, only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+window.addEventListener('pagehide', (e) => {
+    if (!e.persisted) UnifiedToastController.cleanup();
 });
 
 // Register with RetroDB namespace

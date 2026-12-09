@@ -947,7 +947,9 @@ const AllGamesController = (function() {
             toggleEl.style.display = (filterType === 'source') ? 'none' : 'flex';
             // Reset toggle button states
             toggleEl.querySelectorAll('.filter-mode-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.mode === 'include');
+                const on = btn.dataset.mode === 'include';
+                btn.classList.toggle('active', on);
+                btn.setAttribute('aria-pressed', String(on));
             });
         }
 
@@ -1121,7 +1123,9 @@ const AllGamesController = (function() {
         if (toggleEl) {
             toggleEl.querySelectorAll('.filter-mode-btn').forEach(btn => {
                 const isExcludeBtn = btn.dataset.mode === 'exclude';
-                btn.classList.toggle('active', excludeMode ? isExcludeBtn : !isExcludeBtn);
+                const on = excludeMode ? isExcludeBtn : !isExcludeBtn;
+                btn.classList.toggle('active', on);
+                btn.setAttribute('aria-pressed', String(on));
             });
         }
         markPicks();
@@ -1540,6 +1544,7 @@ const AllGamesController = (function() {
             }
         } catch (err) {
             console.error('Failed to select all:', err);
+            showNotification(t('Could not select the games: {error}', {error: err.message}), 'error');
         }
     }
 
@@ -1581,6 +1586,7 @@ const AllGamesController = (function() {
             }
         } catch (err) {
             console.error('Failed to select all unscraped:', err);
+            showNotification(t('Could not select the games: {error}', {error: err.message}), 'error');
         }
     }
 
@@ -1797,7 +1803,8 @@ const AllGamesController = (function() {
         selectedGames.clear();
     }
 
-    window.addEventListener('beforeunload', destroy);
+    // Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+    window.addEventListener('pagehide', (e) => { if (!e.persisted) destroy(); });
 
     // Bulk Scrape: re-render each card as its game finishes scraping, from
     // the shared job poller (toast-controller.js), so the Library and system

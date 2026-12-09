@@ -266,14 +266,24 @@
     margin-bottom: var(--spacing-lg);
 }
 
-.gdm-screenshot {
-    height: 80px;
+.gdm-screenshot-btn {
+    flex: none;
+    padding: 0;
+    border: 0;
+    background: none;
     border-radius: var(--radius-sm);
     cursor: pointer;
+}
+
+.gdm-screenshot {
+    display: block;
+    height: 80px;
+    border-radius: var(--radius-sm);
     transition: transform var(--transition-fast);
 }
 
-.gdm-screenshot:hover {
+.gdm-screenshot-btn:hover .gdm-screenshot,
+.gdm-screenshot-btn:focus-visible .gdm-screenshot {
     transform: scale(1.05);
 }
 

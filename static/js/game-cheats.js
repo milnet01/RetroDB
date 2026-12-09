@@ -168,9 +168,13 @@
                 .filter((i) => !i.disabled);
             if (!inputs.includes(event.target)) return;
             const enabled = inputs.filter((i) => i.checked).map((i) => i.dataset.name);
+            // Disabling drops focus and render() rebuilds the rows, so put
+            // the keyboard back on the same switch afterwards.
+            const name = event.target.dataset.name;
             inputs.forEach((i) => { i.disabled = true; });
             try {
                 render(panel, await put(panel, {enabled}));
+                list.querySelector(`input[data-name="${CSS.escape(name)}"]`)?.focus();
                 showNotification(t('Cheats saved.'), 'success');
             } catch (err) {
                 showNotification((err && err.message) || t('Could not save the cheats.'), 'error');
@@ -202,7 +206,9 @@
             render(panel, data.data);
             panel.hidden = false;
         } catch (err) {
-            // A game with no emulator set up has nothing to show.
+            // A game with no emulator set up gets an empty answer, not an
+            // error, so an error here is a real failure worth saying.
+            showNotification(t('Could not load the cheats: {error}', {error: err.message}), 'error');
         }
     });
 })();

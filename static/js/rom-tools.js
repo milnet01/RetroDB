@@ -562,8 +562,9 @@ const PauseButton = {
 };
 
 // Clear poll interval on page unload to prevent orphaned intervals
-window.addEventListener('beforeunload', () => {
-    TaskPoller.stop();
+// Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+window.addEventListener('pagehide', (e) => {
+    if (!e.persisted) TaskPoller.stop();
 });
 
 // =============================================================================

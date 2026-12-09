@@ -1794,6 +1794,9 @@
             draw();
         }, {passive: false});
         stage.addEventListener('keydown', e => {
+            // Ctrl/Alt/Meta keys belong to the browser: Ctrl+plus zooms the
+            // page, Alt+Left goes back.
+            if (e.ctrlKey || e.altKey || e.metaKey) return;
             if (tween && e.key.startsWith('Arrow')) tween.view = false;
             switch (e.key) {
                 case 'o': case 'O': toggleOpen(); return e.preventDefault();

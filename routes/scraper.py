@@ -316,8 +316,8 @@ def api_save_api_keys():
     return success(message='API keys saved')
 
 
-# A status check spends the outside service's allowance (TheGamesDB) or a small
-# paid call (the AI), so a result is served again for this long. Saving keys
+# A status check spends the outside service's allowance (TheGamesDB) or a call
+# to the AI provider, so a result is served again for this long. Saving keys
 # clears it; `?force=1` (the Settings "Check now" action) skips it.
 STATUS_CACHE_SECONDS = 600
 _status_cache = {}

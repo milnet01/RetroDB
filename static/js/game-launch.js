@@ -61,6 +61,9 @@
     const SCREEN_MAX_MS = 15000;
     const STATUS_POLL_MS = 1000;
     let screen = null;
+    // A Play button that was still disabled when the screen closed; it gets
+    // focus once the launch finishes and enables it again.
+    let pendingFocus = null;
 
     function closeScreen() {
         if (!screen) return;
@@ -71,7 +74,10 @@
         window.removeEventListener('blur', closeScreen);
         document.removeEventListener('keydown', s.onKey, true);
         s.el.remove();
-        if (s.trigger && s.trigger.isConnected) s.trigger.focus({preventScroll: true});
+        if (s.trigger && s.trigger.isConnected) {
+            if (s.trigger.disabled) pendingFocus = s.trigger;
+            else s.trigger.focus({preventScroll: true});
+        }
     }
 
     function openScreen(btn) {
@@ -253,6 +259,11 @@
             btn.disabled = false;
             btn.innerHTML = orig;
             btn.title = origTitle;
+            if (pendingFocus === btn) {
+                pendingFocus = null;
+                const lost = !document.activeElement || document.activeElement === document.body;
+                if (lost && btn.isConnected) btn.focus({preventScroll: true});
+            }
         }
     }
 

@@ -108,6 +108,8 @@
                     const data = await resp.json().catch(() => ({}));
                     if (!resp.ok || !data.success) throw new Error(data.error || t('Could not save that setting.'));
                     render(panel, data.data);
+                    // render() rebuilt the grid; the new box has the same id.
+                    document.getElementById(id)?.focus();
                     showNotification(t('Saved. It applies the next time you press Play.'), 'success');
                 } catch (err) {
                     showNotification((err && err.message) || t('Could not save that setting.'), 'error');
@@ -128,7 +130,9 @@
             render(panel, data.data);
             panel.hidden = false;
         } catch (err) {
-            // A game with no emulator set up has nothing to show.
+            // A game with no emulator set up gets an empty answer, not an
+            // error, so an error here is a real failure worth saying.
+            showNotification(t('Could not load the emulator settings: {error}', {error: err.message}), 'error');
         }
     });
 })();

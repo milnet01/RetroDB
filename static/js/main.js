@@ -1012,17 +1012,18 @@ async function restartServer() {
             
             try {
                 await API.post('/api/restart');
-
-                // Wait and try to reconnect
-                setTimeout(() => {
-                    checkServerStatus();
-                }, 3000);
             } catch (error) {
-                // Expected - server is restarting
-                setTimeout(() => {
-                    checkServerStatus();
-                }, 3000);
+                // A reply with a status is a refusal (signed out, no
+                // permission, rate limit); only a dropped connection means
+                // the server is already going down.
+                if (error.status) {
+                    showNotification(t('Restart refused: {error}', {error: error.message}), 'error');
+                    return;
+                }
             }
+            setTimeout(() => {
+                checkServerStatus();
+            }, 3000);
         }
     );
 }
@@ -1037,7 +1038,12 @@ async function shutdownServer() {
             try {
                 await API.post('/api/shutdown');
             } catch (error) {
-                // Expected — the connection drops as the server exits.
+                // A dropped connection is expected as the server exits; a
+                // reply with a status means it refused and is still running.
+                if (error.status) {
+                    showNotification(t('Shut down refused: {error}', {error: error.message}), 'error');
+                    return;
+                }
             }
 
             // Do NOT poll to reconnect: the server is going down for good.
@@ -1117,7 +1123,7 @@ async function cleanMissingRoms() {
                 }
             } catch (error) {
                 console.error('Error cleaning missing ROMs:', error);
-                showNotification(t('Failed to clean missing ROMs'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clean missing ROMs'), 'error');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -1173,7 +1179,7 @@ async function clearClzImports() {
                 }
             } catch (error) {
                 console.error('Error clearing CLZ imports:', error);
-                showNotification(t('Failed to clear CLZ imports'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clear CLZ imports'), 'error');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -1309,7 +1315,7 @@ async function clearRAData() {
                 showNotification(data.error || t('Failed to clear RA data'), 'error');
             } catch (error) {
                 console.error('Error clearing RA data:', error);
-                showNotification(t('Failed to clear RA data'), 'error');
+                showNotification(error.status ? error.message : t('Failed to clear RA data'), 'error');
             }
             if (btn) {
                 btn.disabled = false;
@@ -1467,6 +1473,19 @@ const KeyboardShortcuts = {
     enabled: true,
     pendingKey: null,
     pendingTimeout: null,
+
+    // One-key shortcuts (letters and symbols) can fire by accident for
+    // speech-input users, so each browser may switch them off (WCAG 2.1.4).
+    // The switch is in the shortcuts dialog and on Settings > Account.
+    CHAR_KEYS_STORAGE: 'oneKeyShortcuts',
+    charKeysOn() {
+        return Storage.get(this.CHAR_KEYS_STORAGE, true) !== false;
+    },
+    setCharKeys(on) {
+        Storage.set(this.CHAR_KEYS_STORAGE, !!on);
+        document.querySelectorAll('.one-key-shortcuts-toggle').forEach(box => { box.checked = !!on; });
+        this.clearPending();
+    },
     
     shortcuts: {
         // Navigation shortcuts (g + key)
@@ -1494,6 +1513,8 @@ const KeyboardShortcuts = {
     
     init() {
         document.addEventListener('keydown', (e) => this.handleKeydown(e));
+        const on = this.charKeysOn();
+        document.querySelectorAll('.one-key-shortcuts-toggle').forEach(box => { box.checked = on; });
         // Keyboard shortcuts ready
     },
     
@@ -1522,6 +1543,9 @@ const KeyboardShortcuts = {
         // PASS-59-63: Ctrl/Cmd/Alt combinations belong to the browser
         // (Ctrl+D bookmarks, Ctrl+G finds next). Shift stays allowed: '?'.
         if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        // A printable key is a one-key shortcut; arrows and Escape are not.
+        if (key.length === 1 && !this.charKeysOn()) return;
 
         // Handle pending key (for two-key shortcuts like g+d)
         if (this.pendingKey) {
@@ -1702,7 +1726,11 @@ function _buildShortcutsBody() {
             </div>`
         );
     }
-    return sections.join('');
+    const on = KeyboardShortcuts.charKeysOn() ? ' checked' : '';
+    const toggle = `<label class="shortcut-toggle"><input type="checkbox" class="one-key-shortcuts-toggle"${on}
+        data-on-change="KeyboardShortcuts.setCharKeys" data-args='["$this.checked"]'>
+        ${escapeHtml(t('Use one-key shortcuts (letters and symbols such as / and ?)'))}</label>`;
+    return toggle + sections.join('');
 }
 
 function showShortcutsModal() {
@@ -1744,6 +1772,7 @@ function showShortcutsModal() {
                 text-align: center;
             }
             .shortcut-row span { color: var(--text-secondary, #9aa0a6); margin-left: 8px; }
+            .shortcut-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 1.5rem; }
         `;
         document.head.appendChild(style);
     } else {
@@ -1861,7 +1890,9 @@ window.closeShortcutsModal = closeShortcutsModal;
 // CLEANUP ON PAGE UNLOAD
 // =============================================================================
 
-window.addEventListener('beforeunload', function() {
+// Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+window.addEventListener('pagehide', function(e) {
+    if (e.persisted) return;
     if (_animationObserver) { _animationObserver.disconnect(); _animationObserver = null; }
     if (_backToTopScrollHandler) { window.removeEventListener('scroll', _backToTopScrollHandler); _backToTopScrollHandler = null; }
     if (window.BackToTopController && BackToTopController.destroy) BackToTopController.destroy();
@@ -1923,7 +1954,9 @@ function _setupTabbarAriaCurrent() {
 
 document.addEventListener('DOMContentLoaded', _setupTabbarAriaCurrent);
 
-window.addEventListener('beforeunload', function() {
+// Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
+window.addEventListener('pagehide', function(e) {
+    if (e.persisted) return;
     _ariaCurrentObservers.forEach(o => o.disconnect());
     _ariaCurrentObservers.length = 0;
 });
