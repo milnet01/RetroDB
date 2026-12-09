@@ -153,7 +153,7 @@ it at once, with `apply=true`.
 `apply` and its response, and changes underneath:
 
 - **Files:** the existing walk (`_walk_programs`, its depth and entry caps),
-  matched through `ADAPTERS`. A `*-portable.sh` still beats its AppImage,
+  matched through `ADAPTERS`. A `*-portable.sh` that can run still beats its AppImage,
   and a copy beside one beats a bare copy found first. The walk does not
   enter hidden folders or AppImage `.home` folders, whose files used up the
   entry cap on `/mnt/Emulators` before the other emulators were reached.

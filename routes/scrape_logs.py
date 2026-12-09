@@ -13,7 +13,7 @@ import logging
 
 import log_manager
 from services.api_helpers import handle_api_errors, success, error
-from services.auth import login_required, permission_required
+from services.auth import permission_required
 from services.security import safe_filename
 
 logger = logging.getLogger(__name__)
@@ -28,7 +28,6 @@ logs_bp = Blueprint('logs', __name__)
 # =============================================================================
 
 @logs_bp.route('/logs')
-@login_required
 @permission_required('system_functions')
 def log_viewer():
     """Universal log viewer page"""
@@ -36,7 +35,6 @@ def log_viewer():
 
 
 @logs_bp.route('/scrape-logs')
-@login_required
 @permission_required('system_functions')
 def scrape_logs_redirect():
     """Backward-compat redirect from old URL"""
@@ -48,7 +46,6 @@ def scrape_logs_redirect():
 # =============================================================================
 
 @logs_bp.route('/api/logs/files')
-@login_required
 @permission_required('system_functions')
 def api_log_files():
     """List available log files with optional category filter.
@@ -90,7 +87,6 @@ def api_log_files():
 
 
 @logs_bp.route('/api/logs/content/<filename>')
-@login_required
 @permission_required('system_functions')
 def api_log_content(filename):
     """Get full content of a log file.
@@ -125,7 +121,6 @@ def api_log_content(filename):
 # =============================================================================
 
 @logs_bp.route('/api/logs/download/<filename>')
-@login_required
 @permission_required('system_functions')
 @handle_api_errors
 def api_download_log(filename):
@@ -151,7 +146,6 @@ def api_download_log(filename):
 
 
 @logs_bp.route('/api/logs/delete/<filename>', methods=['DELETE'])
-@login_required
 @permission_required('system_functions')
 def api_delete_log(filename):
     """Delete a log file"""
@@ -182,7 +176,6 @@ def api_delete_log(filename):
 
 
 @logs_bp.route('/api/logs/clear-old', methods=['POST'])
-@login_required
 @permission_required('system_functions')
 def api_clear_old_logs():
     """Clear log files older than 5 days"""
@@ -199,7 +192,6 @@ def api_clear_old_logs():
 # =============================================================================
 
 @logs_bp.route('/api/logs/list')
-@login_required
 @permission_required('system_functions')
 def api_list_logs_compat():
     """Backward-compat alias for settings page — same as /api/logs/files"""
@@ -207,7 +199,6 @@ def api_list_logs_compat():
 
 
 @logs_bp.route('/api/logs/view/<filename>')
-@login_required
 @permission_required('system_functions')
 def api_view_log_compat(filename):
     """Backward-compat alias for settings page — returns content as array of lines"""
@@ -237,7 +228,6 @@ def api_view_log_compat(filename):
 # =============================================================================
 
 @logs_bp.route('/api/scrape-logs/files')
-@login_required
 @permission_required('system_functions')
 def api_scrape_log_files_legacy():
     """Legacy endpoint — redirects to new API"""
@@ -245,7 +235,6 @@ def api_scrape_log_files_legacy():
 
 
 @logs_bp.route('/api/scrape-logs/content/<filename>')
-@login_required
 @permission_required('system_functions')
 def api_scrape_log_content_legacy(filename):
     """Legacy endpoint — redirects to new API"""

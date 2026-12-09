@@ -312,6 +312,8 @@ def test_repair_swaps_a_wrong_region_box_and_manual(library, monkeypatch):
     assert (images / 'boxart_3d' / '1_ss_boxart3d.webp').exists()
     assert job.get_status()['replaced'] == 2
     assert job.get_status()['completed'] is True
+    # Two files, one game: the page fetches that game's card once (PASS-59-676).
+    assert job.changed_ids == [1]
 
 
 def test_repair_keeps_the_old_file_when_the_download_fails(library, monkeypatch):

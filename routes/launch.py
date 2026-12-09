@@ -79,15 +79,24 @@ def api_launch_game(game_id):
         return _launch_game(game_id)
 
 
-def _launch_game(game_id):
-    """Resolve emulator + ROM, spawn the process, return a token for polling.
+def _launch_denied():
+    """The 403 for a caller without the launch permission, else None.
 
-    Permission read at request time (not import time) so admins can change
-    launch_required_permission without restarting Flask.
+    Read at request time, so an admin can change launch_required_permission
+    without a restart. Starting, stopping and swapping disks share it: whoever
+    may start a game may stop it.
     """
     required = get_setting('launch_required_permission', 'launch')
     if not has_permission(required):
         return error(_('This action requires the "%(perm)s" permission') % {'perm': required}, 403)
+    return None
+
+
+def _launch_game(game_id):
+    """Resolve emulator + ROM, spawn the process, return a token for polling."""
+    denied = _launch_denied()
+    if denied:
+        return denied
 
     launcher = get_launcher()
     # active() runs a finished player session's hook before this launch
@@ -298,9 +307,11 @@ def api_launch_status(token):
 
 @bp.route('/api/launch/<token>/kill', methods=['POST'])
 @login_required
-@permission_required('launch')
 @handle_api_errors
 def api_launch_kill(token):
+    denied = _launch_denied()
+    if denied:
+        return denied
     try:
         st = get_launcher().kill(token, timeout_s=5.0)
     except LauncherError:
@@ -344,9 +355,11 @@ def api_launches_active():
 
 @bp.route('/api/launch/<token>/disk-next', methods=['POST'])
 @login_required
-@permission_required('launch')
 @handle_api_errors
 def api_launch_disk_next(token):
+    denied = _launch_denied()
+    if denied:
+        return denied
     handle = next((h for h in get_launcher().active() if h.token == token), None)
     if handle is None:
         return error(_('That game is no longer running'), 404)

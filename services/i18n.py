@@ -63,7 +63,16 @@ def available_locales():
         # .../translations/<code>/LC_MESSAGES/messages.mo -> <code>
         code = os.path.basename(os.path.dirname(os.path.dirname(mo_path)))
         locales.add(code)
-    _locale_cache.update(key=key, locales=sorted(locales))
+    # A language folder made before its catalog is compiled changes the
+    # folder's time, but the catalog landing later does not. So the list is
+    # kept only once every language folder holds its catalog; until then it
+    # is read again on the next call.
+    try:
+        folders = {e.name for e in os.scandir(TRANSLATIONS_DIR) if e.is_dir()}
+    except OSError:
+        folders = set()
+    if folders <= locales:
+        _locale_cache.update(key=key, locales=sorted(locales))
     return sorted(locales)
 
 

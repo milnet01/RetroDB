@@ -542,7 +542,7 @@ def api_ss_region_repair_status():
 def api_ss_region_repair_cancel():
     """Stop the region repair job after the game it is on."""
     from services.jobs import ss_region_repair_job
-    return jsonify(ss_region_repair_job.cancel())
+    return job_reply(ss_region_repair_job.cancel())
 
 
 @bp.route('/api/maintenance/ss-region-repair/pause', methods=['POST'])
@@ -551,7 +551,7 @@ def api_ss_region_repair_cancel():
 def api_ss_region_repair_pause():
     """Hold the region repair job after the game it is on."""
     from services.jobs import ss_region_repair_job
-    return jsonify(ss_region_repair_job.pause())
+    return job_reply(ss_region_repair_job.pause())
 
 
 @bp.route('/api/maintenance/ss-region-repair/resume', methods=['POST'])
@@ -560,7 +560,7 @@ def api_ss_region_repair_pause():
 def api_ss_region_repair_resume():
     """Carry on a paused region repair job."""
     from services.jobs import ss_region_repair_job
-    return jsonify(ss_region_repair_job.resume())
+    return job_reply(ss_region_repair_job.resume())
 
 
 def _ss_region_name(code):
@@ -591,14 +591,26 @@ def _swapped_by_system():
 @login_required
 def ss_region_repair_page():
     """Fix Box and Manual Regions: its controls and every game it changed."""
-    return render_template('ss_region_repair.html', by_system=_swapped_by_system())
+    from services.jobs import ss_region_repair_job
+    _ids, run, count = ss_region_repair_job.changes_since(None, None)
+    return render_template('ss_region_repair.html', by_system=_swapped_by_system(),
+                           only_ids=None, run=run, upto=count)
 
 
 @bp.route('/tools/box-regions/changes')
 @login_required
 def ss_region_repair_changes():
-    """The page's list of changed games alone, fetched as the fix swaps more."""
-    return render_template('_ss_region_changes.html', by_system=_swapped_by_system())
+    """The page's list of changed games, fetched as the fix swaps more.
+
+    With ?run=<job id>&after=<n> only the cards of games that run changed
+    after its first n are sent, with every console's order, so a long list
+    is not sent again every few seconds (PASS-59-676).
+    """
+    from services.jobs import ss_region_repair_job
+    only_ids, run, count = ss_region_repair_job.changes_since(
+        request.args.get('run'), request.args.get('after', type=int))
+    return render_template('_ss_region_changes.html', by_system=_swapped_by_system(),
+                           only_ids=only_ids, run=run, upto=count)
 
 
 @bp.route('/api/restart', methods=['POST'])

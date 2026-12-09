@@ -305,8 +305,8 @@ def _deny_unauthenticated():
     """
     if request.path.startswith('/api/'):
         from services.api_helpers import error as api_error
-        return api_error('Authentication required', 401)
-    flash('Please log in to access this page', 'warning')
+        return api_error(_('Authentication required'), 401)
+    flash(_('Please log in to access this page'), 'warning')
     # A path, not request.url: api_login's open-redirect check rejects any
     # value with a scheme or host, so an absolute URL always fell back to
     # /dashboard (Pass 59.74).

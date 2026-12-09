@@ -465,6 +465,55 @@ def _media_ref_exists(value, root_dir, container_prefix):
     return bool(path) and os.path.exists(path)
 
 
+class _FolderIndex:
+    """`_media_ref_exists` for a whole-library pass, one folder read at a time.
+
+    `safe_path` resolves every part of both paths for each value, which on a
+    large library was most of a multi-second check (PASS-59-676). Here each
+    folder is resolved and listed once; a name that is a symlink in its
+    folder takes the full `_media_ref_exists` check, so a link pointing out of
+    the media tree is still refused.
+    """
+
+    def __init__(self):
+        self._folders = {}  # (folder, base) -> (names, links), or None when outside base
+
+    def _listing(self, folder, base):
+        key = (folder, base)
+        if key not in self._folders:
+            real_base = os.path.realpath(base)
+            real_folder = os.path.realpath(folder)
+            if real_folder != real_base and not real_folder.startswith(real_base + os.sep):
+                self._folders[key] = None
+            else:
+                names, links = set(), set()
+                try:
+                    with os.scandir(folder) as entries:
+                        for entry in entries:
+                            (links if entry.is_symlink() else names).add(entry.name)
+                except OSError:
+                    pass
+                self._folders[key] = (names, links)
+        return self._folders[key]
+
+    def exists(self, value, root_dir, container_prefix):
+        if value.startswith('/') or value.startswith(container_prefix):
+            base = _container_base(container_prefix)
+            path = os.path.join(base, value.lstrip('/'))
+        else:
+            base = root_dir
+            path = os.path.join(base, value)
+        path = os.path.normpath(path)
+        folder, name = os.path.split(path)
+        listing = self._listing(folder, base) if name else None
+        if listing is None:
+            return _media_ref_exists(value, root_dir, container_prefix)
+        names, links = listing
+        if name in links:
+            return _media_ref_exists(value, root_dir, container_prefix)
+        return name in names
+
+
 def find_missing_media_refs(games):
     """Find games whose media DB references point to files no longer on disk.
 
@@ -487,6 +536,7 @@ def find_missing_media_refs(games):
         clearing them.
     """
     layout = _media_layout()
+    ref_exists = _FolderIndex().exists
     # Scan directory health once per field, not once per game.
     dir_health = {root_dir: media_dir_is_healthy(root_dir)
                   for _, root_dir, _, _ in layout}
@@ -504,9 +554,9 @@ def find_missing_media_refs(games):
                 if not items:
                     continue
                 # Clearable only when the whole set is gone.
-                if any(_media_ref_exists(s, root_dir, container_prefix) for s in items):
+                if any(ref_exists(s, root_dir, container_prefix) for s in items):
                     continue
-            elif _media_ref_exists(value, root_dir, container_prefix):
+            elif ref_exists(value, root_dir, container_prefix):
                 continue
             # This reference points at a file that is not on disk.
             if not dir_health[root_dir]:

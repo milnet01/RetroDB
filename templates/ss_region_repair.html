@@ -218,36 +218,64 @@ const regionFix = (function() {
 
     // Games swapped since the page opened join the list where they belong.
     // Cards already shown are left in place, so the page does not jump.
+    // A short answer carries only the new cards and each console's order
+    // (data-order); the cards it leaves out are the ones the page shows.
+    // False when a card is in neither, so the caller fetches the whole list.
     function mergeList(html) {
         const fresh = document.createElement('template');
         fresh.innerHTML = html;
         const body = document.getElementById('regionFixChanges');
         const list = document.getElementById('regionFixSystems');
         const freshList = fresh.content.getElementById('regionFixSystems');
+        const shown = new Map([...(list ? list.querySelectorAll('.region-fix-game') : [])]
+            .map(c => [c.dataset.gameId, c]));
+        const cardsOf = new Map();
+        for (const section of freshList ? freshList.children : []) {
+            const grid = section.querySelector('.region-fix-grid');
+            const sent = new Map([...grid.querySelectorAll('.region-fix-game')]
+                .map(c => [c.dataset.gameId, c]));
+            const cards = (grid.dataset.order || '').split(',').filter(Boolean)
+                .map(id => sent.get(id) || shown.get(id));
+            if (cards.some(c => !c)) return false;
+            cardsOf.set(section, cards);
+        }
         if (!list || !freshList) {
             body.replaceChildren(fresh.content);
         } else {
             merge(list, [...freshList.children], s => s.dataset.system, (old, section) => {
                 old.querySelector('summary').textContent = section.querySelector('summary').textContent;
-                merge(old.querySelector('.region-fix-grid'),
-                      [...section.querySelectorAll('.region-fix-game')], c => c.dataset.gameId,
-                      (had, card) => had.innerHTML === card.innerHTML ? had : card);
+                merge(old.querySelector('.region-fix-grid'), cardsOf.get(section), c => c.dataset.gameId,
+                      (had, card) => had === card || had.innerHTML === card.innerHTML ? had : card);
                 return old;
             });
+            // A console new to the page holds only sent cards, already in order.
+            list.querySelectorAll('.region-fix-grid').forEach(grid => {
+                const section = grid.closest('.region-fix-system');
+                if (cardsOf.has(section)) grid.replaceChildren(...cardsOf.get(section));
+            });
+            document.getElementById('regionFixMark')
+                .replaceWith(fresh.content.getElementById('regionFixMark'));
         }
         body.querySelectorAll('.region-fix-system').forEach(keepClosed);
+        return true;
     }
 
-    // The swap count the list was last fetched at; null until the first poll.
-    let listedSwaps = null;
+    // The run and changed-game count the shown list is up to are on
+    // #regionFixMark; a new count asks for the games after it alone.
+    let fetching = false;
     function refreshList(status) {
-        const swaps = status.replaced || 0;
-        if (listedSwaps === null && !status.running) listedSwaps = swaps;
-        if (swaps === listedSwaps) return;
-        fetch('/tools/box-regions/changes')
-            .then(r => r.ok ? r.text() : Promise.reject(r.status))
-            .then(html => { mergeList(html); listedSwaps = swaps; })
-            .catch(() => {});
+        const mark = document.getElementById('regionFixMark');
+        const run = mark ? mark.dataset.run : '';
+        const after = mark ? Number(mark.dataset.after) : -1;
+        const sameRun = (status.job_id || '') === run;
+        if (fetching || (sameRun && (status.changed_games || 0) === after)) return;
+        fetching = true;
+        const get = url => fetch(url).then(r => r.ok ? r.text() : Promise.reject(r.status));
+        const whole = '/tools/box-regions/changes';
+        get(sameRun && run ? `${whole}?run=${encodeURIComponent(run)}&after=${after}` : whole)
+            .then(html => mergeList(html) || get(whole).then(mergeList))
+            .catch(() => {})
+            .finally(() => { fetching = false; });
     }
 
     function poll() {

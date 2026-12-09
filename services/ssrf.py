@@ -187,6 +187,7 @@ def validate_and_pin_url(session, url, *, max_redirects=3, timeout=5, require_ht
     """
     safe_url, err = validate_redirect_chain(
         session, url, max_redirects=max_redirects, timeout=timeout,
+        require_https=require_https,
     )
     if err:
         return None, None, err
@@ -235,13 +236,15 @@ def pinned_get(session, url, *, max_redirects=3, timeout=5):
     raise BlockedURL(f'exceeded {max_redirects} redirects')
 
 
-def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5):
+def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5,
+                            require_https=False):
     """Follow a redirect chain manually, validating each hop.
 
     Uses `session.head(..., allow_redirects=False)` to peek at every
     Location header and re-run validate_outbound_url before dereferencing.
     Returns the final safe URL that the caller can then GET with
-    allow_redirects=False.
+    allow_redirects=False. With require_https every hop must be https, not
+    only the last.
 
     Returns:
         (final_url, None) on success
@@ -249,7 +252,7 @@ def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5):
     """
     current = start_url
     for _ in range(max_redirects + 1):
-        ok, result, ips = validate_outbound_url(current)
+        ok, result, ips = validate_outbound_url(current, require_https=require_https)
         if not ok:
             return None, result
         if not ips:

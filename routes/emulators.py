@@ -276,8 +276,11 @@ def api_map_system_emulator():
           is_default = CASE WHEN ? THEN excluded.is_default ELSE is_default END,
           retroarch_core = CASE WHEN ? THEN excluded.retroarch_core ELSE retroarch_core END,
           extra_args = CASE WHEN ? THEN excluded.extra_args ELSE extra_args END
+        RETURNING id
     """, (system_id, emulator_id, is_default,
-          data.get('retroarch_core'), data.get('extra_args'), *sent)).lastrowid
+          data.get('retroarch_core'), data.get('extra_args'), *sent)).fetchone()[0]
+    # RETURNING, not lastrowid: when the mapping already exists the row is
+    # updated, and lastrowid still holds some earlier insert's id.
     return success(id=new_id), 201
 
 

@@ -169,6 +169,7 @@ class SsRegionRepairJob:
         self.current_index = 0
         self.total_games = 0
         self.replaced_count = 0
+        self.changed_ids = []  # games this run changed, in order: the page fetches new ones only
         self.no_match_count = 0
         self.failed_count = 0
         self.current_game = ""
@@ -240,11 +241,23 @@ class SsRegionRepairJob:
                 'total': self.total_games,
                 'percent': percent,
                 'replaced': self.replaced_count,
+                'changed_games': len(self.changed_ids),
                 'no_match': self.no_match_count,
                 'failed': self.failed_count,
                 'current_game': self.current_game,
                 'error': self.error_message,
             }
+
+    def changes_since(self, run, after):
+        """(ids, run, count): the games run `run` changed after its first
+        `after`, or None for ids when that is not this run or not a count it
+        reached; then the caller sends the whole list."""
+        with self._lock:
+            count = len(self.changed_ids)
+            ids = None
+            if run and run == self.job_id and isinstance(after, int) and 0 <= after <= count:
+                ids = set(self.changed_ids[after:])
+            return ids, self.job_id, count
 
     def _candidates(self):
         """Games holding an old-named file that may be from the wrong region.
@@ -333,6 +346,7 @@ class SsRegionRepairJob:
                     self.no_match_count += 1
             return
         settled = True
+        any_changed = False
         for kind in _KINDS:
             try:
                 changed = self._repair_kind(conn, game, record, kind)
@@ -343,11 +357,15 @@ class SsRegionRepairJob:
                     self.failed_count += 1
                 continue
             if changed:
+                any_changed = True
                 with self._lock:
                     self.replaced_count += 1
         if settled:
             conn.execute("UPDATE games SET ss_region_checked = 1 WHERE id = ?", (game['id'],))
             _commit_with_retry(conn)
+        if any_changed:
+            with self._lock:
+                self.changed_ids.append(game['id'])
 
     def _worker(self, keys):
         persist_id = None

@@ -3409,98 +3409,31 @@ async function loadLogoReference(systems) {
         return;
     }
     
-    console.log(`Loading logo reference for ${systems.length} systems`);
-    
     try {
-        // Check each system's logo and hardware image status
-        // At most 6 systems are probed at once; each probe is a HEAD per extension.
-        const probeLimit = 6;
-        const rows = new Array(systems.length);
-        let nextProbe = 0;
-        const probeOne = async (idx) => {
-            const system = systems[idx];
-            try {
-                const [logoResult, hardwareResult] = await Promise.all([
-                    checkLogoExists(system.folder), checkHardwareExists(system.folder)]);
-                const systemType = system.system_type || 'Unknown';
-                const typeClass = systemType.toLowerCase();
-                
-                return `
-                    <tr>
-                        <td>${escapeHtml(system.name || 'Unknown')}</td>
-                        <td><span class="system-type-badge ${escapeHtml(typeClass)}">${escapeHtml(systemType)}</span></td>
-                        <td>${escapeHtml(system.folder || 'N/A')}</td>
-                        <td>${escapeHtml(logoResult.filename || `${system.folder}.png`)}</td>
-                        <td class="${logoResult.exists ? 'status-ok' : 'status-missing'}">
-                            ${escapeHtml(logoResult.exists ? '✓ ' + {{ _('Found')|tojson }} : '✗ ' + {{ _('Missing')|tojson }})}
-                        </td>
-                        <td class="${hardwareResult.exists ? 'status-ok' : 'status-missing'}">
-                            ${escapeHtml(hardwareResult.exists ? '✓ ' + {{ _('Found')|tojson }} : '✗ ' + {{ _('Missing')|tojson }})}
-                        </td>
-                    </tr>
-                `;
-            } catch (err) {
-                console.error(`Error checking system ${system.name}:`, err);
-                return `
-                    <tr>
-                        <td>${escapeHtml(system.name || 'Unknown')}</td>
-                        <td><span class="system-type-badge">Error</span></td>
-                        <td>${escapeHtml(system.folder || 'N/A')}</td>
-                        <td>-</td>
-                        <td class="status-missing">⚠ Error</td>
-                        <td class="status-missing">⚠ Error</td>
-                    </tr>
-                `;
-            }
-        };
-        const probeWorker = async () => {
-            while (nextProbe < systems.length) {
-                const idx = nextProbe++;
-                rows[idx] = await probeOne(idx);
-            }
-        };
-        await Promise.all(Array.from({ length: Math.min(probeLimit, systems.length) }, probeWorker));
-        
-        tbody.innerHTML = rows.join('');
-        console.log('Logo reference table populated');
+        // One call says which logo and hardware files exist for every system.
+        const response = await fetch('/api/systems/logo-files');
+        const data = await response.json();
+        if (!response.ok || !data.success) throw new Error(data.error || response.status);
+        const found = '✓ ' + {{ _('Found')|tojson }};
+        const missing = '✗ ' + {{ _('Missing')|tojson }};
+        tbody.innerHTML = systems.map(system => {
+            const files = data.files[system.folder] || {};
+            const systemType = system.system_type || 'Unknown';
+            return `
+                <tr>
+                    <td>${escapeHtml(system.name || 'Unknown')}</td>
+                    <td><span class="system-type-badge ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></td>
+                    <td>${escapeHtml(system.folder || 'N/A')}</td>
+                    <td>${escapeHtml(files.logo || `${system.folder}.png`)}</td>
+                    <td class="${files.logo ? 'status-ok' : 'status-missing'}">${escapeHtml(files.logo ? found : missing)}</td>
+                    <td class="${files.hardware ? 'status-ok' : 'status-missing'}">${escapeHtml(files.hardware ? found : missing)}</td>
+                </tr>
+            `;
+        }).join('');
     } catch (error) {
         console.error('Error loading logo reference:', error);
-        tbody.innerHTML = '<tr><td colspan="6" class="text-muted" style="text-align: center; padding: 2rem;">Error loading system data</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="6" class="text-muted" style="text-align: center; padding: 2rem;">${escapeHtml({{ _('Error loading system data')|tojson }})}</td></tr>`;
     }
-}
-
-// Check for hardware image with multiple extensions
-async function checkHardwareExists(folder) {
-    const extensions = ['.png', '.webp', '.jpg', '.jpeg'];
-    
-    for (const ext of extensions) {
-        try {
-            const response = await fetch(`/static/images/hardware/${folder.toLowerCase()}${ext}`, { method: 'HEAD' });
-            if (response.ok) {
-                return { exists: true, filename: `${folder.toLowerCase()}${ext}` };
-            }
-        } catch {
-            // Continue to next extension
-        }
-    }
-    return { exists: false, filename: null };
-}
-
-// Check for logo with multiple extensions
-async function checkLogoExists(folder) {
-    const extensions = ['.png', '.webp', '.jpg', '.jpeg', '.svg'];
-    
-    for (const ext of extensions) {
-        try {
-            const response = await fetch(`/static/images/systems/${folder}${ext}`, { method: 'HEAD' });
-            if (response.ok) {
-                return { exists: true, filename: `${folder}${ext}` };
-            }
-        } catch {
-            // Continue to next extension
-        }
-    }
-    return { exists: false, filename: null };
 }
 
 async function refreshSystemLogos() {

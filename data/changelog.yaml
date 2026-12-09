@@ -581,6 +581,18 @@
     label: "On the Normalisation page, turning the filter on or off keeps your ticks and typed values, and switching fields quickly no longer shows or applies one field's values under another"
   - type: fix
     label: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
+  - type: fix
+    label: "Saving the logging settings or the ROM folder now takes effect at once instead of after a restart. Changing a user to a role that does not exist is now refused instead of looking as if it worked, and a broken settings save gets a clear answer"
+  - type: fix
+    label: "When an admin changes which permission starting a game needs, everyone allowed to start a game can also stop it and change its disc. Stop, Pause and Resume on Fix Box and Manual Regions no longer look as if they worked when the fix is not running"
+  - type: fix
+    label: "A PSN game on a console RetroDB does not know is now checked against your PS4 games before import, so it is not added twice. A portable emulator script that cannot run is no longer suggested in place of its AppImage"
+  - type: fix
+    label: "The message asking you to sign in now appears in your language, and a language installed while RetroDB is running appears in the list straight away"
+  - type: performance
+    label: "Big pages are faster. Settings > Customization fills its Logos table with one request instead of hundreds, the missing media check in Maintenance takes well under a second instead of several on a large library, and while Fix Box and Manual Regions runs, its page fetches only the newly changed games instead of the whole list every few seconds"
+  - type: security
+    label: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

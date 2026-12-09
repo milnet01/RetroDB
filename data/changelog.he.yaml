@@ -869,6 +869,24 @@
   - type: fix
     label: "תוקנו תקלות קטנות. המתגים ביומני המערכת, שלא עשו דבר, הוסרו. סימון \"אני לא משתמש ב-ES-DE\" בהגדרה הראשונית כבר לא שומר תיקיות ES-DE שהוקלדו קודם. בדיקת מגבלת קצב של ScreenScraper או של ה-AI שנכשלת אומרת זאת במקום \"לא הוגדר\", וכפתור הבדיקה תמיד חוזר. בוחר האווטרים מסמן את האווטר שבחרת עכשיו, ניקוי נתוני RetroAchievements של מערכת משתמש בכפתור האזהרה האדום, וגלגל העכבר עוצר מודל תלת-ממדי מסתובב"
     en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
+  - type: fix
+    label: "שמירת הגדרות היומן או תיקיית ה-ROM נכנסת עכשיו לתוקף מיד במקום אחרי הפעלה מחדש. שינוי משתמש לתפקיד שאינו קיים נדחה עכשיו במקום להיראות כאילו הצליח, ובקשת שמירה פגומה מקבלת תשובה ברורה"
+    en: "Saving the logging settings or the ROM folder now takes effect at once instead of after a restart. Changing a user to a role that does not exist is now refused instead of looking as if it worked, and a broken settings save gets a clear answer"
+  - type: fix
+    label: "כשמנהל משנה איזו הרשאה נדרשת כדי להפעיל משחק, כל מי שמורשה להפעיל משחק יכול גם לעצור אותו ולהחליף את הדיסק שלו. עצירה, השהיה והמשך בתיקון אזורי קופסאות ומדריכים כבר לא נראים כאילו הצליחו כשהתיקון לא רץ"
+    en: "When an admin changes which permission starting a game needs, everyone allowed to start a game can also stop it and change its disc. Stop, Pause and Resume on Fix Box and Manual Regions no longer look as if they worked when the fix is not running"
+  - type: fix
+    label: "משחק PSN בקונסולה ש-RetroDB לא מכיר נבדק עכשיו מול משחקי ה-PS4 שלך לפני הייבוא, כדי שלא יתווסף פעמיים. סקריפט אמולטור נייד שאינו יכול לרוץ כבר לא מוצע במקום ה-AppImage שלו"
+    en: "A PSN game on a console RetroDB does not know is now checked against your PS4 games before import, so it is not added twice. A portable emulator script that cannot run is no longer suggested in place of its AppImage"
+  - type: fix
+    label: "ההודעה שמבקשת ממך להתחבר מופיעה עכשיו בשפה שלך, ושפה שמותקנת בזמן ש-RetroDB רץ מופיעה ברשימה מיד"
+    en: "The message asking you to sign in now appears in your language, and a language installed while RetroDB is running appears in the list straight away"
+  - type: performance
+    label: "דפים גדולים מהירים יותר. הגדרות > התאמה אישית ממלאת את טבלת הלוגואים בבקשה אחת במקום מאות, בדיקת המדיה החסרה בתחזוקה לוקחת הרבה פחות משנייה במקום כמה שניות בספרייה גדולה, ובזמן שתיקון אזורי קופסאות ומדריכים רץ, הדף שלו מביא רק את המשחקים שהשתנו זה עתה במקום את כל הרשימה כל כמה שניות"
+    en: "Big pages are faster. Settings > Customization fills its Logos table with one request instead of hundreds, the missing media check in Maintenance takes well under a second instead of several on a large library, and while Fix Box and Manual Regions runs, its page fetches only the newly changed games instead of the whole list every few seconds"
+  - type: security
+    label: "כשהורדה חייבת להשתמש בחיבור מאובטח, כל הפניה בדרך חייבת עכשיו להיות מאובטחת גם היא, לא רק האחרונה"
+    en: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

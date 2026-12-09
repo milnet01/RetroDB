@@ -105,6 +105,32 @@ class TestFindMissingMediaRefs:
         aff2, _ = find_missing_media_refs([_game(id=1, screenshots='1_a.png, 1_b.png')])
         assert aff2 == []
 
+    def test_folder_index_agrees_with_the_one_file_check(self, tmp_path, monkeypatch):
+        # PASS-59-676: the whole-library pass reads each folder once instead
+        # of resolving every path. It must answer as _media_ref_exists does,
+        # a symlink out of the media tree and a '..' escape included.
+        static = _nested_layout(tmp_path, monkeypatch)
+        box = static / 'images' / 'boxart'
+        (box / 'here.png').write_bytes(b'x')
+        (box / 'sub').mkdir()
+        (box / 'sub' / 'deep.png').write_bytes(b'x')
+        outside = tmp_path / 'outside.png'
+        outside.write_bytes(b'x')
+        (box / 'out_link.png').symlink_to(outside)
+        (box / 'in_link.png').symlink_to(box / 'here.png')
+        from services.media_cleanup import (
+            _FolderIndex, _media_layout, _media_ref_exists)
+        root, prefix = next((r, p) for f, r, p, _l in _media_layout() if f == 'boxart')
+        index = _FolderIndex()
+        values = ['here.png', 'gone.png', 'sub/deep.png', 'sub/gone.png',
+                  'out_link.png', 'in_link.png', '../../../outside.png',
+                  'images/boxart/here.png', '/images/boxart/gone.png', 'nodir/x.png']
+        answers = {v: index.exists(v, root, prefix) for v in values}
+        assert answers == {v: _media_ref_exists(v, root, prefix) for v in values}
+        assert answers['here.png'] and answers['sub/deep.png'] and answers['in_link.png']
+        assert not answers['gone.png'] and not answers['out_link.png']
+        assert not answers['../../../outside.png']
+
 
 # -----------------------------------------------------------------------------
 # 54.2 — clear_missing_media_refs against the real (throwaway) test DB

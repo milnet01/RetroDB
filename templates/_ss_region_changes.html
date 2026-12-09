@@ -1,13 +1,16 @@
 {# Fix Box and Manual Regions' list of changed games: the page includes it, and
    /tools/box-regions/changes serves it alone so the page can add games as they swap. #}
+{# only_ids: render just these games' cards (the page has the rest); None renders all.
+   data-order keeps every console's full order so new cards land in place. #}
+<span id="regionFixMark" data-run="{{ run or '' }}" data-after="{{ upto }}" hidden></span>
 {% if by_system %}
 <p>{{ _('Each game below has a box, 3D box or manual this fix swapped. The picture is its box now. Open a game to look at it closely. The old files were deleted, so only the new region is shown.') }}</p>
 <div id="regionFixSystems">
 {% for system_name, games in by_system.items() %}
 <details class="region-fix-system" data-system="{{ system_name }}" open>
     <summary>{{ system_name }} ({{ games|length|format_number }})</summary>
-    <div class="region-fix-grid">
-        {% for game in games %}
+    <div class="region-fix-grid" data-order="{{ games|map(attribute='id')|join(',') }}">
+        {% for game in games if only_ids is none or game.id in only_ids %}
         <a class="region-fix-game" data-game-id="{{ game.id }}" href="{{ url_for('games.game_detail', game_id=game.id) }}">
             {% if game.boxart %}
             <img src="{{ url_for('static', filename='images/boxart/' ~ game.boxart) }}" alt="" loading="lazy">

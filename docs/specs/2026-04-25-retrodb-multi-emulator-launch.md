@@ -87,7 +87,7 @@ Permission semantics:
 
 | permission | gates |
 |---|---|
-| `launch` | `POST /api/game/<id>/launch`, `POST /api/launch/<token>/kill`, `POST /api/launch/<token>/disk-next`. (`GET .../status` and `GET /api/launches/active` are `view`-only — same as a Viewer being able to see what someone else is doing.) |
+| `launch` | `POST /api/game/<id>/launch`, `POST /api/launch/<token>/kill`, `POST /api/launch/<token>/disk-next`, through `launch_required_permission`, whose default it is: the three check the same permission, so whoever may start a game may stop it. (`GET .../status` and `GET /api/launches/active` are `view`-only — same as a Viewer being able to see what someone else is doing.) |
 | `track_progress` | `POST /api/game/<id>/completion` (`routes/games.py:1101`), `POST /api/game/<id>/track-view` (`routes/games.py:1119`), and any future write-on-play endpoints (e.g. last-played timestamp, future `launch_sessions` playtime updater). |
 
 These are the **only** routes whose decorators change as part of this pass. Everything else keeps its current `@admin_required` / `@editor_required` decorator. In particular: Player **cannot** edit game metadata, manage scrape, manage users, or change settings. The two existing `track-view` / `completion` endpoints are upgraded from "any logged-in user" (current state) to "users with `track_progress` permission" — Editor and Admin retain access; Viewer loses it; Player gains it. Viewers losing this is intentional: you couldn't realistically track progress as a Viewer because you couldn't launch the game in the first place.
@@ -207,7 +207,7 @@ New keys in `data/settings.json` (loaded via `settings_manager.py`):
 | `retroarch_binary` | str | Absolute path to the `retroarch` executable. Empty = fall back chain in resolver. May literally be `flatpak run org.libretro.RetroArch` (split on whitespace, first token must be `flatpak` or absolute path). |
 | `retroarch_cores_dir` | str | Directory containing `*_libretro.{so,dll,dylib}` cores. Empty = fall back chain. |
 | `launcher_backend` | enum: `"local"` \| `"remote"` | Selects `Launcher` impl in the factory. v1 only `"local"` is implemented; setting to `"remote"` errors on launch. |
-| `launch_required_permission` | str — any permission key in `ROLE_PERMISSIONS` | Permission required to call `POST /api/game/<id>/launch`. Defaults to `"launch"` (so Admin / Editor / Player can all launch). Set to `"edit"` to restrict to Editor/Admin only, etc. See §Roles & permissions. |
+| `launch_required_permission` | str — any permission key in `ROLE_PERMISSIONS` | Permission required to start a game, stop it and swap its disc (`POST /api/game/<id>/launch`, `.../kill`, `.../disk-next`). Defaults to `"launch"` (so Admin / Editor / Player can all launch). Set to `"edit"` to restrict to Editor/Admin only, etc. See §Roles & permissions. |
 | `launch_concurrent_same_game` | enum: `"reject"` \| `"kill_and_relaunch"` | Behavior when `Play` is clicked on a game that's already running. |
 
 ### RetroArch path auto-detect
@@ -311,7 +311,7 @@ class Launcher(Protocol):
 |---|---|---|---|
 | POST | `/api/game/<int:game_id>/launch` | `@permission_required(settings["launch_required_permission"])` | Resolve + launch. **202** with `{token, pid, emulator: {id,name}, argv, started_at}`. **403** if user lacks the configured launch permission. **404** if game missing. **409** if same `game_id` already running and policy=`reject` (body includes `existing_token`). **422** on resolver failure (missing emulator, binary not found, rom missing, core missing). **500** on `OSError` from `Popen`. |
 | GET | `/api/launch/<token>/status` | `@permission_required('view')` | **200** `{state, exit_code, runtime_s, game_id, emulator_id}`. **404** if token unknown. Any logged-in user can poll status. |
-| POST | `/api/launch/<token>/kill` | `@permission_required('launch')` | **200** with the post-kill `LaunchStatus`. **404** if unknown. **403** RBAC. Admin can additionally kill any token via the future "kill any" admin endpoint; v1 only allows kill if the caller has `launch`. |
+| POST | `/api/launch/<token>/kill` | `settings["launch_required_permission"]`, as launch | **200** with the post-kill `LaunchStatus`. **404** if unknown. **403** RBAC. Admin can additionally kill any token via the future "kill any" admin endpoint; v1 only allows kill if the caller holds the launch permission. |
 | GET | `/api/launches/active` | `@permission_required('view')` | **200** `{launches: [LaunchHandle...]}`, each with the game's `title` and `disk_swap` (RetroArch launched with a `.m3u`). Used by the nav indicator. |
 | POST | `/api/launch/<token>/disk-next` | `@permission_required('launch')` | Sends `DISK_NEXT` to RetroArch's network command port (127.0.0.1:55355), after a `GET_STATUS` probe. **200** sent. **404** token not running. **409** the launch has no disk list, or RetroArch did not answer (Network Commands off). |
 | POST | `/api/settings/retroarch/detect?validate=true\|false` | `@admin_required` | Runs the auto-detect probe (see §RetroArch path auto-detect). **200** with `{binary: {...}, cores_dir: {...}}`. Admin-only since it writes settings. |

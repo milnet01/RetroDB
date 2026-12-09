@@ -409,7 +409,7 @@ class TestPass45_2DnsRebindingPin:
         helpers think every URL is safe and the pinned IP is `pinned_ip`."""
         import services.ssrf as ssrf
 
-        def _fake_chain(session, url, *, max_redirects=3, timeout=5):
+        def _fake_chain(session, url, *, max_redirects=3, timeout=5, require_https=False):
             return url, None
 
         def _fake_validate(url, *, require_https=False):

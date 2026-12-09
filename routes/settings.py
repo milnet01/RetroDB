@@ -359,6 +359,7 @@ def api_list_backups():
 
         return success(backups=backups)
     except Exception:
+        logger.exception("Backup list error")
         return error(_('An internal error occurred'), 500)
 
 
@@ -494,6 +495,14 @@ def api_get_paths():
     )
 
 
+def _apply_live(changed_keys):
+    """Put saved settings into the running app, whichever route saved them."""
+    current_app.config['ROM_PATH'] = get_rom_path()
+    current_app.config['RPCS3_TROPHY_PATH'] = get_rpcs3_trophy_path()
+    if 'logging' in changed_keys:
+        log_manager.setup_all_logging()
+
+
 @bp.route('/api/settings/paths', methods=['POST'])
 @admin_required
 def api_update_paths():
@@ -528,9 +537,7 @@ def api_update_paths():
             changes[stored_key] = result
 
         if settings_manager.update_settings(changes) is not None:
-            # Update app config
-            current_app.config['ROM_PATH'] = get_rom_path()
-            current_app.config['RPCS3_TROPHY_PATH'] = get_rpcs3_trophy_path()
+            _apply_live(changes)
 
             restart_needed = settings_manager.requires_restart(list(changes))
 
@@ -575,6 +582,7 @@ def api_get_all_settings():
             defaults=settings_manager.DEFAULT_SETTINGS,
         )
     except Exception:
+        logger.exception("Settings read error")
         return error(_('An internal error occurred'), 500)
 
 
@@ -583,7 +591,7 @@ def api_get_all_settings():
 def api_update_all_settings():
     """Update multiple settings at once"""
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
         if not isinstance(data, dict):
             return error(_('Request body must be a JSON object'), 400)
         changes = {}
@@ -607,6 +615,7 @@ def api_update_all_settings():
 
         changed_keys = settings_manager.update_settings(changes)
         if changed_keys is not None:
+            _apply_live(changed_keys)
             restart_needed = settings_manager.requires_restart(changed_keys)
             return success(
                 message='Settings saved',
@@ -630,6 +639,7 @@ def api_reset_settings():
         else:
             return error(_('Failed to reset settings'), 500)
     except Exception:
+        logger.exception("Settings reset error")
         return error(_('An internal error occurred'), 500)
 
 
@@ -642,7 +652,7 @@ def api_reset_settings():
 def api_save_logging_settings():
     """Save logging settings"""
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
 
         # Pass 45.11 — route through validate_settings_value so a malformed
         # logging block can't crash log_manager.setup_all_logging() on next

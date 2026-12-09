@@ -869,6 +869,24 @@
   - type: fix
     label: "修复了一些小问题。没有任何作用的系统日志开关已移除。在设置向导中勾选“我不使用 ES-DE”后，不再保存之前输入的 ES-DE 文件夹。ScreenScraper 或 AI 的速率限制检查失败时，现在会如实说明，而不是显示“未配置”，检查按钮也总会恢复。头像选择器会标出你刚选的头像，清除某个系统的 RetroAchievements 数据时使用红色警告按钮，鼠标滚轮可以停住旋转的 3D 模型"
     en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
+  - type: fix
+    label: "保存日志设置或 ROM 文件夹现在会立即生效，而不必等到重启。把用户改成不存在的角色现在会被拒绝，而不是看起来像成功了；损坏的设置保存请求会得到清楚的回应"
+    en: "Saving the logging settings or the ROM folder now takes effect at once instead of after a restart. Changing a user to a role that does not exist is now refused instead of looking as if it worked, and a broken settings save gets a clear answer"
+  - type: fix
+    label: "当管理员更改启动游戏所需的权限时，凡是可以启动游戏的人也都可以停止游戏并更换光盘。修复包装盒和说明书地区未在运行时，停止、暂停和继续不再看起来像成功了"
+    en: "When an admin changes which permission starting a game needs, everyone allowed to start a game can also stop it and change its disc. Stop, Pause and Resume on Fix Box and Manual Regions no longer look as if they worked when the fix is not running"
+  - type: fix
+    label: "RetroDB 不认识的主机上的 PSN 游戏，现在会在导入前与你的 PS4 游戏比对，避免重复添加。无法运行的便携式模拟器脚本不再代替其 AppImage 被推荐"
+    en: "A PSN game on a console RetroDB does not know is now checked against your PS4 games before import, so it is not added twice. A portable emulator script that cannot run is no longer suggested in place of its AppImage"
+  - type: fix
+    label: "要求你登录的提示现在以你的语言显示；在 RetroDB 运行时安装的语言会立即出现在列表中"
+    en: "The message asking you to sign in now appears in your language, and a language installed while RetroDB is running appears in the list straight away"
+  - type: performance
+    label: "大页面更快了。设置 > 自定义的徽标表现在只需一次请求而不是数百次；在大型游戏库上，维护中的缺失媒体检查用时远少于一秒，而不是几秒；修复包装盒和说明书地区运行时，其页面只获取新更改的游戏，而不是每隔几秒获取整个列表"
+    en: "Big pages are faster. Settings > Customization fills its Logos table with one request instead of hundreds, the missing media check in Maintenance takes well under a second instead of several on a large library, and while Fix Box and Manual Regions runs, its page fetches only the newly changed games instead of the whole list every few seconds"
+  - type: security
+    label: "当下载必须使用安全连接时，途中的每一次重定向现在也必须是安全的，而不仅是最后一次"
+    en: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

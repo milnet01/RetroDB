@@ -217,10 +217,12 @@ def api_get_scraper_settings():
         if isinstance(settings.get('api_keys'), dict):
             settings['api_keys'] = mask_api_keys_for_response(settings['api_keys'])
 
-        return jsonify(settings)
+        # The settings stay at the top level beside the usual success flag,
+        # so the pages reading .priority and .enabled need no change.
+        return jsonify({**settings, 'success': True})
     except Exception as e:
         logger.error(f"Error loading scraper settings: {e}")
-        return jsonify({'error': _('An internal error occurred')}), 500
+        return error(_('An internal error occurred'), 500)
 
 
 @scraper_bp.route('/api/scraper-settings', methods=['POST'])

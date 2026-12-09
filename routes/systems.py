@@ -287,6 +287,40 @@ def api_refresh_system_logos():
     )
 
 
+@bp.route('/api/systems/logo-files', methods=['GET'])
+@admin_required
+@handle_api_errors
+def api_system_logo_files():
+    """Which logo and hardware picture each system has, for Settings' Logos
+    table: one call instead of a file check per extension per system
+    (PASS-59-709). Both roots /static/images/<path> serves are read, the
+    user's IMAGE_PATH first, as that route does."""
+    roots = (config.IMAGE_PATH, os.path.join(config.STATIC_PATH, 'images'))
+
+    def names_in(subdir):
+        names = set()
+        for root in roots:
+            try:
+                names.update(os.listdir(os.path.join(root, subdir)))
+            except OSError:
+                pass
+        return names
+
+    logos, hardware = names_in('systems'), names_in('hardware')
+
+    def first(names, base, extensions):
+        return next((base + ext for ext in extensions if base + ext in names), None)
+
+    files = {}
+    for row in query("SELECT DISTINCT folder FROM systems WHERE folder IS NOT NULL"):
+        folder = row['folder']
+        files[folder] = {
+            'logo': first(logos, folder, ('.png', '.webp', '.jpg', '.jpeg', '.svg')),
+            'hardware': first(hardware, folder.lower(), ('.png', '.webp', '.jpg', '.jpeg')),
+        }
+    return success(files=files)
+
+
 def _rom_size(path):
     """A ROM's size on disk; for a folder game (a .PS3 folder), its files'."""
     if not os.path.isdir(path):

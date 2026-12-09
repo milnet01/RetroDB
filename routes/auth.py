@@ -255,11 +255,13 @@ def api_update_user(user_id):
     user = query("SELECT * FROM users WHERE id = ?", (user_id,), one=True)
     if not user:
         return error(_('User not found'), code=404)
+    if 'role' in data and data['role'] not in VALID_ROLES:
+        return error(_('Invalid role'), code=422, field='role')
 
     # The last active admin cannot be demoted or deactivated: nobody would be
     # left who can manage users or settings (the delete route guards the same).
     if user['role'] == 'admin' and user['is_active']:
-        demoted = 'role' in data and data['role'] in VALID_ROLES and data['role'] != 'admin'
+        demoted = 'role' in data and data['role'] != 'admin'
         deactivated = 'is_active' in data and not data['is_active']
         if demoted or deactivated:
             admin_count = query("SELECT COUNT(*) as count FROM users "
@@ -274,7 +276,7 @@ def api_update_user(user_id):
         updates.append('display_name = ?')
         params.append(text_field(data, 'display_name'))
     
-    if 'role' in data and data['role'] in VALID_ROLES:
+    if 'role' in data:
         updates.append('role = ?')
         params.append(data['role'])
     

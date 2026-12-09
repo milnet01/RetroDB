@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-09 20:40+0200\n"
+"POT-Creation-Date: 2026-12-09 21:33+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: uk\n"
@@ -97,7 +97,7 @@ msgid "AI fill run"
 msgstr "Запуск Заповнення ШІ"
 
 #: app.py:1480 services/js_i18n_strings.py:1259 templates/analytics.html:638
-#: templates/base.html:1227 templates/local_trophy_detail.html:223
+#: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "Невідомо"
@@ -159,7 +159,7 @@ msgstr "У бібліотеці немає ігор"
 msgid "Setup has already been completed"
 msgstr "Налаштування вже завершено"
 
-#: app.py:1796 routes/settings.py:561 routes/tools.py:418
+#: app.py:1796 routes/settings.py:568 routes/tools.py:418
 msgid "Permission denied"
 msgstr "Доступ заборонено"
 
@@ -176,8 +176,8 @@ msgstr "Перед завершенням налаштування потріб�
 msgid "Choose an admin username and password"
 msgstr "Оберіть ім'я користувача та пароль адміністратора"
 
-#: app.py:1828 routes/auth.py:233 routes/auth.py:291 routes/auth.py:544
-#: routes/auth.py:590 templates/force_change_password.html:49
+#: app.py:1828 routes/auth.py:233 routes/auth.py:293 routes/auth.py:546
+#: routes/auth.py:592 templates/force_change_password.html:49
 #: templates/settings.html:1149 templates/settings.html:1258
 #: templates/setup.html:492
 msgid "Password must be at least 12 characters"
@@ -206,11 +206,11 @@ msgstr "Систему не знайдено або вона не має іго�
 #: routes/achievements.py:182 routes/achievements.py:478
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:325 routes/emulators.py:339 routes/games.py:420
+#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
 #: routes/games.py:1006 routes/games.py:1128 routes/games.py:1227
 #: routes/games.py:1386 routes/games_ai.py:43 routes/games_media.py:40
 #: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:274 routes/reports.py:740
+#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:740
 #: routes/reports.py:886 routes/trophies.py:1373 services/cheats.py:1063
 #: services/hltb_service.py:245
 msgid "Game not found"
@@ -269,7 +269,7 @@ msgid "Official name"
 msgstr "Офіційна назва"
 
 #: routes/ai_fill_bulk.py:38 templates/_modals/edit_modal.html:353
-#: templates/base.html:1383
+#: templates/base.html:1387
 msgid "Game Description"
 msgstr "Опис гри"
 
@@ -278,8 +278,8 @@ msgstr "Опис гри"
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
 #: templates/_settings_tabs/data.html:98 templates/achievement_game.html:251
 #: templates/all_games.html:75 templates/analytics.html:536
-#: templates/analytics.html:2548 templates/base.html:961
-#: templates/base.html:1177 templates/compare_games.html:73
+#: templates/analytics.html:2548 templates/base.html:965
+#: templates/base.html:1181 templates/compare_games.html:73
 #: templates/dashboard.html:390 templates/game_detail.html:360
 #: templates/local_trophy_detail.html:100 templates/psn_trophy_detail.html:96
 #: templates/psn_trophy_detail.html:264 templates/reports.html:1182
@@ -293,7 +293,7 @@ msgstr "Жанр"
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
 #: templates/achievement_game.html:89 templates/all_games.html:84
 #: templates/analytics.html:537 templates/analytics.html:2548
-#: templates/base.html:959 templates/base.html:1163
+#: templates/base.html:963 templates/base.html:1167
 #: templates/compare_games.html:70 templates/game_detail.html:350
 #: templates/local_trophy_detail.html:94 templates/psn_trophy_detail.html:90
 #: templates/reports.html:1182 templates/settings.html:1443
@@ -307,7 +307,7 @@ msgstr "Розробник"
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
 #: templates/achievement_game.html:83 templates/all_games.html:81
 #: templates/analytics.html:538 templates/analytics.html:2548
-#: templates/base.html:960 templates/base.html:1159
+#: templates/base.html:964 templates/base.html:1163
 #: templates/compare_games.html:71 templates/game_detail.html:340
 #: templates/game_detail.html:837 templates/local_trophy_detail.html:88
 #: templates/psn_trophy_detail.html:84 templates/reports.html:1182
@@ -318,37 +318,37 @@ msgstr "Видавець"
 
 #: routes/ai_fill_bulk.py:42 templates/_modals/edit_modal.html:72
 #: templates/_modals/filter_modal.html:14 templates/analytics.html:539
-#: templates/analytics.html:2548 templates/base.html:1142
+#: templates/analytics.html:2548 templates/base.html:1146
 #: templates/compare_games.html:72
 msgid "Release Date"
 msgstr "Дата випуску"
 
-#: routes/ai_fill_bulk.py:43 templates/base.html:963
+#: routes/ai_fill_bulk.py:43 templates/base.html:967
 #: templates/game_detail.html:378
 msgid "Release dates"
 msgstr "Дати випуску"
 
 #: routes/ai_fill_bulk.py:44 templates/_modals/edit_modal.html:109
-#: templates/base.html:1167
+#: templates/base.html:1171
 msgid "Copies sold"
 msgstr "Продано копій"
 
 #: routes/ai_fill_bulk.py:45 templates/_bulk_edit_modal.html:115
 #: templates/_modals/edit_modal.html:142 templates/achievement_game.html:281
-#: templates/all_games.html:87 templates/base.html:1193
+#: templates/all_games.html:87 templates/base.html:1197
 #: templates/compare_games.html:76 templates/game_detail.html:279
 #: templates/system_games.html:79
 msgid "Players"
 msgstr "Гравці"
 
 #: routes/ai_fill_bulk.py:46 templates/_modals/edit_modal.html:131
-#: templates/_settings_tabs/data.html:61 templates/base.html:1185
+#: templates/_settings_tabs/data.html:61 templates/base.html:1189
 msgid "Play Modes"
 msgstr "Режими гри"
 
 #: routes/ai_fill_bulk.py:47 templates/_bulk_edit_modal.html:109
 #: templates/_modals/edit_modal.html:85 templates/analytics.html:547
-#: templates/analytics.html:2548 templates/base.html:1150
+#: templates/analytics.html:2548 templates/base.html:1154
 #: templates/compare_games.html:75 templates/game_detail.html:834
 #: templates/reports.html:462 templates/reports.html:1182
 #: templates/settings.html:1440
@@ -356,42 +356,42 @@ msgid "Region"
 msgstr "Регіон"
 
 #: routes/ai_fill_bulk.py:48 templates/_modals/edit_modal.html:44
-#: templates/base.html:1117
+#: templates/base.html:1121
 msgid "Franchise / Series"
 msgstr "Франшиза / серія"
 
 #: routes/ai_fill_bulk.py:49 templates/_modals/edit_modal.html:56
-#: templates/base.html:1128 templates/compare_games.html:96
+#: templates/base.html:1132 templates/compare_games.html:96
 #: templates/game_detail.html:594
 msgid "Similar Games"
 msgstr "Схожі ігри"
 
 #: routes/ai_fill_bulk.py:50 templates/_modals/edit_modal.html:227
-#: templates/base.html:1257
+#: templates/base.html:1261
 msgid "Platform Availability"
 msgstr "Доступність на платформах"
 
 #: routes/ai_fill_bulk.py:51 templates/_modals/edit_modal.html:200
-#: templates/base.html:1238 templates/compare_games.html:91
+#: templates/base.html:1242 templates/compare_games.html:91
 msgid "Controller Support"
 msgstr "Підтримка контролерів"
 
 #: routes/ai_fill_bulk.py:52 templates/_modals/edit_modal.html:216
-#: templates/_settings_tabs/data.html:71 templates/base.html:1249
+#: templates/_settings_tabs/data.html:71 templates/base.html:1253
 #: templates/compare_games.html:92
 msgid "Save Type"
 msgstr "Тип збереження"
 
 #: routes/ai_fill_bulk.py:53 templates/_bulk_edit_modal.html:121
 #: templates/_bulk_edit_modal.html:129 templates/_modals/edit_modal.html:159
-#: templates/_settings_tabs/data.html:31 templates/base.html:1197
+#: templates/_settings_tabs/data.html:31 templates/base.html:1201
 msgid "Game Structure"
 msgstr "Структура гри"
 
 #: routes/ai_fill_bulk.py:54 templates/_bulk_edit_modal.html:138
 #: templates/_bulk_edit_modal.html:145 templates/_modals/edit_modal.html:172
 #: templates/_settings_tabs/data.html:41 templates/all_games.html:90
-#: templates/analytics.html:200 templates/base.html:1205
+#: templates/analytics.html:200 templates/base.html:1209
 #: templates/compare_games.html:78 templates/system_games.html:82
 msgid "Perspective"
 msgstr "Перспектива"
@@ -399,7 +399,7 @@ msgstr "Перспектива"
 #: routes/ai_fill_bulk.py:55 templates/_bulk_edit_modal.html:154
 #: templates/_bulk_edit_modal.html:161 templates/_modals/edit_modal.html:183
 #: templates/_settings_tabs/data.html:51 templates/all_games.html:93
-#: templates/analytics.html:208 templates/base.html:1213
+#: templates/analytics.html:208 templates/base.html:1217
 #: templates/compare_games.html:79 templates/system_games.html:85
 msgid "Dimension"
 msgstr "Вимір"
@@ -409,7 +409,7 @@ msgid "Campaign"
 msgstr "Кампанія"
 
 #: routes/ai_fill_bulk.py:57 templates/_modals/edit_modal.html:61
-#: templates/base.html:1132
+#: templates/base.html:1136
 msgid "Edition"
 msgstr "Видання"
 
@@ -460,7 +460,7 @@ msgstr "Користувача не вибрано"
 msgid "Too many login attempts. Please try again later."
 msgstr "Забагато спроб входу. Спробуйте пізніше."
 
-#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:321
+#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:323
 msgid "User not found"
 msgstr "Користувача не знайдено"
 
@@ -486,7 +486,7 @@ msgstr "Ви вийшли з системи"
 msgid "Username is required"
 msgstr "Потрібне ім'я користувача"
 
-#: routes/auth.py:220
+#: routes/auth.py:220 routes/auth.py:259
 msgid "Invalid role"
 msgstr "Невірна роль"
 
@@ -499,88 +499,88 @@ msgstr "Таке ім'я користувача вже існує"
 msgid "User \"%(name)s\" created successfully"
 msgstr "Користувача \"%(name)s\" успішно створено"
 
-#: routes/auth.py:268
+#: routes/auth.py:270
 msgid "The last admin must stay an active admin"
 msgstr "Останній адміністратор має залишатися активним адміністратором"
 
-#: routes/auth.py:325
+#: routes/auth.py:327
 msgid "Cannot delete your own account"
 msgstr "Неможливо видалити власний обліковий запис"
 
-#: routes/auth.py:330
+#: routes/auth.py:332
 msgid "Cannot delete the last admin user"
 msgstr "Неможливо видалити останнього адміністратора"
 
-#: routes/auth.py:392 routes/auth.py:520 routes/auth.py:577
+#: routes/auth.py:394 routes/auth.py:522 routes/auth.py:579
 msgid "Not logged in"
 msgstr "Не виконано вхід"
 
-#: routes/auth.py:430
+#: routes/auth.py:432
 msgid "Only people who can scrape choose these languages."
 msgstr "Ці мови обирають лише ті, хто може скрапити."
 
-#: routes/auth.py:434
+#: routes/auth.py:436
 msgid "Invalid language"
 msgstr "Недійсна мова"
 
-#: routes/auth.py:441
+#: routes/auth.py:443
 msgid "Steam ID must be the number, not a profile name."
 msgstr "Steam ID має бути числом, а не назвою профілю."
 
-#: routes/auth.py:450
+#: routes/auth.py:452
 msgid "Invalid locale"
 msgstr "Недійсна локаль"
 
-#: routes/auth.py:455
+#: routes/auth.py:457
 msgid "Invalid theme"
 msgstr "Недійсна тема"
 
-#: routes/auth.py:460 routes/auth.py:465
+#: routes/auth.py:462 routes/auth.py:467
 msgid "Invalid value"
 msgstr "Недійсне значення"
 
-#: routes/auth.py:473
+#: routes/auth.py:475
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "Час сповіщень має бути цілим числом секунд від 1 до 60."
 
-#: routes/auth.py:481
+#: routes/auth.py:483
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Недійсна тека трофеїв RPCS3: %(reason)s"
 
-#: routes/auth.py:532
+#: routes/auth.py:534
 msgid "Too many attempts. Please try again later."
 msgstr "Забагато спроб. Спробуйте пізніше."
 
-#: routes/auth.py:539 routes/auth.py:586
+#: routes/auth.py:541 routes/auth.py:588
 msgid "New password is required"
 msgstr "Потрібен новий пароль"
 
-#: routes/auth.py:550
+#: routes/auth.py:552
 msgid "Current password is incorrect"
 msgstr "Поточний пароль неправильний"
 
-#: routes/auth.py:580
+#: routes/auth.py:582
 msgid "Password change not required"
 msgstr "Зміна пароля не потрібна"
 
-#: routes/auth.py:634
+#: routes/auth.py:636
 msgid "No file provided"
 msgstr "Файл не надано"
 
-#: routes/auth.py:638 routes/museum.py:808
+#: routes/auth.py:640 routes/museum.py:808
 msgid "No file selected"
 msgstr "Файл не вибрано"
 
-#: routes/auth.py:643
+#: routes/auth.py:645
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Недійсний тип файлу. Дозволено: jpg, png, gif, webp"
 
-#: routes/auth.py:648
+#: routes/auth.py:650
 msgid "File too large. Maximum size is 2MB"
 msgstr "Файл завеликий. Максимальний розмір — 2 МБ"
 
-#: routes/auth.py:663
+#: routes/auth.py:665
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -588,7 +588,7 @@ msgstr ""
 "Для завантаження аватарів потрібна бібліотека Pillow; попросіть оператора"
 " встановити залежності проєкту."
 
-#: routes/auth.py:682 routes/museum.py:840
+#: routes/auth.py:684 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "Недійсний файл зображення"
 
@@ -610,13 +610,13 @@ msgstr "Бонусний диск пов’язується з основною 
 
 #: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
 #: routes/games.py:1561 routes/platform_import.py:358
-#: routes/platform_import.py:663 routes/platform_import.py:1050
-#: routes/scrape_logs.py:89 routes/scrape_logs.py:181 routes/scrape_logs.py:194
-#: routes/scrape_logs.py:232 routes/scraper.py:223 routes/scraper.py:639
-#: routes/scraper.py:1040 routes/settings.py:338 routes/settings.py:362
-#: routes/settings.py:467 routes/settings.py:546 routes/settings.py:578
-#: routes/settings.py:620 routes/settings.py:633 routes/settings.py:662
-#: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:332
+#: routes/platform_import.py:663 routes/platform_import.py:1051
+#: routes/scrape_logs.py:86 routes/scrape_logs.py:175 routes/scrape_logs.py:187
+#: routes/scrape_logs.py:223 routes/scraper.py:225 routes/scraper.py:641
+#: routes/scraper.py:1042 routes/settings.py:338 routes/settings.py:363
+#: routes/settings.py:468 routes/settings.py:553 routes/settings.py:586
+#: routes/settings.py:629 routes/settings.py:643 routes/settings.py:672
+#: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
 #: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
 #: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
@@ -628,7 +628,7 @@ msgstr "Сталася внутрішня помилка"
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
 #: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:504 routes/settings.py:588 routes/systems.py:186
+#: routes/settings.py:513 routes/settings.py:596 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Тіло запиту має бути об'єктом JSON"
 
@@ -867,31 +867,31 @@ msgstr "Потрібні system_id і emulator_id"
 msgid "No such system or emulator."
 msgstr "Такої системи або емулятора немає."
 
-#: routes/emulators.py:302
+#: routes/emulators.py:305
 msgid "Send at least one setting."
 msgstr "Надішліть принаймні одне налаштування."
 
-#: routes/emulators.py:307
+#: routes/emulators.py:310
 msgid "RetroDB does not manage that setting for this emulator."
 msgstr "RetroDB не керує цим налаштуванням для цього емулятора."
 
-#: routes/emulators.py:309
+#: routes/emulators.py:312
 msgid "Fullscreen is set per system, in Settings > Emulators."
 msgstr ""
 "Повноекранний режим задається для кожної системи в Налаштування > "
 "Емулятори."
 
-#: routes/emulators.py:311
+#: routes/emulators.py:314
 msgid "That value is not one of the choices."
 msgstr "Це значення не входить до списку варіантів."
 
-#: routes/emulators.py:341 services/standalone_settings.py:372
+#: routes/emulators.py:344 services/standalone_settings.py:372
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr ""
 "RetroDB керує налаштуваннями окремих ігор лише для DuckStation, PCSX2 і "
 "RPCS3."
 
-#: routes/emulators.py:354 routes/emulators.py:365
+#: routes/emulators.py:357 routes/emulators.py:368
 msgid "Emulator not found"
 msgstr "Емулятор не знайдено"
 
@@ -979,7 +979,7 @@ msgid "No fields to update"
 msgstr "Немає полів для оновлення"
 
 #: routes/games.py:1300 routes/platform_import.py:264
-#: routes/platform_import.py:569 routes/platform_import.py:933
+#: routes/platform_import.py:569 routes/platform_import.py:934
 #: routes/trophies.py:1939 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
@@ -1035,8 +1035,8 @@ msgstr "Модуль скрапера ШІ недоступний"
 msgid "No filename provided"
 msgstr "Не надано ім'я файлу"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:134
-#: routes/scrape_logs.py:160 routes/scrape_logs.py:216 routes/settings.py:371
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:129
+#: routes/scrape_logs.py:154 routes/scrape_logs.py:207 routes/settings.py:372
 msgid "Invalid filename"
 msgstr "Недійсне ім'я файлу"
 
@@ -1131,45 +1131,45 @@ msgstr "Не вдалося імпортувати файл коробки."
 msgid "Title required"
 msgstr "Потрібна назва"
 
-#: routes/launch.py:90
+#: routes/launch.py:91
 #, python-format
 msgid "This action requires the \"%(perm)s\" permission"
 msgstr "Ця дія потребує дозволу «%(perm)s»"
 
-#: routes/launch.py:103
+#: routes/launch.py:112
 msgid "The player is already running another game"
 msgstr "Плеєр уже запускає іншу гру"
 
-#: routes/launch.py:114
+#: routes/launch.py:123
 msgid "This game is already running"
 msgstr "Ця гра вже запущена"
 
-#: routes/launch.py:121
+#: routes/launch.py:130
 msgid "Could not stop the copy of this game that is already running."
 msgstr "Не вдалося зупинити вже запущену копію цієї гри."
 
-#: routes/launch.py:168
+#: routes/launch.py:177
 #, python-format
 msgid "Could not start %(program)s. The server log has the details."
 msgstr "Не вдалося запустити %(program)s. Подробиці — в журналі сервера."
 
-#: routes/launch.py:214
+#: routes/launch.py:223
 msgid "RetroArch is not built for this computer."
 msgstr "RetroArch не зібрано для цього комп'ютера."
 
-#: routes/launch.py:227
+#: routes/launch.py:236
 msgid "Cores are not built for this computer."
 msgstr "Ядра не збираються для цього комп’ютера."
 
-#: routes/launch.py:230
+#: routes/launch.py:239
 msgid "The player is not installed."
 msgstr "Плеєр не встановлено."
 
-#: routes/launch.py:239
+#: routes/launch.py:248
 msgid "No system with games has a player core."
 msgstr "Жодна система з іграми не має ядра для плеєра."
 
-#: routes/launch.py:252
+#: routes/launch.py:261
 msgid ""
 "Could not fetch the list of cores. Check the internet connection and try "
 "again."
@@ -1177,23 +1177,23 @@ msgstr ""
 "Не вдалося отримати список ядер. Перевірте підключення до інтернету й "
 "спробуйте ще раз."
 
-#: routes/launch.py:257
+#: routes/launch.py:266
 msgid "Every core is up to date."
 msgstr "Усі ядра оновлено."
 
-#: routes/launch.py:276
+#: routes/launch.py:285
 msgid "Player settings reset to recommended"
 msgstr "Налаштування плеєра скинуто до рекомендованих"
 
-#: routes/launch.py:291 routes/launch.py:307 routes/launch.py:352
+#: routes/launch.py:300 routes/launch.py:318 routes/launch.py:365
 msgid "That game is no longer running"
 msgstr "Ця гра більше не запущена"
 
-#: routes/launch.py:354
+#: routes/launch.py:367
 msgid "This game has no disk list to swap through"
 msgstr "Ця гра не має списку дисків для зміни"
 
-#: routes/launch.py:361
+#: routes/launch.py:374
 #, python-format
 msgid ""
 "RetroArch is not accepting commands. In RetroArch, turn on Settings > "
@@ -1202,7 +1202,7 @@ msgstr ""
 "RetroArch не приймає команди. У RetroArch увімкніть Налаштування > Мережа"
 " > Мережеві команди (порт %(port)s)."
 
-#: routes/launch.py:364
+#: routes/launch.py:377
 msgid "Next disk inserted"
 msgstr "Вставлено наступний диск"
 
@@ -1304,7 +1304,7 @@ msgstr "Спершу виберіть список MAME."
 msgid "MAME Names is already running."
 msgstr "MAME Names уже працює."
 
-#: routes/museum.py:484 routes/scraper.py:881
+#: routes/museum.py:484 routes/scraper.py:883
 msgid "No AI provider configured"
 msgstr "Провайдера ШІ не налаштовано"
 
@@ -1554,79 +1554,79 @@ msgstr ""
 "Ця гра змінилася після сканування, тому її нова назва була б %(name)s. "
 "Скануйте ще раз, а потім перейменуйте."
 
-#: routes/scrape_logs.py:102 routes/scrape_logs.py:137
-#: routes/scrape_logs.py:163 routes/scrape_logs.py:221
+#: routes/scrape_logs.py:98 routes/scrape_logs.py:132 routes/scrape_logs.py:157
+#: routes/scrape_logs.py:212
 msgid "Invalid log file"
 msgstr "Недійсний файл журналу"
 
-#: routes/scrape_logs.py:106 routes/tools.py:590
+#: routes/scrape_logs.py:102 routes/tools.py:590
 msgid "File not found"
 msgstr "Файл не знайдено"
 
-#: routes/scrape_logs.py:143 routes/scrape_logs.py:168
-#: routes/scrape_logs.py:227
+#: routes/scrape_logs.py:138 routes/scrape_logs.py:162
+#: routes/scrape_logs.py:218
 msgid "Log file not found"
 msgstr "Файл журналу не знайдено"
 
-#: routes/scraper.py:238
+#: routes/scraper.py:240
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "недійсні налаштування скрапера: %(reason)s"
 
-#: routes/scraper.py:299
+#: routes/scraper.py:301
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "недійсні ключі API: %(reason)s"
 
-#: routes/scraper.py:659
+#: routes/scraper.py:661
 msgid "No TGDB API key configured"
 msgstr "Ключ API TheGamesDB не налаштовано"
 
-#: routes/scraper.py:756
+#: routes/scraper.py:758
 msgid "No ScreenScraper credentials configured"
 msgstr "Облікові дані ScreenScraper не налаштовано"
 
-#: routes/scraper.py:792
+#: routes/scraper.py:794
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "Недійсна відповідь JSON від ScreenScraper"
 
-#: routes/scraper.py:795
+#: routes/scraper.py:797
 msgid "Error parsing API response"
 msgstr "Помилка обробки відповіді API"
 
-#: routes/scraper.py:797
+#: routes/scraper.py:799
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper відповів HTTP %(code)s"
 
-#: routes/scraper.py:812
+#: routes/scraper.py:814
 msgid "No RAWG API key configured"
 msgstr "Ключ API RAWG не налаштовано"
 
-#: routes/scraper.py:861
+#: routes/scraper.py:863
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements не публікує обмежень швидкості запитів."
 
-#: routes/scraper.py:927
+#: routes/scraper.py:929
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Невідомий провайдер ШІ: %(provider)s"
 
-#: routes/scraper.py:930
+#: routes/scraper.py:932
 msgid "No response from AI provider"
 msgstr "Немає відповіді від провайдера ШІ"
 
-#: routes/scraper.py:935 routes/scraper.py:936
+#: routes/scraper.py:937 routes/scraper.py:938
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr "%(provider)s відхилив ключ API. Перевірте ключ і збережіть його знову."
 
-#: routes/scraper.py:937
+#: routes/scraper.py:939
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s вимагає оплати: на рахунку немає коштів або оплату вимкнено."
 
-#: routes/scraper.py:938
+#: routes/scraper.py:940
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1635,17 +1635,17 @@ msgstr ""
 "%(provider)s повідомляє, що досягнуто ліміту використання. Спробуйте "
 "пізніше або перевірте тариф."
 
-#: routes/scraper.py:940
+#: routes/scraper.py:942
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s відповів помилкою %(code)s."
 
-#: routes/scraper.py:1033
+#: routes/scraper.py:1035
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Помилка з'єднання: %(error)s"
 
-#: routes/scraper.py:1036
+#: routes/scraper.py:1038
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Перевірка ліміту не підтримується для %(scraper)s"
@@ -1658,21 +1658,21 @@ msgstr "Потрібне значення"
 msgid "Option already exists"
 msgstr "Опція вже існує"
 
-#: routes/settings.py:377
+#: routes/settings.py:378
 msgid "Backup file not found"
 msgstr "Файл резервної копії не знайдено"
 
-#: routes/settings.py:395
+#: routes/settings.py:396
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr ""
 "Виконується фонове завдання. Дочекайтеся його завершення перед "
 "відновленням."
 
-#: routes/settings.py:423
+#: routes/settings.py:424
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "Резервна копія не пройшла перевірку цілісності; відновлення скасовано."
 
-#: routes/settings.py:432
+#: routes/settings.py:433
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
@@ -1680,61 +1680,61 @@ msgstr ""
 "Ця резервна копія створена в новішій версії RetroDB. Спершу оновіть "
 "RetroDB, потім відновіть копію."
 
-#: routes/settings.py:455
+#: routes/settings.py:456
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Не вдалося скопіювати резервне копіювання; нічого не змінено."
 
-#: routes/settings.py:525
+#: routes/settings.py:534
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "Недійсне поле %(field)s: %(result)s"
 
-#: routes/settings.py:542 routes/settings.py:617 routes/settings.py:659
+#: routes/settings.py:549 routes/settings.py:626 routes/settings.py:669
 #: routes/tools.py:343 services/js_i18n_strings.py:897
-#: templates/settings.html:1004 templates/settings.html:2785
+#: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "Не вдалося зберегти налаштування"
 
-#: routes/settings.py:597 routes/tools.py:335
+#: routes/settings.py:605 routes/tools.py:335
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Невідомий ключ налаштування: %(key)s"
 
-#: routes/settings.py:603 routes/tools.py:338
+#: routes/settings.py:611 routes/tools.py:338
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Недійсне значення для «%(key)s»: %(reason)s"
 
-#: routes/settings.py:631
+#: routes/settings.py:640
 msgid "Failed to reset settings"
 msgstr "Не вдалося скинути налаштування"
 
-#: routes/settings.py:652
+#: routes/settings.py:662
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "недійсні налаштування журналювання: %(reason)s"
 
-#: routes/settings.py:675 routes/settings.py:703
+#: routes/settings.py:685 routes/settings.py:713
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Недійсне поле. Має бути «genre» або «modes»"
 
-#: routes/settings.py:706
+#: routes/settings.py:716
 msgid "No mappings provided"
 msgstr "Зіставлення не надано"
 
-#: routes/settings.py:723 routes/settings.py:736 routes/settings.py:748
+#: routes/settings.py:733 routes/settings.py:746 routes/settings.py:758
 msgid "Invalid field"
 msgstr "Недійсне поле"
 
-#: routes/settings.py:738
+#: routes/settings.py:748
 msgid "No spellings chosen"
 msgstr "Варіанти написання не вибрано"
 
-#: routes/settings.py:761
+#: routes/settings.py:771
 msgid "No name to keep"
 msgstr "Не вибрано назву, яку слід залишити"
 
-#: routes/settings.py:763
+#: routes/settings.py:773
 msgid "No names ticked to merge"
 msgstr "Не позначено назв для об'єднання"
 
@@ -2028,6 +2028,14 @@ msgstr "Гру не знайдено або це не гра Xbox"
 #: routes/xbox_achievements.py:141
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "Не вдалося отримати досягнення з Xbox. Спробуйте пізніше."
+
+#: services/auth.py:308
+msgid "Authentication required"
+msgstr "Потрібен вхід"
+
+#: services/auth.py:309
+msgid "Please log in to access this page"
+msgstr "Увійдіть, щоб відкрити цю сторінку"
 
 #: services/auth.py:358
 msgid "You do not have permission to access this feature"
@@ -2471,7 +2479,7 @@ msgid "(not set)"
 msgstr "(не задано)"
 
 #: services/js_i18n_strings.py:686 templates/_modals/edit_modal.html:125
-#: templates/base.html:1181
+#: templates/base.html:1185
 msgid "+ Add genre..."
 msgstr "+ Додати жанр..."
 
@@ -2513,7 +2521,7 @@ msgid "1 minute ago"
 msgstr "1 хвилину тому"
 
 #: services/js_i18n_strings.py:695 templates/_bulk_edit_modal.html:30
-#: templates/base.html:1039
+#: templates/base.html:1043
 msgid "100%"
 msgstr "100%"
 
@@ -2543,7 +2551,7 @@ msgstr "Увімкнений чит призупиняє режим хардко
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "Джерело досягло ліміту; наступний масовий скрапінг запитає знову"
 
-#: services/js_i18n_strings.py:702 templates/base.html:988
+#: services/js_i18n_strings.py:702 templates/base.html:992
 #: templates/game_detail.html:146
 msgid "AI Fill"
 msgstr "Заповнення ШІ"
@@ -2564,7 +2572,7 @@ msgstr "ШІ не знайшов порожніх полів для заповн
 #: services/js_i18n_strings.py:706 templates/_settings_tabs/account.html:564
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:178 templates/reports.html:385
-#: templates/reports.html:468 templates/settings.html:3707
+#: templates/reports.html:468 templates/settings.html:3652
 msgid "Actions"
 msgstr "Дії"
 
@@ -2670,7 +2678,7 @@ msgstr ""
 msgid "Are you sure you want to cancel?"
 msgstr "Ви впевнені, що хочете скасувати?"
 
-#: services/js_i18n_strings.py:729 templates/settings.html:3774
+#: services/js_i18n_strings.py:729 templates/settings.html:3719
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "Ви впевнені, що хочете видалити «{filename}»?"
@@ -2785,7 +2793,7 @@ msgstr "CRT-екран"
 #: templates/_settings_tabs/account.html:664
 #: templates/achievement_game.html:186 templates/archive_scanner.html:661
 #: templates/archive_scanner.html:798 templates/base.html:346
-#: templates/base.html:364 templates/base.html:884 templates/base.html:1080
+#: templates/base.html:364 templates/base.html:888 templates/base.html:1084
 #: templates/chd_converter.html:171 templates/chd_verify.html:127
 #: templates/controllers.html:310 templates/game_detail.html:642
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
@@ -2884,8 +2892,8 @@ msgstr "Очищено дані RA для {n} ігор"
 msgid "Cleared your progress for {count} games"
 msgstr "Ваш прогрес очищено для ігор: {count}"
 
-#: services/js_i18n_strings.py:775 templates/settings.html:3033
-#: templates/settings.html:3297
+#: services/js_i18n_strings.py:775 templates/settings.html:3045
+#: templates/settings.html:3309
 msgid "Clearing..."
 msgstr "Очищення..."
 
@@ -2903,8 +2911,8 @@ msgstr "Натисніть, щоб відфільтрувати, Shift+клік,
 #: templates/_modals/manual_reader_modal.html:11
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:749
 #: templates/archive_scanner.html:757 templates/base.html:256
-#: templates/base.html:340 templates/base.html:357 templates/base.html:771
-#: templates/base.html:996 templates/base.html:1394
+#: templates/base.html:340 templates/base.html:357 templates/base.html:775
+#: templates/base.html:1000 templates/base.html:1398
 #: templates/compare_games.html:184 templates/controllers.html:270
 #: templates/dashboard.html:29 templates/dashboard.html:37
 #: templates/list_detail.html:91 templates/reports.html:490
@@ -2931,13 +2939,13 @@ msgid "Complete!"
 msgstr "Завершено!"
 
 #: services/js_i18n_strings.py:783 templates/_bulk_edit_modal.html:29
-#: templates/analytics.html:1784 templates/base.html:1038
+#: templates/analytics.html:1784 templates/base.html:1042
 #: templates/dashboard.html:506 templates/game_detail.html:314
 msgid "Completed"
 msgstr "Завершено"
 
 #: services/js_i18n_strings.py:784 templates/_bulk_edit_modal.html:23
-#: templates/analytics.html:138 templates/base.html:1033
+#: templates/analytics.html:138 templates/base.html:1037
 msgid "Completion Status"
 msgstr "Статус проходження"
 
@@ -2951,7 +2959,7 @@ msgstr "Статус проходження оновлено"
 
 #: services/js_i18n_strings.py:787 templates/achievement_game.html:180
 #: templates/achievement_game.html:205 templates/achievement_game.html:219
-#: templates/base.html:1075 templates/game_detail.html:636
+#: templates/base.html:1079 templates/game_detail.html:636
 #: templates/game_detail.html:662 templates/game_detail.html:676
 #: templates/game_detail.html:5541 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
@@ -3163,7 +3171,7 @@ msgstr "Поточне значення"
 msgid "Default emulator for {system}"
 msgstr "Емулятор за замовчуванням для {system}"
 
-#: services/js_i18n_strings.py:835 templates/settings.html:3774
+#: services/js_i18n_strings.py:835 templates/settings.html:3719
 msgid "Delete Log File"
 msgstr "Видалити файл журналу"
 
@@ -3192,7 +3200,7 @@ msgid "Done."
 msgstr "Готово."
 
 #: services/js_i18n_strings.py:842 templates/logs.html:749
-#: templates/settings.html:3725
+#: templates/settings.html:3670
 msgid "Download"
 msgstr "Завантажити"
 
@@ -3274,7 +3282,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation ігнорує чити в режимі хардкор."
 
 #: services/js_i18n_strings.py:861 templates/_settings_tabs/account.html:609
-#: templates/base.html:994 templates/controllers.html:333
+#: templates/base.html:998 templates/controllers.html:333
 #: templates/game_detail.html:140 templates/wishlist.html:659
 msgid "Edit"
 msgstr "Редагувати"
@@ -3333,15 +3341,15 @@ msgstr "Записи об'єднано."
 #: templates/multi_disc_organizer.html:343 templates/reports.html:1165
 #: templates/reports.html:1168 templates/reports.html:1234
 #: templates/reports.html:1237 templates/rom_tools_settings.html:551
-#: templates/rom_tools_settings.html:554 templates/settings.html:2381
-#: templates/settings.html:2515 templates/settings.html:2935
-#: templates/settings.html:2939 templates/settings.html:2958
-#: templates/settings.html:2962 templates/settings.html:3515
-#: templates/settings.html:3519 templates/settings.html:3545
-#: templates/settings.html:3549 templates/settings.html:3762
-#: templates/settings.html:3765 templates/settings.html:3787
-#: templates/settings.html:3790 templates/settings.html:3805
-#: templates/settings.html:3808
+#: templates/rom_tools_settings.html:554 templates/settings.html:2393
+#: templates/settings.html:2527 templates/settings.html:2947
+#: templates/settings.html:2951 templates/settings.html:2970
+#: templates/settings.html:2974 templates/settings.html:3460
+#: templates/settings.html:3464 templates/settings.html:3490
+#: templates/settings.html:3494 templates/settings.html:3707
+#: templates/settings.html:3710 templates/settings.html:3732
+#: templates/settings.html:3735 templates/settings.html:3750
+#: templates/settings.html:3753
 msgid "Error"
 msgstr "Помилка"
 
@@ -3402,7 +3410,7 @@ msgid "Every field is already filled"
 msgstr "Усі поля вже заповнені"
 
 #: services/js_i18n_strings.py:882 templates/_modals/edit_modal.html:233
-#: templates/base.html:1270 templates/game_detail.html:4038
+#: templates/base.html:1274 templates/game_detail.html:4038
 #: templates/game_detail.html:4051
 msgid "Exclusive"
 msgstr "Ексклюзив"
@@ -3738,7 +3746,7 @@ msgstr "Імпорт…"
 #: services/js_i18n_strings.py:956 templates/_bulk_edit_modal.html:27
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1784
-#: templates/base.html:1036 templates/dashboard.html:362
+#: templates/base.html:1040 templates/dashboard.html:362
 #: templates/dashboard.html:502 templates/game_detail.html:312
 #: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "In Progress"
@@ -3874,7 +3882,7 @@ msgstr ""
 
 #: services/js_i18n_strings.py:986 templates/achievement_game.html:176
 #: templates/achievement_game.html:205 templates/achievement_game.html:215
-#: templates/base.html:1071 templates/game_detail.html:632
+#: templates/base.html:1075 templates/game_detail.html:632
 #: templates/game_detail.html:662 templates/game_detail.html:672
 #: templates/game_detail.html:5537 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
@@ -3887,7 +3895,7 @@ msgstr "Основний вміст + додатки"
 
 #: services/js_i18n_strings.py:987 templates/achievement_game.html:172
 #: templates/achievement_game.html:205 templates/achievement_game.html:211
-#: templates/base.html:1067 templates/game_detail.html:628
+#: templates/base.html:1071 templates/game_detail.html:628
 #: templates/game_detail.html:662 templates/game_detail.html:668
 #: templates/game_detail.html:5533 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
@@ -3959,8 +3967,8 @@ msgstr "Немає обкладинки"
 msgid "Missing: {files}"
 msgstr "Не знайдено: {files}"
 
-#: services/js_i18n_strings.py:1000 templates/base.html:845
-#: templates/base.html:865
+#: services/js_i18n_strings.py:1000 templates/base.html:849
+#: templates/base.html:869
 msgid "Multi-System"
 msgstr "Мультисистемна"
 
@@ -3996,10 +4004,10 @@ msgid "Navigation"
 msgstr "Навігація"
 
 #: services/js_i18n_strings.py:1008 templates/psn_trophy_detail.html:960
-#: templates/psn_trophy_detail.html:980 templates/settings.html:3009
-#: templates/settings.html:3067 templates/settings.html:3143
-#: templates/settings.html:3200 templates/settings.html:3276
-#: templates/settings.html:3327 templates/settings.html:3371
+#: templates/psn_trophy_detail.html:980 templates/settings.html:3021
+#: templates/settings.html:3079 templates/settings.html:3155
+#: templates/settings.html:3212 templates/settings.html:3288
+#: templates/settings.html:3339 templates/settings.html:3383
 msgid "Network error"
 msgstr "Помилка мережі"
 
@@ -4198,7 +4206,7 @@ msgstr "Не версії"
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "У посібнику нічого не відповідає «{query}»."
 
-#: services/js_i18n_strings.py:1054 templates/base.html:1436
+#: services/js_i18n_strings.py:1054 templates/base.html:1440
 msgid "Now playing"
 msgstr "Зараз грає"
 
@@ -4290,7 +4298,7 @@ msgid "PlayStation"
 msgstr "PlayStation"
 
 #: services/js_i18n_strings.py:1075 templates/_bulk_edit_modal.html:28
-#: templates/analytics.html:1784 templates/base.html:1037
+#: templates/analytics.html:1784 templates/base.html:1041
 #: templates/dashboard.html:504 templates/game_detail.html:313
 msgid "Played"
 msgstr "Зіграно"
@@ -4551,7 +4559,7 @@ msgstr "RetroDB {version} вийшла як застосунок для комп
 msgid "Run-ahead, 1 frame"
 msgstr "Run-ahead, 1 кадр"
 
-#: services/js_i18n_strings.py:1130 templates/base.html:844
+#: services/js_i18n_strings.py:1130 templates/base.html:848
 msgid "Running"
 msgstr "Виконується"
 
@@ -4605,8 +4613,8 @@ msgid "Saving to the database…"
 msgstr "Збереження в базу даних…"
 
 #: services/js_i18n_strings.py:1142 templates/settings.html:1616
-#: templates/settings.html:1656 templates/settings.html:2763
-#: templates/settings.html:2801 templates/settings.html:3643
+#: templates/settings.html:1656 templates/settings.html:2775
+#: templates/settings.html:2813 templates/settings.html:3588
 #: templates/setup.html:506
 msgid "Saving..."
 msgstr "Збереження..."
@@ -4633,7 +4641,7 @@ msgstr "Проскановано шляхів: {paths} · знайдено зб�
 #: services/js_i18n_strings.py:1147 templates/chd_converter.html:219
 #: templates/multi_disc_organizer.html:165
 #: templates/multi_disc_organizer.html:214 templates/settings.html:1722
-#: templates/settings.html:3088 templates/settings.html:3227
+#: templates/settings.html:3100 templates/settings.html:3239
 msgid "Scanning..."
 msgstr "Сканування..."
 
@@ -4872,7 +4880,7 @@ msgid "Spellings applied: {games} games updated"
 msgstr "Написання застосовано: оновлено ігор: {games}"
 
 #: services/js_i18n_strings.py:1197 templates/_modals/edit_modal.html:50
-#: templates/base.html:1123 templates/game_detail.html:4078
+#: templates/base.html:1127 templates/game_detail.html:4078
 #: templates/game_detail.html:4089
 msgid "Standalone"
 msgstr "Окремо"
@@ -5172,7 +5180,7 @@ msgstr "Позначте принаймні дві гри."
 msgid "To"
 msgstr "До"
 
-#: services/js_i18n_strings.py:1253 templates/settings.html:3783
+#: services/js_i18n_strings.py:1253 templates/settings.html:3728
 msgid "Today's log cleared"
 msgstr "Сьогоднішній файл журналу очищено"
 
@@ -5253,7 +5261,7 @@ msgstr "Завантажити"
 msgid "Upload Controller Image"
 msgstr "Завантажити зображення контролера"
 
-#: services/js_i18n_strings.py:1271 templates/settings.html:4077
+#: services/js_i18n_strings.py:1271 templates/settings.html:4022
 msgid "Upload failed"
 msgstr "Помилка завантаження"
 
@@ -5963,7 +5971,7 @@ msgid "Only fields changed from \"Don't change\" will be updated."
 msgstr "Оновляться лише поля, змінені з «Не змінювати»."
 
 #: templates/_bulk_edit_modal.html:26 templates/achievements_system.html:205
-#: templates/analytics.html:1784 templates/base.html:1035
+#: templates/analytics.html:1784 templates/base.html:1039
 #: templates/dashboard.html:500 templates/game_detail.html:311
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
@@ -5990,38 +5998,38 @@ msgid "ESRB Rating"
 msgstr "Рейтинг ESRB"
 
 #: templates/_bulk_edit_modal.html:84 templates/_modals/edit_modal.html:249
-#: templates/base.html:1279
+#: templates/base.html:1283
 msgid "EC - Early Childhood"
 msgstr "EC - Раннє дитинство"
 
 #: templates/_bulk_edit_modal.html:85 templates/_modals/edit_modal.html:250
-#: templates/base.html:1280
+#: templates/base.html:1284
 msgid "E - Everyone"
 msgstr "E - Для всіх"
 
 #: templates/_bulk_edit_modal.html:86 templates/_modals/edit_modal.html:251
-#: templates/base.html:1281
+#: templates/base.html:1285
 msgid "E10+ - Everyone 10+"
 msgstr "E10+ - Для всіх від 10 років"
 
 #: templates/_bulk_edit_modal.html:87 templates/_modals/edit_modal.html:252
-#: templates/base.html:1282
+#: templates/base.html:1286
 msgid "T - Teen"
 msgstr "T - Для підлітків"
 
 #: templates/_bulk_edit_modal.html:88 templates/_modals/edit_modal.html:253
-#: templates/_modals/edit_modal.html:297 templates/base.html:1283
-#: templates/base.html:1327
+#: templates/_modals/edit_modal.html:297 templates/base.html:1287
+#: templates/base.html:1331
 msgid "M - Mature"
 msgstr "M - Для дорослих"
 
 #: templates/_bulk_edit_modal.html:89 templates/_modals/edit_modal.html:254
-#: templates/base.html:1284
+#: templates/base.html:1288
 msgid "AO - Adults Only"
 msgstr "AO - Тільки для дорослих"
 
 #: templates/_bulk_edit_modal.html:90 templates/_modals/edit_modal.html:255
-#: templates/base.html:1285
+#: templates/base.html:1289
 msgid "RP - Rating Pending"
 msgstr "RP - Рейтинг очікується"
 
@@ -6050,7 +6058,7 @@ msgid "PEGI 18"
 msgstr "PEGI 18"
 
 #: templates/_bulk_edit_modal.html:180 templates/_bulk_edit_modal.html:185
-#: templates/_settings_tabs/data.html:100 templates/base.html:962
+#: templates/_settings_tabs/data.html:100 templates/base.html:966
 #: templates/compare_games.html:74 templates/local_trophy_detail.html:106
 #: templates/psn_trophy_detail.html:102
 msgid "Franchise"
@@ -6088,7 +6096,7 @@ msgstr "Фон"
 msgid "Load More"
 msgstr "Завантажити ще"
 
-#: templates/_ss_region_changes.html:4
+#: templates/_ss_region_changes.html:7
 msgid ""
 "Each game below has a box, 3D box or manual this fix swapped. The picture"
 " is its box now. Open a game to look at it closely. The old files were "
@@ -6099,17 +6107,17 @@ msgstr ""
 "роздивитися її уважніше. Старі файли видалено, тому показано лише новий "
 "регіон."
 
-#: templates/_ss_region_changes.html:21
+#: templates/_ss_region_changes.html:24
 #, python-format
 msgid "Your copy: %(region)s"
 msgstr "Ваша копія: %(region)s"
 
-#: templates/_ss_region_changes.html:23
+#: templates/_ss_region_changes.html:26
 #, python-format
 msgid "%(kind)s now from: %(region)s"
 msgstr "%(kind)s тепер з: %(region)s"
 
-#: templates/_ss_region_changes.html:33
+#: templates/_ss_region_changes.html:36
 msgid "Nothing has been swapped yet."
 msgstr "Поки що нічого не замінено."
 
@@ -6172,7 +6180,7 @@ msgstr "Перевірте свої облікові дані RetroAchievements 
 msgid "How Long to Beat"
 msgstr "How Long to Beat"
 
-#: templates/achievement_game.html:160 templates/base.html:1048
+#: templates/achievement_game.html:160 templates/base.html:1052
 #: templates/game_detail.html:616 templates/psn_trophy_detail.html:160
 #: templates/psn_trophy_detail.html:326
 #: templates/steam_achievement_game.html:129
@@ -6180,7 +6188,7 @@ msgstr "How Long to Beat"
 msgid "Search game title..."
 msgstr "Пошук назви гри..."
 
-#: templates/achievement_game.html:163 templates/base.html:1051
+#: templates/achievement_game.html:163 templates/base.html:1055
 #: templates/game_detail.html:620 templates/local_trophy_detail.html:196
 #: templates/local_trophy_detail.html:445
 #: templates/local_trophy_detail.html:452 templates/psn_trophy_detail.html:163
@@ -6190,7 +6198,7 @@ msgid "Lookup HLTB"
 msgstr "Пошук HowLongToBeat"
 
 #: templates/_settings_tabs/account.html:76 templates/achievement_game.html:185
-#: templates/achievement_game.html:263 templates/base.html:1079
+#: templates/achievement_game.html:263 templates/base.html:1083
 #: templates/game_detail.html:641 templates/local_trophy_detail.html:226
 #: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
 #: templates/settings_emulators.html:60 templates/settings_emulators.html:281
@@ -6200,7 +6208,7 @@ msgid "Save"
 msgstr "Зберегти"
 
 #: templates/achievement_game.html:226 templates/all_games.html:116
-#: templates/base.html:1092 templates/duplicate_finder.html:298
+#: templates/base.html:1096 templates/duplicate_finder.html:298
 #: templates/game_detail.html:132 templates/game_detail.html:682
 #: templates/game_detail.html:5546 templates/local_trophy_detail.html:187
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
@@ -6610,7 +6618,7 @@ msgstr "Фільтри"
 msgid "Select"
 msgstr "Вибрати"
 
-#: templates/all_games.html:97 templates/settings.html:3704
+#: templates/all_games.html:97 templates/settings.html:3649
 #: templates/system_games.html:89
 msgid "Category"
 msgstr "Категорія"
@@ -6786,7 +6794,7 @@ msgid "Developers"
 msgstr "Розробники"
 
 #: templates/_modals/edit_modal.html:117 templates/analytics.html:13
-#: templates/base.html:1023 templates/base.html:1174
+#: templates/base.html:1027 templates/base.html:1178
 msgid "Gameplay"
 msgstr "Ігровий процес"
 
@@ -7092,7 +7100,7 @@ msgstr "Повнота полів"
 
 #: templates/_modals/edit_modal.html:351 templates/analytics.html:534
 #: templates/analytics.html:2548 templates/base.html:273
-#: templates/base.html:1381 templates/compare_games.html:97
+#: templates/base.html:1385 templates/compare_games.html:97
 #: templates/controllers.html:239 templates/controllers.html:305
 #: templates/settings_emulators.html:264
 msgid "Description"
@@ -7166,7 +7174,7 @@ msgid "Game"
 msgstr "Гра"
 
 #: templates/analytics.html:659 templates/chd_converter.html:225
-#: templates/settings.html:3706
+#: templates/settings.html:3651
 msgid "Size"
 msgstr "Розмір"
 
@@ -7453,7 +7461,7 @@ msgstr "Оброблено"
 
 #: templates/archive_scanner.html:782 templates/controllers.html:936
 #: templates/controllers.html:1276 templates/game_detail.html:3884
-#: templates/reports.html:510 templates/settings.html:3802
+#: templates/reports.html:510 templates/settings.html:3747
 msgid "Success"
 msgstr "Успішно"
 
@@ -7469,7 +7477,7 @@ msgstr "Очікування початку..."
 #: templates/_settings_tabs/account.html:611 templates/archive_scanner.html:809
 #: templates/controllers.html:334 templates/game_detail.html:158
 #: templates/logs.html:750 templates/screenshot_dedup.html:546
-#: templates/settings.html:3727 templates/wishlist.html:660
+#: templates/settings.html:3672 templates/wishlist.html:660
 msgid "Delete"
 msgstr "Видалити"
 
@@ -7840,7 +7848,7 @@ msgstr "Аналітика"
 msgid "My Collection"
 msgstr "Моя колекція"
 
-#: templates/base.html:159 templates/base.html:964 templates/tags.html:4
+#: templates/base.html:159 templates/base.html:968 templates/tags.html:4
 #: templates/tags.html:11
 msgid "Tags"
 msgstr "Теги"
@@ -7875,7 +7883,7 @@ msgstr "Конфігурація"
 msgid "Log Viewer"
 msgstr "Перегляд журналу"
 
-#: templates/base.html:203 templates/base.html:1025
+#: templates/base.html:203 templates/base.html:1029
 msgid "Info"
 msgstr "Інформація"
 
@@ -7948,11 +7956,11 @@ msgstr "Підтримати RetroDB"
 msgid "Back to top"
 msgstr "Наверх"
 
-#: templates/base.html:339 templates/base.html:566
+#: templates/base.html:339 templates/base.html:570
 msgid "Alert"
 msgstr "Сповіщення"
 
-#: templates/base.html:356 templates/base.html:608
+#: templates/base.html:356 templates/base.html:612
 msgid "Browse Folders"
 msgstr "Огляд папок"
 
@@ -7960,204 +7968,204 @@ msgstr "Огляд папок"
 msgid "Select This Folder"
 msgstr "Вибрати цю папку"
 
-#: templates/base.html:607
+#: templates/base.html:611
 msgid "Choose a File"
 msgstr "Вибір файлу"
 
-#: templates/base.html:764
+#: templates/base.html:768
 msgid "Queue Manager"
 msgstr "Менеджер черги"
 
-#: templates/base.html:765
+#: templates/base.html:769
 msgid "Close queue manager"
 msgstr "Закрити менеджер черги"
 
-#: templates/base.html:788
+#: templates/base.html:792
 msgid "Could not change the queue"
 msgstr "Не вдалося змінити чергу"
 
-#: templates/base.html:846
+#: templates/base.html:850
 #, python-brace-format
 msgid "{current} / {total} games"
 msgstr "{current} / {total} ігор"
 
-#: templates/base.html:847
+#: templates/base.html:851
 msgid "complete"
 msgstr "завершено"
 
-#: templates/base.html:850
+#: templates/base.html:854
 msgid "No queued jobs to swap with"
 msgstr "Немає завдань у черзі для обміну"
 
-#: templates/base.html:850
+#: templates/base.html:854
 msgid "Swap with next in queue"
 msgstr "Помінятися з наступним у черзі"
 
-#: templates/base.html:851 templates/base.html:881
+#: templates/base.html:855 templates/base.html:885
 msgid "Demote"
 msgstr "Знизити"
 
-#: templates/base.html:871
+#: templates/base.html:875
 #, python-brace-format
 msgid "#{position} in Queue"
 msgstr "№{position} у черзі"
 
-#: templates/base.html:873
+#: templates/base.html:877
 #, python-brace-format
 msgid "{count} games waiting"
 msgstr "Ігор в очікуванні: {count}"
 
-#: templates/base.html:877
+#: templates/base.html:881
 msgid "Run now (swap with running)"
 msgstr "Запустити зараз (замість поточного)"
 
-#: templates/base.html:877
+#: templates/base.html:881
 msgid "Run Now"
 msgstr "Запустити зараз"
 
-#: templates/base.html:878
+#: templates/base.html:882
 msgid "Run sooner"
 msgstr "Запустити раніше"
 
-#: templates/base.html:878
+#: templates/base.html:882
 msgid "Promote"
 msgstr "Підвищити"
 
-#: templates/base.html:880
+#: templates/base.html:884
 msgid "Already last in queue"
 msgstr "Уже останнє в черзі"
 
-#: templates/base.html:880
+#: templates/base.html:884
 msgid "Run later"
 msgstr "Запустити пізніше"
 
-#: templates/base.html:883
+#: templates/base.html:887
 msgid "Cancel this queued scrape"
 msgstr "Скасувати цей скрапінг у черзі"
 
-#: templates/base.html:891
+#: templates/base.html:895
 msgid "No bulk scrape jobs running or queued."
 msgstr "Немає запущених чи поставлених у чергу масових скрапінгів."
 
-#: templates/base.html:893
+#: templates/base.html:897
 msgid "No jobs in queue."
 msgstr "У черзі немає завдань."
 
-#: templates/base.html:900
+#: templates/base.html:904
 msgid "Could not load the queue. Close this window and try again."
 msgstr "Не вдалося завантажити чергу. Закрийте це вікно й спробуйте ще раз."
 
-#: templates/base.html:926
+#: templates/base.html:930
 msgid "Game details"
 msgstr "Деталі гри"
 
-#: templates/base.html:927
+#: templates/base.html:931
 msgid "Close game details"
 msgstr "Закрити деталі гри"
 
-#: templates/base.html:932
+#: templates/base.html:936
 msgid "Loading game details..."
 msgstr "Завантаження деталей гри..."
 
-#: templates/base.html:965 templates/game_detail.html:838
+#: templates/base.html:969 templates/game_detail.html:838
 msgid "File size"
 msgstr "Розмір файлу"
 
-#: templates/base.html:966
+#: templates/base.html:970
 msgid "ROM path"
 msgstr "Шлях ROM"
 
-#: templates/base.html:978 templates/game_detail.html:566
+#: templates/base.html:982 templates/game_detail.html:566
 msgid "Your browser does not support the video tag."
 msgstr "Ваш браузер не підтримує тег відео."
 
-#: templates/base.html:985
+#: templates/base.html:989
 msgid "View Full Page"
 msgstr "Переглянути повну сторінку"
 
-#: templates/base.html:987 templates/game_detail.html:144
+#: templates/base.html:991 templates/game_detail.html:144
 msgid "Fill missing metadata with AI"
 msgstr "Заповнити відсутні метадані за допомогою ШІ"
 
-#: templates/base.html:991 templates/game_detail.html:152
+#: templates/base.html:995 templates/game_detail.html:152
 msgid "Scrape"
 msgstr "Скрапити"
 
-#: templates/_modals/screenshot_modal.html:2 templates/base.html:1003
+#: templates/_modals/screenshot_modal.html:2 templates/base.html:1007
 msgid "Screenshot viewer"
 msgstr "Переглядач знімків екрана"
 
-#: templates/_modals/screenshot_modal.html:3 templates/base.html:1004
+#: templates/_modals/screenshot_modal.html:3 templates/base.html:1008
 msgid "Close screenshot viewer"
 msgstr "Закрити переглядач знімків екрана"
 
-#: templates/_modals/screenshot_modal.html:4 templates/base.html:1005
+#: templates/_modals/screenshot_modal.html:4 templates/base.html:1009
 msgid "Previous screenshot"
 msgstr "Попередній знімок екрана"
 
-#: templates/base.html:1006
+#: templates/base.html:1010
 msgid "Screenshot"
 msgstr "Знімок екрана"
 
-#: templates/_modals/screenshot_modal.html:6 templates/base.html:1007
+#: templates/_modals/screenshot_modal.html:6 templates/base.html:1011
 msgid "Next screenshot"
 msgstr "Наступний знімок екрана"
 
-#: templates/base.html:1008
+#: templates/base.html:1012
 msgid "Use &#8592; &#8594; arrow keys to navigate &bull; ESC to close"
 msgstr ""
 "Використовуйте клавіші &#8592; &#8594; для навігації &bull; ESC для "
 "закриття"
 
-#: templates/_modals/edit_modal.html:7 templates/base.html:1015
+#: templates/_modals/edit_modal.html:7 templates/base.html:1019
 msgid "Close edit modal"
 msgstr "Закрити вікно редагування"
 
-#: templates/base.html:1018
+#: templates/base.html:1022
 msgid "Edit Game"
 msgstr "Редагувати гру"
 
-#: templates/base.html:1019
+#: templates/base.html:1023
 msgid "Edit game sections"
 msgstr "Розділи редагування гри"
 
-#: templates/base.html:1020
+#: templates/base.html:1024
 msgid "Quick"
 msgstr "Швидко"
 
-#: templates/_modals/edit_modal.html:25 templates/base.html:1021
-#: templates/base.html:1099
+#: templates/_modals/edit_modal.html:25 templates/base.html:1025
+#: templates/base.html:1103
 msgid "Identity"
 msgstr "Ідентифікація"
 
-#: templates/base.html:1022
+#: templates/base.html:1026
 msgid "Release"
 msgstr "Випуск"
 
-#: templates/_modals/edit_modal.html:197 templates/base.html:1024
-#: templates/base.html:1235
+#: templates/_modals/edit_modal.html:197 templates/base.html:1028
+#: templates/base.html:1239
 msgid "Technical"
 msgstr "Технічні дані"
 
-#: templates/base.html:1031
+#: templates/base.html:1035
 msgid "Quick edit"
 msgstr "Швидке редагування"
 
-#: templates/base.html:1044
+#: templates/base.html:1048
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1058 templates/hltb_review.html:206
+#: templates/base.html:1062 templates/hltb_review.html:206
 msgid "Searching HowLongToBeat..."
 msgstr "Пошук на HowLongToBeat..."
 
-#: templates/base.html:1089 templates/hltb_review.html:217
+#: templates/base.html:1093 templates/hltb_review.html:217
 #: templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "Немає даних про тривалість гри"
 
 #: templates/_modals/edit_modal.html:28 templates/_modals/filter_modal.html:13
-#: templates/base.html:1102 templates/dashboard.html:329
+#: templates/base.html:1106 templates/dashboard.html:329
 #: templates/dashboard.html:388 templates/dashboard.html:465
 #: templates/dashboard.html:531 templates/game_detail.html:835
 #: templates/list_detail.html:45 templates/reports.html:1183
@@ -8165,150 +8173,150 @@ msgstr "Немає даних про тривалість гри"
 msgid "Title"
 msgstr "Назва"
 
-#: templates/_modals/edit_modal.html:32 templates/base.html:1106
+#: templates/_modals/edit_modal.html:32 templates/base.html:1110
 msgid "Keep this title when scraping"
 msgstr "Зберігати цю назву під час скрапінгу"
 
-#: templates/_modals/edit_modal.html:36 templates/base.html:1110
+#: templates/_modals/edit_modal.html:36 templates/base.html:1114
 msgid "Sort Title"
 msgstr "Назва для сортування"
 
-#: templates/_modals/edit_modal.html:38 templates/base.html:1112
+#: templates/_modals/edit_modal.html:38 templates/base.html:1116
 msgid "Auto-generated from title"
 msgstr "Автоматично згенеровано з назви"
 
-#: templates/_modals/edit_modal.html:39 templates/base.html:1113
+#: templates/_modals/edit_modal.html:39 templates/base.html:1117
 msgid "Generate from title"
 msgstr "Згенерувати з назви"
 
-#: templates/_modals/edit_modal.html:47 templates/base.html:1120
+#: templates/_modals/edit_modal.html:47 templates/base.html:1124
 msgid "Toggle franchise status"
 msgstr "Перемкнути статус франшизи"
 
-#: templates/_modals/edit_modal.html:52 templates/base.html:1125
+#: templates/_modals/edit_modal.html:52 templates/base.html:1129
 msgid "e.g., Final Fantasy, Crash Bandicoot"
 msgstr "напр., Final Fantasy, Crash Bandicoot"
 
-#: templates/_modals/edit_modal.html:57 templates/base.html:1129
+#: templates/_modals/edit_modal.html:57 templates/base.html:1133
 msgid "Game 1, Game 2, Game 3"
 msgstr "Гра 1, Гра 2, Гра 3"
 
-#: templates/base.html:1133
+#: templates/base.html:1137
 msgid "Standard, Collector&#39;s, GOTY"
 msgstr "Стандартне, Колекційне, GOTY"
 
-#: templates/base.html:1139
+#: templates/base.html:1143
 msgid "Release info"
 msgstr "Інформація про випуск"
 
-#: templates/base.html:1144
+#: templates/base.html:1148
 msgid "YYYY-MM-DD"
 msgstr "РРРР-ММ-ДД"
 
-#: templates/_modals/edit_modal.html:80 templates/base.html:1146
+#: templates/_modals/edit_modal.html:80 templates/base.html:1150
 msgid "Pick date"
 msgstr "Виберіть дату"
 
-#: templates/_modals/edit_modal.html:87 templates/base.html:1152
+#: templates/_modals/edit_modal.html:87 templates/base.html:1156
 msgid "— Select —"
 msgstr "— Вибрати —"
 
-#: templates/_modals/edit_modal.html:100 templates/base.html:1160
+#: templates/_modals/edit_modal.html:100 templates/base.html:1164
 msgid "Sony, Nintendo"
 msgstr "Sony, Nintendo"
 
-#: templates/base.html:1164
+#: templates/base.html:1168
 msgid "Naughty Dog, Insomniac"
 msgstr "Naughty Dog, Insomniac"
 
-#: templates/_modals/edit_modal.html:111 templates/base.html:1168
+#: templates/_modals/edit_modal.html:111 templates/base.html:1172
 msgid "Lifetime copies sold on this system, from published sales figures"
 msgstr "Усього продано копій на цій системі, за опублікованими даними про продажі"
 
-#: templates/base.html:1178 templates/base.html:1186 templates/base.html:1198
-#: templates/base.html:1206 templates/base.html:1214 templates/base.html:1239
-#: templates/base.html:1250
+#: templates/base.html:1182 templates/base.html:1190 templates/base.html:1202
+#: templates/base.html:1210 templates/base.html:1218 templates/base.html:1243
+#: templates/base.html:1254
 msgid "None selected"
 msgstr "Нічого не вибрано"
 
-#: templates/_modals/edit_modal.html:124 templates/base.html:1180
+#: templates/_modals/edit_modal.html:124 templates/base.html:1184
 msgid "Add genre"
 msgstr "Додати жанр"
 
-#: templates/_modals/edit_modal.html:135 templates/base.html:1188
+#: templates/_modals/edit_modal.html:135 templates/base.html:1192
 msgid "Add play mode"
 msgstr "Додати режим гри"
 
-#: templates/_modals/edit_modal.html:136 templates/base.html:1189
+#: templates/_modals/edit_modal.html:136 templates/base.html:1193
 msgid "+ Add mode..."
 msgstr "+ Додати режим..."
 
-#: templates/_modals/edit_modal.html:165 templates/base.html:1200
+#: templates/_modals/edit_modal.html:165 templates/base.html:1204
 msgid "Add game structure"
 msgstr "Додати структуру гри"
 
-#: templates/_modals/edit_modal.html:166 templates/base.html:1201
+#: templates/_modals/edit_modal.html:166 templates/base.html:1205
 msgid "+ Add structure..."
 msgstr "+ Додати структуру..."
 
-#: templates/_modals/edit_modal.html:176 templates/base.html:1208
+#: templates/_modals/edit_modal.html:176 templates/base.html:1212
 msgid "Add perspective"
 msgstr "Додати перспективу"
 
-#: templates/_modals/edit_modal.html:177 templates/base.html:1209
+#: templates/_modals/edit_modal.html:177 templates/base.html:1213
 msgid "+ Add perspective..."
 msgstr "+ Додати перспективу..."
 
-#: templates/_modals/edit_modal.html:187 templates/base.html:1216
+#: templates/_modals/edit_modal.html:187 templates/base.html:1220
 msgid "Add dimension"
 msgstr "Додати вимір"
 
-#: templates/_modals/edit_modal.html:188 templates/base.html:1217
+#: templates/_modals/edit_modal.html:188 templates/base.html:1221
 msgid "+ Add dimension..."
 msgstr "+ Додати вимір..."
 
-#: templates/_modals/edit_modal.html:146 templates/base.html:1221
+#: templates/_modals/edit_modal.html:146 templates/base.html:1225
 msgid "Campaign Mode"
 msgstr "Режим кампанії"
 
-#: templates/_modals/edit_modal.html:150 templates/base.html:1224
+#: templates/_modals/edit_modal.html:150 templates/base.html:1228
 msgid "Toggle campaign mode"
 msgstr "Перемкнути режим кампанії"
 
-#: templates/_modals/edit_modal.html:204 templates/base.html:1242
+#: templates/_modals/edit_modal.html:204 templates/base.html:1246
 msgid "Add controller"
 msgstr "Додати контролер"
 
-#: templates/_modals/edit_modal.html:205 templates/base.html:1243
+#: templates/_modals/edit_modal.html:205 templates/base.html:1247
 msgid "+ Add controller..."
 msgstr "+ Додати контролер..."
 
-#: templates/_modals/edit_modal.html:209 templates/base.html:1245
+#: templates/_modals/edit_modal.html:209 templates/base.html:1249
 msgid "Custom controller name"
 msgstr "Власна назва контролера"
 
-#: templates/base.html:1245
+#: templates/base.html:1249
 msgid "Or type custom..."
 msgstr "Або введіть власний варіант..."
 
-#: templates/_modals/edit_modal.html:220 templates/base.html:1252
+#: templates/_modals/edit_modal.html:220 templates/base.html:1256
 msgid "Add save type"
 msgstr "Додати тип збереження"
 
-#: templates/_modals/edit_modal.html:221 templates/base.html:1253
+#: templates/_modals/edit_modal.html:221 templates/base.html:1257
 msgid "+ Add save type..."
 msgstr "+ Додати тип збереження..."
 
-#: templates/_modals/edit_modal.html:230 templates/base.html:1267
+#: templates/_modals/edit_modal.html:230 templates/base.html:1271
 msgid "Toggle platform exclusivity"
 msgstr "Перемкнути ексклюзивність платформи"
 
-#: templates/base.html:1272
+#: templates/base.html:1276
 msgid "Xbox 360, PC, Switch"
 msgstr "Xbox 360, PC, Switch"
 
 #: templates/_modals/edit_modal.html:246
-#: templates/_settings_tabs/library.html:118 templates/base.html:1276
+#: templates/_settings_tabs/library.html:118 templates/base.html:1280
 msgid "ESRB (North America)"
 msgstr "ESRB (Північна Америка)"
 
@@ -8316,126 +8324,126 @@ msgstr "ESRB (Північна Америка)"
 #: templates/_modals/edit_modal.html:272 templates/_modals/edit_modal.html:283
 #: templates/_modals/edit_modal.html:294 templates/_modals/edit_modal.html:305
 #: templates/_modals/edit_modal.html:319 templates/_modals/edit_modal.html:329
-#: templates/_modals/edit_modal.html:341 templates/base.html:1278
-#: templates/base.html:1291 templates/base.html:1302 templates/base.html:1313
-#: templates/base.html:1324 templates/base.html:1335 templates/base.html:1349
-#: templates/base.html:1359 templates/base.html:1371
+#: templates/_modals/edit_modal.html:341 templates/base.html:1282
+#: templates/base.html:1295 templates/base.html:1306 templates/base.html:1317
+#: templates/base.html:1328 templates/base.html:1339 templates/base.html:1353
+#: templates/base.html:1363 templates/base.html:1375
 msgid "-- None --"
 msgstr "-- Немає --"
 
 #: templates/_modals/edit_modal.html:259
-#: templates/_settings_tabs/library.html:119 templates/base.html:1289
+#: templates/_settings_tabs/library.html:119 templates/base.html:1293
 msgid "PEGI (Europe)"
 msgstr "PEGI (Європа)"
 
 #: templates/_modals/edit_modal.html:270
-#: templates/_settings_tabs/library.html:120 templates/base.html:1300
+#: templates/_settings_tabs/library.html:120 templates/base.html:1304
 msgid "CERO (Japan)"
 msgstr "CERO (Японія)"
 
 #: templates/_modals/edit_modal.html:273 templates/_modals/edit_modal.html:306
-#: templates/base.html:1303 templates/base.html:1336
+#: templates/base.html:1307 templates/base.html:1340
 msgid "A - All Ages"
 msgstr "A - Для всіх віків"
 
-#: templates/_modals/edit_modal.html:274 templates/base.html:1304
+#: templates/_modals/edit_modal.html:274 templates/base.html:1308
 msgid "B - Ages 12+"
 msgstr "B - Від 12 років"
 
-#: templates/_modals/edit_modal.html:275 templates/base.html:1305
+#: templates/_modals/edit_modal.html:275 templates/base.html:1309
 msgid "C - Ages 15+"
 msgstr "C - Від 15 років"
 
-#: templates/_modals/edit_modal.html:276 templates/base.html:1306
+#: templates/_modals/edit_modal.html:276 templates/base.html:1310
 msgid "D - Ages 17+"
 msgstr "D - Від 17 років"
 
-#: templates/_modals/edit_modal.html:277 templates/base.html:1307
+#: templates/_modals/edit_modal.html:277 templates/base.html:1311
 msgid "Z - Ages 18+"
 msgstr "Z - Від 18 років"
 
 #: templates/_modals/edit_modal.html:281
-#: templates/_settings_tabs/library.html:121 templates/base.html:1311
+#: templates/_settings_tabs/library.html:121 templates/base.html:1315
 msgid "USK (Germany)"
 msgstr "USK (Німеччина)"
 
 #: templates/_modals/edit_modal.html:292
-#: templates/_settings_tabs/library.html:122 templates/base.html:1322
+#: templates/_settings_tabs/library.html:122 templates/base.html:1326
 msgid "ACB (Australia)"
 msgstr "ACB (Австралія)"
 
-#: templates/_modals/edit_modal.html:295 templates/base.html:1325
+#: templates/_modals/edit_modal.html:295 templates/base.html:1329
 msgid "G - General"
 msgstr "G - Загальний"
 
 #: templates/_modals/edit_modal.html:296 templates/_modals/edit_modal.html:307
-#: templates/base.html:1326
+#: templates/base.html:1330
 msgid "PG - Parental Guidance"
 msgstr "PG - Батьківський контроль"
 
-#: templates/_modals/edit_modal.html:298 templates/base.html:1328
+#: templates/_modals/edit_modal.html:298 templates/base.html:1332
 msgid "MA15+ - Restricted"
 msgstr "MA15+ - Обмежено"
 
-#: templates/_modals/edit_modal.html:299 templates/base.html:1329
+#: templates/_modals/edit_modal.html:299 templates/base.html:1333
 msgid "R18+ - Restricted"
 msgstr "R18+ - Обмежено"
 
 #: templates/_modals/edit_modal.html:303
-#: templates/_settings_tabs/library.html:123 templates/base.html:1333
+#: templates/_settings_tabs/library.html:123 templates/base.html:1337
 msgid "FPB (South Africa)"
 msgstr "FPB (Південна Африка)"
 
 #: templates/_modals/edit_modal.html:317
-#: templates/_settings_tabs/library.html:124 templates/base.html:1347
+#: templates/_settings_tabs/library.html:124 templates/base.html:1351
 msgid "GRAC (South Korea)"
 msgstr "GRAC (Південна Корея)"
 
-#: templates/_modals/edit_modal.html:320 templates/base.html:1350
+#: templates/_modals/edit_modal.html:320 templates/base.html:1354
 msgid "ALL - All Ages"
 msgstr "ALL - Для всіх віків"
 
 #: templates/_modals/edit_modal.html:327
-#: templates/_settings_tabs/library.html:125 templates/base.html:1357
+#: templates/_settings_tabs/library.html:125 templates/base.html:1361
 msgid "ClassInd (Brazil)"
 msgstr "ClassInd (Бразилія)"
 
-#: templates/_modals/edit_modal.html:330 templates/base.html:1360
+#: templates/_modals/edit_modal.html:330 templates/base.html:1364
 msgid "L - General"
 msgstr "L - Загальний"
 
 #: templates/_modals/edit_modal.html:339
-#: templates/_settings_tabs/library.html:126 templates/base.html:1369
+#: templates/_settings_tabs/library.html:126 templates/base.html:1373
 msgid "CADPA (China)"
 msgstr "CADPA (Китай)"
 
-#: templates/_modals/edit_modal.html:342 templates/base.html:1372
+#: templates/_modals/edit_modal.html:342 templates/base.html:1376
 msgid "8+ - Ages 8 and up"
 msgstr "8+ - Від 8 років"
 
-#: templates/_modals/edit_modal.html:343 templates/base.html:1373
+#: templates/_modals/edit_modal.html:343 templates/base.html:1377
 msgid "12+ - Ages 12 and up"
 msgstr "12+ - Від 12 років"
 
-#: templates/_modals/edit_modal.html:344 templates/base.html:1374
+#: templates/_modals/edit_modal.html:344 templates/base.html:1378
 msgid "16+ - Ages 16 and up"
 msgstr "16+ - Від 16 років"
 
-#: templates/base.html:1384
+#: templates/base.html:1388
 msgid "Enter game description..."
 msgstr "Введіть опис гри..."
 
-#: templates/base.html:1391
+#: templates/base.html:1395
 msgid "Images/Video"
 msgstr "Зображення/відео"
 
-#: templates/_modals/edit_modal.html:15 templates/base.html:1396
+#: templates/_modals/edit_modal.html:15 templates/base.html:1400
 #: templates/controllers.html:313 templates/tags.html:487
 #: templates/wishlist.html:725
 msgid "Save Changes"
 msgstr "Зберегти зміни"
 
-#: templates/base.html:1439
+#: templates/base.html:1443
 msgid "running"
 msgstr "виконується"
 
@@ -9361,8 +9369,7 @@ msgstr "Нещодавно додано"
 msgid "View All Games →"
 msgstr "Переглянути всі ігри →"
 
-#: templates/dashboard.html:442 templates/settings.html:3423
-#: templates/settings.html:3426
+#: templates/dashboard.html:442 templates/settings.html:3418
 msgid "Missing"
 msgstr "Відсутнє"
 
@@ -9397,7 +9404,7 @@ msgid "Database Service"
 msgstr "Служба бази даних"
 
 #: templates/dashboard.html:590 templates/dashboard.html:1313
-#: templates/settings.html:2371
+#: templates/settings.html:2383
 msgid "Online"
 msgstr "Онлайн"
 
@@ -9420,7 +9427,7 @@ msgstr "Доступно"
 #: templates/dashboard.html:617 templates/dashboard.html:627
 #: templates/dashboard.html:647 templates/dashboard.html:657
 #: templates/dashboard.html:1308 templates/game_imports.html:368
-#: templates/settings.html:2345 templates/settings.html:2461
+#: templates/settings.html:2357 templates/settings.html:2473
 msgid "Checking..."
 msgstr "Перевірка..."
 
@@ -9498,7 +9505,7 @@ msgstr "1 налаштований API офлайн"
 msgid "{count} configured APIs are offline"
 msgstr "Налаштованих API офлайн: {count}"
 
-#: templates/dashboard.html:1314 templates/settings.html:2374
+#: templates/dashboard.html:1314 templates/settings.html:2386
 msgid "Offline"
 msgstr "Офлайн"
 
@@ -9661,7 +9668,7 @@ msgid "One file could not be deleted."
 msgstr "Не вдалося видалити один файл."
 
 #: templates/duplicate_finder.html:593 templates/screenshot_dedup.html:648
-#: templates/settings.html:3184
+#: templates/settings.html:3196
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "Не вдалося видалити файлів: {count}."
@@ -9851,7 +9858,7 @@ msgid "From the AI, not checked against a review site."
 msgstr "Від ШІ, не перевірено на сайті оглядів."
 
 #: templates/game_detail.html:285 templates/game_detail.html:290
-#: templates/game_detail.html:295 templates/settings.html:2731
+#: templates/game_detail.html:295 templates/settings.html:2743
 msgid "AI"
 msgstr "ШІ"
 
@@ -11262,8 +11269,8 @@ msgstr "Збігів не знайдено."
 #: templates/settings.html:1861 templates/settings.html:1886
 #: templates/settings.html:1889 templates/settings.html:1909
 #: templates/settings.html:1953 templates/settings.html:1975
-#: templates/settings.html:2788 templates/settings.html:2851
-#: templates/settings.html:3683 templates/steam_achievement_game.html:308
+#: templates/settings.html:2800 templates/settings.html:2863
+#: templates/settings.html:3628 templates/steam_achievement_game.html:308
 #: templates/xbox_achievement_game.html:299
 #, python-brace-format
 msgid "Error: {error}"
@@ -11351,7 +11358,7 @@ msgid "Game name..."
 msgstr "Назва гри..."
 
 #: templates/logs.html:802 templates/reports.html:556
-#: templates/settings.html:3722
+#: templates/settings.html:3667
 msgid "View"
 msgstr "Перегляд"
 
@@ -12926,7 +12933,7 @@ msgstr "Шаблонів не задано"
 msgid "No paths excluded"
 msgstr "Немає виключених шляхів"
 
-#: templates/rom_tools_settings.html:549 templates/settings.html:2781
+#: templates/rom_tools_settings.html:549 templates/settings.html:2793
 msgid "Settings saved successfully!"
 msgstr "Налаштування успішно збережено!"
 
@@ -13249,7 +13256,7 @@ msgstr "Натисніть, щоб додати"
 msgid "All tags in use"
 msgstr "Усі теги використано"
 
-#: templates/settings.html:1500 templates/settings.html:2990
+#: templates/settings.html:1500 templates/settings.html:3002
 msgid "Preview:"
 msgstr "Попередній перегляд:"
 
@@ -13536,179 +13543,179 @@ msgstr "Порт збережено"
 msgid "Press Restart Server, then open RetroDB at {url}"
 msgstr "Натисніть «Перезапустити сервер», потім відкрийте RetroDB за адресою {url}"
 
-#: templates/settings.html:2219
+#: templates/settings.html:2224
 #, python-brace-format
 msgid "Move {name} up"
 msgstr "Перемістити {name} вгору"
 
-#: templates/settings.html:2219
+#: templates/settings.html:2224
 #, python-brace-format
 msgid "Move {name} down"
 msgstr "Перемістити {name} вниз"
 
-#: templates/settings.html:2310
+#: templates/settings.html:2322
 msgid "Failed to save scraper setting"
 msgstr "Не вдалося зберегти налаштування скрапера"
 
-#: templates/_settings_tabs/scraping.html:134 templates/settings.html:2322
+#: templates/_settings_tabs/scraping.html:134 templates/settings.html:2334
 msgid "AI Metadata"
 msgstr "Метадані ШІ"
 
-#: templates/settings.html:2323
+#: templates/settings.html:2335
 #, python-brace-format
 msgid "{name} enabled"
 msgstr "{name} увімкнено"
 
-#: templates/settings.html:2323
+#: templates/settings.html:2335
 #, python-brace-format
 msgid "{name} disabled"
 msgstr "{name} вимкнено"
 
-#: templates/settings.html:2397
+#: templates/settings.html:2409
 #, python-brace-format
 msgid "Resets in {time}"
 msgstr "Скидання через {time}"
 
-#: templates/settings.html:2397
+#: templates/settings.html:2409
 msgid "Resets soon"
 msgstr "Скоро скинеться"
 
-#: templates/settings.html:2403 templates/settings.html:2405
-#: templates/settings.html:2506 templates/settings.html:2530
-#: templates/settings.html:2627 templates/settings.html:2687
-#: templates/settings.html:2689
+#: templates/settings.html:2415 templates/settings.html:2417
+#: templates/settings.html:2518 templates/settings.html:2542
+#: templates/settings.html:2639 templates/settings.html:2699
+#: templates/settings.html:2701
 #, python-brace-format
 msgid "Resets: {when}"
 msgstr "Скидання: {when}"
 
-#: templates/settings.html:2437
+#: templates/settings.html:2449
 msgid "Testing…"
 msgstr "Перевірка…"
 
-#: templates/settings.html:2442
+#: templates/settings.html:2454
 #, python-format
 msgid "The key works: %(provider)s answered, using %(model)s."
 msgstr "Ключ працює: %(provider)s відповів, використовуючи %(model)s."
 
-#: templates/settings.html:2447
+#: templates/settings.html:2459
 msgid "The key test failed."
 msgstr "Перевірка ключа не вдалася."
 
-#: templates/settings.html:2462
+#: templates/settings.html:2474
 msgid "Checking rate limits..."
 msgstr "Перевірка лімітів запитів..."
 
-#: templates/settings.html:2467
+#: templates/settings.html:2479
 msgid "The rate limit check failed."
 msgstr "Не вдалося виконати перевірку обмеження швидкості запитів."
 
-#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2470
+#: templates/_settings_tabs/scraping.html:193 templates/settings.html:2482
 msgid "Check Rate Limits"
 msgstr "Перевірити ліміти запитів"
 
-#: templates/settings.html:2504 templates/settings.html:2526
+#: templates/settings.html:2516 templates/settings.html:2538
 msgid "remaining (monthly)"
 msgstr "залишилось (на місяць)"
 
-#: templates/settings.html:2505 templates/settings.html:2511
-#: templates/settings.html:2513 templates/settings.html:2515
-#: templates/settings.html:2518
+#: templates/settings.html:2517 templates/settings.html:2523
+#: templates/settings.html:2525 templates/settings.html:2527
+#: templates/settings.html:2530
 #, python-brace-format
 msgid "Public key: {status}"
 msgstr "Публічний ключ: {status}"
 
-#: templates/settings.html:2507 templates/settings.html:2531
+#: templates/settings.html:2519 templates/settings.html:2543
 #, python-brace-format
 msgid "Extra: {n}"
 msgstr "Додатково: {n}"
 
-#: templates/settings.html:2511
+#: templates/settings.html:2523
 msgid "Active"
 msgstr "Активний"
 
-#: templates/settings.html:2513
+#: templates/settings.html:2525
 msgid "Allowance exhausted"
 msgstr "Ліміт вичерпано"
 
-#: templates/settings.html:2518 templates/settings.html:2536
-#: templates/settings.html:2597 templates/settings.html:2637
-#: templates/settings.html:2662 templates/settings.html:2737
+#: templates/settings.html:2530 templates/settings.html:2548
+#: templates/settings.html:2609 templates/settings.html:2649
+#: templates/settings.html:2674 templates/settings.html:2749
 msgid "Not configured"
 msgstr "Не налаштовано"
 
-#: templates/settings.html:2527 templates/settings.html:2536
+#: templates/settings.html:2539 templates/settings.html:2548
 #, python-brace-format
 msgid "Private key: {status}"
 msgstr "Приватний ключ: {status}"
 
-#: templates/settings.html:2563
+#: templates/settings.html:2575
 msgid "Error checking"
 msgstr "Помилка перевірки"
 
-#: templates/settings.html:2569 templates/settings.html:2603
-#: templates/settings.html:2643 templates/settings.html:2743
+#: templates/settings.html:2581 templates/settings.html:2615
+#: templates/settings.html:2655 templates/settings.html:2755
 msgid "Connection error"
 msgstr "Помилка з'єднання"
 
-#: templates/settings.html:2584
+#: templates/settings.html:2596
 msgid "requests remaining today"
 msgstr "запитів залишилось на сьогодні"
 
-#: templates/settings.html:2587
+#: templates/settings.html:2599
 #, python-brace-format
 msgid "Per-minute limit: {n}"
 msgstr "Ліміт за хвилину: {n}"
 
-#: templates/settings.html:2588
+#: templates/settings.html:2600
 #, python-brace-format
 msgid "Level: {level}"
 msgstr "Рівень: {level}"
 
-#: templates/settings.html:2589
+#: templates/settings.html:2601
 #, python-brace-format
 msgid "Threads: {n}"
 msgstr "Потоків: {n}"
 
-#: templates/settings.html:2590
+#: templates/settings.html:2602
 #, python-brace-format
 msgid "Speed: {n} KB/s"
 msgstr "Швидкість: {n} КБ/с"
 
-#: templates/settings.html:2591
+#: templates/settings.html:2603
 msgid "Resets daily at midnight (UTC)"
 msgstr "Скидається щодня опівночі (UTC)"
 
-#: templates/settings.html:2612
+#: templates/settings.html:2624
 #, python-brace-format
 msgid "{n} requests/second (OAuth token-based)"
 msgstr "{n} запитів на секунду (за токеном OAuth)"
 
-#: templates/settings.html:2613
+#: templates/settings.html:2625
 msgid "Token-based authentication — no daily quota"
 msgstr "Автентифікація за токеном — без денної квоти"
 
-#: templates/settings.html:2624
+#: templates/settings.html:2636
 msgid "requests remaining"
 msgstr "запитів залишилось"
 
-#: templates/settings.html:2625
+#: templates/settings.html:2637
 #, python-brace-format
 msgid "{n} requests/month (free tier)"
 msgstr "{n} запитів на місяць (безкоштовний рівень)"
 
-#: templates/settings.html:2628
+#: templates/settings.html:2640
 msgid "No live usage tracking from API"
 msgstr "API не показує живу статистику використання"
 
-#: templates/settings.html:2652
+#: templates/settings.html:2664
 msgid "No published rate limits"
 msgstr "Ліміти не опубліковано"
 
-#: templates/settings.html:2662
+#: templates/settings.html:2674
 msgid "Paced by MobyGames"
 msgstr "Темп задає MobyGames"
 
-#: templates/settings.html:2663
+#: templates/settings.html:2675
 msgid ""
 "No allowance to check. RetroDB reads the pace from each reply and waits "
 "its turn."
@@ -13716,118 +13723,118 @@ msgstr ""
 "Ліміту для перевірки немає. RetroDB зчитує темп із кожної відповіді й "
 "чекає своєї черги."
 
-#: templates/settings.html:2681
+#: templates/settings.html:2693
 #, python-brace-format
 msgid "Requests: {used} remaining ({pct})"
 msgstr "Запитів: залишилось {used} ({pct})"
 
-#: templates/settings.html:2700
+#: templates/settings.html:2712
 #, python-brace-format
 msgid "Tokens: {used} remaining ({pct})"
 msgstr "Токенів: залишилось {used} ({pct})"
 
-#: templates/settings.html:2709
+#: templates/settings.html:2721
 #, python-brace-format
 msgid "Input tokens: {used} remaining ({pct})"
 msgstr "Вхідних токенів: залишилось {used} ({pct})"
 
-#: templates/settings.html:2714
+#: templates/settings.html:2726
 #, python-brace-format
 msgid "Rate: {rpm} requests/min"
 msgstr "Швидкість: {rpm} запитів/хв"
 
-#: templates/settings.html:2714
+#: templates/settings.html:2726
 #, python-brace-format
 msgid "{rpd} requests/day (free tier)"
 msgstr "{rpd} запитів на день (безкоштовний рівень)"
 
-#: templates/settings.html:2719
+#: templates/settings.html:2731
 msgid "API online — no rate limit data returned"
 msgstr "API працює — дані про ліміти не повернуто"
 
-#: templates/settings.html:2732
+#: templates/settings.html:2744
 #, python-brace-format
 msgid "Model: {model}"
 msgstr "Модель: {model}"
 
-#: templates/settings.html:2736 templates/settings.html:2742
+#: templates/settings.html:2748 templates/settings.html:2754
 msgid "AI Provider"
 msgstr "Постачальник ШІ"
 
-#: templates/settings.html:2749
+#: templates/settings.html:2761
 #, python-brace-format
 msgid "Last checked: {time}"
 msgstr "Остання перевірка: {time}"
 
-#: templates/settings.html:2753
+#: templates/settings.html:2765
 msgid "No rate limit information available"
 msgstr "Немає даних про ліміти запитів"
 
-#: templates/settings.html:2776
+#: templates/settings.html:2788
 msgid "Settings saved! Checking scraper status..."
 msgstr "Налаштування збережено! Перевіряємо стан скраперів..."
 
-#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2792
+#: templates/_settings_tabs/scraping.html:185 templates/settings.html:2804
 msgid "Save Scraper Settings"
 msgstr "Зберегти налаштування скрапера"
 
-#: templates/settings.html:2839
+#: templates/settings.html:2851
 msgid "API keys saved! Checking scraper status..."
 msgstr "Ключі API збережено! Перевіряємо стан скраперів..."
 
-#: templates/settings.html:2844
+#: templates/settings.html:2856
 msgid "API keys saved successfully!"
 msgstr "Ключі API успішно збережено!"
 
-#: templates/settings.html:2848
+#: templates/settings.html:2860
 msgid "Failed to save API keys"
 msgstr "Не вдалося зберегти ключі API"
 
-#: templates/_settings_tabs/scraping.html:482 templates/settings.html:2855
+#: templates/_settings_tabs/scraping.html:482 templates/settings.html:2867
 msgid "Save API Keys"
 msgstr "Зберегти ключі API"
 
-#: templates/settings.html:2870
+#: templates/settings.html:2882
 msgid "Defaults filled in. Press Save Scraper Settings to keep them."
 msgstr ""
 "Типові значення заповнено. Натисніть «Зберегти налаштування скрапера», "
 "щоб їх залишити."
 
-#: templates/settings.html:2918
+#: templates/settings.html:2930
 msgid "Invalid Input"
 msgstr "Недійсне значення"
 
-#: templates/settings.html:2918
+#: templates/settings.html:2930
 msgid "Please enter a value"
 msgstr "Введіть значення"
 
-#: templates/settings.html:2935 templates/settings.html:2939
+#: templates/settings.html:2947 templates/settings.html:2951
 msgid "Failed to add option"
 msgstr "Не вдалося додати опцію"
 
-#: templates/settings.html:2945
+#: templates/settings.html:2957
 msgid "Delete Option"
 msgstr "Видалити опцію"
 
-#: templates/settings.html:2946
+#: templates/settings.html:2958
 msgid "Are you sure you want to delete this option?"
 msgstr "Ви впевнені, що хочете видалити цю опцію?"
 
-#: templates/settings.html:2958 templates/settings.html:2962
+#: templates/settings.html:2970 templates/settings.html:2974
 msgid "Failed to delete option"
 msgstr "Не вдалося видалити опцію"
 
-#: templates/settings.html:2991
+#: templates/settings.html:3003
 #, python-brace-format
 msgid "This will clear scraped data from {count} games in {system}."
 msgstr "Буде очищено дані скрапінгу в {count} ігор у системі {system}."
 
-#: templates/settings.html:2992
+#: templates/settings.html:3004
 #, python-brace-format
 msgid "This will clear scraped data from {count} games (all systems)."
 msgstr "Буде очищено дані скрапінгу в {count} ігор (усі системи)."
 
-#: templates/settings.html:2993
+#: templates/settings.html:3005
 msgid ""
 "Fields: description, genre, publisher, developer, players, modes, "
 "ratings, scores, images, etc."
@@ -13835,82 +13842,82 @@ msgstr ""
 "Поля: опис, жанр, видавець, розробник, гравці, режими, рейтинги, оцінки, "
 "зображення тощо."
 
-#: templates/settings.html:3000
+#: templates/settings.html:3012
 msgid "Failed to preview"
 msgstr "Не вдалося виконати попередній перегляд"
 
-#: templates/settings.html:3023
+#: templates/settings.html:3035
 msgid "ALL SYSTEMS"
 msgstr "ВСІ СИСТЕМИ"
 
-#: templates/_settings_tabs/system.html:82 templates/settings.html:3027
-#: templates/settings.html:3072
+#: templates/_settings_tabs/system.html:82 templates/settings.html:3039
+#: templates/settings.html:3084
 msgid "Clear Scraped Data"
 msgstr "Очистити скраповані дані"
 
-#: templates/settings.html:3028
+#: templates/settings.html:3040
 #, python-brace-format
 msgid "This will clear all scraped metadata from games in {system}."
 msgstr "Усі скраповані метадані ігор у системі {system} буде очищено."
 
-#: templates/settings.html:3029
+#: templates/settings.html:3041
 msgid "Downloaded images will also be deleted!"
 msgstr "Завантажені зображення також буде видалено!"
 
-#: templates/settings.html:3030
+#: templates/settings.html:3042
 msgid "This cannot be undone. Are you sure?"
 msgstr "Цю дію не можна скасувати. Продовжити?"
 
-#: templates/settings.html:3051
+#: templates/settings.html:3063
 #, python-brace-format
 msgid "Cleared scraped data from {count} games."
 msgstr "Дані скрапінгу очищено в {count} ігор."
 
-#: templates/settings.html:3051
+#: templates/settings.html:3063
 #, python-brace-format
 msgid "Deleted {count} image files."
 msgstr "Видалено файлів зображень: {count}."
 
-#: templates/settings.html:3058
+#: templates/settings.html:3070
 msgid "Failed to clear data"
 msgstr "Не вдалося очистити дані"
 
-#: templates/settings.html:3104
+#: templates/settings.html:3116
 msgid "No orphaned media files found. All files are linked to existing games."
 msgstr "Осиротілих медіафайлів не знайдено. Усі файли пов'язані з наявними іграми."
 
-#: templates/settings.html:3117 templates/setup.html:427
+#: templates/settings.html:3129 templates/setup.html:427
 #, python-brace-format
 msgid "{count} files"
 msgstr "Файлів: {count}"
 
-#: templates/settings.html:3122
+#: templates/settings.html:3134
 #, python-brace-format
 msgid "Found {count} orphaned files ({size} MB)"
 msgstr "Знайдено осиротілих файлів: {count} ({size} MB)"
 
-#: templates/settings.html:3134
+#: templates/settings.html:3146
 msgid "Failed to scan for orphaned files"
 msgstr "Не вдалося виконати пошук осиротілих файлів"
 
-#: templates/_settings_tabs/system.html:98 templates/settings.html:3148
+#: templates/_settings_tabs/system.html:98 templates/settings.html:3160
 msgid "Scan for Orphaned Files"
 msgstr "Шукати осиротілі файли"
 
-#: templates/settings.html:3154
+#: templates/settings.html:3166
 msgid "No Files"
 msgstr "Немає файлів"
 
-#: templates/settings.html:3154
+#: templates/settings.html:3166
 msgid "Please scan for orphaned files first."
 msgstr "Спочатку скануйте осиротілі файли."
 
-#: templates/_settings_tabs/system.html:102 templates/settings.html:3159
-#: templates/settings.html:3205
+#: templates/_settings_tabs/system.html:102 templates/settings.html:3171
+#: templates/settings.html:3217
 msgid "Delete Orphaned Files"
 msgstr "Видалити осиротілі файли"
 
-#: templates/settings.html:3160
+#: templates/settings.html:3172
 #, python-brace-format
 msgid ""
 "Orphaned media files to delete permanently: {count}. This action cannot "
@@ -13919,30 +13926,30 @@ msgstr ""
 "Осиротілих медіафайлів для остаточного видалення: {count}. Цю дію не "
 "можна скасувати.<br><br>Продовжити?"
 
-#: templates/settings.html:3166
+#: templates/settings.html:3178
 msgid "Deleting..."
 msgstr "Видалення..."
 
-#: templates/settings.html:3184
+#: templates/settings.html:3196
 #, python-brace-format
 msgid "Deleted {count} orphaned files."
 msgstr "Видалено осиротілих файлів: {count}."
 
-#: templates/settings.html:3184
+#: templates/settings.html:3196
 #, python-brace-format
 msgid "Freed {size} MB of disk space."
 msgstr "Звільнено {size} MB на диску."
 
-#: templates/settings.html:3192
+#: templates/settings.html:3204
 msgid "Failed to delete files"
 msgstr "Не вдалося видалити файли"
 
-#: templates/settings.html:3243
+#: templates/settings.html:3255
 #, python-brace-format
 msgid "{count} reference(s)"
 msgstr "Посилань: {count}"
 
-#: templates/settings.html:3247
+#: templates/settings.html:3259
 msgid ""
 "Some media folders look missing or empty (possibly an unmounted drive or "
 "a bulk deletion). Their references were <strong>kept, not "
@@ -13954,17 +13961,17 @@ msgstr ""
 "<strong>збережено, а не очищено</strong>, щоб випадково не стерти всю "
 "бібліотеку:"
 
-#: templates/settings.html:3249
+#: templates/settings.html:3261
 msgid "Re-mount the media folder (or re-scrape) and scan again."
 msgstr ""
 "Підключіть теку з медіа знову (або повторіть скрапінг) і проскануйте ще "
 "раз."
 
-#: templates/settings.html:3256
+#: templates/settings.html:3268
 msgid "No clearable missing-media references found."
 msgstr "Посилань на відсутні медіа, які можна очистити, не знайдено."
 
-#: templates/settings.html:3261
+#: templates/settings.html:3273
 #, python-brace-format
 msgid ""
 "Found {refs} stale reference(s) across {games} game(s) pointing to files "
@@ -13973,28 +13980,28 @@ msgstr ""
 "Знайдено застарілих посилань: {refs} (ігор: {games}); вони вказують на "
 "файли, яких більше немає на диску."
 
-#: templates/settings.html:3269
+#: templates/settings.html:3281
 msgid "Failed to scan for missing media references"
 msgstr "Не вдалося виконати пошук посилань на відсутні медіа"
 
-#: templates/_settings_tabs/system.html:117 templates/settings.html:3279
+#: templates/_settings_tabs/system.html:117 templates/settings.html:3291
 msgid "Scan for Missing Media"
 msgstr "Шукати відсутні медіа"
 
-#: templates/settings.html:3285
+#: templates/settings.html:3297
 msgid "Nothing to Clear"
 msgstr "Нічого очищати"
 
-#: templates/settings.html:3285
+#: templates/settings.html:3297
 msgid "Please scan for missing media references first."
 msgstr "Спочатку скануйте відсутні посилання на медіа."
 
-#: templates/_settings_tabs/system.html:121 templates/settings.html:3290
-#: templates/settings.html:3330
+#: templates/_settings_tabs/system.html:121 templates/settings.html:3302
+#: templates/settings.html:3342
 msgid "Clear Missing References"
 msgstr "Очистити відсутні посилання"
 
-#: templates/settings.html:3291
+#: templates/settings.html:3303
 #, python-brace-format
 msgid ""
 "Database references to clear: {count}. They point to media files that no "
@@ -14005,116 +14012,120 @@ msgstr ""
 " яких більше немає на диску, тому скрапери можуть завантажити їх знову. "
 "Ваші записи ігор не зміняться.<br><br>Продовжити?"
 
-#: templates/settings.html:3310
+#: templates/settings.html:3322
 #, python-brace-format
 msgid "{count} reference(s) in missing/empty folders were preserved."
 msgstr "Збережено посилань у відсутніх або порожніх теках: {count}."
 
-#: templates/settings.html:3314
+#: templates/settings.html:3326
 #, python-brace-format
 msgid "Cleared {refs} stale reference(s) across {games} game(s)."
 msgstr "Очищено застарілих посилань: {refs} (ігор: {games})."
 
-#: templates/settings.html:3321
+#: templates/settings.html:3333
 msgid "Failed to clear references"
 msgstr "Не вдалося очистити посилання"
 
-#: templates/settings.html:3342
+#: templates/settings.html:3354
 msgid "Optimizing..."
 msgstr "Оптимізація..."
 
-#: templates/settings.html:3354
+#: templates/settings.html:3366
 #, python-brace-format
 msgid "Database optimized successfully in {seconds}s."
 msgstr "Базу даних успішно оптимізовано за {seconds} с."
 
-#: templates/settings.html:3355
+#: templates/settings.html:3367
 #, python-brace-format
 msgid "Size: {before} MB → {after} MB"
 msgstr "Розмір: {before} MB → {after} MB"
 
-#: templates/settings.html:3356
+#: templates/settings.html:3368
 #, python-brace-format
 msgid "(saved {size} MB)"
 msgstr "(заощаджено {size} MB)"
 
-#: templates/settings.html:3362
+#: templates/settings.html:3374
 msgid "Failed to optimize database"
 msgstr "Не вдалося оптимізувати базу даних"
 
-#: templates/_settings_tabs/system.html:149 templates/settings.html:3376
+#: templates/_settings_tabs/system.html:149 templates/settings.html:3388
 msgid "Optimize Database"
 msgstr "Оптимізувати базу даних"
 
-#: templates/settings.html:3396
+#: templates/settings.html:3408
 msgid "No systems found in database"
 msgstr "У базі даних систем не знайдено"
 
-#: templates/settings.html:3423 templates/settings.html:3426
+#: templates/settings.html:3417
 msgid "Found"
 msgstr "Знайдено"
 
-#: templates/settings.html:3499 templates/settings.html:3531
+#: templates/settings.html:3435
+msgid "Error loading system data"
+msgstr "Помилка завантаження даних систем"
+
+#: templates/settings.html:3444 templates/settings.html:3476
 msgid "Refreshing..."
 msgstr "Оновлення..."
 
-#: templates/settings.html:3511
+#: templates/settings.html:3456
 msgid "Logos Refreshed"
 msgstr "Логотипи оновлено"
 
-#: templates/settings.html:3512
+#: templates/settings.html:3457
 #, python-brace-format
 msgid "Logos copied from ES-DE: {imported}. System logos updated: {count}."
 msgstr ""
 "Логотипи скопійовано з ES-DE: {imported}. Оновлено логотипів систем: "
 "{count}."
 
-#: templates/settings.html:3515
+#: templates/settings.html:3460
 msgid "Failed to refresh logos"
 msgstr "Не вдалося оновити логотипи"
 
-#: templates/settings.html:3519
+#: templates/settings.html:3464
 msgid "Failed to refresh system logos"
 msgstr "Не вдалося оновити логотипи систем"
 
-#: templates/settings.html:3541
+#: templates/settings.html:3486
 msgid "Names Refreshed"
 msgstr "Назви оновлено"
 
-#: templates/settings.html:3542
+#: templates/settings.html:3487
 #, python-brace-format
 msgid "System names updated: {count}. Click OK to refresh the page."
 msgstr "Оновлено назв систем: {count}. Натисніть OK, щоб оновити сторінку."
 
-#: templates/settings.html:3545
+#: templates/settings.html:3490
 msgid "Failed to refresh names"
 msgstr "Не вдалося оновити назви"
 
-#: templates/settings.html:3549
+#: templates/settings.html:3494
 msgid "Failed to refresh system names"
 msgstr "Не вдалося оновити назви систем"
 
-#: templates/settings.html:3678
+#: templates/settings.html:3623
 msgid "Logging settings saved!"
 msgstr "Налаштування журналювання збережено!"
 
-#: templates/settings.html:3680
+#: templates/settings.html:3625
 msgid "Failed to save"
 msgstr "Не вдалося зберегти"
 
-#: templates/_settings_tabs/system.html:389 templates/settings.html:3686
+#: templates/_settings_tabs/system.html:389 templates/settings.html:3631
 msgid "Save Logging Settings"
 msgstr "Зберегти налаштування журналювання"
 
-#: templates/settings.html:3693
+#: templates/settings.html:3638
 msgid "Loading log files..."
 msgstr "Завантаження файлів журналів..."
 
-#: templates/settings.html:3705
+#: templates/settings.html:3650
 msgid "Date"
 msgstr "Дата"
 
-#: templates/settings.html:3738
+#: templates/settings.html:3683
 msgid ""
 "No log files found. Logs will appear here after scraping or ROM "
 "operations."
@@ -14122,95 +14133,95 @@ msgstr ""
 "Файлів журналів не знайдено. Журнали з'являться тут після скрапінгу або "
 "операцій із ROM."
 
-#: templates/settings.html:3741
+#: templates/settings.html:3686
 #, python-brace-format
 msgid "Error loading log files: {error}"
 msgstr "Помилка завантаження файлів журналів: {error}"
 
-#: templates/settings.html:3758
+#: templates/settings.html:3703
 #, python-brace-format
 msgid "Log: {filename}"
 msgstr "Журнал: {filename}"
 
-#: templates/settings.html:3759
+#: templates/settings.html:3704
 msgid "Log file is empty"
 msgstr "Файл журналу порожній"
 
-#: templates/settings.html:3762
+#: templates/settings.html:3707
 msgid "Failed to load log file"
 msgstr "Не вдалося завантажити файл журналу"
 
-#: templates/settings.html:3765
+#: templates/settings.html:3710
 #, python-brace-format
 msgid "Error loading log file: {error}"
 msgstr "Помилка завантаження файлу журналу: {error}"
 
-#: templates/settings.html:3787
+#: templates/settings.html:3732
 msgid "Failed to delete log file"
 msgstr "Не вдалося видалити файл журналу"
 
-#: templates/settings.html:3790
+#: templates/settings.html:3735
 #, python-brace-format
 msgid "Error deleting log file: {error}"
 msgstr "Помилка видалення файлу журналу: {error}"
 
-#: templates/settings.html:3796
+#: templates/settings.html:3741
 msgid "Clear Old Logs"
 msgstr "Очистити старі журнали"
 
-#: templates/settings.html:3796
+#: templates/settings.html:3741
 msgid "This will delete all log files older than 5 days. Continue?"
 msgstr "Усі файли журналів старші за 5 днів буде видалено. Продовжити?"
 
-#: templates/settings.html:3802
+#: templates/settings.html:3747
 #, python-brace-format
 msgid "Old log files removed: {count}"
 msgstr "Видалено старих файлів журналу: {count}"
 
-#: templates/settings.html:3805
+#: templates/settings.html:3750
 msgid "Failed to clear old logs"
 msgstr "Не вдалося очистити старі журнали"
 
-#: templates/settings.html:3808
+#: templates/settings.html:3753
 #, python-brace-format
 msgid "Error clearing old logs: {error}"
 msgstr "Помилка очищення старих журналів: {error}"
 
-#: templates/settings.html:3853
+#: templates/settings.html:3798
 msgid "Token extracted from the pasted page"
 msgstr "Токен знайдено у вставленій сторінці"
 
-#: templates/settings.html:3855
+#: templates/settings.html:3800
 msgid "Token detected"
 msgstr "Токен виявлено"
 
-#: templates/settings.html:3857
+#: templates/settings.html:3802
 msgid "Could not detect a valid NPSSO token"
 msgstr "Не вдалося виявити дійсний токен NPSSO"
 
-#: templates/settings.html:3869
+#: templates/settings.html:3814
 msgid "Now press Ctrl+V to paste."
 msgstr "Тепер натисніть Ctrl+V, щоб вставити."
 
-#: templates/settings.html:3877 templates/settings.html:3957
+#: templates/settings.html:3822 templates/settings.html:3902
 msgid "Saving and connecting..."
 msgstr "Збереження та підключення..."
 
-#: templates/settings.html:3888 templates/settings.html:3966
+#: templates/settings.html:3833 templates/settings.html:3911
 #, python-format
 msgid "Connected as %(name)s"
 msgstr "Підключено як %(name)s"
 
-#: templates/settings.html:3896 templates/settings.html:3970
+#: templates/settings.html:3841 templates/settings.html:3915
 msgid "Connection failed"
 msgstr "Не вдалося підключитися"
 
-#: templates/settings.html:3898 templates/settings.html:3973
+#: templates/settings.html:3843 templates/settings.html:3918
 #, python-format
 msgid "Error: %(msg)s"
 msgstr "Помилка: %(msg)s"
 
-#: templates/settings.html:3915
+#: templates/settings.html:3860
 #, python-format
 msgid ""
 "Sony refused your saved NPSSO token on %(date)s. Get a new one with the "
@@ -14219,7 +14230,7 @@ msgstr ""
 "Sony відхилила ваш збережений токен NPSSO %(date)s. Отримайте новий за "
 "кроками нижче."
 
-#: templates/settings.html:3918
+#: templates/settings.html:3863
 msgid ""
 "Connected to PSN. RetroDB keeps the sign-in going by itself. You need a "
 "new token only if Sony refuses this one."
@@ -14227,45 +14238,45 @@ msgstr ""
 "Підключено до PSN. RetroDB сама підтримує вхід. Новий токен потрібен, "
 "лише якщо Sony відхилить цей."
 
-#: templates/settings.html:3947
+#: templates/settings.html:3892
 #, python-format
 msgid "Key saved. Connected as %(name)s."
 msgstr "Ключ збережено. Підключено як %(name)s."
 
-#: templates/settings.html:3948
+#: templates/settings.html:3893
 msgid "No key saved."
 msgstr "Ключ не збережено."
 
-#: templates/settings.html:3978
+#: templates/settings.html:3923
 msgid "Remove Xbox key"
 msgstr "Видалити ключ Xbox"
 
-#: templates/settings.html:3978
+#: templates/settings.html:3923
 msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "Видалити ваш ключ OpenXBL? Імпортовані ігри та досягнення залишаться."
 
-#: templates/settings.html:3983
+#: templates/settings.html:3928
 msgid "Could not remove the Xbox key."
 msgstr "Не вдалося видалити ключ Xbox."
 
-#: templates/settings.html:4075 templates/settings.html:4124
+#: templates/settings.html:4020 templates/settings.html:4069
 msgid "Avatar updated!"
 msgstr "Аватар оновлено!"
 
-#: templates/settings.html:4080
+#: templates/settings.html:4025
 #, python-brace-format
 msgid "Upload failed: {error}"
 msgstr "Не вдалося завантажити: {error}"
 
-#: templates/settings.html:4098
+#: templates/settings.html:4043
 msgid "Avatar removed"
 msgstr "Аватар видалено"
 
-#: templates/settings.html:4100 templates/settings.html:4103
+#: templates/settings.html:4045 templates/settings.html:4048
 msgid "Failed to remove avatar"
 msgstr "Не вдалося видалити аватар"
 
-#: templates/settings.html:4126 templates/settings.html:4129
+#: templates/settings.html:4071 templates/settings.html:4074
 msgid "Failed to save avatar"
 msgstr "Не вдалося зберегти аватар"
 

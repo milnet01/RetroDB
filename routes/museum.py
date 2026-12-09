@@ -191,7 +191,7 @@ def _get_top_games(system_id, museum_data):
             # admin with an empty top-games list and no breadcrumb.
             logger.warning(
                 "Museum top_games JSON decode failed for system_id=%s: %s",
-                getattr(museum_data, 'get', lambda _k: None)('system_id'),
+                system_id,
                 exc,
             )
 

@@ -860,7 +860,8 @@ def _build_psn_library_response(games_data, from_api=False):
             continue
 
         folder = PSN_PLATFORM_MAP.get(platform_str, 'ps4')
-        system = psn_systems.get(platform_str)
+        # An unknown console is filed under PS4, so its duplicates are PS4's.
+        system = psn_systems.get(platform_str if platform_str in PSN_PLATFORM_MAP else 'PS4')
         system_id = system['id'] if system else None
 
         # Check duplicates

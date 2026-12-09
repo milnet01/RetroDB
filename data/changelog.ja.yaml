@@ -869,6 +869,24 @@
   - type: fix
     label: "細かな不具合を修正しました。何もしていなかったシステムログのスイッチを削除しました。セットアップで「ES-DEを使用しない」にチェックを入れても、先に入力したES-DEのフォルダーが保存されなくなりました。ScreenScraperまたはAIのレート制限の確認に失敗した場合、「未設定」ではなくその旨を表示し、確認ボタンも必ず元に戻ります。アバター選択画面で選んだばかりのアバターに印が付き、システムのRetroAchievementsデータの消去には赤い警告ボタンを使い、マウスホイールで回転中の3Dモデルを止められます"
     en: "Small slips fixed. The System Logs switches, which did nothing, are gone. Ticking \"I do not use ES-DE\" in setup no longer saves ES-DE folders typed earlier. A ScreenScraper or AI rate-limit check that fails says so instead of \"Not configured\", and the check button always comes back. The avatar picker marks the avatar you just chose, clearing RetroAchievements data for a system uses the red warning button, and the mouse wheel stops a spinning 3D model"
+  - type: fix
+    label: "ログ設定やROMフォルダーの保存が、再起動後ではなくすぐに反映されるようになりました。存在しない役割へのユーザー変更は、成功したように見えるのではなく拒否されるようになり、壊れた保存リクエストには分かりやすい応答が返ります"
+    en: "Saving the logging settings or the ROM folder now takes effect at once instead of after a restart. Changing a user to a role that does not exist is now refused instead of looking as if it worked, and a broken settings save gets a clear answer"
+  - type: fix
+    label: "ゲームの起動に必要な権限を管理者が変更した場合、ゲームを起動できる人は誰でもそのゲームを停止し、ディスクを交換できるようになりました。ボックスと説明書の地域修正が動いていないときに、停止・一時停止・再開が成功したように見えなくなりました"
+    en: "When an admin changes which permission starting a game needs, everyone allowed to start a game can also stop it and change its disc. Stop, Pause and Resume on Fix Box and Manual Regions no longer look as if they worked when the fix is not running"
+  - type: fix
+    label: "RetroDBが知らない機種のPSNゲームは、取り込む前にPS4のゲームと照合されるようになり、二重に追加されません。実行できないポータブルエミュレーター用スクリプトが、AppImageの代わりに提案されることはなくなりました"
+    en: "A PSN game on a console RetroDB does not know is now checked against your PS4 games before import, so it is not added twice. A portable emulator script that cannot run is no longer suggested in place of its AppImage"
+  - type: fix
+    label: "ログインを求めるメッセージがあなたの言語で表示されるようになり、RetroDBの実行中にインストールした言語もすぐに一覧に表示されます"
+    en: "The message asking you to sign in now appears in your language, and a language installed while RetroDB is running appears in the list straight away"
+  - type: performance
+    label: "大きなページが速くなりました。設定 > カスタマイズのロゴ表は数百回ではなく1回のリクエストで表示され、メンテナンスの欠落メディア確認は大きなライブラリでも数秒ではなく1秒を大きく下回り、ボックスと説明書の地域修正の実行中は、数秒ごとに一覧全体ではなく新しく変わったゲームだけを取得します"
+    en: "Big pages are faster. Settings > Customization fills its Logos table with one request instead of hundreds, the missing media check in Maintenance takes well under a second instead of several on a large library, and while Fix Box and Manual Regions runs, its page fetches only the newly changed games instead of the whole list every few seconds"
+  - type: security
+    label: "ダウンロードで安全な接続が必須の場合、最後だけでなく途中のリダイレクトもすべて安全である必要があるようになりました"
+    en: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

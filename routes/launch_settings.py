@@ -227,9 +227,11 @@ def _detect_emulators(roots) -> dict:
                     found[key] = _suggestion(adapter, program, program, False)
                 break
             portable = p.parent / f"{adapter.portable_base}-portable.sh"
-            preferred = portable if (portable.exists() and os.access(str(portable), os.X_OK)) else p
-            if key not in found or portable.exists():
-                found[key] = _suggestion(adapter, p, preferred, portable.exists())
+            # A portable script counts only when it can run.
+            runnable = portable.exists() and os.access(str(portable), os.X_OK)
+            preferred = portable if runnable else p
+            if key not in found or runnable:
+                found[key] = _suggestion(adapter, p, preferred, runnable)
             break  # one emulator per AppImage; move to next file
     for key, adapter in ADAPTERS.items():
         if key in found:
