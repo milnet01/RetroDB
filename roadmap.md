@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=703 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=704 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8731,7 +8731,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-585] **Small scraper download and fallback faults are fixed (bug, MEDIUM).**
+- ✅ [PASS-59-585] **Small scraper download and fallback faults are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L10-C01
@@ -8740,6 +8740,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 13 (d22a679a): base_scraper.download_image
+  and metadata_merger._download_and_finalize chmod 0644 before the
+  rename (L10-C01). L10-C02 and L10-C03 had shipped in Batch 11 under
+  PASS-59-410.
   **Layman:** Picture files get normal permissions, a Full Re-scrape replaces old TheGamesDB art, and fallback ScreenScraper matches use all names.
   Kind: fix.
   Source: review 2026-12-07.
@@ -8920,7 +8924,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-599] **Small scraper-source bugs fixed: curly quotes, backcover tag, hidden files, filter, count, ratings (bug, LOW).**
+- ✅ [PASS-59-599] **Small scraper-source bugs fixed: curly quotes, backcover tag, hidden files, filter, count, ratings (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L11-F06, L12-F01, L11-C02, L11-C05, L12-C01, L12-C02,
@@ -8931,6 +8935,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-09 in Batch 13 (d22a679a): IGDB curly quotes as
+  escapes; ES-DE reads backcover and boxback; no relative gamelist or
+  media guess without a ROM folder; HLTB Approve all / Reject all answer
+  400 for a missing or unknown filter; wishlist Scrape all counts only
+  successes; AI Fill keeps hand-set ratings. L12-C03 had shipped in
+  Batch 11 (PASS-59-409).
   **Layman:** A handful of small bugs in the IGDB, ES-DE, HLTB, wishlist and AI-fill code.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10072,20 +10082,29 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
-- 📋 [PASS-59-692] **ScreenScraper refused-developer-login check matches any reply with the word developer, and reads the whole error body (bug, LOW).**
+- ✅ [PASS-59-692] **ScreenScraper refused-developer-login check matches any reply with the word developer, and reads the whole error body (bug, LOW).**
   scraper/scrape_screenscraper.py _search_once and _dev_creds_rejected: plain word match on "developer"; _dev_creds_rejected reads response.text whole on 401/403 (same class as A09b#10). Noted by Batch 11 (PASS-59-411 PF03a#9).
+  Shipped 2026-12-09 in Batch 13 (d22a679a): _names_dev_login phrase
+  match at all three sites; _dev_creds_rejected reads at most 4 KiB.
   **Layman:** A ScreenScraper error that merely mentions developers is taken as a refused developer login and now remembered for an hour; and that check reads the whole error page however large.
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
-- 📋 [PASS-59-693] **AI calls tell a provider outage apart from an empty answer (bug, LOW).**
+- ✅ [PASS-59-693] **AI calls tell a provider outage apart from an empty answer (bug, LOW).**
   scraper/scrape_ai.py _call_* and _post_to_ai return None for both; get_game_details(raise_on_failure=True) raises on both. Noted by Batch 11 (PASS-59-408 A09a#2).
+  Shipped 2026-12-09 in Batch 13 (d22a679a): _post_to_ai records an
+  outage (no reply or 5xx) per thread; get_game_details raises only on
+  that, an empty answer returns None.
   **Layman:** An AI answer that is empty, such as a safety block, counts as the provider being down, so a few such answers can make RetroDB skip the AI for two minutes.
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
-- 📋 [PASS-59-694] **TheGamesDB, MobyGames and ScreenScraper searches raise on outage so their breakers can open (bug, MEDIUM).**
+- ✅ [PASS-59-694] **TheGamesDB, MobyGames and ScreenScraper searches raise on outage so their breakers can open (bug, MEDIUM).**
   Check whether scrape_thegamesdb, scrape_mobygames and scrape_screenscraper search functions return [] on transport or HTTP failure; if so, raise as IGDB and RAWG now do (Batch 11, A09a#2), keeping [] for not found and for service_limits stops.
+  Shipped 2026-12-09 in Batch 13 (d22a679a): TGDB, MobyGames and
+  ScreenScraper searches raise base_scraper.SourceDown on no reply or a
+  server error; MobyGames fallback queues catch-up first; searched_empty
+  notes every source unless stopped. Follow-up: PASS-59-704.
   **Layman:** When TheGamesDB, MobyGames or ScreenScraper is down, a bulk scrape may keep asking it for every game, as IGDB and RAWG used to.
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
@@ -10115,6 +10134,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** In German, the Analytics page is slightly wider than a phone screen because of its Refresh button.
   Kind: fix.
   Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-704] **ScreenScraper search counts a too-large reply as the service being down (bug, LOW).**
+  scraper/scrape_screenscraper.py _ss_request returns None both for no
+  reply and for a 200 reply over MAX_API_RESPONSE_BYTES; _search_once
+  now raises SourceDown for any None that is not a service_limits stop,
+  so five oversized replies in a row would open the breaker. Have
+  _ss_request tell the two apart. Noted by Batch 13 (PASS-59-694).
+  **Layman:** A ScreenScraper answer that is too big to read counts as ScreenScraper being down, so a run of them could make RetroDB skip it for two minutes.
+  Kind: review-fix.
+  Source: Batch 13 fixes, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
