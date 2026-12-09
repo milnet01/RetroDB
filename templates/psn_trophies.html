@@ -234,7 +234,7 @@
             <h2 id="syncModalTitle">🔄 {{ _('Syncing PSN Trophies') }}</h2>
         </div>
         <div class="modal-body">
-            <p id="syncStatus">{{ _('Connecting to PlayStation Network...') }}</p>
+            <p id="syncStatus" role="status" aria-live="polite">{{ _('Connecting to PlayStation Network...') }}</p>
             <p id="syncCurrentGame" style="font-size: 0.85rem; color: var(--primary-cyan); margin: 8px 0; min-height: 1.2em;"></p>
             <div class="progress-bar" style="margin-top: 15px;">
                 <div class="progress-fill" id="syncProgress" style="width: 0%"></div>
@@ -257,7 +257,7 @@
             <h2 id="bulkRefreshModalTitle">🔄 {{ _('Bulk Trophy Refresh') }}</h2>
         </div>
         <div class="modal-body">
-            <p id="bulkRefreshStatus">{{ _('Starting bulk refresh...') }}</p>
+            <p id="bulkRefreshStatus" role="status" aria-live="polite">{{ _('Starting bulk refresh...') }}</p>
             <p class="bulk-current-game" id="bulkCurrentGame" style="font-size: 0.9rem; color: var(--primary-cyan); margin: 10px 0;">--</p>
 
             <div class="progress-bar" style="margin: 15px 0;">
@@ -1041,7 +1041,10 @@ const PSNTrophyController = (function() {
 
     function clearLetterJump() {
         delete filters.letter;
-        document.querySelectorAll('.alphabet-btn.active').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.alphabet-btn.active').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
     }
 
     function setupAlphabetNav() {
@@ -1090,19 +1093,25 @@ const PSNTrophyController = (function() {
             }
             if (letterSet.size > 0 && !letterSet.has(letter)) {
                 btn.classList.add('disabled');
+                btn.disabled = true;
             }
+            btn.setAttribute('aria-pressed', 'false');
 
             btn.addEventListener('click', () => {
                 if (btn.classList.contains('disabled')) return;
 
                 // Toggle: clicking active letter deselects it
                 const wasActive = btn.classList.contains('active');
-                nav.querySelectorAll('.alphabet-btn.active').forEach(b => b.classList.remove('active'));
+                nav.querySelectorAll('.alphabet-btn.active').forEach(b => {
+                    b.classList.remove('active');
+                    b.setAttribute('aria-pressed', 'false');
+                });
 
                 if (wasActive) {
                     delete filters.letter;
                 } else {
                     btn.classList.add('active');
+                    btn.setAttribute('aria-pressed', 'true');
                     filters.letter = letter;
                 }
                 resetAndFetch();
@@ -1760,7 +1769,7 @@ async function pollBulkRefreshStatus() {
         document.getElementById('bulkCurrentGame').textContent = data.current_game || 'Processing...';
         document.getElementById('bulkProgressFill').style.width = data.percent + '%';
         document.getElementById('bulkProgressText').textContent = formatNumber(data.processed || 0) + ' / ' + formatNumber(data.total);
-        document.getElementById('bulkSuccessLive').textContent = formatNumber(data.success || 0);
+        document.getElementById('bulkSuccessLive').textContent = formatNumber(data.success_count || 0);
         document.getElementById('bulkFailedLive').textContent = formatNumber(data.failed || 0);
         document.getElementById('bulkSkippedLive').textContent = formatNumber(data.skipped || 0);
 

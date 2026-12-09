@@ -318,7 +318,9 @@ class MuseumGenerateJob:
                 prompt = _build_museum_prompt(system_name, specs)
 
                 try:
-                    raw_text = call_fn(prompt, api_key, model, **call_kwargs)
+                    raw_text, top_games = with_top_games(
+                        conn, system_id, system_name, call_fn, api_key, model, call_kwargs,
+                        lambda p=prompt: call_fn(p, api_key, model, **call_kwargs))
                     if not raw_text:
                         logger.warning(f"Museum: Empty AI response for {system_name}")
                         with self._lock:
@@ -339,12 +341,7 @@ class MuseumGenerateJob:
                         shutdown_requested.wait(1.5)
                         continue
 
-                    # Generate top games separately
-                    top_games_json = self._generate_top_games(
-                        system_id, system_name, call_fn, api_key, model, conn, call_kwargs
-                    )
-
-                    save_museum_content(conn, system_id, history, summary, top_games_json,
+                    save_museum_content(conn, system_id, history, summary, top_games,
                                         provider, clean_museum_facts(data))
                     conn.commit()
 
@@ -383,67 +380,79 @@ class MuseumGenerateJob:
                 except Exception:
                     pass
 
-    def _generate_top_games(self, system_id, system_name, call_fn, api_key, model, conn, call_kwargs=None):
-        """Generate AI-suggested top 10 games, supplementing DB critic_score data.
 
-        Returns:
-            JSON string of top games array.
-        """
-        c = conn.cursor()
+def top_games_db(conn, system_id):
+    """The system's ten best critic-scored games."""
+    return conn.execute("""
+        SELECT title, critic_score FROM games
+        WHERE system_id = ? AND critic_score IS NOT NULL AND critic_score > 0
+        ORDER BY critic_score DESC
+        LIMIT 10
+    """, (system_id,)).fetchall()
 
-        # Get top-scored games from DB
-        db_games = c.execute("""
-            SELECT title, critic_score FROM games
-            WHERE system_id = ? AND critic_score IS NOT NULL AND critic_score > 0
-            ORDER BY critic_score DESC
-            LIMIT 10
-        """, (system_id,)).fetchall()
 
-        existing_titles = [g['title'] for g in db_games]
+def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=None):
+    """The top-ten list as JSON: the DB's games, then the AI's to fill it.
+    Touches no database, so it can run in a thread."""
+    existing_titles = [g['title'] for g in db_games]
 
-        if len(existing_titles) >= 10:
-            # Already have 10 scored games — use DB data
-            top_games = [
-                {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
-                for i, g in enumerate(db_games)
-            ]
-            return json.dumps(top_games)
-
-        # Need AI to fill remaining spots
-        prompt = _build_top_games_prompt(system_name, existing_titles)
-
-        try:
-            raw_text = call_fn(prompt, api_key, model, **(call_kwargs or {}))
-            if raw_text:
-                ai_data = _parse_museum_response(raw_text)
-                ai_games = ai_data.get('top_games', [])
-
-                # Combine: DB games first, then AI suggestions
-                top_games = [
-                    {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
-                    for i, g in enumerate(db_games)
-                ]
-
-                rank = len(top_games) + 1
-                for ag in ai_games:
-                    if rank > 10:
-                        break
-                    title = ag.get('title', '') if isinstance(ag, dict) else str(ag)
-                    if title and title not in existing_titles:
-                        top_games.append({'title': title, 'rank': rank, 'source': 'ai'})
-                        existing_titles.append(title)
-                        rank += 1
-
-                return json.dumps(top_games)
-        except Exception as e:
-            logger.warning(f"Museum: Top games AI error for {system_name}: {e}")
-
-        # Fallback: just return DB games
+    if len(existing_titles) >= 10:
+        # Already have 10 scored games — use DB data
         top_games = [
             {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
             for i, g in enumerate(db_games)
         ]
-        return json.dumps(top_games) if top_games else '[]'
+        return json.dumps(top_games)
+
+    # Need AI to fill remaining spots
+    prompt = _build_top_games_prompt(system_name, existing_titles)
+
+    try:
+        raw_text = call_fn(prompt, api_key, model, **(call_kwargs or {}))
+        if raw_text:
+            ai_data = _parse_museum_response(raw_text)
+            ai_games = ai_data.get('top_games', [])
+
+            # Combine: DB games first, then AI suggestions
+            top_games = [
+                {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
+                for i, g in enumerate(db_games)
+            ]
+
+            rank = len(top_games) + 1
+            for ag in ai_games:
+                if rank > 10:
+                    break
+                title = ag.get('title', '') if isinstance(ag, dict) else str(ag)
+                if title and title not in existing_titles:
+                    top_games.append({'title': title, 'rank': rank, 'source': 'ai'})
+                    existing_titles.append(title)
+                    rank += 1
+
+            return json.dumps(top_games)
+    except Exception as e:
+        logger.warning(f"Museum: Top games AI error for {system_name}: {e}")
+
+    # Fallback: just return DB games
+    top_games = [
+        {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
+        for i, g in enumerate(db_games)
+    ]
+    return json.dumps(top_games) if top_games else '[]'
+
+
+def with_top_games(conn, system_id, system_name, call_fn, api_key, model, call_kwargs, main):
+    """(main(), top-games JSON). When the list needs the AI, that call runs
+    beside `main` (the history call) instead of after it (PASS-59-393)."""
+    from concurrent.futures import ThreadPoolExecutor
+    db_games = top_games_db(conn, system_id)
+    if len(db_games) >= 10:
+        return main(), top_games_json(db_games, system_name, call_fn, api_key, model,
+                                      call_kwargs)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        top = pool.submit(top_games_json, db_games, system_name, call_fn, api_key,
+                          model, call_kwargs)
+        return main(), top.result()
 
 
 # PASS-59-181 — the console facts, asked for in the full prompt and alone.

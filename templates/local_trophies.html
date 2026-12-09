@@ -172,7 +172,7 @@
             <h2 id="scanModalTitle">🔍 {{ _('Scanning Trophies') }}</h2>
         </div>
         <div class="modal-body">
-            <p id="scanStatus">{{ _('Scanning trophy folders...') }}</p>
+            <p id="scanStatus" role="status" aria-live="polite">{{ _('Scanning trophy folders...') }}</p>
             <div class="progress-bar" style="margin-top: 15px;">
                 <div class="progress-fill" id="scanProgress" style="width: 0%"></div>
             </div>

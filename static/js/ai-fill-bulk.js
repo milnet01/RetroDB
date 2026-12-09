@@ -114,6 +114,7 @@
                 // slowly, and give up after several misses (PASS-59-277).
                 runStatus.textContent = failMessage(err, t('Could not read the run status.'));
                 if (++pollMisses < 10) pollTimer = setTimeout(poll, 5000);
+                else runBtn.disabled = false;
             }
         }
 

@@ -155,32 +155,43 @@ const RASync = {
 
         try {
             const data = await API.get('/api/achievements/sync-status');
+            this.pollFailures = 0;
 
             if (data.running && !data.completed) {
                 if (btn) {
-                    btn.innerHTML = `<span class="btn-icon">🔄</span> ${formatNumber(data.processed || 0)} / ${formatNumber(data.total || 0)}`;
+                    btn.innerHTML = `<span class="btn-icon">🔄</span> ${formatNumber(data.current || 0)} / ${formatNumber(data.total || 0)}`;
                 }
                 if (statusEl) {
-                    statusEl.textContent = t('Syncing: {processed} / {total}', {processed: formatNumber(data.processed || 0), total: formatNumber(data.total || 0)});
+                    statusEl.textContent = t('Syncing: {processed} / {total}', {processed: formatNumber(data.current || 0), total: formatNumber(data.total || 0)});
                 }
 
                 // Continue polling
                 this.pollTimeout = setTimeout(() => this.pollStatus(options), 2000);
             } else if (data.completed) {
+                const failed = !!data.error;
+                const cancelled = !failed && !!data.cancelled;
+                const icon = failed ? '❌' : (cancelled ? '⏹️' : '✅');
+                const label = failed ? t('Sync failed') : (cancelled ? t('Sync cancelled') : t('Complete!'));
                 if (btn) {
-                    btn.innerHTML = '<span class="btn-icon">✅</span> ' + t('Complete!');
+                    btn.innerHTML = `<span class="btn-icon">${icon}</span> ${label}`;
                     btn.disabled = false;
                     setTimeout(() => {
                         btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
                     }, 3000);
                 }
                 if (statusEl) {
-                    statusEl.textContent = t('Just synced');
+                    statusEl.textContent = failed ? t('Sync failed') : (cancelled ? t('Sync cancelled') : t('Just synced'));
                 }
                 this.isLoading = false;
 
                 if (typeof showNotification === 'function') {
-                    showNotification(t('Sync complete! Refresh page to see updated progress.'), 'success');
+                    if (failed) {
+                        showNotification(data.error || t('Sync failed'), 'error');
+                    } else if (cancelled) {
+                        showNotification(t('Sync cancelled'), 'info');
+                    } else {
+                        showNotification(t('Sync complete! Refresh page to see updated progress.'), 'success');
+                    }
                 }
             } else {
                 // Not running
@@ -192,6 +203,20 @@ const RASync = {
             }
         } catch (error) {
             console.error('Error polling sync status:', error);
+            this.pollFailures = (this.pollFailures || 0) + 1;
+            if (this.pollFailures < 5) {
+                this.pollTimeout = setTimeout(() => this.pollStatus(options), 2000);
+            } else {
+                this.pollFailures = 0;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
+                }
+                this.isLoading = false;
+                if (typeof showNotification === 'function') {
+                    showNotification(t('Lost contact with the sync. Check the sync status and try again.'), 'error');
+                }
+            }
         }
     },
 

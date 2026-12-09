@@ -136,6 +136,7 @@
         this.renderResult(st.last_result);
 
         clearTimeout(this.pollTimer);
+        this.downloading = job.state === 'downloading';
         if (job.state === 'downloading') {
             this.pollTimer = setTimeout(() => this.refresh(), 1000);
         }
@@ -170,7 +171,15 @@
     Card.prototype.refresh = async function () {
         try {
             this.render(await API.get('/api/updates/status'));
+            this.refreshFailures = 0;
         } catch (err) {
+            this.refreshFailures = (this.refreshFailures || 0) + 1;
+            // A download goes on without the page: keep asking a few times.
+            if (this.downloading && this.refreshFailures < 5) {
+                this.pollTimer = setTimeout(() => this.refresh(), 3000);
+                return;
+            }
+            this.downloading = false;
             showNotification(t('Could not check for updates.'), 'error');
         }
     };

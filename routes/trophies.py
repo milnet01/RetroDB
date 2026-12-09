@@ -403,20 +403,35 @@ def get_trophy_data(trophy_path=None):
 _PS_FOLDERS_SQL = "('ps3', 'ps4', 'ps5', 'psvita', 'psx', 'ps2')"
 
 
-def _ps_match_candidates():
-    """Every PlayStation-family game with its cleaned title, read once.
+class _PsCandidates:
+    """The PlayStation-family games with their cleaned titles, read once,
+    and the exact-title lookups built once (PASS-59-392)."""
 
-    `find_matching_game` runs once per trophy set on /trophies; reading and
-    re-cleaning the PlayStation games inside it cost two full queries and
-    every title cleaned twice per set.
+    def __init__(self, rows):
+        self.rows = [(row, _clean_title_for_matching(row['title'])) for row in rows]
+        self.ps3_exact, self.any_exact = {}, {}
+        for game, clean in self.rows:
+            # The first row with a title wins, as the old linear scans did.
+            self.any_exact.setdefault(clean, game)
+            if game['folder'] == 'ps3':
+                self.ps3_exact.setdefault(clean, game)
+        self.titles = [(i, game['title']) for i, (game, _c) in enumerate(self.rows)]
+
+
+def _ps_match_candidates(full=False):
+    """Every PlayStation-family game, read once for many matches.
+
+    The list page needs only the card's columns; one game's page (`full`)
+    reads the whole row.
     """
+    columns = 'g.*' if full else 'g.id, g.title, g.boxart'
     rows = query(f"""
-        SELECT g.*, s.name AS system_name, s.folder
+        SELECT {columns}, s.name AS system_name, s.folder
         FROM games g
         JOIN systems s ON g.system_id = s.id
         WHERE s.folder IN {_PS_FOLDERS_SQL}
     """)
-    return [(row, _clean_title_for_matching(row['title'])) for row in rows]
+    return _PsCandidates(rows)
 
 
 def find_matching_game(trophy_title, candidates=None):
@@ -440,23 +455,17 @@ def find_matching_game(trophy_title, candidates=None):
     clean_title = _clean_title_for_matching(search_title)
 
     if candidates is None:
-        candidates = _ps_match_candidates()
+        candidates = _ps_match_candidates(full=True)
 
-    # Pass 1: Exact cleaned match on PS3 only
-    for game, db_clean in candidates:
-        if game['folder'] == 'ps3' and db_clean == clean_title:
-            return dict(game)
-
-    # Pass 2: Exact cleaned match across all PlayStation systems
-    for game, db_clean in candidates:
-        if db_clean == clean_title:
-            return dict(game)
+    # Pass 1: exact cleaned match on PS3; Pass 2: on any PlayStation system.
+    game = candidates.ps3_exact.get(clean_title) or candidates.any_exact.get(clean_title)
+    if game is not None:
+        return dict(game)
 
     # Pass 3: a numbered title plus a subtitle; never a loose substring,
     # which took "Doom" for "Doom Eternal" (PASS-59-241).
-    hit = _title_plus_subtitle(search_title, [(i, game['title'])
-                                              for i, (game, _c) in enumerate(candidates)])
-    return dict(candidates[hit][0]) if hit is not None else None
+    hit = _title_plus_subtitle(search_title, candidates.titles)
+    return dict(candidates.rows[hit][0]) if hit is not None else None
 
 
 @bp.route('/trophies')
@@ -477,7 +486,7 @@ def trophies():
     
     # Match trophy sets with RetroDB games
     games_data = {}
-    candidates = _ps_match_candidates() if trophy_sets else []
+    candidates = _ps_match_candidates() if trophy_sets else None
     for npwr_id, ts in trophy_sets.items():
         game = find_matching_game(ts.title, candidates)
         games_data[npwr_id] = game
@@ -1289,9 +1298,10 @@ def _run_psn_full_sync(psnawp, user_id):
 
                     _upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id)
 
-                    # Batch commit every 25 games instead of per-game
-                    if (i + 1) % 25 == 0:
-                        _commit_with_retry(conn)
+                    # Commit before the icon download: holding the write lock
+                    # across downloads made other saves fail with "database
+                    # is locked" during a first sync (PASS-59-381).
+                    _commit_with_retry(conn)
 
                     # Download game icon
                     if icon_url:
@@ -1404,8 +1414,7 @@ def api_psn_sync_game(npwr_id):
                 platform = ?,
                 icon_url = COALESCE(?, icon_url),
                 {count_sets},
-                last_updated = datetime('now'),
-                trophies_synced = 1
+                last_updated = datetime('now')
             WHERE npwr_id = ? AND user_id = ?
         """, (
             target_title.title_name,
@@ -1599,6 +1608,9 @@ def api_psn_sync_game(npwr_id):
                             earned_date = excluded.earned_date
                     """, trophy_rows)
             trophies_synced = len(trophy_rows)
+            # Marked synced only once the trophies are saved (PASS-59-381).
+            execute("UPDATE psn_games SET trophies_synced = 1 "
+                    "WHERE npwr_id = ? AND user_id = ?", (npwr_id, user_id))
 
             # Update first and last trophy dates if we found any
             if first_trophy_date or last_trophy_date:
@@ -1613,8 +1625,11 @@ def api_psn_sync_game(npwr_id):
             logger.warning(f"Could not sync individual trophies for {npwr_id}: {te}")
             import traceback
             logger.warning(f"Trophy sync traceback: {traceback.format_exc()}")
-            # Continue anyway - game counts are updated
-        
+            # The counts are saved, but the trophies are not: say so, and
+            # leave the game unmarked so it is synced again (PASS-59-381).
+            return error(_('Trophy counts were updated, but the trophy list '
+                           'could not be fetched from PlayStation. Try again later.'), 502)
+
         return success(
             progress=progress,
             earned=total_earned,
@@ -1954,7 +1969,10 @@ def api_psn_bulk_refresh_status():
         status['current_npwr'] = None
         # The error can quote the owner's PSN sign-in failure (PASS-59-240).
         status['error'] = None
-    return jsonify({'success': True, **status})
+    # `success` is the reply flag; the job's success count goes out as
+    # `success_count` (PASS-59-431).
+    status['success_count'] = status.pop('success', 0)
+    return jsonify({**status, 'success': True})
 
 
 # The three control routes pass the caller's id so the job can refuse a

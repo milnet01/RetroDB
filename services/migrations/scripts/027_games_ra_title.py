@@ -59,7 +59,10 @@ def apply(conn):
           AND (ra_achievement_count IS NOT NULL OR ra_points IS NOT NULL)
     """)
 
-    if groups and _table_exists(cursor, 'job_queue'):
+    # A re-run must not queue a second refresh (PASS-59-386).
+    if groups and _table_exists(cursor, 'job_queue') and not cursor.execute(
+            "SELECT 1 FROM job_queue WHERE job_type = 'ra_refresh' "
+            "AND status IN ('queued', 'running', 'resuming')").fetchone():
         now = datetime.now(timezone.utc).isoformat()
         cursor.execute(
             "INSERT INTO job_queue (job_type, status, progress, created_at, updated_at) "

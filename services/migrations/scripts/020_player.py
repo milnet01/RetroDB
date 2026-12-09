@@ -19,6 +19,10 @@ def apply(conn):
         return
     _add_column_if_missing(cursor, 'emulators', 'is_player',
                            'INTEGER NOT NULL DEFAULT 0')
+    # Migration 022 renames the row, so a re-run checks is_player, not the
+    # name, or it would add a second player (PASS-59-386).
+    if cursor.execute("SELECT 1 FROM emulators WHERE is_player = 1").fetchone():
+        return
     cursor.execute("""
         INSERT OR IGNORE INTO emulators
             (name, binary_name, args_template, is_retroarch, is_player,

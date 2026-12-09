@@ -65,7 +65,9 @@ def _make_db(path):
             steam_app_id TEXT, xbox_title_id TEXT, scrape_history TEXT
         );
         CREATE TABLE game_achievement_progress (game_id INTEGER, user_id INTEGER,
-                                                source TEXT, last_synced TEXT);
+                                                source TEXT, last_synced TEXT,
+                                                earned_achievements INTEGER,
+                                                total_achievements INTEGER);
         CREATE TABLE psn_games (id INTEGER PRIMARY KEY, title TEXT,
                                 npwr_id TEXT, user_id INTEGER);
         CREATE TABLE user_settings (user_id INTEGER, psn_npsso TEXT);
@@ -193,6 +195,7 @@ def _drive_xbox(env):
     env.patch(mod)
     env.monkeypatch.setattr(
         xbox, 'load_tokens', lambda *_a: {'api_key': 'k', 'xuid': 'x'})
+    env.monkeypatch.setattr(xbox, 'get_title_history', lambda _key: None)
 
     def _ach(_key, _xuid, title_id, xbox360=False):
         env.state['processed'].append(f"G{title_id}")

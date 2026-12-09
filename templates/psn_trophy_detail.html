@@ -369,7 +369,7 @@
                                      data-on-error-final-src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}">
                                 <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
                                      class="trophy-type-badge"
-                                     alt="{{ trophy.trophy_type }}"
+                                     alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                      data-on-error="hide">
                             </div>
                             <div class="trophy-item-info">
@@ -397,12 +397,12 @@
                             {% if trophy.icon_url %}
                             <img src="{{ trophy.icon_url }}" alt="{{ trophy.name }}">
                             {% else %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ trophy.trophy_type }}"
+                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                  data-on-error="src" data-on-error-src="{{ url_for('static', filename='images/trophies/default_trophy.png') }}">
                             {% endif %}
                             <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
                                  class="trophy-type-badge"
-                                 alt="{{ trophy.trophy_type }}"
+                                 alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                  data-on-error="hide">
                         </div>
                         <div class="trophy-item-info">
@@ -455,7 +455,7 @@
                                      data-on-error-final-src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}">
                                 <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
                                      class="trophy-type-badge"
-                                     alt="{{ trophy.trophy_type }}"
+                                     alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                      data-on-error="hide">
                             </div>
                             <div class="trophy-item-info">
@@ -480,12 +480,12 @@
                             {% if trophy.icon_url %}
                             <img src="{{ trophy.icon_url }}" alt="{{ trophy.name }}">
                             {% else %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ trophy.trophy_type }}"
+                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                  data-on-error="src" data-on-error-src="{{ url_for('static', filename='images/trophies/default_trophy.png') }}">
                             {% endif %}
                             <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
                                  class="trophy-type-badge"
-                                 alt="{{ trophy.trophy_type }}"
+                                 alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
                                  data-on-error="hide">
                         </div>
                         <div class="trophy-item-info">
@@ -773,8 +773,14 @@ async function refreshTrophies() {
 // Saves to linked RetroDB game (shared data source)
 const linkedGameId = {{ game.id if game else 'null' }};
 
+// The linked game's console folder, else the trophy set's own platform
+// (the same map the PSN sync uses), so the search does not fall back to ps4.
+const psnSystemFolder = {{ ((game.system_folder if game and game.system_folder else {'PS3': 'ps3', 'PS4': 'ps4', 'PS5': 'ps5', 'PSVITA': 'psvita', 'PS VITA': 'psvita'}.get((psn_game.platform or '')|upper, '')))|tojson }};
+
 const psnHltbCtx = {
     name: 'psn',
+    gameId: linkedGameId,
+    systemFolder: psnSystemFolder,
     searchInputId: 'hltbSearchQuery',
     lookupBtnId: 'hltbLookupBtn',
     pendingDivId: 'hltbPending',
@@ -902,7 +908,7 @@ async function searchGamesForLink() {
                 : `<div class="link-result-thumb" style="display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">🎮</div>`;
 
             html += `
-                <div class="link-result-item" data-link-game data-game-id="${escAttr(game.id)}" data-game-title="${escAttr(game.title)}" data-game-system="${escAttr(game.system)}">
+                <div class="link-result-item" role="button" tabindex="0" data-link-game data-game-id="${escAttr(game.id)}" data-game-title="${escAttr(game.title)}" data-game-system="${escAttr(game.system)}">
                     ${thumbHtml}
                     <div class="link-result-info">
                         <div class="link-result-title">${esc(game.title)}</div>
@@ -914,11 +920,18 @@ async function searchGamesForLink() {
         // Wire data-* link handlers — closes over real JS values, no string
         // concat into HTML attribute contexts.
         resultsDiv.querySelectorAll('[data-link-game]').forEach((row) => {
-            row.addEventListener('click', () => {
+            const activate = () => {
                 const id = parseInt(row.dataset.gameId, 10);
                 const title = row.dataset.gameTitle || '';
                 const system = row.dataset.gameSystem || '';
                 linkGame(id, title, system);
+            };
+            row.addEventListener('click', activate);
+            row.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    activate();
+                }
             });
         });
 

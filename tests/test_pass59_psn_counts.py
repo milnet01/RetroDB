@@ -49,7 +49,12 @@ def _row(conn):
 
 def _sync_one(monkeypatch, admin_test_client, title):
     import routes.trophies as trophies
-    fake = SimpleNamespace(me=lambda: SimpleNamespace(trophy_titles=lambda: [title]))
+    # The single sync now needs a platform to fetch the trophy list
+    # (PASS-59-381); the shared _title has none, for the bulk-refresh tests.
+    title.title_platform = frozenset({'PS4'})
+    me = SimpleNamespace(trophy_titles=lambda: [title], trophies=lambda **_k: [],
+                         trophy_groups_summary=lambda *a, **k: SimpleNamespace())
+    fake = SimpleNamespace(me=lambda: me)
     monkeypatch.setattr(trophies, 'get_psn_client', lambda: (fake, None))
     client, csrf = admin_test_client()
     return client.post(f'/api/psn/sync/{NPWR}', headers={'X-CSRF-Token': csrf})

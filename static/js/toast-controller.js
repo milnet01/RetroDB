@@ -1028,7 +1028,7 @@ const UnifiedToastController = {
         } else if (type === 'psn-refresh' || type === 'ai-fill') {
             statsHTML = `
                 <div class="toast-stats">
-                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(data.success)}</span></span>
+                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(this.successCount(data))}</span></span>
                     <span class="stat failed">${si.f} <span class="stat-value" data-stat="failed">${fmt(data.failed)}</span></span>
                     <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
                 </div>
@@ -1110,7 +1110,7 @@ const UnifiedToastController = {
      */
     updateActiveToastContent(toast, type, config, data) {
         // Create signature of current state to skip unnecessary updates
-        const stateSignature = `${type}-${data.paused}-${data.completed}-${data.percent}-${data.current}-${data.total}-${data.current_game || ''}-${data.current_system || ''}-${data.system_name || ''}-${data.current_file || ''}-${data.current_type || ''}-${data.current_npwr || ''}-${data.success}-${data.failed}-${data.skipped}-${data.upscaled || 0}-${data.downscaled || 0}`;
+        const stateSignature = `${type}-${data.paused}-${data.completed}-${data.percent}-${data.current}-${data.total}-${data.current_game || ''}-${data.current_system || ''}-${data.system_name || ''}-${data.current_file || ''}-${data.current_type || ''}-${data.current_npwr || ''}-${this.successCount(data)}-${data.failed}-${data.skipped}-${data.upscaled || 0}-${data.downscaled || 0}`;
         if (toast.dataset.lastState === stateSignature) {
             return;  // Skip update - nothing changed
         }

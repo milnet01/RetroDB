@@ -116,7 +116,12 @@ def api_steam_sync_single(game_id):
         return error(_('Game not found or not a Steam game'), 404)
 
     result = get_player_achievements(steam_api_key, steam_id, game['steam_app_id'])
+    # None is a failed request or a private profile; a game with none comes
+    # back marked no_stats (PASS-59-381).
     if result is None:
+        return error(_('Could not get achievements from Steam. Try again later, '
+                       'and check that your game details are public.'), 502)
+    if result.get('no_stats'):
         return success(message=_('Game has no achievements'), earned=0, total=0)
 
     conn = None

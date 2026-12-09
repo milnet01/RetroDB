@@ -85,7 +85,10 @@ def _rebuild_game_achievement_progress(cursor, admin_id):
     """)
     cursor.execute(
         f"INSERT INTO game_achievement_progress_new ({insert_cols}) "
-        f"SELECT {select_cols}, ? FROM game_achievement_progress",
+        f"SELECT {select_cols}, ? FROM game_achievement_progress "
+        # Rows of deleted games would fail the FK check below on every
+        # start-up; they are dropped (PASS-59-386).
+        f"WHERE game_id IN (SELECT id FROM games)",
         (admin_id,),
     )
     cursor.execute("DROP TABLE game_achievement_progress")
@@ -118,7 +121,10 @@ def _rebuild_steam_achievements(cursor, admin_id):
     select_cols, insert_cols = _copy_columns(cursor, 'steam_achievements')
     cursor.execute(
         f"INSERT INTO steam_achievements_new ({insert_cols}) "
-        f"SELECT {select_cols}, ? FROM steam_achievements",
+        f"SELECT {select_cols}, ? FROM steam_achievements "
+        # Rows of deleted games would fail the FK check below on every
+        # start-up; they are dropped (PASS-59-386).
+        f"WHERE game_id IN (SELECT id FROM games)",
         (admin_id,),
     )
     cursor.execute("DROP TABLE steam_achievements")
@@ -155,7 +161,10 @@ def _rebuild_xbox_achievements(cursor, admin_id):
     select_cols, insert_cols = _copy_columns(cursor, 'xbox_achievements')
     cursor.execute(
         f"INSERT INTO xbox_achievements_new ({insert_cols}) "
-        f"SELECT {select_cols}, ? FROM xbox_achievements",
+        f"SELECT {select_cols}, ? FROM xbox_achievements "
+        # Rows of deleted games would fail the FK check below on every
+        # start-up; they are dropped (PASS-59-386).
+        f"WHERE game_id IN (SELECT id FROM games)",
         (admin_id,),
     )
     cursor.execute("DROP TABLE xbox_achievements")

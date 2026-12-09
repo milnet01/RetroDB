@@ -314,7 +314,7 @@ class TestMuseumRouteTopGames:
             self, admin_test_client, monkeypatch):
         import routes.museum as museum_route
         import scraper.scrape_ai as scrape_ai
-        from services.jobs.museum import MuseumGenerateJob
+        import services.jobs.museum as museum_job
 
         conn = sqlite3.connect(':memory:', check_same_thread=False)
         conn.row_factory = sqlite3.Row
@@ -337,16 +337,39 @@ class TestMuseumRouteTopGames:
         sentinel = json.dumps([{'title': 'Shared', 'rank': 1, 'source': 'ai'}])
         calls = []
 
-        def _shared(self, system_id, system_name, call_fn, api_key, model, c, call_kwargs=None):
-            calls.append(system_id)
+        def _shared(db_games, system_name, call_fn, api_key, model, call_kwargs=None):
+            calls.append(system_name)
             return sentinel
 
-        monkeypatch.setattr(MuseumGenerateJob, '_generate_top_games', _shared)
+        monkeypatch.setattr(museum_job, 'top_games_json', _shared)
 
         client, csrf = admin_test_client()
         resp = client.post('/api/museum/generate/7', headers={'X-CSRF-Token': csrf})
         assert resp.status_code == 200, resp.get_data(as_text=True)
-        assert calls == [7]
+        assert calls == ['Console']
         stored = conn.execute(
             "SELECT top_games FROM system_museum WHERE system_id = 7").fetchone()[0]
         assert stored == sentinel
+
+
+def test_museum_ai_calls_run_side_by_side():
+    """PASS-59-393: the top-games call runs while the history call waits."""
+    import threading
+    from services.jobs.museum import with_top_games
+    conn = sqlite3.connect(':memory:')
+    conn.row_factory = sqlite3.Row
+    conn.execute("CREATE TABLE games (title TEXT, system_id INTEGER, critic_score INTEGER)")
+    top_started = threading.Event()
+
+    def call_fn(prompt, *_a, **_k):
+        top_started.set()
+        return json.dumps({'top_games': [{'title': 'AI Pick'}]})
+
+    def history():
+        # Returns only once the top-games call has begun beside it.
+        assert top_started.wait(5)
+        return 'history'
+
+    main, top = with_top_games(conn, 1, 'Console', call_fn, 'k', 'm', {}, history)
+    assert main == 'history'
+    assert json.loads(top)[0]['title'] == 'AI Pick'

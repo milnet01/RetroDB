@@ -88,7 +88,8 @@ def get_player_achievements(api_key, steam_id, app_id):
         app_id: Steam app ID
 
     Returns:
-        dict: {achievements: [...], total: int, earned: int} or None on error
+        dict: {achievements: [...], total: int, earned: int}; with no_stats
+        True for a game that has no achievements. None on error
     """
     try:
         resp = http_get(f'{BASE_URL}/ISteamUserStats/GetPlayerAchievements/v1/', params={
@@ -101,7 +102,17 @@ def get_player_achievements(api_key, steam_id, app_id):
             return None
 
         if resp.status_code == 400:
-            # Game has no achievements or profile is private
+            # Steam answers 400 both for a game with no achievements ("no
+            # stats") and for a refused request; only the first is an
+            # answer (PASS-59-381).
+            try:
+                body = resp.json()
+            except ValueError:
+                body = None
+            stats = (body.get('playerstats') if isinstance(body, dict) else None) or {}
+            if 'no stats' in str(stats.get('error', '')).lower():
+                return {'achievements': [], 'total': 0, 'earned': 0,
+                        'game_name': '', 'no_stats': True}
             return None
 
         resp.raise_for_status()

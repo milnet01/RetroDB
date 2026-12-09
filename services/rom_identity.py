@@ -22,13 +22,14 @@ _NOT_THE_GAME = ('/', '.txt', '.nfo', '.diz')
 _NO_USEFUL_CRC = {'.chd', '.rvz', '.wux', '.m3u', '.ps3', '.ps4', '.7z'}
 
 
-def file_identity(rom_path):
-    """{'name', 'size', 'crc'} of the game inside rom_path, or None."""
+def file_identity(rom_path, crc=True):
+    """{'name', 'size', 'crc'} of the game inside rom_path, or None. With
+    `crc` False a plain file is not read and its crc is None."""
     try:
         extension = os.path.splitext(rom_path)[1].lower()
         if not os.path.isfile(rom_path) or extension in _NO_USEFUL_CRC:
             return None
-        return _zip_identity(rom_path) if extension == '.zip' else _plain_identity(rom_path)
+        return _zip_identity(rom_path) if extension == '.zip' else _plain_identity(rom_path, crc)
     except (OSError, ValueError, zipfile.BadZipFile) as e:
         logger.debug(f"Could not read {rom_path}: {e}")
         return None
@@ -38,7 +39,8 @@ def file_md5(rom_path, limit=MAX_MD5_FILE):
     """MD5 of the game inside rom_path, which means reading all of it, or None.
     Over `limit` bytes gives None. Nothing is written to disk."""
     try:
-        identity = file_identity(rom_path)
+        # No CRC: it read the whole file once more for nothing (PASS-59-393).
+        identity = file_identity(rom_path, crc=False)
         if not identity or identity['size'] > limit:
             return None
         digest = hashlib.md5(usedforsecurity=False)
@@ -69,10 +71,12 @@ def _zip_identity(rom_path):
             'crc': format(members[0].CRC, '08X')}
 
 
-def _plain_identity(rom_path):
+def _plain_identity(rom_path, want_crc=True):
     size = os.path.getsize(rom_path)
     if size > MAX_PLAIN_FILE:
         return None
+    if not want_crc:
+        return {'name': os.path.basename(rom_path), 'size': size, 'crc': None}
     crc = 0
     with open(rom_path, 'rb') as f:
         for chunk in iter(lambda: f.read(_READ_SIZE), b''):

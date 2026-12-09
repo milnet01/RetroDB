@@ -177,3 +177,103 @@ def test_011_populated_table_without_parents_raises_and_keeps_rows(tmp_path):
         ).fetchall() == [(1, 100)]
     finally:
         conn.close()
+
+
+# ---------------------------------------------------------------------------
+# PASS-59-386 — rows of deleted games no longer stop the upgrade; re-runs of
+# 020 and 027 add nothing
+# ---------------------------------------------------------------------------
+
+def test_009_drops_rows_of_deleted_games_instead_of_failing_every_boot(tmp_path):
+    conn = _open(str(tmp_path / 'm009o.db'))
+    try:
+        admin_id = _seed_admin(conn)
+        conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT)")
+        conn.execute("INSERT INTO games (id, title) VALUES (100, 'G')")
+        conn.execute("CREATE TABLE game_achievement_progress (id INTEGER PRIMARY KEY, "
+                     "game_id INTEGER NOT NULL UNIQUE, earned_achievements INTEGER)")
+        conn.execute("CREATE TABLE steam_achievements (id INTEGER PRIMARY KEY, "
+                     "game_id INTEGER NOT NULL, apiname TEXT NOT NULL, name TEXT NOT NULL)")
+        conn.execute("CREATE TABLE xbox_achievements (id INTEGER PRIMARY KEY, "
+                     "game_id INTEGER NOT NULL, achievement_id TEXT NOT NULL, "
+                     "name TEXT NOT NULL)")
+        for game_id in (100, 999):  # 999 was deleted long ago
+            conn.execute("INSERT INTO game_achievement_progress (game_id, "
+                         "earned_achievements) VALUES (?, 3)", (game_id,))
+            conn.execute("INSERT INTO steam_achievements (game_id, apiname, name) "
+                         "VALUES (?, 'A', 'A')", (game_id,))
+            conn.execute("INSERT INTO xbox_achievements (game_id, achievement_id, name) "
+                         "VALUES (?, '1', 'A')", (game_id,))
+        conn.commit()
+
+        _run(conn, '009_achievement_tables_user_id')
+
+        for table in ('game_achievement_progress', 'steam_achievements',
+                      'xbox_achievements'):
+            assert conn.execute(f"SELECT game_id, user_id FROM {table}").fetchall() == [
+                (100, admin_id)], table
+    finally:
+        conn.close()
+
+
+def test_007_clears_dead_links_and_drops_orphan_trophies(tmp_path):
+    conn = _open(str(tmp_path / 'm007o.db'))
+    try:
+        admin_id = _seed_admin(conn)
+        conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT)")
+        conn.execute("INSERT INTO games (id, title) VALUES (100, 'G')")
+        conn.execute("CREATE TABLE psn_games (id INTEGER PRIMARY KEY, "
+                     "npwr_id TEXT NOT NULL UNIQUE, title TEXT, linked_game_id INTEGER)")
+        conn.execute("CREATE TABLE psn_trophies (id INTEGER PRIMARY KEY, "
+                     "psn_game_id INTEGER NOT NULL, trophy_id INTEGER, name TEXT)")
+        conn.execute("INSERT INTO psn_games VALUES (1, 'NPWR1', 'Kept', 100), "
+                     "(2, 'NPWR2', 'Dead link', 999)")
+        conn.execute("INSERT INTO psn_trophies VALUES (1, 1, 0, 'A'), (2, 7, 0, 'Orphan')")
+        conn.commit()
+
+        _run(conn, '007_psn_user_id')
+
+        assert conn.execute("SELECT id, linked_game_id, user_id FROM psn_games "
+                            "ORDER BY id").fetchall() == [(1, 100, admin_id),
+                                                          (2, None, admin_id)]
+        assert conn.execute("SELECT psn_game_id FROM psn_trophies").fetchall() == [(1,)]
+    finally:
+        conn.close()
+
+
+def test_020_rerun_after_rename_adds_no_second_player(tmp_path):
+    conn = _open(str(tmp_path / 'm020.db'))
+    try:
+        conn.execute("CREATE TABLE emulators (id INTEGER PRIMARY KEY, name TEXT UNIQUE, "
+                     "binary_name TEXT, args_template TEXT NOT NULL, is_retroarch INTEGER, "
+                     "description TEXT, enabled INTEGER, created_at TEXT, updated_at TEXT)")
+        conn.commit()
+        _run(conn, '020_player')
+        conn.execute("UPDATE emulators SET name = 'Renamed' WHERE is_player = 1")
+        conn.commit()
+        _run(conn, '020_player')
+        assert conn.execute("SELECT COUNT(*) FROM emulators WHERE is_player = 1"
+                            ).fetchone()[0] == 1
+    finally:
+        conn.close()
+
+
+def test_027_rerun_queues_no_second_ra_refresh(tmp_path):
+    conn = _open(str(tmp_path / 'm027.db'))
+    try:
+        conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, system_id INTEGER, "
+                     "ra_game_id TEXT, title TEXT, has_retroachievements INTEGER, "
+                     "ra_achievement_count INTEGER, ra_points INTEGER)")
+        conn.execute("CREATE TABLE job_queue (id INTEGER PRIMARY KEY, job_type TEXT, "
+                     "status TEXT, progress TEXT, created_at TEXT, updated_at TEXT)")
+        conn.commit()
+        for _ in range(2):
+            # Two sequels sharing one link: the repair queues a refresh.
+            conn.execute("INSERT INTO games (system_id, ra_game_id, title) VALUES "
+                         "(1, '9', 'Game 2'), (1, '9', 'Game 3')")
+            conn.commit()
+            _run(conn, '027_games_ra_title')
+        assert conn.execute("SELECT COUNT(*) FROM job_queue WHERE job_type = 'ra_refresh'"
+                            ).fetchone()[0] == 1
+    finally:
+        conn.close()

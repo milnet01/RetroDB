@@ -263,6 +263,7 @@ def _xbox_sync_setup(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, 'persist_job_complete', lambda *_a, **_k: None)
     monkeypatch.setattr(mod, '_upsert_xbox_achievements', lambda *_a: 0)
     monkeypatch.setattr(scrape_xbox, 'load_tokens', lambda _uid: {'api_key': 'KEY', 'xuid': '9'})
+    monkeypatch.setattr(scrape_xbox, 'get_title_history', lambda _key: None)
     return mod
 
 
@@ -313,3 +314,39 @@ def test_a_game_openxbl_answers_nothing_for_still_waits_its_turn(tmp_path, monke
 
     assert job.get_status()['skipped'] == 4
     assert len(waits) == 4
+
+
+def test_the_sync_skips_games_whose_counts_have_not_moved(tmp_path, monkeypatch):
+    """PASS-59-393: one title-history call, then only the games that changed."""
+    mod = _xbox_sync_setup(tmp_path, monkeypatch)
+    conn = sqlite3.connect(str(tmp_path / 'x.db'))
+    conn.execute("UPDATE game_achievement_progress SET earned_achievements = 5, "
+                 "total_achievements = 10 WHERE game_id IN (1, 3) AND user_id = 7")
+    conn.commit()
+    conn.close()
+    monkeypatch.setattr(scrape_xbox, 'get_title_history', lambda _key: [
+        {'titleId': '101', 'achievement': {'currentAchievements': 5, 'totalAchievements': 10}},
+        {'titleId': '103', 'achievement': {'currentAchievements': 6, 'totalAchievements': 10}},
+        {'titleId': '102'},  # no counts: asked about
+    ])
+    asked = []
+    monkeypatch.setattr(scrape_xbox, 'get_achievements',
+                        lambda _k, _x, title_id, xbox360=False: asked.append(title_id)
+                        or {'achievements': [], 'earned': 0, 'total': 0})
+    job = mod.XboxSyncJob()
+    job.user_id = 7
+    job.running = True
+    job._run_sync()
+
+    assert sorted(asked) == ['102', '103', '104']
+    assert job.get_status()['skipped'] == 1
+
+
+def test_no_title_history_means_every_game_is_asked_about():
+    from services.jobs.platform_sync import xbox_unchanged_ids
+    games = [{'id': 1, 'xbox_title_id': '101', 'earned_achievements': 5,
+              'total_achievements': 10, 'last_synced': 'x'}]
+    assert xbox_unchanged_ids(None, games) == set()
+    assert xbox_unchanged_ids([{'titleId': '101'}], games) == set()
+    assert xbox_unchanged_ids([{'titleId': 101, 'achievement': {
+        'currentAchievements': 5, 'totalAchievements': 10}}], games) == {1}

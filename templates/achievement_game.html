@@ -134,7 +134,11 @@
         <span class="error-icon">⚠️</span>
         <div class="error-content">
             <strong>{{ _('Could not load achievement data') }}</strong>
+            {% if ra_configured %}
+            <span>{{ _('RetroAchievements did not answer in time, or refused your key. Try again later, or check your credentials in Settings.') }}</span>
+            {% else %}
             <span>{{ _('Check your RetroAchievements credentials in Settings.') }}</span>
+            {% endif %}
         </div>
     </div>
     {% endif %}

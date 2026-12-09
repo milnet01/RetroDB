@@ -136,7 +136,9 @@ def api_xbox_sync_single(game_id):
         if minutes:
             return error(_("OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes.",
                            minutes=minutes), 429)
-        return success(message=_('Game has no achievements'), earned=0, total=0)
+        # None is a failed request; a game with none comes back as total 0
+        # (PASS-59-381).
+        return error(_('Could not get achievements from Xbox. Try again later.'), 502)
 
     conn = None
     try:

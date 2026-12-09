@@ -503,7 +503,14 @@ def generate_system(system_id):
     if provider == 'gemini' and provider_config.get('project_id'):
         kwargs['project_id'] = provider_config['project_id']
 
-    raw_text = call_fn(prompt, api_key, model, **kwargs)
+    # PASS-59-63 — the bulk job's top-games logic, shared rather than copied:
+    # stores the DB's ten when it has them, keeps critic scores, passes
+    # call kwargs, and falls back to the DB games instead of '[]'. Its AI
+    # call runs beside the history call (PASS-59-393).
+    from services.jobs.museum import with_top_games
+    raw_text, top_games_json = with_top_games(
+        db, system_id, system['name'], call_fn, api_key, model, kwargs,
+        lambda: call_fn(prompt, api_key, model, **kwargs))
     if not raw_text:
         return jsonify({'success': False, 'error': _('Empty AI response')}), 500
 
@@ -513,14 +520,6 @@ def generate_system(system_id):
 
     if not history and not summary:
         return jsonify({'success': False, 'error': _('No usable content in AI response')}), 500
-
-    # PASS-59-63 — the bulk job's top-games logic, shared rather than copied:
-    # stores the DB's ten when it has them, keeps critic scores, passes
-    # call kwargs, and falls back to the DB games instead of '[]'.
-    from services.jobs import museum_generate_job
-    top_games_json = museum_generate_job._generate_top_games(
-        system_id, system['name'], call_fn, api_key, model, db, kwargs
-    )
 
     now = save_museum_content(db, system_id, history, summary, top_games_json,
                               provider, clean_museum_facts(data))

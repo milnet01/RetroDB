@@ -130,7 +130,9 @@ def achievements_system(system_id):
     all_systems = query("""
         SELECT s.id, s.name, COUNT(g.id) as game_count,
                SUM(COALESCE(gap.earned_achievements, 0)) as earned_achievements,
-               SUM(g.ra_achievement_count) as total_achievements
+               SUM(g.ra_achievement_count) as total_achievements,
+               SUM(g.ra_points) as total_points,
+               SUM(COALESCE(gap.earned_points, 0)) as earned_points
         FROM systems s
         JOIN games g ON g.system_id = s.id
         LEFT JOIN game_achievement_progress gap ON g.id = gap.game_id AND gap.user_id = ?
@@ -139,17 +141,14 @@ def achievements_system(system_id):
         ORDER BY s.name COLLATE NOCASE
     """, (user_id,))
 
-    # Get overall stats across all systems with per-user earned totals
-    overall_stats = query("""
-        SELECT COUNT(g.id) as total_games,
-               SUM(g.ra_achievement_count) as total_achievements,
-               SUM(g.ra_points) as total_points,
-               SUM(COALESCE(gap.earned_achievements, 0)) as earned_achievements,
-               SUM(COALESCE(gap.earned_points, 0)) as earned_points
-        FROM games g
-        LEFT JOIN game_achievement_progress gap ON g.id = gap.game_id AND gap.user_id = ?
-        WHERE g.ra_game_id IS NOT NULL AND g.ra_game_id != ''
-    """, (user_id,), one=True)
+    # Overall totals are the per-system rows summed: a fourth query rescanned
+    # every linked game (PASS-59-392).
+    overall_stats = {
+        'total_games': sum(r['game_count'] for r in all_systems),
+        **{k: sum(r[k] or 0 for r in all_systems)
+           for k in ('total_achievements', 'total_points',
+                     'earned_achievements', 'earned_points')},
+    }
     
     return render_template('achievements_system.html',
                          system=system,
@@ -186,7 +185,10 @@ def achievement_game(game_id):
     # Get user's achievement progress using their personal credentials
     progress = None
     if api_key and username:
-        progress = get_user_game_progress_custom(game['ra_game_id'], username, api_key)
+        # A page view waits at most a few seconds, with no retry: a slow
+        # server made it wait over a minute (PASS-59-392).
+        progress = get_user_game_progress_custom(game['ra_game_id'], username, api_key,
+                                                 timeout=8, retries=0)
 
     # Compute first/last achievement dates
     first_achievement_date = None

@@ -412,10 +412,14 @@ def _earned_percent(awarded, players):
         return None
 
 
-def get_user_game_progress_custom(game_id, username, api_key):
+def get_user_game_progress_custom(game_id, username, api_key, timeout=30, retries=2):
     """
     Get user's progress for a specific game using custom credentials
-    This allows per-user RetroAchievements tracking
+    This allows per-user RetroAchievements tracking.
+
+    None for a reply with no Achievements block: read as zero, it would
+    overwrite stored progress (PASS-59-381). A page view passes a short
+    timeout so it does not wait on a slow server (PASS-59-392).
     """
     if not api_key or not username:
         logger.warning("RetroAchievements credentials not provided")
@@ -431,7 +435,7 @@ def get_user_game_progress_custom(game_id, username, api_key):
             'g': game_id,
         }
 
-        response = http_get(url, params=params, timeout=30, max_bytes=getattr(config, "MAX_API_RESPONSE_BYTES", 10 * 1024 * 1024))
+        response = http_get(url, params=params, timeout=timeout, retries=retries, max_bytes=getattr(config, "MAX_API_RESPONSE_BYTES", 10 * 1024 * 1024))
 
         # Pass 41.7.C — explicit 401 log (see GetGameList for context).
         if response is not None and response.status_code == 401:
@@ -444,6 +448,8 @@ def get_user_game_progress_custom(game_id, username, api_key):
 
         if response is not None and response.status_code == 200:
             data = response.json()
+            if not isinstance(data, dict) or 'Achievements' not in data:
+                return None
             players = data.get('NumDistinctPlayers')
 
             # Parse achievements

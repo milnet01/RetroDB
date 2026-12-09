@@ -47,7 +47,9 @@
                 aiBtn.setAttribute('aria-busy', 'true');
                 showNotification(t('Asking the AI. This can take up to a minute.'), 'info');
                 try {
-                    const data = await API.post(`/api/versions/ai-summary/${gameId}`);
+                    // The AI can take a minute or more; the default 30 s abort is too short.
+                    const data = await API.post(`/api/versions/ai-summary/${gameId}`, {},
+                        { signal: AbortSignal.timeout(120000) });
                     const list = document.getElementById('versionsAiList');
                     list.replaceChildren(...data.summary.differences.map(d => {
                         const li = document.createElement('li');

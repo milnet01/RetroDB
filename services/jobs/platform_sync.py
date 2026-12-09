@@ -578,7 +578,7 @@ class SteamSyncJob:
                         result = None
                         if has_account:
                             result = get_player_achievements(steam_api_key, steam_id, game['steam_app_id'])
-                        if result is None:
+                        if result is None or result.get('no_stats'):
                             with self._lock:
                                 self.skipped_count += 1
                             if has_account:
@@ -639,6 +639,22 @@ class SteamSyncJob:
             release_singleton_fd(self)
             if persist_id:
                 persist_job_complete(persist_id, status='failed', error=str(e))
+
+
+def xbox_unchanged_ids(titles, games):
+    """Ids of synced games whose earned and total counts in the title history
+    match the stored ones. Nothing when the history is missing or carries no
+    counts, so every game is asked about, as before (PASS-59-393)."""
+    counts = {}
+    for title in titles or ():
+        ach = title.get('achievement') if isinstance(title, dict) else None
+        if isinstance(ach, dict) and 'currentAchievements' in ach and 'totalAchievements' in ach:
+            counts[str(title.get('titleId'))] = (ach['currentAchievements'],
+                                                 ach['totalAchievements'])
+    return {g['id'] for g in games
+            if g.get('last_synced') and g.get('total_achievements')
+            and counts.get(str(g['xbox_title_id'])) == (g.get('earned_achievements'),
+                                                         g.get('total_achievements'))}
 
 
 class XboxSyncJob:
@@ -782,7 +798,8 @@ class XboxSyncJob:
 
     def _run_sync(self):
         """Background sync thread"""
-        from scraper.scrape_xbox import load_tokens, get_achievements, minutes_until_allowed
+        from scraper.scrape_xbox import (
+            load_tokens, get_achievements, get_title_history, minutes_until_allowed)
 
         _last_persist_time = time.time()
         persist_id = None
@@ -827,7 +844,8 @@ class XboxSyncJob:
                 # unsynced: a sync stopped by OpenXBL's hourly count then
                 # moves on next time instead of redoing the same games.
                 c.execute("""
-                    SELECT g.id, g.title, g.xbox_title_id, s.folder AS system_folder
+                    SELECT g.id, g.title, g.xbox_title_id, s.folder AS system_folder,
+                           gap.earned_achievements, gap.total_achievements, gap.last_synced
                     FROM games g
                     LEFT JOIN systems s ON s.id = g.system_id
                     LEFT JOIN game_achievement_progress gap
@@ -837,6 +855,21 @@ class XboxSyncJob:
                 """, (self.user_id,))
                 games = [dict(row) for row in c.fetchall()]
                 conn.close()
+
+                # One call for the played-games list, then only the games
+                # whose counts moved: one call per game ran into OpenXBL's
+                # hourly limit on big libraries (PASS-59-393).
+                if games:
+                    unchanged = xbox_unchanged_ids(get_title_history(api_key), games)
+                    games = [g for g in games if g['id'] not in unchanged]
+                    with self._lock:
+                        self.skipped_count += len(unchanged)
+                    if not games:
+                        with self._lock:
+                            self.completed = True
+                            self.running = False
+                        release_singleton_fd(self)
+                        return
 
             with self._lock:
                 self.total_games = len(games)

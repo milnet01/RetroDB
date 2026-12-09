@@ -150,6 +150,12 @@ def _rebuild_psn_games(cursor, admin_id):
     # admin_id is the fallback owner for every pre-migration row; multi-user
     # installs can later re-assign ownership by re-syncing each connected
     # account.
+    # A link to a deleted game would fail the FK check below on every
+    # start-up: the PSN row is kept and the link cleared (PASS-59-386).
+    select_cols = ', '.join(
+        'CASE WHEN linked_game_id IN (SELECT id FROM games) '
+        'THEN linked_game_id END' if c == 'linked_game_id' else c
+        for c in shared)
     cursor.execute(
         f"INSERT INTO psn_games_new ({insert_cols}) "
         f"SELECT {select_cols}, ? FROM psn_games",
@@ -179,7 +185,9 @@ def _rebuild_psn_trophies(cursor, admin_id):
     """)
     cursor.execute(
         f"INSERT INTO psn_trophies_new ({insert_cols}) "
-        f"SELECT {select_cols}, ? FROM psn_trophies",
+        f"SELECT {select_cols}, ? FROM psn_trophies "
+        # Trophies of a PSN game that is gone are dropped (PASS-59-386).
+        f"WHERE psn_game_id IN (SELECT id FROM psn_games)",
         (admin_id,),
     )
     cursor.execute("DROP TABLE psn_trophies")

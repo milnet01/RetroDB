@@ -291,19 +291,54 @@ def _ra_candidates(ra_games):
     return plain + marked
 
 
-def _ra_same_name(name, candidates):
+class _RaIndex:
+    """One console's candidates and their name lookups, built once per list:
+    built per local game, a refresh spent minutes rebuilding them
+    (PASS-59-393). The first candidate with a name or a word set wins, as a
+    scan in candidate order would pick."""
+
+    def __init__(self, ra_games):
+        self.ra_games = ra_games  # held, so its id() is not reused while cached
+        self.candidates = _ra_candidates(ra_games)
+        self.by_norm, self.by_words = {}, {}
+        for ra_game, ra_name in self.candidates:
+            self.by_norm.setdefault(normalize_for_ra_match(ra_name), ra_game)
+            words = ra_significant_words(ra_name)
+            if words:
+                self.by_words.setdefault(words, ra_game)
+        self.rows = _ra_rows(self.candidates)
+
+
+def _ra_rows(candidates):
+    """(game, name, words, identity words, words before a subtitle) per
+    candidate, worked out once."""
+    return [(ra_game, ra_name, words, _ra_identity_words(words), _ra_head(ra_name))
+            for ra_game, ra_name in candidates
+            for words in (ra_significant_words(ra_name),)]
+
+
+_RA_INDEXES = {}
+_RA_INDEXES_MAX = 8
+
+
+def _ra_index(ra_games):
+    """The index of this very list object; a refresh passes one list per
+    console to every game on it."""
+    index = _RA_INDEXES.get(id(ra_games))
+    if index is None or index.ra_games is not ra_games:
+        if len(_RA_INDEXES) >= _RA_INDEXES_MAX:
+            _RA_INDEXES.pop(next(iter(_RA_INDEXES)))
+        index = _RA_INDEXES[id(ra_games)] = _RaIndex(ra_games)
+    return index
+
+
+def _ra_same_name(name, index):
     """The RA game with this exact name, else the one with the same words."""
     norm = normalize_for_ra_match(name)
-    words = ra_significant_words(name)
     if not norm:
         return None
-    same_words = None
-    for ra_game, ra_name in candidates:
-        if normalize_for_ra_match(ra_name) == norm:
-            return ra_game
-        if same_words is None and words and ra_significant_words(ra_name) == words:
-            same_words = ra_game
-    return same_words
+    words = ra_significant_words(name)
+    return index.by_norm.get(norm) or (index.by_words.get(words) if words else None)
 
 
 def _ra_head(title):
@@ -326,9 +361,12 @@ def _ra_same_but_subtitle(title, candidates):
         return None
     identity = _ra_identity_words(words)
     hits = {}
-    for ra_game, ra_name in candidates:
-        if (_ra_head(ra_name) == words and not _RA_EXPANSION.search(ra_name)
-                and _ra_identity_words(ra_significant_words(ra_name)) == identity):
+    # An _RaIndex from match_ra_game, or a plain (game, name) list from the
+    # PSN title matcher.
+    rows = candidates.rows if isinstance(candidates, _RaIndex) else _ra_rows(candidates)
+    for ra_game, ra_name, _w, ra_identity, ra_head in rows:
+        if (ra_head == words and not _RA_EXPANSION.search(ra_name)
+                and ra_identity == identity):
             hits[ra_game.get('ID')] = ra_game
     return next(iter(hits.values())) if len(hits) == 1 else None
 
@@ -370,14 +408,14 @@ def match_ra_game(game_title, rom_name, ra_games, alternate_titles=None,
     Returns:
         dict or None: the winning RA game dict.
     """
-    candidates = _ra_candidates(ra_games)
+    index = _ra_index(ra_games)
     alternates = _ra_usable_alternates(game_title, alternate_titles)
     for name in (rom_name, game_title, *alternates):
-        hit = _ra_same_name(name, candidates)
+        hit = _ra_same_name(name, index)
         if hit:
             return hit
 
-    hit = _ra_same_but_subtitle(game_title or '', candidates)
+    hit = _ra_same_but_subtitle(game_title or '', index)
     if hit:
         return hit
 
@@ -387,9 +425,8 @@ def match_ra_game(game_title, rom_name, ra_games, alternate_titles=None,
     identity = _ra_identity_words(game_words)
     best_match = None
     best_score = 0.0
-    for ra_game, ra_name in candidates:
-        ra_words = ra_significant_words(ra_name)
-        if not ra_words or _ra_identity_words(ra_words) != identity:
+    for ra_game, _name, ra_words, ra_identity, _head in index.rows:
+        if not ra_words or ra_identity != identity:
             continue
         if game_words <= ra_words or ra_words <= game_words:
             score = len(game_words & ra_words) / len(game_words | ra_words)
