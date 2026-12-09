@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=706 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=707 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6822,7 +6822,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-449] **Trophy and achievement pages handle rare cases cleanly (bug, LOW).**
+- ✅ [PASS-59-449] **Trophy and achievement pages handle rare cases cleanly (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A12#7, A12#9, A12#12, A12#14, A12#15
@@ -6832,6 +6832,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 15 (1848563e), 2026-12-09. A12#9: library cards use
+  the Trophies page matcher (user, 2026-12-09).
   **Layman:** Small fixes: a stuck PSN sync after a database error, library-card matching, a stale Achievements link, a double-click error and a missing log line.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6943,7 +6945,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-458] **Achievement pages show times in your timezone, hide buttons you cannot use and never say "null%" (bug, LOW).**
+- ✅ [PASS-59-458] **Achievement pages show times in your timezone, hide buttons you cannot use and never say "null%" (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B08#5, B08#9, B08#14
@@ -6954,6 +6956,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 15 (1848563e), 2026-12-09.
   **Layman:** Achievement and trophy detail pages show times the way the rest of the app does and only offer buttons your role can use.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6972,7 +6975,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-460] **Pages use the shared theme colours and styles (style, LOW).**
+- ✅ [PASS-59-460] **Pages use the shared theme colours and styles (style, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B08#12, B08#13, B09#21, B09#22, B09#23, B10b#12
@@ -6983,6 +6986,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 15 (1848563e), 2026-12-09.
   **Layman:** Hard-coded colours and duplicated style blocks give way to the theme variables and shared CSS, so every theme looks right and phone tab strips swipe.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -8395,7 +8399,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-558] **RA aliases, PSN refresh errors, emoji and small trophy page faults are fixed (bug, MEDIUM).**
+- ✅ [PASS-59-558] **RA aliases, PSN refresh errors, emoji and small trophy page faults are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L06-C04, L06-C02, L20-C01, L20-C03, L31-C02, L31-C03,
@@ -8407,6 +8411,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 15 (1848563e), 2026-12-09.
   **Layman:** Some Mega Drive and 32X games miss file matching; a few small visible and error-text faults.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9961,7 +9966,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-671] **Small bugs from the delivery run are fixed (bug, LOW).**
+- ✅ [PASS-59-671] **Small bugs from the delivery run are fixed (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-L1, VD-L2, VD-L3, VD-L4, VD-L5, VD-L14, VD-L17,
@@ -9974,6 +9979,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 15 (1848563e), 2026-12-09. VD-L3: finishes with a
+  note shown as a warning (user, 2026-12-09). VD-L4: closed, matches
+  PASS-59-64 §4.2 (user, 2026-12-09). VD-L14 also needed showModal to
+  honour {danger: true}.
   **Layman:** A set of rare errors, silent failures and misleading success messages are fixed.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10203,6 +10212,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The Xbox sync speed-up only works if Xbox's played-games list includes achievement counts; nobody has checked a real reply yet.
   Kind: investigate.
   Source: Batch 14 fixes, 2026-12-09.
+
+- 📋 [PASS-59-707] **Busy button labels on the trophy and achievement pages are translated.**
+  "Refreshing...", "Syncing...", "Starting..." and "Searching..." are
+  English literals in the template scripts of achievement_game,
+  steam/xbox achievement pages, local_trophy_detail and
+  collector_trophies. Batch 15 (L31-C08) translated only the labels
+  restored after a failure. PASS-59-437 does not list these pages.
+  **Layman:** While a trophy or achievement button is working, its label still shows in English.
+  Kind: fix.
+  Source: Batch 15 fixes, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
