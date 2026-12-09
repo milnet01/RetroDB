@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=704 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=706 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5789,7 +5789,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-381] **Trophy and achievement syncs report what really happened and stop locking the database (bug, HIGH).**
+- ✅ [PASS-59-381] **Trophy and achievement syncs report what really happened and stop locking the database (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A12#1, A12#3, A12#4, A12#5
@@ -5799,6 +5799,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. A12#1 PSN full sync
+  commits each title before its icon download; A12#3 single PSN sync
+  marks trophies_synced only after the trophy rows are saved, a failed
+  fetch answers 502; A12#4 (user: say it failed) Xbox and Steam single
+  syncs answer 502 on a failed fetch, Steam's 400 no-stats reply is
+  no_stats; A12#5 an RA reply with no Achievements block is no answer.
+  Tests: tests/test_pass59_381_sync_truth.py, seen red on the old code.
   **Layman:** A PSN sync can freeze other saves in the app, and several single-game syncs say "done" or "no achievements" when they failed or wiped progress.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -5859,7 +5866,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-386] **Upgrading an old database cannot get stuck, and migrations are safe to run twice (data-loss, MEDIUM).**
+- ✅ [PASS-59-386] **Upgrading an old database cannot get stuck, and migrations are safe to run twice (data-loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A02#2, A02#3, A02#8, A02#9
@@ -5870,6 +5877,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. Migrations 009 and 007
+  skip rows of deleted games (007 keeps the PSN row, clears the dead
+  link); 020 checks is_player and 027 checks for a queued ra_refresh
+  before adding one. Tests in tests/test_pass59_migrations_dataloss.py,
+  seen red on the old code.
   **Layman:** An old library with leftover rows for deleted games could fail every start-up after an upgrade; this makes the upgrade skip those rows and tidies two re-run slips.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -5943,7 +5955,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-392] **Achievement and trophy pages open fast on big libraries (performance, MEDIUM).**
+- ✅ [PASS-59-392] **Achievement and trophy pages open fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF05#1, PF05#2, PF05#10
@@ -5952,11 +5964,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. PF05#1 profiled: warm
+  queries ~45 ms; the slow first visit was reading game rows from disk.
+  Migration 056 adds a partial covering index (idx_games_ra_linked), and
+  overall totals are summed from the per-system rows. PF05#10 (user:
+  shorter wait) the game RA page waits 8 s, no retry. PF05#2 /trophies
+  builds exact-title lookups once and reads only the card columns.
   **Layman:** The achievements pages rescan the whole library and wait for RetroAchievements on every visit; profiling then fixing keeps them quick.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-393] **RetroAchievements refresh, Xbox sync and museum generation do less repeated work (performance, MEDIUM).**
+- ✅ [PASS-59-393] **RetroAchievements refresh, Xbox sync and museum generation do less repeated work (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF05#6, PF05#7, PF05#12, PF05#13
@@ -5966,6 +5984,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. PF05#6 _RaIndex per
+  console list (3.7 s to 0.14 s on 400 x 4000, same matches); PF05#7
+  file_md5 skips the CRC read; PF05#12 (user: skip unchanged) one
+  title-history call, synced games with matching counts skipped; PF05#13
+  with_top_games runs the two museum AI calls side by side. Follow-up:
+  PASS-59-706 (confirm OpenXBL's title history carries the counts). Trade-off:
+  when the history call fails, the top-games call has already been paid for.
   **Layman:** Refreshing RetroAchievements links rebuilds lists and reads each ROM twice; Xbox and museum jobs also repeat avoidable calls.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6069,7 +6094,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-401] **Progress buttons and long requests tell the truth and recover (bug, MEDIUM).**
+- ✅ [PASS-59-401] **Progress buttons and long requests tell the truth and recover (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B04#1, B04#2, B04#3, B04#4, B04#8, B04#9
@@ -6078,6 +6103,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. B04#1, #3, #4
+  achievements.js pollStatus reads current, reports failed or cancelled,
+  retries a lost poll and gives the button back after five; B04#2
+  versions.js 120 s signal; B04#8 updates.js retries a lost download
+  poll; B04#9 ai-fill-bulk.js re-enables Run. Walked headless on a :5001
+  scratch copy.
   **Layman:** The RetroAchievements sync shows real progress, reports failure as failure, and the Sync, update and AI buttons come back after a hiccup; the AI summary is given enough time.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6532,7 +6563,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-431] **PlayStation trophy pages show bulk-refresh progress, link games by keyboard and look up the right platform (bug, MEDIUM).**
+- ✅ [PASS-59-431] **PlayStation trophy pages show bulk-refresh progress, link games by keyboard and look up the right platform (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B08#1, B08#3, B08#4, B08#8, B08#10, B08#11
@@ -6541,6 +6572,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 14 (a92d3e39), 2026-12-09. B08#1 bulk-refresh status
+  sends success_count; B08#3 link results are keyboard buttons; B08#4
+  PSN HLTB context sends gameId and systemFolder; B08#8 role=status on
+  sync, bulk and scan status; B08#10 badge alt names the grade; B08#11
+  A-Z buttons carry disabled and aria-pressed. Walked headless at 1366
+  and 375 px.
   **Layman:** The PlayStation trophy pages stop stalling when games fail, work from the keyboard, search the right console on HowLongToBeat and speak their status to screen readers.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -10144,6 +10181,28 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A ScreenScraper answer that is too big to read counts as ScreenScraper being down, so a run of them could make RetroDB skip it for two minutes.
   Kind: review-fix.
   Source: Batch 13 fixes, 2026-12-09.
+
+- 📋 [PASS-59-705] **The migration standard says how to fix a shipped migration that stops start-up.**
+  docs/RETRODB_DESIGN_STANDARDS.md 25.3 says never edit a shipped
+  migration's body. Batch 14 (PASS-59-386) had to edit 007, 009, 020
+  and 027: a migration that fails on every boot can only be fixed in
+  place, since a later one never runs. Add that exception, and drop
+  25.1's stale "at time of writing 012 is the latest" line.
+  **Layman:** The rules for database upgrades forbid the kind of fix Batch 14 needed, and quote an old upgrade number.
+  Kind: doc-fix.
+  Source: Batch 14 fixes, 2026-12-09.
+
+- 📋 [PASS-59-706] **Check that OpenXBL's title history carries achievement counts, so Xbox sync really skips unchanged games.**
+  services/jobs/platform_sync.py xbox_unchanged_ids reads
+  title['achievement']['currentAchievements' / 'totalAchievements']
+  from scrape_xbox.get_title_history. That shape is Microsoft's titlehub
+  reply; no live OpenXBL /player/titleHistory reply was seen. Without the
+  counts every game is asked about, as before (safe, but no saving).
+  Check one live reply with the user's key. Noted by Batch 14
+  (PASS-59-393).
+  **Layman:** The Xbox sync speed-up only works if Xbox's played-games list includes achievement counts; nobody has checked a real reply yet.
+  Kind: investigate.
+  Source: Batch 14 fixes, 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
