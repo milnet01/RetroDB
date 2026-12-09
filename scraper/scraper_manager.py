@@ -352,7 +352,7 @@ class ScraperManager:
 
     def search_games(self, title, system_name=None, system_folder=None, limit=10,
                      deadline=None, late=None, sources=None, searched_empty=None,
-                     mobygames_when=None):
+                     mobygames_when=None, mobygames_single_try=False):
         """
         Search games using ALL available sources simultaneously
         Shows results from TheGamesDB, IGDB, ES-DE, RAWG, and ScreenScraper so user can choose
@@ -368,7 +368,9 @@ class ScraperManager:
         and answered with nothing, so a later search for the same title can
         skip it. `mobygames_when` asks MobyGames only after the others, and
         only when it returns True for their results (priority boost
-        included); None asks it with the rest.
+        included); None asks it with the rest. `mobygames_single_try` asks
+        MobyGames once, with no respelled retry, for a search a person
+        waits on (PASS-59-414).
         """
         all_results = []
 
@@ -479,7 +481,8 @@ class ScraperManager:
             results = []
             if enabled.get('mobygames', True) and get_api_key('mobygames_apikey'):
                 try:
-                    moby_results = _mobygames_breaker(search_mobygames)(title, system_folder, limit)
+                    moby_results = _mobygames_breaker(search_mobygames)(
+                        title, system_folder, limit, single_try=mobygames_single_try)
                     _note('mobygames', moby_results)
                     for result in moby_results:
                         result['score'] = calculate_mobygames_score(result, title)

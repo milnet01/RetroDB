@@ -106,7 +106,7 @@ def served_picture(tmp_path, monkeypatch):
     source = _picture(tmp_path / 'source.png', 300)
     with open(source, 'rb') as f:
         body = f.read()
-    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url: (True, None, None))
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url: (True, url, ['1.1.1.1']))
     monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda s, url, **kw: (url, '1.1.1.1', None))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda *a: contextlib.nullcontext())
     monkeypatch.setattr(base_scraper._http_session, 'get', lambda *a, **kw: _FakeResponse(body))

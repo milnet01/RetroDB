@@ -1034,8 +1034,14 @@ def _is_a_game(record):
     return not any(str(n.get('text', '')).startswith('ZZZ(notgame)') for n in record.get('noms') or [])
 
 
+# How many downloads this account may run at once, as its last reply said;
+# a free account's 1 until one says (PASS-59-412).
+account_max_threads = 1
+
+
 def _note_account_limits(data):
     """Keep to the limits a reply states for this account (PASS-59-215)."""
+    global account_max_threads
     user = (data.get('response') or {}).get('ssuser') if isinstance(data, dict) else None
     if not isinstance(user, dict):
         return
@@ -1046,6 +1052,8 @@ def _note_account_limits(data):
         except (TypeError, ValueError):
             return 0
 
+    if number('maxthreads') > 0:
+        account_max_threads = number('maxthreads')
     per_minute = number('maxrequestspermin')
     if per_minute > 0:
         service_limits.set_pace(service_limits.SCREENSCRAPER, 60 / per_minute)

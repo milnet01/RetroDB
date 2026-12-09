@@ -143,7 +143,8 @@ def igdb_regional_dates(entries, platform_id=None):
         if platform_id is not None and entry.get('platform') not in consoles:
             continue
         code, when = _IGDB_REGIONS.get(entry.get('release_region')), _igdb_entry_date(entry)
-        if code and when and (code not in found or when < found[code]):
+        if code and when and (code not in found or is_fuller_date(when, found[code])
+                         or (when < found[code] and not is_fuller_date(found[code], when))):
             found[code] = when
     return {code: found[code] for code in REGIONS if code in found}
 

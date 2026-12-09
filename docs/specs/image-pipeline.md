@@ -49,9 +49,9 @@ with the primary, and standardized images that already sit in the
    base_scraper.download_image(url, dest_path)
    metadata_merger._download_and_finalize(url, local_path, type)
               │
-              │  validate_outbound_url  (SSRF gate, http(s) only)
-              │  validate_and_pin_url   (walk redirects through gate,
-              │                          capture IP for pinning)
+              │  base_scraper.download_image: validate_outbound_url,
+              │    then validate_and_pin_url (HEAD walk, capture IP)
+              │  metadata_merger: ssrf.pinned_get does both per hop
               │
               ▼
    pin_host_ip(host, ip)  ──► requests.get(stream=True,
@@ -280,7 +280,7 @@ runs inside
 `services/upscale_queue.py::upscale_later(game_id)`, which sets the
 `image_utils.defer_upscale` ContextVar. While it is set, `standardize_image`
 leaves an image below the upscale threshold as downloaded. Downscaling,
-format re-encoding and variants still run inline.
+format re-encoding and variants still run inline. A wishlist scrape sets it too (`wishlist_scraper.scrape_wishlist_item`) and nothing lists the item afterwards, so wishlist pictures are never upscaled.
 
 When the apply ends, the game is listed in the `pending_upscales` table
 (migration 019). Screenshot dedup (§8) has already run by then, so a
@@ -407,6 +407,8 @@ RAWG / ScreenScraper):
 - 0–3: identical (re-encode / resize only)
 - 10–20: similar but different
 - 25+: unrelated
+
+`get_existing_screenshot_hashes` hashes each existing file once per version of it (path, mtime, size). The addresses a scrape already judged are remembered per game, so a repeat scrape skips their download (`scrapers.md` §4, Screenshots).
 
 `is_visual_duplicate(new_path, existing_hashes, threshold=10)` flags
 matches at distance ≤ 10. Used by every scraper screenshot path
@@ -711,8 +713,9 @@ is a regression — flag it in code review.
    directly to a final path — even on the upload branch
    (`save_upload`) — without going through `_atomic_write_bytes`.
 2. **Every external URL fetch goes through the SSRF gate.** Both
-   `validate_outbound_url` and `validate_and_pin_url` + `pin_host_ip`
-   on the GET so redirects walk the gate hop-by-hop and DNS rebinding
+   `validate_outbound_url` on every hop, with `pin_host_ip` on its GET
+   (`ssrf.pinned_get`, or `validate_and_pin_url` before a GET), so
+   redirects walk the gate hop-by-hop and DNS rebinding
    between validate and connect can't redirect the connection. Applies
    equally to scraper images, screenshots, fanart, manuals, *and* the
    ESRGAN model download (Pass 41.14.B / 45.2).

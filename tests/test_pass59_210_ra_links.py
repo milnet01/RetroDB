@@ -138,6 +138,9 @@ def test_failed_request_is_no_answer_and_a_miss_is_a_miss(ra_api):
     assert ra.search_game_by_name('Pikmin', 16) is None
     get.return_value = None
     assert ra.search_game_by_name('Pikmin', 16) is None
+    # A failure pauses RA for a while (PASS-59-414); the pause has passed.
+    from scraper import service_limits
+    service_limits.clear()
     get.return_value = answer
     answer.status_code = 200
     answer.json.return_value = [_ra(1, 'Pikmin')]

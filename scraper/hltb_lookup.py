@@ -13,6 +13,9 @@ from . import service_limits
 from .base_scraper import http_get, http_post
 from .match_scorer import canonical_title, sequel_numbers_agree
 
+# Alternate titles asked after the primary one (PASS-59-413 PF03b#1).
+MAX_ALTERNATES = 3
+
 logger = logging.getLogger(__name__)
 
 # Map RetroDB system folders to HLTB platform filter strings
@@ -446,20 +449,22 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
         # (regional names, romanised forms) one at a time. Keep the overall
         # best match across all attempts.
         if best_score < GOOD_MATCH and alternate_titles:
-            primary_lower = game_title.lower()
-            tried = {primary_lower}
+            # An alternate that reads the same as one already asked (case,
+            # accents, article, numerals) is skipped, and at most
+            # MAX_ALTERNATES are asked: each costs up to four paced requests.
+            tried = {canonical_title(game_title) or game_title.lower()}
             for alt in alternate_titles:
-                if unreachable:
+                if unreachable or len(tried) > MAX_ALTERNATES:
                     break
                 if not alt:
                     continue
                 alt_clean = str(alt).strip()
                 if not alt_clean:
                     continue
-                alt_lower = alt_clean.lower()
-                if alt_lower in tried:
+                alt_key = canonical_title(alt_clean) or alt_clean.lower()
+                if alt_key in tried:
                     continue
-                tried.add(alt_lower)
+                tried.add(alt_key)
                 logger.info(f"HLTB: Retrying with alternate title '{alt_clean}' (primary score={best_score:.4f})")
                 alt_result, alt_score, alt_scored = _run_search_for_title(alt_clean)
                 if alt_result and alt_score > best_score:

@@ -50,6 +50,12 @@ _WRITABLE_METADATA_COLUMNS = (
 # row, not to bootstrap a wishlist entry from scratch.
 _SUPPORTED_SCRAPERS = ('tgdb', 'igdb', 'rawg')
 
+# Fields those three sources can fill. boxart_3d, video and manual come only
+# from ScreenScraper, which wishlist scrapes never ask, so the "everything is
+# filled, stop asking" test must not wait for them (PASS-59-414).
+_FILLABLE_COLUMNS = tuple(c for c in _WRITABLE_METADATA_COLUMNS
+                          if c not in ('boxart_3d', 'video', 'manual'))
+
 
 def _utcnow_iso():
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -178,6 +184,20 @@ def _normalize_source_name(source):
 def scrape_wishlist_item(item_id):
     """Scrape metadata for a single wishlist item. Synchronous.
 
+    Pictures stay as downloaded: the GPU upscaler is skipped for wishlist
+    items (PASS-59-414), so a scrape never loads the graphics card.
+    """
+    from services.image_utils import defer_upscale
+    token = defer_upscale.set(True)
+    try:
+        return _scrape_wishlist_item(item_id)
+    finally:
+        defer_upscale.reset(token)
+
+
+def _scrape_wishlist_item(item_id):
+    """The scrape itself; see scrape_wishlist_item.
+
     Returns a dict: {success, status, message, filled_fields, sources_used}.
     The wishlist row's scrape_status column is updated to reflect the outcome.
     """
@@ -265,12 +285,13 @@ def scrape_wishlist_item(item_id):
         if not enabled.get(candidate_source, True):
             continue
         # Skip if every writable field is already populated
-        if all(metadata.get(f) for f in _WRITABLE_METADATA_COLUMNS):
+        if all(metadata.get(f) for f in _FILLABLE_COLUMNS):
             break
 
         try:
             gap_results = scraper_manager.search_games(
-                canonical_title, system_name, system_folder, limit=3
+                canonical_title, system_name, system_folder, limit=3,
+                sources=[candidate_source]
             )
         except Exception as e:
             logger.debug(f"Wishlist scrape: gap-fill search ({candidate_source}) failed: {e}")
@@ -288,7 +309,13 @@ def scrape_wishlist_item(item_id):
             apply_result['sources_used'].append(candidate_source)
             used_sources.add(candidate_source)
 
-    # 4. Persist
+    # 4. Persist. A scrape no source answered is a failure, not a finished
+    # scrape, so scrape-all tries it again (PASS-59-417).
+    if not apply_result['sources_used']:
+        primary_source, primary_id = None, None
+        final_status = 'failed'
+    else:
+        final_status = 'scraped'
     update_fields = []
     update_values = []
     for col in _WRITABLE_METADATA_COLUMNS:
@@ -296,9 +323,11 @@ def scrape_wishlist_item(item_id):
             update_fields.append(f"{col} = ?")
             update_values.append(metadata[col])
 
-    update_fields.extend(['source = ?', 'source_id = ?', 'scrape_status = ?', 'scraped_at = ?'])
+    # A failed re-scrape keeps the source an earlier scrape found.
+    update_fields.extend(['source = COALESCE(?, source)', 'source_id = COALESCE(?, source_id)',
+                          'scrape_status = ?', 'scraped_at = ?'])
     update_values.extend([primary_source, str(primary_id) if primary_id is not None else None,
-                          'scraped', _utcnow_iso()])
+                          final_status, _utcnow_iso()])
     update_values.append(item_id)
 
     conn = get_db()
@@ -317,6 +346,11 @@ def scrape_wishlist_item(item_id):
         f"filled {len(apply_result['filled_fields'])} fields)"
     )
 
+    if final_status == 'failed':
+        return {'success': False, 'status': 'failed',
+                'message': 'No source returned data', 'sources_used': [],
+                'filled_fields': []}
+
     return {
         'success': True,
         'status': 'scraped',
@@ -327,6 +361,10 @@ def scrape_wishlist_item(item_id):
     }
 
 
+_in_flight_lock = threading.Lock()
+_in_flight = set()   # item ids with a single-item scrape running (PASS-59-417)
+
+
 def scrape_wishlist_item_async(item_id):
     """Kick off a wishlist scrape in a background thread.
 
@@ -335,6 +373,11 @@ def scrape_wishlist_item_async(item_id):
     the per-item Re-scrape button so the HTTP response doesn't block on the
     scraper calls (which can take several seconds).
     """
+    with _in_flight_lock:
+        if item_id in _in_flight:
+            return None   # a scrape of this item is already running
+        _in_flight.add(item_id)
+
     # Mark the item as queued up for scrape immediately so the UI badge
     # flips before the worker thread even starts.
     try:
@@ -351,6 +394,9 @@ def scrape_wishlist_item_async(item_id):
                 _set_status(item_id, 'failed')
             except Exception:
                 pass
+        finally:
+            with _in_flight_lock:
+                _in_flight.discard(item_id)
 
     thread = threading.Thread(target=_run, name=f"wishlist-scrape-{item_id}", daemon=True)
     thread.start()
@@ -385,6 +431,12 @@ def scrape_unscraped_items(owner_id=None):
         """, (owner_id,))
     count = 0
     for row in items:
+        # A single-item scrape of this item already running: leave it be,
+        # and hold the id so one cannot start while this one runs (PASS-59-417).
+        with _in_flight_lock:
+            if row['id'] in _in_flight:
+                continue
+            _in_flight.add(row['id'])
         try:
             scrape_wishlist_item(row['id'])
             count += 1
@@ -395,6 +447,9 @@ def scrape_unscraped_items(owner_id=None):
                 _set_status(row['id'], 'failed')
             except Exception:
                 pass
+        finally:
+            with _in_flight_lock:
+                _in_flight.discard(row['id'])
     return count
 
 

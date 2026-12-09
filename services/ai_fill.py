@@ -274,7 +274,7 @@ def fill_game(game, fields=None):
                 filled_fields.append('controller_support')
 
     franchise_val = pending.get('franchise') or (game.get('franchise', '') or '').strip()
-    if franchise_val.lower() == 'standalone':
+    if franchise_val.lower() == 'standalone' and 'franchise' not in hand_edited:
         sets['franchise'] = None
         if 'franchise' in filled_fields:
             filled_fields.remove('franchise')

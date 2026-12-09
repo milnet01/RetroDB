@@ -402,34 +402,42 @@ def _is_someone_elses_add_on(game, title):
             and calculate_title_match_score(game.get('name', ''), title) < EXACT_TITLE_SCORE)
 
 
+def _clean_search_title(title):
+    """A title as the IGDB search sees it. A result's name goes through the
+    same cleaning before the two are compared, so "Kirby's" equals "Kirbys"
+    (PASS-59-414 PF03a#5)."""
+    import re
+    search_title = title
+    
+    # Remove/replace all apostrophe variants (ASCII and Unicode curly quotes)
+    # IGDB search handles apostrophes poorly
+    apostrophe_chars = ["'", "'", "'", "ʼ", "ʻ", "`", "´", "′"]
+    for char in apostrophe_chars:
+        search_title = search_title.replace(char, "")
+    
+    # Remove/replace all quote variants - quotes break the query
+    quote_chars = ['"', '"', '"', '„', '«', '»']
+    for char in quote_chars:
+        search_title = search_title.replace(char, "")
+    
+    # Remove other special characters that might interfere with IGDB query syntax
+    special_chars = ['&', '|', ';', '(', ')', '[', ']', '{', '}', '*', '\\', '/', '@', '#', '$', '%', '^', '!', ':']
+    for char in special_chars:
+        search_title = search_title.replace(char, " ")
+    
+    # Clean up multiple spaces
+    search_title = re.sub(r'\s+', ' ', search_title).strip()
+    return search_title
+
+
 @retry_without_accents
 def search_games(title, system_name=None, limit=10):
     """Search games on IGDB using proper search endpoint"""
     try:
         token = igdb_auth()
         
-        # Clean title for search - handle various special characters for IGDB API
-        search_title = title
-        
-        # Remove/replace all apostrophe variants (ASCII and Unicode curly quotes)
-        # IGDB search handles apostrophes poorly
-        apostrophe_chars = ["'", "'", "'", "ʼ", "ʻ", "`", "´", "′"]
-        for char in apostrophe_chars:
-            search_title = search_title.replace(char, "")
-        
-        # Remove/replace all quote variants - quotes break the query
-        quote_chars = ['"', '"', '"', '„', '«', '»']
-        for char in quote_chars:
-            search_title = search_title.replace(char, "")
-        
-        # Remove other special characters that might interfere with IGDB query syntax
-        special_chars = ['&', '|', ';', '(', ')', '[', ']', '{', '}', '*', '\\', '/', '@', '#', '$', '%', '^', '!', ':']
-        for char in special_chars:
-            search_title = search_title.replace(char, " ")
-        
-        # Clean up multiple spaces
+        search_title = _clean_search_title(title)
         import re
-        search_title = re.sub(r'\s+', ' ', search_title).strip()
         
         # Get platform ID if available. A system IGDB does not list is not
         # searched: games from other platforms would match instead.
@@ -469,7 +477,7 @@ def search_games(title, system_name=None, limit=10):
             )
             best_title_score = 0
             for r in results:
-                r_name = r.get('name', '')
+                r_name = _clean_search_title(r.get('name', ''))
                 r_norm = normalize_roman_numerals(
                     re.sub(r'\s+', ' ', re.sub(r'[:\-\u2013\u2014/]', ' ', r_name.lower())).strip()
                 )

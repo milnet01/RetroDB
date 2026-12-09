@@ -1,5 +1,5 @@
 - version: 4.0.0
-  date: '2026-12-08'
+  date: '2026-12-09'
   tags:
   - type: security
     label: "设置文件损坏或丢失时，首次运行设置不会再重新打开，并且现在需要管理员名称和密码。密码为 admin 的初始管理员账户只会在全新安装时创建，之后不会再次创建。以空格开头或结尾的密码现在会按你输入的原样保存，所以你始终可以用它登录"
@@ -782,6 +782,18 @@
   - type: enhancement
     label: 刷新 RetroAchievements 已从设置移到 RetroAchievements 页面,现在名为“查找有成就的游戏”。那里的每个按钮现在都有一行说明其作用,方便区分“查找游戏”和“同步进度”。尚未关联任何游戏时,页面会向管理员显示“查找”按钮,而不是跳到下一个标签页
     en: Refresh RetroAchievements moved from Settings to the RetroAchievements page, and is now called Find Games with Achievements. Every button there now has a line saying what it does, so Find Games and Sync Progress are easy to tell apart. With no games linked yet, the page shows an admin the Find button instead of moving on to the next tab
+  - type: enhancement
+    label: "抓取现在下载更少、等待更少。ScreenScraper 的图片会同时下载多张,数量以你的账号允许为限,每张图片现在只需一次请求而不是两次。重新抓取或“填充缺失项”会跳过已经下载或已被拒绝的截图。带撇号的 IGDB 标题、名称很多的游戏的 How Long to Beat 查询,以及 MobyGames 找不到的手动搜索都会更快完成,Steam 同步也不再重复请求已有的成就图片。RetroAchievements 无法访问时,批量抓取只询问它一次,而不是每个游戏一次"
+    en: "Scraping downloads less and waits less. ScreenScraper pictures download several at a time, up to what your account allows, and every picture now takes one request instead of two. A re-scrape or Fill Missing skips screenshots it already downloaded or turned down. IGDB titles with an apostrophe, a How Long to Beat lookup for a game with many other names, and a manual search that MobyGames misses all finish sooner, and a Steam sync no longer asks again for achievement pictures it already has. While RetroAchievements is down, a bulk scrape asks it once instead of once per game"
+  - type: fix
+    label: "愿望单抓取更温和、更诚实。抓取没有找到任何内容的愿望会标记为失败,因此“全部抓取”会再次尝试,同一个愿望也不能再同时被抓取两次。它的图片按下载时的样子保存,不再在显卡上放大,每个来源只询问一次"
+    en: "Wishlist scraping is gentler and more honest. A wish whose scrape found nothing is marked failed, so Scrape all tries it again, and the same wish can no longer be scraped twice at once. Its pictures are kept as downloaded instead of being upscaled on the graphics card, and each source is asked only once"
+  - type: fix
+    label: "关于各地区版本差异的 AI 摘要,不再发送来自 MobyGames 的详细信息(其条款禁止这样做),也不再保存到撰写期间被关联或取消关联的版本上。你拒绝过的一对版本,不会再通过同一组里的另一个版本作为建议回来"
+    en: "The AI summary of how regional versions differ no longer sends details that came from MobyGames, whose terms forbid it, and is no longer saved against versions that were linked or unlinked while it was being written. A pair of versions you rejected no longer comes back as a suggestion through another version in the same group"
+  - type: fix
+    label: "分析中玩家人数、游玩时间范围和年代的标签现已翻译,评分图表不再把 100 分制中的 10 分用户评分显示为 100,全平台销量列表中每个游戏只显示一次。筛选和分析会立即显示改名后的发行商和新的游玩时间。在 Windows 上,日期和 Steam 解锁时间现在按你的时区显示。以 #1 开头的描述行会保留 #,AI 填充会保留你输入为独立版的系列,某个地区的完整发行日期不再被仅有的年份替换,设置在拆分旧的合并类型时也不再建议不是类型的词"
+    en: "Analytics labels for player counts, play-time ranges and decades are now translated, the score chart no longer shows a user score of 10 out of 100 as 100, and the all-platform sales list shows each game once. Filters and Analytics show renamed publishers and new play times straight away. On Windows, dates and Steam unlock times now show in your time zone. A description line starting with #1 keeps its #, AI Fill keeps a franchise you typed as Standalone, a region's full release date is no longer replaced by just its year, and Settings no longer suggests a word that is not a genre when splitting an old combined genre"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

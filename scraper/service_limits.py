@@ -27,6 +27,7 @@ STEAM_STORE = 'steam_store'
 GEMINI = 'gemini'
 OPENAI = 'openai'
 CLAUDE = 'claude'
+RETROACHIEVEMENTS = 'retroachievements'
 
 NAMES = {
     SCREENSCRAPER: 'ScreenScraper',
@@ -39,6 +40,7 @@ NAMES = {
     GEMINI: 'Gemini',
     OPENAI: 'OpenAI',
     CLAUDE: 'Claude',
+    RETROACHIEVEMENTS: 'RetroAchievements',
 }
 
 # The services a game scrape searches.

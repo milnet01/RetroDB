@@ -34,7 +34,7 @@ def test_the_route_reports_late_sources(admin_test_client, monkeypatch):
     import routes.games_search as gs
     seen = {}
 
-    def fake_search(title, system, system_folder=None, limit=10, deadline=None, late=None):
+    def fake_search(title, system, system_folder=None, limit=10, deadline=None, late=None, **kw):
         seen['deadline'] = deadline
         late.append('mobygames')
         return []

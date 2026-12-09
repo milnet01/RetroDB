@@ -49,6 +49,9 @@ def test_failed_steam_schema_keeps_icons_and_text(db, monkeypatch):  # noqa: F81
 
 def test_a_good_steam_schema_still_updates_icons_and_text(db, monkeypatch):  # noqa: F811
     _seed_steam(db)
+    # The schema is asked only for a row with no icon (PASS-59-414 PF03b#11).
+    db.execute("UPDATE steam_achievements SET icon_url = ''")
+    db.commit()
     _upsert(db, monkeypatch, [{'name': 'ACH_1', 'displayName': 'New Name',
                                'description': 'New text', 'icon': 'https://i/new.jpg',
                                'icongray': 'https://i/newoff.jpg'}])

@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 
 import settings_manager
 from services.database import query, get_db_with_context
+from services.field_sources import credits as field_credits
 from services.game_query import escape_like
 from services.game_utils import derive_title_from_filename, parse_dump_tags
 
@@ -261,6 +262,24 @@ def ai_summary(game_id):
             'provider': row['ai_summary_provider']}
 
 
+def _without_moby_fields(versions):
+    """The versions with any field MobyGames supplied blanked: its terms
+    forbid feeding its content to an AI (as services/ai_fill.py does)."""
+    ids = [v['id'] for v in versions]
+    if not ids:
+        return versions
+    histories = {r['id']: r['scrape_history'] for r in query(
+        f"SELECT id, scrape_history FROM games WHERE id IN ({_placeholders(ids)})", ids)}
+    cleaned = []
+    for v in versions:
+        v = dict(v)
+        for field, source in field_credits(histories.get(v['id'])).items():
+            if source == 'MobyGames' and field in v:
+                v[field] = None
+        cleaned.append(v)
+    return cleaned
+
+
 def generate_ai_summary(game_id):
     """Ask the AI how this game's versions differ and store the answer.
 
@@ -274,7 +293,11 @@ def generate_ai_summary(game_id):
     """, (game_id,), one=True)
     if not row or not row['version_group_id']:
         raise VersionLinkError('not_found')
-    differences = scrape_ai.summarize_version_differences(row['system_name'], members(game_id))
+    sent = _without_moby_fields(members(game_id))
+    # The key names the members the AI saw, not whoever is in the group when
+    # it answers (PASS-59-419).
+    key = ','.join(str(v['id']) for v in sorted(sent, key=lambda v: v['id']))
+    differences = scrape_ai.summarize_version_differences(row['system_name'], sent)
     if differences is None:
         return None
     with get_db_with_context() as conn:
@@ -282,7 +305,7 @@ def generate_ai_summary(game_id):
             UPDATE version_groups SET ai_summary = ?, ai_summary_members = ?,
                    ai_summary_at = ?, ai_summary_provider = ?
             WHERE id = ?
-        """, (json.dumps(differences), _member_key(row['version_group_id']), _now(),
+        """, (json.dumps(differences), key, _now(),
               scrape_ai.active_provider_name(), row['version_group_id']))
         conn.commit()
     return ai_summary(game_id)
@@ -394,9 +417,19 @@ def suggest_groups(system_id=None):
                     if other != g['id']:
                         add({g['id'], other}, 'alternate_title')
 
+    in_group = {}
+    for g in games.values():
+        if g['version_group_id']:
+            in_group.setdefault(g['version_group_id'], set()).add(g['id'])
+
+    def side(x):
+        return in_group.get(games[x]['version_group_id']) or {x}
+
     def allowed(a, b):
         ga, gb = games[a], games[b]
-        if (a, b) in rejected:
+        # A rejection holds for a game's whole group, not only the game itself.
+        if any((p, q) in rejected or (q, p) in rejected
+               for p in side(a) for q in side(b)):
             return False
         if ga['version_group_id'] and ga['version_group_id'] == gb['version_group_id']:
             return False

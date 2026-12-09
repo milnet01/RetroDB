@@ -191,8 +191,11 @@ def _platform_entry(record, moby_platform):
 
 
 @retry_without_accents
-def search_games(title, system_folder=None, limit=10):
-    """Games titled like `title` on this system's platform, best first as listed."""
+def search_games(title, system_folder=None, limit=10, single_try=False):
+    """Games titled like `title` on this system's platform, best first as listed.
+
+    `single_try` asks MobyGames once, for a search a person waits on: each
+    retry below costs a 5.5 s turn (PASS-59-414 PF03b#10)."""
     moby_platform = platform_id(system_folder)
     if not moby_platform:
         logger.info(f"MobyGames: no platform for system folder '{system_folder}', not searched")
@@ -210,10 +213,12 @@ def search_games(title, system_folder=None, limit=10):
     data = _request({'title': query, 'platform': moby_platform, 'limit': limit},
                     include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT)
     open_vowels = re.sub('%+', '%', re.sub('[aeiouAEIOU]', '%', query))
-    if data is not None and not data.get('games') and open_vowels != query:
+    if single_try:
+        pass
+    elif data is not None and not data.get('games') and open_vowels != query:
         data = _request({'title': open_vowels, 'platform': moby_platform, 'limit': limit},
                         include=SEARCH_INCLUDE, timeout=_SEARCH_TIMEOUT)
-    if data is not None and not data.get('games') and len(words) > 1:
+    if not single_try and data is not None and not data.get('games') and len(words) > 1:
         first = words[0]
         retry = ('%'.join(first) if first.isalpha() and first.isupper() and len(first) > 1
                  else max(words, key=len))

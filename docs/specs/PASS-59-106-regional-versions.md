@@ -191,7 +191,7 @@ card near `.game-title-row`:
 ### 4.5 Suggestions
 
 `services/version_groups.py::suggest_groups()` pairs non-bonus games on the
-same system, not already in one group, and not rejected, on any one signal:
+same system, not already in one group, and not rejected, on any one signal. A rejection holds for each side's whole group: a pair is skipped when any member of one group is rejected against any member of the other:
 
 1. Same `igdb_id`.
 2. Same `screenscraper_id`.
@@ -297,7 +297,7 @@ unchanged: identical bytes are a duplicate whatever the grouping.
   *Breaks when:* either count runs without the grouping change, or with
   different filters.
 
-- **INV-7** — Suggestions never include a rejected pair, games already in
+- **INV-7** — Suggestions never include a rejected pair (or a pair whose groups hold one), games already in
   one group, two discs of one game, a sequel paired with an un-numbered
   name, or games on two systems.
   *Test:* `tests/test_version_suggestions.py` (to add) — one fixture per

@@ -1009,7 +1009,7 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
 
         # Screenshots: always appended, never replaced.
         listed = [s.strip() for s in (existing.get('screenshots') or '').split(',') if s.strip()]
-        hashes = get_existing_screenshot_hashes(listed, db_game_id)
+        hashes = None  # read at the first candidate (PASS-59-412)
         new_screenshots = []
         for tag, media_type, stem in _ESDE_SCREENSHOTS:
             src = resolve_media_path(esde_data.get(tag, '')) or find_media_by_rom_name(media_type)
@@ -1018,6 +1018,8 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
             ext = os.path.splitext(src)[1].lower()
             if f"{db_game_id}_{stem}{ext}" in listed:
                 continue
+            if hashes is None:
+                hashes = get_existing_screenshot_hashes(listed, db_game_id)
             filename = copy_media(src, 'screenshots', stem)
             if filename and keep_screenshot_if_unique(
                     os.path.join(IMAGE_PATH, 'screenshots', filename),

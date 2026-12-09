@@ -72,7 +72,8 @@ def api_search_games():
 
     late = []
     results = search_games(clean_title, system, system_folder=folder, limit=15,
-                           deadline=SEARCH_DEADLINE_S, late=late)
+                           deadline=SEARCH_DEADLINE_S, late=late,
+                           mobygames_single_try=True)
 
     rom_path = request.args.get('rom_path', '')
     if rom_path and results:

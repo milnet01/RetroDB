@@ -363,7 +363,7 @@ def test_analytics_counts_minutes_as_minutes(db):
     _game(db, 'Short', estimate='Main: 36 mins')
     labels, data, average, count = _get_playtime_data()
     assert count == 1
-    assert data[labels.index('< 5h')] == 1
+    assert data[labels.index('lt5')] == 1
     assert average == 0.6
 
 

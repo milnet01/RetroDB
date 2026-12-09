@@ -1,5 +1,5 @@
 - version: 4.0.0
-  date: 2026-12-08
+  date: 2026-12-09
   tags:
   - type: security
     label: "First-run setup can no longer open again because the settings file is damaged or missing, and it now needs an admin name and password. The starting admin account, with the password admin, is now made only on a brand-new install, not again later. A password that starts or ends with a space is now kept exactly as typed, so you can always sign in with it"
@@ -523,6 +523,14 @@
     label: 'The turnable 3D box now has the real shape of a PS5 case: rounded corners and edges, the raised lip round the cover, the line where the two halves meet, and the finger slot in the opening side. It needs a box file from a Slipcase version that writes the shape; import the box again to get it. Other boxes look as before'
   - type: enhancement
     label: 'Refresh RetroAchievements moved from Settings to the RetroAchievements page, and is now called Find Games with Achievements. Every button there now has a line saying what it does, so Find Games and Sync Progress are easy to tell apart. With no games linked yet, the page shows an admin the Find button instead of moving on to the next tab'
+  - type: enhancement
+    label: "Scraping downloads less and waits less. ScreenScraper pictures download several at a time, up to what your account allows, and every picture now takes one request instead of two. A re-scrape or Fill Missing skips screenshots it already downloaded or turned down. IGDB titles with an apostrophe, a How Long to Beat lookup for a game with many other names, and a manual search that MobyGames misses all finish sooner, and a Steam sync no longer asks again for achievement pictures it already has. While RetroAchievements is down, a bulk scrape asks it once instead of once per game"
+  - type: fix
+    label: "Wishlist scraping is gentler and more honest. A wish whose scrape found nothing is marked failed, so Scrape all tries it again, and the same wish can no longer be scraped twice at once. Its pictures are kept as downloaded instead of being upscaled on the graphics card, and each source is asked only once"
+  - type: fix
+    label: "The AI summary of how regional versions differ no longer sends details that came from MobyGames, whose terms forbid it, and is no longer saved against versions that were linked or unlinked while it was being written. A pair of versions you rejected no longer comes back as a suggestion through another version in the same group"
+  - type: fix
+    label: "Analytics labels for player counts, play-time ranges and decades are now translated, the score chart no longer shows a user score of 10 out of 100 as 100, and the all-platform sales list shows each game once. Filters and Analytics show renamed publishers and new play times straight away. On Windows, dates and Steam unlock times now show in your time zone. A description line starting with #1 keeps its #, AI Fill keeps a franchise you typed as Standalone, a region's full release date is no longer replaced by just its year, and Settings no longer suggests a word that is not a genre when splitting an old combined genre"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

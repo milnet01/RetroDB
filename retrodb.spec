@@ -87,6 +87,7 @@ _MIGRATION_SCRIPTS = [
     'services.migrations.scripts.052_controller_catalog',
     'services.migrations.scripts.053_duplicate_entries',
     'services.migrations.scripts.054_psn_group_name_by_hand',
+    'services.migrations.scripts.055_screenshot_sources',
 ]
 
 # Some pip packages have their own runtime imports that PyInstaller's

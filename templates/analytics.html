@@ -430,7 +430,7 @@
             <div class="age-stat-label">{% trans name=pref_rating_name %}Games with {{ name }}{% endtrans %}</div>
         </div>
         <div class="age-stat-box">
-            <div class="age-stat-value rating-highlight-color">{{ top_rating }}</div>
+            <div class="age-stat-value rating-highlight-color">{{ top_rating or _('N/A') }}</div>
             <div class="age-stat-label">{{ _('Most Common Rating') }}</div>
         </div>
         <div class="age-stat-box">
@@ -1579,6 +1579,9 @@ tr:nth-child(3) .rank-badge {
 {% endblock %}
 
 {% block scripts %}
+{# Chart labels the service returns as keys: worded here, per language (the context cache is shared across locales). #}
+{% set player_group_names = {'1': _('1 Player'), '2': _('2 Players'), '3-4': _('3-4 Players'), '5+': _('5+ Players')} %}
+{% set length_bucket_names = {'lt5': _('< 5h'), '5-10': _('5-10h'), '10-20': _('10-20h'), '20-40': _('20-40h'), '40-60': _('40-60h'), '60-100': _('60-100h'), '100+': _('100h+')} %}
 <script src="{{ asset_url('js/vendor/chart.umd.min.js') }}"></script>
 <script nonce="{{ csp_nonce }}">
 // Canonical genre / perspective / dimension / mode values -> this locale's
@@ -1667,7 +1670,7 @@ if (decadeCtx) {
     new Chart(decadeCtx, {
         type: 'bar',
         data: {
-            labels: {{ decade_labels|tojson }},
+            labels: [{% for d in decade_labels %}{{ _('%(decade)ss', decade=d)|tojson }}{{ ',' if not loop.last }}{% endfor %}],
             datasets: [{
                 label: {{ _('Games')|tojson }},
                 data: {{ decade_data|tojson }},
@@ -2407,7 +2410,7 @@ if (playerCtx) {
     new Chart(playerCtx, {
         type: 'bar',
         data: {
-            labels: {{ player_labels|tojson }},
+            labels: [{% for k in player_labels %}{{ player_group_names[k]|tojson }}{{ ',' if not loop.last }}{% endfor %}],
             datasets: [{
                 label: {{ _('Games')|tojson }},
                 data: {{ player_data|tojson }},
@@ -2472,7 +2475,7 @@ if (lengthCtx) {
     new Chart(lengthCtx, {
         type: 'bar',
         data: {
-            labels: {{ length_labels|tojson }},
+            labels: [{% for k in length_labels %}{{ length_bucket_names[k]|tojson }}{{ ',' if not loop.last }}{% endfor %}],
             datasets: [{
                 label: {{ _('Games')|tojson }},
                 data: {{ length_data|tojson }},

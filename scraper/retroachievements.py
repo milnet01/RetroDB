@@ -14,9 +14,15 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
 from .base_scraper import http_get
+from . import service_limits
 from services.achievement_linking import NO_RA_MATCH, match_ra_game_for_file, ra_link_info
 
 logger = logging.getLogger(__name__)
+
+# A failed game-list call pauses RetroAchievements this long, so a bulk
+# scrape asks once, not once per game (PASS-59-414 PF03b#15).
+RETROACHIEVEMENTS = service_limits.RETROACHIEVEMENTS
+_UNAVAILABLE_SECONDS = 120
 
 def get_ra_credentials():
     """Get RetroAchievements credentials via centralized scraper_manager, falling back to config.py"""
@@ -180,6 +186,19 @@ def fetch_ra_game_list(console_id):
     if not api_key:
         logger.warning("RetroAchievements API key not configured")
         return None
+    if service_limits.stopped(RETROACHIEVEMENTS):
+        return None
+    games = _fetch_ra_game_list(console_id, username, api_key)
+    if games is None:
+        service_limits.stop(RETROACHIEVEMENTS, _UNAVAILABLE_SECONDS, service_limits.UNAVAILABLE)
+        return None
+    _ra_cache_set(console_id, games)
+    logger.debug(f"Cached RA game list for console {console_id} ({len(games)} games)")
+    return games
+
+
+def _fetch_ra_game_list(console_id, username, api_key):
+    """The game list as RA sent it, or None when it could not say."""
     try:
         # Pass 32.14: bounded LRU + size cap on fetch.
         response = http_get(
@@ -219,8 +238,6 @@ def fetch_ra_game_list(console_id):
     if not games or not isinstance(games, list):
         logger.warning(f"RetroAchievements sent no game list for console {console_id}")
         return None
-    _ra_cache_set(console_id, games)
-    logger.debug(f"Cached RA game list for console {console_id} ({len(games)} games)")
     return games
 
 

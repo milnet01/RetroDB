@@ -1689,6 +1689,9 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                 _seed_kept_media(metadata, game, {f for f, _ in _force_stale})
         # ES-DE replaces media only when this is set.
         media_force = force_overwrite and not keep_media
+        if media_force:
+            from scraper.image_dedup import forget_duplicate_verdicts
+            forget_duplicate_verdicts(db_game_id)
 
         sources_data = {}
 

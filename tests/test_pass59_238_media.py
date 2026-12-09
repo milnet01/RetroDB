@@ -159,7 +159,7 @@ def _fake_network(monkeypatch, response):
     import contextlib
     from services import ssrf
     from scraper import base_scraper
-    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url: (True, None, None))
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url: (True, url, ['93.184.216.34']))
     monkeypatch.setattr(ssrf, 'validate_and_pin_url',
                         lambda session, url, **kw: (url, '127.0.0.1', None))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda host, ip: contextlib.nullcontext())

@@ -182,6 +182,14 @@ def _search_reply(found):
     }
 
 
+def _drop_listing_caches():
+    """Filters and analytics read play time: drop their caches after a write."""
+    from services.analytics import invalidate_analytics_cache
+    from services.game_query import invalidate_filter_cache
+    invalidate_filter_cache()
+    invalidate_analytics_cache()
+
+
 def _drop_queued(game_id):
     """Drop a game's queued match once a person sets or clears its match, so a
     stale row cannot later clear or replace that choice (PASS-59-371)."""
@@ -197,7 +205,7 @@ def stored_match_problem(game):
             and not on_platform(wanted, game['hltb_match_platform']):
         return 'stored_platform'
     titles = [game['title']] + extract_alt_titles(game['alternate_titles'])
-    if max(title_score(t, game['hltb_match_name']) for t in titles) < STORED_TITLE_FLOOR:
+    if not any(title_score(t, game['hltb_match_name']) >= STORED_TITLE_FLOOR for t in titles):
         return 'stored_title'
     return None
 
@@ -254,6 +262,7 @@ class HLTBLookup:
                   _normalize_match_platform(result.get('match_platform')) or None,
                   _normalize_confidence(result['match_confidence']),
                   result.get('game_id'), result.get('players'), game_id))
+            _drop_listing_caches()
 
         return {
             **reply,
@@ -345,6 +354,7 @@ class HLTBLookup:
             WHERE id = ?
         """, (playtime, match_name, match_platform, confidence,
               _whole_number(payload.get('hltb_id')), _whole_number(payload.get('players')), game_id))
+        _drop_listing_caches()
         _drop_queued(game_id)
 
     def clear(self, game_id):
@@ -360,6 +370,7 @@ class HLTBLookup:
                 hltb_players = NULL
             WHERE id = ?
         """, (game_id,))
+        _drop_listing_caches()
         _drop_queued(game_id)
 
 
@@ -402,6 +413,7 @@ class HLTBPendingQueue:
               pending_row.get('match_platform'), confidence_frac,
               pending_row.get('hltb_id'), pending_row.get('players'),
               pending_row['game_id']))
+        _drop_listing_caches()
         execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_row['id'],))
 
     def approve(self, pending_id, choice=None):

@@ -13,6 +13,8 @@
 
 import os
 import logging
+import threading
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from PIL import Image
 
@@ -52,6 +54,32 @@ def compute_dhash(image_path, hash_size=8):
         return None
 
 
+# Hashes of files already read, by (path, mtime, size): the source mergers of
+# one scrape compare against the same existing screenshots, and each used to
+# decode them all again (PASS-59-412). A rewritten file has a new key.
+_hash_cache = {}
+_hash_cache_lock = threading.Lock()
+_HASH_CACHE_MAX = 4096
+
+
+def _file_dhash(path):
+    """compute_dhash(path), read once per version of the file."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    key = (os.fspath(path), st.st_mtime_ns, st.st_size)
+    with _hash_cache_lock:
+        if key in _hash_cache:
+            return _hash_cache[key]
+    h = compute_dhash(path)
+    with _hash_cache_lock:
+        if len(_hash_cache) >= _HASH_CACHE_MAX:
+            _hash_cache.clear()
+        _hash_cache[key] = h
+    return h
+
+
 def get_existing_screenshot_hashes(filenames, game_id=None):
     """Compute dHash for each filename under IMAGE_PATH/screenshots.
 
@@ -63,7 +91,7 @@ def get_existing_screenshot_hashes(filenames, game_id=None):
     hashes = []
     for fname in filenames:
         path = os.path.join(IMAGE_PATH, 'screenshots', fname)
-        h = compute_dhash(path)
+        h = _file_dhash(path)
         if h is not None:
             hashes.append((fname, h))
     if game_id is not None:
@@ -135,3 +163,84 @@ def keep_screenshot_if_unique(local_path, filename, existing_hashes, source_labe
     if new_hash is not None:
         existing_hashes.append((filename, new_hash))
     return True
+
+
+# -----------------------------------------------------------------------------
+# Screenshot addresses already fetched for a game (PASS-59-412, migration 055)
+# -----------------------------------------------------------------------------
+
+# Query parameters that carry an account, never stored: ScreenScraper puts the
+# user's name and password in every media address.
+_URL_SECRET_PARAMS = frozenset({
+    'devid', 'devpassword', 'ssid', 'sspassword', 'softname',
+    'api_key', 'apikey', 'key', 'token', 'access_token', 'client_id', 'client_secret',
+})
+
+JUDGED_OUTCOMES = ('kept', 'duplicate', 'refused')
+
+
+def screenshot_url_key(url):
+    """`url` as stored: without its account parameters or fragment."""
+    parts = urlsplit(url or '')
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if k.lower() not in _URL_SECRET_PARAMS]
+    return urlunsplit(parts._replace(query=urlencode(query), fragment=''))
+
+
+def _real_game_id(game_id):
+    """The id when it can name a games row; None for the wishlist's 'w12'."""
+    if isinstance(game_id, int) and not isinstance(game_id, bool):
+        return game_id
+    return None
+
+
+def judged_screenshot_urls(game_id):
+    """{url key: (outcome, filename)} for each screenshot address a scrape
+    already downloaded or judged for the game. {} when none, or unreadable."""
+    gid = _real_game_id(game_id)
+    if gid is None:
+        return {}
+    from services.database import query
+    try:
+        rows = query("SELECT url, outcome, filename FROM screenshot_sources "
+                     "WHERE game_id = ?", (gid,))
+    except Exception as e:
+        logger.warning(f"Could not read the screenshot addresses of game {gid}: {e}")
+        return {}
+    return {r['url']: (r['outcome'], r['filename']) for r in rows}
+
+
+def forget_duplicate_verdicts(game_id):
+    """Drop the game's "duplicate" verdicts. A Full Re-scrape rebuilds the
+    screenshot list, so the shot each one matched may no longer be on it."""
+    gid = _real_game_id(game_id)
+    if gid is None:
+        return
+    from services.database import execute
+    try:
+        execute("DELETE FROM screenshot_sources WHERE game_id = ? AND outcome = 'duplicate'",
+                (gid,))
+    except Exception as e:
+        logger.warning(f"Could not reset the screenshot verdicts of game {gid}: {e}")
+
+
+def remember_screenshot_urls(game_id, judged):
+    """Record [(url, outcome, filename)] for the game, replacing an earlier
+    verdict on the same address. Nothing is kept for an id with no game, and a
+    failure to record never stops the scrape."""
+    gid = _real_game_id(game_id)
+    rows = [(gid, screenshot_url_key(url), outcome, filename, gid)
+            for url, outcome, filename in judged or () if url and outcome in JUDGED_OUTCOMES]
+    if gid is None or not rows:
+        return
+    from services.database import execute_many
+    try:
+        execute_many("""
+            INSERT INTO screenshot_sources (game_id, url, outcome, filename)
+            SELECT ?, ?, ?, ? WHERE EXISTS (SELECT 1 FROM games WHERE id = ?)
+            ON CONFLICT (game_id, url) DO UPDATE SET
+                outcome = excluded.outcome, filename = excluded.filename,
+                judged_at = datetime('now')
+        """, rows)
+    except Exception as e:
+        logger.warning(f"Could not record the screenshot addresses of game {gid}: {e}")

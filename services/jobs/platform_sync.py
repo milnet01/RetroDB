@@ -230,14 +230,20 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
     if not achievements:
         return 0
 
-    # Build schema lookup for icons
+    # Build schema lookup for icons. The schema is asked for only when an
+    # achievement has no stored row with an icon yet: one request per game
+    # on every sync is wasted once they are stored (PASS-59-414 PF03b#11).
+    stored = {row[0] for row in cursor.execute(
+        "SELECT apiname FROM steam_achievements "
+        "WHERE game_id = ? AND user_id = ? AND icon_url != ''", (game_id, user_id))}
     schema_map = {}
-    try:
-        schema = get_achievement_schema(api_key, app_id)
-        for s in schema:
-            schema_map[s.get('name', '')] = s
-    except Exception as e:
-        logger.warning(f"Could not fetch schema for app {app_id}: {e}")
+    if any(a.get('apiname') and a['apiname'] not in stored for a in achievements):
+        try:
+            schema = get_achievement_schema(api_key, app_id)
+            for s in schema:
+                schema_map[s.get('name', '')] = s
+        except Exception as e:
+            logger.warning(f"Could not fetch schema for app {app_id}: {e}")
 
     count = 0
     for ach in achievements:

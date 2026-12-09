@@ -442,6 +442,14 @@ def invalidate_normalization_cache():
     _company_alias_cache.clear()
 
 
+def _invalidate_listing_caches():
+    """Drop the filter-option and analytics caches after names change in many games."""
+    from services.analytics import invalidate_analytics_cache
+    from services.game_query import invalidate_filter_cache
+    invalidate_filter_cache()
+    invalidate_analytics_cache()
+
+
 # =============================================================================
 # NORMALIZE FUNCTIONS (used by scraper and bulk operations)
 # =============================================================================
@@ -507,7 +515,7 @@ def _reconcile_players_and_modes(metadata, keep=()):
         metadata['modes'] = 'Single-Player, Local Multiplayer'
 
 
-_HEADING_MARK = re.compile(r'^#{1,6}\s*', re.MULTILINE)
+_HEADING_MARK = re.compile(r'^#{1,6}(?:\s+|(?![#\d]))', re.MULTILINE)
 _BULLET_MARK = re.compile(r'^\*\s+', re.MULTILINE)
 _FOOTNOTE_MARK = re.compile(r'(?<=\w)\[(?:[a-z]|\d{1,3})\]')
 
@@ -590,8 +598,9 @@ def company_aliases():
     """
     import time as _time
     now = _time.time()
-    if _company_alias_cache and now - _company_alias_cache['time'] < _COMBINED_MAP_CACHE_TTL:
-        return _company_alias_cache['map']
+    cached = dict(_company_alias_cache)  # one snapshot: another thread may clear it
+    if cached and now - cached['time'] < _COMBINED_MAP_CACHE_TTL:
+        return cached['map']
     aliases = dict(COMPANY_ALIASES)
     try:
         for row in query("SELECT from_value, to_value FROM normalization_rules WHERE category = ?",
@@ -681,14 +690,14 @@ def get_unique_values(field):
     for key, info in sorted(value_counts.items(), key=lambda x: x[1]['display'].lower()):
         # Check for compound values containing / or | separators
         if re.search(r'[/|]', info['display']):
-            sub_parts = re.split(r'\s*[/|]\s*', info['display'])
-            normalized_subs = []
-            for sub in sub_parts:
-                if sub:
-                    canonical = norm_map.get(sub.lower().strip(), sub.strip())
-                    normalized_subs.append(canonical)
-            suggested = ', '.join(normalized_subs)
-            needs_change = True  # Always suggest splitting compound values
+            # Canonical names only, as a scrape would store them; a word that
+            # belongs to another field is left out, and nothing left means no change.
+            suggested = split_labels(field, info['display'])[0]
+            if suggested:
+                needs_change = True  # Always suggest splitting compound values
+            else:
+                suggested = info['display']
+                needs_change = False
         else:
             suggested = norm_map.get(key, info['display'])
             needs_change = suggested.lower() != info['display'].lower()
@@ -784,6 +793,7 @@ def apply_normalization(field, mappings):
 
     # Invalidate cached maps since rules changed
     invalidate_normalization_cache()
+    _invalidate_listing_caches()
     logger.info(f"Normalization applied for {field}: {games_updated} games updated, {rules_saved} rules saved")
     return {'games_updated': games_updated, 'rules_saved': rules_saved, 'skipped': skipped}
 
@@ -891,6 +901,7 @@ def apply_spellings(field, chosen):
             updated += 1
         conn.commit()
     invalidate_normalization_cache()
+    _invalidate_listing_caches()
     logger.info(f"Spellings applied for {field}: {updated} games updated")
     return updated
 
@@ -979,5 +990,6 @@ def merge_companies(keep, merge):
             """, (COMPANY_RULES, name, keep))
         conn.commit()
     invalidate_normalization_cache()
+    _invalidate_listing_caches()
     logger.info(f"Companies merged into {keep!r}: {len(updated)} games updated")
     return len(updated)

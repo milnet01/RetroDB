@@ -100,10 +100,17 @@ _orig_getaddrinfo = None
 
 
 def _host_key(host):
-    """`Example.COM.` and `example.com` name one host (PASS-49-7)."""
+    """`Example.COM.` and `example.com` name one host (PASS-49-7), and so do
+    a Unicode name and its xn-- form, which is what the connection looks up."""
     if isinstance(host, bytes):
         host = host.decode('ascii', 'replace')
-    return str(host).rstrip('.').lower() if host else host
+    if not host:
+        return host
+    host = str(host).rstrip('.').lower()
+    try:
+        return host.encode('idna').decode('ascii')
+    except UnicodeError:
+        return host
 
 
 def _pinned_getaddrinfo(host, *args, **kwargs):
@@ -187,6 +194,45 @@ def validate_and_pin_url(session, url, *, max_redirects=3, timeout=5, require_ht
     if not ok or not ips:
         return None, None, 'final URL re-validation failed'
     return safe_url, ips[0], None
+
+
+class BlockedURL(Exception):
+    """An outbound request the SSRF gate refused; str() gives the reason."""
+
+
+_REDIRECT_CODES = (301, 302, 303, 307, 308)
+
+
+@contextmanager
+def pinned_get(session, url, *, max_redirects=3, timeout=5):
+    """GET `url` streamed, following its redirects with the GET itself.
+
+    One request per hop, where validate_and_pin_url plus a GET costs a HEAD
+    walk and then the GET (PASS-59-412). Each hop is checked by
+    validate_outbound_url and connects to the address just checked
+    (pin_host_ip), so DNS rebinding is refused on every hop. Yields the first
+    response that is not a redirect, still pinned while the caller reads it.
+    Raises BlockedURL for a refused hop, a redirect with no Location, or more
+    than `max_redirects` redirects.
+    """
+    current = url
+    for _ in range(max_redirects + 1):
+        ok, reason, ips = validate_outbound_url(current)
+        if not ok:
+            raise BlockedURL(reason)
+        if not ips:
+            raise BlockedURL('no address to pin')
+        with pin_host_ip(urlparse(current).hostname, ips[0]), \
+                session.get(current, timeout=timeout, stream=True, allow_redirects=False) as r:
+            if r.status_code not in _REDIRECT_CODES:
+                yield r
+                return
+            location = r.headers.get('Location')
+            if not location:
+                raise BlockedURL('redirect without Location')
+            # A relative Location ("/next") is relative to this hop.
+            current = urljoin(current, location)
+    raise BlockedURL(f'exceeded {max_redirects} redirects')
 
 
 def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5):

@@ -76,9 +76,12 @@ def _get_manufacturer_data():
 
 
 def _get_decade_data():
-    """Get games grouped by release decade using SQL aggregation."""
+    """Games per release decade: the decade's first year (1990), not text.
+
+    The template adds the "s" in the viewer's language (cache is shared across locales).
+    """
     rows = query("""
-        SELECT (CAST(SUBSTR(release_date, 1, 4) AS INTEGER) / 10 * 10) || 's' AS decade,
+        SELECT (CAST(SUBSTR(release_date, 1, 4) AS INTEGER) / 10 * 10) AS decade,
                COUNT(*) AS cnt
         FROM games
         WHERE release_date IS NOT NULL
@@ -330,7 +333,7 @@ def _get_rating_data():
     rating_labels = [r['rating'] for r in rating_counts]
     rating_data = [r['count'] for r in rating_counts]
     rating_total = sum(rating_data)
-    top_rating = rating_labels[0] if rating_labels else 'N/A'
+    top_rating = rating_labels[0] if rating_labels else None  # template shows "N/A"
 
     no_rating_count = query("""
         SELECT COUNT(*) as count FROM games
@@ -459,10 +462,10 @@ def _get_gameplay_data():
     player_rows = query("""
         SELECT
             CASE
-                WHEN players = 1 THEN '1 Player'
-                WHEN players = 2 THEN '2 Players'
-                WHEN players BETWEEN 3 AND 4 THEN '3-4 Players'
-                WHEN players >= 5 THEN '5+ Players'
+                WHEN players = 1 THEN '1'
+                WHEN players = 2 THEN '2'
+                WHEN players BETWEEN 3 AND 4 THEN '3-4'
+                WHEN players >= 5 THEN '5+'
             END as player_group,
             COUNT(*) as count
         FROM games
@@ -487,22 +490,23 @@ def _get_playtime_data():
         if hours is not None:
             main_hours.append(hours)
 
-    buckets = {'< 5h': 0, '5-10h': 0, '10-20h': 0, '20-40h': 0, '40-60h': 0, '60-100h': 0, '100h+': 0}
+    # Keys, not English text: the template words them per language.
+    buckets = {'lt5': 0, '5-10': 0, '10-20': 0, '20-40': 0, '40-60': 0, '60-100': 0, '100+': 0}
     for h in main_hours:
         if h < 5:
-            buckets['< 5h'] += 1
+            buckets['lt5'] += 1
         elif h < 10:
-            buckets['5-10h'] += 1
+            buckets['5-10'] += 1
         elif h < 20:
-            buckets['10-20h'] += 1
+            buckets['10-20'] += 1
         elif h < 40:
-            buckets['20-40h'] += 1
+            buckets['20-40'] += 1
         elif h < 60:
-            buckets['40-60h'] += 1
+            buckets['40-60'] += 1
         elif h < 100:
-            buckets['60-100h'] += 1
+            buckets['60-100'] += 1
         else:
-            buckets['100h+'] += 1
+            buckets['100+'] += 1
 
     length_labels = list(buckets.keys())
     length_data = list(buckets.values())
@@ -619,7 +623,7 @@ def _get_sales_data():
         LIMIT 10
     """)
     rows = query("""
-        SELECT g.id, g.title,
+        SELECT g.id, g.title, g.version_group_id,
                json_extract(g.sales_all_platforms, '$.units') AS units,
                json_extract(g.sales_all_platforms, '$.platforms') AS platforms
         FROM games g
@@ -630,9 +634,11 @@ def _get_sales_data():
     """)
     seen, all_platforms = set(), []
     for r in rows:
-        key = (r['title'].casefold(), r['units'])
-        if key not in seen:
-            seen.add(key)
+        keys = [(r['title'].casefold(), r['units'])]
+        if r['version_group_id'] is not None:
+            keys.append(('group', r['version_group_id'], r['units']))  # regional titles
+        if not any(k in seen for k in keys):
+            seen.update(keys)
             all_platforms.append(dict(r))
     return games_with_sales, best_selling, all_platforms[:10]
 
@@ -648,9 +654,7 @@ def _get_score_scatter():
     """)
     scatter_data = []
     for r in rows:
-        user = r['user_score']
-        if user <= 10:
-            user = user * 10
+        user = r['user_score']  # 0-100, as every scraper stores it (PASS-59-436)
         scatter_data.append({
             'x': round(r['critic_score'], 1),
             'y': round(user, 1),
