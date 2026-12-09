@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=708 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=709 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5853,7 +5853,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-385] **The log viewer opens big logs without freezing (performance, HIGH).**
+- ✅ [PASS-59-385] **The log viewer opens big logs without freezing (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF08#2, PF08#3, PF08#9, B03#7
@@ -5862,6 +5862,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 16 (6e11e599): newest 2,000 lines + Show older (user,
+  2026-12-09); grouped view draws a session on open.
   **Layman:** Large scraping logs put hundreds of thousands of lines on the page at once.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6408,7 +6410,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-420] **Failures show a clear message instead of false success or silence (bug, MEDIUM).**
+- ✅ [PASS-59-420] **Failures show a clear message instead of false success or silence (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B01#3, B01#9, B02#7, B02#17, B02#18, B03#12
@@ -6417,11 +6419,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 16 (6e11e599).
   **Layman:** Several actions hide the server's reason or claim success when refused.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-421] **Toasts, tabs, filters and the 3D viewers work for keyboard and screen-reader users (accessibility, MEDIUM).**
+- ✅ [PASS-59-421] **Toasts, tabs, filters and the 3D viewers work for keyboard and screen-reader users (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B01#4, B01#6, B01#8, B02#5, B02#9, B02#10, B02#12, B02#13, B03#5
@@ -6432,11 +6435,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 16 (6e11e599); one-key shortcuts switch per browser.
   **Layman:** Several controls cannot be reached or understood without a mouse, and the 3D viewers block browser zoom.
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-422] **Back/forward navigation keeps the Library and job toasts working (bug, MEDIUM).**
+- ✅ [PASS-59-422] **Back/forward navigation keeps the Library and job toasts working (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B01#10, B02#6
@@ -6444,6 +6448,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 16 (6e11e599): teardowns on pagehide only when
+  discarded, six files.
   **Layman:** Pages restored from the browser cache stay switched off.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6549,7 +6555,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-430] **Dashboard, Settings and Analytics stop re-checking outside services and loading unseen parts (performance, MEDIUM).**
+- ✅ [PASS-59-430] **Dashboard, Settings and Analytics stop re-checking outside services and loading unseen parts (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF09b#1, PF09b#2, PF09b#3, PF09b#4, PF09b#5, PF09b#6, PF09b#7
@@ -6559,6 +6565,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 16 (6e11e599): free model-info AI check (user,
+  2026-12-09); lazy Settings tabs and Analytics charts; Dashboard poller
+  rests when hidden. Server-side logo list: PASS-59-709.
   **Layman:** Fewer outside calls and requests when these pages open, and no paid AI call just from visiting.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6676,6 +6685,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   RetroAchievements shows the server's English note 'RetroAchievements
   does not publish rate limits.' (routes/scraper.py
   api_scraper_allowance); wrap it or render it client-side.
+  Also (found 2026-12-09, Batch 16): four catalog msgids are untranslated in
+    all 20 locales: "%(field)s cannot be appended to", "Steam API key or
+    Steam ID not configured: only store details were filled.", the HLTB
+    'Found: "{match}"{platform}{confidence}{alt}...Accept this match?'
+    prompt, and " ({confidence} confidence)". Fill them with
+    scripts/apply_po_translations.py; it exits 0 only when every locale
+    is complete.
   **Layman:** Messages and labels that still show in English appear in your chosen language.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -10232,6 +10248,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Check that showing PS3 trophy progress on Library cards has not made the Library slower.
   Kind: investigate.
   Source: Batch 15 /simplify, 2026-12-09.
+
+- 📋 [PASS-59-709] **The Customization tab's logo table asks the server once which logo files exist.**
+  - **Files**: templates/settings.html (loadLogoReference,
+    checkLogoExists, checkHardwareExists), a settings route.
+  - **Now**: the page sends a HEAD request per file extension per
+    system logo and hardware image; Batch 16 caps it at 6 systems
+    at once, but the total stays up to roughly 250-500 requests.
+  - **Fix**: one endpoint returning, per system folder, which logo
+    and hardware files exist; the table reads that.
+  **Layman:** Opening the Customization tab would send one request instead of hundreds of small file checks.
+  Kind: perf.
+  Source: Batch 16 (PASS-59-430 follow-up), 2026-12-09.
 
 ## 4.0.x — Fixes and new features for the web version
 
