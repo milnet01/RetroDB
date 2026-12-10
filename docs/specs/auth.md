@@ -35,8 +35,10 @@ single source of truth for accepted role values on user create/update
 - Every role requires a password (Pass 24.1). Pre-Pass-24 editor/viewer
   rows with `password_hash IS NULL` are dormant — login refuses with
   *"This account has no password set. Ask an administrator to set one."*
-- The last active admin cannot be deleted (`api_delete_user` guard); a
-  user cannot delete themselves.
+- The last active admin cannot be deleted, demoted or deactivated; the
+  count and the change share one `BEGIN IMMEDIATE` transaction, so two
+  admins acting at once cannot both pass (PASS-59-438). A user cannot
+  delete themselves.
 
 ---
 
@@ -393,7 +395,12 @@ Pinned by `TestPasswordPolicyAndRateLimit::test_min_length_raised_to_12`.
 
 In-memory `OrderedDict` rate limiter in `services/security.py`:
 `MAX_ATTEMPTS = 5`, `WINDOW_SECONDS = 300`. Five failed attempts in five
-minutes → 429. The window runs from the first failure. Pass 33.9
+minutes → 429. The window runs from the first failure. Each attempt is
+counted before the password check, in the same lock as the limit check
+(`reserve_login_attempt`), so simultaneous guesses cannot all pass it; a
+request that is not a wrong guess (no user chosen, no password typed, a
+too-short new password, success) hands it back with
+`release_login_attempt` (PASS-59-438). Pass 33.9
 replaced an O(N) + O(N log N) sweep with eviction-on-insert + lazy
 per-key TTL (the previous form was a soft-DoS amplifier).
 

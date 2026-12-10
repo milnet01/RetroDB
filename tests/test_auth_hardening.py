@@ -189,7 +189,7 @@ class TestSessionRotationOnLogin:
         check the planted key is gone and the real user is signed in."""
         import routes.auth as auth_mod
         user = {'id': 7, 'password_hash': 'stub-hash', 'role': 'editor', 'session_epoch': 0}
-        monkeypatch.setattr(auth_mod, 'rate_limit_login', lambda ip: True)
+        monkeypatch.setattr(auth_mod, 'reserve_login_attempt', lambda ip: True)
         monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: user)
         monkeypatch.setattr(auth_mod, 'verify_password', lambda pw, h: True)
         monkeypatch.setattr(auth_mod, 'needs_rehash', lambda h: False)

@@ -36,7 +36,6 @@ _settings_cache_lock = threading.Lock()
 # each save a copy missing the other's change (PASS-59-249).
 _settings_write_lock = threading.RLock()
 
-# Default values for user-editable settings
 def default_scan_paths() -> str:
     """Where Detect looks for emulators unless the admin says otherwise,
     joined like PATH (';' on Windows).  Linux: a manual /mnt/Emulators tree,
@@ -52,6 +51,7 @@ def default_scan_paths() -> str:
     return os.pathsep.join(folders)
 
 
+# Default values for user-editable settings
 DEFAULT_SETTINGS = {
     # Setup wizard completion flag
     'setup_completed': False,

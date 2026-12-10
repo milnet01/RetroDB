@@ -387,8 +387,9 @@ HMAC because the token is opaque session state, not signed content).
 
 ### 9.1 Server side
 
-- `before_request load_user` (`app.py:600-611`) ensures `session['_csrf_token']`
-  is a 64-hex-char token (`secrets.token_hex(32)`).
+- `before_request load_user` ensures `session['_csrf_token']` is a
+  64-hex-char token (`secrets.token_hex(32)`). It skips static files and
+  library images, which need no signed-in user (PASS-59-377).
 - `before_request validate_csrf` (`app.py:614-641`) checks the token on every
   state-changing request (POST/PUT/DELETE). Compared with
   `secrets.compare_digest` against either:
@@ -610,9 +611,10 @@ pin them as they're added.
    import time (Pass 34.4) — do not silence the exception, fix the rename.
 6. **Every ETag includes the caller's `user_id` whenever the response is
    user-scoped.** Pass 40.5; CWE-524.
-7. **Every login / change-password failure path calls `record_login_attempt`.**
-   Otherwise the rate-limit counter never increments and the brute-force
-   defence is silently disabled.
+7. **Every login / change-password attempt is counted by
+   `reserve_login_attempt` before the password check.** Only a request that is
+   not a wrong guess hands it back (`release_login_attempt`). Counting after
+   the check let simultaneous guesses all pass the limit (PASS-59-438).
 8. **`Vary: Accept-Encoding` rides on every response that could have been
    gzipped**, including the un-gzipped fallback. Shared caches need it to key
    correctly.

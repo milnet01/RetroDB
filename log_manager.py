@@ -7,6 +7,7 @@
 import os
 import functools
 import logging
+from collections import deque
 from datetime import datetime, timezone
 
 
@@ -335,7 +336,8 @@ def get_log_files():
                 'category': category,
                 'date': date_str,
                 'size': stat.st_size,
-                'modified': datetime.fromtimestamp(stat.st_mtime).isoformat()
+                # UTC with its offset, as the filename's date is UTC (PASS-59-453).
+                'modified': datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat()
             })
     
     return log_files
@@ -354,12 +356,16 @@ def get_log_content(filename, lines=100):
         return None
     
     try:
-        with open(filepath, 'r', encoding='utf-8') as f:
-            all_lines = f.readlines()
-            tail = all_lines[-lines:] if len(all_lines) > lines else all_lines
-            return [redact(line) for line in tail]
-    except Exception as e:
-        return [f"Error reading log file: {e}"]
+        # A damaged character shows as U+FFFD instead of failing the read,
+        # and only the last N lines are held (PASS-59-453).
+        with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
+            tail = deque(f, maxlen=max(lines, 0))
+        return [redact(line) for line in tail]
+    except OSError as e:
+        # The error names the server's folder; the person viewing gets a
+        # fixed message (PASS-59-453).
+        logging.getLogger(__name__).warning("Could not read log %s: %s", filename, e)
+        return ["Error reading log file."]
 
 
 def clear_old_logs(days=30):
@@ -368,23 +374,30 @@ def clear_old_logs(days=30):
     
     cutoff = datetime.now().timestamp() - (days * 24 * 60 * 60)
     removed = 0
-    
+
     for filename in os.listdir(LOGS_DIR):
         if filename.endswith('.log'):
             filepath = os.path.join(LOGS_DIR, filename)
-            if os.path.getmtime(filepath) < cutoff:
-                try:
+            try:
+                if os.path.getmtime(filepath) < cutoff:
                     os.remove(filepath)
                     removed += 1
-                except Exception:
-                    pass
-    
+            except OSError as e:
+                # Logged, not swallowed: a file left behind says why (PASS-59-453).
+                logging.getLogger(__name__).warning("Could not remove old log %s: %s", filename, e)
+
     return removed
 
 
-def get_full_log_content(filename):
-    """Get the full content of a log file, secrets redacted (PASS-59-267),
-    with path traversal protection."""
+def get_full_log_content(filename, max_bytes=None):
+    """Get the content of a log file, secrets redacted (PASS-59-267), with
+    path traversal protection.
+
+    None means no such file. An unreadable one raises OSError, so the caller
+    does not report it as missing; a damaged character reads as U+FFFD
+    (PASS-59-453). With max_bytes, only the end of a bigger file is read,
+    from its first whole line.
+    """
     from services.log_redactor import redact
     # Security: only allow simple filenames, no path separators
     if os.path.sep in filename or '/' in filename or '\\' in filename or '..' in filename:
@@ -399,11 +412,13 @@ def get_full_log_content(filename):
     if not os.path.exists(filepath):
         return None
 
-    try:
-        with open(filepath, 'r', encoding='utf-8') as f:
-            return redact(f.read())
-    except Exception:
-        return None
+    with open(filepath, 'rb') as f:
+        size = os.fstat(f.fileno()).st_size
+        if max_bytes is not None and size > max_bytes:
+            f.seek(size - max_bytes)
+            f.readline()  # start at a whole line
+        text = f.read().decode('utf-8', errors='replace')
+    return redact(text)
 
 
 # Pass 34.3 — removed get_scraping_log_files / log_scraping / log_rom_tools /

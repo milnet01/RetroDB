@@ -20,6 +20,10 @@ logger = logging.getLogger(__name__)
 
 VALID_PREFIXES = ('scraping_', 'rom_tools_', 'rom_reports_', 'image_resize_', 'system_')
 
+# The viewer shows at most this much of a log, its end; Download gives the
+# whole file (PASS-59-453).
+VIEW_MAX_BYTES = 5 * 1024 * 1024
+
 logs_bp = Blueprint('logs', __name__)
 
 
@@ -97,9 +101,21 @@ def api_log_content(filename):
     if not any(filename.startswith(p) for p in VALID_PREFIXES):
         return error(_('Invalid log file'), 403)
 
-    content = log_manager.get_full_log_content(filename)
+    try:
+        content = log_manager.get_full_log_content(filename, max_bytes=VIEW_MAX_BYTES)
+    except OSError as e:
+        logger.warning(f"Could not read log {filename}: {e}")
+        return error(_('The log file could not be read'), 500)
     if content is None:
         return error(_('File not found'), 404)
+    # A log too big to show whole shows its end (PASS-59-453).
+    try:
+        file_size = os.path.getsize(os.path.join(log_manager.LOGS_DIR, filename))
+    except OSError:
+        file_size = 0
+    if file_size > VIEW_MAX_BYTES:
+        content = _('[Only the end of this %(size)s MB log is shown. Download it for the whole file.]',
+                    size=round(file_size / (1024 * 1024))) + '\n' + content
 
     line_count = content.count('\n') + (1 if content and not content.endswith('\n') else 0)
     size = len(content.encode('utf-8'))
@@ -133,7 +149,11 @@ def api_download_log(filename):
 
     # The text, not the file: redacted again for logs written before a
     # pattern existed (PASS-59-267).
-    content = log_manager.get_full_log_content(filename)
+    try:
+        content = log_manager.get_full_log_content(filename)
+    except OSError as e:
+        logger.warning(f"Could not read log {filename}: {e}")
+        return error(_('The log file could not be read'), 500)
     if content is None:
         return error(_('Log file not found'), 404)
 

@@ -89,6 +89,7 @@ _MIGRATION_SCRIPTS = [
     'services.migrations.scripts.054_psn_group_name_by_hand',
     'services.migrations.scripts.055_screenshot_sources',
     'services.migrations.scripts.056_games_ra_index',
+    'services.migrations.scripts.057_games_last_scraped',
 ]
 
 # Some pip packages have their own runtime imports that PyInstaller's

@@ -7,9 +7,14 @@
 # scraper_settings.json, etc.).
 # =============================================================================
 
+import errno
 import json
 import os
 import tempfile
+
+# What fsync raises on a filesystem that cannot sync (some FUSE and network
+# mounts). Only these are ignored.
+_NO_FSYNC_ERRNOS = frozenset({errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP})
 
 
 __all__ = [
@@ -69,8 +74,13 @@ def atomic_write_bytes(path, data, *, mode=0o644, fsync_dir=True):
             f.flush()
             try:
                 os.fsync(f.fileno())
-            except OSError:
-                pass
+            except OSError as exc:
+                # A filesystem with no fsync says so with EINVAL or ENOTSUP;
+                # any other error is the disk failing the write, and renaming
+                # over the good file would report a save that may not survive
+                # a power cut (PASS-59-439).
+                if exc.errno not in _NO_FSYNC_ERRNOS:
+                    raise
         try:
             os.chmod(tmp_path, mode)
         except OSError:

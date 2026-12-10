@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 11:19+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pt_BR\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:712
+#: app.py:717
 msgid "Not found"
 msgstr "Não encontrado"
 
-#: app.py:722
+#: app.py:731
 msgid "Internal server error"
 msgstr "Erro interno do servidor"
 
-#: app.py:738
+#: app.py:747
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -37,77 +37,77 @@ msgstr ""
 "%(image)s MB e um vídeo até %(video)s MB; envie menos arquivos de uma "
 "vez. Operadores podem aumentar o limite total via RETRODB_MAX_UPLOAD_MB."
 
-#: app.py:769
+#: app.py:778
 msgid "Too many requests. Please wait and try again."
 msgstr "Muitas solicitações. Aguarde e tente novamente."
 
-#: app.py:853 app.py:858
+#: app.py:872 app.py:877
 msgid "Invalid or missing CSRF token"
 msgstr "Token CSRF inválido ou ausente"
 
-#: app.py:913
+#: app.py:932
 msgid "Setup required"
 msgstr "Configuração necessária"
 
-#: app.py:934
+#: app.py:954
 msgid "Password change required"
 msgstr "Alteração de senha necessária"
 
-#: app.py:1468
+#: app.py:1479
 msgid "RetroAchievements refresh"
 msgstr "Atualização do RetroAchievements"
 
-#: app.py:1469
+#: app.py:1480
 msgid "RetroAchievements sync"
 msgstr "Sincronização do RetroAchievements"
 
-#: app.py:1470
+#: app.py:1481
 msgid "PSN trophy refresh"
 msgstr "Atualização de troféus da PSN"
 
-#: app.py:1471
+#: app.py:1482
 msgid "Steam achievement sync"
 msgstr "Sincronização de conquistas da Steam"
 
-#: app.py:1472
+#: app.py:1483
 msgid "Xbox achievement sync"
 msgstr "Sincronização de conquistas do Xbox"
 
-#: app.py:1473
+#: app.py:1484
 msgid "HLTB bulk lookup"
 msgstr "Busca em massa no HLTB"
 
-#: app.py:1474
+#: app.py:1485
 msgid "Alternate titles backfill"
 msgstr "Preenchimento de títulos alternativos"
 
-#: app.py:1475 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
-#: templates/mame_names.html:34 templates/rom_tools_hub.html:382
+#: app.py:1486 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: templates/mame_names.html:34 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME Names"
 
-#: app.py:1476
+#: app.py:1487
 msgid "Box and manual region fix"
 msgstr "Correção de região de caixa e manual"
 
-#: app.py:1477
+#: app.py:1488
 msgid "AI fill run"
 msgstr "Execução de Preencher com AI"
 
-#: app.py:1480 services/js_i18n_strings.py:1261 templates/analytics.html:638
+#: app.py:1491 services/js_i18n_strings.py:1261 templates/analytics.html:638
 #: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: app.py:1482
+#: app.py:1493
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr ""
 "A busca de metadados em massa de %(system)s foi interrompida "
 "(%(current)s/%(total)s concluídos)"
 
-#: app.py:1487
+#: app.py:1498
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
@@ -118,79 +118,84 @@ msgstr[1] ""
 "A busca de metadados em massa de %(system)s foi colocada na fila (%(num)s"
 " jogos)"
 
-#: app.py:1491
+#: app.py:1502
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s foi interrompido"
 
-#: app.py:1493
+#: app.py:1504
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s foi colocado na fila"
 
-#: app.py:1505 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1120
 #: templates/archive_scanner.html:1620 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "Retomar"
 
-#: app.py:1505 templates/ss_region_repair.html:109
+#: app.py:1516 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "Iniciar"
 
-#: app.py:1573 app.py:1593
+#: app.py:1584 app.py:1604
 msgid "Job not found or already handled"
 msgstr "Tarefa não encontrada ou já tratada"
 
-#: app.py:1587
+#: app.py:1598
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "Não há tratador para o tipo de tarefa '%(type)s'"
 
-#: app.py:1590 app.py:1624 services/auth.py:329
+#: app.py:1601 app.py:1635 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "Você não tem permissão para realizar esta ação"
 
-#: app.py:1601
+#: app.py:1612
 msgid "Could not resume job — handler returned false"
 msgstr "Não foi possível retomar a tarefa: o tratador retornou falso"
 
-#: app.py:1637
+#: app.py:1648
 msgid "No games in library"
 msgstr "Nenhum jogo na Biblioteca"
 
-#: app.py:1774 app.py:1809
+#: app.py:1788 app.py:1823
 msgid "Setup has already been completed"
 msgstr "A configuração inicial já foi concluída"
 
-#: app.py:1796 routes/settings.py:568 routes/tools.py:424
+#: app.py:1810 routes/settings.py:571 routes/tools.py:424
 msgid "Permission denied"
 msgstr "Permissão negada"
 
-#: app.py:1813 routes/collections.py:228 routes/collections.py:312
+#: app.py:1827 routes/collections.py:228 routes/collections.py:312
 #: routes/collections.py:484 routes/collections.py:751
 msgid "No data provided"
 msgstr "Nenhum dado fornecido"
 
-#: app.py:1817
+#: app.py:1831
 msgid "You must accept the license and terms before completing setup"
 msgstr "Você deve aceitar a licença e os termos antes de concluir a configuração"
 
-#: app.py:1825
+#: app.py:1839
 msgid "Choose an admin username and password"
 msgstr "Escolha um nome de usuário e uma senha de administrador"
 
-#: app.py:1828 routes/auth.py:233 routes/auth.py:293 routes/auth.py:546
-#: routes/auth.py:592 templates/force_change_password.html:49
+#: app.py:1842 routes/auth.py:237 routes/auth.py:292 routes/auth.py:581
+#: routes/auth.py:626 templates/force_change_password.html:49
 #: templates/settings.html:1149 templates/settings.html:1258
 #: templates/setup.html:492
 msgid "Password must be at least 12 characters"
 msgstr "A senha deve ter pelo menos 12 caracteres"
 
-#: app.py:1832
+#: app.py:1846 routes/auth.py:485
 msgid "Unknown time zone"
 msgstr "Fuso horário desconhecido"
 
-#: app.py:1919
+#: app.py:1855 routes/settings.py:537
+#, python-format
+msgid "Invalid %(field)s: %(result)s"
+msgstr "%(field)s inválido: %(result)s"
+
+#: app.py:1940
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -457,135 +462,135 @@ msgstr "Uma execução do Preencher com AI já está em andamento."
 msgid "No AI fill run to cancel."
 msgstr "Nenhuma execução do Preencher com AI para cancelar."
 
-#: routes/auth.py:74 routes/auth.py:80 routes/auth.py:88
+#: routes/auth.py:76 routes/auth.py:82 routes/auth.py:93
 msgid "No user selected"
 msgstr "Nenhum usuário selecionado"
 
-#: routes/auth.py:85
+#: routes/auth.py:89
 msgid "Too many login attempts. Please try again later."
 msgstr "Muitas tentativas de login. Tente novamente mais tarde."
 
-#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:323
+#: routes/auth.py:98 routes/auth.py:261 routes/auth.py:329
 msgid "User not found"
 msgstr "Usuário não encontrado"
 
-#: routes/auth.py:104
+#: routes/auth.py:107
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr ""
 "Esta conta não possui senha definida. Peça a um administrador para "
 "definir uma."
 
-#: routes/auth.py:108
+#: routes/auth.py:112
 msgid "Password required"
 msgstr "Senha obrigatória"
 
-#: routes/auth.py:111
+#: routes/auth.py:114
 msgid "Invalid password"
 msgstr "Senha inválida"
 
-#: routes/auth.py:184
+#: routes/auth.py:188
 msgid "You have been logged out"
 msgstr "Você foi desconectado"
 
-#: routes/auth.py:217
+#: routes/auth.py:221
 msgid "Username is required"
 msgstr "O nome de usuário é obrigatório"
 
-#: routes/auth.py:220 routes/auth.py:259
+#: routes/auth.py:224 routes/auth.py:263
 msgid "Invalid role"
 msgstr "Função inválida"
 
-#: routes/auth.py:225
+#: routes/auth.py:229
 msgid "Username already exists"
 msgstr "O nome de usuário já existe"
 
-#: routes/auth.py:246
+#: routes/auth.py:250
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "Usuário \"%(name)s\" criado com sucesso"
 
-#: routes/auth.py:270
+#: routes/auth.py:311
 msgid "The last admin must stay an active admin"
 msgstr "O último administrador precisa continuar como administrador ativo"
 
-#: routes/auth.py:327
+#: routes/auth.py:333
 msgid "Cannot delete your own account"
 msgstr "Não é possível excluir sua própria conta"
 
-#: routes/auth.py:332
+#: routes/auth.py:338 routes/auth.py:355
 msgid "Cannot delete the last admin user"
 msgstr "Não é possível excluir o último usuário administrador"
 
-#: routes/auth.py:394 routes/auth.py:522 routes/auth.py:579
+#: routes/auth.py:420 routes/auth.py:555 routes/auth.py:613
 msgid "Not logged in"
 msgstr "Não conectado"
 
-#: routes/auth.py:432
+#: routes/auth.py:458
 msgid "Only people who can scrape choose these languages."
 msgstr "Somente pessoas que podem buscar metadados escolhem estes idiomas."
 
-#: routes/auth.py:436
+#: routes/auth.py:462
 msgid "Invalid language"
 msgstr "Idioma inválido"
 
-#: routes/auth.py:443
+#: routes/auth.py:469
 msgid "Steam ID must be the number, not a profile name."
 msgstr "O ID Steam deve ser o número, não um nome de perfil."
 
-#: routes/auth.py:452
+#: routes/auth.py:478
 msgid "Invalid locale"
 msgstr "Idioma inválido"
 
-#: routes/auth.py:457
+#: routes/auth.py:490
 msgid "Invalid theme"
 msgstr "Tema inválido"
 
-#: routes/auth.py:462 routes/auth.py:467
+#: routes/auth.py:495 routes/auth.py:500
 msgid "Invalid value"
 msgstr "Valor inválido"
 
-#: routes/auth.py:475
+#: routes/auth.py:508
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "Os tempos de notificação devem ser segundos inteiros de 1 a 60."
 
-#: routes/auth.py:483
+#: routes/auth.py:516
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Pasta de troféus do RPCS3 inválida: %(reason)s"
 
-#: routes/auth.py:534
+#: routes/auth.py:567
 msgid "Too many attempts. Please try again later."
 msgstr "Muitas tentativas. Tente novamente mais tarde."
 
-#: routes/auth.py:541 routes/auth.py:588
+#: routes/auth.py:575 routes/auth.py:622
 msgid "New password is required"
 msgstr "A nova senha é obrigatória"
 
-#: routes/auth.py:552
+#: routes/auth.py:586
 msgid "Current password is incorrect"
 msgstr "A senha atual está incorreta"
 
-#: routes/auth.py:582
+#: routes/auth.py:616
 msgid "Password change not required"
 msgstr "Alteração de senha não necessária"
 
-#: routes/auth.py:636
+#: routes/auth.py:670
 msgid "No file provided"
 msgstr "Nenhum arquivo fornecido"
 
-#: routes/auth.py:640 routes/museum.py:808
+#: routes/auth.py:674 routes/museum.py:808
 msgid "No file selected"
 msgstr "Nenhum arquivo selecionado"
 
-#: routes/auth.py:645
+#: routes/auth.py:679
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Tipo de arquivo inválido. Permitidos: jpg, png, gif, webp"
 
-#: routes/auth.py:650
+#: routes/auth.py:684
 msgid "File too large. Maximum size is 2MB"
 msgstr "Arquivo muito grande. O tamanho máximo é 2MB"
 
-#: routes/auth.py:665
+#: routes/auth.py:699
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -593,7 +598,7 @@ msgstr ""
 "O envio de avatares requer o Pillow; peça ao operador para instalar os "
 "requisitos do projeto."
 
-#: routes/auth.py:684 routes/museum.py:840
+#: routes/auth.py:718 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "Arquivo de imagem inválido"
 
@@ -616,11 +621,11 @@ msgstr "Um disco bônus se vincula a um jogo principal, apenas um nível"
 #: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
 #: routes/games.py:1561 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1051
-#: routes/scrape_logs.py:86 routes/scrape_logs.py:175 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:223 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:338 routes/settings.py:363
-#: routes/settings.py:468 routes/settings.py:553 routes/settings.py:586
-#: routes/settings.py:629 routes/settings.py:643 routes/settings.py:672
+#: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
+#: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
+#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
+#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
+#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
 #: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
@@ -632,8 +637,8 @@ msgstr "Ocorreu um erro interno"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:513 routes/settings.py:596 routes/systems.py:186
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:236
+#: routes/settings.py:516 routes/settings.py:599 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "O corpo da requisição deve ser um objeto JSON"
 
@@ -723,7 +728,7 @@ msgstr "Nenhum jogo para importar"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "A cor de uma tag é escrita assim: #4cc9f0"
 
-#: routes/collections.py:56 routes/settings.py:242
+#: routes/collections.py:56 routes/settings.py:243
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "Este texto é longo demais (no máximo %(max)s caracteres)"
@@ -1040,8 +1045,8 @@ msgstr "Módulo de coleta por IA não disponível"
 msgid "No filename provided"
 msgstr "Nenhum nome de arquivo fornecido"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:129
-#: routes/scrape_logs.py:154 routes/scrape_logs.py:207 routes/settings.py:372
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:145
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "Nome de arquivo inválido"
 
@@ -1570,17 +1575,30 @@ msgstr ""
 "Este jogo mudou desde a verificação, então o novo nome seria %(name)s. "
 "Verifique de novo e depois renomeie."
 
-#: routes/scrape_logs.py:98 routes/scrape_logs.py:132 routes/scrape_logs.py:157
-#: routes/scrape_logs.py:212
+#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
+#: routes/scrape_logs.py:177 routes/scrape_logs.py:232
 msgid "Invalid log file"
 msgstr "Arquivo de log inválido"
 
-#: routes/scrape_logs.py:102 routes/tools.py:607
+#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+msgid "The log file could not be read"
+msgstr "Não foi possível ler o arquivo de log"
+
+#: routes/scrape_logs.py:110 routes/tools.py:607
 msgid "File not found"
 msgstr "Arquivo não encontrado"
 
-#: routes/scrape_logs.py:138 routes/scrape_logs.py:162
-#: routes/scrape_logs.py:218
+#: routes/scrape_logs.py:117
+#, python-format
+msgid ""
+"[Only the end of this %(size)s MB log is shown. Download it for the whole"
+" file.]"
+msgstr ""
+"[Apenas o final deste log de %(size)s MB é exibido. Baixe-o para ver o "
+"arquivo inteiro.]"
+
+#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
+#: routes/scrape_logs.py:238
 msgid "Log file not found"
 msgstr "Arquivo de log não encontrado"
 
@@ -1668,29 +1686,29 @@ msgstr "Erro de conexão: %(error)s"
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Verificação de cota não suportada para %(scraper)s"
 
-#: routes/settings.py:239
+#: routes/settings.py:240
 msgid "Value is required"
 msgstr "O valor é obrigatório"
 
-#: routes/settings.py:267
+#: routes/settings.py:268
 msgid "Option already exists"
 msgstr "A opção já existe"
 
-#: routes/settings.py:378
+#: routes/settings.py:381
 msgid "Backup file not found"
 msgstr "Arquivo de backup não encontrado"
 
-#: routes/settings.py:396
+#: routes/settings.py:399
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr ""
 "Uma tarefa em segundo plano está em execução. Aguarde sua conclusão antes"
 " de restaurar."
 
-#: routes/settings.py:424
+#: routes/settings.py:427
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "O backup falhou na verificação de integridade; restauração cancelada."
 
-#: routes/settings.py:433
+#: routes/settings.py:436
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
@@ -1698,61 +1716,56 @@ msgstr ""
 "Este backup vem de uma versão mais nova do RetroDB. Atualize o RetroDB "
 "primeiro e depois restaure-o."
 
-#: routes/settings.py:456
+#: routes/settings.py:459
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Não foi possível copiar o Backup; nada foi alterado."
 
-#: routes/settings.py:534
-#, python-format
-msgid "Invalid %(field)s: %(result)s"
-msgstr "%(field)s inválido: %(result)s"
-
-#: routes/settings.py:549 routes/settings.py:626 routes/settings.py:669
+#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
 #: routes/tools.py:349 services/js_i18n_strings.py:898
 #: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "Falha ao salvar configurações"
 
-#: routes/settings.py:605 routes/tools.py:341
+#: routes/settings.py:608 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Chave de configuração desconhecida: %(key)s"
 
-#: routes/settings.py:611 routes/tools.py:344
+#: routes/settings.py:614 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Valor inválido para '%(key)s': %(reason)s"
 
-#: routes/settings.py:640
+#: routes/settings.py:643
 msgid "Failed to reset settings"
 msgstr "Falha ao redefinir as configurações"
 
-#: routes/settings.py:662
+#: routes/settings.py:665
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "configurações de log inválidas: %(reason)s"
 
-#: routes/settings.py:685 routes/settings.py:713
+#: routes/settings.py:688 routes/settings.py:716
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Campo inválido. Deve ser \"genre\" ou \"modes\""
 
-#: routes/settings.py:716
+#: routes/settings.py:719
 msgid "No mappings provided"
 msgstr "Nenhum mapeamento fornecido"
 
-#: routes/settings.py:733 routes/settings.py:746 routes/settings.py:758
+#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
 msgid "Invalid field"
 msgstr "Campo inválido"
 
-#: routes/settings.py:748
+#: routes/settings.py:751
 msgid "No spellings chosen"
 msgstr "Nenhuma grafia escolhida"
 
-#: routes/settings.py:771
+#: routes/settings.py:774
 msgid "No name to keep"
 msgstr "Nenhum nome para manter"
 
-#: routes/settings.py:773
+#: routes/settings.py:776
 msgid "No names ticked to merge"
 msgstr "Nenhum nome marcado para mesclar"
 
@@ -2761,13 +2774,13 @@ msgstr "Plano de fundo removido"
 msgid "Bonus/Extra Disc"
 msgstr "Disco Bônus/Extra"
 
-#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:307
-#: templates/rom_tools_hub.html:739
+#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:309
+#: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "Criar caixas 3D"
 
-#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:443
-#: templates/rom_tools_hub.html:687
+#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:445
+#: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "Consulta de HLTB em Lote"
 
@@ -7952,7 +7965,7 @@ msgstr "Ferramentas"
 msgid "Game Imports"
 msgstr "Importações de Jogos"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:478
+#: templates/base.html:188 templates/rom_tools_hub.html:480
 msgid "Configuration"
 msgstr "Configuração"
 
@@ -9844,7 +9857,7 @@ msgid "The server answered with an error."
 msgstr "O servidor respondeu com um erro."
 
 #: templates/_macros/nav_tabs.html:49 templates/game_detail.html:19
-#: templates/reports.html:282 templates/rom_tools_hub.html:278
+#: templates/reports.html:282 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "Relatórios de ROM"
 
@@ -12039,7 +12052,7 @@ msgstr "Jogo desvinculado"
 msgid "Failed to unlink game"
 msgstr "Falha ao desvincular o jogo"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:281
+#: templates/reports.html:283 templates/rom_tools_hub.html:283
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Analise os nomes dos arquivos de ROM em relação aos padrões de "
@@ -12362,11 +12375,11 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:186 templates/rom_tools_hub.html:201
 #: templates/rom_tools_hub.html:216 templates/rom_tools_hub.html:243
-#: templates/rom_tools_hub.html:256 templates/rom_tools_hub.html:270
-#: templates/rom_tools_hub.html:284 templates/rom_tools_hub.html:298
-#: templates/rom_tools_hub.html:313 templates/rom_tools_hub.html:358
-#: templates/rom_tools_hub.html:373 templates/rom_tools_hub.html:403
-#: templates/rom_tools_hub.html:419 templates/rom_tools_hub.html:434
+#: templates/rom_tools_hub.html:257 templates/rom_tools_hub.html:272
+#: templates/rom_tools_hub.html:286 templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315 templates/rom_tools_hub.html:360
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:405
+#: templates/rom_tools_hub.html:421 templates/rom_tools_hub.html:436
 msgid "No dependencies required"
 msgstr "Nenhuma dependência necessária"
 
@@ -12414,11 +12427,11 @@ msgstr ""
 "Organize jogos de múltiplos discos em estruturas de pastas adequadas e "
 "gere playlists M3U para troca de discos sem interrupções em emuladores."
 
-#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:250
+#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:251
 msgid "Screenshot Dedup"
 msgstr "Remoção de Capturas Duplicadas"
 
-#: templates/rom_tools_hub.html:253
+#: templates/rom_tools_hub.html:254
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -12428,12 +12441,12 @@ msgstr ""
 "do arquivo ou correspondência por similaridade visual. Libere "
 "armazenamento e organize sua biblioteca de mídia."
 
-#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:264
+#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:266
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:64
 msgid "Screenshot Review"
 msgstr "Revisão de Capturas de Tela"
 
-#: templates/rom_tools_hub.html:267
+#: templates/rom_tools_hub.html:269
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -12443,11 +12456,11 @@ msgstr ""
 "sistema. As imagens de ZX Spectrum, Commodore 64 e Game Boy aparecem com "
 "as mais suspeitas primeiro, e você decide o que remover."
 
-#: templates/rom_tools_hub.html:292 templates/rom_tools_hub.html:766
+#: templates/rom_tools_hub.html:294 templates/rom_tools_hub.html:768
 msgid "Image Resizer"
 msgstr "Redimensionador de Imagens"
 
-#: templates/rom_tools_hub.html:295
+#: templates/rom_tools_hub.html:297
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -12459,7 +12472,7 @@ msgstr ""
 "imagens grandes. Visa altura de 1080px para capas/capturas de tela e "
 "aresta mais longa de 1280px para controles/hardware."
 
-#: templates/rom_tools_hub.html:310
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -12470,11 +12483,11 @@ msgstr ""
 "isso sozinha; isto serve para jogos buscados antes. Uma caixa importada "
 "do Slipcase nunca é alterada."
 
-#: templates/rom_tools_hub.html:322 templates/rom_tools_hub.html:486
+#: templates/rom_tools_hub.html:324 templates/rom_tools_hub.html:488
 msgid "Backfill Alternate Titles"
 msgstr "Preencher Títulos Alternativos"
 
-#: templates/rom_tools_hub.html:325
+#: templates/rom_tools_hub.html:327
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -12488,17 +12501,17 @@ msgstr ""
 "resultados de pesquisa do IGDB e do ScreenScraper que seriam acionados "
 "durante uma busca, apenas extraindo os nomes alternativos."
 
-#: templates/rom_tools_hub.html:328
+#: templates/rom_tools_hub.html:330
 msgid "Metadata only &middot; no media downloads"
 msgstr "Apenas metadados &middot; sem downloads de mídia"
 
-#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:337
+#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:339
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "Corrigir Regiões de Caixas e Manuais"
 
-#: templates/rom_tools_hub.html:340 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:342 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -12510,15 +12523,15 @@ msgstr ""
 " Esta ação consulta cada um de novo e troca pelo da região certa. Imagens"
 " de outras origens não são alteradas."
 
-#: templates/rom_tools_hub.html:343 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:345 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "Requer uma conta do ScreenScraper"
 
-#: templates/rom_tools_hub.html:352 templates/rom_tools_hub.html:513
+#: templates/rom_tools_hub.html:354 templates/rom_tools_hub.html:515
 msgid "Fix Regions from File Names"
 msgstr "Corrigir Regiões pelos Nomes de Arquivo"
 
-#: templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:357
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -12528,11 +12541,11 @@ msgstr ""
 "arquivo já dizia, e assim um arquivo (USA) podia aparecer como Japão. "
 "Esta ação dá a esses jogos a região do nome do arquivo."
 
-#: templates/rom_tools_hub.html:367 templates/rom_tools_hub.html:547
+#: templates/rom_tools_hub.html:369 templates/rom_tools_hub.html:549
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "Organizar Gêneros, Perspectivas e Modos"
 
-#: templates/rom_tools_hub.html:370
+#: templates/rom_tools_hub.html:372
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -12542,7 +12555,7 @@ msgstr ""
 "aparecer como RPG e como Role Playing Game, e um filtro deixava jogos de "
 "fora. Isso dá a todos os jogos um único conjunto de nomes."
 
-#: templates/rom_tools_hub.html:385
+#: templates/rom_tools_hub.html:387
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
@@ -12550,15 +12563,15 @@ msgstr ""
 "Dá aos jogos do MAME seus nomes, anos e fabricantes reais a partir da "
 "lista do próprio MAME, sem mexer nos arquivos."
 
-#: templates/rom_tools_hub.html:388
+#: templates/rom_tools_hub.html:390
 msgid "Needs a MAME list file"
 msgstr "Requer um arquivo de lista do MAME"
 
-#: templates/rom_tools_hub.html:397 templates/rom_tools_hub.html:581
+#: templates/rom_tools_hub.html:399 templates/rom_tools_hub.html:583
 msgid "Tidy Release Dates"
 msgstr "Organizar Datas de Lançamento"
 
-#: templates/rom_tools_hub.html:400
+#: templates/rom_tools_hub.html:402
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -12569,11 +12582,11 @@ msgstr ""
 "Isso reduz essas datas ao ano ou ao mês, para que uma nova busca de "
 "metadados possa preencher a data real."
 
-#: templates/rom_tools_hub.html:413 templates/rom_tools_hub.html:615
+#: templates/rom_tools_hub.html:415 templates/rom_tools_hub.html:617
 msgid "Check Saved Play Times"
 msgstr "Verificar tempos de jogo salvos"
 
-#: templates/rom_tools_hub.html:416
+#: templates/rom_tools_hub.html:418
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -12584,11 +12597,11 @@ msgstr ""
 "correspondências para a página de revisão, onde você mantém ou apaga cada"
 " uma."
 
-#: templates/rom_tools_hub.html:428 templates/rom_tools_hub.html:649
+#: templates/rom_tools_hub.html:430 templates/rom_tools_hub.html:651
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "Limpar Imagens do RAWG das Capas"
 
-#: templates/rom_tools_hub.html:431
+#: templates/rom_tools_hub.html:433
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -12599,7 +12612,7 @@ msgstr ""
 "ação limpa essas imagens para que a busca de metadados encontre capas "
 "reais."
 
-#: templates/rom_tools_hub.html:446
+#: templates/rom_tools_hub.html:448
 msgid ""
 "Fetch HowLongToBeat playtime for every game. High-confidence primary-"
 "title matches apply automatically; alt-title matches and low-confidence "
@@ -12611,15 +12624,15 @@ msgstr ""
 "são colocados na fila para revisão para que você possa aprovar ou "
 "rejeitar em lote."
 
-#: templates/rom_tools_hub.html:449
+#: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Usa títulos alternativos armazenados"
 
-#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:458
+#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:460
 msgid "HLTB Pending Review"
 msgstr "Revisão Pendente do HLTB"
 
-#: templates/rom_tools_hub.html:461
+#: templates/rom_tools_hub.html:463
 msgid ""
 "Review and approve HLTB matches that were flagged during a bulk lookup "
 "&mdash; alt-title matches and anything below the confidence threshold."
@@ -12628,15 +12641,15 @@ msgstr ""
 "uma consulta em lote &mdash; correspondências por título alternativo e "
 "qualquer coisa abaixo do limite de confiança."
 
-#: templates/rom_tools_hub.html:464
+#: templates/rom_tools_hub.html:466
 msgid "Requires review"
 msgstr "Requer revisão"
 
-#: templates/rom_tools_hub.html:472
+#: templates/rom_tools_hub.html:474
 msgid "Tool Settings"
 msgstr "Configurações da Ferramenta"
 
-#: templates/rom_tools_hub.html:475
+#: templates/rom_tools_hub.html:477
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
@@ -12645,7 +12658,7 @@ msgstr ""
 "arquivo e outras preferências compartilhadas entre todas as ferramentas "
 "de ROM."
 
-#: templates/rom_tools_hub.html:487
+#: templates/rom_tools_hub.html:489
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -12664,21 +12677,21 @@ msgstr ""
 "\n"
 "Isso pode demorar em bibliotecas grandes."
 
-#: templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:499
 msgid "Alt-titles backfill started"
 msgstr "Busca de títulos alternativos iniciada"
 
-#: templates/rom_tools_hub.html:505 templates/rom_tools_hub.html:706
-#: templates/rom_tools_hub.html:748 templates/rom_tools_hub.html:759
-#: templates/rom_tools_hub.html:785
+#: templates/rom_tools_hub.html:507 templates/rom_tools_hub.html:708
+#: templates/rom_tools_hub.html:750 templates/rom_tools_hub.html:761
+#: templates/rom_tools_hub.html:787
 msgid "Failed to start"
 msgstr "Falha ao iniciar"
 
-#: templates/rom_tools_hub.html:508
+#: templates/rom_tools_hub.html:510
 msgid "Failed to start backfill"
 msgstr "Falha ao iniciar o preenchimento"
 
-#: templates/rom_tools_hub.html:514
+#: templates/rom_tools_hub.html:516
 #, python-brace-format
 msgid ""
 "{count} games have a region from the AI that their file name contradicts."
@@ -12694,20 +12707,20 @@ msgstr ""
 "delas manualmente para ficar diferente do nome do arquivo, ela também "
 "muda."
 
-#: templates/rom_tools_hub.html:515
+#: templates/rom_tools_hub.html:517
 msgid "No game has an AI region that its file name contradicts."
 msgstr "Nenhum jogo tem uma região da AI que o nome do arquivo contradiga."
 
-#: templates/rom_tools_hub.html:516
+#: templates/rom_tools_hub.html:518
 #, python-brace-format
 msgid "Fixed {count} regions."
 msgstr "{count} regiões corrigidas."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:519
 msgid "Could not fix the regions"
 msgstr "Não foi possível corrigir as regiões"
 
-#: templates/rom_tools_hub.html:548
+#: templates/rom_tools_hub.html:550
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12732,11 +12745,11 @@ msgstr ""
 "Depois, execute uma Buscar Metadados em massa com Preencher Faltantes "
 "para preencher o que ficar vazio."
 
-#: templates/rom_tools_hub.html:549
+#: templates/rom_tools_hub.html:551
 msgid "Every game already uses these names."
 msgstr "Todos os jogos já usam esses nomes."
 
-#: templates/rom_tools_hub.html:550
+#: templates/rom_tools_hub.html:552
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to fill "
@@ -12745,11 +12758,11 @@ msgstr ""
 "{count} jogos organizados. Execute uma Buscar Metadados em massa com "
 "Preencher Faltantes para preencher o que ficar vazio."
 
-#: templates/rom_tools_hub.html:551
+#: templates/rom_tools_hub.html:553
 msgid "Could not tidy the names"
 msgstr "Não foi possível organizar os nomes"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:584
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12762,11 +12775,11 @@ msgstr ""
 "Uma data como 1º de janeiro de 1987 passa a ser 1987. Uma data que "
 "nenhuma busca de metadados preencheu permanece como está."
 
-#: templates/rom_tools_hub.html:583
+#: templates/rom_tools_hub.html:585
 msgid "No release dates need tidying."
 msgstr "Nenhuma data de lançamento precisa ser organizada."
 
-#: templates/rom_tools_hub.html:584
+#: templates/rom_tools_hub.html:586
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to look for "
@@ -12775,11 +12788,11 @@ msgstr ""
 "{count} jogos organizados. Execute uma Buscar Metadados em massa com "
 "Preencher Faltantes para procurar datas mais completas."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:587
 msgid "Could not tidy the release dates"
 msgstr "Não foi possível organizar as datas de lançamento"
 
-#: templates/rom_tools_hub.html:616
+#: templates/rom_tools_hub.html:618
 #, python-brace-format
 msgid ""
 "{count} saved play times look like another game. They will go to the "
@@ -12792,20 +12805,20 @@ msgstr ""
 "\n"
 "Lá, Aprovar mantém um tempo e Rejeitar o apaga."
 
-#: templates/rom_tools_hub.html:617
+#: templates/rom_tools_hub.html:619
 msgid "No saved play time looks wrong."
 msgstr "Nenhum tempo de jogo salvo parece errado."
 
-#: templates/rom_tools_hub.html:618
+#: templates/rom_tools_hub.html:620
 #, python-brace-format
 msgid "Sent {count} play times to the HowLongToBeat review page."
 msgstr "{count} tempos de jogo enviados para a página de revisão do HowLongToBeat."
 
-#: templates/rom_tools_hub.html:619
+#: templates/rom_tools_hub.html:621
 msgid "Could not check the saved play times"
 msgstr "Não foi possível verificar os tempos de jogo salvos"
 
-#: templates/rom_tools_hub.html:650
+#: templates/rom_tools_hub.html:652
 #, python-brace-format
 msgid ""
 "{count} games and wishlist items use a RAWG picture as their box art. "
@@ -12822,11 +12835,11 @@ msgstr ""
 "Capas de outras origens e toda a Arte de Fãs permanecem. Depois, faça uma"
 " busca em massa com Preencher Faltantes para procurar capas reais."
 
-#: templates/rom_tools_hub.html:651
+#: templates/rom_tools_hub.html:653
 msgid "No game uses a RAWG picture as its box art."
 msgstr "Nenhum jogo usa uma imagem do RAWG como capa."
 
-#: templates/rom_tools_hub.html:652
+#: templates/rom_tools_hub.html:654
 #, python-brace-format
 msgid ""
 "Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for"
@@ -12835,11 +12848,11 @@ msgstr ""
 "{count} imagens limpas. Faça uma busca em massa com Preencher Faltantes "
 "para procurar capas reais."
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:655
 msgid "Could not clear the pictures"
 msgstr "Não foi possível limpar as imagens"
 
-#: templates/rom_tools_hub.html:688
+#: templates/rom_tools_hub.html:690
 msgid ""
 "Fetch HowLongToBeat playtime for every game.\n"
 "\n"
@@ -12862,17 +12875,17 @@ msgstr ""
 "HLTB limita o ritmo das requisições, então isso roda devagar em segundo "
 "plano — você pode sair da página."
 
-#: templates/rom_tools_hub.html:698
+#: templates/rom_tools_hub.html:700
 msgid "Bulk HLTB lookup started — queued matches will appear on the review page"
 msgstr ""
 "Busca em massa no HLTB iniciada — as correspondências na fila aparecerão "
 "na página de revisão"
 
-#: templates/rom_tools_hub.html:709
+#: templates/rom_tools_hub.html:711
 msgid "Failed to start bulk HLTB"
 msgstr "Falha ao iniciar a busca em massa no HLTB"
 
-#: templates/rom_tools_hub.html:740
+#: templates/rom_tools_hub.html:742
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -12887,11 +12900,11 @@ msgstr ""
 "continuar usando o RetroDB ou sair da página. Jogos cuja caixa já está "
 "atualizada são ignorados."
 
-#: templates/rom_tools_hub.html:751
+#: templates/rom_tools_hub.html:753
 msgid "Building 3D boxes started"
 msgstr "Criação de caixas 3D iniciada"
 
-#: templates/rom_tools_hub.html:767
+#: templates/rom_tools_hub.html:769
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -12915,11 +12928,11 @@ msgstr ""
 "\n"
 "Isso pode demorar em coleções grandes."
 
-#: templates/rom_tools_hub.html:777
+#: templates/rom_tools_hub.html:779
 msgid "Image standardization started"
 msgstr "Padronização de imagens iniciada"
 
-#: templates/rom_tools_hub.html:788
+#: templates/rom_tools_hub.html:790
 msgid "Failed to start image resize"
 msgstr "Falha ao iniciar o redimensionamento de imagens"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 11:19+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:712
+#: app.py:717
 msgid "Not found"
 msgstr "찾을 수 없음"
 
-#: app.py:722
+#: app.py:731
 msgid "Internal server error"
 msgstr "내부 서버 오류"
 
-#: app.py:738
+#: app.py:747
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -37,153 +37,158 @@ msgstr ""
 "MB까지 가능합니다. 한 번에 더 적은 파일을 업로드하세요. 운영자는 RETRODB_MAX_UPLOAD_MB로 전체 한도를 늘릴 수"
 " 있습니다."
 
-#: app.py:769
+#: app.py:778
 msgid "Too many requests. Please wait and try again."
 msgstr "요청이 너무 많습니다. 잠시 후 다시 시도하세요."
 
-#: app.py:853 app.py:858
+#: app.py:872 app.py:877
 msgid "Invalid or missing CSRF token"
 msgstr "CSRF 토큰이 잘못되었거나 없습니다"
 
-#: app.py:913
+#: app.py:932
 msgid "Setup required"
 msgstr "설정이 필요합니다"
 
-#: app.py:934
+#: app.py:954
 msgid "Password change required"
 msgstr "비밀번호 변경이 필요합니다"
 
-#: app.py:1468
+#: app.py:1479
 msgid "RetroAchievements refresh"
 msgstr "RetroAchievements 새로고침"
 
-#: app.py:1469
+#: app.py:1480
 msgid "RetroAchievements sync"
 msgstr "RetroAchievements 동기화"
 
-#: app.py:1470
+#: app.py:1481
 msgid "PSN trophy refresh"
 msgstr "PSN 트로피 새로고침"
 
-#: app.py:1471
+#: app.py:1482
 msgid "Steam achievement sync"
 msgstr "Steam 업적 동기화"
 
-#: app.py:1472
+#: app.py:1483
 msgid "Xbox achievement sync"
 msgstr "Xbox 업적 동기화"
 
-#: app.py:1473
+#: app.py:1484
 msgid "HLTB bulk lookup"
 msgstr "HLTB 일괄 조회"
 
-#: app.py:1474
+#: app.py:1485
 msgid "Alternate titles backfill"
 msgstr "대체 제목 채우기"
 
-#: app.py:1475 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
-#: templates/mame_names.html:34 templates/rom_tools_hub.html:382
+#: app.py:1486 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: templates/mame_names.html:34 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME 이름"
 
-#: app.py:1476
+#: app.py:1487
 msgid "Box and manual region fix"
 msgstr "박스 및 설명서 지역 수정"
 
-#: app.py:1477
+#: app.py:1488
 msgid "AI fill run"
 msgstr "AI 채우기 실행"
 
-#: app.py:1480 services/js_i18n_strings.py:1261 templates/analytics.html:638
+#: app.py:1491 services/js_i18n_strings.py:1261 templates/analytics.html:638
 #: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "알 수 없음"
 
-#: app.py:1482
+#: app.py:1493
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "%(system)s 일괄 스크래핑이 중단되었습니다 (%(current)s/%(total)s 완료)"
 
-#: app.py:1487
+#: app.py:1498
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "%(system)s 일괄 스크래핑이 대기열에 추가되었습니다 (게임 %(num)s개)"
 
-#: app.py:1491
+#: app.py:1502
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s 작업이 중단되었습니다"
 
-#: app.py:1493
+#: app.py:1504
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s 작업이 대기열에 추가되었습니다"
 
-#: app.py:1505 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1120
 #: templates/archive_scanner.html:1620 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "재개"
 
-#: app.py:1505 templates/ss_region_repair.html:109
+#: app.py:1516 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "시작"
 
-#: app.py:1573 app.py:1593
+#: app.py:1584 app.py:1604
 msgid "Job not found or already handled"
 msgstr "작업을 찾을 수 없거나 이미 처리되었습니다"
 
-#: app.py:1587
+#: app.py:1598
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "'%(type)s' 작업 유형을 처리할 핸들러가 없습니다"
 
-#: app.py:1590 app.py:1624 services/auth.py:329
+#: app.py:1601 app.py:1635 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "이 작업을 수행할 권한이 없습니다"
 
-#: app.py:1601
+#: app.py:1612
 msgid "Could not resume job — handler returned false"
 msgstr "작업을 다시 시작할 수 없습니다. 핸들러가 false를 반환했습니다"
 
-#: app.py:1637
+#: app.py:1648
 msgid "No games in library"
 msgstr "라이브러리에 게임이 없습니다"
 
-#: app.py:1774 app.py:1809
+#: app.py:1788 app.py:1823
 msgid "Setup has already been completed"
 msgstr "설정이 이미 완료되었습니다"
 
-#: app.py:1796 routes/settings.py:568 routes/tools.py:424
+#: app.py:1810 routes/settings.py:571 routes/tools.py:424
 msgid "Permission denied"
 msgstr "권한이 거부되었습니다"
 
-#: app.py:1813 routes/collections.py:228 routes/collections.py:312
+#: app.py:1827 routes/collections.py:228 routes/collections.py:312
 #: routes/collections.py:484 routes/collections.py:751
 msgid "No data provided"
 msgstr "제공된 데이터가 없습니다"
 
-#: app.py:1817
+#: app.py:1831
 msgid "You must accept the license and terms before completing setup"
 msgstr "설정을 완료하려면 라이선스와 약관에 동의해야 합니다"
 
-#: app.py:1825
+#: app.py:1839
 msgid "Choose an admin username and password"
 msgstr "관리자 사용자 이름과 비밀번호를 선택하세요"
 
-#: app.py:1828 routes/auth.py:233 routes/auth.py:293 routes/auth.py:546
-#: routes/auth.py:592 templates/force_change_password.html:49
+#: app.py:1842 routes/auth.py:237 routes/auth.py:292 routes/auth.py:581
+#: routes/auth.py:626 templates/force_change_password.html:49
 #: templates/settings.html:1149 templates/settings.html:1258
 #: templates/setup.html:492
 msgid "Password must be at least 12 characters"
 msgstr "비밀번호는 최소 12자 이상이어야 합니다"
 
-#: app.py:1832
+#: app.py:1846 routes/auth.py:485
 msgid "Unknown time zone"
 msgstr "알 수 없는 시간대"
 
-#: app.py:1919
+#: app.py:1855 routes/settings.py:537
+#, python-format
+msgid "Invalid %(field)s: %(result)s"
+msgstr "잘못된 %(field)s: %(result)s"
+
+#: app.py:1940
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -446,139 +451,139 @@ msgstr "AI 채우기 작업이 이미 실행 중입니다."
 msgid "No AI fill run to cancel."
 msgstr "취소할 AI 채우기 작업이 없습니다."
 
-#: routes/auth.py:74 routes/auth.py:80 routes/auth.py:88
+#: routes/auth.py:76 routes/auth.py:82 routes/auth.py:93
 msgid "No user selected"
 msgstr "선택된 사용자가 없습니다"
 
-#: routes/auth.py:85
+#: routes/auth.py:89
 msgid "Too many login attempts. Please try again later."
 msgstr "로그인 시도가 너무 많습니다. 잠시 후 다시 시도하세요."
 
-#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:323
+#: routes/auth.py:98 routes/auth.py:261 routes/auth.py:329
 msgid "User not found"
 msgstr "사용자를 찾을 수 없습니다"
 
-#: routes/auth.py:104
+#: routes/auth.py:107
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr "이 계정에는 비밀번호가 설정되어 있지 않습니다. 관리자에게 설정을 요청하세요."
 
-#: routes/auth.py:108
+#: routes/auth.py:112
 msgid "Password required"
 msgstr "비밀번호가 필요합니다"
 
-#: routes/auth.py:111
+#: routes/auth.py:114
 msgid "Invalid password"
 msgstr "잘못된 비밀번호입니다"
 
-#: routes/auth.py:184
+#: routes/auth.py:188
 msgid "You have been logged out"
 msgstr "로그아웃되었습니다"
 
-#: routes/auth.py:217
+#: routes/auth.py:221
 msgid "Username is required"
 msgstr "사용자 이름은 필수입니다"
 
-#: routes/auth.py:220 routes/auth.py:259
+#: routes/auth.py:224 routes/auth.py:263
 msgid "Invalid role"
 msgstr "잘못된 역할입니다"
 
-#: routes/auth.py:225
+#: routes/auth.py:229
 msgid "Username already exists"
 msgstr "사용자 이름이 이미 존재합니다"
 
-#: routes/auth.py:246
+#: routes/auth.py:250
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "사용자 \"%(name)s\"을(를) 만들었습니다"
 
-#: routes/auth.py:270
+#: routes/auth.py:311
 msgid "The last admin must stay an active admin"
 msgstr "마지막 관리자는 활성 관리자로 남아 있어야 합니다"
 
-#: routes/auth.py:327
+#: routes/auth.py:333
 msgid "Cannot delete your own account"
 msgstr "자신의 계정은 삭제할 수 없습니다"
 
-#: routes/auth.py:332
+#: routes/auth.py:338 routes/auth.py:355
 msgid "Cannot delete the last admin user"
 msgstr "마지막 관리자 사용자는 삭제할 수 없습니다"
 
-#: routes/auth.py:394 routes/auth.py:522 routes/auth.py:579
+#: routes/auth.py:420 routes/auth.py:555 routes/auth.py:613
 msgid "Not logged in"
 msgstr "로그인되어 있지 않습니다"
 
-#: routes/auth.py:432
+#: routes/auth.py:458
 msgid "Only people who can scrape choose these languages."
 msgstr "스크래핑 권한이 있는 사람만 이 언어를 선택할 수 있습니다."
 
-#: routes/auth.py:436
+#: routes/auth.py:462
 msgid "Invalid language"
 msgstr "잘못된 언어입니다"
 
-#: routes/auth.py:443
+#: routes/auth.py:469
 msgid "Steam ID must be the number, not a profile name."
 msgstr "Steam ID는 프로필 이름이 아닌 번호여야 합니다."
 
-#: routes/auth.py:452
+#: routes/auth.py:478
 msgid "Invalid locale"
 msgstr "잘못된 로캘입니다"
 
-#: routes/auth.py:457
+#: routes/auth.py:490
 msgid "Invalid theme"
 msgstr "잘못된 테마입니다"
 
-#: routes/auth.py:462 routes/auth.py:467
+#: routes/auth.py:495 routes/auth.py:500
 msgid "Invalid value"
 msgstr "잘못된 값입니다"
 
-#: routes/auth.py:475
+#: routes/auth.py:508
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "알림 시간은 1초에서 60초 사이의 정수여야 합니다."
 
-#: routes/auth.py:483
+#: routes/auth.py:516
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "잘못된 RPCS3 트로피 폴더: %(reason)s"
 
-#: routes/auth.py:534
+#: routes/auth.py:567
 msgid "Too many attempts. Please try again later."
 msgstr "시도가 너무 많습니다. 잠시 후 다시 시도하세요."
 
-#: routes/auth.py:541 routes/auth.py:588
+#: routes/auth.py:575 routes/auth.py:622
 msgid "New password is required"
 msgstr "새 비밀번호가 필요합니다"
 
-#: routes/auth.py:552
+#: routes/auth.py:586
 msgid "Current password is incorrect"
 msgstr "현재 비밀번호가 올바르지 않습니다"
 
-#: routes/auth.py:582
+#: routes/auth.py:616
 msgid "Password change not required"
 msgstr "비밀번호 변경이 필요하지 않습니다"
 
-#: routes/auth.py:636
+#: routes/auth.py:670
 msgid "No file provided"
 msgstr "제공된 파일이 없습니다"
 
-#: routes/auth.py:640 routes/museum.py:808
+#: routes/auth.py:674 routes/museum.py:808
 msgid "No file selected"
 msgstr "선택된 파일이 없습니다"
 
-#: routes/auth.py:645
+#: routes/auth.py:679
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "잘못된 파일 형식입니다. 허용 형식: jpg, png, gif, webp"
 
-#: routes/auth.py:650
+#: routes/auth.py:684
 msgid "File too large. Maximum size is 2MB"
 msgstr "파일이 너무 큽니다. 최대 크기는 2MB입니다"
 
-#: routes/auth.py:665
+#: routes/auth.py:699
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "아바타 업로드에는 Pillow가 필요합니다. 운영자에게 프로젝트 요구 사항 설치를 요청하세요."
 
-#: routes/auth.py:684 routes/museum.py:840
+#: routes/auth.py:718 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "잘못된 이미지 파일입니다"
 
@@ -601,11 +606,11 @@ msgstr "보너스 디스크는 메인 게임 하나에만 연결되며, 한 단�
 #: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
 #: routes/games.py:1561 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1051
-#: routes/scrape_logs.py:86 routes/scrape_logs.py:175 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:223 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:338 routes/settings.py:363
-#: routes/settings.py:468 routes/settings.py:553 routes/settings.py:586
-#: routes/settings.py:629 routes/settings.py:643 routes/settings.py:672
+#: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
+#: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
+#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
+#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
+#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
 #: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
@@ -617,8 +622,8 @@ msgstr "내부 오류가 발생했습니다"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:513 routes/settings.py:596 routes/systems.py:186
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:236
+#: routes/settings.py:516 routes/settings.py:599 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "요청 본문은 JSON 객체여야 합니다"
 
@@ -708,7 +713,7 @@ msgstr "가져올 게임이 없습니다"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "태그 색상은 #4cc9f0 같은 형식으로 입력합니다"
 
-#: routes/collections.py:56 routes/settings.py:242
+#: routes/collections.py:56 routes/settings.py:243
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "이 텍스트는 너무 깁니다(최대 %(max)s자)"
@@ -1013,8 +1018,8 @@ msgstr "AI 스크레이퍼 모듈을 사용할 수 없습니다"
 msgid "No filename provided"
 msgstr "제공된 파일 이름이 없습니다"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:129
-#: routes/scrape_logs.py:154 routes/scrape_logs.py:207 routes/settings.py:372
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:145
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "잘못된 파일 이름입니다"
 
@@ -1519,17 +1524,28 @@ msgid ""
 " again, then rename."
 msgstr "이 게임은 스캔 이후 변경되어 새 이름은 %(name)s이(가) 됩니다. 다시 스캔한 다음 이름을 바꾸세요."
 
-#: routes/scrape_logs.py:98 routes/scrape_logs.py:132 routes/scrape_logs.py:157
-#: routes/scrape_logs.py:212
+#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
+#: routes/scrape_logs.py:177 routes/scrape_logs.py:232
 msgid "Invalid log file"
 msgstr "잘못된 로그 파일입니다"
 
-#: routes/scrape_logs.py:102 routes/tools.py:607
+#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+msgid "The log file could not be read"
+msgstr "로그 파일을 읽을 수 없습니다"
+
+#: routes/scrape_logs.py:110 routes/tools.py:607
 msgid "File not found"
 msgstr "파일을 찾을 수 없습니다"
 
-#: routes/scrape_logs.py:138 routes/scrape_logs.py:162
-#: routes/scrape_logs.py:218
+#: routes/scrape_logs.py:117
+#, python-format
+msgid ""
+"[Only the end of this %(size)s MB log is shown. Download it for the whole"
+" file.]"
+msgstr "[이 %(size)s MB 로그는 끝부분만 표시됩니다. 전체 파일은 다운로드하세요.]"
+
+#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
+#: routes/scrape_logs.py:238
 msgid "Log file not found"
 msgstr "로그 파일을 찾을 수 없습니다"
 
@@ -1613,87 +1629,82 @@ msgstr "연결 오류: %(error)s"
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "%(scraper)s에 대해서는 허용량 확인이 지원되지 않습니다"
 
-#: routes/settings.py:239
+#: routes/settings.py:240
 msgid "Value is required"
 msgstr "값은 필수입니다"
 
-#: routes/settings.py:267
+#: routes/settings.py:268
 msgid "Option already exists"
 msgstr "옵션이 이미 존재합니다"
 
-#: routes/settings.py:378
+#: routes/settings.py:381
 msgid "Backup file not found"
 msgstr "백업 파일을 찾을 수 없습니다"
 
-#: routes/settings.py:396
+#: routes/settings.py:399
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr "백그라운드 작업이 실행 중입니다. 복원하기 전에 작업이 완료될 때까지 기다리세요."
 
-#: routes/settings.py:424
+#: routes/settings.py:427
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "백업이 무결성 검사에 실패하여 복원이 중단되었습니다."
 
-#: routes/settings.py:433
+#: routes/settings.py:436
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
 msgstr "이 백업은 더 새로운 버전의 RetroDB에서 만들어졌습니다. 먼저 RetroDB를 업데이트한 다음 복원하세요."
 
-#: routes/settings.py:456
+#: routes/settings.py:459
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "백업을 복사해 넣지 못했습니다. 변경된 내용은 없습니다."
 
-#: routes/settings.py:534
-#, python-format
-msgid "Invalid %(field)s: %(result)s"
-msgstr "잘못된 %(field)s: %(result)s"
-
-#: routes/settings.py:549 routes/settings.py:626 routes/settings.py:669
+#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
 #: routes/tools.py:349 services/js_i18n_strings.py:898
 #: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "설정 저장에 실패했습니다"
 
-#: routes/settings.py:605 routes/tools.py:341
+#: routes/settings.py:608 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "알 수 없는 설정 키: %(key)s"
 
-#: routes/settings.py:611 routes/tools.py:344
+#: routes/settings.py:614 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "'%(key)s'에 대한 잘못된 값: %(reason)s"
 
-#: routes/settings.py:640
+#: routes/settings.py:643
 msgid "Failed to reset settings"
 msgstr "설정 초기화에 실패했습니다"
 
-#: routes/settings.py:662
+#: routes/settings.py:665
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "잘못된 로깅 설정입니다: %(reason)s"
 
-#: routes/settings.py:685 routes/settings.py:713
+#: routes/settings.py:688 routes/settings.py:716
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "잘못된 필드입니다. \"genre\" 또는 \"modes\"여야 합니다"
 
-#: routes/settings.py:716
+#: routes/settings.py:719
 msgid "No mappings provided"
 msgstr "제공된 매핑이 없습니다"
 
-#: routes/settings.py:733 routes/settings.py:746 routes/settings.py:758
+#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
 msgid "Invalid field"
 msgstr "잘못된 필드입니다"
 
-#: routes/settings.py:748
+#: routes/settings.py:751
 msgid "No spellings chosen"
 msgstr "선택한 표기가 없습니다"
 
-#: routes/settings.py:771
+#: routes/settings.py:774
 msgid "No name to keep"
 msgstr "유지할 이름이 없습니다"
 
-#: routes/settings.py:773
+#: routes/settings.py:776
 msgid "No names ticked to merge"
 msgstr "병합할 이름이 선택되지 않았습니다"
 
@@ -2678,13 +2689,13 @@ msgstr "배경이 제거되었습니다"
 msgid "Bonus/Extra Disc"
 msgstr "보너스/추가 디스크"
 
-#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:307
-#: templates/rom_tools_hub.html:739
+#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:309
+#: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "3D 박스 만들기"
 
-#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:443
-#: templates/rom_tools_hub.html:687
+#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:445
+#: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "HLTB 일괄 조회"
 
@@ -7734,7 +7745,7 @@ msgstr "도구"
 msgid "Game Imports"
 msgstr "게임 가져오기"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:478
+#: templates/base.html:188 templates/rom_tools_hub.html:480
 msgid "Configuration"
 msgstr "구성"
 
@@ -9591,7 +9602,7 @@ msgid "The server answered with an error."
 msgstr "서버가 오류를 반환했습니다."
 
 #: templates/_macros/nav_tabs.html:49 templates/game_detail.html:19
-#: templates/reports.html:282 templates/rom_tools_hub.html:278
+#: templates/reports.html:282 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "ROM 리포트"
 
@@ -11711,7 +11722,7 @@ msgstr "게임 연결이 해제되었습니다"
 msgid "Failed to unlink game"
 msgstr "게임 연결을 해제하지 못했습니다"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:281
+#: templates/reports.html:283 templates/rom_tools_hub.html:283
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr "ROM 파일명을 명명 규칙 및 스크래핑된 메타데이터와 대조하여 분석"
 
@@ -12012,11 +12023,11 @@ msgstr "해시, 파일명 또는 둘 다로 중복 ROM을 찾습니다. 지역 �
 
 #: templates/rom_tools_hub.html:186 templates/rom_tools_hub.html:201
 #: templates/rom_tools_hub.html:216 templates/rom_tools_hub.html:243
-#: templates/rom_tools_hub.html:256 templates/rom_tools_hub.html:270
-#: templates/rom_tools_hub.html:284 templates/rom_tools_hub.html:298
-#: templates/rom_tools_hub.html:313 templates/rom_tools_hub.html:358
-#: templates/rom_tools_hub.html:373 templates/rom_tools_hub.html:403
-#: templates/rom_tools_hub.html:419 templates/rom_tools_hub.html:434
+#: templates/rom_tools_hub.html:257 templates/rom_tools_hub.html:272
+#: templates/rom_tools_hub.html:286 templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315 templates/rom_tools_hub.html:360
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:405
+#: templates/rom_tools_hub.html:421 templates/rom_tools_hub.html:436
 msgid "No dependencies required"
 msgstr "필요한 의존성 없음"
 
@@ -12058,11 +12069,11 @@ msgid ""
 "playlists for seamless disc-swapping in emulators."
 msgstr "다중 디스크 게임을 적절한 폴더 구조로 정리하고 에뮬레이터에서 원활한 디스크 교체를 위한 M3U 재생 목록을 생성합니다."
 
-#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:250
+#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:251
 msgid "Screenshot Dedup"
 msgstr "스크린샷 중복 제거"
 
-#: templates/rom_tools_hub.html:253
+#: templates/rom_tools_hub.html:254
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -12071,12 +12082,12 @@ msgstr ""
 "정확한 파일 해시 또는 시각적 유사성 매칭을 사용하여 게임별 중복 스크린샷을 찾아 제거합니다. 저장 공간을 확보하고 미디어 "
 "라이브러리를 정리하세요."
 
-#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:264
+#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:266
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:64
 msgid "Screenshot Review"
 msgstr "스크린샷 검토"
 
-#: templates/rom_tools_hub.html:267
+#: templates/rom_tools_hub.html:269
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -12085,11 +12096,11 @@ msgstr ""
 "다른 시스템 버전의 게임을 보여 주는 듯한 스크린샷을 찾습니다. ZX Spectrum, Commodore 64, Game Boy "
 "스크린샷은 의심스러운 순서대로 표시되며, 삭제할 항목은 직접 선택합니다."
 
-#: templates/rom_tools_hub.html:292 templates/rom_tools_hub.html:766
+#: templates/rom_tools_hub.html:294 templates/rom_tools_hub.html:768
 msgid "Image Resizer"
 msgstr "이미지 크기 조정"
 
-#: templates/rom_tools_hub.html:295
+#: templates/rom_tools_hub.html:297
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -12099,7 +12110,7 @@ msgstr ""
 "AI 업스케일링(Real-ESRGAN)으로 작은 이미지를, Lanczos 다운스케일링으로 큰 이미지를 처리하여 모든 이미지를 일관된"
 " 크기로 표준화합니다. 박스아트/스크린샷은 높이 1080px, 컨트롤러/하드웨어는 긴 변 1280px를 목표로 합니다."
 
-#: templates/rom_tools_hub.html:310
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -12108,11 +12119,11 @@ msgstr ""
 "커버가 있는 스크래핑된 모든 게임에 해당 콘솔의 실제 케이스를 입힌 회전하는 3D 박스를 만듭니다. 이제 스크래핑할 때 자동으로 "
 "만들어지므로, 이 기능은 예전에 스크래핑한 게임용입니다. Slipcase에서 가져온 박스는 바뀌지 않습니다."
 
-#: templates/rom_tools_hub.html:322 templates/rom_tools_hub.html:486
+#: templates/rom_tools_hub.html:324 templates/rom_tools_hub.html:488
 msgid "Backfill Alternate Titles"
 msgstr "대체 제목 백필"
 
-#: templates/rom_tools_hub.html:325
+#: templates/rom_tools_hub.html:327
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -12124,17 +12135,17 @@ msgstr ""
 "York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final Mission&rdquo;)을 "
 "스캔합니다. 스크래핑 시 사용되는 동일한 IGDB 및 ScreenScraper 검색 결과를 사용하여 대체 이름만 추출합니다."
 
-#: templates/rom_tools_hub.html:328
+#: templates/rom_tools_hub.html:330
 msgid "Metadata only &middot; no media downloads"
 msgstr "메타데이터만 &middot; 미디어 다운로드 없음"
 
-#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:337
+#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:339
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "박스와 설명서 지역 수정"
 
-#: templates/rom_tools_hub.html:340 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:342 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -12144,15 +12155,15 @@ msgstr ""
 "이전 ScreenScraper 스크래핑에서는 미국 게임에 유럽 박스가 붙는 것처럼 게임에 다른 지역의 박스나 설명서가 들어갈 수 "
 "있었습니다. 각 항목을 다시 조회해 올바른 지역의 것으로 바꿉니다. 다른 출처의 이미지는 그대로 둡니다."
 
-#: templates/rom_tools_hub.html:343 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:345 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "ScreenScraper 계정 필요"
 
-#: templates/rom_tools_hub.html:352 templates/rom_tools_hub.html:513
+#: templates/rom_tools_hub.html:354 templates/rom_tools_hub.html:515
 msgid "Fix Regions from File Names"
 msgstr "파일 이름으로 지역 수정"
 
-#: templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:357
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -12161,11 +12172,11 @@ msgstr ""
 "예전에는 파일 이름에 지역이 있어도 AI가 게임의 지역을 추측해서, (USA) 파일이 일본으로 표시될 수 있었습니다. 이 기능은 "
 "해당 게임에 파일 이름에 적힌 지역을 적용합니다."
 
-#: templates/rom_tools_hub.html:367 templates/rom_tools_hub.html:547
+#: templates/rom_tools_hub.html:369 templates/rom_tools_hub.html:549
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "장르, 시점, 모드 정리"
 
-#: templates/rom_tools_hub.html:370
+#: templates/rom_tools_hub.html:372
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -12174,21 +12185,21 @@ msgstr ""
 "출처마다 같은 항목을 다르게 부르기 때문에 한 장르가 RPG와 Role Playing Game으로 따로 나타나 필터에서 게임이 빠질"
 " 수 있습니다. 모든 게임에 하나로 통일된 이름을 적용합니다."
 
-#: templates/rom_tools_hub.html:385
+#: templates/rom_tools_hub.html:387
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
 msgstr "MAME 자체 목록에서 MAME 게임의 실제 이름, 연도, 제작사를 가져오며 파일은 그대로 둡니다."
 
-#: templates/rom_tools_hub.html:388
+#: templates/rom_tools_hub.html:390
 msgid "Needs a MAME list file"
 msgstr "MAME 목록 파일이 필요합니다"
 
-#: templates/rom_tools_hub.html:397 templates/rom_tools_hub.html:581
+#: templates/rom_tools_hub.html:399 templates/rom_tools_hub.html:583
 msgid "Tidy Release Dates"
 msgstr "출시일 정리"
 
-#: templates/rom_tools_hub.html:400
+#: templates/rom_tools_hub.html:402
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -12197,11 +12208,11 @@ msgstr ""
 "예전 스크래핑에서는 연도만 알려진 날짜를 마치 날짜를 아는 것처럼 1월 1일이나 12월 31일로 저장했습니다. 이런 날짜를 연도나 "
 "월까지만 남겨, 스크래핑으로 실제 날짜를 채울 수 있게 합니다."
 
-#: templates/rom_tools_hub.html:413 templates/rom_tools_hub.html:615
+#: templates/rom_tools_hub.html:415 templates/rom_tools_hub.html:617
 msgid "Check Saved Play Times"
 msgstr "저장된 플레이 시간 확인"
 
-#: templates/rom_tools_hub.html:416
+#: templates/rom_tools_hub.html:418
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -12210,11 +12221,11 @@ msgstr ""
 "이전 조회에서는 속편이나 다른 시스템의 같은 이름 게임의 플레이 시간이 저장될 수 있었습니다. 이런 일치 항목을 검토 페이지로 "
 "보내, 각각 유지할지 삭제할지 정할 수 있습니다."
 
-#: templates/rom_tools_hub.html:428 templates/rom_tools_hub.html:649
+#: templates/rom_tools_hub.html:430 templates/rom_tools_hub.html:651
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "박스 아트의 RAWG 이미지 지우기"
 
-#: templates/rom_tools_hub.html:431
+#: templates/rom_tools_hub.html:433
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -12223,7 +12234,7 @@ msgstr ""
 "RAWG에는 박스 아트가 없어서 이전 스크래핑이 배경 이미지나 스크린샷을 표지로 저장했고, 그 때문에 진짜 표지를 가져오지 "
 "못합니다. 이 이미지를 지워 스크래핑으로 진짜 표지를 찾을 수 있게 합니다."
 
-#: templates/rom_tools_hub.html:446
+#: templates/rom_tools_hub.html:448
 msgid ""
 "Fetch HowLongToBeat playtime for every game. High-confidence primary-"
 "title matches apply automatically; alt-title matches and low-confidence "
@@ -12232,35 +12243,35 @@ msgstr ""
 "모든 게임의 HowLongToBeat 플레이 시간을 가져옵니다. 신뢰도가 높은 기본 제목 일치 항목은 자동으로 적용되며, 대체 제목"
 " 일치 및 신뢰도가 낮은 항목은 일괄적으로 승인하거나 거부할 수 있도록 검토 대기열에 추가됩니다."
 
-#: templates/rom_tools_hub.html:449
+#: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "저장된 대체 제목 사용"
 
-#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:458
+#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:460
 msgid "HLTB Pending Review"
 msgstr "HLTB 검토 대기 중"
 
-#: templates/rom_tools_hub.html:461
+#: templates/rom_tools_hub.html:463
 msgid ""
 "Review and approve HLTB matches that were flagged during a bulk lookup "
 "&mdash; alt-title matches and anything below the confidence threshold."
 msgstr "일괄 조회 중 표시된 HLTB 일치 항목&mdash;대체 제목 일치 및 신뢰도 임계값 미만의 항목을 검토하고 승인합니다."
 
-#: templates/rom_tools_hub.html:464
+#: templates/rom_tools_hub.html:466
 msgid "Requires review"
 msgstr "검토 필요"
 
-#: templates/rom_tools_hub.html:472
+#: templates/rom_tools_hub.html:474
 msgid "Tool Settings"
 msgstr "도구 설정"
 
-#: templates/rom_tools_hub.html:475
+#: templates/rom_tools_hub.html:477
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
 msgstr "모든 ROM 도구에서 공유되는 경로, 외부 도구 위치, 아카이브 유형 및 기타 환경설정을 구성합니다."
 
-#: templates/rom_tools_hub.html:487
+#: templates/rom_tools_hub.html:489
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -12276,21 +12287,21 @@ msgstr ""
 "\n"
 "라이브러리가 크면 시간이 오래 걸릴 수 있습니다."
 
-#: templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:499
 msgid "Alt-titles backfill started"
 msgstr "대체 제목 보충을 시작했습니다"
 
-#: templates/rom_tools_hub.html:505 templates/rom_tools_hub.html:706
-#: templates/rom_tools_hub.html:748 templates/rom_tools_hub.html:759
-#: templates/rom_tools_hub.html:785
+#: templates/rom_tools_hub.html:507 templates/rom_tools_hub.html:708
+#: templates/rom_tools_hub.html:750 templates/rom_tools_hub.html:761
+#: templates/rom_tools_hub.html:787
 msgid "Failed to start"
 msgstr "시작하지 못했습니다"
 
-#: templates/rom_tools_hub.html:508
+#: templates/rom_tools_hub.html:510
 msgid "Failed to start backfill"
 msgstr "백필을 시작하지 못했습니다"
 
-#: templates/rom_tools_hub.html:514
+#: templates/rom_tools_hub.html:516
 #, python-brace-format
 msgid ""
 "{count} games have a region from the AI that their file name contradicts."
@@ -12303,20 +12314,20 @@ msgstr ""
 "\n"
 "AI가 채운 지역만 변경됩니다. 그중 파일 이름과 다르게 직접 고친 지역도 함께 바뀝니다."
 
-#: templates/rom_tools_hub.html:515
+#: templates/rom_tools_hub.html:517
 msgid "No game has an AI region that its file name contradicts."
 msgstr "파일 이름과 맞지 않는 AI 지역을 가진 게임이 없습니다."
 
-#: templates/rom_tools_hub.html:516
+#: templates/rom_tools_hub.html:518
 #, python-brace-format
 msgid "Fixed {count} regions."
 msgstr "지역 {count}개를 수정했습니다."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:519
 msgid "Could not fix the regions"
 msgstr "지역을 수정할 수 없습니다"
 
-#: templates/rom_tools_hub.html:548
+#: templates/rom_tools_hub.html:550
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12338,22 +12349,22 @@ msgstr ""
 "\n"
 "그 후 빈 항목 채우기로 일괄 스크래핑을 실행해 남은 빈칸을 채우세요."
 
-#: templates/rom_tools_hub.html:549
+#: templates/rom_tools_hub.html:551
 msgid "Every game already uses these names."
 msgstr "모든 게임이 이미 이 이름을 사용하고 있습니다."
 
-#: templates/rom_tools_hub.html:550
+#: templates/rom_tools_hub.html:552
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to fill "
 "anything left empty."
 msgstr "게임 {count}개를 정리했습니다. 빈 항목 채우기로 일괄 스크래핑을 실행해 남은 빈칸을 채우세요."
 
-#: templates/rom_tools_hub.html:551
+#: templates/rom_tools_hub.html:553
 msgid "Could not tidy the names"
 msgstr "이름을 정리할 수 없습니다"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:584
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12365,22 +12376,22 @@ msgstr ""
 "\n"
 "1987년 1월 1일 같은 날짜는 1987로 바뀝니다. 스크래핑으로 채워지지 않은 날짜는 그대로 유지됩니다."
 
-#: templates/rom_tools_hub.html:583
+#: templates/rom_tools_hub.html:585
 msgid "No release dates need tidying."
 msgstr "정리할 출시일이 없습니다."
 
-#: templates/rom_tools_hub.html:584
+#: templates/rom_tools_hub.html:586
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to look for "
 "fuller dates."
 msgstr "게임 {count}개를 정리했습니다. 빈 항목 채우기로 일괄 스크래핑을 실행해 더 자세한 날짜를 찾아보세요."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:587
 msgid "Could not tidy the release dates"
 msgstr "출시일을 정리할 수 없습니다"
 
-#: templates/rom_tools_hub.html:616
+#: templates/rom_tools_hub.html:618
 #, python-brace-format
 msgid ""
 "{count} saved play times look like another game. They will go to the "
@@ -12393,20 +12404,20 @@ msgstr ""
 "\n"
 "검토 페이지에서 승인하면 시간이 유지되고, 거부하면 삭제됩니다."
 
-#: templates/rom_tools_hub.html:617
+#: templates/rom_tools_hub.html:619
 msgid "No saved play time looks wrong."
 msgstr "잘못된 것으로 보이는 저장된 플레이 시간이 없습니다."
 
-#: templates/rom_tools_hub.html:618
+#: templates/rom_tools_hub.html:620
 #, python-brace-format
 msgid "Sent {count} play times to the HowLongToBeat review page."
 msgstr "플레이 시간 {count}개를 HowLongToBeat 검토 페이지로 보냈습니다."
 
-#: templates/rom_tools_hub.html:619
+#: templates/rom_tools_hub.html:621
 msgid "Could not check the saved play times"
 msgstr "저장된 플레이 시간을 확인하지 못했습니다"
 
-#: templates/rom_tools_hub.html:650
+#: templates/rom_tools_hub.html:652
 #, python-brace-format
 msgid ""
 "{count} games and wishlist items use a RAWG picture as their box art. "
@@ -12421,22 +12432,22 @@ msgstr ""
 "\n"
 "다른 출처의 표지와 모든 팬아트는 유지됩니다. 이후 누락 항목 채우기로 일괄 스크래핑을 실행해 진짜 표지를 찾아보세요."
 
-#: templates/rom_tools_hub.html:651
+#: templates/rom_tools_hub.html:653
 msgid "No game uses a RAWG picture as its box art."
 msgstr "RAWG 이미지를 박스 아트로 사용하는 게임이 없습니다."
 
-#: templates/rom_tools_hub.html:652
+#: templates/rom_tools_hub.html:654
 #, python-brace-format
 msgid ""
 "Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for"
 " real covers."
 msgstr "이미지 {count}개를 지웠습니다. 누락 항목 채우기로 일괄 스크래핑을 실행해 진짜 표지를 찾아보세요."
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:655
 msgid "Could not clear the pictures"
 msgstr "이미지를 지울 수 없습니다"
 
-#: templates/rom_tools_hub.html:688
+#: templates/rom_tools_hub.html:690
 msgid ""
 "Fetch HowLongToBeat playtime for every game.\n"
 "\n"
@@ -12456,15 +12467,15 @@ msgstr ""
 "기본적으로 HLTB 일치 항목이 없는 게임만 처리합니다. HLTB의 요청 제한 때문에 백그라운드에서 천천히 실행되므로 페이지를 "
 "나가도 됩니다."
 
-#: templates/rom_tools_hub.html:698
+#: templates/rom_tools_hub.html:700
 msgid "Bulk HLTB lookup started — queued matches will appear on the review page"
 msgstr "HLTB 일괄 조회를 시작했습니다 — 대기 중인 일치 항목은 검토 페이지에 표시됩니다"
 
-#: templates/rom_tools_hub.html:709
+#: templates/rom_tools_hub.html:711
 msgid "Failed to start bulk HLTB"
 msgstr "HLTB 일괄 조회를 시작하지 못했습니다"
 
-#: templates/rom_tools_hub.html:740
+#: templates/rom_tools_hub.html:742
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -12477,11 +12488,11 @@ msgstr ""
 "백그라운드에서 게임을 하나씩 처리하므로 RetroDB를 계속 사용하거나 페이지를 떠나도 됩니다. 박스가 이미 최신인 게임은 "
 "건너뜁니다."
 
-#: templates/rom_tools_hub.html:751
+#: templates/rom_tools_hub.html:753
 msgid "Building 3D boxes started"
 msgstr "3D 박스 만들기를 시작했습니다"
 
-#: templates/rom_tools_hub.html:767
+#: templates/rom_tools_hub.html:769
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -12504,11 +12515,11 @@ msgstr ""
 "\n"
 "컬렉션이 크면 시간이 오래 걸릴 수 있습니다."
 
-#: templates/rom_tools_hub.html:777
+#: templates/rom_tools_hub.html:779
 msgid "Image standardization started"
 msgstr "이미지 표준화를 시작했습니다"
 
-#: templates/rom_tools_hub.html:788
+#: templates/rom_tools_hub.html:790
 msgid "Failed to start image resize"
 msgstr "이미지 크기 조정을 시작하지 못했습니다"
 

@@ -102,6 +102,10 @@ def ensure_user_tables():
     # failure either way, but the handle no longer waits on GC to drop the lock.
     try:
         cursor = conn.cursor()
+        # One write lock over every probe and the change it decides, so two
+        # copies starting together cannot both add a column or seed the admin
+        # (PASS-59-439). The second waits on busy_timeout, then sees the work done.
+        cursor.execute("BEGIN IMMEDIATE")
 
         cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (

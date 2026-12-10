@@ -81,6 +81,7 @@ MIGRATIONS = [
     '054_psn_group_name_by_hand',
     '055_screenshot_sources',
     '056_games_ra_index',
+    '057_games_last_scraped',
 ]
 
 

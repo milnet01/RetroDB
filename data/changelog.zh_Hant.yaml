@@ -920,6 +920,18 @@
   - type: fix
     label: "ROM 工具頁面只向每個人顯示他們能用的工具：檢視者不再看到只有編輯者才能執行的掃描，編輯者也不再看到只有管理員才能執行的修復"
     en: "The ROM Tools page shows each person only the tools they can use: viewers no longer see scans only editors may run, and editors no longer see fixes only an admin may run"
+  - type: performance
+    label: "大型遊戲庫上的儀表板開啟得更快：每個遊戲現在會記住最近一次抓取的日期，因此「最近抓取」清單不再讀取每個遊戲的抓取歷史。遊戲庫圖片載入時所需的工作更少，更新日誌在重新啟動後第一次開啟時也更快"
+    en: "The Dashboard opens faster on big libraries: each game now keeps the date it was last scraped, so the Recently scraped list no longer reads every game's scrape history. Library pictures load with less work behind them, and the changelog opens faster the first time after a restart"
+  - type: security
+    label: "猜密碼更難了：同一時刻送出的錯誤密碼現在全部計入五次嘗試的上限，而不是全部通過。兩位管理員在同一時刻互相取消對方的管理員角色，也不會再讓遊戲庫沒有管理員。設定精靈會拒絕不存在或是整個磁碟的 ROM 資料夾，你自己的設定也會拒絕不存在的時區"
+    en: "Guessing passwords is harder: wrong passwords sent at the same moment now all count towards the limit of five tries, instead of all getting through. Two admins taking away each other's admin role at the same moment can no longer leave the library with no admin. The setup wizard refuses a ROM folder that does not exist or is the whole disk, and your own settings refuse a time zone that does not exist"
+  - type: fix
+    label: "啟動和儲存更安全了。兩個 RetroDB 副本在同一時刻啟動時，不會再在準備資料庫時互相干擾；如果儲存設定時磁碟回報錯誤，儲存現在會以錯誤失敗，而不是回報成功"
+    en: "Starting and saving are safer. Two copies of RetroDB starting at the same moment no longer trip over each other while setting up the database, and if the disk reports an error while settings are saved, the save now fails with an error instead of reporting success"
+  - type: fix
+    label: "日誌檢視器會開啟含有損壞字元的日誌，而不是說它不存在；對於特別大的日誌只顯示末尾；日誌無法讀取時也不再顯示伺服器的資料夾名稱。清理舊日誌時會記錄無法刪除的日誌。設定頁面上的備份時間現在依你自己的時區顯示"
+    en: "The log viewer opens a log with a damaged character instead of calling it missing, shows only the end of a very large log, and no longer shows the server's folder names when a log cannot be read. Clearing old logs records any it could not delete. Backup times on the Settings page now show in your own time zone"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

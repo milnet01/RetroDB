@@ -138,7 +138,7 @@ makes any forged `X-Forwarded-For` instantly trusted.
 
 - `app.py::set_security_headers` and the ProxyFix wiring (inside the
   `RETRODB_TRUST_PROXY` env-gate; grep `ProxyFix` to find it).
-- `services/security.py::rate_limit_login` — the IP-based login throttle
+- `services/security.py::reserve_login_attempt` — the IP-based login throttle
   that depends on a real `remote_addr`.
 - The reverse-proxy / X-Forwarded-For trust audit in `roadmap.md`
   (search "X-Forwarded-For" or "ProxyFix") — the indie-review finding

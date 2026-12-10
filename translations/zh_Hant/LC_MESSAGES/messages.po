@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 11:19+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:712
+#: app.py:717
 msgid "Not found"
 msgstr "找不到"
 
-#: app.py:722
+#: app.py:731
 msgid "Internal server error"
 msgstr "伺服器內部錯誤"
 
-#: app.py:738
+#: app.py:747
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -36,153 +36,158 @@ msgstr ""
 "上傳超過了 %(total)s MB 的上限。每張圖片最大 %(image)s MB，影片最大 %(video)s "
 "MB；請減少一次上傳的檔案數。管理員可透過 RETRODB_MAX_UPLOAD_MB 提高總上限。"
 
-#: app.py:769
+#: app.py:778
 msgid "Too many requests. Please wait and try again."
 msgstr "請求過多。請稍候再試。"
 
-#: app.py:853 app.py:858
+#: app.py:872 app.py:877
 msgid "Invalid or missing CSRF token"
 msgstr "CSRF 權杖無效或遺失"
 
-#: app.py:913
+#: app.py:932
 msgid "Setup required"
 msgstr "需要初始設定"
 
-#: app.py:934
+#: app.py:954
 msgid "Password change required"
 msgstr "需要變更密碼"
 
-#: app.py:1468
+#: app.py:1479
 msgid "RetroAchievements refresh"
 msgstr "RetroAchievements 重新整理"
 
-#: app.py:1469
+#: app.py:1480
 msgid "RetroAchievements sync"
 msgstr "RetroAchievements 同步"
 
-#: app.py:1470
+#: app.py:1481
 msgid "PSN trophy refresh"
 msgstr "PSN 獎盃重新整理"
 
-#: app.py:1471
+#: app.py:1482
 msgid "Steam achievement sync"
 msgstr "Steam 成就同步"
 
-#: app.py:1472
+#: app.py:1483
 msgid "Xbox achievement sync"
 msgstr "Xbox 成就同步"
 
-#: app.py:1473
+#: app.py:1484
 msgid "HLTB bulk lookup"
 msgstr "HLTB 批次查詢"
 
-#: app.py:1474
+#: app.py:1485
 msgid "Alternate titles backfill"
 msgstr "替代標題補齊"
 
-#: app.py:1475 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
-#: templates/mame_names.html:34 templates/rom_tools_hub.html:382
+#: app.py:1486 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: templates/mame_names.html:34 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME 命名"
 
-#: app.py:1476
+#: app.py:1487
 msgid "Box and manual region fix"
 msgstr "盒裝與說明書地區修正"
 
-#: app.py:1477
+#: app.py:1488
 msgid "AI fill run"
 msgstr "AI 填充執行"
 
-#: app.py:1480 services/js_i18n_strings.py:1261 templates/analytics.html:638
+#: app.py:1491 services/js_i18n_strings.py:1261 templates/analytics.html:638
 #: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "未知"
 
-#: app.py:1482
+#: app.py:1493
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "%(system)s 批次抓取已中斷(已完成 %(current)s/%(total)s)"
 
-#: app.py:1487
+#: app.py:1498
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "已將 %(system)s 的批次抓取加入佇列(%(num)s 個遊戲)"
 
-#: app.py:1491
+#: app.py:1502
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s 已中斷"
 
-#: app.py:1493
+#: app.py:1504
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s 已加入佇列"
 
-#: app.py:1505 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1120
 #: templates/archive_scanner.html:1620 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "繼續"
 
-#: app.py:1505 templates/ss_region_repair.html:109
+#: app.py:1516 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "開始"
 
-#: app.py:1573 app.py:1593
+#: app.py:1584 app.py:1604
 msgid "Job not found or already handled"
 msgstr "找不到工作,或已處理完畢"
 
-#: app.py:1587
+#: app.py:1598
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "沒有處理工作類型「%(type)s」的處理程式"
 
-#: app.py:1590 app.py:1624 services/auth.py:329
+#: app.py:1601 app.py:1635 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "你沒有執行此操作的權限"
 
-#: app.py:1601
+#: app.py:1612
 msgid "Could not resume job — handler returned false"
 msgstr "無法繼續工作:處理程式傳回 false"
 
-#: app.py:1637
+#: app.py:1648
 msgid "No games in library"
 msgstr "遊戲庫中沒有遊戲"
 
-#: app.py:1774 app.py:1809
+#: app.py:1788 app.py:1823
 msgid "Setup has already been completed"
 msgstr "設定已經完成"
 
-#: app.py:1796 routes/settings.py:568 routes/tools.py:424
+#: app.py:1810 routes/settings.py:571 routes/tools.py:424
 msgid "Permission denied"
 msgstr "權限被拒絕"
 
-#: app.py:1813 routes/collections.py:228 routes/collections.py:312
+#: app.py:1827 routes/collections.py:228 routes/collections.py:312
 #: routes/collections.py:484 routes/collections.py:751
 msgid "No data provided"
 msgstr "未提供資料"
 
-#: app.py:1817
+#: app.py:1831
 msgid "You must accept the license and terms before completing setup"
 msgstr "完成設定前,必須先接受授權與條款"
 
-#: app.py:1825
+#: app.py:1839
 msgid "Choose an admin username and password"
 msgstr "請設定管理員使用者名稱和密碼"
 
-#: app.py:1828 routes/auth.py:233 routes/auth.py:293 routes/auth.py:546
-#: routes/auth.py:592 templates/force_change_password.html:49
+#: app.py:1842 routes/auth.py:237 routes/auth.py:292 routes/auth.py:581
+#: routes/auth.py:626 templates/force_change_password.html:49
 #: templates/settings.html:1149 templates/settings.html:1258
 #: templates/setup.html:492
 msgid "Password must be at least 12 characters"
 msgstr "密碼長度至少為 12 個字元"
 
-#: app.py:1832
+#: app.py:1846 routes/auth.py:485
 msgid "Unknown time zone"
 msgstr "未知的時區"
 
-#: app.py:1919
+#: app.py:1855 routes/settings.py:537
+#, python-format
+msgid "Invalid %(field)s: %(result)s"
+msgstr "無效的 %(field)s：%(result)s"
+
+#: app.py:1940
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -445,139 +450,139 @@ msgstr "已有一個 AI 填充工作正在執行。"
 msgid "No AI fill run to cancel."
 msgstr "沒有可取消的 AI 填充工作。"
 
-#: routes/auth.py:74 routes/auth.py:80 routes/auth.py:88
+#: routes/auth.py:76 routes/auth.py:82 routes/auth.py:93
 msgid "No user selected"
 msgstr "未選擇使用者"
 
-#: routes/auth.py:85
+#: routes/auth.py:89
 msgid "Too many login attempts. Please try again later."
 msgstr "登入嘗試次數過多，請稍後再試。"
 
-#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:323
+#: routes/auth.py:98 routes/auth.py:261 routes/auth.py:329
 msgid "User not found"
 msgstr "找不到使用者"
 
-#: routes/auth.py:104
+#: routes/auth.py:107
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr "此帳戶未設定密碼。請聯絡管理員設定密碼。"
 
-#: routes/auth.py:108
+#: routes/auth.py:112
 msgid "Password required"
 msgstr "需要密碼"
 
-#: routes/auth.py:111
+#: routes/auth.py:114
 msgid "Invalid password"
 msgstr "密碼錯誤"
 
-#: routes/auth.py:184
+#: routes/auth.py:188
 msgid "You have been logged out"
 msgstr "您已登出"
 
-#: routes/auth.py:217
+#: routes/auth.py:221
 msgid "Username is required"
 msgstr "使用者名稱為必填項"
 
-#: routes/auth.py:220 routes/auth.py:259
+#: routes/auth.py:224 routes/auth.py:263
 msgid "Invalid role"
 msgstr "角色無效"
 
-#: routes/auth.py:225
+#: routes/auth.py:229
 msgid "Username already exists"
 msgstr "使用者名稱已存在"
 
-#: routes/auth.py:246
+#: routes/auth.py:250
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "使用者「%(name)s」建立成功"
 
-#: routes/auth.py:270
+#: routes/auth.py:311
 msgid "The last admin must stay an active admin"
 msgstr "最後一個管理員必須保持為啟用狀態的管理員"
 
-#: routes/auth.py:327
+#: routes/auth.py:333
 msgid "Cannot delete your own account"
 msgstr "無法刪除您自己的帳戶"
 
-#: routes/auth.py:332
+#: routes/auth.py:338 routes/auth.py:355
 msgid "Cannot delete the last admin user"
 msgstr "無法刪除最後一個管理員使用者"
 
-#: routes/auth.py:394 routes/auth.py:522 routes/auth.py:579
+#: routes/auth.py:420 routes/auth.py:555 routes/auth.py:613
 msgid "Not logged in"
 msgstr "未登入"
 
-#: routes/auth.py:432
+#: routes/auth.py:458
 msgid "Only people who can scrape choose these languages."
 msgstr "只有可以抓取的人才能選擇這些語言。"
 
-#: routes/auth.py:436
+#: routes/auth.py:462
 msgid "Invalid language"
 msgstr "無效的語言"
 
-#: routes/auth.py:443
+#: routes/auth.py:469
 msgid "Steam ID must be the number, not a profile name."
 msgstr "Steam ID 必須是數字，而不是個人資料名稱。"
 
-#: routes/auth.py:452
+#: routes/auth.py:478
 msgid "Invalid locale"
 msgstr "無效的語言區域"
 
-#: routes/auth.py:457
+#: routes/auth.py:490
 msgid "Invalid theme"
 msgstr "無效的主題"
 
-#: routes/auth.py:462 routes/auth.py:467
+#: routes/auth.py:495 routes/auth.py:500
 msgid "Invalid value"
 msgstr "無效的值"
 
-#: routes/auth.py:475
+#: routes/auth.py:508
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "通知時間必須是 1 到 60 之間的整數秒。"
 
-#: routes/auth.py:483
+#: routes/auth.py:516
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "無效的 RPCS3 獎盃資料夾：%(reason)s"
 
-#: routes/auth.py:534
+#: routes/auth.py:567
 msgid "Too many attempts. Please try again later."
 msgstr "嘗試次數過多，請稍後再試。"
 
-#: routes/auth.py:541 routes/auth.py:588
+#: routes/auth.py:575 routes/auth.py:622
 msgid "New password is required"
 msgstr "需要設定新密碼"
 
-#: routes/auth.py:552
+#: routes/auth.py:586
 msgid "Current password is incorrect"
 msgstr "目前密碼不正確"
 
-#: routes/auth.py:582
+#: routes/auth.py:616
 msgid "Password change not required"
 msgstr "無需更改密碼"
 
-#: routes/auth.py:636
+#: routes/auth.py:670
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:640 routes/museum.py:808
+#: routes/auth.py:674 routes/museum.py:808
 msgid "No file selected"
 msgstr "未選擇檔案"
 
-#: routes/auth.py:645
+#: routes/auth.py:679
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "檔案類型無效。允許的類型：jpg、png、gif、webp"
 
-#: routes/auth.py:650
+#: routes/auth.py:684
 msgid "File too large. Maximum size is 2MB"
 msgstr "檔案過大。最大大小為 2MB"
 
-#: routes/auth.py:665
+#: routes/auth.py:699
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:684 routes/museum.py:840
+#: routes/auth.py:718 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -600,11 +605,11 @@ msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 #: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
 #: routes/games.py:1561 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1051
-#: routes/scrape_logs.py:86 routes/scrape_logs.py:175 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:223 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:338 routes/settings.py:363
-#: routes/settings.py:468 routes/settings.py:553 routes/settings.py:586
-#: routes/settings.py:629 routes/settings.py:643 routes/settings.py:672
+#: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
+#: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
+#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
+#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
+#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
 #: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
@@ -616,8 +621,8 @@ msgstr "發生內部錯誤"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:513 routes/settings.py:596 routes/systems.py:186
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:236
+#: routes/settings.py:516 routes/settings.py:599 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "請求正文必須是 JSON 物件"
 
@@ -705,7 +710,7 @@ msgstr "沒有可匯入的遊戲"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "標籤顏色的寫法如 #4cc9f0"
 
-#: routes/collections.py:56 routes/settings.py:242
+#: routes/collections.py:56 routes/settings.py:243
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "此文字過長（最多 %(max)s 個字元）"
@@ -1010,8 +1015,8 @@ msgstr "AI 抓取模組不可用"
 msgid "No filename provided"
 msgstr "未提供檔名"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:129
-#: routes/scrape_logs.py:154 routes/scrape_logs.py:207 routes/settings.py:372
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:145
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "無效的檔案名稱"
 
@@ -1514,17 +1519,28 @@ msgid ""
 " again, then rename."
 msgstr "該遊戲在掃描之後發生了變化,因此新名稱將是 %(name)s。請重新掃描,然後再重新命名。"
 
-#: routes/scrape_logs.py:98 routes/scrape_logs.py:132 routes/scrape_logs.py:157
-#: routes/scrape_logs.py:212
+#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
+#: routes/scrape_logs.py:177 routes/scrape_logs.py:232
 msgid "Invalid log file"
 msgstr "日誌檔案無效"
 
-#: routes/scrape_logs.py:102 routes/tools.py:607
+#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+msgid "The log file could not be read"
+msgstr "無法讀取日誌檔案"
+
+#: routes/scrape_logs.py:110 routes/tools.py:607
 msgid "File not found"
 msgstr "未找到檔案"
 
-#: routes/scrape_logs.py:138 routes/scrape_logs.py:162
-#: routes/scrape_logs.py:218
+#: routes/scrape_logs.py:117
+#, python-format
+msgid ""
+"[Only the end of this %(size)s MB log is shown. Download it for the whole"
+" file.]"
+msgstr "[僅顯示此 %(size)s MB 日誌的末尾部分。下載可取得完整檔案。]"
+
+#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
+#: routes/scrape_logs.py:238
 msgid "Log file not found"
 msgstr "未找到日誌檔案"
 
@@ -1608,87 +1624,82 @@ msgstr "連接錯誤：%(error)s"
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "%(scraper)s 不支援配額檢查"
 
-#: routes/settings.py:239
+#: routes/settings.py:240
 msgid "Value is required"
 msgstr "此值為必填項"
 
-#: routes/settings.py:267
+#: routes/settings.py:268
 msgid "Option already exists"
 msgstr "選項已存在"
 
-#: routes/settings.py:378
+#: routes/settings.py:381
 msgid "Backup file not found"
 msgstr "未找到備份檔案"
 
-#: routes/settings.py:396
+#: routes/settings.py:399
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr "有背景任務正在執行。請等待其完成後再還原。"
 
-#: routes/settings.py:424
+#: routes/settings.py:427
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "備份未通過完整性檢查；已中止還原。"
 
-#: routes/settings.py:433
+#: routes/settings.py:436
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
 msgstr "此備份來自較新版本的 RetroDB。請先更新 RetroDB，再還原它。"
 
-#: routes/settings.py:456
+#: routes/settings.py:459
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "無法複製備份進來,沒有任何變更。"
 
-#: routes/settings.py:534
-#, python-format
-msgid "Invalid %(field)s: %(result)s"
-msgstr "無效的 %(field)s：%(result)s"
-
-#: routes/settings.py:549 routes/settings.py:626 routes/settings.py:669
+#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
 #: routes/tools.py:349 services/js_i18n_strings.py:898
 #: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "儲存設定失敗"
 
-#: routes/settings.py:605 routes/tools.py:341
+#: routes/settings.py:608 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的設定鍵：%(key)s"
 
-#: routes/settings.py:611 routes/tools.py:344
+#: routes/settings.py:614 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值無效：%(reason)s"
 
-#: routes/settings.py:640
+#: routes/settings.py:643
 msgid "Failed to reset settings"
 msgstr "重置設定失敗"
 
-#: routes/settings.py:662
+#: routes/settings.py:665
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "日誌設定無效：%(reason)s"
 
-#: routes/settings.py:685 routes/settings.py:713
+#: routes/settings.py:688 routes/settings.py:716
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "無效的欄位。必須為「genre」或「modes」"
 
-#: routes/settings.py:716
+#: routes/settings.py:719
 msgid "No mappings provided"
 msgstr "未提供對應"
 
-#: routes/settings.py:733 routes/settings.py:746 routes/settings.py:758
+#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
 msgid "Invalid field"
 msgstr "欄位無效"
 
-#: routes/settings.py:748
+#: routes/settings.py:751
 msgid "No spellings chosen"
 msgstr "未選擇寫法"
 
-#: routes/settings.py:771
+#: routes/settings.py:774
 msgid "No name to keep"
 msgstr "沒有要保留的名稱"
 
-#: routes/settings.py:773
+#: routes/settings.py:776
 msgid "No names ticked to merge"
 msgstr "未勾選要合併的名稱"
 
@@ -2671,13 +2682,13 @@ msgstr "背景已移除"
 msgid "Bonus/Extra Disc"
 msgstr "額外/附贈光碟"
 
-#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:307
-#: templates/rom_tools_hub.html:739
+#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:309
+#: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "建立 3D 包裝盒"
 
-#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:443
-#: templates/rom_tools_hub.html:687
+#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:445
+#: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "批次 HLTB 查詢"
 
@@ -7706,7 +7717,7 @@ msgstr "工具"
 msgid "Game Imports"
 msgstr "遊戲匯入"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:478
+#: templates/base.html:188 templates/rom_tools_hub.html:480
 msgid "Configuration"
 msgstr "設定"
 
@@ -9556,7 +9567,7 @@ msgid "The server answered with an error."
 msgstr "伺服器傳回了錯誤。"
 
 #: templates/_macros/nav_tabs.html:49 templates/game_detail.html:19
-#: templates/reports.html:282 templates/rom_tools_hub.html:278
+#: templates/reports.html:282 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "ROM 報告"
 
@@ -11669,7 +11680,7 @@ msgstr "已取消連結遊戲"
 msgid "Failed to unlink game"
 msgstr "無法取消連結遊戲"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:281
+#: templates/reports.html:283 templates/rom_tools_hub.html:283
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr "對照命名規範和已抓取的中繼資料分析 ROM 檔案名稱"
 
@@ -11968,11 +11979,11 @@ msgstr "按雜湊值、檔案名稱或兩者查找重複的 ROM。識別地區�
 
 #: templates/rom_tools_hub.html:186 templates/rom_tools_hub.html:201
 #: templates/rom_tools_hub.html:216 templates/rom_tools_hub.html:243
-#: templates/rom_tools_hub.html:256 templates/rom_tools_hub.html:270
-#: templates/rom_tools_hub.html:284 templates/rom_tools_hub.html:298
-#: templates/rom_tools_hub.html:313 templates/rom_tools_hub.html:358
-#: templates/rom_tools_hub.html:373 templates/rom_tools_hub.html:403
-#: templates/rom_tools_hub.html:419 templates/rom_tools_hub.html:434
+#: templates/rom_tools_hub.html:257 templates/rom_tools_hub.html:272
+#: templates/rom_tools_hub.html:286 templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315 templates/rom_tools_hub.html:360
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:405
+#: templates/rom_tools_hub.html:421 templates/rom_tools_hub.html:436
 msgid "No dependencies required"
 msgstr "無需相依項"
 
@@ -12012,23 +12023,23 @@ msgid ""
 "playlists for seamless disc-swapping in emulators."
 msgstr "將多光碟遊戲整理為規範的資料夾結構，並產生 M3U 播放清單，以便在模擬器中無縫切換光碟。"
 
-#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:250
+#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:251
 msgid "Screenshot Dedup"
 msgstr "螢幕截圖去重"
 
-#: templates/rom_tools_hub.html:253
+#: templates/rom_tools_hub.html:254
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
 "library."
 msgstr "使用精確檔案雜湊或視覺相似度匹配，查找並刪除每個遊戲的重複螢幕截圖。釋放儲存空間，清理你的媒體庫。"
 
-#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:264
+#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:266
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:64
 msgid "Screenshot Review"
 msgstr "螢幕截圖審查"
 
-#: templates/rom_tools_hub.html:267
+#: templates/rom_tools_hub.html:269
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -12037,11 +12048,11 @@ msgstr ""
 "找出可能是其他系統版本遊戲的螢幕截圖。ZX Spectrum、Commodore 64 和 Game Boy "
 "的截圖會依可疑程度由高到低列出,由你決定要移除哪些。"
 
-#: templates/rom_tools_hub.html:292 templates/rom_tools_hub.html:766
+#: templates/rom_tools_hub.html:294 templates/rom_tools_hub.html:768
 msgid "Image Resizer"
 msgstr "圖片尺寸調整"
 
-#: templates/rom_tools_hub.html:295
+#: templates/rom_tools_hub.html:297
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -12051,7 +12062,7 @@ msgstr ""
 "使用 AI 放大（Real-ESRGAN）處理小圖、Lanczos 縮小處理大圖，將所有圖片標準化為一致的尺寸。封面/螢幕截圖目標高度為 "
 "1080px，手把/硬體圖目標最長邊為 1280px。"
 
-#: templates/rom_tools_hub.html:310
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -12060,11 +12071,11 @@ msgstr ""
 "為每個有封面的已抓取遊戲建立可旋轉的 3D 包裝盒，使用其主機的真實盒型。現在抓取時會自動完成；此功能用於處理先前抓取的遊戲。從 Slipcase"
 " 匯入的包裝盒不會被更改。"
 
-#: templates/rom_tools_hub.html:322 templates/rom_tools_hub.html:486
+#: templates/rom_tools_hub.html:324 templates/rom_tools_hub.html:488
 msgid "Backfill Alternate Titles"
 msgstr "回填別名標題"
 
-#: templates/rom_tools_hub.html:325
+#: templates/rom_tools_hub.html:327
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -12076,17 +12087,17 @@ msgstr ""
 "&ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
 "Mission&rdquo;），無需重新抓取媒體。使用抓取時會觸發的相同 IGDB 和 ScreenScraper 搜尋結果，僅提取別名。"
 
-#: templates/rom_tools_hub.html:328
+#: templates/rom_tools_hub.html:330
 msgid "Metadata only &middot; no media downloads"
 msgstr "僅中繼資料 &middot; 不下載媒體"
 
-#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:337
+#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:339
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "修復包裝盒與說明書地區"
 
-#: templates/rom_tools_hub.html:340 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:342 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -12096,26 +12107,26 @@ msgstr ""
 "較舊的 ScreenScraper "
 "抓取可能會給遊戲其他地區的包裝盒或說明書,例如美國遊戲配上歐洲包裝盒。此功能會重新查詢每一項,並換成正確地區的版本。來自其他來源的圖片不會被更動。"
 
-#: templates/rom_tools_hub.html:343 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:345 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "需要 ScreenScraper 帳戶"
 
-#: templates/rom_tools_hub.html:352 templates/rom_tools_hub.html:513
+#: templates/rom_tools_hub.html:354 templates/rom_tools_hub.html:515
 msgid "Fix Regions from File Names"
 msgstr "依檔名修復地區"
 
-#: templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:357
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
 " their file name."
 msgstr "AI 以前即使檔名已標明,仍會猜測遊戲的地區,所以標示 (USA) 的檔案可能被列為日本。此功能會為這些遊戲套用檔名中的地區。"
 
-#: templates/rom_tools_hub.html:367 templates/rom_tools_hub.html:547
+#: templates/rom_tools_hub.html:369 templates/rom_tools_hub.html:549
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "整理類型、視角與模式"
 
-#: templates/rom_tools_hub.html:370
+#: templates/rom_tools_hub.html:372
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -12124,21 +12135,21 @@ msgstr ""
 "不同來源對同一件事的叫法不同,所以同一個類型可能同時出現 RPG 和 Role Playing "
 "Game,篩選時就會漏掉遊戲。這個功能會讓每個遊戲都使用同一套名稱。"
 
-#: templates/rom_tools_hub.html:385
+#: templates/rom_tools_hub.html:387
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
 msgstr "根據 MAME 自己的清單,為 MAME 遊戲加上真正的名稱、年份和製作商,且不會動檔案。"
 
-#: templates/rom_tools_hub.html:388
+#: templates/rom_tools_hub.html:390
 msgid "Needs a MAME list file"
 msgstr "需要 MAME 清單檔案"
 
-#: templates/rom_tools_hub.html:397 templates/rom_tools_hub.html:581
+#: templates/rom_tools_hub.html:399 templates/rom_tools_hub.html:583
 msgid "Tidy Release Dates"
 msgstr "整理發行日期"
 
-#: templates/rom_tools_hub.html:400
+#: templates/rom_tools_hub.html:402
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -12147,29 +12158,29 @@ msgstr ""
 "較舊的抓取會把只知道年份的日期存成 1 月 1 日或 12 月 31 "
 "日,好像確實知道是哪一天。這個功能會把這些日期縮減為年份或月份,讓之後的抓取可以補上真正的日期。"
 
-#: templates/rom_tools_hub.html:413 templates/rom_tools_hub.html:615
+#: templates/rom_tools_hub.html:415 templates/rom_tools_hub.html:617
 msgid "Check Saved Play Times"
 msgstr "檢查已儲存的遊玩時間"
 
-#: templates/rom_tools_hub.html:416
+#: templates/rom_tools_hub.html:418
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
 "review page, where you keep or clear each one."
 msgstr "舊版查詢可能把續作,或其他系統上同名遊戲的遊玩時間儲存下來。此操作會把這些配對送到審核頁面,由你逐一決定保留或清除。"
 
-#: templates/rom_tools_hub.html:428 templates/rom_tools_hub.html:649
+#: templates/rom_tools_hub.html:430 templates/rom_tools_hub.html:651
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "清除包裝盒封面中的 RAWG 圖片"
 
-#: templates/rom_tools_hub.html:431
+#: templates/rom_tools_hub.html:433
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
 "pictures so a scrape can find real covers."
 msgstr "RAWG 沒有包裝盒封面,所以較舊的抓取會把背景圖或螢幕截圖存成封面,導致真正的封面無法使用。此功能會清除這些圖片,讓抓取能找到真正的封面。"
 
-#: templates/rom_tools_hub.html:446
+#: templates/rom_tools_hub.html:448
 msgid ""
 "Fetch HowLongToBeat playtime for every game. High-confidence primary-"
 "title matches apply automatically; alt-title matches and low-confidence "
@@ -12178,35 +12189,35 @@ msgstr ""
 "為每個遊戲取得 HowLongToBeat "
 "的遊玩時長。高信賴度的主標題匹配將自動套用；別名標題匹配和低信賴度結果將加入待審核佇列，以便您批次批准或拒絕。"
 
-#: templates/rom_tools_hub.html:449
+#: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "使用已儲存的別名標題"
 
-#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:458
+#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:460
 msgid "HLTB Pending Review"
 msgstr "HLTB 待審核"
 
-#: templates/rom_tools_hub.html:461
+#: templates/rom_tools_hub.html:463
 msgid ""
 "Review and approve HLTB matches that were flagged during a bulk lookup "
 "&mdash; alt-title matches and anything below the confidence threshold."
 msgstr "審核並批准批次查詢中被標記的 HLTB 匹配結果 &mdash; 包括別名標題匹配以及信賴度低於閾值的項。"
 
-#: templates/rom_tools_hub.html:464
+#: templates/rom_tools_hub.html:466
 msgid "Requires review"
 msgstr "需要審核"
 
-#: templates/rom_tools_hub.html:472
+#: templates/rom_tools_hub.html:474
 msgid "Tool Settings"
 msgstr "工具設定"
 
-#: templates/rom_tools_hub.html:475
+#: templates/rom_tools_hub.html:477
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
 msgstr "設定所有 ROM 工具共享的路徑、外部工具位置、壓縮檔類型及其他偏好設定。"
 
-#: templates/rom_tools_hub.html:487
+#: templates/rom_tools_hub.html:489
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -12222,21 +12233,21 @@ msgstr ""
 "\n"
 "遊戲庫較大時可能需要一段時間。"
 
-#: templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:499
 msgid "Alt-titles backfill started"
 msgstr "已開始補齊其他名稱"
 
-#: templates/rom_tools_hub.html:505 templates/rom_tools_hub.html:706
-#: templates/rom_tools_hub.html:748 templates/rom_tools_hub.html:759
-#: templates/rom_tools_hub.html:785
+#: templates/rom_tools_hub.html:507 templates/rom_tools_hub.html:708
+#: templates/rom_tools_hub.html:750 templates/rom_tools_hub.html:761
+#: templates/rom_tools_hub.html:787
 msgid "Failed to start"
 msgstr "啟動失敗"
 
-#: templates/rom_tools_hub.html:508
+#: templates/rom_tools_hub.html:510
 msgid "Failed to start backfill"
 msgstr "回填啟動失敗"
 
-#: templates/rom_tools_hub.html:514
+#: templates/rom_tools_hub.html:516
 #, python-brace-format
 msgid ""
 "{count} games have a region from the AI that their file name contradicts."
@@ -12249,20 +12260,20 @@ msgstr ""
 "\n"
 "只有 AI 填入的地區會被更改。若你曾手動把其中某個地區改成與檔名不同,它也會被更改。"
 
-#: templates/rom_tools_hub.html:515
+#: templates/rom_tools_hub.html:517
 msgid "No game has an AI region that its file name contradicts."
 msgstr "沒有遊戲的 AI 地區與檔名不符。"
 
-#: templates/rom_tools_hub.html:516
+#: templates/rom_tools_hub.html:518
 #, python-brace-format
 msgid "Fixed {count} regions."
 msgstr "已修復 {count} 個地區。"
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:519
 msgid "Could not fix the regions"
 msgstr "無法修復地區"
 
-#: templates/rom_tools_hub.html:548
+#: templates/rom_tools_hub.html:550
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12283,22 +12294,22 @@ msgstr ""
 "\n"
 "完成後,請執行「填補缺漏」的批次抓取,補上仍然空白的內容。"
 
-#: templates/rom_tools_hub.html:549
+#: templates/rom_tools_hub.html:551
 msgid "Every game already uses these names."
 msgstr "所有遊戲都已使用這些名稱。"
 
-#: templates/rom_tools_hub.html:550
+#: templates/rom_tools_hub.html:552
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to fill "
 "anything left empty."
 msgstr "已整理 {count} 個遊戲。請執行「填補缺漏」的批次抓取,補上仍然空白的內容。"
 
-#: templates/rom_tools_hub.html:551
+#: templates/rom_tools_hub.html:553
 msgid "Could not tidy the names"
 msgstr "無法整理名稱"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:584
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12310,22 +12321,22 @@ msgstr ""
 "\n"
 "像 1987 年 1 月 1 日這樣的日期會變成 1987 年。尚未被任何抓取補上的日期會維持原樣。"
 
-#: templates/rom_tools_hub.html:583
+#: templates/rom_tools_hub.html:585
 msgid "No release dates need tidying."
 msgstr "沒有需要整理的發行日期。"
 
-#: templates/rom_tools_hub.html:584
+#: templates/rom_tools_hub.html:586
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to look for "
 "fuller dates."
 msgstr "已整理 {count} 個遊戲。請執行「填補缺漏」的批次抓取,尋找更完整的日期。"
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:587
 msgid "Could not tidy the release dates"
 msgstr "無法整理發行日期"
 
-#: templates/rom_tools_hub.html:616
+#: templates/rom_tools_hub.html:618
 #, python-brace-format
 msgid ""
 "{count} saved play times look like another game. They will go to the "
@@ -12337,20 +12348,20 @@ msgstr ""
 "\n"
 "在審核頁面,按「核准」會保留時間,按「拒絕」會清除時間。"
 
-#: templates/rom_tools_hub.html:617
+#: templates/rom_tools_hub.html:619
 msgid "No saved play time looks wrong."
 msgstr "沒有看起來有誤的已儲存遊玩時間。"
 
-#: templates/rom_tools_hub.html:618
+#: templates/rom_tools_hub.html:620
 #, python-brace-format
 msgid "Sent {count} play times to the HowLongToBeat review page."
 msgstr "已將 {count} 筆遊玩時間送到 HowLongToBeat 審核頁面。"
 
-#: templates/rom_tools_hub.html:619
+#: templates/rom_tools_hub.html:621
 msgid "Could not check the saved play times"
 msgstr "無法檢查已儲存的遊玩時間"
 
-#: templates/rom_tools_hub.html:650
+#: templates/rom_tools_hub.html:652
 #, python-brace-format
 msgid ""
 "{count} games and wishlist items use a RAWG picture as their box art. "
@@ -12364,22 +12375,22 @@ msgstr ""
 "\n"
 "來自其他來源的封面和所有同人圖都會保留。之後請用「填補缺漏」執行批次抓取,以尋找真正的封面。"
 
-#: templates/rom_tools_hub.html:651
+#: templates/rom_tools_hub.html:653
 msgid "No game uses a RAWG picture as its box art."
 msgstr "沒有遊戲使用 RAWG 圖片作為包裝盒封面。"
 
-#: templates/rom_tools_hub.html:652
+#: templates/rom_tools_hub.html:654
 #, python-brace-format
 msgid ""
 "Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for"
 " real covers."
 msgstr "已清除 {count} 張圖片。請用「填補缺漏」執行批次抓取,以尋找真正的封面。"
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:655
 msgid "Could not clear the pictures"
 msgstr "無法清除圖片"
 
-#: templates/rom_tools_hub.html:688
+#: templates/rom_tools_hub.html:690
 msgid ""
 "Fetch HowLongToBeat playtime for every game.\n"
 "\n"
@@ -12398,15 +12409,15 @@ msgstr ""
 "\n"
 "預設只處理尚無 HLTB 比對的遊戲。HLTB 有速率限制,因此會在背景緩慢執行,你可以離開此頁面。"
 
-#: templates/rom_tools_hub.html:698
+#: templates/rom_tools_hub.html:700
 msgid "Bulk HLTB lookup started — queued matches will appear on the review page"
 msgstr "已開始批次 HLTB 查詢,排入的比對結果會顯示在審核頁面"
 
-#: templates/rom_tools_hub.html:709
+#: templates/rom_tools_hub.html:711
 msgid "Failed to start bulk HLTB"
 msgstr "批次 HLTB 啟動失敗"
 
-#: templates/rom_tools_hub.html:740
+#: templates/rom_tools_hub.html:742
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -12418,11 +12429,11 @@ msgstr ""
 "\n"
 "它會在背景逐一處理遊戲，因此你可以繼續使用 RetroDB，也可以離開此頁面。包裝盒已是最新的遊戲會被略過。"
 
-#: templates/rom_tools_hub.html:751
+#: templates/rom_tools_hub.html:753
 msgid "Building 3D boxes started"
 msgstr "已開始建立 3D 包裝盒"
 
-#: templates/rom_tools_hub.html:767
+#: templates/rom_tools_hub.html:769
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -12445,11 +12456,11 @@ msgstr ""
 "\n"
 "收藏較多時可能需要一段時間。"
 
-#: templates/rom_tools_hub.html:777
+#: templates/rom_tools_hub.html:779
 msgid "Image standardization started"
 msgstr "已開始統一圖片尺寸"
 
-#: templates/rom_tools_hub.html:788
+#: templates/rom_tools_hub.html:790
 msgid "Failed to start image resize"
 msgstr "圖片尺寸調整啟動失敗"
 

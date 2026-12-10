@@ -15,6 +15,10 @@
 #                           For an external supervisor that assigns a port.
 #   RETRODB_DEBUG         - Debug mode: "true" or "false" (default: false)
 #   RETRODB_SECRET_KEY    - Flask secret key (overrides auto-generated key)
+#
+# These are the common ones. More RETRODB_ variables (paths, limits, proxy and
+# cookie switches) are read where they apply, in this file and in app.py: each
+# os.environ.get(...) names its variable and default.
 
 import os
 import sys

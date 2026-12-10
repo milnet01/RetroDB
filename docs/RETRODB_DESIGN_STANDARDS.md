@@ -1199,9 +1199,9 @@ Is this style used on 2+ pages?
 - **CSP enforces** (FU.1) — no inline `on<event>=` attribute, in a template or in HTML a script builds; use `data-on-<event>` (see `.claude/rules/js-template-contracts.md`). Every inline `<script>` carries `nonce="{{ csp_nonce }}"`.
 
 ### Login Security
-- Minimum password length: 8 characters.
+- Minimum password length: 12 characters.
 - Login rate limiting: 5 failed attempts per IP within 5 minutes triggers a lockout (429 response).
-- Rate limiting functions are in `services/security.py`: `rate_limit_login(ip)`, `record_login_attempt(ip, success)`.
+- Rate limiting functions are in `services/security.py`: `reserve_login_attempt(ip)` counts an attempt and says whether it may go ahead, `release_login_attempt(ip)` hands back one that was not a wrong guess, `record_login_attempt(ip, success)` records an outcome (spec: `docs/specs/auth.md` §9).
 
 ---
 

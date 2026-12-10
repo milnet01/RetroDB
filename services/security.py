@@ -191,6 +191,46 @@ def rate_limit_login(ip):
         return True
 
 
+def reserve_login_attempt(ip):
+    """Check the limit and count this attempt as a failure, in one step.
+
+    Checking first and counting only after the password check let a burst of
+    simultaneous guesses all pass the check (PASS-59-438). A request that
+    turns out not to be a wrong guess hands the attempt back with
+    release_login_attempt.
+
+    Returns:
+        bool: True if the attempt may go ahead, False if rate limited
+    """
+    with _lock:
+        now = time.time()
+        entry = _login_attempts.get(ip)
+        if entry and _entry_is_expired(entry, now):
+            _login_attempts.pop(ip, None)
+            entry = None
+        if entry and entry['failures'] >= MAX_ATTEMPTS:
+            logger.warning(
+                f"Login rate limited for IP: {ip} "
+                f"({entry['failures']} failures in {now - entry['first_attempt']:.0f}s)"
+            )
+            return False
+        if entry:
+            entry['failures'] += 1
+        else:
+            _login_attempts[ip] = {'failures': 1, 'first_attempt': now}
+            _evict_if_over_cap()
+        return True
+
+
+def release_login_attempt(ip):
+    """Hand back the attempt reserve_login_attempt counted, for a request
+    that was not a wrong guess. Earlier failures stay counted."""
+    with _lock:
+        entry = _login_attempts.get(ip)
+        if entry and entry['failures'] > 0:
+            entry['failures'] -= 1
+
+
 def record_login_attempt(ip, success):
     """
     Record a login attempt result for rate limiting.

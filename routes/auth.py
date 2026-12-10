@@ -8,6 +8,7 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_babel import _
 from datetime import datetime, timezone
 from urllib.parse import urlparse
+from zoneinfo import available_timezones
 import json
 import os
 import time
@@ -22,7 +23,8 @@ from services.auth import (
     hash_password, verify_password, needs_rehash, get_user_settings,
     admin_required, login_required, has_permission, VALID_ROLES, session_stamp,
 )
-from services.security import rate_limit_login, record_login_attempt, safe_filename, validate_settings_path
+from services.security import (record_login_attempt, release_login_attempt, reserve_login_attempt,
+                               safe_filename, validate_settings_path)
 
 bp = Blueprint('auth', __name__)
 
@@ -79,18 +81,20 @@ def api_login():
     if isinstance(user_id, bool) or not isinstance(user_id, (int, str, type(None))):
         return error(_('No user selected'), code=400)
 
-    # Rate limit login attempts
+    # Rate limit login attempts. The attempt is counted as a failure up front,
+    # so simultaneous guesses cannot all pass the check; a request that is not
+    # a wrong guess hands it back (PASS-59-438).
     client_ip = request.remote_addr or '127.0.0.1'
-    if not rate_limit_login(client_ip):
+    if not reserve_login_attempt(client_ip):
         return error(_('Too many login attempts. Please try again later.'), 429)
 
     if not user_id:
+        release_login_attempt(client_ip)
         return error(_('No user selected'), code=400)
 
     user = query("SELECT * FROM users WHERE id = ? AND is_active = 1", (user_id,), one=True)
 
     if not user:
-        record_login_attempt(client_ip, False)
         return error(_('User not found'), code=404)
 
     # Pass 24.1 — every role requires a password.
@@ -99,16 +103,16 @@ def api_login():
         # login until an admin sets a password via User Management. We
         # deliberately do NOT silently authenticate — that's the bug we
         # came here to fix.
-        record_login_attempt(client_ip, False)
         return error(
             _('This account has no password set. Ask an administrator to set one.'),
             code=403,
         )
     if not password:
+        release_login_attempt(client_ip)
         return error(_('Password required'), code=401, needs_password=True)
     if not verify_password(password, user['password_hash']):
-        record_login_attempt(client_ip, False)
         return error(_('Invalid password'), code=401)
+    release_login_attempt(client_ip)
 
     # Migrate legacy (pre-v2.84.0) password hash to current OWASP floor.
     # We have the plaintext here, so this is the natural rehash point.
@@ -260,14 +264,9 @@ def api_update_user(user_id):
 
     # The last active admin cannot be demoted or deactivated: nobody would be
     # left who can manage users or settings (the delete route guards the same).
-    if user['role'] == 'admin' and user['is_active']:
-        demoted = 'role' in data and data['role'] != 'admin'
-        deactivated = 'is_active' in data and not data['is_active']
-        if demoted or deactivated:
-            admin_count = query("SELECT COUNT(*) as count FROM users "
-                                "WHERE role = 'admin' AND is_active = 1", one=True)
-            if admin_count['count'] <= 1:
-                return error(_('The last admin must stay an active admin'), code=403)
+    # Checked again with the write, below.
+    demoted = 'role' in data and data['role'] != 'admin'
+    deactivated = 'is_active' in data and not data['is_active']
 
     updates = []
     params = []
@@ -303,7 +302,14 @@ def api_update_user(user_id):
 
     if updates:
         params.append(user_id)
-        execute(f"UPDATE users SET {', '.join(updates)} WHERE id = ?", params)
+        with get_db_with_context() as conn:
+            # One write lock over the count and the change, so two admins
+            # demoting each other at once cannot both pass (PASS-59-438).
+            conn.execute('BEGIN IMMEDIATE')
+            if (demoted or deactivated) and _is_last_active_admin(conn, user_id):
+                conn.rollback()
+                return error(_('The last admin must stay an active admin'), code=403)
+            conn.execute(f"UPDATE users SET {', '.join(updates)} WHERE id = ?", params)
 
     if 'is_active' in data and not data['is_active']:
         # Their RA token must not stay in the shared emulator files (PASS-59-240).
@@ -345,14 +351,29 @@ def api_delete_user(user_id):
     # token record, and takes it out of the shared emulator files (PASS-59-240).
     from services import ra_sign_in
     ra_sign_in.sign_out(user_id)
-    _delete_user_and_owned_rows(user_id)
+    if not _delete_user_and_owned_rows(user_id):
+        return error(_('Cannot delete the last admin user'), code=403)
     if avatar_path and os.path.isfile(avatar_path):
         os.remove(avatar_path)
     return success(message='User deleted successfully')
 
 
+def _is_last_active_admin(conn, user_id):
+    """True when user_id is the only active admin. Call it inside BEGIN
+    IMMEDIATE, so no other request can change the count before this one's
+    write (PASS-59-438)."""
+    row = conn.execute("SELECT role, is_active FROM users WHERE id = ?",
+                       (user_id,)).fetchone()
+    if not row or row['role'] != 'admin' or not row['is_active']:
+        return False
+    count = conn.execute("SELECT COUNT(*) FROM users "
+                         "WHERE role = 'admin' AND is_active = 1").fetchone()[0]
+    return count <= 1
+
+
 def _delete_user_and_owned_rows(user_id):
     """Delete a user and every row they own, in one transaction (Pass 59.76).
+    Returns False, deleting nothing, when the user is the last active admin.
 
     The per-user tables are read from the schema — every table with a
     `user_id` or `owner_id` column — so a new one cannot be missed the way the
@@ -361,6 +382,10 @@ def _delete_user_and_owned_rows(user_id):
     owned row's delete fails its FOREIGN KEY check.
     """
     with get_db_with_context() as conn:
+        conn.execute('BEGIN IMMEDIATE')
+        if _is_last_active_admin(conn, user_id):
+            conn.rollback()
+            return False
         tables = [r[0] for r in conn.execute(
             "SELECT name FROM sqlite_master WHERE type = 'table' "
             "AND name NOT LIKE 'sqlite_%' AND name != 'users'")]
@@ -384,6 +409,7 @@ def _delete_user_and_owned_rows(user_id):
             conn.execute(f"DELETE FROM {t} WHERE {c} = ?", (user_id,))
         conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
         conn.commit()
+    return True
 
 
 @bp.route('/api/users/settings', methods=['GET', 'POST'])
@@ -399,10 +425,10 @@ def api_user_settings():
             return success(settings=mask_user_keys(dict(settings)))
         return success(settings={})
     
-    # POST - update settings. silent=True + `or {}` so a non-JSON body yields an
-    # empty dict (→ "No changes made") rather than faulting the membership tests
-    # below with a TypeError on None — matches the house idiom across routes.
-    data = request.get_json(silent=True) or {}
+    # POST - update settings. A body that is not a JSON object yields an empty
+    # dict ("No changes made"); a list would otherwise pass the membership
+    # tests below and fail on data[field] (PASS-59-438).
+    data = json_body()
 
     updates = []
     params = []
@@ -450,6 +476,13 @@ def api_user_settings():
     if ('locale_preference' in data and data['locale_preference']
             not in selectable_locales(has_permission('manage_settings'))):
         return error(_('Invalid locale'), code=422, field='locale_preference')
+
+    # PASS-59-438 — a time zone the server knows, as the setup wizard checks;
+    # empty falls back to UTC.
+    if 'timezone' in data and data['timezone'] and (
+            not isinstance(data['timezone'], str)
+            or data['timezone'] not in available_timezones()):
+        return error(_('Unknown time zone'), code=422, field='timezone')
 
     # Pass 59.38 — the stored theme is emitted into every page's FOUC script,
     # so only a known theme key may be saved.
@@ -530,7 +563,7 @@ def api_change_password():
     client_ip = request.remote_addr or '127.0.0.1'
     user_id = g.user['id']
     rl_bucket = f"{client_ip}:cpw:{user_id}"
-    if not rate_limit_login(rl_bucket):
+    if not reserve_login_attempt(rl_bucket):
         return error(_('Too many attempts. Please try again later.'), 429)
 
     data = json_body()
@@ -538,17 +571,18 @@ def api_change_password():
     new_password = text_field(data, 'new_password')
 
     if not new_password:
+        release_login_attempt(rl_bucket)
         return error(_('New password is required'), code=400)
 
     # Pass 24.4 — 8 → 12 char floor. OWASP 2026 Password Storage Cheat
     # Sheet minimum for accounts without MFA; 8 chars let `password` pass.
     if len(new_password) < 12:
+        release_login_attempt(rl_bucket)
         return error(_('Password must be at least 12 characters'), code=422, field='password')
 
-    # Verify current password
+    # Verify current password (a wrong one stays counted)
     user = query("SELECT password_hash, session_epoch FROM users WHERE id = ?", (user_id,), one=True)
     if not user or not verify_password(current_password, user['password_hash']):
-        record_login_attempt(rl_bucket, False)
         return error(_('Current password is incorrect'), code=403)
 
     # Update password and clear force_password_change flag

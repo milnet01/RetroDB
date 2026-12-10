@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 11:19+0200\n"
+"POT-Creation-Date: 2026-12-10 13:54+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:712
+#: app.py:717
 msgid "Not found"
 msgstr "Tidak ditemukan"
 
-#: app.py:722
+#: app.py:731
 msgid "Internal server error"
 msgstr "Kesalahan internal server"
 
-#: app.py:738
+#: app.py:747
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -37,154 +37,159 @@ msgstr ""
 " dan video maksimal %(video)s MB; unggah lebih sedikit berkas sekaligus. "
 "Operator dapat menaikkan batas total melalui RETRODB_MAX_UPLOAD_MB."
 
-#: app.py:769
+#: app.py:778
 msgid "Too many requests. Please wait and try again."
 msgstr "Terlalu banyak permintaan. Harap tunggu dan coba lagi."
 
-#: app.py:853 app.py:858
+#: app.py:872 app.py:877
 msgid "Invalid or missing CSRF token"
 msgstr "Token CSRF tidak valid atau tidak ada"
 
-#: app.py:913
+#: app.py:932
 msgid "Setup required"
 msgstr "Penyiapan diperlukan"
 
-#: app.py:934
+#: app.py:954
 msgid "Password change required"
 msgstr "Penggantian kata sandi diperlukan"
 
-#: app.py:1468
+#: app.py:1479
 msgid "RetroAchievements refresh"
 msgstr "Penyegaran RetroAchievements"
 
-#: app.py:1469
+#: app.py:1480
 msgid "RetroAchievements sync"
 msgstr "Sinkronisasi RetroAchievements"
 
-#: app.py:1470
+#: app.py:1481
 msgid "PSN trophy refresh"
 msgstr "Penyegaran trofi PSN"
 
-#: app.py:1471
+#: app.py:1482
 msgid "Steam achievement sync"
 msgstr "Sinkronisasi achievement Steam"
 
-#: app.py:1472
+#: app.py:1483
 msgid "Xbox achievement sync"
 msgstr "Sinkronisasi achievement Xbox"
 
-#: app.py:1473
+#: app.py:1484
 msgid "HLTB bulk lookup"
 msgstr "Pencarian massal HLTB"
 
-#: app.py:1474
+#: app.py:1485
 msgid "Alternate titles backfill"
 msgstr "Pengisian ulang judul alternatif"
 
-#: app.py:1475 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
-#: templates/mame_names.html:34 templates/rom_tools_hub.html:382
+#: app.py:1486 templates/_macros/nav_tabs.html:43 templates/mame_names.html:6
+#: templates/mame_names.html:34 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME Names"
 
-#: app.py:1476
+#: app.py:1487
 msgid "Box and manual region fix"
 msgstr "Perbaikan wilayah boks dan manual"
 
-#: app.py:1477
+#: app.py:1488
 msgid "AI fill run"
 msgstr "Proses Isi dengan AI"
 
-#: app.py:1480 services/js_i18n_strings.py:1261 templates/analytics.html:638
+#: app.py:1491 services/js_i18n_strings.py:1261 templates/analytics.html:638
 #: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
-#: app.py:1482
+#: app.py:1493
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "Scrape massal %(system)s terhenti (%(current)s/%(total)s selesai)"
 
-#: app.py:1487
+#: app.py:1498
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "Scrape massal %(system)s telah diantrekan (%(num)s game)"
 msgstr[1] "Scrape massal %(system)s telah diantrekan (%(num)s game)"
 
-#: app.py:1491
+#: app.py:1502
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s terhenti"
 
-#: app.py:1493
+#: app.py:1504
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s telah diantrekan"
 
-#: app.py:1505 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1120
 #: templates/archive_scanner.html:1620 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "Lanjutkan"
 
-#: app.py:1505 templates/ss_region_repair.html:109
+#: app.py:1516 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "Mulai"
 
-#: app.py:1573 app.py:1593
+#: app.py:1584 app.py:1604
 msgid "Job not found or already handled"
 msgstr "Tugas tidak ditemukan atau sudah ditangani"
 
-#: app.py:1587
+#: app.py:1598
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "Tidak ada penangan untuk jenis tugas '%(type)s'"
 
-#: app.py:1590 app.py:1624 services/auth.py:329
+#: app.py:1601 app.py:1635 services/auth.py:329
 msgid "You do not have permission to perform this action"
 msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini"
 
-#: app.py:1601
+#: app.py:1612
 msgid "Could not resume job — handler returned false"
 msgstr "Tidak dapat melanjutkan tugas — penangan mengembalikan false"
 
-#: app.py:1637
+#: app.py:1648
 msgid "No games in library"
 msgstr "Tidak ada game di Pustaka"
 
-#: app.py:1774 app.py:1809
+#: app.py:1788 app.py:1823
 msgid "Setup has already been completed"
 msgstr "Penyiapan sudah selesai"
 
-#: app.py:1796 routes/settings.py:568 routes/tools.py:424
+#: app.py:1810 routes/settings.py:571 routes/tools.py:424
 msgid "Permission denied"
 msgstr "Izin ditolak"
 
-#: app.py:1813 routes/collections.py:228 routes/collections.py:312
+#: app.py:1827 routes/collections.py:228 routes/collections.py:312
 #: routes/collections.py:484 routes/collections.py:751
 msgid "No data provided"
 msgstr "Tidak ada data yang diberikan"
 
-#: app.py:1817
+#: app.py:1831
 msgid "You must accept the license and terms before completing setup"
 msgstr "Anda harus menerima lisensi dan ketentuan sebelum menyelesaikan penyiapan"
 
-#: app.py:1825
+#: app.py:1839
 msgid "Choose an admin username and password"
 msgstr "Pilih nama pengguna dan kata sandi admin"
 
-#: app.py:1828 routes/auth.py:233 routes/auth.py:293 routes/auth.py:546
-#: routes/auth.py:592 templates/force_change_password.html:49
+#: app.py:1842 routes/auth.py:237 routes/auth.py:292 routes/auth.py:581
+#: routes/auth.py:626 templates/force_change_password.html:49
 #: templates/settings.html:1149 templates/settings.html:1258
 #: templates/setup.html:492
 msgid "Password must be at least 12 characters"
 msgstr "Kata sandi harus terdiri dari minimal 12 karakter"
 
-#: app.py:1832
+#: app.py:1846 routes/auth.py:485
 msgid "Unknown time zone"
 msgstr "Zona waktu tidak dikenal"
 
-#: app.py:1919
+#: app.py:1855 routes/settings.py:537
+#, python-format
+msgid "Invalid %(field)s: %(result)s"
+msgstr "%(field)s tidak valid: %(result)s"
+
+#: app.py:1940
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -449,133 +454,133 @@ msgstr "Proses Isi dengan AI sudah berjalan."
 msgid "No AI fill run to cancel."
 msgstr "Tidak ada proses Isi dengan AI yang bisa dibatalkan."
 
-#: routes/auth.py:74 routes/auth.py:80 routes/auth.py:88
+#: routes/auth.py:76 routes/auth.py:82 routes/auth.py:93
 msgid "No user selected"
 msgstr "Tidak ada pengguna yang dipilih"
 
-#: routes/auth.py:85
+#: routes/auth.py:89
 msgid "Too many login attempts. Please try again later."
 msgstr "Terlalu banyak percobaan login. Silakan coba lagi nanti."
 
-#: routes/auth.py:94 routes/auth.py:257 routes/auth.py:323
+#: routes/auth.py:98 routes/auth.py:261 routes/auth.py:329
 msgid "User not found"
 msgstr "Pengguna tidak ditemukan"
 
-#: routes/auth.py:104
+#: routes/auth.py:107
 msgid "This account has no password set. Ask an administrator to set one."
 msgstr "Akun ini belum memiliki kata sandi. Minta administrator untuk mengaturnya."
 
-#: routes/auth.py:108
+#: routes/auth.py:112
 msgid "Password required"
 msgstr "Kata sandi wajib diisi"
 
-#: routes/auth.py:111
+#: routes/auth.py:114
 msgid "Invalid password"
 msgstr "Kata sandi tidak valid"
 
-#: routes/auth.py:184
+#: routes/auth.py:188
 msgid "You have been logged out"
 msgstr "Anda telah keluar"
 
-#: routes/auth.py:217
+#: routes/auth.py:221
 msgid "Username is required"
 msgstr "Nama pengguna wajib diisi"
 
-#: routes/auth.py:220 routes/auth.py:259
+#: routes/auth.py:224 routes/auth.py:263
 msgid "Invalid role"
 msgstr "Peran tidak valid"
 
-#: routes/auth.py:225
+#: routes/auth.py:229
 msgid "Username already exists"
 msgstr "Nama pengguna sudah ada"
 
-#: routes/auth.py:246
+#: routes/auth.py:250
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "Pengguna \"%(name)s\" berhasil dibuat"
 
-#: routes/auth.py:270
+#: routes/auth.py:311
 msgid "The last admin must stay an active admin"
 msgstr "Admin terakhir harus tetap menjadi admin aktif"
 
-#: routes/auth.py:327
+#: routes/auth.py:333
 msgid "Cannot delete your own account"
 msgstr "Tidak dapat menghapus akun Anda sendiri"
 
-#: routes/auth.py:332
+#: routes/auth.py:338 routes/auth.py:355
 msgid "Cannot delete the last admin user"
 msgstr "Tidak dapat menghapus pengguna admin terakhir"
 
-#: routes/auth.py:394 routes/auth.py:522 routes/auth.py:579
+#: routes/auth.py:420 routes/auth.py:555 routes/auth.py:613
 msgid "Not logged in"
 msgstr "Belum login"
 
-#: routes/auth.py:432
+#: routes/auth.py:458
 msgid "Only people who can scrape choose these languages."
 msgstr "Hanya orang yang bisa melakukan scrape yang memilih bahasa ini."
 
-#: routes/auth.py:436
+#: routes/auth.py:462
 msgid "Invalid language"
 msgstr "Bahasa tidak valid"
 
-#: routes/auth.py:443
+#: routes/auth.py:469
 msgid "Steam ID must be the number, not a profile name."
 msgstr "ID Steam harus berupa nomor, bukan nama profil."
 
-#: routes/auth.py:452
+#: routes/auth.py:478
 msgid "Invalid locale"
 msgstr "Locale tidak valid"
 
-#: routes/auth.py:457
+#: routes/auth.py:490
 msgid "Invalid theme"
 msgstr "Tema tidak valid"
 
-#: routes/auth.py:462 routes/auth.py:467
+#: routes/auth.py:495 routes/auth.py:500
 msgid "Invalid value"
 msgstr "Nilai tidak valid"
 
-#: routes/auth.py:475
+#: routes/auth.py:508
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "Waktu notifikasi harus berupa detik bulat dari 1 sampai 60."
 
-#: routes/auth.py:483
+#: routes/auth.py:516
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "Folder trofi RPCS3 tidak valid: %(reason)s"
 
-#: routes/auth.py:534
+#: routes/auth.py:567
 msgid "Too many attempts. Please try again later."
 msgstr "Terlalu banyak percobaan. Silakan coba lagi nanti."
 
-#: routes/auth.py:541 routes/auth.py:588
+#: routes/auth.py:575 routes/auth.py:622
 msgid "New password is required"
 msgstr "Kata sandi baru wajib diisi"
 
-#: routes/auth.py:552
+#: routes/auth.py:586
 msgid "Current password is incorrect"
 msgstr "Kata sandi saat ini salah"
 
-#: routes/auth.py:582
+#: routes/auth.py:616
 msgid "Password change not required"
 msgstr "Perubahan kata sandi tidak diperlukan"
 
-#: routes/auth.py:636
+#: routes/auth.py:670
 msgid "No file provided"
 msgstr "Tidak ada berkas yang diberikan"
 
-#: routes/auth.py:640 routes/museum.py:808
+#: routes/auth.py:674 routes/museum.py:808
 msgid "No file selected"
 msgstr "Tidak ada berkas yang dipilih"
 
-#: routes/auth.py:645
+#: routes/auth.py:679
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "Jenis berkas tidak valid. Diizinkan: jpg, png, gif, webp"
 
-#: routes/auth.py:650
+#: routes/auth.py:684
 msgid "File too large. Maximum size is 2MB"
 msgstr "Berkas terlalu besar. Ukuran maksimum adalah 2MB"
 
-#: routes/auth.py:665
+#: routes/auth.py:699
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
@@ -583,7 +588,7 @@ msgstr ""
 "Unggah avatar memerlukan Pillow; mohon minta operator untuk memasang "
 "requirements proyek."
 
-#: routes/auth.py:684 routes/museum.py:840
+#: routes/auth.py:718 routes/museum.py:840
 msgid "Invalid image file"
 msgstr "Berkas gambar tidak valid"
 
@@ -606,11 +611,11 @@ msgstr "Disk bonus terhubung ke satu game utama, hanya satu tingkat"
 #: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
 #: routes/games.py:1561 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1051
-#: routes/scrape_logs.py:86 routes/scrape_logs.py:175 routes/scrape_logs.py:187
-#: routes/scrape_logs.py:223 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:338 routes/settings.py:363
-#: routes/settings.py:468 routes/settings.py:553 routes/settings.py:586
-#: routes/settings.py:629 routes/settings.py:643 routes/settings.py:672
+#: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
+#: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
+#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
+#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
+#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
 #: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
@@ -622,8 +627,8 @@ msgstr "Terjadi kesalahan internal"
 
 #: routes/bonus_discs.py:289 routes/bonus_discs.py:320
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:235
-#: routes/settings.py:513 routes/settings.py:596 routes/systems.py:186
+#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:236
+#: routes/settings.py:516 routes/settings.py:599 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Isi permintaan harus berupa objek JSON"
 
@@ -713,7 +718,7 @@ msgstr "Tidak ada game untuk diimpor"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "Warna tag ditulis seperti #4cc9f0"
 
-#: routes/collections.py:56 routes/settings.py:242
+#: routes/collections.py:56 routes/settings.py:243
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "Teks ini terlalu panjang (paling banyak %(max)s karakter)"
@@ -1030,8 +1035,8 @@ msgstr "Modul scraper AI tidak tersedia"
 msgid "No filename provided"
 msgstr "Nama berkas tidak diberikan"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:129
-#: routes/scrape_logs.py:154 routes/scrape_logs.py:207 routes/settings.py:372
+#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:145
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "Nama berkas tidak valid"
 
@@ -1552,17 +1557,30 @@ msgstr ""
 "Game ini berubah sejak pemindaian, jadi nama barunya adalah %(name)s. "
 "Pindai lagi, lalu ganti nama."
 
-#: routes/scrape_logs.py:98 routes/scrape_logs.py:132 routes/scrape_logs.py:157
-#: routes/scrape_logs.py:212
+#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
+#: routes/scrape_logs.py:177 routes/scrape_logs.py:232
 msgid "Invalid log file"
 msgstr "Berkas log tidak valid"
 
-#: routes/scrape_logs.py:102 routes/tools.py:607
+#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+msgid "The log file could not be read"
+msgstr "Berkas log tidak dapat dibaca"
+
+#: routes/scrape_logs.py:110 routes/tools.py:607
 msgid "File not found"
 msgstr "Berkas tidak ditemukan"
 
-#: routes/scrape_logs.py:138 routes/scrape_logs.py:162
-#: routes/scrape_logs.py:218
+#: routes/scrape_logs.py:117
+#, python-format
+msgid ""
+"[Only the end of this %(size)s MB log is shown. Download it for the whole"
+" file.]"
+msgstr ""
+"[Hanya bagian akhir log %(size)s MB ini yang ditampilkan. Unduh untuk "
+"mendapatkan berkas lengkapnya.]"
+
+#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
+#: routes/scrape_logs.py:238
 msgid "Log file not found"
 msgstr "Berkas log tidak ditemukan"
 
@@ -1650,29 +1668,29 @@ msgstr "Kesalahan koneksi: %(error)s"
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Pemeriksaan kuota tidak didukung untuk %(scraper)s"
 
-#: routes/settings.py:239
+#: routes/settings.py:240
 msgid "Value is required"
 msgstr "Nilai wajib diisi"
 
-#: routes/settings.py:267
+#: routes/settings.py:268
 msgid "Option already exists"
 msgstr "Opsi sudah ada"
 
-#: routes/settings.py:378
+#: routes/settings.py:381
 msgid "Backup file not found"
 msgstr "Berkas backup tidak ditemukan"
 
-#: routes/settings.py:396
+#: routes/settings.py:399
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr ""
 "Tugas latar belakang sedang berjalan. Tunggu hingga selesai sebelum "
 "memulihkan."
 
-#: routes/settings.py:424
+#: routes/settings.py:427
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "Backup gagal pemeriksaan integritas; pemulihan dibatalkan."
 
-#: routes/settings.py:433
+#: routes/settings.py:436
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
@@ -1680,61 +1698,56 @@ msgstr ""
 "Backup ini berasal dari RetroDB versi lebih baru. Perbarui RetroDB "
 "terlebih dahulu, lalu pulihkan."
 
-#: routes/settings.py:456
+#: routes/settings.py:459
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Backup tidak dapat disalin; tidak ada yang diubah."
 
-#: routes/settings.py:534
-#, python-format
-msgid "Invalid %(field)s: %(result)s"
-msgstr "%(field)s tidak valid: %(result)s"
-
-#: routes/settings.py:549 routes/settings.py:626 routes/settings.py:669
+#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
 #: routes/tools.py:349 services/js_i18n_strings.py:898
 #: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "Gagal menyimpan pengaturan"
 
-#: routes/settings.py:605 routes/tools.py:341
+#: routes/settings.py:608 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Kunci pengaturan tidak dikenal: %(key)s"
 
-#: routes/settings.py:611 routes/tools.py:344
+#: routes/settings.py:614 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Nilai tidak valid untuk '%(key)s': %(reason)s"
 
-#: routes/settings.py:640
+#: routes/settings.py:643
 msgid "Failed to reset settings"
 msgstr "Gagal mengatur ulang pengaturan"
 
-#: routes/settings.py:662
+#: routes/settings.py:665
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "pengaturan logging tidak valid: %(reason)s"
 
-#: routes/settings.py:685 routes/settings.py:713
+#: routes/settings.py:688 routes/settings.py:716
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Kolom tidak valid. Harus \"genre\" atau \"modes\""
 
-#: routes/settings.py:716
+#: routes/settings.py:719
 msgid "No mappings provided"
 msgstr "Tidak ada pemetaan yang diberikan"
 
-#: routes/settings.py:733 routes/settings.py:746 routes/settings.py:758
+#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
 msgid "Invalid field"
 msgstr "Kolom tidak valid"
 
-#: routes/settings.py:748
+#: routes/settings.py:751
 msgid "No spellings chosen"
 msgstr "Tidak ada ejaan yang dipilih"
 
-#: routes/settings.py:771
+#: routes/settings.py:774
 msgid "No name to keep"
 msgstr "Tidak ada nama untuk dipertahankan"
 
-#: routes/settings.py:773
+#: routes/settings.py:776
 msgid "No names ticked to merge"
 msgstr "Tidak ada nama yang dicentang untuk digabungkan"
 
@@ -2741,13 +2754,13 @@ msgstr "Latar belakang dihapus"
 msgid "Bonus/Extra Disc"
 msgstr "Disk Bonus/Ekstra"
 
-#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:307
-#: templates/rom_tools_hub.html:739
+#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:309
+#: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "Buat Boks 3D"
 
-#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:443
-#: templates/rom_tools_hub.html:687
+#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:445
+#: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "Pencarian HLTB Massal"
 
@@ -7917,7 +7930,7 @@ msgstr "Alat"
 msgid "Game Imports"
 msgstr "Impor Game"
 
-#: templates/base.html:188 templates/rom_tools_hub.html:478
+#: templates/base.html:188 templates/rom_tools_hub.html:480
 msgid "Configuration"
 msgstr "Konfigurasi"
 
@@ -9806,7 +9819,7 @@ msgid "The server answered with an error."
 msgstr "Server menjawab dengan kesalahan."
 
 #: templates/_macros/nav_tabs.html:49 templates/game_detail.html:19
-#: templates/reports.html:282 templates/rom_tools_hub.html:278
+#: templates/reports.html:282 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "Laporan ROM"
 
@@ -11993,7 +12006,7 @@ msgstr "Tautan game dilepas"
 msgid "Failed to unlink game"
 msgstr "Gagal melepas tautan game"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:281
+#: templates/reports.html:283 templates/rom_tools_hub.html:283
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Analisis nama berkas ROM terhadap standar penamaan dan metadata hasil "
@@ -12313,11 +12326,11 @@ msgstr ""
 
 #: templates/rom_tools_hub.html:186 templates/rom_tools_hub.html:201
 #: templates/rom_tools_hub.html:216 templates/rom_tools_hub.html:243
-#: templates/rom_tools_hub.html:256 templates/rom_tools_hub.html:270
-#: templates/rom_tools_hub.html:284 templates/rom_tools_hub.html:298
-#: templates/rom_tools_hub.html:313 templates/rom_tools_hub.html:358
-#: templates/rom_tools_hub.html:373 templates/rom_tools_hub.html:403
-#: templates/rom_tools_hub.html:419 templates/rom_tools_hub.html:434
+#: templates/rom_tools_hub.html:257 templates/rom_tools_hub.html:272
+#: templates/rom_tools_hub.html:286 templates/rom_tools_hub.html:300
+#: templates/rom_tools_hub.html:315 templates/rom_tools_hub.html:360
+#: templates/rom_tools_hub.html:375 templates/rom_tools_hub.html:405
+#: templates/rom_tools_hub.html:421 templates/rom_tools_hub.html:436
 msgid "No dependencies required"
 msgstr "Tidak memerlukan dependensi"
 
@@ -12366,11 +12379,11 @@ msgstr ""
 "Atur game multi-disc ke dalam struktur folder yang tepat dan buat "
 "playlist M3U untuk pergantian disc yang mulus di emulator."
 
-#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:250
+#: templates/_macros/nav_tabs.html:44 templates/rom_tools_hub.html:251
 msgid "Screenshot Dedup"
 msgstr "Dedup Screenshot"
 
-#: templates/rom_tools_hub.html:253
+#: templates/rom_tools_hub.html:254
 msgid ""
 "Find and remove duplicate screenshots per game using exact file hash or "
 "visual similarity matching. Free up storage and clean up your media "
@@ -12380,12 +12393,12 @@ msgstr ""
 "persis atau pencocokan kemiripan visual. Bebaskan ruang penyimpanan dan "
 "bersihkan pustaka media Anda."
 
-#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:264
+#: templates/_macros/nav_tabs.html:45 templates/rom_tools_hub.html:266
 #: templates/screenshot_review.html:5 templates/screenshot_review.html:64
 msgid "Screenshot Review"
 msgstr "Tinjauan Screenshot"
 
-#: templates/rom_tools_hub.html:267
+#: templates/rom_tools_hub.html:269
 msgid ""
 "Find screenshots that may show another system’s version of a game. ZX "
 "Spectrum, Commodore 64 and Game Boy shots are listed with the most "
@@ -12395,11 +12408,11 @@ msgstr ""
 "Screenshot ZX Spectrum, Commodore 64, dan Game Boy diurutkan dari yang "
 "paling mencurigakan, dan Anda yang memutuskan mana yang dihapus."
 
-#: templates/rom_tools_hub.html:292 templates/rom_tools_hub.html:766
+#: templates/rom_tools_hub.html:294 templates/rom_tools_hub.html:768
 msgid "Image Resizer"
 msgstr "Pengubah Ukuran Gambar"
 
-#: templates/rom_tools_hub.html:295
+#: templates/rom_tools_hub.html:297
 msgid ""
 "Standardize all images to consistent sizes using AI upscaling (Real-"
 "ESRGAN) for small images and Lanczos downscaling for large ones. Targets "
@@ -12411,7 +12424,7 @@ msgstr ""
 "besar. Target tinggi 1080px untuk boxart/screenshot dan sisi terpanjang "
 "1280px untuk kontroler/perangkat keras."
 
-#: templates/rom_tools_hub.html:310
+#: templates/rom_tools_hub.html:312
 msgid ""
 "Builds a turning 3D box, on the real case for its console, for every "
 "scraped game with a cover. A scrape now does this by itself; this is for "
@@ -12422,11 +12435,11 @@ msgstr ""
 "sendiri; ini untuk game yang di-scrape sebelumnya. Boks yang diimpor dari"
 " Slipcase tidak pernah diubah."
 
-#: templates/rom_tools_hub.html:322 templates/rom_tools_hub.html:486
+#: templates/rom_tools_hub.html:324 templates/rom_tools_hub.html:488
 msgid "Backfill Alternate Titles"
 msgstr "Isi Ulang Judul Alternatif"
 
-#: templates/rom_tools_hub.html:325
+#: templates/rom_tools_hub.html:327
 msgid ""
 "Scan your library for regional / alternate game titles (e.g. "
 "&ldquo;Action in New York&rdquo; = &ldquo;S.C.A.T.&rdquo; = &ldquo;Final "
@@ -12440,17 +12453,17 @@ msgstr ""
 "IGDB dan ScreenScraper yang sama seperti saat scrape, hanya mengekstrak "
 "nama alternatifnya."
 
-#: templates/rom_tools_hub.html:328
+#: templates/rom_tools_hub.html:330
 msgid "Metadata only &middot; no media downloads"
 msgstr "Hanya metadata &middot; tanpa unduhan media"
 
-#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:337
+#: templates/_macros/nav_tabs.html:46 templates/rom_tools_hub.html:339
 #: templates/ss_region_repair.html:5 templates/ss_region_repair.html:98
 #: templates/ss_region_repair.html:117 templates/ss_region_repair.html:139
 msgid "Fix Box and Manual Regions"
 msgstr "Perbaiki Wilayah Box dan Manual"
 
-#: templates/rom_tools_hub.html:340 templates/ss_region_repair.html:99
+#: templates/rom_tools_hub.html:342 templates/ss_region_repair.html:99
 msgid ""
 "Older ScreenScraper scrapes could give a game another region's box or "
 "manual, such as a European box on a USA game. This looks each one up "
@@ -12462,15 +12475,15 @@ msgstr ""
 "setiap game dan menggantinya dengan wilayah yang tepat. Gambar dari "
 "sumber lain tidak diubah."
 
-#: templates/rom_tools_hub.html:343 templates/ss_region_repair.html:106
+#: templates/rom_tools_hub.html:345 templates/ss_region_repair.html:106
 msgid "Needs a ScreenScraper account"
 msgstr "Perlu akun ScreenScraper"
 
-#: templates/rom_tools_hub.html:352 templates/rom_tools_hub.html:513
+#: templates/rom_tools_hub.html:354 templates/rom_tools_hub.html:515
 msgid "Fix Regions from File Names"
 msgstr "Perbaiki Wilayah dari Nama File"
 
-#: templates/rom_tools_hub.html:355
+#: templates/rom_tools_hub.html:357
 msgid ""
 "The AI used to guess a game's region even when its file name said, so a "
 "(USA) file could be listed as Japan. This gives those games the region in"
@@ -12480,11 +12493,11 @@ msgstr ""
 "sehingga file (USA) bisa tercatat sebagai Jepang. Fitur ini memberi game "
 "tersebut wilayah sesuai nama filenya."
 
-#: templates/rom_tools_hub.html:367 templates/rom_tools_hub.html:547
+#: templates/rom_tools_hub.html:369 templates/rom_tools_hub.html:549
 msgid "Tidy Genres, Perspectives and Modes"
 msgstr "Rapikan Genre, Perspektif, dan Mode"
 
-#: templates/rom_tools_hub.html:370
+#: templates/rom_tools_hub.html:372
 msgid ""
 "Sources name the same thing differently, so one genre could appear as "
 "both RPG and Role Playing Game, and a filter missed games. This gives "
@@ -12494,7 +12507,7 @@ msgstr ""
 "bisa muncul sebagai RPG dan Role Playing Game, sehingga filter melewatkan"
 " beberapa game. Fitur ini memberi setiap game satu set nama yang seragam."
 
-#: templates/rom_tools_hub.html:385
+#: templates/rom_tools_hub.html:387
 msgid ""
 "Gives MAME games their real names, years and makers from MAME's own list,"
 " and leaves the files alone."
@@ -12502,15 +12515,15 @@ msgstr ""
 "Memberi game MAME nama asli, tahun, dan pembuatnya dari daftar resmi "
 "MAME, tanpa mengubah file."
 
-#: templates/rom_tools_hub.html:388
+#: templates/rom_tools_hub.html:390
 msgid "Needs a MAME list file"
 msgstr "Perlu file daftar MAME"
 
-#: templates/rom_tools_hub.html:397 templates/rom_tools_hub.html:581
+#: templates/rom_tools_hub.html:399 templates/rom_tools_hub.html:583
 msgid "Tidy Release Dates"
 msgstr "Rapikan Tanggal Rilis"
 
-#: templates/rom_tools_hub.html:400
+#: templates/rom_tools_hub.html:402
 msgid ""
 "Older scrapes stored a date known only by its year as 1 January or 31 "
 "December, as if the day were known. This cuts those dates back to the "
@@ -12521,11 +12534,11 @@ msgstr ""
 "tanggal tersebut menjadi tahun atau bulan saja, sehingga scrape dapat "
 "mengisi tanggal yang sebenarnya."
 
-#: templates/rom_tools_hub.html:413 templates/rom_tools_hub.html:615
+#: templates/rom_tools_hub.html:415 templates/rom_tools_hub.html:617
 msgid "Check Saved Play Times"
 msgstr "Periksa Waktu Bermain Tersimpan"
 
-#: templates/rom_tools_hub.html:416
+#: templates/rom_tools_hub.html:418
 msgid ""
 "Older lookups could save the play time of a sequel, or of another game "
 "with the same name on another system. This sends those matches to the "
@@ -12535,11 +12548,11 @@ msgstr ""
 "lain dengan nama sama di Sistem lain. Ini mengirim kecocokan tersebut ke "
 "halaman tinjauan, tempat Anda menyimpan atau menghapus tiap waktu."
 
-#: templates/rom_tools_hub.html:428 templates/rom_tools_hub.html:649
+#: templates/rom_tools_hub.html:430 templates/rom_tools_hub.html:651
 msgid "Clear RAWG Pictures from Box Art"
 msgstr "Hapus Gambar RAWG dari Sampul"
 
-#: templates/rom_tools_hub.html:431
+#: templates/rom_tools_hub.html:433
 msgid ""
 "RAWG has no box art, so older scrapes saved a background picture or "
 "screenshot as the cover, and that blocks a real cover. This clears those "
@@ -12549,7 +12562,7 @@ msgstr ""
 "screenshot sebagai sampul, dan itu menghalangi sampul asli. Fitur ini "
 "menghapus gambar tersebut agar scrape bisa menemukan sampul asli."
 
-#: templates/rom_tools_hub.html:446
+#: templates/rom_tools_hub.html:448
 msgid ""
 "Fetch HowLongToBeat playtime for every game. High-confidence primary-"
 "title matches apply automatically; alt-title matches and low-confidence "
@@ -12560,15 +12573,15 @@ msgstr ""
 "alternatif dan hasil dengan keyakinan rendah diantrekan untuk ditinjau "
 "agar Anda dapat menyetujui atau menolak secara massal."
 
-#: templates/rom_tools_hub.html:449
+#: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Menggunakan judul alternatif yang tersimpan"
 
-#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:458
+#: templates/_macros/nav_tabs.html:48 templates/rom_tools_hub.html:460
 msgid "HLTB Pending Review"
 msgstr "HLTB Menunggu Tinjauan"
 
-#: templates/rom_tools_hub.html:461
+#: templates/rom_tools_hub.html:463
 msgid ""
 "Review and approve HLTB matches that were flagged during a bulk lookup "
 "&mdash; alt-title matches and anything below the confidence threshold."
@@ -12577,15 +12590,15 @@ msgstr ""
 "&mdash; kecocokan judul alternatif dan apa pun di bawah ambang batas "
 "keyakinan."
 
-#: templates/rom_tools_hub.html:464
+#: templates/rom_tools_hub.html:466
 msgid "Requires review"
 msgstr "Memerlukan tinjauan"
 
-#: templates/rom_tools_hub.html:472
+#: templates/rom_tools_hub.html:474
 msgid "Tool Settings"
 msgstr "Pengaturan Alat"
 
-#: templates/rom_tools_hub.html:475
+#: templates/rom_tools_hub.html:477
 msgid ""
 "Configure paths, external tool locations, archive types, and other "
 "preferences shared across all ROM tools."
@@ -12593,7 +12606,7 @@ msgstr ""
 "Konfigurasikan jalur, lokasi alat eksternal, jenis arsip, dan preferensi "
 "lain yang digunakan bersama di semua alat ROM."
 
-#: templates/rom_tools_hub.html:487
+#: templates/rom_tools_hub.html:489
 msgid ""
 "Scan every scraped game for alternate / regional titles using IGDB and "
 "ScreenScraper search results.\n"
@@ -12611,21 +12624,21 @@ msgstr ""
 "\n"
 "Ini bisa memakan waktu untuk pustaka besar."
 
-#: templates/rom_tools_hub.html:497
+#: templates/rom_tools_hub.html:499
 msgid "Alt-titles backfill started"
 msgstr "Pengisian judul alternatif dimulai"
 
-#: templates/rom_tools_hub.html:505 templates/rom_tools_hub.html:706
-#: templates/rom_tools_hub.html:748 templates/rom_tools_hub.html:759
-#: templates/rom_tools_hub.html:785
+#: templates/rom_tools_hub.html:507 templates/rom_tools_hub.html:708
+#: templates/rom_tools_hub.html:750 templates/rom_tools_hub.html:761
+#: templates/rom_tools_hub.html:787
 msgid "Failed to start"
 msgstr "Gagal memulai"
 
-#: templates/rom_tools_hub.html:508
+#: templates/rom_tools_hub.html:510
 msgid "Failed to start backfill"
 msgstr "Gagal memulai backfill"
 
-#: templates/rom_tools_hub.html:514
+#: templates/rom_tools_hub.html:516
 #, python-brace-format
 msgid ""
 "{count} games have a region from the AI that their file name contradicts."
@@ -12640,20 +12653,20 @@ msgstr ""
 "Hanya wilayah yang diisi AI yang diubah. Jika Anda mengoreksinya sendiri "
 "hingga berbeda dari nama file, wilayah itu juga ikut berubah."
 
-#: templates/rom_tools_hub.html:515
+#: templates/rom_tools_hub.html:517
 msgid "No game has an AI region that its file name contradicts."
 msgstr "Tidak ada game dengan wilayah AI yang bertentangan dengan nama filenya."
 
-#: templates/rom_tools_hub.html:516
+#: templates/rom_tools_hub.html:518
 #, python-brace-format
 msgid "Fixed {count} regions."
 msgstr "{count} wilayah diperbaiki."
 
-#: templates/rom_tools_hub.html:517
+#: templates/rom_tools_hub.html:519
 msgid "Could not fix the regions"
 msgstr "Tidak dapat memperbaiki wilayah"
 
-#: templates/rom_tools_hub.html:548
+#: templates/rom_tools_hub.html:550
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12678,11 +12691,11 @@ msgstr ""
 "Setelahnya, jalankan scrape massal dengan Isi yang Kosong untuk mengisi "
 "data yang masih kosong."
 
-#: templates/rom_tools_hub.html:549
+#: templates/rom_tools_hub.html:551
 msgid "Every game already uses these names."
 msgstr "Semua game sudah memakai nama-nama ini."
 
-#: templates/rom_tools_hub.html:550
+#: templates/rom_tools_hub.html:552
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to fill "
@@ -12691,11 +12704,11 @@ msgstr ""
 "{count} game telah dirapikan. Jalankan scrape massal dengan Isi yang "
 "Kosong untuk mengisi data yang masih kosong."
 
-#: templates/rom_tools_hub.html:551
+#: templates/rom_tools_hub.html:553
 msgid "Could not tidy the names"
 msgstr "Tidak dapat merapikan nama"
 
-#: templates/rom_tools_hub.html:582
+#: templates/rom_tools_hub.html:584
 #, python-brace-format
 msgid ""
 "{count} games will change.\n"
@@ -12708,11 +12721,11 @@ msgstr ""
 "Tanggal seperti 1 Januari 1987 menjadi 1987. Tanggal yang tidak diisi "
 "oleh scrape mana pun tetap seperti semula."
 
-#: templates/rom_tools_hub.html:583
+#: templates/rom_tools_hub.html:585
 msgid "No release dates need tidying."
 msgstr "Tidak ada tanggal rilis yang perlu dirapikan."
 
-#: templates/rom_tools_hub.html:584
+#: templates/rom_tools_hub.html:586
 #, python-brace-format
 msgid ""
 "Tidied {count} games. Run a bulk scrape with Fill Missing to look for "
@@ -12721,11 +12734,11 @@ msgstr ""
 "{count} game telah dirapikan. Jalankan scrape massal dengan Isi yang "
 "Kosong untuk mencari tanggal yang lebih lengkap."
 
-#: templates/rom_tools_hub.html:585
+#: templates/rom_tools_hub.html:587
 msgid "Could not tidy the release dates"
 msgstr "Tidak dapat merapikan tanggal rilis"
 
-#: templates/rom_tools_hub.html:616
+#: templates/rom_tools_hub.html:618
 #, python-brace-format
 msgid ""
 "{count} saved play times look like another game. They will go to the "
@@ -12739,20 +12752,20 @@ msgstr ""
 "\n"
 "Di sana, Setujui menyimpan waktu dan Tolak menghapusnya."
 
-#: templates/rom_tools_hub.html:617
+#: templates/rom_tools_hub.html:619
 msgid "No saved play time looks wrong."
 msgstr "Tidak ada waktu bermain tersimpan yang tampak salah."
 
-#: templates/rom_tools_hub.html:618
+#: templates/rom_tools_hub.html:620
 #, python-brace-format
 msgid "Sent {count} play times to the HowLongToBeat review page."
 msgstr "{count} waktu bermain dikirim ke halaman tinjauan HowLongToBeat."
 
-#: templates/rom_tools_hub.html:619
+#: templates/rom_tools_hub.html:621
 msgid "Could not check the saved play times"
 msgstr "Tidak bisa memeriksa waktu bermain tersimpan"
 
-#: templates/rom_tools_hub.html:650
+#: templates/rom_tools_hub.html:652
 #, python-brace-format
 msgid ""
 "{count} games and wishlist items use a RAWG picture as their box art. "
@@ -12769,11 +12782,11 @@ msgstr ""
 "Sampul dari sumber lain dan semua fanart tetap ada. Setelah itu, jalankan"
 " scrape massal dengan Fill Missing untuk mencari sampul asli."
 
-#: templates/rom_tools_hub.html:651
+#: templates/rom_tools_hub.html:653
 msgid "No game uses a RAWG picture as its box art."
 msgstr "Tidak ada game yang memakai gambar RAWG sebagai sampulnya."
 
-#: templates/rom_tools_hub.html:652
+#: templates/rom_tools_hub.html:654
 #, python-brace-format
 msgid ""
 "Cleared {count} pictures. Run a bulk scrape with Fill Missing to look for"
@@ -12782,11 +12795,11 @@ msgstr ""
 "{count} gambar dihapus. Jalankan scrape massal dengan Fill Missing untuk "
 "mencari sampul asli."
 
-#: templates/rom_tools_hub.html:653
+#: templates/rom_tools_hub.html:655
 msgid "Could not clear the pictures"
 msgstr "Tidak dapat menghapus gambar"
 
-#: templates/rom_tools_hub.html:688
+#: templates/rom_tools_hub.html:690
 msgid ""
 "Fetch HowLongToBeat playtime for every game.\n"
 "\n"
@@ -12809,17 +12822,17 @@ msgstr ""
 "membatasi permintaan, jadi proses ini berjalan lambat di latar belakang —"
 " Anda boleh meninggalkan halaman ini."
 
-#: templates/rom_tools_hub.html:698
+#: templates/rom_tools_hub.html:700
 msgid "Bulk HLTB lookup started — queued matches will appear on the review page"
 msgstr ""
 "Pencarian HLTB massal dimulai — kecocokan yang diantrekan akan muncul di "
 "halaman tinjauan"
 
-#: templates/rom_tools_hub.html:709
+#: templates/rom_tools_hub.html:711
 msgid "Failed to start bulk HLTB"
 msgstr "Gagal memulai HLTB massal"
 
-#: templates/rom_tools_hub.html:740
+#: templates/rom_tools_hub.html:742
 msgid ""
 "Build a 3D box for every scraped game that has a cover and no box yet.\n"
 "\n"
@@ -12834,11 +12847,11 @@ msgstr ""
 "bisa memakai RetroDB atau meninggalkan halaman. Game yang boksnya sudah "
 "terbaru dilewati."
 
-#: templates/rom_tools_hub.html:751
+#: templates/rom_tools_hub.html:753
 msgid "Building 3D boxes started"
 msgstr "Pembuatan boks 3D dimulai"
 
-#: templates/rom_tools_hub.html:767
+#: templates/rom_tools_hub.html:769
 msgid ""
 "Standardize all images to consistent sizes:\n"
 "\n"
@@ -12862,11 +12875,11 @@ msgstr ""
 "\n"
 "Ini mungkin memakan waktu untuk koleksi besar."
 
-#: templates/rom_tools_hub.html:777
+#: templates/rom_tools_hub.html:779
 msgid "Image standardization started"
 msgstr "Standarisasi gambar dimulai"
 
-#: templates/rom_tools_hub.html:788
+#: templates/rom_tools_hub.html:790
 msgid "Failed to start image resize"
 msgstr "Gagal memulai pengubahan ukuran gambar"
 

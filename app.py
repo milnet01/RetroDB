@@ -93,6 +93,7 @@ from services.database_init import init_database, ensure_user_tables
 from services.assets import asset_url
 from services.settings_validators import ALLOWED_THEMES
 from services.api_helpers import handle_api_errors, json_body, text_field, success as api_success, error as api_error
+from services.security import validate_settings_path
 from services.analytics import (
     build_analytics_context,
 )
@@ -165,15 +166,20 @@ def _get_secret_key():
 app.secret_key = _get_secret_key()
 
 # Session cookie hardening
+def _env_flag(name):
+    """True when environment variable `name` is true, 1 or yes, in any case.
+    Every on/off switch below reads through this, so they accept the same
+    spellings (PASS-59-524)."""
+    return os.environ.get(name, '').lower() in ('true', '1', 'yes')
+
+
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 # Operators fronting RetroDB with a TLS reverse proxy should set
 # RETRODB_SECURE_COOKIES=true so the browser drops the session cookie on
 # any plain-HTTP request. Default off: on a localhost HTTP deploy the flag
 # would silently break login (browser refuses to send the cookie).
-app.config['SESSION_COOKIE_SECURE'] = (
-    os.environ.get('RETRODB_SECURE_COOKIES', '').lower() in ('true', '1', 'yes')
-)
+app.config['SESSION_COOKIE_SECURE'] = _env_flag('RETRODB_SECURE_COOKIES')
 app.config['MAX_CONTENT_LENGTH'] = config.MAX_UPLOAD_BYTES
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
 
@@ -186,7 +192,7 @@ app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=7)
 # accordingly. Gated on RETRODB_TRUST_PROXY so a localhost deploy without
 # a proxy won't start honouring attacker-controlled forwarded headers.
 # See docs/PROXY-DEPLOY.md (added in this pass) for the trust contract.
-if os.environ.get('RETRODB_TRUST_PROXY', '').lower() in ('true', '1', 'yes'):
+if _env_flag('RETRODB_TRUST_PROXY'):
     from werkzeug.middleware.proxy_fix import ProxyFix
     # Trust exactly one hop of X-Forwarded-For / X-Forwarded-Proto /
     # X-Forwarded-Host — the single reverse proxy directly in front. If
@@ -475,12 +481,10 @@ if limiter:
     _rate_limit('maintenance.api_image_resize_start', "3 per minute")
     _rate_limit('settings.api_backup', "3 per minute")
 
-    # Pass 25.9 — rate-limit additional expensive endpoints. Numbers match
-    # the roadmap targets: AI-fill 30/hr, HLTB 60/hr, museum generate
-    # 20/hr, trophy refresh 10/hr. The per-minute ceilings below are the
-    # equivalents that Flask-Limiter's syntax expresses naturally; the
-    # 30-per-hour target for games_ai.api_game_ai_fill is already covered
-    # by the 10-per-minute rule above (60/hr effective).
+    # Pass 25.9 — rate-limit additional expensive endpoints: HLTB 60/hr,
+    # museum generate 20/hr, trophy refresh 10/hr. Single-game AI Fill
+    # (games_ai.api_game_ai_fill) has only the 10-per-minute rule above,
+    # up to 600 calls an hour; it has no hourly cap.
     _rate_limit('games_hltb.api_hltb_lookup', "60 per hour")
     _rate_limit('games_hltb.api_hltb_search', "60 per hour")
     _rate_limit('games_hltb.api_hltb_bulk_start', "5 per hour")
@@ -599,13 +603,14 @@ def set_security_headers(response):
 # compression so large card/filter payloads go over the wire uncompressed.
 # Reverse-proxied deploys (Caddy, nginx) already compress at the edge; set
 # RETRODB_DISABLE_GZIP=1 there to skip the double work.
-_GZIP_ENABLED = os.environ.get('RETRODB_DISABLE_GZIP', '').lower() not in ('1', 'true', 'yes')
+_GZIP_ENABLED = not _env_flag('RETRODB_DISABLE_GZIP')
 _GZIP_MIN_BYTES = 1024
 
 
 @app.after_request
 def compress_response(response):
-    """gzip JSON responses >1 KB when the client advertises Accept-Encoding: gzip.
+    """gzip JSON and JavaScript responses >1 KB when the client advertises
+    Accept-Encoding: gzip.
 
     Skips streamed/direct-passthrough responses, already-encoded bodies, and
     non-compressible status codes (204, 304). Adds Vary: Accept-Encoding so
@@ -710,6 +715,10 @@ def handle_not_found(e):
     # Pass 34.1: API paths return the standard envelope.
     if request.path.startswith('/api/'):
         return api_error(_('Not found'), 404)
+    # A missing image or static file gets a plain reply: base.html reads the
+    # signed-in user, which load_user skips for those (PASS-59-377).
+    if request.endpoint in _ASSET_ENDPOINTS:
+        return _('Not found'), 404
     return render_template('base.html'), 404
 
 @app.errorhandler(500)
@@ -791,9 +800,19 @@ def assign_request_id():
     g.csp_nonce = secrets.token_urlsafe(16)
 
 
+# Static files and library images need no signed-in user: skipping the user
+# and settings lookups saves two queries per image, about a hundred images a
+# library page (PASS-59-377).
+_ASSET_ENDPOINTS = frozenset({'static', 'serve_static_image'})
+
+
 @app.before_request
 def load_user():
     """Load current user before each request"""
+    if request.endpoint in _ASSET_ENDPOINTS:
+        g.user = None
+        g.user_settings = None
+        return
     g.user = get_current_user()
     if g.user:
         g.user_settings = get_user_settings(g.user['id'])
@@ -916,7 +935,8 @@ def check_first_time_setup():
 
 @app.before_request
 def check_force_password_change():
-    """Redirect admin users who must change their default password"""
+    """Send any signed-in user whose account is flagged force_password_change
+    to the change-password page (an /api/* call gets a 403), whatever role."""
     if not g.get('user'):
         return
     if not g.user.get('force_password_change'):
@@ -994,7 +1014,7 @@ logging.getLogger('waitress.queue').setLevel(logging.ERROR)
 
 # =============================================================================
 # JINJA2 FILTERS — moved to services/template_filters.py
-# Registered below after app creation.
+# Registered near the top of this file, right after app creation.
 # =============================================================================
 
 
@@ -1002,7 +1022,8 @@ def get_avatar_url(user, user_settings_row):
     """Get the avatar URL for a user, or None to fall back to role emoji"""
     if not user_settings_row:
         return None
-    avatar = user_settings_row.get('avatar', '') if hasattr(user_settings_row, 'get') else (user_settings_row['avatar'] if 'avatar' in user_settings_row.keys() else '')
+    # query() returns dicts, so the row is one (PASS-59-520).
+    avatar = user_settings_row.get('avatar', '')
     if not avatar:
         return None
     if avatar.startswith('default_'):
@@ -1082,10 +1103,7 @@ def inject_config():
     user_tz = 'UTC'
     user_settings_obj = g.get('user_settings')
     if user_settings_obj:
-        if hasattr(user_settings_obj, 'get'):
-            user_tz = user_settings_obj.get('timezone', 'UTC') or 'UTC'
-        elif hasattr(user_settings_obj, 'keys') and 'timezone' in user_settings_obj.keys():
-            user_tz = user_settings_obj['timezone'] or 'UTC'
+        user_tz = user_settings_obj.get('timezone', 'UTC') or 'UTC'
 
     # Check if AI scraper is configured (for showing AI Fill button).
     # Pass 34.2 — mtime-cache the scraper_settings.json read. inject_config
@@ -1107,7 +1125,7 @@ def inject_config():
         'has_permission': has_permission,
         'get_avatar_url': get_avatar_url,
         # Pass 34.6 — asset_url is already registered as a Jinja global
-        # at line 89, so it's available in every template including those
+        # near the top of this file, so it's available in every template including those
         # rendered outside a request context (tests). Removed from
         # inject_config to avoid double registration; the global wins.
         'user_timezone': user_tz,
@@ -1124,10 +1142,10 @@ def inject_config():
 
 
 def _get_collector_rank_safe():
-    """Return the current collector rank, or a zeroed placeholder if the
-    trophies module / table isn't ready yet (e.g. first boot before the
-    table has been populated). The sidebar badge reads this on every
-    render, so it must never raise."""
+    """Return the current collector rank, or None if the trophies module /
+    table isn't ready yet (e.g. first boot before the table has been
+    populated); templates must guard for None. The sidebar badge reads this
+    on every render, so it must never raise."""
     # inject_config runs for every render_template call in a request, so the
     # rank is read once per request and reused.
     if '_collector_rank' in g:
@@ -1146,7 +1164,9 @@ def _get_collector_rank_safe():
 # =============================================================================
 
 def get_stats():
-    """Get library statistics - optimized single query"""
+    """Get library statistics in three queries: the totals (one query of
+    subqueries), every play-time estimate to sum, and the metadata health
+    counts."""
     # PASS-59-118 — achievement totals are the signed-in user's own.
     uid = g.user['id'] if g.get('user') else None
     try:
@@ -1322,8 +1342,7 @@ def get_api_status():
     return status
 
 
-# Manufacturer mapping and size formatting moved to services.formatters
-# (see import near top of file)
+# Manufacturer mapping and size formatting moved to services.formatters.
 
 
 # =============================================================================
@@ -1414,24 +1433,16 @@ def dashboard():
             LIMIT 5
         """, (user_id,))
 
-        # Recently scraped: the newest scrape in each game's history, so an old
-        # game scraped again counts. A hand edit's 'manual' entry is not a
-        # scrape (PASS-59-249).
+        # Recently scraped: games.last_scraped is the newest entry in each
+        # game's history that is not a hand edit's 'manual' one (PASS-59-249),
+        # kept by triggers (migration 057, PASS-59-377).
         recently_scraped = query("""
-            SELECT * FROM (
-                SELECT g.id, g.title, g.boxart, g.boxart_3d, g.scraped,
-                       g.system_id, s.name AS system_name,
-                       (SELECT MAX(COALESCE(json_extract(h.value, '$.timestamp'),
-                                            json_extract(h.value, '$.date')))
-                        FROM json_each(g.scrape_history) h
-                        WHERE COALESCE(json_extract(h.value, '$.primary_source'), '') != 'manual'
-                       ) AS last_scraped
-                FROM games g
-                JOIN systems s ON g.system_id = s.id
-                WHERE json_valid(g.scrape_history) AND json_type(g.scrape_history) = 'array'
-            )
-            WHERE last_scraped IS NOT NULL
-            ORDER BY last_scraped DESC
+            SELECT g.id, g.title, g.boxart, g.boxart_3d, g.scraped,
+                   g.system_id, s.name AS system_name, g.last_scraped
+            FROM games g
+            JOIN systems s ON g.system_id = s.id
+            WHERE g.last_scraped IS NOT NULL
+            ORDER BY g.last_scraped DESC
             LIMIT 5
         """)
 
@@ -1664,8 +1675,11 @@ def _changelog_file(path):
     cached = _changelog_cache.get(path)
     if cached and cached[0] == stamp:
         return cached[1]
+    # The C loader where libyaml is installed: about ten times faster on the
+    # first visit after a restart (PASS-59-377).
+    loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
     with open(path, 'r', encoding='utf-8') as f:
-        data = yaml.safe_load(f)
+        data = yaml.load(f, Loader=loader)  # noqa: S506  # nosec B506 - CSafeLoader or SafeLoader
     _changelog_cache[path] = (stamp, data)
     return data
 
@@ -1830,6 +1844,18 @@ def setup_api():
     timezone_name = text_field(data, 'timezone')
     if timezone_name and timezone_name not in available_timezones():
         return api_error(_('Unknown time zone'), 400)
+    # The same folder checks as the Settings page (PASS-59-438): "/" or a
+    # missing folder must not become the library.
+    setup_paths = {}
+    for incoming_key, stored_key in (('rom_path', 'rom_path'),
+                                     ('esde_gamelists_path', 'esde_gamelists_path'),
+                                     ('esde_media_path', 'esde_downloaded_media_path')):
+        ok, result = validate_settings_path(text_field(data, incoming_key), allow_empty=True)
+        if not ok:
+            return api_error(_('Invalid %(field)s: %(result)s',
+                               field=incoming_key, result=result), 400)
+        if result:
+            setup_paths[stored_key] = result
     from contextlib import closing
     import sqlite3 as _sqlite3
     with closing(_sqlite3.connect(config.DB_PATH)) as conn:
@@ -1854,12 +1880,7 @@ def setup_api():
 
     # 2. Save paths to settings
     user_settings = settings_manager.load_settings()
-    if text_field(data, 'rom_path'):
-        user_settings['rom_path'] = data['rom_path']
-    if text_field(data, 'esde_gamelists_path'):
-        user_settings['esde_gamelists_path'] = data['esde_gamelists_path']
-    if text_field(data, 'esde_media_path'):
-        user_settings['esde_downloaded_media_path'] = data['esde_media_path']
+    user_settings.update(setup_paths)
 
     # 3. Save API keys to scraper_settings.json
     scraper_path = config.SCRAPER_SETTINGS_FILE
@@ -2131,12 +2152,13 @@ if __name__ == '__main__':
         print('\n'.join(msg), file=sys.stderr)
         sys.exit(1)
 
-    # Flask debug mode runs a reloader that spawns a subprocess
-    # Only log startup info in the main process (when WERKZEUG_RUN_MAIN is set)
-    # or when not in debug mode at all
-    is_reloader_process = os.environ.get('WERKZEUG_RUN_MAIN') == 'true'
+    # Flask debug mode runs a reloader parent that spawns the serving child,
+    # and sets WERKZEUG_RUN_MAIN=true in the child only. Start-up logging and
+    # background threads belong in the serving process: that child in debug
+    # mode, the one process otherwise.
+    is_serving_child = os.environ.get('WERKZEUG_RUN_MAIN') == 'true'
 
-    if is_reloader_process or not config.DEBUG_MODE:
+    if is_serving_child or not config.DEBUG_MODE:
         logger.info("=" * 60)
         logger.info(f"Starting {config.APP_NAME} v{config.APP_VERSION}")
         logger.info("=" * 60)
@@ -2153,7 +2175,7 @@ if __name__ == '__main__':
     os.makedirs(os.path.join(config.BASE_DIR, 'logs'), exist_ok=True)
 
     # Initialize file-based logging (only once)
-    if is_reloader_process or not config.DEBUG_MODE:
+    if is_serving_child or not config.DEBUG_MODE:
         log_manager.setup_all_logging()
         logger.info("File-based logging initialized")
 
@@ -2161,7 +2183,7 @@ if __name__ == '__main__':
     # sign-in near the end of its 10-day refresh token). Only in
     # the serving worker, never the reloader parent (and never on a bare import,
     # since this is inside `if __name__ == '__main__'`).
-    if is_reloader_process or not config.DEBUG_MODE:
+    if is_serving_child or not config.DEBUG_MODE:
         try:
             from services.jobs.psn_keepalive import start_psn_keepalive_thread
             start_psn_keepalive_thread(app)

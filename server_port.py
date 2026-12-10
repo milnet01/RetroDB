@@ -44,11 +44,14 @@ _PORT_VARS = {
 
 
 def saved_server_port():
-    """The `server_port` saved in data/settings.json, or None.
+    """The `server_port` from the settings layer, or None on a failure.
 
-    A fallback tier, never a requirement.  Any failure — no settings file, a
-    corrupt one, an unreadable one, a value that no longer validates — returns
-    None so the server still boots on the default.  The port the environment
+    settings_manager.get_setting fills a missing key from DEFAULT_SETTINGS, so
+    with nothing saved this returns that default (5000), and on the startup
+    path the caller's `default` (config.SERVER_PORT) is not reached: the port
+    is set on the Settings page or by PORT / RETRODB_PORT, not in config.py.
+    Any failure — a corrupt or unreadable settings file, a value that no
+    longer validates — returns None so the server still boots on the default.  The port the environment
     gave us must never depend on the settings file being loadable.
 
     Imported lazily on purpose: settings_manager imports config, and config

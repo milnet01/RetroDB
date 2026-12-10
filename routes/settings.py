@@ -20,6 +20,7 @@ from services.api_helpers import handle_api_errors, success, error
 from services.database import query, execute, get_db, backup_database
 from services.auth import login_required, admin_required, editor_required
 from services.security import safe_filename, validate_settings_path
+from services.template_filters import tz_filter
 from services.settings_validators import validate_settings_value, known_keys
 from services.normalization import (
     COMPANY_FIELDS, NAME_FIELDS, apply_normalization, apply_spellings, case_twin_groups,
@@ -354,7 +355,9 @@ def api_list_backups():
                 backups.append({
                     'filename': filename,
                     'size': format_size(os.path.getsize(path)),
-                    'date': datetime.fromtimestamp(os.path.getmtime(path), tz=timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+                    # In the viewer's own time zone, as the file name's time is
+                    # local, not unlabelled UTC (PASS-59-453).
+                    'date': tz_filter(os.path.getmtime(path), 'datetime'),
                 })
 
         return success(backups=backups)

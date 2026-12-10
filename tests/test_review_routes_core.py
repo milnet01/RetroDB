@@ -11,47 +11,57 @@ import config
 # routes/auth.py — the last active admin cannot be demoted or deactivated
 # ---------------------------------------------------------------------------
 
-def _stub_user_db(monkeypatch, admin_count):
-    import routes.auth as auth
-    writes = []
+def _admins_db(tmp_path, monkeypatch, admins):
+    """A copy of the test database whose only active admins are `admins` new
+    rows; returns their ids and a reader of one user's (role, is_active).
+    The guard and the write share one transaction (PASS-59-438), so these
+    pins run against a real database rather than stubbed query calls."""
+    path = tmp_path / 'users.db'
+    src, dst = sqlite3.connect(config.DB_PATH), sqlite3.connect(path)
+    src.backup(dst)
+    src.close()
+    dst.execute("UPDATE users SET is_active = 0 WHERE role = 'admin'")
+    ids = [dst.execute("INSERT INTO users (username, display_name, password_hash, role, is_active) "
+                       "VALUES (?, ?, 'h', 'admin', 1)", (f'solo{i}', f'solo{i}')).lastrowid
+           for i in range(admins)]
+    dst.commit()
+    dst.close()
+    monkeypatch.setattr(config, 'DB_PATH', str(path))
 
-    def fake_query(sql, args=(), one=False):
-        if 'COUNT(*)' in sql:
-            return {'count': admin_count}
-        return {'id': 7, 'username': 'solo', 'role': 'admin', 'is_active': 1}
-
-    monkeypatch.setattr(auth, 'query', fake_query)
-    monkeypatch.setattr(auth, 'execute', lambda sql, args=(): writes.append(sql))
-    return writes
+    def row(uid):
+        with sqlite3.connect(path) as conn:
+            return conn.execute("SELECT role, is_active, display_name FROM users WHERE id = ?",
+                                (uid,)).fetchone()
+    return ids, row
 
 
 @pytest.mark.parametrize('body', [{'role': 'editor'}, {'is_active': False}])
-def test_last_admin_cannot_be_demoted_or_deactivated(admin_test_client, monkeypatch, body):
-    writes = _stub_user_db(monkeypatch, admin_count=1)
+def test_last_admin_cannot_be_demoted_or_deactivated(admin_test_client, monkeypatch, tmp_path, body):
+    (uid,), row = _admins_db(tmp_path, monkeypatch, 1)
     client, csrf = admin_test_client()
-    resp = client.post('/api/users/7/update', json=body, headers={'X-CSRF-Token': csrf})
+    resp = client.post(f'/api/users/{uid}/update', json=body, headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 403
     assert resp.get_json()['success'] is False
     assert resp.get_json()['error'] == 'The last admin must stay an active admin'
-    assert writes == []
+    assert row(uid)[:2] == ('admin', 1)
 
 
-def test_admin_can_be_demoted_when_another_admin_remains(admin_test_client, monkeypatch):
-    writes = _stub_user_db(monkeypatch, admin_count=2)
+def test_admin_can_be_demoted_when_another_admin_remains(admin_test_client, monkeypatch, tmp_path):
+    (uid, _other), row = _admins_db(tmp_path, monkeypatch, 2)
     client, csrf = admin_test_client()
-    resp = client.post('/api/users/7/update', json={'role': 'editor'},
+    resp = client.post(f'/api/users/{uid}/update', json={'role': 'editor'},
                        headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 200
-    assert len(writes) == 1
+    assert row(uid)[0] == 'editor'
 
 
-def test_last_admin_can_still_be_renamed(admin_test_client, monkeypatch):
-    writes = _stub_user_db(monkeypatch, admin_count=1)
+def test_last_admin_can_still_be_renamed(admin_test_client, monkeypatch, tmp_path):
+    (uid,), row = _admins_db(tmp_path, monkeypatch, 1)
     client, csrf = admin_test_client()
-    resp = client.post('/api/users/7/update', json={'display_name': 'Boss', 'role': 'admin'},
+    resp = client.post(f'/api/users/{uid}/update', json={'display_name': 'Boss', 'role': 'admin'},
                        headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 200
-    assert len(writes) == 1
+    assert row(uid) == ('admin', 1, 'Boss')
 
 
 # ---------------------------------------------------------------------------

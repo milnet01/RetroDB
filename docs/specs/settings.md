@@ -208,7 +208,9 @@ contract:
    compute the same name, interleave their writes, and `os.replace` could then
    publish a torn blob. Building to a static suffix reintroduces exactly the
    race Pass 45.5 removed.
-2. Write the bytes, `flush()`, `fsync(fd)`.
+2. Write the bytes, `flush()`, `fsync(fd)`. An fsync error fails the write
+   and leaves the old file, except EINVAL / ENOTSUP / EOPNOTSUPP, which mean the
+   filesystem cannot sync (PASS-59-439).
 3. `os.chmod(tmp_path, mode)` — on the **tempfile, before the rename**. Ordering
    is load-bearing; see the `0o600` note below.
 4. `os.replace(tmp, path)` — atomic on POSIX and Windows.
