@@ -6200,7 +6200,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-406] **Library cards, naming reports and analytics stay fast on big libraries (performance, MEDIUM).**
+- ✅ [PASS-59-406] **Library cards, naming reports and analytics stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF06#1, PF06#2, PF06#4, PF06#5, PF06#12
@@ -6210,11 +6210,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10. Scan commits per console
+  (user's decision); naming reports look each console's type up once;
+  launch_checker checks each mapping once. PF06#1 was already fixed in
+  Batch 6. PF06#4 measured: cold analytics about 400 ms at 11,954 games
+  over 21 helpers, none dominant, so nothing merged.
   **Layman:** The Play-button check, the naming report and the Analytics page do their lookups once instead of once per game, and a library scan no longer holds the database for its whole walk.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-407] **RetroArch portable installs and player mappings resolve the right core and emulator (bug, MEDIUM).**
+- ✅ [PASS-59-407] **RetroArch portable installs and player mappings resolve the right core and emulator (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A07#2, A07#8, A07#14
@@ -6224,6 +6229,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10 (user's decisions). core_file
+  reads a portable RetroArch's libretro_directory; Auto-detect offers it.
+  A launcher script pairs with the AppImage named like it. Wiring keeps
+  the emulator Play picks (default row, else lowest id).
   **Layman:** A portable RetroArch finds its own cores without the admin typing the folder, a launcher script pairs with the right program, and the player default is decided one way everywhere.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6832,7 +6841,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-444] **Launchers start RetroDB reliably on every system (bug, LOW).**
+- ✅ [PASS-59-444] **Launchers start RetroDB reliably on every system (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A06#9, A06#10, B11#14, B11#15
@@ -6841,6 +6850,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10. start.bat errorlevel,
+  install-launcher.sh Exec quoting, retrodb_launcher HTTP error and dead
+  server handling. start.bat not run on Windows.
   **Layman:** Windows with only python3, standalone folders with spaces, and a server that crashes or answers with an error are all handled by the launchers.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6858,7 +6870,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-446] **A finished game finishes its clean-up before the next launch, and a clock jump cannot kill a save (bug, LOW).**
+- ✅ [PASS-59-446] **A finished game finishes its clean-up before the next launch, and a clock jump cannot kill a save (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A07#1, A07#10
@@ -6866,6 +6878,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10. A second exit watcher waits
+  for the clean-up; the kill grace uses a steady clock.
   **Layman:** Pressing Play right after a game ends waits for the old session clean-up, and closing a game uses a steady timer.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -10022,7 +10036,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-666] **Cheats are found for games whose name starts with "The" (bug, MEDIUM).**
+- ✅ [PASS-59-666] **Cheats are found for games whose name starts with "The" (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M3
@@ -10030,11 +10044,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10. On the live library copy, 150
+  of 400 "The ..." games now find cheats (15 before).
   **Layman:** Games like "The Itchy and Scratchy Game" now get their cheats.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-667] **The Emulators page checks the built-in player's BIOS folder (bug, MEDIUM).**
+- ✅ [PASS-59-667] **The Emulators page checks the built-in player's BIOS folder (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M2
@@ -10043,6 +10059,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 23 (3ca4a017), 2026-12-10 (user's decision: check it).
+  The player's BIOS check reads its core's .info, fetched once a run
+  where missing.
   **Layman:** The BIOS check on the Emulators page now covers the built-in player.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10843,12 +10862,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 22, PF01#4, 2026-12-10.
 
-- 📋 [PASS-59-720] **Single-game AI Fill has no hourly cap; decide whether to add the 30 an hour the roadmap once set.**
+- ✅ [PASS-59-720] **Single-game AI Fill has no hourly cap; decide whether to add the 30 an hour the roadmap once set.**
   app.py rate-limits games_ai.api_game_ai_fill at 10 per minute only. The
   Pass 25.9 comment claimed this met a 30-per-hour target; Batch 22
   corrected the comment. Adding "10 per minute;30 per hour" is one line,
   but it would refuse a household member filling many games by hand in an
   hour, which bulk AI Fill already covers. A user decision.
+  Shipped in Batch 23 (3ca4a017), 2026-12-10: the user agreed; single-game
+  AI Fill is limited to 10 a minute and 30 an hour.
   **Layman:** AI Fill on one game can be pressed up to 600 times an hour, each one a paid AI request; a lower hourly limit may be wanted.
   Kind: investigate.
   Source: Batch 22, L01-F01, 2026-12-10.
