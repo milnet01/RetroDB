@@ -5764,7 +5764,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-379] **Create M3U lists whole discs only, and two runs cannot clobber each other (bug, HIGH).**
+- ✅ [PASS-59-379] **Create M3U lists whole discs only, and two runs cannot clobber each other (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A10#1, A10#4, A10#5
@@ -5772,11 +5772,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): Create M3U and the
+  multi-file check drop the tracks a .cue or .gdi in the archive names,
+  so a one-disc archive is not multi-file and the playlist lists sheets
+  only; the game folder is made before any clean-up can run, so a second
+  run fails instead of clobbering; each CHD conversion writes its own
+  temp file (tests/test_batch20_rom_tools.py, walked on :5001).
   **Layman:** Making a playlist from a disc archive stops listing the raw track files as separate discs, and running the tool twice at once can no longer delete a half-built game folder or keep a half-written disc file.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-380] **ROM tools stay fast on big libraries (performance, HIGH).**
+- ✅ [PASS-59-380] **ROM tools stay fast on big libraries (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF06#3, PF06#6, PF06#7, PF06#8, PF06#9, PF06#10, PF06#11
@@ -5785,6 +5791,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): Duplicate Finder and
+  Screenshot Dedup hash only same-size files; one tree walk for the CHD
+  and archive scans; the poll sends only new log lines; the delete reads
+  each folder's playlists once; Screenshot Review scores on 3 threads
+  (120 shots 7.6 s -> 2.9 s). The archive test step stays serial: a cold
+  zip test spent 0.16 s of processor time in 5.2 s, waiting on the disk
+  (PF06#6 dismissed on that measurement).
   **Layman:** Duplicate Finder, archive scan, CHD scan, screenshot tools and task polling do far less disk reading and repeat work on a library of tens of thousands of games.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6163,7 +6176,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-405] **ROM tool scans cope with odd folder names and bad settings, and report errors (bug, MEDIUM).**
+- ✅ [PASS-59-405] **ROM tool scans cope with odd folder names and bad settings, and report errors (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A10#6, A10#7, A10#12, A10#18, A10#19, A10#20
@@ -6172,6 +6185,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): scan paths are never glob
+  patterns, so [Redump] folders work; Duplicate Finder compares a
+  cue/gdi disc by its tracks and deletes them with it; a failed archive
+  scan gets an end time; saved ROM Tools settings are validated on load;
+  a failed archive listing is an error, not an empty archive; Scan
+  Library finishes and then names any folder it could not scan.
   **Layman:** The CHD scan works in folders with brackets in their names, the Duplicate Finder stops treating different discs with identical cue sheets as copies, and failed scans and old settings are handled and reported.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6501,7 +6520,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-426] **Screen readers can name switches, key boxes, section links, charts and filters (accessibility, MEDIUM).**
+- ✅ [PASS-59-426] **Screen readers can name switches, key boxes, section links, charts and filters (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B05b#4, B05b#5, B07#2, B07#3, B07#14, B07#15, B07#16, B07#18
@@ -6513,6 +6532,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): switches, key boxes, AI
+  selects, Specs buttons and the To time are named; phone tab labels are
+  visually hidden, not removed; each Analytics chart writes its values
+  as text when built (24 of 24 data charts on :5001); filter buttons
+  carry aria-pressed and the Export menu aria-expanded; the Systems
+  count and maintenance result are status regions.
   **Layman:** Controls and charts have readable names and say whether they are on or open.
   Kind: accessibility.
   Source: review 2026-12-07.
@@ -6596,7 +6621,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-432] **The archive scanner and CHD pickers use the live ROM folder and report results truthfully (bug, MEDIUM).**
+- ✅ [PASS-59-432] **The archive scanner and CHD pickers use the live ROM folder and report results truthfully (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B09#2, B09#6, B09#7, B09#8, B09#9, B09#10, B09#11, B09#12
@@ -6607,11 +6632,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): the ROM tools always scan
+  the live ROM folder (shown read-only on the ROM Tools settings page);
+  the four folder pickers accept the root, refuse a folder outside it
+  with a message, and read either separator; the server marks unwanted
+  archive members with the scan's own rule; only an admin saves scanner
+  choices; removal counts are the server's.
   **Layman:** The archive scanner stops using an old saved ROM folder, restores your choices reliably and reports exactly what it removed or cleaned.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-433] **ROM tools: delete choices and results are spoken by screen readers (accessibility, MEDIUM).**
+- ✅ [PASS-59-433] **ROM tools: delete choices and results are spoken by screen readers (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B09#4, B09#5, B09#19, B09#20
@@ -6620,6 +6651,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-10 in Batch 20 (62078a09): each Keep choice in
+  Duplicate Finder and Screenshot Dedup is named by its file (Duplicate
+  Finder by its path under the ROM folder, so identical names are told
+  apart).
   **Layman:** Screen reader users hear which file the keep/delete choice belongs to, what a maintenance card finished doing and what the log time boxes are.
   Kind: accessibility.
   Source: review 2026-12-07.
