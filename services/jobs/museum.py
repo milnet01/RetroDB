@@ -305,10 +305,17 @@ class MuseumGenerateJob:
                             conn.commit()
                             with self._lock:
                                 self.success_count += 1
-                            shutdown_requested.wait(1.5)
-                        else:
+                        elif filled is None:
                             with self._lock:
                                 self.skipped_count += 1
+                            continue
+                        else:
+                            # PASS-59-441 — asked and got nothing (or the
+                            # call failed): a failure, and the rate-limit
+                            # wait still applies.
+                            with self._lock:
+                                self.failed_count += 1
+                        shutdown_requested.wait(1.5)
                         continue
 
                 # Get specs for prompt context
@@ -643,6 +650,8 @@ def fill_missing_facts(conn, system_id, system_name, specs, call_fn, api_key, mo
 
     Only where none is stored and no editor has corrected them; the history
     is left as it is. True when facts were stored; the caller commits.
+    None when nothing was asked (facts there or corrected), False when the
+    AI was asked and gave none (PASS-59-441: the caller waits on that).
     """
     row = conn.execute("""
         SELECT 1 FROM system_museum WHERE system_id = ? AND facts_manual = 0
@@ -650,7 +659,7 @@ def fill_missing_facts(conn, system_id, system_name, specs, call_fn, api_key, mo
           AND launch_price IS NULL AND rival IS NULL
     """, (system_id,)).fetchone()
     if not row:
-        return False
+        return None
     facts = clean_museum_facts(_parse_museum_response(
         call_fn(_build_facts_prompt(system_name, specs), api_key, model, **call_kwargs)))
     if not facts:

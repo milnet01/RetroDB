@@ -173,6 +173,7 @@ def convert_one_to_chd(
             )
             if verify.returncode != 0:
                 result["status"] = "failed"
+                result["verify_failed"] = True  # PASS-59-616: callers read this, not the text
                 result["error"] = (verify.stderr[:500] or "Verify failed")
                 return result
 
@@ -1064,7 +1065,11 @@ class ArchiveScanner:
                             encoding='utf-8', errors='surrogateescape')
                     except OSError:
                         return None
-                for name in _drop_sheet_tracks(found, read_extracted):
+                # PASS-59-616 — the first-release filter applies here too.
+                # The walk replaces the listing, so its skipped list does too.
+                found, skipped_files = _first_release(
+                    _drop_sheet_tracks(found, read_extracted))
+                for name in found:
                     relative_path = Path(folder_name) / name
                     m3u_entries.append(relative_path.as_posix())
                     logger.debug(f"  M3U entry (searched): {relative_path}")
@@ -1596,7 +1601,7 @@ class CHDConverter:
             err = file_result.get("error", "")
             if err == "Conversion timed out":
                 task.logs.append(f"[{self._timestamp()}] ✗ Timeout: {src_name}")
-            elif "Verify failed" in err or err == "Verify failed":
+            elif file_result.get("verify_failed"):
                 task.logs.append(f"[{self._timestamp()}] ✗ Verify failed: {src_name}")
             elif err:
                 task.logs.append(f"[{self._timestamp()}] ✗ Error: {src_name} - {err}")

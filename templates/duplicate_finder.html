@@ -337,7 +337,7 @@ const scanCallbacks = {
         document.getElementById('progressBar').textContent = `${percent}%`;
         document.getElementById('progressCount').textContent = formatNumber(task.progress || 0);
         document.getElementById('progressTotal').textContent = formatNumber(task.total || 0);
-        document.getElementById('progressAction').textContent = task.current_action || task.current_file || 'Processing...';
+        document.getElementById('progressAction').textContent = task.current_action || task.current_file || {{ _('Processing...')|tojson }};
 
         if (task.results) {
             document.getElementById('statScanned').textContent = formatNumber(task.results.files_scanned || 0);
@@ -348,14 +348,15 @@ const scanCallbacks = {
 
         if (task.logs && task.logs.length > 0) {
             const logEl = document.getElementById('scanLog');
-            const existingCount = logEl.querySelectorAll('.log-entry').length;
+            // PASS-59-459 — count the server's lines only, not the page's own.
+            const existingCount = logEl.querySelectorAll('.log-entry[data-server]').length;
             for (let i = existingCount; i < task.logs.length; i++) {
-                addLogEntry(task.logs[i]);
+                addLogEntry(task.logs[i], '', true);
             }
         }
     },
     onComplete(task) {
-        addLogEntry('Scan completed!', 'info');
+        addLogEntry({{ _('Scan completed!')|tojson }}, 'info');
         if (task.results && task.results.groups) {
             duplicateGroups = task.results.groups;
                     renderDuplicateGroups();
@@ -363,11 +364,11 @@ const scanCallbacks = {
         resetUI();
     },
     onError(task) {
-        addLogEntry(`Scan failed: ${task.error || 'Unknown error'}`, 'error');
+        addLogEntry(t({{ _('Scan failed: {error}')|tojson }}, {error: task.error || {{ _('Unknown error')|tojson }}}), 'error');
         resetUI();
     },
     onCancel() {
-        addLogEntry('Scan cancelled', 'warning');
+        addLogEntry({{ _('Scan cancelled')|tojson }}, 'warning');
         resetUI();
     },
     onNotFound: handleScanNotFound
@@ -395,7 +396,7 @@ function restoreScan() {
     if (!state || !state.taskId) return;
     scanTaskId = state.taskId;
     document.getElementById('scanBtn').disabled = true;
-    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> Scanning...';
+    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
     TaskPoller.start(state.taskId, scanCallbacks, 500);
@@ -411,7 +412,7 @@ async function startScan() {
     SessionState.clear();
     scanTaskId = null;
     document.getElementById('scanBtn').disabled = true;
-    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> Scanning...';
+    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
     document.getElementById('scanLog').innerHTML = '';
@@ -419,8 +420,9 @@ async function startScan() {
     document.getElementById('progressBar').style.width = '0%';
     document.getElementById('progressBar').textContent = '0%';
     
-    addLogEntry(`Starting scan on: ${path}`, 'info');
-    addLogEntry(`Method: ${method}, Recursive: ${recursive}, Ignore Region: ${ignoreRegion}`);
+    addLogEntry(t({{ _('Starting scan on: {path}')|tojson }}, {path}), 'info');
+    addLogEntry(t({{ _('Method: {method}, Recursive: {recursive}, Ignore Region: {region}')|tojson }},
+                  {method, recursive: String(recursive), region: String(ignoreRegion)}));
     
     try {
         const response = await fetch('/api/rom-tools/duplicate-finder/scan', {
@@ -442,19 +444,20 @@ async function startScan() {
             saveSessionState();
             TaskPoller.start(data.task_id, scanCallbacks, 500);
         } else {
-            addLogEntry(`Error: ${data.error}`, 'error');
+            addLogEntry(t({{ _('Error: {message}')|tojson }}, {message: data.error}), 'error');
             resetUI();
         }
     } catch (error) {
-        addLogEntry(`Error: ${error.message}`, 'error');
+        addLogEntry(t({{ _('Error: {message}')|tojson }}, {message: error.message}), 'error');
         resetUI();
     }
 }
 
-function addLogEntry(message, type = '') {
+function addLogEntry(message, type = '', fromServer = false) {
     const logEl = document.getElementById('scanLog');
     const entry = document.createElement('div');
     entry.className = `log-entry ${type}`;
+    if (fromServer) entry.dataset.server = '';
     entry.textContent = message;
     logEl.appendChild(entry);
     logEl.scrollTop = logEl.scrollHeight;
@@ -467,7 +470,7 @@ function clearLog() {
 function renderDuplicateGroups() {
     if (duplicateGroups.length === 0) {
         document.getElementById('resultsCard').style.display = 'none';
-        addLogEntry('No duplicates found!', 'info');
+        addLogEntry({{ _('No duplicates found!')|tojson }}, 'info');
         return;
     }
     

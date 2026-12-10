@@ -361,7 +361,7 @@ const scanCallbacks = {
         document.getElementById('progressBar').textContent = percent + '%';
         document.getElementById('progressCount').textContent = formatNumber(task.progress || 0);
         document.getElementById('progressTotal').textContent = formatNumber(task.total || 0);
-        document.getElementById('progressAction').textContent = task.current_file || 'Processing...';
+        document.getElementById('progressAction').textContent = task.current_file || {{ _('Processing...')|tojson }};
 
         if (task.results) {
             document.getElementById('statScanned').textContent = formatNumber(task.results.games_scanned || 0);
@@ -372,14 +372,15 @@ const scanCallbacks = {
 
         if (task.logs && task.logs.length > 0) {
             const logEl = document.getElementById('scanLog');
-            const existing = logEl.querySelectorAll('.log-entry').length;
+            // PASS-59-459 — count the server's lines only, not the page's own.
+            const existing = logEl.querySelectorAll('.log-entry[data-server]').length;
             for (let i = existing; i < task.logs.length; i++) {
-                addLogEntry(task.logs[i]);
+                addLogEntry(task.logs[i], '', true);
             }
         }
     },
     onComplete(task) {
-        addLogEntry('Scan completed!', 'info');
+        addLogEntry({{ _('Scan completed!')|tojson }}, 'info');
         if (task.results && task.results.groups) {
             dedupGroups = task.results.groups;
             renderResults();
@@ -387,11 +388,11 @@ const scanCallbacks = {
         resetUI();
     },
     onError(task) {
-        addLogEntry('Scan failed: ' + (task.error || 'Unknown error'), 'error');
+        addLogEntry(t({{ _('Scan failed: {error}')|tojson }}, {error: task.error || {{ _('Unknown error')|tojson }}}), 'error');
         resetUI();
     },
     onCancel() {
-        addLogEntry('Scan cancelled', 'warning');
+        addLogEntry({{ _('Scan cancelled')|tojson }}, 'warning');
         resetUI();
     },
     onNotFound: handleScanNotFound
@@ -425,7 +426,7 @@ function restoreScan() {
 
 function showScanningUI() {
     document.getElementById('scanBtn').disabled = true;
-    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">' + getThemedIcon('loading') + '</span> Scanning...';
+    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">' + getThemedIcon('loading') + '</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('cancelBtn').style.display = '';
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
@@ -444,7 +445,7 @@ async function startScan() {
     document.getElementById('progressBar').textContent = '0%';
     dedupGroups = [];
 
-    addLogEntry('Starting screenshot dedup scan (' + method + ')', 'info');
+    addLogEntry(t({{ _('Starting screenshot dedup scan ({method})')|tojson }}, {method}), 'info');
 
     try {
         const response = await fetch('/api/rom-tools/screenshot-dedup/scan', {
@@ -461,19 +462,20 @@ async function startScan() {
             saveSessionState();
             TaskPoller.start(data.task_id, scanCallbacks, 500);
         } else {
-            addLogEntry('Error: ' + data.error, 'error');
+            addLogEntry(t({{ _('Error: {message}')|tojson }}, {message: data.error}), 'error');
             resetUI();
         }
     } catch (error) {
-        addLogEntry('Error: ' + error.message, 'error');
+        addLogEntry(t({{ _('Error: {message}')|tojson }}, {message: error.message}), 'error');
         resetUI();
     }
 }
 
-function addLogEntry(message, type) {
+function addLogEntry(message, type, fromServer) {
     const logEl = document.getElementById('scanLog');
     const entry = document.createElement('div');
     entry.className = 'log-entry ' + (type || '');
+    if (fromServer) entry.dataset.server = '';
     entry.textContent = message;
     logEl.appendChild(entry);
     logEl.scrollTop = logEl.scrollHeight;
@@ -486,7 +488,7 @@ function clearLog() {
 function cancelScan() {
     if (currentTaskId) {
         TaskPoller.cancel();  // says on screen if the server refuses
-        addLogEntry('Cancelling scan...', 'warning');
+        addLogEntry({{ _('Cancelling scan...')|tojson }}, 'warning');
     }
 }
 
@@ -502,7 +504,7 @@ function resetUI() {
 function renderResults() {
     if (dedupGroups.length === 0) {
         document.getElementById('resultsCard').style.display = 'none';
-        addLogEntry('No duplicate screenshots found!', 'info');
+        addLogEntry({{ _('No duplicate screenshots found!')|tojson }}, 'info');
         return;
     }
 

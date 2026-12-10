@@ -905,6 +905,21 @@
   - type: accessibility
     label: "屏幕阅读器能读出更多控件：ROM 工具和规范化的开关、TheGamesDB 密钥和 AI 模型输入框、手机上仪表盘和分析的分区链接、系统页面上的每个 Specs 按钮、游戏库的筛选按钮（现在会读出开或关）、导出菜单（会读出展开或收起）、日志查看器的到时间，以及重复查找器和截图去重中的保留选项。分析图表现在有文字形式的数值，系统筛选的数量和维护卡片的结果也会被读出"
     en: "Screen readers name more controls: the ROM Tools and Normalisation switches, the TheGamesDB key and AI model boxes, the Dashboard and Analytics section links on a phone, each Specs button on the Systems page, the Library's filter buttons (now saying on or off), the Export menu (saying open or closed), the log viewer's To time, and the Keep choices in Duplicate Finder and Screenshot Dedup. Analytics charts now have their values as text, and the Systems filter count and the maintenance card's result are read out"
+  - type: fix
+    label: "游戏库扫描和 ROM 工具能处理更多情况。像 \"Game (vol. 2)\" 或 \"Space [hyper]\" 这样的标题在扫描时不再被截断。ROM 文件夹缺失时（例如硬盘被拔掉）进行扫描，现在会说明这一点，而不是报告没有新游戏。以 .iso 添加的 PS3 游戏，没有 systeminfo.txt 文件也能重命名和运行。当多光盘压缩包的光盘位于其内的文件夹中时，创建 M3U 只保留第一个版本，校验失败的 CHD 会被记录为校验失败"
+    en: "Library scans and ROM Tools handle more cases. A title such as \"Game (vol. 2)\" or \"Space [hyper]\" is no longer cut short when scanned. Scanning while your ROM folder is missing, as with an unplugged drive, now says so instead of reporting no new games. A PS3 game added as an .iso can be renamed and played without a systeminfo.txt file. Create M3U keeps only the first release of a multi-disc archive when its discs sit in a folder inside it, and a CHD that fails its check is logged as a failed check"
+  - type: fix
+    label: "后台任务能应对异常数据。当游戏的历史记录里只有 AI 填充条目时，修复包装盒和说明书地区不再立即停止。同时启动调整图片大小和 WebP 迁移，不再会让两者都运行。博物馆任务中 AI 没有给出某个主机的信息时，会算作失败，任务会在下一次请求前等待，避免繁忙的 AI 服务被大量请求淹没"
+    en: "Background jobs cope with odd data. Fix Box and Manual Regions no longer stops at once when a game's history holds only AI Fill entries. Starting Resize Images and the WebP migration at the same moment can no longer let both run. When the AI gives no facts for a console in the museum job, it counts as failed and the job waits before its next request, so a busy AI service is not flooded"
+  - type: fix
+    label: "ROM 工具页面与任务保持同步。重复查找器和截图去重不再跳过扫描日志的前几行。CHD 转换器把每个文件标为已转换、已跳过或失败，而不是一直显示待处理，并在你离开页面再回来时保留文件列表。回到已暂停的压缩包扫描器扫描时，继续会生效，而不是再次暂停。修复包装盒和说明书地区在一次检查失败后仍会继续更新，并在暂停、继续或停止失败时给出提示。截图审查的显示更多按钮在最后一张图之后消失，手柄页面在库无法加载时会说明，而不是显示为空"
+    en: "ROM tool pages keep in step with the job. Duplicate Finder and Screenshot Dedup no longer skip the first lines of the scan log. The CHD Converter marks each file Converted, Skipped or Failed instead of Pending forever, and keeps its file list when you leave the page and come back. Resume works on a paused Archive Scanner scan you come back to, instead of pausing again. Fix Box and Manual Regions keeps updating after one failed check and says when Pause, Resume or Stop fails. Screenshot Review's Show more button goes away after the last picture, and the Controllers page says when its library could not load instead of showing it as empty"
+  - type: fix
+    label: "压缩包扫描器、CHD 校验、重复查找器和截图去重页面上的状态和日志消息现在会以你的语言显示"
+    en: "Status and log messages on the Archive Scanner, CHD Verify, Duplicate Finder and Screenshot Dedup pages now appear in your language"
+  - type: fix
+    label: "ROM 工具页面只向每个人显示他们能用的工具：查看者不再看到只有编辑者才能运行的扫描，编辑者也不再看到只有管理员才能运行的修复"
+    en: "The ROM Tools page shows each person only the tools they can use: viewers no longer see scans only editors may run, and editors no longer see fixes only an admin may run"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

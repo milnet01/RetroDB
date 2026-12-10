@@ -883,6 +883,7 @@ def api_chd_converter_convert():
             # (CHD work) and os.remove (when chd_delete_originals=True).
             if safe_path(file_path, rom_root) is None:
                 task['results']['failed'] += 1
+                task['results']['files'].append({'source': file_path, 'status': 'failed'})
                 task['logs'].append(
                     f"[{datetime.now().strftime('%H:%M:%S')}] ✗ Rejected (path outside ROM library): "
                     f"{os.path.basename(file_path)}"
@@ -922,11 +923,13 @@ def api_chd_converter_convert():
                 task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] ✓ Converted")
             elif status == 'skipped':
                 task['results']['skipped'] += 1
+                task['results']['files'].append(file_result)  # PASS-59-618: the page marks each row
                 task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] ↷ Skipped: a CHD already exists")
             else:
                 task['results']['failed'] += 1
+                task['results']['files'].append(file_result)
                 err = file_result.get('error', '')
-                if 'Verify failed' in err or err == 'Verify failed':
+                if file_result.get('verify_failed'):
                     task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] ✗ Verify failed")
                 elif err == 'Conversion timed out':
                     task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] ✗ Timeout")

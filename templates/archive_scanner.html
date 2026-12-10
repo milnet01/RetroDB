@@ -687,7 +687,7 @@
 <div class="card">
     <div class="card-header">
         <h2 class="card-title"><span>📋</span> {{ _('Scan Log') }}</h2>
-        <span class="results-count" id="resultsCount">{{ _('Found 0 issues') }}</span>
+        <span class="results-count" id="resultsCount">{{ _('Issues found: {count}').replace('{count}', '0') }}</span>
     </div>
     <div class="card-body">
     <div class="stats-summary" id="statsSummary" style="display: none;">
@@ -1107,7 +1107,7 @@ async function startScan() {
     document.getElementById('startBtn').disabled = true;
     document.getElementById('pauseBtn').disabled = false;
     document.getElementById('cancelBtn').disabled = false;
-    document.getElementById('progressStatus').textContent = 'Initializing...';
+    document.getElementById('progressStatus').textContent = {{ _('Initializing...')|tojson }};
     document.getElementById('progressCount').textContent = '0 / 0';
     document.getElementById('progressBar').style.width = '0%';
     document.getElementById('progressBar').textContent = '';
@@ -1162,7 +1162,14 @@ function handleScanProgress(task) {
         progressBar.style.minWidth = '0';
     }
 
-    document.getElementById('progressStatus').textContent = task.current_file ? `Scanning: ${task.current_file}` : 'Processing...';
+    document.getElementById('progressStatus').textContent = task.current_file
+        ? t({{ _('Scanning: {file}')|tojson }}, {file: task.current_file})
+        : {{ _('Processing...')|tojson }};
+    // PASS-59-618 — the server says whether the scan is paused.
+    if (TaskPoller.isPaused !== isPaused) {
+        isPaused = TaskPoller.isPaused;
+        PauseButton.set(isPaused);
+    }
     document.getElementById('progressCount').textContent = `${formatNumber(task.progress)} / ${formatNumber(task.total)}`;
 
     if (task.issues && task.issues.length > scanResults.length) {
@@ -1225,7 +1232,7 @@ function updateResultsTable() {
     const tbody = document.getElementById('resultsBody');
     const countEl = document.getElementById('resultsCount');
     
-    countEl.textContent = `Found ${scanResults.length} issues`;
+    countEl.textContent = t({{ _('Issues found: {count}')|tojson }}, {count: formatNumber(scanResults.length)});
     
     if (scanResults.length === 0) {
         tbody.innerHTML = `
@@ -1756,7 +1763,7 @@ function resetUI() {
     document.getElementById('pauseBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = true;
     PauseButton.set(false);
-    document.getElementById('progressStatus').textContent = 'Ready to scan';
+    document.getElementById('progressStatus').textContent = {{ _('Ready to scan')|tojson }};
     document.getElementById('progressCount').textContent = '';
     isPaused = false;
 }

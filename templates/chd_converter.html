@@ -227,8 +227,15 @@ const CHD_TEXT = {
     status: {{ _('Status')|tojson }},
     pending: {{ _('Pending')|tojson }},
     converting: {{ _('Converting: {file}')|tojson }},
-    processing: {{ _('Processing...')|tojson }}
+    processing: {{ _('Processing...')|tojson }},
+    rowConverting: {{ _('Converting')|tojson }},
+    rowStatus: {
+        success: {{ _('Converted')|tojson }},
+        skipped: {{ _('Skipped')|tojson }},
+        failed: {{ _('Failed')|tojson }}
+    }
 };
+const ROW_STATUS_CLASS = { success: 'text-success', skipped: 'text-muted', failed: 'text-danger' };
 let foundFiles = [];
 const ROM_PATH = {{ rom_path|tojson }};
 
@@ -297,18 +304,38 @@ function renderFileList() {
     
     foundFiles.forEach((f, i) => {
         html += `
-            <div class="file-list-item">
+            <div class="file-list-item" data-path="${escapeHtml(f.path)}">
                 <input type="checkbox" checked aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => f.name))}" data-index="${i}">
                 <span class="filename" title="${escapeHtml(f.path)}">${escapeHtml(f.name)}</span>
                 <span class="filesize">${formatBytes(f.size)}</span>
                 <span class="filetype">${escapeHtml(f.type)}</span>
-                <span class="status-pending">${escapeHtml(CHD_TEXT.pending)}</span>
+                <span class="file-status">${escapeHtml(CHD_TEXT.pending)}</span>
             </div>
         `;
     });
     
     document.getElementById('fileList').innerHTML = html;
     document.getElementById('convertBtn').disabled = false;
+}
+
+// PASS-59-618 — each row says what became of its file.
+function markFileRows(task) {
+    const done = new Map(((task.results && task.results.files) || []).map(f => [f.source, f.status]));
+    document.querySelectorAll('#fileList .file-list-item').forEach(row => {
+        const cell = row.querySelector('.file-status');
+        const status = done.get(row.dataset.path);
+        let text = CHD_TEXT.pending, cls = '';
+        if (status && CHD_TEXT.rowStatus[status]) {
+            text = CHD_TEXT.rowStatus[status];
+            cls = ROW_STATUS_CLASS[status];
+        } else if (task.status === 'running' && task.current_file
+                   && row.querySelector('.filename').textContent === task.current_file) {
+            text = CHD_TEXT.rowConverting;
+            cls = 'text-warning';
+        }
+        cell.textContent = text;
+        cell.className = 'file-status ' + cls;
+    });
 }
 
 const taskCallbacks = {
@@ -323,6 +350,8 @@ const taskCallbacks = {
             document.getElementById('statCompressed').textContent = formatBytes(task.results.compressed_size || 0);
             document.getElementById('statSaved').textContent = (task.results.percent_saved || 0) + '%';
         }
+
+        markFileRows(task);
 
         if (task.logs) {
             document.getElementById('conversionLog').innerHTML = task.logs.map(l => `<div>${escapeHtml(l)}</div>`).join('');
@@ -341,7 +370,8 @@ SessionState.setKey('chdConverterState');
 let scanTaskId = null;
 
 function saveSessionState() {
-    SessionState.save({ taskId: scanTaskId });
+    // PASS-59-618 — the file list comes back with the task after a page change.
+    SessionState.save({ taskId: scanTaskId, files: foundFiles });
 }
 
 function handleTaskNotFound() {
@@ -356,6 +386,10 @@ function restoreTask() {
     const state = SessionState.load();
     if (!state || !state.taskId) return;
     scanTaskId = state.taskId;
+    if (Array.isArray(state.files)) {
+        foundFiles = state.files;
+        renderFileList();
+    }
     document.getElementById('convertBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('progressSection').style.display = 'block';
@@ -414,7 +448,7 @@ async function cancelConversion() {
 }
 
 function resetUI() {
-    document.getElementById('convertBtn').disabled = false;
+    document.getElementById('convertBtn').disabled = foundFiles.length === 0;
     document.getElementById('cancelBtn').disabled = true;
 }
 

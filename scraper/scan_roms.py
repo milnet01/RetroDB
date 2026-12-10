@@ -6,6 +6,7 @@
 
 import os
 import logging
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -57,22 +58,24 @@ def parse_systeminfo(system_path):
     return extensions
 
 
+_TITLE_TAG = re.compile(
+    r'\((?:USA|Europe|Japan|World|En|Fr|De|Es|It|U|E|J|W'
+    r'|Demo|Proto|Beta|Sample|Unl|Hack|PD|Pirate)\)'
+    r'|\[!\]'
+    r'|\(Rev(?![a-z])'               # (Rev A), (Rev 1) — not (Revenge)
+    r'|\(v\d'                        # (v1.1) — not (vol. 2)
+    r'|\[[bhaoptf](?:\d|\])')         # [b1], [h1C], [a] — not [hyper]
+
+
 def clean_title(filename):
     """Convert ROM filename into a clean title"""
     name = os.path.splitext(filename)[0]
     
-    # Remove common tags
-    tags = [
-        '(USA)', '(Europe)', '(Japan)', '(World)', '(En)', '(Fr)', '(De)', '(Es)', '(It)',
-        '(U)', '(E)', '(J)', '(W)',
-        '[!]', '(Rev', '(v', '[b', '[h', '[a', '[o', '[p', '[t', '[f',
-        '(Demo)', '(Proto)', '(Beta)', '(Sample)', '(Unl)',
-        '(Hack)', '(PD)', '(Pirate)'
-    ]
-    
-    for tag in tags:
-        if tag in name:
-            name = name.split(tag)[0]
+    # Cut at the first tag. PASS-59-616 — a tag start ("(v", "[h") counts
+    # only as a whole tag, so "Game (vol. 2)" and "Space [hyper]" keep theirs.
+    cut = _TITLE_TAG.search(name)
+    if cut:
+        name = name[:cut.start()]
     
     # Clean up remaining artifacts
     name = name.replace('_', ' ')
@@ -84,7 +87,6 @@ def clean_title(filename):
     
     # Convert ' - ' to ': ' for subtitle separation (common ROM naming convention)
     # Only convert if followed by uppercase letter (indicates subtitle)
-    import re
     name = re.sub(r' - (?=[A-Z])', ': ', name)
     
     name = name.strip()
@@ -120,9 +122,13 @@ def scan_roms(failed=None):
             "ROM path not configured. Go to Settings → Paths to set it."
         )
 
-    if not os.path.exists(rom_path):
+    if not os.path.isdir(rom_path):
+        # PASS-59-616 — a missing folder is an error, not a scan that found
+        # nothing (an unplugged drive looks like an empty library otherwise).
         logger.error(f"ROM path does not exist: {rom_path}")
-        return 0
+        raise RomPathNotConfigured(
+            f"ROM folder not found: {rom_path}. Check the drive is connected, "
+            "or set the folder in Settings → Paths.")
     
     conn = get_scraper_conn()
     c = conn.cursor()

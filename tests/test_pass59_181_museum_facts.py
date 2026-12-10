@@ -205,7 +205,7 @@ def test_facts_already_there_or_corrected_are_not_asked_for(setup):
     def call_fn(*a, **kw):
         raise AssertionError('the AI was asked')
 
-    assert fill_missing_facts(conn, 7, 'Super Nintendo', {}, call_fn, 'k', 'm', {}) is False
+    assert fill_missing_facts(conn, 7, 'Super Nintendo', {}, call_fn, 'k', 'm', {}) is None
 
 
 def test_an_answer_with_no_facts_stores_nothing():

@@ -119,7 +119,11 @@ def _first_scrape(history):
     try:
         stamps = [e.get('timestamp') for e in json.loads(history or '[]')
                   if isinstance(e, dict) and e.get('timestamp')]
-        return min(datetime.fromisoformat(t) for t in stamps) if stamps else None
+        # PASS-59-441 — AI Fill writes UTC with a zone; scrapes write local
+        # time without one. All become local naive, as _region_aware_since is.
+        moments = [datetime.fromisoformat(t) for t in stamps]
+        moments = [m.astimezone().replace(tzinfo=None) if m.tzinfo else m for m in moments]
+        return min(moments) if moments else None
     except (TypeError, ValueError):
         return None
 

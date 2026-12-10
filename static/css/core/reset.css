@@ -42,6 +42,12 @@ button {
     cursor: pointer;
 }
 
+/* PASS-59-459 — the hidden attribute hides, whatever display a class
+   gives the element (.btn is inline-flex). */
+[hidden] {
+    display: none !important;
+}
+
 /* Remove default input styles */
 input, textarea, select {
     font: inherit;

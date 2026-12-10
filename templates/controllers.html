@@ -333,6 +333,7 @@ const CTRL_TEXT = {
     edit: {{ _('Edit')|tojson }},
     delete: {{ _('Delete')|tojson }},
     libraryEmpty: {{ _('No controllers in library. Add some using the form above!')|tojson }},
+    libraryLoadFailed: {{ _('Could not load the controller library. Reload the page to try again.')|tojson }},
     libraryCount: {{ _('{count} controllers across {manufacturers} manufacturers')|tojson }},
     addSystem: {{ _('+ Add system...')|tojson }},
     assigning: {{ _('Assigning...')|tojson }},
@@ -568,6 +569,12 @@ document.addEventListener('DOMContentLoaded', function() {
 const EDITED_LABEL = {{ _('Edited')|tojson }};
 const EDITED_HINT = {{ _('Changed here, so RetroDB updates will not overwrite it.')|tojson }};
 
+function showLibraryLoadError(container) {
+    if (container) {
+        container.innerHTML = '<p class="text-danger" role="alert">' + escapeHtml(CTRL_TEXT.libraryLoadFailed) + '</p>';
+    }
+}
+
 async function loadControllerLibrary() {
     try {
         const response = await fetch('/api/controllers');
@@ -658,11 +665,14 @@ async function loadControllerLibrary() {
             
             // Apply masonry layout after rendering
             requestAnimationFrame(() => applyControllerMasonry());
-        } else {
+        } else if (data.success) {
             container.innerHTML = '<p class="text-muted">' + escapeHtml(CTRL_TEXT.libraryEmpty) + '</p>';
+        } else {
+            showLibraryLoadError(container);  // PASS-59-459: not an empty library
         }
     } catch (error) {
         console.error('Error loading controller library:', error);
+        showLibraryLoadError(document.getElementById('controllerLibrary'));
     }
 }
 

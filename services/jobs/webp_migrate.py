@@ -26,6 +26,7 @@ from services.jobs.base import (
     resolve_terminal_status,
     acquire_job_singleton_lock,
     job_lock_held,
+    release_job_singleton_lock,
     release_singleton_fd,
 )
 
@@ -81,17 +82,20 @@ class WebPMigrateJob:
             if self.running:
                 return {'success': False, 'error': 'WebP migration already in progress'}
 
-            # Both jobs rewrite the same image folders (PASS-49-7).
-            if job_lock_held('image_resize'):
-                from flask_babel import gettext as _
-                return {'success': False, 'error': _('Wait for the image resize to finish first.')}
-
             singleton_fd = acquire_job_singleton_lock('webp_migrate')
             if singleton_fd is None:
                 return {
                     'success': False,
                     'error': 'WebP migration is already running on another worker process.',
                 }
+
+            # Both jobs rewrite the same image folders (PASS-49-7). Own lock
+            # first, then the other's (PASS-59-441): two starts at once can
+            # both refuse, never both run.
+            if job_lock_held('image_resize'):
+                release_job_singleton_lock(singleton_fd)
+                from flask_babel import gettext as _
+                return {'success': False, 'error': _('Wait for the image resize to finish first.')}
 
             self.reset()
             self._singleton_fd = singleton_fd

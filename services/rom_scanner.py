@@ -81,6 +81,10 @@ def rom_type_problem(rom_path, rom_root, extensions_by_folder=None):
         if system_path not in extensions_by_folder:
             extensions_by_folder[system_path] = parse_systeminfo(system_path)
         extensions = extensions_by_folder[system_path]
+    if folder.lower() == 'ps3':
+        # PASS-59-616 — the scan admits a PS3 .iso or .PS3 folder whatever
+        # systeminfo.txt says (scraper/scan_roms.py), so this check does too.
+        extensions = set(extensions or ()) | {'.iso', '.ps3'}
     if not extensions:
         return ("no file types are listed for this system: "
                 f"{os.path.join(system_path, 'systeminfo.txt')} is missing or empty")

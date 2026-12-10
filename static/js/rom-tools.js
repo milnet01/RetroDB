@@ -106,6 +106,10 @@ const TaskPoller = {
         this.polling = false;
         if (this.taskId !== taskId) return;
         this.failedPolls = 0;
+        // PASS-59-618 — the server knows whether the task is paused; a page
+        // that comes back to a paused task must Resume it, not pause again.
+        if (task.status === 'paused') this.isPaused = true;
+        else if (task.status === 'running') this.isPaused = false;
         if (Array.isArray(task.logs)) {
             this.logs = this.logs.concat(task.logs);
             task.logs = this.logs;  // pages read the whole log, as before

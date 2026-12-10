@@ -122,6 +122,7 @@
 </div>
 
 <div class="tools-grid">
+    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
     <a href="{{ url_for('tools.archive_scanner') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">📦</div>
@@ -185,6 +186,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </a>
+    {% endif %}
 
     {% if has_perm('edit') %}
     <a href="{{ url_for('duplicate_entries.duplicate_entries_page') }}" class="tool-card">
@@ -242,6 +244,7 @@
         </div>
     </a>
 
+    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
     <a href="{{ url_for('tools.screenshot_dedup') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">📸</div>
@@ -254,6 +257,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </a>
+    {% endif %}
 
     {% if has_perm('edit') %}
     <a href="{{ url_for('tools.screenshot_review') }}" class="tool-card">
@@ -283,6 +287,7 @@
         </div>
     </a>
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="startImageResize">
         <div class="tool-card-header">
             <div class="tool-card-icon">🖼️</div>
@@ -295,6 +300,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
     {% if current_user and current_user.role == 'admin' %}
     <button type="button" class="tool-card" data-on-click="startBoxBuild">
@@ -311,6 +317,7 @@
     </button>
     {% endif %}
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="startAltTitlesBackfill">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127760;</div>
@@ -323,7 +330,9 @@
             <span class="status-dot no-deps"></span> {{ _('Metadata only &middot; no media downloads') }}
         </div>
     </button>
+    {% endif %}
 
+    {% if has_perm('edit') %}{# PASS-59-684: scans and starts are editor-only #}
     <a href="{{ url_for('maintenance.ss_region_repair_page') }}" class="tool-card">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128230;</div>
@@ -336,7 +345,9 @@
             <span class="status-dot no-deps"></span> {{ _('Needs a ScreenScraper account') }}
         </div>
     </a>
+    {% endif %}
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixFileRegions">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127757;</div>
@@ -349,7 +360,9 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixLabels">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#127991;</div>
@@ -362,6 +375,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
     {% if current_user and current_user.role == 'admin' %}
     <a href="{{ url_for('mame_names.mame_names_page') }}" class="tool-card">
@@ -378,6 +392,7 @@
     </a>
     {% endif %}
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="fixReleaseDates">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128197;</div>
@@ -390,6 +405,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
     {# Editors review play times; only an admin starts the bulk lookup (PASS-59-669). #}
     {% if has_perm('edit') %}
@@ -407,6 +423,7 @@
     </button>
     {% endif %}
 
+    {% if current_user and current_user.role == 'admin' %}{# PASS-59-684: the action is admin-only #}
     <button type="button" class="tool-card" data-on-click="clearRawgCovers">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128444;</div>
@@ -419,6 +436,7 @@
             <span class="status-dot no-deps"></span> {{ _('No dependencies required') }}
         </div>
     </button>
+    {% endif %}
 
     {% if current_user and current_user.role == 'admin' %}
     <button type="button" class="tool-card" data-on-click="startHltbBulk">

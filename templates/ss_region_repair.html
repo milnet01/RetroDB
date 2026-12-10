@@ -145,9 +145,11 @@ const regionFix = (function() {
         paused: {{ _('Paused after {current} of {total} games. Files swapped: {replaced}.')|tojson }},
         done: {{ _('Finished. Files swapped: {replaced}. Games not found: {no_match}. Could not download: {failed}.')|tojson }},
         stopped: {{ _('Stopped. Files swapped: {replaced}.')|tojson }},
+        controlFailed: {{ _('The server did not accept that. Try again.')|tojson }},
     };
     const headers = { 'Content-Type': 'application/json' };
     let timer = null;
+    let running = false;
 
     function show(status) {
         const box = document.getElementById('regionFixStatus');
@@ -288,9 +290,24 @@ const regionFix = (function() {
                     refreshList(status);
                 }
                 setButtons(status);
+                running = !!status.running;
                 if (status.running) timer = setTimeout(poll, 3000);
             })
-            .catch(() => {});
+            // PASS-59-459 — one failed check while the job runs only delays
+            // the next one; it never freezes the progress.
+            .catch(() => { if (running) timer = setTimeout(poll, 10000); });
+    }
+
+    // Pause, Resume and Stop say when the server refuses (PASS-59-459).
+    function control(url) {
+        fetch(url, post)
+            .then(r => r.json().catch(() => ({})).then(data => {
+                if (!r.ok || data.success === false) {
+                    showNotification(data.error || TEXT.controlFailed, 'error');
+                }
+            }))
+            .catch(() => showNotification(TEXT.controlFailed, 'error'))
+            .finally(poll);
     }
 
     const post = { method: 'POST', headers, body: '{}' };
@@ -307,12 +324,11 @@ const regionFix = (function() {
                     .catch(() => showNotification(TEXT.startFailed, 'error'));
             });
         },
-        pause() { fetch('/api/maintenance/ss-region-repair/pause', post).then(poll); },
-        resume() { fetch('/api/maintenance/ss-region-repair/resume', post).then(poll); },
+        pause() { control('/api/maintenance/ss-region-repair/pause'); },
+        resume() { control('/api/maintenance/ss-region-repair/resume'); },
         stop() {
-            showConfirm(TEXT.confirmTitle, TEXT.stopConfirm, function() {
-                fetch('/api/maintenance/ss-region-repair/cancel', post).then(poll);
-            });
+            showConfirm(TEXT.confirmTitle, TEXT.stopConfirm,
+                        () => control('/api/maintenance/ss-region-repair/cancel'));
         },
     };
 })();

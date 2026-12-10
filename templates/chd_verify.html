@@ -255,7 +255,9 @@ const taskCallbacks = {
     onProgress(task) {
         document.getElementById('progressBar').style.width = task.percent + '%';
         document.getElementById('progressBar').textContent = task.percent + '%';
-        document.getElementById('progressStatus').textContent = task.current_file ? `Verifying: ${task.current_file}` : 'Processing...';
+        document.getElementById('progressStatus').textContent = task.current_file
+            ? t({{ _('Verifying: {file}')|tojson }}, {file: task.current_file})
+            : {{ _('Processing...')|tojson }};
 
         if (task.results) {
             document.getElementById('statTotal').textContent = task.results.total || 0;
