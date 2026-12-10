@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=716 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=717 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6777,7 +6777,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-441] **Region repair, image jobs and museum facts job handle odd data and rate limits (bug, LOW).**
+- ✅ [PASS-59-441] **Region repair, image jobs and museum facts job handle odd data and rate limits (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A05#7, A05#9, A15#14
@@ -6786,6 +6786,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 21 (04c04ea4), 2026-12-10.
   **Layman:** Three background jobs fail or misbehave in rare situations.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -7031,7 +7032,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-459] **ROM tool pages keep progress, logs and buttons in step with the job (bug, LOW).**
+- ✅ [PASS-59-459] **ROM tool pages keep progress, logs and buttons in step with the job (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B09#15, B09#16, B09#17, B09#18, B10b#13
@@ -7041,6 +7042,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 21 (04c04ea4), 2026-12-10.
   **Layman:** Log lines, Show more, progress updates and error messages on the maintenance pages and the Controllers page behave and report failures instead of freezing or staying silent.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9287,7 +9289,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-616] **ROM Tools and scan edge cases behave correctly (bug, MEDIUM).**
+- ✅ [PASS-59-616] **ROM Tools and scan edge cases behave correctly (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L13-C02, L13-C03, L13-C04, L13-C05, L13-C06
@@ -9296,6 +9298,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 21 (04c04ea4), 2026-12-10.
   **Layman:** Playlists, titles with (vol, missing folders and PS3 isos have small wrong behaviours.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9315,7 +9318,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-618] **ROM Tools pages show correct progress, text and labels (bug, LOW).**
+- ✅ [PASS-59-618] **ROM Tools pages show correct progress, text and labels (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L33-C02, L33-C03, L33-C04, L33-C05
@@ -9325,6 +9328,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 21 (04c04ea4), 2026-12-10.
   **Layman:** Log counts, resume after pause, pending status, English text and unnamed toggles on the tool pages.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10211,8 +10215,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: Batch 8 session, 2026-12-08.
 
-- 📋 [PASS-59-684] **ROM Tools page: check each card against the role that sees it (bug, LOW).**
+- ✅ [PASS-59-684] **ROM Tools page: check each card against the role that sees it (bug, LOW).**
   templates/rom_tools_hub.html is login_required and shows most tool cards to every role (Tidy Release Dates, Clear RAWG Pictures, Normalize Images and others). Batch 9 gated only the How Long to Beat cards (PASS-59-669). Check each remaining card against its route's decorator and hide, or open, as PASS-59-456 and 681 did. Check: viewer and editor walk of /tools/.
+  Shipped in Batch 21 (04c04ea4), 2026-12-10. Hidden from viewers:
+  Archive Scanner, CHD Converter, CHD Verify, Duplicate Finder,
+  Screenshot Dedup, Fix Box and Manual Regions (editor actions). Admin
+  only: Resize Images, Alt Titles, File Regions, Labels, Release Dates,
+  Clear RAWG Pictures. Multi-Disc Organizer, Reports and Settings stay
+  open to all.
   **Layman:** Viewers and editors stop seeing ROM Tools cards that only refuse them.
   Kind: review-fix.
   Source: Batch 9 session, 2026-12-08.
@@ -10436,6 +10446,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** On a phone the ROM Tools pages fit the screen; the row of tool tabs swipes sideways instead of pushing the page wider.
   Kind: fix.
   Source: Batch 20 phone walk, 2026-12-10.
+
+- 📋 [PASS-59-717] **HowLongToBeat lookups fail: the site now puts a browser check in front of its search.**
+  Reported by the user 2026-12-10 (Hogwarts Legacy, Lookup HLTB: "HowLongToBeat is
+  not answering"). The site works in a browser. Checked 2026-12-10:
+  GET /api/search/site/init answers 200 with an HTML page titled
+  "Client Challenge" (assets under /_fs-ch-*/) instead of the JSON token,
+  so scraper/hltb_lookup.py _get_auth_token gets no token and every
+  lookup and the bulk job report "not answering". Not an endpoint rename
+  this time; RetroDB should not work around a bot check. Options: a
+  message that names the cause (detect the challenge page) and points to
+  typing times by hand; watch whether the check is lifted; look for an
+  official or permitted data source.
+  **Layman:** HowLongToBeat now asks every visitor to pass a browser check, which RetroDB's lookups cannot pass, so How Long to Beat lookups fail until that changes.
+  Kind: investigate.
+  Source: user-report-2026-12-10.
 
 ## 4.0.x — Fixes and new features for the web version
 
