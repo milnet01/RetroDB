@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=717 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=720 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -5727,7 +5727,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-377] **Images, the dashboard and the changelog load quickly (performance, HIGH).**
+- ✅ [PASS-59-377] **Images, the dashboard and the changelog load quickly (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF01#4, PF01#5, PF01#9
@@ -5736,6 +5736,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. games.last_scraped
+  (migration 057, kept by triggers, indexed) feeds the dashboard list:
+  about 110 ms to 0.07 ms on the live library copy. Image and static
+  requests skip the user lookups and 404 plainly. Changelog uses
+  CSafeLoader. Picture cache headers filed as PASS-59-719.
   **Layman:** Box images skip sign-in lookups, the landing page stops reading every game history, and the changelog parses faster after a restart.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6741,7 +6746,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-438] **Sign-in limits and account edits hold up under simultaneous requests and bad input (security, LOW).**
+- ✅ [PASS-59-438] **Sign-in limits and account edits hold up under simultaneous requests and bad input (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A01#3, A01#6, A01#9, A01#11
@@ -6749,11 +6754,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. Login and change-password
+  count each attempt before the password check
+  (reserve/release_login_attempt). Last-admin guard and write share
+  BEGIN IMMEDIATE. User settings refuse a list body and an unknown time
+  zone. Setup validates its folders.
   **Layman:** Closes small gaps: setup accepts a bad folder, a burst of wrong passwords gets extra tries, two admin edits at once can remove the last admin, and a bad settings request gives an error.
   Kind: security.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-439] **Start-up and file saves fail loudly instead of silently (bug, LOW).**
+- ✅ [PASS-59-439] **Start-up and file saves fail loudly instead of silently (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A02#10, A02#11
@@ -6761,6 +6771,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. ensure_user_tables runs
+  under BEGIN IMMEDIATE from its first probe. atomic_write_bytes raises
+  an fsync error other than EINVAL/ENOTSUP/EOPNOTSUPP.
   **Layman:** Two copies starting together no longer crash on a clash, and a disk write error while saving settings is no longer hidden.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6949,7 +6962,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-453] **Logs and backup lists report honestly and safely (bug, LOW).**
+- ✅ [PASS-59-453] **Logs and backup lists report honestly and safely (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A14#12, A14#13, A14#14, A14#15, A14#16, A14#17
@@ -6957,6 +6970,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. Log reads hide the path,
+  decode damaged bytes, tell unreadable from missing, cap the viewer at
+  the last 5 MB, and log failed clean-ups; log times carry their offset;
+  backup times show in the viewer's time zone.
   **Layman:** Log errors no longer show folder paths, damaged logs open, failures to delete are reported, huge logs are capped and times agree.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -7928,7 +7945,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-520] **Comments and docstrings in app.py say what the code does (docs, MEDIUM).**
+- ✅ [PASS-59-520] **Comments and docstrings in app.py say what the code does (docs, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F01, L01-F09, L01-F12, L01-F23, L01-F24, L01-F25,
@@ -7937,6 +7954,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. app.py comments and
+  docstrings corrected (AI Fill limit, serving child, collector rank
+  None, registrations, force-password check, get_stats,
+  compress_response); dead row branches removed. The missing AI Fill
+  hourly cap is filed as PASS-59-720.
   **Layman:** The rate-limit comment and other wrong comments in app.py stop misleading the next person.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -7982,7 +8004,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-524] **Config, port and settings defaults are documented truthfully (docs, LOW).**
+- ✅ [PASS-59-524] **Config, port and settings defaults are documented truthfully (docs, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F02, L01-F17, L01-F18, L01-F29
@@ -7992,6 +8014,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 22 (be8f8f42), 2026-12-10. saved_server_port
+  docstring says a missing value reads as the 5000 default (user's
+  decision: fix the text). One _env_flag helper; config.example.py
+  points to the other RETRODB_ variables; settings_manager comment
+  moved.
   **Layman:** Someone changing a default or reading config.example.py is not told something false.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -10789,6 +10816,42 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** A screenshot refused for the wrong console may never be tried again after the console is corrected.
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
+
+- 📋 [PASS-59-718] **Store the figures pages work out again on every visit, with indexes, so pages load fast at any library size.**
+  The user's proposal (2026-12-10), after Batch 22 stored games.last_scraped
+  (migration 057, kept by triggers) and the dashboard query fell from about
+  110 ms to under 0.1 ms on a 12,000-game library. Plan it as a whole: list
+  every page and job that derives a value from JSON or whole-table scans on
+  each request (scrape_history parsing, counts, totals, per-user figures),
+  decide per value whether to store it (a column kept by triggers or by its
+  one writer) or cache it, add the indexes the queries need, then re-index
+  and measure page times before and after. Needs a plan through write-spec
+  --plan before building; the desktop port reads the same database
+  (native-port plan), so the schema serves both.
+  **Layman:** Pages that add up or search the whole library each time they open get their answers kept in the database instead, so they stay fast as the library grows.
+  Kind: perf.
+  Source: user-request-2026-12-10.
+
+- 📋 [PASS-59-719] **Library pictures are fetched again on every page load: decide how long a browser may keep them.**
+  serve_static_image (app.py) sends no Cache-Control and
+  SEND_FILE_MAX_AGE_DEFAULT is unset, so each picture is revalidated on
+  every page view. Batch 22 removed the two sign-in queries per picture.
+  Hazard: a re-scrape or upscale can write a new picture under the same
+  file name, so a long max-age would show the old one; options are a short
+  max-age, or a version in the picture address (as asset_url does).
+  **Layman:** Box pictures are checked with the server every time a page opens; letting the browser keep them for a while would make pages quicker.
+  Kind: investigate.
+  Source: Batch 22, PF01#4, 2026-12-10.
+
+- 📋 [PASS-59-720] **Single-game AI Fill has no hourly cap; decide whether to add the 30 an hour the roadmap once set.**
+  app.py rate-limits games_ai.api_game_ai_fill at 10 per minute only. The
+  Pass 25.9 comment claimed this met a 30-per-hour target; Batch 22
+  corrected the comment. Adding "10 per minute;30 per hour" is one line,
+  but it would refuse a household member filling many games by hand in an
+  hour, which bulk AI Fill already covers. A user decision.
+  **Layman:** AI Fill on one game can be pressed up to 600 times an hour, each one a paid AI request; a lower hourly limit may be wanted.
+  Kind: investigate.
+  Source: Batch 22, L01-F01, 2026-12-10.
 
 ## Desktop milestone 1 — browse and play
 
