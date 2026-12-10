@@ -30,7 +30,7 @@
     </div>
     <div class="page-actions">
         <div class="export-dropdown" id="exportDropdown">
-            <button type="button" class="btn btn-secondary" data-on-click="toggleExportMenu">
+            <button type="button" class="btn btn-secondary" data-on-click="toggleExportMenu" aria-haspopup="true" aria-expanded="false" aria-controls="exportMenu">
                 <span class="btn-icon">&#128230;</span>
                 {{ _('Export') }}
             </button>
@@ -740,10 +740,6 @@
     .analytics-nav-link {
         padding: 0.5rem 0.75rem;
         font-size: 0.8rem;
-    }
-
-    .analytics-nav-link .tab-label {
-        display: none;
     }
 
     .analytics-nav-link .tab-icon {
@@ -1640,6 +1636,33 @@ const colorArray = Object.values(chartColors);
 
 // Charts are built when their canvas nears the viewport, not all at open.
 // Without IntersectionObserver every chart builds at once, as before.
+// A text copy of each chart's values for screen readers (PASS-59-426),
+// written when the chart is built: charts build as they scroll into view.
+Chart.register({
+    id: 'retrodbTextValues',
+    afterUpdate(chart) {
+        const canvas = chart.canvas;
+        const labels = chart.data.labels || [];
+        const parts = (chart.data.datasets || []).map(ds => {
+            const values = (ds.data || []).slice(0, 40).map((v, k) => {
+                const value = (v && typeof v === 'object') ? (v.x + ', ' + v.y) : v;
+                return labels[k] !== undefined ? labels[k] + ': ' + value : String(value);
+            });
+            return (ds.label ? ds.label + ' - ' : '') + values.join('; ');
+        });
+        const id = (canvas.id || ('chart' + chart.id)) + 'Values';
+        let text = document.getElementById(id);
+        if (!text) {
+            text = document.createElement('div');
+            text.id = id;
+            text.className = 'visually-hidden';
+            canvas.insertAdjacentElement('afterend', text);
+            canvas.setAttribute('aria-describedby', id);
+        }
+        text.textContent = parts.join(' | ');
+    }
+});
+
 const pendingCharts = new Map();
 const chartObserver = ('IntersectionObserver' in window)
     ? new IntersectionObserver((entries) => {
@@ -2771,16 +2794,22 @@ document.addEventListener('DOMContentLoaded', function initAnalyticsNav() {
 // EXPORT FUNCTIONALITY
 // =============================================================================
 
-function toggleExportMenu() {
+function setExportMenuOpen(open) {
     const menu = document.getElementById('exportMenu');
-    menu.classList.toggle('active');
+    menu.classList.toggle('active', open);
+    const btn = document.querySelector('#exportDropdown > button');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function toggleExportMenu() {
+    setExportMenuOpen(!document.getElementById('exportMenu').classList.contains('active'));
 }
 
 // Close export menu on outside click
 document.addEventListener('click', (e) => {
     const dropdown = document.getElementById('exportDropdown');
     if (dropdown && !dropdown.contains(e.target)) {
-        document.getElementById('exportMenu').classList.remove('active');
+        setExportMenuOpen(false);
     }
 });
 

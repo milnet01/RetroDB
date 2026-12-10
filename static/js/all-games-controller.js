@@ -1187,9 +1187,9 @@ const AllGamesController = (function() {
         if (typeFilter) typeFilter.value = '';
 
         // Reset RA and bonus button states
-        document.querySelector('.ra-filter-btn')?.classList.remove('active');
-        document.querySelector('.bonus-filter-btn')?.classList.remove('active');
-        document.querySelector('.unscraped-filter-btn')?.classList.remove('active');
+        setFilterBtnPressed(document.querySelector('.ra-filter-btn'), false);
+        setFilterBtnPressed(document.querySelector('.bonus-filter-btn'), false);
+        setFilterBtnPressed(document.querySelector('.unscraped-filter-btn'), false);
 
         // Remove active alphabet button
         document.querySelectorAll('.alphabet-btn.active').forEach(b => b.classList.remove('active'));
@@ -1197,15 +1197,22 @@ const AllGamesController = (function() {
         resetAndFetch();
     }
 
+    // Keep the visual state and the screen-reader state of a filter toggle together.
+    function setFilterBtnPressed(btn, on) {
+        if (!btn) return;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+    }
+
     function toggleRAFilter() {
         clearLetterJump();
         const btn = document.querySelector('.ra-filter-btn');
         if (filters.ra_only === '1') {
             delete filters.ra_only;
-            btn?.classList.remove('active');
+            setFilterBtnPressed(btn, false);
         } else {
             filters.ra_only = '1';
-            btn?.classList.add('active');
+            setFilterBtnPressed(btn, true);
         }
         resetAndFetch();
     }
@@ -1215,10 +1222,10 @@ const AllGamesController = (function() {
         const btn = document.querySelector('.bonus-filter-btn');
         if (filters.show_bonus === '1') {
             delete filters.show_bonus;
-            btn?.classList.remove('active');
+            setFilterBtnPressed(btn, false);
         } else {
             filters.show_bonus = '1';
-            btn?.classList.add('active');
+            setFilterBtnPressed(btn, true);
         }
         resetAndFetch();
     }
@@ -1228,10 +1235,10 @@ const AllGamesController = (function() {
         const btn = document.querySelector('.unscraped-filter-btn');
         if (filters.unscraped === '1') {
             delete filters.unscraped;
-            btn?.classList.remove('active');
+            setFilterBtnPressed(btn, false);
         } else {
             filters.unscraped = '1';
-            btn?.classList.add('active');
+            setFilterBtnPressed(btn, true);
         }
         resetAndFetch();
     }
@@ -1683,13 +1690,13 @@ const AllGamesController = (function() {
                     if (tf) tf.value = filters.system_type;
                 }
                 if (filters.ra_only === '1') {
-                    document.querySelector('.ra-filter-btn')?.classList.add('active');
+                    setFilterBtnPressed(document.querySelector('.ra-filter-btn'), true);
                 }
                 if (filters.unscraped === '1') {
-                    document.querySelector('.unscraped-filter-btn')?.classList.add('active');
+                    setFilterBtnPressed(document.querySelector('.unscraped-filter-btn'), true);
                 }
                 if (filters.show_bonus === '1') {
-                    document.querySelector('.bonus-filter-btn')?.classList.add('active');
+                    setFilterBtnPressed(document.querySelector('.bonus-filter-btn'), true);
                 }
                 if (filters.letter) {
                     activeLetterJump = filters.letter;

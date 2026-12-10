@@ -317,9 +317,10 @@ document.getElementById('subPath').addEventListener('input', function() {
 
 // Update subpath when folder browser selects
 document.getElementById('hiddenFullPath').addEventListener('change', function() {
-    const fullPath = this.value;
-    if (fullPath.startsWith(ROM_PATH)) {
-        const sub = fullPath.substring(ROM_PATH.length).replace(/^[\\/]+/, '');
+    const sub = romSubPath(this.value, ROM_PATH);
+    if (sub === null) {
+        showNotification({{ _('That folder is outside the ROM folder, so it cannot be scanned.')|tojson }}, 'warning');
+    } else {
         document.getElementById('subPath').value = sub;
     }
 });
@@ -492,7 +493,7 @@ function renderDuplicateGroups() {
             const isFirst = fi === 0;
             html += `
                 <div class="duplicate-file ${isFirst ? 'keep' : ''}" id="file-${gi}-${fi}">
-                    <input type="radio" name="group-${gi}" ${isFirst ? 'checked' : ''} data-group="${gi}" data-file="${fi}" data-on-change="updateSelection" data-args="${actionArgs(gi, fi)}">
+                    <input type="radio" name="group-${gi}" aria-label="${escapeHtml(t({{ _('Keep {name}')|tojson }}, {name: romSubPath(file.path, ROM_PATH) ?? file.name}))}" ${isFirst ? 'checked' : ''} data-group="${gi}" data-file="${fi}" data-on-change="updateSelection" data-args="${actionArgs(gi, fi)}">
                     <span class="filename" title="${escapeHtml(file.path)}">${escapeHtml(file.name)}</span>
                     <span class="filesize">${formatBytes(file.size)}</span>
                     <span class="modified">${file.modified ? file.modified.split('T')[0] : ''}</span>

@@ -243,9 +243,10 @@ document.addEventListener('DOMContentLoaded', function() {
     const hiddenInput = document.getElementById('hiddenFullPath');
     if (hiddenInput) {
         hiddenInput.addEventListener('change', function() {
-            const fullPath = this.value;
-            if (fullPath.startsWith(ROM_PATH)) {
-                const sub = fullPath.substring(ROM_PATH.length).replace(/^[\\/]+/, '');
+            const sub = romSubPath(this.value, ROM_PATH);
+            if (sub === null) {
+                showNotification({{ _('That folder is outside the ROM folder, so it cannot be scanned.')|tojson }}, 'warning');
+            } else {
                 document.getElementById('subPath').value = sub;
             }
         });

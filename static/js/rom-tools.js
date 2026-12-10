@@ -38,6 +38,10 @@ const TaskPoller = {
         this.pollRate = pollRate;
         this.isPaused = false;
         this.failedPolls = 0;
+        // PASS-59-380 — the log lines seen so far; each poll asks the
+        // server only for the lines after them.
+        this.logs = [];
+        this.polling = false;
         this.callbacks = {
             onProgress: callbacks.onProgress || null,
             onComplete: callbacks.onComplete || null,
@@ -72,12 +76,16 @@ const TaskPoller = {
      * Poll the current task
      */
     async poll() {
-        if (!this.taskId) return;
+        if (!this.taskId || this.polling) return;
+        const taskId = this.taskId;
 
         let task;
+        this.polling = true;  // two polls in flight would both add the same lines
         try {
-            task = await API.get(`/api/rom-tools/task/${this.taskId}`);
+            task = await API.get(`/api/rom-tools/task/${taskId}?log_from=${this.logs.length}`);
         } catch (error) {
+            this.polling = false;
+            if (this.taskId !== taskId) return;  // stopped or restarted meanwhile
             // 404: the server no longer knows the task (it restarted).
             if (error.status === 404) {
                 this.stop();
@@ -95,7 +103,13 @@ const TaskPoller = {
             }
             return;
         }
+        this.polling = false;
+        if (this.taskId !== taskId) return;
         this.failedPolls = 0;
+        if (Array.isArray(task.logs)) {
+            this.logs = this.logs.concat(task.logs);
+            task.logs = this.logs;  // pages read the whole log, as before
+        }
 
         if (this.callbacks.onProgress) {
             this.callbacks.onProgress(task);
@@ -561,6 +575,24 @@ const PauseButton = {
     }
 };
 
+// =============================================================================
+// ROM FOLDER PATHS
+// =============================================================================
+
+/**
+ * The part of `fullPath` below `root`: '' for the root itself, null for a
+ * path outside it (PASS-59-432: a bare startsWith let a sibling like
+ * /roms-old through, and refused the root itself). Either separator.
+ */
+function romSubPath(fullPath, root) {
+    const norm = p => String(p || '').replace(/\\/g, '/').replace(/\/+$/, '');
+    const full = norm(fullPath);
+    const base = norm(root);
+    if (full === base) return '';
+    if (full.startsWith(base + '/')) return full.substring(base.length + 1);
+    return null;
+}
+
 // Clear poll interval on page unload to prevent orphaned intervals
 // Only when the page is discarded: one kept for Back resumes as it was (PASS-59-422).
 window.addEventListener('pagehide', (e) => {
@@ -580,3 +612,4 @@ window.PauseButton = PauseButton;
 window.updateToggleLabel = updateToggleLabel;
 window.toggleAll = toggleAll;
 window.formatFileSize = formatFileSize;
+window.romSubPath = romSubPath;

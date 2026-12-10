@@ -103,13 +103,13 @@
         <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["source"]'>
             <span class="filter-icon">📋</span> {{ _('Source') }}
         </button>
-        <button type="button" class="filter-btn ra-filter-btn" data-on-click="toggleRAFilter">
+        <button type="button" class="filter-btn ra-filter-btn" aria-pressed="false" data-on-click="toggleRAFilter">
             <span class="filter-icon">🏆</span> {{ _('Has Achievements') }}
         </button>
-        <button type="button" class="filter-btn unscraped-filter-btn" data-on-click="toggleUnscrapedFilter" title="{{ _('Show only games that have not been scraped yet') }}">
+        <button type="button" class="filter-btn unscraped-filter-btn" aria-pressed="false" data-on-click="toggleUnscrapedFilter" title="{{ _('Show only games that have not been scraped yet') }}">
             <span class="filter-icon">📭</span> {{ _('Unscraped') }}
         </button>
-        <button type="button" class="filter-btn bonus-filter-btn" data-on-click="toggleBonusDiscFilter" title="{{ _('Show/hide bonus discs (hidden by default)') }}">
+        <button type="button" class="filter-btn bonus-filter-btn" aria-pressed="false" data-on-click="toggleBonusDiscFilter" title="{{ _('Show/hide bonus discs (hidden by default)') }}">
             <span class="filter-icon">🎁</span> {{ _('Bonus Discs') }}
         </button>
         <button type="button" class="filter-btn clear-btn" data-on-click="clearFilters" id="clearFiltersBtn" disabled>

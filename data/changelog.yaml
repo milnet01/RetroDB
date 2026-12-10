@@ -593,6 +593,18 @@
     label: "Big pages are faster. Settings > Customization fills its Logos table with one request instead of hundreds, the missing media check in Maintenance takes well under a second instead of several on a large library, and while Fix Box and Manual Regions runs, its page fetches only the newly changed games instead of the whole list every few seconds"
   - type: security
     label: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
+  - type: fix
+    label: "Create M3U now lists each disc once. A disc made of a .cue or .gdi sheet and its track files is listed by its sheet alone, so the emulator no longer starts from a raw track, and an archive holding one such disc is no longer flagged as multi-file. Running Create M3U twice on one archive, or converting one disc to CHD twice at once, can no longer delete or spoil the other run's files"
+  - type: performance
+    label: "ROM tools are much faster on big libraries. Duplicate Finder and Screenshot Dedup read a file in full only when another file has the same size, the CHD Converter looks through your ROM folder once instead of four times, Screenshot Review scores three pictures at a time, deleting many duplicates reads each folder's playlists once, and a running tool's page fetches only the new log lines"
+  - type: fix
+    label: "Duplicate Finder now compares a .cue or .gdi disc by its track files, so two different discs whose sheets read the same are no longer offered as copies, and deleting a copied disc removes its track files with it"
+  - type: fix
+    label: "ROM tools cope with odd folders and report problems. A folder with brackets in its name, such as [Redump], now shows its files in the CHD Converter and CHD Verify. A library scan that cannot finish a console's folder now says which one. An archive that cannot be read is no longer treated as empty when removing files, and a ROM Tools setting saved before today's checks is checked again before use"
+  - type: fix
+    label: "The Archive Scanner always uses your current ROM folder, so moving the folder no longer makes every scan fail, and the ROM Tools settings page now shows that folder and points to Settings > Paths. Opening an archive ticks exactly the files the scan called unwanted, custom patterns included. Choosing the ROM folder itself in a folder picker works, a folder outside it gets a message, an editor's scanner choices no longer show an error, and the removal and batch messages count only what really happened"
+  - type: accessibility
+    label: "Screen readers name more controls: the ROM Tools and Normalisation switches, the TheGamesDB key and AI model boxes, the Dashboard and Analytics section links on a phone, each Specs button on the Systems page, the Library's filter buttons (now saying on or off), the Export menu (saying open or closed), the log viewer's To time, and the Keep choices in Duplicate Finder and Screenshot Dedup. Analytics charts now have their values as text, and the Systems filter count and the maintenance card's result are read out"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

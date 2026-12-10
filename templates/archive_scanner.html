@@ -829,26 +829,8 @@ let batchState = {
     type: null  // 'remove' or 'm3u'
 };
 
-// Unwanted file patterns - will be loaded from settings
-let unwantedPatterns = [];
-
-// Convert extension strings to regex patterns
-function buildUnwantedRegex(patterns) {
-    return patterns.map(p => {
-        // Handle wildcard patterns like *.txt or .txt
-        let ext = p.replace(/^\*/, '').toLowerCase();
-        if (!ext.startsWith('.')) ext = '.' + ext;
-        // Escape special regex chars and create pattern
-        const escaped = ext.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return new RegExp(escaped + '$', 'i');
-    });
-}
-
-// Check if a filename matches any unwanted pattern
-function isUnwantedFile(filename) {
-    const lowerName = filename.toLowerCase();
-    return unwantedPatterns.some(pattern => pattern.test(lowerName));
-}
+// Only an admin may save settings (POST /api/rom-tools/settings).
+const CAN_SAVE_PREFS = {{ (current_user and current_user.role == 'admin')|tojson }};
 
 // Update all toggle labels based on current state
 function updateAllToggleLabels() {
@@ -864,6 +846,9 @@ function updateToggleAndSave(checkbox) {
 
 // Save scanner preferences to server
 async function savePreferences() {
+    // PASS-59-432 — an editor's choices last for this visit only; saving
+    // them is refused, which showed an error on every toggle.
+    if (!CAN_SAVE_PREFS) return;
     const prefs = {
         scanner_types: {
             zip: document.getElementById('typeZip').checked,
@@ -986,23 +971,9 @@ async function loadSettings() {
     try {
         const response = await fetch('/api/rom-tools/settings');
         const settings = await response.json();
-        if (settings.roms_path) {
-            basePath = settings.roms_path;
-            if (!basePath.endsWith('/')) basePath += '/';
-            document.getElementById('basePath').textContent = basePath;
-        }
         if (settings.excluded_paths && Array.isArray(settings.excluded_paths)) {
             excludedPaths = settings.excluded_paths;
         }
-        // Load unwanted patterns from settings and convert to regex
-        if (settings.unwanted_patterns && Array.isArray(settings.unwanted_patterns)) {
-            unwantedPatterns = buildUnwantedRegex(settings.unwanted_patterns);
-            console.log('Loaded unwanted patterns:', settings.unwanted_patterns);
-        } else {
-            // Default patterns if none in settings
-            unwantedPatterns = buildUnwantedRegex(['.txt', '.nfo', '.diz', '.url', '.html', '.htm', '.sfv', '.png', '.jpg', '.jpeg', '.gif', '.scr']);
-        }
-        
         // Load scanner preferences (compression types and scan modes)
         loadPreferences(settings);
         
@@ -1012,8 +983,6 @@ async function loadSettings() {
         loadSessionState();
     } catch (error) {
         console.error('Error loading settings:', error);
-        // Use defaults on error
-        unwantedPatterns = buildUnwantedRegex(['.txt', '.nfo', '.diz', '.url', '.html', '.htm', '.sfv', '.png', '.jpg', '.jpeg', '.gif', '.scr']);
         renderExcludedBadges();
         loadSessionState();
     }
@@ -1061,9 +1030,11 @@ function browseFolder() {
         
         // Listen for changes
         hidden.addEventListener('change', function() {
-            const fullPath = this.value;
-            if (fullPath.startsWith(basePath)) {
-                const sub = fullPath.substring(basePath.length);
+            // PASS-59-432 — the root itself counts; either separator.
+            const sub = romSubPath(this.value, basePath);
+            if (sub === null) {
+                showNotification({{ _('That folder is outside the ROM folder, so it cannot be scanned.')|tojson }}, 'warning');
+            } else {
                 document.getElementById('romsPathSuffix').value = sub;
             }
         });
@@ -1087,7 +1058,7 @@ function browseExcluded() {
         hidden.addEventListener('change', function() {
             const fullPath = this.value;
             // Extract folder name from path
-            const folderName = fullPath.split('/').pop();
+            const folderName = fullPath.split(/[\\/]/).filter(Boolean).pop();
             if (folderName) {
                 document.getElementById('newExcludedPath').value = folderName;
             }
@@ -1354,7 +1325,8 @@ async function viewArchive(path, type) {
             } else {
                 // For unwanted/corrupted, show checkboxes
                 fileList.innerHTML = data.files.map((file, index) => {
-                    const unwanted = isUnwantedFile(file.name);
+                    // PASS-59-432 — the server marks members with the scan's own rule.
+                    const unwanted = file.unwanted === true;
                     return `
                         <li class="archive-file-item">
                             <input type="checkbox" id="file_${index}" value="${escapeHtml(file.name)}" aria-label="${escapeHtml(file.name)}" ${unwanted ? 'checked' : ''}>
@@ -1403,7 +1375,7 @@ async function removeSelectedFiles() {
             const data = await response.json();
             
             if (data.success) {
-                showModal('✅ ' + {{ _('Files Removed')|tojson }}, t({{ _('Files removed: {count}')|tojson }}, {count: formatNumber(filesToRemove.length)}));
+                showModal('✅ ' + {{ _('Files Removed')|tojson }}, t({{ _('Files removed: {count}')|tojson }}, {count: formatNumber(data.removed_count ?? filesToRemove.length)}));
                 // closeArchiveModal() clears the current path and type; keep them to reopen.
                 const reopenPath = currentArchivePath;
                 const reopenType = currentArchiveType;
@@ -1586,7 +1558,7 @@ async function processBatchRemove() {
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}));
     } else {
         showModal('✅ ' + {{ _('Batch Complete')|tojson }},
-            t({{ _('Archives cleaned of unwanted files: {count}')|tojson }}, {count: formatNumber(batchState.total)}) + '\n'
+            t({{ _('Archives cleaned of unwanted files: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}));
     }
@@ -1761,7 +1733,7 @@ async function processBatchM3U() {
             + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)}));
     } else {
         showModal('✅ ' + {{ _('Batch Complete')|tojson }},
-            t({{ _('Archives given M3U playlists: {count}')|tojson }}, {count: formatNumber(batchState.total)}) + '\n'
+            t({{ _('Archives given M3U playlists: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}) + '\n'
             + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)})
@@ -1802,7 +1774,8 @@ document.getElementById('newExcludedPath').addEventListener('keydown', function(
 // Initialize PauseButton controller
 PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 
-// Load settings on page load
-loadSettings();
+// Load settings once the deferred core bundle has run: loadSettings uses
+// its escapeHtml, actionArgs and safeParseJSON (PASS-59-432).
+document.addEventListener('DOMContentLoaded', loadSettings);
 </script>
 {% endblock %}

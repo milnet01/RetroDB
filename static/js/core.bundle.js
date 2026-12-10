@@ -3710,8 +3710,15 @@ async function scanLibrary(btnArg) {
         try { data = await response.json(); } catch (_) { /* non-JSON body */ }
 
         if (response.ok && data && data.success) {
-            showNotification(t('Library scan complete! Found {n} new games.', {n: data.new_games || 0}), 'success');
-            setTimeout(() => location.reload(), 1500);
+            const failed = Array.isArray(data.failed_folders) ? data.failed_folders : [];
+            if (failed.length) {
+                showNotification(t('Library scan found {n} new games, but could not finish: {folders}. See the log for why.',
+                    {n: data.new_games || 0, folders: failed.map(f => f.folder).join(', ')}), 'warning', 10000);
+                setTimeout(() => location.reload(), 10000);
+            } else {
+                showNotification(t('Library scan complete! Found {n} new games.', {n: data.new_games || 0}), 'success');
+                setTimeout(() => location.reload(), 1500);
+            }
         } else {
             const msg = (data && data.error) || t('Scan failed (HTTP {status})', {status: response.status});
             showNotification(msg, 'error');

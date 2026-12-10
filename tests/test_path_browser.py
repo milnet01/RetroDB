@@ -177,7 +177,6 @@ def test_setup_browser_closes_once_setup_is_done(monkeypatch):
     ('_settings_tabs/library.html', 'rpcs3TrophyInput', 'folder'),
     ('_settings_tabs/library.html', 'biosPathInput', 'folder'),
     ('_settings_tabs/account.html', 'userTrophyPath', 'folder'),
-    ('rom_tools_settings.html', 'romsPath', 'folder'),
     ('rom_tools_settings.html', 'tempPath', 'folder'),
     ('rom_tools_settings.html', 'chdmanPath', 'file'),
     ('settings_emulators.html', 'ra-binary', 'file'),

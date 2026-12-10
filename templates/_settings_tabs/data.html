@@ -103,10 +103,10 @@
             <div style="margin-left: auto; display: flex; gap: var(--spacing-sm); align-items: center;">
                 <div class="toggle-item" style="display: flex; align-items: center; gap: var(--spacing-xs);">
                     <label class="toggle-switch" style="transform: scale(0.75);" for="normFilterChanged">
-                        <input type="checkbox" id="normFilterChanged" data-on-change="NormalizationManager.toggleFilter">
+                        <input type="checkbox" id="normFilterChanged" aria-labelledby="normFilterChangedText" data-on-change="NormalizationManager.toggleFilter">
                         <span class="toggle-slider"></span>
                     </label>
-                    <span class="toggle-label" style="font-size: 0.85rem; color: var(--text-secondary);">{{ _('Show only values needing changes') }}</span>
+                    <span class="toggle-label" id="normFilterChangedText" style="font-size: 0.85rem; color: var(--text-secondary);">{{ _('Show only values needing changes') }}</span>
                 </div>
                 <button type="button" class="btn btn-sm btn-secondary" data-on-click="NormalizationManager.load" id="normRefreshBtn">
                     <span class="btn-icon">🔄</span> {{ _('Refresh') }}

@@ -49,6 +49,7 @@
 </div>
 
 <!-- Filter Results Bar -->
+<div class="visually-hidden" id="filterResultsStatus" role="status"></div>
 <div class="filter-results-bar" id="filterResultsBar" style="display: none;">
     <span class="filter-results-text" id="filterResultsText"></span>
     <button type="button" class="filter-clear-btn" data-on-click="clearAllSystemFilters">✕ {{ _('Clear') }}</button>
@@ -93,7 +94,7 @@
                 </div>
             </div>
         </a>
-        <button type="button" class="specs-btn" data-folder="{{ system.folder }}" data-on-click="showSpecs" data-args='["$this.dataset.folder", "$event"]' title="{{ _('View Specifications') }}">
+        <button type="button" class="specs-btn" data-folder="{{ system.folder }}" data-on-click="showSpecs" data-args='["$this.dataset.folder", "$event"]' title="{{ _('View Specifications') }}" aria-label="{{ _('Specs for %(name)s', name=system.name) }}">
             ℹ️
         </button>
     </div>
@@ -900,6 +901,8 @@ function applyFilters() {
     } else if (resultsBar) {
         resultsBar.style.display = 'none';
     }
+    const resultsStatus = document.getElementById('filterResultsStatus');
+    if (resultsStatus) resultsStatus.textContent = hasActiveFilter ? resultsText.textContent : '';
     
     // Save filter state
     savePageState();

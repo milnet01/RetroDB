@@ -25,18 +25,26 @@ def _read(path):
         return None
 
 
+def track_names(text, ext):
+    """The track file names a sheet's text names, as written, in sheet order.
+    `ext` is the sheet's extension (.cue or .gdi)."""
+    if ext == '.cue':
+        matches = _CUE_FILE.finditer(text)
+    elif ext == '.gdi':
+        matches = filter(None, (_GDI_TRACK.match(line) for line in text.splitlines()[1:]))
+    else:
+        return []
+    return [m.group(1) or m.group(2) for m in matches]
+
+
 def sheet_tracks(sheet):
     """Paths of the track files a .cue or .gdi names, in sheet order."""
     text = _read(sheet)
     ext = os.path.splitext(sheet)[1].lower()
     if text is None or ext not in SHEETS:
         return []
-    if ext == '.cue':
-        matches = _CUE_FILE.finditer(text)
-    else:
-        matches = filter(None, (_GDI_TRACK.match(line) for line in text.splitlines()[1:]))
     folder = os.path.dirname(sheet)
-    tracks = (os.path.join(folder, m.group(1) or m.group(2)) for m in matches)
+    tracks = (os.path.join(folder, name) for name in track_names(text, ext))
     return [t for t in tracks if _inside(t, folder)]
 
 
@@ -83,15 +91,27 @@ def _playlist_entries(m3u):
             yield line, os.path.join(folder, entry)
 
 
-def playlists_naming(path):
-    """The .m3u files in the file's folder or the one above that list it."""
+def _listed_in(folder):
+    """{m3u: set of real paths it lists} for each playlist in `folder`."""
+    return {m3u: {os.path.realpath(p) for _l, p in _playlist_entries(m3u)}
+            for m3u in sorted(_files_with(folder, ('.m3u',)))}
+
+
+def playlists_naming(path, cache=None):
+    """The .m3u files in the file's folder or the one above that list it.
+    Pass one dict as `cache` across calls to read each folder's playlists
+    once (PASS-59-380: deleting many files)."""
     target = os.path.realpath(path)
     here = os.path.dirname(os.path.abspath(path))
     found = []
     for folder in dict.fromkeys((here, os.path.dirname(here))):
-        for m3u in sorted(_files_with(folder, ('.m3u',))):
-            if any(os.path.realpath(p) == target for _l, p in _playlist_entries(m3u)):
-                found.append(m3u)
+        if cache is None:
+            listed = _listed_in(folder)
+        else:
+            if folder not in cache:
+                cache[folder] = _listed_in(folder)
+            listed = cache[folder]
+        found.extend(m3u for m3u, paths in listed.items() if target in paths)
     return found
 
 

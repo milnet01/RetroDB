@@ -539,6 +539,7 @@ function renderResults() {
                 html += '<div class="dup-thumb ' + (isKeep ? 'keep' : 'delete') + '" id="thumb-' + gi + '-' + si + '-' + fi + '">';
                 html += '<div class="dup-thumb-radio">';
                 html += '<input type="radio" name="' + radioName + '" ' + (isKeep ? 'checked' : '');
+                html += ' aria-label="' + escapeHtml(t({{ _('Keep {name}')|tojson }}, {name: file.filename})) + '"';
                 html += ' data-gi="' + gi + '" data-si="' + si + '" data-fi="' + fi + '"';
                 html += ' data-on-change="updateThumbSelection" data-args="' + actionArgs(gi, si, fi) + '">';
                 html += '</div>';

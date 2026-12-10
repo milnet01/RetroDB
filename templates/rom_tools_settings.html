@@ -268,12 +268,9 @@
         </div>
         <div class="card-body">
         <div class="form-group">
-            <label for="romsPath">{{ _('Default ROMs Path') }}</label>
-            <div class="path-input-row">
-                <input type="text" class="form-input" id="romsPath" value="{{ settings.roms_path }}" placeholder="{{ defaults.roms_path }}">
-                {{ browse_button('romsPath', 'folder') }}
-            </div>
-            <p class="form-help">{{ _('Base directory for scanning ROMs') }}</p>
+            <label for="romsPath">{{ _('ROM Folder') }}</label>
+            <input type="text" class="form-input" id="romsPath" value="{{ settings.roms_path }}" readonly aria-describedby="romsPathHelp">
+            <p class="form-help" id="romsPathHelp">{{ _('The ROM tools scan this folder. Change it in Settings → Paths.') }}</p>
         </div>
         
         <div class="form-group">
@@ -351,24 +348,24 @@
             <div class="form-label" id="chdConversionOptionsLabel">{{ _('Conversion Options') }}</div>
             <div class="toggle-item">
                 <label class="toggle-switch">
-                    <input type="checkbox" id="chdVerifyAfter" {% if settings.chd_verify_after_convert %}checked{% endif %}>
+                    <input type="checkbox" id="chdVerifyAfter" aria-labelledby="chdVerifyAfterText" {% if settings.chd_verify_after_convert %}checked{% endif %}>
                     <span class="toggle-slider"></span>
                 </label>
-                <span class="toggle-label">{{ _('Verify CHD files after conversion') }}</span>
+                <span class="toggle-label" id="chdVerifyAfterText">{{ _('Verify CHD files after conversion') }}</span>
             </div>
             <div class="toggle-item">
                 <label class="toggle-switch">
-                    <input type="checkbox" id="chdDeleteOriginals" {% if settings.chd_delete_originals %}checked{% endif %}>
+                    <input type="checkbox" id="chdDeleteOriginals" aria-labelledby="chdDeleteOriginalsText" {% if settings.chd_delete_originals %}checked{% endif %}>
                     <span class="toggle-slider"></span>
                 </label>
-                <span class="toggle-label">{{ _('Delete original files after successful conversion') }}</span>
+                <span class="toggle-label" id="chdDeleteOriginalsText">{{ _('Delete original files after successful conversion') }}</span>
             </div>
             <div class="toggle-item">
                 <label class="toggle-switch">
-                    <input type="checkbox" id="chdSkipExisting" {% if settings.chd_skip_existing %}checked{% endif %}>
+                    <input type="checkbox" id="chdSkipExisting" aria-labelledby="chdSkipExistingText" {% if settings.chd_skip_existing %}checked{% endif %}>
                     <span class="toggle-slider"></span>
                 </label>
-                <span class="toggle-label">{{ _('Skip files that already have CHD versions') }}</span>
+                <span class="toggle-label" id="chdSkipExistingText">{{ _('Skip files that already have CHD versions') }}</span>
             </div>
         </div>
         </div>
@@ -383,17 +380,17 @@
             <div class="form-label" id="duplicateFinderDefaultsLabel">{{ _('Default Options') }}</div>
             <div class="toggle-item">
                 <label class="toggle-switch">
-                    <input type="checkbox" id="ignoreRegionTags" {% if settings.ignore_region_tags %}checked{% endif %}>
+                    <input type="checkbox" id="ignoreRegionTags" aria-labelledby="ignoreRegionTagsText" {% if settings.ignore_region_tags %}checked{% endif %}>
                     <span class="toggle-slider"></span>
                 </label>
-                <span class="toggle-label">{{ _('Ignore region tags (USA, Europe, Japan) when comparing names') }}</span>
+                <span class="toggle-label" id="ignoreRegionTagsText">{{ _('Ignore region tags (USA, Europe, Japan) when comparing names') }}</span>
             </div>
             <div class="toggle-item">
                 <label class="toggle-switch">
-                    <input type="checkbox" id="includeArchives" {% if settings.include_archives %}checked{% endif %}>
+                    <input type="checkbox" id="includeArchives" aria-labelledby="includeArchivesText" {% if settings.include_archives %}checked{% endif %}>
                     <span class="toggle-slider"></span>
                 </label>
-                <span class="toggle-label">{{ _('Include archives (.zip, .7z, .rar) in duplicate scan') }}</span>
+                <span class="toggle-label" id="includeArchivesText">{{ _('Include archives (.zip, .7z, .rar) in duplicate scan') }}</span>
             </div>
             <p class="form-hint" style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.8rem;">
                 {{ _('Detection method can be selected directly on the Duplicate Finder page.') }}
@@ -517,7 +514,6 @@ document.getElementById('settingsForm').addEventListener('submit', async functio
     e.preventDefault();
     
     const settings = {
-        roms_path: document.getElementById('romsPath').value,
         temp_path: document.getElementById('tempPath').value,
         chdman_path: document.getElementById('chdmanPath').value,
         // Archive settings - keep defaults, these are controlled on Archive Scanner page

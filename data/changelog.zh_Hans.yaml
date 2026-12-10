@@ -887,6 +887,24 @@
   - type: security
     label: "当下载必须使用安全连接时，途中的每一次重定向现在也必须是安全的，而不仅是最后一次"
     en: "When a download must use a secure connection, every redirect along the way must now be secure too, not only the last"
+  - type: fix
+    label: "“创建 M3U”现在每张光盘只列出一次。由 .cue 或 .gdi 表和轨道文件组成的光盘只通过它的表列出，因此模拟器不再从原始轨道启动，只含一张这类光盘的压缩包也不再被标为多文件。对同一个压缩包运行两次“创建 M3U”，或同时把一张光盘转换为 CHD 两次，都不会再删除或破坏另一次运行的文件"
+    en: "Create M3U now lists each disc once. A disc made of a .cue or .gdi sheet and its track files is listed by its sheet alone, so the emulator no longer starts from a raw track, and an archive holding one such disc is no longer flagged as multi-file. Running Create M3U twice on one archive, or converting one disc to CHD twice at once, can no longer delete or spoil the other run's files"
+  - type: performance
+    label: "ROM 工具在大型游戏库上快了很多。重复查找器和截图去重只在另有一个大小相同的文件时才完整读取文件，CHD 转换器只遍历一次 ROM 文件夹而不是四次，截图审查一次给三张图片打分，删除大量重复项时每个文件夹的播放列表只读取一次，运行中工具的页面只获取新的日志行"
+    en: "ROM tools are much faster on big libraries. Duplicate Finder and Screenshot Dedup read a file in full only when another file has the same size, the CHD Converter looks through your ROM folder once instead of four times, Screenshot Review scores three pictures at a time, deleting many duplicates reads each folder's playlists once, and a running tool's page fetches only the new log lines"
+  - type: fix
+    label: "重复查找器现在按轨道文件比较 .cue 或 .gdi 光盘，因此内容相同的表所对应的两张不同光盘不再被当作副本提供，删除被复制的光盘时也会一并删除它的轨道文件"
+    en: "Duplicate Finder now compares a .cue or .gdi disc by its track files, so two different discs whose sheets read the same are no longer offered as copies, and deleting a copied disc removes its track files with it"
+  - type: fix
+    label: "ROM 工具能应对特殊文件夹并报告问题。名称中带有方括号的文件夹（如 [Redump]）现在会在 CHD 转换器和 CHD 校验中显示其文件。游戏库扫描无法完成某个主机的文件夹时，现在会指出是哪一个。无法读取的压缩包在删除文件时不再被当作空包，在今天这些检查之前保存的 ROM 工具设置会在使用前重新检查"
+    en: "ROM tools cope with odd folders and report problems. A folder with brackets in its name, such as [Redump], now shows its files in the CHD Converter and CHD Verify. A library scan that cannot finish a console's folder now says which one. An archive that cannot be read is no longer treated as empty when removing files, and a ROM Tools setting saved before today's checks is checked again before use"
+  - type: fix
+    label: "压缩包扫描器始终使用当前的 ROM 文件夹，因此移动文件夹不再让每次扫描都失败，ROM 工具设置页现在会显示该文件夹并指向设置 > 路径。打开压缩包时，会准确勾选扫描判定为多余的文件，包括自定义规则匹配的文件。在文件夹选择器中选择 ROM 文件夹本身现在可行，其外的文件夹会得到提示，编辑器中的扫描器选项不再显示错误，删除和批量消息只统计实际发生的事"
+    en: "The Archive Scanner always uses your current ROM folder, so moving the folder no longer makes every scan fail, and the ROM Tools settings page now shows that folder and points to Settings > Paths. Opening an archive ticks exactly the files the scan called unwanted, custom patterns included. Choosing the ROM folder itself in a folder picker works, a folder outside it gets a message, an editor's scanner choices no longer show an error, and the removal and batch messages count only what really happened"
+  - type: accessibility
+    label: "屏幕阅读器能读出更多控件：ROM 工具和规范化的开关、TheGamesDB 密钥和 AI 模型输入框、手机上仪表盘和分析的分区链接、系统页面上的每个 Specs 按钮、游戏库的筛选按钮（现在会读出开或关）、导出菜单（会读出展开或收起）、日志查看器的到时间，以及重复查找器和截图去重中的保留选项。分析图表现在有文字形式的数值，系统筛选的数量和维护卡片的结果也会被读出"
+    en: "Screen readers name more controls: the ROM Tools and Normalisation switches, the TheGamesDB key and AI model boxes, the Dashboard and Analytics section links on a phone, each Specs button on the Systems page, the Library's filter buttons (now saying on or off), the Export menu (saying open or closed), the log viewer's To time, and the Keep choices in Duplicate Finder and Screenshot Dedup. Analytics charts now have their values as text, and the Systems filter count and the maintenance card's result are read out"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

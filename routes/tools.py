@@ -17,7 +17,8 @@ import subprocess
 import shutil
 import hashlib
 import re
-import glob
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 from PIL.Image import DecompressionBombError
 
@@ -25,7 +26,7 @@ import config
 import settings_manager
 from services.atomic_io import atomic_write_json
 from services.database import execute, query
-from services.disc_files import playlists_naming, tracks_in
+from services.disc_files import SHEETS, playlists_naming, sheet_tracks, sheets_naming, tracks_in
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required, editor_required
 from services.security import safe_path
@@ -42,15 +43,6 @@ def _get_rom_path():
     """Get effective ROM path from settings (overrides config.py default)"""
     return settings_manager.get_effective_path('rom_path', config.ROM_PATH)
 
-
-def _glob_under_rom_root(pattern, recursive=True):
-    """PASS-59-51 — `glob` with `**` descends symlinked folders, so drop
-    any match that resolves outside the ROM root."""
-    from pathlib import Path
-    from scraper.rom_tools import _safe_under_root
-    root = Path(_get_rom_path()).resolve()
-    return [f for f in glob.glob(pattern, recursive=recursive)
-            if _safe_under_root(Path(f), root)]
 
 # Create blueprint
 tools_bp = Blueprint('tools', __name__)
@@ -174,10 +166,24 @@ def load_rom_tools_config():
         if os.path.exists(config_path):
             with open(config_path, 'r') as f:
                 saved = json.load(f)
-                defaults.update(saved)
+            # PASS-59-405 — a value saved before a check existed (a
+            # chdman_path, say) is checked again; one that fails keeps the
+            # default. A key no setting has is dropped.
+            valid_keys = known_rom_tools_keys()
+            for key, value in saved.items():
+                if key not in valid_keys:
+                    continue
+                ok, reason, cleaned = validate_rom_tools_value(key, value)
+                if ok:
+                    defaults[key] = cleaned
+                else:
+                    logger.warning("ROM tools setting %s ignored: %s", key, reason)
     except Exception as e:
         logger.error(f"Error loading ROM tools config: {e}")
-    
+
+    # PASS-59-432 — always the live ROM folder (Settings → Paths); every scan
+    # route checks against it, so a saved copy only went stale.
+    defaults['roms_path'] = _get_rom_path()
     return defaults
 
 
@@ -433,17 +439,28 @@ def api_rom_tools_browse_folders():
 @tools_bp.route('/api/rom-tools/task/<task_id>')
 @login_required
 def api_rom_tools_task_status(task_id):
-    """Get status of a running task"""
+    """Get status of a running task.
+
+    PASS-59-380 — `?log_from=N` sends only the log lines from N on, with
+    `log_total`; the poller asks for what it has not seen, so a long run
+    does not send its whole log twice a second."""
     task = _rom_tool_tasks.get(task_id)
     if task:
-        return jsonify(task)
-
-    from scraper.rom_tools import get_task
-    task_obj = get_task(task_id)
-    if task_obj:
-        return jsonify(task_obj.to_dict())
-
-    return jsonify({'error': _('Task not found')}), 404
+        reply = dict(task)
+        logs = task.get('logs', [])
+    else:
+        from scraper.rom_tools import get_task
+        task_obj = get_task(task_id)
+        if not task_obj:
+            return jsonify({'error': _('Task not found')}), 404
+        reply = task_obj.to_dict()
+        logs = task_obj.logs
+    log_from = request.args.get('log_from', type=int)
+    if log_from is not None:
+        logs = list(logs)
+        reply['logs'] = logs[max(0, min(log_from, len(logs))):]
+        reply['log_total'] = len(logs)
+    return jsonify(reply)
 
 
 def _may_control(task_id):
@@ -589,9 +606,16 @@ def api_archive_scanner_contents():
     if not os.path.exists(path):
         return error(_('File not found'), 404)
 
-    rom_config = _rom_tools_config()
-    scanner = ArchiveScanner(rom_config)
+    settings = load_rom_tools_config()
+    scanner = ArchiveScanner(ROMToolsConfig.from_dict(settings))
     result = scanner.get_archive_contents_detailed(path)
+    # PASS-59-432 — the scan's own rule says which members are unwanted, so
+    # a custom pattern like *sample* ticks the same files it flagged.
+    if result.get('success'):
+        names = [f['name'] for f in result.get('files', [])]
+        unwanted = set(scanner._find_unwanted_files(names, settings.get('unwanted_patterns', [])))
+        for f in result['files']:
+            f['unwanted'] = f['name'] in unwanted
 
     return jsonify(result)
     
@@ -765,15 +789,12 @@ def api_chd_converter_scan():
     settings = load_rom_tools_config()
     skip_existing = _run_option(data, 'skip_existing', settings, 'chd_skip_existing', True)
 
-    extensions = ['.iso', '.cue', '.gdi', '.mds']
-    files = []
-    
-    for ext in extensions:
-        pattern = os.path.join(path, '**', f'*{ext}')
-        files.extend(_glob_under_rom_root(pattern))
-    
+    from scraper.rom_tools import find_files_by_suffix
+    # PASS-59-380/405 — one walk, and no glob pattern built from the path.
+    files = [str(p) for p in find_files_by_suffix(path, ['.iso', '.cue', '.gdi', '.mds'])]
+
     result = []
-    for f in sorted(files):
+    for f in files:
         chd_path = os.path.splitext(f)[0] + '.chd'
         chd_exists = os.path.exists(chd_path)
         
@@ -947,10 +968,11 @@ def api_chd_verify_scan():
     settings = load_rom_tools_config()
 
     recursive = settings.get('recursive_scan', True)
-    pattern = os.path.join(path, '**', '*.chd') if recursive else os.path.join(path, '*.chd')
-    files = _glob_under_rom_root(pattern, recursive=recursive)
-    
-    result = [{'path': f, 'name': os.path.basename(f), 'size': os.path.getsize(f)} for f in sorted(files)]
+    from scraper.rom_tools import find_files_by_suffix
+    # PASS-59-405 — no glob pattern built from the path: "[Redump]" is literal.
+    files = [str(p) for p in find_files_by_suffix(path, ['.chd'], recursive=recursive)]
+
+    result = [{'path': f, 'name': os.path.basename(f), 'size': os.path.getsize(f)} for f in files]
     return success(files=result)
     
 
@@ -1185,53 +1207,86 @@ def api_duplicate_finder_scan():
             except OSError:
                 return None
         
+        def disc_tracks(fp):
+            """A sheet's track files on disk; None for a file that is not a
+            sheet. PASS-59-405 — a .cue or .gdi stands for its whole disc."""
+            if os.path.splitext(fp)[1].lower() not in SHEETS:
+                return None
+            return [t for t in sheet_tracks(fp) if os.path.isfile(t)]
+
+        def content_hash(fp, tracks):
+            """A file's hash; a sheet's covers each of its tracks in sheet
+            order, so two discs whose sheets read alike are not copies."""
+            if tracks is None:
+                return hash_file(fp)
+            if not tracks:
+                return None  # a sheet with no tracks has nothing to compare
+            disc = hashlib.sha256()
+            for track in tracks:
+                track_hash = hash_file(track)
+                if track_hash is None:
+                    return None
+                disc.update(track_hash.encode())
+            return 'disc:' + disc.hexdigest()
+
+        # One stat pass first: in the hash modes only files whose content
+        # size another file shares can be copies, so only those are read
+        # (PASS-59-380: every byte of every ROM was hashed).
+        task['current_action'] = 'Reading file sizes...'
+        items = []
+        for f in files:
+            try:
+                stat_info = os.stat(f)
+                tracks = disc_tracks(f)
+                content_size = (stat_info.st_size if tracks is None
+                                else sum(os.path.getsize(t) for t in tracks))
+            except OSError as e:
+                task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] Error: {os.path.basename(f)}: {e}")
+                continue
+            stem, ext = os.path.splitext(os.path.basename(f))
+            info = {
+                'path': f,
+                'name': os.path.basename(f),
+                # What deleting it frees: a sheet goes with its tracks.
+                'size': stat_info.st_size + (content_size if tracks is not None else 0),
+                'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat()
+            }
+            items.append((info, tracks, content_size, normalize_name(stem), ext.lower()))
+
+        if method == 'hash':
+            candidates = Counter(size for _i, _t, size, _n, _e in items)
+        elif method == 'both':
+            candidates = Counter((name, size) for _i, _t, size, name, _e in items)
+
         groups = {}
-        for i, f in enumerate(files):
+        for i, (info, tracks, content_size, name_key, ext) in enumerate(items):
             _wait_if_paused(task)
             if task['status'] == 'cancelled':
                 break
-            
+
             task['progress'] = i + 1
-            task['current_file'] = os.path.basename(f)
-            task['percent'] = round((i + 1) / len(files) * 100, 1) if files else 0
+            task['current_file'] = info['name']
+            task['percent'] = round((i + 1) / len(items) * 100, 1)
             task['results']['files_scanned'] = i + 1
-            
-            if method == 'hash':
-                task['current_action'] = f'Hashing: {os.path.basename(f)}'
-            else:
-                task['current_action'] = f'Comparing: {os.path.basename(f)}'
-            
+
             try:
-                stat_info = os.stat(f)
-                info = {
-                    'path': f, 
-                    'name': os.path.basename(f), 
-                    'size': stat_info.st_size, 
-                    'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat()
-                }
-                
-                if method == 'hash':
-                    key = hash_file(f)
-                    if key is None:
-                        continue
-                elif method == 'name':
+                if method == 'name':
+                    task['current_action'] = f"Comparing: {info['name']}"
                     # PASS-59-237 — the type too: Game.cue and Game.bin are
                     # one disc, not two copies.
-                    stem, ext = os.path.splitext(os.path.basename(f))
-                    key = f"{normalize_name(stem)}{ext.lower()}"
+                    key = f"{name_key}{ext}"
                 else:
-                    name_key = normalize_name(os.path.splitext(os.path.basename(f))[0])
-                    hash_key = hash_file(f)
+                    pre = content_size if method == 'hash' else (name_key, content_size)
+                    if candidates[pre] < 2:
+                        continue  # nothing else this size: no copy to find
+                    task['current_action'] = f"Hashing: {info['name']}"
+                    hash_key = content_hash(info['path'], tracks)
                     if hash_key is None:
                         continue
-                    key = f"{name_key}|{hash_key}"
-                
-                if key not in groups:
-                    groups[key] = []
-                groups[key].append(info)
-                
+                    key = hash_key if method == 'hash' else f"{name_key}|{hash_key}"
+                groups.setdefault(key, []).append(info)
             except Exception as e:
-                task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] Error: {os.path.basename(f)}: {e}")
+                task['logs'].append(f"[{datetime.now().strftime('%H:%M:%S')}] Error: {info['name']}: {e}")
         
         task['current_action'] = 'Analyzing duplicate groups...'
         
@@ -1288,6 +1343,7 @@ def api_duplicate_finder_delete():
     grouped = set().union(*groups) if groups else set()
 
     results = {'deleted': 0, 'failed': 0, 'freed_space': 0, 'errors': []}
+    playlist_cache = {}  # PASS-59-380 — each folder's playlists read once
 
     for fp in files:
         if fp not in grouped:
@@ -1299,7 +1355,7 @@ def api_duplicate_finder_delete():
             results['errors'].append(_('Invalid path: %(path)s', path=fp))
             continue
         # PASS-59-237 — a disc a playlist lists is the game's own copy.
-        if playlists_naming(fp):
+        if playlists_naming(fp, playlist_cache):
             results['failed'] += 1
             results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
             continue
@@ -1312,10 +1368,19 @@ def api_duplicate_finder_delete():
         try:
             if os.path.exists(fp):
                 size = os.path.getsize(fp)
+                # PASS-59-405 — a sheet is its whole disc: its tracks go too,
+                # except one another sheet in the folder still names.
+                from scraper.rom_tools import _NOT_TRACKS
+                tracks = [t for t in sheet_tracks(fp)
+                          if os.path.splitext(t)[1].lower() not in _NOT_TRACKS]
                 # The game that was this file is now the copy kept. The record
                 # moves first: a file whose game cannot follow stays.
                 _game_follows(fp, kept)
                 os.remove(fp)
+                for track in tracks:
+                    if os.path.isfile(track) and not sheets_naming(track):
+                        size += os.path.getsize(track)
+                        os.remove(track)
                 results['deleted'] += 1
                 results['freed_space'] += size
             else:
@@ -1422,13 +1487,21 @@ def _run_screenshot_dedup_scan(task, method, threshold):
             continue
 
         # Compute hashes for each screenshot file
-        file_data = []
+        sizes = {}
         for ss in screenshots:
-            filepath = os.path.join(screenshots_dir, ss)
-            if not os.path.exists(filepath):
-                continue
             try:
-                size = os.path.getsize(filepath)
+                sizes[ss] = os.path.getsize(os.path.join(screenshots_dir, ss))
+            except OSError:
+                continue
+        # PASS-59-380 — exact copies share a size, so in exact mode a shot
+        # whose size no other shot of the game has is never read.
+        same_size = Counter(sizes.values())
+        file_data = []
+        for ss, size in sizes.items():
+            if method == 'hash' and same_size[size] < 2:
+                continue
+            filepath = os.path.join(screenshots_dir, ss)
+            try:
                 if method == 'hash':
                     h = hashlib.md5(usedforsecurity=False)
                     with open(filepath, 'rb') as f:
@@ -1504,25 +1577,38 @@ def _run_screenshot_review_scan(task, folder):
     """, (folder,))
     task['total'] = len(games)
 
+    def score(item):
+        game, filename = item
+        try:
+            return game, filename, screenshot_fit.fit_error(
+                os.path.join(screenshots_dir, filename), colours)
+        except (OSError, ValueError, DecompressionBombError):
+            return game, filename, None
+
     shots = []
     unreadable = 0
-    for i, game in enumerate(games):
-        _wait_if_paused(task)
-        if task['status'] == 'cancelled':
-            break
-        task['progress'] = i + 1
-        task['current_file'] = game['title']
-        task['percent'] = round((i + 1) / len(games) * 100, 1)
-        for filename in (s.strip() for s in game['screenshots'].split(',')):
-            if not filename:
-                continue
-            try:
-                error_score = screenshot_fit.fit_error(os.path.join(screenshots_dir, filename), colours)
-            except (OSError, ValueError, DecompressionBombError):
-                unreadable += 1
-                continue
-            shots.append({'game_id': game['id'], 'title': game['title'],
-                          'filename': filename, 'score': round(error_score, 1)})
+    # PASS-59-380 — scoring is processor-bound: three threads scored 120
+    # cached shots 2.6 times faster than one (measured 2026-12-10). Games go
+    # in small batches, so Pause and Cancel take effect between them.
+    batch_size = 8
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for start in range(0, len(games), batch_size):
+            _wait_if_paused(task)
+            if task['status'] == 'cancelled':
+                break
+            batch = games[start:start + batch_size]
+            done = start + len(batch)
+            task['progress'] = done
+            task['current_file'] = batch[-1]['title']
+            task['percent'] = round(done / len(games) * 100, 1)
+            items = [(game, filename.strip()) for game in batch
+                     for filename in game['screenshots'].split(',') if filename.strip()]
+            for game, filename, error_score in pool.map(score, items):
+                if error_score is None:
+                    unreadable += 1
+                    continue
+                shots.append({'game_id': game['id'], 'title': game['title'],
+                              'filename': filename, 'score': round(error_score, 1)})
 
     shots.sort(key=lambda shot: -shot['score'])
     # Filled only at the end: a poll carries this whole list.

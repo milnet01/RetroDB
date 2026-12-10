@@ -17,8 +17,12 @@ from datetime import datetime
 from typing import List, Optional, Dict, Any, Tuple
 from dataclasses import dataclass, field, asdict
 import logging
+import posixpath
+import uuid
 
-from services.disc_files import repoint_playlists, sheet_tracks, sheets_naming
+from services.disc_files import (
+    SHEETS, repoint_playlists, sheet_tracks, sheets_naming, track_names,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -120,7 +124,11 @@ def convert_one_to_chd(
     """
     src = Path(src_path)
     dst = src.with_suffix(".chd")
-    tmp = dst.with_suffix(".chd.part")
+    # PASS-59-379 — a name of this run's own, so two runs on one disc never
+    # write into one file. chdman refuses an output that exists, so the
+    # name is not created ahead (mkstemp would).
+    tmp = dst.with_name(f"{dst.name}.{uuid.uuid4().hex[:12]}.part")
+    legacy_tmp = dst.with_suffix(".chd.part")
 
     result: Dict[str, Any] = {
         "source": str(src),
@@ -142,10 +150,11 @@ def convert_one_to_chd(
         return result
 
     try:
-        # Pass 40.11 — clean any stale tempfile from a prior failed run.
-        if tmp.exists():
+        # Pass 40.11 — clean the fixed-name tempfile a run before
+        # PASS-59-379 may have left behind.
+        if legacy_tmp.exists():
             try:
-                tmp.unlink()
+                legacy_tmp.unlink()
             except OSError:
                 pass
 
@@ -269,6 +278,48 @@ def _safe_under_root(path: Path, root_resolved: Path) -> bool:
 # =============================================================================
 # CONFIGURATION
 # =============================================================================
+
+def find_files_by_suffix(root, suffixes, recursive=True) -> List[Path]:
+    """Files under `root` whose names end in one of `suffixes` (any case),
+    sorted, in one walk of the tree (PASS-59-380: it walked once per
+    suffix). No glob pattern is built from `root`, so a folder named like
+    "[Redump]" is read literally (PASS-59-405). A match that resolves
+    outside `root` through a symlink is dropped."""
+    root = Path(root)
+    root_resolved = root.resolve()
+    wanted = tuple({s.lower() for s in suffixes})
+    found = root.rglob('*') if recursive else root.glob('*')
+    return sorted(p for p in found
+                  if p.name.lower().endswith(wanted)
+                  and _safe_under_root(p, root_resolved) and p.is_file())
+
+
+# The biggest .cue or .gdi read to learn its tracks; a real one is a few KB.
+_SHEET_MAX_BYTES = 1024 * 1024
+
+
+def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
+    """PASS-59-379 — `names` less every track a .cue or .gdi among them
+    names: the sheet stands for its whole disc, so a playlist lists the
+    sheet and a multi-file count counts one disc. `read_text(name)` returns
+    a sheet's text, or None when it cannot be read (its tracks then stay).
+    Names are archive paths with / or \\; the match ignores case."""
+    def key(name):
+        return posixpath.normpath(name.replace('\\', '/')).lower()
+    named = set()
+    for name in names:
+        ext = os.path.splitext(name)[1].lower()
+        if ext not in SHEETS:
+            continue
+        text = read_text(name)
+        if text is None:
+            continue
+        folder = posixpath.dirname(name.replace('\\', '/'))
+        named.update(key(posixpath.join(folder, t.replace('\\', '/')))
+                     for t in track_names(text, ext))
+    return [n for n in names
+            if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
+
 
 @dataclass
 class ROMToolsConfig:
@@ -526,6 +577,8 @@ class ArchiveScanner:
         except Exception as e:
             task.status = "error"
             task.error = str(e)
+            # PASS-59-405 — create_task reaps only a task with an end time.
+            task.end_time = time.time()
             task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
             logger.error(f"Archive scan error: {e}")
         
@@ -534,22 +587,16 @@ class ArchiveScanner:
     
     def _find_archives_filtered(self, root: Path, excluded_paths: List[str], types: List[str]) -> List[Path]:
         """Find all archive files, excluding specified folders"""
-        archives = []
         excluded_lower = [p.lower() for p in excluded_paths]
-        # Pass 41.14.C — resolve once; then drop any rglob result that
-        # leaves the root via a symlink.
-        root_resolved = root.resolve()
-
-        for ext in types:
-            for archive_path in root.rglob(f"*{ext}"):
-                if not _safe_under_root(archive_path, root_resolved):
-                    continue
-                # Check if any parent folder is in excluded list
-                path_parts = [p.lower() for p in archive_path.relative_to(root).parts]
-                if not any(excluded in path_parts for excluded in excluded_lower):
-                    archives.append(archive_path)
-
-        return sorted(archives)
+        archives = []
+        # Pass 41.14.C — find_files_by_suffix drops a match that leaves the
+        # root through a symlink.
+        for archive_path in find_files_by_suffix(root, types):
+            # Check if any parent folder is in excluded list
+            path_parts = [p.lower() for p in archive_path.relative_to(root).parts]
+            if not any(excluded in path_parts for excluded in excluded_lower):
+                archives.append(archive_path)
+        return archives
     
     def _check_archive_issues(self, archive_path: Path, root: Path, modes: Dict[str, bool]) -> List[Dict]:
         """Check an archive for various issues"""
@@ -559,7 +606,7 @@ class ArchiveScanner:
         
         try:
             # Get archive contents
-            contents = self._list_archive_contents(archive_path)
+            contents = self._list_archive_contents(archive_path) or []
 
             # Check for corruption
             if modes.get("corrupted", True):
@@ -584,7 +631,9 @@ class ArchiveScanner:
                                  '.tzx', '.z80', '.sna', '.dsk', '.adf'}
                 
                 rom_files = [f for f in contents if any(f.lower().endswith(ext) for ext in rom_extensions)]
-                
+                rom_files = _drop_sheet_tracks(
+                    rom_files, lambda name: self._read_member_text(archive_path, name))
+
                 if len(rom_files) > 1:
                     issues.append({
                         "type": "multi-file",
@@ -770,7 +819,10 @@ class ArchiveScanner:
                     "error": "A name with * or ? cannot be removed from a .7z safely"}
 
         # Get current contents before deletion for verification
-        contents_before = set(self._list_archive_contents(path))
+        listed = self._list_archive_contents(path)
+        if listed is None:
+            return {"success": False, "error": "The archive could not be read; nothing removed"}
+        contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
         try:
@@ -803,7 +855,12 @@ class ArchiveScanner:
                 logger.debug(f"Command stderr: {result.stderr[:500]}")
             
             # Verify deletion by checking contents after
-            contents_after = set(self._list_archive_contents(path))
+            listed = self._list_archive_contents(path)
+            if listed is None:
+                # PASS-59-405 — an unreadable archive is not an empty one.
+                return {"success": False,
+                        "error": "The archive could not be read again to check what was removed"}
+            contents_after = set(listed)
             actually_removed = contents_before - contents_after
             logger.info(f"Verification: {len(actually_removed)} files were actually removed")
             
@@ -905,6 +962,8 @@ class ArchiveScanner:
         
         # Get archive contents to verify it's a multi-file archive
         contents = self._list_archive_contents(path)
+        if contents is None:
+            return {"success": False, "error": "The archive could not be read"}
         
         # Define ROM file extensions for the M3U (these are the files emulators load)
         rom_extensions = {'.bin', '.iso', '.cue', '.gdi', '.chd', '.cso', '.mds', '.mdf',
@@ -917,6 +976,7 @@ class ArchiveScanner:
         # Find ROM files in the archive
         rom_files = sorted([f for f in contents if any(f.lower().endswith(ext) for ext in rom_extensions)])
         
+        rom_files = _drop_sheet_tracks(rom_files, lambda name: self._read_member_text(path, name))
         if len(rom_files) < 1:
             return {"success": False, "error": "No ROM files found in archive"}
         rom_files, skipped_files = _first_release(rom_files)
@@ -938,11 +998,20 @@ class ArchiveScanner:
         # The folder did not exist (checked above), so it is this call's: any
         # failure before the playlist is written removes it again, or every
         # retry would be refused as "already exists" (PASS-59-249).
+        # PASS-59-379 — made with exist_ok=False before the clean-up can run:
+        # a second run that loses the race stops here, and never removes the
+        # folder the first run is filling.
+        try:
+            extract_folder.parent.mkdir(parents=True, exist_ok=True)
+            extract_folder.mkdir()
+        except FileExistsError:
+            return {"success": False,
+                    "error": f"{extract_folder.name} already exists; move or rename it first"}
+        except OSError as e:
+            return {"success": False, "error": str(e)}
         playlist_written = False
         try:
-            # Create extraction folder if it doesn't exist
-            extract_folder.mkdir(parents=True, exist_ok=True)
-            
+
             # Extract the archive
             if ext == ".zip":
                 cmd = ["unzip", "-o", str(path), "-d", str(extract_folder)]
@@ -984,14 +1053,21 @@ class ArchiveScanner:
                 # Files might be in a nested folder inside the archive
                 # Try to find them
                 # PASS-59-51 — the archive may carry symlink members.
-                extract_resolved = extract_folder.resolve()
-                for rom_ext in rom_extensions:
-                    for found_file in extract_folder.rglob(f"*{rom_ext}"):
-                        if not _safe_under_root(found_file, extract_resolved):
-                            continue
-                        relative_path = found_file.relative_to(path.parent)
-                        m3u_entries.append(str(relative_path))
-                        logger.debug(f"  M3U entry (searched): {relative_path}")
+                found = [str(f.relative_to(extract_folder))
+                         for f in find_files_by_suffix(extract_folder, rom_extensions)]
+
+                def read_extracted(name):
+                    try:
+                        if (extract_folder / name).stat().st_size > _SHEET_MAX_BYTES:
+                            return None
+                        return (extract_folder / name).read_text(
+                            encoding='utf-8', errors='surrogateescape')
+                    except OSError:
+                        return None
+                for name in _drop_sheet_tracks(found, read_extracted):
+                    relative_path = Path(folder_name) / name
+                    m3u_entries.append(relative_path.as_posix())
+                    logger.debug(f"  M3U entry (searched): {relative_path}")
             
             if not m3u_entries:
                 return {"success": False, "error": "Extraction succeeded but no ROM files found in extracted folder"}
@@ -1192,6 +1268,8 @@ class ArchiveScanner:
         except Exception as e:
             task.status = "error"
             task.error = str(e)
+            # PASS-59-405 — create_task reaps only a task with an end time.
+            task.end_time = time.time()
             task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
             logger.error(f"Archive scan error: {e}")
         
@@ -1248,7 +1326,7 @@ class ArchiveScanner:
                     task.logs.append(f"[{self._timestamp()}] ⚠️ CORRUPT: {archive_path.name}")
             
             # List contents
-            contents = self._list_archive_contents(archive_path)
+            contents = self._list_archive_contents(archive_path) or []
             archive_info["contents"] = contents
             
             # Check for multi-disc
@@ -1285,8 +1363,9 @@ class ArchiveScanner:
         except Exception:
             return False
     
-    def _list_archive_contents(self, archive_path: Path) -> List[str]:
-        """List contents of an archive - returns just filenames"""
+    def _list_archive_contents(self, archive_path: Path) -> Optional[List[str]]:
+        """The member names of an archive, or None when it could not be
+        listed (PASS-59-405: an unreadable archive is not an empty one)."""
         ext = self._get_extension(archive_path)
         if ext not in self.ARCHIVE_COMMANDS:
             return []
@@ -1322,7 +1401,33 @@ class ArchiveScanner:
                     return [line.strip() for line in result.stdout.splitlines() if line.strip()]
         except Exception as e:
             logger.debug(f"Error listing archive contents: {e}")
-        return []
+        return None
+
+    def _read_member_text(self, archive_path: Path, member: str) -> Optional[str]:
+        """The text of one small member (a .cue or .gdi), or None when it
+        cannot be read or is over _SHEET_MAX_BYTES (PASS-59-379)."""
+        ext = self._get_extension(Path(archive_path))
+        try:
+            if ext == ".zip":
+                import zipfile
+                with zipfile.ZipFile(archive_path) as zf:
+                    if zf.getinfo(member).file_size > _SHEET_MAX_BYTES:
+                        return None
+                    data = zf.read(member)
+            elif ext in (".7z", ".rar"):
+                # "--" ends the switches, so a name starting "-" is a name.
+                cmd = (["7z", "e", "-so", "--", str(archive_path), member] if ext == ".7z"
+                       else ["unrar", "p", "-inul", "--", str(archive_path), member])
+                proc = subprocess.run(cmd, capture_output=True, timeout=60)
+                if proc.returncode != 0 or len(proc.stdout) > _SHEET_MAX_BYTES:
+                    return None
+                data = proc.stdout
+            else:
+                return None
+        except Exception as e:
+            logger.debug(f"Could not read {member} in {archive_path}: {e}")
+            return None
+        return data.decode('utf-8', errors='surrogateescape')
     
     def _is_multi_disc(self, contents: List[str], archive_path: Path) -> bool:
         """Check if archive contains multi-disc game"""

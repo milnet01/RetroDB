@@ -96,8 +96,12 @@ def clean_title(filename):
 # MAIN SCANNER
 # =============================================================================
 
-def scan_roms():
+def scan_roms(failed=None):
     """Scan ROM directories and add games to database.
+
+    PASS-59-405 — a system folder that fails part-way is logged and the
+    scan goes on; pass a list as `failed` to get a {'folder', 'error'}
+    entry for each, so the caller can say which systems are incomplete.
 
     Resolves rom_path at call time via settings_manager — config.ROM_PATH
     is the hardcoded `""` default and is never mutated at runtime (v3.6.5).
@@ -283,6 +287,8 @@ def scan_roms():
                 
         except Exception as e:
             logger.error(f"Error scanning {folder}: {e}")
+            if failed is not None:
+                failed.append({'folder': folder, 'error': str(e)})
             continue
         
         if rom_count > 0:

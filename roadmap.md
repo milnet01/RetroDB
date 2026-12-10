@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=714 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=716 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10369,6 +10369,38 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** No visible change: the code that checks who may use each page follows the project's own rule, so a later change to one check cannot be undone by the other.
   Kind: fix.
   Source: Batch 19 sweep, 2026-12-09.
+
+- 📋 [PASS-59-715] **Remove the unused ROM tool classes that copy the live routes.**
+  - **Files**: scraper/rom_tools.py (CHDConverter, CHDVerifier,
+    DuplicateFinder, ArchiveScanner.scan with _find_archives,
+    _process_archive and _is_multi_disc), and the tests that call them.
+  - **Now**: no route or job calls them; routes/tools.py runs its own
+    workers for CHD convert and verify and for Duplicate Finder. Batch 20
+    changed the live paths (one walk, size-first hashing, cue discs by
+    their tracks); the copies kept the old behaviour, so a reader can fix
+    the wrong one.
+  - **Fix**: delete them; keep convert_one_to_chd, which the route uses.
+    Point tests/test_pass59_119_rom_tools.py's walk test at
+    find_files_by_suffix, and tests/test_pass40_9_16_security.py's
+    CHDConverter checks at the route.
+  **Layman:** No visible change: old copies of the ROM tools that nothing runs are removed, so a later fix lands in the code that really runs.
+  Kind: refactor.
+  Source: Batch 20 sweep, 2026-12-10.
+
+- 📋 [PASS-59-716] **The ROM Tools tab strip no longer widens the page on a phone.**
+  - **Seen**: at 375 px the Archive Scanner page is 603 px wide
+    (document.documentElement.scrollWidth, headless Chrome on :5001,
+    2026-12-10). The overflow is the .tool-tab links of the ROM Tools
+    tab strip, which run past the right edge; the other pages checked
+    (Dashboard, Analytics, ROM Tools settings, Duplicate Finder, Systems)
+    stay at 375 px.
+  - **Rule**: .claude/rules/frontend.md, "Pinned bars on a phone": a tab
+    strip becomes one row that swipes sideways inside its own box, listed
+    in layout/responsive.css; the page itself must not scroll sideways.
+  - **Check**: every ROM tool page that shows the strip, at 375 px.
+  **Layman:** On a phone the ROM Tools pages fit the screen; the row of tool tabs swipes sideways instead of pushing the page wider.
+  Kind: fix.
+  Source: Batch 20 phone walk, 2026-12-10.
 
 ## 4.0.x — Fixes and new features for the web version
 

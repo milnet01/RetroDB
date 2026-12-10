@@ -152,8 +152,10 @@ def test_scan_skips_files_reached_through_an_escaping_symlink(
 
 def test_extracted_folder_walk_is_guarded():
     src = read_source('scraper/rom_tools.py')
-    walk = src.index('extract_folder.rglob(')
-    assert '_safe_under_root(' in src[walk:walk + 300]
+    # Batch 20 — the walk goes through find_files_by_suffix, which holds the guard.
+    assert 'find_files_by_suffix(extract_folder' in src
+    helper = src.index('def find_files_by_suffix(')
+    assert '_safe_under_root(' in src[helper:src.index('\ndef ', helper + 1)]
 
 
 # --- PASS-59-56: a worker that hits an error ends its task, never hangs it ---

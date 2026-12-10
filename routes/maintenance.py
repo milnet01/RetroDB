@@ -76,15 +76,21 @@ def api_scan():
     to set it." instead of a misleading green "scan complete, 0 new games"
     toast (the previous behaviour, caused by an empty config.ROM_PATH).
     """
+    failed = []
     try:
         from scraper.scan_roms import scan_roms
-        new_games = scan_roms()
+        new_games = scan_roms(failed=failed)
     except RomPathNotConfigured as exc:
         return error(str(exc), 400)
 
     if new_games:
         invalidate_analytics_cache()
-    return success(new_games=new_games, message=f'Found {new_games} new games')
+    message = f'Found {new_games} new games'
+    if failed:
+        # PASS-59-405 — say which systems the scan could not finish.
+        message += '. ' + _('Could not finish scanning: %(folders)s',
+                            folders=', '.join(f['folder'] for f in failed))
+    return success(new_games=new_games, failed_folders=failed, message=message)
 
 
 @bp.route('/api/clean-missing-roms', methods=['POST'])
