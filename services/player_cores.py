@@ -490,6 +490,21 @@ def info_file(core_path) -> Optional[Path]:
     return None
 
 
+_info_tried = False
+
+
+def fetch_info_once() -> bool:
+    """fetch_info at most once a run while the files are missing: for a
+    check a page makes, which must not wait on the network at every load."""
+    global _info_tried
+    if any(info_dir().glob('*.info')):
+        return True
+    if _info_tried:
+        return False
+    _info_tried = True
+    return fetch_info()
+
+
 def fetch_info() -> bool:
     """Download the buildbot's .info files once, keeping only those. True
     when they are there; a failure is logged and tried again next time."""

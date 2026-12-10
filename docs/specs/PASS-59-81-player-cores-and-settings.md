@@ -226,8 +226,8 @@ def install(core: str) -> Path
 
 - the player's `system_emulators` row for the system exists with
   `retroarch_core = core_file_name(core)`;
-- it is made the default only when the system has no default row that
-  resolves (PASS-59-91 §4.3's test), and then every other row for the
+- it is made the default only when the row Play picks there (the default
+  row, else the lowest-id row) does not resolve (PASS-59-91 §4.3), and then every other row for the
   system gets `is_default = 0` (PASS-59-64 §4.4);
 - `<profile>/settings/system/<folder>.cfg` is written (§4.6).
 

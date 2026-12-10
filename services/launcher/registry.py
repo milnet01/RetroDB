@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable, Optional
 
 from services.launcher.base import LaunchHandle
@@ -28,13 +28,14 @@ class ProcessEntry:
                                  # importing subprocess just for an annotation
     exit_time: Optional[float] = None
     stderr_tail: str = ''        # set by LocalLauncher's stderr reader at EOF
-    term_sent_at: Optional[float] = None  # first SIGTERM; kill() sends one
+    term_sent_at: Optional[float] = None  # first SIGTERM (monotonic); kill() sends one
     drain: Optional[threading.Thread] = None  # that stderr reader
     on_exit: Optional[Callable[[], None]] = None  # LaunchContext.on_exit
     quit_port: Optional[int] = None  # LaunchContext.quit_port
     command_port: Optional[int] = None  # LaunchContext.command_port
     user_id: Optional[int] = None    # LaunchContext.user_id
     save_check: Optional[Callable[[], bool]] = None  # LaunchContext.save_check
+    exit_done: threading.Event = field(default_factory=threading.Event)  # on_exit finished
 
 
 class ProcessRegistry:

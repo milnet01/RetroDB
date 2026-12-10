@@ -932,6 +932,24 @@
   - type: fix
     label: "מציג היומנים פותח יומן עם תו פגום במקום לומר שהוא חסר, מציג רק את הסוף של יומן גדול מאוד, וכבר לא מציג את שמות התיקיות של השרת כשאי אפשר לקרוא יומן. ניקוי יומנים ישנים רושם את אלה שלא ניתן היה למחוק. זמני הגיבוי בדף ההגדרות מוצגים עכשיו באזור הזמן שלך"
     en: "The log viewer opens a log with a damaged character instead of calling it missing, shows only the end of a very large log, and no longer shows the server's folder names when a log cannot be read. Clearing old logs records any it could not delete. Backup times on the Settings page now show in your own time zone"
+  - type: fix
+    label: "צ'יטים נמצאים עכשיו גם למשחקים ששמם מתחיל ב-\"The\", כמו The Lion King, שרשימות הצ'יטים שלו נקראות \"Lion King, The\""
+    en: "Cheats are now found for games whose name starts with \"The\", such as The Lion King, whose cheat lists are named \"Lion King, The\""
+  - type: fix
+    label: "RetroArch נייד משחק עכשיו בלי שתגדיר ידנית את תיקיית הליבות שלו: RetroDB מוצא את הליבות בתיקייה שההגדרות של RetroArch עצמו מציינות, וזיהוי אוטומטי מציע את התיקייה הזו. סקריפט ההפעלה של אמולטור נייד מותאם לתוכנה שלו עצמו, ולא לתוכנה של אמולטור אחר באותה תיקייה, וזיהוי אוטומטי כבר לא מעביר קונסולה מהאמולטור ש\"שחק\" כבר משתמש בו"
+    en: "A portable RetroArch now plays without setting its cores folder by hand: RetroDB finds its cores in the folder its own settings name, and Auto-detect offers that folder. A portable emulator's launcher script is paired with its own program, not another emulator's in the same folder, and Auto-detect no longer moves a console away from the emulator Play already uses"
+  - type: fix
+    label: "דף האמולטורים מציג עכשיו את קובצי ה-BIOS שחסרים לנגן המובנה"
+    en: "The Emulators page now lists the BIOS files the built-in player is missing"
+  - type: fix
+    label: "לחיצה על \"שחק\" ממש כשמשחק נסגר ממתינה עכשיו עד שהמשחק הקודם מסיים לסדר אחריו, ושינוי שעון בזמן שמשחק נסגר כבר לא קוטע אותו לפני השמירה. המפעיל בלחיצה אחת מזהה שרת שלא עולה, כבר לא מפעיל עותק שני כשהשרת עונה בשגיאה, ומשאיר את השרת רץ כשהטרמינל שלו נסגר. start.bat מוצא עכשיו Python שמותקן בשם python3, ומפעיל התפריט העצמאי עובד מתיקייה ששמה כולל רווח"
+    en: "Pressing Play just as a game closes now waits for the old game to finish tidying up, and a clock change while a game closes no longer cuts it off before it saves. The one-click launcher notices a server that fails to start, no longer starts a second copy when the server answers with an error, and keeps the server running when its terminal is closed. start.bat now finds Python installed as python3, and the standalone menu launcher works from a folder with a space in its name"
+  - type: performance
+    label: "סריקת ספרייה כבר לא חוסמת הפעלות משחק ועריכות עד שהיא מסתיימת: היא שומרת אחרי כל קונסולה. דוחות השמות בודקים כל קונסולה פעם אחת במקום פעם לכל משחק, ובדיקות כפתור \"שחק\" מפעילות אמולטור Flatpak פעם אחת במקום פעמיים"
+    en: "A library scan no longer blocks play sessions and edits until it finishes: it saves after each console. The naming reports look up each console once instead of once per game, and the Play button checks start a Flatpak emulator once instead of twice"
+  - type: improvement
+    label: "מילוי AI במשחק בודד אפשרי עכשיו עד 30 פעמים בשעה, כי כל שימוש הוא בקשת AI בתשלום; מילוי AI המוני הוא הדרך למלא משחקים רבים"
+    en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

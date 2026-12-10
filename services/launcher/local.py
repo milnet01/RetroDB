@@ -40,6 +40,9 @@ logger = logging.getLogger(__name__)
 
 _STDERR_TAIL_BYTES = 4096
 _DRAIN_JOIN_S = 0.5
+# How long a second exit watcher waits for the first one's on_exit. Bounded,
+# so a hung clean-up cannot hang every status poll with it.
+_ON_EXIT_WAIT_S = 30.0
 
 
 class LocalLauncher:
@@ -100,14 +103,16 @@ class LocalLauncher:
             with self._term_lock:
                 first = entry.term_sent_at is None
                 if first:
-                    entry.term_sent_at = time.time()
+                    # Steady clock: a time sync stepping the wall clock
+                    # forward must not end the grace and kill the save.
+                    entry.term_sent_at = time.monotonic()
                     self._ask_to_quit(entry)
             deadline = entry.term_sent_at + timeout_s
             resend_at = entry.term_sent_at + 1.0
-            while time.time() < deadline and proc.poll() is None:
+            while time.monotonic() < deadline and proc.poll() is None:
                 # The player drops a QUIT that lands as its menu opens or
                 # closes, so a still-running one gets one more (§4.6).
-                if first and entry.quit_port and resend_at and time.time() >= resend_at:
+                if first and entry.quit_port and resend_at and time.monotonic() >= resend_at:
                     resend_at = None
                     send_quit(entry.quit_port)
                 time.sleep(0.1)
@@ -173,14 +178,19 @@ class LocalLauncher:
     def _mark_exited(self, entry: ProcessEntry, exit_time: float) -> None:
         """Mark an entry exited; the one call that does runs its on_exit,
         synchronously, so it has finished before the next launch resolves
-        (PASS-59-64 §4.5). A failing hook is logged, never raised."""
+        (PASS-59-64 §4.5). Every other caller waits for that hook, since a
+        status poll can be the one that won while Play waits behind it
+        (PASS-59-446). A failing hook is logged, never raised."""
         if not self._registry.mark_exited(entry.handle.token, exit_time=exit_time):
+            entry.exit_done.wait(timeout=_ON_EXIT_WAIT_S)
             return
-        if entry.on_exit is not None:
-            try:
+        try:
+            if entry.on_exit is not None:
                 entry.on_exit()
-            except Exception:
-                logger.exception("post-exit hook failed for %s", entry.handle.token)
+        except Exception:
+            logger.exception("post-exit hook failed for %s", entry.handle.token)
+        finally:
+            entry.exit_done.set()
 
     def _status_from_entry(self, entry: ProcessEntry) -> LaunchStatus:
         rc = entry.proc.poll()

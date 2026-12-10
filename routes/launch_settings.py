@@ -19,7 +19,7 @@ from services.auth import login_required, admin_required
 from services.database import query, execute
 from services.emulator_adapters import (ADAPTERS, app_program, find_data_dir,
                                        program_kinds)
-from services.launch_resolver import _mapping_resolves
+from services.launch_resolver import _cfg_cores_dir, _mapping_resolves, _pick_mapping
 from settings_manager import default_scan_paths, get_setting
 
 logger = logging.getLogger(__name__)
@@ -65,7 +65,12 @@ def _probe_retroarch_binary() -> str:
     return shutil.which('retroarch') or ''
 
 
-def _probe_cores_dir() -> str:
+def _probe_cores_dir(binary: str = '') -> str:
+    """The cores folder the RetroArch's own retroarch.cfg names (a portable
+    AppImage keeps its own, PASS-59-407), else the first of the usual places."""
+    own = _cfg_cores_dir(binary)
+    if own and Path(own).is_dir():
+        return own
     for cand in _cores_chain():
         if Path(cand).is_dir():
             return cand
@@ -113,7 +118,7 @@ def api_retroarch_detect():
     the response shows the suggestion; the UI then PUTs to the existing
     settings endpoint to save."""
     binary = _probe_retroarch_binary()
-    cores = _probe_cores_dir()
+    cores = _probe_cores_dir(get_setting('retroarch_binary', '') or binary)
     do_validate = request.args.get('validate') == 'true'
     return success(
         binary=_validate_binary(binary) if do_validate else {'path': binary},
@@ -247,23 +252,18 @@ def _detect_emulators(roots) -> dict:
 
 def _wire_systems(emulator_id, system_ids) -> None:
     """Map the emulator to each system, keeping any existing row's core and
-    extra args.  It becomes a system's default only when that system has no
-    default or its default does not resolve (§4.3, §3.8)."""
+    extra args.  It becomes a system's default unless another emulator that
+    resolves is the one Play picks there: the default row, else the lowest-id
+    row, as _pick_mapping and player_cores.map_system decide (§4.3, §3.8)."""
     for system_id in system_ids:
         execute("""
             INSERT INTO system_emulators (system_id, emulator_id, is_default)
             VALUES (?, ?, 0)
             ON CONFLICT(system_id, emulator_id) DO NOTHING
         """, (system_id, emulator_id))
-        current = query("""
-            SELECT * FROM system_emulators
-            WHERE system_id = ? AND is_default = 1 ORDER BY id LIMIT 1
-        """, (system_id,), one=True)
-        if current:
-            emu = query("SELECT * FROM emulators WHERE id = ?",
-                        (current['emulator_id'],), one=True)
-            if _mapping_resolves(emu, current):
-                continue
+        emu, current = _pick_mapping(system_id, None)
+        if emu and emu['id'] != emulator_id and _mapping_resolves(emu, current):
+            continue
         execute("UPDATE system_emulators SET is_default = (emulator_id = ?) "
                 "WHERE system_id = ?", (emulator_id, system_id))
 

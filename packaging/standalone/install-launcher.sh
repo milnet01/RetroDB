@@ -24,8 +24,36 @@ for required in "$TEMPLATE" "$BINARY" "$ICON"; do
     fi
 done
 
+# One Exec argument, written as scripts/install_launcher.py writes it (Desktop
+# Entry spec, "The Exec key"): % doubled; a path holding a space or another
+# reserved character is quoted, with \ " ` $ backslash-escaped inside the
+# quotes and every backslash then doubled by the key file's own escaping.
+EXEC_RESERVED=$' \t\n"\'\\><~|&;$*?#()`'
+exec_arg() {
+    local s=$1 out='' c i quote=''
+    for ((i = 0; i < ${#s}; i++)); do
+        c=${s:i:1}
+        [[ $EXEC_RESERVED == *"$c"* ]] && quote=1
+        # shellcheck disable=SC1003  # '\\' is meant: backslashes, not a quote
+        case $c in
+            %) out+='%%' ;;
+            \\) out+='\\\\' ;;
+            '"' | '`' | '$') out+='\\'"$c" ;;
+            *) out+=$c ;;
+        esac
+    done
+    if [[ $quote ]]; then printf '"%s"' "$out"; else printf '%s' "$out"; fi
+}
+
 mkdir -p "$DEST_DIR"
-sed -e "s|__EXEC__|$BINARY|" -e "s|__ICON__|$ICON|" "$TEMPLATE" > "$DEST"
+# awk's index/substr, not sed: a path holding & | or \ is copied as it is.
+EXEC_VALUE=$(exec_arg "$BINARY") ICON_VALUE=$ICON awk '
+    function put(line, key, val,   i) {
+        i = index(line, key)
+        return i ? substr(line, 1, i - 1) val substr(line, i + length(key)) : line
+    }
+    { print put(put($0, "__EXEC__", ENVIRON["EXEC_VALUE"]), "__ICON__", ENVIRON["ICON_VALUE"]) }
+' "$TEMPLATE" > "$DEST"
 chmod 644 "$DEST"
 
 if command -v update-desktop-database >/dev/null 2>&1; then

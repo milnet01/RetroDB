@@ -466,7 +466,7 @@ def _rate_limit(endpoint, spec):
 
 if limiter:
     # Expensive AI/scraping endpoints
-    _rate_limit('games_ai.api_game_ai_fill', "10 per minute")
+    _rate_limit('games_ai.api_game_ai_fill', "10 per minute;30 per hour")
     _rate_limit('versions.api_versions_ai_summary', "10 per minute")
     _rate_limit('ai_fill_bulk.api_ai_fill_bulk_run', "5 per minute")
     _rate_limit('bulk_scrape.api_bulk_scrape_job_start', "5 per minute")
@@ -482,9 +482,9 @@ if limiter:
     _rate_limit('settings.api_backup', "3 per minute")
 
     # Pass 25.9 — rate-limit additional expensive endpoints: HLTB 60/hr,
-    # museum generate 20/hr, trophy refresh 10/hr. Single-game AI Fill
-    # (games_ai.api_game_ai_fill) has only the 10-per-minute rule above,
-    # up to 600 calls an hour; it has no hourly cap.
+    # museum generate 20/hr, trophy refresh 10/hr. Single-game AI Fill also
+    # stops at 30 an hour above, each call a paid AI request (PASS-59-720,
+    # user 2026-12-10); bulk AI Fill is the way to fill many games.
     _rate_limit('games_hltb.api_hltb_lookup', "60 per hour")
     _rate_limit('games_hltb.api_hltb_search', "60 per hour")
     _rate_limit('games_hltb.api_hltb_bulk_start', "5 per hour")

@@ -47,15 +47,22 @@ def _xdg(var, default):
 
 def appimage_for(binary: Path) -> Optional[Path]:
     """The AppImage a binary runs: itself, or the one beside a launcher
-    script such as `*-portable.sh` (§4.1)."""
+    script such as `*-portable.sh` (§4.1): the one named like the script,
+    else the only one there. None when several are there and none is named
+    like it, rather than another emulator's."""
     if binary.name.lower().endswith('.appimage'):
         return binary
     if binary.name.endswith('.sh'):
         try:
-            return next((p for p in sorted(binary.parent.iterdir())
-                         if p.name.lower().endswith('.appimage')), None)
+            found = sorted(p for p in binary.parent.iterdir()
+                           if p.name.lower().endswith('.appimage'))
         except OSError:
             return None
+        base = binary.stem.lower().removesuffix('-portable')
+        named = [p for p in found if p.name.lower().startswith(base)]
+        if len(named) == 1:
+            return named[0]
+        return found[0] if len(found) == 1 else None
     return None
 
 
@@ -229,15 +236,11 @@ def _retroarch_bios(binary, data_dir, sys_emu):
     if not system_dir or system_dir == 'default':
         return dict(_UNKNOWN)
     system_dir = retroarch_path(system_dir, home)
-    from services import player_cores
-    info_path = player_cores.info_file(core_file(sys_emu['retroarch_core']))
+    from services import player_bios, player_cores
+    info_path = player_cores.info_file(core_file(sys_emu['retroarch_core'], str(binary)))
     if info_path is None:
         return dict(_UNKNOWN)
-    info = _cfg(info_path)
-    required = [info[f'firmware{i}_path']
-                for i in range(int(info.get('firmware_count') or 0))
-                if info.get(f'firmware{i}_path')
-                and info.get(f'firmware{i}_opt', 'false') == 'false']
+    required = player_bios.firmware(_cfg(info_path), optional=False)
     missing = [f for f in required if not (Path(system_dir) / f).is_file()]
     return _status(missing, required)
 
@@ -331,20 +334,39 @@ def bios_status(emu_row, sys_emu_row) -> dict:
     """{"state": "ok" | "missing" | "unknown", "missing": [str], "checked": [str]}.
     Unknown when there is no rule, no binary, no data dir a rule needs, or a
     file cannot be read (§4.4, §6). Never blocks a launch."""
+    is_player = bool(dict(emu_row or {}).get('is_player'))
     adapter = adapter_for(emu_row)
-    if not adapter or not adapter.bios:
+    if not is_player and (not adapter or not adapter.bios):
         return dict(_UNKNOWN)
     try:
+        if is_player:
+            return _player_bios(sys_emu_row)
         binary = Path(_resolve_binary(emu_row, sys_emu_row))
         data_dir = find_data_dir(adapter, binary)
         if adapter.data_marker and data_dir is None:
             return dict(_UNKNOWN)
-        status = adapter.bios(binary, data_dir, sys_emu_row)
-        if status.get('state') == 'missing' and dict(emu_row).get('is_player'):
-            status = _with_bios_folder(status)
-        return status
+        return adapter.bios(binary, data_dir, sys_emu_row)
     except (LaunchResolutionError, OSError, configparser.Error, ValueError):
         return dict(_UNKNOWN)
+
+
+def _player_bios(sys_emu) -> dict:
+    """The built-in player's check (PASS-59-667), which has no adapter: the
+    files its core's .info cannot run without, in the user's RetroArch
+    system folder its launches read, or in the BIOS folder."""
+    if not sys_emu or not sys_emu.get('retroarch_core'):
+        return dict(_UNKNOWN)
+    from services import player, player_bios, player_cores
+    core = player.core_file(sys_emu['retroarch_core'])
+    info_path = player_cores.info_file(core)
+    if info_path is None and player_cores.fetch_info_once():
+        info_path = player_cores.info_file(core)
+    if info_path is None:
+        return dict(_UNKNOWN)
+    required = player_bios.firmware(_cfg(info_path), optional=False)
+    system_dir = Path(player._user_system_dir())
+    missing = [f for f in required if not (system_dir / f).is_file()]
+    return _with_bios_folder(_status(missing, required))
 
 
 def _with_bios_folder(status: dict) -> dict:

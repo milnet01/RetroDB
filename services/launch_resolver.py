@@ -234,11 +234,35 @@ def _default_cores_dir() -> str:
     return str(Path('~/.config/retroarch/cores/').expanduser())
 
 
-def core_file(retroarch_core: str) -> Path:
+def _cfg_cores_dir(binary) -> str:
+    """The cores folder a RetroArch's own retroarch.cfg names, read against
+    its home: a portable AppImage's own, else ~. '' when it names none."""
+    if not binary:
+        return ''
+    # Imported here: emulator_adapters imports this module at load time.
+    from services.emulator_adapters import _cfg, retroarch_cfg, retroarch_path
+    try:
+        found = retroarch_cfg(binary)
+        value = _cfg(found[1]).get('libretro_directory', '') if found else ''
+    except OSError:
+        return ''
+    # ":/cores" is RetroArch's own folder, unknown from here; a folder that is
+    # not there would hide every Play button, so the default is tried then.
+    if not value or value == 'default' or value.startswith(':'):
+        return ''
+    folder = retroarch_path(value, found[0])
+    return folder if Path(folder).expanduser().is_dir() else ''
+
+
+def core_file(retroarch_core: str, binary: Optional[str] = None) -> Path:
     """Where a RetroArch core file lives: the `retroarch_cores_dir` setting,
-    else RetroArch's default cores folder. The launch, the Play button's
-    check and the BIOS check all find a core here."""
-    cores_dir = get_setting('retroarch_cores_dir', '') or _default_cores_dir()
+    else the folder the RetroArch's own retroarch.cfg names (`binary`, else
+    the `retroarch_binary` setting), else RetroArch's default cores folder.
+    The launch, the Play button's check and the BIOS check all find a core
+    here."""
+    cores_dir = (get_setting('retroarch_cores_dir', '')
+                 or _cfg_cores_dir(binary or get_setting('retroarch_binary', ''))
+                 or _default_cores_dir())
     return Path(cores_dir).expanduser() / retroarch_core
 
 
@@ -348,7 +372,7 @@ def _mapping_resolves(emu, sys_emu) -> bool:
     if emu.get('is_retroarch'):
         if not sys_emu or not sys_emu.get('retroarch_core'):
             return False
-        return core_file(sys_emu['retroarch_core']).exists()
+        return core_file(sys_emu['retroarch_core'], binary_str).exists()
     return True
 
 
@@ -379,13 +403,16 @@ def _player_serves(system_id, achievements=False):
     return emu, sys_emu
 
 
-def pick_launch_mapping(system_id, emulator_override_id, system_name='', achievements=False):
+def pick_launch_mapping(system_id, emulator_override_id, system_name='', achievements=False,
+                        resolves=None):
     """_pick_mapping, with the player standing in where the game has no
     override and the system's default does not resolve (PASS-59-81 §3.7,
     §4.5). On an achievements-only system (the arcade folders) a game with
     `achievements` and no override goes to the player first, as
     RetroAchievements supports FBNeo there and not MAME (PASS-59-318). The
-    player's system row may be None until a core is installed."""
+    player's system row may be None until a core is installed. `resolves`
+    stands in for _mapping_resolves, for a caller that keeps its answers."""
+    resolves = resolves or _mapping_resolves
     if (achievements and not emulator_override_id
             and player_cores.achievements_only(_system_folder(system_id))):
         found = _player_serves(system_id, achievements=True)
@@ -398,7 +425,7 @@ def pick_launch_mapping(system_id, emulator_override_id, system_name='', achieve
         if found:
             return found
         raise
-    if emulator_override_id or (emu and emu.get('is_player')) or _mapping_resolves(emu, sys_emu):
+    if emulator_override_id or (emu and emu.get('is_player')) or resolves(emu, sys_emu):
         return emu, sys_emu
     return _player_serves(system_id, achievements) or (emu, sys_emu)
 
@@ -511,20 +538,29 @@ def rom_problem_checker():
 def launch_checker():
     """Return can_launch(system_id, emulator_override_id, achievements) ->
     bool for one request, resolving each distinct combination once
-    (PASS-59-91 §4.5). The caller checks the launch permission."""
+    (PASS-59-91 §4.5), and each mapping once: for a Flatpak that starts
+    `flatpak info` (PASS-59-406). The caller checks the launch permission."""
     cache = {}
+    resolved = {}
+
+    def resolves(emu, sys_emu):
+        key = ((emu or {}).get('id'), (sys_emu or {}).get('id'))
+        if key not in resolved:
+            resolved[key] = _mapping_resolves(emu, sys_emu)
+        return resolved[key]
 
     def can_launch(system_id, emulator_override_id, achievements=False):
         key = (system_id, emulator_override_id, bool(achievements))
         if key not in cache:
             try:
                 emu, sys_emu = pick_launch_mapping(system_id, emulator_override_id,
-                                                   achievements=achievements)
+                                                   achievements=achievements,
+                                                   resolves=resolves)
                 if emu and emu.get('is_player') and not sys_emu:
                     cache[key] = (_player_serves(system_id, achievements) is not None
                                   and player_cores.can_serve(_system_folder(system_id)))
                 else:
-                    cache[key] = _mapping_resolves(emu, sys_emu)
+                    cache[key] = resolves(emu, sys_emu)
             except LaunchResolutionError:
                 cache[key] = False
         return cache[key]
@@ -669,7 +705,7 @@ def resolve_launch_context(game_id: int) -> LaunchContext:
             raise LaunchResolutionError(
                 _('RetroArch is chosen for system %(system)s, but no RetroArch core is set for it',
                   system=repr(game['system_name'])))
-        core_path_obj = core_file(sys_emu['retroarch_core'])
+        core_path_obj = core_file(sys_emu['retroarch_core'], binary_str)
         if not core_path_obj.exists():
             raise LaunchResolutionError(
                 _('RetroArch core not found: %(path)s', path=core_path_obj))

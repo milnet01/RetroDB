@@ -15,12 +15,13 @@ echo   RetroDB - Retro Gaming ROM Library Manager
 echo ========================================================
 echo.
 
-REM Check Python
+REM Check Python. Inside the block below, "if errorlevel 1" is read as it
+REM runs; the percent form is read with the whole block, before python3 ran.
 echo Checking Python installation...
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     python3 --version >nul 2>&1
-    if %errorlevel% neq 0 (
+    if errorlevel 1 (
         echo ERROR: Python not found! Please install Python 3.12+ from python.org
         pause
         exit /b 1

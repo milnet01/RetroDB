@@ -932,6 +932,24 @@
   - type: fix
     label: "日志查看器会打开含有损坏字符的日志，而不是说它不存在；对于特别大的日志只显示末尾；日志无法读取时也不再显示服务器的文件夹名称。清理旧日志时会记录无法删除的日志。设置页面上的备份时间现在按你自己的时区显示"
     en: "The log viewer opens a log with a damaged character instead of calling it missing, shows only the end of a very large log, and no longer shows the server's folder names when a log cannot be read. Clearing old logs records any it could not delete. Backup times on the Settings page now show in your own time zone"
+  - type: fix
+    label: "现在能为名称以“The”开头的游戏找到金手指，例如 The Lion King，其金手指列表名为“Lion King, The”"
+    en: "Cheats are now found for games whose name starts with \"The\", such as The Lion King, whose cheat lists are named \"Lion King, The\""
+  - type: fix
+    label: "便携版 RetroArch 现在无需手动设置核心文件夹即可游玩：RetroDB 会在其自身设置所指的文件夹中找到核心，自动检测也会提供该文件夹。便携模拟器的启动脚本会与它自己的程序配对，而不是同一文件夹中其他模拟器的程序，自动检测也不再把主机从游玩正在使用的模拟器上换走"
+    en: "A portable RetroArch now plays without setting its cores folder by hand: RetroDB finds its cores in the folder its own settings name, and Auto-detect offers that folder. A portable emulator's launcher script is paired with its own program, not another emulator's in the same folder, and Auto-detect no longer moves a console away from the emulator Play already uses"
+  - type: fix
+    label: "模拟器页面现在会列出内置播放器缺少的 BIOS 文件"
+    en: "The Emulators page now lists the BIOS files the built-in player is missing"
+  - type: fix
+    label: "在游戏关闭的瞬间按下游玩，现在会等旧游戏收尾完毕；游戏关闭时调整时钟也不再使其在保存前被中断。一键启动器会发现无法启动的服务器，在服务器以错误应答时不再启动第二个副本，并在其终端关闭后让服务器继续运行。start.bat 现在能找到以 python3 安装的 Python，独立菜单启动器也能在名称含空格的文件夹中运行"
+    en: "Pressing Play just as a game closes now waits for the old game to finish tidying up, and a clock change while a game closes no longer cuts it off before it saves. The one-click launcher notices a server that fails to start, no longer starts a second copy when the server answers with an error, and keeps the server running when its terminal is closed. start.bat now finds Python installed as python3, and the standalone menu launcher works from a folder with a space in its name"
+  - type: performance
+    label: "库扫描不再阻塞游玩会话和编辑直到结束：它会在每个主机之后保存。命名报告对每个主机只查询一次，而不是每个游戏一次；游玩按钮的检查对 Flatpak 模拟器只启动一次，而不是两次"
+    en: "A library scan no longer blocks play sessions and edits until it finishes: it saves after each console. The naming reports look up each console once instead of once per game, and the Play button checks start a Flatpak emulator once instead of twice"
+  - type: improvement
+    label: "对单个游戏使用 AI 填充现在每小时最多 30 次，因为每次使用都是一次付费的 AI 请求；要填充许多游戏，请使用批量 AI 填充"
+    en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

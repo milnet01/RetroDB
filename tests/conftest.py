@@ -131,6 +131,14 @@ def _no_real_cheats_or_player_profile(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_core_information_download(monkeypatch):
+    """The player's BIOS check fetches core information once a run
+    (PASS-59-667); a test reaching it must not go to the network."""
+    from services import player_cores
+    monkeypatch.setattr(player_cores, '_info_tried', True)
+
+
+@pytest.fixture(autouse=True)
 def _no_service_limits_between_tests():
     """A stop or pace in one test must not reach the next, or slow the suite."""
     from scraper import service_limits

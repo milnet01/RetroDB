@@ -795,10 +795,16 @@ def _ungrouped_patches(text) -> bool:
 # Which list belongs to a game (§4.4)
 # -----------------------------------------------------------------------------
 
+# "Lion King, The" or "Legend of Zelda, The - A Link to the Past", as
+# No-Intro and the cheat packs write a title that starts with "The".
+_MOVED_THE = re.compile(r'^(.+?),\s*the(?=\s*(?:[-:]|$))', re.IGNORECASE)
+
+
 def normalise(name) -> str:
-    """Drop every (...) and [...] group, lowercase, one space per run of
-    anything that is not a letter or digit."""
-    return re.sub(r'[\W_]+', ' ', _GROUPS.sub(' ', name).lower()).strip()
+    """Drop every (...) and [...] group, move a trailing ", The" to the front,
+    lowercase, one space per run of anything that is not a letter or digit."""
+    name = _MOVED_THE.sub(r'the \1', _GROUPS.sub(' ', name).strip())
+    return re.sub(r'[\W_]+', ' ', name.lower()).strip()
 
 
 def _tags(name) -> set:

@@ -39,6 +39,18 @@ def _get_rom_path():
     empty base path regardless of user settings."""
     return settings_manager.get_effective_path('rom_path', config.ROM_PATH)
 
+
+def _system_types():
+    """get_system_type for one report's many games: one query per console,
+    not one per game (PASS-59-406)."""
+    seen = {}
+
+    def type_of(system):
+        if system not in seen:
+            seen[system] = get_system_type(system)
+        return seen[system]
+    return type_of
+
 # =============================================================================
 # CONSTANTS - ROM Naming Standards
 # =============================================================================
@@ -99,6 +111,7 @@ def api_reports_naming_check():
     # Read once, not once per game.
     article_placement = settings_manager.get_setting('article_placement', 'beginning')
     naming_settings = settings_manager.get_setting('naming_convention', {})
+    system_type_of = _system_types()
 
     for game in games:
         game_id = game['id']
@@ -144,7 +157,7 @@ def api_reports_naming_check():
             if re.search(r'^(The|An|A)\s+(?![.\-])', name_without_ext, re.IGNORECASE):
                 found_issues.append('moved-article')
         
-        system_type = get_system_type(system)
+        system_type = system_type_of(system)
         system_name = game['system_name'] or ''
         developer = game['developer'] or ''
         genre = game['genre'] or ''
@@ -279,6 +292,7 @@ def api_reports_name_mismatch():
 
     # Read once, not once per game.
     naming_settings = settings_manager.get_setting('naming_convention', {})
+    system_type_of = _system_types()
 
     for game in games:
         game_id = game['id']
@@ -333,7 +347,7 @@ def api_reports_name_mismatch():
         developer = game['developer'] or ''
         genre = game['genre'] or ''
         system_name = game['system_name'] or ''
-        system_type = get_system_type(system)
+        system_type = system_type_of(system)
 
         # Load user's naming convention for this system type
         tags = naming_settings.get(system_type, ['region'])

@@ -183,9 +183,11 @@ it at once, with `apply=true`.
 
 For each system in a suggestion's `systems`, `apply` upserts the
 `system_emulators` row for that emulator, with `retroarch_core` and
-`extra_args` left as they are. It makes the row the default only when the
-system has no default row, or its default row does not resolve. Making a row
-default clears the others, as
+`extra_args` left as they are. It makes the row the default unless another
+emulator that resolves is the one Play picks there: the system's default
+row, else its lowest-id row (`_pick_mapping`'s rule, which
+`player_cores.map_system` uses too, PASS-59-407). Making a row default
+clears the others, as
 `routes/emulators.py::api_map_system_emulator` already does.
 
 **A mapping resolves** when its emulator is enabled, `_resolve_binary`
@@ -225,14 +227,19 @@ def bios_status(emu_row, sys_emu_row) -> dict
 | DuckStation | `settings.ini` `[BIOS] SearchDirectory`, relative to the data dir; default `<data>/bios` | the directory holds a file of exactly 524288 bytes |
 | PCSX2 | `inis/PCSX2.ini` `[Folders] Bios`, relative to the data dir, joined with `[Filenames] BIOS` | that file exists |
 | RPCS3 | `<data>/dev_flash/vsh/module/vsh.self` | it exists (firmware installed) |
+| RetroDB's player | the core's `.info` (`player_cores.info_file`); the user's RetroArch system folder its launches read (`player._user_system_dir`) | every non-optional `firmwareN_path` exists there or is found under the BIOS folder (PASS-59-352, PASS-59-667) |
 | RetroArch | the core's `.info` file beside the core, else the player's copy of the buildbot's `info.zip` (`player_cores.info_file`); the `system_directory` of the RetroArch config RetroDB reads | every `firmwareN_path` whose `firmwareN_opt` is `"false"` exists under the system directory; for the player, also a file found under the BIOS folder (PASS-59-352) |
 
 The RetroArch config is found from the binary `_resolve_binary` returns for
-the row. Where that binary is an AppImage, or a `.sh` launcher beside one,
-and `<AppImage>.home/.config/retroarch/retroarch.cfg` exists, that file is
+the row. Where that binary is an AppImage, or a `.sh` launcher beside one
+(the AppImage named like the script, else the only one there; several with
+none named like it give `unknown`, PASS-59-407), and `<AppImage>.home/.config/retroarch/retroarch.cfg` exists, that file is
 read; a `flatpak run` binary gives `unknown`; else
 `~/.config/retroarch/retroarch.cfg`. A leading `~` in
-`system_directory` is expanded against the same home. RetroArch needs no data
+`system_directory` is expanded against the same home. The same file's
+`libretro_directory` is where a RetroArch row's cores are found while the
+`retroarch_cores_dir` setting is empty (`launch_resolver.core_file`, then
+RetroArch's default folder), and Auto-detect offers it (PASS-59-407). RetroArch needs no data
 dir. A standalone adapter with no data dir, and an adapter with no rule,
 return `unknown`.
 

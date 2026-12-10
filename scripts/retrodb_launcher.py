@@ -25,7 +25,7 @@ import sys
 import time
 import webbrowser
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,10 +45,14 @@ def server_url() -> str:
 
 
 def is_running() -> bool:
-    """True if anything answers HTTP on /health; False on connection-refused."""
+    """True if anything answers HTTP on /health, an error status included;
+    False on connection-refused."""
     try:
         with urlopen(f'{server_url()}/health', timeout=PROBE_TIMEOUT):
             return True
+    except HTTPError:
+        # A server is there; starting a second would lose the busy port.
+        return True
     except URLError:
         return False
     except OSError:
@@ -65,23 +69,28 @@ def _python() -> str:
     return sys.executable
 
 
-def start_server() -> None:
-    """Launch app.py detached and poll /health until it answers."""
-    creationflags = 0
+def start_server() -> bool:
+    """Launch app.py detached and poll /health until it answers. False when
+    the server exits before it answers or never does; the browser opens
+    either way, so someone who started it from an icon sees the outcome."""
+    kwargs = {}
     if os.name == 'nt':
-        creationflags = subprocess.CREATE_NEW_CONSOLE  # own window on Windows
-    subprocess.Popen(
-        [_python(), str(ROOT / 'app.py')],
-        cwd=str(ROOT),
-        creationflags=creationflags,
-    )
+        kwargs['creationflags'] = subprocess.CREATE_NEW_CONSOLE  # own window on Windows
+    else:
+        kwargs['start_new_session'] = True   # outlives the terminal that started it
+    child = subprocess.Popen([_python(), str(ROOT / 'app.py')], cwd=str(ROOT), **kwargs)
     deadline = time.monotonic() + START_TIMEOUT
     while time.monotonic() < deadline:
         if is_running():
-            return
+            return True
+        if child.poll() is not None:
+            print(f'RetroDB stopped as it started (exit code {child.returncode}); '
+                  'run app.py in a terminal to see why.', file=sys.stderr)
+            return False
         time.sleep(0.5)
     print('RetroDB did not become ready within '
           f'{START_TIMEOUT:.0f}s; opening the browser anyway.', file=sys.stderr)
+    return False
 
 
 def main() -> None:

@@ -623,6 +623,18 @@
     label: "Starting and saving are safer. Two copies of RetroDB starting at the same moment no longer trip over each other while setting up the database, and if the disk reports an error while settings are saved, the save now fails with an error instead of reporting success"
   - type: fix
     label: "The log viewer opens a log with a damaged character instead of calling it missing, shows only the end of a very large log, and no longer shows the server's folder names when a log cannot be read. Clearing old logs records any it could not delete. Backup times on the Settings page now show in your own time zone"
+  - type: fix
+    label: "Cheats are now found for games whose name starts with \"The\", such as The Lion King, whose cheat lists are named \"Lion King, The\""
+  - type: fix
+    label: "A portable RetroArch now plays without setting its cores folder by hand: RetroDB finds its cores in the folder its own settings name, and Auto-detect offers that folder. A portable emulator's launcher script is paired with its own program, not another emulator's in the same folder, and Auto-detect no longer moves a console away from the emulator Play already uses"
+  - type: fix
+    label: "The Emulators page now lists the BIOS files the built-in player is missing"
+  - type: fix
+    label: "Pressing Play just as a game closes now waits for the old game to finish tidying up, and a clock change while a game closes no longer cuts it off before it saves. The one-click launcher notices a server that fails to start, no longer starts a second copy when the server answers with an error, and keeps the server running when its terminal is closed. start.bat now finds Python installed as python3, and the standalone menu launcher works from a folder with a space in its name"
+  - type: performance
+    label: "A library scan no longer blocks play sessions and edits until it finishes: it saves after each console. The naming reports look up each console once instead of once per game, and the Play button checks start a Flatpak emulator once instead of twice"
+  - type: improvement
+    label: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

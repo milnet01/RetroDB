@@ -179,6 +179,11 @@ def scan_roms(failed=None):
         # is found on disk)
         c.execute("UPDATE systems SET name = ?, logo = COALESCE(?, logo) WHERE folder = ?", 
                   (system_name, system_logo, folder))
+        # Saved per console, never held across the whole walk: a play session
+        # or an edit made during a long scan would wait, then fail with
+        # "database is locked" (PASS-59-406). A scan that stops keeps the
+        # consoles it finished; the next one adds the rest.
+        conn.commit()
         
         # Get supported extensions from systeminfo.txt
         extensions = parse_systeminfo(system_path)
@@ -295,8 +300,10 @@ def scan_roms(failed=None):
             logger.error(f"Error scanning {folder}: {e}")
             if failed is not None:
                 failed.append({'folder': folder, 'error': str(e)})
+            conn.commit()
             continue
-        
+
+        conn.commit()
         if rom_count > 0:
             logger.info(f"[OK] {system_name}: {rom_count} new ROMs")
     

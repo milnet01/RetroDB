@@ -69,6 +69,7 @@ class TestRateLimits:
             'games_hltb.api_hltb_lookup': 'hour',
             'museum.generate_system': 'hour',
             'collector_trophies.refresh_trophies': 'hour',
+            'games_ai.api_game_ai_fill': 'hour',        # PASS-59-720
         }
         for endpoint, unit in expected.items():
             view = funcs[endpoint]
