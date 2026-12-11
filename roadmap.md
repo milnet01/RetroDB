@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=720 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=722 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6884,7 +6884,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-447] **Player install, launch checks and cheat copies fail safely and say why (bug, LOW).**
+- ✅ [PASS-59-447] **Player install, launch checks and cheat copies fail safely and say why (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A07#5, A07#7, A07#9, A07#11, A07#15
@@ -6893,6 +6893,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 24 (bcc20b6c), 2026-12-11. A failed swap puts the old
+  player or pack back; a refused player launch writes nothing (checks in
+  player.check_launch first); the | refusal names its folder; a bad
+  args_template is a 422 naming the token; with a BIOS folder the FBNeo
+  copy goes into folders of the player's own.
   **Layman:** A failed player update keeps the old player, a refused launch changes nothing, arcade cheat copies stay out of your own folders, and bad launch templates give a clear message.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -9344,7 +9349,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-617] **Cheat import and launch edge cases behave correctly (bug, LOW).**
+- ✅ [PASS-59-617] **Cheat import and launch edge cases behave correctly (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L18-C01, L18-C02, L18-C03, L18-C04, L18-C06, L18-C07
@@ -9355,6 +9360,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 24 (bcc20b6c), 2026-12-11. A 7-Zip fetch failure
+  skips only the MAME archive; import takes FBNeo .ini cheats (user's
+  decision, 2026-12-11); DuckStation counts settings.ini beside the
+  program as portable (checked in its source); no Scroll Lock hint where
+  the player stands in. L18-C02 was already fixed by PASS-59-667.
   **Layman:** Network failures, .ini imports and a few launch hints misbehave.
   Kind: fix.
   Source: review 2026-12-07.
@@ -9711,7 +9721,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-643] **PS3 budget cases, relaunch after core install and play-time data after save/clear behave (bug, LOW).**
+- ✅ [PASS-59-643] **PS3 budget cases, relaunch after core install and play-time data after save/clear behave (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L22-C02, L22-C03, L22-C05, L27-C03
@@ -9720,6 +9730,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 24 (bcc20b6c), 2026-12-11. PS3 Greatest Hits and
+  Platinum boxes are solid (clear_case from the case table); a relaunch
+  handles a core download; clearing play time drops the match id and
+  players; the saved panel keeps the player count.
   **Layman:** Four small wrong behaviours in the game pop-up, game page and box viewer.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10873,6 +10887,26 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** AI Fill on one game can be pressed up to 600 times an hour, each one a paid AI request; a lower hourly limit may be wanted.
   Kind: investigate.
   Source: Batch 22, L01-F01, 2026-12-10.
+
+- 📋 [PASS-59-721] **Making a player system folder its own can leave it empty when its link is broken.**
+  player_bios._own_folder unlinks the link before it lists the
+  linked folder, so a link to a file, or one gone dead since prepare(),
+  raises with the link already removed; place_for_launch swallows it.
+  List the source first, then swap. Pre-existing; newly reached from
+  cheats._place_fbneo (Batch 24).
+  **Layman:** If the link to one of your RetroArch folders is broken, the player can end up with an empty copy of that folder instead of an error.
+  Kind: fix.
+  Source: Batch 24 cold review, 2026-12-11.
+
+- 📋 [PASS-59-722] **A player system folder made its own stops seeing files the user adds to theirs later.**
+  _own_folder turns a link into a folder of links made once; prepare()
+  adds links only at the top level, so later files in the user's
+  fbneo/cheats or a BIOS subfolder are not linked. Decide whether
+  prepare() refreshes owned folders each launch. Found by the Batch 24
+  cold review.
+  **Layman:** Once the player keeps its own copy of a folder, new files you put in your own RetroArch folder are not seen by the player until that copy is rebuilt.
+  Kind: investigate.
+  Source: Batch 24 cold review, 2026-12-11.
 
 ## Desktop milestone 1 — browse and play
 
