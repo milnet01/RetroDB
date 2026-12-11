@@ -130,6 +130,9 @@ def faces_for(game_row):
     case = record.get('case')
     known = CASE_TYPES.get(case.get('name')) if isinstance(case, dict) else None
     record['hanging_tab'] = bool(known and known.hanging_tab)
+    # Whether its bare plastic is clear (a PS3 Greatest Hits case is not);
+    # None for a case type RetroDB does not know.
+    record['clear_case'] = known.clear if known else None
     # How many discs the open case holds (a GameCube's flap, PASS-59-329),
     # read from the game's .m3u playlist as the page loads.
     from services.box3d.build import disc_count

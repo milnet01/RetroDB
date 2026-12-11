@@ -1072,6 +1072,8 @@ const GameEditModal = {
                 GameEditModal.currentData.hltb_match_name = null;
                 GameEditModal.currentData.hltb_match_platform = null;
                 GameEditModal.currentData.hltb_match_confidence = null;
+                GameEditModal.currentData.hltb_id = null;
+                GameEditModal.currentData.hltb_players = null;
                 GameDetailModal.cache.set(GameEditModal.currentData.id, GameEditModal.currentData);
             }
         }

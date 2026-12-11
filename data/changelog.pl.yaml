@@ -950,6 +950,21 @@
   - type: improvement
     label: "Uzupełnianie AI dla pojedynczej gry można teraz użyć do 30 razy na godzinę, bo każde użycie to płatne zapytanie do AI; do uzupełnienia wielu gier służy Masowe uzupełnianie AI"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Instalowanie lub aktualizowanie wbudowanego odtwarzacza albo pobieranie paczki kodów teraz zachowuje starą kopię, gdy ostatni krok się nie powiedzie, zamiast nie zostawiać żadnej. Uruchomienie odrzucone przez odtwarzacz nie zmienia już jego ustawień dla tej konsoli, a gdy nazwa folderu ROM zawiera znak |, komunikat podaje teraz ten folder"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Import kodów przyjmuje teraz Twoje własne pliki kodów arcade FBNeo (.ini). Jeśli nie można pobrać 7-Zip, pomijane jest tylko archiwum kodów MAME, a nie cały import. Gdy ustawiony jest folder BIOS, kopia kodów gry arcade nie trafia już do Twoich własnych folderów RetroArch"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "Literówka w argumentach uruchamiania emulatora daje teraz komunikat podający pole, a nie błąd serwera"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "DuckStation, który stał się przenośny tylko dzięki pliku settings.ini, dostaje teraz logowanie do RetroAchievements, które potrafi odczytać, więc nie prosi Cię już o ponowne zalogowanie"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "Na stronie gry podpowiedź o Scroll Lock nie pokazuje się już, gdy grę uruchamia wbudowany odtwarzacz, a ponowne uruchomienie, które najpierw wymaga pobrania rdzenia, pobiera go teraz zamiast pisać Launched. Panel czasu gry zachowuje liczbę graczy po zapisaniu, wyczyszczenie czasu gry w oknie gry zapomina stare dopasowanie, a pudełka 3D PS3 Greatest Hits i Platinum są rysowane z litego plastiku"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 to ostatnia duża wersja internetowa RetroDB.</strong> Nowe wersje będą aplikacją na komputery z systemem Windows, Linux i macOS oraz aplikacją na Androida i otworzą Twoją dotychczasową bibliotekę. Wersja internetowa pozostaje dostępna i nadal otrzymuje poprawki błędów, a od czasu do czasu także nowe funkcje. Gdy aplikacja na komputery będzie gotowa, link do niej znajdziesz w Ustawienia → Aktualizacje.</li>\n  <li><strong>Instrukcja pomocy jest aktualna we wszystkich językach.</strong>\n    Sekcje, które były tylko w angielskiej instrukcji, zostały przetłumaczone.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

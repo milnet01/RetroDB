@@ -950,6 +950,21 @@
   - type: improvement
     label: "Заповнення ШІ для однієї гри тепер можна використати до 30 разів на годину, бо кожне використання — це платний запит до ШІ; щоб заповнити багато ігор, є Масове заповнення ШІ"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Встановлення або оновлення вбудованого плеєра і завантаження набору читів тепер зберігають стару копію, якщо останній крок не вдався, а не залишають жодної. Запуск, який плеєр відхилив, більше не змінює його налаштувань для цієї консолі, а якщо назва папки ROM містить |, повідомлення тепер називає цю папку"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Імпорт читів тепер приймає твої власні файли читів FBNeo для аркад (.ini). Якщо 7-Zip не вдається отримати, пропускається лише архів читів MAME, а не весь імпорт. Якщо задано папку BIOS, копія читів аркадної гри більше не потрапляє до твоїх власних папок RetroArch"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "Помилка в аргументах запуску емулятора тепер дає повідомлення з назвою поля, а не помилку сервера"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "DuckStation, який став портативним лише завдяки файлу settings.ini, тепер отримує вхід до RetroAchievements, який він може прочитати, і більше не просить тебе входити знову"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "На сторінці гри підказка про Scroll Lock більше не показується, коли гру запускає вбудований плеєр, а повторний запуск, якому спершу потрібне завантаження ядра, тепер завантажує його замість напису Launched. Панель ігрового часу зберігає кількість гравців після збереження, очищення ігрового часу у вікні гри забуває старий збіг, а 3D-коробки PS3 Greatest Hits і Platinum малюються суцільним пластиком"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 — остання велика вебверсія RetroDB.</strong> Нові версії будуть настільним застосунком для Windows, Linux і macOS, а також застосунком для Android, і відкриють вашу наявну бібліотеку. Вебверсія залишається доступною і далі отримує виправлення помилок, а час від часу й нові функції. Налаштування → Оновлення міститиме посилання на настільний застосунок, коли він вийде.</li>\n  <li><strong>Інструкція актуальна в усіх мовах.</strong>\n    Розділи, які раніше були лише в англійській інструкції, тепер перекладено.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

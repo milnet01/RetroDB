@@ -950,6 +950,21 @@
   - type: improvement
     label: "1 つのゲームに対する AI補完は、1 時間に最大 30 回まで使えるようになりました。1 回ごとに有料の AI リクエストになるためです。多くのゲームを埋めるには一括AI補完をお使いください"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "内蔵プレーヤーのインストールや更新、またはチートパックのダウンロードで最後の手順が失敗した場合、何も残らないのではなく、古いコピーが保持されるようになりました。プレーヤーが拒否した起動は、そのコンソールの設定を変更しなくなり、ROM フォルダー名に | が含まれる場合は、メッセージにそのフォルダーが表示されます"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "チートのインポートで、あなた自身の FBNeo アーケード用チートファイル（.ini）を使えるようになりました。7-Zip を取得できない場合は、インポート全体ではなく MAME のチートアーカイブだけがスキップされます。BIOS フォルダーを設定している場合、アーケードゲームのチートのコピーがあなた自身の RetroArch フォルダーに入ることはなくなりました"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "エミュレーターの起動引数の入力ミスで、サーバーエラーではなく、そのフィールド名を示すメッセージが表示されるようになりました"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "settings.ini ファイルだけでポータブルになった DuckStation に、読み取れる RetroAchievements のサインインが渡されるようになり、もう一度サインインを求められなくなりました"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "ゲームページでは、内蔵プレーヤーがゲームを実行しているときに Scroll Lock のヒントが表示されなくなり、先にコアのダウンロードが必要な再起動は、Launched と表示せずにそのコアをダウンロードします。プレイ時間パネルは保存後もプレイヤー数を保持し、ゲームウィンドウでプレイ時間を消去すると古い一致を忘れ、PS3 Greatest Hits と Platinum の 3D ボックスは中身の詰まったプラスチックで描かれます"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

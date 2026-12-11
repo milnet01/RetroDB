@@ -950,6 +950,21 @@
   - type: improvement
     label: "对单个游戏使用 AI 填充现在每小时最多 30 次，因为每次使用都是一次付费的 AI 请求；要填充许多游戏，请使用批量 AI 填充"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "安装或更新内置播放器，或下载金手指包时，如果最后一步失败，现在会保留旧副本，而不是什么都不剩。播放器拒绝的启动不再更改它对该主机的设置，当 ROM 文件夹名称包含 | 时，提示现在会指出该文件夹"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "金手指导入现在可以使用你自己的 FBNeo 街机金手指文件（.ini）。如果无法获取 7-Zip，只会跳过 MAME 金手指压缩包，而不是整个导入。设置了 BIOS 文件夹后，街机游戏的金手指副本不再落到你自己的 RetroArch 文件夹里"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "模拟器启动参数中的拼写错误，现在会给出指出该字段的提示，而不是服务器错误"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "仅靠 settings.ini 文件变成便携版的 DuckStation，现在会得到它能读取的 RetroAchievements 登录，因此不会再要求你重新登录"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "在游戏页面上，内置播放器运行游戏时不再显示 Scroll Lock 提示，需要先下载核心的重新启动现在会先下载，而不是显示 Launched。游戏时长面板在你保存后会保留玩家数量，在游戏窗口中清除游戏时长会忘掉旧的匹配，PS3 Greatest Hits 和 Platinum 的 3D 盒子改用实心塑料绘制"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

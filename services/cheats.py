@@ -32,6 +32,7 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import tarfile
 import tempfile
 import time
 import zipfile
@@ -214,7 +215,13 @@ def download_pack(pack) -> int:
             # Its own name: two downloads of one pack shared `-old-<pid>`.
             old = Path(tempfile.mkdtemp(prefix=f'.{pack}-old-', dir=packs)) / pack
             os.replace(dest, old)
-        os.replace(staging, dest)
+        try:
+            os.replace(staging, dest)
+        except OSError:
+            if old:
+                os.replace(old, dest)   # the old pack back, not none
+                shutil.rmtree(old.parent, ignore_errors=True)
+            raise
         staging = None
         if old:
             shutil.rmtree(old.parent, ignore_errors=True)
@@ -274,9 +281,14 @@ def _sort(f: Path, folders) -> tuple:
     holds rather than where it sits."""
     own = store_dir() / 'own'
     ext = f.suffix.lower()
-    if ext not in ('.cht', '.pnach'):
+    if ext not in ('.cht', '.pnach', '.ini'):
         return None, _('Not a cheat file.')
     text = _read_text(f)
+    if ext == '.ini':
+        # FBNeo's <set>.ini; any other .ini (a settings file) is not one.
+        if _fbneo_names(text):
+            return own / 'fbneo' / f.name, None
+        return None, _('Not a cheat file.')
     if ext == '.pnach':
         if _PNACH_NAME.match(f.stem):
             return own / 'pcsx2' / f.name, None
@@ -462,8 +474,9 @@ def _import_mame(archive: Path) -> int:
             shutil.copyfile(archive, seven)
         try:
             tool = player_install._seven_zip(h, work)
-        except player_install.InstallError as e:
-            raise CheatError(str(e)) from e
+        except (player_install.InstallError, OSError, tarfile.TarError, KeyError,
+                requests.RequestException) as e:
+            raise CheatError(_('7-Zip could not be fetched: %(error)s', error=e)) from e
         names = work / _MAME_NAMES
         count = _index_mame(str(tool), seven, names)
         if not count:
@@ -708,10 +721,18 @@ def _place_fbneo(game_id, rom_path: Path) -> None:
         return
     # The folder this launch's RetroArch reads: with a BIOS folder set it is
     # the player's own, which links to the user's (PASS-59-352).
-    dest = Path(player.system_dir_in_use()) / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
+    system = Path(player.system_dir_in_use())
+    dest = system / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
     rec = player._record(game_id)
     if dest.exists() and rec.get('fbneo_cheats') != str(dest):
         return
+    if system == player.profile_dir() / 'system':
+        # Its fbneo folders may be links to the user's: made ours first, so
+        # the copy never lands in a user folder.
+        from services import player_bios
+        system.mkdir(parents=True, exist_ok=True)
+        player_bios._own_folder(system / 'fbneo')
+        player_bios._own_folder(system / 'fbneo' / 'cheats')
     rec['fbneo_cheats'] = str(dest)
     player._save_record(game_id, rec)
     _copy(src, dest)

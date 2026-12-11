@@ -36,7 +36,9 @@ def emu(setup_complete):
 def duckstation(emu, tmp_path, monkeypatch):
     monkeypatch.setattr(ra_standalone, '_machine_key', lambda: b'abcdef0123456789\n')
     (tmp_path / 'settings.ini').write_text('[Main]\nSettingsVersion = 3\n\n[Cheevos]\nEnabled = false\n')
-    return emu('duckstation-qt'), tmp_path / 'emu', tmp_path, tmp_path / 'settings.ini'
+    # The program in a folder of its own: settings.ini beside it would make
+    # DuckStation portable, keyed with no machine key.
+    return emu('duckstation-qt'), tmp_path / 'app' / 'emu', tmp_path, tmp_path / 'settings.ini'
 
 
 @pytest.fixture

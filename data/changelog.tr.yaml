@@ -950,6 +950,21 @@
   - type: improvement
     label: "Tek bir oyunda Yapay Zeka Doldur artık saatte 30 kereye kadar kullanılabiliyor, çünkü her kullanım ücretli bir yapay zeka isteği; çok sayıda oyunu doldurmanın yolu Toplu Yapay Zeka Doldur"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Yerleşik oynatıcıyı kurmak ya da güncellemek veya bir hile paketi indirmek, son adım başarısız olursa artık hiç kopya bırakmak yerine eski kopyayı korur. Oynatıcının reddettiği bir başlatma artık o konsol için ayarlarını değiştirmez ve bir ROM klasör adında | olduğunda mesaj artık o klasörü belirtir"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Hile içe aktarma artık kendi FBNeo arcade hile dosyalarını (.ini) kabul ediyor. 7-Zip alınamazsa tüm içe aktarma değil, yalnızca MAME hile arşivi atlanır. Bir BIOS klasörü ayarlıyken, bir arcade oyununun hile kopyası artık kendi RetroArch klasörlerine düşmez"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "Bir emülatörün başlatma bağımsız değişkenlerindeki yazım hatası artık sunucu hatası yerine alanı belirten bir mesaj verir"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "Yalnızca settings.ini dosyasıyla taşınabilir yapılan bir DuckStation artık okuyabileceği bir RetroAchievements girişi alır, böylece senden yeniden giriş yapmanı istemez"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "Oyun sayfasında, yerleşik oynatıcı oyunu çalıştırırken Scroll Lock ipucu artık görünmez ve önce bir çekirdek indirmesi gerektiren yeniden başlatma, Launched demek yerine onu indirir. Oyun süresi paneli kaydettikten sonra oyuncu sayısını korur, oyun penceresinde oyun süresini temizlemek eski eşleşmeyi unutur ve PS3 Greatest Hits ile Platinum 3D kutuları dolu plastik olarak çizilir"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0, RetroDB'nin son büyük web sürümüdür.</strong> Yeni sürümler Windows, Linux ve macOS için bir masaüstü uygulaması ve bir Android uygulaması olacak ve mevcut Kütüphanenizi açacak. Web sürümü indirilebilir kalır, hata düzeltmeleri almaya devam eder ve ara sıra yeni bir özellik de gelir. Masaüstü uygulaması çıktığında Ayarlar → Güncellemeler bölümünde bağlantısı yer alacak.</li>\n  <li><strong>Yardım kılavuzu her dilde güncel.</strong>\n    Yalnızca İngilizce kılavuzda bulunan bölümler artık çevrildi.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

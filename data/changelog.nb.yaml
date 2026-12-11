@@ -950,6 +950,21 @@
   - type: improvement
     label: "AI-utfylling for ett enkelt spill kan nå brukes opptil 30 ganger i timen, siden hver bruk er en betalt AI-forespørsel; Mass-AI-utfylling er måten å fylle mange spill på"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Å installere eller oppdatere den innebygde spilleren, eller laste ned en juksekodepakke, beholder nå den gamle kopien hvis det siste trinnet mislykkes, i stedet for å la ingen være igjen. En start som spilleren avviser, endrer ikke lenger innstillingene for den konsollen, og når et ROM-mappenavn inneholder en |, nevner meldingen nå den mappen"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Import av juksekoder tar nå imot dine egne FBNeo-arkade-juksekodefiler (.ini). Hvis 7-Zip ikke kan hentes, hoppes bare MAME-juksekodearkivet over, ikke hele importen. Med en BIOS-mappe angitt havner ikke lenger et arkadespills juksekodekopi i dine egne RetroArch-mapper"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "En skrivefeil i en emulators startargumenter gir nå en melding som nevner feltet, ikke en serverfeil"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "En DuckStation som er gjort bærbar bare av settings.ini-filen sin, får nå en RetroAchievements-pålogging den kan lese, så den ber deg ikke lenger om å logge på igjen"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "På spillsiden vises ikke Scroll Lock-hintet lenger når den innebygde spilleren kjører spillet, og en omstart som først trenger en kjernenedlasting, laster den nå ned i stedet for å si Launched. Spilletid-panelet beholder spillerantallet etter at du lagrer, å tømme spilletid i spillvinduet glemmer den gamle treffen, og 3D-eskene til PS3 Greatest Hits og Platinum tegnes i massiv plast"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

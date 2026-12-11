@@ -489,7 +489,11 @@ def _build_args(emu, sys_emu, game, rom_path_obj: Path, core_path: str) -> list:
                 raise LaunchResolutionError(
                     _('%(name)s must be a whole argument in args_template, not part of %(token)s',
                       name=name, token=repr(tok)))
-        substituted.append(tok.format_map(vars_dict))
+        try:
+            substituted.append(tok.format_map(vars_dict))
+        except (ValueError, IndexError, TypeError, AttributeError) as e:
+            raise LaunchResolutionError(_('Cannot read args_template at %(token)s: %(error)s',
+                                          token=repr(tok), error=e)) from e
 
     for name, words in appendable.items():
         if name not in template:
@@ -567,11 +571,13 @@ def launch_checker():
     return can_launch
 
 
-def keyboard_core(system_id, emulator_override_id) -> bool:
+def keyboard_core(system_id, emulator_override_id, achievements=False) -> bool:
     """True when the game would launch in a RetroArch keyboard computer's
-    core, so its hotkeys wait behind Scroll Lock (PASS-59-152)."""
+    core, so its hotkeys wait behind Scroll Lock (PASS-59-152): the mapping
+    Play picks, so not where the player stands in."""
     try:
-        emu, sys_emu = _pick_mapping(system_id, emulator_override_id)
+        emu, sys_emu = pick_launch_mapping(system_id, emulator_override_id,
+                                           achievements=achievements)
     except LaunchResolutionError:
         return False
     return bool(emu and emu.get('is_retroarch') and sys_emu
@@ -627,6 +633,7 @@ def _player_context(game, emu, sys_emu, binary_argv_prefix, rom_path_obj) -> Lau
         raise LaunchResolutionError(problem)
     token = secrets.token_urlsafe(12)
     rom_abs = rom_path_obj.resolve()
+    player.check_launch(game, sys_emu, rom_abs)
     try:
         if not sys_emu:
             # Installed for another folder sharing the core (same_as).

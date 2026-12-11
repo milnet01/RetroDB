@@ -5523,6 +5523,7 @@ async function confirmHLTB() {
                     ${pendingHltbData.platform_mismatch ? `<span class="hltb-match-warning">${escapeHtml({{ _('Platform not found')|tojson }})}</span>` : ''}
                     ${pendingHltbData.release_year ? `<span class="hltb-match-year">${escapeHtml(String(pendingHltbData.release_year))}</span>` : ''}
                     ${confidence > 0 ? `<span class="hltb-match-confidence">${confidence}% ${escapeHtml({{ _('match')|tojson }})}</span>` : ''}
+                    ${pendingHltbData.players ? `<span class="hltb-match-platform">${escapeHtml(t({{ _('Players who timed it: {count}')|tojson }}, {count: formatNumber(pendingHltbData.players)}))}</span>` : ''}
                 </div>`;
             }
 

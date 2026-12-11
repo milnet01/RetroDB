@@ -950,6 +950,21 @@
   - type: improvement
     label: "AI-aanvulling op één spel kan nu tot 30 keer per uur worden gebruikt, omdat elk gebruik een betaald AI-verzoek is; Bulk-AI-aanvulling is de manier om veel spellen aan te vullen"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Het installeren of bijwerken van de ingebouwde speler, of het downloaden van een cheatpakket, behoudt nu de oude kopie als de laatste stap mislukt, in plaats van er geen over te laten. Een start die de speler weigert, wijzigt zijn instellingen voor die console niet meer, en als een ROM-mapnaam een | bevat, noemt de melding nu die map"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Cheat-import accepteert nu je eigen FBNeo-arcadecheatbestanden (.ini). Als 7-Zip niet kan worden opgehaald, wordt alleen het MAME-cheatarchief overgeslagen, niet de hele import. Met een ingestelde BIOS-map belandt de cheatkopie van een arcadespel niet meer in je eigen RetroArch-mappen"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "Een typefout in de startargumenten van een emulator geeft nu een melding die het veld noemt, in plaats van een serverfout"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "Een DuckStation die alleen door zijn settings.ini-bestand draagbaar is gemaakt, krijgt nu een RetroAchievements-aanmelding die hij kan lezen, zodat hij je niet meer vraagt om opnieuw aan te melden"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "Op de spelpagina verschijnt de Scroll Lock-tip niet meer als de ingebouwde speler het spel uitvoert, en een herstart die eerst een core-download nodig heeft, downloadt die nu in plaats van Launched te melden. Het speeltijdpaneel behoudt zijn spelersaantal nadat je opslaat, het wissen van speeltijd in het spelvenster vergeet de oude match, en de 3D-dozen van PS3 Greatest Hits en Platinum worden in massief plastic getekend"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 is de laatste grote webversie van RetroDB.</strong> Nieuwe versies komen als desktop-app voor Windows, Linux en macOS, en als Android-app, en openen je bestaande bibliotheek. De webversie blijft beschikbaar en krijgt nog steeds bugfixes, en af en toe een nieuwe functie. Instellingen → Updates verwijst naar de desktop-app zodra die uit is.</li>\n  <li><strong>De Handleiding is in elke taal up-to-date.</strong>\n    Onderdelen die alleen in de Engelse handleiding stonden, zijn nu vertaald.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

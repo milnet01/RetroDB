@@ -1486,7 +1486,8 @@
             return url ? `/static/${encodeURI(url)}` : null;
         };
         // The seam's groove: plastic within its width of the middle.
-        const clearShell = PS3_CASE.test(record.case.name || '');
+        // Edition cases (Greatest Hits, Platinum) are solid: the server says.
+        const clearShell = PS3_CASE.test(record.case.name || '') && record.clear_case !== false;
         const groove = shape && shape.seam_width_mm > 0 ? shape.seam_width_mm / 2 + SAME_MM : -1;
         // A built PS3 box's faces have a clear strip this far down from the
         // top, drawn see-through (PASS-59-329).

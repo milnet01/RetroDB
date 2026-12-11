@@ -228,7 +228,12 @@ def install() -> Path:
         if dest.exists():
             old = profile / f'.app-old-{os.getpid()}'
             os.replace(dest, old)
-        os.replace(staging, dest)
+        try:
+            os.replace(staging, dest)
+        except OSError:
+            if old:
+                os.replace(old, dest)   # the old install back, not none
+            raise
         staging = None
         if old:
             shutil.rmtree(old, ignore_errors=True)

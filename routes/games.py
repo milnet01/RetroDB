@@ -968,7 +968,8 @@ def game_detail(game_id):
                              can_play=rom_launch_problem(game['rom_path']) is None,
                              # PASS-59-152 — its hotkeys wait behind Scroll Lock.
                              keyboard_play=keyboard_core(game['system_id'],
-                                                         game['emulator_override_id']),
+                                                         game['emulator_override_id'],
+                                                         has_achievements(game)),
                              # PASS-59-197 — named on the Emulator settings card.
                              play_emulator=launch_emulator_name(game['system_id'],
                                                                 game['emulator_override_id'],

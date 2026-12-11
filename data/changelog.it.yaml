@@ -950,6 +950,21 @@
   - type: improvement
     label: "Riempimento AI su un singolo gioco ora può essere usato fino a 30 volte all'ora, perché ogni uso è una richiesta AI a pagamento; il Riempimento AI in blocco è il modo per riempire molti giochi"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Installare o aggiornare il lettore integrato, o scaricare un pacchetto di cheat, ora mantiene la vecchia copia se l'ultimo passaggio fallisce, invece di non lasciarne nessuna. Un avvio rifiutato dal lettore non cambia più le sue impostazioni per quella console, e quando il nome di una cartella ROM contiene un |, il messaggio ora indica quella cartella"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "L'importazione dei cheat ora accetta i tuoi file di cheat arcade FBNeo (.ini). Se 7-Zip non si può scaricare, viene saltato solo l'archivio di cheat MAME, non l'intera importazione. Con una cartella BIOS impostata, la copia dei cheat di un gioco arcade non finisce più nelle tue cartelle RetroArch"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "Un errore di battitura negli argomenti di avvio di un emulatore ora dà un messaggio che indica il campo, non un errore del server"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "Un DuckStation reso portatile solo dal suo file settings.ini ora riceve un accesso a RetroAchievements che può leggere, così non ti chiede più di accedere di nuovo"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "Nella pagina del gioco, il suggerimento su Scroll Lock non compare più quando il lettore integrato esegue il gioco, e un riavvio che prima richiede il download di un core ora lo scarica invece di dire Launched. Il pannello del tempo di gioco mantiene il numero di giocatori dopo il salvataggio, cancellare il tempo di gioco nella finestra del gioco dimentica la vecchia corrispondenza, e le scatole 3D di PS3 Greatest Hits e Platinum sono disegnate in plastica piena"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>La 4.0 è l'ultima grande versione web di RetroDB.</strong> Le nuove versioni saranno un'app desktop per Windows, Linux e macOS e un'app per Android, e apriranno la tua Libreria esistente. La versione web resta disponibile e continua a ricevere correzioni di bug e, di tanto in tanto, una nuova funzione. In Impostazioni → Aggiornamenti troverai il link all'app desktop quando sarà disponibile.</li>\n  <li><strong>Il manuale di aiuto è aggiornato in tutte le lingue.</strong>\n    Le sezioni che prima erano solo nel manuale in inglese ora sono tradotte.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

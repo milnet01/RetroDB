@@ -262,6 +262,26 @@ def _free_port() -> int:
         return sock.getsockname()[1]
 
 
+def check_launch(game: dict, sys_emu: Optional[dict], rom_path: Path) -> list:
+    """The checks launch_args makes before it writes anything, so a caller
+    can make them before its own writes: a path holding `|` (INV-10) and
+    extra arguments that do not parse. Returns those extra words."""
+    for path in (profile_dir(), rom_path.parent):
+        if '|' in str(path):
+            raise LaunchResolutionError(
+                _("The player cannot use a path containing '|': %(path)s", path=path))
+    extras = []
+    for value, field in (((sys_emu or {}).get('extra_args') or '', 'extra_args'),
+                         (game.get('launch_args_override') or '',
+                          'launch_args_override')):
+        try:
+            extras += shlex.split(value)
+        except ValueError as e:
+            raise LaunchResolutionError(_('Cannot parse %(field)s %(value)s: %(error)s',
+                                          field=field, value=repr(value), error=e)) from e
+    return extras
+
+
 def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
                 rom_path: Path, token: str, recommended: Optional[dict] = None,
                 core: Optional[str] = None, session_keys: Optional[dict] = None) -> tuple:
@@ -273,18 +293,7 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
     LaunchResolutionError when a file cannot be written (§6) or a path
     holds `|` (INV-10)."""
     profile = profile_dir()
-    if '|' in str(profile) or '|' in str(rom_path.parent):
-        raise LaunchResolutionError(
-            _("The player cannot use a path containing '|': %(path)s", path=profile))
-    extras = []
-    for value, field in (((sys_emu or {}).get('extra_args') or '', 'extra_args'),
-                         (game.get('launch_args_override') or '',
-                          'launch_args_override')):
-        try:
-            extras += shlex.split(value)
-        except ValueError as e:
-            raise LaunchResolutionError(_('Cannot parse %(field)s %(value)s: %(error)s',
-                                          field=field, value=repr(value), error=e)) from e
+    extras = check_launch(game, sys_emu, rom_path)
 
     base = profile / 'retroarch.cfg'
     system_cfg = (profile / 'settings' / 'system'

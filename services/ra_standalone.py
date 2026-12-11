@@ -69,8 +69,11 @@ def _duckstation_token(username, token, portable):
 
 def _token_for_file(binary_name, rec, binary):
     if binary_name == 'duckstation-qt':
+        # DuckStation is portable with either file beside its program (or
+        # its AppImage), and then keys the token by the user name alone.
         return _duckstation_token(rec['username'], rec['token'],
-                                  (binary.parent / 'portable.txt').exists())
+                                  any((binary.parent / name).exists()
+                                      for name in ('portable.txt', 'settings.ini')))
     return rec['token']
 
 

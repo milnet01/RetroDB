@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-10 13:54+0200\n"
+"POT-Creation-Date: 2026-12-11 08:15+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:717
+#: app.py:717 app.py:721
 msgid "Not found"
 msgstr "No encontrado"
 
@@ -214,11 +214,11 @@ msgstr "Sistema no encontrado o sin juegos con logros"
 #: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
 #: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1006 routes/games.py:1128 routes/games.py:1227
-#: routes/games.py:1386 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games.py:1007 routes/games.py:1129 routes/games.py:1228
+#: routes/games.py:1387 routes/games_ai.py:43 routes/games_media.py:40
 #: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:740
-#: routes/reports.py:886 routes/trophies.py:1373 services/cheats.py:1063
+#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
+#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1089
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Juego no encontrado"
@@ -615,8 +615,8 @@ msgstr "El disco extra y el juego principal deben estar en el mismo sistema"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Un disco extra se vincula a un juego principal, solo un nivel"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1513
-#: routes/games.py:1561 routes/platform_import.py:358
+#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1514
+#: routes/games.py:1562 routes/platform_import.py:358
 #: routes/platform_import.py:663 routes/platform_import.py:1051
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
 #: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
@@ -643,7 +643,7 @@ msgstr "El cuerpo de la solicitud debe ser un objeto JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "Falta bonus_id o parent_id"
 
-#: routes/bonus_discs.py:325 routes/reports.py:874
+#: routes/bonus_discs.py:325 routes/reports.py:888
 msgid "Missing game_id"
 msgstr "Falta game_id"
 
@@ -671,7 +671,7 @@ msgstr "No se proporcionaron IDs de juego"
 msgid "Unknown scrape mode"
 msgstr "Modo de scraping desconocido"
 
-#: routes/cheats.py:49 services/cheats.py:616 services/cheats.py:996
+#: routes/cheats.py:49 services/cheats.py:628 services/cheats.py:1022
 msgid "Send the names of the cheats to switch on."
 msgstr "Envía los nombres de los trucos que quieres activar."
 
@@ -954,15 +954,15 @@ msgstr "Se produjo un error al restablecer los metadatos"
 msgid "Game not found after update"
 msgstr "Juego no encontrado tras la actualización"
 
-#: routes/games.py:1132
+#: routes/games.py:1133
 msgid "No game selected."
 msgstr "No se ha seleccionado ningún juego."
 
-#: routes/games.py:1156
+#: routes/games.py:1157
 msgid "This metadata apply is no longer running."
 msgstr "Esta aplicación de metadatos ya no se está ejecutando."
 
-#: routes/games.py:1165
+#: routes/games.py:1166
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -971,56 +971,56 @@ msgstr ""
 "¡Metadatos aplicados desde %(sources)s! (%(filled)d campos completados, "
 "%(missing)d aún faltan)"
 
-#: routes/games.py:1174
+#: routes/games.py:1175
 msgid "Failed to apply metadata."
 msgstr "Error al aplicar los metadatos."
 
-#: routes/games.py:1263 routes/games.py:1309
+#: routes/games.py:1264 routes/games.py:1310
 msgid "No fields to update"
 msgstr "No hay campos que actualizar"
 
-#: routes/games.py:1300 routes/platform_import.py:264
+#: routes/games.py:1301 routes/platform_import.py:264
 #: routes/platform_import.py:569 routes/platform_import.py:934
 #: routes/trophies.py:1939 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Ningún juego seleccionado"
 
-#: routes/games.py:1306
+#: routes/games.py:1307
 msgid "Invalid game selection"
 msgstr "Selección de juego no válida"
 
-#: routes/games.py:1318
+#: routes/games.py:1319
 msgid "Invalid completion status"
 msgstr "Estado de finalización no válido"
 
-#: routes/games.py:1362
+#: routes/games.py:1363
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "%(field)s no admite añadir contenido"
 
-#: routes/games.py:1366 services/api_helpers.py:114
+#: routes/games.py:1367 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s debe ser texto"
 
-#: routes/games.py:1378
+#: routes/games.py:1379
 msgid "No valid fields to update"
 msgstr "No hay campos válidos que actualizar"
 
-#: routes/games.py:1505
+#: routes/games.py:1506
 msgid "Invalid status"
 msgstr "Estado no válido"
 
-#: routes/games.py:1549
+#: routes/games.py:1550
 msgid "Not authenticated"
 msgstr "No autenticado"
 
-#: routes/games.py:1580
+#: routes/games.py:1581
 msgid "Filter type and value required"
 msgstr "Se requieren el tipo y el valor del filtro"
 
-#: routes/games.py:1593
+#: routes/games.py:1594
 msgid "Invalid filter type"
 msgstr "Tipo de filtro no válido"
 
@@ -1038,7 +1038,7 @@ msgstr "El módulo del scraper de IA no está disponible"
 msgid "No filename provided"
 msgstr "No se proporcionó ningún nombre de archivo"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:145
+#: routes/games_media.py:85 routes/reports.py:747 routes/scrape_logs.py:145
 #: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "Nombre de archivo no válido"
@@ -1047,7 +1047,7 @@ msgstr "Nombre de archivo no válido"
 msgid "ROM file not found on disk"
 msgstr "No se encontró el archivo ROM en el disco"
 
-#: routes/games_media.py:99 routes/reports.py:771 routes/reports.py:901
+#: routes/games_media.py:99 routes/reports.py:785 routes/reports.py:915
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1056,21 +1056,21 @@ msgstr ""
 " nombre dañaría ese disco. Cambia el nombre del archivo .cue o .gdi en su"
 " lugar."
 
-#: routes/games_media.py:114 routes/reports.py:780 routes/reports.py:972
+#: routes/games_media.py:114 routes/reports.py:794 routes/reports.py:986
 msgid "Destination is outside the configured ROM root"
 msgstr "El destino está fuera de la raíz de ROMs configurada"
 
-#: routes/games_media.py:118 routes/reports.py:784
+#: routes/games_media.py:118 routes/reports.py:798
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "No se puede renombrar: %(reason)s"
 
-#: routes/games_media.py:123 routes/reports.py:790 routes/reports.py:978
+#: routes/games_media.py:123 routes/reports.py:804 routes/reports.py:992
 msgid "A file with that name already exists"
 msgstr "Ya existe un archivo con ese nombre"
 
-#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:848
-#: routes/reports.py:1026
+#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:862
+#: routes/reports.py:1040
 msgid "Failed to rename file"
 msgstr "No se pudo renombrar el archivo"
 
@@ -1487,80 +1487,80 @@ msgstr "El sistema %(name)s no admite RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Esa tarea ya no está en espera"
 
-#: routes/reports.py:429
+#: routes/reports.py:443
 msgid "Unknown system"
 msgstr "Sistema desconocido"
 
-#: routes/reports.py:450 routes/reports.py:614
+#: routes/reports.py:464 routes/reports.py:628
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "La ruta de ROMs no está configurada. Ve a Ajustes → Rutas para "
 "establecerla."
 
-#: routes/reports.py:607
+#: routes/reports.py:621
 msgid "Missing required parameters"
 msgstr "Faltan parámetros obligatorios"
 
-#: routes/reports.py:610 routes/reports.py:620 routes/tools.py:604
+#: routes/reports.py:624 routes/reports.py:634 routes/tools.py:604
 #: routes/tools.py:668 routes/tools.py:715
 msgid "Invalid path"
 msgstr "Ruta no válida"
 
-#: routes/reports.py:627 routes/reports.py:654
+#: routes/reports.py:641 routes/reports.py:668
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s ya existe. Muévelo o cámbiale el nombre primero."
 
-#: routes/reports.py:633
+#: routes/reports.py:647
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "La carpeta no existe: %(folder_path)s"
 
-#: routes/reports.py:730
+#: routes/reports.py:744
 msgid "Missing game_id or new_name"
 msgstr "Falta game_id o new_name"
 
-#: routes/reports.py:742 routes/reports.py:888
+#: routes/reports.py:756 routes/reports.py:902
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME encuentra un juego por el nombre de su archivo, así que este archivo"
 " no se puede renombrar."
 
-#: routes/reports.py:746 routes/reports.py:892
+#: routes/reports.py:760 routes/reports.py:906
 msgid "No ROM path set"
 msgstr "No se ha establecido ninguna ruta de ROMs"
 
-#: routes/reports.py:752
+#: routes/reports.py:766
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Este archivo cambió de nombre después del último escaneo. Vuelve a "
 "escanear y luego renombra."
 
-#: routes/reports.py:767 routes/reports.py:897
+#: routes/reports.py:781 routes/reports.py:911
 msgid "ROM file not found"
 msgstr "Archivo ROM no encontrado"
 
-#: routes/reports.py:799
+#: routes/reports.py:813
 msgid "M3U files must keep the .m3u extension"
 msgstr "Los archivos M3U deben conservar la extensión .m3u"
 
-#: routes/reports.py:815 routes/reports.py:993
+#: routes/reports.py:829 routes/reports.py:1007
 msgid "A folder with the new name already exists"
 msgstr "Ya existe una carpeta con el nuevo nombre"
 
-#: routes/reports.py:905
+#: routes/reports.py:919
 msgid "No scraped title available"
 msgstr "No hay ningún título obtenido disponible"
 
-#: routes/reports.py:923
+#: routes/reports.py:937
 msgid "Title is empty after sanitization"
 msgstr "El título queda vacío tras la depuración"
 
-#: routes/reports.py:946
+#: routes/reports.py:960
 msgid "Generated filename contains invalid characters"
 msgstr "El nombre de archivo generado contiene caracteres no válidos"
 
-#: routes/reports.py:952
+#: routes/reports.py:966
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -2076,70 +2076,75 @@ msgstr "No tienes permiso para acceder a esta función"
 msgid "This action requires administrator privileges"
 msgstr "Esta acción requiere privilegios de administrador"
 
-#: services/cheats.py:150
+#: services/cheats.py:151
 #, python-format
 msgid "%(name)s is too large to be a cheat file."
 msgstr "%(name)s es demasiado grande para ser un archivo de trucos."
 
-#: services/cheats.py:278 services/cheats.py:298
+#: services/cheats.py:284 services/cheats.py:290 services/cheats.py:309
 msgid "Not a cheat file."
 msgstr "No es un archivo de trucos."
 
-#: services/cheats.py:285
+#: services/cheats.py:296
 msgid "A PCSX2 file with no CRC in its name or its gametitle line."
 msgstr "Un archivo de PCSX2 sin CRC en su nombre ni en su línea gametitle."
 
-#: services/cheats.py:292
+#: services/cheats.py:303
 msgid "A RetroArch file whose folder names no single system."
 msgstr "Un archivo de RetroArch cuya carpeta no nombra un único sistema."
 
-#: services/cheats.py:297
+#: services/cheats.py:308
 msgid "A DuckStation file not named by its serial."
 msgstr "Un archivo de DuckStation que no lleva el número de serie como nombre."
 
-#: services/cheats.py:306
+#: services/cheats.py:317
 msgid "That folder was not found."
 msgstr "No se encontró esa carpeta."
 
-#: services/cheats.py:309
+#: services/cheats.py:320
 msgid "That folder is RetroDB's own cheat store."
 msgstr "Esa carpeta es el propio almacén de trucos de RetroDB."
 
-#: services/cheats.py:451
+#: services/cheats.py:462
 msgid "RetroDB cannot read cheat.7z on this computer."
 msgstr "RetroDB no puede leer cheat.7z en este equipo."
 
-#: services/cheats.py:470
+#: services/cheats.py:478
+#, python-format
+msgid "7-Zip could not be fetched: %(error)s"
+msgstr "No se pudo descargar 7-Zip: %(error)s"
+
+#: services/cheats.py:482
 msgid "cheat.7z holds no MAME cheat files."
 msgstr "cheat.7z no contiene archivos de trucos de MAME."
 
-#: services/cheats.py:484 services/cheats.py:516 services/cheats.py:527
+#: services/cheats.py:496 services/cheats.py:528 services/cheats.py:539
 msgid "cheat.7z could not be read."
 msgstr "No se pudo leer cheat.7z."
 
-#: services/cheats.py:505
+#: services/cheats.py:517
 msgid "cheat.7z is larger than 1 GiB unpacked."
 msgstr "cheat.7z ocupa más de 1 GiB descomprimido."
 
-#: services/cheats.py:619 services/cheats.py:857 services/cheats.py:880
-#: services/cheats.py:994 services/cheats.py:1029 services/cheats.py:1037
-#: services/cheats.py:1045 services/cheats.py:1052
+#: services/cheats.py:631 services/cheats.py:883 services/cheats.py:906
+#: services/cheats.py:1020 services/cheats.py:1055 services/cheats.py:1063
+#: services/cheats.py:1071 services/cheats.py:1078
 msgid "No cheats were found for this game."
 msgstr "No se encontraron trucos para este juego."
 
-#: services/cheats.py:848 services/cheats.py:866
+#: services/cheats.py:874 services/cheats.py:892
 msgid "The player has no cheats for this system."
 msgstr "RetroArch (RetroDB) no tiene trucos para este sistema."
 
-#: services/cheats.py:872
+#: services/cheats.py:898
 msgid "That cheat list is not one of this game's."
 msgstr "Esa lista de trucos no es de este juego."
 
-#: services/cheats.py:1041 services/cheats.py:1073
+#: services/cheats.py:1067 services/cheats.py:1099
 msgid "Cheats work in the player, DuckStation, PCSX2 and MAME."
 msgstr "Los trucos funcionan en el reproductor, DuckStation, PCSX2 y MAME."
 
-#: services/cheats.py:1066
+#: services/cheats.py:1092
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr ""
 "Los trucos de FinalBurn Neo se activan en el menú de RetroArch mientras "
@@ -2892,7 +2897,7 @@ msgstr "Limpiar ROMs faltantes"
 msgid "Clear CLZ Imports"
 msgstr "Borrar importaciones CLZ"
 
-#: services/js_i18n_strings.py:768 templates/game_detail.html:5580
+#: services/js_i18n_strings.py:768 templates/game_detail.html:5581
 msgid "Clear HLTB data for this game?"
 msgstr "¿Borrar los datos de HLTB de este juego?"
 
@@ -2996,7 +3001,7 @@ msgstr "Estado de finalización actualizado"
 #: templates/achievement_game.html:205 templates/achievement_game.html:219
 #: templates/base.html:1079 templates/game_detail.html:636
 #: templates/game_detail.html:662 templates/game_detail.html:676
-#: templates/game_detail.html:5541 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5542 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:179 templates/psn_trophy_detail.html:213
 #: templates/steam_achievement_game.html:138
 #: templates/steam_achievement_game.html:160
@@ -3386,7 +3391,7 @@ msgstr "Entradas fusionadas."
 msgid "Error"
 msgstr "Error"
 
-#: services/js_i18n_strings.py:870 templates/game_detail.html:5595
+#: services/js_i18n_strings.py:870 templates/game_detail.html:5596
 msgid "Error clearing HLTB data"
 msgstr "Error al borrar los datos de HLTB"
 
@@ -3416,7 +3421,7 @@ msgstr "Error al consultar HLTB"
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Error al actualizar RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:877 templates/game_detail.html:5560
+#: services/js_i18n_strings.py:877 templates/game_detail.html:5561
 msgid "Error saving HLTB data"
 msgstr "Error al guardar los datos de HLTB"
 
@@ -3729,15 +3734,15 @@ msgstr "Ir a Ajustes"
 msgid "Go to Systems"
 msgstr "Ir a Sistemas"
 
-#: services/js_i18n_strings.py:945 templates/game_detail.html:5590
+#: services/js_i18n_strings.py:945 templates/game_detail.html:5591
 msgid "HLTB data cleared"
 msgstr "Datos de HLTB borrados"
 
-#: services/js_i18n_strings.py:946 templates/game_detail.html:5554
+#: services/js_i18n_strings.py:946 templates/game_detail.html:5555
 msgid "HLTB data saved"
 msgstr "Datos de HLTB guardados"
 
-#: services/js_i18n_strings.py:947 templates/game_detail.html:5576
+#: services/js_i18n_strings.py:947 templates/game_detail.html:5577
 msgid "HLTB lookup cancelled"
 msgstr "Consulta de HLTB cancelada"
 
@@ -3932,7 +3937,7 @@ msgstr ""
 #: templates/achievement_game.html:205 templates/achievement_game.html:215
 #: templates/base.html:1075 templates/game_detail.html:632
 #: templates/game_detail.html:662 templates/game_detail.html:672
-#: templates/game_detail.html:5537 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5538 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:175 templates/psn_trophy_detail.html:209
 #: templates/steam_achievement_game.html:137
 #: templates/steam_achievement_game.html:160
@@ -3945,7 +3950,7 @@ msgstr "Principal + Extras"
 #: templates/achievement_game.html:205 templates/achievement_game.html:211
 #: templates/base.html:1071 templates/game_detail.html:628
 #: templates/game_detail.html:662 templates/game_detail.html:668
-#: templates/game_detail.html:5533 templates/local_trophy_detail.html:176
+#: templates/game_detail.html:5534 templates/local_trophy_detail.html:176
 #: templates/psn_trophy_detail.html:171 templates/psn_trophy_detail.html:205
 #: templates/steam_achievement_game.html:136
 #: templates/steam_achievement_game.html:160
@@ -4355,7 +4360,7 @@ msgstr "PlayStation"
 msgid "Played"
 msgstr "Jugado"
 
-#: services/js_i18n_strings.py:1078
+#: services/js_i18n_strings.py:1078 templates/game_detail.html:5526
 #, python-brace-format
 msgid "Players who timed it: {count}"
 msgstr "Jugadores que lo cronometraron: {count}"
@@ -5702,12 +5707,12 @@ msgstr "🧹 Limpiar ROMs ausentes"
 msgid "Unknown template variable: %(name)s"
 msgstr "Variable de plantilla desconocida: %(name)s"
 
-#: services/launch_resolver.py:251 services/player.py:286
+#: services/launch_resolver.py:275 services/player.py:280
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "No se puede interpretar %(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:256
+#: services/launch_resolver.py:280
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -5717,82 +5722,87 @@ msgstr ""
 "personalizada del ejecutable) o haz clic en Detectar automáticamente, o "
 "instala el emulador con tu gestor de paquetes para que esté en el PATH."
 
-#: services/launch_resolver.py:270
+#: services/launch_resolver.py:294
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr ""
 "La ruta personalizada del ejecutable no es un programa que se pueda "
 "ejecutar: %(path)s."
 
-#: services/launch_resolver.py:284
+#: services/launch_resolver.py:308
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "No se encontró el programa del emulador en el PATH: %(name)s."
 
-#: services/launch_resolver.py:319
+#: services/launch_resolver.py:343
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "No hay ningún emulador configurado para el sistema %(system)s"
 
-#: services/launch_resolver.py:463
+#: services/launch_resolver.py:490
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s debe ser un argumento completo en args_template, no parte de "
 "%(token)s"
 
-#: services/launch_resolver.py:496
+#: services/launch_resolver.py:495
+#, python-format
+msgid "Cannot read args_template at %(token)s: %(error)s"
+msgstr "No se puede leer args_template en %(token)s: %(error)s"
+
+#: services/launch_resolver.py:527
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "No se encontró el archivo ROM: %(path)s"
 
-#: services/launch_resolver.py:498
+#: services/launch_resolver.py:529
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "La ruta de la ROM no es un archivo ni una carpeta: %(path)s"
 
-#: services/launch_resolver.py:502
+#: services/launch_resolver.py:533
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr ""
 "La ruta de la ROM está fuera de las carpetas de escaneo configuradas: "
 "%(path)s"
 
-#: services/launch_resolver.py:506
+#: services/launch_resolver.py:537
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "No se inicia %(name)s: %(problem)s"
 
-#: services/launch_resolver.py:578
+#: services/launch_resolver.py:620
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "El reproductor no tiene núcleo para el sistema %(system)s"
 
-#: services/launch_resolver.py:583
+#: services/launch_resolver.py:625
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "No hay ningún núcleo de %(system)s compilado para este equipo."
 
-#: services/launch_resolver.py:601 services/player.py:332
+#: services/launch_resolver.py:644 services/player.py:341
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "No se pueden guardar los ajustes del reproductor (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:647
+#: services/launch_resolver.py:690
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "No se encontró el juego %(id)s"
 
-#: services/launch_resolver.py:653
+#: services/launch_resolver.py:696
 msgid "The emulator chosen for this game no longer exists"
 msgstr "El emulador elegido para este juego ya no existe"
 
-#: services/launch_resolver.py:655
+#: services/launch_resolver.py:698
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "El emulador %(name)s está desactivado"
 
-#: services/launch_resolver.py:670
+#: services/launch_resolver.py:713
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -5801,17 +5811,17 @@ msgstr ""
 "RetroArch está elegido para el sistema %(system)s, pero no tiene ningún "
 "núcleo de RetroArch asignado"
 
-#: services/launch_resolver.py:675
+#: services/launch_resolver.py:718
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "No se encontró el núcleo de RetroArch: %(path)s"
 
-#: services/player.py:278
+#: services/player.py:272
 #, python-format
 msgid "The player cannot use a path containing '|': %(path)s"
 msgstr "El reproductor no puede usar una ruta que contenga '|': %(path)s"
 
-#: services/player_cores.py:619
+#: services/player_cores.py:634
 #, python-format
 msgid "Player core not found: %(path)s"
 msgstr "No se encontró el núcleo del reproductor: %(path)s"
@@ -6292,7 +6302,7 @@ msgstr "Guardar"
 #: templates/achievement_game.html:226 templates/all_games.html:116
 #: templates/base.html:1096 templates/duplicate_finder.html:298
 #: templates/game_detail.html:132 templates/game_detail.html:682
-#: templates/game_detail.html:5546 templates/local_trophy_detail.html:187
+#: templates/game_detail.html:5547 templates/local_trophy_detail.html:187
 #: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
 #: templates/reports.html:291 templates/screenshot_dedup.html:338
 #: templates/steam_achievement_game.html:168 templates/system_games.html:108
@@ -10394,11 +10404,11 @@ msgstr ""
 "¿Restablecer todos los metadatos, incluidas las carátulas y las capturas "
 "de pantalla? Esta acción no se puede deshacer."
 
-#: templates/game_detail.html:3864 templates/game_detail.html:5747
+#: templates/game_detail.html:3864 templates/game_detail.html:5748
 msgid "Session expired — please log in again"
 msgstr "La sesión ha caducado: inicia sesión de nuevo"
 
-#: templates/game_detail.html:3865 templates/game_detail.html:5750
+#: templates/game_detail.html:3865 templates/game_detail.html:5751
 msgid "Server error — please try again"
 msgstr "Error del servidor: inténtalo de nuevo"
 
@@ -10531,44 +10541,44 @@ msgstr ""
 "Coincidencia por el título alternativo \"{term}\": HLTB lo muestra como "
 "\"{name}\". Confirma antes de guardar."
 
-#: templates/game_detail.html:5557
+#: templates/game_detail.html:5558
 msgid "Failed to save HLTB data"
 msgstr "No se pudieron guardar los datos de HLTB"
 
-#: templates/game_detail.html:5580 templates/local_trophy_detail.html:459
+#: templates/game_detail.html:5581 templates/local_trophy_detail.html:459
 msgid "Clear HLTB Data"
 msgstr "Borrar datos de HLTB"
 
-#: templates/game_detail.html:5592
+#: templates/game_detail.html:5593
 msgid "Failed to clear HLTB data"
 msgstr "No se pudieron borrar los datos de HLTB"
 
-#: templates/game_detail.html:5733
+#: templates/game_detail.html:5734
 msgid "Delete Screenshot"
 msgstr "Eliminar captura de pantalla"
 
-#: templates/game_detail.html:5734
+#: templates/game_detail.html:5735
 msgid "Are you sure you want to delete this screenshot?"
 msgstr "¿Seguro que quieres eliminar esta captura de pantalla?"
 
-#: templates/game_detail.html:5778
+#: templates/game_detail.html:5779
 msgid "Screenshot deleted"
 msgstr "Captura de pantalla eliminada"
 
-#: templates/game_detail.html:5780
+#: templates/game_detail.html:5781
 msgid "Failed to delete screenshot"
 msgstr "No se pudo eliminar la captura de pantalla"
 
-#: templates/game_detail.html:5784
+#: templates/game_detail.html:5785
 #, python-brace-format
 msgid "Failed to delete screenshot: {error}"
 msgstr "No se pudo eliminar la captura de pantalla: {error}"
 
-#: templates/game_detail.html:5834
+#: templates/game_detail.html:5835
 msgid "No similar games found in library"
 msgstr "No se encontraron juegos similares en la biblioteca"
 
-#: templates/game_detail.html:5838
+#: templates/game_detail.html:5839
 msgid "Could not load similar games."
 msgstr "No se pudieron cargar los juegos similares."
 

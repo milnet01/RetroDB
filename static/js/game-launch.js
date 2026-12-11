@@ -181,6 +181,31 @@
 
     async function launchGameImpl(btn, afterInstall = false) {
         const gid = btn.dataset.gameId;
+
+        // One reply of the launch route: an error, a core to download first
+        // (then the launch again), or started. A relaunch comes here too.
+        async function finish(rv, body, startedMessage) {
+            if (!rv.ok) throw new Error(body.error || rv.statusText);
+            if (body.installing) {
+                const inst = body.installing;
+                if (afterInstall) throw new Error(t('The core installed but the game still cannot start.'));
+                const msg = t('Downloading the {system} core…', {system: inst.system});
+                busyLabel(btn, msg);
+                screenStatus(msg);
+                if (typeof showNotification === 'function') {
+                    showNotification(inst.bytes ? `${msg} (${formatBytes(inst.bytes)})` : msg, 'info');
+                }
+                if (await waitForCore(inst.core)) {
+                    throw new Error(t('Could not download the {system} core. Check the internet connection and try again.', {system: inst.system}));
+                }
+                await launchGameImpl(btn, true);
+                return;
+            }
+            screenStarted(body.data && body.data.token);
+            if (typeof showNotification === 'function') {
+                showNotification(startedMessage(body.data || {}), 'success');
+            }
+        }
         const orig = btn.innerHTML;
         const origTitle = btn.title;
         btn.disabled = true;
@@ -218,35 +243,13 @@
                         method: 'POST',
                         headers: {'X-CSRF-Token': csrfToken()},
                     });
-                    const body2 = await rv2.json().catch(() => ({}));
-                    if (!rv2.ok) throw new Error(body2.error || rv2.statusText);
-                    screenStarted(body2.data && body2.data.token);
-                    if (typeof showNotification === 'function') {
-                        showNotification(t('Launched (replaced previous instance)'), 'success');
-                    }
+                    await finish(rv2, await rv2.json().catch(() => ({})),
+                                 () => t('Launched (replaced previous instance)'));
                 } else {
                     return;
                 }
-            } else if (!rv.ok) {
-                throw new Error(body.error || rv.statusText);
-            } else if (body.installing) {
-                const inst = body.installing;
-                if (afterInstall) throw new Error(t('The core installed but the game still cannot start.'));
-                const msg = t('Downloading the {system} core…', {system: inst.system});
-                busyLabel(btn, msg);
-                screenStatus(msg);
-                if (typeof showNotification === 'function') {
-                    showNotification(inst.bytes ? `${msg} (${formatBytes(inst.bytes)})` : msg, 'info');
-                }
-                if (await waitForCore(inst.core)) {
-                    throw new Error(t('Could not download the {system} core. Check the internet connection and try again.', {system: inst.system}));
-                }
-                await launchGameImpl(btn, true);
             } else {
-                screenStarted(body.data && body.data.token);
-                if (typeof showNotification === 'function') {
-                    showNotification(t('Launched (pid {pid})', {pid: body.data && body.data.pid}), 'success');
-                }
+                await finish(rv, body, data => t('Launched (pid {pid})', {pid: data.pid}));
             }
         } catch (e) {
             closeScreen();

@@ -112,6 +112,7 @@ sorted by what it is, not by where it sits:
 | `.cht` holding a `cheats = N` line | `own/retroarch/<folder>/` | its parent folder is a libretro system folder or a core library name (§4.4), mapped to the system folder |
 | `.cht` with `[name]` sections and no `cheats =` line | `own/duckstation/` | the name starts with a serial (`^[A-Z]{3,4}-\d{4,5}`; the pack also names discs such as `SLP-86051`) |
 | `.pnach` | `own/pcsx2/` | the name is `SERIAL_CRC` or `CRC`; otherwise the first `gametitle=` line's `[SERIAL] [CRC]` names it |
+| `.ini` holding an FBNeo cheat (§4.9) | `own/fbneo/` | always: FBNeo names the file by its set (user, 2026-12-11) |
 
 A core library name that serves several system folders (Gambatte: Game
 Boy and Game Boy Color) takes the one whose pack holds a file of the same
@@ -294,7 +295,7 @@ options; it switches them all off at every boot (its libretro README).
 
 - **Pack.** `fbneo` is FBNeo-cheats' `master` branch zip; its
   `cheats/<set>.ini` files go to `packs/fbneo/`. The repository states no
-  licence. Import does not take `.ini` files.
+  licence. Import takes an `.ini` with a cheat in it (§4.3).
 - **Panel.** The set is the ROM file name. The panel lists each
   `cheat "<name>"` of the set's `.ini` (own/ over packs/) once, as a plain
   name with no switch, and says to switch cheats on in RetroArch's menu (Core Options,
@@ -305,7 +306,10 @@ options; it switches them all off at every boot (its libretro README).
   only reads (PASS-59-64 §3 item 7). A launch copies the set's `.ini` there
   only where no file of that name is, or where the game's record names it
   as RetroDB's own copy; the record is written before the copy. The
-  session's end removes that copy (user, 2026-11-16).
+  session's end removes that copy (user, 2026-11-16). With a BIOS folder
+  set the folder is the player's own (PASS-59-352), and its `fbneo` and
+  `fbneo/cheats` links to the user's folders become folders of links
+  first, so the copy never lands in a user folder.
 
 ## 5. Invariants
 

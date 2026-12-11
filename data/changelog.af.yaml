@@ -950,6 +950,21 @@
   - type: improvement
     label: "AI-vul op 'n enkele speletjie kan nou tot 30 keer per uur gebruik word, aangesien elke gebruik 'n betaalde AI-versoek is; Massa-AI-vul is die manier om baie speletjies te vul"
     en: "AI Fill on a single game can now be used up to 30 times an hour, as each use is a paid AI request; bulk AI Fill is the way to fill many games"
+  - type: fix
+    label: "Om die ingeboude speler te installeer of op te dateer, of 'n kuspakket af te laai, hou nou die ou kopie as die laaste stap misluk, in plaas daarvan om niks oor te laat nie. 'n Begin wat die speler weier, verander nie meer sy instellings vir daardie konsole nie, en as 'n ROM-lêergidsnaam 'n | bevat, noem die boodskap nou daardie lêergids"
+    en: "Installing or updating the built-in player, or downloading a cheat pack, now keeps the old copy when the last step fails, instead of leaving none. A launch the player refuses no longer changes its settings for that console, and when a ROM folder name holds a | the message now names that folder"
+  - type: fix
+    label: "Kuspuitvoer neem nou jou eie FBNeo-arkade-kuslêers (.ini) aan. As 7-Zip nie gehaal kan word nie, word net die MAME-kusargief oorgeslaan, nie die hele invoer nie. Met 'n BIOS-lêergids ingestel, beland 'n arkadespeletjie se kuskopie nie meer in jou eie RetroArch-lêergidse nie"
+    en: "Cheat import now takes your own FBNeo arcade cheat files (.ini). If 7-Zip cannot be fetched, only the MAME cheat archive is skipped, not the whole import. With a BIOS folder set, an arcade game's cheat copy no longer lands in your own RetroArch folders"
+  - type: fix
+    label: "'n Tikfout in 'n emulator se begin-argumente gee nou 'n boodskap wat die veld noem, nie 'n bedienerfout nie"
+    en: "A typo in an emulator's launch arguments now gives a message naming the field, not a server error"
+  - type: fix
+    label: "'n DuckStation wat deur sy settings.ini-lêer alleen draagbaar gemaak is, kry nou 'n RetroAchievements-aanmelding wat dit kan lees, sodat dit jou nie weer vra om aan te meld nie"
+    en: "A DuckStation made portable by its settings.ini file alone now gets a RetroAchievements sign-in it can read, so it no longer asks you to sign in again"
+  - type: fix
+    label: "Op die speletjiebladsy verskyn die Scroll Lock-wenk nie meer as die ingeboude speler die speletjie laat loop nie, en 'n herbegin wat eers 'n kernaflaai nodig het, laai dit nou af in plaas daarvan om Launched te sê. Die speeltyd-paneel hou sy spelertelling nadat jy stoor, speeltyd skoonmaak in die speletjievenster vergeet die ou treffer, en PS3 Greatest Hits- en Platinum-3D-bokse word in soliede plastiek geteken"
+    en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
   body: "<ul>\n  <li><strong>4.0 is die laaste groot webweergawe van RetroDB.</strong> Nuwe weergawes sal 'n lessenaartoepassing vir Windows, Linux en macOS wees, en 'n Android-toepassing, en sal jou bestaande biblioteek oopmaak. Die webweergawe bly beskikbaar en kry steeds foutregstellings, en so nou en dan 'n nuwe funksie. Instellings → Updates bevat 'n skakel na die lessenaartoepassing as dit uit is.</li>\n  <li><strong>Die hulphandleiding is in elke taal op datum.</strong>\n    Afdelings wat net in die Engelse handleiding was, is nou vertaal.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
