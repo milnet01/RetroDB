@@ -109,10 +109,13 @@ def clean_missing_roms():
     # Batch the rewrites + deletes into a single transaction. SQLite caps
     # host-parameter lists at ~999 by default; chunk to stay safely below.
     CHUNK = 500
+    rows = []
     with get_db_with_context() as conn:
         for start in range(0, len(missing_ids), CHUNK):
             chunk = missing_ids[start:start + CHUNK]
             placeholders = ','.join('?' * len(chunk))
+            rows += conn.execute(f"SELECT * FROM games WHERE id IN ({placeholders})",
+                                 chunk).fetchall()
             conn.execute(
                 f"UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
                 f"WHERE parent_game_id IN ({placeholders})",
@@ -128,6 +131,7 @@ def clean_missing_roms():
                 chunk,
             )
 
+    _after_removal(rows)
     for m in missing:
         logger.info(f"Removed missing ROM: {m['title']} ({m['path']})")
 
@@ -151,18 +155,39 @@ def clear_clz_imports():
     )
     removed_games = [{'id': g['id'], 'title': g['title'], 'path': g['rom_path']} for g in clz_games]
 
-    execute(
-        "UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
-        "WHERE parent_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
-    )
-    execute(
-        "UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 "
-        "WHERE linked_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
-    )
-    execute("DELETE FROM games WHERE rom_path LIKE 'clz_import/%'")
+    # One transaction, so an interruption leaves no half-cleared links
+    # (PASS-59-548).
+    with get_db_with_context() as conn:
+        rows = conn.execute("SELECT * FROM games WHERE rom_path LIKE 'clz_import/%'").fetchall()
+        conn.execute(
+            "UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
+            "WHERE parent_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
+        )
+        conn.execute(
+            "UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 "
+            "WHERE linked_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
+        )
+        conn.execute("DELETE FROM games WHERE rom_path LIKE 'clz_import/%'")
+    _after_removal(rows)
     logger.info(f"Removed {count} CLZ Import games")
 
     return count, removed_games
+
+
+def _after_removal(rows):
+    """Delete the removed games' pictures and other files, except any another
+    row still names, and refresh the library's filter lists, as deleting one
+    game does (PASS-59-548). Runs after the rows' DELETE, so a failure
+    strands only files the orphan sweep reclaims."""
+    from services.game_query import invalidate_filter_cache
+    from services.media_cleanup import delete_unshared_media
+    invalidate_filter_cache()
+    for row in rows:
+        try:
+            delete_unshared_media(row)
+        except Exception as exc:
+            logger.warning(f"Media of removed game {row['id']} not cleaned: {exc}")
+    upscale_queue.forget_cleared()
 
 
 def preview_scraped_data(system_id=None):
@@ -227,6 +252,8 @@ def clear_scraped_data(system_id=None, delete_images=False):
         execute(f"UPDATE games SET {set_clause} WHERE scraped = 1")
     cleared = len(game_ids_to_reset)
     upscale_queue.forget_cleared()
+    from services.game_query import invalidate_filter_cache
+    invalidate_filter_cache()     # its genres, makers and years are gone (PASS-59-548)
 
     if delete_images:
         images_deleted = delete_game_images(games)

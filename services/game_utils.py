@@ -1381,6 +1381,19 @@ def reset_game_title_from_filename(game_id, conn=None):
         if not rom_path:
             return None
         
+        if is_arcade_set(system_folder):
+            # MAME finds a set by its file name, which says nothing, so its
+            # title is MAME's own (services/mame_names), never the file name;
+            # it stays, locked as the MAME list locks it (PASS-59-548).
+            title = game[2] if isinstance(game, tuple) else game['title']
+            stem = os.path.splitext(os.path.basename(rom_path))[0]
+            if title and title != stem:
+                cursor.execute("UPDATE games SET title_locked = 1, sort_title = ? WHERE id = ?",
+                               (generate_sort_title(title), game_id))
+                if close_conn:
+                    conn.commit()
+            return title or None
+
         # Check if it's a computer system
         is_computer = system_folder.lower() in COMPUTER_SYSTEMS
         

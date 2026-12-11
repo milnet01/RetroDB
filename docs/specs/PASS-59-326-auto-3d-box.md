@@ -140,7 +140,8 @@ Otherwise `build.case_for_game(system_folder, region, packaging)` returns a
    Case` (PC DVD Case) or `Jewel Case`**: most PC games came in a large
    cardboard box, which Slipcase has no case for.
 4. **A jewel case's back card** picks the regional case it fits, as
-   Slipcase's `jewel.card_case` does.
+   Slipcase's `jewel.card_case` does, unless the case was picked by hand
+   or by a rule below rather than as the region's default (PASS-59-397).
 5. **A tall front or a release date** (PASS-59-329): a US PS1 front nearer
    the long box's shape than the jewel case's gets `PS1 Long Box`; a US
    NES game released from October 1985 to September 1987 gets the box
@@ -166,7 +167,8 @@ The record is PASS-59-142 §4.1's, with three more keys:
 - `inputs` is the first 8 hex characters of the SHA-1 of the case name,
   each source file's name and size, the game's title and disc serial (the
   generated spine prints them), and `build.BUILD_VERSION`. A build
-  whose `inputs` matches the stored record writes nothing.
+  whose `inputs` and `region` match the stored record writes nothing;
+  a record with no `region` counts as matching (PASS-59-397).
 - `region` is the case region the build chose (`build.region_for`):
   `NTSC-U`, `PAL` or `NTSC-J`. The viewer draws a region's own mouldings
   from it, such as a European GameCube case's patent line (PASS-59-329).

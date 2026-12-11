@@ -965,6 +965,24 @@
   - type: fix
     label: "ゲームページでは、内蔵プレーヤーがゲームを実行しているときに Scroll Lock のヒントが表示されなくなり、先にコアのダウンロードが必要な再起動は、Launched と表示せずにそのコアをダウンロードします。プレイ時間パネルは保存後もプレイヤー数を保持し、ゲームウィンドウでプレイ時間を消去すると古い一致を忘れ、PS3 Greatest Hits と Platinum の 3D ボックスは中身の詰まったプラスチックで描かれます"
     en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
+  - type: fix
+    label: "AI による画像の拡大と、ミュージアム写真の背景除去で使うメモリが大幅に減りました。非常に大きな画像は、コンピューターのメモリを使い切るのではなく、通常の方法で拡大されます"
+    en: "Enlarging pictures with AI and removing a museum photo's background now use far less memory, and a very large picture is enlarged the plain way instead of using up the computer's memory"
+  - type: fix
+    label: "ゲームの削除や統合、画像が変わったゲームの保存で、ゲームごとにライブラリ全体を読み込まなくなり、大きなライブラリでも速いままです"
+    en: "Deleting or merging games, and saving a game whose pictures changed, no longer read your whole library for each game, so they stay quick on big libraries"
+  - type: fix
+    label: "3D ボックスは、編集ウィンドウで選んだケースを保持し、地域の変更（欧州版 GameCube のボックス）に追従し、全面カバーのスキャンを正しく分割します。壊れたボックスファイルは、サーバーエラーではなく分かりやすいメッセージを表示します"
+    en: "A 3D box keeps the case you picked in the Edit window, follows a change of region (European GameCube boxes), splits a wrap-around cover scan properly, and a broken box file gives a clear message instead of a server error"
+  - type: fix
+    label: "開いた PS1 の複数ディスク用ケースと Maxibox には、カートリッジではなくディスクが表示されます。ボックスが開いている途中で「閉じる」（または O、Home）を押すと、表示どおりに動作するようになりました"
+    en: "Opened PS1 multi-disc and Maxibox cases show their discs, not a cartridge, and pressing Close (or O, or Home) while a box is still opening now does what it says"
+  - type: fix
+    label: "MAME のアーケードゲームをリセットしても、セット名ではなく本来のタイトルが保持されます。見つからない ROM の削除や CLZ インポートの消去で、画像も削除され、ライブラリのフィルターが更新されるようになりました。CLZ の消去は、すべて一度に行われるか、まったく行われないかのどちらかです。自動リンクは、自分の特典ディスクを持つゲームを特典ディスクとして扱わなくなり、名前に長いダッシュを含む親ゲームも見つけます"
+    en: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
+  - type: fix
+    label: "3D モデルとボックスのビューアーは、グラフィックドライバーの再起動後に回復し、読み込みに失敗したモデルがグラフィックメモリを使ったままにしなくなりました"
+    en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

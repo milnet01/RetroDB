@@ -25,6 +25,13 @@ logger = logging.getLogger(__name__)
 # the scrape's own thread (and pools started with copy_context) defers.
 defer_upscale = contextvars.ContextVar('defer_upscale', default=False)
 
+# PASS-59-394 — set around saving a museum photo whose background was just
+# removed: a small image is enlarged with Lanczos, not Real-ESRGAN, so the
+# upscale helper is not loaded while the background-removal helper (about
+# 9 GB) may still be resident. A cut-out is at most 1024 px, so it needs
+# only about 1.25x to reach the 1280 px target.
+plain_upscale = contextvars.ContextVar('plain_upscale', default=False)
+
 
 # Pass 45.6 — Pillow decompression-bomb cap. A 1 MB malicious PNG can
 # advertise dimensions that decode to 4+ GB of pixel data, OOM-killing
@@ -223,6 +230,10 @@ class _OnnxUpscaler:
     # CPU: ~0.4s/tile so 100 tiles = 40s max. GPU: ~0.05s/tile so 1024 tiles = 51s max.
     MAX_TILES_CPU = 100
     MAX_TILES_GPU = 1024
+    # Max output pixels: the tile cap bounds time, this bounds memory. The
+    # 4x canvas is uint8, 3 bytes a pixel, so 64 MP is about 192 MB
+    # (PASS-59-394). Inputs over 4 MP use Lanczos.
+    MAX_OUTPUT_PIXELS = 64_000_000
 
     def __init__(self, session, tile_size=256, tile_pad=10, gpu=False):
         self._session = session
@@ -262,7 +273,10 @@ class _OnnxUpscaler:
 
         ph, pw = img_np.shape[:2]
         scale = self._scale
-        out = np.zeros((ph * scale, pw * scale, 3), dtype=np.float32)
+
+        if ph * pw * scale * scale > self.MAX_OUTPUT_PIXELS:
+            logger.info(f"Image {w}x{h} would upscale past {self.MAX_OUTPUT_PIXELS} pixels, using Lanczos instead")
+            return None, None
 
         pad = self._tile_pad
 
@@ -278,6 +292,10 @@ class _OnnxUpscaler:
 
         if total_tiles > 10:
             logger.debug(f"Real-ESRGAN: upscaling {w}x{h} image ({total_tiles} tiles)")
+
+        # uint8, each tile converted as it lands: a float32 canvas and its
+        # scaled and clipped copies cost about 12x as much (PASS-59-394).
+        out = np.zeros((ph * scale, pw * scale, 3), dtype=np.uint8)
 
         input_name = self._session.get_inputs()[0].name
 
@@ -338,13 +356,13 @@ class _OnnxUpscaler:
                 out_x0 = x0 * scale
                 out_y1 = y1 * scale
                 out_x1 = x1 * scale
-                out[out_y0:out_y1, out_x0:out_x1, :] = result[oy0:oy1, ox0:ox1, :]
+                region = result[oy0:oy1, ox0:ox1, :] * 255.0
+                np.clip(region, 0, 255, out=region)
+                out[out_y0:out_y1, out_x0:out_x1, :] = region
 
-        # Crop away padding added for tile alignment
-        out = out[:h * scale, :w * scale, :]
-
-        # Clamp and convert to uint8
-        out = np.clip(out * 255.0, 0, 255).astype(np.uint8)
+        # Crop away padding added for tile alignment; a copy, so the padded
+        # canvas is freed
+        out = np.ascontiguousarray(out[:h * scale, :w * scale, :])
         return out, None
 
 
@@ -1031,7 +1049,7 @@ def _upscale_image(img, image_type, target, preserve_rgba):
     import numpy as np
     from PIL import Image
 
-    upscaler = _get_upscaler()
+    upscaler = None if plain_upscale.get() else _get_upscaler()
 
     if upscaler is None:
         # Fallback: Lanczos upscale (lower quality but still standardized)

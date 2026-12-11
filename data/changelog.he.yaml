@@ -965,6 +965,24 @@
   - type: fix
     label: "בדף המשחק, הרמז על Scroll Lock כבר לא מופיע כשהנגן המובנה מריץ את המשחק, והפעלה מחדש שדורשת קודם הורדת ליבה מורידה אותה עכשיו במקום לכתוב Launched. לוח זמן המשחק שומר את מספר השחקנים אחרי השמירה, ניקוי זמן המשחק בחלון המשחק שוכח את ההתאמה הישנה, וקופסאות תלת-ממד של PS3 Greatest Hits ו-Platinum מצוירות בפלסטיק מלא"
     en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
+  - type: fix
+    label: "הגדלת תמונות בבינה מלאכותית והסרת הרקע של תמונת מוזיאון משתמשות עכשיו בהרבה פחות זיכרון, ותמונה גדולה מאוד מוגדלת בדרך הרגילה במקום לנצל את כל זיכרון המחשב"
+    en: "Enlarging pictures with AI and removing a museum photo's background now use far less memory, and a very large picture is enlarged the plain way instead of using up the computer's memory"
+  - type: fix
+    label: "מחיקה או מיזוג של משחקים, ושמירת משחק שהתמונות שלו השתנו, כבר לא קוראות את כל הספרייה שלך עבור כל משחק, כך שהן נשארות מהירות גם בספריות גדולות"
+    en: "Deleting or merging games, and saving a game whose pictures changed, no longer read your whole library for each game, so they stay quick on big libraries"
+  - type: fix
+    label: "קופסה תלת־ממדית שומרת את המארז שבחרת בחלון העריכה, מתעדכנת כשהאזור משתנה (קופסאות GameCube אירופיות), מפצלת כראוי סריקת עטיפה מלאה, וקובץ קופסה פגום מציג הודעה ברורה במקום שגיאת שרת"
+    en: "A 3D box keeps the case you picked in the Edit window, follows a change of region (European GameCube boxes), splits a wrap-around cover scan properly, and a broken box file gives a clear message instead of a server error"
+  - type: fix
+    label: "מארזי PS1 מרובי דיסקים ומארזי Maxibox פתוחים מציגים את הדיסקים שלהם ולא מחסנית, ולחיצה על סגור (או O, או Home) בזמן שקופסה עדיין נפתחת עושה עכשיו את מה שכתוב"
+    en: "Opened PS1 multi-disc and Maxibox cases show their discs, not a cartridge, and pressing Close (or O, or Home) while a box is still opening now does what it says"
+  - type: fix
+    label: "איפוס משחק ארקייד של MAME שומר את שמו האמיתי במקום שם הסט. הסרת קובצי ROM חסרים או ניקוי ייבואי CLZ מוחקים עכשיו גם את התמונות שלהם ומעדכנים את המסננים של הספרייה, וניקוי ה־CLZ מתבצע בבת אחת או בכלל לא. הקישור האוטומטי כבר לא מסמן כדיסק בונוס משחק שיש לו דיסקי בונוס משלו, ומוצא משחקי אב ששמם כולל קו מפריד ארוך"
+    en: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
+  - type: fix
+    label: "מציגי המודלים והקופסאות התלת־ממדיים מתאוששים אחרי הפעלה מחדש של מנהל ההתקן הגרפי, ומודל שלא נטען כבר לא משאיר זיכרון גרפי תפוס"
+    en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

@@ -74,7 +74,11 @@ def find_potential_parent_games(bonus_game_id, system_id):
     # Search for games with similar titles in the same system
     # Use REPLACE to normalize DB titles for comparison (remove : and -)
     # This allows "Persona 2 Eternal Punishment" to match "Persona 2: Eternal Punishment"
-    potential_parents = query("""
+    # The title as normalize_for_search makes it: colons and both dashes to
+    # spaces, then runs of spaces to one (PASS-59-548).
+    norm = ("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(title, ':', ' '), '-', ' '), '–', ' '), "
+            "'  ', ' '), '  ', ' ')")
+    potential_parents = query(f"""
         SELECT id, title, boxart
         FROM games
         WHERE system_id = ?
@@ -85,8 +89,8 @@ def find_potential_parent_games(bonus_game_id, system_id):
               title LIKE ? ESCAPE '\\'
               OR title LIKE ? ESCAPE '\\'
               -- Normalized matches (remove colons and dashes from both sides)
-              OR REPLACE(REPLACE(REPLACE(title, ':', ' '), '-', ' '), '  ', ' ') LIKE ? ESCAPE '\\'
-              OR REPLACE(REPLACE(REPLACE(title, ':', ' '), '-', ' '), '  ', ' ') LIKE ? ESCAPE '\\'
+              OR {norm} LIKE ? ESCAPE '\\'
+              OR {norm} LIKE ? ESCAPE '\\'
               -- Reverse: search term contains DB title
               OR ? LIKE title || '%'
               OR ? LIKE title || '%'
@@ -95,8 +99,8 @@ def find_potential_parent_games(bonus_game_id, system_id):
             CASE
                 WHEN title = ? THEN 0
                 WHEN title = ? THEN 1
-                WHEN REPLACE(REPLACE(title, ':', ' '), '-', ' ') = ? THEN 2
-                WHEN REPLACE(REPLACE(title, ':', ' '), '-', ' ') = ? THEN 3
+                WHEN {norm} = ? THEN 2
+                WHEN {norm} = ? THEN 3
                 ELSE 4
             END,
             length(title) DESC,
@@ -114,7 +118,9 @@ def find_potential_parent_games(bonus_game_id, system_id):
 def auto_detect_bonus_discs(system_id=None):
     """
     Scan games and auto-detect bonus discs based on title patterns. A disc a
-    person unlinked or unmarked (not_bonus_disc = 1) is skipped (PASS-59-262).
+    person unlinked or unmarked (not_bonus_disc = 1) is skipped (PASS-59-262),
+    and so is a game with bonus discs of its own, which the manual route
+    refuses to mark too (PASS-59-548).
 
     Args:
         system_id: Optional - limit scan to specific system
@@ -129,6 +135,8 @@ def auto_detect_bonus_discs(system_id=None):
             JOIN systems s ON g.system_id = s.id
             WHERE g.system_id = ? AND (g.is_bonus_disc = 0 OR g.is_bonus_disc IS NULL)
               AND g.not_bonus_disc = 0
+              AND NOT EXISTS (SELECT 1 FROM games c
+                              WHERE c.parent_game_id = g.id AND c.is_bonus_disc = 1)
         """, (system_id,))
     else:
         games = query("""
@@ -137,6 +145,8 @@ def auto_detect_bonus_discs(system_id=None):
             JOIN systems s ON g.system_id = s.id
             WHERE (g.is_bonus_disc = 0 OR g.is_bonus_disc IS NULL)
               AND g.not_bonus_disc = 0
+              AND NOT EXISTS (SELECT 1 FROM games c
+                              WHERE c.parent_game_id = g.id AND c.is_bonus_disc = 1)
         """)
 
     detected = []

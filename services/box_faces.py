@@ -189,8 +189,13 @@ def _shape(data, case):
         if key == 'recess_end_radius_mm' and key not in shape:
             continue    # filled in below, once the shape is known not to be flat
         value = shape.get(key, 0)
-        if (isinstance(value, bool) or not isinstance(value, (int, float))
-                or not math.isfinite(value) or (value < 0 and key not in SHAPE_SIGNED)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return None
+        try:
+            finite = math.isfinite(value)   # OverflowError on a huge int
+        except OverflowError:
+            return None
+        if not finite or (value < 0 and key not in SHAPE_SIGNED):
             return None
         s[key] = value
     if not any(s.values()):
@@ -223,8 +228,9 @@ def _parse_box_file(raw):
         raise BoxImportError('bad_json', 'the box file is larger than 64 KB')
     try:
         data = json.loads(raw.decode('utf-8'))
-    except (UnicodeDecodeError, ValueError) as e:
-        raise BoxImportError('bad_json', str(e)) from e
+    except (UnicodeDecodeError, ValueError, RecursionError) as e:
+        # RecursionError: a deeply nested file within the 64 KB limit
+        raise BoxImportError('bad_json', str(e) or 'too deeply nested') from e
     if not isinstance(data, dict):
         raise BoxImportError('bad_json', 'the box file is not a JSON object')
     if data.get('format') != 'slipcase-box':
@@ -297,7 +303,10 @@ def _encode_faces(pictures, colours):
         if scale < 1.0:
             size = (max(1, round(im.width * scale)), max(1, round(im.height * scale)))
             im = im.resize(size, Image.LANCZOS)
-        encoded[face] = to_webp(im)
+        try:
+            encoded[face] = to_webp(im)
+        except (OSError, ValueError) as e:   # e.g. a side past WebP's 16383 px
+            raise BoxImportError('bad_image', face) from e
     return encoded
 
 

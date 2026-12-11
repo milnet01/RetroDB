@@ -965,6 +965,24 @@
   - type: fix
     label: "在游戏页面上，内置播放器运行游戏时不再显示 Scroll Lock 提示，需要先下载核心的重新启动现在会先下载，而不是显示 Launched。游戏时长面板在你保存后会保留玩家数量，在游戏窗口中清除游戏时长会忘掉旧的匹配，PS3 Greatest Hits 和 Platinum 的 3D 盒子改用实心塑料绘制"
     en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
+  - type: fix
+    label: "用 AI 放大图片和去除博物馆照片背景现在占用的内存少得多，非常大的图片会用普通方式放大，而不会耗尽电脑内存"
+    en: "Enlarging pictures with AI and removing a museum photo's background now use far less memory, and a very large picture is enlarged the plain way instead of using up the computer's memory"
+  - type: fix
+    label: "删除或合并游戏，以及保存图片有变化的游戏时，不再为每个游戏读取整个游戏库，因此在大型游戏库中也保持快速"
+    en: "Deleting or merging games, and saving a game whose pictures changed, no longer read your whole library for each game, so they stay quick on big libraries"
+  - type: fix
+    label: "3D 盒子会保留你在编辑窗口中选择的盒型，会随地区变更而更新（欧版 GameCube 盒子），能正确拆分整张包装封面扫描图，损坏的盒子文件会给出清楚的提示，而不是服务器错误"
+    en: "A 3D box keeps the case you picked in the Edit window, follows a change of region (European GameCube boxes), splits a wrap-around cover scan properly, and a broken box file gives a clear message instead of a server error"
+  - type: fix
+    label: "打开的 PS1 多碟盒和 Maxibox 盒现在显示其光盘而不是卡带；在盒子仍在打开时按“关闭”（或 O、Home）现在会按其所示操作"
+    en: "Opened PS1 multi-disc and Maxibox cases show their discs, not a cartridge, and pressing Close (or O, or Home) while a box is still opening now does what it says"
+  - type: fix
+    label: "重置 MAME 街机游戏会保留其真实标题，而不是变成套装名。删除缺失的 ROM 或清除 CLZ 导入现在也会删除它们的图片并更新游戏库的筛选器，CLZ 清除要么一次全部完成，要么完全不做。自动关联不再把自带特典光盘的游戏标记为特典光盘，并能找到名称中带长破折号的主游戏"
+    en: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
+  - type: fix
+    label: "3D 模型和盒子查看器在显卡驱动重启后会恢复，加载失败的模型不再占用显存"
+    en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

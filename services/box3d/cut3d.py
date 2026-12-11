@@ -67,6 +67,11 @@ def cut_faces(path: str, case: CaseType | None, max_height: int) -> tuple[Image.
         if 'A' not in im.getbands() and 'transparency' not in im.info:
             return None
         im = im.convert('RGBA')
+    # Worked on at no more than twice the faces' height, as the scans are
+    # (build._open, spec §4.2), not at the picture's full size (PASS-59-397).
+    factor = im.height // (2 * max(1, max_height))
+    if factor > 1:
+        im = im.reduce(factor)
     solid = np.asarray(im.getchannel('A')) > 128
     if solid[0, 0] or solid[0, -1] or solid[-1, 0] or solid[-1, -1]:
         return None

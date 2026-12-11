@@ -639,7 +639,7 @@ def cleanup_controller_images():
 # API ROUTES — Controller Images
 # =============================================================================
 
-def _persist_controller_image(controller_id, image_data, filename=None):
+def _persist_controller_image(controller_id, image_data, filename=None, cut_out=False):
     """Save image_data as ``controllers/<controller_id>.webp`` (RGBA, cropped, standardized).
 
     Pass 42.5 — extracted from three near-identical 30-line blocks
@@ -650,6 +650,10 @@ def _persist_controller_image(controller_id, image_data, filename=None):
 
     ``filename`` saves under another name (the bulk fetch's own, moved into
     place only when it fills the row).
+
+    ``cut_out``: its background was just removed, so a small one is enlarged
+    with Lanczos and the upscale helper is not loaded beside the
+    background-removal helper (PASS-59-394).
 
     Returns the saved filename on success, None on failure.
     """
@@ -673,11 +677,14 @@ def _persist_controller_image(controller_id, image_data, filename=None):
         try:
             img.save(partial, 'WEBP', quality=85)
 
+            from services.image_utils import plain_upscale, standardize_downloaded_image
+            token = plain_upscale.set(cut_out)
             try:
-                from services.image_utils import standardize_downloaded_image
                 standardize_downloaded_image(partial, 'controllers')
             except Exception:
                 pass
+            finally:
+                plain_upscale.reset(token)
 
             os.replace(partial, filepath)
         finally:
@@ -846,7 +853,7 @@ def upload_controller_image(controller_id):
         image_data = _remove_background(image_data, removebg_key)
 
     # Save as webp
-    filename = _persist_controller_image(controller_id, image_data)
+    filename = _persist_controller_image(controller_id, image_data, cut_out=remove_bg)
     if not filename:
         return jsonify({'success': False, 'error': _('Failed to process image')}), 500
 
@@ -887,7 +894,7 @@ def remove_controller_bg(controller_id):
         logger.error(f"Museum: Failed to remove background for {controller['name']}: {e}")
         return jsonify({'success': False, 'error': _('Background removal failed')}), 500
 
-    filename = _persist_controller_image(controller_id, processed)
+    filename = _persist_controller_image(controller_id, processed, cut_out=True)
     if not filename:
         return jsonify({'success': False, 'error': _('Background removal failed')}), 500
 
@@ -1198,4 +1205,4 @@ def _fetch_and_process_image(controller_id, controller_name, manufacturer,
     # Remove background (rembg local AI, or remove.bg API if key configured)
     processed = _remove_background(image_data, removebg_key)
 
-    return _persist_controller_image(controller_id, processed, filename)
+    return _persist_controller_image(controller_id, processed, filename, cut_out=True)

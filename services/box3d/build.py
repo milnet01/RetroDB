@@ -314,8 +314,12 @@ def _front_aspect(found):
         return None
 
 
-def _faces(case, row, found, platform):
+def _faces(case, row, found, platform, picked=False):
     """The built faces as PIL images, and the box model's colours.
+
+    `picked`: the case was chosen by a person or by a rule, not as the
+    region's default, so the back scan's card shape never swaps it
+    (PASS-59-397).
 
     The downloaded 3D box picture shows the box as it looks (PASS-59-331):
     with no spine scan its spine is used, and when its front is another
@@ -335,13 +339,14 @@ def _faces(case, row, found, platform):
                 front, spine = cut
             elif spine is None:
                 spine = cut[1]
-    if back is not None and case.layout == 'jewel':
+    if back is not None and case.layout == 'jewel' and not picked:
         case = jewel.card_case(back, platform, case)
     model = build_box_model(
         front, back, case, title=row['title'] or '', serial=row['disc_serial'] or '',
         platform=platform, spine_color=None, case_color=None,
         spine_left_offset=0, spine_right_offset=0,
-        full_cover=None if found['front'] is None else False,
+        # A full wrap is always split (spec PASS-59-326), never guessed at.
+        full_cover=found['front'] is None,
         show_texture=True, spine_image=spine)
     faces = {'front': model.front, 'spine': model.spine, 'back': model.back,
              'edge': model.edge_face, 'top': model.top_face, 'bottom': model.bottom_face}
@@ -391,16 +396,25 @@ def build_for_game(game_id):
         if found['front'] is None and found['full'] is None:
             return 'no_front'
         region = region_for(row['folder'], found['countries'], row['region'])
-        case = chosen_case(row['folder'], row['box_case']) or case_for_game(
-            row['folder'], region, found['packaging'], _front_aspect(found),
-            row['release_date'], disc_count(row['rom_path']), row['edition'], row['title'])
+        from services.box3d import cases
+        case = chosen_case(row['folder'], row['box_case'])
+        picked = case is not None
+        if case is None:
+            case = case_for_game(
+                row['folder'], region, found['packaging'], _front_aspect(found),
+                row['release_date'], disc_count(row['rom_path']), row['edition'], row['title'])
+            picked = case is not None and case is not cases.case_for(PLATFORMS[row['folder']], region)
         if case is None:
             return 'no_case'
         signature = _signature(case, row, found)
-        if current is not None and old.get('inputs') == signature:
+        # The region is in the record, not the signature, so a box built
+        # before it counted is not rebuilt; the viewer reads it (GameCube
+        # PAL), so a changed one rebuilds (PASS-59-397).
+        if (current is not None and old.get('inputs') == signature
+                and old.get('region', region) == region):
             return 'unchanged'
 
-        case, faces, colours = _faces(case, row, found, PLATFORMS[row['folder']])
+        case, faces, colours = _faces(case, row, found, PLATFORMS[row['folder']], picked)
         encoded = {face: box_faces.to_webp(im) for face, im in faces.items() if im is not None}
         record = {'version': box_faces.RECORD_VERSION, 'source': box_faces.BUILT_SOURCE,
                   'inputs': signature, 'region': region,

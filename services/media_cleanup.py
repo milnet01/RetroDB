@@ -186,13 +186,13 @@ def delete_unshared_media(row, box_faces=True):
     Call after the row's DELETE, so a failure here strands only files the
     orphan sweep can reclaim, never a reference to a missing file.
     """
-    from services.database import query
-    others = list(query(
-        "SELECT boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual FROM games"))
-    others += list(query("SELECT boxart, boxart_3d, screenshots, fanart, video, manual FROM wishlist"))
-    still_named = {os.path.basename(v) for v in _collect_referenced_files(others)}
-
     keys = row.keys()
+    named = []
+    for field, _root, _prefix, _is_list in _media_layout():
+        if field in keys and row[field]:
+            named += row[field].split(',')
+    still_named = names_still_used(named)
+
     own = {}
     for field, _root, _prefix, _is_list in _media_layout():
         if field in keys and row[field]:
@@ -204,6 +204,34 @@ def delete_unshared_media(row, box_faces=True):
     from services.box_scans import delete_scans_of
     delete_scans_of(row)
     return delete_game_images([own])
+
+
+_GAMES_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logo',
+                        'boxart_back', 'video', 'manual')
+_WISHLIST_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'video', 'manual')
+
+
+def names_still_used(values):
+    """The file names among `values` (media values or paths) that a games or
+    wishlist row still names. Only rows that may name one are read, not the
+    whole library per deleted game (PASS-59-396): LIKE narrows the rows in
+    SQLite, then the exact name is checked here, since `_` in a file name is
+    a LIKE wildcard."""
+    from services.database import query
+    names = {os.path.basename(v.strip()) for v in values if v and v.strip()}
+    names.discard('')
+    found = set()
+    ordered = sorted(names)
+    for table, columns in (('games', _GAMES_MEDIA_COLUMNS), ('wishlist', _WISHLIST_MEDIA_COLUMNS)):
+        # 20 names at a time keeps the OR chain far below SQLite's
+        # expression-depth limit.
+        for start in range(0, len(ordered), 20):
+            chunk = ordered[start:start + 20]
+            where = ' OR '.join(f"{c} LIKE ?" for c in columns for _ in chunk)
+            params = [f'%{n}%' for _c in columns for n in chunk]
+            rows = query(f"SELECT {', '.join(columns)} FROM {table} WHERE {where}", params)
+            found |= {os.path.basename(v) for v in _collect_referenced_files(rows)} & names
+    return found
 
 
 def _collect_referenced_files(rows):

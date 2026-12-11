@@ -124,7 +124,7 @@ Who sets and clears it:
 | Accept a proposal (§4.5) | set to 1 |
 | Edit window saves a title different from the stored one (`routes/games.py::api_game_edit` and its form-POST twin) | set to 1 |
 | Edit window: untick "Keep this title when scraping" | set to 0 |
-| Per-game "Reset" (`routes/games.py`, which calls `reset_game_title_from_filename`) | set to 0 |
+| Per-game "Reset" (`routes/games.py`, which calls `reset_game_title_from_filename`) | set to 0; an arcade set whose title is not its file name keeps the title and is set to 1 (PASS-59-548) |
 | Maintenance "Clear scraped data" (`services/game_cleanup.py::clear_scraped_data`) | unchanged; a locked title is not reset to the filename form |
 
 The edit window shows the "Keep this title when scraping" tick box

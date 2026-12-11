@@ -133,6 +133,7 @@
     let model = null;           // {draws, centre, radius, textures, buffers, vaos}
     let loading = null;         // the ticket of the load under way; a newer show() wins
     let loads = 0;              // tickets: two loads of one url are still two (PASS-59-399)
+    let shown = null;           // {url, opts} of the model on show, to rebuild after a lost context
     let yaw = START_YAW, pitch = START_PITCH, zoom = 1;
     let spinning = false;       // the gallery's plinth turns it until touched
     let onScreen = true;        // the turn pauses while the stage is scrolled away
@@ -317,8 +318,17 @@
     }
 
     async function build(file) {
-        const json = file.json;
         const made = {buffers: [], vaos: [], textures: new Map()};
+        try {
+            return await buildInto(file, made);
+        } catch (e) {
+            free({made});   // what was made before it failed (PASS-59-455)
+            throw e;
+        }
+    }
+
+    async function buildInto(file, made) {
+        const json = file.json;
         const materials = new Map();
         const draws = [];
         const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
@@ -359,7 +369,10 @@
         if (!m || !gl) return;
         m.made.vaos.forEach(v => gl.deleteVertexArray(v));
         m.made.buffers.forEach(b => gl.deleteBuffer(b));
-        Promise.all(m.made.textures.values()).then(ts => ts.forEach(t => gl && gl.deleteTexture(t)), () => {});
+        // allSettled: one texture that failed to load must not keep the rest
+        Promise.allSettled(m.made.textures.values()).then(rs => rs.forEach(r => {
+            if (gl && r.status === 'fulfilled' && r.value) gl.deleteTexture(r.value);
+        }));
     }
 
     // --- Drawing ----------------------------------------------------------
@@ -494,6 +507,7 @@
     // keyboard where it is, for a model shown on the page by itself.
     async function show(url, opts = {}) {
         if (!root) return false;
+        shown = {url, opts};
         root.hidden = false;
         spinning = false;
         free(model);
@@ -553,6 +567,7 @@
 
     function hide() {
         spinning = false;
+        shown = null;
         loading = null;
         free(model);
         model = null;
@@ -624,9 +639,15 @@
         statusEl = root.querySelector('.hardware-model-status');
         // A lost context (driver reset) leaves gl and every buffer dead:
         // drop them, so the next show() builds afresh.
-        canvas.addEventListener('webglcontextlost', () => {
+        // preventDefault lets the browser restore it; the model shown then
+        // is built again (PASS-59-455).
+        canvas.addEventListener('webglcontextlost', e => {
+            e.preventDefault();
             gl = null;
             model = null;
+        });
+        canvas.addEventListener('webglcontextrestored', () => {
+            if (!root.hidden && shown) show(shown.url, {...shown.opts, focus: false});
         });
         wireControls();
         if ('IntersectionObserver' in window) {

@@ -965,6 +965,24 @@
   - type: fix
     label: "På spillsiden vises ikke Scroll Lock-hintet lenger når den innebygde spilleren kjører spillet, og en omstart som først trenger en kjernenedlasting, laster den nå ned i stedet for å si Launched. Spilletid-panelet beholder spillerantallet etter at du lagrer, å tømme spilletid i spillvinduet glemmer den gamle treffen, og 3D-eskene til PS3 Greatest Hits og Platinum tegnes i massiv plast"
     en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
+  - type: fix
+    label: "Forstørring av bilder med KI og fjerning av bakgrunnen på et museumsbilde bruker nå mye mindre minne, og et svært stort bilde forstørres på vanlig måte i stedet for å bruke opp datamaskinens minne"
+    en: "Enlarging pictures with AI and removing a museum photo's background now use far less memory, and a very large picture is enlarged the plain way instead of using up the computer's memory"
+  - type: fix
+    label: "Sletting eller sammenslåing av spill, og lagring av et spill med endrede bilder, leser ikke lenger hele biblioteket ditt for hvert spill, så det holder seg raskt i store biblioteker"
+    en: "Deleting or merging games, and saving a game whose pictures changed, no longer read your whole library for each game, so they stay quick on big libraries"
+  - type: fix
+    label: "En 3D-eske beholder etuiet du valgte i Rediger-vinduet, følger en endret region (europeiske GameCube-esker), deler et omsluttende omslagsskann riktig, og en ødelagt eskefil gir en tydelig melding i stedet for en serverfeil"
+    en: "A 3D box keeps the case you picked in the Edit window, follows a change of region (European GameCube boxes), splits a wrap-around cover scan properly, and a broken box file gives a clear message instead of a server error"
+  - type: fix
+    label: "Åpnede PS1-etuier for flere plater og Maxibox-etuier viser platene sine, ikke en kassett, og å trykke Lukk (eller O, eller Home) mens en eske fortsatt åpnes, gjør nå det den sier"
+    en: "Opened PS1 multi-disc and Maxibox cases show their discs, not a cartridge, and pressing Close (or O, or Home) while a box is still opening now does what it says"
+  - type: fix
+    label: "Tilbakestilling av et MAME-arkadespill beholder den ekte tittelen i stedet for settnavnet. Fjerning av manglende ROM-er eller tømming av CLZ-importer sletter nå også bildene deres og oppdaterer bibliotekets filtre, og tømmingen av CLZ skjer alt på én gang eller ikke i det hele tatt. Automatisk kobling merker ikke lenger et spill med egne bonusplater som bonusplate, og finner hovedspill der navnet bruker en lang tankestrek"
+    en: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
+  - type: fix
+    label: "Visningene for 3D-modeller og esker kommer seg etter at grafikkdriveren starter på nytt, og en modell som ikke lastes, holder ikke lenger på grafikkminne"
+    en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

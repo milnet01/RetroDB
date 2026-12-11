@@ -227,7 +227,10 @@ invoker cache on the same thread that serves all future requests.
 **Tile budget**: CPU caps at 100 tiles (~40 s); GPU caps at 1024 tiles
 (~51 s). Above the cap, `enhance()` returns `(None, None)` and the
 caller falls back to Lanczos so a bulk job of 10 000 boxart can't stall
-for hours on a single 8k screenshot.
+for hours on a single 8k screenshot. The tile cap bounds time, not memory:
+an image whose 4x output would pass `MAX_OUTPUT_PIXELS` (64 MP) also
+uses Lanczos, and the output canvas is uint8, each tile converted as it
+lands (PASS-59-394).
 
 **Tile size** auto-detects from the model's expected input shape — some
 ONNX variants have fixed 64×64 input dims, others accept dynamic
@@ -259,8 +262,11 @@ takes one photo at a time, with the same idle exit and the same
 crash-to-CPU-to-off steps and the same download `wait`. Inside it, a GPU
 session that fails at run time is replaced by a CPU one; a file that is
 not a picture is refused first, so it cannot cost the GPU. ROCm is
-offered only when `/dev/kfd` is readable and writable. `routes/museum.py` never imports rembg; when the
-helper fails, the photo is kept as it was. It logs to
+offered only when `/dev/kfd` is readable and writable. The helper uses
+the server's `IMAGE_MAX_PIXELS` cap. `routes/museum.py` never imports rembg; when the
+helper fails, the photo is kept as it was. A photo whose background was
+just removed is enlarged with Lanczos (`image_utils.plain_upscale`), so
+the upscale helper is not loaded beside this one (PASS-59-394). It logs to
 `logs/rembg_worker.log`.
 
 **Singleton lifecycle**: `_get_local_upscaler()` is lazy, double-checked

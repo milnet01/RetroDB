@@ -704,14 +704,9 @@ def game_detail(game_id):
                         game_id
                     ))
                     if to_delete:
-                        # The same "still named" set delete_unshared_media builds.
-                        from services.media_cleanup import _collect_referenced_files
-                        others = list(query(
-                            "SELECT boxart, boxart_3d, screenshots, fanart, game_logo, "
-                            "boxart_back, video, manual FROM games"))
-                        others += list(query(
-                            "SELECT boxart, boxart_3d, screenshots, fanart, video, manual FROM wishlist"))
-                        still_named = {os.path.basename(v) for v in _collect_referenced_files(others)}
+                        # The same "still named" check delete_unshared_media makes.
+                        from services.media_cleanup import names_still_used
+                        still_named = names_still_used([f for f, _t in to_delete])
                     for old_file, media_type in to_delete:
                         if os.path.basename(old_file) not in still_named:
                             remove_media_file(old_file, media_type)

@@ -109,6 +109,14 @@ def _check_picture(data):
 def child_main(argv):
     """Remove backgrounds until stdin closes or IDLE_SECONDS pass without one."""
     import numpy as np
+    from PIL import Image
+    # The server's decompression-bomb cap (config.IMAGE_MAX_PIXELS, set in
+    # services/image_utils), not Pillow's looser default (PASS-59-394).
+    try:
+        import config
+        Image.MAX_IMAGE_PIXELS = getattr(config, 'IMAGE_MAX_PIXELS', None) or 64_000_000
+    except ImportError:
+        Image.MAX_IMAGE_PIXELS = 64_000_000
     state = {'session': None, 'cpu': upscale_worker.CPU_FLAG in argv}
 
     def _remove(arr):

@@ -965,6 +965,24 @@
   - type: fix
     label: "На сторінці гри підказка про Scroll Lock більше не показується, коли гру запускає вбудований плеєр, а повторний запуск, якому спершу потрібне завантаження ядра, тепер завантажує його замість напису Launched. Панель ігрового часу зберігає кількість гравців після збереження, очищення ігрового часу у вікні гри забуває старий збіг, а 3D-коробки PS3 Greatest Hits і Platinum малюються суцільним пластиком"
     en: "On the game page, the Scroll Lock hint no longer shows when the built-in player runs the game, and a relaunch that first needs a core download now downloads it instead of saying Launched. The play-time panel keeps its player count after you save, clearing play time in the game window forgets the old match, and PS3 Greatest Hits and Platinum 3D boxes are drawn in solid plastic"
+  - type: fix
+    label: "Збільшення зображень за допомогою ШІ та видалення тла з фотографії музею тепер потребують значно менше пам'яті, а дуже велике зображення збільшується звичайним способом, а не витрачає всю пам'ять комп'ютера"
+    en: "Enlarging pictures with AI and removing a museum photo's background now use far less memory, and a very large picture is enlarged the plain way instead of using up the computer's memory"
+  - type: fix
+    label: "Видалення чи об'єднання ігор, а також збереження гри зі зміненими зображеннями більше не читають усю бібліотеку для кожної гри, тож залишаються швидкими й у великих бібліотеках"
+    en: "Deleting or merging games, and saving a game whose pictures changed, no longer read your whole library for each game, so they stay quick on big libraries"
+  - type: fix
+    label: "3D-коробка зберігає футляр, обраний у вікні редагування, враховує зміну регіону (європейські коробки GameCube), правильно розділяє скан обкладинки на весь розворот, а пошкоджений файл коробки дає зрозуміле повідомлення замість помилки сервера"
+    en: "A 3D box keeps the case you picked in the Edit window, follows a change of region (European GameCube boxes), splits a wrap-around cover scan properly, and a broken box file gives a clear message instead of a server error"
+  - type: fix
+    label: "Відкриті футляри PS1 на кілька дисків і футляри Maxibox показують свої диски, а не картридж, а натискання «Закрити» (або O, або Home), поки коробка ще відкривається, тепер робить те, що написано"
+    en: "Opened PS1 multi-disc and Maxibox cases show their discs, not a cartridge, and pressing Close (or O, or Home) while a box is still opening now does what it says"
+  - type: fix
+    label: "Скидання аркадної гри MAME зберігає її справжню назву замість імені набору. Видалення відсутніх ROM чи очищення імпортів CLZ тепер видаляє і їхні зображення та оновлює фільтри бібліотеки, а очищення CLZ виконується повністю за один раз або не виконується зовсім. Автозв'язування більше не позначає як бонусний диск гру, що має власні бонусні диски, і знаходить основні ігри, у назвах яких є довге тире"
+    en: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
+  - type: fix
+    label: "Переглядачі 3D-моделей і коробок відновлюються після перезапуску графічного драйвера, а модель, яку не вдалося завантажити, більше не займає графічну пам'ять"
+    en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
   body: "<ul>\n  <li><strong>4.0 — остання велика вебверсія RetroDB.</strong> Нові версії будуть настільним застосунком для Windows, Linux і macOS, а також застосунком для Android, і відкриють вашу наявну бібліотеку. Вебверсія залишається доступною і далі отримує виправлення помилок, а час від часу й нові функції. Налаштування → Оновлення міститиме посилання на настільний застосунок, коли він вийде.</li>\n  <li><strong>Інструкція актуальна в усіх мовах.</strong>\n    Розділи, які раніше були лише в англійській інструкції, тепер перекладено.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

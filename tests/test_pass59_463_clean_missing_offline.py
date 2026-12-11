@@ -12,6 +12,10 @@ class _FakeConn:
     def execute(self, sql, params=()):
         if sql.startswith('DELETE FROM games'):
             self.deleted.extend(params)
+        return self
+
+    def fetchall(self):
+        return []      # the removed rows' media (PASS-59-548): none here
 
 
 def _run(monkeypatch, rows):

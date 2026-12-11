@@ -350,7 +350,7 @@
     const SHOW_THROUGH = 0.55;  // a cover's picture seen through its paper: faded this far to white
     const CARDBOARD = [0.72, 0.66, 0.56];
     const CARTRIDGE = [0.12, 0.12, 0.13];   // a cartridge's bare plastic
-    const DISC_CASES = /PS[2-5]|DVD|Blu-ray|Xbox|Wii|GameCube|Jewel|Long Box/;
+    const DISC_CASES = /PS[2-5]|DVD|Blu-ray|Xbox|Wii|GameCube|Jewel|Long Box|Multiway|Maxibox/;
     // Cards and small cartridges held in a keep case: [name, width, height, thickness] in mm.
     const CARDS = [[/Switch/, 21, 31, 3.3], [/3DS|DS Case/, 35, 33, 3.8], [/Vita/, 22, 30, 2],
         [/PSP/, 64, 65, 4.2], [/HuCard/, 54, 85, 1]];
@@ -1645,6 +1645,9 @@
 
     // Back to the first view, the box still as open as it is.
     function reset() {
+        // Mid-move the lid goes straight to where it was heading, which the
+        // Open button already says (PASS-59-423).
+        if (tween) open = tween.to[0];
         tween = null;
         const shut = open < 0.5;
         yaw = shut ? START_YAW : (hinge.axis === 'y' ? 0 : 15);
@@ -1696,9 +1699,11 @@
         strip.hidden = !target || !scans.length;
     }
 
+    // Mid-move it turns back the way it came, so Close while opening shuts
+    // it (PASS-59-423); at rest it goes to the other end.
     function toggleOpen() {
         if (!gl || !record || root.hidden) return;
-        setOpen(open < 0.5 || (tween && tween.to[0] === 0) ? 1 : 0);
+        setOpen(tween ? 1 - tween.to[0] : open < 0.5 ? 1 : 0);
     }
 
     // The strip of the inside's scans, built once per page; thumbnails load
@@ -1822,9 +1827,16 @@
         canvas = root.querySelector('.box-viewer-canvas');
         // A lost context (driver reset) leaves gl and every texture dead:
         // drop them so the next show() builds afresh.
-        canvas.addEventListener('webglcontextlost', () => {
+        // preventDefault lets the browser restore it; a box on show then is
+        // built again (PASS-59-455).
+        canvas.addEventListener('webglcontextlost', e => {
+            e.preventDefault();
+            tween = null;
             gl = null;
             for (const url of Object.keys(textures)) delete textures[url];
+        });
+        canvas.addEventListener('webglcontextrestored', () => {
+            if (!root.hidden) show();
         });
         try {
             record = JSON.parse(root.dataset.record || 'null');
