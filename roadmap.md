@@ -6082,7 +6082,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-398] **Museum photo and facts screens report failures honestly (bug, MEDIUM).**
+- ✅ [PASS-59-398] **Museum photo and facts screens report failures honestly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A15#5, A15#15, A15#16, A15#17
@@ -6090,6 +6090,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). A15#5: Remove BG answers
+  502 when nothing was removed and leaves the photo unmarked as edited;
+  an upload keeps its background with a warning. A15#15: a non-object
+  facts body is 400, units sold over UNITS_SOLD_MAX is 422. A15#17: a
+  failed clean-up is logged. A15#16 was already fixed. Tests red first.
   **Layman:** Background removal can claim success when it did nothing, and some bad requests give server errors.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6518,7 +6523,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-424] **Museum, ROM tools and log viewer pages handle long jobs and filters correctly (bug, MEDIUM).**
+- ✅ [PASS-59-424] **Museum, ROM tools and log viewer pages handle long jobs and filters correctly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B03#2, B03#3, B03#4, B03#6, B03#13
@@ -6526,6 +6531,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). B03#2: long museum
+  requests wait 5 minutes. B03#6: a changed photo keeps all three
+  buttons. B03#13: a lost bulk fetch stops after six failed reads. B03#4:
+  the log viewer drops a vanished source filter. B03#3 shipped in Batch
+  20 (62078a09). Checked in headless Chrome on a scratch copy.
   **Layman:** Long museum jobs time out falsely, polls misbehave, a log filter hides lines invisibly.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6948,7 +6958,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-450] **Steam, Xbox, PSN and CLZ imports behave the same and survive bad input (bug, LOW).**
+- ✅ [PASS-59-450] **Steam, Xbox, PSN and CLZ imports behave the same and survive bad input (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A13#10, A13#11, A13#12
@@ -6956,6 +6966,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). A13#10: a non-object entry
+  fails alone in every import. A13#11: CLZ uses game_utils.new_game_title.
+  A13#12: Steam, Xbox and PSN imports refresh the statistics. Tests red
+  first.
   **Layman:** Makes all imports sort titles the same way, refresh statistics, and not drop a whole batch on one bad entry.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -8088,7 +8102,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-527] **Small core bugs: sign stripping, TGDB key name, settings cache copy, partial 007 indexes (bug, LOW).**
+- ✅ [PASS-59-527] **Small core bugs: sign stripping, TGDB key name, settings cache copy, partial 007 indexes (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-C03, L04-C01, L04-C02, L04-C04
@@ -8098,6 +8112,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). One sign set,
+  game_utils.TRADEMARK_SIGNS, for imports, linking and PS3 trophies
+  (L04-C01, L04-C02). Settings cache hits are deep copies (L01-C03). A
+  partial 007 run makes both missing indexes (L04-C04). The TGDB key name
+  had already been fixed under PASS-59-418. Tests red first.
   **Layman:** Imported titles match trophies, the settings page shows the TGDB key, and cached settings cannot be changed by a caller.
   Kind: fix.
   Source: review 2026-12-07.
@@ -8688,7 +8707,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-569] **Auto-assign of default controllers handles hand-set defaults and 32x/tg16 folders (bug, LOW).**
+- ✅ [PASS-59-569] **Auto-assign of default controllers handles hand-set defaults and 32x/tg16 folders (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08-C02, L08-C03
@@ -8696,6 +8715,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). Auto-assign skips a
+  hand-set default in system_controllers (L08-C02) and covers 32x and
+  tg16 folders (L08-C03). Test red first.
   **Layman:** Auto-assign counts hand-set defaults as missing and skips two folders.
   Kind: fix.
   Source: review 2026-12-07.
@@ -8915,7 +8937,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-584] **Museum lists, makers and dates show the right things (bug, LOW).**
+- ✅ [PASS-59-584] **Museum lists, makers and dates show the right things (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15-C01, L15-C03, L34-C03, L34-C04
@@ -8925,6 +8947,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-11 in Batch 27 (c85b67d1). Family lines group by the
+  first maker (L15-C01). Steam last played uses the tz filter (L15-C03).
+  The # jump button follows the cards' rule (L34-C03). Newest first puts
+  undated exhibits last (L34-C04). Checked in headless Chrome.
   **Layman:** Some makers split into separate lines, undated systems sort as newest, the # jump button stays off, and Steam last-played can be a day out.
   Kind: fix.
   Source: review 2026-12-07.
