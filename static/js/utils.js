@@ -383,10 +383,11 @@ const API = {
      * Make a POST request with FormData
      * @param {string} url - API endpoint
      * @param {FormData} formData - Form data
+     * @param {Object} options - Fetch options (pass `signal` to opt out of default 30s timeout)
      * @returns {Promise<Object>} - Response data
      */
-    async postForm(url, formData) {
-        const { opts, cleanup } = _withTimeout({});
+    async postForm(url, formData, options = {}) {
+        const { opts, cleanup } = _withTimeout(options);
         try {
             const response = await fetch(url, {
                 method: 'POST',

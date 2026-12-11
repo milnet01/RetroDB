@@ -10,6 +10,14 @@
 
 let _pollTimer = null;
 
+// AI writing and background removal can run for minutes: these requests wait
+// that long rather than the usual 30 s, so a slow job is not reported as
+// failed (and paid for twice) while the server finishes it.
+const MUSEUM_LONG_REQUEST_MS = 5 * 60 * 1000;
+function _longRequest() {
+    return { signal: AbortSignal.timeout(MUSEUM_LONG_REQUEST_MS) };
+}
+
 function startBulkGenerate() {
     showConfirm(
         t('Generate All Museum Content'),
@@ -178,7 +186,7 @@ function generateContent(systemId) {
         btn.textContent = t('Generating...');
     }
 
-    API.post('/api/museum/generate/' + systemId)
+    API.post('/api/museum/generate/' + systemId, {}, _longRequest())
         .then(function (data) {
             if (data.success) {
                 showNotification(t('Content generated successfully'), 'success');
@@ -230,17 +238,26 @@ function _updateControllerImage(controllerId, imageFilename) {
     img.setAttribute('aria-label', t('Enlarge {name}', {name: nameEl ? nameEl.textContent : t('Controller')}));
     img.addEventListener('click', function () { openControllerLightbox(img); });
 
+    // The same three buttons the page draws for a card with a picture
+    // (templates/museum/_parts/controllers.html).
     var actions = document.createElement('div');
     actions.className = 'museum-controller-image-actions';
-    var replaceBtn = document.createElement('button');
-    replaceBtn.className = 'btn btn-xs btn-ghost';
-    replaceBtn.title = t('Upload replacement image');
-    replaceBtn.textContent = t('Replace');
-    replaceBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        uploadControllerImage(safeControllerId);
+    [
+        [t('Remove BG'), t('Remove background'), removeControllerBg],
+        [t('Search'), t('Search for a new image'), fetchControllerImage],
+        [t('Upload'), t('Upload your own image'), uploadControllerImage]
+    ].forEach(function (spec) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-xs btn-ghost';
+        b.textContent = spec[0];
+        b.title = spec[1];
+        b.addEventListener('click', function (e) {
+            e.stopPropagation();
+            spec[2](safeControllerId);
+        });
+        actions.appendChild(b);
     });
-    actions.appendChild(replaceBtn);
 
     imgContainer.replaceChildren(img, actions);
     if (fileInput) imgContainer.appendChild(fileInput);
@@ -309,7 +326,7 @@ function _removeControllerOverlay(controllerId) {
 function removeControllerBg(controllerId) {
     _showControllerOverlay(controllerId, t('Removing background\u2026'));
 
-    API.post('/api/museum/controller-image-removebg/' + controllerId)
+    API.post('/api/museum/controller-image-removebg/' + controllerId, {}, _longRequest())
         .then(function (data) {
             _removeControllerOverlay(controllerId);
             if (data.success && data.image) {
@@ -336,7 +353,7 @@ function fetchControllerImage(controllerId) {
         _showControllerOverlay(controllerId, t('Searching & removing background...'));
     }
 
-    API.post('/api/museum/controller-image/' + controllerId)
+    API.post('/api/museum/controller-image/' + controllerId, {}, _longRequest())
         .then(function (data) {
             if (data.success && data.image) {
                 showNotification(t('Controller image saved'), 'success');
@@ -390,11 +407,12 @@ function _doUpload(controllerId, file, removeBg) {
     formData.append('image', file);
     formData.append('remove_bg', removeBg ? 'true' : 'false');
 
-    API.postForm('/api/museum/controller-image-upload/' + controllerId, formData)
+    API.postForm('/api/museum/controller-image-upload/' + controllerId, formData, _longRequest())
         .then(function (data) {
             _removeControllerOverlay(controllerId);
             if (data.success && data.image) {
-                showNotification(t('Controller image uploaded'), 'success');
+                if (data.warning) showNotification(data.warning, 'warning');
+                else showNotification(t('Controller image uploaded'), 'success');
                 _updateControllerImage(controllerId, data.image);
             } else {
                 showNotification(data.error || t('Upload failed'), 'error');
@@ -435,6 +453,8 @@ function fetchAllControllerImages(systemId) {
 
 // PASS-59-116 — the fetch runs as a background job; poll its status.
 var _ctrlFetchTimer = null;
+var _ctrlFetchMisses = 0;
+var CTRL_FETCH_MAX_MISSES = 6;   // about 30 s of failed status reads
 
 function _ctrlFetchShow(running) {
     var btn = document.getElementById('ctrlFetchAllBtn');
@@ -449,6 +469,7 @@ function _ctrlFetchPoll() {
     clearTimeout(_ctrlFetchTimer);
     API.get('/api/museum/controller-images-bulk/status')
         .then(function (s) {
+            _ctrlFetchMisses = 0;
             var progress = document.getElementById('ctrlFetchProgress');
             if (s.running) {
                 if (progress) {
@@ -474,6 +495,12 @@ function _ctrlFetchPoll() {
             }
         })
         .catch(function () {
+            if (++_ctrlFetchMisses >= CTRL_FETCH_MAX_MISSES) {
+                _ctrlFetchMisses = 0;
+                _ctrlFetchShow(false);
+                showNotification(t('Lost touch with the image fetch. Reload the page to see how it went.'), 'error');
+                return;
+            }
             _ctrlFetchTimer = setTimeout(_ctrlFetchPoll, 5000);
         });
 }
@@ -543,9 +570,12 @@ function sortMuseumExhibits() {
     var order = (document.getElementById('museumSort') || {}).value || 'old';
     Storage.set('museum_sort', order);
     var byYear = function (a, b) { return Number(a.dataset.year) - Number(b.dataset.year); };
+    // An undated exhibit carries year 9999 (museum/_parts/item_attrs.html), so it
+    // sorts last oldest-first; newest-first must not put it at the top.
+    var undated = function (el) { return el.dataset.year === '9999'; };
     var compare = {
         old: byYear,
-        new: function (a, b) { return byYear(b, a); },
+        new: function (a, b) { return (undated(a) - undated(b)) || byYear(b, a); },
         maker: function (a, b) { return a.dataset.maker.localeCompare(b.dataset.maker) || byYear(a, b); },
         games: function (a, b) { return Number(b.dataset.games) - Number(a.dataset.games); }
     }[order] || byYear;

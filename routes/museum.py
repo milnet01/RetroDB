@@ -543,13 +543,17 @@ def save_facts(system_id):
     saved, facts_manual keeps the AI history writer from replacing them.
     """
     from services.api_helpers import error
-    from services.jobs.museum import FACT_TEXT_MAX, FACT_YEARS
+    from services.jobs.museum import FACT_TEXT_MAX, FACT_YEARS, UNITS_SOLD_MAX
 
     db = get_request_db()
     if not db.execute("SELECT 1 FROM systems WHERE id = ?", (system_id,)).fetchone():
         return error(_('System not found'), 404)
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+    if data is None:
+        data = {}
+    if not isinstance(data, dict):
+        return error(_('Request body must be a JSON object'), 400)
     year = data.get('discontinued')
     if year is not None and (not isinstance(year, int) or isinstance(year, bool)
                              or not FACT_YEARS[0] <= year <= FACT_YEARS[1]):
@@ -558,6 +562,8 @@ def save_facts(system_id):
     sold = data.get('units_sold')
     if sold is not None and (not isinstance(sold, int) or isinstance(sold, bool) or sold < 0):
         return error(_('Units sold must be a whole number.'), code=422, field='units_sold')
+    if sold is not None and sold > UNITS_SOLD_MAX:
+        return error(_('Units sold is too large.'), code=422, field='units_sold')
     texts = {}
     for key, limit in FACT_TEXT_MAX.items():
         value = data.get(key) or ''
@@ -681,8 +687,8 @@ def _persist_controller_image(controller_id, image_data, filename=None, cut_out=
             token = plain_upscale.set(cut_out)
             try:
                 standardize_downloaded_image(partial, 'controllers')
-            except Exception:
-                pass
+            except Exception as e:
+                logger.warning(f"Museum: Picture clean-up failed for controller {controller_id}: {e}")
             finally:
                 plain_upscale.reset(token)
 
@@ -848,9 +854,15 @@ def upload_controller_image(controller_id):
 
     # Optionally remove background
     remove_bg = request.form.get('remove_bg', 'false') == 'true'
+    warning = None
     if remove_bg:
         removebg_key = _get_removebg_key()
-        image_data = _remove_background(image_data, removebg_key)
+        processed = _remove_background(image_data, removebg_key)
+        if processed is None:
+            remove_bg = False   # saved as uploaded, background and all
+            warning = _('Uploaded, but the background could not be removed.')
+        else:
+            image_data = processed
 
     # Save as webp
     filename = _persist_controller_image(controller_id, image_data, cut_out=remove_bg)
@@ -862,7 +874,10 @@ def upload_controller_image(controller_id):
     _propagate_controller_image(db, controller_id, filename)
 
     logger.info(f"Museum: Uploaded image for {controller['name']}")
-    return jsonify({'success': True, 'image': filename})
+    reply = {'success': True, 'image': filename}
+    if warning:
+        reply['warning'] = warning
+    return jsonify(reply)
 
 
 @bp.route('/api/museum/controller-image-removebg/<int:controller_id>', methods=['POST'])
@@ -893,6 +908,9 @@ def remove_controller_bg(controller_id):
     except Exception as e:
         logger.error(f"Museum: Failed to remove background for {controller['name']}: {e}")
         return jsonify({'success': False, 'error': _('Background removal failed')}), 500
+    if processed is None:
+        # Nothing was removed: the photo and its edited mark stay as they were.
+        return jsonify({'success': False, 'error': _('Background removal failed')}), 502
 
     filename = _persist_controller_image(controller_id, processed, cut_out=True)
     if not filename:
@@ -981,7 +999,8 @@ def _remove_background(image_data, removebg_key=None):
     """Remove image background. Uses rembg (local AI) or remove.bg API.
 
     Returns:
-        Processed image bytes (PNG with transparency), or original if removal fails.
+        Processed image bytes (PNG with transparency), or None when no
+        remover is available or every remover failed.
     """
     # Prefer remove.bg API if key is configured
     if removebg_key:
@@ -1007,7 +1026,7 @@ def _remove_background(image_data, removebg_key=None):
     remover = rembg_worker.get()
     if remover is None:
         logger.info("Museum: rembg not installed, skipping background removal")
-        return image_data
+        return None
     try:
         from PIL import Image
         import io
@@ -1037,7 +1056,7 @@ def _remove_background(image_data, removebg_key=None):
     except Exception as e:
         logger.warning(f"Museum: rembg error: {e}")
 
-    return image_data
+    return None
 
 
 def _build_controller_search_queries(controller_name, manufacturer, system_name):
@@ -1204,5 +1223,6 @@ def _fetch_and_process_image(controller_id, controller_name, manufacturer,
 
     # Remove background (rembg local AI, or remove.bg API if key configured)
     processed = _remove_background(image_data, removebg_key)
-
+    if processed is None:   # saved with its background
+        return _persist_controller_image(controller_id, image_data, filename)
     return _persist_controller_image(controller_id, processed, filename, cut_out=True)

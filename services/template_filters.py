@@ -14,17 +14,6 @@ from services.image_utils import boxart_srcset
 from services.normalization import split_names
 
 
-def timestamp_to_date(timestamp):
-    """Convert Unix timestamp to date string."""
-    if timestamp:
-        try:
-            dt = datetime.fromtimestamp(int(timestamp), tz=timezone.utc)
-            return dt.strftime('%Y-%m-%d')
-        except (ValueError, TypeError, OSError):
-            return str(timestamp)
-    return ""
-
-
 def trophy_type_name_filter(trophy_type):
     """Convert trophy type letter to full name for image filename."""
     return {'P': 'platinum', 'G': 'gold', 'S': 'silver', 'B': 'bronze'}.get(trophy_type, 'bronze')
@@ -125,7 +114,6 @@ def company_names_filter(value):
 
 def register_filters(app):
     """Register all RetroDB Jinja filters on the given Flask app."""
-    app.template_filter('timestamp_to_date')(timestamp_to_date)
     app.template_filter('trophy_type_name')(trophy_type_name_filter)
     app.template_filter('format_number')(format_number_filter)
     app.template_filter('format_size')(format_size_filter)

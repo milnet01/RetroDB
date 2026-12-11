@@ -13,7 +13,7 @@ import time
 
 from services.database import query
 from services.game_status import STATUS_COLUMN, STATUS_JOIN
-from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS
+from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS, strip_trademarks
 from services.normalization import split_names
 
 logger = logging.getLogger(__name__)
@@ -102,10 +102,10 @@ def get_trophy_info_for_game(game_title, system_name):
             'Grand Theft Auto V': 'GTA V',
         }
 
-        clean_game_title = game_title.replace('™', '').replace('®', '').strip().lower()
+        clean_game_title = strip_trademarks(game_title).lower()
 
         for npwr_id, ts in trophy_sets.items():
-            trophy_title = ts['title'].replace('™', '').replace('®', '').strip()
+            trophy_title = strip_trademarks(ts['title'])
 
             if clean_game_title == trophy_title.lower():
                 return npwr_id, ts

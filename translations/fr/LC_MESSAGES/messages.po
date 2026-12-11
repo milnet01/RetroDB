@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 08:15+0200\n"
+"POT-Creation-Date: 2026-12-11 14:17+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -95,7 +95,7 @@ msgstr "Correction de la région des boîtes et manuels"
 msgid "AI fill run"
 msgstr "Exécution du Remplissage IA"
 
-#: app.py:1491 services/js_i18n_strings.py:1261 templates/analytics.html:638
+#: app.py:1491 services/js_i18n_strings.py:1267 templates/analytics.html:638
 #: templates/base.html:1231 templates/local_trophy_detail.html:223
 #: templates/local_trophy_detail.html:227
 msgid "Unknown"
@@ -129,7 +129,7 @@ msgstr "%(job)s a été interrompu"
 msgid "%(job)s was queued"
 msgstr "%(job)s a été mis en file d'attente"
 
-#: app.py:1516 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1125
 #: templates/archive_scanner.html:1620 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "Reprendre"
@@ -215,14 +215,14 @@ msgid "System not found or has no achievement games"
 msgstr "Système introuvable ou sans jeux à succès"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:276 routes/bulk_scrape.py:49 routes/cheats.py:32
+#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
 #: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
 #: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1007 routes/games.py:1129 routes/games.py:1228
-#: routes/games.py:1387 routes/games_ai.py:43 routes/games_media.py:40
+#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
+#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
 #: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1089
+#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Jeu introuvable"
@@ -262,8 +262,8 @@ msgstr "Aucun jeu avec RetroAchievements dans ce système"
 msgid "Sync already in progress for %(name)s"
 msgstr "Synchronisation déjà en cours pour %(name)s"
 
-#: routes/achievements.py:402 routes/platform_import.py:395
-#: routes/platform_import.py:698 routes/ra_sync.py:146
+#: routes/achievements.py:402 routes/platform_import.py:398
+#: routes/platform_import.py:705 routes/ra_sync.py:146
 msgid "That job belongs to another user"
 msgstr "Cette tâche appartient à un autre utilisateur"
 
@@ -284,7 +284,7 @@ msgstr "Nom officiel"
 msgid "Game Description"
 msgstr "Description du jeu"
 
-#: routes/ai_fill_bulk.py:39 services/js_i18n_strings.py:936
+#: routes/ai_fill_bulk.py:39 services/js_i18n_strings.py:939
 #: templates/_bulk_edit_modal.html:36 templates/_bulk_edit_modal.html:44
 #: templates/_modals/edit_modal.html:120 templates/_settings_tabs/data.html:21
 #: templates/_settings_tabs/data.html:98 templates/achievement_game.html:251
@@ -299,7 +299,7 @@ msgstr "Description du jeu"
 msgid "Genre"
 msgstr "Genre"
 
-#: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:840
+#: routes/ai_fill_bulk.py:40 services/js_i18n_strings.py:843
 #: templates/_bulk_edit_modal.html:67 templates/_bulk_edit_modal.html:72
 #: templates/_modals/edit_modal.html:104 templates/_settings_tabs/data.html:102
 #: templates/achievement_game.html:89 templates/all_games.html:84
@@ -313,7 +313,7 @@ msgstr "Genre"
 msgid "Developer"
 msgstr "Développeur"
 
-#: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1089
+#: routes/ai_fill_bulk.py:41 services/js_i18n_strings.py:1093
 #: templates/_bulk_edit_modal.html:53 templates/_bulk_edit_modal.html:58
 #: templates/_modals/edit_modal.html:99 templates/_settings_tabs/data.html:101
 #: templates/achievement_game.html:83 templates/all_games.html:81
@@ -451,7 +451,7 @@ msgstr "Choisissez un système, ou tous les systèmes."
 msgid "Set up an AI provider in Settings > Scraping first."
 msgstr "Configurez d'abord un fournisseur d'IA dans Paramètres > Récupération."
 
-#: routes/ai_fill_bulk.py:120 services/js_i18n_strings.py:1257
+#: routes/ai_fill_bulk.py:120 services/js_i18n_strings.py:1263
 msgid "Turn on at least one field."
 msgstr "Activez au moins un champ."
 
@@ -583,7 +583,7 @@ msgstr "Aucun changement de mot de passe requis"
 msgid "No file provided"
 msgstr "Aucun fichier fourni"
 
-#: routes/auth.py:674 routes/museum.py:808
+#: routes/auth.py:674 routes/museum.py:821
 msgid "No file selected"
 msgstr "Aucun fichier sélectionné"
 
@@ -603,29 +603,29 @@ msgstr ""
 "L'envoi d'avatars nécessite Pillow ; veuillez demander à l'opérateur "
 "d'installer les dépendances du projet."
 
-#: routes/auth.py:718 routes/museum.py:840
+#: routes/auth.py:718 routes/museum.py:853
 msgid "Invalid image file"
 msgstr "Fichier image invalide"
 
-#: routes/bonus_discs.py:196
+#: routes/bonus_discs.py:206
 msgid "Bonus disc not found"
 msgstr "Disque bonus introuvable"
 
-#: routes/bonus_discs.py:198
+#: routes/bonus_discs.py:208
 msgid "Parent game not found"
 msgstr "Jeu parent introuvable"
 
-#: routes/bonus_discs.py:200
+#: routes/bonus_discs.py:210
 msgid "Bonus disc and parent game must be in the same system"
 msgstr "Le disque bonus et le jeu parent doivent appartenir au même système"
 
-#: routes/bonus_discs.py:207
+#: routes/bonus_discs.py:217
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Un disque bonus est lié à un jeu principal, sur un seul niveau"
 
-#: routes/bonus_discs.py:222 routes/bonus_discs.py:240 routes/games.py:1514
-#: routes/games.py:1562 routes/platform_import.py:358
-#: routes/platform_import.py:663 routes/platform_import.py:1051
+#: routes/bonus_discs.py:232 routes/bonus_discs.py:250 routes/games.py:1509
+#: routes/games.py:1557 routes/platform_import.py:361
+#: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:195 routes/scrape_logs.py:207
 #: routes/scrape_logs.py:243 routes/scraper.py:225 routes/scraper.py:641
 #: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
@@ -640,18 +640,19 @@ msgstr "Un disque bonus est lié à un jeu principal, sur un seul niveau"
 msgid "An internal error occurred"
 msgstr "Une erreur interne s'est produite"
 
-#: routes/bonus_discs.py:289 routes/bonus_discs.py:320
+#: routes/bonus_discs.py:299 routes/bonus_discs.py:330
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/settings.py:236
-#: routes/settings.py:516 routes/settings.py:599 routes/systems.py:186
+#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:556
+#: routes/settings.py:236 routes/settings.py:516 routes/settings.py:599
+#: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Le corps de la requête doit être un objet JSON"
 
-#: routes/bonus_discs.py:294
+#: routes/bonus_discs.py:304
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id ou parent_id manquant"
 
-#: routes/bonus_discs.py:325 routes/reports.py:888
+#: routes/bonus_discs.py:335 routes/reports.py:888
 msgid "Missing game_id"
 msgstr "game_id manquant"
 
@@ -679,7 +680,7 @@ msgstr "Aucun identifiant de jeu fourni"
 msgid "Unknown scrape mode"
 msgstr "Mode de scraping inconnu"
 
-#: routes/cheats.py:49 services/cheats.py:628 services/cheats.py:1022
+#: routes/cheats.py:49 services/cheats.py:629 services/cheats.py:1023
 msgid "Send the names of the cheats to switch on."
 msgstr "Envoyez les noms des codes de triche à activer."
 
@@ -725,7 +726,7 @@ msgstr "Le PDF comporte %(pages)s pages ; le maximum est de %(max)s."
 msgid "This PDF takes too long to read. Export a smaller one from CLZ."
 msgstr "Ce PDF est trop long à lire. Exportez-en un plus petit depuis CLZ."
 
-#: routes/clz_import.py:562
+#: routes/clz_import.py:563
 msgid "No games to import"
 msgstr "Aucun jeu à importer"
 
@@ -832,8 +833,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "La manette « %(name)s » existe déjà"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:725
-#: routes/museum.py:801 routes/museum.py:871
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:738
+#: routes/museum.py:814 routes/museum.py:893
 msgid "Controller not found"
 msgstr "Manette introuvable"
 
@@ -945,36 +946,36 @@ msgstr ""
 "Captures d'écran non ajoutées car identiques à celles que le jeu a déjà :"
 " %(count)s"
 
-#: routes/games.py:730
+#: routes/games.py:725
 msgid "Metadata updated successfully!"
 msgstr "Métadonnées mises à jour avec succès !"
 
-#: routes/games.py:747
+#: routes/games.py:742
 msgid "An error occurred updating metadata"
 msgstr "Une erreur s'est produite lors de la mise à jour des métadonnées"
 
-#: routes/games.py:782
+#: routes/games.py:777
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "Toutes les métadonnées ont été effacées. Titre réinitialisé à : %(title)s"
 
-#: routes/games.py:792
+#: routes/games.py:787
 msgid "An error occurred resetting metadata"
 msgstr "Une erreur s'est produite lors de la réinitialisation des métadonnées"
 
-#: routes/games.py:798
+#: routes/games.py:793
 msgid "Game not found after update"
 msgstr "Jeu introuvable après la mise à jour"
 
-#: routes/games.py:1133
+#: routes/games.py:1128
 msgid "No game selected."
 msgstr "Aucun jeu sélectionné."
 
-#: routes/games.py:1157
+#: routes/games.py:1152
 msgid "This metadata apply is no longer running."
 msgstr "Cette application de métadonnées n'est plus en cours d'exécution."
 
-#: routes/games.py:1166
+#: routes/games.py:1161
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -983,56 +984,56 @@ msgstr ""
 "Métadonnées appliquées depuis %(sources)s ! (%(filled)d champs remplis, "
 "%(missing)d encore manquants)"
 
-#: routes/games.py:1175
+#: routes/games.py:1170
 msgid "Failed to apply metadata."
 msgstr "Échec de l'application des métadonnées."
 
-#: routes/games.py:1264 routes/games.py:1310
+#: routes/games.py:1259 routes/games.py:1305
 msgid "No fields to update"
 msgstr "Aucun champ à mettre à jour"
 
-#: routes/games.py:1301 routes/platform_import.py:264
-#: routes/platform_import.py:569 routes/platform_import.py:934
+#: routes/games.py:1296 routes/platform_import.py:262
+#: routes/platform_import.py:571 routes/platform_import.py:940
 #: routes/trophies.py:1939 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Aucun jeu sélectionné"
 
-#: routes/games.py:1307
+#: routes/games.py:1302
 msgid "Invalid game selection"
 msgstr "Sélection de jeux non valide"
 
-#: routes/games.py:1319
+#: routes/games.py:1314
 msgid "Invalid completion status"
 msgstr "Statut d'achèvement invalide"
 
-#: routes/games.py:1363
+#: routes/games.py:1358
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "%(field)s ne peut pas être complété par ajout"
 
-#: routes/games.py:1367 services/api_helpers.py:114
+#: routes/games.py:1362 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s doit être du texte"
 
-#: routes/games.py:1379
+#: routes/games.py:1374
 msgid "No valid fields to update"
 msgstr "Aucun champ valide à mettre à jour"
 
-#: routes/games.py:1506
+#: routes/games.py:1501
 msgid "Invalid status"
 msgstr "Statut invalide"
 
-#: routes/games.py:1550
+#: routes/games.py:1545
 msgid "Not authenticated"
 msgstr "Non authentifié"
 
-#: routes/games.py:1581
+#: routes/games.py:1576
 msgid "Filter type and value required"
 msgstr "Type et valeur de filtre requis"
 
-#: routes/games.py:1594
+#: routes/games.py:1589
 msgid "Invalid filter type"
 msgstr "Type de filtre invalide"
 
@@ -1143,7 +1144,7 @@ msgstr ""
 "Les faces n'ont pas pu être enregistrées. Vérifiez qu'il reste de la "
 "place sur le disque."
 
-#: routes/games_media.py:233 services/js_i18n_strings.py:1223
+#: routes/games_media.py:233 services/js_i18n_strings.py:1229
 msgid "The box file could not be imported."
 msgstr "Le fichier de boîte n'a pas pu être importé."
 
@@ -1348,79 +1349,88 @@ msgstr "Réponse de l'IA vide"
 msgid "No usable content in AI response"
 msgstr "Aucun contenu exploitable dans la réponse de l'IA"
 
-#: routes/museum.py:556
+#: routes/museum.py:560
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "L’année doit être comprise entre %(low)d et %(high)d."
 
-#: routes/museum.py:560
+#: routes/museum.py:564
 msgid "Units sold must be a whole number."
 msgstr "Le nombre d’unités vendues doit être un nombre entier."
 
-#: routes/museum.py:565
+#: routes/museum.py:566
+msgid "Units sold is too large."
+msgstr "Le nombre d’unités vendues est trop grand."
+
+#: routes/museum.py:571
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Limitez-vous à %(limit)d caractères."
 
-#: routes/museum.py:748
+#: routes/museum.py:761
 msgid "Could not find a suitable image for this controller"
 msgstr "Impossible de trouver une image adaptée pour cette manette"
 
-#: routes/museum.py:765
+#: routes/museum.py:778
 msgid "No controllers found"
 msgstr "Aucune manette trouvée"
 
-#: routes/museum.py:768
+#: routes/museum.py:781
 msgid "An image fetch is already running"
 msgstr "Une récupération d'images est déjà en cours"
 
-#: routes/museum.py:804
+#: routes/museum.py:817
 msgid "No image file provided"
 msgstr "Aucun fichier image fourni"
 
-#: routes/museum.py:820
+#: routes/museum.py:833
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Fichier trop volumineux (%(size)s Mo). Le maximum est de %(max)s Mo."
 
-#: routes/museum.py:830
+#: routes/museum.py:843
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Fichier trop volumineux (> %(max)s Mo)."
 
-#: routes/museum.py:833
+#: routes/museum.py:846
 msgid "File is too small"
 msgstr "Le fichier est trop petit"
 
-#: routes/museum.py:851
+#: routes/museum.py:863
+msgid "Uploaded, but the background could not be removed."
+msgstr "Envoyée, mais l’arrière-plan n’a pas pu être retiré."
+
+#: routes/museum.py:870
 msgid "Failed to process image"
 msgstr "Échec du traitement de l'image"
 
-#: routes/museum.py:874
+#: routes/museum.py:896
 msgid "No image to process"
 msgstr "Aucune image à traiter"
 
-#: routes/museum.py:878
+#: routes/museum.py:900
 msgid "Image file not found"
 msgstr "Fichier image introuvable"
 
-#: routes/museum.py:888 routes/museum.py:892 services/js_i18n_strings.py:740
+#: routes/museum.py:910 routes/museum.py:913 routes/museum.py:917
+#: services/js_i18n_strings.py:743
 msgid "Background removal failed"
 msgstr "Échec de la suppression de l'arrière-plan"
 
-#: routes/platform_import.py:196
+#: routes/platform_import.py:195
 msgid "No Steam key yet. Add yours under Settings → My Profile."
 msgstr ""
 "Aucune clé Steam pour l'instant. Ajoutez la vôtre dans Paramètres → Mon "
 "profil."
 
-#: routes/platform_import.py:198
+#: routes/platform_import.py:197
 msgid "No Steam ID yet. Add yours under Settings → My Profile."
 msgstr ""
 "Aucun identifiant Steam pour l'instant. Ajoutez le vôtre dans Paramètres "
 "→ Mon profil."
 
-#: routes/platform_import.py:204
+#: routes/platform_import.py:203
 #, python-format
 msgid ""
 "Could not resolve Steam vanity URL \"%(steam_id)s\". Use your 17-digit "
@@ -1429,7 +1439,7 @@ msgstr ""
 "Impossible de résoudre l'URL personnalisée Steam « %(steam_id)s ». "
 "Utilisez plutôt votre identifiant Steam à 17 chiffres."
 
-#: routes/platform_import.py:210
+#: routes/platform_import.py:209
 msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
@@ -1437,19 +1447,19 @@ msgstr ""
 "Aucun jeu trouvé. Vérifiez que votre profil Steam et les détails de vos "
 "jeux sont définis sur Public."
 
-#: routes/platform_import.py:269
+#: routes/platform_import.py:267
 msgid "Could not create Windows system entry"
 msgstr "Impossible de créer l'entrée du système Windows"
 
-#: routes/platform_import.py:415
+#: routes/platform_import.py:418
 msgid "Paste your OpenXBL key first."
 msgstr "Collez d'abord votre clé OpenXBL."
 
-#: routes/platform_import.py:420
+#: routes/platform_import.py:423
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL n'a pas accepté cette clé. Copiez-la à nouveau depuis xbl.io."
 
-#: routes/platform_import.py:424 routes/platform_import.py:484
+#: routes/platform_import.py:427 routes/platform_import.py:487
 #: routes/xbox_achievements.py:137
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
@@ -1457,24 +1467,24 @@ msgstr ""
 "La limite horaire d'OpenXBL est atteinte. Réessayez dans %(minutes)s "
 "minutes."
 
-#: routes/platform_import.py:426 routes/platform_import.py:486
+#: routes/platform_import.py:429 routes/platform_import.py:489
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL n'a pas répondu. Réessayez plus tard."
 
-#: routes/platform_import.py:478 routes/xbox_achievements.py:123
+#: routes/platform_import.py:481 routes/xbox_achievements.py:123
 #: services/jobs/platform_sync.py:820
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Ajoutez d'abord votre clé OpenXBL dans Paramètres > Mon profil."
 
-#: routes/platform_import.py:488
+#: routes/platform_import.py:491
 msgid "No games found in Xbox title history."
 msgstr "Aucun jeu trouvé dans l'historique des titres Xbox."
 
-#: routes/platform_import.py:773
+#: routes/platform_import.py:780
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr "Le NPSSO PSN n'est pas configuré. Ajoutez-le dans Paramètres → Mon profil."
 
-#: routes/platform_import.py:800
+#: routes/platform_import.py:807
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr ""
 "Échec de la récupération de la liste des jeux PSN. Essayez d'abord de "
@@ -1489,7 +1499,7 @@ msgstr ""
 "%(name)s démarrera quand la tâche RetroAchievements en cours sera "
 "terminée. Position dans la file : %(num)s."
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:711
+#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
@@ -1737,7 +1747,7 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "La sauvegarde n'a pas pu être copiée ; rien n'a été modifié."
 
 #: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
-#: routes/tools.py:349 services/js_i18n_strings.py:898
+#: routes/tools.py:349 services/js_i18n_strings.py:901
 #: templates/settings.html:1004 templates/settings.html:2797
 msgid "Failed to save settings"
 msgstr "Échec de l'enregistrement des paramètres"
@@ -2101,72 +2111,72 @@ msgstr "Cette action nécessite des droits d'administrateur"
 msgid "%(name)s is too large to be a cheat file."
 msgstr "%(name)s est trop volumineux pour être un fichier de codes de triche."
 
-#: services/cheats.py:284 services/cheats.py:290 services/cheats.py:309
+#: services/cheats.py:285 services/cheats.py:291 services/cheats.py:310
 msgid "Not a cheat file."
 msgstr "Ce n'est pas un fichier de codes de triche."
 
-#: services/cheats.py:296
+#: services/cheats.py:297
 msgid "A PCSX2 file with no CRC in its name or its gametitle line."
 msgstr "Un fichier PCSX2 sans CRC dans son nom ni dans sa ligne gametitle."
 
-#: services/cheats.py:303
+#: services/cheats.py:304
 msgid "A RetroArch file whose folder names no single system."
 msgstr "Un fichier RetroArch dont le dossier ne désigne pas un seul système."
 
-#: services/cheats.py:308
+#: services/cheats.py:309
 msgid "A DuckStation file not named by its serial."
 msgstr "Un fichier DuckStation qui ne porte pas son numéro de série comme nom."
 
-#: services/cheats.py:317
+#: services/cheats.py:318
 msgid "That folder was not found."
 msgstr "Ce dossier est introuvable."
 
-#: services/cheats.py:320
+#: services/cheats.py:321
 msgid "That folder is RetroDB's own cheat store."
 msgstr "Ce dossier est la réserve de codes de triche de RetroDB elle-même."
 
-#: services/cheats.py:462
+#: services/cheats.py:463
 msgid "RetroDB cannot read cheat.7z on this computer."
 msgstr "RetroDB ne peut pas lire cheat.7z sur cet ordinateur."
 
-#: services/cheats.py:478
+#: services/cheats.py:479
 #, python-format
 msgid "7-Zip could not be fetched: %(error)s"
 msgstr "Impossible de télécharger 7-Zip : %(error)s"
 
-#: services/cheats.py:482
+#: services/cheats.py:483
 msgid "cheat.7z holds no MAME cheat files."
 msgstr "cheat.7z ne contient aucun fichier de codes de triche MAME."
 
-#: services/cheats.py:496 services/cheats.py:528 services/cheats.py:539
+#: services/cheats.py:497 services/cheats.py:529 services/cheats.py:540
 msgid "cheat.7z could not be read."
 msgstr "Impossible de lire cheat.7z."
 
-#: services/cheats.py:517
+#: services/cheats.py:518
 msgid "cheat.7z is larger than 1 GiB unpacked."
 msgstr "cheat.7z dépasse 1 Gio une fois décompressé."
 
-#: services/cheats.py:631 services/cheats.py:883 services/cheats.py:906
-#: services/cheats.py:1020 services/cheats.py:1055 services/cheats.py:1063
-#: services/cheats.py:1071 services/cheats.py:1078
+#: services/cheats.py:632 services/cheats.py:884 services/cheats.py:907
+#: services/cheats.py:1021 services/cheats.py:1056 services/cheats.py:1064
+#: services/cheats.py:1072 services/cheats.py:1079
 msgid "No cheats were found for this game."
 msgstr "Aucun code de triche trouvé pour ce jeu."
 
-#: services/cheats.py:874 services/cheats.py:892
+#: services/cheats.py:875 services/cheats.py:893
 msgid "The player has no cheats for this system."
 msgstr "RetroArch (RetroDB) n'a pas de codes de triche pour ce système."
 
-#: services/cheats.py:898
+#: services/cheats.py:899
 msgid "That cheat list is not one of this game's."
 msgstr "Cette liste de codes de triche n'appartient pas à ce jeu."
 
-#: services/cheats.py:1067 services/cheats.py:1099
+#: services/cheats.py:1068 services/cheats.py:1100
 msgid "Cheats work in the player, DuckStation, PCSX2 and MAME."
 msgstr ""
 "Les codes de triche fonctionnent dans le lecteur, DuckStation, PCSX2 et "
 "MAME."
 
-#: services/cheats.py:1092
+#: services/cheats.py:1093
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr ""
 "Les codes de triche de FinalBurn Neo s'activent dans le menu de RetroArch"
@@ -2526,24 +2536,24 @@ msgstr "Bac à sable"
 msgid "Turn-Based"
 msgstr "Tour par tour"
 
-#: services/js_i18n_strings.py:684 templates/dashboard.html:1333
+#: services/js_i18n_strings.py:687 templates/dashboard.html:1333
 msgid "(Paused)"
 msgstr "(En pause)"
 
-#: services/js_i18n_strings.py:685
+#: services/js_i18n_strings.py:688
 msgid "(none)"
 msgstr "(aucun)"
 
-#: services/js_i18n_strings.py:686
+#: services/js_i18n_strings.py:689
 msgid "(not set)"
 msgstr "(non défini)"
 
-#: services/js_i18n_strings.py:687 templates/_modals/edit_modal.html:125
+#: services/js_i18n_strings.py:690 templates/_modals/edit_modal.html:125
 #: templates/base.html:1185
 msgid "+ Add genre..."
 msgstr "+ Ajouter un genre…"
 
-#: services/js_i18n_strings.py:688 templates/_bulk_edit_modal.html:25
+#: services/js_i18n_strings.py:691 templates/_bulk_edit_modal.html:25
 #: templates/_bulk_edit_modal.html:38 templates/_bulk_edit_modal.html:83
 #: templates/_bulk_edit_modal.html:98 templates/_bulk_edit_modal.html:123
 #: templates/_bulk_edit_modal.html:140 templates/_bulk_edit_modal.html:156
@@ -2551,57 +2561,57 @@ msgstr "+ Ajouter un genre…"
 msgid "-- Don't change --"
 msgstr "-- Ne pas changer --"
 
-#: services/js_i18n_strings.py:689
+#: services/js_i18n_strings.py:692
 msgid "-- Select log file --"
 msgstr "-- Sélectionner un fichier journal --"
 
-#: services/js_i18n_strings.py:690
+#: services/js_i18n_strings.py:693
 #, python-brace-format
 msgid "... and {n} more"
 msgstr "... et {n} de plus"
 
-#: services/js_i18n_strings.py:691
+#: services/js_i18n_strings.py:694
 msgid "1 day ago"
 msgstr "il y a 1 jour"
 
-#: services/js_i18n_strings.py:692
+#: services/js_i18n_strings.py:695
 msgid "1 game is listed more than once."
 msgstr "1 jeu est listé plusieurs fois."
 
-#: services/js_i18n_strings.py:693
+#: services/js_i18n_strings.py:696
 msgid "1 game running"
 msgstr "1 jeu en cours"
 
-#: services/js_i18n_strings.py:694
+#: services/js_i18n_strings.py:697
 msgid "1 hour ago"
 msgstr "il y a 1 heure"
 
-#: services/js_i18n_strings.py:695
+#: services/js_i18n_strings.py:698
 msgid "1 minute ago"
 msgstr "il y a 1 minute"
 
-#: services/js_i18n_strings.py:696 templates/_bulk_edit_modal.html:30
+#: services/js_i18n_strings.py:699 templates/_bulk_edit_modal.html:30
 #: templates/base.html:1043
 msgid "100%"
 msgstr "100%"
 
-#: services/js_i18n_strings.py:697 templates/_modals/edit_modal.html:395
+#: services/js_i18n_strings.py:700 templates/_modals/edit_modal.html:395
 msgid "3D box built from the scans:"
 msgstr "Boîte 3D créée à partir des numérisations :"
 
-#: services/js_i18n_strings.py:698
+#: services/js_i18n_strings.py:701
 msgid "3D box imported."
 msgstr "Boîte 3D importée."
 
-#: services/js_i18n_strings.py:699 templates/_modals/edit_modal.html:395
+#: services/js_i18n_strings.py:702 templates/_modals/edit_modal.html:395
 msgid "3D box imported:"
 msgstr "Boîte 3D importée :"
 
-#: services/js_i18n_strings.py:700
+#: services/js_i18n_strings.py:703
 msgid "3D box removed."
 msgstr "Boîte 3D supprimée."
 
-#: services/js_i18n_strings.py:701
+#: services/js_i18n_strings.py:704
 msgid ""
 "A cheat that is on pauses RetroAchievements hardcore mode for that "
 "session."
@@ -2609,122 +2619,122 @@ msgstr ""
 "Un code de triche activé suspend le mode hardcore de RetroAchievements "
 "pour cette session."
 
-#: services/js_i18n_strings.py:702
+#: services/js_i18n_strings.py:705
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr ""
 "Une source avait atteint sa limite ; la prochaine récupération en masse "
 "redemandera"
 
-#: services/js_i18n_strings.py:703 templates/base.html:992
+#: services/js_i18n_strings.py:706 templates/base.html:992
 #: templates/game_detail.html:146
 msgid "AI Fill"
 msgstr "Remplissage IA"
 
-#: services/js_i18n_strings.py:704 templates/game_detail.html:4351
+#: services/js_i18n_strings.py:707 templates/game_detail.html:4351
 msgid "AI fill failed"
 msgstr "Échec du Remplissage IA"
 
-#: services/js_i18n_strings.py:705 templates/game_detail.html:4355
+#: services/js_i18n_strings.py:708 templates/game_detail.html:4355
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "Échec de la requête de Remplissage IA : {error}"
 
-#: services/js_i18n_strings.py:706 templates/game_detail.html:4348
+#: services/js_i18n_strings.py:709 templates/game_detail.html:4348
 msgid "AI found no missing fields to fill"
 msgstr "L'IA n'a trouvé aucun champ manquant à remplir"
 
-#: services/js_i18n_strings.py:707 templates/_settings_tabs/account.html:564
+#: services/js_i18n_strings.py:710 templates/_settings_tabs/account.html:564
 #: templates/archive_scanner.html:726 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:178 templates/reports.html:385
 #: templates/reports.html:468 templates/settings.html:3652
 msgid "Actions"
 msgstr "Actions"
 
-#: services/js_i18n_strings.py:708
+#: services/js_i18n_strings.py:711
 msgid "Added to queue - will start when current operation completes"
 msgstr "Ajouté à la file d'attente - démarrera à la fin de l'opération en cours"
 
-#: services/js_i18n_strings.py:709
+#: services/js_i18n_strings.py:712
 msgid "All ROMs accounted for!"
 msgstr "Toutes les ROMs sont présentes !"
 
-#: services/js_i18n_strings.py:710 templates/logs.html:780
+#: services/js_i18n_strings.py:713 templates/logs.html:780
 msgid "All Sources"
 msgstr "Toutes les sources"
 
-#: services/js_i18n_strings.py:712
+#: services/js_i18n_strings.py:715
 msgid "Already Syncing"
 msgstr "Synchronisation déjà en cours"
 
-#: services/js_i18n_strings.py:713
+#: services/js_i18n_strings.py:716
 msgid "Alternate Titles"
 msgstr "Titres alternatifs"
 
-#: services/js_i18n_strings.py:714
+#: services/js_i18n_strings.py:717
 msgid "Always on while cheats are on"
 msgstr "Toujours actif tant que des codes de triche sont activés"
 
-#: services/js_i18n_strings.py:715
+#: services/js_i18n_strings.py:718
 msgid "An error stopped the scrape"
 msgstr "Une erreur a arrêté la récupération"
 
-#: services/js_i18n_strings.py:716
+#: services/js_i18n_strings.py:719
 msgid "An update is already being downloaded."
 msgstr "Une mise à jour est déjà en cours de téléchargement."
 
-#: services/js_i18n_strings.py:717
+#: services/js_i18n_strings.py:720
 #, python-brace-format
 msgid "Applied when you press Play, in the {emulator} settings for this game."
 msgstr ""
 "Appliqué lorsque vous appuyez sur Jouer, dans les paramètres {emulator} "
 "de ce jeu."
 
-#: services/js_i18n_strings.py:718
+#: services/js_i18n_strings.py:721
 #, python-brace-format
 msgid "Applied {n} update(s)."
 msgstr "{n} mise(s) à jour appliquée(s)."
 
-#: services/js_i18n_strings.py:719 templates/_bulk_edit_modal.html:196
+#: services/js_i18n_strings.py:722 templates/_bulk_edit_modal.html:196
 msgid "Apply Changes"
 msgstr "Appliquer les modifications"
 
-#: services/js_i18n_strings.py:720
+#: services/js_i18n_strings.py:723
 msgid "Apply Normalization"
 msgstr "Appliquer la normalisation"
 
-#: services/js_i18n_strings.py:721
+#: services/js_i18n_strings.py:724
 #, python-brace-format
 msgid "Apply failed: {error}"
 msgstr "Échec de l'application : {error}"
 
-#: services/js_i18n_strings.py:722 templates/_settings_tabs/data.html:144
+#: services/js_i18n_strings.py:725 templates/_settings_tabs/data.html:144
 #, python-brace-format
 msgid "Apply {n} Selected"
 msgstr "Appliquer {n} sélectionnés"
 
-#: services/js_i18n_strings.py:723
+#: services/js_i18n_strings.py:726
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgstr "Appliquer {n} règle de normalisation ?"
 
-#: services/js_i18n_strings.py:724
+#: services/js_i18n_strings.py:727
 #, python-brace-format
 msgid "Apply {n} normalization rules?"
 msgstr "Appliquer {n} règles de normalisation ?"
 
-#: services/js_i18n_strings.py:725
+#: services/js_i18n_strings.py:728
 msgid "Applying Metadata"
 msgstr "Application des métadonnées"
 
-#: services/js_i18n_strings.py:726
+#: services/js_i18n_strings.py:729
 msgid "Applying..."
 msgstr "Application…"
 
-#: services/js_i18n_strings.py:727
+#: services/js_i18n_strings.py:730
 msgid "Applying…"
 msgstr "Application…"
 
-#: services/js_i18n_strings.py:728
+#: services/js_i18n_strings.py:731
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
@@ -2738,16 +2748,16 @@ msgstr ""
 "60 secondes) avant que l'annulation ne prenne effet — la notification de "
 "progression continuera de se mettre à jour pendant ce délai."
 
-#: services/js_i18n_strings.py:729
+#: services/js_i18n_strings.py:732
 msgid "Are you sure you want to cancel?"
 msgstr "Voulez-vous vraiment annuler ?"
 
-#: services/js_i18n_strings.py:730 templates/settings.html:3719
+#: services/js_i18n_strings.py:733 templates/settings.html:3719
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "Voulez-vous vraiment supprimer « {filename} » ?"
 
-#: services/js_i18n_strings.py:731
+#: services/js_i18n_strings.py:734
 msgid ""
 "Are you sure you want to reset all metadata for this game? This will "
 "delete boxart and screenshots."
@@ -2755,11 +2765,11 @@ msgstr ""
 "Voulez-vous vraiment réinitialiser toutes les métadonnées de ce jeu ? "
 "Cela supprimera la jaquette et les captures d'écran."
 
-#: services/js_i18n_strings.py:732
+#: services/js_i18n_strings.py:735
 msgid "Are you sure you want to restart the server?"
 msgstr "Voulez-vous vraiment redémarrer le serveur ?"
 
-#: services/js_i18n_strings.py:733
+#: services/js_i18n_strings.py:736
 msgid ""
 "Are you sure you want to shut down the server? You will need to start it "
 "again manually."
@@ -2767,90 +2777,90 @@ msgstr ""
 "Voulez-vous vraiment arrêter le serveur ? Vous devrez le redémarrer "
 "manuellement."
 
-#: services/js_i18n_strings.py:734
+#: services/js_i18n_strings.py:737
 msgid "Are you sure?"
 msgstr "Êtes-vous sûr ?"
 
-#: services/js_i18n_strings.py:735
+#: services/js_i18n_strings.py:738
 msgid "As the core sets it"
 msgstr "Selon le réglage du cœur"
 
-#: services/js_i18n_strings.py:736
+#: services/js_i18n_strings.py:739
 msgid "Asking AI…"
 msgstr "Interrogation de l'IA…"
 
-#: services/js_i18n_strings.py:737
+#: services/js_i18n_strings.py:740
 msgid "Asking the AI. This can take up to a minute."
 msgstr "Interrogation de l'IA. Cela peut prendre jusqu'à une minute."
 
-#: services/js_i18n_strings.py:738
+#: services/js_i18n_strings.py:741
 msgid "Aspect ratio"
 msgstr "Format d'image"
 
-#: services/js_i18n_strings.py:739
+#: services/js_i18n_strings.py:742
 msgid "BIOS"
 msgstr "BIOS"
 
-#: services/js_i18n_strings.py:741
+#: services/js_i18n_strings.py:744
 msgid "Background removed"
 msgstr "Arrière-plan supprimé"
 
-#: services/js_i18n_strings.py:742
+#: services/js_i18n_strings.py:745
 msgid "Bonus/Extra Disc"
 msgstr "Disque bonus/supplémentaire"
 
-#: services/js_i18n_strings.py:743 templates/rom_tools_hub.html:309
+#: services/js_i18n_strings.py:746 templates/rom_tools_hub.html:309
 #: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "Créer des boîtes 3D"
 
-#: services/js_i18n_strings.py:744 templates/rom_tools_hub.html:445
+#: services/js_i18n_strings.py:747 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "Recherche HLTB groupée"
 
-#: services/js_i18n_strings.py:745 templates/dashboard.html:1336
+#: services/js_i18n_strings.py:748 templates/dashboard.html:1336
 msgid "Bulk Scrape"
 msgstr "Récupération groupée"
 
-#: services/js_i18n_strings.py:746
+#: services/js_i18n_strings.py:749
 msgid "Bulk fetch failed"
 msgstr "Échec de la récupération groupée"
 
-#: services/js_i18n_strings.py:747
+#: services/js_i18n_strings.py:750
 msgid "Bulk fetch request failed"
 msgstr "Échec de la demande de récupération groupée"
 
-#: services/js_i18n_strings.py:748
+#: services/js_i18n_strings.py:751
 #, python-brace-format
 msgid "Bulk scrape finished: {failed} failed, {skipped} skipped"
 msgstr "Récupération en masse terminée : {failed} échecs, {skipped} ignorés"
 
-#: services/js_i18n_strings.py:749
+#: services/js_i18n_strings.py:752
 msgid "Bulk scraped in the last 24 hours"
 msgstr "Récupéré en masse au cours des dernières 24 heures"
 
-#: services/js_i18n_strings.py:750
+#: services/js_i18n_strings.py:753
 msgid "Bulk scraping complete!"
 msgstr "Récupération groupée terminée !"
 
-#: services/js_i18n_strings.py:751
+#: services/js_i18n_strings.py:754
 msgid "CLZ Import (No ROM file)"
 msgstr "Importation CLZ (sans fichier ROM)"
 
-#: services/js_i18n_strings.py:752
+#: services/js_i18n_strings.py:755
 msgid "CLZ Imports"
 msgstr "Imports CLZ"
 
-#: services/js_i18n_strings.py:753
+#: services/js_i18n_strings.py:756
 msgid "CLZ list"
 msgstr "Liste CLZ"
 
-#: services/js_i18n_strings.py:754
+#: services/js_i18n_strings.py:757
 msgid "CRT screen"
 msgstr "Écran CRT"
 
-#: services/js_i18n_strings.py:755 templates/_bulk_edit_modal.html:194
+#: services/js_i18n_strings.py:758 templates/_bulk_edit_modal.html:194
 #: templates/_bulk_scrape_modal.html:50 templates/_modals/edit_modal.html:12
 #: templates/_modals/rename_modal.html:19
 #: templates/_settings_tabs/account.html:75
@@ -2871,105 +2881,105 @@ msgstr "Écran CRT"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: services/js_i18n_strings.py:756
+#: services/js_i18n_strings.py:759
 msgid "Cancel Bulk Scrape"
 msgstr "Annuler le scraping en masse"
 
-#: services/js_i18n_strings.py:757
+#: services/js_i18n_strings.py:760
 msgid "Cancel failed"
 msgstr "Échec de l'annulation"
 
-#: services/js_i18n_strings.py:758
+#: services/js_i18n_strings.py:761
 msgid "Cancel request failed"
 msgstr "Échec de la demande d'annulation"
 
-#: services/js_i18n_strings.py:759
+#: services/js_i18n_strings.py:762
 msgid "Cancellation requested"
 msgstr "Annulation demandée"
 
-#: services/js_i18n_strings.py:760 templates/archive_scanner.html:1561
+#: services/js_i18n_strings.py:763 templates/archive_scanner.html:1561
 #: templates/archive_scanner.html:1735
 msgid "Cancelled"
 msgstr "Annulé"
 
-#: services/js_i18n_strings.py:761
+#: services/js_i18n_strings.py:764
 msgid "Cancelled by user"
 msgstr "Annulé par l'utilisateur"
 
-#: services/js_i18n_strings.py:762
+#: services/js_i18n_strings.py:765
 #, python-brace-format
 msgid "Change these names to \"{name}\" on every game?"
 msgstr "Remplacer ces noms par \"{name}\" dans tous les jeux ?"
 
-#: services/js_i18n_strings.py:763
+#: services/js_i18n_strings.py:766
 msgid "Cheat list changed."
 msgstr "Liste de codes de triche changée."
 
-#: services/js_i18n_strings.py:764
+#: services/js_i18n_strings.py:767
 msgid "Cheats saved."
 msgstr "Codes de triche enregistrés."
 
-#: services/js_i18n_strings.py:765
+#: services/js_i18n_strings.py:768
 msgid "Checking RetroAchievements…"
 msgstr "Vérification de RetroAchievements…"
 
-#: services/js_i18n_strings.py:766 templates/_settings_tabs/system.html:24
+#: services/js_i18n_strings.py:769 templates/_settings_tabs/system.html:24
 msgid "Clean Missing ROMs"
 msgstr "Nettoyer les ROMs manquantes"
 
-#: services/js_i18n_strings.py:767 templates/_settings_tabs/system.html:46
+#: services/js_i18n_strings.py:770 templates/_settings_tabs/system.html:46
 msgid "Clear CLZ Imports"
 msgstr "Effacer les imports CLZ"
 
-#: services/js_i18n_strings.py:768 templates/game_detail.html:5581
+#: services/js_i18n_strings.py:771 templates/game_detail.html:5581
 msgid "Clear HLTB data for this game?"
 msgstr "Effacer les données HLTB de ce jeu ?"
 
-#: services/js_i18n_strings.py:769 templates/achievements_system.html:170
+#: services/js_i18n_strings.py:772 templates/achievements_system.html:170
 msgid "Clear My Progress"
 msgstr "Effacer ma progression"
 
-#: services/js_i18n_strings.py:770 templates/achievements_system.html:182
+#: services/js_i18n_strings.py:773 templates/achievements_system.html:182
 msgid "Clear RA Data"
 msgstr "Effacer les données RA"
 
-#: services/js_i18n_strings.py:771 templates/_macros/ra_tools.html:28
+#: services/js_i18n_strings.py:774 templates/_macros/ra_tools.html:28
 msgid "Clear RA Data for All Systems"
 msgstr "Effacer les données RA de tous les systèmes"
 
-#: services/js_i18n_strings.py:772
+#: services/js_i18n_strings.py:775
 msgid "Clear RetroAchievements Data"
 msgstr "Effacer les données RetroAchievements"
 
-#: services/js_i18n_strings.py:773
+#: services/js_i18n_strings.py:776
 #, python-brace-format
 msgid "Cleared RA data for {count} games in {system}"
 msgstr "Données RA effacées pour {count} jeux dans {system}"
 
-#: services/js_i18n_strings.py:774
+#: services/js_i18n_strings.py:777
 #, python-brace-format
 msgid "Cleared RA data for {n} games"
 msgstr "Données RA effacées pour {n} jeux"
 
-#: services/js_i18n_strings.py:775
+#: services/js_i18n_strings.py:778
 #, python-brace-format
 msgid "Cleared your progress for {count} games"
 msgstr "Votre progression a été effacée pour {count} jeux"
 
-#: services/js_i18n_strings.py:776 templates/settings.html:3045
+#: services/js_i18n_strings.py:779 templates/settings.html:3045
 #: templates/settings.html:3309
 msgid "Clearing..."
 msgstr "Effacement…"
 
-#: services/js_i18n_strings.py:777
+#: services/js_i18n_strings.py:780
 msgid "Click again to remove"
 msgstr "Cliquez à nouveau pour retirer"
 
-#: services/js_i18n_strings.py:778
+#: services/js_i18n_strings.py:781
 msgid "Click to filter, Shift+click to exclude"
 msgstr "Cliquez pour filtrer, Maj+clic pour exclure"
 
-#: services/js_i18n_strings.py:779 templates/_bulk_edit_modal.html:8
+#: services/js_i18n_strings.py:782 templates/_bulk_edit_modal.html:8
 #: templates/_bulk_scrape_modal.html:8
 #: templates/_modals/boxart_zoom_modal.html:5
 #: templates/_modals/manual_reader_modal.html:11
@@ -2985,43 +2995,43 @@ msgstr "Cliquez pour filtrer, Maj+clic pour exclure"
 msgid "Close"
 msgstr "Fermer"
 
-#: services/js_i18n_strings.py:780
+#: services/js_i18n_strings.py:783
 msgid "Close keyboard shortcuts"
 msgstr "Fermer les raccourcis clavier"
 
-#: services/js_i18n_strings.py:781
+#: services/js_i18n_strings.py:784
 msgid "Close modal / cancel"
 msgstr "Fermer la fenêtre / annuler"
 
-#: services/js_i18n_strings.py:782 templates/dashboard.html:188
+#: services/js_i18n_strings.py:785 templates/dashboard.html:188
 #: templates/multi_disc_organizer.html:381 templates/setup.html:20
 msgid "Complete"
 msgstr "Terminé"
 
-#: services/js_i18n_strings.py:783
+#: services/js_i18n_strings.py:786
 msgid "Complete!"
 msgstr "Terminé !"
 
-#: services/js_i18n_strings.py:784 templates/_bulk_edit_modal.html:29
+#: services/js_i18n_strings.py:787 templates/_bulk_edit_modal.html:29
 #: templates/analytics.html:1807 templates/base.html:1042
 #: templates/dashboard.html:506 templates/game_detail.html:314
 msgid "Completed"
 msgstr "Terminé"
 
-#: services/js_i18n_strings.py:785 templates/_bulk_edit_modal.html:23
+#: services/js_i18n_strings.py:788 templates/_bulk_edit_modal.html:23
 #: templates/analytics.html:138 templates/base.html:1037
 msgid "Completion Status"
 msgstr "Statut d'achèvement"
 
-#: services/js_i18n_strings.py:786 templates/game_detail.html:310
+#: services/js_i18n_strings.py:789 templates/game_detail.html:310
 msgid "Completion status"
 msgstr "Statut d'achèvement"
 
-#: services/js_i18n_strings.py:787
+#: services/js_i18n_strings.py:790
 msgid "Completion status updated"
 msgstr "Statut d'achèvement mis à jour"
 
-#: services/js_i18n_strings.py:788 templates/achievement_game.html:180
+#: services/js_i18n_strings.py:791 templates/achievement_game.html:180
 #: templates/achievement_game.html:205 templates/achievement_game.html:219
 #: templates/base.html:1079 templates/game_detail.html:636
 #: templates/game_detail.html:662 templates/game_detail.html:676
@@ -3034,66 +3044,66 @@ msgstr "Statut d'achèvement mis à jour"
 msgid "Completionist"
 msgstr "Complétiste"
 
-#: services/js_i18n_strings.py:789
+#: services/js_i18n_strings.py:792
 msgid "Confirm Action"
 msgstr "Confirmer l'action"
 
-#: services/js_i18n_strings.py:790
+#: services/js_i18n_strings.py:793
 msgid "Confirm Bulk Edit"
 msgstr "Confirmer la modification groupée"
 
-#: services/js_i18n_strings.py:791
+#: services/js_i18n_strings.py:794
 msgid "Content generated successfully"
 msgstr "Contenu généré avec succès"
 
-#: services/js_i18n_strings.py:792 templates/museum/_parts/dialogs.html:36
+#: services/js_i18n_strings.py:795 templates/museum/_parts/dialogs.html:36
 msgid "Controller"
 msgstr "Manette"
 
-#: services/js_i18n_strings.py:793
+#: services/js_i18n_strings.py:796
 msgid "Controller image saved"
 msgstr "Image de la manette enregistrée"
 
-#: services/js_i18n_strings.py:794
+#: services/js_i18n_strings.py:797
 msgid "Controller image uploaded"
 msgstr "Image de la manette téléversée"
 
-#: services/js_i18n_strings.py:795
+#: services/js_i18n_strings.py:798
 #, python-brace-format
 msgid "Copied {copied} files; {unchanged} were already there; {skipped} skipped."
 msgstr ""
 "{copied} fichiers copiés ; {unchanged} étaient déjà là ; {skipped} "
 "ignorés."
 
-#: services/js_i18n_strings.py:796
+#: services/js_i18n_strings.py:799
 msgid "Core"
 msgstr "Cœur"
 
-#: services/js_i18n_strings.py:797
+#: services/js_i18n_strings.py:800
 msgid "Could not apply metadata."
 msgstr "Impossible d'appliquer les métadonnées."
 
-#: services/js_i18n_strings.py:798
+#: services/js_i18n_strings.py:801
 msgid "Could not cancel it"
 msgstr "Impossible de l'annuler"
 
-#: services/js_i18n_strings.py:799
+#: services/js_i18n_strings.py:802
 msgid "Could not change the cheat list."
 msgstr "Impossible de changer la liste de codes de triche."
 
-#: services/js_i18n_strings.py:800
+#: services/js_i18n_strings.py:803
 msgid "Could not check for updates."
 msgstr "Impossible de rechercher des mises à jour."
 
-#: services/js_i18n_strings.py:801
+#: services/js_i18n_strings.py:804
 msgid "Could not count the games."
 msgstr "Impossible de compter les jeux."
 
-#: services/js_i18n_strings.py:802
+#: services/js_i18n_strings.py:805
 msgid "Could not download the update."
 msgstr "Impossible de télécharger la mise à jour."
 
-#: services/js_i18n_strings.py:803
+#: services/js_i18n_strings.py:806
 #, python-brace-format
 msgid ""
 "Could not download the {system} core. Check the internet connection and "
@@ -3102,301 +3112,301 @@ msgstr ""
 "Impossible de télécharger le cœur {system}. Vérifiez la connexion "
 "Internet et réessayez."
 
-#: services/js_i18n_strings.py:804
+#: services/js_i18n_strings.py:807
 msgid "Could not link these versions."
 msgstr "Impossible de lier ces versions."
 
-#: services/js_i18n_strings.py:805
+#: services/js_i18n_strings.py:808
 msgid "Could not load duplicates."
 msgstr "Impossible de charger les doublons."
 
-#: services/js_i18n_strings.py:806
+#: services/js_i18n_strings.py:809
 msgid "Could not load suggestions."
 msgstr "Impossible de charger les suggestions."
 
-#: services/js_i18n_strings.py:807
+#: services/js_i18n_strings.py:810
 #, python-brace-format
 msgid "Could not load the cheats: {error}"
 msgstr "Impossible de charger les codes de triche : {error}"
 
-#: services/js_i18n_strings.py:808
+#: services/js_i18n_strings.py:811
 #, python-brace-format
 msgid "Could not load the emulator settings: {error}"
 msgstr "Impossible de charger les paramètres de l'émulateur : {error}"
 
-#: services/js_i18n_strings.py:809
+#: services/js_i18n_strings.py:812
 msgid "Could not load the games. Try again."
 msgstr "Impossible de charger les jeux. Réessayez."
 
-#: services/js_i18n_strings.py:810
+#: services/js_i18n_strings.py:813
 msgid "Could not load the list of games."
 msgstr "Impossible de charger la liste des jeux."
 
-#: services/js_i18n_strings.py:811
+#: services/js_i18n_strings.py:814
 msgid "Could not load the log files"
 msgstr "Impossible de charger les fichiers journaux"
 
-#: services/js_i18n_strings.py:812
+#: services/js_i18n_strings.py:815
 msgid "Could not merge these entries."
 msgstr "Impossible de fusionner ces entrées."
 
-#: services/js_i18n_strings.py:813
+#: services/js_i18n_strings.py:816
 msgid "Could not open this manual. Use \"Open PDF in a new tab\" instead."
 msgstr ""
 "Impossible d’ouvrir ce manuel. Utilisez plutôt « Ouvrir le PDF dans un "
 "nouvel onglet »."
 
-#: services/js_i18n_strings.py:814
+#: services/js_i18n_strings.py:817
 msgid "Could not pause or resume it"
 msgstr "Impossible de le mettre en pause ou de le reprendre"
 
-#: services/js_i18n_strings.py:815
+#: services/js_i18n_strings.py:818
 msgid "Could not read the run status."
 msgstr "Impossible de lire l'état de la recherche."
 
-#: services/js_i18n_strings.py:816
+#: services/js_i18n_strings.py:819
 msgid "Could not reconnect to server. Please refresh manually."
 msgstr "Impossible de se reconnecter au serveur. Veuillez actualiser manuellement."
 
-#: services/js_i18n_strings.py:817
+#: services/js_i18n_strings.py:820
 msgid "Could not remove it from the queue"
 msgstr "Impossible de la retirer de la file d'attente"
 
-#: services/js_i18n_strings.py:818
+#: services/js_i18n_strings.py:821
 msgid "Could not save that setting."
 msgstr "Impossible d'enregistrer ce paramètre."
 
-#: services/js_i18n_strings.py:819
+#: services/js_i18n_strings.py:822
 msgid "Could not save that."
 msgstr "Impossible d'enregistrer."
 
-#: services/js_i18n_strings.py:820
+#: services/js_i18n_strings.py:823
 msgid "Could not save the cheats."
 msgstr "Impossible d'enregistrer les codes de triche."
 
-#: services/js_i18n_strings.py:821
+#: services/js_i18n_strings.py:824
 msgid "Could not save the screen lines setting."
 msgstr "Impossible d'enregistrer le paramètre des lignes d'écran."
 
-#: services/js_i18n_strings.py:822
+#: services/js_i18n_strings.py:825
 msgid "Could not save the theme; it will reset on the next page."
 msgstr ""
 "Impossible d'enregistrer le thème ; il sera réinitialisé à la page "
 "suivante."
 
-#: services/js_i18n_strings.py:823
+#: services/js_i18n_strings.py:826
 msgid "Could not save your answer. Try again."
 msgstr "Impossible d'enregistrer votre réponse. Réessayez."
 
-#: services/js_i18n_strings.py:824
+#: services/js_i18n_strings.py:827
 #, python-brace-format
 msgid "Could not select the games: {error}"
 msgstr "Impossible de sélectionner les jeux : {error}"
 
-#: services/js_i18n_strings.py:825
+#: services/js_i18n_strings.py:828
 msgid "Could not show this page of the manual."
 msgstr "Impossible d’afficher cette page du manuel."
 
-#: services/js_i18n_strings.py:826
+#: services/js_i18n_strings.py:829
 msgid "Could not start the run."
 msgstr "Impossible de lancer la recherche."
 
-#: services/js_i18n_strings.py:827
+#: services/js_i18n_strings.py:830
 msgid "Could not start the scrape"
 msgstr "Impossible de démarrer la récupération"
 
-#: services/js_i18n_strings.py:828
+#: services/js_i18n_strings.py:831
 msgid "Could not stop the game"
 msgstr "Impossible d'arrêter le jeu"
 
-#: services/js_i18n_strings.py:829
+#: services/js_i18n_strings.py:832
 msgid "Could not stop the run."
 msgstr "Impossible d'arrêter la recherche."
 
-#: services/js_i18n_strings.py:830
+#: services/js_i18n_strings.py:833
 msgid "Could not stop the running instance."
 msgstr "Impossible d'arrêter l'instance en cours."
 
-#: services/js_i18n_strings.py:831
+#: services/js_i18n_strings.py:834
 msgid "Could not unlink this version."
 msgstr "Impossible de délier cette version."
 
-#: services/js_i18n_strings.py:832
+#: services/js_i18n_strings.py:835
 msgid "Could not write the summary."
 msgstr "Impossible de rédiger le résumé."
 
-#: services/js_i18n_strings.py:833
+#: services/js_i18n_strings.py:836
 #, python-brace-format
 msgid "Critic Score ({count} reviews)"
 msgstr "Note de la presse ({count} critiques)"
 
-#: services/js_i18n_strings.py:834
+#: services/js_i18n_strings.py:837
 msgid "Currently set"
 msgstr "Valeur actuelle"
 
-#: services/js_i18n_strings.py:835
+#: services/js_i18n_strings.py:838
 #, python-brace-format
 msgid "Default emulator for {system}"
 msgstr "Émulateur par défaut pour {system}"
 
-#: services/js_i18n_strings.py:836 templates/settings.html:3719
+#: services/js_i18n_strings.py:839 templates/settings.html:3719
 msgid "Delete Log File"
 msgstr "Supprimer le fichier journal"
 
-#: services/js_i18n_strings.py:837
+#: services/js_i18n_strings.py:840
 #, python-brace-format
 msgid "Detect failed: {error}"
 msgstr "Échec de la détection : {error}"
 
-#: services/js_i18n_strings.py:838
+#: services/js_i18n_strings.py:841
 msgid "Detected path"
 msgstr "Chemin détecté"
 
-#: services/js_i18n_strings.py:839
+#: services/js_i18n_strings.py:842
 msgid "Detecting…"
 msgstr "Détection…"
 
-#: services/js_i18n_strings.py:841 templates/_bulk_scrape_modal.html:72
+#: services/js_i18n_strings.py:844 templates/_bulk_scrape_modal.html:72
 #: templates/all_games.html:232 templates/psn_trophies.html:248
 #: templates/psn_trophies.html:308 templates/reports.html:547
 #: templates/system_games.html:213
 msgid "Done"
 msgstr "Terminé"
 
-#: services/js_i18n_strings.py:842
+#: services/js_i18n_strings.py:845
 msgid "Done."
 msgstr "Terminé."
 
-#: services/js_i18n_strings.py:843 templates/logs.html:749
+#: services/js_i18n_strings.py:846 templates/logs.html:749
 #: templates/settings.html:3670
 msgid "Download"
 msgstr "Télécharger"
 
-#: services/js_i18n_strings.py:844
+#: services/js_i18n_strings.py:847
 msgid "Download again"
 msgstr "Télécharger à nouveau"
 
-#: services/js_i18n_strings.py:845
+#: services/js_i18n_strings.py:848
 msgid "Download the update first."
 msgstr "Téléchargez d'abord la mise à jour."
 
-#: services/js_i18n_strings.py:846
+#: services/js_i18n_strings.py:849
 #, python-brace-format
 msgid "Downloaded {date}, {n} files"
 msgstr "Téléchargé le {date}, {n} fichiers"
 
-#: services/js_i18n_strings.py:847
+#: services/js_i18n_strings.py:850
 msgid "Downloading 3D box art…"
 msgstr "Téléchargement de la jaquette 3D…"
 
-#: services/js_i18n_strings.py:848
+#: services/js_i18n_strings.py:851
 msgid "Downloading box art…"
 msgstr "Téléchargement de la jaquette…"
 
-#: services/js_i18n_strings.py:849
+#: services/js_i18n_strings.py:852
 msgid "Downloading fan art…"
 msgstr "Téléchargement du fanart…"
 
-#: services/js_i18n_strings.py:850
+#: services/js_i18n_strings.py:853
 msgid "Downloading logo…"
 msgstr "Téléchargement du logo…"
 
-#: services/js_i18n_strings.py:851
+#: services/js_i18n_strings.py:854
 msgid "Downloading manual…"
 msgstr "Téléchargement du manuel…"
 
-#: services/js_i18n_strings.py:852
+#: services/js_i18n_strings.py:855
 msgid "Downloading media…"
 msgstr "Téléchargement des médias…"
 
-#: services/js_i18n_strings.py:853
+#: services/js_i18n_strings.py:856
 msgid "Downloading screenshots…"
 msgstr "Téléchargement des captures d'écran…"
 
-#: services/js_i18n_strings.py:854
+#: services/js_i18n_strings.py:857
 msgid "Downloading the back of the box…"
 msgstr "Téléchargement du dos de la boîte…"
 
-#: services/js_i18n_strings.py:855
+#: services/js_i18n_strings.py:858
 #, python-brace-format
 msgid "Downloading the {system} core…"
 msgstr "Téléchargement du cœur {system}…"
 
-#: services/js_i18n_strings.py:856
+#: services/js_i18n_strings.py:859
 msgid "Downloading video…"
 msgstr "Téléchargement de la vidéo…"
 
-#: services/js_i18n_strings.py:857
+#: services/js_i18n_strings.py:860
 #, python-brace-format
 msgid "Downloading {core} ({done} of {total})… {percent}%"
 msgstr "Téléchargement de {core} ({done} sur {total})… {percent}%"
 
-#: services/js_i18n_strings.py:858
+#: services/js_i18n_strings.py:861
 #, python-brace-format
 msgid "Downloading {item}… {percent}%"
 msgstr "Téléchargement de {item}… {percent}%"
 
-#: services/js_i18n_strings.py:859
+#: services/js_i18n_strings.py:862
 #, python-brace-format
 msgid "Downloading {item}… {size}"
 msgstr "Téléchargement de {item}… {size}"
 
-#: services/js_i18n_strings.py:860
+#: services/js_i18n_strings.py:863
 msgid "DuckStation cheats"
 msgstr "Codes de triche DuckStation"
 
-#: services/js_i18n_strings.py:861
+#: services/js_i18n_strings.py:864
 msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation ignore les codes de triche en mode hardcore."
 
-#: services/js_i18n_strings.py:862 templates/_settings_tabs/account.html:609
+#: services/js_i18n_strings.py:865 templates/_settings_tabs/account.html:609
 #: templates/base.html:998 templates/controllers.html:333
 #: templates/game_detail.html:140 templates/wishlist.html:659
 msgid "Edit"
 msgstr "Modifier"
 
-#: services/js_i18n_strings.py:863
+#: services/js_i18n_strings.py:866
 msgid "Edit game"
 msgstr "Modifier le jeu"
 
-#: services/js_i18n_strings.py:864
+#: services/js_i18n_strings.py:867
 #, python-brace-format
 msgid "Edit: {title}"
 msgstr "Modifier : {title}"
 
-#: services/js_i18n_strings.py:865
+#: services/js_i18n_strings.py:868
 msgid "Emulator"
 msgstr "Émulateur"
 
-#: services/js_i18n_strings.py:866
+#: services/js_i18n_strings.py:869
 #, python-brace-format
 msgid "Enlarge {name}"
 msgstr "Agrandir {name}"
 
-#: services/js_i18n_strings.py:867
+#: services/js_i18n_strings.py:870
 msgid "Enter one folder path."
 msgstr "Saisissez un seul chemin de dossier."
 
-#: services/js_i18n_strings.py:868
+#: services/js_i18n_strings.py:871
 msgid "Entries merged."
 msgstr "Entrées fusionnées."
 
-#: services/js_i18n_strings.py:869 templates/archive_scanner.html:1142
+#: services/js_i18n_strings.py:872 templates/archive_scanner.html:1142
 #: templates/archive_scanner.html:1146 templates/archive_scanner.html:1392
 #: templates/archive_scanner.html:1395 templates/archive_scanner.html:1418
 #: templates/archive_scanner.html:1421 templates/archive_scanner.html:1470
 #: templates/archive_scanner.html:1473 templates/chd_converter.html:362
 #: templates/chd_converter.html:437 templates/chd_converter.html:441
 #: templates/chd_verify.html:288 templates/chd_verify.html:361
-#: templates/chd_verify.html:365 templates/controllers.html:948
-#: templates/controllers.html:952 templates/controllers.html:1020
-#: templates/controllers.html:1024 templates/controllers.html:1038
-#: templates/controllers.html:1058 templates/controllers.html:1062
-#: templates/controllers.html:1074 templates/controllers.html:1091
-#: templates/controllers.html:1095 templates/controllers.html:1175
-#: templates/controllers.html:1179 templates/controllers.html:1197
-#: templates/controllers.html:1228 templates/controllers.html:1288
-#: templates/controllers.html:1292 templates/dashboard.html:1315
+#: templates/chd_verify.html:365 templates/controllers.html:945
+#: templates/controllers.html:949 templates/controllers.html:1017
+#: templates/controllers.html:1021 templates/controllers.html:1035
+#: templates/controllers.html:1055 templates/controllers.html:1059
+#: templates/controllers.html:1071 templates/controllers.html:1088
+#: templates/controllers.html:1092 templates/controllers.html:1172
+#: templates/controllers.html:1176 templates/controllers.html:1194
+#: templates/controllers.html:1225 templates/controllers.html:1285
+#: templates/controllers.html:1289 templates/dashboard.html:1315
 #: templates/duplicate_finder.html:605 templates/duplicate_finder.html:608
 #: templates/game_detail.html:4937 templates/game_detail.html:4941
 #: templates/local_trophy_detail.html:368
@@ -3421,69 +3431,69 @@ msgstr "Entrées fusionnées."
 msgid "Error"
 msgstr "Erreur"
 
-#: services/js_i18n_strings.py:870 templates/game_detail.html:5596
+#: services/js_i18n_strings.py:873 templates/game_detail.html:5596
 msgid "Error clearing HLTB data"
 msgstr "Erreur lors de l'effacement des données HLTB"
 
-#: services/js_i18n_strings.py:871
+#: services/js_i18n_strings.py:874
 msgid "Error connecting to HowLongToBeat"
 msgstr "Erreur de connexion à HowLongToBeat"
 
-#: services/js_i18n_strings.py:872
+#: services/js_i18n_strings.py:875
 msgid "Error deleting log file"
 msgstr "Erreur lors de la suppression du fichier journal"
 
-#: services/js_i18n_strings.py:873
+#: services/js_i18n_strings.py:876
 msgid "Error loading file"
 msgstr "Erreur lors du chargement du fichier"
 
-#: services/js_i18n_strings.py:874
+#: services/js_i18n_strings.py:877
 msgid "Error loading log file"
 msgstr "Erreur lors du chargement du fichier journal"
 
-#: services/js_i18n_strings.py:875 templates/game_detail.html:5484
+#: services/js_i18n_strings.py:878 templates/game_detail.html:5484
 #: templates/hltb_review.html:209
 msgid "Error looking up HLTB"
 msgstr "Erreur lors de la recherche sur HLTB"
 
-#: services/js_i18n_strings.py:876
+#: services/js_i18n_strings.py:879
 #, python-brace-format
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "Erreur lors de l'actualisation de RetroAchievements : {error}"
 
-#: services/js_i18n_strings.py:877 templates/game_detail.html:5561
+#: services/js_i18n_strings.py:880 templates/game_detail.html:5561
 msgid "Error saving HLTB data"
 msgstr "Erreur lors de l'enregistrement des données HLTB"
 
-#: services/js_i18n_strings.py:878
+#: services/js_i18n_strings.py:881
 #, python-brace-format
 msgid "Error saving game: {error}"
 msgstr "Erreur lors de l'enregistrement du jeu : {error}"
 
-#: services/js_i18n_strings.py:879
+#: services/js_i18n_strings.py:882
 #, python-brace-format
 msgid "Error scanning library: {error}"
 msgstr "Erreur lors de l'analyse de la bibliothèque : {error}"
 
-#: services/js_i18n_strings.py:880
+#: services/js_i18n_strings.py:883
 msgid "Error updating completion status"
 msgstr "Erreur lors de la mise à jour du statut d'achèvement"
 
-#: services/js_i18n_strings.py:881
+#: services/js_i18n_strings.py:884
 msgid "Error updating status"
 msgstr "Erreur lors de la mise à jour du statut"
 
-#: services/js_i18n_strings.py:882
+#: services/js_i18n_strings.py:885
 msgid "Every field is already filled"
 msgstr "Tous les champs sont déjà remplis"
 
-#: services/js_i18n_strings.py:883 templates/_modals/edit_modal.html:233
+#: services/js_i18n_strings.py:886 templates/_modals/edit_modal.html:233
 #: templates/base.html:1274 templates/game_detail.html:4038
 #: templates/game_detail.html:4051
 msgid "Exclusive"
 msgstr "Exclusif"
 
-#: services/js_i18n_strings.py:884 templates/archive_scanner.html:786
+#: services/js_i18n_strings.py:887 templates/archive_scanner.html:786
 #: templates/chd_converter.html:235 templates/game_imports.html:692
 #: templates/game_imports.html:755 templates/game_imports.html:961
 #: templates/logs.html:792 templates/reports.html:514
@@ -3491,142 +3501,142 @@ msgstr "Exclusif"
 msgid "Failed"
 msgstr "Échoué"
 
-#: services/js_i18n_strings.py:885
+#: services/js_i18n_strings.py:888
 #, python-brace-format
 msgid "Failed ({count})"
 msgstr "Échecs : {count}"
 
-#: services/js_i18n_strings.py:886
+#: services/js_i18n_strings.py:889
 msgid "Failed to apply bulk edit. Check console for details."
 msgstr ""
 "Échec de l'application de la modification groupée. Consultez la console "
 "pour plus de détails."
 
-#: services/js_i18n_strings.py:887
+#: services/js_i18n_strings.py:890
 msgid "Failed to apply normalization"
 msgstr "Échec de l'application de la normalisation"
 
-#: services/js_i18n_strings.py:888
+#: services/js_i18n_strings.py:891
 msgid "Failed to clean missing ROMs"
 msgstr "Échec du nettoyage des ROM manquantes"
 
-#: services/js_i18n_strings.py:889
+#: services/js_i18n_strings.py:892
 msgid "Failed to clear CLZ imports"
 msgstr "Échec de l'effacement des imports CLZ"
 
-#: services/js_i18n_strings.py:890
+#: services/js_i18n_strings.py:893
 #, python-brace-format
 msgid "Failed to clear HLTB: {error}"
 msgstr "Échec de la suppression des données HLTB : {error}"
 
-#: services/js_i18n_strings.py:891
+#: services/js_i18n_strings.py:894
 msgid "Failed to clear RA data"
 msgstr "Échec de l'effacement des données RA"
 
-#: services/js_i18n_strings.py:892 templates/screenshot_dedup.html:657
+#: services/js_i18n_strings.py:895 templates/screenshot_dedup.html:657
 msgid "Failed to delete"
 msgstr "Échec de la suppression"
 
-#: services/js_i18n_strings.py:893
+#: services/js_i18n_strings.py:896
 msgid "Failed to fetch controller image"
 msgstr "Échec de la récupération de l'image de la manette"
 
-#: services/js_i18n_strings.py:894
+#: services/js_i18n_strings.py:897
 msgid "Failed to fetch image"
 msgstr "Échec de la récupération de l'image"
 
-#: services/js_i18n_strings.py:895
+#: services/js_i18n_strings.py:898
 msgid "Failed to load game"
 msgstr "Échec du chargement du jeu"
 
-#: services/js_i18n_strings.py:896
+#: services/js_i18n_strings.py:899
 msgid "Failed to load normalization data"
 msgstr "Échec du chargement des données de normalisation"
 
-#: services/js_i18n_strings.py:897
+#: services/js_i18n_strings.py:900
 #, python-brace-format
 msgid "Failed to save HLTB: {error}"
 msgstr "Échec de l'enregistrement des données HLTB : {error}"
 
-#: services/js_i18n_strings.py:899 templates/settings.html:1380
+#: services/js_i18n_strings.py:902 templates/settings.html:1380
 #: templates/settings.html:1426 templates/settings.html:1635
 #: templates/settings.html:1689 templates/settings.html:2109
 #, python-brace-format
 msgid "Failed to save: {error}"
 msgstr "Échec de l'enregistrement : {error}"
 
-#: services/js_i18n_strings.py:900
+#: services/js_i18n_strings.py:903
 msgid "Failed to start RetroAchievements refresh"
 msgstr "Échec du démarrage de l'actualisation des RetroAchievements"
 
-#: services/js_i18n_strings.py:901
+#: services/js_i18n_strings.py:904
 msgid "Failed to start generation"
 msgstr "Échec du démarrage de la génération"
 
-#: services/js_i18n_strings.py:902
+#: services/js_i18n_strings.py:905
 #, python-brace-format
 msgid "Failed to update completion status: {error}"
 msgstr "Échec de la mise à jour du statut de complétion : {error}"
 
-#: services/js_i18n_strings.py:903
+#: services/js_i18n_strings.py:906
 #, python-brace-format
 msgid "Failed to update status: {error}"
 msgstr "Échec de la mise à jour du statut : {error}"
 
-#: services/js_i18n_strings.py:904 templates/settings.html:1858
+#: services/js_i18n_strings.py:907 templates/settings.html:1858
 #: templates/settings.html:1906 templates/settings.html:1970
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "Échec : {error}"
 
-#: services/js_i18n_strings.py:905
+#: services/js_i18n_strings.py:908
 msgid "Fetch All Controller Images"
 msgstr "Récupérer toutes les images de manettes"
 
-#: services/js_i18n_strings.py:906
+#: services/js_i18n_strings.py:909
 #, python-brace-format
 msgid "Fetching from {source}…"
 msgstr "Récupération depuis {source}…"
 
-#: services/js_i18n_strings.py:907
+#: services/js_i18n_strings.py:910
 #, python-brace-format
 msgid "Fetching images: {done} of {total}"
 msgstr "Récupération des images : {done} sur {total}"
 
-#: services/js_i18n_strings.py:908 templates/game_detail.html:4345
+#: services/js_i18n_strings.py:911 templates/game_detail.html:4345
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "Champs remplis par l'IA ({count}) : {fields}"
 
-#: services/js_i18n_strings.py:909 templates/ai_fill_bulk.html:99
+#: services/js_i18n_strings.py:912 templates/ai_fill_bulk.html:99
 #: templates/ai_fill_bulk.html:104
 msgid "Fill with AI"
 msgstr "Remplir avec l'IA"
 
-#: services/js_i18n_strings.py:910
+#: services/js_i18n_strings.py:913
 #, python-brace-format
 msgid "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr ""
 "Remplir {count} jeux avec l'IA ? Votre fournisseur d'IA facture chaque "
 "jeu."
 
-#: services/js_i18n_strings.py:911
+#: services/js_i18n_strings.py:914
 #, python-brace-format
 msgid "Filling game {current} of {total}: {title}. Filled so far: {filled}."
 msgstr ""
 "Remplissage du jeu {current} sur {total} : {title}. Remplis jusqu'ici : "
 "{filled}."
 
-#: services/js_i18n_strings.py:912
+#: services/js_i18n_strings.py:915
 #, python-brace-format
 msgid "Filter by {field}: {value}"
 msgstr "Filtrer par {field} : {value}"
 
-#: services/js_i18n_strings.py:913
+#: services/js_i18n_strings.py:916
 msgid "FinalBurn Neo arcade cheats"
 msgstr "Codes de triche arcade FinalBurn Neo"
 
-#: services/js_i18n_strings.py:914
+#: services/js_i18n_strings.py:917
 msgid ""
 "FinalBurn Neo turns every cheat off each time the game starts. To switch "
 "one on while you play, press F1 (or the PS or Xbox button on most "
@@ -3637,44 +3647,44 @@ msgstr ""
 " bouton PS ou Xbox de la plupart des manettes) pour ouvrir le menu de "
 "RetroArch, puis choisissez Options du cœur, puis Triche."
 
-#: services/js_i18n_strings.py:915 templates/_macros/ra_tools.html:16
+#: services/js_i18n_strings.py:918 templates/_macros/ra_tools.html:16
 msgid "Find Games with Achievements"
 msgstr "Trouver les jeux avec des succès"
 
-#: services/js_i18n_strings.py:916
+#: services/js_i18n_strings.py:919
 msgid "Focus search box"
 msgstr "Aller au champ de recherche"
 
-#: services/js_i18n_strings.py:917
+#: services/js_i18n_strings.py:920
 msgid "Found, but there was nothing new to add"
 msgstr "Trouvé, mais rien de nouveau à ajouter"
 
-#: services/js_i18n_strings.py:918 templates/logs.html:758
+#: services/js_i18n_strings.py:921 templates/logs.html:758
 msgid "From"
 msgstr "De"
 
-#: services/js_i18n_strings.py:919
+#: services/js_i18n_strings.py:922
 msgid "From the system setting"
 msgstr "Selon le paramètre du système"
 
-#: services/js_i18n_strings.py:920
+#: services/js_i18n_strings.py:923
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: services/js_i18n_strings.py:921
+#: services/js_i18n_strings.py:924
 msgid "Game Page"
 msgstr "Page du jeu"
 
-#: services/js_i18n_strings.py:922
+#: services/js_i18n_strings.py:925
 msgid "Game details updated successfully."
 msgstr "Détails du jeu mis à jour avec succès."
 
-#: services/js_i18n_strings.py:923
+#: services/js_i18n_strings.py:926
 #, python-brace-format
 msgid "Game {id}"
 msgstr "Jeu {id}"
 
-#: services/js_i18n_strings.py:924 templates/_settings_tabs/data.html:131
+#: services/js_i18n_strings.py:927 templates/_settings_tabs/data.html:131
 #: templates/achievements_system.html:103 templates/analytics.html:626
 #: templates/analytics.html:1727 templates/analytics.html:1768
 #: templates/analytics.html:2090 templates/analytics.html:2265
@@ -3684,40 +3694,40 @@ msgstr "Jeu {id}"
 msgid "Games"
 msgstr "Jeux"
 
-#: services/js_i18n_strings.py:925
+#: services/js_i18n_strings.py:928
 msgid "Games the bulk scrape failed or skipped"
 msgstr "Jeux que la récupération en masse a manqués ou ignorés"
 
-#: services/js_i18n_strings.py:926
+#: services/js_i18n_strings.py:929
 #, python-brace-format
 msgid "Games to fill: {count}."
 msgstr "Jeux à remplir : {count}."
 
-#: services/js_i18n_strings.py:927
+#: services/js_i18n_strings.py:930
 msgid "Games with this name"
 msgstr "Jeux portant ce nom"
 
-#: services/js_i18n_strings.py:928
+#: services/js_i18n_strings.py:931
 msgid "Generate All Museum Content"
 msgstr "Générer tout le contenu du musée"
 
-#: services/js_i18n_strings.py:929 templates/museum/_parts/edit_buttons.html:4
+#: services/js_i18n_strings.py:932 templates/museum/_parts/edit_buttons.html:4
 msgid "Generate Content"
 msgstr "Générer le contenu"
 
-#: services/js_i18n_strings.py:930 templates/museum/_parts/browse_head.html:25
+#: services/js_i18n_strings.py:933 templates/museum/_parts/browse_head.html:25
 msgid "Generating content..."
 msgstr "Génération du contenu…"
 
-#: services/js_i18n_strings.py:931
+#: services/js_i18n_strings.py:934
 msgid "Generating..."
 msgstr "Génération…"
 
-#: services/js_i18n_strings.py:932
+#: services/js_i18n_strings.py:935
 msgid "Generation cancelled"
 msgstr "Génération annulée"
 
-#: services/js_i18n_strings.py:933
+#: services/js_i18n_strings.py:936
 #, python-brace-format
 msgid ""
 "Generation complete: {generated} generated, {skipped} skipped, {failed} "
@@ -3726,97 +3736,97 @@ msgstr ""
 "Génération terminée : {generated} générés, {skipped} ignorés, {failed} "
 "échoués"
 
-#: services/js_i18n_strings.py:934
+#: services/js_i18n_strings.py:937
 msgid "Generation failed"
 msgstr "Échec de la génération"
 
-#: services/js_i18n_strings.py:935
+#: services/js_i18n_strings.py:938
 msgid "Generation request failed"
 msgstr "Échec de la demande de génération"
 
-#: services/js_i18n_strings.py:937
+#: services/js_i18n_strings.py:940
 msgid "Get cheats in Settings > Emulators"
 msgstr "Obtenez des codes de triche dans Paramètres > Émulateurs"
 
-#: services/js_i18n_strings.py:938
+#: services/js_i18n_strings.py:941
 msgid "Go to Analytics"
 msgstr "Aller aux Analyses"
 
-#: services/js_i18n_strings.py:939
+#: services/js_i18n_strings.py:942
 msgid "Go to Changelog"
 msgstr "Aller au Journal des modifications"
 
-#: services/js_i18n_strings.py:940
+#: services/js_i18n_strings.py:943
 msgid "Go to Dashboard"
 msgstr "Aller au Tableau de bord"
 
-#: services/js_i18n_strings.py:941
+#: services/js_i18n_strings.py:944
 msgid "Go to Help"
 msgstr "Aller à l'Aide"
 
-#: services/js_i18n_strings.py:942
+#: services/js_i18n_strings.py:945
 msgid "Go to Library"
 msgstr "Aller à la Bibliothèque"
 
-#: services/js_i18n_strings.py:943
+#: services/js_i18n_strings.py:946
 msgid "Go to Settings"
 msgstr "Aller aux Paramètres"
 
-#: services/js_i18n_strings.py:944
+#: services/js_i18n_strings.py:947
 msgid "Go to Systems"
 msgstr "Aller aux Systèmes"
 
-#: services/js_i18n_strings.py:945 templates/game_detail.html:5591
+#: services/js_i18n_strings.py:948 templates/game_detail.html:5591
 msgid "HLTB data cleared"
 msgstr "Données HLTB effacées"
 
-#: services/js_i18n_strings.py:946 templates/game_detail.html:5555
+#: services/js_i18n_strings.py:949 templates/game_detail.html:5555
 msgid "HLTB data saved"
 msgstr "Données HLTB enregistrées"
 
-#: services/js_i18n_strings.py:947 templates/game_detail.html:5577
+#: services/js_i18n_strings.py:950 templates/game_detail.html:5577
 msgid "HLTB lookup cancelled"
 msgstr "Recherche HLTB annulée"
 
-#: services/js_i18n_strings.py:948
+#: services/js_i18n_strings.py:951
 msgid "Handheld LCD"
 msgstr "LCD de console portable"
 
-#: services/js_i18n_strings.py:949
+#: services/js_i18n_strings.py:952
 msgid "Has 1 bonus disc"
 msgstr "A 1 disque bonus"
 
-#: services/js_i18n_strings.py:950 templates/all_games.html:107
+#: services/js_i18n_strings.py:953 templates/all_games.html:107
 #: templates/system_games.html:99
 msgid "Has Achievements"
 msgstr "Avec succès"
 
-#: services/js_i18n_strings.py:951
+#: services/js_i18n_strings.py:954
 msgid "Has RetroAchievements"
 msgstr "A des succès RetroAchievements"
 
-#: services/js_i18n_strings.py:952
+#: services/js_i18n_strings.py:955
 #, python-brace-format
 msgid "Has {count} bonus discs"
 msgstr "A {count} disques bonus"
 
-#: services/js_i18n_strings.py:953 templates/logs.html:734
+#: services/js_i18n_strings.py:956 templates/logs.html:734
 msgid "Image Resize"
 msgstr "Redimensionnement d'image"
 
-#: services/js_i18n_strings.py:954
+#: services/js_i18n_strings.py:957
 msgid "Image fetch cancelled."
 msgstr "Récupération des images annulée."
 
-#: services/js_i18n_strings.py:955
+#: services/js_i18n_strings.py:958
 msgid "Image must be under 10MB"
 msgstr "L'image doit faire moins de 10 Mo"
 
-#: services/js_i18n_strings.py:956
+#: services/js_i18n_strings.py:959
 msgid "Importing…"
 msgstr "Importation…"
 
-#: services/js_i18n_strings.py:957 templates/_bulk_edit_modal.html:27
+#: services/js_i18n_strings.py:960 templates/_bulk_edit_modal.html:27
 #: templates/achievements_system.html:135
 #: templates/achievements_system.html:204 templates/analytics.html:1807
 #: templates/base.html:1040 templates/dashboard.html:362
@@ -3825,93 +3835,93 @@ msgstr "Importation…"
 msgid "In Progress"
 msgstr "En cours"
 
-#: services/js_i18n_strings.py:958
+#: services/js_i18n_strings.py:961
 msgid "Initializing bulk scrape..."
 msgstr "Initialisation de la récupération groupée…"
 
-#: services/js_i18n_strings.py:959 templates/_bulk_scrape_modal.html:24
+#: services/js_i18n_strings.py:962 templates/_bulk_scrape_modal.html:24
 #: templates/archive_scanner.html:1110 templates/duplicate_finder.html:247
 #: templates/screenshot_dedup.html:289
 msgid "Initializing..."
 msgstr "Initialisation…"
 
-#: services/js_i18n_strings.py:960
+#: services/js_i18n_strings.py:963
 msgid "Input lag reduction"
 msgstr "Réduction de la latence d'entrée"
 
-#: services/js_i18n_strings.py:961
+#: services/js_i18n_strings.py:964
 msgid "Install update"
 msgstr "Installer la mise à jour"
 
-#: services/js_i18n_strings.py:962
+#: services/js_i18n_strings.py:965
 #, python-brace-format
 msgid "Installed {n} cores."
 msgstr "{n} cœurs installés."
 
-#: services/js_i18n_strings.py:963
+#: services/js_i18n_strings.py:966
 #, python-brace-format
 msgid "Installed {n} cores. Failed: {failed}"
 msgstr "{n} cœurs installés. Échecs : {failed}"
 
-#: services/js_i18n_strings.py:964
+#: services/js_i18n_strings.py:967
 msgid "Installing the update and restarting RetroDB…"
 msgstr "Installation de la mise à jour et redémarrage de RetroDB…"
 
-#: services/js_i18n_strings.py:965
+#: services/js_i18n_strings.py:968
 msgid "Integer scaling"
 msgstr "Mise à l'échelle entière"
 
-#: services/js_i18n_strings.py:966
+#: services/js_i18n_strings.py:969
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr ""
 "Sa dernière récupération n'a rien trouvé de nouveau ; redemandé après 30 "
 "jours"
 
-#: services/js_i18n_strings.py:967
+#: services/js_i18n_strings.py:970
 msgid "Just now"
 msgstr "À l'instant"
 
-#: services/js_i18n_strings.py:968
+#: services/js_i18n_strings.py:971
 msgid "Just synced"
 msgstr "Synchronisé à l'instant"
 
-#: services/js_i18n_strings.py:969
+#: services/js_i18n_strings.py:972
 msgid "Keyboard Shortcuts"
 msgstr "Raccourcis clavier"
 
-#: services/js_i18n_strings.py:970
+#: services/js_i18n_strings.py:973
 msgid "Kill"
 msgstr "Arrêter"
 
-#: services/js_i18n_strings.py:971
+#: services/js_i18n_strings.py:974
 #, python-brace-format
 msgid "Kill {game}"
 msgstr "Arrêter {game}"
 
-#: services/js_i18n_strings.py:972
+#: services/js_i18n_strings.py:975
 #, python-brace-format
 msgid "Launch failed: {error}"
 msgstr "Échec du lancement : {error}"
 
-#: services/js_i18n_strings.py:973
+#: services/js_i18n_strings.py:976
 #, python-brace-format
 msgid "Launched (pid {pid})"
 msgstr "Lancé (pid {pid})"
 
-#: services/js_i18n_strings.py:974
+#: services/js_i18n_strings.py:977
 msgid "Launched (replaced previous instance)"
 msgstr "Lancé (instance précédente remplacée)"
 
-#: services/js_i18n_strings.py:975
+#: services/js_i18n_strings.py:978
 msgid "Launching…"
 msgstr "Lancement…"
 
-#: services/js_i18n_strings.py:976
+#: services/js_i18n_strings.py:979
 #, python-brace-format
 msgid "Library scan complete! Found {n} new games."
 msgstr "Analyse de la bibliothèque terminée ! {n} nouveaux jeux trouvés."
 
-#: services/js_i18n_strings.py:977
+#: services/js_i18n_strings.py:980
 #, python-brace-format
 msgid ""
 "Library scan found {n} new games, but could not finish: {folders}. See "
@@ -3921,50 +3931,56 @@ msgstr ""
 "se terminer : {folders}. Consultez le journal pour en connaître la "
 "raison."
 
-#: services/js_i18n_strings.py:978 templates/settings.html:1754
+#: services/js_i18n_strings.py:981 templates/settings.html:1754
 msgid "Link"
 msgstr "Lier"
 
-#: services/js_i18n_strings.py:979
+#: services/js_i18n_strings.py:982
 msgid "Link ticked games"
 msgstr "Lier les jeux cochés"
 
-#: services/js_i18n_strings.py:980
+#: services/js_i18n_strings.py:983
 msgid "Loading log file..."
 msgstr "Chargement du fichier journal..."
 
-#: services/js_i18n_strings.py:981
+#: services/js_i18n_strings.py:984
 msgid "Loading the manual…"
 msgstr "Chargement du manuel…"
 
-#: services/js_i18n_strings.py:982 templates/_settings_tabs/library.html:248
+#: services/js_i18n_strings.py:985 templates/_settings_tabs/library.html:248
 #: templates/settings_emulators.html:207 templates/settings_emulators.html:225
 msgid "Loading…"
 msgstr "Chargement…"
 
-#: services/js_i18n_strings.py:983
+#: services/js_i18n_strings.py:986
 msgid "Log file deleted"
 msgstr "Fichier journal supprimé"
 
-#: services/js_i18n_strings.py:984
+#: services/js_i18n_strings.py:987
 msgid "Looking for duplicates…"
 msgstr "Recherche de doublons…"
 
-#: services/js_i18n_strings.py:985
+#: services/js_i18n_strings.py:988
 msgid "Looking for versions…"
 msgstr "Recherche de versions…"
 
-#: services/js_i18n_strings.py:986
+#: services/js_i18n_strings.py:989
 msgid "Lost contact with RetroDB. Reload the page to see the generation progress."
 msgstr ""
 "Contact perdu avec RetroDB. Rechargez la page pour voir la progression de"
 " la génération."
 
-#: services/js_i18n_strings.py:987
+#: services/js_i18n_strings.py:990
 msgid "Lost contact with the sync. Check the sync status and try again."
 msgstr "Contact perdu avec la synchronisation. Vérifiez son état et réessayez."
 
-#: services/js_i18n_strings.py:988 templates/achievement_game.html:176
+#: services/js_i18n_strings.py:991
+msgid "Lost touch with the image fetch. Reload the page to see how it went."
+msgstr ""
+"Contact perdu avec la récupération des images. Rechargez la page pour "
+"voir le résultat."
+
+#: services/js_i18n_strings.py:992 templates/achievement_game.html:176
 #: templates/achievement_game.html:205 templates/achievement_game.html:215
 #: templates/base.html:1075 templates/game_detail.html:632
 #: templates/game_detail.html:662 templates/game_detail.html:672
@@ -3977,7 +3993,7 @@ msgstr "Contact perdu avec la synchronisation. Vérifiez son état et réessayez
 msgid "Main + Extras"
 msgstr "Principal + extras"
 
-#: services/js_i18n_strings.py:989 templates/achievement_game.html:172
+#: services/js_i18n_strings.py:993 templates/achievement_game.html:172
 #: templates/achievement_game.html:205 templates/achievement_game.html:211
 #: templates/base.html:1071 templates/game_detail.html:628
 #: templates/game_detail.html:662 templates/game_detail.html:668
@@ -3990,19 +4006,19 @@ msgstr "Principal + extras"
 msgid "Main Story"
 msgstr "Histoire principale"
 
-#: services/js_i18n_strings.py:990
+#: services/js_i18n_strings.py:994
 msgid "Marked as not duplicates."
 msgstr "Marqué comme non doublons."
 
-#: services/js_i18n_strings.py:991
+#: services/js_i18n_strings.py:995
 msgid "Marked as not versions."
 msgstr "Marqués comme non-versions."
 
-#: services/js_i18n_strings.py:992 templates/game_detail.html:5478
+#: services/js_i18n_strings.py:996 templates/game_detail.html:5478
 msgid "Match found - please confirm to save"
 msgstr "Correspondance trouvée - veuillez confirmer pour enregistrer"
 
-#: services/js_i18n_strings.py:993 templates/game_detail.html:5411
+#: services/js_i18n_strings.py:997 templates/game_detail.html:5411
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -4010,7 +4026,7 @@ msgstr ""
 "Correspondance établie via ce titre alternatif/régional — confirmez qu'il"
 " désigne le même jeu avant d'enregistrer."
 
-#: services/js_i18n_strings.py:994
+#: services/js_i18n_strings.py:998
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{match}\". "
@@ -4019,19 +4035,19 @@ msgstr ""
 "Correspondance via le titre alternatif « {term} » — HLTB l'affiche comme "
 "« {match} ». Confirmez avant d'enregistrer."
 
-#: services/js_i18n_strings.py:995 templates/museum/encyclopedia_system.html:57
+#: services/js_i18n_strings.py:999 templates/museum/encyclopedia_system.html:57
 msgid "Memory"
 msgstr "Mémoire"
 
-#: services/js_i18n_strings.py:996
+#: services/js_i18n_strings.py:1000
 msgid "Merge"
 msgstr "Fusionner"
 
-#: services/js_i18n_strings.py:997
+#: services/js_i18n_strings.py:1001
 msgid "Merge entries"
 msgstr "Fusionner les entrées"
 
-#: services/js_i18n_strings.py:998
+#: services/js_i18n_strings.py:1002
 #, python-brace-format
 msgid ""
 "Merge into \"{title}\" and remove the other entries? This cannot be "
@@ -4040,56 +4056,56 @@ msgstr ""
 "Fusionner dans « {title} » et supprimer les autres entrées ? Cette action"
 " est irréversible."
 
-#: services/js_i18n_strings.py:999
+#: services/js_i18n_strings.py:1003
 msgid "Merge into the ticked entry"
 msgstr "Fusionner dans l'entrée cochée"
 
-#: services/js_i18n_strings.py:1000
+#: services/js_i18n_strings.py:1004
 msgid "Missing box art"
 msgstr "Jaquette manquante"
 
-#: services/js_i18n_strings.py:1001
+#: services/js_i18n_strings.py:1005
 #, python-brace-format
 msgid "Missing: {files}"
 msgstr "Manquant : {files}"
 
-#: services/js_i18n_strings.py:1002 templates/base.html:849
+#: services/js_i18n_strings.py:1006 templates/base.html:849
 #: templates/base.html:869
 msgid "Multi-System"
 msgstr "Multi-système"
 
-#: services/js_i18n_strings.py:1003 templates/game_detail.html:4038
+#: services/js_i18n_strings.py:1007 templates/game_detail.html:4038
 #: templates/game_detail.html:4055
 msgid "Multi-platform"
 msgstr "Multiplateforme"
 
-#: services/js_i18n_strings.py:1004
+#: services/js_i18n_strings.py:1008
 msgid "Museum generation started"
 msgstr "Génération du musée démarrée"
 
-#: services/js_i18n_strings.py:1005
+#: services/js_i18n_strings.py:1009
 msgid "NOT"
 msgstr "PAS"
 
-#: services/js_i18n_strings.py:1006
+#: services/js_i18n_strings.py:1010
 msgid "Name to keep"
 msgstr "Nom à conserver"
 
-#: services/js_i18n_strings.py:1007
+#: services/js_i18n_strings.py:1011
 #, python-brace-format
 msgid "Names merged: {games} games updated"
 msgstr "Noms fusionnés : {games} jeux mis à jour"
 
-#: services/js_i18n_strings.py:1008
+#: services/js_i18n_strings.py:1012
 #, python-brace-format
 msgid "Naming game {current} of {total}."
 msgstr "Nom du jeu {current} sur {total} en cours."
 
-#: services/js_i18n_strings.py:1009
+#: services/js_i18n_strings.py:1013
 msgid "Navigation"
 msgstr "Navigation"
 
-#: services/js_i18n_strings.py:1010 templates/psn_trophy_detail.html:960
+#: services/js_i18n_strings.py:1014 templates/psn_trophy_detail.html:960
 #: templates/psn_trophy_detail.html:980 templates/settings.html:3021
 #: templates/settings.html:3079 templates/settings.html:3155
 #: templates/settings.html:3212 templates/settings.html:3288
@@ -4097,369 +4113,369 @@ msgstr "Navigation"
 msgid "Network error"
 msgstr "Erreur réseau"
 
-#: services/js_i18n_strings.py:1011
+#: services/js_i18n_strings.py:1015
 msgid "Network error starting bulk scrape"
 msgstr "Erreur réseau lors du démarrage de la récupération groupée"
 
-#: services/js_i18n_strings.py:1012
+#: services/js_i18n_strings.py:1016
 msgid "Next disk"
 msgstr "Disque suivant"
 
-#: services/js_i18n_strings.py:1013
+#: services/js_i18n_strings.py:1017
 msgid "Next disk failed"
 msgstr "Échec du changement de disque"
 
-#: services/js_i18n_strings.py:1014
+#: services/js_i18n_strings.py:1018
 #, python-brace-format
 msgid "Next disk: {game}"
 msgstr "Disque suivant : {game}"
 
-#: services/js_i18n_strings.py:1015
+#: services/js_i18n_strings.py:1019
 msgid "Next game"
 msgstr "Jeu suivant"
 
-#: services/js_i18n_strings.py:1016 templates/_bulk_edit_modal.html:174
+#: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:174
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
 #: templates/compare_games.html:124 templates/game_detail.html:323
 #: templates/game_detail.html:791 templates/game_detail.html:859
 msgid "No"
 msgstr "Non"
 
-#: services/js_i18n_strings.py:1017
+#: services/js_i18n_strings.py:1021
 msgid "No (already set)"
 msgstr "Non (déjà défini)"
 
-#: services/js_i18n_strings.py:1018
+#: services/js_i18n_strings.py:1022
 msgid "No CLZ Import games found"
 msgstr "Aucun jeu d'import CLZ trouvé"
 
-#: services/js_i18n_strings.py:1019
+#: services/js_i18n_strings.py:1023
 msgid "No Changes"
 msgstr "Aucune modification"
 
-#: services/js_i18n_strings.py:1020
+#: services/js_i18n_strings.py:1024
 msgid "No Games Selected"
 msgstr "Aucun jeu sélectionné"
 
-#: services/js_i18n_strings.py:1021 templates/game_detail.html:5481
+#: services/js_i18n_strings.py:1025 templates/game_detail.html:5481
 msgid "No HLTB data found"
 msgstr "Aucune donnée HLTB trouvée"
 
-#: services/js_i18n_strings.py:1022
+#: services/js_i18n_strings.py:1026
 msgid "No achievements found"
 msgstr "Aucun succès trouvé"
 
-#: services/js_i18n_strings.py:1023
+#: services/js_i18n_strings.py:1027
 msgid "No answer from RetroDB"
 msgstr "Aucune réponse de RetroDB"
 
-#: services/js_i18n_strings.py:1024 templates/achievement_game.html:74
+#: services/js_i18n_strings.py:1028 templates/achievement_game.html:74
 #: templates/steam_achievement_game.html:71
 #: templates/xbox_achievement_game.html:61
 msgid "No description available."
 msgstr "Aucune description disponible."
 
-#: services/js_i18n_strings.py:1025
+#: services/js_i18n_strings.py:1029
 msgid "No duplicate entries found."
 msgstr "Aucune entrée en double trouvée."
 
-#: services/js_i18n_strings.py:1026
+#: services/js_i18n_strings.py:1030
 msgid "No emulator AppImages found in the scan paths."
 msgstr "Aucune AppImage d'émulateur trouvée dans les chemins d'analyse."
 
-#: services/js_i18n_strings.py:1027
+#: services/js_i18n_strings.py:1031
 msgid "No emulators registered."
 msgstr "Aucun émulateur enregistré."
 
-#: services/js_i18n_strings.py:1028
+#: services/js_i18n_strings.py:1032
 msgid "No folders yet."
 msgstr "Aucun dossier pour l'instant."
 
-#: services/js_i18n_strings.py:1029
+#: services/js_i18n_strings.py:1033
 msgid "No game here has those fields empty, or AI Fill has done them all."
 msgstr ""
 "Aucun jeu ici n'a ces champs vides, ou le Remplissage IA les a tous "
 "traités."
 
-#: services/js_i18n_strings.py:1030
+#: services/js_i18n_strings.py:1034
 msgid "No games or systems match"
 msgstr "Aucun jeu ni système ne correspond"
 
-#: services/js_i18n_strings.py:1031
+#: services/js_i18n_strings.py:1035
 msgid "No games running"
 msgstr "Aucun jeu en cours"
 
-#: services/js_i18n_strings.py:1032
+#: services/js_i18n_strings.py:1036
 msgid "No log files in this category"
 msgstr "Aucun fichier journal dans cette catégorie"
 
-#: services/js_i18n_strings.py:1033
+#: services/js_i18n_strings.py:1037
 msgid "No log lines match current filters"
 msgstr "Aucune ligne de journal ne correspond aux filtres actuels"
 
-#: services/js_i18n_strings.py:1034
+#: services/js_i18n_strings.py:1038
 msgid "No mappings yet. Add an emulator folder above."
 msgstr ""
 "Aucune association pour l'instant. Ajoutez un dossier d'émulateurs ci-"
 "dessus."
 
-#: services/js_i18n_strings.py:1035
+#: services/js_i18n_strings.py:1039
 msgid "No matching games on this system."
 msgstr "Aucun jeu correspondant sur ce système."
 
-#: services/js_i18n_strings.py:1036
+#: services/js_i18n_strings.py:1040
 msgid "No missing ROM files found."
 msgstr "Aucun fichier ROM manquant trouvé."
 
-#: services/js_i18n_strings.py:1037
+#: services/js_i18n_strings.py:1041
 msgid "No newer version is available."
 msgstr "Aucune version plus récente n'est disponible."
 
-#: services/js_i18n_strings.py:1038
+#: services/js_i18n_strings.py:1042
 msgid "No options available"
 msgstr "Aucune option disponible"
 
-#: services/js_i18n_strings.py:1039
+#: services/js_i18n_strings.py:1043
 msgid "No ratings available"
 msgstr "Aucune classification disponible"
 
-#: services/js_i18n_strings.py:1040
+#: services/js_i18n_strings.py:1044
 msgid "No result was close enough to pass the match filter"
 msgstr ""
 "Aucun résultat n'était assez proche pour passer le filtre de "
 "correspondance"
 
-#: services/js_i18n_strings.py:1041
+#: services/js_i18n_strings.py:1045
 msgid "No results"
 msgstr "Aucun résultat"
 
-#: services/js_i18n_strings.py:1042
+#: services/js_i18n_strings.py:1046
 msgid "No results found"
 msgstr "Aucun résultat trouvé"
 
-#: services/js_i18n_strings.py:1043
+#: services/js_i18n_strings.py:1047
 msgid "No results found on HowLongToBeat"
 msgstr "Aucun résultat trouvé sur HowLongToBeat"
 
-#: services/js_i18n_strings.py:1044
+#: services/js_i18n_strings.py:1048
 msgid "No sessions match current filters"
 msgstr "Aucune session ne correspond aux filtres actuels"
 
-#: services/js_i18n_strings.py:1045
+#: services/js_i18n_strings.py:1049
 msgid "No source answered; the next bulk scrape asks again"
 msgstr "Aucune source n'a répondu ; la prochaine récupération en masse redemandera"
 
-#: services/js_i18n_strings.py:1046
+#: services/js_i18n_strings.py:1050
 msgid "No source found the game"
 msgstr "Aucune source n'a trouvé le jeu"
 
-#: services/js_i18n_strings.py:1047
+#: services/js_i18n_strings.py:1051
 msgid "No suggestions. Run Backfill Alternate Titles in Maintenance to find more."
 msgstr ""
 "Aucune suggestion. Lancez Compléter les titres alternatifs dans "
 "Maintenance pour en trouver davantage."
 
-#: services/js_i18n_strings.py:1048 templates/game_detail.html:965
+#: services/js_i18n_strings.py:1052 templates/game_detail.html:965
 msgid "None"
 msgstr "Aucun"
 
-#: services/js_i18n_strings.py:1049
+#: services/js_i18n_strings.py:1053
 msgid "None of these numbers are known for the systems you ticked."
 msgstr "Aucun de ces chiffres n’est connu pour les systèmes cochés."
 
-#: services/js_i18n_strings.py:1050
+#: services/js_i18n_strings.py:1054
 #, python-brace-format
 msgid "Normalization applied: {games} games updated, {rules} rules saved"
 msgstr ""
 "Normalisation appliquée : {games} jeux mis à jour, {rules} règles "
 "enregistrées"
 
-#: services/js_i18n_strings.py:1051
+#: services/js_i18n_strings.py:1055
 #, python-brace-format
 msgid "Not applied, as these are not known values: {values}"
 msgstr "Non appliqué, car ces valeurs ne sont pas connues : {values}"
 
-#: services/js_i18n_strings.py:1052
+#: services/js_i18n_strings.py:1056
 msgid "Not downloaded"
 msgstr "Non téléchargé"
 
-#: services/js_i18n_strings.py:1053
+#: services/js_i18n_strings.py:1057
 msgid "Not duplicates"
 msgstr "Pas des doublons"
 
-#: services/js_i18n_strings.py:1054
+#: services/js_i18n_strings.py:1058
 msgid "Not versions"
 msgstr "Pas des versions"
 
-#: services/js_i18n_strings.py:1055
+#: services/js_i18n_strings.py:1059
 #, python-brace-format
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "Rien dans le manuel ne correspond à « {query} »."
 
-#: services/js_i18n_strings.py:1056 templates/base.html:1440
+#: services/js_i18n_strings.py:1060 templates/base.html:1440
 msgid "Now playing"
 msgstr "En cours de lecture"
 
-#: services/js_i18n_strings.py:1057 templates/base.html:347
+#: services/js_i18n_strings.py:1061 templates/base.html:347
 msgid "OK"
 msgstr "OK"
 
-#: services/js_i18n_strings.py:1058
+#: services/js_i18n_strings.py:1062
 msgid "Off"
 msgstr "Désactivé"
 
-#: services/js_i18n_strings.py:1059
+#: services/js_i18n_strings.py:1063
 msgid "On"
 msgstr "Activé"
 
-#: services/js_i18n_strings.py:1060
+#: services/js_i18n_strings.py:1064
 #, python-brace-format
 msgid "Open screenshot {n} of {total}"
 msgstr "Ouvrir la capture d'écran {n} sur {total}"
 
-#: services/js_i18n_strings.py:1061
+#: services/js_i18n_strings.py:1065
 msgid "Operation completed"
 msgstr "Opération terminée"
 
-#: services/js_i18n_strings.py:1062
+#: services/js_i18n_strings.py:1066
 msgid "Operation failed"
 msgstr "Échec de l'opération"
 
-#: services/js_i18n_strings.py:1063 templates/_modals/boxart_zoom_modal.html:20
+#: services/js_i18n_strings.py:1067 templates/_modals/boxart_zoom_modal.html:20
 msgid "Other"
 msgstr "Autre"
 
-#: services/js_i18n_strings.py:1064
+#: services/js_i18n_strings.py:1068
 msgid "PCSX2 applies these lines whenever any cheat is on."
 msgstr "PCSX2 applique ces lignes dès qu'un code de triche est activé."
 
-#: services/js_i18n_strings.py:1065
+#: services/js_i18n_strings.py:1069
 msgid "PCSX2 cheats (community collection)"
 msgstr "Codes de triche PCSX2 (collection de la communauté)"
 
-#: services/js_i18n_strings.py:1066
+#: services/js_i18n_strings.py:1070
 msgid "PCSX2 ignores cheats in hardcore mode."
 msgstr "PCSX2 ignore les codes de triche en mode hardcore."
 
-#: services/js_i18n_strings.py:1067 templates/game_detail.html:78
+#: services/js_i18n_strings.py:1071 templates/game_detail.html:78
 msgid "PSN Import"
 msgstr "Import PSN"
 
-#: services/js_i18n_strings.py:1068
+#: services/js_i18n_strings.py:1072
 msgid "PSN Imports"
 msgstr "Imports PSN"
 
-#: services/js_i18n_strings.py:1069
+#: services/js_i18n_strings.py:1073
 msgid "PSN Refresh"
 msgstr "Actualisation PSN"
 
-#: services/js_i18n_strings.py:1070
+#: services/js_i18n_strings.py:1074
 msgid "Page:"
 msgstr "Page :"
 
-#: services/js_i18n_strings.py:1071 templates/game_detail.html:4078
+#: services/js_i18n_strings.py:1075 templates/game_detail.html:4078
 #: templates/game_detail.html:4093
 msgid "Part of a Series"
 msgstr "Fait partie d'une série"
 
-#: services/js_i18n_strings.py:1072 templates/_bulk_scrape_modal.html:47
+#: services/js_i18n_strings.py:1076 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:658 templates/archive_scanner.html:795
 #: templates/archive_scanner.html:1593 templates/archive_scanner.html:1624
 #: templates/psn_trophies.html:295 templates/ss_region_repair.html:110
 msgid "Pause"
 msgstr "Pause"
 
-#: services/js_i18n_strings.py:1073
+#: services/js_i18n_strings.py:1077
 msgid "Paused - Click Resume to continue"
 msgstr "En pause – Cliquez sur « Reprendre » pour continuer"
 
-#: services/js_i18n_strings.py:1074 templates/game_detail.html:5402
+#: services/js_i18n_strings.py:1078 templates/game_detail.html:5402
 #: templates/game_detail.html:5523
 msgid "Platform not found"
 msgstr "Plateforme introuvable"
 
-#: services/js_i18n_strings.py:1075 templates/game_detail.html:112
+#: services/js_i18n_strings.py:1079 templates/game_detail.html:112
 #: templates/game_detail.html:115
 msgid "Play"
 msgstr "Jouer"
 
-#: services/js_i18n_strings.py:1076
+#: services/js_i18n_strings.py:1080
 msgid "PlayStation"
 msgstr "PlayStation"
 
-#: services/js_i18n_strings.py:1077 templates/_bulk_edit_modal.html:28
+#: services/js_i18n_strings.py:1081 templates/_bulk_edit_modal.html:28
 #: templates/analytics.html:1807 templates/base.html:1041
 #: templates/dashboard.html:504 templates/game_detail.html:313
 msgid "Played"
 msgstr "Joué"
 
-#: services/js_i18n_strings.py:1078 templates/game_detail.html:5526
+#: services/js_i18n_strings.py:1082 templates/game_detail.html:5526
 #, python-brace-format
 msgid "Players who timed it: {count}"
 msgstr "Joueurs ayant chronométré : {count}"
 
-#: services/js_i18n_strings.py:1079
+#: services/js_i18n_strings.py:1083
 msgid "Please change at least one field before applying."
 msgstr "Veuillez modifier au moins un champ avant d'appliquer."
 
-#: services/js_i18n_strings.py:1080 templates/game_detail.html:5424
+#: services/js_i18n_strings.py:1084 templates/game_detail.html:5424
 msgid "Please enter a game title"
 msgstr "Veuillez saisir un titre de jeu"
 
-#: services/js_i18n_strings.py:1081
+#: services/js_i18n_strings.py:1085
 msgid "Please select at least one game to edit."
 msgstr "Veuillez sélectionner au moins un jeu à modifier."
 
-#: services/js_i18n_strings.py:1082
+#: services/js_i18n_strings.py:1086
 msgid "Please select at least one game to scrape."
 msgstr "Veuillez sélectionner au moins un jeu à récupérer."
 
-#: services/js_i18n_strings.py:1083
+#: services/js_i18n_strings.py:1087
 msgid "Pre-session log entries"
 msgstr "Entrées de journal antérieures à la session"
 
-#: services/js_i18n_strings.py:1084
+#: services/js_i18n_strings.py:1088
 msgid "Previous game"
 msgstr "Jeu précédent"
 
-#: services/js_i18n_strings.py:1085
+#: services/js_i18n_strings.py:1089
 msgid "Processing images…"
 msgstr "Traitement des images…"
 
-#: services/js_i18n_strings.py:1086 templates/archive_scanner.html:1167
+#: services/js_i18n_strings.py:1090 templates/archive_scanner.html:1167
 #: templates/chd_converter.html:230 templates/chd_verify.html:260
 #: templates/duplicate_finder.html:340 templates/game_imports.html:418
 #: templates/screenshot_dedup.html:364
 msgid "Processing..."
 msgstr "Traitement…"
 
-#: services/js_i18n_strings.py:1087
+#: services/js_i18n_strings.py:1091
 #, python-brace-format
 msgid "Processing: {file}"
 msgstr "Traitement : {file}"
 
-#: services/js_i18n_strings.py:1088
+#: services/js_i18n_strings.py:1092
 #: templates/museum/encyclopedia_system.html:57
 msgid "Processor speed"
 msgstr "Vitesse du processeur"
 
-#: services/js_i18n_strings.py:1090
+#: services/js_i18n_strings.py:1094
 msgid "Queued"
 msgstr "En file d'attente"
 
-#: services/js_i18n_strings.py:1091
+#: services/js_i18n_strings.py:1095
 msgid "RA Refresh"
 msgstr "Actualisation RA"
 
-#: services/js_i18n_strings.py:1092
+#: services/js_i18n_strings.py:1096
 msgid "RA Sync"
 msgstr "Synchro RA"
 
-#: services/js_i18n_strings.py:1093
+#: services/js_i18n_strings.py:1097
 msgid "ROM Files"
 msgstr "Fichiers ROM"
 
-#: services/js_i18n_strings.py:1094 templates/_macros/nav_tabs.html:34
+#: services/js_i18n_strings.py:1098 templates/_macros/nav_tabs.html:34
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
@@ -4471,37 +4487,37 @@ msgstr "Fichiers ROM"
 msgid "ROM Tools"
 msgstr "Outils ROM"
 
-#: services/js_i18n_strings.py:1095
+#: services/js_i18n_strings.py:1099
 msgid "ROM file"
 msgstr "Fichier ROM"
 
-#: services/js_i18n_strings.py:1096
+#: services/js_i18n_strings.py:1100
 msgid "Reading the lists. This can take a few minutes."
 msgstr "Lecture des listes. Cela peut prendre quelques minutes."
 
-#: services/js_i18n_strings.py:1097
+#: services/js_i18n_strings.py:1101
 msgid "Ready"
 msgstr "Prêt"
 
-#: services/js_i18n_strings.py:1098
+#: services/js_i18n_strings.py:1102
 #, python-brace-format
 msgid "Refresh: {system}"
 msgstr "Actualiser : {system}"
 
-#: services/js_i18n_strings.py:1099
+#: services/js_i18n_strings.py:1103
 #, python-brace-format
 msgid "Refreshing RA for {system}..."
 msgstr "Actualisation des RA pour {system}…"
 
-#: services/js_i18n_strings.py:1100
+#: services/js_i18n_strings.py:1104
 msgid "Regional name matches"
 msgstr "Correspondances de noms régionaux"
 
-#: services/js_i18n_strings.py:1101
+#: services/js_i18n_strings.py:1105
 msgid "Reload page"
 msgstr "Recharger la page"
 
-#: services/js_i18n_strings.py:1102 templates/_modals/edit_modal.html:391
+#: services/js_i18n_strings.py:1106 templates/_modals/edit_modal.html:391
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:174 templates/compare_games.html:24
 #: templates/compare_games.html:40 templates/rom_tools_settings.html:430
@@ -4510,20 +4526,28 @@ msgstr "Recharger la page"
 msgid "Remove"
 msgstr "Supprimer"
 
-#: services/js_i18n_strings.py:1103
+#: services/js_i18n_strings.py:1107 templates/museum/_parts/controllers.html:32
+msgid "Remove BG"
+msgstr "Supprimer l'AP"
+
+#: services/js_i18n_strings.py:1108 templates/museum/_parts/controllers.html:32
+msgid "Remove background"
+msgstr "Supprimer l'arrière-plan"
+
+#: services/js_i18n_strings.py:1109
 msgid "Remove background from the uploaded image?"
 msgstr "Supprimer l'arrière-plan de l'image téléversée ?"
 
-#: services/js_i18n_strings.py:1104
+#: services/js_i18n_strings.py:1110
 msgid "Remove from queue"
 msgstr "Retirer de la file d'attente"
 
-#: services/js_i18n_strings.py:1105
+#: services/js_i18n_strings.py:1111
 msgid "Remove the 3D box?"
 msgstr "Supprimer la boîte 3D ?"
 
-#: services/js_i18n_strings.py:1106 templates/controllers.html:427
-#: templates/controllers.html:838 templates/game_detail.html:3931
+#: services/js_i18n_strings.py:1112 templates/controllers.html:424
+#: templates/controllers.html:835 templates/game_detail.html:3931
 #: templates/game_detail.html:4125 templates/game_detail.html:4206
 #: templates/game_detail.html:4490 templates/game_detail.html:4575
 #: templates/game_detail.html:4660 templates/game_detail.html:4790
@@ -4533,94 +4557,87 @@ msgstr "Supprimer la boîte 3D ?"
 msgid "Remove {name}"
 msgstr "Retirer {name}"
 
-#: services/js_i18n_strings.py:1107
+#: services/js_i18n_strings.py:1113
 #, python-brace-format
 msgid "Removed {n} CLZ Import games"
 msgstr "{n} jeux importés via CLZ supprimés"
 
-#: services/js_i18n_strings.py:1108
+#: services/js_i18n_strings.py:1114
 #, python-brace-format
 msgid "Removed {n} CLZ Import games:"
 msgstr "{n} jeux d'import CLZ supprimés :"
 
-#: services/js_i18n_strings.py:1109
+#: services/js_i18n_strings.py:1115
 #, python-brace-format
 msgid "Removed {n} games with missing ROMs"
 msgstr "{n} jeux avec des ROM manquantes supprimés"
 
-#: services/js_i18n_strings.py:1110
+#: services/js_i18n_strings.py:1116
 #, python-brace-format
 msgid "Removed {n} games:"
 msgstr "{n} jeux supprimés :"
 
-#: services/js_i18n_strings.py:1111
+#: services/js_i18n_strings.py:1117
 msgid "Removing background…"
 msgstr "Suppression de l'arrière-plan…"
 
-#: services/js_i18n_strings.py:1112
+#: services/js_i18n_strings.py:1118
 msgid "Removing..."
 msgstr "Suppression..."
 
-#: services/js_i18n_strings.py:1113
+#: services/js_i18n_strings.py:1119
 msgid "Reorder queue"
 msgstr "Réorganiser la file d'attente"
 
-#: services/js_i18n_strings.py:1114 templates/_bulk_edit_modal.html:42
-#: templates/_bulk_edit_modal.html:56 templates/_bulk_edit_modal.html:70
-#: templates/_bulk_edit_modal.html:127 templates/_bulk_edit_modal.html:143
-#: templates/_bulk_edit_modal.html:159 templates/_bulk_edit_modal.html:183
-msgid "Replace"
-msgstr "Remplacer"
-
-#: services/js_i18n_strings.py:1115
+#: services/js_i18n_strings.py:1120
 msgid "Replace the 3D box?"
 msgstr "Remplacer la boîte 3D ?"
 
-#: services/js_i18n_strings.py:1116 templates/logs.html:731
+#: services/js_i18n_strings.py:1121 templates/logs.html:731
 msgid "Reports"
 msgstr "Rapports"
 
-#: services/js_i18n_strings.py:1117
+#: services/js_i18n_strings.py:1122
 msgid "Resolution scale"
 msgstr "Échelle de résolution"
 
-#: services/js_i18n_strings.py:1118
+#: services/js_i18n_strings.py:1123
 #, python-brace-format
 msgid "Restart refused: {error}"
 msgstr "Redémarrage refusé : {error}"
 
-#: services/js_i18n_strings.py:1119
+#: services/js_i18n_strings.py:1124
 msgid "Restarting server..."
 msgstr "Redémarrage du serveur…"
 
-#: services/js_i18n_strings.py:1121
+#: services/js_i18n_strings.py:1126
 msgid "RetroArch cheats (libretro)"
 msgstr "Codes de triche RetroArch (libretro)"
 
-#: services/js_i18n_strings.py:1122
+#: services/js_i18n_strings.py:1127
 msgid "RetroArch is installed."
 msgstr "RetroArch est installé."
 
-#: services/js_i18n_strings.py:1123
+#: services/js_i18n_strings.py:1128
 msgid "RetroArch was not installed."
 msgstr "RetroArch n'a pas été installé."
 
-#: services/js_i18n_strings.py:1124
+#: services/js_i18n_strings.py:1129
 #, python-brace-format
 msgid "RetroArch was not installed: {error}"
 msgstr "RetroArch n'a pas été installé : {error}"
 
-#: services/js_i18n_strings.py:1125
+#: services/js_i18n_strings.py:1130
 msgid "RetroDB default"
 msgstr "Valeur par défaut de RetroDB"
 
-#: services/js_i18n_strings.py:1126
+#: services/js_i18n_strings.py:1131
 msgid "RetroDB has not come back yet. See logs/update.log, then reload this page."
 msgstr ""
 "RetroDB n'est pas encore revenu. Consultez logs/update.log, puis "
 "rechargez cette page."
 
-#: services/js_i18n_strings.py:1127
+#: services/js_i18n_strings.py:1132
 msgid ""
 "RetroDB is run by a process manager here. Download the release and "
 "install it yourself."
@@ -4628,7 +4645,7 @@ msgstr ""
 "Ici, RetroDB est lancé par un gestionnaire de processus. Téléchargez la "
 "version et installez-la vous-même."
 
-#: services/js_i18n_strings.py:1128
+#: services/js_i18n_strings.py:1133
 msgid ""
 "RetroDB will back up its database, install the update and restart. Anyone"
 " using it will be disconnected for a minute or two."
@@ -4637,54 +4654,54 @@ msgstr ""
 "redémarrer. Les personnes qui l'utilisent seront déconnectées une minute "
 "ou deux."
 
-#: services/js_i18n_strings.py:1129
+#: services/js_i18n_strings.py:1134
 #, python-brace-format
 msgid "RetroDB {version} is available."
 msgstr "RetroDB {version} est disponible."
 
-#: services/js_i18n_strings.py:1130
+#: services/js_i18n_strings.py:1135
 #, python-brace-format
 msgid "RetroDB {version} is out as a desktop app."
 msgstr "RetroDB {version} est disponible en application de bureau."
 
-#: services/js_i18n_strings.py:1131
+#: services/js_i18n_strings.py:1136
 msgid "Run-ahead, 1 frame"
 msgstr "Run-ahead, 1 image"
 
-#: services/js_i18n_strings.py:1132 templates/base.html:848
+#: services/js_i18n_strings.py:1137 templates/base.html:848
 msgid "Running"
 msgstr "En cours"
 
-#: services/js_i18n_strings.py:1133
+#: services/js_i18n_strings.py:1138
 msgid "Running..."
 msgstr "En cours..."
 
-#: services/js_i18n_strings.py:1134
+#: services/js_i18n_strings.py:1139
 msgid "Same IGDB game"
 msgstr "Même jeu IGDB"
 
-#: services/js_i18n_strings.py:1135
+#: services/js_i18n_strings.py:1140
 msgid "Same ScreenScraper game"
 msgstr "Même jeu ScreenScraper"
 
-#: services/js_i18n_strings.py:1136
+#: services/js_i18n_strings.py:1141
 msgid "Same title, different region"
 msgstr "Même titre, autre région"
 
-#: services/js_i18n_strings.py:1137
+#: services/js_i18n_strings.py:1142
 msgid "Save Failed"
 msgstr "Échec de l'enregistrement"
 
-#: services/js_i18n_strings.py:1138
+#: services/js_i18n_strings.py:1143
 #, python-brace-format
 msgid "Save failed: {error}"
 msgstr "Échec de l'enregistrement : {error}"
 
-#: services/js_i18n_strings.py:1139
+#: services/js_i18n_strings.py:1144
 msgid "Saved"
 msgstr "Enregistré"
 
-#: services/js_i18n_strings.py:1140
+#: services/js_i18n_strings.py:1145
 msgid ""
 "Saved in the emulator's settings for this game. Changes made inside the "
 "emulator show here."
@@ -4692,46 +4709,46 @@ msgstr ""
 "Enregistré dans les réglages de l'émulateur pour ce jeu. Les changements "
 "faits dans l'émulateur s'affichent ici."
 
-#: services/js_i18n_strings.py:1141
+#: services/js_i18n_strings.py:1146
 msgid "Saved."
 msgstr "Enregistré."
 
-#: services/js_i18n_strings.py:1142
+#: services/js_i18n_strings.py:1147
 msgid "Saved. It applies the next time you press Play."
 msgstr "Enregistré. Appliqué la prochaine fois que vous appuierez sur Jouer."
 
-#: services/js_i18n_strings.py:1143
+#: services/js_i18n_strings.py:1148
 msgid "Saving to the database…"
 msgstr "Enregistrement dans la base de données…"
 
-#: services/js_i18n_strings.py:1144 templates/settings.html:1616
+#: services/js_i18n_strings.py:1149 templates/settings.html:1616
 #: templates/settings.html:1656 templates/settings.html:2775
 #: templates/settings.html:2813 templates/settings.html:3588
 #: templates/setup.html:506
 msgid "Saving..."
 msgstr "Enregistrement…"
 
-#: services/js_i18n_strings.py:1145
+#: services/js_i18n_strings.py:1150
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: services/js_i18n_strings.py:1146
+#: services/js_i18n_strings.py:1151
 #, python-brace-format
 msgid "Scan failed (HTTP {status})"
 msgstr "Échec de l'analyse (HTTP {status})"
 
-#: services/js_i18n_strings.py:1147 templates/duplicate_finder.html:367
+#: services/js_i18n_strings.py:1152 templates/duplicate_finder.html:367
 #: templates/screenshot_dedup.html:391
 #, python-brace-format
 msgid "Scan failed: {error}"
 msgstr "Échec de l'analyse : {error}"
 
-#: services/js_i18n_strings.py:1148
+#: services/js_i18n_strings.py:1153
 #, python-brace-format
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "{paths} chemins analysés · {found} correspondances trouvées."
 
-#: services/js_i18n_strings.py:1149 templates/chd_converter.html:219
+#: services/js_i18n_strings.py:1154 templates/chd_converter.html:219
 #: templates/duplicate_finder.html:399 templates/duplicate_finder.html:415
 #: templates/multi_disc_organizer.html:165
 #: templates/multi_disc_organizer.html:214 templates/screenshot_dedup.html:429
@@ -4740,34 +4757,34 @@ msgstr "{paths} chemins analysés · {found} correspondances trouvées."
 msgid "Scanning..."
 msgstr "Analyse…"
 
-#: services/js_i18n_strings.py:1150
+#: services/js_i18n_strings.py:1155
 msgid "Scanning…"
 msgstr "Analyse…"
 
-#: services/js_i18n_strings.py:1151
+#: services/js_i18n_strings.py:1156
 msgid "Scrape game"
 msgstr "Récupérer le jeu"
 
-#: services/js_i18n_strings.py:1152
+#: services/js_i18n_strings.py:1157
 #, python-brace-format
 msgid "Scraped 0/{total} - 0%"
 msgstr "Récupéré 0/{total} - 0 %"
 
-#: services/js_i18n_strings.py:1153
+#: services/js_i18n_strings.py:1158
 #, python-brace-format
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "Récupéré {processed} / {total} - {percent} %"
 
-#: services/js_i18n_strings.py:1154 templates/logs.html:725
+#: services/js_i18n_strings.py:1159 templates/logs.html:725
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "Récupération"
 
-#: services/js_i18n_strings.py:1155
+#: services/js_i18n_strings.py:1160
 msgid "Screen effect"
 msgstr "Effet d'écran"
 
-#: services/js_i18n_strings.py:1156 templates/compare_games.html:192
+#: services/js_i18n_strings.py:1161 templates/compare_games.html:192
 #: templates/list_detail.html:99 templates/logs.html:812
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
@@ -4775,86 +4792,90 @@ msgstr "Effet d'écran"
 msgid "Search"
 msgstr "Rechercher"
 
-#: services/js_i18n_strings.py:1157
+#: services/js_i18n_strings.py:1162
 msgid "Search failed."
 msgstr "Échec de la recherche."
 
-#: services/js_i18n_strings.py:1158
+#: services/js_i18n_strings.py:1163
 msgid "Search failed. Try again."
 msgstr "La recherche a échoué. Réessayez."
 
-#: services/js_i18n_strings.py:1159
+#: services/js_i18n_strings.py:1164 templates/museum/_parts/controllers.html:33
+msgid "Search for a new image"
+msgstr "Rechercher une nouvelle image"
+
+#: services/js_i18n_strings.py:1165
 msgid "Searching & removing background..."
 msgstr "Recherche et suppression de l'arrière-plan..."
 
-#: services/js_i18n_strings.py:1160
+#: services/js_i18n_strings.py:1166
 #, python-brace-format
 msgid "Searching {source}…"
 msgstr "Recherche dans {source}…"
 
-#: services/js_i18n_strings.py:1161
+#: services/js_i18n_strings.py:1167
 #, python-brace-format
 msgid "Sections found: {count}"
 msgstr "Sections trouvées : {count}"
 
-#: services/js_i18n_strings.py:1162
+#: services/js_i18n_strings.py:1168
 #, python-brace-format
 msgid "See all {n} results"
 msgstr "Voir les {n} résultats"
 
-#: services/js_i18n_strings.py:1163
+#: services/js_i18n_strings.py:1169
 msgid "Select Category"
 msgstr "Sélectionner une catégorie"
 
-#: services/js_i18n_strings.py:1164
+#: services/js_i18n_strings.py:1170
 msgid "Select Developer"
 msgstr "Sélectionner un développeur"
 
-#: services/js_i18n_strings.py:1165
+#: services/js_i18n_strings.py:1171
 msgid "Select Dimension"
 msgstr "Sélectionner une dimension"
 
-#: services/js_i18n_strings.py:1166
+#: services/js_i18n_strings.py:1172
 #: templates/_modals/select_filter_modal.html:15
 msgid "Select Filter"
 msgstr "Sélectionner un filtre"
 
-#: services/js_i18n_strings.py:1167
+#: services/js_i18n_strings.py:1173
 msgid "Select Genre"
 msgstr "Sélectionner un genre"
 
-#: services/js_i18n_strings.py:1168
+#: services/js_i18n_strings.py:1174
 msgid "Select Perspective"
 msgstr "Sélectionner une perspective"
 
-#: services/js_i18n_strings.py:1169
+#: services/js_i18n_strings.py:1175
 msgid "Select Play Mode"
 msgstr "Sélectionner un mode de jeu"
 
-#: services/js_i18n_strings.py:1170
+#: services/js_i18n_strings.py:1176
 msgid "Select Publisher"
 msgstr "Sélectionner un éditeur"
 
-#: services/js_i18n_strings.py:1171
+#: services/js_i18n_strings.py:1177
 msgid "Select Rating"
 msgstr "Sélectionner une classification"
 
-#: services/js_i18n_strings.py:1172
+#: services/js_i18n_strings.py:1178
 msgid "Select Series"
 msgstr "Sélectionner une série"
 
-#: services/js_i18n_strings.py:1173
+#: services/js_i18n_strings.py:1179
 msgid "Select Source"
 msgstr "Sélectionner une source"
 
-#: services/js_i18n_strings.py:1174 templates/chd_converter.html:216
+#: services/js_i18n_strings.py:1180 templates/chd_converter.html:216
 #: templates/chd_verify.html:172 templates/game_imports.html:422
 #: templates/psn_trophies.html:866
 #, python-brace-format
 msgid "Select {name}"
 msgstr "Sélectionner {name}"
 
-#: services/js_i18n_strings.py:1175
+#: services/js_i18n_strings.py:1181
 #, python-brace-format
 msgid ""
 "Selected the first {count} of {total} games. Narrow the filters to select"
@@ -4863,43 +4884,43 @@ msgstr ""
 "Les {count} premiers jeux sur {total} ont été sélectionnés. Affinez les "
 "filtres pour sélectionner les autres."
 
-#: services/js_i18n_strings.py:1176
+#: services/js_i18n_strings.py:1182
 #, python-brace-format
 msgid "Selected {count} games across all pages"
 msgstr "{count} jeux sélectionnés sur toutes les pages"
 
-#: services/js_i18n_strings.py:1177
+#: services/js_i18n_strings.py:1183
 #, python-brace-format
 msgid "Selected {count} unscraped games across all pages"
 msgstr "{count} jeux non récupérés sélectionnés sur toutes les pages"
 
-#: services/js_i18n_strings.py:1178 templates/achievement_game.html:95
+#: services/js_i18n_strings.py:1184 templates/achievement_game.html:95
 #: templates/all_games.html:78 templates/game_detail.html:372
 #: templates/system_games.html:70
 msgid "Series"
 msgstr "Série"
 
-#: services/js_i18n_strings.py:1179
+#: services/js_i18n_strings.py:1185
 msgid "Server restarted successfully!"
 msgstr "Serveur redémarré avec succès !"
 
-#: services/js_i18n_strings.py:1180
+#: services/js_i18n_strings.py:1186
 msgid "Server stopped. You can close this tab."
 msgstr "Serveur arrêté. Vous pouvez fermer cet onglet."
 
-#: services/js_i18n_strings.py:1181
+#: services/js_i18n_strings.py:1187
 msgid "Set for this game"
 msgstr "Défini pour ce jeu"
 
-#: services/js_i18n_strings.py:1182
+#: services/js_i18n_strings.py:1188
 msgid "Set inside the emulator; RetroDB leaves it alone"
 msgstr "Réglé dans l'émulateur ; RetroDB n'y touche pas"
 
-#: services/js_i18n_strings.py:1183
+#: services/js_i18n_strings.py:1189
 msgid "Set per system, in Settings > Emulators"
 msgstr "Réglé par système, dans Paramètres > Émulateurs"
 
-#: services/js_i18n_strings.py:1184
+#: services/js_i18n_strings.py:1190
 msgid ""
 "Set this one in MAME while you play: press Tab, then Plugin Options, then"
 " Cheat."
@@ -4907,14 +4928,14 @@ msgstr ""
 "Réglez-le dans MAME pendant que vous jouez : appuyez sur Tab, puis sur "
 "Options des plugins, puis sur Triche."
 
-#: services/js_i18n_strings.py:1185 templates/_macros/nav_tabs.html:50
+#: services/js_i18n_strings.py:1191 templates/_macros/nav_tabs.html:50
 #: templates/base.html:191 templates/rom_tools_hub.html:119
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
 msgid "Settings"
 msgstr "Paramètres"
 
-#: services/js_i18n_strings.py:1186
+#: services/js_i18n_strings.py:1192
 msgid ""
 "Several games on HowLongToBeat have this name, and none is on this "
 "console. Pick the right one:"
@@ -4922,115 +4943,115 @@ msgstr ""
 "Plusieurs jeux sur HowLongToBeat portent ce nom, et aucun n'est sur cette"
 " console. Choisissez le bon :"
 
-#: services/js_i18n_strings.py:1187
+#: services/js_i18n_strings.py:1193
 msgid "Show keyboard shortcuts"
 msgstr "Afficher les raccourcis clavier"
 
-#: services/js_i18n_strings.py:1188
+#: services/js_i18n_strings.py:1194
 msgid "Show the games"
 msgstr "Afficher les jeux"
 
-#: services/js_i18n_strings.py:1189
+#: services/js_i18n_strings.py:1195
 #, python-brace-format
 msgid "Show {n} older lines"
 msgstr "Afficher {n} lignes plus anciennes"
 
-#: services/js_i18n_strings.py:1190
+#: services/js_i18n_strings.py:1196
 msgid "Showing Bonus Discs"
 msgstr "Affichage des disques bonus"
 
-#: services/js_i18n_strings.py:1191
+#: services/js_i18n_strings.py:1197
 #, python-brace-format
 msgid "Showing newest {shown} of {total}"
 msgstr "Affichage des {shown} plus récentes sur {total}"
 
-#: services/js_i18n_strings.py:1192
+#: services/js_i18n_strings.py:1198
 #, python-brace-format
 msgid "Shut down refused: {error}"
 msgstr "Arrêt refusé : {error}"
 
-#: services/js_i18n_strings.py:1193
+#: services/js_i18n_strings.py:1199
 msgid "Shutting down server..."
 msgstr "Arrêt du serveur…"
 
-#: services/js_i18n_strings.py:1194
+#: services/js_i18n_strings.py:1200
 #, python-brace-format
 msgid "Signed in as {name}"
 msgstr "Connecté en tant que {name}"
 
-#: services/js_i18n_strings.py:1195
+#: services/js_i18n_strings.py:1201
 msgid "Signing in…"
 msgstr "Connexion…"
 
-#: services/js_i18n_strings.py:1196 templates/chd_converter.html:234
+#: services/js_i18n_strings.py:1202 templates/chd_converter.html:234
 #: templates/logs.html:791
 msgid "Skipped"
 msgstr "Ignoré"
 
-#: services/js_i18n_strings.py:1197
+#: services/js_i18n_strings.py:1203
 #, python-brace-format
 msgid "Skipped ({count})"
 msgstr "Ignorés : {count}"
 
-#: services/js_i18n_strings.py:1198
+#: services/js_i18n_strings.py:1204
 #, python-brace-format
 msgid "Spellings applied: {games} games updated"
 msgstr "Graphies appliquées : {games} jeux mis à jour"
 
-#: services/js_i18n_strings.py:1199 templates/_modals/edit_modal.html:50
+#: services/js_i18n_strings.py:1205 templates/_modals/edit_modal.html:50
 #: templates/base.html:1127 templates/game_detail.html:4078
 #: templates/game_detail.html:4089
 msgid "Standalone"
 msgstr "Autonome"
 
-#: services/js_i18n_strings.py:1200
+#: services/js_i18n_strings.py:1206
 #, python-brace-format
 msgid "Starting {title}"
 msgstr "Lancement de {title}"
 
-#: services/js_i18n_strings.py:1201 templates/archive_scanner.html:1591
+#: services/js_i18n_strings.py:1207 templates/archive_scanner.html:1591
 #: templates/psn_trophies.html:1736 templates/steam_achievements.html:162
 #: templates/xbox_achievements.html:162
 msgid "Starting..."
 msgstr "Démarrage…"
 
-#: services/js_i18n_strings.py:1202
+#: services/js_i18n_strings.py:1208
 msgid "Starting…"
 msgstr "Démarrage…"
 
-#: services/js_i18n_strings.py:1203 templates/_settings_tabs/account.html:229
+#: services/js_i18n_strings.py:1209 templates/_settings_tabs/account.html:229
 #: templates/game_imports.html:171
 msgid "Steam"
 msgstr "Steam"
 
-#: services/js_i18n_strings.py:1204 templates/game_detail.html:74
+#: services/js_i18n_strings.py:1210 templates/game_detail.html:74
 msgid "Steam Import"
 msgstr "Import Steam"
 
-#: services/js_i18n_strings.py:1205
+#: services/js_i18n_strings.py:1211
 msgid "Steam Imports"
 msgstr "Imports Steam"
 
-#: services/js_i18n_strings.py:1206
+#: services/js_i18n_strings.py:1212
 msgid "Stopped."
 msgstr "Arrêté."
 
-#: services/js_i18n_strings.py:1207
+#: services/js_i18n_strings.py:1213
 #, python-brace-format
 msgid "Successfully updated {count} games"
 msgstr "{count} jeux mis à jour avec succès"
 
-#: services/js_i18n_strings.py:1208
+#: services/js_i18n_strings.py:1214
 msgid "Summary written."
 msgstr "Résumé rédigé."
 
-#: services/js_i18n_strings.py:1209
+#: services/js_i18n_strings.py:1215
 msgid "Switched-on cheats apply the next time you press Play."
 msgstr ""
 "Les codes de triche activés s'appliquent la prochaine fois que vous "
 "appuyez sur Jouer."
 
-#: services/js_i18n_strings.py:1210
+#: services/js_i18n_strings.py:1216
 msgid ""
 "Switched-on cheats apply the next time you press Play. Changes made in "
 "MAME's menu show here after you quit."
@@ -5039,45 +5060,45 @@ msgstr ""
 "appuyez sur Jouer. Les changements faits dans le menu de MAME s'affichent"
 " ici après avoir quitté."
 
-#: services/js_i18n_strings.py:1211
+#: services/js_i18n_strings.py:1217
 msgid "Sync In Progress"
 msgstr "Synchronisation en cours"
 
-#: services/js_i18n_strings.py:1212 templates/achievements_system.html:155
+#: services/js_i18n_strings.py:1218 templates/achievements_system.html:155
 msgid "Sync Progress"
 msgstr "Progression de la synchronisation"
 
-#: services/js_i18n_strings.py:1213
+#: services/js_i18n_strings.py:1219
 msgid "Sync cancelled"
 msgstr "Synchronisation annulée"
 
-#: services/js_i18n_strings.py:1214
+#: services/js_i18n_strings.py:1220
 msgid "Sync complete! Refresh page to see updated progress."
 msgstr ""
 "Synchronisation terminée ! Actualisez la page pour voir la progression "
 "mise à jour."
 
-#: services/js_i18n_strings.py:1215 templates/psn_trophy_detail.html:761
+#: services/js_i18n_strings.py:1221 templates/psn_trophy_detail.html:761
 #: templates/steam_achievement_game.html:303
 #: templates/xbox_achievement_game.html:294
 msgid "Sync failed"
 msgstr "Échec de la synchronisation"
 
-#: services/js_i18n_strings.py:1216
+#: services/js_i18n_strings.py:1222
 #, python-brace-format
 msgid "Sync: {system}"
 msgstr "Synchroniser : {system}"
 
-#: services/js_i18n_strings.py:1217
+#: services/js_i18n_strings.py:1223
 msgid "Syncing..."
 msgstr "Synchronisation…"
 
-#: services/js_i18n_strings.py:1218
+#: services/js_i18n_strings.py:1224
 #, python-brace-format
 msgid "Syncing: {processed} / {total}"
 msgstr "Synchronisation : {processed} / {total}"
 
-#: services/js_i18n_strings.py:1219 templates/_settings_tabs/_tab_bar.html:12
+#: services/js_i18n_strings.py:1225 templates/_settings_tabs/_tab_bar.html:12
 #: templates/_settings_tabs/customization.html:49
 #: templates/achievement_game.html:238 templates/ai_fill_bulk.html:91
 #: templates/analytics.html:624 templates/analytics.html:658
@@ -5092,23 +5113,23 @@ msgstr "Synchronisation : {processed} / {total}"
 msgid "System"
 msgstr "Système"
 
-#: services/js_i18n_strings.py:1220 templates/achievements_system.html:50
+#: services/js_i18n_strings.py:1226 templates/achievements_system.html:50
 #: templates/base.html:135 templates/controllers.html:199
 #: templates/controllers.html:280 templates/dashboard.html:16
 #: templates/game_detail.html:24 templates/system_games.html:15
 msgid "Systems"
 msgstr "Systèmes"
 
-#: services/js_i18n_strings.py:1221
+#: services/js_i18n_strings.py:1227
 #, python-brace-format
 msgid "That stopped: {error}"
 msgstr "Arrêt : {error}"
 
-#: services/js_i18n_strings.py:1222
+#: services/js_i18n_strings.py:1228
 msgid "The 3D box could not be removed."
 msgstr "La boîte 3D n'a pas pu être supprimée."
 
-#: services/js_i18n_strings.py:1224
+#: services/js_i18n_strings.py:1230
 msgid ""
 "The built box is deleted. The next scrape, or Build 3D Boxes in ROM "
 "Tools, builds it again."
@@ -5116,39 +5137,39 @@ msgstr ""
 "La boîte créée est supprimée. La prochaine récupération, ou Créer des "
 "boîtes 3D dans les outils ROM, la recrée."
 
-#: services/js_i18n_strings.py:1225
+#: services/js_i18n_strings.py:1231
 msgid "The cheats were not downloaded."
 msgstr "Les codes de triche n'ont pas été téléchargés."
 
-#: services/js_i18n_strings.py:1226
+#: services/js_i18n_strings.py:1232
 #, python-brace-format
 msgid "The cheats were not downloaded: {error}"
 msgstr "Les codes de triche n'ont pas été téléchargés : {error}"
 
-#: services/js_i18n_strings.py:1227
+#: services/js_i18n_strings.py:1233
 msgid "The core installed but the game still cannot start."
 msgstr "Le cœur est installé, mais le jeu ne peut toujours pas démarrer."
 
-#: services/js_i18n_strings.py:1228
+#: services/js_i18n_strings.py:1234
 #, python-brace-format
 msgid "The download failed: {error}"
 msgstr "Le téléchargement a échoué : {error}"
 
-#: services/js_i18n_strings.py:1229
+#: services/js_i18n_strings.py:1235
 msgid "The facts could not be saved."
 msgstr "Impossible d’enregistrer les informations."
 
-#: services/js_i18n_strings.py:1230
+#: services/js_i18n_strings.py:1236
 msgid "The game is no longer in the library"
 msgstr "Le jeu n'est plus dans la bibliothèque"
 
-#: services/js_i18n_strings.py:1231
+#: services/js_i18n_strings.py:1237
 msgid "The imported faces are deleted. Your Slipcase files are not touched."
 msgstr ""
 "Les faces importées sont supprimées. Vos fichiers Slipcase ne sont pas "
 "touchés."
 
-#: services/js_i18n_strings.py:1232
+#: services/js_i18n_strings.py:1238
 #, python-brace-format
 msgid ""
 "The run stopped: {error}. Check your AI key with Test saved AI key in "
@@ -5158,23 +5179,23 @@ msgstr ""
 "clé IA enregistrée dans Paramètres > Récupération. Les jeux déjà remplis "
 "gardent ce qu'ils ont reçu."
 
-#: services/js_i18n_strings.py:1233
+#: services/js_i18n_strings.py:1239
 msgid "The switches go back to the new list's own settings."
 msgstr "Les interrupteurs reprennent les réglages propres à la nouvelle liste."
 
-#: services/js_i18n_strings.py:1234
+#: services/js_i18n_strings.py:1240
 msgid "The ticked entry is kept."
 msgstr "L'entrée cochée est conservée."
 
-#: services/js_i18n_strings.py:1235
+#: services/js_i18n_strings.py:1241
 msgid "The update could not be started. See logs/update.log."
 msgstr "La mise à jour n'a pas pu démarrer. Consultez logs/update.log."
 
-#: services/js_i18n_strings.py:1236
+#: services/js_i18n_strings.py:1242
 msgid "The update is downloaded and checked."
 msgstr "La mise à jour est téléchargée et vérifiée."
 
-#: services/js_i18n_strings.py:1237
+#: services/js_i18n_strings.py:1243
 #, python-brace-format
 msgid ""
 "The update to {to} did not work, so RetroDB went back to {from}. Reason: "
@@ -5183,11 +5204,11 @@ msgstr ""
 "La mise à jour vers {to} n'a pas fonctionné, RetroDB est donc revenu à "
 "{from}. Raison : {reason}"
 
-#: services/js_i18n_strings.py:1238
+#: services/js_i18n_strings.py:1244
 msgid "This copy of RetroDB is a git checkout. Update it with git pull."
 msgstr "Cette copie de RetroDB est un dépôt git. Mettez-la à jour avec git pull."
 
-#: services/js_i18n_strings.py:1239
+#: services/js_i18n_strings.py:1245
 #, python-brace-format
 msgid ""
 "This forgets which achievements you have earned in your {system} games. "
@@ -5196,37 +5217,37 @@ msgstr ""
 "Cela oublie quels succès vous avez obtenus dans vos jeux {system}. "
 "Progression de la synchronisation les télécharge à nouveau. Continuer ?"
 
-#: services/js_i18n_strings.py:1240
+#: services/js_i18n_strings.py:1246
 msgid "This game already has 3D box faces. Replace them with the ones you picked?"
 msgstr ""
 "Ce jeu a déjà des faces de boîte 3D. Les remplacer par celles que vous "
 "avez choisies ?"
 
-#: services/js_i18n_strings.py:1241
+#: services/js_i18n_strings.py:1247
 msgid "This game is already running.  Kill the existing process and relaunch?"
 msgstr ""
 "Ce jeu est déjà en cours d'exécution.  Arrêter le processus existant et "
 "relancer ?"
 
-#: services/js_i18n_strings.py:1242
+#: services/js_i18n_strings.py:1248
 msgid "This name holds \"=\", which the emulator's settings cannot hold."
 msgstr ""
 "Ce nom contient « = », que les réglages de l'émulateur ne peuvent pas "
 "contenir."
 
-#: services/js_i18n_strings.py:1243
+#: services/js_i18n_strings.py:1249
 msgid "This release has no download for this computer yet."
 msgstr "Cette version n'a pas encore de téléchargement pour cet ordinateur."
 
-#: services/js_i18n_strings.py:1244
+#: services/js_i18n_strings.py:1250
 msgid "This system is already being synced."
 msgstr "Ce système est déjà en cours de synchronisation."
 
-#: services/js_i18n_strings.py:1245
+#: services/js_i18n_strings.py:1251
 msgid "This update cannot be installed here."
 msgstr "Cette mise à jour ne peut pas être installée ici."
 
-#: services/js_i18n_strings.py:1246
+#: services/js_i18n_strings.py:1252
 msgid ""
 "This will clear ALL RetroAchievements game IDs and progress data from "
 "your database. You will need to run \"Find Games with Achievements\" "
@@ -5237,12 +5258,12 @@ msgstr ""
 "relancer « Trouver les jeux avec des succès » pour analyser de nouveau "
 "vos jeux. Continuer ?"
 
-#: services/js_i18n_strings.py:1247
+#: services/js_i18n_strings.py:1253
 #, python-brace-format
 msgid "This will remove \"{system}\" from the Achievements page. Continue?"
 msgstr "Cette action supprimera « {system} » de la page des succès. Continuer ?"
 
-#: services/js_i18n_strings.py:1248
+#: services/js_i18n_strings.py:1254
 msgid ""
 "This will remove ALL games imported via CLZ Games Import from the "
 "database. This cannot be undone. Continue?"
@@ -5250,7 +5271,7 @@ msgstr ""
 "Cette action supprimera TOUS les jeux importés via CLZ Games Import de la"
 " base de données. Cette action est irréversible. Continuer ?"
 
-#: services/js_i18n_strings.py:1249
+#: services/js_i18n_strings.py:1255
 msgid ""
 "This will remove database entries for ROM files that no longer exist on "
 "disk. This cannot be undone. Continue?"
@@ -5259,7 +5280,7 @@ msgstr ""
 "fichiers ROM qui n'existent plus sur le disque. Cette action est "
 "irréversible. Continuer ?"
 
-#: services/js_i18n_strings.py:1250
+#: services/js_i18n_strings.py:1256
 msgid ""
 "This will scan all games and update their RetroAchievements status. This "
 "may take several minutes for large collections. Continue?"
@@ -5268,7 +5289,7 @@ msgstr ""
 "RetroAchievements. Cela peut prendre plusieurs minutes pour les grandes "
 "collections. Continuer ?"
 
-#: services/js_i18n_strings.py:1251
+#: services/js_i18n_strings.py:1257
 msgid ""
 "This will search for and download images for all controllers without "
 "images. Continue?"
@@ -5276,7 +5297,7 @@ msgstr ""
 "Cette action recherchera et téléchargera des images pour toutes les "
 "manettes sans image. Continuer ?"
 
-#: services/js_i18n_strings.py:1252
+#: services/js_i18n_strings.py:1258
 msgid ""
 "This will use your configured AI provider to generate history and top "
 "games for all systems. This may take several minutes and use API credits."
@@ -5286,68 +5307,68 @@ msgstr ""
 "l'historique et les meilleurs jeux de tous les systèmes. Cela peut "
 "prendre plusieurs minutes et consommer des crédits API. Continuer ?"
 
-#: services/js_i18n_strings.py:1253
+#: services/js_i18n_strings.py:1259
 msgid "Tick at least two games."
 msgstr "Cochez au moins deux jeux."
 
-#: services/js_i18n_strings.py:1254 templates/logs.html:760
+#: services/js_i18n_strings.py:1260 templates/logs.html:760
 msgid "To"
 msgstr "À"
 
-#: services/js_i18n_strings.py:1255 templates/settings.html:3728
+#: services/js_i18n_strings.py:1261 templates/settings.html:3728
 msgid "Today's log cleared"
 msgstr "Fichier journal du jour vidé"
 
-#: services/js_i18n_strings.py:1256
+#: services/js_i18n_strings.py:1262
 msgid "Try adjusting your search or filters"
 msgstr "Essayez d'ajuster votre recherche ou vos filtres"
 
-#: services/js_i18n_strings.py:1258
+#: services/js_i18n_strings.py:1264
 #, python-brace-format
 msgid "Unexpected error: {error}"
 msgstr "Erreur inattendue : {error}"
 
-#: services/js_i18n_strings.py:1259
+#: services/js_i18n_strings.py:1265
 #, python-brace-format
 msgid "Unhandled rejection: {error}"
 msgstr "Rejet non géré : {error}"
 
-#: services/js_i18n_strings.py:1260 templates/museum/_parts/facts.html:6
+#: services/js_i18n_strings.py:1266 templates/museum/_parts/facts.html:6
 #: templates/museum/encyclopedia_system.html:57
 msgid "Units sold"
 msgstr "Unités vendues"
 
-#: services/js_i18n_strings.py:1262 templates/game_detail.html:5346
+#: services/js_i18n_strings.py:1268 templates/game_detail.html:5346
 #: templates/settings.html:1749
 msgid "Unknown System"
 msgstr "Système inconnu"
 
-#: services/js_i18n_strings.py:1263 templates/chd_converter.html:220
+#: services/js_i18n_strings.py:1269 templates/chd_converter.html:220
 #: templates/duplicate_finder.html:367 templates/rom_tools_settings.html:547
 #: templates/screenshot_dedup.html:391 templates/settings.html:1886
 #: templates/setup.html:387 templates/setup.html:455
 msgid "Unknown error"
 msgstr "Erreur inconnue"
 
-#: services/js_i18n_strings.py:1264
+#: services/js_i18n_strings.py:1270
 msgid "Unknown error occurred."
 msgstr "Une erreur inconnue s'est produite."
 
-#: services/js_i18n_strings.py:1265
+#: services/js_i18n_strings.py:1271
 #, python-brace-format
 msgid "Unpacking {item}…"
 msgstr "Décompression de {item}…"
 
-#: services/js_i18n_strings.py:1266 templates/all_games.html:110
+#: services/js_i18n_strings.py:1272 templates/all_games.html:110
 #: templates/system_games.html:102 templates/wishlist.html:506
 msgid "Unscraped"
 msgstr "Non récupéré"
 
-#: services/js_i18n_strings.py:1267
+#: services/js_i18n_strings.py:1273
 msgid "Update Failed"
 msgstr "Échec de la mise à jour"
 
-#: services/js_i18n_strings.py:1268
+#: services/js_i18n_strings.py:1274
 #, python-brace-format
 msgid ""
 "Update {count} game(s)?\n"
@@ -5358,66 +5379,66 @@ msgstr ""
 "\n"
 "Champs : {fields}"
 
-#: services/js_i18n_strings.py:1269 templates/logs.html:790
+#: services/js_i18n_strings.py:1275 templates/logs.html:790
 msgid "Updated"
 msgstr "Mis à jour"
 
-#: services/js_i18n_strings.py:1270
+#: services/js_i18n_strings.py:1276
 #, python-brace-format
 msgid "Updated from {from} to {to}."
 msgstr "Mis à jour de {from} vers {to}."
 
-#: services/js_i18n_strings.py:1271 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1277 templates/museum/_parts/controllers.html:34
 #: templates/museum/_parts/controllers.html:43
 msgid "Upload"
 msgstr "Téléverser"
 
-#: services/js_i18n_strings.py:1272
+#: services/js_i18n_strings.py:1278
 msgid "Upload Controller Image"
 msgstr "Téléverser une image de manette"
 
-#: services/js_i18n_strings.py:1273 templates/settings.html:4022
+#: services/js_i18n_strings.py:1279 templates/settings.html:4022
 msgid "Upload failed"
 msgstr "Échec du téléversement"
 
-#: services/js_i18n_strings.py:1274
-msgid "Upload replacement image"
-msgstr "Téléverser une image de remplacement"
+#: services/js_i18n_strings.py:1280 templates/museum/_parts/controllers.html:34
+msgid "Upload your own image"
+msgstr "Téléverser votre propre image"
 
-#: services/js_i18n_strings.py:1275
+#: services/js_i18n_strings.py:1281
 msgid "Uploading & removing background…"
 msgstr "Téléversement et suppression de l'arrière-plan…"
 
-#: services/js_i18n_strings.py:1276
+#: services/js_i18n_strings.py:1282
 msgid "Uploading…"
 msgstr "Téléversement…"
 
-#: services/js_i18n_strings.py:1277
+#: services/js_i18n_strings.py:1283
 msgid "Use another cheat list?"
 msgstr "Utiliser une autre liste de codes de triche ?"
 
-#: services/js_i18n_strings.py:1278
+#: services/js_i18n_strings.py:1284
 msgid "Use one-key shortcuts (letters and symbols such as / and ?)"
 msgstr "Utiliser les raccourcis à une touche (lettres et symboles comme / et ?)"
 
-#: services/js_i18n_strings.py:1279
+#: services/js_i18n_strings.py:1285
 msgid "Use the system setting"
 msgstr "Utiliser le paramètre du système"
 
-#: services/js_i18n_strings.py:1280
+#: services/js_i18n_strings.py:1286
 #, python-brace-format
 msgid "Use these {n} spellings?"
 msgstr "Utiliser ces {n} graphies ?"
 
-#: services/js_i18n_strings.py:1281
+#: services/js_i18n_strings.py:1287
 msgid "Use this spelling?"
 msgstr "Utiliser cette graphie ?"
 
-#: services/js_i18n_strings.py:1282
+#: services/js_i18n_strings.py:1288
 msgid "Use whole numbers for the year and units sold."
 msgstr "Utilisez des nombres entiers pour l’année et les unités vendues."
 
-#: services/js_i18n_strings.py:1283
+#: services/js_i18n_strings.py:1289
 #, python-brace-format
 msgid ""
 "Used for every {system} game unless the game sets its own. Applied when "
@@ -5426,70 +5447,70 @@ msgstr ""
 "Utilisé pour chaque jeu {system} sauf si le jeu définit le sien. Appliqué"
 " lorsque vous appuyez sur Jouer."
 
-#: services/js_i18n_strings.py:1284
+#: services/js_i18n_strings.py:1290
 #, python-brace-format
 msgid "User Score ({count} ratings)"
 msgstr "Note des joueurs ({count} notes)"
 
-#: services/js_i18n_strings.py:1285
+#: services/js_i18n_strings.py:1291
 msgid "Version unlinked."
 msgstr "Version déliée."
 
-#: services/js_i18n_strings.py:1286
+#: services/js_i18n_strings.py:1292
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "La version {version} est disponible."
 
-#: services/js_i18n_strings.py:1287
+#: services/js_i18n_strings.py:1293
 msgid "Versions linked."
 msgstr "Versions liées."
 
-#: services/js_i18n_strings.py:1288
+#: services/js_i18n_strings.py:1294
 #, python-brace-format
 msgid "What is new in {version}"
 msgstr "Nouveautés de la {version}"
 
-#: services/js_i18n_strings.py:1289
+#: services/js_i18n_strings.py:1295
 #, python-brace-format
 msgid "What is new in {version} ({date})"
 msgstr "Nouveautés de la {version} ({date})"
 
-#: services/js_i18n_strings.py:1290
+#: services/js_i18n_strings.py:1296
 msgid "Will change?"
 msgstr "Sera modifié ?"
 
-#: services/js_i18n_strings.py:1291
+#: services/js_i18n_strings.py:1297
 msgid "Works"
 msgstr "Fonctionne"
 
-#: services/js_i18n_strings.py:1292 templates/game_detail.html:880
+#: services/js_i18n_strings.py:1298 templates/game_detail.html:880
 msgid "Write again with AI"
 msgstr "Réécrire avec l'IA"
 
-#: services/js_i18n_strings.py:1293 templates/_settings_tabs/account.html:215
+#: services/js_i18n_strings.py:1299 templates/_settings_tabs/account.html:215
 #: templates/_settings_tabs/scraping.html:366 templates/game_imports.html:174
 msgid "Xbox"
 msgstr "Xbox"
 
-#: services/js_i18n_strings.py:1294 templates/game_detail.html:76
+#: services/js_i18n_strings.py:1300 templates/game_detail.html:76
 msgid "Xbox Import"
 msgstr "Import Xbox"
 
-#: services/js_i18n_strings.py:1295
+#: services/js_i18n_strings.py:1301
 msgid "Xbox Imports"
 msgstr "Imports Xbox"
 
-#: services/js_i18n_strings.py:1296 templates/dashboard.html:391
+#: services/js_i18n_strings.py:1302 templates/dashboard.html:391
 #: templates/reports.html:465 templates/reports.html:1182
 #: templates/settings.html:1441
 msgid "Year"
 msgstr "Année"
 
-#: services/js_i18n_strings.py:1297 templates/museum/hall.html:17
+#: services/js_i18n_strings.py:1303 templates/museum/hall.html:17
 msgid "Years on sale"
 msgstr "Années de commercialisation"
 
-#: services/js_i18n_strings.py:1298 templates/_bulk_edit_modal.html:173
+#: services/js_i18n_strings.py:1304 templates/_bulk_edit_modal.html:173
 #: templates/_modals/edit_modal.html:153 templates/compare_games.html:111
 #: templates/compare_games.html:124 templates/game_detail.html:322
 #: templates/game_detail.html:734 templates/game_detail.html:791
@@ -5497,20 +5518,20 @@ msgstr "Années de commercialisation"
 msgid "Yes"
 msgstr "Oui"
 
-#: services/js_i18n_strings.py:1299
+#: services/js_i18n_strings.py:1305
 msgid "You can compare up to three systems."
 msgstr "Vous pouvez comparer jusqu’à trois systèmes."
 
-#: services/js_i18n_strings.py:1300
+#: services/js_i18n_strings.py:1306
 msgid "You have the latest version."
 msgstr "Vous avez la dernière version."
 
-#: services/js_i18n_strings.py:1301
+#: services/js_i18n_strings.py:1307
 #, python-brace-format
 msgid "You played this for {minutes} min. Mark it In Progress?"
 msgstr "Vous avez joué à ceci {minutes} min. Le marquer comme En cours ?"
 
-#: services/js_i18n_strings.py:1302
+#: services/js_i18n_strings.py:1308
 #, python-brace-format
 msgid ""
 "Your bulk scrape has been queued (position {position}). It will start "
@@ -5520,146 +5541,146 @@ msgstr ""
 "{position}). Elle démarrera automatiquement à la fin de la récupération "
 "en cours."
 
-#: services/js_i18n_strings.py:1303
+#: services/js_i18n_strings.py:1309
 msgid "found"
 msgstr "trouvé"
 
-#: services/js_i18n_strings.py:1304
+#: services/js_i18n_strings.py:1310
 #, python-brace-format
 msgid "game #{id} (pid {pid})"
 msgstr "jeu n° {id} (pid {pid})"
 
-#: services/js_i18n_strings.py:1305
+#: services/js_i18n_strings.py:1311
 msgid "in queue"
 msgstr "dans la file d'attente"
 
-#: services/js_i18n_strings.py:1306
+#: services/js_i18n_strings.py:1312
 #: templates/museum/encyclopedia_system.html:66
 msgid "not known"
 msgstr "inconnu"
 
-#: services/js_i18n_strings.py:1307
+#: services/js_i18n_strings.py:1313
 msgid "system"
 msgstr "système"
 
-#: services/js_i18n_strings.py:1308
+#: services/js_i18n_strings.py:1314
 #, python-brace-format
 msgid "{confidence}% match"
 msgstr "{confidence} % de correspondance"
 
-#: services/js_i18n_strings.py:1309
+#: services/js_i18n_strings.py:1315
 #, python-brace-format
 msgid "{count} Achievements"
 msgstr "{count} succès"
 
-#: services/js_i18n_strings.py:1310
+#: services/js_i18n_strings.py:1316
 #, python-brace-format
 msgid "{count} days ago"
 msgstr "il y a {count} jours"
 
-#: services/js_i18n_strings.py:1311
+#: services/js_i18n_strings.py:1317
 #, python-brace-format
 msgid "{count} games are listed more than once."
 msgstr "{count} jeux sont listés plusieurs fois."
 
-#: services/js_i18n_strings.py:1312
+#: services/js_i18n_strings.py:1318
 #, python-brace-format
 msgid "{count} games running"
 msgstr "{count} jeux en cours"
 
-#: services/js_i18n_strings.py:1313
+#: services/js_i18n_strings.py:1319
 #, python-brace-format
 msgid "{count} hours ago"
 msgstr "il y a {count} heures"
 
-#: services/js_i18n_strings.py:1314
+#: services/js_i18n_strings.py:1320
 #, python-brace-format
 msgid "{count} minutes ago"
 msgstr "il y a {count} minutes"
 
-#: services/js_i18n_strings.py:1315
+#: services/js_i18n_strings.py:1321
 #, python-brace-format
 msgid "{count} regional versions"
 msgstr "{count} versions régionales"
 
-#: services/js_i18n_strings.py:1316
+#: services/js_i18n_strings.py:1322
 #, python-brace-format
 msgid "{count} sold"
 msgstr "{count} vendus"
 
-#: services/js_i18n_strings.py:1317
+#: services/js_i18n_strings.py:1323
 #, python-brace-format
 msgid "{count} suggested groups. Untick any game that does not belong, then link."
 msgstr ""
 "{count} groupes suggérés. Décochez tout jeu qui n'y appartient pas, puis "
 "liez."
 
-#: services/js_i18n_strings.py:1318
+#: services/js_i18n_strings.py:1324
 #, python-brace-format
 msgid "{emulator} (not found)"
 msgstr "{emulator} (introuvable)"
 
-#: services/js_i18n_strings.py:1319
+#: services/js_i18n_strings.py:1325
 #, python-brace-format
 msgid "{fetched} fetched, {skipped} skipped, {failed} failed"
 msgstr "{fetched} récupérés, {skipped} ignorés, {failed} échoués"
 
-#: services/js_i18n_strings.py:1320
+#: services/js_i18n_strings.py:1326
 #, python-brace-format
 msgid "{job} cancelled"
 msgstr "{job} annulé"
 
-#: services/js_i18n_strings.py:1321
+#: services/js_i18n_strings.py:1327
 #, python-brace-format
 msgid "{job} completed ({n} processed)"
 msgstr "{job} terminé ({n} traités)"
 
-#: services/js_i18n_strings.py:1322
+#: services/js_i18n_strings.py:1328
 #, python-brace-format
 msgid "{job} failed: {error}"
 msgstr "{job} a échoué : {error}"
 
-#: services/js_i18n_strings.py:1323
+#: services/js_i18n_strings.py:1329
 #, python-brace-format
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job} : {current} sur {total} ({percent}%)"
 
-#: services/js_i18n_strings.py:1324
+#: services/js_i18n_strings.py:1330
 #, python-brace-format
 msgid "{n} Player(s)"
 msgstr "{n} joueur(s)"
 
-#: services/js_i18n_strings.py:1325
+#: services/js_i18n_strings.py:1331
 #, python-brace-format
 msgid "{n} cores"
 msgstr "{n} cœurs"
 
-#: services/js_i18n_strings.py:1326
+#: services/js_i18n_strings.py:1332
 #, python-brace-format
 msgid "{n} games"
 msgstr "{n} jeux"
 
-#: services/js_i18n_strings.py:1327
+#: services/js_i18n_strings.py:1333
 #, python-brace-format
 msgid "{n} lines"
 msgstr "{n} lignes"
 
-#: services/js_i18n_strings.py:1328
+#: services/js_i18n_strings.py:1334
 #, python-brace-format
 msgid "{n} of 3 systems ticked."
 msgstr "{n} système(s) coché(s) sur 3."
 
-#: services/js_i18n_strings.py:1329
+#: services/js_i18n_strings.py:1335
 #, python-brace-format
 msgid "{n} results"
 msgstr "{n} résultats"
 
-#: services/js_i18n_strings.py:1330
+#: services/js_i18n_strings.py:1336
 #, python-brace-format
 msgid "{points} pts"
 msgstr "{points} pts"
 
-#: services/js_i18n_strings.py:1331
+#: services/js_i18n_strings.py:1337
 #, python-brace-format
 msgid ""
 "{state} Games filled: {filled}. Nothing new: {skipped}. No answer: "
@@ -5668,7 +5689,7 @@ msgstr ""
 "{state} Jeux remplis : {filled}. Rien de nouveau : {skipped}. Pas de "
 "réponse : {failed}."
 
-#: services/js_i18n_strings.py:1332
+#: services/js_i18n_strings.py:1338
 #, python-brace-format
 msgid ""
 "{state} Games named: {named}. Games changed: {updated}. Not in the lists:"
@@ -5677,70 +5698,70 @@ msgstr ""
 "{state} Jeux nommés : {named}. Jeux modifiés : {updated}. Absents des "
 "listes : {missing}."
 
-#: services/js_i18n_strings.py:1333
+#: services/js_i18n_strings.py:1339
 #, python-brace-format
 msgid "{system}: {value} (cross-mapped)"
 msgstr "{system} : {value} (correspondance croisée)"
 
-#: services/js_i18n_strings.py:1334
+#: services/js_i18n_strings.py:1340
 #, python-brace-format
 msgid "{title} ({count} versions)"
 msgstr "{title} ({count} versions)"
 
-#: services/js_i18n_strings.py:1335
+#: services/js_i18n_strings.py:1341
 msgid "⏳ Searching..."
 msgstr "⏳ Recherche…"
 
-#: services/js_i18n_strings.py:1336
+#: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "⚠️ Cancel {job}"
 msgstr "⚠️ Annuler {job}"
 
-#: services/js_i18n_strings.py:1337
+#: services/js_i18n_strings.py:1343
 msgid "⚠️ Confirm"
 msgstr "⚠️ Confirmer"
 
-#: services/js_i18n_strings.py:1338
+#: services/js_i18n_strings.py:1344
 msgid "⚡ via"
 msgstr "⚡ via"
 
-#: services/js_i18n_strings.py:1339
+#: services/js_i18n_strings.py:1345
 msgid "✕ Clear"
 msgstr "✕ Effacer"
 
-#: services/js_i18n_strings.py:1340
+#: services/js_i18n_strings.py:1346
 msgid "📋 Clear CLZ Imports"
 msgstr "📋 Effacer les imports CLZ"
 
-#: services/js_i18n_strings.py:1341
+#: services/js_i18n_strings.py:1347
 msgid "🔄 Restart Server"
 msgstr "🔄 Redémarrer le serveur"
 
-#: services/js_i18n_strings.py:1342
+#: services/js_i18n_strings.py:1348
 msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Trouver les jeux avec des succès"
 
-#: services/js_i18n_strings.py:1343
+#: services/js_i18n_strings.py:1349
 msgid "🔍 Lookup HLTB"
 msgstr "🔍 Rechercher sur HLTB"
 
-#: services/js_i18n_strings.py:1344
+#: services/js_i18n_strings.py:1350
 msgid "🗑️ Clear HLTB Data"
 msgstr "🗑️ Effacer les données HLTB"
 
-#: services/js_i18n_strings.py:1345
+#: services/js_i18n_strings.py:1351
 msgid "🗑️ Clear RetroAchievements Data"
 msgstr "🗑️ Effacer les données RetroAchievements"
 
-#: services/js_i18n_strings.py:1346
+#: services/js_i18n_strings.py:1352
 msgid "🗑️ Reset Metadata"
 msgstr "🗑️ Réinitialiser les métadonnées"
 
-#: services/js_i18n_strings.py:1347
+#: services/js_i18n_strings.py:1353
 msgid "🛑 Shut Down Server"
 msgstr "🛑 Arrêter le serveur"
 
-#: services/js_i18n_strings.py:1348
+#: services/js_i18n_strings.py:1354
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Nettoyer les ROM manquantes"
 
@@ -6110,6 +6131,13 @@ msgstr "Seuls les champs modifiés depuis « Ne pas changer » seront mis à jou
 #: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "Not Started"
 msgstr "Non commencé"
+
+#: templates/_bulk_edit_modal.html:42 templates/_bulk_edit_modal.html:56
+#: templates/_bulk_edit_modal.html:70 templates/_bulk_edit_modal.html:127
+#: templates/_bulk_edit_modal.html:143 templates/_bulk_edit_modal.html:159
+#: templates/_bulk_edit_modal.html:183
+msgid "Replace"
+msgstr "Remplacer"
 
 #: templates/_bulk_edit_modal.html:44 templates/_bulk_edit_modal.html:47
 #: templates/_bulk_edit_modal.html:58 templates/_bulk_edit_modal.html:61
@@ -7596,8 +7624,8 @@ msgstr "Traitement par lot"
 msgid "Processed"
 msgstr "Traités"
 
-#: templates/archive_scanner.html:782 templates/controllers.html:946
-#: templates/controllers.html:1286 templates/game_detail.html:3884
+#: templates/archive_scanner.html:782 templates/controllers.html:943
+#: templates/controllers.html:1283 templates/game_detail.html:3884
 #: templates/reports.html:510 templates/settings.html:3747
 msgid "Success"
 msgstr "Réussi"
@@ -9290,50 +9318,50 @@ msgstr "Échec de l'attribution des manettes"
 msgid "Network error while assigning controllers"
 msgstr "Erreur réseau lors de l'attribution des manettes"
 
-#: templates/controllers.html:569
+#: templates/controllers.html:566
 msgid "Edited"
 msgstr "Modifié"
 
-#: templates/controllers.html:570
+#: templates/controllers.html:567
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr "Modifié ici, donc les mises à jour de RetroDB ne l'écraseront pas."
 
-#: templates/controllers.html:902 templates/controllers.html:1248
+#: templates/controllers.html:899 templates/controllers.html:1245
 msgid "Missing Input"
 msgstr "Saisie manquante"
 
-#: templates/controllers.html:902 templates/controllers.html:1248
+#: templates/controllers.html:899 templates/controllers.html:1245
 msgid "Please enter a controller name"
 msgstr "Veuillez saisir un nom de manette"
 
-#: templates/controllers.html:946
+#: templates/controllers.html:943
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "La manette « {name} » a été ajoutée à la bibliothèque."
 
-#: templates/controllers.html:948 templates/controllers.html:952
+#: templates/controllers.html:945 templates/controllers.html:949
 msgid "Failed to add controller"
 msgstr "Échec de l'ajout de la manette"
 
-#: templates/controllers.html:1020 templates/controllers.html:1024
+#: templates/controllers.html:1017 templates/controllers.html:1021
 msgid "Failed to set default controller"
 msgstr "Échec de la définition de la manette par défaut"
 
-#: templates/controllers.html:1038 templates/controllers.html:1058
-#: templates/controllers.html:1062
+#: templates/controllers.html:1035 templates/controllers.html:1055
+#: templates/controllers.html:1059
 msgid "Failed to add default controller"
 msgstr "Échec de l'ajout de la manette par défaut"
 
-#: templates/controllers.html:1074 templates/controllers.html:1091
-#: templates/controllers.html:1095
+#: templates/controllers.html:1071 templates/controllers.html:1088
+#: templates/controllers.html:1092
 msgid "Failed to remove default controller"
 msgstr "Échec du retrait de la manette par défaut"
 
-#: templates/controllers.html:1151
+#: templates/controllers.html:1148
 msgid "Delete Controller"
 msgstr "Supprimer la manette"
 
-#: templates/controllers.html:1152
+#: templates/controllers.html:1149
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -9342,33 +9370,33 @@ msgstr ""
 "Voulez-vous vraiment supprimer {name} ?<br><br>Elle sera retirée de la "
 "bibliothèque et des systèmes qui l'utilisent par défaut."
 
-#: templates/controllers.html:1173
+#: templates/controllers.html:1170
 msgid "Deleted"
 msgstr "Supprimée"
 
-#: templates/controllers.html:1173
+#: templates/controllers.html:1170
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "La manette « {name} » a été retirée."
 
-#: templates/controllers.html:1175 templates/controllers.html:1179
+#: templates/controllers.html:1172 templates/controllers.html:1176
 msgid "Failed to delete controller"
 msgstr "Échec de la suppression de la manette"
 
-#: templates/controllers.html:1197
+#: templates/controllers.html:1194
 msgid "Failed to load controller"
 msgstr "Échec du chargement de la manette"
 
-#: templates/controllers.html:1228
+#: templates/controllers.html:1225
 msgid "Failed to load controller data"
 msgstr "Échec du chargement des données de la manette"
 
-#: templates/controllers.html:1286
+#: templates/controllers.html:1283
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "La manette « {name} » a été mise à jour."
 
-#: templates/controllers.html:1288 templates/controllers.html:1292
+#: templates/controllers.html:1285 templates/controllers.html:1289
 msgid "Failed to update controller"
 msgstr "Échec de la mise à jour de la manette"
 
@@ -18672,22 +18700,6 @@ msgstr "ignorés,"
 #: templates/museum/_parts/controllers.html:12
 msgid "Fetch All Images"
 msgstr "Récupérer toutes les images"
-
-#: templates/museum/_parts/controllers.html:32
-msgid "Remove background"
-msgstr "Supprimer l'arrière-plan"
-
-#: templates/museum/_parts/controllers.html:32
-msgid "Remove BG"
-msgstr "Supprimer l'AP"
-
-#: templates/museum/_parts/controllers.html:33
-msgid "Search for a new image"
-msgstr "Rechercher une nouvelle image"
-
-#: templates/museum/_parts/controllers.html:34
-msgid "Upload your own image"
-msgstr "Téléverser votre propre image"
 
 #: templates/museum/_parts/dialogs.html:5
 msgid "Hardware"

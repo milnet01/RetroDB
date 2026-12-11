@@ -722,9 +722,12 @@ const LogViewer = {
             select.appendChild(opt);
         }
 
-        // Restore previous selection if still valid
+        // Restore previous selection if still valid; otherwise drop the
+        // filter too, or a source the menu no longer shows hides every line.
         if (current && modules.has(current)) {
             select.value = current;
+        } else if (this.activeModule && !modules.has(this.activeModule)) {
+            this.activeModule = '';
         }
     },
 

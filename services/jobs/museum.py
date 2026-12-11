@@ -588,6 +588,8 @@ def _parse_museum_response(raw_text):
 # the AI's answers and an editor's corrections alike.
 FACT_YEARS = (1950, 2100)
 FACT_TEXT_MAX = {'launch_price': 40, 'rival': 120}
+# More than any console has sold, and well inside SQLite's 64-bit integer.
+UNITS_SOLD_MAX = 10 ** 10
 
 
 def clean_museum_facts(data):
@@ -608,7 +610,7 @@ def clean_museum_facts(data):
             and FACT_YEARS[0] <= year <= FACT_YEARS[1]:
         facts['discontinued'] = year
     sold = parse_units_sold(data.get('units_sold'))
-    if sold:
+    if sold and sold <= UNITS_SOLD_MAX:
         facts['units_sold'] = sold
     for key, limit in FACT_TEXT_MAX.items():
         text = data.get(key)

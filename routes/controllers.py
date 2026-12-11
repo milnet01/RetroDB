@@ -547,8 +547,14 @@ def api_assign_default_controllers():
     """Auto-assign default controllers to systems based on manufacturer matching"""
     assigned = 0
 
-    # Get all systems without a default controller
-    systems = query("SELECT id, name, folder FROM systems WHERE default_controller_id IS NULL")
+    # Systems with no default controller in either place: one set by hand
+    # lives in system_controllers.is_default.
+    systems = query("""
+        SELECT id, name, folder FROM systems s
+        WHERE default_controller_id IS NULL
+          AND NOT EXISTS (SELECT 1 FROM system_controllers sc
+                          WHERE sc.system_id = s.id AND sc.is_default = 1)
+    """)
 
     # Controller name patterns to match to system folders
     controller_mappings = {
@@ -578,6 +584,7 @@ def api_assign_default_controllers():
         'gamegear': ['Game Gear'],
         'segacd': ['Sega Genesis', 'Mega Drive'],
         'sega32x': ['Sega Genesis', 'Mega Drive'],
+        '32x': ['Sega Genesis', 'Mega Drive'],
         # Sony
         'psx': ['PlayStation', 'DualShock', 'PS1'],
         'ps1': ['PlayStation', 'DualShock', 'PS1'],
@@ -593,6 +600,7 @@ def api_assign_default_controllers():
         'atarilynx': ['Atari Lynx'],
         # Other
         'turbografx16': ['TurboGrafx-16', 'PC Engine'],
+        'tg16': ['TurboGrafx-16', 'PC Engine'],
         'pcengine': ['TurboGrafx-16', 'PC Engine'],
         'neogeo': ['Neo Geo', 'AES'],
         'neogeopocket': ['Neo Geo Pocket'],

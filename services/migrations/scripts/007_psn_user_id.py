@@ -230,6 +230,9 @@ def apply(conn):
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS idx_psn_games_user ON psn_games(user_id)"
         )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_psn_games_linked ON psn_games(linked_game_id)"
+        )
     else:
         # Legacy install — rebuild to add user_id and change UNIQUE.
         if admin_id is None:
@@ -252,6 +255,9 @@ def apply(conn):
         )
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS idx_psn_trophies_user ON psn_trophies(user_id)"
+        )
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_psn_trophies_game ON psn_trophies(psn_game_id)"
         )
     else:
         if admin_id is None:

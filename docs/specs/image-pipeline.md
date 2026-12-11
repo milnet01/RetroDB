@@ -268,7 +268,10 @@ session that fails at run time is replaced by a CPU one; a file that is
 not a picture is refused first, so it cannot cost the GPU. ROCm is
 offered only when `/dev/kfd` is readable and writable. The helper uses
 the server's `IMAGE_MAX_PIXELS` cap. `routes/museum.py` never imports rembg; when the
-helper fails, the photo is kept as it was. A photo whose background was
+helper fails, the photo is kept as it was: Remove BG answers with an error
+and leaves the photo unmarked as edited, an upload is saved with its
+background and a warning, and a fetched photo is saved with its
+background (PASS-59-398). A photo whose background was
 just removed is enlarged with Lanczos (`image_utils.plain_upscale`), so
 the upscale helper is not loaded beside this one (PASS-59-394). It logs to
 `logs/rembg_worker.log`.

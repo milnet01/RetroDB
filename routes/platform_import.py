@@ -23,7 +23,6 @@
 #   POST /api/psn/import                   - Import selected PSN games
 # =============================================================================
 
-import re
 import logging
 from datetime import datetime, timezone
 
@@ -32,7 +31,8 @@ from flask_babel import gettext as _
 
 from services.achievement_linking import normalize_title_for_dedup as normalize_title
 from services.database import get_db, query, execute
-from services.game_utils import generate_sort_title, system_defaults
+from services.analytics import invalidate_analytics_cache
+from services.game_utils import new_game_title, system_defaults
 from services.api_helpers import success, error, job_reply
 from services.auth import login_required, editor_required, has_permission
 from routes.scraper import is_masked_sentinel
@@ -76,7 +76,6 @@ def _ensure_system_exists(folder, name=None):
 
 
 _PLATFORM_ID_FIELDS = ('steam_app_id', 'xbox_title_id', 'psn_npwr_id')
-_TRADE_MARKS = re.compile('[\u2122\u00ae\u00a9\u2120]')
 
 
 def _sent_id(value):
@@ -87,11 +86,11 @@ def _sent_id(value):
     return str(value).strip()
 
 
-def _new_game_title(name):
-    """(title, sort title) for a game a service names. A library sorts on its sort
-    title, so without one Final Fantasy X files before Final Fantasy IX until a scrape."""
-    title = _TRADE_MARKS.sub('', name or '').strip()
-    return title, generate_sort_title(title)
+def _sent_games():
+    """The list of games an import request sent, or [] for any other body."""
+    data = request.get_json(silent=True)
+    games = data.get('games') if isinstance(data, dict) else None
+    return games if isinstance(games, list) else []
 
 
 def _link_by_title(c, field, value, game_id):
@@ -257,8 +256,7 @@ def api_steam_fetch_library():
 @editor_required
 def api_steam_import():
     """Import selected Steam games into the library."""
-    data = request.get_json(silent=True) or {}
-    selected_games = data.get('games', [])
+    selected_games = _sent_games()
 
     if not selected_games:
         return error(_('No games selected'), 400)
@@ -288,9 +286,12 @@ def api_steam_import():
             existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
 
         for game in selected_games:
+            if not isinstance(game, dict):   # a malformed entry fails alone
+                failed += 1
+                continue
             try:
                 app_id = _sent_id(game.get('appid'))
-                title, sort_title = _new_game_title(game.get('name'))
+                title, sort_title = new_game_title(game.get('name'))
                 if not title or not app_id:
                     failed += 1
                     continue
@@ -334,6 +335,8 @@ def api_steam_import():
                 failed += 1
 
         conn.commit()
+        if imported:
+            invalidate_analytics_cache()
 
         logger.info(f"Steam Import complete: {imported} imported, {linked} linked, "
                     f"{skipped} skipped, {failed} failed")
@@ -562,8 +565,7 @@ def api_xbox_fetch_library():
 @editor_required
 def api_xbox_import():
     """Import selected Xbox games into the library."""
-    data = request.get_json(silent=True) or {}
-    selected_games = data.get('games', [])
+    selected_games = _sent_games()
 
     if not selected_games:
         return error(_('No games selected'), 400)
@@ -594,9 +596,12 @@ def api_xbox_import():
             existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
 
         for game in selected_games:
+            if not isinstance(game, dict):   # a malformed entry fails alone
+                failed += 1
+                continue
             try:
                 title_id = _sent_id(game.get('title_id'))
-                title, sort_title = _new_game_title(game.get('name'))
+                title, sort_title = new_game_title(game.get('name'))
                 platform = game.get('platform', 'xboxone')
                 if not title or not title_id:
                     failed += 1
@@ -647,6 +652,8 @@ def api_xbox_import():
                 failed += 1
 
         conn.commit()
+        if imported:
+            invalidate_analytics_cache()
 
         logger.info(f"Xbox Import complete: {imported} imported, {linked} linked, "
                     f"{skipped} skipped, {failed} failed")
@@ -927,8 +934,7 @@ def _build_psn_library_response(games_data, from_api=False):
 @editor_required
 def api_psn_import():
     """Import selected PSN games into the library."""
-    data = request.get_json(silent=True) or {}
-    selected_games = data.get('games', [])
+    selected_games = _sent_games()
 
     if not selected_games:
         return error(_('No games selected'), 400)
@@ -970,9 +976,12 @@ def api_psn_import():
             "AND linked_game_id IS NOT NULL", (g.user['id'],)).fetchall()}
 
         for game in selected_games:
+            if not isinstance(game, dict):   # a malformed entry fails alone
+                failed += 1
+                continue
             try:
                 npwr_id = _sent_id(game.get('npwr_id'))
-                title, sort_title = _new_game_title(game.get('name'))
+                title, sort_title = new_game_title(game.get('name'))
                 platform = game.get('platform', 'ps4')
                 if not title or not npwr_id:
                     failed += 1
@@ -1035,6 +1044,8 @@ def api_psn_import():
                 failed += 1
 
         conn.commit()
+        if imported:
+            invalidate_analytics_cache()
 
         logger.info(f"PSN Import complete: {imported} imported, {linked} linked, "
                     f"{skipped} skipped, {failed} failed")

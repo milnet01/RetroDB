@@ -242,6 +242,25 @@ _ARTICLE_AT_START_RE = re.compile(r'^(The|An|A)\s+(?![.\-])', re.IGNORECASE)
 _ARTICLE_AT_END_RE = re.compile(r'^(.+),\s*(The|An|A)$', re.IGNORECASE)
 
 
+# The trademark, registered, copyright and service-mark signs a store puts
+# in a title, stripped before an imported title is stored or compared.
+TRADEMARK_SIGNS = ('™', '®', '©', '℠')
+TRADEMARK_RE = re.compile('[' + ''.join(TRADEMARK_SIGNS) + ']')
+
+
+def strip_trademarks(text):
+    """The text without its trademark signs, trimmed."""
+    return TRADEMARK_RE.sub('', text or '').strip()
+
+
+def new_game_title(name):
+    """(title, sort title) for a game an import names. A library sorts on its
+    sort title, so without one Final Fantasy X files before Final Fantasy IX
+    until a scrape."""
+    title = strip_trademarks(name)
+    return title, generate_sort_title(title)
+
+
 def move_article_to_end(title):
     """Move a leading article to the end of the title.
 

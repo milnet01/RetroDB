@@ -15,12 +15,11 @@ import unicodedata
 from functools import lru_cache
 
 from services import rom_identity
-from services.game_utils import ARCADE_SET_FOLDERS
+from services.game_utils import (
+    ARCADE_SET_FOLDERS, TRADEMARK_RE as _TRADEMARK_RE, TRADEMARK_SIGNS as _TRADEMARK_CHARS)
 
-# Trademark / copyright glyphs stripped from titles before comparison.
-_TRADEMARK_CHARS = ('™', '®', '©', '℠')
-# Stripped before NFKD, which would turn ™ into the letters "TM" and ℠ into "SM".
-_TRADEMARK_RE = re.compile('[' + ''.join(_TRADEMARK_CHARS) + ']')
+# Trademark signs are stripped before NFKD, which would turn ™ into the
+# letters "TM" and ℠ into "SM".
 
 # Bracket glyphs flattened to empty (keeping the text inside).
 _BRACKET_CHARS = ('[', ']', '(', ')')

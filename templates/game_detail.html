@@ -390,7 +390,7 @@
             <p class="text-muted">{% if retrodb_play_minutes >= 60 %}{{ _('Played in RetroDB: %(hours)s h %(minutes)s min', hours=(retrodb_play_minutes // 60)|format_number, minutes=retrodb_play_minutes % 60) }}{% else %}{{ _('Played in RetroDB: %(minutes)s min', minutes=retrodb_play_minutes) }}{% endif %}</p>
             {% endif %}
             {% if steam_play %}
-            <p class="text-muted">{% if steam_play.minutes >= 60 %}{{ _('Played on Steam: %(hours)s h %(minutes)s min', hours=(steam_play.minutes // 60)|format_number, minutes=steam_play.minutes % 60) }}{% else %}{{ _('Played on Steam: %(minutes)s min', minutes=steam_play.minutes) }}{% endif %}{% if steam_play.last_played %} · {{ _('Last played: %(date)s', date=steam_play.last_played|timestamp_to_date) }}{% endif %}</p>
+            <p class="text-muted">{% if steam_play.minutes >= 60 %}{{ _('Played on Steam: %(hours)s h %(minutes)s min', hours=(steam_play.minutes // 60)|format_number, minutes=steam_play.minutes % 60) }}{% else %}{{ _('Played on Steam: %(minutes)s min', minutes=steam_play.minutes) }}{% endif %}{% if steam_play.last_played %} · {{ _('Last played: %(date)s', date=steam_play.last_played|tz('date')) }}{% endif %}</p>
             {% endif %}
 
             <!-- Achievements & Trophies Row -->

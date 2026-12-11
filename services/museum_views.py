@@ -36,12 +36,18 @@ def life_events(released, discontinued):
     return events
 
 
+def lead_maker(manufacturer):
+    """The first maker of a shared credit: 'NEC / Hudson Soft' is NEC's."""
+    return (manufacturer or '').split(' / ')[0].strip()
+
+
 def family_line(entries, entry):
     """The maker's systems of the same kind, oldest first; undated ones left out."""
     if not entry.get('manufacturer') or not entry.get('first_year'):
         return []
+    maker = lead_maker(entry['manufacturer'])
     line = [e for e in entries
-            if e.get('manufacturer') == entry['manufacturer']
+            if lead_maker(e.get('manufacturer')) == maker
             and e.get('system_type') == entry.get('system_type') and e.get('first_year')]
     return sorted(line, key=lambda e: (e['first_year'], e['name']))
 
@@ -148,7 +154,7 @@ def family_lines(entries):
     lines = {}
     for e in entries:
         if e.get('manufacturer') and e.get('first_year'):
-            lines.setdefault((e['manufacturer'], e['system_type']), []).append(e)
+            lines.setdefault((lead_maker(e['manufacturer']), e['system_type']), []).append(e)
     found = [(maker, kind, sorted(line, key=lambda e: (e['first_year'], e['name'])))
              for (maker, kind), line in lines.items() if len(line) > 1]
     return sorted(found, key=lambda f: (-len(f[2]), f[0], f[1]))

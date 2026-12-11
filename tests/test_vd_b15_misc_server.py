@@ -10,9 +10,9 @@ from tests._versions_util import vdb  # noqa: F401
 
 
 def test_service_mark_is_stripped_from_an_import_title():
-    from routes.platform_import import _TRADE_MARKS
+    from services.game_utils import strip_trademarks
     from services.achievement_linking import normalize_title_for_dedup
-    assert _TRADE_MARKS.sub('', 'Game\u2120') == 'Game'
+    assert strip_trademarks('Game\u2120') == 'Game'
     assert normalize_title_for_dedup('Game\u2120') == normalize_title_for_dedup('Game')
 
 

@@ -82,7 +82,9 @@ def test_the_museum_keeps_the_photo_when_the_helper_fails(monkeypatch):
         def remove(self, _data):
             raise RuntimeError('helper ended')
     monkeypatch.setattr(rembg_worker, 'get', lambda: Broken())
-    assert museum._remove_background(PHOTO) == PHOTO
+    # None, not the photo: the caller keeps the photo and says nothing was
+    # removed (PASS-59-398, A15#5).
+    assert museum._remove_background(PHOTO) is None
 
 
 def test_the_museum_never_loads_rembg_itself(monkeypatch):

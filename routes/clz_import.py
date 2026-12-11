@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 import config
 from services.analytics import invalidate_analytics_cache
 from services.database import get_db, query, execute
-from services.game_utils import system_defaults
+from services.game_utils import new_game_title, system_defaults
 from services.normalization import normalize_genre
 from services.system_catalog import SYSTEM_NAME_MAP
 from flask import g
@@ -555,15 +555,18 @@ def _create_system(folder):
 @handle_api_errors
 def api_clz_import():
     """Import selected games from CLZ"""
-    data = request.get_json()
-    games = data.get('games', [])
+    data = request.get_json(silent=True)
+    games = data.get('games') if isinstance(data, dict) else None
+    games = games if isinstance(games, list) else []
 
     if not games:
         return error(_('No games to import'), code=400)
 
     imported = 0
     skipped = 0
-    failed = 0
+    # A malformed entry fails alone.
+    failed = sum(1 for game in games if not isinstance(game, dict))
+    games = [game for game in games if isinstance(game, dict)]
 
     # A system the preview named as new is created now, for an admin only.
     is_admin = bool(g.user and g.user.get('role') == 'admin')
@@ -600,14 +603,16 @@ def api_clz_import():
 
         for game in games:
             try:
+                # The same title and sort title the Steam, Xbox and PSN imports give.
+                title, sort_title = new_game_title(game['title'])
                 # Check if game already exists (normalized matching)
-                if (normalize_title(game['title']), game['system_id']) in existing_norm:
+                if (normalize_title(title), game['system_id']) in existing_norm:
                     skipped += 1
                     continue
 
                 # Generate a placeholder ROM path (CLZ games don't have ROMs)
                 system_folder = game.get('system_folder', 'unknown')
-                safe_title = re.sub(r'[<>:"/\\|?*]', '', game['title'])
+                safe_title = re.sub(r'[<>:"/\\|?*]', '', title)
                 rom_path = f"clz_import/{system_folder}/{safe_title}"
 
                 release_date = clz_release_date(game.get('release_date'))
@@ -615,12 +620,13 @@ def api_clz_import():
                 # Insert the game
                 c.execute("""
                     INSERT INTO games (
-                        title, system_id, rom_path, scraped,
+                        title, sort_title, system_id, rom_path, scraped,
                         publisher, developer, genre, release_date,
                         clz_title, created_at
-                    ) VALUES (?, ?, ?, 0, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?)
                 """, (
-                    game['title'],
+                    title,
+                    sort_title,
                     game['system_id'],
                     rom_path,
                     game.get('publisher', ''),
@@ -633,7 +639,7 @@ def api_clz_import():
 
                 imported += 1
                 # Track newly imported game to prevent batch duplicates
-                existing_norm.add((normalize_title(game['title']), game['system_id']))
+                existing_norm.add((normalize_title(title), game['system_id']))
 
             except Exception as e:
                 logger.error(f"CLZ Import: Failed to import '{game.get('title')}': {e}")

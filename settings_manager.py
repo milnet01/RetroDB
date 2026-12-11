@@ -5,6 +5,7 @@
 # API keys are stored separately in data/scraper_settings.json.
 # ================================================================================
 
+import copy
 import os
 import json
 import logging
@@ -210,13 +211,13 @@ def load_settings():
             try:
                 current_mtime = os.path.getmtime(SETTINGS_FILE) if os.path.exists(SETTINGS_FILE) else None
                 if current_mtime == _settings_cache_mtime:
-                    # Cache is still valid
-                    return _settings_cache.copy()
+                    # Cache is still valid. A deep copy, so a caller changing a
+                    # nested setting cannot change it for everyone.
+                    return copy.deepcopy(_settings_cache)
             except OSError:
                 pass
         
         # Need to load from disk - start with deep copy of defaults
-        import copy
         settings = copy.deepcopy(DEFAULT_SETTINGS)
         
         if os.path.exists(SETTINGS_FILE):
@@ -243,7 +244,6 @@ def load_settings():
                 _settings_read_failed = True
         else:
             # No file exists, cache the defaults
-            import copy
             _settings_cache = copy.deepcopy(settings)
             _settings_cache_mtime = None
             _settings_read_failed = False

@@ -392,11 +392,8 @@ async function loadSystemControllersTable() {
         const letterMap = new Set();
         sortedSystems.forEach(system => {
             const firstChar = system.name.charAt(0).toUpperCase();
-            if (/[A-Z]/.test(firstChar)) {
-                letterMap.add(firstChar);
-            } else if (/[0-9]/.test(firstChar)) {
-                letterMap.add('#');
-            }
+            // The cards' own rule: anything not A-Z goes under '#'.
+            letterMap.add(/[A-Z]/.test(firstChar) ? firstChar : '#');
         });
         
         // Build cards for each system
