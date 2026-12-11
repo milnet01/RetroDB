@@ -9493,7 +9493,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-625] **Picture and 3D box edge-case bugs are fixed (bug, LOW).**
+- ✅ [PASS-59-625] **Picture and 3D box edge-case bugs are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16-C01, L16-C02, L16-C04, L17-C02, L17-C03
@@ -9503,6 +9503,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 26 (f38f0934), 2026-12-11. A fixed-input upscale
+  model gets no tile padding; a controller picture's cropped margin is
+  saved inside the size band; a failed custom model address is not
+  swapped for the default, the upscale uses Lanczos (user's decision,
+  2026-12-11); a year-only 1997 date does not give a two-disc PAL PS1
+  game the Multiway case; an unknown platform name and a one-part serial
+  shrink to fit the spine.
   **Layman:** Transparent margins are not saved, a failed custom model installs the default, year-only dates pick the wrong case, long names overflow the spine.
   Kind: fix.
   Source: review 2026-12-07.
