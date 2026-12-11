@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=722 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=723 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6016,7 +6016,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-394] **Picture upscaling and background removal stay within memory (bug, MEDIUM).**
+- ✅ [PASS-59-394] **Picture upscaling and background removal stay within memory (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A05#2, PF04#3, A05#3, PF04#4
@@ -6026,6 +6026,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. The 4x upscale canvas
+  is uint8 and an output past 64 MP uses Lanczos; the rembg helper uses
+  the server pixel cap; a museum cut-out is enlarged with Lanczos so the
+  upscale helper is not loaded beside rembg (user's decision, 2026-12-11).
   **Layman:** One huge or very stretched picture can use up the computer's memory while it is being enlarged or having its background removed.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6045,7 +6049,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-396] **Library page, delete and cleanup stay fast on big libraries (performance, MEDIUM).**
+- ✅ [PASS-59-396] **Library page, delete and cleanup stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF04#7, PF04#10, PF04#11, PF04#12
@@ -6053,11 +6057,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. A delete or merge
+  reads only rows that may name its files (names_still_used). PF04#7 and
+  PF04#11 were already fixed by PASS-59-376 and PASS-59-676. PF04#12
+  dismissed: the page after a save shows the box, so it is built first.
   **Layman:** Several everyday actions read the whole library or whole folders each time.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-397] **3D boxes keep your case choice, update with region and survive bad box files (bug, MEDIUM).**
+- ✅ [PASS-59-397] **3D boxes keep your case choice, update with region and survive bad box files (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A15#2, A15#8, A15#10, A15#11, A15#13
@@ -6066,6 +6074,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. A hand- or rule-picked
+  case is kept; a region change rebuilds; a full wrap is always split;
+  cut3d works at twice the face height; bad box files and unencodable
+  faces give a clear refusal.
   **Layman:** The 3D box builder overrides a case you picked and misses a few updates and bad inputs.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6491,7 +6503,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-423] **PS1 boxes show discs and the box open button behaves (bug, MEDIUM).**
+- ✅ [PASS-59-423] **PS1 boxes show discs and the box open button behaves (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B03#1, B03#8
@@ -6499,6 +6511,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. PS1 Multiway and
+  Maxibox cases draw discs; Close mid-opening shuts, Home mid-move
+  finishes the move (walked in headless Chrome).
   **Layman:** Multi-disc PS1 cases show a cartridge, and Close mid-animation keeps opening.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -7012,7 +7027,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-455] **3D model viewer recovers from overlapping loads, failed builds and lost graphics (bug, LOW).**
+- ✅ [PASS-59-455] **3D model viewer recovers from overlapping loads, failed builds and lost graphics (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B03#9, B03#10, B03#11
@@ -7020,6 +7035,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. A failed model build
+  frees what it made; both viewers restore after a lost WebGL context
+  (box viewer walked in headless Chrome; hardware model not walked).
+  B03#9 was already fixed by PASS-59-399.
   **Layman:** Rare viewer slips leak memory or stay blank.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -8364,7 +8383,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-548] **Resetting or clearing games keeps arcade titles, removes media, and runs as one step; bonus-disc sweep respects existing discs (bug, MEDIUM).**
+- ✅ [PASS-59-548] **Resetting or clearing games keeps arcade titles, removes media, and runs as one step; bonus-disc sweep respects existing discs (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-C01, L05-C02, L14-C02, L14-C03, L14-C04
@@ -8373,6 +8392,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 25 (4ebb6a69), 2026-12-11. Reset keeps and locks
+  an arcade title; Clean Missing ROMs and Clear CLZ Imports delete media
+  and refresh filters; the CLZ clear is one transaction; auto-link skips
+  a game with its own discs and matches en dashes.
   **Layman:** Clearing data can turn MAME titles into set names, leave orphan files, or half-apply.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10907,6 +10930,17 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Once the player keeps its own copy of a folder, new files you put in your own RetroArch folder are not seen by the player until that copy is rebuilt.
   Kind: investigate.
   Source: Batch 24 cold review, 2026-12-11.
+
+- 📋 [PASS-59-723] **A job toast covers the 3D box zoom view's Open button.**
+  On the game page, with the box zoomed (openBoxartZoom, #boxViewer),
+  the unified toast container (#unifiedToastContainer, a bulk scrape
+  outcome toast) sits over the "Open the box" button at 1400x900, so a
+  click lands on the toast. Seen in the Batch 25 headless walk on a
+  :5001 scratch copy. Check the zoom modal and toast stacking, and the
+  same for the screenshot viewer.
+  **Layman:** A finished-job message can sit on top of the Open the box button when you zoom into a game's 3D box, so the click hits the message instead.
+  Kind: fix.
+  Source: Batch 25 browser walk, 2026-12-11.
 
 ## Desktop milestone 1 — browse and play
 
