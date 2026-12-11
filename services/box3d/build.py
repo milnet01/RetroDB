@@ -145,7 +145,7 @@ def case_for_game(folder, region, packaging=None, front_aspect=None, released=No
         case = cases.CASE_TYPES[dated[2]]
     if (platform, region) == ('PS1', 'PAL') and case is not None and case.layout == 'jewel' and (
             discs >= 3 or (discs == 2 and released
-                           and released[:7] <= _MULTIWAY_TWO_DISCS_UNTIL)):
+                           and _released_within(released, '0000-01', _MULTIWAY_TWO_DISCS_UNTIL))):
         case = cases.CASE_TYPES[_MULTIWAY]
     words = (edition or '').casefold()
     for p, r, marker, name in _EDITION_CASES:

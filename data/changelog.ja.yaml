@@ -983,6 +983,9 @@
   - type: fix
     label: "3D モデルとボックスのビューアーは、グラフィックドライバーの再起動後に回復し、読み込みに失敗したモデルがグラフィックメモリを使ったままにしなくなりました"
     en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
+  - type: fix
+    label: "コントローラーと本体の画像は、すでに適切なサイズでも透明な余白が切り取られるようになりました。AIによる画像の拡大は固定タイルサイズのモデルでも動作し、ダウンロードに失敗したカスタムモデルが標準モデルに置き換えられることはなくなりました。発売日が1997年とだけ記された2枚組のPAL版PS1ゲームには正しいケースが使われ、長い機種名やシリアル番号も3Dボックスの背からはみ出さなくなりました"
+    en: "Controller and console pictures lose their see-through border even when already the right size. AI picture enlarging works with fixed-size models, and a custom model that fails to download is no longer swapped for the standard one. A PAL PS1 two-disc game dated only 1997 gets the right case, and long platform names and serials stay on a 3D box's spine"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

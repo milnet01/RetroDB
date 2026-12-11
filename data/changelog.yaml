@@ -657,6 +657,8 @@
     label: "Resetting a MAME arcade game keeps its real title instead of the set name. Removing missing ROMs or clearing CLZ imports now deletes their pictures too and updates the library's filters, and the CLZ clear happens all at once or not at all. Auto-link no longer marks a game that has bonus discs of its own as a bonus disc, and finds parent games whose names use a long dash"
   - type: fix
     label: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
+  - type: fix
+    label: "Controller and console pictures lose their see-through border even when already the right size. AI picture enlarging works with fixed-size models, and a custom model that fails to download is no longer swapped for the standard one. A PAL PS1 two-disc game dated only 1997 gets the right case, and long platform names and serials stay on a 3D box's spine"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

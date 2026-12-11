@@ -142,7 +142,10 @@ _MODEL_DIGESTS = {
 def _download_model(url, dest):
     """Download the ONNX model file from a URL to dest path.
 
-    Tries the given URL first, then falls back to alternate mirrors.
+    Tries the given URL first; a default model falls back to the other
+    default mirrors. A custom model address never falls back: a model chosen
+    by hand is not swapped for another (PASS-59-625), so the caller resizes
+    plainly until that address works.
     Uses a browser-like User-Agent since some hosts block default urllib.
 
     Pass 41.14.B — every URL is run through `services.ssrf.validate_
@@ -162,7 +165,7 @@ def _download_model(url, dest):
     from urllib.parse import urlparse as _urlparse
     os.makedirs(os.path.dirname(dest), exist_ok=True)
 
-    urls_to_try = [url] + [u for u in _MODEL_URLS if u != url]
+    urls_to_try = [url] + ([u for u in _MODEL_URLS if u != url] if url in _MODEL_URLS else [])
     last_err = None
     dest_dir = os.path.dirname(dest) or '.'
 
@@ -248,6 +251,10 @@ class _OnnxUpscaler:
         self._fixed_input = (len(shape) == 4
                              and isinstance(shape[2], int)
                              and isinstance(shape[3], int))
+        # A fixed-input model takes exactly tile x tile, so overlap padding
+        # would make a tile too big for it (PASS-59-625).
+        if self._fixed_input:
+            self._tile_pad = 0
 
     def enhance(self, img_np, outscale=4):
         """Upscale a numpy RGB uint8 image by 4x using tiled inference.
@@ -991,9 +998,11 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
         # 10k boxart doesn't leak one file descriptor per cropped/resized image
         # (the Pass 32.9 FD-exhaustion regression — only the final img was
         # closed in `finally`, every intermediate reassignment leaked).
+        cropped_margins = False
         if image_type in ('controllers', 'hardware') and img.mode == 'RGBA':
             bbox = img.getbbox()
-            if bbox:
+            if bbox and bbox != (0, 0, *img.size):
+                cropped_margins = True
                 cropped = img.crop(bbox)
                 img.close()
                 img = cropped
@@ -1008,6 +1017,10 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
         # Check threshold band
         ratio = current / target
         if config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
+            # Already the right size, but a cropped margin is still saved
+            # (PASS-59-625).
+            if cropped_margins and (still_wanted is None or still_wanted()):
+                _save_image(img, path, still_wanted)
             return
 
         # _upscale_image / _downscale_image always return a NEW PIL image and

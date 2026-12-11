@@ -241,7 +241,8 @@ def _render_brand_strip(
         # Fallback: just render the platform name
         font, _, _ = _fit_text(platform, max_width=strip_height - 4,
                                max_height=max_thickness, bold=True)
-        txt_img = _render_rotated_text(platform, font, text_color)
+        txt_img = _shrink_to_height(
+            _render_rotated_text(platform, font, text_color), strip_height)
         x = (strip_width - txt_img.width) // 2
         y = (strip_height - txt_img.height) // 2
         strip.paste(txt_img, (x, y), txt_img)
@@ -420,7 +421,8 @@ def generate_spine(
                 max_height=int(max_text_thickness * 0.35),
                 bold=True,
             )
-            serial_img = _render_rotated_text(serial, serial_font, serial_rgba)
+            serial_img = _shrink_to_height(
+                _render_rotated_text(serial, serial_font, serial_rgba), serial_zone_h)
             sx = (spine_width - serial_img.width) // 2
             sy = spine_height - serial_zone_h + (serial_zone_h - serial_img.height) // 2
             spine.paste(serial_img, (sx, sy), serial_img)

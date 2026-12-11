@@ -983,6 +983,9 @@
   - type: fix
     label: "3D 模型和盒子檢視器在顯示卡驅動程式重新啟動後會恢復，載入失敗的模型不再佔用顯示記憶體"
     en: "The 3D model and box viewers recover after the graphics driver resets, and a model that fails to load no longer leaves graphics memory in use"
+  - type: fix
+    label: "控制器和主機圖片即使尺寸已經合適，也會裁掉透明邊緣。AI 放大圖片現在支援固定圖塊尺寸的模型，下載失敗的自訂模型也不再被替換為標準模型。日期只寫 1997 年的 PAL 版 PS1 雙碟遊戲會得到正確的盒子，過長的平台名稱和序號也不再超出 3D 盒子的書背"
+    en: "Controller and console pictures lose their see-through border even when already the right size. AI picture enlarging works with fixed-size models, and a custom model that fails to download is no longer swapped for the standard one. A PAL PS1 two-disc game dated only 1997 gets the right case, and long platform names and serials stay on a 3D box's spine"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

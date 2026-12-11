@@ -36,7 +36,8 @@ The pipeline is fill-only in the same sense scrapers are: per-image
 work is idempotent, format normalization is a no-op when bytes already
 match, variants are regenerated unconditionally so they stay in sync
 with the primary, and standardized images that already sit in the
-80%–120% target band are skipped.
+80%–120% target band are not resized; a controller or hardware picture
+there is still saved without its transparent margin (PASS-59-625).
 
 ---
 
@@ -189,7 +190,9 @@ logs its own errors so a finalize failure never fails the download
 **Download source**: `REALESRGAN_MODEL_URL` (default
 `https://huggingface.co/AXERA-TECH/Real-ESRGAN/resolve/main/onnx/realesrgan-x4.onnx`).
 `_MODEL_URLS` carries a hardcoded fallback list of HuggingFace mirrors, tried
-after the configured URL. The Xenova mirror left the list on 2026-10-17: it
+after the configured URL when that is one of them. A custom address that
+fails is never swapped for a default model: the upscale falls back to
+Lanczos (PASS-59-625). The Xenova mirror left the list on 2026-10-17: it
 answers 401 (PASS-59-101).
 A file from a default address must match the SHA-256 Hugging Face publishes
 for it (`_MODEL_DIGESTS`), or it is not saved; a cached default model of the
@@ -234,7 +237,8 @@ lands (PASS-59-394).
 
 **Tile size** auto-detects from the model's expected input shape — some
 ONNX variants have fixed 64×64 input dims, others accept dynamic
-shapes. Default `REALESRGAN_TILE_SIZE=256`; padding mode reflect-pads
+shapes. A fixed-input model's tiles get no overlap padding, which would
+make them too big for it (PASS-59-625). Default `REALESRGAN_TILE_SIZE=256`; padding mode reflect-pads
 the source so dimensions divide evenly.
 
 **Helper process (PASS-59-269)**: the server never loads onnxruntime or
