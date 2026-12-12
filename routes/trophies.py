@@ -303,29 +303,64 @@ def _title_plus_subtitle(title, rows):
     return hit['ID'] if hit else None
 
 
+class _PsnLinkIndex:
+    """(id, folder, raw title) rows as the full sync matches them, looked up
+    by cleaned title and by system. Built once per sync, so a trophy title
+    does not rescan every PlayStation game (PASS-59-390)."""
+
+    def __init__(self, games):
+        self.own_exact = {}    # (folder, clean title) -> first game id
+        self.any_exact = {}    # clean title -> first game id
+        self.own_pairs = {}    # folder -> [(id, raw title)]
+        self.all_pairs = []
+        for game_id, folder, title in games:
+            clean = _clean_title_for_matching(title)
+            self.own_exact.setdefault((folder, clean), game_id)
+            self.any_exact.setdefault(clean, game_id)
+            self.own_pairs.setdefault(folder, []).append((game_id, title))
+            self.all_pairs.append((game_id, title))
+
+
 def _psn_link_candidates(games):
-    """(id, folder, raw title) rows as the full sync matches them: each
-    title cleaned once, not once per trophy title."""
-    return [(game_id, folder, title, _clean_title_for_matching(title))
-            for game_id, folder, title in games]
+    """The lookup index the full sync matches PSN titles against."""
+    return _PsnLinkIndex(games)
 
 
-def _psn_link_for(trophy_title, folder, games):
+def _psn_link_for(trophy_title, folder, index):
     """The game a PSN title links to: the same title on its own system,
     then anywhere, then a numbered title plus a subtitle; else None."""
     clean = _clean_title_for_matching(trophy_title)
     if not clean:
         return None
-    own = [row for row in games if row[1] == folder]
-    for pool in (own, games):
-        for game_id, _folder, _title, db_clean in pool:
-            if db_clean == clean:
-                return game_id
-    for pool in (own, games):
-        hit = _title_plus_subtitle(trophy_title, [(row[0], row[2]) for row in pool])
+    hit = index.own_exact.get((folder, clean)) or index.any_exact.get(clean)
+    if hit:
+        return hit
+    for pairs in (index.own_pairs.get(folder, []), index.all_pairs):
+        hit = _title_plus_subtitle(trophy_title, pairs)
         if hit:
             return hit
     return None
+
+
+_ICON_WORKERS = 4
+
+
+def _download_trophy_icons(npwr_id, icons):
+    """Download (icon url, trophy id) pairs a few at a time rather than one
+    after another (PASS-59-389). The downloader keeps its own checks."""
+    if not icons:
+        return
+    from concurrent.futures import ThreadPoolExecutor
+
+    def _one(job):
+        icon_url, trophy_id = job
+        try:
+            download_psn_trophy_image(npwr_id, icon_url, trophy_id=trophy_id)
+        except Exception as e:
+            logger.warning(f"Could not download trophy icon {trophy_id} for {npwr_id}: {e}")
+
+    with ThreadPoolExecutor(max_workers=_ICON_WORKERS) as pool:
+        list(pool.map(_one, icons))
 
 
 def calculate_rarity_class(rarity):
@@ -1274,7 +1309,7 @@ def _run_psn_full_sync(psnawp, user_id):
                 WHERE s.folder IN ('ps3', 'ps4', 'ps5', 'psvita', 'psx', 'ps2')
             """).fetchall()
 
-            # Each title is cleaned once here, not once per trophy title.
+            # Each title is cleaned and indexed once, not once per trophy title.
             all_ps_games = _psn_link_candidates(
                 [(row['id'], row['folder'], row['title']) for row in all_ps_games])
 
@@ -1487,6 +1522,7 @@ def api_psn_sync_game(npwr_id):
             # Rows are written in one batch after the loop: one commit per
             # trophy made a 100-trophy game 100 separate transactions.
             trophy_rows = []
+            icon_jobs = []
             for trophy in trophies:
                 try:
                     # Extract trophy data
@@ -1532,9 +1568,9 @@ def api_psn_sync_game(npwr_id):
                     
                     trophy_icon = getattr(trophy, 'trophy_icon_url', None)
 
-                    # Download trophy icon locally
+                    # Trophy icons are downloaded together after this loop.
                     if trophy_icon:
-                        download_psn_trophy_image(npwr_id, trophy_icon, trophy_id=trophy_id)
+                        icon_jobs.append((trophy_icon, trophy_id))
 
                     # Earned status - check multiple possible attributes
                     earned = getattr(trophy, 'earned', None)
@@ -1588,6 +1624,8 @@ def api_psn_sync_game(npwr_id):
                     logger.warning(f"Error syncing trophy: {te}")
                     continue
             
+            _download_trophy_icons(npwr_id, icon_jobs)
+
             if trophy_rows:
                 execute_many("""
                         INSERT INTO psn_trophies (

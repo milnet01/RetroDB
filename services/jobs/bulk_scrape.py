@@ -10,6 +10,7 @@ import threading
 import time
 import sqlite3
 import logging
+import config
 from collections import deque
 from datetime import datetime, timezone
 
@@ -74,10 +75,13 @@ OUTCOME_REASONS = ('not_found', 'cooldown', 'nothing_new', 'all_filled', 'no_res
                    'no_match', 'source_limit', 'no_updates', 'no_source', 'error')
 
 
-def _outcomes_sql(sql, params=(), fetch=False):
-    conn = None
+def _outcomes_sql(sql, params=(), fetch=False, conn=None):
+    """Run one statement on the outcome table. A caller that already holds a
+    connection passes it (PASS-59-391); otherwise one is opened and closed."""
+    own = conn is None
     try:
-        conn = _get_conn()
+        if own:
+            conn = _get_conn()
         cursor = conn.execute(sql, params)
         rows = cursor.fetchall() if fetch else None
         conn.commit()
@@ -87,16 +91,31 @@ def _outcomes_sql(sql, params=(), fetch=False):
         logger.warning(f"Bulk scrape outcome list: {e}")
         return [] if fetch else None
     finally:
-        if conn:
+        if own and conn:
             conn.close()
+
+
+# The counts the status poll reads, kept until the list changes, so a poll
+# every 2 s per open tab costs no connection (PASS-59-391). Keyed by database
+# file: a different file is a different list. A game merge, delete or backup
+# restore changes the table without record_outcome, so a count is also
+# re-read once it is SUMMARY_MAX_AGE seconds old.
+SUMMARY_MAX_AGE = 30
+_summary_cache = None
+
+
+def _drop_summary_cache():
+    global _summary_cache
+    _summary_cache = None
 
 
 def clear_outcomes():
     """Empty the list: a fresh bulk scrape is starting."""
     _outcomes_sql("DELETE FROM bulk_scrape_outcomes")
+    _drop_summary_cache()
 
 
-def record_outcome(job_id, game_id, title, outcome, reason, detail=None):
+def record_outcome(job_id, game_id, title, outcome, reason, detail=None, conn=None):
     """Note one failed or skipped game and why. The detail is redacted: it
     is often an exception's text, and viewers can read it (PASS-59-362)."""
     from services.log_redactor import redact
@@ -106,7 +125,8 @@ def record_outcome(job_id, game_id, title, outcome, reason, detail=None):
         "INSERT INTO bulk_scrape_outcomes (job_id, game_id, title, outcome, reason, detail, created_at)"
         " VALUES (?, ?, ?, ?, ?, ?, ?)",
         (job_id, game_id, title, outcome, reason, (detail or '')[:300] or None,
-         datetime.now(timezone.utc).isoformat()))
+         datetime.now(timezone.utc).isoformat()), conn=conn)
+    _drop_summary_cache()
 
 
 def list_outcomes():
@@ -119,13 +139,21 @@ def list_outcomes():
 
 def outcome_summary():
     """Counts, and the id of the job that began the list (a card's dismiss key)."""
+    global _summary_cache
+    cached = _summary_cache
+    if (cached is not None and cached[0] == config.DB_PATH
+            and time.monotonic() - cached[2] < SUMMARY_MAX_AGE):
+        return dict(cached[1])
     rows = _outcomes_sql(
         "SELECT (SELECT job_id FROM bulk_scrape_outcomes ORDER BY id LIMIT 1) AS job_id,"
         " SUM(outcome = 'failed') AS failed, SUM(outcome = 'skipped') AS skipped"
         " FROM bulk_scrape_outcomes", fetch=True)
     row = dict(rows[0]) if rows else {}
-    return {'job_id': row.get('job_id'), 'failed': row.get('failed') or 0,
-            'skipped': row.get('skipped') or 0}
+    summary = {'job_id': row.get('job_id'), 'failed': row.get('failed') or 0,
+               'skipped': row.get('skipped') or 0}
+    if rows:  # an unreadable table (rows == []) is not cached
+        _summary_cache = (config.DB_PATH, summary, time.monotonic())
+    return dict(summary)
 
 
 def _extract_year_from_result(result):
@@ -220,11 +248,13 @@ class BulkScrapeJob:
                 conn.close()
 
     @staticmethod
-    def _stamp_bulk_scraped(game_id):
-        """Update last_bulk_scraped timestamp for a game"""
-        conn = None
+    def _stamp_bulk_scraped(game_id, conn=None):
+        """Update last_bulk_scraped timestamp for a game. A caller holding a
+        connection passes it, so a run of skipped games opens none (PASS-59-391)."""
+        own = conn is None
         try:
-            conn = _get_conn()
+            if own:
+                conn = _get_conn()
             conn.execute(
                 "UPDATE games SET last_bulk_scraped = ? WHERE id = ?",
                 (datetime.now(timezone.utc).isoformat(), game_id)
@@ -233,7 +263,7 @@ class BulkScrapeJob:
         except Exception:
             pass  # Non-critical — don't let timestamp failures break the scrape
         finally:
-            if conn:
+            if own and conn:
                 conn.close()
 
     def _no_match_counter(self, game_id, enabled):
@@ -923,7 +953,14 @@ class BulkScrapeJob:
             if reason:  # a failed or skipped game goes on the list (PASS-59-338)
                 record_outcome(_job_id, game_id, title,
                                'failed' if field == 'failed_count' else 'skipped',
-                               reason, detail)
+                               reason, detail, conn=_progress_conn)
+
+        def _stamp(game_id):
+            # The worker's own connection, not a new one per game.
+            if _progress_conn is not None:
+                self._stamp_bulk_scraped(game_id, _progress_conn)
+            else:
+                self._stamp_bulk_scraped(game_id)
 
         def _no_match(game_id, title, reason):
             # A source at its limit turns "nothing found" into a skip.
@@ -1098,7 +1135,7 @@ class BulkScrapeJob:
                         missing = missing_fields(game_dict)
                         if not missing:
                             logger.info(f"Skipping {title} - all metadata fields populated")
-                            self._stamp_bulk_scraped(game_id)
+                            _stamp(game_id)
                             _count('skipped_count', game_id, 'all_filled', title)
                             continue
                         days = nothing_new_days(game_dict)
@@ -1218,11 +1255,11 @@ class BulkScrapeJob:
                             filled = len(result.get('filled_fields', []))
                             sources_used = ', '.join(result.get('sources_used', []))
                             logger.info(f"Updated {title} with {filled} fields from {sources_used}")
-                            self._stamp_bulk_scraped(game_id)
+                            _stamp(game_id)
                             _count('success_count', game_id)
                         else:
                             logger.info(f"No updates for {title}")
-                            self._stamp_bulk_scraped(game_id)
+                            _stamp(game_id)
                             _count('skipped_count', game_id,
                                    'no_source' if result.get('no_source') else 'no_updates', title)
                     else:

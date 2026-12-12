@@ -303,23 +303,61 @@ def cut_out(path):
     return True
 
 
+def tried_dir():
+    return os.path.join(scans_dir(), 'cutout_tried')
+
+
+def _version_of(path):
+    """What tells one version of a scan file from another."""
+    st = os.stat(path)
+    return f'{st.st_size}:{st.st_mtime_ns}'
+
+
+def _cut_out_tried(name, path):
+    """Whether this version of the scan was already looked at: a marker file
+    beside the scans holds its size and time, so a picture with no plain
+    backdrop is not decoded again on every run (PASS-59-395)."""
+    try:
+        with open(os.path.join(tried_dir(), name), encoding='ascii') as marker:
+            return marker.read() == _version_of(path)
+    except (OSError, ValueError):
+        return False
+
+
+def _mark_cut_out_tried(name, path):
+    marker = os.path.join(tried_dir(), name)
+    try:
+        if os.path.islink(tried_dir()) or os.path.islink(marker):
+            return
+        os.makedirs(tried_dir(), exist_ok=True)
+        with open(marker, 'w', encoding='ascii') as out:
+            out.write(_version_of(path))
+    except OSError as e:
+        logger.debug(f'Could not note box scan {name!r} as tried: {e}')
+
+
 def cut_out_stored(value):
     """Cut out every disc or cartridge picture a stored record names, passing
-    over one whose corner is already see-through. Returns how many files
-    changed."""
+    over one whose corner is already see-through and one already tried in its
+    current version. Returns how many files changed."""
     from PIL import Image
     changed = 0
     for name in _files(value):
         path = _scan_path(name)
         if not (is_media_name(name) and path and os.path.isfile(path)):
             continue
+        readable = True
         try:
             with Image.open(path) as image:
                 if image.mode == 'RGBA' and image.getpixel((0, 0))[3] == 0:
                     continue
         except Exception:  # noqa: BLE001 - cut_out logs an unreadable picture
-            pass
+            readable = False
+        if readable and _cut_out_tried(name, path):
+            continue
         changed += cut_out(path)
+        if readable and os.path.isfile(path):
+            _mark_cut_out_tried(name, path)
     return changed
 
 
@@ -340,7 +378,8 @@ def _delete_files(names):
             logger.warning(f'Box scan {name!r} not deleted: outside {scans_dir()} or a symlink')
             continue
         # The strip's small copy goes with its scan (PASS-59-399).
-        for target in (path, os.path.join(thumbs_dir(), os.path.basename(path))):
+        for target in (path, os.path.join(thumbs_dir(), os.path.basename(path)),
+                       os.path.join(tried_dir(), os.path.basename(path))):
             try:
                 os.remove(target)
             except FileNotFoundError:

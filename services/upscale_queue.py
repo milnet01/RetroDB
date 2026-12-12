@@ -145,6 +145,29 @@ def _identity(path):
     return (st.st_ino, st.st_size, st.st_mtime_ns)
 
 
+def _variants_missing(path, image_type):
+    """Whether a small copy of this picture is absent or older than it."""
+    from services.image_utils import _RESPONSIVE_VARIANTS, _variant_path
+    try:
+        sizes = _RESPONSIVE_VARIANTS.get(image_type)
+        if not sizes:
+            return False
+        from PIL import Image
+        source = os.path.getmtime(path)
+        with Image.open(path) as opened:
+            source_width = opened.size[0]
+        for suffix, width in sizes:
+            variant = _variant_path(path, suffix)
+            wanted = source_width > width   # a source not wider gets no variant
+            if wanted != os.path.exists(variant):
+                return True                 # missing, or one to prune
+            if wanted and os.path.getmtime(variant) < source:
+                return True
+    except Exception:  # noqa: BLE001 - when unsure, rebuild
+        return True
+    return False
+
+
 def process_game(game_id, queued_at):
     """Standardize every image `game_id` names, then drop its row unless a
     newer scrape listed the game again meanwhile. An image the game stops
@@ -164,7 +187,10 @@ def process_game(game_id, queued_at):
             try:
                 standardize_downloaded_image(path, image_type, still_wanted)
                 # Variants follow whatever file is there now, ours or newer.
-                if _still_named(conn, game_id, path):
+                # Rebuilt only when the file changed or a variant is missing
+                # (PASS-59-395): else two resize passes per cover, for nothing.
+                if _still_named(conn, game_id, path) and (
+                        _identity(path) != seen or _variants_missing(path, image_type)):
                     _make_responsive_variants(path, image_type)
             except Exception as e:
                 logger.warning(f"Upscale queue: {path} failed: {e}")

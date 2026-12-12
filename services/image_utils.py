@@ -454,6 +454,21 @@ def _gpu_fallback_warning(requested, active):
     )
 
 
+# The upscaler uses at most this many CPU threads, so a game being played
+# beside a big scrape keeps its cores (PASS-59-395). Half the machine.
+UPSCALE_MAX_THREADS = max(1, (os.cpu_count() or 2) // 2)
+
+
+def _session_options(ort):
+    """onnxruntime options with the thread count capped."""
+    if not hasattr(ort, 'SessionOptions'):
+        return None
+    options = ort.SessionOptions()
+    options.intra_op_num_threads = UPSCALE_MAX_THREADS
+    options.inter_op_num_threads = 1
+    return options
+
+
 def _init_upscaler(allow_gpu=True):
     """Initialize the ONNX upscaler session with the specified provider strategy."""
     global _upscaler
@@ -498,7 +513,8 @@ def _init_upscaler(allow_gpu=True):
                 logger.warning("ROCm provider available but /dev/kfd not accessible (add user to 'render' group)")
         providers.append('CPUExecutionProvider')
 
-        session = ort.InferenceSession(model_path, providers=providers)
+        session = ort.InferenceSession(model_path, sess_options=_session_options(ort),
+                                       providers=providers)
         active = session.get_providers()
 
         # Surface a silent GPU->CPU fallback with a pointer to the repair script.
@@ -562,7 +578,8 @@ def _init_upscaler(allow_gpu=True):
                 _gpu_queue = None
                 _gpu_thread = None
                 # Rebuild session without GPU
-                session = ort.InferenceSession(model_path, providers=['CPUExecutionProvider'])
+                session = ort.InferenceSession(model_path, sess_options=_session_options(ort),
+                                           providers=['CPUExecutionProvider'])
                 _upscaler = _OnnxUpscaler(session, tile_size=tile_size, tile_pad=0 if tile_size <= 64 else 10, gpu=False)
                 backend = 'CPU'
                 logger.info(f"Real-ESRGAN ONNX reloaded ({backend} mode, tile={tile_size}px, max_tiles={_upscaler.max_tiles})")
@@ -652,6 +669,46 @@ def _upright(img):
         return img
 
 
+def header_height_ratio(path, image_type, target):
+    """The picture's height over `target`, read from the file header without
+    decoding it, or None when it cannot say. None for a controller or hardware
+    picture too: its size is judged after the transparent-area crop, which
+    needs the pixels (PASS-59-395)."""
+    if image_type in ('controllers', 'hardware') or not target:
+        return None
+    from PIL import Image
+    try:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as src:
+            w, h = src.size
+            # PNG keeps its EXIF after the pixels, so reading it there means a
+            # full decode; a PNG with an orientation tag is rare enough to skip.
+            if src.format in ('JPEG', 'WEBP') and _orientation(src) in (5, 6, 7, 8):
+                h = w   # turned on its side: the upright height is the stored width
+    except Image.DecompressionBombError:
+        return None   # the full open names and rejects it
+    except Exception:
+        return None
+    return h / target
+
+
+def _will_be_resaved(path, image_type):
+    """True when standardize_downloaded_image is certain to re-encode this
+    file at its own extension, so a separate format fix first would encode it
+    twice (PASS-59-395). Only the plain case: a height-judged type whose size
+    is outside the keep band and whose upscale is not deferred."""
+    import config
+    if (image_type in config.IMAGE_SKIP_TYPES
+            or image_type in ('game_logo', 'box_scans', 'controllers', 'hardware')
+            or os.path.splitext(path)[1].lower() == '.gif'):
+        return False
+    ratio = header_height_ratio(path, image_type, config.IMAGE_TARGET_HEIGHT)
+    if ratio is None:
+        return False
+    if config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
+        return False
+    return not (ratio < config.IMAGE_UPSCALE_THRESHOLD and defer_upscale.get())
+
+
 def _ensure_format_matches_extension(path):
     """If the on-disk bytes at `path` don't match the filename extension
     (e.g. JPEG bytes written to a `.webp` filename because the caller chose
@@ -705,7 +762,9 @@ def finalize_downloaded_image(path, image_type):
 
     # PASS-59-108 — its own gauge step: upscaling can outlast the download.
     with apply_progress.step('process'):
-        _ensure_format_matches_extension(path)
+        # A file the next step re-saves anyway is encoded once, there.
+        if not _will_be_resaved(path, image_type):
+            _ensure_format_matches_extension(path)
         standardize_downloaded_image(path, image_type)
         _make_responsive_variants(path, image_type)
 
@@ -972,6 +1031,12 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
 
     # A GIF is never re-saved (_save_image), so resizing one is wasted work.
     if os.path.splitext(path)[1].lower() == '.gif':
+        return
+
+    # Already the right size: say so from the header, without decoding
+    # (PASS-59-395). Controllers and hardware need the pixels for the crop.
+    ratio = header_height_ratio(path, image_type, target)
+    if ratio is not None and config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
         return
 
     # Pass 32.9: decode inside a context manager and copy pixels off the

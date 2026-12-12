@@ -319,7 +319,10 @@ def fill_game(game, fields=None):
     game = {**game, 'scrape_history': now.get('scrape_history')}
 
     scrape_history_json = None
-    if filled_fields:
+    # An answer with nothing new is recorded too, so a bulk re-run does not
+    # ask, and pay for, the same game again (PASS-59-586). `ai_data` is
+    # never empty here: an empty answer returned above.
+    if filled_fields or ai_data:
         try:
             existing_history = []
             hist_raw = game.get('scrape_history')

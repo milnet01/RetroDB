@@ -224,6 +224,7 @@ class RASyncJob:
                     c.execute(f"""
                         SELECT id, title, ra_game_id FROM games
                         WHERE id IN ({placeholders})
+                          AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
                     """, real_ids)
                     for row in c.fetchall():
                         id_map[row['id']] = dict(row)
@@ -241,6 +242,7 @@ class RASyncJob:
                 c.execute(f"""
                     SELECT id, title, ra_game_id FROM games
                     WHERE id IN ({placeholders}) AND ra_game_id IS NOT NULL AND ra_game_id != ''
+                    AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
                 """, preset_ids)
                 games = [dict(row) for row in c.fetchall()]
                 conn.close()
@@ -250,6 +252,7 @@ class RASyncJob:
                 c.execute("""
                     SELECT id, title, ra_game_id FROM games
                     WHERE system_id = ? AND ra_game_id IS NOT NULL AND ra_game_id != ''
+                    AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
                 """, (self.system_id,))
                 games = [dict(row) for row in c.fetchall()]
                 conn.close()
@@ -277,6 +280,8 @@ class RASyncJob:
 
             # Reuse a single connection for all DB writes, commit every 10 games
             ra_conn = _get_conn()
+            # One connection to RA for the whole run, not one per game.
+            ra_http = requests.Session()
             try:
                 ra_cursor = ra_conn.cursor()
 
@@ -320,9 +325,16 @@ class RASyncJob:
                             'g': ra_game_id
                         }
 
-                        response = requests.get(url, params=params, timeout=30)
-                        if response.status_code == 200:
-                            data = response.json()
+                        response = ra_http.get(url, params=params, timeout=30)
+                        data = response.json() if response.status_code == 200 else None
+                        if response.status_code == 200 and not (
+                                isinstance(data, dict) and isinstance(data.get('NumAchievements'), int)):
+                            # A 200 with an error or empty body has no counts:
+                            # writing its zeros would wipe stored progress.
+                            logger.warning(f"RA API sent no achievement counts for game {game['id']} (ra_game_id={game['ra_game_id']})")
+                            with self._lock:
+                                self.failed_count += 1
+                        elif response.status_code == 200:
 
                             # Update game with achievement data
                             total_achievements = data.get('NumAchievements', 0)
@@ -398,6 +410,7 @@ class RASyncJob:
                     # Rate limit — Pass 40.10: shutdown-aware sleep.
                     shutdown_requested.wait(0.5)
             finally:
+                ra_http.close()
                 ra_conn.close()
 
             with self._lock:

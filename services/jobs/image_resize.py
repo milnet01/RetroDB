@@ -379,6 +379,14 @@ def _standardize_with_tracking(path, image_type, target, preserve_rgba):
     if os.path.splitext(path)[1].lower() == '.gif':
         return 'skipped'
 
+    # Already the right size: say so from the header, no decode (PASS-59-395).
+    # Controllers and hardware are judged after a crop that needs the pixels.
+    from services.image_utils import header_height_ratio
+    header_ratio = header_height_ratio(path, image_type, target)
+    if (header_ratio is not None
+            and config.IMAGE_UPSCALE_THRESHOLD <= header_ratio <= config.IMAGE_DOWNSCALE_THRESHOLD):
+        return 'skipped'
+
     # Pass 32.9: decode inside a context manager and copy pixels off the
     # source handle. The pre-existing flow leaked a file descriptor on any
     # raising path through _upscale_image — 10 000+ leaked FDs on a bulk

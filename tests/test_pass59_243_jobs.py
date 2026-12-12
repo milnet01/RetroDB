@@ -14,7 +14,7 @@ def test_one_game_raising_does_not_end_the_ai_fill_run(db, monkeypatch):  # noqa
             raise RuntimeError('provider fell over')
         return {'units_sold': '5000'}
     status = _run(monkeypatch, db.sids[0], answer)
-    assert (status['success'], status['failed'], status['error']) == (2, 1, None)
+    assert (status['success_count'], status['failed'], status['error']) == (2, 1, None)
 
 
 def test_one_game_raising_does_not_end_the_region_repair(library, monkeypatch):  # noqa: F811

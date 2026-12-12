@@ -96,7 +96,7 @@ def _run(monkeypatch, system_id, answer, groups=None, include_done=False):
 def test_run_fills_and_a_second_run_skips(db, monkeypatch):
     gid = _game(db, 'Grand Theft Auto IV')
     status = _run(monkeypatch, db.sids[0], lambda t: {'units_sold': '11010000'})
-    assert (status['success'], status['total'], status['error']) == (1, 1, None)
+    assert (status['success_count'], status['total'], status['error']) == (1, 1, None)
     row = _row(db, gid)
     assert row['units_sold'] == 11010000
     assert json.loads(row['scrape_history'])[-1]['scrape_mode'] == 'ai_fill'
@@ -120,7 +120,7 @@ def test_one_failure_does_not_stop_the_run(db, monkeypatch):
         _game(db, title)
     status = _run(monkeypatch, db.sids[0],
                   lambda t: None if t == 'B' else {'units_sold': '5000'})
-    assert (status['success'], status['failed'], status['error']) == (2, 1, None)
+    assert (status['success_count'], status['failed'], status['error']) == (2, 1, None)
 
 
 def test_count_route(db, admin_test_client):
@@ -229,7 +229,7 @@ def test_run_writes_only_the_chosen_fields(db, monkeypatch):
     job = AiFillBulkJob()
     assert job.start(db.sids[0], ['units_sold', 'genre'])['success']
     job._thread.join(10)
-    assert job.get_status()['success'] == 1
+    assert job.get_status()['success_count'] == 1
     assert asked['fields'] == {'units_sold', 'genre'}
     row = _row(db, gid)
     assert (row['units_sold'], row['genre'], row['developer']) == (11010000, 'Action', None)

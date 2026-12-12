@@ -49,6 +49,8 @@ KEEPALIVE_SECONDS = 30
 RETRY_SECONDS = 15 * 60
 # The helper's exit code when its GPU stopped answering.
 GPU_HUNG_EXIT = 4
+# How much the helper lowers its own CPU priority.
+LOW_PRIORITY_NICENESS = 10
 _LOG_NAME = 'upscale_worker.log'
 _LOG_MAX_BYTES = 5 * 1024 * 1024
 
@@ -100,6 +102,7 @@ class _Remote:
     _gpu = False   # the helper owns the GPU and its breaker
     FLAG = FLAG
     NAME = 'Upscale'
+    NICENESS = LOW_PRIORITY_NICENESS   # the helper yields to the server and to games
 
     def __init__(self):
         self._lock = threading.Lock()
@@ -123,18 +126,32 @@ class _Remote:
                 except OSError:
                     pass
         flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)   # Windows: no console
+        if self.NICENESS:   # Windows has no setpriority: start it below normal
+            flags |= getattr(subprocess, 'BELOW_NORMAL_PRIORITY_CLASS', 0)
         # Its own session on POSIX, so a Ctrl-C in the server's terminal does
         # not reach it: it exits when the server's end of its stdin closes.
         self._proc = subprocess.Popen(
             self._argv(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, creationflags=flags,
             start_new_session=os.name == 'posix')
+        self._lower_priority(self._proc.pid)
         # Collect its exit status as soon as it ends, idle or not, so it
         # does not linger as a zombie until the next upscale.
         threading.Thread(target=self._proc.wait, daemon=True,
                          name=f'{self.NAME.lower()}-helper-reaper').start()
         logger.info(f"{self.NAME} helper started (pid {self._proc.pid}"
                     f"{', CPU only' if self.cpu_only else ''})")
+
+    def _lower_priority(self, pid):
+        """Lower the helper's CPU priority (PASS-59-395). Linux gives each thread
+        its own niceness and a new thread starts with its creator's, so the
+        model's threads, made after start-up, follow the main one."""
+        if not self.NICENESS or not hasattr(os, 'setpriority'):
+            return
+        try:
+            os.setpriority(os.PRIO_PROCESS, pid, self.NICENESS)
+        except OSError as e:
+            logger.debug(f"{self.NAME} helper: could not lower priority: {e}")
 
     def _ask(self, arr):
         if self._proc is None or self._proc.poll() is not None:

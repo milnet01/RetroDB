@@ -86,14 +86,14 @@
             if (running) {
                 runStatus.textContent = t('Filling game {current} of {total}: {title}. Filled so far: {filled}.',
                     { current: status.processing, total: status.total,
-                      title: status.current_game || '', filled: status.success });
+                      title: status.current_game || '', filled: status.success_count });
             } else if (status.error) {
                 runStatus.textContent = t('The run stopped: {error}. Check your AI key with Test saved AI key in Settings > Scraping. Games already filled keep what they got.',
                     { error: status.error });
             } else if (status.completed) {
                 runStatus.textContent = t('{state} Games filled: {filled}. Nothing new: {skipped}. No answer: {failed}.', {
                     state: status.cancelled ? t('Stopped.') : t('Done.'),
-                    filled: status.success, skipped: status.skipped, failed: status.failed });
+                    filled: status.success_count, skipped: status.skipped, failed: status.failed });
             }
             return running;
         }

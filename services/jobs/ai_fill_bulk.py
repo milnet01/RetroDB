@@ -7,12 +7,15 @@
 # but only to the fields whose switches are on (ai_fill.FIELD_GROUPS).
 #
 # Games it fills: games with at least one chosen field empty, that AI Fill
-# has not done yet (no "ai_fill" entry in their scrape history). So a re-run,
-# or a run resumed after a restart, skips the games already done, and nobody
-# pays twice for the same game. include_done takes them in again, for a
-# field added since, such as sales figures.
+# has not done yet (no "ai_fill" entry in their scrape history; an answer with
+# nothing new leaves one too). So a re-run, or a run resumed after a restart,
+# skips the games already done, and nobody pays twice for the same game.
+# include_done takes them in again, for a field added since, such as sales
+# figures; a run resumed with it still skips the games it did before the
+# restart (their entry is newer than the run's start).
 # =============================================================================
 
+import json
 import logging
 import threading
 import time
@@ -43,8 +46,22 @@ def _empty(col):
     return f"COALESCE(TRIM(g.{col}), '') IN ('', '0')"
 
 
-def games_to_fill(conn, system_id, groups=None, include_done=False):
+def _done_since(history, since):
+    """True when the scrape history holds an AI Fill entry made at or after
+    `since` (an ISO time): the game was done in the run that began then."""
+    try:
+        entries = json.loads(history) if history else []
+    except (ValueError, TypeError):
+        return False
+    return any(isinstance(e, dict) and e.get('scrape_mode') == 'ai_fill'
+               and str(e.get('timestamp') or '') >= since for e in entries)
+
+
+def games_to_fill(conn, system_id, groups=None, include_done=False, since=None):
     """The games the run fills, in system then title order.
+
+    since: with include_done, the start time of the run being resumed; games
+    AI Fill did after it are left out.
 
     groups: the switch keys that are on (ai_fill.FIELD_GROUPS); None for all.
     A game whose title the AI may rename is always a candidate when the
@@ -59,13 +76,18 @@ def games_to_fill(conn, system_id, groups=None, include_done=False):
     if groups is not None and 'title' not in groups:
         cols = [c for g in groups for c in FIELD_GROUPS[g]]
         where.append('(' + ' OR '.join(_empty(c) for c in cols) + ')' if cols else '0')
-    return [dict(r) for r in conn.execute(f"""
-        SELECT g.id, g.title, s.name AS system_name
+    rows = [dict(r) for r in conn.execute(f"""
+        SELECT g.id, g.title, s.name AS system_name, g.scrape_history
         FROM games g
         JOIN systems s ON g.system_id = s.id
         WHERE {' AND '.join(where) or '1'}
         ORDER BY s.name, s.id, g.title, g.id
     """, params).fetchall()]
+    if include_done and since:
+        rows = [r for r in rows if not _done_since(r['scrape_history'], since)]
+    for r in rows:
+        del r['scrape_history']
+    return rows
 
 
 def count_games_to_fill(system_id, groups=None, include_done=False):
@@ -99,9 +121,10 @@ class AiFillBulkJob:
         self.start_time = None
         self.error_message = None
 
-    def start(self, system_id=None, groups=None, include_done=False):
+    def start(self, system_id=None, groups=None, include_done=False, since=None):
         """Start a run over one system, or every system when None, filling
-        the fields under the switch keys `groups` (None: every field)."""
+        the fields under the switch keys `groups` (None: every field).
+        `since` is set by a resume: when the interrupted run began."""
         with self._lock:
             if self.running:
                 return {'success': False, 'error': 'An AI fill run is already running'}
@@ -115,15 +138,18 @@ class AiFillBulkJob:
             self.running = True
             self.start_time = datetime.now(timezone.utc).isoformat()
 
-        self._thread = threading.Thread(target=self._worker, args=(system_id, groups, include_done), daemon=True)
+        self._thread = threading.Thread(target=self._worker,
+                                        args=(system_id, groups, include_done, since or self.start_time),
+                                        daemon=True)
         self._thread.start()
         return {'success': True, 'job_id': self.job_id}
 
     def resume_from_params(self, params, progress=None):
-        """Restart an interrupted run. Games already filled are skipped."""
+        """Restart an interrupted run. Games already done are skipped."""
         params = params or {}
         return self.start(params.get('system_id'), params.get('groups'),
-                          params.get('include_done', False)).get('success', False)
+                          params.get('include_done', False),
+                          since=params.get('started_at')).get('success', False)
 
     def cancel(self):
         with self._lock:
@@ -145,7 +171,7 @@ class AiFillBulkJob:
                 'processing': min(processed + 1, total) if total else 0,
                 'total': total,
                 'percent': int(processed / total * 100) if total else 0,
-                'success': self.success_count,
+                'success_count': self.success_count,
                 'failed': self.failed_count,
                 'skipped': self.skipped_count,
                 'current_game': self.current_title,
@@ -154,7 +180,7 @@ class AiFillBulkJob:
                 'error': self.error_message,
             }
 
-    def _worker(self, system_id, groups, include_done):
+    def _worker(self, system_id, groups, include_done, since=None):
         persist_id = None
         status, error = 'completed', None
         try:
@@ -162,14 +188,15 @@ class AiFillBulkJob:
             fields = columns_for(groups)
             conn = _get_conn()
             try:
-                games = games_to_fill(conn, system_id, groups, include_done)
+                games = games_to_fill(conn, system_id, groups, include_done, since)
             finally:
                 conn.close()
             with self._lock:
                 self.total = len(games)
             persist_id = persist_job_start('ai_fill_bulk', {
                 'system_id': system_id, 'groups': groups,
-                'include_done': include_done, 'total': len(games)})
+                'include_done': include_done, 'total': len(games),
+                'started_at': since})
 
             in_a_row = 0
             for game in games:

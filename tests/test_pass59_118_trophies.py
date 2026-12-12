@@ -55,11 +55,12 @@ def test_ra_sync_job_uses_the_callers_ra_account(own_ra_account, monkeypatch):
                         lambda key, env: {'ra_apikey': 'k-global', 'ra_username': 'global'}[key])
     seen = []
 
-    def get(url, params=None, **k):
+    def get(self, url, params=None, **k):
         seen.append(params.get('u'))
         return SimpleNamespace(status_code=503, json=lambda: {})
 
-    monkeypatch.setattr(requests, 'get', get)
+    # The job keeps one Session for the whole run (PASS-59-388).
+    monkeypatch.setattr(requests.Session, 'get', get)
     monkeypatch.setattr(ra_sync, 'shutdown_requested', SimpleNamespace(wait=lambda s: None),
                         raising=False)
     job = ra_sync.RASyncJob()

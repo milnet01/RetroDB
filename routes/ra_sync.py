@@ -35,10 +35,12 @@ def system_log(level, message):
         logger.debug(message)
 
 
-def queued_reply(kind, system_id, system_name, user_id=None, **extra):
+def queued_reply(kind, system_id, system_name, user_id=None, item=None, **extra):
     """Put an RA job in the server's queue and say so (PASS-59-268). The
-    reply keeps `queued: true`; `queue_id` and `position` say where it waits."""
-    item = ra_queue.add(kind, system_id, system_name, user_id=user_id)
+    reply keeps `queued: true`; `queue_id` and `position` say where it waits.
+    `item` is an entry the queue already made (`ra_queue.submit`)."""
+    if item is None:
+        item = ra_queue.add(kind, system_id, system_name, user_id=user_id)
     system_log('info', f'RA {kind} for {system_name} queued at position {item["position"]}')
     return success(
         queued=True,
@@ -71,11 +73,12 @@ def api_refresh_retroachievements():
     """Start background job to refresh RetroAchievements status for all games"""
     # RA Sync and RA Refresh share one account: while either runs, wait in
     # the server's queue (PASS-59-268).
-    if ra_queue.busy():
-        return queued_reply('refresh', None, _('All Systems'))
-
-    result = ra_refresh_job.start()
-    return job_reply(result)
+    # One queue step checks and starts, so two clicks cannot both start it.
+    name = _('All Systems')
+    outcome = ra_queue.submit('refresh', None, name)
+    if 'queued' in outcome:
+        return queued_reply('refresh', None, name, item=outcome['queued'])
+    return job_reply(outcome['result'])
 
 
 @bp.route('/api/refresh-retroachievements/status', methods=['GET'])
@@ -113,11 +116,13 @@ def api_refresh_retroachievements_system(system_id):
     # Get game count for this system
     game_count = query("SELECT COUNT(*) as cnt FROM games WHERE system_id = ?", (system_id,), one=True)['cnt']
 
-    if ra_queue.busy():
-        return queued_reply('refresh', system_id, system['name'], game_count=game_count)
+    outcome = ra_queue.submit('refresh', system_id, system['name'])
+    if 'queued' in outcome:
+        return queued_reply('refresh', system_id, system['name'],
+                            item=outcome['queued'], game_count=game_count)
 
     # Start the per-system refresh
-    result = ra_refresh_job.start(system_id=system_id, system_name=system['name'])
+    result = outcome['result']
     result['game_count'] = game_count
 
     return job_reply(result)
@@ -144,7 +149,9 @@ def api_ra_queue_cancel(item_id):
         return error(_('That job is no longer waiting'), 404)
     if not _may_cancel(item):
         return error(_('That job belongs to another user'), 403)
-    ra_queue.cancel(item_id)
+    if not ra_queue.cancel(item_id):
+        # It started between the look above and the cancel.
+        return error(_('That job is no longer waiting'), 404)
     return success(queue=ra_queue.items())
 
 

@@ -373,17 +373,17 @@ def api_sync_system_achievements(system_id):
     
     # RA Sync and RA Refresh share one account: while either runs, wait in
     # the server's queue (PASS-59-268).
-    if ra_queue.busy():
-        return queued_reply('sync', system_id, system['name'], user_id=g.user['id'],
-                            game_count=game_count)
-
+    # One queue step checks and starts, so two clicks cannot both start it.
     game_ids = [g['id'] for g in games]
+    outcome = ra_queue.submit('sync', system_id, system['name'], user_id=g.user['id'],
+                              game_ids=game_ids)
+    if 'queued' in outcome:
+        return queued_reply('sync', system_id, system['name'], user_id=g.user['id'],
+                            item=outcome['queued'], game_count=game_count)
+
+    # Started now (Pass 31.2 — per-user progress rows).
     system_log('info', f'Syncing {len(game_ids)} games for {system["name"]}')
-    
-    # Start background sync (Pass 31.2 — per-user progress rows).
-    result = ra_sync_job.start(system_id, game_ids, system['name'], user_id=g.user['id'])
-    
-    return job_reply(result)
+    return job_reply(outcome['result'])
 
 
 @bp.route('/api/achievements/sync-status')

@@ -47,19 +47,51 @@ class RAQueue:
             for item in self._items:
                 if (item['kind'], item['system_id'], item['user_id']) == (kind, system_id, user_id):
                     return self._public(item)
-            params = {'system_id': system_id, 'system_name': system_name}
-            if user_id is not None:
-                params['user_id'] = user_id
-            item = {
-                'id': next(self._ids), 'kind': kind, 'system_id': system_id,
-                'system_name': system_name, 'user_id': user_id,
-                'row_id': persist_job_queued(f'ra_{kind}', params=params),
-            }
-            self._items.append(item)
-            if self._thread is None:
-                self._thread = threading.Thread(target=self._watch, name='ra-queue', daemon=True)
-                self._thread.start()
-            return self._public(item)
+        # The stored row is a retrying database write: made outside the lock,
+        # so a busy database cannot freeze status polls (PASS-59-388).
+        params = {'system_id': system_id, 'system_name': system_name}
+        if user_id is not None:
+            params['user_id'] = user_id
+        row_id = persist_job_queued(f'ra_{kind}', params=params)
+        with self._lock:
+            for item in self._items:
+                if (item['kind'], item['system_id'], item['user_id']) == (kind, system_id, user_id):
+                    twin = self._public(item)
+                    break
+            else:
+                twin = None
+                item = {
+                    'id': next(self._ids), 'kind': kind, 'system_id': system_id,
+                    'system_name': system_name, 'user_id': user_id, 'row_id': row_id,
+                }
+                self._items.append(item)
+                if self._thread is None:
+                    self._thread = threading.Thread(target=self._watch, name='ra-queue', daemon=True)
+                    self._thread.start()
+                return self._public(item)
+        # The same request was added meanwhile: keep that one.
+        remove_queued_job(row_id)
+        return twin
+
+    def _start_job(self, kind, system_id, system_name, user_id, start_kwargs=None):
+        if kind == 'sync':
+            return self._sync.start(system_id, system_name=system_name,
+                                    user_id=user_id, **(start_kwargs or {}))
+        return self._refresh.start(system_id=system_id, system_name=system_name)
+
+    def submit(self, kind, system_id, system_name, user_id=None, **start_kwargs):
+        """Start `kind` now when nothing runs and nothing waits, else queue it,
+        as one step under the queue lock, so two requests cannot both start
+        and a new one cannot jump the queue. Returns {'queued': entry} or
+        {'result': the job's start reply}. `start_kwargs` go to the job's
+        start() when it starts at once (a queued sync reads its games later)."""
+        with self._lock:
+            if not self._items and not self.busy():
+                result = self._start_job(kind, system_id, system_name, user_id, start_kwargs)
+                # Another worker process took the account first: wait.
+                if result.get('success') or 'already running' not in str(result.get('error', '')):
+                    return {'result': result}
+        return {'queued': self.add(kind, system_id, system_name, user_id=user_id)}
 
     def items(self):
         """Every waiting entry, in the order they will run."""
@@ -88,22 +120,19 @@ class RAQueue:
     def start_next(self):
         """Start the first waiting entry if nothing is running. Returns the
         entry started, or None. Called by the watcher; public for tests."""
+        # Start under the lock, so submit() cannot start a second job in the
+        # gap between taking the entry and starting it.
         with self._lock:
             if not self._items or self.busy():
                 return None
             item = self._items.pop(0)
-        if item['kind'] == 'sync':
-            result = self._sync.start(item['system_id'], system_name=item['system_name'],
-                                      user_id=item['user_id'])
-        else:
-            result = self._refresh.start(system_id=item['system_id'],
-                                         system_name=item['system_name'])
-        if not result.get('success'):
-            # Another worker process took the account first: wait again.
-            if 'already running' in str(result.get('error', '')):
-                with self._lock:
-                    self._items.insert(0, item)
+            result = self._start_job(item['kind'], item['system_id'],
+                                     item['system_name'], item['user_id'])
+            if not result.get('success') and 'already running' in str(result.get('error', '')):
+                # Another worker process took the account first: wait again.
+                self._items.insert(0, item)
                 return None
+        if not result.get('success'):
             logger.warning('Queued RA %s for %s did not start: %s',
                            item['kind'], item['system_name'], result.get('error'))
         else:

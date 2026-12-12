@@ -589,14 +589,16 @@ class SteamSyncJob:
                                 shutdown_requested.wait(1.0)
                             continue
 
+                        # Save individual achievements first: it may fetch the
+                        # schema over the network, which must happen before this
+                        # game's first write opens the transaction (PASS-59-389).
+                        _upsert_steam_achievements(
+                            sync_cursor, game['id'], game['steam_app_id'],
+                            steam_api_key, result, self._user_id)
                         # Upsert into game_achievement_progress (Pass 31.2 — per user).
                         _upsert_steam_progress(
                             sync_cursor, game['id'], self._user_id,
                             game['steam_app_id'], result)
-                        # Save individual achievements.
-                        _upsert_steam_achievements(
-                            sync_cursor, game['id'], game['steam_app_id'],
-                            steam_api_key, result, self._user_id)
 
                         # Commit each game immediately. Batching across games left
                         # a prior game's writes uncommitted, so the next game's

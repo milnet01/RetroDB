@@ -403,6 +403,17 @@ class PSNRefreshJob:
                 if fetch_error[0]:
                     raise fetch_error[0]
 
+                # A cancel or shutdown during the fetch is not a failure, and
+                # a shutdown stays offered for resume (PASS-59-390).
+                if self.cancelled or shutdown_requested.is_set():
+                    with self._lock:
+                        self.completed = True
+                        self.running = False
+                        _final_status = resolve_terminal_status(self.cancelled)
+                    release_singleton_fd(self)
+                    persist_job_complete(persist_id, status=_final_status)
+                    return
+
                 if not trophy_titles:
                     logger.warning("PSN refresh: no trophy titles returned from API")
                     with self._lock:
@@ -506,9 +517,7 @@ class PSNRefreshJob:
                         logger.debug(f"PSN refresh: skipping {npwr_id} ({psn_game['title']}) — no matching trophy title from API")
                         with self._lock:
                             self.skipped_count += 1
-                        # Pass 40.10 — wait on shutdown_requested so SIGTERM
-                        # collapses the rate-limit delay instead of blocking.
-                        shutdown_requested.wait(self.RATE_LIMIT_DELAY)
+                        # No request was made, so no rate-limit wait (PASS-59-390).
                         continue
 
                     try:
@@ -608,18 +617,23 @@ class PSNRefreshJob:
             include_progress=True
         ))
 
-        # Get trophy group names (network I/O, no lock)
+        # Get trophy group names (network I/O, no lock). A game whose trophies
+        # all sit in the default group has no DLC to name, so the paced call
+        # is skipped and it keeps "Base Game" (PASS-59-390).
         group_names = {'default': 'Base Game'}
-        try:
-            groups_summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
-            if hasattr(groups_summary, 'trophy_groups'):
-                for g in groups_summary.trophy_groups:
-                    gid = getattr(g, 'trophy_group_id', None)
-                    gname = getattr(g, 'trophy_group_name', None)
-                    if gid and gname:
-                        group_names[gid] = gname
-        except (requests.RequestException, OSError, ValueError, PSNAWPError) as e:
-            logger.warning(f"Failed to fetch trophy group names for {npwr_id}: {e}")
+        has_dlc = any((getattr(t, 'trophy_group_id', None) or 'default') != 'default'
+                      for t in trophies)
+        if has_dlc:
+            try:
+                groups_summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
+                if hasattr(groups_summary, 'trophy_groups'):
+                    for g in groups_summary.trophy_groups:
+                        gid = getattr(g, 'trophy_group_id', None)
+                        gname = getattr(g, 'trophy_group_name', None)
+                        if gid and gname:
+                            group_names[gid] = gname
+            except (requests.RequestException, OSError, ValueError, PSNAWPError) as e:
+                logger.warning(f"Failed to fetch trophy group names for {npwr_id}: {e}")
 
         # Names a person typed, which a sync keeps (a read, so no write lock).
         from routes.trophies import trophy_group_name

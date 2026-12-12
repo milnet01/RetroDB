@@ -62,7 +62,8 @@ def _make_db(path):
             id INTEGER PRIMARY KEY, title TEXT, rom_path TEXT, system_id INTEGER,
             ra_game_id TEXT, ra_achievement_count INTEGER, ra_title TEXT, ra_points INTEGER, ra_copy_fits INTEGER,
             has_retroachievements INTEGER, alternate_titles TEXT,
-            steam_app_id TEXT, xbox_title_id TEXT, scrape_history TEXT
+            steam_app_id TEXT, xbox_title_id TEXT, scrape_history TEXT,
+            is_bonus_disc INTEGER DEFAULT 0
         );
         CREATE TABLE game_achievement_progress (game_id INTEGER, user_id INTEGER,
                                                 source TEXT, last_synced TEXT,
@@ -159,6 +160,8 @@ def _drive_ra_sync(env):
         env.state['processed'].append(f"G{params['g']}")
         return _Resp(500, {})
     env.monkeypatch.setattr(requests, 'get', _get)
+    # The sync reuses one requests.Session (PASS-59-388).
+    env.monkeypatch.setattr(requests.Session, 'get', lambda _self, *a, **k: _get(*a, **k))
 
     job = mod.RASyncJob()
     job.system_id = 1
