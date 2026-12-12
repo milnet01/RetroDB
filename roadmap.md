@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=723 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=724 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6862,7 +6862,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-443] **Maintainer scripts and hooks report their problems (bug, LOW).**
+- ✅ [PASS-59-443] **Maintainer scripts and hooks report their problems (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B11#1, B11#6, B11#7, B11#16, B11#18, B11#20
@@ -6878,6 +6878,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   scripts/fix_onnxruntime_rocm_libhipblas.sh checks each library with
   `ldd ... | grep -q "not found"` under pipefail; grep -q can end the
   pipe early and hide the warning. Check with grep without -q.
+  Shipped in Batch 29 (dbbc20d0): hook reads stdin once and sends
+  additionalContext (B11#1, B11#20), ROCm scripts capture output before
+  grep (B11#6, B11#7, the Batch 28 note), contrast audit fails on SKIP
+  (B11#16), setup-hooks restores the pin from a trap (B11#18).
+  libhipblas script not run (sudo install).
   **Layman:** The ROCm fix scripts, hook setup, contrast audit and the rebuild reminder say what went wrong instead of failing quietly.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -7974,7 +7979,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-517] **Static-analysis leftovers cleared: typos, shell and YAML warnings (chore, LOW).**
+- ✅ [PASS-59-517] **Static-analysis leftovers cleared: typos, shell and YAML warnings (chore, LOW).**
   - **Review type**: Tools (check-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Details**: list and raw tool output in
@@ -7985,6 +7990,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     a pipe under pipefail)
   - **Files**: scripts/ci_local.sh, setup.sh, .github/, services/box3d/build.py,
     services/player_cores.py, services/updater.py
+  Shipped in Batch 29 (dbbc20d0): SC2015, SC1091, SC2337 and yamllint
+  fixed; B324 usedforsecurity=False; B103 nosec; B113 dismissed (current
+  bandit no longer reports it); typos config extended, two test names
+  corrected. typos, shellcheck, yamllint, actionlint clean.
   **Layman:** Small warnings from the code-checking tools are fixed or explained, so real problems stand out.
   Kind: chore.
   Source: review 2026-12-07.
@@ -10603,6 +10612,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** HowLongToBeat now asks every visitor to pass a browser check, which RetroDB's lookups cannot pass, so How Long to Beat lookups fail until that changes.
   Kind: investigate.
   Source: user-report-2026-12-10.
+
+- 📋 [PASS-59-724] **Four new themes inspired by video games: Arcade Cabinet, Pocket LCD, 16-bit Sunset and Vector Display, plus game-coloured themes the user picks.**
+  User, 2026-12-12: build right after Batch 29, in the open 4.0.0 entry. Themes take a game's or an era's colours, as Blade Runner and Elite do. Where a theme uses a game's name, add a note naming the copyright and trademark owners. Each theme: a [data-theme] block in themes.css, ThemeManager.THEMES, ALLOWED_THEMES, themed icons, scripts/audit_contrast.py THEMES with no FAIL or SKIP, docs/specs/themes.md, translations.
+  **Layman:** More colour themes to choose from in Settings, each inspired by video games, with credit to the owners of any game named.
+  Kind: feature.
+  Source: user request, 2026-12-12.
 
 ## 4.0.x — Fixes and new features for the web version
 
