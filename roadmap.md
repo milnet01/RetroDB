@@ -6120,7 +6120,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-400] **A failed or interrupted update cleans up after itself (bug, MEDIUM).**
+- ✅ [PASS-59-400] **A failed or interrupted update cleans up after itself (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A06#3, A06#4, A06#5, A06#6, A06#13
@@ -6128,6 +6128,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): a half-done copy is undone, a failed
+  download leaves nothing, a plan missing a key is refused and recorded,
+  a future check stamp is stale, update.log rotates (A06#3-6, A06#13).
   **Layman:** If an update runs out of disk or fails, it no longer leaves half-written files or huge leftovers behind, and a damaged status file cannot break the check.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6185,7 +6188,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-404] **Translation scripts reject broken translations and retry failed ones (bug, MEDIUM).**
+- ✅ [PASS-59-404] **Translation scripts reject broken translations and retry failed ones (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B11#2, B11#3, B11#4, B11#8, B11#9, B11#10, B11#12
@@ -6194,6 +6197,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): %% and lone % checked (five live
+  fr/ja/ko/zh translations that broke ROM Tools fixed), older failed
+  entries retried, a later body noticed, always compiles, apply_po
+  checks both ways, plurals and saved entries (B11#2-4, #8-10, #12,
+  L03-C04).
   **Layman:** A translation with a stray percent sign or wrong placeholders is refused, and failed or stale changelog and catalog work is picked up again.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6838,7 +6846,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-442] **Build scripts rebuild when they must and fail when files are missing (bug, LOW).**
+- ✅ [PASS-59-442] **Build scripts rebuild when they must and fail when files are missing (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B04#14, B04#15, B04#16, A06#11
@@ -6846,6 +6854,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): ZIP named from config.example.py,
+  fonts.css and vendor files watched, --dev fails on missing files, and
+  the unchanged JS msgid manifest no longer keeps the build stale
+  (L02-C03, A06#11, B04#14-16).
   **Layman:** Editing only the fonts or a vendor script now refreshes the cache hash, the verify option fails honestly, and local builds name the right version.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -6862,6 +6874,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Noted in Batch 28 (2026-12-12):
+  scripts/fix_onnxruntime_rocm_libhipblas.sh checks each library with
+  `ldd ... | grep -q "not found"` under pipefail; grep -q can end the
+  pipe early and hide the warning. Check with grep without -q.
   **Layman:** The ROCm fix scripts, hook setup, contrast audit and the rebuild reminder say what went wrong instead of failing quietly.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -8231,7 +8247,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-536] **Installer, ZIP builder and updater edge cases fixed (bug, MEDIUM).**
+- ✅ [PASS-59-536] **Installer, ZIP builder and updater edge cases fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02-C01, L02-C02, L02-C04, L02-C06, L02-C07
@@ -8242,11 +8258,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): installer launch message shows and a
+  failed launch adds no poller (L02-C01/C02, traced), dist-named
+  checkout packs, psn-npsso.env protected, CPU build updates to CPU
+  (L02-C04/C06/C07).
   **Layman:** Correct ZIP version, no-git builds from any folder name, quoted launcher paths, protected credential file.
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-537] **Build and helper scripts no longer go stale or misreport (bug, MEDIUM).**
+- ✅ [PASS-59-537] **Build and helper scripts no longer go stale or misreport (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L03-C03, L03-C06, L03-C07, L03-C09
@@ -8258,6 +8278,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): build_js watches vendor files,
+  rocsolver script survives pipefail, audit_contrast refuses a missing
+  theme (L03-C03/C06/C09). L03-C07 dismissed: the libhipblas advice is
+  right.
   **Layman:** Reminder hook, font and vendor freshness, seed ids, contrast audit and translation retry behave as described.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10167,7 +10191,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-670] **Update release notes show as readable text (bug, MEDIUM).**
+- ✅ [PASS-59-670] **Update release notes show as readable text (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M4
@@ -10175,6 +10199,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 28 (d64b2275): Settings > Updates shows release notes
+  as plain bullet lines (VD-M4).
   **Layman:** The next update's notes show without raw HTML tags.
   Kind: fix.
   Source: review 2026-12-07.
