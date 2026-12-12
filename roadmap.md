@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=724 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=726 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10615,9 +10615,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - 📋 [PASS-59-724] **Four new themes inspired by video games: Arcade Cabinet, Pocket LCD, 16-bit Sunset and Vector Display, plus game-coloured themes the user picks.**
   User, 2026-12-12: build right after Batch 29, in the open 4.0.0 entry. Themes take a game's or an era's colours, as Blade Runner and Elite do. Where a theme uses a game's name, add a note naming the copyright and trademark owners. Each theme: a [data-theme] block in themes.css, ThemeManager.THEMES, ALLOWED_THEMES, themed icons, scripts/audit_contrast.py THEMES with no FAIL or SKIP, docs/specs/themes.md, translations.
+  Game picks (user, 2026-12-12): Pac-Man, Castlevania, Metroid, The
+  Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout,
+  Crash Bandicoot, Spyro the Dragon, Final Fantasy VII, Halo, Gears of
+  War, Forza Horizon, Fable. New themes get colours, glow and scanlines
+  but no moving canvas background (like Amber); animations are a later
+  item.
   **Layman:** More colour themes to choose from in Settings, each inspired by video games, with credit to the owners of any game named.
   Kind: feature.
   Source: user request, 2026-12-12.
+
+- 📋 [PASS-59-726] **Xhosa and Zulu manuals show stray code in the Elite theme row (FIX, S).**
+  templates/help.xh.html and help.zu.html escape the ampersand in the Elite row of the themes table three times, so the page shows the text amp; instead of the and-sign. Seen by the PASS-59-724 translation lane, 2026-12-12. Check those two files for other triple escapes.
+  **Layman:** In the Xhosa and Zulu help pages, one line of the themes table shows stray code instead of an & sign.
+  Kind: fix.
+  Source: PASS-59-724 translation lane, 2026-12-12.
 
 ## 4.0.x — Fixes and new features for the web version
 
@@ -11015,6 +11027,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** A finished-job message can sit on top of the Open the box button when you zoom into a game's 3D box, so the click hits the message instead.
   Kind: fix.
   Source: Batch 25 browser walk, 2026-12-11.
+
+- 📋 [PASS-59-725] **Moving backgrounds for the game and era themes (FEATURE, M).**
+  PASS-59-724 shipped 19 themes with still backgrounds, like Amber. Give each a canvas effect in theme.js (docs/specs/themes.md §10 steps 3-5), e.g. Pac-Man dots, Vector Display line drawings, Pocket LCD pixel flicker.
+  **Layman:** The new game and era themes get moving backgrounds like the older themes have.
+  Kind: feature.
+  Source: PASS-59-724 scope decision, 2026-12-12.
 
 ## Desktop milestone 1 — browse and play
 

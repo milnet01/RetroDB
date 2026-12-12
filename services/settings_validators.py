@@ -23,6 +23,10 @@ import settings_manager
 # Enum sets derived from existing UI / settings_manager defaults.
 _ALLOWED_THEMES = {
     'cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite',
+    'arcade', 'pocketlcd', 'sunset', 'vector', 'pacman', 'castlevania',
+    'metroid', 'zelda', 'mario', 'sonic', 'doom', 'wipeout',
+    'crash', 'spyro', 'ffvii', 'halo', 'gears', 'forza',
+    'fable',
 }
 # Public name for the per-user theme (Pass 59.38): routes/auth.py validates
 # user_settings.theme_preference against it and app.py re-checks on read.

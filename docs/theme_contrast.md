@@ -24,6 +24,25 @@ Statuses:
 | christian | 15 | 0 | 0 |
 | bladerunner | 15 | 0 | 0 |
 | elite | 15 | 0 | 0 |
+| arcade | 15 | 0 | 0 |
+| pocketlcd | 15 | 0 | 0 |
+| sunset | 15 | 0 | 0 |
+| vector | 15 | 0 | 0 |
+| pacman | 15 | 0 | 0 |
+| castlevania | 15 | 0 | 0 |
+| metroid | 15 | 0 | 0 |
+| zelda | 15 | 0 | 0 |
+| mario | 15 | 0 | 0 |
+| sonic | 15 | 0 | 0 |
+| doom | 15 | 0 | 0 |
+| wipeout | 15 | 0 | 0 |
+| crash | 15 | 0 | 0 |
+| spyro | 15 | 0 | 0 |
+| ffvii | 15 | 0 | 0 |
+| halo | 15 | 0 | 0 |
+| gears | 15 | 0 | 0 |
+| forza | 15 | 0 | 0 |
+| fable | 15 | 0 | 0 |
 
 ## cyberpunk
 
@@ -164,4 +183,384 @@ Statuses:
 | success (UI) | `--status-success` | `--bg-darkest` | `#00ff00` | `#000000` | 15.30:1 | 3.0 | **PASS** | success badges |
 | warning (UI) | `--status-warning` | `--bg-darkest` | `#ffff00` | `#000000` | 19.56:1 | 3.0 | **PASS** | warning badges |
 | error (UI) | `--status-error` | `--bg-darkest` | `#ff0000` | `#000000` | 5.25:1 | 3.0 | **PASS** | error badges |
+
+## arcade
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#fff2de` | `#07040c` | 18.42:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#fff2de` | `#100c13` | 17.53:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#fff2de` | `#151116` | 16.92:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#c1b099` | `#07040c` | 9.63:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#c1b099` | `#100c13` | 9.17:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#8d8072` | `#07040c` | 5.30:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#8d8072` | `#100c13` | 5.04:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#8d8072` | `#151116` | 4.86:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#978979` | `#07040c` | 5.98:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#978979` | `#100c13` | 5.69:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ffd23f` | `#07040c` | 14.10:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff3b3b` | `#07040c` | 5.76:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#07040c` | 11.41:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#07040c` | 13.16:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#07040c` | 6.72:1 | 3.0 | **PASS** | error badges |
+
+## pocketlcd
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#dce8a9` | `#0a1207` | 14.66:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#dce8a9` | `#11190b` | 13.84:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#dce8a9` | `#141d0d` | 13.34:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#96a756` | `#0a1207` | 7.22:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#96a756` | `#11190b` | 6.82:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#7d8d48` | `#0a1207` | 5.24:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#7d8d48` | `#11190b` | 4.95:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#7d8d48` | `#141d0d` | 4.77:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#85954c` | `#0a1207` | 5.81:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#85954c` | `#11190b` | 5.48:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#9bbc0f` | `#0a1207` | 8.70:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#7fae3a` | `#0a1207` | 7.27:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#b8e04a` | `#0a1207` | 12.52:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#e0d040` | `#0a1207` | 12.03:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff6a4a` | `#0a1207` | 6.72:1 | 3.0 | **PASS** | error badges |
+
+## sunset
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#ffe8d9` | `#120818` | 16.58:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#ffe8d9` | `#1a0f1e` | 15.74:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#ffe8d9` | `#1f1321` | 15.17:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#c4a496` | `#120818` | 8.47:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#c4a496` | `#1a0f1e` | 8.04:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#997f78` | `#120818` | 5.27:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#997f78` | `#1a0f1e` | 5.01:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#997f78` | `#1f1321` | 4.82:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#a3877e` | `#120818` | 5.89:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#a3877e` | `#1a0f1e` | 5.59:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ffb347` | `#120818` | 10.98:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff5e8a` | `#120818` | 6.72:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#120818` | 10.96:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#120818` | 12.65:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#120818` | 6.46:1 | 3.0 | **PASS** | error badges |
+
+## vector
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#e3efff` | `#000005` | 18.02:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#e3efff` | `#07080e` | 17.20:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#e3efff` | `#0b0d13` | 16.70:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#9cabc1` | `#000005` | 8.99:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#9cabc1` | `#07080e` | 8.58:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#748091` | `#000005` | 5.23:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#748091` | `#07080e` | 4.99:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#748091` | `#0b0d13` | 4.85:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#7d899b` | `#000005` | 5.91:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#7d899b` | `#07080e` | 5.64:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#7fd4ff` | `#000005` | 12.74:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ffd400` | `#000005` | 14.64:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#000005` | 11.74:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#000005` | 13.55:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#000005` | 6.92:1 | 3.0 | **PASS** | error badges |
+
+## pacman
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#fffade` | `#000000` | 19.98:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#fffade` | `#090907` | 18.96:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#fffade` | `#0e0e0b` | 18.39:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#bfb996` | `#000000` | 10.60:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#bfb996` | `#090907` | 10.05:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#858068` | `#000000` | 5.28:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#858068` | `#090907` | 5.02:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#858068` | `#0e0e0b` | 4.86:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#8f8a70` | `#000000` | 6.04:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#8f8a70` | `#090907` | 5.73:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ffe600` | `#000000` | 16.57:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#4a72ff` | `#000000` | 5.14:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ee08a` | `#000000` | 12.23:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#000000` | 13.58:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff3030` | `#000000` | 5.72:1 | 3.0 | **PASS** | error badges |
+
+## castlevania
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#f6e8d4` | `#0b0507` | 16.76:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#f6e8d4` | `#130c0d` | 16.03:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#f6e8d4` | `#181111` | 15.45:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#b7a38c` | `#0b0507` | 8.31:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#b7a38c` | `#130c0d` | 7.95:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#8e7d6c` | `#0b0507` | 5.10:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#8e7d6c` | `#130c0d` | 4.88:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#8e7d6c` | `#181111` | 4.70:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#978673` | `#0b0507` | 5.75:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#978673` | `#130c0d` | 5.50:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#e0b14a` | `#0b0507` | 10.16:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#e0304a` | `#0b0507` | 4.52:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#0b0507` | 11.33:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#0b0507` | 13.07:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#0b0507` | 6.68:1 | 3.0 | **PASS** | error badges |
+
+## metroid
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#deefff` | `#050912` | 16.98:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#deefff` | `#0c111a` | 16.11:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#deefff` | `#10151f` | 15.57:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#97adc4` | `#050912` | 8.62:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#97adc4` | `#0c111a` | 8.18:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#728497` | `#050912` | 5.18:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#728497` | `#0c111a` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#728497` | `#10151f` | 4.75:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#7a8ca0` | `#050912` | 5.77:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#7a8ca0` | `#0c111a` | 5.48:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ff8a1f` | `#050912` | 8.45:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#2fe0c8` | `#050912` | 11.97:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#050912` | 11.16:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#050912` | 12.88:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#050912` | 6.58:1 | 3.0 | **PASS** | error badges |
+
+## zelda
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#eff5de` | `#06100a` | 17.29:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#eff5de` | `#0e1811` | 16.23:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#eff5de` | `#121c14` | 15.63:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#adb799` | `#06100a` | 9.22:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#adb799` | `#0e1811` | 8.65:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#808a73` | `#06100a` | 5.34:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#808a73` | `#0e1811` | 5.01:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#808a73` | `#121c14` | 4.83:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#89937a` | `#06100a` | 6.00:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#89937a` | `#0e1811` | 5.63:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#e8c547` | `#06100a` | 11.52:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#4fcf6f` | `#06100a` | 9.65:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#06100a` | 10.83:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#06100a` | 12.50:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#06100a` | 6.39:1 | 3.0 | **PASS** | error badges |
+
+## mario
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#ffffff` | `#060a1c` | 19.66:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#ffffff` | `#0f1324` | 18.44:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#ffffff` | `#141728` | 17.75:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#c1c2c6` | `#060a1c` | 11.05:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#c1c2c6` | `#0f1324` | 10.36:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#83858e` | `#060a1c` | 5.35:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#83858e` | `#0f1324` | 5.01:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#83858e` | `#141728` | 4.83:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#8c8e97` | `#060a1c` | 6.02:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#8c8e97` | `#0f1324` | 5.65:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ffcc1f` | `#060a1c` | 13.02:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff4a3a` | `#060a1c` | 5.89:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#060a1c` | 11.02:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#060a1c` | 12.72:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#060a1c` | 6.50:1 | 3.0 | **PASS** | error badges |
+
+## sonic
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#e8f0ff` | `#040a1e` | 17.18:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#e8f0ff` | `#0b1226` | 16.25:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#e8f0ff` | `#10162a` | 15.67:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#a3afc7` | `#040a1e` | 8.91:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#a3afc7` | `#0b1226` | 8.43:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#79839a` | `#040a1e` | 5.18:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#79839a` | `#0b1226` | 4.90:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#79839a` | `#10162a` | 4.72:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#818ca3` | `#040a1e` | 5.82:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#818ca3` | `#0b1226` | 5.50:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#3f9bff` | `#040a1e` | 6.88:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ffd21f` | `#040a1e` | 13.58:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#040a1e` | 11.03:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#040a1e` | 12.72:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#040a1e` | 6.50:1 | 3.0 | **PASS** | error badges |
+
+## doom
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#f6e3d0` | `#0d0604` | 16.09:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#f6e3d0` | `#150d0a` | 15.37:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#f6e3d0` | `#19110d` | 14.92:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#b79e85` | `#0d0604` | 7.89:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#b79e85` | `#150d0a` | 7.54:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#937d69` | `#0d0604` | 5.15:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#937d69` | `#150d0a` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#937d69` | `#19110d` | 4.77:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#9c8570` | `#0d0604` | 5.74:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#9c8570` | `#150d0a` | 5.49:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ff6a1f` | `#0d0604` | 7.02:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff3040` | `#0d0604` | 5.50:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#0d0604` | 11.26:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#0d0604` | 13.00:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#0d0604` | 6.64:1 | 3.0 | **PASS** | error badges |
+
+## wipeout
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#e8f4f8` | `#08090c` | 17.76:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#e8f4f8` | `#0f1114` | 16.86:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#e8f4f8` | `#131519` | 16.30:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#a4b3ba` | `#08090c` | 9.23:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#a4b3ba` | `#0f1114` | 8.77:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#788489` | `#08090c` | 5.18:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#788489` | `#0f1114` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#788489` | `#131519` | 4.75:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#818d93` | `#08090c` | 5.84:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#818d93` | `#0f1114` | 5.55:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#00e5ff` | `#08090c` | 12.94:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff3fb0` | `#08090c` | 6.25:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#08090c` | 11.16:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#08090c` | 12.88:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#08090c` | 6.58:1 | 3.0 | **PASS** | error badges |
+
+## crash
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#fff1e3` | `#06100a` | 17.44:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#fff1e3` | `#0f1811` | 16.34:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#fff1e3` | `#141c15` | 15.70:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#c1b29f` | `#06100a` | 9.33:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#c1b29f` | `#0f1811` | 8.75:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#8c8575` | `#06100a` | 5.27:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#8c8575` | `#0f1811` | 4.94:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#8c8575` | `#141c15` | 4.75:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#968d7d` | `#06100a` | 5.89:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#968d7d` | `#0f1811` | 5.52:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ff8a1a` | `#06100a` | 8.20:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff4a4a` | `#06100a` | 5.83:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#06100a` | 10.83:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#06100a` | 12.50:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#06100a` | 6.39:1 | 3.0 | **PASS** | error badges |
+
+## spyro
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#f1eaff` | `#0c0718` | 16.95:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#f1eaff` | `#140e20` | 16.12:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#f1eaff` | `#181325` | 15.49:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#b1a7c5` | `#0c0718` | 8.69:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#b1a7c5` | `#140e20` | 8.27:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#877e99` | `#0c0718` | 5.17:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#877e99` | `#140e20` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#877e99` | `#181325` | 4.72:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#9087a3` | `#0c0718` | 5.83:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#9087a3` | `#140e20` | 5.55:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#b57bff` | `#0c0718` | 6.84:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ffcc33` | `#0c0718` | 13.16:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#0c0718` | 11.11:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#0c0718` | 12.82:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#0c0718` | 6.55:1 | 3.0 | **PASS** | error badges |
+
+## ffvii
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#e5f4ea` | `#070a0c` | 17.45:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#e5f4ea` | `#0e1213` | 16.56:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#e5f4ea` | `#121617` | 16.01:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#a1b4a8` | `#070a0c` | 9.08:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#a1b4a8` | `#0e1213` | 8.62:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#78867e` | `#070a0c` | 5.21:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#78867e` | `#0e1213` | 4.94:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#78867e` | `#121617` | 4.78:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#808f87` | `#070a0c` | 5.86:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#808f87` | `#0e1213` | 5.56:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#5dff9a` | `#070a0c` | 15.35:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#5aa8ff` | `#070a0c` | 8.02:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#070a0c` | 11.13:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#070a0c` | 12.84:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#070a0c` | 6.56:1 | 3.0 | **PASS** | error badges |
+
+## halo
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#ebf1e3` | `#070a08` | 17.26:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#ebf1e3` | `#0e120f` | 16.39:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#ebf1e3` | `#131613` | 15.82:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#a8b19e` | `#070a08` | 8.95:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#a8b19e` | `#0e120f` | 8.50:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#7d8476` | `#070a08` | 5.15:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#7d8476` | `#0e120f` | 4.89:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#7d8476` | `#131613` | 4.72:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#858d7e` | `#070a08` | 5.78:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#858d7e` | `#0e120f` | 5.49:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#9acf4a` | `#070a08` | 10.79:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ffb81f` | `#070a08` | 11.49:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#070a08` | 11.15:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#070a08` | 12.86:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#070a08` | 6.57:1 | 3.0 | **PASS** | error badges |
+
+## gears
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#ece8e8` | `#0a0a0a` | 16.29:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#ece8e8` | `#111111` | 15.53:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#ece8e8` | `#161515` | 14.99:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#aba5a5` | `#0a0a0a` | 8.16:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#aba5a5` | `#111111` | 7.78:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#868181` | `#0a0a0a` | 5.16:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#868181` | `#111111` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#868181` | `#161515` | 4.75:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#8f8a8a` | `#0a0a0a` | 5.82:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#8f8a8a` | `#111111` | 5.55:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#e03434` | `#0a0a0a` | 4.44:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#b0b0b0` | `#0a0a0a` | 9.13:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#7fd06a` | `#0a0a0a` | 10.50:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#0a0a0a` | 12.80:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5050` | `#0a0a0a` | 6.14:1 | 3.0 | **PASS** | error badges |
+
+## forza
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#ffece5` | `#0b0716` | 17.40:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#ffece5` | `#140f1d` | 16.47:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#ffece5` | `#181320` | 15.94:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#c2aaa5` | `#0b0716` | 9.08:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#c2aaa5` | `#140f1d` | 8.59:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#917e7f` | `#0b0716` | 5.20:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#917e7f` | `#140f1d` | 4.92:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#917e7f` | `#181320` | 4.77:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#9b8786` | `#0b0716` | 5.87:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#9b8786` | `#140f1d` | 5.56:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#ff7a2f` | `#0b0716` | 7.65:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#ff3fa8` | `#0b0716` | 6.18:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#0b0716` | 11.14:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#0b0716` | 12.86:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#0b0716` | 6.57:1 | 3.0 | **PASS** | error badges |
+
+## fable
+
+| Pair | FG token | BG token | FG hex | BG hex | Ratio | Thresh | Status | Notes |
+| --- | --- | --- | --- | --- | ---: | ---: | --- | --- |
+| body text | `--text-primary` | `--bg-darkest` | `#f4ecdc` | `#080b18` | 16.69:1 | 4.5 | **PASS** | body text on app background |
+| body text (card) | `--text-primary` | `--card-bg` | `#f4ecdc` | `#10121e` | 15.86:1 | 4.5 | **PASS** | body text inside cards |
+| body text (medium bg) | `--text-primary` | `--bg-medium` | `#f4ecdc` | `#151721` | 15.20:1 | 4.5 | **PASS** | body text on panels |
+| secondary text | `--text-secondary` | `--bg-darkest` | `#b3ab99` | `#080b18` | 8.59:1 | 4.5 | **PASS** | captions, metadata |
+| secondary text (card) | `--text-secondary` | `--card-bg` | `#b3ab99` | `#10121e` | 8.16:1 | 4.5 | **PASS** | metadata inside cards |
+| muted text | `--text-muted` | `--bg-darkest` | `#8a847a` | `#080b18` | 5.28:1 | 4.5 | **PASS** | hints, placeholders, small labels |
+| muted text (card) | `--text-muted` | `--card-bg` | `#8a847a` | `#10121e` | 5.02:1 | 4.5 | **PASS** | small labels inside cards |
+| muted text (medium bg) | `--text-muted` | `--bg-medium` | `#8a847a` | `#151721` | 4.81:1 | 4.5 | **PASS** | small labels on panels |
+| grey text | `--neon-gray` | `--bg-darkest` | `#938d81` | `#080b18` | 5.94:1 | 4.5 | **PASS** | small informative text |
+| grey text (card) | `--neon-gray` | `--card-bg` | `#938d81` | `#10121e` | 5.65:1 | 4.5 | **PASS** | small informative text inside cards |
+| accent cyan (UI) | `--primary-cyan` | `--bg-darkest` | `#e8b84a` | `#080b18` | 10.63:1 | 3.0 | **PASS** | primary controls (large text / UI) |
+| accent magenta (UI) | `--secondary-magenta` | `--bg-darkest` | `#5acf84` | `#080b18` | 9.98:1 | 3.0 | **PASS** | secondary controls |
+| success (UI) | `--status-success` | `--bg-darkest` | `#3ddc84` | `#080b18` | 10.98:1 | 3.0 | **PASS** | success badges |
+| warning (UI) | `--status-warning` | `--bg-darkest` | `#ffc83d` | `#080b18` | 12.68:1 | 3.0 | **PASS** | warning badges |
+| error (UI) | `--status-error` | `--bg-darkest` | `#ff5c5c` | `#080b18` | 6.48:1 | 3.0 | **PASS** | error badges |
 

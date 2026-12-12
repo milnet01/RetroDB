@@ -616,3 +616,1875 @@
         rgba(0, 255, 0, 0.025) 4px
     );
 }
+
+/* =============================================================================
+   ARCADE CABINET THEME — marquee yellow and red on cabinet black
+   ============================================================================= */
+
+[data-theme="arcade"] {
+    /* Primary */
+    --primary-cyan: #ffd23f;
+    --primary-cyan-dark: #cca832;
+    --primary-cyan-light: #ffe282;
+    --primary-cyan-glow: rgba(255, 210, 63, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff3b3b;
+    --secondary-magenta-dark: #cc2f2f;
+    --secondary-magenta-light: #ff8080;
+    --secondary-magenta-glow: rgba(255, 59, 59, 0.5);
+
+    /* Accent */
+    --accent-purple: #3fa9ff;
+    --accent-blue: #8cb9b2;
+    --accent-violet: #8c7db1;
+
+    /* Background */
+    --bg-darkest: #07040c;
+    --bg-dark: #0b070f;
+    --bg-darker: #0e0b12;
+    --bg-medium: #151116;
+    --bg-light: #1b161b;
+    --bg-lighter: #221d21;
+
+    /* Card */
+    --card-bg: #100c13;
+    --card-bg-hover: #171318;
+    --card-border: #342915;
+    --card-border-hover: #5b4a1d;
+
+    /* Text */
+    --text-primary: #fff2de;
+    --text-secondary: #c1b099;
+    --text-muted: #8d8072;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #342915;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 210, 63, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 59, 59, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ffd23f;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #3fa9ff;
+    --neon-gray: #978979;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fff8ef;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(11, 7, 15, 0.95);
+    --toast-bg-to: rgba(34, 29, 33, 0.95);
+    --toast-queued-bg-from: rgba(11, 7, 15, 0.9);
+    --toast-queued-bg-to: rgba(34, 29, 33, 0.9);
+}
+
+/* Arcade Cabinet - Backdrop glow */
+[data-theme="arcade"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 210, 63, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 59, 59, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(7, 4, 12, 0) 0%, rgba(24, 54, 85, 0.06) 100%);
+}
+
+/* Arcade Cabinet - Scanlines */
+[data-theme="arcade"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 210, 63, 0.02) 2px,
+        rgba(255, 210, 63, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   POCKET LCD THEME — pea-green handheld screen
+   ============================================================================= */
+
+[data-theme="pocketlcd"] {
+    /* Primary */
+    --primary-cyan: #9bbc0f;
+    --primary-cyan-dark: #7c960c;
+    --primary-cyan-light: #bed363;
+    --primary-cyan-glow: rgba(155, 188, 15, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #7fae3a;
+    --secondary-magenta-dark: #668b2e;
+    --secondary-magenta-light: #acca7f;
+    --secondary-magenta-glow: rgba(127, 174, 58, 0.5);
+
+    /* Accent */
+    --accent-purple: #d0e080;
+    --accent-blue: #bbd253;
+    --accent-violet: #b0cc64;
+
+    /* Background */
+    --bg-darkest: #0a1207;
+    --bg-dark: #0d1509;
+    --bg-darker: #10180a;
+    --bg-medium: #141d0d;
+    --bg-light: #19220f;
+    --bg-lighter: #1e2813;
+
+    /* Card */
+    --card-bg: #11190b;
+    --card-bg-hover: #161f0e;
+    --card-border: #243108;
+    --card-border-hover: #3b4c0a;
+
+    /* Text */
+    --text-primary: #dce8a9;
+    --text-secondary: #96a756;
+    --text-muted: #7d8d48;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #243108;
+
+    /* Status */
+    --status-success: #b8e04a;
+    --status-warning: #e0d040;
+    --status-error: #ff6a4a;
+    --status-info: var(--primary-cyan);
+    --status-online: #b8e04a;
+    --status-offline: #ff6a4a;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(155, 188, 15, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(127, 174, 58, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #9bbc0f;
+    --neon-green: #b8e04a;
+    --neon-orange: #e0d040;
+    --neon-red: #ff6a4a;
+    --neon-purple: #d0e080;
+    --neon-gray: #85954c;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #edf3d4;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(13, 21, 9, 0.95);
+    --toast-bg-to: rgba(30, 40, 19, 0.95);
+    --toast-queued-bg-from: rgba(13, 21, 9, 0.9);
+    --toast-queued-bg-to: rgba(30, 40, 19, 0.9);
+}
+
+/* Pocket LCD - Backdrop glow */
+[data-theme="pocketlcd"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(155, 188, 15, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(127, 174, 58, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(10, 18, 7, 0) 0%, rgba(69, 80, 43, 0.06) 100%);
+}
+
+/* Pocket LCD - Scanlines */
+[data-theme="pocketlcd"] body::after {
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(155, 188, 15, 0.03) 3px, rgba(155, 188, 15, 0.03) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(155, 188, 15, 0.03) 3px, rgba(155, 188, 15, 0.03) 4px);
+}
+
+/* =============================================================================
+   16-BIT SUNSET THEME — peach sun and pink sky on dusk purple
+   ============================================================================= */
+
+[data-theme="sunset"] {
+    /* Primary */
+    --primary-cyan: #ffb347;
+    --primary-cyan-dark: #cc8f39;
+    --primary-cyan-light: #ffce87;
+    --primary-cyan-glow: rgba(255, 179, 71, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff5e8a;
+    --secondary-magenta-dark: #cc4b6e;
+    --secondary-magenta-light: #ff96b3;
+    --secondary-magenta-glow: rgba(255, 94, 138, 0.5);
+
+    /* Accent */
+    --accent-purple: #9a7bff;
+    --accent-blue: #c291b5;
+    --accent-violet: #c26fd0;
+
+    /* Background */
+    --bg-darkest: #120818;
+    --bg-dark: #160b1b;
+    --bg-darker: #190e1d;
+    --bg-medium: #1f1321;
+    --bg-light: #251925;
+    --bg-lighter: #2c1f2a;
+
+    /* Card */
+    --card-bg: #1a0f1e;
+    --card-bg-hover: #211623;
+    --card-border: #3d2720;
+    --card-border-hover: #634228;
+
+    /* Text */
+    --text-primary: #ffe8d9;
+    --text-secondary: #c4a496;
+    --text-muted: #997f78;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #3d2720;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 179, 71, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 94, 138, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ffb347;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #9a7bff;
+    --neon-gray: #a3877e;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fff3ec;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(22, 11, 27, 0.95);
+    --toast-bg-to: rgba(44, 31, 42, 0.95);
+    --toast-queued-bg-from: rgba(22, 11, 27, 0.9);
+    --toast-queued-bg-to: rgba(44, 31, 42, 0.9);
+}
+
+/* 16-bit Sunset - Backdrop glow */
+[data-theme="sunset"] body::before {
+    background:
+        radial-gradient(ellipse 60% 30% at 50% 100%, rgba(255, 179, 71, 0.09) 0%, transparent 80%),
+        linear-gradient(to top, rgba(255, 94, 138, 0.05) 0%, transparent 40%),
+        radial-gradient(ellipse 50% 30% at 50% 0%, rgba(154, 123, 255, 0.05) 0%, transparent 80%);
+}
+
+/* 16-bit Sunset - Scanlines */
+[data-theme="sunset"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 179, 71, 0.02) 2px,
+        rgba(255, 179, 71, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   VECTOR DISPLAY THEME — blue-white beams and yellow on black glass
+   ============================================================================= */
+
+[data-theme="vector"] {
+    /* Primary */
+    --primary-cyan: #7fd4ff;
+    --primary-cyan-dark: #66aacc;
+    --primary-cyan-light: #ace3ff;
+    --primary-cyan-glow: rgba(127, 212, 255, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ffd400;
+    --secondary-magenta-dark: #ccaa00;
+    --secondary-magenta-light: #ffe359;
+    --secondary-magenta-glow: rgba(255, 212, 0, 0.5);
+
+    /* Accent */
+    --accent-purple: #ff5fd8;
+    --accent-blue: #cc8ee8;
+    --accent-violet: #ff8e82;
+
+    /* Background */
+    --bg-darkest: #000005;
+    --bg-dark: #030309;
+    --bg-darker: #06070d;
+    --bg-medium: #0b0d13;
+    --bg-light: #111219;
+    --bg-lighter: #171921;
+
+    /* Card */
+    --card-bg: #07080e;
+    --card-bg-hover: #0e0f15;
+    --card-border: #172632;
+    --card-border-hover: #2b485a;
+
+    /* Text */
+    --text-primary: #e3efff;
+    --text-secondary: #9cabc1;
+    --text-muted: #748091;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #172632;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(127, 212, 255, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 212, 0, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #7fd4ff;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #ff5fd8;
+    --neon-gray: #7d899b;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f1f7ff;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(3, 3, 9, 0.95);
+    --toast-bg-to: rgba(23, 25, 33, 0.95);
+    --toast-queued-bg-from: rgba(3, 3, 9, 0.9);
+    --toast-queued-bg-to: rgba(23, 25, 33, 0.9);
+}
+
+/* Vector Display - Backdrop glow */
+[data-theme="vector"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(127, 212, 255, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 212, 0, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(0, 0, 5, 0) 0%, rgba(77, 29, 68, 0.06) 100%);
+}
+
+/* Vector Display - Scanlines */
+[data-theme="vector"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(127, 212, 255, 0.02) 2px,
+        rgba(127, 212, 255, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   PAC-MAN THEME — power-pellet yellow and maze blue on black
+   Inspired by Pac-Man; colours only. Bandai Namco Entertainment Inc. owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="pacman"] {
+    /* Primary */
+    --primary-cyan: #ffe600;
+    --primary-cyan-dark: #ccb800;
+    --primary-cyan-light: #ffef59;
+    --primary-cyan-glow: rgba(255, 230, 0, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #4a72ff;
+    --secondary-magenta-dark: #3b5bcc;
+    --secondary-magenta-light: #89a3ff;
+    --secondary-magenta-glow: rgba(74, 114, 255, 0.5);
+
+    /* Accent */
+    --accent-purple: #ff7fd0;
+    --accent-blue: #ffa87d;
+    --accent-violet: #b77ae3;
+
+    /* Background */
+    --bg-darkest: #000000;
+    --bg-dark: #040403;
+    --bg-darker: #080706;
+    --bg-medium: #0e0e0b;
+    --bg-light: #141410;
+    --bg-lighter: #1c1b16;
+
+    /* Card */
+    --card-bg: #090907;
+    --card-bg-hover: #11100d;
+    --card-border: #2e2900;
+    --card-border-hover: #574e00;
+
+    /* Text */
+    --text-primary: #fffade;
+    --text-secondary: #bfb996;
+    --text-muted: #858068;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #2e2900;
+
+    /* Status */
+    --status-success: #3ee08a;
+    --status-warning: #ffc83d;
+    --status-error: #ff3030;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ee08a;
+    --status-offline: #ff3030;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 230, 0, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(74, 114, 255, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ffe600;
+    --neon-green: #3ee08a;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff3030;
+    --neon-purple: #ff7fd0;
+    --neon-gray: #8f8a70;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fffcef;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(4, 4, 3, 0.95);
+    --toast-bg-to: rgba(28, 27, 22, 0.95);
+    --toast-queued-bg-from: rgba(4, 4, 3, 0.9);
+    --toast-queued-bg-to: rgba(28, 27, 22, 0.9);
+}
+
+/* Pac-Man - Backdrop glow */
+[data-theme="pacman"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 230, 0, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(74, 114, 255, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(77, 38, 62, 0.06) 100%);
+}
+
+/* Pac-Man - Scanlines */
+[data-theme="pacman"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 230, 0, 0.02) 2px,
+        rgba(255, 230, 0, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   CASTLEVANIA THEME — candle gold and blood red on crypt black
+   Inspired by Castlevania; colours only. Konami Digital Entertainment Co., Ltd. owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="castlevania"] {
+    /* Primary */
+    --primary-cyan: #e0b14a;
+    --primary-cyan-dark: #b38e3b;
+    --primary-cyan-light: #ebcc89;
+    --primary-cyan-glow: rgba(224, 177, 74, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #e0304a;
+    --secondary-magenta-dark: #b3263b;
+    --secondary-magenta-light: #eb7889;
+    --secondary-magenta-glow: rgba(224, 48, 74, 0.5);
+
+    /* Accent */
+    --accent-purple: #9a5fd8;
+    --accent-blue: #b6809f;
+    --accent-violet: #b64c9f;
+
+    /* Background */
+    --bg-darkest: #0b0507;
+    --bg-dark: #0e080a;
+    --bg-darker: #120b0c;
+    --bg-medium: #181111;
+    --bg-light: #1d1615;
+    --bg-lighter: #241c1a;
+
+    /* Card */
+    --card-bg: #130c0d;
+    --card-bg-hover: #1a1313;
+    --card-border: #312413;
+    --card-border-hover: #533f1e;
+
+    /* Text */
+    --text-primary: #f6e8d4;
+    --text-secondary: #b7a38c;
+    --text-muted: #8e7d6c;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #312413;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(224, 177, 74, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(224, 48, 74, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #e0b14a;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #9a5fd8;
+    --neon-gray: #978673;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fbf3ea;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(14, 8, 10, 0.95);
+    --toast-bg-to: rgba(36, 28, 26, 0.95);
+    --toast-queued-bg-from: rgba(14, 8, 10, 0.9);
+    --toast-queued-bg-to: rgba(36, 28, 26, 0.9);
+}
+
+/* Castlevania - Backdrop glow */
+[data-theme="castlevania"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(224, 177, 74, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(224, 48, 74, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(11, 5, 7, 0) 0%, rgba(54, 32, 70, 0.06) 100%);
+}
+
+/* Castlevania - Scanlines */
+[data-theme="castlevania"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(224, 177, 74, 0.02) 2px,
+        rgba(224, 177, 74, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   METROID THEME — power-suit orange and energy teal on deep space
+   Inspired by Metroid; colours only. Nintendo owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="metroid"] {
+    /* Primary */
+    --primary-cyan: #ff8a1f;
+    --primary-cyan-dark: #cc6e19;
+    --primary-cyan-light: #ffb36d;
+    --primary-cyan-glow: rgba(255, 138, 31, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #2fe0c8;
+    --secondary-magenta-dark: #26b3a0;
+    --secondary-magenta-light: #78ebdb;
+    --secondary-magenta-glow: rgba(47, 224, 200, 0.5);
+
+    /* Accent */
+    --accent-purple: #ff5040;
+    --accent-blue: #ff6733;
+    --accent-violet: #ac8a76;
+
+    /* Background */
+    --bg-darkest: #050912;
+    --bg-dark: #080c16;
+    --bg-darker: #0b1019;
+    --bg-medium: #10151f;
+    --bg-light: #151b25;
+    --bg-lighter: #1a212c;
+
+    /* Card */
+    --card-bg: #0c111a;
+    --card-bg-hover: #121721;
+    --card-border: #322014;
+    --card-border-hover: #5a3516;
+
+    /* Text */
+    --text-primary: #deefff;
+    --text-secondary: #97adc4;
+    --text-muted: #728497;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #322014;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 138, 31, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(47, 224, 200, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ff8a1f;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #ff5040;
+    --neon-gray: #7a8ca0;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #eff7ff;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(8, 12, 22, 0.95);
+    --toast-bg-to: rgba(26, 33, 44, 0.95);
+    --toast-queued-bg-from: rgba(8, 12, 22, 0.9);
+    --toast-queued-bg-to: rgba(26, 33, 44, 0.9);
+}
+
+/* Metroid - Backdrop glow */
+[data-theme="metroid"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 138, 31, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(47, 224, 200, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(5, 9, 18, 0) 0%, rgba(80, 30, 32, 0.06) 100%);
+}
+
+/* Metroid - Scanlines */
+[data-theme="metroid"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 138, 31, 0.02) 2px,
+        rgba(255, 138, 31, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   THE LEGEND OF ZELDA THEME — Triforce gold and forest green
+   Inspired by The Legend of Zelda; colours only. Nintendo owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="zelda"] {
+    /* Primary */
+    --primary-cyan: #e8c547;
+    --primary-cyan-dark: #ba9e39;
+    --primary-cyan-light: #f0d987;
+    --primary-cyan-glow: rgba(232, 197, 71, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #4fcf6f;
+    --secondary-magenta-dark: #3fa659;
+    --secondary-magenta-light: #8de0a1;
+    --secondary-magenta-glow: rgba(79, 207, 111, 0.5);
+
+    /* Accent */
+    --accent-purple: #5a9fff;
+    --accent-blue: #93aeb5;
+    --accent-violet: #56b2c5;
+
+    /* Background */
+    --bg-darkest: #06100a;
+    --bg-dark: #09130d;
+    --bg-darker: #0d1710;
+    --bg-medium: #121c14;
+    --bg-light: #182219;
+    --bg-lighter: #1e281f;
+
+    /* Card */
+    --card-bg: #0e1811;
+    --card-bg-hover: #141e16;
+    --card-border: #2f3115;
+    --card-border-hover: #534e1f;
+
+    /* Text */
+    --text-primary: #eff5de;
+    --text-secondary: #adb799;
+    --text-muted: #808a73;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #2f3115;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(232, 197, 71, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(79, 207, 111, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #e8c547;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #5a9fff;
+    --neon-gray: #89937a;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f7faef;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(9, 19, 13, 0.95);
+    --toast-bg-to: rgba(30, 40, 31, 0.95);
+    --toast-queued-bg-from: rgba(9, 19, 13, 0.9);
+    --toast-queued-bg-to: rgba(30, 40, 31, 0.9);
+}
+
+/* The Legend of Zelda - Backdrop glow */
+[data-theme="zelda"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(232, 197, 71, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(79, 207, 111, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(6, 16, 10, 0) 0%, rgba(31, 59, 84, 0.06) 100%);
+}
+
+/* The Legend of Zelda - Scanlines */
+[data-theme="zelda"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(232, 197, 71, 0.02) 2px,
+        rgba(232, 197, 71, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   SUPER MARIO BROS. THEME — coin gold, brick red and pipe green on night sky
+   Inspired by Super Mario Bros.; colours only. Nintendo owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="mario"] {
+    /* Primary */
+    --primary-cyan: #ffcc1f;
+    --primary-cyan-dark: #cca319;
+    --primary-cyan-light: #ffde6d;
+    --primary-cyan-glow: rgba(255, 204, 31, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff4a3a;
+    --secondary-magenta-dark: #cc3b2e;
+    --secondary-magenta-light: #ff897f;
+    --secondary-magenta-glow: rgba(255, 74, 58, 0.5);
+
+    /* Accent */
+    --accent-purple: #3fcf5a;
+    --accent-blue: #8cce42;
+    --accent-violet: #8c9a4d;
+
+    /* Background */
+    --bg-darkest: #060a1c;
+    --bg-dark: #0a0e1f;
+    --bg-darker: #0d1123;
+    --bg-medium: #141728;
+    --bg-light: #1a1e2e;
+    --bg-lighter: #212535;
+
+    /* Card */
+    --card-bg: #0f1324;
+    --card-bg-hover: #161a2b;
+    --card-border: #332d1d;
+    --card-border-hover: #5b4c1d;
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #c1c2c6;
+    --text-muted: #83858e;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #332d1d;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 204, 31, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 74, 58, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ffcc1f;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #3fcf5a;
+    --neon-gray: #8c8e97;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #ffffff;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(10, 14, 31, 0.95);
+    --toast-bg-to: rgba(33, 37, 53, 0.95);
+    --toast-queued-bg-from: rgba(10, 14, 31, 0.9);
+    --toast-queued-bg-to: rgba(33, 37, 53, 0.9);
+}
+
+/* Super Mario Bros. - Backdrop glow */
+[data-theme="mario"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 204, 31, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 74, 58, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(6, 10, 28, 0) 0%, rgba(23, 69, 47, 0.06) 100%);
+}
+
+/* Super Mario Bros. - Scanlines */
+[data-theme="mario"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 204, 31, 0.02) 2px,
+        rgba(255, 204, 31, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   SONIC THE HEDGEHOG THEME — hedgehog blue and ring gold
+   Inspired by Sonic the Hedgehog; colours only. SEGA owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="sonic"] {
+    /* Primary */
+    --primary-cyan: #3f9bff;
+    --primary-cyan-dark: #327ccc;
+    --primary-cyan-light: #82beff;
+    --primary-cyan-glow: rgba(63, 155, 255, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ffd21f;
+    --secondary-magenta-dark: #cca819;
+    --secondary-magenta-light: #ffe26d;
+    --secondary-magenta-glow: rgba(255, 210, 31, 0.5);
+
+    /* Accent */
+    --accent-purple: #3fd060;
+    --accent-blue: #3fbba0;
+    --accent-violet: #8cd146;
+
+    /* Background */
+    --bg-darkest: #040a1e;
+    --bg-dark: #070d21;
+    --bg-darker: #0a1125;
+    --bg-medium: #10162a;
+    --bg-light: #151c30;
+    --bg-lighter: #1b2237;
+
+    /* Card */
+    --card-bg: #0b1226;
+    --card-bg-hover: #12182d;
+    --card-border: #0f2447;
+    --card-border-hover: #183b6b;
+
+    /* Text */
+    --text-primary: #e8f0ff;
+    --text-secondary: #a3afc7;
+    --text-muted: #79839a;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #0f2447;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(63, 155, 255, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 210, 31, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #3f9bff;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #3fd060;
+    --neon-gray: #818ca3;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f3f8ff;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(7, 13, 33, 0.95);
+    --toast-bg-to: rgba(27, 34, 55, 0.95);
+    --toast-queued-bg-from: rgba(7, 13, 33, 0.9);
+    --toast-queued-bg-to: rgba(27, 34, 55, 0.9);
+}
+
+/* Sonic the Hedgehog - Backdrop glow */
+[data-theme="sonic"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(63, 155, 255, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 210, 31, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(4, 10, 30, 0) 0%, rgba(22, 69, 50, 0.06) 100%);
+}
+
+/* Sonic the Hedgehog - Scanlines */
+[data-theme="sonic"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(63, 155, 255, 0.02) 2px,
+        rgba(63, 155, 255, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   DOOM THEME — hellfire orange and red on scorched brown
+   Inspired by Doom; colours only. id Software and ZeniMax Media (Microsoft) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="doom"] {
+    /* Primary */
+    --primary-cyan: #ff6a1f;
+    --primary-cyan-dark: #cc5519;
+    --primary-cyan-light: #ff9e6d;
+    --primary-cyan-glow: rgba(255, 106, 31, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff3040;
+    --secondary-magenta-dark: #cc2633;
+    --secondary-magenta-light: #ff7883;
+    --secondary-magenta-glow: rgba(255, 48, 64, 0.5);
+
+    /* Accent */
+    --accent-purple: #c8a040;
+    --accent-blue: #de8a33;
+    --accent-violet: #de7340;
+
+    /* Background */
+    --bg-darkest: #0d0604;
+    --bg-dark: #100907;
+    --bg-darker: #140c09;
+    --bg-medium: #19110d;
+    --bg-light: #1f1612;
+    --bg-lighter: #261c17;
+
+    /* Card */
+    --card-bg: #150d0a;
+    --card-bg-hover: #1c130f;
+    --card-border: #391809;
+    --card-border-hover: #5f280d;
+
+    /* Text */
+    --text-primary: #f6e3d0;
+    --text-secondary: #b79e85;
+    --text-muted: #937d69;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #391809;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 106, 31, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 48, 64, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ff6a1f;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #c8a040;
+    --neon-gray: #9c8570;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fbf1e7;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(16, 9, 7, 0.95);
+    --toast-bg-to: rgba(38, 28, 23, 0.95);
+    --toast-queued-bg-from: rgba(16, 9, 7, 0.9);
+    --toast-queued-bg-to: rgba(38, 28, 23, 0.9);
+}
+
+/* Doom - Backdrop glow */
+[data-theme="doom"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 106, 31, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 48, 64, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(13, 6, 4, 0) 0%, rgba(69, 52, 22, 0.06) 100%);
+}
+
+/* Doom - Scanlines */
+[data-theme="doom"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 106, 31, 0.02) 2px,
+        rgba(255, 106, 31, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   WIPEOUT THEME — neon cyan and hot magenta on graphite
+   Inspired by Wipeout; colours only. Sony Interactive Entertainment owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="wipeout"] {
+    /* Primary */
+    --primary-cyan: #00e5ff;
+    --primary-cyan-dark: #00b7cc;
+    --primary-cyan-light: #59eeff;
+    --primary-cyan-glow: rgba(0, 229, 255, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff3fb0;
+    --secondary-magenta-dark: #cc328d;
+    --secondary-magenta-light: #ff82cc;
+    --secondary-magenta-glow: rgba(255, 63, 176, 0.5);
+
+    /* Accent */
+    --accent-purple: #e8ff3f;
+    --accent-blue: #8bf58c;
+    --accent-violet: #f1b26c;
+
+    /* Background */
+    --bg-darkest: #08090c;
+    --bg-dark: #0b0c0f;
+    --bg-darker: #0e1013;
+    --bg-medium: #131519;
+    --bg-light: #191b1f;
+    --bg-lighter: #1f2226;
+
+    /* Card */
+    --card-bg: #0f1114;
+    --card-bg-hover: #16181b;
+    --card-border: #073138;
+    --card-border-hover: #05545f;
+
+    /* Text */
+    --text-primary: #e8f4f8;
+    --text-secondary: #a4b3ba;
+    --text-muted: #788489;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #073138;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 63, 176, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #00e5ff;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #e8ff3f;
+    --neon-gray: #818d93;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f3f9fc;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(11, 12, 15, 0.95);
+    --toast-bg-to: rgba(31, 34, 38, 0.95);
+    --toast-queued-bg-from: rgba(11, 12, 15, 0.9);
+    --toast-queued-bg-to: rgba(31, 34, 38, 0.9);
+}
+
+/* Wipeout - Backdrop glow */
+[data-theme="wipeout"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(0, 229, 255, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 63, 176, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(8, 9, 12, 0) 0%, rgba(75, 83, 27, 0.06) 100%);
+}
+
+/* Wipeout - Scanlines */
+[data-theme="wipeout"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 229, 255, 0.02) 2px,
+        rgba(0, 229, 255, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   CRASH BANDICOOT THEME — bandicoot orange and Wumpa red in the jungle
+   Inspired by Crash Bandicoot; colours only. Activision (Microsoft) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="crash"] {
+    /* Primary */
+    --primary-cyan: #ff8a1a;
+    --primary-cyan-dark: #cc6e15;
+    --primary-cyan-light: #ffb36a;
+    --primary-cyan-glow: rgba(255, 138, 26, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff4a4a;
+    --secondary-magenta-dark: #cc3b3b;
+    --secondary-magenta-light: #ff8989;
+    --secondary-magenta-glow: rgba(255, 74, 74, 0.5);
+
+    /* Accent */
+    --accent-purple: #4a9aff;
+    --accent-blue: #9294a3;
+    --accent-violet: #927ab7;
+
+    /* Background */
+    --bg-darkest: #06100a;
+    --bg-dark: #0a130d;
+    --bg-darker: #0d1610;
+    --bg-medium: #141c15;
+    --bg-light: #1a211a;
+    --bg-lighter: #212820;
+
+    /* Card */
+    --card-bg: #0f1811;
+    --card-bg-hover: #161e17;
+    --card-border: #33260d;
+    --card-border-hover: #5b390f;
+
+    /* Text */
+    --text-primary: #fff1e3;
+    --text-secondary: #c1b29f;
+    --text-muted: #8c8575;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #33260d;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 138, 26, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 74, 74, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ff8a1a;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #4a9aff;
+    --neon-gray: #968d7d;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fff8f1;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(10, 19, 13, 0.95);
+    --toast-bg-to: rgba(33, 40, 32, 0.95);
+    --toast-queued-bg-from: rgba(10, 19, 13, 0.9);
+    --toast-queued-bg-to: rgba(33, 40, 32, 0.9);
+}
+
+/* Crash Bandicoot - Backdrop glow */
+[data-theme="crash"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(255, 138, 26, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 74, 74, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(6, 16, 10, 0) 0%, rgba(26, 57, 84, 0.06) 100%);
+}
+
+/* Crash Bandicoot - Scanlines */
+[data-theme="crash"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 138, 26, 0.02) 2px,
+        rgba(255, 138, 26, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   SPYRO THE DRAGON THEME — dragon violet and treasure gold
+   Inspired by Spyro the Dragon; colours only. Activision (Microsoft) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="spyro"] {
+    /* Primary */
+    --primary-cyan: #b57bff;
+    --primary-cyan-dark: #9162cc;
+    --primary-cyan-light: #cfa9ff;
+    --primary-cyan-glow: rgba(181, 123, 255, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ffcc33;
+    --secondary-magenta-dark: #cca329;
+    --secondary-magenta-light: #ffde7a;
+    --secondary-magenta-glow: rgba(255, 204, 51, 0.5);
+
+    /* Accent */
+    --accent-purple: #5fd0ff;
+    --accent-blue: #81aeff;
+    --accent-violet: #9fcead;
+
+    /* Background */
+    --bg-darkest: #0c0718;
+    --bg-dark: #0f0a1b;
+    --bg-darker: #130d1f;
+    --bg-medium: #181325;
+    --bg-light: #1e182a;
+    --bg-lighter: #241e31;
+
+    /* Card */
+    --card-bg: #140e20;
+    --card-bg-hover: #1a1527;
+    --card-border: #2a1c42;
+    --card-border-hover: #452e67;
+
+    /* Text */
+    --text-primary: #f1eaff;
+    --text-secondary: #b1a7c5;
+    --text-muted: #877e99;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #2a1c42;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(181, 123, 255, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 204, 51, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #b57bff;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #5fd0ff;
+    --neon-gray: #9087a3;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f8f5ff;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(15, 10, 27, 0.95);
+    --toast-bg-to: rgba(36, 30, 49, 0.95);
+    --toast-queued-bg-from: rgba(15, 10, 27, 0.9);
+    --toast-queued-bg-to: rgba(36, 30, 49, 0.9);
+}
+
+/* Spyro the Dragon - Backdrop glow */
+[data-theme="spyro"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(181, 123, 255, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 204, 51, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(12, 7, 24, 0) 0%, rgba(37, 67, 93, 0.06) 100%);
+}
+
+/* Spyro the Dragon - Scanlines */
+[data-theme="spyro"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(181, 123, 255, 0.02) 2px,
+        rgba(181, 123, 255, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   FINAL FANTASY VII THEME — Mako green and materia blue on Midgar steel
+   Inspired by Final Fantasy VII; colours only. Square Enix owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="ffvii"] {
+    /* Primary */
+    --primary-cyan: #5dff9a;
+    --primary-cyan-dark: #4acc7b;
+    --primary-cyan-light: #96ffbd;
+    --primary-cyan-glow: rgba(93, 255, 154, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #5aa8ff;
+    --secondary-magenta-dark: #4886cc;
+    --secondary-magenta-light: #94c6ff;
+    --secondary-magenta-glow: rgba(90, 168, 255, 0.5);
+
+    /* Accent */
+    --accent-purple: #c8a0ff;
+    --accent-blue: #9dc6d7;
+    --accent-violet: #9ca3ff;
+
+    /* Background */
+    --bg-darkest: #070a0c;
+    --bg-dark: #0a0d0f;
+    --bg-darker: #0d1112;
+    --bg-medium: #121617;
+    --bg-light: #171c1d;
+    --bg-lighter: #1e2323;
+
+    /* Card */
+    --card-bg: #0e1213;
+    --card-bg-hover: #14191a;
+    --card-border: #163626;
+    --card-border-hover: #245d3c;
+
+    /* Text */
+    --text-primary: #e5f4ea;
+    --text-secondary: #a1b4a8;
+    --text-muted: #78867e;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #163626;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(93, 255, 154, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(90, 168, 255, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #5dff9a;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #c8a0ff;
+    --neon-gray: #808f87;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f2f9f5;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(10, 13, 15, 0.95);
+    --toast-bg-to: rgba(30, 35, 35, 0.95);
+    --toast-queued-bg-from: rgba(10, 13, 15, 0.9);
+    --toast-queued-bg-to: rgba(30, 35, 35, 0.9);
+}
+
+/* Final Fantasy VII - Backdrop glow */
+[data-theme="ffvii"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(93, 255, 154, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(90, 168, 255, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(7, 10, 12, 0) 0%, rgba(65, 55, 85, 0.06) 100%);
+}
+
+/* Final Fantasy VII - Scanlines */
+[data-theme="ffvii"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(93, 255, 154, 0.02) 2px,
+        rgba(93, 255, 154, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   HALO THEME — Spartan green and visor gold on gunmetal
+   Inspired by Halo; colours only. Microsoft (Xbox Game Studios) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="halo"] {
+    /* Primary */
+    --primary-cyan: #9acf4a;
+    --primary-cyan-dark: #7ba63b;
+    --primary-cyan-light: #bde089;
+    --primary-cyan-glow: rgba(154, 207, 74, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ffb81f;
+    --secondary-magenta-dark: #cc9319;
+    --secondary-magenta-light: #ffd16d;
+    --secondary-magenta-glow: rgba(255, 184, 31, 0.5);
+
+    /* Accent */
+    --accent-purple: #4fb0ff;
+    --accent-blue: #6dbcb7;
+    --accent-violet: #95b3a5;
+
+    /* Background */
+    --bg-darkest: #070a08;
+    --bg-dark: #0a0d0b;
+    --bg-darker: #0d110e;
+    --bg-medium: #131613;
+    --bg-light: #181c18;
+    --bg-lighter: #1f221e;
+
+    /* Card */
+    --card-bg: #0e120f;
+    --card-bg-hover: #151815;
+    --card-border: #212d14;
+    --card-border-hover: #394d1e;
+
+    /* Text */
+    --text-primary: #ebf1e3;
+    --text-secondary: #a8b19e;
+    --text-muted: #7d8476;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #212d14;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(154, 207, 74, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 184, 31, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #9acf4a;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #4fb0ff;
+    --neon-gray: #858d7e;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f5f8f1;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(10, 13, 11, 0.95);
+    --toast-bg-to: rgba(31, 34, 30, 0.95);
+    --toast-queued-bg-from: rgba(10, 13, 11, 0.9);
+    --toast-queued-bg-to: rgba(31, 34, 30, 0.9);
+}
+
+/* Halo - Backdrop glow */
+[data-theme="halo"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(154, 207, 74, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(255, 184, 31, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(7, 10, 8, 0) 0%, rgba(29, 60, 82, 0.06) 100%);
+}
+
+/* Halo - Scanlines */
+[data-theme="halo"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(154, 207, 74, 0.02) 2px,
+        rgba(154, 207, 74, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   GEARS OF WAR THEME — crimson on ash grey
+   Inspired by Gears of War; colours only. Microsoft (Xbox Game Studios) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="gears"] {
+    /* Primary */
+    --primary-cyan: #e03434;
+    --primary-cyan-dark: #b32a2a;
+    --primary-cyan-light: #eb7b7b;
+    --primary-cyan-glow: rgba(224, 52, 52, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #b0b0b0;
+    --secondary-magenta-dark: #8d8d8d;
+    --secondary-magenta-light: #cccccc;
+    --secondary-magenta-glow: rgba(176, 176, 176, 0.5);
+
+    /* Accent */
+    --accent-purple: #d08a4a;
+    --accent-blue: #d66841;
+    --accent-violet: #c39973;
+
+    /* Background */
+    --bg-darkest: #0a0a0a;
+    --bg-dark: #0d0d0d;
+    --bg-darker: #101010;
+    --bg-medium: #161515;
+    --bg-light: #1b1a1a;
+    --bg-lighter: #222121;
+
+    /* Card */
+    --card-bg: #111111;
+    --card-bg-hover: #181717;
+    --card-border: #311212;
+    --card-border-hover: #531818;
+
+    /* Text */
+    --text-primary: #ece8e8;
+    --text-secondary: #aba5a5;
+    --text-muted: #868181;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #311212;
+
+    /* Status */
+    --status-success: #7fd06a;
+    --status-warning: #ffc83d;
+    --status-error: #ff5050;
+    --status-info: var(--primary-cyan);
+    --status-online: #7fd06a;
+    --status-offline: #ff5050;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(224, 52, 52, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(176, 176, 176, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #e03434;
+    --neon-green: #7fd06a;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5050;
+    --neon-purple: #d08a4a;
+    --neon-gray: #8f8a8a;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f6f3f3;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(13, 13, 13, 0.95);
+    --toast-bg-to: rgba(34, 33, 33, 0.95);
+    --toast-queued-bg-from: rgba(13, 13, 13, 0.9);
+    --toast-queued-bg-to: rgba(34, 33, 33, 0.9);
+}
+
+/* Gears of War - Backdrop glow */
+[data-theme="gears"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(224, 52, 52, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(176, 176, 176, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(10, 10, 10, 0) 0%, rgba(69, 48, 29, 0.06) 100%);
+}
+
+/* Gears of War - Scanlines */
+[data-theme="gears"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(224, 52, 52, 0.02) 2px,
+        rgba(224, 52, 52, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   FORZA HORIZON THEME — festival orange and electric pink at night
+   Inspired by Forza Horizon; colours only. Microsoft (Xbox Game Studios) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="forza"] {
+    /* Primary */
+    --primary-cyan: #ff7a2f;
+    --primary-cyan-dark: #cc6226;
+    --primary-cyan-light: #ffa978;
+    --primary-cyan-glow: rgba(255, 122, 47, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #ff3fa8;
+    --secondary-magenta-dark: #cc3286;
+    --secondary-magenta-light: #ff82c6;
+    --secondary-magenta-glow: rgba(255, 63, 168, 0.5);
+
+    /* Accent */
+    --accent-purple: #2fd8ff;
+    --accent-blue: #82b2ac;
+    --accent-violet: #829bdc;
+
+    /* Background */
+    --bg-darkest: #0b0716;
+    --bg-dark: #0f0a19;
+    --bg-darker: #120e1c;
+    --bg-medium: #181320;
+    --bg-light: #1f1825;
+    --bg-lighter: #261f2b;
+
+    /* Card */
+    --card-bg: #140f1d;
+    --card-bg-hover: #1b1522;
+    --card-border: #371c1b;
+    --card-border-hover: #5e2e1f;
+
+    /* Text */
+    --text-primary: #ffece5;
+    --text-secondary: #c2aaa5;
+    --text-muted: #917e7f;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #371c1b;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(255, 122, 47, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(255, 63, 168, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #ff7a2f;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #2fd8ff;
+    --neon-gray: #9b8786;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #fff6f2;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(15, 10, 25, 0.95);
+    --toast-bg-to: rgba(38, 31, 43, 0.95);
+    --toast-queued-bg-from: rgba(15, 10, 25, 0.9);
+    --toast-queued-bg-to: rgba(38, 31, 43, 0.9);
+}
+
+/* Forza Horizon - Backdrop glow */
+[data-theme="forza"] body::before {
+    background:
+        radial-gradient(ellipse 60% 30% at 50% 100%, rgba(255, 122, 47, 0.09) 0%, transparent 80%),
+        linear-gradient(to top, rgba(255, 63, 168, 0.05) 0%, transparent 40%),
+        radial-gradient(ellipse 50% 30% at 50% 0%, rgba(47, 216, 255, 0.05) 0%, transparent 80%);
+}
+
+/* Forza Horizon - Scanlines */
+[data-theme="forza"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 122, 47, 0.02) 2px,
+        rgba(255, 122, 47, 0.02) 4px
+    );
+}
+
+/* =============================================================================
+   FABLE THEME — Albion gold and hero green on storybook blue
+   Inspired by Fable; colours only. Microsoft (Xbox Game Studios) owns the name and trademarks.
+   ============================================================================= */
+
+[data-theme="fable"] {
+    /* Primary */
+    --primary-cyan: #e8b84a;
+    --primary-cyan-dark: #ba933b;
+    --primary-cyan-light: #f0d189;
+    --primary-cyan-glow: rgba(232, 184, 74, 0.5);
+
+    /* Secondary */
+    --secondary-magenta: #5acf84;
+    --secondary-magenta-dark: #48a66a;
+    --secondary-magenta-light: #94e0af;
+    --secondary-magenta-glow: rgba(90, 207, 132, 0.5);
+
+    /* Accent */
+    --accent-purple: #7f9fff;
+    --accent-blue: #a9a9b7;
+    --accent-violet: #70b2ce;
+
+    /* Background */
+    --bg-darkest: #080b18;
+    --bg-dark: #0b0e1b;
+    --bg-darker: #0f111d;
+    --bg-medium: #151721;
+    --bg-light: #1a1c26;
+    --bg-lighter: #21222b;
+
+    /* Card */
+    --card-bg: #10121e;
+    --card-bg-hover: #171923;
+    --card-border: #302a21;
+    --card-border-hover: #544629;
+
+    /* Text */
+    --text-primary: #f4ecdc;
+    --text-secondary: #b3ab99;
+    --text-muted: #8a847a;
+    --text-accent: var(--primary-cyan);
+
+    /* Border alias */
+    --border-color: #302a21;
+
+    /* Status */
+    --status-success: #3ddc84;
+    --status-warning: #ffc83d;
+    --status-error: #ff5c5c;
+    --status-info: var(--primary-cyan);
+    --status-online: #3ddc84;
+    --status-offline: #ff5c5c;
+    --status-connected: var(--primary-cyan);
+
+    /* Glow shadows */
+    --shadow-glow-cyan: 0 0 20px rgba(232, 184, 74, 0.3);
+    --shadow-glow-magenta: 0 0 20px rgba(90, 207, 132, 0.3);
+
+    /* Neon colours */
+    --neon-cyan: #e8b84a;
+    --neon-green: #3ddc84;
+    --neon-orange: #ffc83d;
+    --neon-red: #ff5c5c;
+    --neon-purple: #7f9fff;
+    --neon-gray: #938d81;
+
+    /* PSN trophy tiers */
+    --trophy-platinum: #f9f6ed;
+    --trophy-gold: #ffd34d;
+    --trophy-silver: #c4ccd4;
+    --trophy-bronze: #d0884a;
+
+    /* Toasts */
+    --toast-bg-from: rgba(11, 14, 27, 0.95);
+    --toast-bg-to: rgba(33, 34, 43, 0.95);
+    --toast-queued-bg-from: rgba(11, 14, 27, 0.9);
+    --toast-queued-bg-to: rgba(33, 34, 43, 0.9);
+}
+
+/* Fable - Backdrop glow */
+[data-theme="fable"] body::before {
+    background:
+        radial-gradient(ellipse 50% 35% at 15% 0%, rgba(232, 184, 74, 0.06) 0%, transparent 80%),
+        radial-gradient(ellipse 45% 30% at 85% 100%, rgba(90, 207, 132, 0.05) 0%, transparent 80%),
+        linear-gradient(to bottom, rgba(8, 11, 24, 0) 0%, rgba(44, 55, 93, 0.06) 100%);
+}
+
+/* Fable - Scanlines */
+[data-theme="fable"] body::after {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(232, 184, 74, 0.02) 2px,
+        rgba(232, 184, 74, 0.02) 4px
+    );
+}

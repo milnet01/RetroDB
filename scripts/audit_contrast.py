@@ -47,7 +47,13 @@ PAIRS = [
 
 # Known theme slugs (keep in sync with themes.css selectors).
 # `cyberpunk` is the default, defined in variables.css :root.
-THEMES = ['cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite']
+THEMES = [
+    'cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite',
+    'arcade', 'pocketlcd', 'sunset', 'vector', 'pacman', 'castlevania',
+    'metroid', 'zelda', 'mario', 'sonic', 'doom', 'wipeout',
+    'crash', 'spyro', 'ffvii', 'halo', 'gears', 'forza',
+    'fable',
+]
 
 
 def parse_root_vars(css: str) -> dict[str, str]:

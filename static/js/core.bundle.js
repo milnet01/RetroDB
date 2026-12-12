@@ -1374,6 +1374,215 @@ const ThemeIcons = {
         'stat-success': 'OK', 'stat-failed': 'X', 'stat-skipped': '-',
         starting: '>>>', running: '>>>', cancel: 'X', save: 'OK',
         loading: '~'
+    },
+    arcade: {
+        'bulk-scrape': '▶▶', 'ra-sync': '★', 'ra-refresh': '↻',
+        'psn-refresh': '★', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '★', queued: '◌',
+        cancelled: '■', background: '▾',
+        success: '●', error: '■', warning: '▲', info: '◦',
+        'stat-success': '●', 'stat-failed': '■', 'stat-skipped': '▻',
+        starting: '▶▶', running: '▶▶', cancel: '■', save: '●',
+        loading: '◐'
+    },
+    pocketlcd: {
+        'bulk-scrape': '>>>', 'ra-sync': '*', 'ra-refresh': '~',
+        'psn-refresh': '*', 'image-resize': '#', 'box-build': '#', 'ai-fill': 'AI',
+        'hltb-bulk': 'T', 'alt-titles-backfill': 'A',
+        paused: '||', resume: '>', complete: 'OK', queued: '...',
+        cancelled: 'X', background: 'v',
+        success: 'OK', error: 'X', warning: '!', info: '>',
+        'stat-success': 'OK', 'stat-failed': 'X', 'stat-skipped': '-',
+        starting: '>>>', running: '>>>', cancel: 'X', save: 'OK',
+        loading: '~'
+    },
+    sunset: {
+        'bulk-scrape': '►', 'ra-sync': '★', 'ra-refresh': '↻',
+        'psn-refresh': '★', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '☀', queued: '░',
+        cancelled: '■', background: '▾',
+        success: '☀', error: '■', warning: '▲', info: '◦',
+        'stat-success': '☀', 'stat-failed': '■', 'stat-skipped': '▻',
+        starting: '►', running: '►', cancel: '■', save: '☀',
+        loading: '↻'
+    },
+    vector: {
+        'bulk-scrape': '>>>', 'ra-sync': '*', 'ra-refresh': '~',
+        'psn-refresh': '*', 'image-resize': '#', 'box-build': '#', 'ai-fill': 'AI',
+        'hltb-bulk': 'T', 'alt-titles-backfill': 'A',
+        paused: '||', resume: '>', complete: '+', queued: '...',
+        cancelled: 'X', background: 'v',
+        success: '+', error: 'X', warning: '/!\\', info: '>',
+        'stat-success': '+', 'stat-failed': 'X', 'stat-skipped': '-',
+        starting: '>>>', running: '>>>', cancel: 'X', save: '+',
+        loading: '~'
+    },
+    pacman: {
+        'bulk-scrape': '►', 'ra-sync': '◆', 'ra-refresh': '↻',
+        'psn-refresh': '◆', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '●', queued: '· · ·',
+        cancelled: '■', background: '▾',
+        success: '●', error: '■', warning: '▲', info: '◦',
+        'stat-success': '●', 'stat-failed': '■', 'stat-skipped': '▻',
+        starting: '►', running: '►', cancel: '■', save: '●',
+        loading: '◔'
+    },
+    castlevania: {
+        'bulk-scrape': '▸▸', 'ra-sync': '✝', 'ra-refresh': '⟲',
+        'psn-refresh': '✝', 'image-resize': '⬡', 'box-build': '⬡', 'ai-fill': '◬',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▪▪', resume: '▶', complete: '✦', queued: '▫',
+        cancelled: '✕', background: '▾',
+        success: '✦', error: '✕', warning: '◈', info: '◇',
+        'stat-success': '✦', 'stat-failed': '✕', 'stat-skipped': '▹',
+        starting: '▸▸', running: '▸▸', cancel: '✕', save: '✦',
+        loading: '⟲'
+    },
+    metroid: {
+        'bulk-scrape': '◎', 'ra-sync': '⚓', 'ra-refresh': '↺',
+        'psn-refresh': '⚓', 'image-resize': '◇', 'box-build': '◇', 'ai-fill': '❂',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '∿', resume: '▶', complete: '◉', queued: '⊕',
+        cancelled: '⊘', background: '▿',
+        success: '◉', error: '⊘', warning: '◈', info: '◎',
+        'stat-success': '◉', 'stat-failed': '⊘', 'stat-skipped': '▹',
+        starting: '◎', running: '◎', cancel: '⊘', save: '◉',
+        loading: '◌'
+    },
+    zelda: {
+        'bulk-scrape': '▸▸', 'ra-sync': '▲', 'ra-refresh': '⟲',
+        'psn-refresh': '▲', 'image-resize': '⬡', 'box-build': '⬡', 'ai-fill': '◬',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▪▪', resume: '▶', complete: '▲', queued: '▫',
+        cancelled: '✕', background: '▾',
+        success: '▲', error: '✕', warning: '!', info: '◇',
+        'stat-success': '▲', 'stat-failed': '✕', 'stat-skipped': '▹',
+        starting: '▸▸', running: '▸▸', cancel: '✕', save: '▲',
+        loading: '⟲'
+    },
+    mario: {
+        'bulk-scrape': '►', 'ra-sync': '★', 'ra-refresh': '↻',
+        'psn-refresh': '★', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '★', queued: '░',
+        cancelled: '■', background: '▾',
+        success: '★', error: '■', warning: '▲', info: '◦',
+        'stat-success': '★', 'stat-failed': '■', 'stat-skipped': '▻',
+        starting: '►', running: '►', cancel: '■', save: '★',
+        loading: '↻'
+    },
+    sonic: {
+        'bulk-scrape': '»', 'ra-sync': '⚓', 'ra-refresh': '↺',
+        'psn-refresh': '⚓', 'image-resize': '◇', 'box-build': '◇', 'ai-fill': '❂',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '∿', resume: '▶', complete: '◯', queued: '⊕',
+        cancelled: '⊘', background: '▿',
+        success: '◯', error: '⊘', warning: '◈', info: '◎',
+        'stat-success': '◯', 'stat-failed': '⊘', 'stat-skipped': '▹',
+        starting: '»', running: '»', cancel: '⊘', save: '◯',
+        loading: '↺'
+    },
+    doom: {
+        'bulk-scrape': '►', 'ra-sync': '★', 'ra-refresh': '↻',
+        'psn-refresh': '★', 'image-resize': '▦', 'box-build': '▦', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '●', queued: '░',
+        cancelled: '✖', background: '▾',
+        success: '●', error: '✖', warning: '☠', info: '◦',
+        'stat-success': '●', 'stat-failed': '✖', 'stat-skipped': '▻',
+        starting: '►', running: '►', cancel: '✖', save: '●',
+        loading: '↻'
+    },
+    wipeout: {
+        'bulk-scrape': '⟫', 'ra-sync': '◆', 'ra-refresh': '⟲',
+        'psn-refresh': '◆', 'image-resize': '⬡', 'box-build': '⬡', 'ai-fill': '◬',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▪▪', resume: '▶', complete: '◉', queued: '▫',
+        cancelled: '✕', background: '▾',
+        success: '◉', error: '✕', warning: '◈', info: '◇',
+        'stat-success': '◉', 'stat-failed': '✕', 'stat-skipped': '▹',
+        starting: '⟫', running: '⟫', cancel: '✕', save: '◉',
+        loading: '⟲'
+    },
+    crash: {
+        'bulk-scrape': '►', 'ra-sync': '★', 'ra-refresh': '↻',
+        'psn-refresh': '★', 'image-resize': '▣', 'box-build': '▣', 'ai-fill': '◘',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◦',
+        paused: '‖', resume: '►', complete: '●', queued: '▣',
+        cancelled: '■', background: '▾',
+        success: '●', error: '■', warning: '▲', info: '◦',
+        'stat-success': '●', 'stat-failed': '■', 'stat-skipped': '▻',
+        starting: '►', running: '►', cancel: '■', save: '●',
+        loading: '↻'
+    },
+    spyro: {
+        'bulk-scrape': '✦', 'ra-sync': '◆', 'ra-refresh': '❋',
+        'psn-refresh': '◆', 'image-resize': '✥', 'box-build': '✥', 'ai-fill': '✺',
+        'hltb-bulk': '✠', 'alt-titles-backfill': '✣',
+        paused: '◆', resume: '▶', complete: '◆', queued: '⚜',
+        cancelled: '✘', background: '▽',
+        success: '◆', error: '✘', warning: '◈', info: '✦',
+        'stat-success': '◆', 'stat-failed': '✘', 'stat-skipped': '▸',
+        starting: '✦', running: '✦', cancel: '✘', save: '◆',
+        loading: '❋'
+    },
+    ffvii: {
+        'bulk-scrape': '≋', 'ra-sync': '⚓', 'ra-refresh': '↺',
+        'psn-refresh': '⚓', 'image-resize': '◇', 'box-build': '◇', 'ai-fill': '◍',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '∿', resume: '▶', complete: '◍', queued: '⊕',
+        cancelled: '⊘', background: '▿',
+        success: '◍', error: '⊘', warning: '◈', info: '◎',
+        'stat-success': '◍', 'stat-failed': '⊘', 'stat-skipped': '▹',
+        starting: '≋', running: '≋', cancel: '⊘', save: '◍',
+        loading: '↺'
+    },
+    halo: {
+        'bulk-scrape': '⟩⟩', 'ra-sync': '⬢', 'ra-refresh': '⟳',
+        'psn-refresh': '⬢', 'image-resize': '⊞', 'box-build': '⊞', 'ai-fill': '◎',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▮▮', resume: '▶', complete: '✓', queued: '≡',
+        cancelled: '✗', background: '▼',
+        success: '✓', error: '✗', warning: '▲', info: '◆',
+        'stat-success': '✓', 'stat-failed': '✗', 'stat-skipped': '▷',
+        starting: '▶', running: '▶', cancel: '✗', save: '✓',
+        loading: '◐'
+    },
+    gears: {
+        'bulk-scrape': '⟩⟩', 'ra-sync': '⚙', 'ra-refresh': '⟳',
+        'psn-refresh': '⚙', 'image-resize': '⊞', 'box-build': '⚙', 'ai-fill': '◎',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▮▮', resume: '▶', complete: '✓', queued: '≡',
+        cancelled: '✗', background: '▼',
+        success: '✓', error: '✗', warning: '▲', info: '◆',
+        'stat-success': '✓', 'stat-failed': '✗', 'stat-skipped': '▷',
+        starting: '▶', running: '▶', cancel: '✗', save: '✓',
+        loading: '⚙'
+    },
+    forza: {
+        'bulk-scrape': '»»', 'ra-sync': '◆', 'ra-refresh': '⟲',
+        'psn-refresh': '◆', 'image-resize': '⬡', 'box-build': '⬡', 'ai-fill': '◬',
+        'hltb-bulk': '◷', 'alt-titles-backfill': '◌',
+        paused: '▪▪', resume: '▶', complete: '⚑', queued: '▫',
+        cancelled: '✕', background: '▾',
+        success: '⚑', error: '✕', warning: '◈', info: '◇',
+        'stat-success': '⚑', 'stat-failed': '✕', 'stat-skipped': '▹',
+        starting: '»»', running: '»»', cancel: '✕', save: '⚑',
+        loading: '⟲'
+    },
+    fable: {
+        'bulk-scrape': '✦', 'ra-sync': '☩', 'ra-refresh': '❋',
+        'psn-refresh': '☩', 'image-resize': '✥', 'box-build': '✥', 'ai-fill': '✺',
+        'hltb-bulk': '✠', 'alt-titles-backfill': '✣',
+        paused: '◆', resume: '▶', complete: '✧', queued: '⚜',
+        cancelled: '✘', background: '▽',
+        success: '✧', error: '✘', warning: '◈', info: '✦',
+        'stat-success': '✧', 'stat-failed': '✘', 'stat-skipped': '▸',
+        starting: '✦', running: '✦', cancel: '✘', save: '✧',
+        loading: '❋'
     }
 };
 

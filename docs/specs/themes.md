@@ -36,7 +36,7 @@ The theme and tag-colour swatches keep their fixed colours on purpose.
 
 ## 2. Theme inventory
 
-Seven themes ship today. The token used in `data-theme` is **not always** the
+The themes below ship. The token used in `data-theme` is **not always** the
 display name — see §8.
 
 | Display name        | `data-theme` token | Primary (`--primary-cyan`) | Secondary (`--secondary-magenta`) | Canvas effect                                     | Status / notes                          |
@@ -48,9 +48,34 @@ display name — see §8.
 | Cathedral           | `christian`        | `#d4a843` gold             | `#7b4db0` royal-purple            | Golden dust motes + divine light beam             | Maintained; legacy token name           |
 | Blade Runner        | `bladerunner`      | `#1a9fff` electric-blue    | `#ff2d7c` neon-pink               | Neon rain streaks + neon glow pools               | Maintained                              |
 | Elite               | `elite`            | `#00ff00` vector-green     | `#cccccc` vector-white            | 1984-style vector starfield (hyperspace streaks)  | Maintained                              |
+| Arcade Cabinet      | `arcade` | `#ffd23f` | `#ff3b3b` | None (still background) | Era colours |
+| Pocket LCD          | `pocketlcd` | `#9bbc0f` | `#7fae3a` | None (still background) | Era colours |
+| 16-bit Sunset       | `sunset` | `#ffb347` | `#ff5e8a` | None (still background) | Era colours |
+| Vector Display      | `vector` | `#7fd4ff` | `#ffd400` | None (still background) | Era colours |
+| Pac-Man             | `pacman` | `#ffe600` | `#4a72ff` | None (still background) | Game colours; owner credited |
+| Castlevania         | `castlevania` | `#e0b14a` | `#e0304a` | None (still background) | Game colours; owner credited |
+| Metroid             | `metroid` | `#ff8a1f` | `#2fe0c8` | None (still background) | Game colours; owner credited |
+| The Legend of Zelda | `zelda` | `#e8c547` | `#4fcf6f` | None (still background) | Game colours; owner credited |
+| Super Mario Bros.   | `mario` | `#ffcc1f` | `#ff4a3a` | None (still background) | Game colours; owner credited |
+| Sonic the Hedgehog  | `sonic` | `#3f9bff` | `#ffd21f` | None (still background) | Game colours; owner credited |
+| Doom                | `doom` | `#ff6a1f` | `#ff3040` | None (still background) | Game colours; owner credited |
+| Wipeout             | `wipeout` | `#00e5ff` | `#ff3fb0` | None (still background) | Game colours; owner credited |
+| Crash Bandicoot     | `crash` | `#ff8a1a` | `#ff4a4a` | None (still background) | Game colours; owner credited |
+| Spyro the Dragon    | `spyro` | `#b57bff` | `#ffcc33` | None (still background) | Game colours; owner credited |
+| Final Fantasy VII   | `ffvii` | `#5dff9a` | `#5aa8ff` | None (still background) | Game colours; owner credited |
+| Halo                | `halo` | `#9acf4a` | `#ffb81f` | None (still background) | Game colours; owner credited |
+| Gears of War        | `gears` | `#e03434` | `#b0b0b0` | None (still background) | Game colours; owner credited |
+| Forza Horizon       | `forza` | `#ff7a2f` | `#ff3fa8` | None (still background) | Game colours; owner credited |
+| Fable               | `fable` | `#e8b84a` | `#5acf84` | None (still background) | Game colours; owner credited |
 
 Notes:
 
+- **Game and era themes (PASS-59-724) have no canvas effect either**, like
+  Amber: colours, `body::before` glow and `body::after` scanlines only.
+- **A theme named after a game credits its owners.** The Settings picker
+  lists each game with the company that owns its name and trademarks
+  (`.theme-credits` in `templates/_settings_tabs/account.html`); a new
+  game theme adds its line there.
 - **Amber has no canvas effect.** `apply()` does not call any `_initX` for
   `amber`; the theme's atmosphere comes entirely from the `body::before`
   sunrise gradient and the amber-tinted `body::after` scanlines. If a future
@@ -119,9 +144,9 @@ File: `static/js/theme.js`. Single module-style object exported as
 
 ### Surface
 
-- `ThemeManager.THEMES` — frozen list of valid tokens:
-  `['cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite']`.
-  Order matters only for the settings picker; functional code keys off the
+- `ThemeManager.THEMES` — the list of valid tokens; §2 lists them.
+  `services.settings_validators.ALLOWED_THEMES` and
+  `scripts/audit_contrast.py`'s `THEMES` hold the same set. Order matters only for the settings picker; functional code keys off the
   string.
 - `ThemeManager.STORAGE_KEY` — `'retrodb-theme'`. The localStorage key. **Stable
   across versions** — any rename invalidates every user's saved choice.
@@ -160,7 +185,7 @@ File: `static/js/theme.js`. Single module-style object exported as
 | christian   | `_initChristianDust`    | `_drawChristianDustFrame`                                        |
 | bladerunner | `_initBladeRunnerRain`  | `_drawBladeRunnerRainFrame`                                      |
 | elite       | `_initEliteStarfield`   | `_drawEliteStarfieldFrame`                                       |
-| amber       | *(none)*                | *(none)*                                                         |
+| amber and the §2 game and era themes | *(none)* | *(none)*                                      |
 
 Dispatch happens in two places — both must be updated when adding a theme:
 `apply()` (selecting the `_initX`) and `_drawEffectFrame()` (selecting the
@@ -367,7 +392,9 @@ bladerunner → squares and hexagons).
 
 ## 8. Display-name vs token mapping
 
-Three themes display under a different name than their `data-theme` token:
+These themes display under a different name than their `data-theme` token.
+Game and era themes (§2) also do: their token is the name in lowercase
+letters only (`pacman`, `ffvii`, `pocketlcd`).
 
 | Display name (settings UI) | `data-theme` token | Reason for divergence                                  |
 |----------------------------|--------------------|--------------------------------------------------------|
@@ -376,8 +403,8 @@ Three themes display under a different name than their `data-theme` token:
 | Elite                      | `elite`            | Settings UI label is just "Elite" (Elite 1984 inspiration is the design heritage, not the user-facing name) |
 
 Tokens are stable across versions; the display name lives in
-`templates/_settings_tabs/library.html` (the `themeSelector` `<div>` opens
-around line 58; the per-theme cards follow) and can be changed freely
+`templates/_settings_tabs/account.html` (the `themeSelector` `<div>` in the
+Theme and Language card) and can be changed freely
 without invalidating saved preferences. Renaming a **token** would silently
 reset every user back to cyberpunk — don't.
 
@@ -529,7 +556,7 @@ What can be tested:
   half (the write validation and the FOUC fallback).
 - **Persistence across navigation**: switch to cyberpunk, navigate between
   pages — smoke effect should appear continuous (sessionStorage handoff).
-- **Theme switch teardown**: switch between all 7 themes in sequence; check
+- **Theme switch teardown**: switch between every theme in sequence; check
   DevTools Memory snapshot shows no orphaned canvas elements / gradient cache
   bloat.
 - **Reduced-motion gate**: enable `prefers-reduced-motion: reduce` in

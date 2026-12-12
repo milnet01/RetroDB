@@ -42,7 +42,7 @@
 - **Museum** - Interactive gaming system encyclopedia with AI-generated content
 
 ### UI & System
-- **Themes** - Cyberpunk, Matrix, Amber, Ocean, Cathedral (`christian` internal key), Blade Runner, and Elite (vector starfield) with animated canvas effects
+- **Themes** - Cyberpunk, Matrix, Amber, Ocean, Cathedral (`christian` internal key), Blade Runner, and Elite (vector starfield) with animated canvas effects, plus still themes in the colours of eras and games: Arcade Cabinet, Pocket LCD, 16-bit Sunset, Vector Display, Pac-Man, Castlevania, Metroid, The Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout, Crash Bandicoot, Spyro the Dragon, Final Fantasy VII, Halo, Gears of War, Forza Horizon and Fable
 - **Languages** - The interface, help manual and changelog are translated; pick your language in Settings
 - **Multi-User Support** - Role-based access control (admin, editor, player, viewer); a player can view and launch games
 - **How Long to Beat** - Playtime estimates for your games, beside your own Steam play time

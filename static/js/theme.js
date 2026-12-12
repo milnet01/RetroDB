@@ -5,7 +5,14 @@
  */
 
 const ThemeManager = {
-    THEMES: ['cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite'],
+    THEMES: [
+        'cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite',
+        // Still backgrounds: colours, glow and scanlines, no canvas effect.
+        'arcade', 'pocketlcd', 'sunset', 'vector', 'pacman', 'castlevania',
+        'metroid', 'zelda', 'mario', 'sonic', 'doom', 'wipeout',
+        'crash', 'spyro', 'ffvii', 'halo', 'gears', 'forza',
+        'fable',
+    ],
     STORAGE_KEY: 'retrodb-theme',
     _SMOKE_STATE_KEY: 'retrodb-smoke-state',
     // 'off' in this browser's storage keeps every background still.

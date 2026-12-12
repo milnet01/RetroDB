@@ -632,7 +632,7 @@ Sidebar nav items highlight for both parent and child pages using `request.endpo
 ## 8. Theme System
 
 ### Available Themes
-RetroDB's themes each have CSS variable overrides; all but Amber have an animated canvas effect. `docs/specs/themes.md` §2 owns the details:
+RetroDB's themes each have CSS variable overrides; the original seven below have an animated canvas effect, except Amber. The game and era themes have none and are listed only in `docs/specs/themes.md` §2, which owns the details:
 
 | Theme | `data-theme` | Primary | Secondary | Canvas Effect |
 |-------|-------------|---------|-----------|---------------|

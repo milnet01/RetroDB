@@ -25,4 +25,4 @@ signatures.
 - **Number formatting**: Jinja `{{ value|format_number }}`; JS `formatNumber(value)`.
 - **Server controls** (`main.js`): `restartServer()` (`POST /api/restart`, `os.execv` re-exec) and `shutdownServer()` (`POST /api/shutdown`, admin-only graceful stop — a delayed thread sends `SIGTERM` to the drain handler in `app.py`; shutdownServer does NOT poll to reconnect). Both exported on `RetroDB`/`window`; buttons in `_settings_tabs/system.html` Server Controls card.
 
-Themes (display name on left, `internal key` in backticks): Cyberpunk (`cyberpunk`, default), Matrix (`matrix`), Amber (`amber`), Ocean (`ocean`), Cathedral (`christian`), Blade Runner (`bladerunner`), Elite (`elite`).
+Themes (display name on left, `internal key` in backticks): Cyberpunk (`cyberpunk`, default), Matrix (`matrix`), Amber (`amber`), Ocean (`ocean`), Cathedral (`christian`), Blade Runner (`bladerunner`), Elite (`elite`), and the game and era themes, whose key is the name in lowercase letters only (`pacman`, `ffvii`); the list is `docs/specs/themes.md` §2.
