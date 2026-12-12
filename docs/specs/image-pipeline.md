@@ -32,12 +32,14 @@ upscaler is a lazy GPU-or-CPU singleton, in a helper process that exits
 when idle, that funnels every GPU inference through one dedicated thread
 to keep the MIOpen invoker cache warm.
 
-The pipeline is fill-only in the same sense scrapers are: per-image
-work is idempotent, format normalization is a no-op when bytes already
-match, variants are regenerated unconditionally so they stay in sync
-with the primary, and standardized images that already sit in the
-80%–120% target band are not resized; a controller or hardware picture
-there is still saved without its transparent margin (PASS-59-625).
+The pipeline is fill-only in the same sense scrapers are. Per-image
+work is idempotent, and format normalization is a no-op when bytes
+already match. Variants are regenerated on every download; the upscale
+queue regenerates them only when the file changed or a variant is
+missing or older. A standardized image already in the 80%–120% target
+band is not resized, and that is judged from the file header without
+decoding (PASS-59-395). A controller or hardware picture there is still
+decoded and saved without its transparent margin (PASS-59-625).
 
 ---
 
@@ -247,7 +249,8 @@ ROCm, which it could not give back. `_get_upscaler()` returns
 not installed. The stand-in starts `app.py --upscale-worker` on the
 first upscale and sends it one image at a time over its pipes. The
 helper exits after `IDLE_SECONDS` without work; the next upscale starts
-another. A helper that crashes in an upscale is followed by a CPU-only
+another. It runs at niceness 10 (below-normal priority on Windows), and
+onnxruntime uses at most half the CPU cores (PASS-59-395). A helper that crashes in an upscale is followed by a CPU-only
 one; a CPU-only helper that crashes turns upscaling off until the
 server restarts. Each failed image uses Lanczos. A GPU call that times
 out still holds the card and cannot be cancelled, so the helper exits
@@ -301,7 +304,8 @@ duplicate is never upscaled. The `upscale-queue` thread starts with the
 server, beside the PSN keep-alive. For each listed game it standardizes
 every boxart, 3D boxart, back cover and screenshot the game names (back
 covers since PASS-59-304), regenerates
-variants, and deletes the row. It logs one `Upscale queue:` line per game
+variants where the file changed or one is missing or older, and deletes
+the row. It logs one `Upscale queue:` line per game
 with the image count and seconds taken.
 
 - **Resume.** Rows live in the database, so games left listed at shutdown
