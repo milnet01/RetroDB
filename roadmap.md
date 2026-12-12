@@ -10613,7 +10613,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: investigate.
   Source: user-report-2026-12-10.
 
-- 📋 [PASS-59-724] **Four new themes inspired by video games: Arcade Cabinet, Pocket LCD, 16-bit Sunset and Vector Display, plus game-coloured themes the user picks.**
+- ✅ [PASS-59-724] **Four new themes inspired by video games: Arcade Cabinet, Pocket LCD, 16-bit Sunset and Vector Display, plus game-coloured themes the user picks.**
   User, 2026-12-12: build right after Batch 29, in the open 4.0.0 entry. Themes take a game's or an era's colours, as Blade Runner and Elite do. Where a theme uses a game's name, add a note naming the copyright and trademark owners. Each theme: a [data-theme] block in themes.css, ThemeManager.THEMES, ALLOWED_THEMES, themed icons, scripts/audit_contrast.py THEMES with no FAIL or SKIP, docs/specs/themes.md, translations.
   Game picks (user, 2026-12-12): Pac-Man, Castlevania, Metroid, The
   Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout,
@@ -10621,6 +10621,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   War, Forza Horizon, Fable. New themes get colours, glow and scanlines
   but no moving canvas background (like Amber); animations are a later
   item.
+  Shipped 2026-12-12 (d6a03eb8): 19 themes, contrast audit 26 themes 0
+  FAIL 0 SKIP, owners credited under the picker, picker an even grid.
+  Headless Chrome on :5001 at 1440 and 375px. Animations: PASS-59-725.
   **Layman:** More colour themes to choose from in Settings, each inspired by video games, with credit to the owners of any game named.
   Kind: feature.
   Source: user request, 2026-12-12.
