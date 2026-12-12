@@ -61,7 +61,7 @@ The asset for this install:
 | Install | Asset | Checksum | Signature |
 |---|---|---|---|
 | source | `RetroDB-v{V}-{Platform}.zip` | its line in `SHA256SUMS.txt` | `<asset>.cosign.bundle` |
-| standalone | `RetroDB-v{V}-{Platform}-Standalone.zip`, else `RetroDB-v{V}-{Platform}-CPU-Standalone.zip` | `<asset>.sha256` | `<asset>.cosign.bundle` |
+| standalone | `RetroDB-v{V}-{Platform}-Standalone.zip`, else `RetroDB-v{V}-{Platform}-CPU-Standalone.zip`; a CPU-only build (a `CPU-BUILD` file beside the executable) tries the CPU asset first | `<asset>.sha256` | `<asset>.cosign.bundle` |
 
 `{Platform}` is `Linux`, `macOS` or `Windows`. A download URL must start
 with `https://github.com/milnet01/RetroDB/releases/download/`; GitHub then

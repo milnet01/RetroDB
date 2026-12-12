@@ -211,21 +211,22 @@ def _is_current(held, entry):
     records its English in `en`; an older entry without it is judged by count."""
     if held is None or len(held['tags']) != len(entry['tags']):
         return False
-    if held.get('body_en') and held['body_en'] != entry.get('body'):
+    if (held.get('body_en') or None) != (entry.get('body') or None):
         return False
     sources = [tag.get('en') for tag in held['tags']]
     return not any(sources) or sources == [tag['label'] for tag in entry['tags']]
 
 
 def _entries_to_do(english, held):
-    """Newest first, down to the first entry this locale already holds whole.
-    A locale holding nothing starts at the newest: deep history stays English."""
-    todo = []
-    for entry in english:
-        if _is_current(held.get(entry['version']), entry):
-            break
-        todo.append(entry)
-    return todo if held else todo[:1]
+    """Newest first, every entry down to the oldest one this locale holds that
+    is not held whole, so an entry that failed on an earlier run is tried
+    again. A locale holding none of them starts at the newest: deep history
+    stays English."""
+    known = [i for i, entry in enumerate(english) if entry['version'] in held]
+    if not known:
+        return english[:1]
+    return [entry for entry in english[:known[-1] + 1]
+            if not _is_current(held.get(entry['version']), entry)]
 
 
 def _write_entries(path, new_entries):
@@ -320,17 +321,17 @@ def main():
         return 2
 
     left_out = 0
-    catalogs_changed = False
     for locale in locales:
         strings, strings_out = translate_catalog(locale, key, args.dry_run)
         entries, entries_out = translate_changelog(locale, key, args.dry_run)
         left_out += strings_out + entries_out
-        catalogs_changed = catalogs_changed or strings > strings_out
         print(f'[{locale}] {strings} strings, {entries} changelog entries'
               + (f'; left out {strings_out} strings, {entries_out} entries'
                  if strings_out or entries_out else ''), flush=True)
 
-    if catalogs_changed and not args.dry_run:
+    if not args.dry_run:
+        # Always: an interrupted earlier run can leave a saved .po whose .mo
+        # was never compiled.
         subprocess.run(['pybabel', 'compile', '-d', TRANSLATIONS], check=True, capture_output=True)
     if not args.dry_run:
         print(f'Tokens: {tokens["in"]} in, {tokens["out"]} out. Left out: {left_out}.')

@@ -59,7 +59,9 @@ fi
 ROCBLAS_NVR="$(rpm -q --qf '%{VERSION}-%{RELEASE}' rocblas)"   # 4.4.0.60400-sles156.47
 REL_TAG="${ROCBLAS_NVR#*-}"                                    # sles156.47
 # ROCm minor version for the repo path (e.g. 6.4) from /opt/rocm/.info/version.
-ROCM_VER="$(cat /opt/rocm/.info/version 2>/dev/null | cut -d- -f1)"  # 6.4.0
+# || true: under pipefail a missing file would end the script before the
+# friendly error below.
+ROCM_VER="$(cut -d- -f1 /opt/rocm/.info/version 2>/dev/null || true)"  # 6.4.0
 ROCM_MINOR="${ROCM_VER%.*}"                                          # 6.4
 ROCM_MAJOR="${ROCM_VER%%.*}"                                         # 6
 

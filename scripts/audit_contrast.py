@@ -225,6 +225,11 @@ def main() -> int:
     results = {}
     for theme in THEMES:
         theme_overrides = {} if theme == 'cyberpunk' else parse_theme_vars(themes_css, theme)
+        if theme != 'cyberpunk' and not theme_overrides:
+            # Auditing the defaults under this theme's name would report
+            # colours the theme does not use.
+            print(f'ERROR: no [data-theme="{theme}"] block in {THEMES_CSS.name}', file=sys.stderr)
+            return 1
         results[theme] = audit_theme(theme, base, theme_overrides)
 
     report = render_report(results)

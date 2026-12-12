@@ -277,6 +277,12 @@ class InstallerApp:
     # ── Queue polling (runs on main thread) ──────────────────────────────
 
     def _poll_queue(self):
+        if not self._flush_queue():
+            self.root.after(80, self._poll_queue)
+
+    def _flush_queue(self):
+        """Show every queued message now. True once the install's 'done'
+        message has been handled, which ends the polling."""
         try:
             while True:
                 msg = self.msg_queue.get_nowait()
@@ -311,12 +317,11 @@ class InstallerApp:
                 elif msg_type == 'done':
                     _, success = msg
                     self._on_complete(success)
-                    return
+                    return True
 
         except queue.Empty:
             pass
-
-        self.root.after(80, self._poll_queue)
+        return False
 
     # ── Start install ────────────────────────────────────────────────────
 
@@ -595,6 +600,8 @@ class InstallerApp:
         self.install_btn.configure(state='disabled', bg=TEXT_MUTED, cursor='arrow')
         self._log('')
         self._log('Starting RetroDB server...', 'info')
+        # The install's polling has ended: show these lines now.
+        self._flush_queue()
 
         os.makedirs(os.path.join(base_dir, 'logs'), exist_ok=True)
         log_path = os.path.join(base_dir, 'logs', 'launch.log')
@@ -609,7 +616,7 @@ class InstallerApp:
                 self.root.quit()
                 return
             self._log(f'RetroDB stopped while starting. See {log_path}', 'error')
-            self._poll_queue()
+            self._flush_queue()
             self._on_complete(True)
 
         self.root.after(5000, check_started)

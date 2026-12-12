@@ -31,6 +31,21 @@
 
     function show(el, on) { if (el) el.hidden = !on; }
 
+    // A release's notes are HTML (the changelog entry's body). Show them as
+    // plain lines, each list item after a bullet; the result is set as text.
+    function notesText(html) {
+        const text = String(html || '')
+            .replace(/\s+/g, ' ')
+            .replace(/<li[^>]*>/gi, '\n• ')
+            .replace(/<br\s*\/?>|<\/(p|div|li|ul|ol|h[1-6])>/gi, '\n')
+            .replace(/<[^>]*>/g, '')
+            .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+            .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+            .replace(/&#(\d+);/g, (_, n) => (Number(n) <= 0x10FFFF ? String.fromCodePoint(Number(n)) : ''))
+            .replace(/&amp;/g, '&');
+        return text.split('\n').map(line => line.trim()).filter(Boolean).join('\n');
+    }
+
     function formatDate(iso) {
         if (!iso) return '';
         const d = new Date(iso);
@@ -104,7 +119,7 @@
             q('[data-update-title]').textContent = date
                 ? t('What is new in {version} ({date})', { version: latest.version, date })
                 : t('What is new in {version}', { version: latest.version });
-            q('[data-update-notes]').textContent = latest.notes || '';
+            q('[data-update-notes]').textContent = notesText(latest.notes);
             const link = q('[data-update-link]');
             if (latest.url) link.href = latest.url;
             show(link, !!latest.url);

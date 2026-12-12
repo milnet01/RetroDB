@@ -663,6 +663,10 @@
     label: "Museum photos and facts report problems honestly. Removing a controller photo's background now says when nothing could be removed, instead of claiming success and marking the photo as changed, and an upload whose background could not be removed says so. Long AI and photo jobs no longer show a false failure after 30 seconds, a photo keeps its Remove BG and Search buttons after it changes, and a lost image fetch stops with a message. Newest first puts undated consoles last, and consoles a maker built with a partner, such as NEC with Hudson Soft, share one family line"
   - type: fix
     label: "One malformed game no longer stops a Steam, Xbox or PSN import, CLZ imports sort titles like the others and drop ™ signs, and every import updates the statistics. PlayStation 3 trophy matching ignores © and ℠ signs. Auto-assign of default controllers keeps a default you set by hand and now covers 32X and TG16 folders. Steam's last-played date follows your time zone, the controllers page's # button works for names starting with a symbol, and the log viewer drops a source filter the new log does not have"
+  - type: fix
+    label: "Updating RetroDB is tidier and safer. A failed or refused download no longer leaves gigabytes of files behind, an update cut short by a full disk no longer leaves a half-copied file in the old version, and the update log no longer grows without limit. The update check keeps working after the computer's clock goes back, a CPU-only standalone install updates to the CPU-only download, and Settings → Updates shows release notes as readable text instead of HTML tags"
+  - type: fix
+    label: "The ROM Tools page opens again in French, Japanese, Korean and Chinese, where one translated sentence stopped it loading. Translations with broken placeholders or % signs are now refused, changelog entries whose translation failed are tried again, the installer shows its message when you click Launch RetroDB, and the build and helper scripts rebuild and report missing files when they should"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

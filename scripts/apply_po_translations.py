@@ -44,12 +44,26 @@ sys.path.insert(0, _REPO_ROOT)
 
 from services.atomic_io import atomic_write_bytes  # noqa: E402
 
-# gettext-named %(x)s / %(x)d, bare printf %s %d %i %f, and brace {name}.
-_PLACEHOLDER_RE = re.compile(r'%\([^)]+\)[sdifgx]|%[sdifgx]|\{[a-zA-Z0-9_]+\}')
+# gettext-named %(x)s / %(x)d, bare printf %s %d %i %f, brace {name}, and
+# the % signs themselves: %% and a lone % count separately, because Jinja's
+# newstyle gettext formats every template string and a lone % where the
+# English had %% breaks the page.
+_PLACEHOLDER_RE = re.compile(r'%%|%\([^)]+\)[sdifgx]|%[sdifgx]|%|\{[a-zA-Z0-9_]+\}')
 
 
 def _placeholders(text):
     return sorted(_PLACEHOLDER_RE.findall(text or ''))
+
+
+def _mismatch(msg_id, value):
+    """True when a translation does not keep exactly the source's
+    placeholders. A plural entry's every form must hold those of the
+    singular and the plural together, and nothing else."""
+    if isinstance(msg_id, (list, tuple)):
+        want = set(_placeholders(msg_id[0])) | set(_placeholders(msg_id[1]))
+        forms = value if isinstance(value, (list, tuple)) else [value]
+        return any(set(_placeholders(f)) != want for f in forms)
+    return _placeholders(msg_id) != _placeholders(value)
 
 
 def _usable(msg):
@@ -85,6 +99,9 @@ def main():
             if not _usable(msg):
                 missing += 1
                 missing_ids.append(key)
+            elif _mismatch(msg.id, msg.string):
+                # Saved by an earlier run: still checked.
+                ph_bad.append((key, msg.string))
             continue
         value = translations[key]
 
@@ -95,15 +112,10 @@ def main():
             if any(not f for f in forms):
                 empty_forms.append(key)
             msg.string = tuple(forms)
-            src_ph = _placeholders(msg.id[0]) or _placeholders(msg.id[1])
-            for f in forms:
-                if set(src_ph) - set(_placeholders(f)):
-                    ph_bad.append((key, f))
-                    break
         else:
             msg.string = value
-            if set(_placeholders(msg.id)) - set(_placeholders(value)):
-                ph_bad.append((key, value))
+        if _mismatch(msg.id, msg.string):
+            ph_bad.append((key, value))
         msg.flags.discard('fuzzy')
         msg.previous_id = []
         filled += 1

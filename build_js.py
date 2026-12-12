@@ -159,6 +159,10 @@ def is_output_fresh():
     watched = set(js_i18n_sources(js_dir))
     for _bundle_name, order in BUNDLES:
         watched.update(order)
+    # build() records the vendor files' hashes too.
+    vendor_dir = js_dir / 'vendor'
+    if vendor_dir.is_dir():
+        watched.update(f'vendor/{p.name}' for p in vendor_dir.iterdir() if p.is_file())
 
     outputs = [js_dir / bundle_name for bundle_name, _order in BUNDLES]
     outputs.append(js_i18n_manifest_path())
@@ -167,14 +171,16 @@ def is_output_fresh():
         if not output_path.exists():
             return False
         output_mtime = output_path.stat().st_mtime
-        if script_mtime > output_mtime:
+        newer = script_mtime > output_mtime or any(
+            (js_dir / js_file).exists() and (js_dir / js_file).stat().st_mtime > output_mtime
+            for js_file in watched)
+        if newer and output_path == outputs[-1]:
+            # The msgid manifest is rewritten only when its content changes,
+            # so an older one is still fresh when it would come out the same.
+            newer = (output_path.read_text(encoding='utf-8')
+                     != render_js_i18n_module(collect_js_i18n_keys(js_dir)))
+        if newer:
             return False
-        for js_file in watched:
-            path = js_dir / js_file
-            if not path.exists():
-                continue
-            if path.stat().st_mtime > output_mtime:
-                return False
 
     return True
 
@@ -469,10 +475,8 @@ def main():
         print("Missing JS files:")
         for f in missing:
             print(f"  - {f}")
-        if not dev_mode:
-            print("\nBuild aborted. Create missing files first.")
-            sys.exit(1)
-        return
+        print("\nBuild aborted. Create missing files first.")
+        sys.exit(1)
 
     if dev_mode:
         print(f"All {len(JS_ORDER)} JS files verified!")

@@ -122,12 +122,23 @@ def install_kind() -> tuple:
     return 'source', None
 
 
+# build_dist.py writes this file beside the CPU-only standalone executable.
+CPU_MARKER = 'CPU-BUILD'
+
+
+def is_cpu_build() -> bool:
+    return os.path.exists(os.path.join(os.path.dirname(sys.executable), CPU_MARKER))
+
+
 def asset_names(version, kind, platform) -> list:
-    """Release asset names for this install, most preferred first."""
+    """Release asset names for this install, most preferred first: a
+    standalone build keeps its own kind (full or CPU-only), falling back to
+    the other when only that one is published."""
     if kind == 'source':
         return [f'RetroDB-v{version}-{platform}.zip']
-    return [f'RetroDB-v{version}-{platform}-Standalone.zip',
-            f'RetroDB-v{version}-{platform}-CPU-Standalone.zip']
+    names = [f'RetroDB-v{version}-{platform}-Standalone.zip',
+             f'RetroDB-v{version}-{platform}-CPU-Standalone.zip']
+    return names[::-1] if is_cpu_build() else names
 
 
 def pick_asset(release, kind, platform) -> Optional[dict]:
@@ -222,6 +233,8 @@ def _load_check():
                 _check_cache = json.load(f)
         except (OSError, ValueError):
             _check_cache = {}
+        if not isinstance(_check_cache, dict):
+            _check_cache = {}
     return _check_cache
 
 
@@ -256,7 +269,9 @@ def _is_fresh(cached) -> bool:
     if not cached:
         return False
     wait = CHECK_RETRY if cached.get('error') else CHECK_INTERVAL
-    return time.time() - cached.get('checked_at', 0) < wait
+    age = time.time() - (cached.get('checked_at') or 0)
+    # A stamp in the future (the clock went back) counts as stale.
+    return 0 <= age < wait
 
 
 def _newest_by_line(releases) -> tuple:
@@ -447,14 +462,23 @@ class UpdateJob:
             logger.info(f"update {self.version} downloaded and verified")
         except (UpdateError, OSError, zipfile.BadZipFile, requests.RequestException) as e:
             logger.warning(f"update download failed: {e}")
+            self._discard(p)
             with self._lock:
                 self.state, self.error = 'error', str(e)
         except Exception as e:
             # Anything else (an encrypted zip member, a bad value) must still
             # end the job, or it stays 'downloading' and refuses every retry.
             logger.exception("update download failed unexpectedly")
+            self._discard(p)
             with self._lock:
                 self.state, self.error = 'error', str(e) or type(e).__name__
+
+    @staticmethod
+    def _discard(p):
+        """A failed download leaves nothing on disk: the archive can be
+        3 GiB and the unpacked tree 8 GiB."""
+        for d in (p['download'], p['staging']):
+            shutil.rmtree(d, ignore_errors=True)
 
     def _fetch_small(self, url, limit, what) -> bytes:
         r = _http_get(url, stream=True)

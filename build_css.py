@@ -104,7 +104,8 @@ def is_output_fresh():
         return False
 
     output_mtime = output_path.stat().st_mtime
-    for css_file in CSS_ORDER:
+    # fonts.css is served on its own, but build() records its hash.
+    for css_file in [*CSS_ORDER, 'core/fonts.css']:
         path = css_dir / css_file
         if not path.exists():
             continue
@@ -289,10 +290,8 @@ def main():
         print("Missing CSS files:")
         for f in missing:
             print(f"  - {f}")
-        if not dev_mode:
-            print("\nBuild aborted. Create missing files first.")
-            sys.exit(1)
-        return
+        print("\nBuild aborted. Create missing files first.")
+        sys.exit(1)
 
     if dev_mode:
         print("All CSS files verified!")

@@ -34,7 +34,11 @@ def test_settings_save_refuses_broken_json_with_400(admin_test_client, url):
 
 def test_backup_list_failure_is_logged(admin_test_client, monkeypatch, caplog):
     client, _ = admin_test_client()
-    monkeypatch.setattr('routes.settings.os.path.exists', lambda _p: True)
+    # Only the backup folder "exists": os.path is shared, and Babel looks up
+    # translation files through it when the error reply is rendered.
+    real_exists = os.path.exists
+    monkeypatch.setattr('routes.settings.os.path.exists',
+                        lambda p: 'backup' in str(p).lower() or real_exists(p))
 
     def broken(_p):
         raise OSError('disk gone')

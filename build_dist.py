@@ -111,14 +111,14 @@ EXCLUDE_STATIC_DIRS = {'videos'}  # Top-level dirs under static/ to skip entirel
 
 
 def get_version(base_dir):
-    """Read APP_VERSION from config.py (falls back to config.example.py)."""
-    for config_name in ('config.py', 'config.example.py'):
-        config_path = os.path.join(base_dir, config_name)
-        if os.path.exists(config_path):
-            with open(config_path, 'r') as f:
-                for line in f:
-                    if line.strip().startswith('APP_VERSION'):
-                        return line.split('=')[1].strip().strip('"').strip("'")
+    """Read APP_VERSION from config.example.py, the file that ships, as the
+    updater and the release workflow do; a local config.py can be stale."""
+    config_path = os.path.join(base_dir, 'config.example.py')
+    if os.path.exists(config_path):
+        with open(config_path, 'r') as f:
+            for line in f:
+                if line.strip().startswith('APP_VERSION'):
+                    return line.split('=')[1].strip().strip('"').strip("'")
     return '0.0.0'
 
 
@@ -193,9 +193,10 @@ def collect_files(base_dir, platform_exclude_files):
         if rel_root == '.':
             rel_root = ''
 
-        # Skip excluded directories
+        # Skip excluded directories (inside the project: a checkout may
+        # itself sit in a folder named dist or demo)
         dir_name = os.path.basename(root)
-        if dir_name in EXCLUDE_DIRS:
+        if rel_root and dir_name in EXCLUDE_DIRS:
             dirs.clear()
             continue
 
@@ -382,6 +383,11 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     if not os.path.isdir(bundle_dir):
         print(f"ERROR: PyInstaller produced no output at {bundle_dir}")
         sys.exit(1)
+    if cpu_only:
+        # Beside the executable: the updater then fetches the CPU build again
+        # (services/updater.py CPU_MARKER).
+        with open(os.path.join(bundle_dir, 'CPU-BUILD'), 'w') as f:
+            f.write('CPU-only build\n')
 
     zip_name = f"RetroDB-v{version}-{host_name}{variant}-Standalone.zip"
     zip_path = os.path.join(STAGING_DIR, zip_name)

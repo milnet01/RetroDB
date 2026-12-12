@@ -244,6 +244,11 @@ def _source_release_zip(tmp_path, version):
     return z.read_bytes()
 
 
+def _left_empty(path):
+    """A failed download leaves the folder empty or removes it (PASS-59-400)."""
+    return not path.exists() or not os.listdir(path)
+
+
 def _run_job(monkeypatch, sandbox, blob, sums, verify=lambda *a, **kw: None):
     urls = {f'{PREFIX}v9.0.0/RetroDB-v9.0.0-Linux.zip': blob,
             f'{PREFIX}v9.0.0/SHA256SUMS.txt': sums.encode(),
@@ -273,8 +278,8 @@ def test_download_with_a_wrong_checksum_installs_nothing(sandbox, monkeypatch, t
     blob = _source_release_zip(tmp_path, '9.0.0')
     job = _run_job(monkeypatch, sandbox, blob, f'{"0" * 64}  RetroDB-v9.0.0-Linux.zip\n')
     assert job.state == 'error' and 'checksum' in job.error
-    assert not os.listdir(sandbox / '.update' / 'staging')
-    assert not os.listdir(sandbox / '.update' / 'download')
+    assert _left_empty(sandbox / '.update' / 'staging')
+    assert _left_empty(sandbox / '.update' / 'download')
 
 
 def test_download_of_another_version_is_refused(sandbox, monkeypatch, tmp_path):
@@ -331,8 +336,8 @@ def test_a_download_that_fails_its_signature_installs_nothing(sandbox, monkeypat
         raise updater.UpdateError('the download failed its signature check: no')
     job = _run_job(monkeypatch, sandbox, blob, f'{digest}  RetroDB-v9.0.0-Linux.zip\n', verify=refuse)
     assert job.state == 'error' and 'signature' in job.error
-    assert not os.listdir(sandbox / '.update' / 'staging')
-    assert not os.listdir(sandbox / '.update' / 'download')
+    assert _left_empty(sandbox / '.update' / 'staging')
+    assert _left_empty(sandbox / '.update' / 'download')
 
 
 # -----------------------------------------------------------------------------

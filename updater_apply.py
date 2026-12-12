@@ -37,7 +37,7 @@ PROTECTED = frozenset({
     'config.py',
     'data/settings.json', 'data/scraper_settings.json',
     'data/rom_tools_config.json', 'data/psn_tokens.json',
-    'data/xbox_tokens.json', 'data/.secret_key',
+    'data/xbox_tokens.json', 'data/.secret_key', 'docs/psn-npsso.env',
     'data/update_status.json', 'data/update_check.json',
 })
 PROTECTED_DIRS = ('database/', 'logs/', '.update/')
@@ -198,6 +198,10 @@ class Swap:
         """Install `new_path` (file or directory) at `rel`."""
         existed = self._set_aside(rel)
         dst = os.path.join(self.install_dir, rel)
+        if not existed:
+            # Recorded before the copy, so undo() also removes a copy that
+            # died halfway (disk full).
+            self.added.append(rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         # shutil.copy, not copy2: a copied file must look newer than any
         # compiled .pyc beside it. Python checks a .pyc by the source's size
@@ -207,8 +211,6 @@ class Swap:
             shutil.copytree(new_path, dst, symlinks=False, copy_function=shutil.copy)
         else:
             shutil.copy(new_path, dst)
-        if not existed:
-            self.added.append(rel)
 
     def remove(self, rel):
         self._set_aside(rel)
@@ -546,19 +548,55 @@ def _restart_old(plan, log):
         log(f'could not restart the old version: {start_err}')
 
 
+# What apply() reads before it can roll back; a plan missing one is refused
+# like an unknown plan version.
+REQUIRED_KEYS = ('pid', 'kind', 'install_dir', 'rollback_dir', 'staging_dir',
+                 'staging_root', 'download_dir', 'status_path', 'port',
+                 'to_version', 'restart_argv', 'restart_cwd')
+UPDATE_LOG_MAX = 5 * 1024 * 1024
+
+
+def _default_log_path():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logs', 'update.log')
+
+
+def rotate_log(path):
+    """Start a fresh update.log once it passes UPDATE_LOG_MAX, keeping one
+    old copy. The restarted server writes its output there for its whole
+    life, so the file would otherwise only grow."""
+    try:
+        if os.path.getsize(path) > UPDATE_LOG_MAX:
+            os.replace(path, path + '.1')
+    except OSError:
+        pass
+
+
 def apply(plan):
-    log = Log(plan['log_path'])
+    log = Log(plan.get('log_path') or _default_log_path())
     if plan.get('plan_version') != PLAN_VERSION:
         log(f"unknown plan version {plan.get('plan_version')}")
         if plan.get('pid') is None or wait_for_exit(plan['pid']):
             _restart_old(plan, log)
         return 2
+    missing = [k for k in REQUIRED_KEYS if k not in plan]
+    if missing:
+        reason = f"the update plan lacks {', '.join(missing)}"
+        log(reason)
+        try:
+            write_status(plan, 'failed', reason=reason)
+        except (OSError, KeyError):
+            pass
+        if plan.get('pid') is None or wait_for_exit(plan['pid']):
+            _restart_old(plan, log)
+        return 1
     log(f"updating {plan.get('from_version')} -> {plan.get('to_version')} ({plan.get('kind')})")
 
     if not wait_for_exit(plan['pid']):
         log('the running RetroDB did not stop; nothing changed')
         write_status(plan, 'failed', reason='RetroDB did not stop')
         return 1
+    # The old server, which held update.log open, has exited.
+    rotate_log(log.path)
 
     try:
         backup_database(plan, log)
