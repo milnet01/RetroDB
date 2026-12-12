@@ -5925,7 +5925,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-388] **RetroAchievements sync never zeroes saved progress and keeps its queue honest (data loss, MEDIUM).**
+- ✅ [PASS-59-388] **RetroAchievements sync never zeroes saved progress and keeps its queue honest (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A04#1, A04#8, A04#9, A04#10, A04#11, PF05#11
@@ -5934,11 +5934,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. A04#1 a 200 reply without
+  NumAchievements fails and writes nothing; A04#8 queued and resumed
+  syncs skip bonus discs; PF05#11 one requests.Session per run; A04#9
+  RAQueue.submit checks and starts under the queue lock (refresh routes
+  and the per-system sync route); A04#10 cancel answers 404 once
+  started; A04#11 the queued row is written outside the lock. Tests red
+  first: tests/test_pass59_batch30_ra_ai.py.
   **Layman:** A bad reply from RetroAchievements could wipe a game's saved achievement progress; the queue could also start two jobs or say a running job was cancelled.
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-389] **Steam and PlayStation syncs no longer lock the database during downloads (performance, MEDIUM).**
+- ✅ [PASS-59-389] **Steam and PlayStation syncs no longer lock the database during downloads (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A04#3, PF05#3, PF05#4, PF05#5
@@ -5946,11 +5953,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. A04#3/PF05#3 the Steam
+  schema is fetched before the game's first write; PF05#5 a single-game
+  PSN sync downloads trophy icons four at a time after the loop
+  (_download_trophy_icons). PF05#4 was already fixed by a92d3e39. Tests
+  red first: tests/test_pass59_batch30_trophies.py.
   **Layman:** While Steam or PlayStation syncs download images or schemas, the rest of the app can stall; the downloads move outside the saving step.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-390] **PlayStation refresh skips needless calls and waits, and records a cancel as a cancel (performance, MEDIUM).**
+- ✅ [PASS-59-390] **PlayStation refresh skips needless calls and waits, and records a cancel as a cancel (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A04#13, PF05#8, PF05#9, PF05#14
@@ -5959,11 +5971,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. A04#13 a cancel or
+  shutdown during the title fetch is cancelled or interrupted, not
+  failed; PF05#8 (user, 2026-12-12: skip when no DLC)
+  trophy_groups_summary runs only when a trophy has a non-default group;
+  PF05#14 no wait on a skip; PF05#9 _PsnLinkIndex built once per sync.
+  Tests red first: tests/test_pass59_batch30_trophies.py.
   **Layman:** The PlayStation refresh makes an extra call and pauses for games that need neither, and a cancel at the start looks like a failure.
   Kind: perf.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-391] **Bulk scrape bookkeeping stays cheap on big libraries (performance, MEDIUM).**
+- ✅ [PASS-59-391] **Bulk scrape bookkeeping stays cheap on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF02#2, PF02#8, PF02#10, PF02#12
@@ -5972,6 +5990,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. PF02#2 outcome_summary
+  counts kept in memory, dropped on record or clear and re-read after
+  SUMMARY_MAX_AGE (30 s); PF02#8 skipped games stamp and record on the
+  worker connection. PF02#10 and PF02#12 left unchanged (user,
+  2026-12-12: small at household size). Tests red first:
+  tests/test_pass59_batch30_images_scrape.py.
   **Layman:** Status polling and skipped games open many database connections, and ROMs are re-read each scrape; cheaper bookkeeping keeps long runs smooth.
   Kind: perf.
   Source: review 2026-12-07.
@@ -6034,7 +6058,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-395] **Bulk image jobs and the upscale queue waste less work and go easy on games (performance, MEDIUM).**
+- ✅ [PASS-59-395] **Bulk image jobs and the upscale queue waste less work and go easy on games (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: PF04#1, PF04#2, PF04#5, PF04#6, PF04#8, PF04#9
@@ -6045,6 +6069,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. PF04#1 header_height_ratio
+  skips in-band pictures without decoding (controllers and hardware
+  still decode for the crop); PF04#2 no format fix before a certain
+  re-save; PF04#5 (user, 2026-12-12: low priority, fewer threads, no
+  pause) ONNX capped at half the cores, helper at niceness 10 or
+  below-normal on Windows; PF04#6 box_scans/cutout_tried/ markers;
+  PF04#8 variants rebuilt only when needed. PF04#9 was already fixed
+  (PASS-59-412). Spec: docs/specs/image-pipeline.md (9cef6094).
   **Layman:** Image jobs decode pictures they do not need to change and can slow a game being played.
   Kind: perf.
   Source: review 2026-12-07.
@@ -9005,7 +9037,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-586] **AI Fill bulk reports progress correctly and does not pay twice for the same game (bug, MEDIUM).**
+- ✅ [PASS-59-586] **AI Fill bulk reports progress correctly and does not pay twice for the same game (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L19-F01, L19-F04, L19-F05
@@ -9014,6 +9046,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 30 (ce8eb60b), 2026-12-12. L19-F01 (user, 2026-12-12)
+  an answer with nothing new leaves an ai_fill history entry, so re-runs
+  skip it; L19-F04 the status key is success_count; L19-F05 a resumed
+  include_done run skips games done since started_at. Spec row:
+  docs/specs/jobs.md (9cef6094). Tests red first:
+  tests/test_pass59_batch30_ra_ai.py.
   **Layman:** The progress reply stops reporting failure early, and games the AI had nothing to add for are not asked again.
   Kind: fix.
   Source: review 2026-12-07.
