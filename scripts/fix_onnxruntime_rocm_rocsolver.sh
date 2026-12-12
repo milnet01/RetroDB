@@ -34,10 +34,14 @@ SONAME=librocsolver.so.0
 
 # ---------------------------------------------------------------------------
 # 0. Idempotency — already resolvable? Nothing to do.
+#    Command output is captured before grep reads it: under pipefail, grep -q
+#    ending a pipe early can fail the pipe and give the wrong answer.
 # ---------------------------------------------------------------------------
-if "${LDCONFIG}" -p 2>/dev/null | grep -qE "^[[:space:]]*${SONAME//./\\.} "; then
+SONAME_RE="^[[:space:]]*${SONAME//./\\.} "
+cache="$("${LDCONFIG}" -p 2>/dev/null || true)"
+if grep -qE "${SONAME_RE}" <<<"${cache}"; then
     echo "OK — ${SONAME} already resolvable system-wide; nothing to do."
-    "${LDCONFIG}" -p | grep -E "^[[:space:]]*${SONAME//./\\.} "
+    grep -E "${SONAME_RE}" <<<"${cache}"
     exit 0
 fi
 
@@ -84,9 +88,11 @@ echo "Host: rocblas ${ROCBLAS_NVR}  (ROCm ${ROCM_VER}, tag ${REL_TAG})"
 echo "Locating matching rocsolver in ${REPO}/ ..."
 
 # Find the exact rocsolver rpm whose release tag matches the installed rocblas.
+# || true: under pipefail a failed download or no match would end the script
+# before the error below says why.
 RPM_NAME="$(curl -fsS --max-time 60 "${REPO}/" \
     | grep -oE "rocsolver-[0-9][^\"<> ]*-${REL_TAG}\.x86_64\.rpm" \
-    | sort -u | head -1)"
+    | sort -u | head -1 || true)"
 if [[ -z "${RPM_NAME}" ]]; then
     echo "ERROR: no rocsolver-*-${REL_TAG}.x86_64.rpm found at ${REPO}/" >&2
     echo "  The repo layout may have changed, or this ROCm build isn't published there." >&2
@@ -103,7 +109,8 @@ echo "Downloading ${RPM_NAME} ..."
 curl -fsS --max-time 300 -o "${TMP}/${RPM_NAME}" "${REPO}/${RPM_NAME}"
 
 # Import AMD's ROCm signing key so zypper can verify the rpm (NOKEY otherwise).
-if ! rpm -q gpg-pubkey --qf '%{SUMMARY}\n' 2>/dev/null | grep -qi 'AMD'; then
+keys="$(rpm -q gpg-pubkey --qf '%{SUMMARY}\n' 2>/dev/null || true)"
+if ! grep -qi 'AMD' <<<"${keys}"; then
     echo "Importing AMD ROCm signing key (sudo) ..."
     sudo rpm --import https://repo.radeon.com/rocm/rocm.gpg.key
 fi
@@ -118,8 +125,9 @@ sudo "${LDCONFIG}"
 # 3. Verify.
 # ---------------------------------------------------------------------------
 echo
-if "${LDCONFIG}" -p | grep -qE "^[[:space:]]*${SONAME//./\\.} "; then
-    "${LDCONFIG}" -p | grep -E "^[[:space:]]*${SONAME//./\\.} "
+cache="$("${LDCONFIG}" -p)"
+if grep -qE "${SONAME_RE}" <<<"${cache}"; then
+    grep -E "${SONAME_RE}" <<<"${cache}"
     echo "OK — ${SONAME} now resolvable system-wide."
 else
     echo "FAIL — ${SONAME} still not in the linker cache after install." >&2

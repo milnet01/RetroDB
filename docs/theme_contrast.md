@@ -11,18 +11,19 @@ Statuses:
 
 - `PASS` — meets the threshold.
 - `FAIL` — below threshold; fix the colour.
+- `SKIP` — a colour did not resolve (a renamed or missing variable); fix the pair or the variable.
 
 ## Summary
 
-| Theme | Pass | Fail |
-| --- | ---: | ---: |
-| cyberpunk | 15 | 0 |
-| matrix | 15 | 0 |
-| amber | 15 | 0 |
-| ocean | 15 | 0 |
-| christian | 15 | 0 |
-| bladerunner | 15 | 0 |
-| elite | 15 | 0 |
+| Theme | Pass | Fail | Skip |
+| --- | ---: | ---: | ---: |
+| cyberpunk | 15 | 0 | 0 |
+| matrix | 15 | 0 | 0 |
+| amber | 15 | 0 | 0 |
+| ocean | 15 | 0 | 0 |
+| christian | 15 | 0 | 0 |
+| bladerunner | 15 | 0 | 0 |
+| elite | 15 | 0 | 0 |
 
 ## cyberpunk
 

@@ -66,7 +66,7 @@ def test_merge_moves_everything_the_removed_entry_held(vdb):
     conn.commit()
 
 
-def test_merge_keeps_the_kept_entrys_own_status(vdb):
+def test_merge_keeps_the_kept_entry_status(vdb):
     conn = vdb.conn
     keep = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
     gone = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR03772_00')

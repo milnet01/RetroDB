@@ -54,10 +54,13 @@ done
 # self-contained so all the source .so's deps satisfy here even if the
 # host is missing some). We just want to confirm the .so files are not
 # corrupt / wrong-arch before we sudo-copy.
+# Each command's output is captured before grep reads it: under pipefail,
+# grep -q ending a pipe early can fail the pipe and hide the result.
 for so in "${SOS[@]}"; do
-    if LD_LIBRARY_PATH="${BUNDLE_DIR}:/opt/rocm/lib" ldd "${BUNDLE_DIR}/${so}" 2>&1 | grep -q "not found"; then
+    deps="$(LD_LIBRARY_PATH="${BUNDLE_DIR}:/opt/rocm/lib" ldd "${BUNDLE_DIR}/${so}" 2>&1 || true)"
+    if grep -q "not found" <<<"${deps}"; then
         echo "WARNING: ${so} has unresolved deps even with bundle dir on LD_LIBRARY_PATH:" >&2
-        LD_LIBRARY_PATH="${BUNDLE_DIR}:/opt/rocm/lib" ldd "${BUNDLE_DIR}/${so}" 2>&1 | grep "not found" >&2 || true
+        grep "not found" <<<"${deps}" >&2 || true
         echo "  Bundle may be incomplete — rebuild via \`python3 build_dist.py --standalone\`." >&2
     fi
 done
@@ -72,9 +75,10 @@ sudo "${LDCONFIG}"
 echo
 echo "Verifying (via ${LDCONFIG} -p):"
 all_ok=1
+cache="$("${LDCONFIG}" -p)"
 for so in "${SOS[@]}"; do
-    if "${LDCONFIG}" -p | grep -qE "^[[:space:]]*${so//./\\.} "; then
-        "${LDCONFIG}" -p | grep -E "^[[:space:]]*${so//./\\.} "
+    if grep -qE "^[[:space:]]*${so//./\\.} " <<<"${cache}"; then
+        grep -E "^[[:space:]]*${so//./\\.} " <<<"${cache}"
     else
         echo "FAIL — ldconfig cache does not list ${so} after install." >&2
         all_ok=0

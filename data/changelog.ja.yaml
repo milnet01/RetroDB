@@ -998,6 +998,9 @@
   - type: fix
     label: "ROMツールのページが、フランス語、日本語、韓国語、中国語で再び開くようになりました。翻訳された 1 つの文のせいで読み込めなくなっていました。プレースホルダーや % 記号が壊れた翻訳は拒否されるようになり、翻訳に失敗した変更履歴の項目は再試行され、「RetroDB を起動」をクリックするとインストーラーがメッセージを表示し、ビルド用とヘルパー用のスクリプトは、必要なときに再ビルドして足りないファイルを報告します"
     en: "The ROM Tools page opens again in French, Japanese, Korean and Chinese, where one translated sentence stopped it loading. Translations with broken placeholders or % signs are now refused, changelog entries whose translation failed are tried again, the installer shows its message when you click Launch RetroDB, and the build and helper scripts rebuild and report missing files when they should"
+  - type: fix
+    label: "開発者向けの補助スクリプトは、黙って失敗する代わりに何が問題だったかを表示するようになり、コードチェックツールの残っていた警告も解消されました"
+    en: "Helper scripts for developers now say what went wrong instead of failing quietly, and leftover warnings from the code-checking tools are cleared"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

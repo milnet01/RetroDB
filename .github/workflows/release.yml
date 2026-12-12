@@ -9,7 +9,7 @@ on:
         description: "Tag to release (e.g. v2.77.6)"
         required: true
       build_standalone:
-        description: "Also build standalone PyInstaller binaries (Linux/macOS/Windows). ~600 MB each; triples CI minutes."
+        description: "Also build standalone binaries (Linux/macOS/Windows): ~600 MB each, triples CI minutes."
         type: boolean
         default: false
 
@@ -168,8 +168,9 @@ jobs:
           # pair was removed (cosign aborts: "must provide --new-bundle-format or
           # --bundle"). Each artifact gets one .cosign.bundle (signature + cert +
           # Rekor entry, JSON) attached to the release; downstream recipients verify:
+          #   ID='^https://github\.com/milnet01/RetroDB/\.github/workflows/release\.yml@refs/tags/v'
           #   cosign verify-blob --bundle ZIP.cosign.bundle \
-          #     --certificate-identity-regexp '^https://github\.com/milnet01/RetroDB/\.github/workflows/release\.yml@refs/tags/v' \
+          #     --certificate-identity-regexp "$ID" \
           #     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
           #     ZIP
           # The identity names this workflow on a release tag. A looser one

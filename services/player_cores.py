@@ -453,7 +453,7 @@ def install(core: str) -> Path:
         if not platform_utils.IS_WINDOWS:
             # A core is a library the player loads; the PASS-59-81 spec's
             # install steps make it executable. 0o755 lets only the owner write.
-            os.chmod(tmp, 0o755)  # noqa: S103  # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
+            os.chmod(tmp, 0o755)  # noqa: S103  # nosec B103  # nosemgrep: python.lang.security.audit.insecure-file-permissions.insecure-file-permissions
         dest = cores / name
         os.replace(tmp, dest)
         tmp = None

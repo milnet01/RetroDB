@@ -47,6 +47,7 @@ echo -e "${NC}"
 DISTRO="unknown"
 
 if [ -f /etc/os-release ]; then
+    # shellcheck source=/dev/null  # the host's file, not part of this repo
     . /etc/os-release
     ID_COMBINED="$ID $ID_LIKE"
     case "$ID_COMBINED" in
@@ -148,7 +149,7 @@ if python3 -c "import tkinter" &>/dev/null; then
     USE_GUI=true
 else
     echo -e "  ${YELLOW}tkinter not found${NC}"
-    install_pkg "python3-tkinter" "python3-tk" "tk" "python3-tk" && {
+    if install_pkg "python3-tkinter" "python3-tk" "tk" "python3-tk"; then
         if python3 -c "import tkinter" &>/dev/null; then
             echo -e "  ${GREEN}✓${NC} tkinter installed"
             USE_GUI=true
@@ -156,10 +157,10 @@ else
             echo -e "  ${YELLOW}tkinter still not working — using CLI installer instead${NC}"
             USE_GUI=false
         fi
-    } || {
+    else
         echo -e "  ${YELLOW}Could not install tkinter — using CLI installer instead${NC}"
         USE_GUI=false
-    }
+    fi
 fi
 
 # ── Launch installer ────────────────────────────────────────────────────────

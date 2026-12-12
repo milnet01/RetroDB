@@ -19,9 +19,10 @@ command -v pre-commit >/dev/null || {
     exit 1
 }
 
+# The trap puts the pin back even when the install fails.
+trap 'git config --local core.hooksPath .git/hooks' EXIT
 GIT_CONFIG_GLOBAL=/dev/null git config --local --unset core.hooksPath || true
 GIT_CONFIG_GLOBAL=/dev/null pre-commit install --hook-type pre-commit
-git config --local core.hooksPath .git/hooks
 ln -sf ../../.githooks/pre-push .git/hooks/pre-push
 
 ls -l .git/hooks/pre-commit .git/hooks/pre-push

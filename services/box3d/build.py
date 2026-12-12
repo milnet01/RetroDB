@@ -278,7 +278,8 @@ def _signature(case, row, found):
     for face in ('front', 'full', 'back', 'spine', 'edge', 'top', 'bottom', 'box3d'):
         path = found[face]
         parts.append(f'{face}={os.path.basename(path)}:{os.path.getsize(path)}' if path else f'{face}=')
-    return hashlib.sha1('\n'.join(parts).encode('utf-8')).hexdigest()[:8]
+    # A cache key, not a security check.
+    return hashlib.sha1('\n'.join(parts).encode('utf-8'), usedforsecurity=False).hexdigest()[:8]
 
 
 def _open(path, height=box_faces.TARGET_HEIGHT):

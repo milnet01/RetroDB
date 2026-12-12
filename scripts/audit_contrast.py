@@ -183,17 +183,19 @@ def render_report(results: dict[str, list[dict]]) -> str:
     lines.append('')
     lines.append('- `PASS` — meets the threshold.')
     lines.append('- `FAIL` — below threshold; fix the colour.')
+    lines.append('- `SKIP` — a colour did not resolve (a renamed or missing variable); fix the pair or the variable.')
     lines.append('')
 
     # Summary table (count of PASS/FAIL per theme).
     lines.append('## Summary')
     lines.append('')
-    lines.append('| Theme | Pass | Fail |')
-    lines.append('| --- | ---: | ---: |')
+    lines.append('| Theme | Pass | Fail | Skip |')
+    lines.append('| --- | ---: | ---: | ---: |')
     for theme, rows in results.items():
         passes = sum(1 for r in rows if r['status'] == 'PASS')
         fails = sum(1 for r in rows if r['status'] == 'FAIL')
-        lines.append(f'| {theme} | {passes} | {fails} |')
+        skips = sum(1 for r in rows if r['status'] == 'SKIP')
+        lines.append(f'| {theme} | {passes} | {fails} | {skips} |')
     lines.append('')
 
     # Per-theme detail.
@@ -238,8 +240,11 @@ def main() -> int:
     print(f'Wrote {REPORT.relative_to(REPO_ROOT)}')
 
     total_fails = sum(1 for rows in results.values() for r in rows if r['status'] == 'FAIL')
+    # A colour that did not resolve was never checked, so it cannot pass.
+    total_skips = sum(1 for rows in results.values() for r in rows if r['status'] == 'SKIP')
     print(f'Total FAIL: {total_fails}')
-    return 1 if total_fails else 0
+    print(f'Total SKIP: {total_skips}')
+    return 1 if total_fails or total_skips else 0
 
 
 if __name__ == '__main__':

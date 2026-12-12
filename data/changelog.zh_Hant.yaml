@@ -998,6 +998,9 @@
   - type: fix
     label: "ROM 工具頁面在法文、日文、韓文和中文下又能開啟了，之前有一句譯文導致它無法載入。預留位置或 % 符號損壞的譯文現在會被拒絕，翻譯失敗的更新記錄項目會重新嘗試，按一下「啟動 RetroDB」時安裝程式會顯示它的訊息，建置指令碼和輔助指令碼在該重新建置時會重新建置，並回報缺少的檔案"
     en: "The ROM Tools page opens again in French, Japanese, Korean and Chinese, where one translated sentence stopped it loading. Translations with broken placeholders or % signs are now refused, changelog entries whose translation failed are tried again, the installer shows its message when you click Launch RetroDB, and the build and helper scripts rebuild and report missing files when they should"
+  - type: fix
+    label: "面向開發者的輔助腳本現在會說明出了什麼問題，而不是悄無聲息地失敗；程式碼檢查工具遺留的警告也已清除"
+    en: "Helper scripts for developers now say what went wrong instead of failing quietly, and leftover warnings from the code-checking tools are cleared"
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

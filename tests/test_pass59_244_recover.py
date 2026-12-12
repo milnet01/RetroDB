@@ -74,7 +74,7 @@ def cheat_profile(tmp_path, monkeypatch):
     return tmp_path, own
 
 
-def test_take_back_reads_only_this_launchs_copy(cheat_profile):
+def test_take_back_reads_only_this_launch_copy(cheat_profile):
     from services import cheats
     profile, own = cheat_profile
     rom = Path('/roms/snes/Mario.sfc')

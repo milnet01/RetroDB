@@ -144,7 +144,8 @@ if [ "${1:-}" = "--docs" ]; then
   mapfile -t DOC_TESTS < <(grep -lE "\.md['\"]" tests/test_*.py)
   if enter_env lint-and-smoke "$PRIMARY"; then
     if [ "${#DOC_TESTS[@]}" -eq 0 ]; then fail "no markdown-reading tests found"
-    else pytest -q "${DOC_TESTS[@]}" && ok "pytest (${#DOC_TESTS[@]} files)" || fail "pytest"; fi
+    elif pytest -q "${DOC_TESTS[@]}"; then ok "pytest (${#DOC_TESTS[@]} files)"
+    else fail "pytest"; fi
   fi
   if [ "${#FAILED[@]}" -gt 0 ]; then
     printf '\n%s%sDocumentation checks FAILED:%s %s\n' "$BOLD" "$RED" "$RST" "${FAILED[*]}"
@@ -159,7 +160,7 @@ job_lint_and_smoke() {
   local py="$1" smoke_dir js_bad=0
   # Ruff (bugs only — E, F, B, S; config in pyproject.toml)
   step "Ruff lint  ·  Python $py  ·  ruff check ."
-  ruff check . && ok "ruff (Python $py)" || fail "ruff (Python $py)"
+  if ruff check .; then ok "ruff (Python $py)"; else fail "ruff (Python $py)"; fi
 
   # ESLint (rules in eslint.config.js, version in package-lock.json). It
   # also fails on a syntax error, so no separate syntax check is needed.
@@ -168,7 +169,7 @@ job_lint_and_smoke() {
     if [ ! -x node_modules/.bin/eslint ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
       npm ci --ignore-scripts --no-audit --no-fund --loglevel=error || js_bad=1
     fi
-    [ "$js_bad" -eq 0 ] && node_modules/.bin/eslint static/js && ok "eslint" || fail "eslint"
+    if [ "$js_bad" -eq 0 ] && node_modules/.bin/eslint static/js; then ok "eslint"; else fail "eslint"; fi
   else missing "npm" "install Node.js"; fi
 
   step "Import smoke  ·  Python $py  ·  import app"
@@ -191,7 +192,7 @@ job_lint_and_smoke() {
   if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ "$py" = "$PRIMARY" ]; then
     args+=(--cov=services --cov=scraper --cov=routes --cov-report=term-missing --cov-report=xml)
   fi
-  pytest "${args[@]}" && ok "pytest (Python $py)" || fail "pytest (Python $py)"
+  if pytest "${args[@]}"; then ok "pytest (Python $py)"; else fail "pytest (Python $py)"; fi
 }
 
 # Mirrors CLAUDE.md step 8. Needs the LOCKED Babel and Jinja2: a newer Babel can
@@ -224,7 +225,7 @@ job_semgrep() {
 # CVEs in the pinned lockfile. Hard-fail since Pass 39.3.
 job_pip_audit() {
   step "pip-audit  ·  requirements.lock --strict"
-  pip-audit --requirement requirements.lock --strict && ok "pip-audit" || fail "pip-audit"
+  if pip-audit --requirement requirements.lock --strict; then ok "pip-audit"; else fail "pip-audit"; fi
 }
 
 # Catches "added a dep to requirements.txt but forgot to recompile the lock", not
@@ -269,7 +270,7 @@ workflow_lint() {
   PATH="$BASE_PATH"; unset VIRTUAL_ENV
   step "Workflow lint  ·  .github/workflows/*.yml"
   if have actionlint; then
-    actionlint && ok "actionlint" || fail "actionlint"
+    if actionlint; then ok "actionlint"; else fail "actionlint"; fi
   elif python3 -c "import yaml,glob; [yaml.safe_load(open(f)) for f in glob.glob('.github/workflows/*.yml')]" 2>/dev/null; then
     ok "workflow YAML valid  (install actionlint for expression/shell checks: https://github.com/rhysd/actionlint)"
   else
