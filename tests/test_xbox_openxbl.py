@@ -184,7 +184,9 @@ def test_saving_a_key_checks_it_and_never_sends_it_back(admin_test_client, key_s
     calls.replies['/account'] = _Reply(200, ACCOUNT)
     client, csrf = admin_test_client()
     resp = _post(client, csrf, '/api/xbox/key', json={'api_key': '  KEY  '})
-    assert resp.get_json()['gamertag'] == 'Ants'
+    body = resp.get_json()
+    assert body == {'success': True, 'gamertag': 'Ants'}
+    assert 'KEY' not in resp.get_data(as_text=True)
     (stored,) = key_store.values()
     assert (stored['api_key'], stored['xuid']) == ('KEY', '2533274')
     status = client.get('/api/xbox/status').get_json()

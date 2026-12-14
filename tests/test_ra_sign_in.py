@@ -201,10 +201,10 @@ def test_routes_need_the_csrf_token(monkeypatch, users, ra):
     assert rv.status_code == 403 and ra['calls'] == []
 
 
-def test_signed_out_visitors_are_refused(monkeypatch, setup_complete, ra):
-    import app as app_module
-    monkeypatch.setitem(app_module.app.config, 'TESTING', True)
-    assert app_module.app.test_client().get(URL).status_code in (302, 401, 403)
+def test_signed_out_visitors_are_refused(anon_client, assert_sign_in_refused, ra):
+    assert_sign_in_refused(anon_client.get(URL), URL)
+    assert_sign_in_refused(anon_client.post(URL, json={'username': 'a', 'password': 'b'}), URL)
+    assert ra['calls'] == []
 
 
 def test_sign_out_and_hardcore_routes(monkeypatch, users, ra):

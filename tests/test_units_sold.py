@@ -56,7 +56,9 @@ def test_ai_is_asked_for_sales():
     assert scrape_ai._validate_field('units_sold', 'n/a') == ''
 
 
-def test_ai_fill_stores_sales_as_an_integer(library, monkeypatch):
+def test_ai_fill_stores_the_validated_sales_figure(library, monkeypatch):
+    # The text-to-number step is parse_units_sold (tests above); here the
+    # validated figure goes in through the INTEGER column.
     library.add_game()
     _ai_fill(monkeypatch, {'units_sold': '2400000'})  # as scrape_ai validates it
     assert library.row()['units_sold'] == 2400000

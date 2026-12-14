@@ -140,16 +140,20 @@ def test_saving_the_same_token_keeps_the_session(admin_test_client, fake_sony):
 def test_settings_save_with_a_new_token_drops_the_old_session(admin_test_client):
     _seed("old-token")
     client, csrf = admin_test_client()
-    client.post("/api/users/settings", headers={"X-CSRF-Token": csrf},
-                json={"psn_npsso": "new-token"})
+    resp = client.post("/api/users/settings", headers={"X-CSRF-Token": csrf},
+                       json={"psn_npsso": "new-token"})
+    assert resp.status_code == 200 and resp.get_json()["success"] is True
     assert _stored() == ("new-token", None)
 
 
 def test_settings_save_with_the_same_token_keeps_the_session(admin_test_client):
     _seed("old-token")
     client, csrf = admin_test_client()
-    client.post("/api/users/settings", headers={"X-CSRF-Token": csrf},
-                json={"psn_npsso": "old-token", "timezone": "UTC"})
+    resp = client.post("/api/users/settings", headers={"X-CSRF-Token": csrf},
+                       json={"psn_npsso": "old-token", "timezone": "UTC"})
+    # The save must be accepted: a refused save would also leave the seed.
+    assert resp.status_code == 200
+    assert resp.get_json() == {"success": True, "message": "Settings updated"}
     assert _stored() == ("old-token", "old-session")
 
 
@@ -188,14 +192,14 @@ def test_a_refused_saved_token_is_reported(admin_test_client, fake_sony):
 
 def test_a_refused_new_token_is_not_reported(admin_test_client, fake_sony):
     _seed("old-token")
-    _save(admin_test_client, "refused")
+    assert _save(admin_test_client, "refused").get_json()["success"] is False
     assert _token_info(admin_test_client)["refused"] is False
 
 
 def test_a_new_token_clears_the_refusal(admin_test_client, fake_sony):
     _seed("refused", days_left=-1)
     _sign_in_with_saved("refused")
-    _save(admin_test_client, "new-token")
+    assert _save(admin_test_client, "new-token").get_json()["success"] is True
     info = _token_info(admin_test_client)
     assert info["has_token"] is True
     assert info["refused"] is False
