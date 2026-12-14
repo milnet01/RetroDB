@@ -264,8 +264,15 @@ class TestPass40_12ToastControllerXss:
         src = read_source('static/js/toast-controller.js')
         # The Queued-toast block: subtitle should not raw-interpolate
         # job.system_name — it must go through escapeHtml.
-        assert '${job.system_name || \'Multi-System\'}' not in src, \
+        assert '${job.system_name' not in src, \
             'job.system_name must not be raw-interpolated into innerHTML (Pass 40.12)'
+        # The live code builds subtitleText from system_name and must wrap
+        # it in escapeHtml wherever it reaches the markup.
+        assert "subtitleText = job.system_name" in src
+        assert '<div class="toast-subtitle">${this.escapeHtml(subtitleText)}</div>' in src, \
+            'toast subtitle must pass subtitleText through escapeHtml (Pass 40.12)'
+        assert '${subtitleText}' not in src, \
+            'subtitleText must never be interpolated raw (Pass 40.12)'
 
 
 # -----------------------------------------------------------------------------

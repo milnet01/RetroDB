@@ -89,7 +89,7 @@ class TestNoInlineOnError:
     # XSS-hardening notes legitimately contain the substring `onerror=` and
     # should NOT be reported as live handlers.
     _COMMENT_OR_SAMPLE_LINES = re.compile(
-        r'//|<!--|→|—\s*missing|escaped'
+        r'(?<!:)//|<!--|→|—\s*missing|escaped'
     )
 
     def test_no_live_onerror_attribute_in_templates(self):

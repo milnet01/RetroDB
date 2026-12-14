@@ -2289,10 +2289,10 @@ class TestPass45_16AriaCurrentRollout:
             f"on the active tool-tab: {missing}"
         )
 
-    def test_aria_current_attribute_count_is_50_plus(self):
-        """Roadmap target: 50+ nav links rolled out. We count occurrences
-        of `aria-current="page"` across all updated templates as a sanity
-        check that the rollout is broad, not a single-link change."""
+    def test_aria_current_static_count_is_10_plus(self):
+        """Sanity check that the static rollout is broad, not a single-link
+        change: at least 10 static `aria-current="page"` / tab-macro calls
+        across the listed templates (the rest are synced by JS at runtime)."""
         templates = [
             'dashboard.html', 'analytics.html', 'museum/hall_system.html',
             'settings.html',
@@ -2475,6 +2475,7 @@ class TestPass45_17ModalFocusTrapRollout:
         occurrences of `data-focus-trap` across templates as the rollout
         breadth check."""
         import glob
+        import re
         pattern = os.path.join(_REPO_ROOT, 'templates', '**', '*.html')
         total = 0
         for path in glob.glob(pattern, recursive=True):
@@ -2482,7 +2483,8 @@ class TestPass45_17ModalFocusTrapRollout:
                 # Count opening-tag occurrences (each modal gets exactly
                 # one). Subtract closing-tag false matches (none expected
                 # for an attribute, but defensive).
-                total += f.read().count('data-focus-trap')
+                # Bare attribute only: not -onescape / -content variants.
+                total += len(re.findall(r'data-focus-trap(?![-\w])', f.read()))
         # Each modal we marked carries 1-3 data-focus-trap* attributes
         # (data-focus-trap, data-focus-trap-onescape, data-focus-trap-content).
         # With ~12 modals marked across this pass, total ≥ 12 occurrences
@@ -2493,7 +2495,7 @@ class TestPass45_17ModalFocusTrapRollout:
         # space.
         # The simpler lower bound: ≥ 12 marked modals × ≥ 1 attr each
         # = ≥ 12 substrings.
-        assert total >= 12, (
+        assert total >= 14, (
             f"Pass 45.17 rollout count too low: {total} data-focus-trap "
             "occurrences (expected ≥ 12 for a 20-dialog rollout — each "
             "modal carries 1-3 attributes)"
@@ -2557,7 +2559,7 @@ class TestPass45_20ButtonTypeSweep:
         # Find every <button ...>` opening tag with a click action
         # (data-on-click since FU.1), then check for type=.
         button_re = re.compile(
-            r'<button(?:(?!\btype\s*=)[^>])*?data-on-click\s*=[^>]*?>',
+            r'<button(?:(?!\btype\s*=)[^>])*?(?:data-on-click|\bonclick)\s*=[^>]*?>',
             re.IGNORECASE | re.DOTALL,
         )
         offenders = []

@@ -1376,6 +1376,35 @@ class TestPass41_12AFetchTimeout:
             "Default timeout constant missing (Pass 41.12.A)"
         )
 
+    def test_caller_signal_respected_at_runtime(self):
+        """Run _withTimeout in node: a caller's signal passes through
+        untouched, and without one a fresh signal is added."""
+        import json
+        import re
+        import shutil
+        import subprocess
+        node = shutil.which('node')
+        if not node:
+            pytest.skip('node not installed')
+        src = read_source('static/js/utils.js')
+        m = re.search(r'function _withTimeout\(opts\) \{.*?\n\}\n', src, re.S)
+        assert m, '_withTimeout not found'
+        script = (
+            'const _API_DEFAULT_TIMEOUT_MS = 30000;\n' + m.group(0) + '\n'
+            'const mine = new AbortController();\n'
+            'const a = _withTimeout({signal: mine.signal, x: 1});\n'
+            'const b = _withTimeout({x: 1});\n'
+            'if (b.cleanup) b.cleanup();\n'
+            'console.log(JSON.stringify({\n'
+            '  kept: a.opts.signal === mine.signal, noCleanup: a.cleanup === null,\n'
+            '  added: !!b.opts.signal && b.opts.signal !== mine.signal,\n'
+            '  keepsOpts: b.opts.x === 1}));\n'
+        )
+        out = subprocess.run([node, '-e', script], capture_output=True, text=True, timeout=30)
+        assert out.returncode == 0, out.stderr
+        res = json.loads(out.stdout.strip().splitlines()[-1])
+        assert res == {'kept': True, 'noCleanup': True, 'added': True, 'keepsOpts': True}
+
     def test_caller_signal_respected(self):
         """If caller passes their own signal, the helper should NOT clobber
         it with a timed AbortController."""

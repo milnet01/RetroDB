@@ -270,7 +270,13 @@ def test_36_5_session_storage_sites_migrated():
     """
     for relpath in ('static/js/all-games-controller.js', 'static/js/rom-tools.js'):
         src = read_source(relpath)
-        assert "safeParseJSON" in src, f"{relpath} missing safeParseJSON call"
+        live = re.sub(r'//[^\n]*', '', src)
+        assert "safeParseJSON(" in live, f"{relpath} missing safeParseJSON call"
+        assert not re.search(r'JSON\.parse\(\s*sessionStorage', live), (
+            f"{relpath} parses sessionStorage with raw JSON.parse")
+        # Any JSON.parse fed from storage (directly or via a variable) is raw.
+        assert not re.search(r'JSON\.parse\([^)]*(?:getItem|Storage)', live), (
+            f"{relpath} has a raw JSON.parse on stored data")
 
 
 # -----------------------------------------------------------------------------
@@ -315,15 +321,19 @@ def test_36_8_redundant_keydown_handlers_removed():
     Both files are asserted with `== 0` unconditionally — the previous
     `or "Pass 36.8" in gm` escape hatch let any comment mentioning the
     pass identifier mask a regressed handler (test-audit ASSERT-2)."""
+    keydown_re = re.compile(r"""document\.addEventListener\(\s*['"`]keydown['"`]""")
     gm = read_source(os.path.join('static', 'js', 'game-modals.js'))
-    assert gm.count("document.addEventListener('keydown'") == 0, (
+    assert len(keydown_re.findall(gm)) == 0, (
         "game-modals.js still registers a document-level keydown handler — "
         "arrow callbacks should route through ModalFocusTrap (Pass 36.8)"
     )
 
     museum = read_source(os.path.join('static', 'js', 'museum.js'))
     # Museum's only remaining keydown listener should be none — trap handles it.
-    assert museum.count("document.addEventListener('keydown'") == 0
+    assert len(keydown_re.findall(museum)) == 0
+    # The pattern itself must catch both quote styles, or the pin is empty.
+    assert keydown_re.search('document.addEventListener("keydown", f)')
+    assert keydown_re.search("document.addEventListener('keydown', f)")
 
 
 # -----------------------------------------------------------------------------
