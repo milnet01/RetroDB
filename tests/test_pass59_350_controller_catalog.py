@@ -106,11 +106,60 @@ def test_a_catalogue_photo_is_used_without_a_copy(photos):  # noqa: F811
     assert not (photos / 'user').exists()
 
 
-def test_the_editors_routes_mark_edits_and_deletions():
+@pytest.fixture
+def editor_over_memory_db(photos, admin_test_client, monkeypatch):  # noqa: F811
+    """The controller routes, signed in as an admin, run against the in-memory
+    catalogue database instead of the shared one. Returns (conn, put, delete, listing)."""
+    import routes.controllers as controllers
+    conn = _db()
+    conn.execute("ALTER TABLE systems ADD COLUMN default_controller_id INTEGER")
+
+    def fake_query(sql, args=(), one=False):
+        rows = [dict(r) for r in conn.execute(sql, args).fetchall()]
+        return (rows[0] if rows else None) if one else rows
+
+    def fake_execute(sql, args=()):
+        cur = conn.execute(sql, args)
+        conn.commit()
+        return cur.lastrowid
+    monkeypatch.setattr(controllers, 'query', fake_query)
+    monkeypatch.setattr(controllers, 'execute', fake_execute)
+    client, csrf = admin_test_client()
+    hdr = {'X-CSRF-Token': csrf}
+    return (conn,
+            lambda cid, body: client.put(f'/api/controllers/{cid}', json=body, headers=hdr),
+            lambda cid: client.delete(f'/api/controllers/{cid}', headers=hdr),
+            lambda: {c['id']: c for c in client.get('/api/controllers').get_json()['controllers']})
+
+
+def test_the_edit_route_marks_a_shipped_item_edited_so_a_release_keeps_it(editor_over_memory_db):
+    from services.museum_seed import apply_museum_seed
+    conn, put, _delete, listing = editor_over_memory_db
+    apply_museum_seed(conn, _seed())
+    cid = _row(conn)['id']
+    assert not listing()[cid]['edited']                       # control: shipped, untouched
+    resp = put(cid, {'name': 'Super Scope', 'manufacturer': 'Nintendo', 'release_year': 1992,
+                     'description': 'Mine.'})
+    assert resp.status_code == 200 and resp.get_json()['success'] is True
+    assert listing()[cid]['edited']
+    apply_museum_seed(conn, _seed(description='Corrected.'))  # the next release
+    assert _row(conn)['description'] == 'Mine.'
+
+
+def test_the_delete_route_keeps_a_shipped_item_deleted_across_a_release(editor_over_memory_db):
+    from services.museum_seed import apply_museum_seed
+    conn, _put, delete, _listing = editor_over_memory_db
+    apply_museum_seed(conn, _seed())
+    assert conn.execute("SELECT COUNT(*) FROM controllers").fetchone()[0] == 1   # control
+    resp = delete(_row(conn)['id'])
+    assert resp.status_code == 200 and resp.get_json()['success'] is True
+    assert conn.execute("SELECT COUNT(*) FROM controllers").fetchone()[0] == 0
+    apply_museum_seed(conn, _seed())
+    assert conn.execute("SELECT COUNT(*) FROM controllers").fetchone()[0] == 0
+
+
+def test_the_museum_routes_mark_photo_edits():
     from tests._util import read_source
-    src = read_source('routes/controllers.py')
-    assert 'edited = 1' in src
-    assert 'INSERT OR IGNORE INTO controllers_removed' in src
     museum = read_source('routes/museum.py')
     # A new photo (fetched or uploaded) drops the old credit; the same photo
     # with its background removed keeps it, and sharing to a same-named item
@@ -124,6 +173,7 @@ def test_the_shipped_catalogue_is_consistent():
     catalogue photo (cat-*.webp) its credit."""
     from services.museum_seed import SEED_PATH, load_seed
     pads = load_seed(SEED_PATH)['controllers']
+    assert len(pads) > 20, 'the shipped catalogue is missing or nearly empty'
     keys = [p['catalog_id'] for p in pads]
     names = [p['name'] for p in pads]
     assert len(set(keys)) == len(keys) and all(keys)
