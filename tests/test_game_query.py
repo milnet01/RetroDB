@@ -189,3 +189,80 @@ class TestSortOrder:
     def test_data_query_uses_same_sort(self):
         sql, _ = _build_games_query({'sort': 'critic_score'}, group_versions=False, user_id=1)
         assert "g.critic_score DESC" in sql
+
+
+class TestFiltersAgainstRealRows:
+    """PASS-59-477 — each filter is run against a real SQLite table, so what
+    is pinned is which games come back, not the text of the SQL."""
+
+    @pytest.fixture
+    def db(self):
+        import sqlite3
+        from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS
+        self.rating_cols = [RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS]
+        conn = sqlite3.connect(':memory:')
+        extra = ''.join(f", {c} TEXT" for c in self.rating_cols)
+        conn.executescript(f"""
+            CREATE TABLE systems (id INTEGER PRIMARY KEY, system_type TEXT);
+            CREATE TABLE games (id INTEGER PRIMARY KEY, system_id INTEGER,
+                title TEXT, sort_title TEXT, is_bonus_disc INTEGER DEFAULT 0,
+                arcade_category TEXT, release_date TEXT, critic_score REAL,
+                user_score REAL, created_at TEXT, genre TEXT, rom_path TEXT
+                {extra});
+            INSERT INTO systems VALUES (1, 'Console');
+        """)
+        yield conn
+        conn.close()
+
+    def _add(self, db, gid, title, **cols):
+        cols = {'id': gid, 'system_id': 1, 'title': title, **cols}
+        db.execute(f"INSERT INTO games ({', '.join(cols)}) VALUES ({', '.join('?' * len(cols))})",
+                   list(cols.values()))
+
+    def _ids(self, db, params):
+        sql, vals = _build_games_query(params, ids_only=True, group_versions=False)
+        return sorted(r[0] for r in db.execute(sql, vals))
+
+    def test_search_treats_percent_and_underscore_literally(self, db):
+        self._add(db, 1, '100% Orange Juice')
+        self._add(db, 2, '100 Orange Juice')
+        self._add(db, 3, 'Final_Fantasy')
+        self._add(db, 4, 'FinalXFantasy')
+        self._add(db, 5, 'Plain', sort_title='Zeta_Sort')
+        self._add(db, 6, 'Back\\slash')
+        assert self._ids(db, {'search': '100%'}) == [1]
+        assert self._ids(db, {'search': 'l_F'}) == [3]
+        assert self._ids(db, {'search': 'a_s'}) == [5]       # matches sort_title too
+        assert self._ids(db, {'search': 'k\\s'}) == [6]
+        assert self._ids(db, {'search': 'orange'}) == [1, 2]
+
+    def test_not_genre_keeps_games_with_no_genre(self, db):
+        self._add(db, 1, 'A', genre='Horror')
+        self._add(db, 2, 'B', genre='Action, Horror')
+        self._add(db, 3, 'C', genre='Action')
+        self._add(db, 4, 'D', genre=None)
+        self._add(db, 5, 'E', genre='Horror-Comedy')
+        assert self._ids(db, {'not_genre': 'Horror'}) == [3, 4, 5]
+
+    def test_source_rom_hides_every_import_and_keeps_roms(self, db):
+        self._add(db, 1, 'rom', rom_path='nes/a.nes')
+        self._add(db, 2, 'nopath', rom_path=None)
+        self._add(db, 3, 'clz', rom_path='clz_import/x')
+        self._add(db, 4, 'steam', rom_path='steam_import/x')
+        self._add(db, 5, 'xbox', rom_path='xbox_import/x')
+        self._add(db, 6, 'psn', rom_path='psn_import/x')
+        assert self._ids(db, {'source': 'rom'}) == [1, 2]
+        assert self._ids(db, {'source': 'clz'}) == [3]
+
+    def test_rating_filter_matches_every_rating_board(self, db):
+        # One game per board carries 'T' in that board only, plus one with
+        # no rating and one rated 'E' on every board.
+        for i, col in enumerate(self.rating_cols, start=1):
+            self._add(db, i, f'g{i}', **{col: 'T'})
+        n = len(self.rating_cols)
+        self._add(db, n + 1, 'none')
+        self._add(db, n + 2, 'allE', **{c: 'E' for c in self.rating_cols})
+        assert self._ids(db, {'rating': 'T'}) == list(range(1, n + 1))
+        assert self._ids(db, {'rating': 'E'}) == [n + 2]
+        # not_rating hides a game rated T on any board, keeps unrated ones
+        assert self._ids(db, {'not_rating': 'T'}) == [n + 1, n + 2]
