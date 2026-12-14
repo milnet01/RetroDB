@@ -39,10 +39,10 @@ def test_unauth_launch_returns_401(anon_client, assert_sign_in_refused):
     assert_sign_in_refused(anon_client.post(path), path)
 
 
-def test_active_endpoint_unauth_blocked(app_module, setup_complete):
-    client = app_module.app.test_client()
-    rv = client.get('/api/launches/active')
-    assert rv.status_code in (302, 401, 403)
+def test_active_endpoint_unauth_blocked(anon_client, assert_sign_in_refused):
+    """A signed-out caller gets the JSON 401 refusal, not a redirect or 403."""
+    path = '/api/launches/active'
+    assert_sign_in_refused(anon_client.get(path), path)
 
 
 def _make_authed_client(app_module, monkeypatch, role, *, user_id=99,

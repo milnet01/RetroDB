@@ -54,15 +54,24 @@ def test_factory_returns_singleton(monkeypatch):
     assert a is b
 
 
-def test_factory_defaults_to_local_when_setting_absent(monkeypatch):
+def test_factory_defaults_to_local_when_setting_absent(monkeypatch, caplog):
     """Coverage gap (audit LOW): when `launcher_backend` is not set, the
     factory must fall through to the safe default ('local') rather than
     raising. Pins the `get_setting(..., 'local')` default in the factory."""
     # get_setting forwards `default` straight through when the key has
     # never been written — simulate that by returning the supplied default.
-    monkeypatch.setattr('services.launcher.get_setting',
-                        lambda key, default=None: default)
+    asked = []
+
+    def _absent(key, default=None):
+        asked.append((key, default))
+        return default
+    monkeypatch.setattr('services.launcher.get_setting', _absent)
     from services.launcher import get_launcher
     from services.launcher.local import LocalLauncher
-    launcher = get_launcher()
+    with caplog.at_level('WARNING', logger='services.launcher'):
+        launcher = get_launcher()
     assert isinstance(launcher, LocalLauncher)
+    # The default handed to get_setting is 'local', so an unset key is the
+    # supported backend: no "not supported" warning is logged.
+    assert asked == [('launcher_backend', 'local')]
+    assert 'not supported' not in caplog.text

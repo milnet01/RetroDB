@@ -42,6 +42,18 @@ def test_is_running_true_on_any_http_response(monkeypatch):
     assert launcher.is_running() is True
 
 
+def test_is_running_true_on_http_error_status(monkeypatch):
+    """A 500 (or 404) answer still means a server holds the port: starting
+    a second one would lose it to EADDRINUSE. HTTPError is a URLError, so
+    the probe must catch it before the connection-refused branch."""
+    from urllib.error import HTTPError
+    for code in (404, 500, 503):
+        def _err(*a, _code=code, **k):
+            raise HTTPError('http://localhost/health', _code, 'err', {}, None)
+        monkeypatch.setattr(launcher, 'urlopen', _err)
+        assert launcher.is_running() is True, code
+
+
 def test_is_running_false_on_connection_refused(monkeypatch):
     def _boom(*a, **k):
         raise URLError('Connection refused')
