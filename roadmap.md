@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=728 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=729 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10685,9 +10685,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   scraper/hybrid_scraper.py saying IGDB time_to_beat is deprecated is out
   of date: it moved to its own endpoint. Other routes found: TollBit
   licensing (paid), hosted scrapers (paid).
+  User, 2026-12-14: go with IGDB, in 4.0.0. The game page must say where
+  each play time came from ("Play times from IGDB", "from
+  HowLongToBeat", "entered by hand"), so a stored source per game is
+  needed. Pairs with PASS-59-729.
   **Layman:** Play-time lookups from HowLongToBeat stopped working because the site now blocks programs; switch to IGDB's official play-time data instead.
   Kind: fix.
   Source: live probe and web search, 2026-12-14.
+
+- 📋 [PASS-59-729] **Play times cannot be typed in by hand: no field in the edit window (FEATURE, S).**
+  Seen by the user 2026-12-14 in the game page's edit window. Checked:
+  templates/_modals/edit_modal.html has no play-time field, and
+  api_game_edit in routes/games.py does not accept hltb_main,
+  hltb_extra or hltb_complete; bulk edit does not either. The only way
+  in is the Lookup HLTB button, broken per PASS-59-727. Add the three
+  times to the game page's edit window and to the edit window in
+  static/js/game-modals.js (opened from the Library and system lists),
+  call _note_hand_edits, and credit the source as entered by hand
+  (PASS-59-727). Ships in 4.0.0 with PASS-59-727.
+  **Layman:** Let people type a game's play times themselves in the edit window, and show that they were entered by hand.
+  Kind: feature.
+  Source: user-report-2026-12-14.
 
 ## 4.0.x — Fixes and new features for the web version
 
