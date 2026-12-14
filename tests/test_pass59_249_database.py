@@ -55,8 +55,16 @@ def test_migration_030_survives_its_helpers_going_missing(monkeypatch):
     conn = sqlite3.connect(':memory:')
     conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, description TEXT)")
     conn.execute("INSERT INTO games VALUES (1, 'a &amp; b')")
+    control = sqlite3.connect(':memory:')
+    control.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, description TEXT)")
+    control.execute("INSERT INTO games VALUES (1, 'a &amp; b')")
+    migrations._load('030_tidy_stored_text').apply(control)
+    assert control.execute("SELECT description FROM games").fetchone()[0] != 'a &amp; b'
+
     monkeypatch.setitem(sys.modules, 'scraper.scrape_ai', None)
     migrations._load('030_tidy_stored_text').apply(conn)
+    # The skip path was taken: the text is left exactly as stored.
+    assert conn.execute("SELECT description FROM games").fetchone()[0] == 'a &amp; b'
 
 
 @pytest.mark.parametrize('name', ['001_baseline', '012_emulators'])

@@ -9,6 +9,8 @@ Verifies migrations 007, 008, 009 reshape their target tables correctly:
 """
 
 
+import sqlite3
+
 import pytest
 
 from services import migrations
@@ -98,6 +100,25 @@ class TestPSNUserIdMigration:
         assert len(rows) == 2
         assert rows[0]['earned_bronze'] == 5
         assert rows[1]['earned_bronze'] == 10
+
+
+    def test_the_same_user_cannot_get_the_same_game_twice(self, migrated_db):
+        """A re-sync of one user's game must update, never pile up a second row."""
+        insert = "INSERT INTO psn_games (npwr_id, user_id, title) VALUES ('NPWR1', 1, 'G')"
+        migrated_db.execute(insert)
+        with pytest.raises(sqlite3.IntegrityError):
+            migrated_db.execute(insert)
+        migrated_db.rollback()
+
+    def test_the_same_trophy_cannot_be_stored_twice_for_a_game(self, migrated_db):
+        migrated_db.execute("INSERT INTO psn_games (id, npwr_id, user_id, title) "
+                            "VALUES (1, 'NPWR1', 1, 'G')")
+        insert = ("INSERT INTO psn_trophies (psn_game_id, user_id, trophy_id, name) "
+                  "VALUES (1, 1, 5, 'T')")
+        migrated_db.execute(insert)
+        with pytest.raises(sqlite3.IntegrityError):
+            migrated_db.execute(insert)
+        migrated_db.rollback()
 
 
 class TestCollectorTrophiesUserIdMigration:

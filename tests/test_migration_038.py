@@ -47,6 +47,19 @@ def test_deletes_kept_files_whose_tokens_are_in_the_database(install):
     assert not xbox.exists()
 
 
+def test_a_row_for_one_platform_does_not_free_the_other_platforms_file(install):
+    """Only an xbox row is stored: the psn file is the only copy of the PSN token."""
+    conn, base = install
+    _row(conn, 'xbox')
+    psn = _kept(base / 'data', 'psn_tokens.json')
+    xbox = _kept(base / 'database', 'xbox_tokens.json')
+
+    _load('038_delete_kept_token_files').apply(conn)
+
+    assert psn.exists()
+    assert not xbox.exists()
+
+
 def test_keeps_a_file_that_is_the_only_copy(install):
     """015 renamed after its INSERT; had that INSERT rolled back, the kept file
     is the only copy of the token. No row for the platform → leave it."""

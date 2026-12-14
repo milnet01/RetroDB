@@ -332,8 +332,13 @@ class TestCollectionsOwnerId:
                     role TEXT NOT NULL DEFAULT 'viewer'
                 )
             """)
+            # The admin is not the first user (id 1 is a viewer, a second
+            # viewer follows), so a hard-coded 1 or "first user" backfill fails.
+            conn.execute("INSERT INTO users (username, role) VALUES ('viewer1', 'viewer')")
             conn.execute("INSERT INTO users (username, role) VALUES ('admin', 'admin')")
+            conn.execute("INSERT INTO users (username, role) VALUES ('viewer2', 'viewer')")
             admin_id = conn.execute("SELECT id FROM users WHERE role = 'admin'").fetchone()[0]
+            assert admin_id != 1
             conn.commit()
 
             # Stop migrations after 001 so we can seed legacy rows without
