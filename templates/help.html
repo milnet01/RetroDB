@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>Tip:</strong> If you've already scraped with ES-DE, RetroDB can import that data!
-            Configure ES-DE paths in Settings &rarr; ES-DE Integration, or during the setup wizard.
+            Configure ES-DE paths in Settings &rarr; Library &rarr; Paths, or during the setup wizard.
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>My Collection</h4>
         <ul>
             <li><strong>Tags</strong> &mdash; Custom color-coded game tags</li>
-            <li><strong>Lists</strong> &mdash; Named curated game lists with drag-and-drop ordering</li>
+            <li><strong>Lists</strong> &mdash; Named curated game lists</li>
             <li><strong>Wishlist</strong> &mdash; Track games you want to acquire with priority levels</li>
             <li><strong>Collector Trophies</strong> &mdash; Gamification milestones for your collection</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">Keyboard Shortcuts</h2>
     <div class="card-body">
-        <p>Press <kbd>?</kbd> anywhere to show all shortcuts. A pending-key indicator appears when waiting for the second key in a sequence (e.g. <code>g...</code>). If single keys such as <kbd>/</kbd> and <kbd>?</kbd> fire by accident, turn off One-key shortcuts on Settings, Account, or untick the box at the top of the shortcut list. The choice is saved in this browser.</p>
+        <p>Press <kbd>?</kbd> anywhere to show all shortcuts. A pending-key indicator appears when waiting for the second key in a sequence (e.g. <code>g...</code>). If single keys such as <kbd>/</kbd> and <kbd>?</kbd> fire by accident, turn off One-key shortcuts in Settings &rarr; Account &rarr; Theme and Language, or untick the box at the top of the shortcut list. The choice is saved in this browser.</p>
 
         <h3>Navigation (press G, then letter)</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>Analytics</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>Settings</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>Help</span></div>
+            <div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>Changelog</span></div>
         </div>
 
         <h3>Actions</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">Themes</h2>
     <div class="card-body">
-        <p>RetroDB offers many visual themes, each with its own color palette. The first seven have a moving background; the themes after them borrow the colors of a game or an era and keep the background still. Change themes in <strong>Settings &rarr; Theme and Language</strong>. Themes named after a game borrow only its colors; the owners of each game's name and trademarks are listed under the themes. The background pauses when you are not using RetroDB: when its window is not in front, or after a minute without the mouse or keyboard. To keep it still on this computer, turn off <strong>Moving background</strong> under the themes.</p>
+        <p>RetroDB offers many visual themes, each with its own color palette. The first seven have a moving background; the themes after them borrow the colors of a game or an era and keep the background still. Change themes in <strong>Settings &rarr; Account &rarr; Theme and Language</strong>. Themes named after a game borrow only its colors; the owners of each game's name and trademarks are listed under the themes. The background pauses when you are not using RetroDB: when its window is not in front, or after a minute without the mouse or keyboard. To keep it still on this computer, turn off <strong>Moving background</strong> under the themes.</p>
 
         <h3>Available Themes</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li>Go to <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a></li>
             <li>Register a new application (any name, any category, <code>http://localhost</code> as OAuth redirect)</li>
             <li>Copy the <strong>Client ID</strong> and generate a <strong>Client Secret</strong></li>
-            <li>Enter both in Settings &rarr; API Keys &rarr; IGDB</li>
+            <li>Enter both in Settings &rarr; Scraping &rarr; API Keys &rarr; IGDB</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li>Go to <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a></li>
             <li>Click "Get API Key" and create an account</li>
             <li>Copy your API key from the dashboard</li>
-            <li>Enter it in Settings &rarr; API Keys &rarr; RAWG</li>
+            <li>Enter it in Settings &rarr; Scraping &rarr; API Keys &rarr; RAWG</li>
         </ol>
         <p><em>Free tier: 20,000 requests/month</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li>Go to <a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> and choose an API plan</li>
             <li>Copy your API key from your MobyGames account</li>
-            <li>Enter it in Settings &rarr; API Keys &rarr; MobyGames</li>
+            <li>Enter it in Settings &rarr; Scraping &rarr; API Keys &rarr; MobyGames</li>
         </ol>
         <p><em>MobyGames allows a few hundred requests an hour. RetroDB reads the allowance from each reply and waits its turn. A game skipped because the hour ran out is asked about again by itself after the hour resets.</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li>Create an account at <a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a></li>
-            <li>Enter your username and password in Settings &rarr; API Keys &rarr; ScreenScraper</li>
+            <li>Enter your username and password in Settings &rarr; Scraping &rarr; API Keys &rarr; ScreenScraper</li>
         </ol>
         <p><em>Note: ScreenScraper has daily request limits based on your account level. Contributing to the database increases your limits.</em></p>
 
@@ -507,14 +508,14 @@
             <li>Create an account at <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Go to <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">Settings &rarr; API Keys</a> on your profile</li>
             <li>Copy your API key</li>
-            <li>Enter your username and API key in Settings &rarr; Account &rarr; RetroAchievements</li>
+            <li>Enter your username and API key in Settings &rarr; Account &rarr; My Profile &rarr; RetroAchievements Settings</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li>Go to <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a></li>
             <li>Register for a Steam Web API key (requires a Steam account)</li>
-            <li>Enter your API key and your 17-digit Steam ID under Settings → My Profile</li>
+            <li>Enter your API key and your 17-digit Steam ID under Settings &rarr; Account &rarr; My Profile</li>
         </ol>
         <p><em>Used for Steam library import and achievement tracking.</em></p>
 
@@ -962,7 +963,7 @@
         <p>RetroDB automatically detects bonus/extra discs (e.g. soundtrack CDs, extra content discs) and links them to their parent game. Bonus discs are hidden by default in the library &mdash; toggle <strong>"Bonus Discs"</strong> in filters to display them. Linked bonus discs appear in the parent game's detail modal.</p>
 
         <h3>Regional Versions</h3>
-        <p>When you own one game from several regions, link the versions and the Library shows them as one card with a &#127760; badge. The card opens and plays the version from your preferred region (<strong>Settings &rarr; Library &rarr; Default Region</strong>). The game page lists every version, compares them (release date, publisher, file size, revision, languages, scores, RetroAchievements) and links to each one. Editors can unlink a version there, or search the same system to link another. Editors can also press <strong>Summarise differences with AI</strong> for a list of known differences between the versions, such as censorship or removed content. It is marked AI-written and can be wrong; it needs an AI provider in <strong>Settings &rarr; Scraping</strong>. The page header counts games, with the number of ROMs beside it when the two differ.</p>
+        <p>When you own one game from several regions, link the versions and the Library shows them as one card with a &#127760; badge. The card opens and plays the version from your preferred region (<strong>Settings &rarr; Library &rarr; ROM Naming &rarr; Default Region</strong>). The game page lists every version, compares them (release date, publisher, file size, revision, languages, scores, RetroAchievements) and links to each one. Editors can unlink a version there, or search the same system to link another. Editors can also press <strong>Summarise differences with AI</strong> for a list of known differences between the versions, such as censorship or removed content. It is marked AI-written and can be wrong; it needs an AI provider in <strong>Settings &rarr; Scraping</strong>. The page header counts games, with the number of ROMs beside it when the two differ.</p>
 
         <div class="help-tip">
             <strong>Tip:</strong> The detail modal caches recently viewed games for faster loading. Edits automatically update the game card on the page without requiring a refresh.
@@ -1046,11 +1047,10 @@
         </ul>
 
         <h3>Named Lists</h3>
-        <p>Create curated game lists with custom ordering. Lists are like playlists &mdash; you control the exact order of games.</p>
+        <p>Create curated game lists. Lists are like playlists.</p>
         <ul>
             <li>Create lists with a name, description, and icon from the <strong>Lists</strong> page</li>
             <li>Add games to lists via the game detail modal or list page</li>
-            <li>Drag-and-drop to reorder games within a list</li>
             <li>Sort by custom order or alphabetically</li>
         </ul>
 
@@ -1099,7 +1099,7 @@
         <h3>Xbox Import</h3>
         <p>Import the Xbox games you have played, using your own OpenXBL key.</p>
         <ol>
-            <li>Save your OpenXBL key in Settings &rarr; My Profile &rarr; Xbox (see API Keys above)</li>
+            <li>Save your OpenXBL key in Settings &rarr; Account &rarr; My Profile &rarr; Xbox (see API Keys above)</li>
             <li>Go to Game Imports &rarr; <strong>Xbox</strong> tab and click <strong>Fetch Library</strong></li>
             <li>Select games to import with duplicate detection. Apps and phone-only games are left out.</li>
             <li>Imported games are tagged with their Xbox Title ID for achievement tracking</li>
@@ -1136,7 +1136,7 @@
         <ol>
             <li>Create an account at <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Generate an API key in your profile settings</li>
-            <li>Enter your username and API key in Settings &rarr; Account &rarr; RetroAchievements</li>
+            <li>Enter your username and API key in Settings &rarr; Account &rarr; My Profile &rarr; RetroAchievements Settings</li>
         </ol>
         <p>To earn achievements while you play in RetroDB's RetroArch, DuckStation or PCSX2, enter your RetroAchievements password once under <strong>Earn achievements in RetroArch, DuckStation and PCSX2</strong> on the same page. It goes only to RetroAchievements and is not kept; RetroDB keeps the sign-in token it returns, one per RetroDB user. Tick <strong>Hardcore mode</strong> there if you want it. If achievements stop signing in, for example after you reset your key on the RetroAchievements site, sign out and sign in again. When you press Play in DuckStation or PCSX2, RetroDB writes your sign-in to that emulator's own settings file, where it stays until you sign out or another RetroDB user plays. A sign-in you made in the emulator's own menu is left alone. RetroDB cannot sign in DuckStation on a Mac.</p>
 
@@ -1216,7 +1216,7 @@
         <h3>Setup</h3>
         <ol>
             <li>Import Xbox games via <strong>Game Imports &rarr; Xbox</strong></li>
-            <li>Save your OpenXBL key in Settings &rarr; My Profile &rarr; Xbox</li>
+            <li>Save your OpenXBL key in Settings &rarr; Account &rarr; My Profile &rarr; Xbox</li>
         </ol>
 
         <h3>Achievements Landing Page</h3>
@@ -1284,7 +1284,7 @@
         <h3>RPCS3 Local Trophies</h3>
         <p>Track trophies earned in PS3 games through the RPCS3 emulator.</p>
         <ol>
-            <li>Set your RPCS3 trophy path in <strong>Settings &rarr; Data &rarr; Trophies</strong></li>
+            <li>Set your RPCS3 trophy path in <strong>Settings &rarr; Account &rarr; My Profile &rarr; Trophy Settings</strong>. An admin can also set one for everyone in <strong>Settings &rarr; Library &rarr; Paths &rarr; RPCS3 Trophy Path</strong>; anyone who has not set their own uses it</li>
             <li>Click <strong>"Scan Trophies"</strong> to import earned trophies</li>
             <li>View trophy lists and individual trophy details on the <strong>RPCS3</strong> tab of <strong>Achievements</strong></li>
         </ol>
@@ -1294,7 +1294,7 @@
         <p>Sync your PlayStation Network trophy data from your PSN account.</p>
         <ol>
             <li>Obtain your NPSSO cookie (see below)</li>
-            <li>Enter it in <strong>Settings &rarr; Account &rarr; PSN</strong></li>
+            <li>Enter it in <strong>Settings &rarr; Account &rarr; My Profile &rarr; PlayStation Network</strong></li>
             <li>Your PSN trophy library is fetched via the PlayStation API</li>
             <li>View per-game trophy progress with earned/total counts</li>
             <li>Individual trophy details include description, rarity, and unlock timestamps</li>
@@ -1306,7 +1306,7 @@
             <li>Open a web browser and log in to <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a></li>
             <li>Once logged in, navigate to: <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>The page will display JSON containing your NPSSO token</li>
-            <li>Copy the <code>npsso</code> value and paste it into Settings &rarr; Account &rarr; PSN</li>
+            <li>Copy the <code>npsso</code> value and paste it into Settings &rarr; Account &rarr; My Profile &rarr; PlayStation Network</li>
         </ol>
         <p>Once authenticated, RetroDB caches the access tokens securely in its own database (per user) and refreshes them automatically &mdash; you do not paste the NPSSO again on every sync. When Sony's session ends, RetroDB signs in again with your saved NPSSO by itself. You need a new NPSSO only when Sony refuses the saved one; Settings &rarr; Account and the dashboard then tell you.</p>
 
@@ -1559,7 +1559,7 @@
         <p><em>Looks each game up on the HowLongToBeat website, so it needs internet access</em></p>
 
         <h3>HLTB Pending Review</h3>
-        <p>Review queue for ambiguous matches surfaced by Bulk HLTB Lookup. Each pending row shows the source game alongside the HLTB candidate (title, platform, release year, confidence). Approve, reject, or pick a different match per row. The review tool card only appears in the ROM Tools hub when there is at least one pending match.</p>
+        <p>Review queue for ambiguous matches surfaced by Bulk HLTB Lookup. Each pending row shows the source game alongside the HLTB candidate with the reason it needs a look (such as Came out years after this game), the platform, the match confidence and the play time. Approve, reject, or pick a different match per row. The review tool card only appears in the ROM Tools hub when there is at least one pending match.</p>
         <ul>
             <li><strong>Filter tabs</strong> for low-confidence, alt-title, and platform-mismatch matches.</li>
             <li><strong>Approve</strong> writes the playtime estimate; <strong>Reject</strong> drops the candidate and keeps the lookup queue clean.</li>
@@ -1637,8 +1637,8 @@
 
         <h3>How to Run</h3>
         <ol>
-            <li>Go to <strong>Settings &rarr; System &rarr; Maintenance</strong> or <strong>ROM Tools &rarr; Image Resizer</strong></li>
-            <li>Click <strong>"Start"</strong> to begin bulk standardization</li>
+            <li>Go to <strong>ROM Tools &rarr; Image Resizer</strong> (admins only)</li>
+            <li>Press the <strong>Image Resizer</strong> card and confirm to begin bulk standardization</li>
             <li>The job runs in the background with toast progress showing current file and stats</li>
             <li>Images are also auto-standardized during scraping (new downloads are standardized immediately)</li>
         </ol>
@@ -1713,11 +1713,11 @@
         </ul>
 
         <h3>Bulk Image Standardization</h3>
-        <p>Standardize all game images to target sizes. See <a href="#image-standardization">Image Standardization</a> for details.</p>
+        <p>Standardize all game images to target sizes with the <strong>Image Resizer</strong> card in <strong>ROM Tools</strong>. See <a href="#image-standardization">Image Standardization</a> for details.</p>
 
         <h3>Server Management</h3>
         <ul>
-            <li><strong>Restart Server</strong> &mdash; Graceful application restart (cleanup and exit). Available in Settings &rarr; System &rarr; Troubleshooting.</li>
+            <li><strong>Restart Server</strong> &mdash; Graceful application restart (cleanup and exit). Available in <strong>Settings &rarr; System &rarr; Server</strong>, in the Server Controls card.</li>
         </ul>
     </div>
 </section>
@@ -1747,7 +1747,7 @@
         </ol>
 
         <h3>Authentication</h3>
-        <p>The login page shows all active users. Click your name, then enter your password; every role needs one. Sessions are persistent until logout.</p>
+        <p>The login page shows all active users. Click your name, then enter your password; every role needs one. A sign-in lasts seven days.</p>
 
         <h3>Per-User Settings</h3>
         <p>Each user can configure their own:</p>
@@ -1755,7 +1755,6 @@
             <li>Avatar (upload custom image)</li>
             <li>Display name</li>
             <li>Theme preference</li>
-            <li>Items per page</li>
             <li>Timezone</li>
             <li>RPCS3 trophy path</li>
             <li>RetroAchievements credentials (username + API key)</li>
@@ -1851,7 +1850,7 @@
             <li>Each system folder needs an ES-DE <code>systeminfo.txt</code> that lists its file extensions. A folder without one is skipped; the Log Viewer shows <code>No extensions found</code> for it. PS3 folders need none.</li>
             <li>Files must sit directly in the system folder. Files in a sub-folder are skipped, except for PS3.</li>
             <li>A file whose extension is not in the list is skipped.</li>
-            <li>A moved or renamed file is added as a new game. Settings &rarr; System &rarr; <strong>Clean Missing ROMs</strong> removes the old entry.</li>
+            <li>A moved or renamed file is added as a new game. Settings &rarr; System &rarr; Maintenance &rarr; <strong>Clean Missing ROMs</strong> removes the old entry.</li>
         </ul>
 
         <h3 id="ts-scraping">Scraping</h3>
@@ -1999,7 +1998,7 @@
         <p>Press <strong>Cancel</strong> under the progress bar on the Museum page.</p>
 
         <h4>"chdman not found. Please install MAME tools."</h4>
-        <p>Install the MAME tools, which include <code>chdman</code>, or set its location in ROM Tools &rarr; Settings.</p>
+        <p>Install the MAME tools, which include <code>chdman</code>, or set its location in ROM Tools &rarr; Tool Settings.</p>
 
         <h4>"These scan results have expired. Scan again, then delete."</h4>
         <p>Run the scan again, then delete from the new results.</p>

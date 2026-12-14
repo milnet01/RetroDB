@@ -16,12 +16,14 @@ import logging
 import config
 
 # Import services layer
-from services.database import query, execute, get_db_with_context
-from services.disc_files import rename_disc, sheets_naming, tracks_in
+from services.database import query, execute
+from services.disc_files import sheets_naming, tracks_in
+from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import ARCADE_SET_FOLDERS, get_system_type, build_filename, is_arcade_set
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
+from services.rom_rename import RenameRefused, rename_game_file
 from services.security import safe_filename, safe_path
 import settings_manager
 
@@ -58,19 +60,29 @@ def _system_types():
 # Invalid filename characters to check
 INVALID_CHARS = [':', '?', '*', '/', '\\', '"', '<', '>', '|']
 
-# Region patterns to match
-REGION_PATTERNS = [
-    r'\(USA\)', r'\(Europe\)', r'\(Japan\)', r'\(World\)',
-    r'\(Germany\)', r'\(France\)', r'\(Spain\)', r'\(Italy\)',
-    r'\(Australia\)', r'\(Brazil\)', r'\(Korea\)', r'\(Asia\)',
-    r'\(En\)', r'\(Eu\)', r'\(JP\)', r'\(US\)'
-]
+# A region tag: one region, or several split by commas, "(USA, Europe)".
+# docs/ROM_NAMING_STANDARD.md lists the regions.
+_REGION_WORDS = (r'USA|Europe|Japan|World|Germany|France|Spain|Italy|'
+                 r'Australia|Brazil|Korea|Asia|En|Eu|JP|US')
+REGION_TAG_RE = re.compile(
+    rf'\(((?:{_REGION_WORDS})(?:,\s*(?:{_REGION_WORDS}))*)\)', re.IGNORECASE)
 
 # Year pattern
 YEAR_PATTERN = r'\((?:19|20)\d{2}\)'
 
-# Publisher pattern (any word in parentheses that's not a region/year)
-PUBLISHER_PATTERN = r'\([A-Za-z][A-Za-z0-9\s\.\-&]+\)'
+# Bracketed tags that are not a publisher: a year, a language list such as
+# "En,Fr,De", and the No-Intro / TOSEC release tags.
+_NOT_PUBLISHER = re.compile(
+    r'(?:19|20)\d{2}|[A-Z][a-z](?:,\s*[A-Z][a-z])*'
+    r'|(?i:(?:Rev|Disc|Disk|CD|Side|Beta|Proto|Demo|Sample|Track)\b.*|v\d.*)')
+
+# Games with a real file: the four imports keep made-up paths under these.
+_NOT_IMPORTED = ' AND '.join(["g.rom_path NOT LIKE ? ESCAPE '\\'"] * len(VIRTUAL_ROM_PREFIXES))
+_IMPORT_LIKES = tuple(p.replace('_', '\\_') + '%' for p in VIRTUAL_ROM_PREFIXES)
+
+
+def _is_virtual(rom_path):
+    return rom_path.startswith(VIRTUAL_ROM_PREFIXES)
 
 
 # =============================================================================
@@ -104,9 +116,10 @@ def api_reports_naming_check():
         FROM games g
         LEFT JOIN systems s ON g.system_id = s.id
         WHERE g.rom_path IS NOT NULL AND g.rom_path != ''
-          AND g.rom_path NOT LIKE '%_import/%'
-          AND COALESCE(s.folder, '') NOT IN ({})
-    """.format(','.join('?' * len(ARCADE_SET_FOLDERS))), ARCADE_SET_FOLDERS)
+          AND {}
+          AND LOWER(COALESCE(s.folder, '')) NOT IN ({})
+    """.format(_NOT_IMPORTED, ','.join('?' * len(ARCADE_SET_FOLDERS))),
+        _IMPORT_LIKES + ARCADE_SET_FOLDERS)
     
     # Read once, not once per game.
     article_placement = settings_manager.get_setting('article_placement', 'beginning')
@@ -167,8 +180,7 @@ def api_reports_naming_check():
 
         # Check which tags are expected but missing in the filename
         if 'region' in tags:
-            has_region = any(re.search(pattern, filename, re.IGNORECASE) for pattern in REGION_PATTERNS)
-            if not has_region:
+            if not REGION_TAG_RE.search(filename):
                 found_issues.append('missing-region')
 
         if 'year' in tags:
@@ -177,12 +189,11 @@ def api_reports_naming_check():
                 found_issues.append('missing-year')
 
         if 'publisher' in tags:
-            paren_contents = re.findall(r'\(([^)]+)\)', filename)
-            has_publisher = False
-            for content in paren_contents:
-                if not re.match(r'^(?:19|20)\d{2}$', content):
-                    has_publisher = True
-                    break
+            # Any bracketed tag that is not a region or a known other tag.
+            has_publisher = any(
+                not _NOT_PUBLISHER.fullmatch(content.strip())
+                and not REGION_TAG_RE.fullmatch(f'({content})')
+                for content in re.findall(r'\(([^)]+)\)', filename))
             if not has_publisher:
                 found_issues.append('missing-publisher')
 
@@ -198,8 +209,8 @@ def api_reports_naming_check():
                 game_data = {
                     'region': region or 'USA',
                     'release_date': release_date,
-                    'publisher': publisher or 'Publisher',
-                    'developer': developer or 'Developer',
+                    'publisher': publisher,
+                    'developer': developer,
                     'genre': genre,
                     'system_type': system_type,
                     'system_name': system_name,
@@ -243,8 +254,10 @@ def api_reports_name_mismatch():
         LEFT JOIN systems s ON g.system_id = s.id
         WHERE g.rom_path IS NOT NULL AND g.rom_path != ''
           AND g.title IS NOT NULL AND g.title != ''
-          AND g.rom_path NOT LIKE '%_import/%'
-    """)
+          AND {}
+          AND LOWER(COALESCE(s.folder, '')) NOT IN ({})
+    """.format(_NOT_IMPORTED, ','.join('?' * len(ARCADE_SET_FOLDERS))),
+        _IMPORT_LIKES + ARCADE_SET_FOLDERS)
     
     # Helper: normalise a string for title comparison
     def normalize(s):
@@ -256,14 +269,6 @@ def api_reports_name_mismatch():
         s = re.sub(r'\s+', ' ', s)
         return s.strip()
 
-    # Helper: extract the region tag value from a filename (e.g. "USA")
-    region_re = re.compile(
-        r'\((USA|Europe|Japan|World|Germany|France|Spain|Italy|'
-        r'Australia|Brazil|Korea|Asia|En|Eu|JP|US'
-        r'(?:,\s*(?:USA|Europe|Japan|World|Germany|France|Spain|Italy|'
-        r'Australia|Brazil|Korea|Asia|En|Eu|JP|US))*)\)',
-        re.IGNORECASE
-    )
     year_re = re.compile(r'\(((?:19|20)\d{2})\)')
 
     # Region alias map for comparison (filename value → canonical forms)
@@ -322,11 +327,10 @@ def api_reports_name_mismatch():
 
         # Region mismatch: compare filename region tag with DB region
         db_region = game['region'] or ''
-        file_region_m = region_re.search(name_without_ext)
+        file_region_m = REGION_TAG_RE.search(name_without_ext)
         if file_region_m and db_region:
-            # Handle multi-region tags like "(USA, Europe)" — check first value
-            file_region_val = file_region_m.group(1).split(',')[0].strip()
-            if not regions_match(file_region_val, db_region):
+            # "(USA, Europe)" agrees with a game whose region is either.
+            if not any(regions_match(r, db_region) for r in file_region_m.group(1).split(',')):
                 mismatch_types.append('region')
 
         # Year mismatch: compare filename year tag with DB release year
@@ -644,7 +648,7 @@ def api_reports_organize_multidisc():
     if in_folder:
         # Files are already in folder, just create M3U
         if not os.path.isdir(folder_path):
-            return error(_('Folder does not exist: %(folder_path)s') % {'folder_path': folder_path}, 400)
+            return error(_('Folder does not exist: %(folder_path)s') % {'folder_path': name}, 400)
 
         # Create noload.txt if it doesn't exist
         noload_path = os.path.join(folder_path, 'noload.txt')
@@ -700,37 +704,6 @@ def api_reports_organize_multidisc():
 # API ROUTES - Rename ROM
 # =============================================================================
 
-def _record_rename(game_id, new_path, done):
-    """PASS-59-370 — point the game, and the disc games inside a renamed
-    playlist folder, at their new paths in one transaction. A game left
-    naming a missing file is deleted by Clean Missing ROMs, so when the
-    database refuses, every file change in `done` is undone and this
-    returns False. `done`: 'folder' and 'file' (old, new) pairs, and
-    'contents', the playlist text before its rewrite."""
-    try:
-        with get_db_with_context() as conn:
-            if 'folder' in done:
-                old, new = (p + os.sep for p in done['folder'])
-                conn.execute("UPDATE games SET rom_path = ? || substr(rom_path, ?) "
-                             "WHERE substr(rom_path, 1, ?) = ?",
-                             (new, len(old) + 1, len(old), old))
-            conn.execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
-        return True
-    except Exception as e:
-        logger.error(f"Rename undone, the database refused it: {e}")
-    try:
-        if 'file' in done:
-            rename_disc(done['file'][1], done['file'][0])
-        if 'contents' in done:
-            with open(done.get('file', (new_path,))[0], 'w', encoding='utf-8') as f:
-                f.write(done['contents'])
-        if 'folder' in done:
-            os.rename(done['folder'][1], done['folder'][0])
-    except OSError as e:
-        logger.error(f"Could not undo the rename of {new_path}: {e}")
-    return False
-
-
 @reports_bp.route('/api/reports/rename-rom', methods=['POST'])
 @editor_required
 @handle_api_errors
@@ -766,7 +739,7 @@ def api_reports_rename_rom():
         return error(_('This file was renamed after the last scan. Scan again, then rename.'), 409)
 
     # CLZ imports have virtual paths — just update the database
-    is_virtual = old_path.startswith(('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/'))
+    is_virtual = _is_virtual(old_path)
     if is_virtual:
         new_path = os.path.join(os.path.dirname(old_path), new_name)
         execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
@@ -812,56 +785,10 @@ def api_reports_rename_rom():
     if is_m3u and new_ext != '.m3u':
         return error(_('M3U files must keep the .m3u extension'), 400)
 
-    # Handle M3U files specially - need to rename folder and update M3U contents
-    done = {}
-    if is_m3u:
-        old_base_name = os.path.splitext(os.path.basename(old_path))[0]
-        new_base_name = os.path.splitext(new_name)[0]
-        old_folder = os.path.join(dir_path, old_base_name)
-        new_folder = os.path.join(dir_path, new_base_name)
-        
-        # Check if associated folder exists
-        if os.path.isdir(old_folder):
-            # Check if new folder name already exists
-            # samefile, not !=: on a case-insensitive filesystem (Windows,
-            # macOS) a case-only rename finds its own source "existing".
-            if os.path.exists(new_folder) and not os.path.samefile(new_folder, old_folder):
-                return error(_('A folder with the new name already exists'), 400)
-
-            # Rename the folder first
-            if new_folder != old_folder:
-                os.rename(old_folder, new_folder)
-                done['folder'] = (old_folder, new_folder)
-                logger.info(f"Renamed M3U folder: {old_folder} -> {new_folder}")
-
-            # Update M3U contents to reference new folder name
-            if os.path.exists(old_path):
-                try:
-                    with open(old_path, 'r', encoding='utf-8') as f:
-                        m3u_contents = f.read()
-
-                    # Replace old folder name with new folder name in paths
-                    updated_contents = m3u_contents.replace(f"{old_base_name}/", f"{new_base_name}/")
-
-                    # Write updated contents
-                    with open(old_path, 'w', encoding='utf-8') as f:
-                        f.write(updated_contents)
-                    done['contents'] = m3u_contents
-
-                    logger.info(f"Updated M3U contents: {old_base_name}/ -> {new_base_name}/")
-                except Exception as e:
-                    logger.warning(f"Failed to update M3U contents: {e}")
-
-    # Rename the main file (ROM or M3U)
-    if new_path != old_path:
-        rename_disc(old_path, new_path)
-        done['file'] = (old_path, new_path)
-
-    # Update database
-    if not _record_rename(game_id, new_path, done):
-        return error(_('Failed to rename file'), 500)
-
-    logger.info(f"Renamed ROM: {old_path} -> {new_path}")
+    try:
+        rename_game_file(game_id, old_path, new_path)
+    except RenameRefused as e:
+        return error(e.message, e.status)
 
     return success(
         old_name=os.path.basename(old_path),
@@ -905,7 +832,7 @@ def api_reports_rename_to_scraped():
     if not old_path:
         return error(_('No ROM path set'), 404)
 
-    is_virtual = old_path.startswith(('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/'))
+    is_virtual = _is_virtual(old_path)
 
     if not is_virtual and not os.path.exists(old_path):
         return error(_('ROM file not found'), 404)
@@ -991,55 +918,10 @@ def api_reports_rename_to_scraped():
     if os.path.exists(new_path) and not os.path.samefile(new_path, old_path):
         return error(_('A file with that name already exists'), 400)
 
-    # Handle M3U files specially - need to rename folder and update M3U contents
-    done = {}
-    if is_m3u:
-        old_base_name = os.path.splitext(os.path.basename(old_path))[0]
-        old_folder = os.path.join(dir_path, old_base_name)
-        new_folder = os.path.join(dir_path, new_base_name)
-        
-        # Check if associated folder exists
-        if os.path.isdir(old_folder):
-            # Check if new folder name already exists
-            # samefile, not !=: on a case-insensitive filesystem (Windows,
-            # macOS) a case-only rename finds its own source "existing".
-            if os.path.exists(new_folder) and not os.path.samefile(new_folder, old_folder):
-                return error(_('A folder with the new name already exists'), 400)
-            
-            # Rename the folder first
-            if new_folder != old_folder:
-                os.rename(old_folder, new_folder)
-                done['folder'] = (old_folder, new_folder)
-                logger.info(f"Renamed M3U folder: {old_folder} -> {new_folder}")
-            
-            # Update M3U contents to reference new folder name
-            if os.path.exists(old_path):
-                try:
-                    with open(old_path, 'r', encoding='utf-8') as f:
-                        m3u_contents = f.read()
-                    
-                    # Replace old folder name with new folder name in paths
-                    updated_contents = m3u_contents.replace(f"{old_base_name}/", f"{new_base_name}/")
-                    
-                    # Write to new location (or same if just updating contents)
-                    with open(old_path, 'w', encoding='utf-8') as f:
-                        f.write(updated_contents)
-                    done['contents'] = m3u_contents
-                    
-                    logger.info(f"Updated M3U contents: {old_base_name}/ -> {new_base_name}/")
-                except Exception as e:
-                    logger.warning(f"Failed to update M3U contents: {e}")
-    
-    # Rename the main file (ROM or M3U)
-    if new_path != old_path:
-        rename_disc(old_path, new_path)
-        done['file'] = (old_path, new_path)
-    if done:
-        # Update database
-        if not _record_rename(game_id, new_path, done):
-            return error(_('Failed to rename file'), 500)
-        
-        logger.info(f"Renamed ROM to scraped title: {old_path} -> {new_path}")
+    try:
+        rename_game_file(game_id, old_path, new_path)
+    except RenameRefused as e:
+        return error(e.message, e.status)
     
     return success(
         old_name=os.path.basename(old_path),

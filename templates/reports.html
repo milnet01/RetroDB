@@ -1316,6 +1316,10 @@ function closeBatchModal() {
             {{ _('A batch rename is in progress. Are you sure you want to cancel?')|tojson }},
             function() {
                 batchRenameCancelled = true;
+                // The run stops at its next reply and leaves the dialog
+                // alone, so opening a new batch at once is safe.
+                batchRunToken++;
+                batchRenameRunning = false;
                 document.getElementById('batchStartBtn').setAttribute('data-on-click', 'executeBatchRename');
                 document.getElementById('batchRenameModal').classList.remove('active');
             });
@@ -1388,7 +1392,7 @@ async function executeBatchRename() {
         }
         
         // A cancelled run's last reply must not write into a reopened dialog (B07#17).
-        if (runToken !== batchRunToken) return;
+        if (runToken !== batchRunToken) break;
 
         // Update counts
         document.getElementById('batchSuccessCount').textContent = success;
@@ -1396,6 +1400,11 @@ async function executeBatchRename() {
         document.getElementById('batchRemainingCount').textContent = total - (i + 1);
     }
     
+    // The table shows the renames done, even by a cancelled run.
+    document.getElementById('count-naming').textContent = namingIssues.length;
+    saveScanResults();
+    applyFilters();
+
     if (runToken !== batchRunToken) return;  // a newer run owns the modal
     batchRenameRunning = false;
     
@@ -1412,11 +1421,6 @@ async function executeBatchRename() {
     document.getElementById('batchCompleteMessage').textContent = message;
     showBatchFailures(failures);
     document.getElementById('batchModalTitle').textContent = '✅ Batch Complete';
-    
-    // Update UI
-    document.getElementById('count-naming').textContent = namingIssues.length;
-    saveScanResults();
-    applyFilters();  // Re-render table with updated data
 }
 
 // ==================== MISMATCH BATCH RENAME FUNCTIONS ====================
@@ -1535,10 +1539,16 @@ async function executeMismatchBatchRename() {
             failures.push({ name: item.filename, error: error.message });
         }
 
+        if (runToken !== batchRunToken) break;  // cancelled: leave the dialog alone
         document.getElementById('batchSuccessCount').textContent = success;
         document.getElementById('batchFailedCount').textContent = failed;
         document.getElementById('batchRemainingCount').textContent = total - (i + 1);
     }
+
+    // The table shows the renames done, even by a cancelled run.
+    document.getElementById('count-mismatch').textContent = mismatchIssues.length;
+    saveScanResults();
+    applyMismatchFilters();
 
     if (runToken !== batchRunToken) return;  // a newer run owns the modal
     batchRenameRunning = false;
@@ -1558,11 +1568,6 @@ async function executeMismatchBatchRename() {
     document.getElementById('batchCompleteMessage').textContent = message;
     showBatchFailures(failures);
     document.getElementById('batchModalTitle').textContent = '✅ Batch Complete';
-
-    // Update UI
-    document.getElementById('count-mismatch').textContent = mismatchIssues.length;
-    saveScanResults();
-    applyMismatchFilters();
 }
 
 // On page load

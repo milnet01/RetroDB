@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>ヒント:</strong> すでに ES-DE でスクレイプ済みの場合、RetroDB はそのデータをインポートできます！
-            ES-DE のパスは「設定 &rarr; ES-DE 連携」で、またはセットアップウィザード中に設定します。
+            ES-DE のパスは「設定 &rarr; ライブラリ &rarr; パス」で、またはセットアップウィザード中に設定します。
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>マイコレクション</h4>
         <ul>
             <li><strong>タグ</strong> &mdash; 色分けされたカスタムゲームタグ</li>
-            <li><strong>リスト</strong> &mdash; ドラッグ＆ドロップで並べ替えできる名前付きのキュレーション済みゲームリスト</li>
+            <li><strong>リスト</strong> &mdash; 名前付きのキュレーション済みゲームリスト</li>
             <li><strong>ウィッシュリスト</strong> &mdash; 入手したいゲームを優先度付きでトラッキング</li>
             <li><strong>コレクタートロフィー</strong> &mdash; コレクションのゲーミフィケーションマイルストーン</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">キーボードショートカット</h2>
     <div class="card-body">
-        <p>どこでも <kbd>?</kbd> を押すとすべてのショートカットを表示します。連続入力の 2 番目のキーを待っているとき（例: <code>g...</code>）には保留中キーのインジケーターが表示されます。 <kbd>/</kbd> や <kbd>?</kbd> などの 1 キーのショートカットが誤って動作する場合は、設定、アカウントで 1キーショートカットをオフにするか、ショートカット一覧の上部にあるチェックボックスを外してください。この選択はこのブラウザーに保存されます。</p>
+        <p>どこでも <kbd>?</kbd> を押すとすべてのショートカットを表示します。連続入力の 2 番目のキーを待っているとき（例: <code>g...</code>）には保留中キーのインジケーターが表示されます。 <kbd>/</kbd> や <kbd>?</kbd> などの 1 キーのショートカットが誤って動作する場合は、設定 &rarr; アカウント &rarr; テーマと言語で 1キーショートカットをオフにするか、ショートカット一覧の上部にあるチェックボックスを外してください。この選択はこのブラウザーに保存されます。</p>
 
         <h3>ナビゲーション（G を押してから文字）</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>分析</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>設定</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>ヘルプ</span></div>
+            <div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>変更履歴</span></div>
         </div>
 
         <h3>操作</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">テーマ</h2>
     <div class="card-body">
-        <p>RetroDB は多くのビジュアルテーマを提供し、それぞれに独自のカラーパレットがあります。最初の 7 つは背景が動き、それ以降のテーマはゲームや時代の色を借りて背景を静止させます。テーマは<strong>「設定 &rarr; テーマと言語」</strong>で変更します。ゲーム名が付いたテーマはそのゲームの色だけを借りています。各ゲームの名称と商標の所有者は、テーマの下に記載されています。RetroDB を使っていないとき、つまりウィンドウが前面にないときや、1 分間マウスもキーボードも操作しないときは、背景が止まります。このコンピューターで背景を止めたままにするには、テーマの下にある<strong>「動く背景」</strong>をオフにします。</p>
+        <p>RetroDB は多くのビジュアルテーマを提供し、それぞれに独自のカラーパレットがあります。最初の 7 つは背景が動き、それ以降のテーマはゲームや時代の色を借りて背景を静止させます。テーマは<strong>「設定 &rarr; アカウント &rarr; テーマと言語」</strong>で変更します。ゲーム名が付いたテーマはそのゲームの色だけを借りています。各ゲームの名称と商標の所有者は、テーマの下に記載されています。RetroDB を使っていないとき、つまりウィンドウが前面にないときや、1 分間マウスもキーボードも操作しないときは、背景が止まります。このコンピューターで背景を止めたままにするには、テーマの下にある<strong>「動く背景」</strong>をオフにします。</p>
 
         <h3>利用可能なテーマ</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li><a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a> にアクセスします</li>
             <li>新しいアプリケーションを登録します（名前・カテゴリーは任意、OAuth リダイレクトに <code>http://localhost</code>）</li>
             <li><strong>Client ID</strong> をコピーし、<strong>Client Secret</strong> を生成します</li>
-            <li>両方を「設定 &rarr; API キー &rarr; IGDB」に入力します</li>
+            <li>両方を「設定 &rarr; スクレイピング &rarr; API キー &rarr; IGDB」に入力します</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li><a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a> にアクセスします</li>
             <li>「Get API Key」をクリックしてアカウントを作成します</li>
             <li>ダッシュボードから API キーをコピーします</li>
-            <li>それを「設定 &rarr; API キー &rarr; RAWG」に入力します</li>
+            <li>それを「設定 &rarr; スクレイピング &rarr; API キー &rarr; RAWG」に入力します</li>
         </ol>
         <p><em>無料枠: 月 20,000 リクエスト</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li><a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> にアクセスし、API プランを選びます</li>
             <li>MobyGames のアカウントから API キーをコピーします</li>
-            <li>それを「設定 &rarr; API キー &rarr; MobyGames」に入力します</li>
+            <li>それを「設定 &rarr; スクレイピング &rarr; API キー &rarr; MobyGames」に入力します</li>
         </ol>
         <p><em>MobyGames は 1 時間あたり数百件のリクエストを許可しています。RetroDB は各応答から許容量を読み取り、順番を待ちます。その時間枠を使い切ったためにスキップされたゲームは、リセット後に自動的にもう一度問い合わせられます。</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li><a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a> でアカウントを作成します</li>
-            <li>ユーザー名とパスワードを「設定 &rarr; API キー &rarr; ScreenScraper」に入力します</li>
+            <li>ユーザー名とパスワードを「設定 &rarr; スクレイピング &rarr; API キー &rarr; ScreenScraper」に入力します</li>
         </ol>
         <p><em>注: ScreenScraper にはアカウントレベルに応じた 1 日あたりのリクエスト制限があります。データベースに貢献すると制限が緩和されます。</em></p>
 
@@ -507,14 +508,14 @@
             <li><a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a> でアカウントを作成します</li>
             <li>プロフィールの <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">Settings &rarr; API Keys</a> にアクセスします</li>
             <li>API キーをコピーします</li>
-            <li>ユーザー名と API キーを「設定 &rarr; アカウント &rarr; RetroAchievements」に入力します</li>
+            <li>ユーザー名と API キーを「設定 &rarr; アカウント &rarr; マイプロフィール &rarr; RetroAchievements設定」に入力します</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li><a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a> にアクセスします</li>
             <li>Steam Web API キーを登録します（Steam アカウントが必要）</li>
-            <li>API キーと Steam ID（またはバニティ URL）を設定に入力します</li>
+            <li>API キーと 17 桁の Steam ID を、設定 &rarr; アカウント &rarr; マイプロフィール に入力します</li>
         </ol>
         <p><em>Steam ライブラリのインポートと実績トラッキングに使用します。</em></p>
 
@@ -960,7 +961,7 @@
         <p>RetroDB はボーナス／特典ディスク（例: サウンドトラック CD、特典コンテンツディスク）を自動検出し、親ゲームにリンクします。ボーナスディスクはライブラリで既定では非表示です &mdash; フィルターで<strong>「ボーナスディスク」</strong>を切り替えると表示されます。リンクされたボーナスディスクは親ゲームの詳細モーダルに表示されます。</p>
 
         <h3>地域版</h3>
-        <p>同じゲームを複数の地域版で所有している場合、バージョンをリンクすると、ライブラリでは &#127760; バッジ付きの 1 枚のカードとして表示されます。カードを開くと、優先地域（<strong>「設定 &rarr; ライブラリ &rarr; デフォルト地域」</strong>）のバージョンが開き、プレイされます。ゲームページにはすべてのバージョンが一覧表示され、それらを比較し（発売日、パブリッシャー、ファイルサイズ、リビジョン、言語、スコア、RetroAchievements）、各バージョンへのリンクが示されます。編集者はそこでバージョンのリンクを解除したり、同じシステム内を検索して別のバージョンをリンクしたりできます。編集者は<strong>「AI で違いを要約」</strong>を押して、検閲や削除されたコンテンツなど、バージョン間の既知の違いの一覧を得ることもできます。この一覧は AI が書いたものと表示され、誤りを含む場合があります。利用するには<strong>「設定 &rarr; スクレイピング」</strong>で AI プロバイダーを設定する必要があります。ページヘッダーにはゲーム数が表示され、ROM 数と異なる場合はその横に ROM 数が表示されます。</p>
+        <p>同じゲームを複数の地域版で所有している場合、バージョンをリンクすると、ライブラリでは &#127760; バッジ付きの 1 枚のカードとして表示されます。カードを開くと、優先地域（<strong>「設定 &rarr; ライブラリ &rarr; ROM命名 &rarr; デフォルト地域」</strong>）のバージョンが開き、プレイされます。ゲームページにはすべてのバージョンが一覧表示され、それらを比較し（発売日、パブリッシャー、ファイルサイズ、リビジョン、言語、スコア、RetroAchievements）、各バージョンへのリンクが示されます。編集者はそこでバージョンのリンクを解除したり、同じシステム内を検索して別のバージョンをリンクしたりできます。編集者は<strong>「AI で違いを要約」</strong>を押して、検閲や削除されたコンテンツなど、バージョン間の既知の違いの一覧を得ることもできます。この一覧は AI が書いたものと表示され、誤りを含む場合があります。利用するには<strong>「設定 &rarr; スクレイピング」</strong>で AI プロバイダーを設定する必要があります。ページヘッダーにはゲーム数が表示され、ROM 数と異なる場合はその横に ROM 数が表示されます。</p>
 
         <div class="help-tip">
             <strong>ヒント:</strong> 詳細モーダルは最近表示したゲームをキャッシュし、読み込みを高速化します。編集すると、更新なしでページ上のゲームカードが自動的に更新されます。
@@ -1044,11 +1045,10 @@
         </ul>
 
         <h3>名前付きリスト</h3>
-        <p>カスタムの並び順でキュレーション済みのゲームリストを作成します。リストはプレイリストのようなもので &mdash; ゲームの正確な順序を自分で制御できます。</p>
+        <p>キュレーション済みのゲームリストを作成します。リストはプレイリストのようなものです。</p>
         <ul>
             <li><strong>リスト</strong>ページから名前、説明、アイコンを付けてリストを作成します</li>
             <li>ゲーム詳細モーダルまたはリストページからリストにゲームを追加します</li>
-            <li>ドラッグ＆ドロップでリスト内のゲームを並べ替えます</li>
             <li>カスタム順またはアルファベット順で並べ替えます</li>
         </ul>
 
@@ -1097,7 +1097,7 @@
         <h3>Xbox インポート</h3>
         <p>プレイしたことのある Xbox ゲームを、自分の OpenXBL キーを使ってインポートします。</p>
         <ol>
-            <li>設定 &rarr; マイプロフィール &rarr; Xbox で OpenXBL キーを保存します（上の API キー設定ガイドを参照）</li>
+            <li>設定 &rarr; アカウント &rarr; マイプロフィール &rarr; Xbox で OpenXBL キーを保存します（上の API キー設定ガイドを参照）</li>
             <li>ゲームインポート &rarr; <strong>Xbox</strong> タブに移動し、<strong>ライブラリを取得</strong> をクリックします</li>
             <li>重複検出付きでインポートするゲームを選択します。アプリとスマートフォン専用ゲームは除外されます。</li>
             <li>インポートしたゲームは実績トラッキング用に Xbox Title ID でタグ付けされます</li>
@@ -1134,7 +1134,7 @@
         <ol>
             <li><a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a> でアカウントを作成します</li>
             <li>プロフィール設定で API キーを生成します</li>
-            <li>ユーザー名と API キーを「設定 &rarr; アカウント &rarr; RetroAchievements」に入力します</li>
+            <li>ユーザー名と API キーを「設定 &rarr; アカウント &rarr; マイプロフィール &rarr; RetroAchievements設定」に入力します</li>
         </ol>
         <p>RetroDB の RetroArch、DuckStation、PCSX2 でプレイしながら実績を獲得するには、同じページの <strong>RetroArch、DuckStation、PCSX2 で実績を獲得</strong> で RetroAchievements のパスワードを一度だけ入力します。パスワードは RetroAchievements にのみ送信され、保存されません。RetroDB は返されたサインイントークンを RetroDB ユーザーごとに 1 つ保存します。必要なら、そこで <strong>ハードコアモード</strong> にチェックを入れてください。RetroAchievements のサイトでキーをリセットした後などに実績のサインインができなくなった場合は、サインアウトしてもう一度サインインしてください。DuckStation または PCSX2 でプレイを押すと、RetroDB はサインイン情報をそのエミュレーター自身の設定ファイルに書き込みます。これは、サインアウトするか別の RetroDB ユーザーがプレイするまで残ります。エミュレーター自身のメニューで行ったサインインには手を加えません。Mac では RetroDB から DuckStation にサインインできません。</p>
 
@@ -1214,7 +1214,7 @@
         <h3>セットアップ</h3>
         <ol>
             <li><strong>ゲームインポート &rarr; Xbox</strong> から Xbox ゲームをインポートします</li>
-            <li>設定 &rarr; マイプロフィール &rarr; Xbox で OpenXBL キーを保存します</li>
+            <li>設定 &rarr; アカウント &rarr; マイプロフィール &rarr; Xbox で OpenXBL キーを保存します</li>
         </ol>
 
         <h3>実績ランディングページ</h3>
@@ -1282,7 +1282,7 @@
         <h3>RPCS3 ローカルトロフィー</h3>
         <p>RPCS3 エミュレーターで PS3 ゲームで獲得したトロフィーをトラッキングします。</p>
         <ol>
-            <li><strong>「設定 &rarr; データ &rarr; トロフィー」</strong>で RPCS3 トロフィーパスを設定します</li>
+            <li><strong>「設定 &rarr; アカウント &rarr; マイプロフィール &rarr; トロフィー設定」</strong>で RPCS3 トロフィーパスを設定します。管理者は、全員共通のパスを<strong>「設定 &rarr; ライブラリ &rarr; パス &rarr; RPCS3トロフィーパス」</strong>で設定することもできます。自分で設定していない人は、そのパスが使われます</li>
             <li><strong>「トロフィーをスキャン」</strong>をクリックして獲得済みトロフィーをインポートします</li>
             <li><strong>実績</strong>の<strong>RPCS3</strong>タブでトロフィー一覧と個々のトロフィー詳細を表示します</li>
         </ol>
@@ -1292,7 +1292,7 @@
         <p>PSN アカウントから PlayStation Network のトロフィーデータを同期します。</p>
         <ol>
             <li>NPSSO クッキーを取得します（下記参照）</li>
-            <li><strong>「設定 &rarr; アカウント &rarr; PSN」</strong>に入力します</li>
+            <li><strong>「設定 &rarr; アカウント &rarr; マイプロフィール &rarr; PlayStation Network」</strong>に入力します</li>
             <li>PlayStation API 経由で PSN トロフィーライブラリが取得されます</li>
             <li>獲得／合計数とともにゲームごとのトロフィー進捗を表示します</li>
             <li>個々のトロフィー詳細には説明、レア度、解除タイムスタンプが含まれます</li>
@@ -1304,7 +1304,7 @@
             <li>Web ブラウザを開き、<a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a> にログインします</li>
             <li>ログインしたら、次に移動します: <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>ページに NPSSO トークンを含む JSON が表示されます</li>
-            <li><code>npsso</code> の値をコピーし、設定 &rarr; アカウント &rarr; PSN に貼り付けます</li>
+            <li><code>npsso</code> の値をコピーし、設定 &rarr; アカウント &rarr; マイプロフィール &rarr; PlayStation Network に貼り付けます</li>
         </ol>
         <p>認証されると、RetroDB はアクセストークンを自身のデータベースに（ユーザーごとに）安全に保存し、自動的に更新します &mdash; 同期のたびに NPSSO を貼り付け直す必要はありません。Sony のセッションが切れると、RetroDB は保存済みの NPSSO を使って自動的にサインインし直します。新しい NPSSO が必要になるのは、Sony が保存済みのものを拒否した場合だけです。その場合は「設定 &rarr; アカウント」とダッシュボードでお知らせします。</p>
 
@@ -1557,7 +1557,7 @@
         <p><em>HowLongToBeat のウェブサイトでゲームを 1 本ずつ検索するため、インターネット接続が必要です</em></p>
 
         <h3>HLTB保留中の確認</h3>
-        <p>一括HLTB検索で浮かび上がった曖昧な一致のレビューキューです。各保留行は、元のゲームを HLTB 候補（タイトル、プラットフォーム、発売年、信頼度）とともに表示します。行ごとに承認、却下、または別の一致の選択ができます。レビューツールカードは、保留中の一致が少なくとも 1 件あるときだけ ROM ツールハブに表示されます。</p>
+        <p>一括HLTB検索で浮かび上がった曖昧な一致のレビューキューです。各保留行は、元のゲームを HLTB 候補とともに、確認が必要な理由（たとえば、このゲームの数年後に発売）、プラットフォーム、一致の信頼度、プレイ時間を表示します。行ごとに承認、却下、または別の一致の選択ができます。レビューツールカードは、保留中の一致が少なくとも 1 件あるときだけ ROM ツールハブに表示されます。</p>
         <ul>
             <li>低信頼度、別名タイトル、プラットフォーム不一致の一致向けの<strong>フィルタータブ</strong>。</li>
             <li><strong>承認</strong>はプレイ時間の見積もりを書き込み、<strong>却下</strong>は候補を破棄してルックアップキューをクリーンに保ちます。</li>
@@ -1635,8 +1635,8 @@
 
         <h3>実行方法</h3>
         <ol>
-            <li><strong>「設定 &rarr; システム &rarr; メンテナンス」</strong>または <strong>「ROM ツール &rarr; 画像リサイザー」</strong>に移動します</li>
-            <li><strong>「開始」</strong>をクリックして一括標準化を始めます</li>
+            <li><strong>「ROM ツール &rarr; 画像リサイザー」</strong>に移動します（管理者のみ）</li>
+            <li><strong>画像リサイザー</strong>カードを押し、確認して一括標準化を始めます</li>
             <li>ジョブは、現在のファイルと統計を示すトースト進捗付きでバックグラウンドで実行されます</li>
             <li>画像はスクレイピング中にも自動標準化されます（新しいダウンロードは即座に標準化されます）</li>
         </ol>
@@ -1711,11 +1711,11 @@
         </ul>
 
         <h3>画像の一括標準化</h3>
-        <p>すべてのゲーム画像を目標サイズに標準化します。詳細は<a href="#image-standardization">画像標準化</a>を参照してください。</p>
+        <p><strong>ROM ツール</strong>の<strong>画像リサイザー</strong>カードで、すべてのゲーム画像を目標サイズに標準化します。詳細は<a href="#image-standardization">画像標準化</a>を参照してください。</p>
 
         <h3>サーバー管理</h3>
         <ul>
-            <li><strong>サーバーを再起動</strong> &mdash; アプリケーションの正常な再起動（クリーンアップして終了）。「設定 &rarr; システム &rarr; トラブルシューティング」で利用できます。</li>
+            <li><strong>サーバーを再起動</strong> &mdash; アプリケーションの正常な再起動（クリーンアップして終了）。<strong>「設定 &rarr; システム &rarr; サーバー」</strong>の「サーバーの操作」カードで利用できます。</li>
         </ul>
     </div>
 </section>
@@ -1745,7 +1745,7 @@
         </ol>
 
         <h3>認証</h3>
-        <p>ログインページにはすべてのアクティブユーザーが表示されます。自分の名前をクリックし、パスワードを入力します。すべてのロールでパスワードが必要です。セッションはログアウトするまで保持されます。</p>
+        <p>ログインページにはすべてのアクティブユーザーが表示されます。自分の名前をクリックし、パスワードを入力します。すべてのロールでパスワードが必要です。サインインは 7 日間有効です。</p>
 
         <h3>ユーザーごとの設定</h3>
         <p>各ユーザーは次を自分で設定できます:</p>
@@ -1753,7 +1753,6 @@
             <li>アバター（カスタム画像をアップロード）</li>
             <li>表示名</li>
             <li>テーマ設定</li>
-            <li>1 ページあたりの件数</li>
             <li>タイムゾーン</li>
             <li>RPCS3 トロフィーパス</li>
             <li>RetroAchievements 資格情報（ユーザー名＋API キー）</li>
@@ -1849,7 +1848,7 @@
             <li>各システムフォルダーには、ファイル拡張子を列挙した ES-DE の <code>systeminfo.txt</code> が必要です。ないフォルダーは無視され、ログビューアにはそのフォルダーについて <code>No extensions found</code> と表示されます。PS3 のフォルダーには不要です。</li>
             <li>ファイルはシステムフォルダーの直下に置く必要があります。サブフォルダー内のファイルは、PS3 を除いて無視されます。</li>
             <li>拡張子が一覧にないファイルは無視されます。</li>
-            <li>移動または名前変更したファイルは、新しいゲームとして追加されます。「設定」&rarr;「システム」&rarr;<strong>「欠落ROMをクリーンアップ」</strong>で古い項目を削除できます。</li>
+            <li>移動または名前変更したファイルは、新しいゲームとして追加されます。「設定」&rarr;「システム」&rarr;「メンテナンス」&rarr;<strong>「欠落ROMをクリーンアップ」</strong>で古い項目を削除できます。</li>
         </ul>
 
         <h3 id="ts-scraping">取得（スクレイピング）</h3>
@@ -1997,7 +1996,7 @@
         <p>ミュージアムのページで、進行状況バーの下の<strong>「キャンセル」</strong>を押してください。</p>
 
         <h4>「chdmanが見つかりません。MAMEツールをインストールしてください。」</h4>
-        <p><code>chdman</code> を含む MAME ツールをインストールするか、「ROMツール」&rarr;「設定」でその場所を指定してください。</p>
+        <p><code>chdman</code> を含む MAME ツールをインストールするか、「ROMツール」&rarr;「ツール設定」でその場所を指定してください。</p>
 
         <h4>「このスキャン結果は期限切れです。再度スキャンしてから削除してください。」</h4>
         <p>もう一度スキャンを実行し、新しい結果から削除してください。</p>

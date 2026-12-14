@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>Suggerimento:</strong> Se hai già eseguito lo scraping con ES-DE, RetroDB può importare quei dati!
-            Configura i percorsi di ES-DE in Impostazioni &rarr; Integrazione ES-DE, oppure durante la procedura guidata di configurazione.
+            Configura i percorsi di ES-DE in Impostazioni &rarr; Libreria &rarr; Percorsi, oppure durante la procedura guidata di configurazione.
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>La mia raccolta</h4>
         <ul>
             <li><strong>Etichette</strong> &mdash; Tag di gioco personalizzati con codifica a colori</li>
-            <li><strong>Liste</strong> &mdash; Liste di giochi curate e con nome, ordinabili tramite trascinamento</li>
+            <li><strong>Liste</strong> &mdash; Liste di giochi curate e con nome</li>
             <li><strong>Lista dei desideri</strong> &mdash; Tieni traccia dei giochi che vuoi acquisire con livelli di priorità</li>
             <li><strong>Trofei del collezionista</strong> &mdash; Traguardi di gamification per la tua collezione</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">Scorciatoie da tastiera</h2>
     <div class="card-body">
-        <p>Premi <kbd>?</kbd> ovunque per mostrare tutte le scorciatoie. Un indicatore di tasto in attesa appare quando si attende il secondo tasto di una sequenza (es. <code>g...</code>). Se tasti singoli come <kbd>/</kbd> e <kbd>?</kbd> si attivano per errore, disattiva Scorciatoie a un tasto in Impostazioni, Account, oppure deseleziona la casella in cima all'elenco delle scorciatoie. La scelta viene salvata in questo browser.</p>
+        <p>Premi <kbd>?</kbd> ovunque per mostrare tutte le scorciatoie. Un indicatore di tasto in attesa appare quando si attende il secondo tasto di una sequenza (es. <code>g...</code>). Se tasti singoli come <kbd>/</kbd> e <kbd>?</kbd> si attivano per errore, disattiva Scorciatoie a un tasto in Impostazioni &rarr; Account &rarr; Tema e lingua, oppure deseleziona la casella in cima all'elenco delle scorciatoie. La scelta viene salvata in questo browser.</p>
 
         <h3>Navigazione (premi G, poi una lettera)</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>Analisi</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>Impostazioni</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>Guida</span></div>
+            <div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>Changelog</span></div>
         </div>
 
         <h3>Azioni</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">Temi</h2>
     <div class="card-body">
-        <p>RetroDB offre molti temi visivi, ciascuno con una propria tavolozza di colori. I primi sette hanno uno sfondo in movimento; i temi successivi prendono in prestito i colori di un gioco o di un'epoca e tengono lo sfondo fermo. Cambia tema in <strong>Impostazioni &rarr; Tema e lingua</strong>. I temi che portano il nome di un gioco ne prendono in prestito solo i colori; i proprietari del nome e dei marchi di ciascun gioco sono elencati sotto i temi. Lo sfondo si ferma quando non usi RetroDB: quando la sua finestra non è in primo piano, o dopo un minuto senza mouse o tastiera. Per tenerlo fermo su questo computer, disattiva <strong>Sfondo in movimento</strong> sotto i temi.</p>
+        <p>RetroDB offre molti temi visivi, ciascuno con una propria tavolozza di colori. I primi sette hanno uno sfondo in movimento; i temi successivi prendono in prestito i colori di un gioco o di un'epoca e tengono lo sfondo fermo. Cambia tema in <strong>Impostazioni &rarr; Account &rarr; Tema e lingua</strong>. I temi che portano il nome di un gioco ne prendono in prestito solo i colori; i proprietari del nome e dei marchi di ciascun gioco sono elencati sotto i temi. Lo sfondo si ferma quando non usi RetroDB: quando la sua finestra non è in primo piano, o dopo un minuto senza mouse o tastiera. Per tenerlo fermo su questo computer, disattiva <strong>Sfondo in movimento</strong> sotto i temi.</p>
 
         <h3>Temi disponibili</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li>Vai su <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a></li>
             <li>Registra una nuova applicazione (nome qualsiasi, categoria qualsiasi, <code>http://localhost</code> come reindirizzamento OAuth)</li>
             <li>Copia il <strong>Client ID</strong> e genera un <strong>Client Secret</strong></li>
-            <li>Inserisci entrambi in Impostazioni &rarr; Chiavi API &rarr; IGDB</li>
+            <li>Inserisci entrambi in Impostazioni &rarr; Scansione &rarr; Chiavi API &rarr; IGDB</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li>Vai su <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a></li>
             <li>Fai clic su "Get API Key" e crea un account</li>
             <li>Copia la tua chiave API dalla dashboard</li>
-            <li>Inseriscila in Impostazioni &rarr; Chiavi API &rarr; RAWG</li>
+            <li>Inseriscila in Impostazioni &rarr; Scansione &rarr; Chiavi API &rarr; RAWG</li>
         </ol>
         <p><em>Piano gratuito: 20.000 richieste/mese</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li>Vai su <a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> e scegli un piano API</li>
             <li>Copia la tua chiave API dal tuo account MobyGames</li>
-            <li>Inseriscila in Impostazioni &rarr; Chiavi API &rarr; MobyGames</li>
+            <li>Inseriscila in Impostazioni &rarr; Scansione &rarr; Chiavi API &rarr; MobyGames</li>
         </ol>
         <p><em>MobyGames consente alcune centinaia di richieste all'ora. RetroDB legge il limite da ogni risposta e aspetta il suo turno. Un gioco saltato perché l'ora era esaurita viene interrogato di nuovo da solo dopo il ripristino dell'ora.</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li>Crea un account su <a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a></li>
-            <li>Inserisci il tuo nome utente e password in Impostazioni &rarr; Chiavi API &rarr; ScreenScraper</li>
+            <li>Inserisci il tuo nome utente e password in Impostazioni &rarr; Scansione &rarr; Chiavi API &rarr; ScreenScraper</li>
         </ol>
         <p><em>Nota: ScreenScraper ha limiti giornalieri di richieste basati sul livello del tuo account. Contribuire al database aumenta i tuoi limiti.</em></p>
 
@@ -507,14 +508,14 @@
             <li>Crea un account su <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Vai su <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">Impostazioni &rarr; Chiavi API</a> nel tuo profilo</li>
             <li>Copia la tua chiave API</li>
-            <li>Inserisci il tuo nome utente e la chiave API in Impostazioni &rarr; Account &rarr; RetroAchievements</li>
+            <li>Inserisci il tuo nome utente e la chiave API in Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; Impostazioni RetroAchievements</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li>Vai su <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a></li>
             <li>Registrati per una chiave Steam Web API (richiede un account Steam)</li>
-            <li>Inserisci la tua chiave API e l'ID Steam (o l'URL personalizzato) nelle Impostazioni</li>
+            <li>Inserisci la tua chiave API e l'ID Steam di 17 cifre in Impostazioni &rarr; Account &rarr; Il mio profilo</li>
         </ol>
         <p><em>Usata per l'importazione della libreria Steam e il monitoraggio degli obiettivi.</em></p>
 
@@ -960,7 +961,7 @@
         <p>RetroDB rileva automaticamente i dischi bonus/extra (es. CD di colonne sonore, dischi di contenuti extra) e li collega al gioco principale. I dischi bonus sono nascosti per impostazione predefinita nella libreria &mdash; attiva <strong>"Dischi bonus"</strong> nei filtri per visualizzarli. I dischi bonus collegati appaiono nella finestra modale dei dettagli del gioco principale.</p>
 
         <h3>Versioni regionali</h3>
-        <p>Quando possiedi lo stesso gioco di più regioni, collega le versioni e la Libreria le mostra come un'unica scheda con un badge &#127760;. La scheda apre e avvia la versione della tua regione preferita (<strong>Impostazioni &rarr; Libreria &rarr; Regione predefinita</strong>). La pagina del gioco elenca ogni versione, le confronta (data di uscita, editore, dimensione del file, revisione, lingue, punteggi, RetroAchievements) e rimanda a ciascuna. Gli editor possono scollegare lì una versione, oppure cercare nello stesso sistema per collegarne un'altra. Gli editor possono anche premere <strong>Riassumi le differenze con l'AI</strong> per ottenere un elenco delle differenze note tra le versioni, come censure o contenuti rimossi. È contrassegnato come scritto dall'AI e può essere errato; richiede un provider AI in <strong>Impostazioni &rarr; Scansione</strong>. L'intestazione della pagina conta i giochi, con il numero di ROM accanto quando i due valori differiscono.</p>
+        <p>Quando possiedi lo stesso gioco di più regioni, collega le versioni e la Libreria le mostra come un'unica scheda con un badge &#127760;. La scheda apre e avvia la versione della tua regione preferita (<strong>Impostazioni &rarr; Libreria &rarr; Denominazione ROM &rarr; Regione predefinita</strong>). La pagina del gioco elenca ogni versione, le confronta (data di uscita, editore, dimensione del file, revisione, lingue, punteggi, RetroAchievements) e rimanda a ciascuna. Gli editor possono scollegare lì una versione, oppure cercare nello stesso sistema per collegarne un'altra. Gli editor possono anche premere <strong>Riassumi le differenze con l'AI</strong> per ottenere un elenco delle differenze note tra le versioni, come censure o contenuti rimossi. È contrassegnato come scritto dall'AI e può essere errato; richiede un provider AI in <strong>Impostazioni &rarr; Scansione</strong>. L'intestazione della pagina conta i giochi, con il numero di ROM accanto quando i due valori differiscono.</p>
 
         <div class="help-tip">
             <strong>Suggerimento:</strong> La finestra modale dei dettagli memorizza nella cache i giochi visualizzati di recente per un caricamento più rapido. Le modifiche aggiornano automaticamente la scheda del gioco nella pagina senza bisogno di ricaricare.
@@ -1044,11 +1045,10 @@
         </ul>
 
         <h3>Liste con nome</h3>
-        <p>Crea liste di giochi curate con ordinamento personalizzato. Le liste sono come playlist &mdash; controlli l'ordine esatto dei giochi.</p>
+        <p>Crea liste di giochi curate. Le liste sono come playlist.</p>
         <ul>
             <li>Crea liste con un nome, una descrizione e un'icona dalla pagina <strong>Liste</strong></li>
             <li>Aggiungi giochi alle liste tramite la finestra modale dei dettagli del gioco o la pagina della lista</li>
-            <li>Trascina per riordinare i giochi all'interno di una lista</li>
             <li>Ordina per ordine personalizzato o alfabeticamente</li>
         </ul>
 
@@ -1097,7 +1097,7 @@
         <h3>Importazione Xbox</h3>
         <p>Importa i giochi Xbox a cui hai giocato, usando la tua chiave OpenXBL.</p>
         <ol>
-            <li>Salva la tua chiave OpenXBL in Impostazioni &rarr; Il mio profilo &rarr; Xbox (vedi la guida alle chiavi API qui sopra)</li>
+            <li>Salva la tua chiave OpenXBL in Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; Xbox (vedi la guida alle chiavi API qui sopra)</li>
             <li>Vai su Importazioni giochi &rarr; scheda <strong>Xbox</strong> e fai clic su <strong>Recupera libreria</strong></li>
             <li>Seleziona i giochi da importare con rilevamento dei duplicati. Le app e i giochi solo per telefono vengono esclusi.</li>
             <li>I giochi importati vengono contrassegnati con il loro Xbox Title ID per il monitoraggio degli obiettivi</li>
@@ -1134,7 +1134,7 @@
         <ol>
             <li>Crea un account su <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Genera una chiave API nelle impostazioni del tuo profilo</li>
-            <li>Inserisci il tuo nome utente e la chiave API in Impostazioni &rarr; Account &rarr; RetroAchievements</li>
+            <li>Inserisci il tuo nome utente e la chiave API in Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; Impostazioni RetroAchievements</li>
         </ol>
         <p>Per ottenere obiettivi mentre giochi nel RetroArch di RetroDB, in DuckStation o in PCSX2, inserisci una sola volta la password di RetroAchievements in <strong>Ottieni obiettivi in RetroArch, DuckStation e PCSX2</strong>, nella stessa pagina. Va solo a RetroAchievements e non viene conservata; RetroDB conserva il token di accesso che riceve in risposta, uno per ogni utente di RetroDB. Spunta lì <strong>Modalità hardcore</strong> se la desideri. Se gli obiettivi smettono di accedere, per esempio dopo che hai reimpostato la chiave sul sito di RetroAchievements, esci e accedi di nuovo. Quando premi Gioca in DuckStation o PCSX2, RetroDB scrive il tuo accesso nel file delle impostazioni di quell'emulatore, dove resta finché non esci o finché non gioca un altro utente di RetroDB. Un accesso fatto dal menu dell'emulatore non viene toccato. RetroDB non può far accedere DuckStation su un Mac.</p>
 
@@ -1214,7 +1214,7 @@
         <h3>Configurazione</h3>
         <ol>
             <li>Importa i giochi Xbox tramite <strong>Importazioni giochi &rarr; Xbox</strong></li>
-            <li>Salva la tua chiave OpenXBL in Impostazioni &rarr; Il mio profilo &rarr; Xbox</li>
+            <li>Salva la tua chiave OpenXBL in Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; Xbox</li>
         </ol>
 
         <h3>Pagina iniziale degli obiettivi</h3>
@@ -1282,7 +1282,7 @@
         <h3>Trofei locali RPCS3</h3>
         <p>Tieni traccia dei trofei guadagnati nei giochi PS3 tramite l'emulatore RPCS3.</p>
         <ol>
-            <li>Imposta il percorso dei trofei RPCS3 in <strong>Impostazioni &rarr; Dati &rarr; Trofei</strong></li>
+            <li>Imposta il percorso dei trofei RPCS3 in <strong>Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; Impostazioni trofei</strong>. Un amministratore può anche impostarne uno per tutti in <strong>Impostazioni &rarr; Libreria &rarr; Percorsi &rarr; Percorso trofei RPCS3</strong>; chi non ha impostato il proprio usa quello</li>
             <li>Fai clic su <strong>"Scansiona trofei"</strong> per importare i trofei guadagnati</li>
             <li>Visualizza gli elenchi dei trofei e i dettagli di ogni trofeo nella scheda <strong>RPCS3</strong> di <strong>Obiettivi</strong></li>
         </ol>
@@ -1292,7 +1292,7 @@
         <p>Sincronizza i dati dei trofei del tuo PlayStation Network dal tuo account PSN.</p>
         <ol>
             <li>Ottieni il tuo cookie NPSSO (vedi sotto)</li>
-            <li>Inseriscilo in <strong>Impostazioni &rarr; Account &rarr; PSN</strong></li>
+            <li>Inseriscilo in <strong>Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; PlayStation Network</strong></li>
             <li>La tua libreria di trofei PSN viene recuperata tramite l'API PlayStation</li>
             <li>Visualizza i progressi dei trofei per gioco con conteggi guadagnati/totali</li>
             <li>I dettagli dei singoli trofei includono descrizione, rarità e marche temporali di sblocco</li>
@@ -1304,7 +1304,7 @@
             <li>Apri un browser web e accedi a <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a></li>
             <li>Una volta effettuato l'accesso, vai a: <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>La pagina mostrerà un JSON contenente il tuo token NPSSO</li>
-            <li>Copia il valore <code>npsso</code> e incollalo in Impostazioni &rarr; Account &rarr; PSN</li>
+            <li>Copia il valore <code>npsso</code> e incollalo in Impostazioni &rarr; Account &rarr; Il mio profilo &rarr; PlayStation Network</li>
         </ol>
         <p>Una volta effettuata l'autenticazione, RetroDB conserva i token di accesso in modo sicuro nel proprio database (per utente) e li aggiorna automaticamente &mdash; non devi incollare di nuovo l'NPSSO a ogni sincronizzazione. Quando la sessione di Sony termina, RetroDB accede di nuovo da solo con l'NPSSO salvato. Ti serve un nuovo NPSSO solo quando Sony rifiuta quello salvato; in quel caso te lo dicono Impostazioni &rarr; Account e la dashboard.</p>
 
@@ -1557,7 +1557,7 @@
         <p><em>Cerca ogni gioco sul sito di HowLongToBeat, quindi serve l'accesso a Internet</em></p>
 
         <h3>Revisione HLTB in attesa</h3>
-        <p>Coda di revisione per le corrispondenze ambigue emerse dalla Ricerca HLTB in blocco. Ogni riga in sospeso mostra il gioco di origine insieme al candidato HLTB (titolo, piattaforma, anno di uscita, confidenza). Approva, rifiuta o scegli una corrispondenza diversa per ogni riga. La scheda dello strumento di revisione appare nell'hub degli Strumenti ROM solo quando c'è almeno una corrispondenza in sospeso.</p>
+        <p>Coda di revisione per le corrispondenze ambigue emerse dalla Ricerca HLTB in blocco. Ogni riga in sospeso mostra il gioco di origine insieme al candidato HLTB, con il motivo per cui richiede un controllo (come Uscito anni dopo questo gioco), la piattaforma, la confidenza della corrispondenza e il tempo di gioco. Approva, rifiuta o scegli una corrispondenza diversa per ogni riga. La scheda dello strumento di revisione appare nell'hub degli Strumenti ROM solo quando c'è almeno una corrispondenza in sospeso.</p>
         <ul>
             <li><strong>Schede di filtro</strong> per corrispondenze a bassa confidenza, con titolo alternativo e con discrepanza di piattaforma.</li>
             <li><strong>Approva</strong> scrive la stima del tempo di gioco; <strong>Rifiuta</strong> scarta il candidato e mantiene pulita la coda di ricerca.</li>
@@ -1635,8 +1635,8 @@
 
         <h3>Come eseguirlo</h3>
         <ol>
-            <li>Vai su <strong>Impostazioni &rarr; Sistema &rarr; Manutenzione</strong> o <strong>Strumenti ROM &rarr; Ridimensionatore di immagini</strong></li>
-            <li>Fai clic su <strong>"Avvia"</strong> per iniziare la standardizzazione in blocco</li>
+            <li>Vai su <strong>Strumenti ROM &rarr; Ridimensionatore di immagini</strong> (solo amministratori)</li>
+            <li>Premi la scheda <strong>Ridimensionatore di immagini</strong> e conferma per iniziare la standardizzazione in blocco</li>
             <li>Il processo viene eseguito in background con avanzamento toast che mostra il file corrente e le statistiche</li>
             <li>Le immagini vengono anche standardizzate automaticamente durante lo scraping (i nuovi download vengono standardizzati immediatamente)</li>
         </ol>
@@ -1711,11 +1711,11 @@
         </ul>
 
         <h3>Standardizzazione delle immagini in blocco</h3>
-        <p>Standardizza tutte le immagini dei giochi alle dimensioni target. Vedi <a href="#image-standardization">Standardizzazione delle immagini</a> per i dettagli.</p>
+        <p>Standardizza tutte le immagini dei giochi alle dimensioni target con la scheda <strong>Ridimensionatore di immagini</strong> negli <strong>Strumenti ROM</strong>. Vedi <a href="#image-standardization">Standardizzazione delle immagini</a> per i dettagli.</p>
 
         <h3>Gestione del server</h3>
         <ul>
-            <li><strong>Riavvia server</strong> &mdash; Riavvio applicativo controllato (pulizia e uscita). Disponibile in Impostazioni &rarr; Sistema &rarr; Risoluzione dei problemi.</li>
+            <li><strong>Riavvia server</strong> &mdash; Riavvio applicativo controllato (pulizia e uscita). Disponibile in <strong>Impostazioni &rarr; Sistema &rarr; Server</strong>, nella scheda Controlli del server.</li>
         </ul>
     </div>
 </section>
@@ -1745,7 +1745,7 @@
         </ol>
 
         <h3>Autenticazione</h3>
-        <p>La pagina di accesso mostra tutti gli utenti attivi. Fai clic sul tuo nome, poi inserisci la password; ogni ruolo ne richiede una. Le sessioni sono persistenti fino al logout.</p>
+        <p>La pagina di accesso mostra tutti gli utenti attivi. Fai clic sul tuo nome, poi inserisci la password; ogni ruolo ne richiede una. Un accesso dura sette giorni.</p>
 
         <h3>Impostazioni per utente</h3>
         <p>Ogni utente può configurare le proprie:</p>
@@ -1753,7 +1753,6 @@
             <li>Avatar (carica un'immagine personalizzata)</li>
             <li>Nome visualizzato</li>
             <li>Preferenza del tema</li>
-            <li>Elementi per pagina</li>
             <li>Fuso orario</li>
             <li>Percorso dei trofei RPCS3</li>
             <li>Credenziali RetroAchievements (nome utente + chiave API)</li>
@@ -1849,7 +1848,7 @@
             <li>Ogni cartella di sistema ha bisogno di un file ES-DE <code>systeminfo.txt</code> che elenchi le sue estensioni. Una cartella senza di esso viene ignorata; il Visualizzatore di log mostra <code>No extensions found</code> per quella cartella. Le cartelle PS3 non ne hanno bisogno.</li>
             <li>I file devono stare direttamente nella cartella del sistema. I file in una sottocartella vengono ignorati, tranne che per PS3.</li>
             <li>Un file la cui estensione non è nell'elenco viene ignorato.</li>
-            <li>Un file spostato o rinominato viene aggiunto come gioco nuovo. Impostazioni &rarr; Sistema &rarr; <strong>Pulisci ROM mancanti</strong> rimuove la vecchia voce.</li>
+            <li>Un file spostato o rinominato viene aggiunto come gioco nuovo. Impostazioni &rarr; Sistema &rarr; Manutenzione &rarr; <strong>Pulisci ROM mancanti</strong> rimuove la vecchia voce.</li>
         </ul>
 
         <h3 id="ts-scraping">Scansione (scraping)</h3>
@@ -1997,7 +1996,7 @@
         <p>Premi <strong>Annulla</strong> sotto la barra di avanzamento nella pagina del Museo.</p>
 
         <h4>"chdman non trovato. Installa gli strumenti MAME."</h4>
-        <p>Installa gli strumenti MAME, che includono <code>chdman</code>, oppure indicane la posizione in Strumenti ROM &rarr; Impostazioni.</p>
+        <p>Installa gli strumenti MAME, che includono <code>chdman</code>, oppure indicane la posizione in Strumenti ROM &rarr; Impostazioni degli strumenti.</p>
 
         <h4>"Questi risultati della scansione sono scaduti. Esegui di nuovo la scansione, poi elimina."</h4>
         <p>Esegui di nuovo la scansione, poi elimina dai nuovi risultati.</p>

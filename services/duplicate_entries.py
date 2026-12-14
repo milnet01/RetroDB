@@ -20,7 +20,7 @@ import logging
 
 from services.achievement_linking import normalize_title_for_dedup
 from services.database import get_db, query, execute
-from services.game_cleanup import _VIRTUAL_ROM_PREFIXES
+from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 
 logger = logging.getLogger(__name__)
 
@@ -47,7 +47,7 @@ class MergeError(Exception):
 
 
 def _is_import(rom_path):
-    return (rom_path or '').startswith(_VIRTUAL_ROM_PREFIXES)
+    return (rom_path or '').startswith(VIRTUAL_ROM_PREFIXES)
 
 
 def _source(rom_path):

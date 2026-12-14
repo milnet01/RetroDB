@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>Tip:</strong> Jika Anda sudah pernah mengambil data dengan ES-DE, RetroDB bisa mengimpor data tersebut!
-            Atur jalur ES-DE di Settings &rarr; ES-DE Integration, atau saat wizard pengaturan.
+            Atur jalur ES-DE di Pengaturan &rarr; Pustaka &rarr; Jalur, atau saat wizard pengaturan.
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>Koleksi Saya</h4>
         <ul>
             <li><strong>Tags</strong> &mdash; Tag game kustom berkode warna</li>
-            <li><strong>Lists</strong> &mdash; Daftar game kurasi bernama dengan urutan seret-dan-lepas</li>
+            <li><strong>Lists</strong> &mdash; Daftar game kurasi bernama</li>
             <li><strong>Wishlist</strong> &mdash; Lacak game yang ingin Anda miliki dengan tingkat prioritas</li>
             <li><strong>Trofi Kolektor</strong> &mdash; Pencapaian gamifikasi untuk koleksi Anda</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">Pintasan Keyboard</h2>
     <div class="card-body">
-        <p>Tekan <kbd>?</kbd> di mana saja untuk menampilkan semua pintasan. Indikator tombol tertunda muncul saat menunggu tombol kedua dalam sebuah urutan (mis. <code>g...</code>). Jika tombol tunggal seperti <kbd>/</kbd> dan <kbd>?</kbd> terpicu tanpa sengaja, matikan Pintasan satu tombol di Pengaturan, Akun, atau hapus centang kotak di bagian atas daftar pintasan. Pilihan ini disimpan di browser ini.</p>
+        <p>Tekan <kbd>?</kbd> di mana saja untuk menampilkan semua pintasan. Indikator tombol tertunda muncul saat menunggu tombol kedua dalam sebuah urutan (mis. <code>g...</code>). Jika tombol tunggal seperti <kbd>/</kbd> dan <kbd>?</kbd> terpicu tanpa sengaja, matikan Pintasan satu tombol di Pengaturan &rarr; Akun &rarr; Tema dan Bahasa, atau hapus centang kotak di bagian atas daftar pintasan. Pilihan ini disimpan di browser ini.</p>
 
         <h3>Navigasi (tekan G, lalu huruf)</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>Analitik</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>Settings</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>Help</span></div>
+            <div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>Log Perubahan</span></div>
         </div>
 
         <h3>Tindakan</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">Tema</h2>
     <div class="card-body">
-        <p>RetroDB menawarkan banyak tema visual, masing-masing dengan palet warnanya sendiri. Tujuh tema pertama memiliki latar belakang bergerak; tema-tema setelahnya meminjam warna sebuah gim atau sebuah era dan menjaga latar tetap diam. Ganti tema di <strong>Pengaturan &rarr; Tema dan Bahasa</strong>. Tema yang dinamai dari sebuah gim hanya meminjam warnanya; pemilik nama dan merek dagang tiap gim tercantum di bawah tema. Latar berhenti saat Anda tidak memakai RetroDB: ketika jendelanya tidak di depan, atau setelah satu menit tanpa mouse atau keyboard. Untuk menjaganya tetap diam di komputer ini, matikan <strong>Latar belakang bergerak</strong> di bawah tema.</p>
+        <p>RetroDB menawarkan banyak tema visual, masing-masing dengan palet warnanya sendiri. Tujuh tema pertama memiliki latar belakang bergerak; tema-tema setelahnya meminjam warna sebuah gim atau sebuah era dan menjaga latar tetap diam. Ganti tema di <strong>Pengaturan &rarr; Akun &rarr; Tema dan Bahasa</strong>. Tema yang dinamai dari sebuah gim hanya meminjam warnanya; pemilik nama dan merek dagang tiap gim tercantum di bawah tema. Latar berhenti saat Anda tidak memakai RetroDB: ketika jendelanya tidak di depan, atau setelah satu menit tanpa mouse atau keyboard. Untuk menjaganya tetap diam di komputer ini, matikan <strong>Latar belakang bergerak</strong> di bawah tema.</p>
 
         <h3>Tema yang Tersedia</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li>Kunjungi <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a></li>
             <li>Daftarkan aplikasi baru (nama dan kategori bebas, gunakan <code>http://localhost</code> sebagai OAuth redirect)</li>
             <li>Salin <strong>Client ID</strong> dan buat <strong>Client Secret</strong></li>
-            <li>Masukkan keduanya di Settings &rarr; API Keys &rarr; IGDB</li>
+            <li>Masukkan keduanya di Pengaturan &rarr; Scraping &rarr; Kunci API &rarr; IGDB</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li>Kunjungi <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a></li>
             <li>Klik "Get API Key" dan buat akun</li>
             <li>Salin kunci API Anda dari dasbor</li>
-            <li>Masukkan di Settings &rarr; API Keys &rarr; RAWG</li>
+            <li>Masukkan di Pengaturan &rarr; Scraping &rarr; Kunci API &rarr; RAWG</li>
         </ol>
         <p><em>Tingkat gratis: 20.000 permintaan/bulan</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li>Kunjungi <a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> dan pilih paket API</li>
             <li>Salin kunci API Anda dari akun MobyGames Anda</li>
-            <li>Masukkan di Settings &rarr; API Keys &rarr; MobyGames</li>
+            <li>Masukkan di Pengaturan &rarr; Scraping &rarr; Kunci API &rarr; MobyGames</li>
         </ol>
         <p><em>MobyGames mengizinkan beberapa ratus permintaan per jam. RetroDB membaca jatah dari setiap balasan dan menunggu gilirannya. Game yang dilewati karena jam itu habis akan ditanyakan lagi dengan sendirinya setelah jam diatur ulang.</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li>Buat akun di <a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a></li>
-            <li>Masukkan nama pengguna dan kata sandi Anda di Settings &rarr; API Keys &rarr; ScreenScraper</li>
+            <li>Masukkan nama pengguna dan kata sandi Anda di Pengaturan &rarr; Scraping &rarr; Kunci API &rarr; ScreenScraper</li>
         </ol>
         <p><em>Catatan: ScreenScraper memiliki batas permintaan harian berdasarkan tingkat akun Anda. Berkontribusi ke database akan meningkatkan batas Anda.</em></p>
 
@@ -507,14 +508,14 @@
             <li>Buat akun di <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Kunjungi <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">Settings &rarr; API Keys</a> pada profil Anda</li>
             <li>Salin kunci API Anda</li>
-            <li>Masukkan nama pengguna dan kunci API Anda di Settings &rarr; Account &rarr; RetroAchievements</li>
+            <li>Masukkan nama pengguna dan kunci API Anda di Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; Pengaturan RetroAchievements</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li>Kunjungi <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a></li>
             <li>Daftarkan kunci Steam Web API (memerlukan akun Steam)</li>
-            <li>Masukkan kunci API dan Steam ID (atau vanity URL) Anda di Settings</li>
+            <li>Masukkan kunci API dan Steam ID 17 digit Anda di Pengaturan &rarr; Akun &rarr; Profil Saya</li>
         </ol>
         <p><em>Digunakan untuk impor perpustakaan Steam dan pelacakan achievement.</em></p>
 
@@ -960,7 +961,7 @@
         <p>RetroDB otomatis mendeteksi disc bonus/tambahan (mis. CD soundtrack, disc konten tambahan) dan menautkannya ke game induknya. Disc bonus disembunyikan secara bawaan di library &mdash; alihkan <strong>"Disc Bonus"</strong> di filter untuk menampilkannya. Disc bonus yang tertaut muncul di modal detail game induknya.</p>
 
         <h3>Versi Regional</h3>
-        <p>Jika Anda memiliki satu game dari beberapa region, tautkan versinya dan Pustaka menampilkannya sebagai satu kartu dengan lencana &#127760;. Kartu itu membuka dan memainkan versi dari region pilihan Anda (<strong>Pengaturan &rarr; Pustaka &rarr; Wilayah Bawaan</strong>). Halaman game mencantumkan setiap versi, membandingkannya (tanggal rilis, penerbit, ukuran berkas, revisi, bahasa, skor, RetroAchievements) dan menautkan ke masing-masing. Editor dapat melepas tautan sebuah versi di sana, atau mencari di sistem yang sama untuk menautkan versi lain. Editor juga dapat menekan <strong>Ringkas perbedaan dengan AI</strong> untuk mendapatkan daftar perbedaan yang diketahui antarversi, seperti sensor atau konten yang dihapus. Daftar ini ditandai sebagai tulisan AI dan bisa salah; fitur ini memerlukan penyedia AI di <strong>Pengaturan &rarr; Scraping</strong>. Header halaman menghitung game, dengan jumlah ROM di sampingnya jika keduanya berbeda.</p>
+        <p>Jika Anda memiliki satu game dari beberapa region, tautkan versinya dan Pustaka menampilkannya sebagai satu kartu dengan lencana &#127760;. Kartu itu membuka dan memainkan versi dari region pilihan Anda (<strong>Pengaturan &rarr; Pustaka &rarr; Penamaan ROM &rarr; Wilayah Bawaan</strong>). Halaman game mencantumkan setiap versi, membandingkannya (tanggal rilis, penerbit, ukuran berkas, revisi, bahasa, skor, RetroAchievements) dan menautkan ke masing-masing. Editor dapat melepas tautan sebuah versi di sana, atau mencari di sistem yang sama untuk menautkan versi lain. Editor juga dapat menekan <strong>Ringkas perbedaan dengan AI</strong> untuk mendapatkan daftar perbedaan yang diketahui antarversi, seperti sensor atau konten yang dihapus. Daftar ini ditandai sebagai tulisan AI dan bisa salah; fitur ini memerlukan penyedia AI di <strong>Pengaturan &rarr; Scraping</strong>. Header halaman menghitung game, dengan jumlah ROM di sampingnya jika keduanya berbeda.</p>
 
         <div class="help-tip">
             <strong>Tip:</strong> Modal detail menyimpan cache game yang baru dilihat untuk pemuatan yang lebih cepat. Pengeditan otomatis memperbarui kartu game di halaman tanpa perlu memuat ulang.
@@ -1044,11 +1045,10 @@
         </ul>
 
         <h3>Daftar Bernama</h3>
-        <p>Buat daftar game kurasi dengan urutan kustom. Daftar (Lists) mirip playlist &mdash; Anda mengendalikan urutan pasti dari game-game tersebut.</p>
+        <p>Buat daftar game kurasi. Daftar (Lists) mirip playlist.</p>
         <ul>
             <li>Buat daftar dengan nama, deskripsi, dan ikon dari halaman <strong>Lists</strong></li>
             <li>Tambahkan game ke daftar lewat modal detail game atau halaman daftar</li>
-            <li>Seret dan lepas untuk mengurutkan ulang game dalam sebuah daftar</li>
             <li>Urutkan berdasarkan urutan kustom atau alfabetis</li>
         </ul>
 
@@ -1097,7 +1097,7 @@
         <h3>Impor Xbox</h3>
         <p>Impor game Xbox yang pernah Anda mainkan, dengan kunci OpenXBL milik Anda sendiri.</p>
         <ol>
-            <li>Simpan kunci OpenXBL Anda di Pengaturan &rarr; Profil Saya &rarr; Xbox (lihat Panduan Pengaturan Kunci API di atas)</li>
+            <li>Simpan kunci OpenXBL Anda di Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; Xbox (lihat Panduan Pengaturan Kunci API di atas)</li>
             <li>Buka tab Game Imports &rarr; <strong>Xbox</strong> lalu klik <strong>Ambil Pustaka</strong></li>
             <li>Pilih game yang akan diimpor dengan deteksi duplikat. Aplikasi dan game khusus ponsel tidak disertakan.</li>
             <li>Game yang diimpor ditandai dengan Xbox Title ID-nya untuk pelacakan achievement</li>
@@ -1134,7 +1134,7 @@
         <ol>
             <li>Buat akun di <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Buat kunci API di pengaturan profil Anda</li>
-            <li>Masukkan nama pengguna dan kunci API Anda di Settings &rarr; Account &rarr; RetroAchievements</li>
+            <li>Masukkan nama pengguna dan kunci API Anda di Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; Pengaturan RetroAchievements</li>
         </ol>
         <p>Untuk mendapatkan achievement saat bermain di RetroArch milik RetroDB, DuckStation, atau PCSX2, masukkan kata sandi RetroAchievements Anda sekali di bawah <strong>Raih pencapaian di RetroArch, DuckStation, dan PCSX2</strong> pada halaman yang sama. Kata sandi hanya dikirim ke RetroAchievements dan tidak disimpan; RetroDB menyimpan token masuk yang dikembalikannya, satu untuk setiap pengguna RetroDB. Centang <strong>Mode hardcore</strong> di sana jika Anda menginginkannya. Jika achievement berhenti bisa masuk, misalnya setelah Anda mereset kunci di situs RetroAchievements, keluar lalu masuk lagi. Saat Anda menekan Mainkan di DuckStation atau PCSX2, RetroDB menulis data masuk Anda ke file pengaturan emulator tersebut, dan data itu tetap di sana sampai Anda keluar atau pengguna RetroDB lain bermain. Data masuk yang Anda buat di menu emulator sendiri dibiarkan apa adanya. RetroDB tidak dapat memasukkan akun Anda ke DuckStation di Mac.</p>
 
@@ -1214,7 +1214,7 @@
         <h3>Pengaturan</h3>
         <ol>
             <li>Impor game Xbox lewat <strong>Game Imports &rarr; Xbox</strong></li>
-            <li>Simpan kunci OpenXBL Anda di Pengaturan &rarr; Profil Saya &rarr; Xbox</li>
+            <li>Simpan kunci OpenXBL Anda di Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; Xbox</li>
         </ol>
 
         <h3>Halaman Utama Achievements</h3>
@@ -1282,7 +1282,7 @@
         <h3>Trofi Lokal RPCS3</h3>
         <p>Lacak trofi yang diperoleh dalam game PS3 lewat emulator RPCS3.</p>
         <ol>
-            <li>Atur jalur trofi RPCS3 Anda di <strong>Settings &rarr; Data &rarr; Trophies</strong></li>
+            <li>Atur jalur trofi RPCS3 Anda di <strong>Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; Pengaturan Trofi</strong>. Admin juga dapat mengatur satu jalur untuk semua orang di <strong>Pengaturan &rarr; Pustaka &rarr; Jalur &rarr; Jalur Trofi RPCS3</strong>; siapa pun yang belum mengatur jalurnya sendiri memakai jalur itu</li>
             <li>Klik <strong>"Scan Trophies"</strong> untuk mengimpor trofi yang sudah diperoleh</li>
             <li>Lihat daftar trofi dan detail setiap trofi di tab <strong>RPCS3</strong> pada <strong>Achievement</strong></li>
         </ol>
@@ -1292,7 +1292,7 @@
         <p>Sinkronkan data trofi PlayStation Network Anda dari akun PSN Anda.</p>
         <ol>
             <li>Dapatkan cookie NPSSO Anda (lihat di bawah)</li>
-            <li>Masukkan di <strong>Settings &rarr; Account &rarr; PSN</strong></li>
+            <li>Masukkan di <strong>Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; PlayStation Network</strong></li>
             <li>Perpustakaan trofi PSN Anda diambil lewat API PlayStation</li>
             <li>Lihat progres trofi per game dengan jumlah diperoleh/total</li>
             <li>Detail trofi masing-masing mencakup deskripsi, kelangkaan, dan stempel waktu pembukaan</li>
@@ -1304,7 +1304,7 @@
             <li>Buka peramban web dan masuk ke <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a></li>
             <li>Setelah masuk, kunjungi: <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>Halaman tersebut akan menampilkan JSON yang berisi token NPSSO Anda</li>
-            <li>Salin nilai <code>npsso</code> dan tempelkan di Settings &rarr; Account &rarr; PSN</li>
+            <li>Salin nilai <code>npsso</code> dan tempelkan di Pengaturan &rarr; Akun &rarr; Profil Saya &rarr; PlayStation Network</li>
         </ol>
         <p>Setelah terautentikasi, RetroDB menyimpan token akses secara aman di database-nya sendiri (per pengguna) dan memperbaruinya secara otomatis &mdash; Anda tidak perlu menempelkan NPSSO lagi setiap kali sinkronisasi. Saat sesi Sony berakhir, RetroDB masuk kembali dengan sendirinya menggunakan NPSSO yang tersimpan. Anda hanya perlu NPSSO baru jika Sony menolak NPSSO yang tersimpan; Settings &rarr; Account dan Dasbor akan memberi tahu Anda.</p>
 
@@ -1557,7 +1557,7 @@
         <p><em>Mencari setiap game di situs HowLongToBeat, jadi memerlukan akses internet</em></p>
 
         <h3>HLTB Menunggu Tinjauan</h3>
-        <p>Antrean tinjauan untuk kecocokan ambigu yang ditemukan oleh Bulk HLTB Lookup. Setiap baris tertunda menampilkan game sumber berdampingan dengan kandidat HLTB (judul, platform, tahun rilis, tingkat keyakinan). Setujui, tolak, atau pilih kecocokan lain per baris. Kartu perkakas tinjauan hanya muncul di hub ROM Tools saat ada setidaknya satu kecocokan yang tertunda.</p>
+        <p>Antrean tinjauan untuk kecocokan ambigu yang ditemukan oleh Bulk HLTB Lookup. Setiap baris tertunda menampilkan game sumber berdampingan dengan kandidat HLTB, beserta alasan mengapa perlu dilihat (misalnya Rilis bertahun-tahun setelah Game ini), platform, tingkat keyakinan kecocokan, dan waktu bermain. Setujui, tolak, atau pilih kecocokan lain per baris. Kartu perkakas tinjauan hanya muncul di hub ROM Tools saat ada setidaknya satu kecocokan yang tertunda.</p>
         <ul>
             <li><strong>Tab filter</strong> untuk kecocokan keyakinan rendah, judul alternatif, dan ketidakcocokan platform.</li>
             <li><strong>Approve</strong> menuliskan estimasi waktu bermain; <strong>Reject</strong> membuang kandidat tersebut dan menjaga antrean pencarian tetap bersih.</li>
@@ -1635,8 +1635,8 @@
 
         <h3>Cara Menjalankan</h3>
         <ol>
-            <li>Buka <strong>Settings &rarr; System &rarr; Maintenance</strong> atau <strong>ROM Tools &rarr; Image Resizer</strong></li>
-            <li>Klik <strong>"Start"</strong> untuk memulai standardisasi massal</li>
+            <li>Buka <strong>Alat ROM &rarr; Pengubah Ukuran Gambar</strong> (khusus admin)</li>
+            <li>Tekan kartu <strong>Pengubah Ukuran Gambar</strong> lalu konfirmasi untuk memulai standardisasi massal</li>
             <li>Job berjalan di latar belakang dengan kemajuan toast yang menampilkan berkas dan statistik saat ini</li>
             <li>Gambar juga otomatis distandardisasi selama pengambilan data (unduhan baru langsung distandardisasi)</li>
         </ol>
@@ -1711,11 +1711,11 @@
         </ul>
 
         <h3>Standardisasi Gambar Massal</h3>
-        <p>Standardisasi semua gambar game ke ukuran target. Lihat <a href="#image-standardization">Image Standardization</a> untuk rincian.</p>
+        <p>Standardisasi semua gambar game ke ukuran target dengan kartu <strong>Pengubah Ukuran Gambar</strong> di <strong>Alat ROM</strong>. Lihat <a href="#image-standardization">Image Standardization</a> untuk rincian.</p>
 
         <h3>Manajemen Server</h3>
         <ul>
-            <li><strong>Restart Server</strong> &mdash; Mulai ulang aplikasi secara rapi (pembersihan lalu keluar). Tersedia di Settings &rarr; System &rarr; Troubleshooting.</li>
+            <li><strong>Restart Server</strong> &mdash; Mulai ulang aplikasi secara rapi (pembersihan lalu keluar). Tersedia di <strong>Pengaturan &rarr; Sistem &rarr; Server</strong>, pada kartu Kontrol Server.</li>
         </ul>
     </div>
 </section>
@@ -1745,7 +1745,7 @@
         </ol>
 
         <h3>Autentikasi</h3>
-        <p>Halaman login menampilkan semua pengguna aktif. Klik nama Anda, lalu masukkan kata sandi Anda; setiap peran memerlukannya. Sesi tetap berlangsung sampai keluar (logout).</p>
+        <p>Halaman login menampilkan semua pengguna aktif. Klik nama Anda, lalu masukkan kata sandi Anda; setiap peran memerlukannya. Sekali masuk berlaku tujuh hari.</p>
 
         <h3>Pengaturan per Pengguna</h3>
         <p>Setiap pengguna dapat mengonfigurasi miliknya sendiri:</p>
@@ -1753,7 +1753,6 @@
             <li>Avatar (unggah gambar kustom)</li>
             <li>Nama tampilan</li>
             <li>Preferensi tema</li>
-            <li>Item per halaman</li>
             <li>Zona waktu</li>
             <li>Jalur trofi RPCS3</li>
             <li>Kredensial RetroAchievements (nama pengguna + kunci API)</li>
@@ -1849,7 +1848,7 @@
             <li>Setiap folder sistem memerlukan berkas ES-DE <code>systeminfo.txt</code> yang mencantumkan ekstensi berkasnya. Folder tanpa berkas itu dilewati; Penampil Log menampilkan <code>No extensions found</code> untuknya. Folder PS3 tidak memerlukannya.</li>
             <li>Berkas harus berada langsung di folder sistem. Berkas di sub-folder dilewati, kecuali untuk PS3.</li>
             <li>Berkas dengan ekstensi yang tidak ada dalam daftar dilewati.</li>
-            <li>Berkas yang dipindahkan atau diganti namanya ditambahkan sebagai game baru. Pengaturan &rarr; Sistem &rarr; <strong>Bersihkan ROM yang Hilang</strong> menghapus entri lamanya.</li>
+            <li>Berkas yang dipindahkan atau diganti namanya ditambahkan sebagai game baru. Pengaturan &rarr; Sistem &rarr; Pemeliharaan &rarr; <strong>Bersihkan ROM yang Hilang</strong> menghapus entri lamanya.</li>
         </ul>
 
         <h3 id="ts-scraping">Scraping</h3>
@@ -1997,7 +1996,7 @@
         <p>Tekan <strong>Batal</strong> di bawah bilah progres pada halaman Museum.</p>
 
         <h4>"chdman tidak ditemukan. Silakan pasang MAME tools."</h4>
-        <p>Pasang MAME tools, yang menyertakan <code>chdman</code>, atau atur lokasinya di Alat ROM &rarr; Pengaturan.</p>
+        <p>Pasang MAME tools, yang menyertakan <code>chdman</code>, atau atur lokasinya di Alat ROM &rarr; Pengaturan Alat.</p>
 
         <h4>"Hasil pindaian ini sudah kedaluwarsa. Pindai lagi, lalu hapus."</h4>
         <p>Jalankan pindaian lagi, lalu hapus dari hasil yang baru.</p>

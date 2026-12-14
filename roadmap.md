@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=729 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=730 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11120,6 +11120,16 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Starting a scrape for a console just as you swap that console's scrape to the front can queue it twice, so its games get scraped twice.
   Kind: fix.
   Source: PASS-59-440 review lane, 2026-12-14.
+
+- 📋 [PASS-59-730] **Lists can be put in order by hand (FEATURE, M).**
+  Lists keep no order today: routes/collections.py only adds and
+  removes. User, 2026-12-14: remove the help page's drag-and-drop claim
+  for 4.0.0 (PASS-59-672) and build ordering later. Needs a position
+  column (migration), a reorder route, drag handles that also work by
+  keyboard, and a help line once it exists.
+  **Layman:** Let people drag games in a List into the order they want.
+  Kind: feature.
+  Source: user-decision-2026-12-14.
 
 ## Desktop milestone 1 — browse and play
 

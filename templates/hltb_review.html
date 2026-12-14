@@ -175,9 +175,7 @@ let pendingMatches = [];
 let activeFilter = 'all';
 
 async function hltbLoadPending() {
-    const list = document.getElementById('hltbReviewList');
     const summary = document.getElementById('hltbReviewSummary');
-    const empty = document.getElementById('hltbReviewEmpty');
 
     try {
         const resp = await fetch('/api/hltb/pending');

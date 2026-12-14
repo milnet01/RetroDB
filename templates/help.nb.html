@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>Tips:</strong> Hvis du allerede har scrapet med ES-DE, kan RetroDB importere disse dataene!
-            Konfigurer ES-DE-stier i Innstillinger &rarr; ES-DE-integrasjon, eller under oppsettsveiviseren.
+            Konfigurer ES-DE-stier i Innstillinger &rarr; Bibliotek &rarr; Stier, eller under oppsettsveiviseren.
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>Min samling</h4>
         <ul>
             <li><strong>Merkelapper</strong> &mdash; Egendefinerte fargekodede spilltagger</li>
-            <li><strong>Lister</strong> &mdash; Navngitte kuraterte spillister med dra-og-slipp-rekkefølge</li>
+            <li><strong>Lister</strong> &mdash; Navngitte kuraterte spillister</li>
             <li><strong>Ønskeliste</strong> &mdash; Hold oversikt over spill du ønsker å skaffe, med prioritetsnivåer</li>
             <li><strong>Samlertrofeer</strong> &mdash; Gamification-milepæler for samlingen din</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">Hurtigtaster</h2>
     <div class="card-body">
-        <p>Trykk <kbd>?</kbd> hvor som helst for å vise alle snarveier. En ventende-tast-indikator vises mens du venter på den andre tasten i en sekvens (f.eks. <code>g...</code>). Hvis enkelttaster som <kbd>/</kbd> og <kbd>?</kbd> utløses ved et uhell, slå av Enkeltast-snarveier under Innstillinger, Konto, eller fjern haken øverst i snarveislisten. Valget lagres i denne nettleseren.</p>
+        <p>Trykk <kbd>?</kbd> hvor som helst for å vise alle snarveier. En ventende-tast-indikator vises mens du venter på den andre tasten i en sekvens (f.eks. <code>g...</code>). Hvis enkelttaster som <kbd>/</kbd> og <kbd>?</kbd> utløses ved et uhell, slå av Enkeltast-snarveier i Innstillinger &rarr; Konto &rarr; Tema og språk, eller fjern haken øverst i snarveislisten. Valget lagres i denne nettleseren.</p>
 
         <h3>Navigasjon (trykk G, deretter en bokstav)</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>Analyse</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>Innstillinger</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>Hjelp</span></div>
+<div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>Endringslogg</span></div>
         </div>
 
         <h3>Handlinger</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">Temaer</h2>
     <div class="card-body">
-        <p>RetroDB tilbyr mange visuelle temaer, hvert med sin egen fargepalett. De sju første har en bevegelig bakgrunn; temaene etter dem låner fargene fra et spill eller en epoke og holder bakgrunnen i ro. Bytt tema i <strong>Innstillinger &rarr; Tema og språk</strong>. Temaer oppkalt etter et spill låner bare fargene dets; eierne av hvert spills navn og varemerker er oppført under temaene. Bakgrunnen stopper når du ikke bruker RetroDB: når vinduet ikke er øverst, eller etter ett minutt uten mus eller tastatur. For å holde den i ro på denne datamaskinen slår du av <strong>Bevegelig bakgrunn</strong> under temaene.</p>
+        <p>RetroDB tilbyr mange visuelle temaer, hvert med sin egen fargepalett. De sju første har en bevegelig bakgrunn; temaene etter dem låner fargene fra et spill eller en epoke og holder bakgrunnen i ro. Bytt tema i <strong>Innstillinger &rarr; Konto &rarr; Tema og språk</strong>. Temaer oppkalt etter et spill låner bare fargene dets; eierne av hvert spills navn og varemerker er oppført under temaene. Bakgrunnen stopper når du ikke bruker RetroDB: når vinduet ikke er øverst, eller etter ett minutt uten mus eller tastatur. For å holde den i ro på denne datamaskinen slår du av <strong>Bevegelig bakgrunn</strong> under temaene.</p>
 
         <h3>Tilgjengelige temaer</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li>Gå til <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a></li>
             <li>Registrer en ny applikasjon (hvilket som helst navn, hvilken som helst kategori, <code>http://localhost</code> som OAuth-omdirigering)</li>
             <li>Kopier <strong>Client ID</strong> og generer en <strong>Client Secret</strong></li>
-            <li>Angi begge i Innstillinger &rarr; API-nøkler &rarr; IGDB</li>
+            <li>Angi begge i Innstillinger &rarr; Skraping &rarr; API-nøkler &rarr; IGDB</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li>Gå til <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a></li>
             <li>Klikk "Get API Key" og opprett en konto</li>
             <li>Kopier API-nøkkelen din fra dashbordet</li>
-            <li>Angi den i Innstillinger &rarr; API-nøkler &rarr; RAWG</li>
+            <li>Angi den i Innstillinger &rarr; Skraping &rarr; API-nøkler &rarr; RAWG</li>
         </ol>
         <p><em>Gratisnivå: 20 000 forespørsler/måned</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li>Gå til <a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> og velg en API-plan</li>
             <li>Kopier API-nøkkelen din fra MobyGames-kontoen din</li>
-            <li>Angi den i Innstillinger &rarr; API-nøkler &rarr; MobyGames</li>
+            <li>Angi den i Innstillinger &rarr; Skraping &rarr; API-nøkler &rarr; MobyGames</li>
         </ol>
         <p><em>MobyGames tillater noen hundre forespørsler i timen. RetroDB leser kvoten fra hvert svar og venter på tur. Et spill som ble hoppet over fordi timen var brukt opp, blir spurt om igjen av seg selv etter at timen er tilbakestilt.</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li>Opprett en konto på <a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a></li>
-            <li>Angi brukernavnet og passordet ditt i Innstillinger &rarr; API-nøkler &rarr; ScreenScraper</li>
+            <li>Angi brukernavnet og passordet ditt i Innstillinger &rarr; Skraping &rarr; API-nøkler &rarr; ScreenScraper</li>
         </ol>
         <p><em>Merk: ScreenScraper har daglige forespørselsgrenser basert på kontonivået ditt. Å bidra til databasen øker grensene dine.</em></p>
 
@@ -507,14 +508,14 @@
             <li>Opprett en konto på <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Gå til <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">Innstillinger &rarr; API-nøkler</a> på profilen din</li>
             <li>Kopier API-nøkkelen din</li>
-            <li>Angi brukernavnet og API-nøkkelen din i Innstillinger &rarr; Konto &rarr; RetroAchievements</li>
+            <li>Angi brukernavnet og API-nøkkelen din i Innstillinger &rarr; Konto &rarr; Min profil &rarr; RetroAchievements-innstillinger</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li>Gå til <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a></li>
             <li>Registrer deg for en Steam Web API-nøkkel (krever en Steam-konto)</li>
-            <li>Angi API-nøkkelen og Steam-ID-en din (eller vanity-URL-en) i Innstillinger</li>
+            <li>Angi API-nøkkelen og den 17-sifrede Steam-ID-en din under Innstillinger &rarr; Konto &rarr; Min profil</li>
         </ol>
         <p><em>Brukes til Steam-biblioteksimport og sporing av prestasjoner.</em></p>
 
@@ -958,7 +959,7 @@
         <p>RetroDB oppdager automatisk bonus-/ekstradisker (f.eks. lydsporplater, disker med ekstra innhold) og kobler dem til hovedspillet. Bonusdisker er skjult som standard i biblioteket &mdash; slå på <strong>"Bonusplater"</strong> i filtre for å vise dem. Koblede bonusdisker vises i hovedspillets detaljmodal.</p>
 
         <h3>Regionale versjoner</h3>
-        <p>Når du eier ett spill fra flere regioner, kan du koble versjonene sammen, og biblioteket viser dem som ett kort med et &#127760;-merke. Kortet åpner og spiller versjonen fra din foretrukne region (<strong>Innstillinger &rarr; Bibliotek &rarr; Standardregion</strong>). Spillsiden viser alle versjonene, sammenligner dem (utgivelsesdato, utgiver, filstørrelse, revisjon, språk, poengsummer, RetroAchievements) og lenker til hver av dem. Editorer kan koble fra en versjon der, eller søke i samme system for å koble til en annen. Editorer kan også trykke <strong>Oppsummer forskjeller med AI</strong> for en liste over kjente forskjeller mellom versjonene, som sensur eller fjernet innhold. Listen er merket som AI-skrevet og kan være feil; den krever en AI-leverandør i <strong>Innstillinger &rarr; Skraping</strong>. Sideoverskriften teller spill, med antall ROM-er ved siden av når de to er ulike.</p>
+        <p>Når du eier ett spill fra flere regioner, kan du koble versjonene sammen, og biblioteket viser dem som ett kort med et &#127760;-merke. Kortet åpner og spiller versjonen fra din foretrukne region (<strong>Innstillinger &rarr; Bibliotek &rarr; ROM-navngivning &rarr; Standardregion</strong>). Spillsiden viser alle versjonene, sammenligner dem (utgivelsesdato, utgiver, filstørrelse, revisjon, språk, poengsummer, RetroAchievements) og lenker til hver av dem. Editorer kan koble fra en versjon der, eller søke i samme system for å koble til en annen. Editorer kan også trykke <strong>Oppsummer forskjeller med AI</strong> for en liste over kjente forskjeller mellom versjonene, som sensur eller fjernet innhold. Listen er merket som AI-skrevet og kan være feil; den krever en AI-leverandør i <strong>Innstillinger &rarr; Skraping</strong>. Sideoverskriften teller spill, med antall ROM-er ved siden av når de to er ulike.</p>
 
         <div class="help-tip">
             <strong>Tips:</strong> Detaljmodalen bufrer nylig viste spill for raskere innlasting. Redigeringer oppdaterer automatisk spillkortet på siden uten at det er nødvendig å oppdatere siden.
@@ -1042,12 +1043,11 @@
         </ul>
 
         <h3>Navngitte lister</h3>
-        <p>Opprett kuraterte spillister med egendefinert rekkefølge. Lister fungerer som spillelister &mdash; du styrer den eksakte rekkefølgen på spillene.</p>
+        <p>Opprett kuraterte spillister. Lister fungerer som spillelister.</p>
         <ul>
             <li>Opprett lister med et navn, en beskrivelse og et ikon fra <strong>Lister</strong>-siden</li>
             <li>Legg til spill i lister via spilldetaljmodalen eller listesiden</li>
-            <li>Dra og slipp for å endre rekkefølgen på spill i en liste</li>
-            <li>Sorter etter egendefinert rekkefølge eller alfabetisk</li>
+                        <li>Sorter etter egendefinert rekkefølge eller alfabetisk</li>
         </ul>
 
         <h3>Ønskeliste</h3>
@@ -1095,7 +1095,7 @@
         <h3>Xbox-import</h3>
         <p>Importer Xbox-spillene du har spilt, med din egen OpenXBL-nøkkel.</p>
         <ol>
-            <li>Lagre OpenXBL-nøkkelen din under Innstillinger &rarr; Min profil &rarr; Xbox (se oppsettsguiden for API-nøkler ovenfor)</li>
+            <li>Lagre OpenXBL-nøkkelen din under Innstillinger &rarr; Konto &rarr; Min profil &rarr; Xbox (se oppsettsguiden for API-nøkler ovenfor)</li>
             <li>Gå til Spillimport &rarr; <strong>Xbox</strong>-fanen og klikk <strong>Hent bibliotek</strong></li>
             <li>Velg spill som skal importeres, med duplikatgjenkjenning. Apper og spill kun for telefon blir utelatt.</li>
             <li>Importerte spill tagges med Xbox Title ID-en sin for sporing av prestasjoner</li>
@@ -1132,7 +1132,7 @@
         <ol>
             <li>Opprett en konto på <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a></li>
             <li>Generer en API-nøkkel i profilinnstillingene dine</li>
-            <li>Angi brukernavnet og API-nøkkelen din i Innstillinger &rarr; Konto &rarr; RetroAchievements</li>
+            <li>Angi brukernavnet og API-nøkkelen din i Innstillinger &rarr; Konto &rarr; Min profil &rarr; RetroAchievements-innstillinger</li>
         </ol>
         <p>For å tjene prestasjoner mens du spiller i RetroDBs RetroArch, DuckStation eller PCSX2, skriver du inn RetroAchievements-passordet ditt én gang under <strong>Tjen prestasjoner i RetroArch, DuckStation og PCSX2</strong> på samme side. Det går bare til RetroAchievements og blir ikke beholdt; RetroDB beholder påloggingstokenet det returnerer, ett per RetroDB-bruker. Kryss av for <strong>Hardcore-modus</strong> der hvis du vil ha det. Hvis prestasjonene slutter å logge på, for eksempel etter at du har tilbakestilt nøkkelen på RetroAchievements-nettstedet, logger du ut og på igjen. Når du trykker Spill i DuckStation eller PCSX2, skriver RetroDB påloggingen din til emulatorens egen innstillingsfil, der den blir til du logger ut eller en annen RetroDB-bruker spiller. En pålogging du har gjort i emulatorens egen meny, blir latt i fred. RetroDB kan ikke logge på DuckStation på en Mac.</p>
 
@@ -1212,7 +1212,7 @@
         <h3>Oppsett</h3>
         <ol>
             <li>Importer Xbox-spill via <strong>Spillimport &rarr; Xbox</strong></li>
-            <li>Lagre OpenXBL-nøkkelen din under Innstillinger &rarr; Min profil &rarr; Xbox</li>
+            <li>Lagre OpenXBL-nøkkelen din under Innstillinger &rarr; Konto &rarr; Min profil &rarr; Xbox</li>
         </ol>
 
         <h3>Prestasjoner-landingsside</h3>
@@ -1280,7 +1280,7 @@
         <h3>RPCS3-lokale trofeer</h3>
         <p>Spor trofeer opptjent i PS3-spill via RPCS3-emulatoren.</p>
         <ol>
-            <li>Angi RPCS3-trofestien din i <strong>Innstillinger &rarr; Data &rarr; Trofeer</strong></li>
+            <li>Angi RPCS3-trofestien din i <strong>Innstillinger &rarr; Konto &rarr; Min profil &rarr; Trofeinnstillinger</strong>. En administrator kan også angi én for alle i <strong>Innstillinger &rarr; Bibliotek &rarr; Stier &rarr; RPCS3-trofésti</strong>; de som ikke har angitt sin egen, bruker den</li>
             <li>Klikk <strong>"Scan Trophies"</strong> for å importere opptjente trofeer</li>
             <li>Se trofélister og detaljer om hvert trofé på fanen <strong>RPCS3</strong> under <strong>Prestasjoner</strong></li>
         </ol>
@@ -1290,7 +1290,7 @@
         <p>Synkroniser PlayStation Network-trofedataene dine fra PSN-kontoen din.</p>
         <ol>
             <li>Skaff NPSSO-informasjonskapselen din (se nedenfor)</li>
-            <li>Angi den i <strong>Innstillinger &rarr; Konto &rarr; PSN</strong></li>
+            <li>Angi den i <strong>Innstillinger &rarr; Konto &rarr; Min profil &rarr; PlayStation Network</strong></li>
             <li>PSN-trofebiblioteket ditt hentes via PlayStation-API-et</li>
             <li>Vis trofefremgang per spill med opptjent/totalt antall</li>
             <li>Individuelle trofedetaljer inkluderer beskrivelse, sjeldenhet og tidsstempler for opplåsing</li>
@@ -1302,7 +1302,7 @@
             <li>Åpne en nettleser og logg inn på <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a></li>
             <li>Når du er logget inn, naviger til: <code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>Siden vil vise JSON som inneholder NPSSO-tokenet ditt</li>
-            <li>Kopier <code>npsso</code>-verdien og lim den inn i Innstillinger &rarr; Konto &rarr; PSN</li>
+            <li>Kopier <code>npsso</code>-verdien og lim den inn i Innstillinger &rarr; Konto &rarr; Min profil &rarr; PlayStation Network</li>
         </ol>
         <p>Etter autentisering bufrer RetroDB tilgangstokenene sikkert i sin egen database (per bruker) og fornyer dem automatisk &mdash; du trenger ikke lime inn NPSSO igjen ved hver synkronisering. Når Sonys økt utløper, logger RetroDB inn igjen av seg selv med den lagrede NPSSO-en din. Du trenger en ny NPSSO bare når Sony avviser den lagrede; Innstillinger &rarr; Konto og Oversikt sier da fra.</p>
 
@@ -1551,7 +1551,7 @@
         <p><em>Slår opp hvert spill på nettstedet HowLongToBeat, så det trenger internettilgang</em></p>
 
         <h3>HLTB venter på gjennomgang</h3>
-        <p>Gjennomgangskø for tvetydige treff funnet av Masseoppslag for HLTB. Hver ventende rad viser kildespillet sammen med HLTB-kandidaten (tittel, plattform, utgivelsesår, tillit). Godkjenn, avvis, eller velg et annet treff per rad. Gjennomgangsverktøykortet vises kun i ROM-verktøy-navet når det finnes minst ett ventende treff.</p>
+        <p>Gjennomgangskø for tvetydige treff funnet av Masseoppslag for HLTB. Hver ventende rad viser kildespillet sammen med HLTB-kandidaten, med årsaken til at den trenger en titt (for eksempel Kom ut år etter dette spillet), plattformen, treffsikkerheten og spilletiden. Godkjenn, avvis, eller velg et annet treff per rad. Gjennomgangsverktøykortet vises kun i ROM-verktøy-navet når det finnes minst ett ventende treff.</p>
         <ul>
             <li><strong>Filterfaner</strong> for lav tillit, alternativ tittel og plattform-mismatch-treff.</li>
             <li><strong>Approve</strong> skriver spilletidsestimatet; <strong>Reject</strong> fjerner kandidaten og holder oppslagskøen ren.</li>
@@ -1629,8 +1629,8 @@
 
         <h3>Slik kjører du det</h3>
         <ol>
-            <li>Gå til <strong>Innstillinger &rarr; System &rarr; Vedlikehold</strong> eller <strong>ROM-verktøy &rarr; Bildeendrer</strong></li>
-            <li>Klikk <strong>"Start"</strong> for å begynne massestandardisering</li>
+            <li>Gå til <strong>ROM-verktøy &rarr; Bildeendrer</strong> (kun admin)</li>
+            <li>Trykk på kortet <strong>Bildeendrer</strong> og bekreft for å begynne massestandardisering</li>
             <li>Jobben kjører i bakgrunnen med fremgangsvisning i varselboble som viser gjeldende fil og statistikk</li>
             <li>Bilder standardiseres også automatisk under scraping (nye nedlastinger standardiseres umiddelbart)</li>
         </ol>
@@ -1705,11 +1705,11 @@
         </ul>
 
         <h3>Massestandardisering av bilder</h3>
-        <p>Standardiser alle spillbilder til målstørrelser. Se <a href="#image-standardization">Bildestandardisering</a> for detaljer.</p>
+        <p>Standardiser alle spillbilder til målstørrelser med kortet <strong>Bildeendrer</strong> i <strong>ROM-verktøy</strong>. Se <a href="#image-standardization">Bildestandardisering</a> for detaljer.</p>
 
         <h3>Serveradministrasjon</h3>
         <ul>
-            <li><strong>Start serveren på nytt</strong> &mdash; Skånsom omstart av applikasjonen (opprydding og avslutning). Tilgjengelig i Innstillinger &rarr; System &rarr; Feilsøking.</li>
+            <li><strong>Start serveren på nytt</strong> &mdash; Skånsom omstart av applikasjonen (opprydding og avslutning). Tilgjengelig i <strong>Innstillinger &rarr; System &rarr; Server</strong>, i kortet Serverkontroller.</li>
         </ul>
     </div>
 </section>
@@ -1739,7 +1739,7 @@
         </ol>
 
         <h3>Autentisering</h3>
-        <p>Innloggingssiden viser alle aktive brukere. Klikk navnet ditt, og skriv deretter inn passordet ditt; alle roller trenger et. Økter varer til utlogging.</p>
+        <p>Innloggingssiden viser alle aktive brukere. Klikk navnet ditt, og skriv deretter inn passordet ditt; alle roller trenger et. En pålogging varer i sju dager.</p>
 
         <h3>Innstillinger per bruker</h3>
         <p>Hver bruker kan konfigurere sitt eget:</p>
@@ -1747,8 +1747,7 @@
             <li>Avatar (last opp eget bilde)</li>
             <li>Visningsnavn</li>
             <li>Temapreferanse</li>
-            <li>Elementer per side</li>
-            <li>Tidssone</li>
+                        <li>Tidssone</li>
             <li>RPCS3-trofesti</li>
             <li>RetroAchievements-legitimasjon (brukernavn + API-nøkkel)</li>
             <li>PSN-legitimasjon (NPSSO-informasjonskapsel)</li>
@@ -1843,7 +1842,7 @@
             <li>Hver systemmappe trenger en ES-DE-fil <code>systeminfo.txt</code> som lister filtypene. En mappe uten den hoppes over; Loggviser viser <code>No extensions found</code> for den. PS3-mapper trenger ingen.</li>
             <li>Filene må ligge rett i systemmappen. Filer i en undermappe hoppes over, bortsett fra for PS3.</li>
             <li>En fil med en filtype som ikke står i listen, hoppes over.</li>
-            <li>En flyttet eller omdøpt fil legges til som et nytt spill. Innstillinger &rarr; System &rarr; <strong>Rydd opp manglende ROM-er</strong> fjerner den gamle oppføringen.</li>
+            <li>En flyttet eller omdøpt fil legges til som et nytt spill. Innstillinger &rarr; System &rarr; Vedlikehold &rarr; <strong>Rydd opp manglende ROM-er</strong> fjerner den gamle oppføringen.</li>
         </ul>
 
         <h3 id="ts-scraping">Skraping</h3>
@@ -1991,7 +1990,7 @@
         <p>Trykk <strong>Avbryt</strong> under fremdriftslinjen på museumssiden.</p>
 
         <h4>«chdman ble ikke funnet. Installer MAME-verktøyene.»</h4>
-        <p>Installer MAME-verktøyene, som inneholder <code>chdman</code>, eller angi plasseringen under ROM-verktøy &rarr; Innstillinger.</p>
+        <p>Installer MAME-verktøyene, som inneholder <code>chdman</code>, eller angi plasseringen under ROM-verktøy &rarr; Verktøyinnstillinger.</p>
 
         <h4>«Disse skanneresultatene er utløpt. Skann på nytt, og slett deretter.»</h4>
         <p>Kjør skanningen på nytt, og slett deretter fra de nye resultatene.</p>

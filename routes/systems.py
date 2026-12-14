@@ -339,7 +339,7 @@ def _rom_size(path):
 def api_calculate_storage():
     """Calculate and update file sizes for all games. Imported games have no
     file, so they are counted apart rather than looked for."""
-    from services.game_cleanup import _VIRTUAL_ROM_PREFIXES
+    from services.game_cleanup import VIRTUAL_ROM_PREFIXES
     try:
         games = query("SELECT id, rom_path FROM games WHERE file_size IS NULL OR file_size = 0")
         # One batched write (one commit) instead of a commit per game.
@@ -347,7 +347,7 @@ def api_calculate_storage():
         missing = imported = 0
         for game in games:
             path = game['rom_path'] or ''
-            if path.startswith(_VIRTUAL_ROM_PREFIXES):
+            if path.startswith(VIRTUAL_ROM_PREFIXES):
                 imported += 1
             elif path and os.path.exists(path):
                 try:

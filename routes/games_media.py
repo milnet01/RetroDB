@@ -18,7 +18,9 @@ from services import upscale_queue
 from services.auth import editor_required, login_required
 from services.database import query, execute
 from services.game_query import invalidate_filter_cache
-from services.disc_files import rename_disc, sheets_naming
+from services.disc_files import sheets_naming
+from services.game_utils import is_arcade_set
+from services.rom_rename import RenameRefused, rename_game_file
 from services.rom_scanner import rom_type_problem
 from services.security import safe_filename, safe_path
 import settings_manager
@@ -84,9 +86,13 @@ def api_rename_rom(game_id):
     if safe_filename(new_filename) is None:
         return error(_('Invalid filename'), 422, field='new_filename')
 
-    game = query("SELECT id, title, rom_path FROM games WHERE id = ?", (game_id,), one=True)
+    game = query("""SELECT g.id, g.title, g.rom_path, s.folder AS system FROM games g
+                     LEFT JOIN systems s ON g.system_id = s.id WHERE g.id = ?""",
+                 (game_id,), one=True)
     if not game:
         return error(_('Game not found'), 404)
+    if is_arcade_set(game['system']):
+        return error(_('MAME finds a game by its file name, so this file cannot be renamed.'), 400)
 
     old_path = game['rom_path']
 
@@ -122,21 +128,13 @@ def api_rename_rom(game_id):
     if os.path.exists(new_path) and not os.path.samefile(new_path, old_path):
         return error(_('A file with that name already exists'), 400)
 
-    try:
-        rename_disc(old_path, new_path)
-        logger.info(f"Renamed ROM: {old_path} -> {new_path}")
-    except OSError as e:
-        logger.error(f"Failed to rename ROM file: {e}")
-        return error(_('Failed to rename file'), 500)
+    if old_path.lower().endswith('.m3u') and not new_path.lower().endswith('.m3u'):
+        return error(_('M3U files must keep the .m3u extension'), 400)
 
-    # PASS-59-370 — a game left naming the old file is deleted by Clean
-    # Missing ROMs, so a rename the database refuses is undone.
     try:
-        execute("UPDATE games SET rom_path = ? WHERE id = ?", (new_path, game_id))
-    except Exception as e:
-        logger.error(f"Rename of {old_path} undone, the database refused it: {e}")
-        rename_disc(new_path, old_path)
-        return error(_('Failed to rename file'), 500)
+        rename_game_file(game_id, old_path, new_path)
+    except RenameRefused as e:
+        return error(e.message, e.status)
 
     return success(
         new_path=new_path,

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 09:06+0200\n"
+"POT-Creation-Date: 2026-12-14 10:13+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -206,10 +206,10 @@ msgstr "未找到系统，或该系统没有包含成就的游戏"
 #: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
 #: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
 #: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
-#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
-#: routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
+#: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:93
+#: routes/games_media.py:162 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:283 routes/reports.py:721
+#: routes/reports.py:821 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "未找到游戏"
@@ -631,7 +631,7 @@ msgstr "请求正文必须是 JSON 对象"
 msgid "Missing bonus_id or parent_id"
 msgstr "缺少 bonus_id 或 parent_id"
 
-#: routes/bonus_discs.py:335 routes/reports.py:888
+#: routes/bonus_discs.py:335 routes/reports.py:809
 msgid "Missing game_id"
 msgstr "缺少 game_id"
 
@@ -996,97 +996,100 @@ msgstr "AI 未返回任何数据。请检查您的 API 密钥和提供商设置�
 msgid "AI scraper module not available"
 msgstr "AI 抓取模块不可用"
 
-#: routes/games_media.py:78
+#: routes/games_media.py:80
 msgid "No filename provided"
 msgstr "未提供文件名"
 
-#: routes/games_media.py:85 routes/reports.py:747 routes/scrape_logs.py:145
+#: routes/games_media.py:87 routes/reports.py:714 routes/scrape_logs.py:145
 #: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "无效的文件名"
 
-#: routes/games_media.py:95
+#: routes/games_media.py:95 routes/reports.py:723 routes/reports.py:823
+msgid "MAME finds a game by its file name, so this file cannot be renamed."
+msgstr "MAME 通过文件名识别游戏,因此无法重命名此文件。"
+
+#: routes/games_media.py:101
 msgid "ROM file not found on disk"
 msgstr "磁盘上找不到 ROM 文件"
 
-#: routes/games_media.py:99 routes/reports.py:785 routes/reports.py:915
+#: routes/games_media.py:105 routes/reports.py:752 routes/reports.py:836
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
 msgstr "这个音轨已被 .cue 或 .gdi 文件引用，重命名会导致该光盘无法使用。请改为重命名 .cue 或 .gdi 文件。"
 
-#: routes/games_media.py:114 routes/reports.py:794 routes/reports.py:986
+#: routes/games_media.py:120 routes/reports.py:761 routes/reports.py:907
 msgid "Destination is outside the configured ROM root"
 msgstr "目标位置在已配置的 ROM 根目录之外"
 
-#: routes/games_media.py:118 routes/reports.py:798
+#: routes/games_media.py:124 routes/reports.py:765
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "无法重命名：%(reason)s"
 
-#: routes/games_media.py:123 routes/reports.py:804 routes/reports.py:992
+#: routes/games_media.py:129 routes/reports.py:771 routes/reports.py:913
 msgid "A file with that name already exists"
 msgstr "已存在同名文件"
 
-#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:862
-#: routes/reports.py:1040
-msgid "Failed to rename file"
-msgstr "重命名文件失败"
+#: routes/games_media.py:132 routes/reports.py:780
+msgid "M3U files must keep the .m3u extension"
+msgstr "M3U 文件必须保留 .m3u 扩展名"
 
-#: routes/games_media.py:157
+#: routes/games_media.py:155
 msgid "No screenshot specified"
 msgstr "未指定截图"
 
-#: routes/games_media.py:160
+#: routes/games_media.py:158
 msgid "Invalid screenshot filename"
 msgstr "截图文件名无效"
 
-#: routes/games_media.py:170
+#: routes/games_media.py:168
 msgid "Screenshot not found"
 msgstr "未找到截图"
 
-#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "请选择 Slipcase 保存的 .box.json 文件及其图片。"
 
-#: routes/games_media.py:221
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "一次只能选择一个 .box.json 文件。"
 
-#: routes/games_media.py:222
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr "无法读取该 .box.json 文件。"
 
-#: routes/games_media.py:223
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "这不是 RetroDB 能读取的 Slipcase 盒子文件。"
 
-#: routes/games_media.py:224
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "盒子文件指定了一张 RetroDB 不会打开的图片。"
 
-#: routes/games_media.py:225
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "盒子文件需要的部分图片未被选择：%(names)s"
 
-#: routes/games_media.py:227
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "有一张图片超过 10 MB。"
 
-#: routes/games_media.py:228
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "有一张图片无法读取。"
 
-#: routes/games_media.py:230
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "此游戏已有 3D 盒子的各个面。"
 
-#: routes/games_media.py:231
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "无法保存这些面。请检查磁盘是否有空间。"
 
-#: routes/games_media.py:233 services/js_i18n_strings.py:1229
+#: routes/games_media.py:231 services/js_i18n_strings.py:1229
 msgid "The box file could not be imported."
 msgstr "无法导入该盒子文件。"
 
@@ -1439,74 +1442,62 @@ msgstr "系统 %(name)s 不支持 RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "该任务已不在等待中"
 
-#: routes/reports.py:443
+#: routes/reports.py:441
 msgid "Unknown system"
 msgstr "未知系统"
 
-#: routes/reports.py:464 routes/reports.py:628
+#: routes/reports.py:462 routes/reports.py:626
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "未配置 ROM 路径。请前往“设置 → 路径”进行设置。"
 
-#: routes/reports.py:621
+#: routes/reports.py:619
 msgid "Missing required parameters"
 msgstr "缺少必填参数"
 
-#: routes/reports.py:624 routes/reports.py:634 routes/tools.py:604
+#: routes/reports.py:622 routes/reports.py:632 routes/tools.py:604
 #: routes/tools.py:668 routes/tools.py:715
 msgid "Invalid path"
 msgstr "路径无效"
 
-#: routes/reports.py:641 routes/reports.py:668
+#: routes/reports.py:639 routes/reports.py:666
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s 已存在。请先移动它或重命名。"
 
-#: routes/reports.py:647
+#: routes/reports.py:645
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "文件夹不存在：%(folder_path)s"
 
-#: routes/reports.py:744
+#: routes/reports.py:711
 msgid "Missing game_id or new_name"
 msgstr "缺少 game_id 或 new_name"
 
-#: routes/reports.py:756 routes/reports.py:902
-msgid "MAME finds a game by its file name, so this file cannot be renamed."
-msgstr "MAME 通过文件名识别游戏,因此无法重命名此文件。"
-
-#: routes/reports.py:760 routes/reports.py:906
+#: routes/reports.py:727 routes/reports.py:827
 msgid "No ROM path set"
 msgstr "未设置 ROM 路径"
 
-#: routes/reports.py:766
+#: routes/reports.py:733
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "此文件在上次扫描后已被重命名。请重新扫描后再重命名。"
 
-#: routes/reports.py:781 routes/reports.py:911
+#: routes/reports.py:748 routes/reports.py:832
 msgid "ROM file not found"
 msgstr "未找到 ROM 文件"
 
-#: routes/reports.py:813
-msgid "M3U files must keep the .m3u extension"
-msgstr "M3U 文件必须保留 .m3u 扩展名"
-
-#: routes/reports.py:829 routes/reports.py:1007
-msgid "A folder with the new name already exists"
-msgstr "已存在同名的文件夹"
-
-#: routes/reports.py:919
+#: routes/reports.py:840
 msgid "No scraped title available"
 msgstr "没有可用的抓取标题"
 
-#: routes/reports.py:937
+#: routes/reports.py:858
 msgid "Title is empty after sanitization"
 msgstr "清理后标题为空"
 
-#: routes/reports.py:960
+#: routes/reports.py:881
 msgid "Generated filename contains invalid characters"
 msgstr "生成的文件名包含无效字符"
 
-#: routes/reports.py:966
+#: routes/reports.py:887
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -2538,7 +2529,7 @@ msgstr "已加入队列——将在当前操作完成后开始"
 msgid "All ROMs accounted for!"
 msgstr "所有 ROM 均已核对！"
 
-#: services/js_i18n_strings.py:713 templates/logs.html:780
+#: services/js_i18n_strings.py:713 templates/logs.html:774
 msgid "All Sources"
 msgstr "所有来源"
 
@@ -3141,7 +3132,7 @@ msgstr "完成"
 msgid "Done."
 msgstr "完成。"
 
-#: services/js_i18n_strings.py:846 templates/logs.html:749
+#: services/js_i18n_strings.py:846 templates/logs.html:743
 #: templates/settings.html:3670
 msgid "Download"
 msgstr "下载"
@@ -3316,7 +3307,7 @@ msgid "Error loading log file"
 msgstr "加载日志文件出错"
 
 #: services/js_i18n_strings.py:878 templates/game_detail.html:5484
-#: templates/hltb_review.html:209
+#: templates/hltb_review.html:207
 msgid "Error looking up HLTB"
 msgstr "查询 HowLongToBeat 出错"
 
@@ -3360,7 +3351,7 @@ msgstr "独占"
 #: services/js_i18n_strings.py:887 templates/archive_scanner.html:786
 #: templates/chd_converter.html:235 templates/game_imports.html:692
 #: templates/game_imports.html:755 templates/game_imports.html:961
-#: templates/logs.html:792 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:509
 msgid "Failed"
 msgstr "失败"
@@ -3515,7 +3506,7 @@ msgstr "聚焦搜索框"
 msgid "Found, but there was nothing new to add"
 msgstr "已找到，但没有可添加的新内容"
 
-#: services/js_i18n_strings.py:921 templates/logs.html:758
+#: services/js_i18n_strings.py:921 templates/logs.html:752
 msgid "From"
 msgstr "从"
 
@@ -3664,7 +3655,7 @@ msgstr "有 RetroAchievements"
 msgid "Has {count} bonus discs"
 msgstr "有 {count} 张额外光盘"
 
-#: services/js_i18n_strings.py:956 templates/logs.html:734
+#: services/js_i18n_strings.py:956 templates/logs.html:728
 msgid "Image Resize"
 msgstr "图片缩放"
 
@@ -4308,7 +4299,7 @@ msgstr "ROM 文件"
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
-#: templates/duplicate_finder.html:163 templates/logs.html:728
+#: templates/duplicate_finder.html:163 templates/logs.html:722
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:120
 #: templates/rom_tools_hub.html:114 templates/rom_tools_settings.html:187
 #: templates/screenshot_dedup.html:240 templates/screenshot_review.html:56
@@ -4422,7 +4413,7 @@ msgstr "调整队列顺序"
 msgid "Replace the 3D box?"
 msgstr "替换 3D 盒子？"
 
-#: services/js_i18n_strings.py:1121 templates/logs.html:731
+#: services/js_i18n_strings.py:1121 templates/logs.html:725
 msgid "Reports"
 msgstr "报告"
 
@@ -4595,7 +4586,7 @@ msgstr "已抓取 0/{total} - 0%"
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "已抓取 {processed} / {total} - {percent}%"
 
-#: services/js_i18n_strings.py:1159 templates/logs.html:725
+#: services/js_i18n_strings.py:1159 templates/logs.html:719
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "抓取中"
@@ -4605,7 +4596,7 @@ msgid "Screen effect"
 msgstr "屏幕效果"
 
 #: services/js_i18n_strings.py:1161 templates/compare_games.html:192
-#: templates/list_detail.html:99 templates/logs.html:812
+#: templates/list_detail.html:99 templates/logs.html:806
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
 #: templates/psn_trophy_detail.html:329
@@ -4798,7 +4789,7 @@ msgid "Signing in…"
 msgstr "正在登录…"
 
 #: services/js_i18n_strings.py:1202 templates/chd_converter.html:234
-#: templates/logs.html:791
+#: templates/logs.html:785
 msgid "Skipped"
 msgstr "已跳过"
 
@@ -4912,7 +4903,7 @@ msgstr "同步中：{processed} / {total}"
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
 #: templates/dashboard.html:532 templates/duplicate_entries.html:24
-#: templates/list_detail.html:46 templates/logs.html:737
+#: templates/list_detail.html:46 templates/logs.html:731
 #: templates/multi_disc_organizer.html:174 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:71
 #: templates/steam_achievement_game.html:179 templates/versions_review.html:24
@@ -5086,7 +5077,7 @@ msgstr "这将使用您配置的 AI 服务商为所有系统生成历史和热�
 msgid "Tick at least two games."
 msgstr "请至少勾选两个游戏。"
 
-#: services/js_i18n_strings.py:1260 templates/logs.html:760
+#: services/js_i18n_strings.py:1260 templates/logs.html:754
 msgid "To"
 msgstr "到"
 
@@ -5154,7 +5145,7 @@ msgstr ""
 "\n"
 "字段：{fields}"
 
-#: services/js_i18n_strings.py:1275 templates/logs.html:790
+#: services/js_i18n_strings.py:1275 templates/logs.html:784
 msgid "Updated"
 msgstr "已更新"
 
@@ -5664,6 +5655,15 @@ msgstr "请输入你的 RetroAchievements 用户名和密码。"
 #: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "请先登录 RetroAchievements。"
+
+#: services/rom_rename.py:97
+msgid "A folder with the new name already exists"
+msgstr "已存在同名的文件夹"
+
+#: services/rom_rename.py:105 services/rom_rename.py:114
+#: services/rom_rename.py:118
+msgid "Failed to rename file"
+msgstr "重命名文件失败"
 
 #: services/rpcs3_compat.py:143
 msgid "RPCS3: Playable"
@@ -6259,7 +6259,7 @@ msgid ""
 msgstr "下载您在 %(system)s 游戏中已获得的成就。游玩后运行即可。"
 
 #: templates/achievements_system.html:162 templates/changelog.html:198
-#: templates/logs.html:746 templates/setup.html:363 templates/setup.html:364
+#: templates/logs.html:740 templates/setup.html:363 templates/setup.html:364
 #: templates/setup.html:442 templates/tags.html:607
 msgid "Loading..."
 msgstr "加载中……"
@@ -6326,7 +6326,7 @@ msgstr "返回第一个游戏"
 #: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
-#: templates/logs.html:722 templates/psn_trophies.html:129
+#: templates/logs.html:716 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:117
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
@@ -6489,7 +6489,7 @@ msgstr "分类"
 msgid "Rating"
 msgstr "分级"
 
-#: templates/all_games.html:104 templates/logs.html:778
+#: templates/all_games.html:104 templates/logs.html:772
 #: templates/system_games.html:96
 msgid "Source"
 msgstr "来源"
@@ -7026,7 +7026,7 @@ msgstr "最大的游戏"
 
 #: templates/analytics.html:657 templates/game_imports.html:223
 #: templates/game_imports.html:278 templates/game_imports.html:340
-#: templates/game_imports.html:403 templates/logs.html:795
+#: templates/game_imports.html:403 templates/logs.html:789
 msgid "Game"
 msgstr "游戏"
 
@@ -7332,7 +7332,7 @@ msgstr "等待开始……"
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:809
 #: templates/controllers.html:334 templates/game_detail.html:158
-#: templates/logs.html:750 templates/screenshot_dedup.html:549
+#: templates/logs.html:744 templates/screenshot_dedup.html:549
 #: templates/settings.html:3672 templates/wishlist.html:660
 msgid "Delete"
 msgstr "删除"
@@ -7741,7 +7741,7 @@ msgstr "游戏导入"
 msgid "Configuration"
 msgstr "配置"
 
-#: templates/base.html:196 templates/logs.html:716
+#: templates/base.html:196 templates/logs.html:710
 msgid "Log Viewer"
 msgstr "日志查看器"
 
@@ -8015,11 +8015,11 @@ msgstr "快速编辑"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1062 templates/hltb_review.html:206
+#: templates/base.html:1062 templates/hltb_review.html:204
 msgid "Searching HowLongToBeat..."
 msgstr "正在搜索 HowLongToBeat…"
 
-#: templates/base.html:1093 templates/hltb_review.html:217
+#: templates/base.html:1093 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "无游玩时长数据"
@@ -10213,11 +10213,11 @@ msgid "Found {n} games"
 msgstr "找到 {n} 个游戏"
 
 #: templates/game_detail.html:5408 templates/game_detail.html:5525
-#: templates/hltb_review.html:218
+#: templates/hltb_review.html:216
 msgid "match"
 msgstr "匹配"
 
-#: templates/game_detail.html:5411 templates/hltb_review.html:216
+#: templates/game_detail.html:5411 templates/hltb_review.html:214
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "通过“{term}”"
@@ -10682,159 +10682,159 @@ msgid ""
 " here."
 msgstr "从 ROM 工具中心运行批量 HLTB 查询，即可将匹配结果加入队列在此审核。"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:195
 msgid "Not listed for this system"
 msgstr "未在此系统上架"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:196
 msgid "Came out years after this game"
 msgstr "比这款游戏晚了好几年发行"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:197
 msgid "Saved, but not listed for this system"
 msgstr "已保存,但未在此系统上架"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:198
 msgid "Saved, but the title differs"
 msgstr "已保存,但标题不一致"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:199
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} 个为其他平台或年份"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} 个已保存"
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
 " bulk lookup can fetch the times again."
 msgstr "这将清除 {count} 个已有游玩时间的游戏的游玩时间。批量查询可以重新获取这些时间。"
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
 "they have."
 msgstr "其余 {count} 个排队中的匹配将被丢弃,这些游戏会保留现有内容。"
 
-#: templates/hltb_review.html:205
+#: templates/hltb_review.html:203
 msgid "Other matches"
 msgstr "其他匹配"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:205
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr "HowLongToBeat 现在为此游戏找到了另一款游戏。请选择正确的一款："
 
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:206
 msgid "HowLongToBeat has no other game with this name."
 msgstr "HowLongToBeat 上没有其他同名游戏。"
 
-#: templates/hltb_review.html:210
+#: templates/hltb_review.html:208
 msgid "Failed to load"
 msgstr "加载失败"
 
-#: templates/hltb_review.html:211
+#: templates/hltb_review.html:209
 msgid "Failed to load pending matches"
 msgstr "加载待处理匹配项失败"
 
-#: templates/hltb_review.html:212
+#: templates/hltb_review.html:210
 #, python-brace-format
 msgid "{count} pending"
 msgstr "{count} 个待处理"
 
-#: templates/hltb_review.html:213
+#: templates/hltb_review.html:211
 #, python-brace-format
 msgid "{count} alt-title matches"
 msgstr "{count} 个别名标题匹配"
 
-#: templates/hltb_review.html:214
+#: templates/hltb_review.html:212
 #, python-brace-format
 msgid "{count} low-confidence"
 msgstr "{count} 个低置信度"
 
-#: templates/hltb_review.html:215
+#: templates/hltb_review.html:213
 #, python-brace-format
 msgid "HLTB didn't find '{title}' but matched via alternate title"
 msgstr "HLTB 未找到“{title}”，但通过别名标题匹配到了"
 
-#: templates/hltb_review.html:219
+#: templates/hltb_review.html:217
 msgid "Approve"
 msgstr "批准"
 
-#: templates/hltb_review.html:220
+#: templates/hltb_review.html:218
 msgid "Reject"
 msgstr "拒绝"
 
-#: templates/hltb_review.html:259
+#: templates/hltb_review.html:257
 msgid "No pending matches under this filter."
 msgstr "此筛选条件下没有待处理的匹配。"
 
-#: templates/hltb_review.html:367
+#: templates/hltb_review.html:365
 msgid "Match approved"
 msgstr "已批准匹配"
 
-#: templates/hltb_review.html:369
+#: templates/hltb_review.html:367
 msgid "Failed to approve"
 msgstr "批准失败"
 
-#: templates/hltb_review.html:372
+#: templates/hltb_review.html:370
 msgid "Approve failed"
 msgstr "批准失败"
 
-#: templates/hltb_review.html:383
+#: templates/hltb_review.html:381
 msgid "Match rejected"
 msgstr "已拒绝匹配"
 
-#: templates/hltb_review.html:385
+#: templates/hltb_review.html:383
 msgid "Failed to reject"
 msgstr "拒绝失败"
 
-#: templates/hltb_review.html:388
+#: templates/hltb_review.html:386
 msgid "Reject failed"
 msgstr "拒绝失败"
 
-#: templates/hltb_review.html:396
+#: templates/hltb_review.html:394
 msgid "Approve all visible matches?"
 msgstr "批准所有可见的匹配?"
 
-#: templates/hltb_review.html:397
+#: templates/hltb_review.html:395
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr "待应用到你的游戏的 HLTB 匹配数:{count}。若不在每个游戏上手动清除,将无法撤销。"
 
-#: templates/hltb_review.html:407
+#: templates/hltb_review.html:405
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "已批准的匹配数:{count}"
 
-#: templates/hltb_review.html:410 templates/hltb_review.html:413
+#: templates/hltb_review.html:408 templates/hltb_review.html:411
 msgid "Bulk approve failed"
 msgstr "批量批准失败"
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:422
 msgid "Reject all visible matches?"
 msgstr "拒绝所有可见的匹配?"
 
-#: templates/hltb_review.html:429
+#: templates/hltb_review.html:427
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
 "they keep what they have."
 msgstr "待丢弃的 HLTB 匹配数:{count}。不会对你的游戏写入任何内容,游戏将保持原样。"
 
-#: templates/hltb_review.html:439
+#: templates/hltb_review.html:437
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "已拒绝的匹配数:{count}"
 
-#: templates/hltb_review.html:442 templates/hltb_review.html:445
+#: templates/hltb_review.html:440 templates/hltb_review.html:443
 msgid "Bulk reject failed"
 msgstr "批量拒绝失败"
 
@@ -11141,100 +11141,100 @@ msgstr "输入您的密码"
 msgid "Login failed"
 msgstr "登录失败"
 
-#: templates/logs.html:744
+#: templates/logs.html:738
 msgid "File"
 msgstr "文件"
 
-#: templates/logs.html:757
+#: templates/logs.html:751
 msgid "Time"
 msgstr "时间"
 
-#: templates/logs.html:766
+#: templates/logs.html:760
 msgid "Level"
 msgstr "等级"
 
-#: templates/logs.html:768
+#: templates/logs.html:762
 msgid "DEBUG"
 msgstr "DEBUG"
 
-#: templates/logs.html:769
+#: templates/logs.html:763
 msgid "INFO"
 msgstr "信息"
 
-#: templates/logs.html:770
+#: templates/logs.html:764
 msgid "WARN"
 msgstr "警告"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "Errors and critical errors"
 msgstr "错误和严重错误"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "ERROR"
 msgstr "错误"
 
-#: templates/logs.html:787
+#: templates/logs.html:781
 msgid "Outcome"
 msgstr "结果"
 
-#: templates/logs.html:789
+#: templates/logs.html:783
 msgid "All outcomes"
 msgstr "所有结果"
 
-#: templates/logs.html:793
+#: templates/logs.html:787
 msgid "Has errors"
 msgstr "有错误"
 
-#: templates/logs.html:796
+#: templates/logs.html:790
 msgid "Game name..."
 msgstr "游戏名称…"
 
-#: templates/logs.html:802 templates/reports.html:556
+#: templates/logs.html:796 templates/reports.html:556
 #: templates/settings.html:3667
 msgid "View"
 msgstr "查看"
 
-#: templates/logs.html:804
+#: templates/logs.html:798
 msgid "Grouped"
 msgstr "已分组"
 
-#: templates/logs.html:805
+#: templates/logs.html:799
 msgid "Flat"
 msgstr "平面"
 
-#: templates/logs.html:813
+#: templates/logs.html:807
 msgid "Filter log lines..."
 msgstr "筛选日志行……"
 
-#: templates/logs.html:816
+#: templates/logs.html:810
 msgid "Reset"
 msgstr "重置"
 
-#: templates/logs.html:822
+#: templates/logs.html:816
 msgid "Total:"
 msgstr "总计："
 
-#: templates/logs.html:826
+#: templates/logs.html:820
 msgid "Showing:"
 msgstr "显示："
 
-#: templates/logs.html:830
+#: templates/logs.html:824
 msgid "INFO:"
 msgstr "信息："
 
-#: templates/logs.html:834
+#: templates/logs.html:828
 msgid "WARN:"
 msgstr "警告："
 
-#: templates/logs.html:838
+#: templates/logs.html:832
 msgid "ERROR:"
 msgstr "错误："
 
-#: templates/logs.html:842
+#: templates/logs.html:836
 msgid "Sessions:"
 msgstr "会话："
 
-#: templates/logs.html:850
+#: templates/logs.html:844
 msgid "Select a log file to view"
 msgstr "选择要查看的日志文件"
 
@@ -11920,11 +11920,11 @@ msgstr "这将重命名磁盘上的文件。请确保已有备份。"
 msgid "Rename ROM File"
 msgstr "重命名 ROM 文件"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No Items"
 msgstr "没有项目"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No items with suggested names match your current filters."
 msgstr "没有符合当前筛选条件且带建议名称的项目。"
 

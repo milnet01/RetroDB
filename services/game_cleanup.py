@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 # Virtual rom_path prefixes for games imported from external platforms —
 # these have no on-disk ROM, so don't treat them as "missing".
-_VIRTUAL_ROM_PREFIXES = ('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/')
+VIRTUAL_ROM_PREFIXES = ('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/')
 
 
 _SCRAPED_FIELDS = (
@@ -74,7 +74,7 @@ def clean_missing_roms():
         rom_path = game['rom_path']
         if not rom_path:
             continue
-        if rom_path.startswith(_VIRTUAL_ROM_PREFIXES):
+        if rom_path.startswith(VIRTUAL_ROM_PREFIXES):
             continue
         if not os.path.exists(rom_path):
             # Guard against a transiently-offline mount (NFS / USB / external

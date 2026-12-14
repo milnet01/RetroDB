@@ -160,7 +160,7 @@
 
         <div class="help-tip">
             <strong>提示：</strong>如果你已经用 ES-DE 抓取过，RetroDB 可以导入那些数据！
-            在设置 &rarr; ES-DE 集成中，或在设置向导期间配置 ES-DE 路径。
+            在设置 &rarr; 游戏库 &rarr; 路径中，或在设置向导期间配置 ES-DE 路径。
         </div>
     </div>
 </section>
@@ -228,7 +228,7 @@
         <h4>我的合集</h4>
         <ul>
             <li><strong>标签</strong> &mdash; 自定义颜色标记的游戏标签</li>
-            <li><strong>列表</strong> &mdash; 具名的精选游戏列表，支持拖放排序</li>
+            <li><strong>列表</strong> &mdash; 具名的精选游戏列表</li>
             <li><strong>愿望单</strong> &mdash; 追踪你想入手的游戏，带优先级</li>
             <li><strong>收藏家奖杯</strong> &mdash; 针对你的合集的游戏化里程碑</li>
         </ul>
@@ -272,7 +272,7 @@
 <section id="keyboard-shortcuts" class="help-section card">
     <h2 class="card-title">键盘快捷键</h2>
     <div class="card-body">
-        <p>在任意页面按 <kbd>?</kbd> 可显示所有快捷键。当等待按键序列中的第二个键时，会出现一个待按键提示（例如 <code>g...</code>）。 如果 <kbd>/</kbd> 和 <kbd>?</kbd> 等单键被误触发，请在设置、账户中关闭单键快捷键，或取消勾选快捷键列表顶部的复选框。该选择保存在此浏览器中。</p>
+        <p>在任意页面按 <kbd>?</kbd> 可显示所有快捷键。当等待按键序列中的第二个键时，会出现一个待按键提示（例如 <code>g...</code>）。 如果 <kbd>/</kbd> 和 <kbd>?</kbd> 等单键被误触发，请在 设置 &rarr; 账户 &rarr; 主题和语言 中关闭单键快捷键，或取消勾选快捷键列表顶部的复选框。该选择保存在此浏览器中。</p>
 
         <h3>导航（先按 G，再按字母）</h3>
         <div class="shortcut-grid">
@@ -282,6 +282,7 @@
             <div class="shortcut-item"><kbd>g</kbd> <kbd>a</kbd> <span>分析</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>t</kbd> <span>设置</span></div>
             <div class="shortcut-item"><kbd>g</kbd> <kbd>h</kbd> <span>帮助</span></div>
+                <div class="shortcut-item"><kbd>g</kbd> <kbd>c</kbd> <span>更新日志</span></div>
         </div>
 
         <h3>操作</h3>
@@ -309,7 +310,7 @@
 <section id="themes" class="help-section card">
     <h2 class="card-title">主题</h2>
     <div class="card-body">
-        <p>RetroDB 提供多种视觉主题，每种都有自己的配色方案。前七种带有动态背景；之后的主题借用某款游戏或某个时代的配色，并让背景保持静止。在 <strong>设置 &rarr; 主题和语言</strong> 中更改主题。以游戏命名的主题只借用其配色；每款游戏名称和商标的所有者列在主题下方。 背景会在你不使用 RetroDB 时暂停：窗口不在最前面，或一分钟内没有动过鼠标或键盘。若要在这台电脑上让它保持静止，请在主题下方关闭 <strong>动态背景</strong>。</p>
+        <p>RetroDB 提供多种视觉主题，每种都有自己的配色方案。前七种带有动态背景；之后的主题借用某款游戏或某个时代的配色，并让背景保持静止。在 <strong>设置 &rarr; 账户 &rarr; 主题和语言</strong> 中更改主题。以游戏命名的主题只借用其配色；每款游戏名称和商标的所有者列在主题下方。 背景会在你不使用 RetroDB 时暂停：窗口不在最前面，或一分钟内没有动过鼠标或键盘。若要在这台电脑上让它保持静止，请在主题下方关闭 <strong>动态背景</strong>。</p>
 
         <h3>可用主题</h3>
         <table class="data-table">
@@ -473,7 +474,7 @@
             <li>前往 <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer">dev.twitch.tv/console</a></li>
             <li>注册一个新应用（任意名称、任意类别，OAuth 重定向填 <code>http://localhost</code>）</li>
             <li>复制 <strong>Client ID</strong> 并生成一个 <strong>Client Secret</strong></li>
-            <li>在 设置 &rarr; API 密钥 &rarr; IGDB 中输入两者</li>
+            <li>在 设置 &rarr; 抓取 &rarr; API 密钥 &rarr; IGDB 中输入两者</li>
         </ol>
 
         <h4>RAWG.io</h4>
@@ -481,7 +482,7 @@
             <li>前往 <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">rawg.io/apidocs</a></li>
             <li>点击 “Get API Key” 并创建一个账户</li>
             <li>从仪表盘复制你的 API 密钥</li>
-            <li>在 设置 &rarr; API 密钥 &rarr; RAWG 中输入</li>
+            <li>在 设置 &rarr; 抓取 &rarr; API 密钥 &rarr; RAWG 中输入</li>
         </ol>
         <p><em>免费额度：每月 20,000 次请求</em></p>
 
@@ -489,14 +490,14 @@
         <ol>
             <li>前往 <a href="https://www.mobygames.com/info/api/" target="_blank" rel="noopener noreferrer">mobygames.com/info/api</a> 并选择一个 API 套餐</li>
             <li>从你的 MobyGames 账户中复制你的 API 密钥</li>
-            <li>在 设置 &rarr; API 密钥 &rarr; MobyGames 中输入</li>
+            <li>在 设置 &rarr; 抓取 &rarr; API 密钥 &rarr; MobyGames 中输入</li>
         </ol>
         <p><em>MobyGames 每小时允许几百次请求。RetroDB 会从每次回复中读取额度，并等待轮到自己。因该小时额度用完而被跳过的游戏，会在额度重置后自动再次查询。</em></p>
 
         <h4>ScreenScraper</h4>
         <ol>
             <li>在 <a href="https://www.screenscraper.fr" target="_blank" rel="noopener noreferrer">screenscraper.fr</a> 创建一个账户</li>
-            <li>在 设置 &rarr; API 密钥 &rarr; ScreenScraper 中输入你的用户名和密码</li>
+            <li>在 设置 &rarr; 抓取 &rarr; API 密钥 &rarr; ScreenScraper 中输入你的用户名和密码</li>
         </ol>
         <p><em>注意：ScreenScraper 根据你的账户等级设有每日请求限额。为数据库做贡献可提高你的限额。</em></p>
 
@@ -507,14 +508,14 @@
             <li>在 <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a> 创建一个账户</li>
             <li>在你的个人资料上前往 <a href="https://retroachievements.org/controlpanel.php" target="_blank" rel="noopener noreferrer">设置 &rarr; API 密钥</a></li>
             <li>复制你的 API 密钥</li>
-            <li>在 设置 &rarr; 账户 &rarr; RetroAchievements 中输入你的用户名和 API 密钥</li>
+            <li>在 设置 &rarr; 账户 &rarr; 我的资料 &rarr; RetroAchievements 设置 中输入你的用户名和 API 密钥</li>
         </ol>
 
         <h4>Steam Web API</h4>
         <ol>
             <li>前往 <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer">steamcommunity.com/dev/apikey</a></li>
             <li>注册一个 Steam Web API 密钥（需要 Steam 账户）</li>
-            <li>在设置中输入你的 API 密钥和 Steam ID（或个性化 URL）</li>
+            <li>在 设置 &rarr; 账户 &rarr; 我的资料 中输入你的 API 密钥和 17 位 Steam ID</li>
         </ol>
         <p><em>用于 Steam 游戏库导入和成就追踪。</em></p>
 
@@ -960,7 +961,7 @@
         <p>RetroDB 会自动检测附赠/额外光盘（例如原声 CD、额外内容光盘），并将它们链接到其父游戏。附赠光盘在游戏库中默认隐藏 &mdash; 在筛选器中切换 <strong>"显示附赠"</strong> 即可显示它们。已链接的附赠光盘会出现在父游戏的详情弹窗中。</p>
 
         <h3>地区版本</h3>
-        <p>当你拥有同一游戏的多个地区版本时，将这些版本关联起来，游戏库就会把它们显示为一张带有 &#127760; 标记的卡片。打开该卡片时，会打开并运行你首选地区的版本（<strong>设置 &rarr; 游戏库 &rarr; 默认地区</strong>）。游戏页面会列出所有版本，对它们进行比较（发行日期、发行商、文件大小、修订版本、语言、评分、RetroAchievements），并链接到每个版本。编辑者可以在那里取消关联某个版本，或搜索同一系统以关联另一个版本。编辑者还可以点击 <strong>用 AI 总结差异</strong>，获取版本之间已知差异的列表，例如审查或删减的内容。该列表会标明由 AI 撰写，可能有误；它需要在 <strong>设置 &rarr; 抓取</strong> 中配置 AI 提供商。页面标题会显示游戏数量；当 ROM 数量与之不同时，会在旁边显示 ROM 数量。</p>
+        <p>当你拥有同一游戏的多个地区版本时，将这些版本关联起来，游戏库就会把它们显示为一张带有 &#127760; 标记的卡片。打开该卡片时，会打开并运行你首选地区的版本（<strong>设置 &rarr; 游戏库 &rarr; ROM 命名 &rarr; 默认地区</strong>）。游戏页面会列出所有版本，对它们进行比较（发行日期、发行商、文件大小、修订版本、语言、评分、RetroAchievements），并链接到每个版本。编辑者可以在那里取消关联某个版本，或搜索同一系统以关联另一个版本。编辑者还可以点击 <strong>用 AI 总结差异</strong>，获取版本之间已知差异的列表，例如审查或删减的内容。该列表会标明由 AI 撰写，可能有误；它需要在 <strong>设置 &rarr; 抓取</strong> 中配置 AI 提供商。页面标题会显示游戏数量；当 ROM 数量与之不同时，会在旁边显示 ROM 数量。</p>
 
         <div class="help-tip">
             <strong>提示：</strong> 详情弹窗会缓存最近查看的游戏以加快加载。编辑会自动更新页面上的游戏卡片，无需刷新。
@@ -1044,12 +1045,11 @@
         </ul>
 
         <h3>命名列表</h3>
-        <p>创建可自定义排序的精选游戏列表。列表类似于播放列表 &mdash; 你可以精确控制游戏的顺序。</p>
+        <p>创建精选游戏列表。列表类似于播放列表。</p>
         <ul>
             <li>在<strong>列表</strong>页面创建带有名称、描述和图标的列表</li>
             <li>通过游戏详情弹窗或列表页面将游戏添加到列表</li>
-            <li>拖放以重新排列列表中的游戏</li>
-            <li>按自定义顺序或字母顺序排序</li>
+                        <li>按自定义顺序或字母顺序排序</li>
         </ul>
 
         <h3>愿望单</h3>
@@ -1097,7 +1097,7 @@
         <h3>Xbox 导入</h3>
         <p>使用你自己的 OpenXBL 密钥，导入你玩过的 Xbox 游戏。</p>
         <ol>
-            <li>在 设置 &rarr; 我的资料 &rarr; Xbox 中保存你的 OpenXBL 密钥（见上文“API 密钥”）</li>
+            <li>在 设置 &rarr; 账户 &rarr; 我的资料 &rarr; Xbox 中保存你的 OpenXBL 密钥（见上文“API 密钥”）</li>
             <li>进入游戏导入 &rarr; <strong>Xbox</strong> 标签页，点击<strong>获取游戏库</strong></li>
             <li>选择要导入的游戏，并检测重复项。应用和仅限手机的游戏会被排除。</li>
             <li>导入的游戏会标记其 Xbox Title ID 以便追踪成就</li>
@@ -1134,7 +1134,7 @@
         <ol>
             <li>在 <a href="https://retroachievements.org" target="_blank" rel="noopener noreferrer">retroachievements.org</a> 创建账户</li>
             <li>在你的个人资料设置中生成 API 密钥</li>
-            <li>在设置 &rarr; 账户 &rarr; RetroAchievements 中输入你的用户名和 API 密钥</li>
+            <li>在设置 &rarr; 账户 &rarr; 我的资料 &rarr; RetroAchievements 设置 中输入你的用户名和 API 密钥</li>
         </ol>
         <p>要在 RetroDB 的 RetroArch、DuckStation 或 PCSX2 中游玩时赢取成就，请在同一页面的<strong>在 RetroArch、DuckStation 和 PCSX2 中赢取成就</strong>下输入一次你的 RetroAchievements 密码。密码只发送给 RetroAchievements，不会被保留；RetroDB 保存其返回的登录令牌，每个 RetroDB 用户一个。如有需要，可在此勾选<strong>硬核模式</strong>。如果成就无法再登录（例如你在 RetroAchievements 网站上重置了密钥之后），请退出登录后重新登录。当你在 DuckStation 或 PCSX2 中点击“游玩”时，RetroDB 会把你的登录信息写入该模拟器自己的设置文件，并一直保留到你退出登录或其他 RetroDB 用户开始游玩。你在模拟器自身菜单中完成的登录不会被改动。RetroDB 无法在 Mac 上让 DuckStation 登录。</p>
 
@@ -1214,7 +1214,7 @@
         <h3>设置</h3>
         <ol>
             <li>通过<strong>游戏导入 &rarr; Xbox</strong> 导入 Xbox 游戏</li>
-            <li>在 设置 &rarr; 我的资料 &rarr; Xbox 中保存你的 OpenXBL 密钥</li>
+            <li>在 设置 &rarr; 账户 &rarr; 我的资料 &rarr; Xbox 中保存你的 OpenXBL 密钥</li>
         </ol>
 
         <h3>成就着陆页</h3>
@@ -1282,7 +1282,7 @@
         <h3>RPCS3 本地奖杯</h3>
         <p>追踪通过 RPCS3 模拟器在 PS3 游戏中获得的奖杯。</p>
         <ol>
-            <li>在<strong>设置 &rarr; 数据 &rarr; 奖杯</strong>中设置你的 RPCS3 奖杯路径</li>
+            <li>在<strong>设置 &rarr; 账户 &rarr; 我的资料 &rarr; 奖杯设置</strong>中设置你的 RPCS3 奖杯路径。管理员也可以在<strong>设置 &rarr; 游戏库 &rarr; 路径 &rarr; RPCS3 奖杯路径</strong>中为所有人设置一个；没有设置自己路径的人会使用它</li>
             <li>点击<strong>“扫描奖杯”</strong>以导入已获得的奖杯</li>
             <li>在<strong>成就</strong>的<strong>RPCS3</strong>标签页中查看奖杯列表和各个奖杯的详细信息</li>
         </ol>
@@ -1292,7 +1292,7 @@
         <p>从你的 PSN 账户同步 PlayStation Network 奖杯数据。</p>
         <ol>
             <li>获取你的 NPSSO cookie（见下文）</li>
-            <li>在<strong>设置 &rarr; 账户 &rarr; PSN</strong>中输入它</li>
+            <li>在<strong>设置 &rarr; 账户 &rarr; 我的资料 &rarr; PlayStation Network</strong>中输入它</li>
             <li>你的 PSN 奖杯库会通过 PlayStation API 获取</li>
             <li>查看每款游戏的奖杯进度，附已获得/总计数量</li>
             <li>各个奖杯详情包括描述、稀有度和解锁时间戳</li>
@@ -1304,7 +1304,7 @@
             <li>打开网页浏览器并登录 <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a></li>
             <li>登录后，导航至：<code>https://ca.account.sony.com/api/v1/ssocookie</code></li>
             <li>该页面会显示包含你的 NPSSO 令牌的 JSON</li>
-            <li>复制 <code>npsso</code> 值并粘贴到设置 &rarr; 账户 &rarr; PSN</li>
+            <li>复制 <code>npsso</code> 值并粘贴到设置 &rarr; 账户 &rarr; 我的资料 &rarr; PlayStation Network</li>
         </ol>
         <p>身份验证完成后，RetroDB 会将访问令牌安全地缓存在自己的数据库中（按用户），并自动刷新它们 &mdash; 你无需在每次同步时重新粘贴 NPSSO。当 Sony 的会话结束时，RetroDB 会使用你保存的 NPSSO 自动重新登录。只有当 Sony 拒绝已保存的 NPSSO 时，你才需要新的 NPSSO；届时 设置 &rarr; 账户 和仪表盘会提示你。</p>
 
@@ -1557,7 +1557,7 @@
         <p><em>在 HowLongToBeat 网站上查询每个游戏，因此需要联网</em></p>
 
         <h3>HLTB 待审核</h3>
-        <p>用于审核批量 HLTB 查询产生的模糊匹配的队列。每一行待处理项都会显示源游戏及其对应的 HLTB 候选项（标题、平台、发行年份、置信度）。可逐行批准、拒绝或选择其他匹配。仅当至少存在一个待处理匹配时，该审核工具卡片才会出现在 ROM 工具中心。</p>
+        <p>用于审核批量 HLTB 查询产生的模糊匹配的队列。每一行待处理项都会显示源游戏及其对应的 HLTB 候选项，并说明为什么需要看一眼（例如“比这款游戏晚了好几年发行”）、平台、匹配置信度和游玩时长。可逐行批准、拒绝或选择其他匹配。仅当至少存在一个待处理匹配时，该审核工具卡片才会出现在 ROM 工具中心。</p>
         <ul>
             <li>针对低置信度、备用标题和平台不匹配等匹配的 <strong>筛选标签页</strong>。</li>
             <li><strong>批准</strong> 会写入游玩时长估算；<strong>拒绝</strong> 会丢弃该候选项并保持查询队列整洁。</li>
@@ -1635,8 +1635,8 @@
 
         <h3>如何运行</h3>
         <ol>
-            <li>前往 <strong>设置 &rarr; 系统 &rarr; 维护</strong> 或 <strong>ROM 工具 &rarr; 图片尺寸调整</strong></li>
-            <li>点击 <strong>“开始”</strong> 以启动批量标准化</li>
+            <li>前往 <strong>ROM 工具 &rarr; 图片尺寸调整</strong>（仅限管理员）</li>
+            <li>点击<strong>图片尺寸调整</strong>卡片并确认，即可开始批量标准化</li>
             <li>任务在后台运行，通过弹出通知显示当前文件和统计信息</li>
             <li>图片在抓取过程中也会自动标准化（新下载的内容会立即标准化）</li>
         </ol>
@@ -1711,11 +1711,11 @@
         </ul>
 
         <h3>批量图片标准化</h3>
-        <p>将所有游戏图片标准化为目标尺寸。详情请参阅 <a href="#image-standardization">图片标准化</a>。</p>
+        <p>用 <strong>ROM 工具</strong> 中的<strong>图片尺寸调整</strong>卡片，将所有游戏图片标准化为目标尺寸。详情请参阅 <a href="#image-standardization">图片标准化</a>。</p>
 
         <h3>服务器管理</h3>
         <ul>
-            <li><strong>重启服务器</strong> &mdash; 优雅地重启应用程序（清理并退出）。位于 设置 &rarr; 系统 &rarr; 故障排除。</li>
+            <li><strong>重启服务器</strong> &mdash; 优雅地重启应用程序（清理并退出）。位于 <strong>设置 &rarr; 系统 &rarr; 服务器</strong>，在服务器控制卡片中。</li>
         </ul>
     </div>
 </section>
@@ -1745,7 +1745,7 @@
         </ol>
 
         <h3>身份验证</h3>
-        <p>登录页面会显示所有活跃用户。点击自己的名字，然后输入密码；每个角色都需要密码。会话会一直保持，直到登出。</p>
+        <p>登录页面会显示所有活跃用户。点击自己的名字，然后输入密码；每个角色都需要密码。登录后可保持七天。</p>
 
         <h3>每用户设置</h3>
         <p>每个用户都可以配置自己的：</p>
@@ -1753,8 +1753,7 @@
             <li>头像（上传自定义图片）</li>
             <li>显示名称</li>
             <li>主题偏好</li>
-            <li>每页项目数</li>
-            <li>时区</li>
+                        <li>时区</li>
             <li>RPCS3 奖杯路径</li>
             <li>RetroAchievements 凭据（用户名 + API 密钥）</li>
             <li>PSN 凭据（NPSSO cookie）</li>
@@ -1849,7 +1848,7 @@
             <li>每个系统文件夹都需要一个 ES-DE 的 <code>systeminfo.txt</code>，其中列出该系统的文件扩展名。没有它的文件夹会被跳过；日志查看器会为它显示 <code>No extensions found</code>。PS3 文件夹不需要它。</li>
             <li>文件必须直接放在系统文件夹中。子文件夹中的文件会被跳过，PS3 除外。</li>
             <li>扩展名不在列表中的文件会被跳过。</li>
-            <li>被移动或重命名的文件会作为新游戏添加。设置 &rarr; 系统 &rarr; <strong>清理缺失的 ROM</strong> 会删除旧条目。</li>
+            <li>被移动或重命名的文件会作为新游戏添加。设置 &rarr; 系统 &rarr; 维护 &rarr; <strong>清理缺失的 ROM</strong> 会删除旧条目。</li>
         </ul>
 
         <h3 id="ts-scraping">抓取</h3>
@@ -1997,7 +1996,7 @@
         <p>点击“博物馆”页面进度条下方的<strong>取消</strong>。</p>
 
         <h4>“未找到 chdman。请安装 MAME 工具。”</h4>
-        <p>请安装 MAME 工具（其中包含 <code>chdman</code>），或在 ROM 工具 &rarr; 设置 中设置它的位置。</p>
+        <p>请安装 MAME 工具（其中包含 <code>chdman</code>），或在 ROM 工具 &rarr; 工具设置 中设置它的位置。</p>
 
         <h4>“这些扫描结果已过期。请重新扫描后再删除。”</h4>
         <p>重新运行扫描，然后从新结果中删除。</p>

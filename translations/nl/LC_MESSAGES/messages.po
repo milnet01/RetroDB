@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 09:06+0200\n"
+"POT-Creation-Date: 2026-12-14 10:13+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -215,10 +215,10 @@ msgstr "Systeem niet gevonden of heeft geen games met prestaties"
 #: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
 #: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
 #: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
-#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
-#: routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
+#: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:93
+#: routes/games_media.py:162 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:283 routes/reports.py:721
+#: routes/reports.py:821 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Game niet gevonden"
@@ -644,7 +644,7 @@ msgstr "Aanvraagtekst moet een JSON-object zijn"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id of parent_id ontbreekt"
 
-#: routes/bonus_discs.py:335 routes/reports.py:888
+#: routes/bonus_discs.py:335 routes/reports.py:809
 msgid "Missing game_id"
 msgstr "game_id ontbreekt"
 
@@ -1023,20 +1023,26 @@ msgstr ""
 msgid "AI scraper module not available"
 msgstr "AI-scrapermodule niet beschikbaar"
 
-#: routes/games_media.py:78
+#: routes/games_media.py:80
 msgid "No filename provided"
 msgstr "Geen bestandsnaam opgegeven"
 
-#: routes/games_media.py:85 routes/reports.py:747 routes/scrape_logs.py:145
+#: routes/games_media.py:87 routes/reports.py:714 routes/scrape_logs.py:145
 #: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "Ongeldige bestandsnaam"
 
-#: routes/games_media.py:95
+#: routes/games_media.py:95 routes/reports.py:723 routes/reports.py:823
+msgid "MAME finds a game by its file name, so this file cannot be renamed."
+msgstr ""
+"MAME vindt een game via de bestandsnaam, dus dit bestand kan niet worden "
+"hernoemd."
+
+#: routes/games_media.py:101
 msgid "ROM file not found on disk"
 msgstr "ROM-bestand niet gevonden op schijf"
 
-#: routes/games_media.py:99 routes/reports.py:785 routes/reports.py:915
+#: routes/games_media.py:105 routes/reports.py:752 routes/reports.py:836
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1045,84 +1051,83 @@ msgstr ""
 "wijzigt, werkt die schijf niet meer. Wijzig in plaats daarvan de naam van"
 " het .cue- of .gdi-bestand."
 
-#: routes/games_media.py:114 routes/reports.py:794 routes/reports.py:986
+#: routes/games_media.py:120 routes/reports.py:761 routes/reports.py:907
 msgid "Destination is outside the configured ROM root"
 msgstr "Bestemming ligt buiten de geconfigureerde ROM-hoofdmap"
 
-#: routes/games_media.py:118 routes/reports.py:798
+#: routes/games_media.py:124 routes/reports.py:765
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Kan niet hernoemen: %(reason)s"
 
-#: routes/games_media.py:123 routes/reports.py:804 routes/reports.py:992
+#: routes/games_media.py:129 routes/reports.py:771 routes/reports.py:913
 msgid "A file with that name already exists"
 msgstr "Er bestaat al een bestand met die naam"
 
-#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:862
-#: routes/reports.py:1040
-msgid "Failed to rename file"
-msgstr "Bestand hernoemen mislukt"
+#: routes/games_media.py:132 routes/reports.py:780
+msgid "M3U files must keep the .m3u extension"
+msgstr "M3U-bestanden moeten de extensie .m3u behouden"
 
-#: routes/games_media.py:157
+#: routes/games_media.py:155
 msgid "No screenshot specified"
 msgstr "Geen screenshot opgegeven"
 
-#: routes/games_media.py:160
+#: routes/games_media.py:158
 msgid "Invalid screenshot filename"
 msgstr "Ongeldige screenshot-bestandsnaam"
 
-#: routes/games_media.py:170
+#: routes/games_media.py:168
 msgid "Screenshot not found"
 msgstr "Screenshot niet gevonden"
 
-#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr ""
 "Kies het .box.json-bestand dat Slipcase heeft opgeslagen, samen met de "
 "afbeeldingen."
 
-#: routes/games_media.py:221
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "Kies maar één .box.json-bestand tegelijk."
 
-#: routes/games_media.py:222
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr "Het .box.json-bestand kon niet worden gelezen."
 
-#: routes/games_media.py:223
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Dit is geen Slipcase-doosbestand dat RetroDB kan lezen."
 
-#: routes/games_media.py:224
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Het doosbestand noemt een afbeelding die RetroDB niet opent."
 
-#: routes/games_media.py:225
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr ""
 "Sommige afbeeldingen die het doosbestand nodig heeft, zijn niet gekozen: "
 "%(names)s"
 
-#: routes/games_media.py:227
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "Een afbeelding is groter dan 10 MB."
 
-#: routes/games_media.py:228
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "Een afbeelding is geen leesbaar beeldbestand."
 
-#: routes/games_media.py:230
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "Dit spel heeft al zijden voor een 3D-doos."
 
-#: routes/games_media.py:231
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr ""
 "De zijden konden niet worden opgeslagen. Controleer of er ruimte op de "
 "schijf is."
 
-#: routes/games_media.py:233 services/js_i18n_strings.py:1229
+#: routes/games_media.py:231 services/js_i18n_strings.py:1229
 msgid "The box file could not be imported."
 msgstr "Het doosbestand kon niet worden geïmporteerd."
 
@@ -1493,80 +1498,66 @@ msgstr "Systeem %(name)s ondersteunt geen RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Die taak wacht niet meer"
 
-#: routes/reports.py:443
+#: routes/reports.py:441
 msgid "Unknown system"
 msgstr "Onbekend systeem"
 
-#: routes/reports.py:464 routes/reports.py:628
+#: routes/reports.py:462 routes/reports.py:626
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "ROM-pad niet geconfigureerd. Ga naar Instellingen → Paden om dit in te "
 "stellen."
 
-#: routes/reports.py:621
+#: routes/reports.py:619
 msgid "Missing required parameters"
 msgstr "Vereiste parameters ontbreken"
 
-#: routes/reports.py:624 routes/reports.py:634 routes/tools.py:604
+#: routes/reports.py:622 routes/reports.py:632 routes/tools.py:604
 #: routes/tools.py:668 routes/tools.py:715
 msgid "Invalid path"
 msgstr "Ongeldig pad"
 
-#: routes/reports.py:641 routes/reports.py:668
+#: routes/reports.py:639 routes/reports.py:666
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s bestaat al. Verplaats het bestand of wijzig eerst de naam."
 
-#: routes/reports.py:647
+#: routes/reports.py:645
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Map bestaat niet: %(folder_path)s"
 
-#: routes/reports.py:744
+#: routes/reports.py:711
 msgid "Missing game_id or new_name"
 msgstr "game_id of new_name ontbreekt"
 
-#: routes/reports.py:756 routes/reports.py:902
-msgid "MAME finds a game by its file name, so this file cannot be renamed."
-msgstr ""
-"MAME vindt een game via de bestandsnaam, dus dit bestand kan niet worden "
-"hernoemd."
-
-#: routes/reports.py:760 routes/reports.py:906
+#: routes/reports.py:727 routes/reports.py:827
 msgid "No ROM path set"
 msgstr "Geen ROM-pad ingesteld"
 
-#: routes/reports.py:766
+#: routes/reports.py:733
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Dit bestand is na de laatste scan hernoemd. Scan opnieuw en hernoem "
 "daarna."
 
-#: routes/reports.py:781 routes/reports.py:911
+#: routes/reports.py:748 routes/reports.py:832
 msgid "ROM file not found"
 msgstr "ROM-bestand niet gevonden"
 
-#: routes/reports.py:813
-msgid "M3U files must keep the .m3u extension"
-msgstr "M3U-bestanden moeten de extensie .m3u behouden"
-
-#: routes/reports.py:829 routes/reports.py:1007
-msgid "A folder with the new name already exists"
-msgstr "Er bestaat al een map met de nieuwe naam"
-
-#: routes/reports.py:919
+#: routes/reports.py:840
 msgid "No scraped title available"
 msgstr "Geen gescrapete titel beschikbaar"
 
-#: routes/reports.py:937
+#: routes/reports.py:858
 msgid "Title is empty after sanitization"
 msgstr "Titel is leeg na opschoning"
 
-#: routes/reports.py:960
+#: routes/reports.py:881
 msgid "Generated filename contains invalid characters"
 msgstr "Gegenereerde bestandsnaam bevat ongeldige tekens"
 
-#: routes/reports.py:966
+#: routes/reports.py:887
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -2630,7 +2621,7 @@ msgstr "Toegevoegd aan wachtrij - start zodra de huidige bewerking is voltooid"
 msgid "All ROMs accounted for!"
 msgstr "Alle ROM's zijn verantwoord!"
 
-#: services/js_i18n_strings.py:713 templates/logs.html:780
+#: services/js_i18n_strings.py:713 templates/logs.html:774
 msgid "All Sources"
 msgstr "Alle bronnen"
 
@@ -3247,7 +3238,7 @@ msgstr "Klaar"
 msgid "Done."
 msgstr "Klaar."
 
-#: services/js_i18n_strings.py:846 templates/logs.html:749
+#: services/js_i18n_strings.py:846 templates/logs.html:743
 #: templates/settings.html:3670
 msgid "Download"
 msgstr "Downloaden"
@@ -3422,7 +3413,7 @@ msgid "Error loading log file"
 msgstr "Fout bij laden van logbestand"
 
 #: services/js_i18n_strings.py:878 templates/game_detail.html:5484
-#: templates/hltb_review.html:209
+#: templates/hltb_review.html:207
 msgid "Error looking up HLTB"
 msgstr "Fout bij opzoeken van HLTB"
 
@@ -3466,7 +3457,7 @@ msgstr "Exclusief"
 #: services/js_i18n_strings.py:887 templates/archive_scanner.html:786
 #: templates/chd_converter.html:235 templates/game_imports.html:692
 #: templates/game_imports.html:755 templates/game_imports.html:961
-#: templates/logs.html:792 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:509
 msgid "Failed"
 msgstr "Mislukt"
@@ -3625,7 +3616,7 @@ msgstr "Zoekvak focussen"
 msgid "Found, but there was nothing new to add"
 msgstr "Gevonden, maar er was niets nieuws om toe te voegen"
 
-#: services/js_i18n_strings.py:921 templates/logs.html:758
+#: services/js_i18n_strings.py:921 templates/logs.html:752
 msgid "From"
 msgstr "Van"
 
@@ -3776,7 +3767,7 @@ msgstr "Heeft RetroAchievements"
 msgid "Has {count} bonus discs"
 msgstr "Heeft {count} bonusdiscs"
 
-#: services/js_i18n_strings.py:956 templates/logs.html:734
+#: services/js_i18n_strings.py:956 templates/logs.html:728
 msgid "Image Resize"
 msgstr "Afbeeldingsformaat wijzigen"
 
@@ -4442,7 +4433,7 @@ msgstr "ROM-bestanden"
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
-#: templates/duplicate_finder.html:163 templates/logs.html:728
+#: templates/duplicate_finder.html:163 templates/logs.html:722
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:120
 #: templates/rom_tools_hub.html:114 templates/rom_tools_settings.html:187
 #: templates/screenshot_dedup.html:240 templates/screenshot_review.html:56
@@ -4556,7 +4547,7 @@ msgstr "Wachtrij herschikken"
 msgid "Replace the 3D box?"
 msgstr "De 3D-doos vervangen?"
 
-#: services/js_i18n_strings.py:1121 templates/logs.html:731
+#: services/js_i18n_strings.py:1121 templates/logs.html:725
 msgid "Reports"
 msgstr "Rapporten"
 
@@ -4738,7 +4729,7 @@ msgstr "Gescraped 0/{total} - 0%"
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "Gescraped {processed} / {total} - {percent}%"
 
-#: services/js_i18n_strings.py:1159 templates/logs.html:725
+#: services/js_i18n_strings.py:1159 templates/logs.html:719
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "Scrapen"
@@ -4748,7 +4739,7 @@ msgid "Screen effect"
 msgstr "Schermeffect"
 
 #: services/js_i18n_strings.py:1161 templates/compare_games.html:192
-#: templates/list_detail.html:99 templates/logs.html:812
+#: templates/list_detail.html:99 templates/logs.html:806
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
 #: templates/psn_trophy_detail.html:329
@@ -4947,7 +4938,7 @@ msgid "Signing in…"
 msgstr "Bezig met inloggen…"
 
 #: services/js_i18n_strings.py:1202 templates/chd_converter.html:234
-#: templates/logs.html:791
+#: templates/logs.html:785
 msgid "Skipped"
 msgstr "Overgeslagen"
 
@@ -5065,7 +5056,7 @@ msgstr "Synchroniseren: {processed} / {total}"
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
 #: templates/dashboard.html:532 templates/duplicate_entries.html:24
-#: templates/list_detail.html:46 templates/logs.html:737
+#: templates/list_detail.html:46 templates/logs.html:731
 #: templates/multi_disc_organizer.html:174 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:71
 #: templates/steam_achievement_game.html:179 templates/versions_review.html:24
@@ -5266,7 +5257,7 @@ msgstr ""
 msgid "Tick at least two games."
 msgstr "Vink ten minste twee games aan."
 
-#: services/js_i18n_strings.py:1260 templates/logs.html:760
+#: services/js_i18n_strings.py:1260 templates/logs.html:754
 msgid "To"
 msgstr "Tot"
 
@@ -5334,7 +5325,7 @@ msgstr ""
 "\n"
 "Velden: {fields}"
 
-#: services/js_i18n_strings.py:1275 templates/logs.html:790
+#: services/js_i18n_strings.py:1275 templates/logs.html:784
 msgid "Updated"
 msgstr "Bijgewerkt"
 
@@ -5859,6 +5850,15 @@ msgstr "Voer je gebruikersnaam en wachtwoord van RetroAchievements in."
 #: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "Log eerst in bij RetroAchievements."
+
+#: services/rom_rename.py:97
+msgid "A folder with the new name already exists"
+msgstr "Er bestaat al een map met de nieuwe naam"
+
+#: services/rom_rename.py:105 services/rom_rename.py:114
+#: services/rom_rename.py:118
+msgid "Failed to rename file"
+msgstr "Bestand hernoemen mislukt"
 
 #: services/rpcs3_compat.py:143
 msgid "RPCS3: Playable"
@@ -6492,7 +6492,7 @@ msgstr ""
 "dit uit na het spelen."
 
 #: templates/achievements_system.html:162 templates/changelog.html:198
-#: templates/logs.html:746 templates/setup.html:363 templates/setup.html:364
+#: templates/logs.html:740 templates/setup.html:363 templates/setup.html:364
 #: templates/setup.html:442 templates/tags.html:607
 msgid "Loading..."
 msgstr "Bezig met laden..."
@@ -6563,7 +6563,7 @@ msgstr "Terug naar de eerste game"
 #: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
-#: templates/logs.html:722 templates/psn_trophies.html:129
+#: templates/logs.html:716 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:117
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
@@ -6736,7 +6736,7 @@ msgstr "Categorie"
 msgid "Rating"
 msgstr "Classificatie"
 
-#: templates/all_games.html:104 templates/logs.html:778
+#: templates/all_games.html:104 templates/logs.html:772
 #: templates/system_games.html:96
 msgid "Source"
 msgstr "Bron"
@@ -7279,7 +7279,7 @@ msgstr "Grootste games"
 
 #: templates/analytics.html:657 templates/game_imports.html:223
 #: templates/game_imports.html:278 templates/game_imports.html:340
-#: templates/game_imports.html:403 templates/logs.html:795
+#: templates/game_imports.html:403 templates/logs.html:789
 msgid "Game"
 msgstr "Game"
 
@@ -7587,7 +7587,7 @@ msgstr "Wachten op start..."
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:809
 #: templates/controllers.html:334 templates/game_detail.html:158
-#: templates/logs.html:750 templates/screenshot_dedup.html:549
+#: templates/logs.html:744 templates/screenshot_dedup.html:549
 #: templates/settings.html:3672 templates/wishlist.html:660
 msgid "Delete"
 msgstr "Verwijderen"
@@ -8000,7 +8000,7 @@ msgstr "Game-imports"
 msgid "Configuration"
 msgstr "Configuratie"
 
-#: templates/base.html:196 templates/logs.html:716
+#: templates/base.html:196 templates/logs.html:710
 msgid "Log Viewer"
 msgstr "Logviewer"
 
@@ -8278,11 +8278,11 @@ msgstr "Snel bewerken"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1062 templates/hltb_review.html:206
+#: templates/base.html:1062 templates/hltb_review.html:204
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeat doorzoeken..."
 
-#: templates/base.html:1093 templates/hltb_review.html:217
+#: templates/base.html:1093 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "Geen speeltijdgegevens"
@@ -10539,11 +10539,11 @@ msgid "Found {n} games"
 msgstr "{n} games gevonden"
 
 #: templates/game_detail.html:5408 templates/game_detail.html:5525
-#: templates/hltb_review.html:218
+#: templates/hltb_review.html:216
 msgid "match"
 msgstr "overeenkomst"
 
-#: templates/game_detail.html:5411 templates/hltb_review.html:216
+#: templates/game_detail.html:5411 templates/hltb_review.html:214
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "via “{term}”"
@@ -11026,33 +11026,33 @@ msgstr ""
 "Voer een bulk-HLTB-opzoeking uit vanuit de ROM Tools Hub om "
 "overeenkomsten hier voor controle in de wachtrij te zetten."
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:195
 msgid "Not listed for this system"
 msgstr "Niet vermeld voor dit systeem"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:196
 msgid "Came out years after this game"
 msgstr "Verscheen jaren na deze game"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:197
 msgid "Saved, but not listed for this system"
 msgstr "Opgeslagen, maar niet vermeld voor dit systeem"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:198
 msgid "Saved, but the title differs"
 msgstr "Opgeslagen, maar de titel verschilt"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:199
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} op een ander platform of jaar"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} al opgeslagen"
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -11061,7 +11061,7 @@ msgstr ""
 "Hiermee wordt de speeltijd gewist van {count} games die er al een hebben."
 " Een bulkopzoeking kan de tijden opnieuw ophalen."
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -11070,89 +11070,89 @@ msgstr ""
 "De overige {count} wachtende overeenkomsten worden verwijderd en die "
 "games behouden wat ze hebben."
 
-#: templates/hltb_review.html:205
+#: templates/hltb_review.html:203
 msgid "Other matches"
 msgstr "Andere overeenkomsten"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:205
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr "HowLongToBeat vindt nu een andere game hiervoor. Kies de juiste:"
 
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:206
 msgid "HowLongToBeat has no other game with this name."
 msgstr "HowLongToBeat heeft geen andere game met deze naam."
 
-#: templates/hltb_review.html:210
+#: templates/hltb_review.html:208
 msgid "Failed to load"
 msgstr "Laden mislukt"
 
-#: templates/hltb_review.html:211
+#: templates/hltb_review.html:209
 msgid "Failed to load pending matches"
 msgstr "Openstaande overeenkomsten laden mislukt"
 
-#: templates/hltb_review.html:212
+#: templates/hltb_review.html:210
 #, python-brace-format
 msgid "{count} pending"
 msgstr "{count} in behandeling"
 
-#: templates/hltb_review.html:213
+#: templates/hltb_review.html:211
 #, python-brace-format
 msgid "{count} alt-title matches"
 msgstr "{count} overeenkomsten via alternatieve titel"
 
-#: templates/hltb_review.html:214
+#: templates/hltb_review.html:212
 #, python-brace-format
 msgid "{count} low-confidence"
 msgstr "{count} met lage zekerheid"
 
-#: templates/hltb_review.html:215
+#: templates/hltb_review.html:213
 #, python-brace-format
 msgid "HLTB didn't find '{title}' but matched via alternate title"
 msgstr ""
 "HLTB vond '{title}' niet, maar vond een overeenkomst via een alternatieve"
 " titel"
 
-#: templates/hltb_review.html:219
+#: templates/hltb_review.html:217
 msgid "Approve"
 msgstr "Goedkeuren"
 
-#: templates/hltb_review.html:220
+#: templates/hltb_review.html:218
 msgid "Reject"
 msgstr "Afwijzen"
 
-#: templates/hltb_review.html:259
+#: templates/hltb_review.html:257
 msgid "No pending matches under this filter."
 msgstr "Geen openstaande matches met dit filter."
 
-#: templates/hltb_review.html:367
+#: templates/hltb_review.html:365
 msgid "Match approved"
 msgstr "Match goedgekeurd"
 
-#: templates/hltb_review.html:369
+#: templates/hltb_review.html:367
 msgid "Failed to approve"
 msgstr "Goedkeuren mislukt"
 
-#: templates/hltb_review.html:372
+#: templates/hltb_review.html:370
 msgid "Approve failed"
 msgstr "Goedkeuren mislukt"
 
-#: templates/hltb_review.html:383
+#: templates/hltb_review.html:381
 msgid "Match rejected"
 msgstr "Match afgewezen"
 
-#: templates/hltb_review.html:385
+#: templates/hltb_review.html:383
 msgid "Failed to reject"
 msgstr "Afwijzen mislukt"
 
-#: templates/hltb_review.html:388
+#: templates/hltb_review.html:386
 msgid "Reject failed"
 msgstr "Afwijzen mislukt"
 
-#: templates/hltb_review.html:396
+#: templates/hltb_review.html:394
 msgid "Approve all visible matches?"
 msgstr "Alle zichtbare matches goedkeuren?"
 
-#: templates/hltb_review.html:397
+#: templates/hltb_review.html:395
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -11161,20 +11161,20 @@ msgstr ""
 "HLTB-matches die op je games worden toegepast: {count}. Dit kan alleen "
 "ongedaan worden gemaakt door op elke game handmatig te wissen."
 
-#: templates/hltb_review.html:407
+#: templates/hltb_review.html:405
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Matches goedgekeurd: {count}"
 
-#: templates/hltb_review.html:410 templates/hltb_review.html:413
+#: templates/hltb_review.html:408 templates/hltb_review.html:411
 msgid "Bulk approve failed"
 msgstr "Alles goedkeuren mislukt"
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:422
 msgid "Reject all visible matches?"
 msgstr "Alle zichtbare matches afwijzen?"
 
-#: templates/hltb_review.html:429
+#: templates/hltb_review.html:427
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -11183,12 +11183,12 @@ msgstr ""
 "HLTB-matches in de wachtrij die worden verwijderd: {count}. Er wordt "
 "niets naar je games geschreven; ze behouden wat ze hebben."
 
-#: templates/hltb_review.html:439
+#: templates/hltb_review.html:437
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Matches afgewezen: {count}"
 
-#: templates/hltb_review.html:442 templates/hltb_review.html:445
+#: templates/hltb_review.html:440 templates/hltb_review.html:443
 msgid "Bulk reject failed"
 msgstr "Alles afwijzen mislukt"
 
@@ -11501,100 +11501,100 @@ msgstr "Voer je wachtwoord in"
 msgid "Login failed"
 msgstr "Inloggen mislukt"
 
-#: templates/logs.html:744
+#: templates/logs.html:738
 msgid "File"
 msgstr "Bestand"
 
-#: templates/logs.html:757
+#: templates/logs.html:751
 msgid "Time"
 msgstr "Tijd"
 
-#: templates/logs.html:766
+#: templates/logs.html:760
 msgid "Level"
 msgstr "Niveau"
 
-#: templates/logs.html:768
+#: templates/logs.html:762
 msgid "DEBUG"
 msgstr "DEBUG"
 
-#: templates/logs.html:769
+#: templates/logs.html:763
 msgid "INFO"
 msgstr "INFO"
 
-#: templates/logs.html:770
+#: templates/logs.html:764
 msgid "WARN"
 msgstr "WAARSCHUWING"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "Errors and critical errors"
 msgstr "Fouten en kritieke fouten"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "ERROR"
 msgstr "FOUT"
 
-#: templates/logs.html:787
+#: templates/logs.html:781
 msgid "Outcome"
 msgstr "Resultaat"
 
-#: templates/logs.html:789
+#: templates/logs.html:783
 msgid "All outcomes"
 msgstr "Alle resultaten"
 
-#: templates/logs.html:793
+#: templates/logs.html:787
 msgid "Has errors"
 msgstr "Met fouten"
 
-#: templates/logs.html:796
+#: templates/logs.html:790
 msgid "Game name..."
 msgstr "Gamenaam..."
 
-#: templates/logs.html:802 templates/reports.html:556
+#: templates/logs.html:796 templates/reports.html:556
 #: templates/settings.html:3667
 msgid "View"
 msgstr "Weergave"
 
-#: templates/logs.html:804
+#: templates/logs.html:798
 msgid "Grouped"
 msgstr "Gegroepeerd"
 
-#: templates/logs.html:805
+#: templates/logs.html:799
 msgid "Flat"
 msgstr "Plat"
 
-#: templates/logs.html:813
+#: templates/logs.html:807
 msgid "Filter log lines..."
 msgstr "Logregels filteren..."
 
-#: templates/logs.html:816
+#: templates/logs.html:810
 msgid "Reset"
 msgstr "Resetten"
 
-#: templates/logs.html:822
+#: templates/logs.html:816
 msgid "Total:"
 msgstr "Totaal:"
 
-#: templates/logs.html:826
+#: templates/logs.html:820
 msgid "Showing:"
 msgstr "Weergegeven:"
 
-#: templates/logs.html:830
+#: templates/logs.html:824
 msgid "INFO:"
 msgstr "INFO:"
 
-#: templates/logs.html:834
+#: templates/logs.html:828
 msgid "WARN:"
 msgstr "WAARSCHUWING:"
 
-#: templates/logs.html:838
+#: templates/logs.html:832
 msgid "ERROR:"
 msgstr "FOUT:"
 
-#: templates/logs.html:842
+#: templates/logs.html:836
 msgid "Sessions:"
 msgstr "Sessies:"
 
-#: templates/logs.html:850
+#: templates/logs.html:844
 msgid "Select a log file to view"
 msgstr "Selecteer een logbestand om te bekijken"
 
@@ -12322,11 +12322,11 @@ msgstr ""
 msgid "Rename ROM File"
 msgstr "ROM-bestand hernoemen"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No Items"
 msgstr "Geen items"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No items with suggested names match your current filters."
 msgstr "Geen items met voorgestelde namen komen overeen met je huidige filters."
 

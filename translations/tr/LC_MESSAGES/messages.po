@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 09:06+0200\n"
+"POT-Creation-Date: 2026-12-14 10:13+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -212,10 +212,10 @@ msgstr "Sistem bulunamadı veya başarım içeren oyunu yok"
 #: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
 #: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
 #: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
-#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
-#: routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
+#: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:93
+#: routes/games_media.py:162 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:283 routes/reports.py:721
+#: routes/reports.py:821 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Oyun bulunamadı"
@@ -641,7 +641,7 @@ msgstr "İstek gövdesi bir JSON nesnesi olmalıdır"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id veya parent_id eksik"
 
-#: routes/bonus_discs.py:335 routes/reports.py:888
+#: routes/bonus_discs.py:335 routes/reports.py:809
 msgid "Missing game_id"
 msgstr "game_id eksik"
 
@@ -1022,20 +1022,26 @@ msgstr ""
 msgid "AI scraper module not available"
 msgstr "Yapay zeka kazıyıcı modülü kullanılamıyor"
 
-#: routes/games_media.py:78
+#: routes/games_media.py:80
 msgid "No filename provided"
 msgstr "Dosya adı sağlanmadı"
 
-#: routes/games_media.py:85 routes/reports.py:747 routes/scrape_logs.py:145
+#: routes/games_media.py:87 routes/reports.py:714 routes/scrape_logs.py:145
 #: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "Geçersiz dosya adı"
 
-#: routes/games_media.py:95
+#: routes/games_media.py:95 routes/reports.py:723 routes/reports.py:823
+msgid "MAME finds a game by its file name, so this file cannot be renamed."
+msgstr ""
+"MAME bir oyunu dosya adından bulur, bu yüzden bu dosyanın adı "
+"değiştirilemez."
+
+#: routes/games_media.py:101
 msgid "ROM file not found on disk"
 msgstr "ROM dosyası diskte bulunamadı"
 
-#: routes/games_media.py:99 routes/reports.py:785 routes/reports.py:915
+#: routes/games_media.py:105 routes/reports.py:752 routes/reports.py:836
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1044,78 +1050,77 @@ msgstr ""
 "adlandırmak o diski bozar. Bunun yerine .cue veya .gdi dosyasını yeniden "
 "adlandırın."
 
-#: routes/games_media.py:114 routes/reports.py:794 routes/reports.py:986
+#: routes/games_media.py:120 routes/reports.py:761 routes/reports.py:907
 msgid "Destination is outside the configured ROM root"
 msgstr "Hedef, yapılandırılmış ROM kök dizininin dışında"
 
-#: routes/games_media.py:118 routes/reports.py:798
+#: routes/games_media.py:124 routes/reports.py:765
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Yeniden adlandırılamıyor: %(reason)s"
 
-#: routes/games_media.py:123 routes/reports.py:804 routes/reports.py:992
+#: routes/games_media.py:129 routes/reports.py:771 routes/reports.py:913
 msgid "A file with that name already exists"
 msgstr "Bu isimde bir dosya zaten mevcut"
 
-#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:862
-#: routes/reports.py:1040
-msgid "Failed to rename file"
-msgstr "Dosya yeniden adlandırılamadı"
+#: routes/games_media.py:132 routes/reports.py:780
+msgid "M3U files must keep the .m3u extension"
+msgstr "M3U dosyaları .m3u uzantısını korumalıdır"
 
-#: routes/games_media.py:157
+#: routes/games_media.py:155
 msgid "No screenshot specified"
 msgstr "Ekran görüntüsü belirtilmedi"
 
-#: routes/games_media.py:160
+#: routes/games_media.py:158
 msgid "Invalid screenshot filename"
 msgstr "Geçersiz ekran görüntüsü dosya adı"
 
-#: routes/games_media.py:170
+#: routes/games_media.py:168
 msgid "Screenshot not found"
 msgstr "Ekran görüntüsü bulunamadı"
 
-#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "Slipcase'in kaydettiği .box.json dosyasını resimleriyle birlikte seçin."
 
-#: routes/games_media.py:221
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr "Bir seferde yalnızca bir .box.json dosyası seçin."
 
-#: routes/games_media.py:222
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr ".box.json dosyası okunamadı."
 
-#: routes/games_media.py:223
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "Bu, RetroDB'nin okuyabileceği bir Slipcase kutu dosyası değil."
 
-#: routes/games_media.py:224
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "Kutu dosyası, RetroDB'nin açmayacağı bir resmi gösteriyor."
 
-#: routes/games_media.py:225
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "Kutu dosyasının ihtiyaç duyduğu bazı resimler seçilmedi: %(names)s"
 
-#: routes/games_media.py:227
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "Bir resim 10 MB'tan büyük."
 
-#: routes/games_media.py:228
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "Bir resim okunabilir bir görüntü değil."
 
-#: routes/games_media.py:230
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "Bu oyunun zaten 3D kutu yüzleri var."
 
-#: routes/games_media.py:231
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "Yüzler kaydedilemedi. Diskte yer olup olmadığını kontrol edin."
 
-#: routes/games_media.py:233 services/js_i18n_strings.py:1229
+#: routes/games_media.py:231 services/js_i18n_strings.py:1229
 msgid "The box file could not be imported."
 msgstr "Kutu dosyası içe aktarılamadı."
 
@@ -1482,80 +1487,66 @@ msgstr "%(name)s sistemi RetroAchievements'ı desteklemiyor"
 msgid "That job is no longer waiting"
 msgstr "Bu iş artık beklemiyor"
 
-#: routes/reports.py:443
+#: routes/reports.py:441
 msgid "Unknown system"
 msgstr "Bilinmeyen sistem"
 
-#: routes/reports.py:464 routes/reports.py:628
+#: routes/reports.py:462 routes/reports.py:626
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "ROM yolu yapılandırılmamış. Ayarlamak için Ayarlar → Yollar bölümüne "
 "gidin."
 
-#: routes/reports.py:621
+#: routes/reports.py:619
 msgid "Missing required parameters"
 msgstr "Gerekli parametreler eksik"
 
-#: routes/reports.py:624 routes/reports.py:634 routes/tools.py:604
+#: routes/reports.py:622 routes/reports.py:632 routes/tools.py:604
 #: routes/tools.py:668 routes/tools.py:715
 msgid "Invalid path"
 msgstr "Geçersiz yol"
 
-#: routes/reports.py:641 routes/reports.py:668
+#: routes/reports.py:639 routes/reports.py:666
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s zaten var. Önce taşıyın veya yeniden adlandırın."
 
-#: routes/reports.py:647
+#: routes/reports.py:645
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Klasör mevcut değil: %(folder_path)s"
 
-#: routes/reports.py:744
+#: routes/reports.py:711
 msgid "Missing game_id or new_name"
 msgstr "game_id veya new_name eksik"
 
-#: routes/reports.py:756 routes/reports.py:902
-msgid "MAME finds a game by its file name, so this file cannot be renamed."
-msgstr ""
-"MAME bir oyunu dosya adından bulur, bu yüzden bu dosyanın adı "
-"değiştirilemez."
-
-#: routes/reports.py:760 routes/reports.py:906
+#: routes/reports.py:727 routes/reports.py:827
 msgid "No ROM path set"
 msgstr "ROM yolu ayarlanmamış"
 
-#: routes/reports.py:766
+#: routes/reports.py:733
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Bu dosya son taramadan sonra yeniden adlandırılmış. Yeniden tarayın, "
 "sonra adlandırın."
 
-#: routes/reports.py:781 routes/reports.py:911
+#: routes/reports.py:748 routes/reports.py:832
 msgid "ROM file not found"
 msgstr "ROM dosyası bulunamadı"
 
-#: routes/reports.py:813
-msgid "M3U files must keep the .m3u extension"
-msgstr "M3U dosyaları .m3u uzantısını korumalıdır"
-
-#: routes/reports.py:829 routes/reports.py:1007
-msgid "A folder with the new name already exists"
-msgstr "Bu yeni isimde bir klasör zaten mevcut"
-
-#: routes/reports.py:919
+#: routes/reports.py:840
 msgid "No scraped title available"
 msgstr "Kazınmış başlık mevcut değil"
 
-#: routes/reports.py:937
+#: routes/reports.py:858
 msgid "Title is empty after sanitization"
 msgstr "Temizleme sonrası başlık boş"
 
-#: routes/reports.py:960
+#: routes/reports.py:881
 msgid "Generated filename contains invalid characters"
 msgstr "Oluşturulan dosya adı geçersiz karakterler içeriyor"
 
-#: routes/reports.py:966
+#: routes/reports.py:887
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -2605,7 +2596,7 @@ msgstr "Kuyruğa eklendi - mevcut işlem tamamlandığında başlayacak"
 msgid "All ROMs accounted for!"
 msgstr "Tüm ROM'lar hesaba katıldı!"
 
-#: services/js_i18n_strings.py:713 templates/logs.html:780
+#: services/js_i18n_strings.py:713 templates/logs.html:774
 msgid "All Sources"
 msgstr "Tüm Kaynaklar"
 
@@ -3218,7 +3209,7 @@ msgstr "Tamamlandı"
 msgid "Done."
 msgstr "Bitti."
 
-#: services/js_i18n_strings.py:846 templates/logs.html:749
+#: services/js_i18n_strings.py:846 templates/logs.html:743
 #: templates/settings.html:3670
 msgid "Download"
 msgstr "İndir"
@@ -3393,7 +3384,7 @@ msgid "Error loading log file"
 msgstr "Günlük dosyası yüklenirken hata"
 
 #: services/js_i18n_strings.py:878 templates/game_detail.html:5484
-#: templates/hltb_review.html:209
+#: templates/hltb_review.html:207
 msgid "Error looking up HLTB"
 msgstr "HLTB aranırken hata"
 
@@ -3437,7 +3428,7 @@ msgstr "Özel"
 #: services/js_i18n_strings.py:887 templates/archive_scanner.html:786
 #: templates/chd_converter.html:235 templates/game_imports.html:692
 #: templates/game_imports.html:755 templates/game_imports.html:961
-#: templates/logs.html:792 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:509
 msgid "Failed"
 msgstr "Başarısız"
@@ -3598,7 +3589,7 @@ msgstr "Arama kutusuna odaklan"
 msgid "Found, but there was nothing new to add"
 msgstr "Bulundu, ancak eklenecek yeni bir şey yoktu"
 
-#: services/js_i18n_strings.py:921 templates/logs.html:758
+#: services/js_i18n_strings.py:921 templates/logs.html:752
 msgid "From"
 msgstr "Başlangıç"
 
@@ -3749,7 +3740,7 @@ msgstr "RetroAchievements var"
 msgid "Has {count} bonus discs"
 msgstr "{count} bonus diski var"
 
-#: services/js_i18n_strings.py:956 templates/logs.html:734
+#: services/js_i18n_strings.py:956 templates/logs.html:728
 msgid "Image Resize"
 msgstr "Resim Boyutlandırma"
 
@@ -4411,7 +4402,7 @@ msgstr "ROM Dosyaları"
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
-#: templates/duplicate_finder.html:163 templates/logs.html:728
+#: templates/duplicate_finder.html:163 templates/logs.html:722
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:120
 #: templates/rom_tools_hub.html:114 templates/rom_tools_settings.html:187
 #: templates/screenshot_dedup.html:240 templates/screenshot_review.html:56
@@ -4525,7 +4516,7 @@ msgstr "Kuyruğu yeniden sırala"
 msgid "Replace the 3D box?"
 msgstr "3D kutu değiştirilsin mi?"
 
-#: services/js_i18n_strings.py:1121 templates/logs.html:731
+#: services/js_i18n_strings.py:1121 templates/logs.html:725
 msgid "Reports"
 msgstr "Raporlar"
 
@@ -4706,7 +4697,7 @@ msgstr "Kazındı 0/{total} - %0"
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "Kazındı {processed} / {total} - %{percent}"
 
-#: services/js_i18n_strings.py:1159 templates/logs.html:725
+#: services/js_i18n_strings.py:1159 templates/logs.html:719
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "Kazınıyor"
@@ -4716,7 +4707,7 @@ msgid "Screen effect"
 msgstr "Ekran efekti"
 
 #: services/js_i18n_strings.py:1161 templates/compare_games.html:192
-#: templates/list_detail.html:99 templates/logs.html:812
+#: templates/list_detail.html:99 templates/logs.html:806
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
 #: templates/psn_trophy_detail.html:329
@@ -4915,7 +4906,7 @@ msgid "Signing in…"
 msgstr "Giriş yapılıyor…"
 
 #: services/js_i18n_strings.py:1202 templates/chd_converter.html:234
-#: templates/logs.html:791
+#: templates/logs.html:785
 msgid "Skipped"
 msgstr "Atlandı"
 
@@ -5033,7 +5024,7 @@ msgstr "Senkronize ediliyor: {processed} / {total}"
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
 #: templates/dashboard.html:532 templates/duplicate_entries.html:24
-#: templates/list_detail.html:46 templates/logs.html:737
+#: templates/list_detail.html:46 templates/logs.html:731
 #: templates/multi_disc_organizer.html:174 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:71
 #: templates/steam_achievement_game.html:179 templates/versions_review.html:24
@@ -5236,7 +5227,7 @@ msgstr ""
 msgid "Tick at least two games."
 msgstr "En az iki oyunu işaretleyin."
 
-#: services/js_i18n_strings.py:1260 templates/logs.html:760
+#: services/js_i18n_strings.py:1260 templates/logs.html:754
 msgid "To"
 msgstr "Bitiş"
 
@@ -5304,7 +5295,7 @@ msgstr ""
 "\n"
 "Alanlar: {fields}"
 
-#: services/js_i18n_strings.py:1275 templates/logs.html:790
+#: services/js_i18n_strings.py:1275 templates/logs.html:784
 msgid "Updated"
 msgstr "Güncellendi"
 
@@ -5831,6 +5822,15 @@ msgstr "RetroAchievements kullanıcı adınızı ve şifrenizi girin."
 #: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "Önce RetroAchievements'a giriş yapın."
+
+#: services/rom_rename.py:97
+msgid "A folder with the new name already exists"
+msgstr "Bu yeni isimde bir klasör zaten mevcut"
+
+#: services/rom_rename.py:105 services/rom_rename.py:114
+#: services/rom_rename.py:118
+msgid "Failed to rename file"
+msgstr "Dosya yeniden adlandırılamadı"
 
 #: services/rpcs3_compat.py:143
 msgid "RPCS3: Playable"
@@ -6464,7 +6464,7 @@ msgstr ""
 "sonra çalıştırın."
 
 #: templates/achievements_system.html:162 templates/changelog.html:198
-#: templates/logs.html:746 templates/setup.html:363 templates/setup.html:364
+#: templates/logs.html:740 templates/setup.html:363 templates/setup.html:364
 #: templates/setup.html:442 templates/tags.html:607
 msgid "Loading..."
 msgstr "Yükleniyor..."
@@ -6535,7 +6535,7 @@ msgstr "İlk oyuna dön"
 #: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
-#: templates/logs.html:722 templates/psn_trophies.html:129
+#: templates/logs.html:716 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:117
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
@@ -6708,7 +6708,7 @@ msgstr "Kategori"
 msgid "Rating"
 msgstr "Derecelendirme"
 
-#: templates/all_games.html:104 templates/logs.html:778
+#: templates/all_games.html:104 templates/logs.html:772
 #: templates/system_games.html:96
 msgid "Source"
 msgstr "Kaynak"
@@ -7249,7 +7249,7 @@ msgstr "En Büyük Oyunlar"
 
 #: templates/analytics.html:657 templates/game_imports.html:223
 #: templates/game_imports.html:278 templates/game_imports.html:340
-#: templates/game_imports.html:403 templates/logs.html:795
+#: templates/game_imports.html:403 templates/logs.html:789
 msgid "Game"
 msgstr "Oyun"
 
@@ -7557,7 +7557,7 @@ msgstr "Başlaması bekleniyor..."
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:809
 #: templates/controllers.html:334 templates/game_detail.html:158
-#: templates/logs.html:750 templates/screenshot_dedup.html:549
+#: templates/logs.html:744 templates/screenshot_dedup.html:549
 #: templates/settings.html:3672 templates/wishlist.html:660
 msgid "Delete"
 msgstr "Sil"
@@ -7970,7 +7970,7 @@ msgstr "Oyun İçe Aktarmaları"
 msgid "Configuration"
 msgstr "Yapılandırma"
 
-#: templates/base.html:196 templates/logs.html:716
+#: templates/base.html:196 templates/logs.html:710
 msgid "Log Viewer"
 msgstr "Günlük Görüntüleyici"
 
@@ -8246,11 +8246,11 @@ msgstr "Hızlı düzenle"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1062 templates/hltb_review.html:206
+#: templates/base.html:1062 templates/hltb_review.html:204
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeat'te aranıyor..."
 
-#: templates/base.html:1093 templates/hltb_review.html:217
+#: templates/base.html:1093 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "Oynama süresi verisi yok"
@@ -10493,11 +10493,11 @@ msgid "Found {n} games"
 msgstr "{n} oyun bulundu"
 
 #: templates/game_detail.html:5408 templates/game_detail.html:5525
-#: templates/hltb_review.html:218
+#: templates/hltb_review.html:216
 msgid "match"
 msgstr "eşleşme"
 
-#: templates/game_detail.html:5411 templates/hltb_review.html:216
+#: templates/game_detail.html:5411 templates/hltb_review.html:214
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "“{term}” ile"
@@ -10979,33 +10979,33 @@ msgstr ""
 "Burada incelenmek üzere eşleşmeleri kuyruğa almak için ROM Araçları "
 "Merkezi'nden toplu HLTB araması çalıştırın."
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:195
 msgid "Not listed for this system"
 msgstr "Bu sistem için listelenmemiş"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:196
 msgid "Came out years after this game"
 msgstr "Bu oyundan yıllar sonra çıkmış"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:197
 msgid "Saved, but not listed for this system"
 msgstr "Kayıtlı, ama bu sistem için listelenmemiş"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:198
 msgid "Saved, but the title differs"
 msgstr "Kayıtlı, ama başlık farklı"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:199
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "{count} tanesi başka platformda veya yılda"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count} tanesi zaten kayıtlı"
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
@@ -11014,7 +11014,7 @@ msgstr ""
 "Bu işlem, süresi olan {count} oyunun oynama süresini silecek. Toplu arama"
 " süreleri yeniden getirebilir."
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
@@ -11023,89 +11023,89 @@ msgstr ""
 "Sıradaki diğer {count} eşleşme çıkarılır ve bu oyunlar mevcut bilgilerini"
 " korur."
 
-#: templates/hltb_review.html:205
+#: templates/hltb_review.html:203
 msgid "Other matches"
 msgstr "Diğer eşleşmeler"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:205
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr ""
 "HowLongToBeat artık bu oyun için başka bir oyun buluyor. Lütfen doğru "
 "olanı seçin:"
 
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:206
 msgid "HowLongToBeat has no other game with this name."
 msgstr "HowLongToBeat’te bu adı taşıyan başka oyun yok."
 
-#: templates/hltb_review.html:210
+#: templates/hltb_review.html:208
 msgid "Failed to load"
 msgstr "Yüklenemedi"
 
-#: templates/hltb_review.html:211
+#: templates/hltb_review.html:209
 msgid "Failed to load pending matches"
 msgstr "Bekleyen eşleşmeler yüklenemedi"
 
-#: templates/hltb_review.html:212
+#: templates/hltb_review.html:210
 #, python-brace-format
 msgid "{count} pending"
 msgstr "{count} bekliyor"
 
-#: templates/hltb_review.html:213
+#: templates/hltb_review.html:211
 #, python-brace-format
 msgid "{count} alt-title matches"
 msgstr "{count} alternatif başlık eşleşmesi"
 
-#: templates/hltb_review.html:214
+#: templates/hltb_review.html:212
 #, python-brace-format
 msgid "{count} low-confidence"
 msgstr "{count} düşük güvenli"
 
-#: templates/hltb_review.html:215
+#: templates/hltb_review.html:213
 #, python-brace-format
 msgid "HLTB didn't find '{title}' but matched via alternate title"
 msgstr "HLTB '{title}' başlığını bulamadı ama alternatif başlıkla eşleştirdi"
 
-#: templates/hltb_review.html:219
+#: templates/hltb_review.html:217
 msgid "Approve"
 msgstr "Onayla"
 
-#: templates/hltb_review.html:220
+#: templates/hltb_review.html:218
 msgid "Reject"
 msgstr "Reddet"
 
-#: templates/hltb_review.html:259
+#: templates/hltb_review.html:257
 msgid "No pending matches under this filter."
 msgstr "Bu filtrede bekleyen eşleşme yok."
 
-#: templates/hltb_review.html:367
+#: templates/hltb_review.html:365
 msgid "Match approved"
 msgstr "Eşleşme onaylandı"
 
-#: templates/hltb_review.html:369
+#: templates/hltb_review.html:367
 msgid "Failed to approve"
 msgstr "Onaylanamadı"
 
-#: templates/hltb_review.html:372
+#: templates/hltb_review.html:370
 msgid "Approve failed"
 msgstr "Onaylama başarısız"
 
-#: templates/hltb_review.html:383
+#: templates/hltb_review.html:381
 msgid "Match rejected"
 msgstr "Eşleşme reddedildi"
 
-#: templates/hltb_review.html:385
+#: templates/hltb_review.html:383
 msgid "Failed to reject"
 msgstr "Reddedilemedi"
 
-#: templates/hltb_review.html:388
+#: templates/hltb_review.html:386
 msgid "Reject failed"
 msgstr "Reddetme başarısız"
 
-#: templates/hltb_review.html:396
+#: templates/hltb_review.html:394
 msgid "Approve all visible matches?"
 msgstr "Görünen tüm eşleşmeler onaylansın mı?"
 
-#: templates/hltb_review.html:397
+#: templates/hltb_review.html:395
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
@@ -11114,20 +11114,20 @@ msgstr ""
 "Oyunlarınıza uygulanacak bekleyen HLTB eşleşmeleri: {count}. Her oyunda "
 "elle Temizle yapmadan geri alınamaz."
 
-#: templates/hltb_review.html:407
+#: templates/hltb_review.html:405
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "Onaylanan eşleşmeler: {count}"
 
-#: templates/hltb_review.html:410 templates/hltb_review.html:413
+#: templates/hltb_review.html:408 templates/hltb_review.html:411
 msgid "Bulk approve failed"
 msgstr "Toplu onaylama başarısız"
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:422
 msgid "Reject all visible matches?"
 msgstr "Görünen tüm eşleşmeler reddedilsin mi?"
 
-#: templates/hltb_review.html:429
+#: templates/hltb_review.html:427
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
@@ -11136,12 +11136,12 @@ msgstr ""
 "Bırakılacak sıradaki HLTB eşleşmeleri: {count}. Oyunlarınıza hiçbir şey "
 "yazılmaz; mevcut bilgileri kalır."
 
-#: templates/hltb_review.html:439
+#: templates/hltb_review.html:437
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "Reddedilen eşleşmeler: {count}"
 
-#: templates/hltb_review.html:442 templates/hltb_review.html:445
+#: templates/hltb_review.html:440 templates/hltb_review.html:443
 msgid "Bulk reject failed"
 msgstr "Toplu reddetme başarısız"
 
@@ -11452,100 +11452,100 @@ msgstr "Şifrenizi girin"
 msgid "Login failed"
 msgstr "Giriş başarısız"
 
-#: templates/logs.html:744
+#: templates/logs.html:738
 msgid "File"
 msgstr "Dosya"
 
-#: templates/logs.html:757
+#: templates/logs.html:751
 msgid "Time"
 msgstr "Saat"
 
-#: templates/logs.html:766
+#: templates/logs.html:760
 msgid "Level"
 msgstr "Seviye"
 
-#: templates/logs.html:768
+#: templates/logs.html:762
 msgid "DEBUG"
 msgstr "DEBUG"
 
-#: templates/logs.html:769
+#: templates/logs.html:763
 msgid "INFO"
 msgstr "BİLGİ"
 
-#: templates/logs.html:770
+#: templates/logs.html:764
 msgid "WARN"
 msgstr "UYARI"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "Errors and critical errors"
 msgstr "Hatalar ve kritik hatalar"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "ERROR"
 msgstr "HATA"
 
-#: templates/logs.html:787
+#: templates/logs.html:781
 msgid "Outcome"
 msgstr "Sonuç"
 
-#: templates/logs.html:789
+#: templates/logs.html:783
 msgid "All outcomes"
 msgstr "Tüm sonuçlar"
 
-#: templates/logs.html:793
+#: templates/logs.html:787
 msgid "Has errors"
 msgstr "Hata içeren"
 
-#: templates/logs.html:796
+#: templates/logs.html:790
 msgid "Game name..."
 msgstr "Oyun adı..."
 
-#: templates/logs.html:802 templates/reports.html:556
+#: templates/logs.html:796 templates/reports.html:556
 #: templates/settings.html:3667
 msgid "View"
 msgstr "Görüntüle"
 
-#: templates/logs.html:804
+#: templates/logs.html:798
 msgid "Grouped"
 msgstr "Gruplandı"
 
-#: templates/logs.html:805
+#: templates/logs.html:799
 msgid "Flat"
 msgstr "Düz"
 
-#: templates/logs.html:813
+#: templates/logs.html:807
 msgid "Filter log lines..."
 msgstr "Günlük satırlarını filtrele..."
 
-#: templates/logs.html:816
+#: templates/logs.html:810
 msgid "Reset"
 msgstr "Sıfırla"
 
-#: templates/logs.html:822
+#: templates/logs.html:816
 msgid "Total:"
 msgstr "Toplam:"
 
-#: templates/logs.html:826
+#: templates/logs.html:820
 msgid "Showing:"
 msgstr "Gösterilen:"
 
-#: templates/logs.html:830
+#: templates/logs.html:824
 msgid "INFO:"
 msgstr "BİLGİ:"
 
-#: templates/logs.html:834
+#: templates/logs.html:828
 msgid "WARN:"
 msgstr "UYARI:"
 
-#: templates/logs.html:838
+#: templates/logs.html:832
 msgid "ERROR:"
 msgstr "HATA:"
 
-#: templates/logs.html:842
+#: templates/logs.html:836
 msgid "Sessions:"
 msgstr "Oturumlar:"
 
-#: templates/logs.html:850
+#: templates/logs.html:844
 msgid "Select a log file to view"
 msgstr "Görüntülemek için bir günlük dosyası seçin"
 
@@ -12266,11 +12266,11 @@ msgstr ""
 msgid "Rename ROM File"
 msgstr "ROM Dosyasını Yeniden Adlandır"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No Items"
 msgstr "Öğe Yok"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No items with suggested names match your current filters."
 msgstr "Önerilen adı olan hiçbir öğe mevcut filtrelerinizle eşleşmiyor."
 

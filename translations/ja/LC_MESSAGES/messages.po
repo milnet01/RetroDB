@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-14 09:06+0200\n"
+"POT-Creation-Date: 2026-12-14 10:13+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -206,10 +206,10 @@ msgstr "システムが見つからないか、実績対応ゲームがありま
 #: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
 #: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
 #: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
-#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
-#: routes/games_media.py:164 routes/games_media.py:229
-#: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
+#: routes/games_ai.py:43 routes/games_media.py:42 routes/games_media.py:93
+#: routes/games_media.py:162 routes/games_media.py:227
+#: routes/games_media.py:260 routes/launch.py:283 routes/reports.py:721
+#: routes/reports.py:821 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "ゲームが見つかりません"
@@ -631,7 +631,7 @@ msgstr "リクエスト本文はJSONオブジェクトである必要があり�
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_idまたはparent_idがありません"
 
-#: routes/bonus_discs.py:335 routes/reports.py:888
+#: routes/bonus_discs.py:335 routes/reports.py:809
 msgid "Missing game_id"
 msgstr "game_idがありません"
 
@@ -998,20 +998,24 @@ msgstr "AIからデータが返されませんでした。API キーとプロバ
 msgid "AI scraper module not available"
 msgstr "AIスクレイパーモジュールが利用できません"
 
-#: routes/games_media.py:78
+#: routes/games_media.py:80
 msgid "No filename provided"
 msgstr "ファイル名が指定されていません"
 
-#: routes/games_media.py:85 routes/reports.py:747 routes/scrape_logs.py:145
+#: routes/games_media.py:87 routes/reports.py:714 routes/scrape_logs.py:145
 #: routes/scrape_logs.py:174 routes/scrape_logs.py:227 routes/settings.py:375
 msgid "Invalid filename"
 msgstr "ファイル名が無効です"
 
-#: routes/games_media.py:95
+#: routes/games_media.py:95 routes/reports.py:723 routes/reports.py:823
+msgid "MAME finds a game by its file name, so this file cannot be renamed."
+msgstr "MAMEはファイル名でゲームを見つけるため、このファイルの名前は変更できません。"
+
+#: routes/games_media.py:101
 msgid "ROM file not found on disk"
 msgstr "ディスク上にROMファイルが見つかりません"
 
-#: routes/games_media.py:99 routes/reports.py:785 routes/reports.py:915
+#: routes/games_media.py:105 routes/reports.py:752 routes/reports.py:836
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1019,78 +1023,77 @@ msgstr ""
 "このトラックは .cue または .gdi ファイルで指定されているため、名前を変更するとそのディスクが壊れてしまいます。代わりに .cue "
 "または .gdi ファイルの名前を変更してください。"
 
-#: routes/games_media.py:114 routes/reports.py:794 routes/reports.py:986
+#: routes/games_media.py:120 routes/reports.py:761 routes/reports.py:907
 msgid "Destination is outside the configured ROM root"
 msgstr "保存先が設定済みのROMルートの外にあります"
 
-#: routes/games_media.py:118 routes/reports.py:798
+#: routes/games_media.py:124 routes/reports.py:765
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "名前を変更できません: %(reason)s"
 
-#: routes/games_media.py:123 routes/reports.py:804 routes/reports.py:992
+#: routes/games_media.py:129 routes/reports.py:771 routes/reports.py:913
 msgid "A file with that name already exists"
 msgstr "その名前のファイルはすでに存在します"
 
-#: routes/games_media.py:130 routes/games_media.py:139 routes/reports.py:862
-#: routes/reports.py:1040
-msgid "Failed to rename file"
-msgstr "ファイル名の変更に失敗しました"
+#: routes/games_media.py:132 routes/reports.py:780
+msgid "M3U files must keep the .m3u extension"
+msgstr "M3Uファイルは.m3u拡張子を保持する必要があります"
 
-#: routes/games_media.py:157
+#: routes/games_media.py:155
 msgid "No screenshot specified"
 msgstr "スクリーンショットが指定されていません"
 
-#: routes/games_media.py:160
+#: routes/games_media.py:158
 msgid "Invalid screenshot filename"
 msgstr "スクリーンショットのファイル名が無効です"
 
-#: routes/games_media.py:170
+#: routes/games_media.py:168
 msgid "Screenshot not found"
 msgstr "スクリーンショットが見つかりません"
 
-#: routes/games_media.py:220 templates/_modals/edit_modal.html:394
+#: routes/games_media.py:218 templates/_modals/edit_modal.html:394
 msgid "Pick the .box.json file Slipcase saved, together with its pictures."
 msgstr "Slipcase が保存した .box.json ファイルを、その画像と一緒に選んでください。"
 
-#: routes/games_media.py:221
+#: routes/games_media.py:219
 msgid "Pick only one .box.json file at a time."
 msgstr ".box.json ファイルは一度に 1 つだけ選んでください。"
 
-#: routes/games_media.py:222
+#: routes/games_media.py:220
 msgid "The .box.json file could not be read."
 msgstr ".box.json ファイルを読み込めませんでした。"
 
-#: routes/games_media.py:223
+#: routes/games_media.py:221
 msgid "This is not a Slipcase box file RetroDB can read."
 msgstr "RetroDB が読み込める Slipcase のボックスファイルではありません。"
 
-#: routes/games_media.py:224
+#: routes/games_media.py:222
 msgid "The box file names a picture RetroDB will not open."
 msgstr "ボックスファイルが、RetroDB が開かない画像を指定しています。"
 
-#: routes/games_media.py:225
+#: routes/games_media.py:223
 #, python-format
 msgid "Some pictures the box file needs were not picked: %(names)s"
 msgstr "ボックスファイルに必要な画像の一部が選ばれていません: %(names)s"
 
-#: routes/games_media.py:227
+#: routes/games_media.py:225
 msgid "A picture is larger than 10 MB."
 msgstr "10 MB を超える画像があります。"
 
-#: routes/games_media.py:228
+#: routes/games_media.py:226
 msgid "A picture is not a readable image."
 msgstr "読み込めない画像があります。"
 
-#: routes/games_media.py:230
+#: routes/games_media.py:228
 msgid "This game already has 3D box faces."
 msgstr "このゲームにはすでに 3D ボックスの面があります。"
 
-#: routes/games_media.py:231
+#: routes/games_media.py:229
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "面を保存できませんでした。ディスクに空きがあるか確認してください。"
 
-#: routes/games_media.py:233 services/js_i18n_strings.py:1229
+#: routes/games_media.py:231 services/js_i18n_strings.py:1229
 msgid "The box file could not be imported."
 msgstr "ボックスファイルをインポートできませんでした。"
 
@@ -1443,74 +1446,62 @@ msgstr "システム%(name)sはRetroAchievementsに対応していません"
 msgid "That job is no longer waiting"
 msgstr "このジョブはすでに待機していません"
 
-#: routes/reports.py:443
+#: routes/reports.py:441
 msgid "Unknown system"
 msgstr "不明なシステムです"
 
-#: routes/reports.py:464 routes/reports.py:628
+#: routes/reports.py:462 routes/reports.py:626
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "ROMパスが設定されていません。「設定」→「パス」で設定してください。"
 
-#: routes/reports.py:621
+#: routes/reports.py:619
 msgid "Missing required parameters"
 msgstr "必須パラメーターがありません"
 
-#: routes/reports.py:624 routes/reports.py:634 routes/tools.py:604
+#: routes/reports.py:622 routes/reports.py:632 routes/tools.py:604
 #: routes/tools.py:668 routes/tools.py:715
 msgid "Invalid path"
 msgstr "パスが無効です"
 
-#: routes/reports.py:641 routes/reports.py:668
+#: routes/reports.py:639 routes/reports.py:666
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s はすでに存在します。先に移動するか名前を変更してください。"
 
-#: routes/reports.py:647
+#: routes/reports.py:645
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "フォルダーが存在しません: %(folder_path)s"
 
-#: routes/reports.py:744
+#: routes/reports.py:711
 msgid "Missing game_id or new_name"
 msgstr "game_idまたはnew_nameがありません"
 
-#: routes/reports.py:756 routes/reports.py:902
-msgid "MAME finds a game by its file name, so this file cannot be renamed."
-msgstr "MAMEはファイル名でゲームを見つけるため、このファイルの名前は変更できません。"
-
-#: routes/reports.py:760 routes/reports.py:906
+#: routes/reports.py:727 routes/reports.py:827
 msgid "No ROM path set"
 msgstr "ROMパスが設定されていません"
 
-#: routes/reports.py:766
+#: routes/reports.py:733
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "このファイルは前回のスキャン後に名前が変更されました。もう一度スキャンしてから名前を変更してください。"
 
-#: routes/reports.py:781 routes/reports.py:911
+#: routes/reports.py:748 routes/reports.py:832
 msgid "ROM file not found"
 msgstr "ROMファイルが見つかりません"
 
-#: routes/reports.py:813
-msgid "M3U files must keep the .m3u extension"
-msgstr "M3Uファイルは.m3u拡張子を保持する必要があります"
-
-#: routes/reports.py:829 routes/reports.py:1007
-msgid "A folder with the new name already exists"
-msgstr "その新しい名前のフォルダーはすでに存在します"
-
-#: routes/reports.py:919
+#: routes/reports.py:840
 msgid "No scraped title available"
 msgstr "スクレイピングされたタイトルがありません"
 
-#: routes/reports.py:937
+#: routes/reports.py:858
 msgid "Title is empty after sanitization"
 msgstr "サニタイズ後にタイトルが空になりました"
 
-#: routes/reports.py:960
+#: routes/reports.py:881
 msgid "Generated filename contains invalid characters"
 msgstr "生成されたファイル名に無効な文字が含まれています"
 
-#: routes/reports.py:966
+#: routes/reports.py:887
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -2544,7 +2535,7 @@ msgstr "キューに追加しました - 現在の操作が完了すると開始
 msgid "All ROMs accounted for!"
 msgstr "すべてのROMが揃っています！"
 
-#: services/js_i18n_strings.py:713 templates/logs.html:780
+#: services/js_i18n_strings.py:713 templates/logs.html:774
 msgid "All Sources"
 msgstr "すべてのソース"
 
@@ -3147,7 +3138,7 @@ msgstr "完了"
 msgid "Done."
 msgstr "完了。"
 
-#: services/js_i18n_strings.py:846 templates/logs.html:749
+#: services/js_i18n_strings.py:846 templates/logs.html:743
 #: templates/settings.html:3670
 msgid "Download"
 msgstr "ダウンロード"
@@ -3322,7 +3313,7 @@ msgid "Error loading log file"
 msgstr "ログファイルの読み込みエラー"
 
 #: services/js_i18n_strings.py:878 templates/game_detail.html:5484
-#: templates/hltb_review.html:209
+#: templates/hltb_review.html:207
 msgid "Error looking up HLTB"
 msgstr "HLTBの検索中にエラーが発生しました"
 
@@ -3366,7 +3357,7 @@ msgstr "独占"
 #: services/js_i18n_strings.py:887 templates/archive_scanner.html:786
 #: templates/chd_converter.html:235 templates/game_imports.html:692
 #: templates/game_imports.html:755 templates/game_imports.html:961
-#: templates/logs.html:792 templates/reports.html:514
+#: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:509
 msgid "Failed"
 msgstr "失敗"
@@ -3521,7 +3512,7 @@ msgstr "検索ボックスにフォーカス"
 msgid "Found, but there was nothing new to add"
 msgstr "見つかりましたが、追加できる新しい情報はありませんでした"
 
-#: services/js_i18n_strings.py:921 templates/logs.html:758
+#: services/js_i18n_strings.py:921 templates/logs.html:752
 msgid "From"
 msgstr "開始"
 
@@ -3670,7 +3661,7 @@ msgstr "RetroAchievementsあり"
 msgid "Has {count} bonus discs"
 msgstr "ボーナスディスクが{count}枚あります"
 
-#: services/js_i18n_strings.py:956 templates/logs.html:734
+#: services/js_i18n_strings.py:956 templates/logs.html:728
 msgid "Image Resize"
 msgstr "画像リサイズ"
 
@@ -4314,7 +4305,7 @@ msgstr "ROMファイル"
 #: templates/ai_fill_bulk.html:49 templates/archive_scanner.html:561
 #: templates/base.html:179 templates/chd_converter.html:65
 #: templates/chd_verify.html:81 templates/duplicate_entries.html:10
-#: templates/duplicate_finder.html:163 templates/logs.html:728
+#: templates/duplicate_finder.html:163 templates/logs.html:722
 #: templates/mame_names.html:26 templates/multi_disc_organizer.html:120
 #: templates/rom_tools_hub.html:114 templates/rom_tools_settings.html:187
 #: templates/screenshot_dedup.html:240 templates/screenshot_review.html:56
@@ -4428,7 +4419,7 @@ msgstr "キューを並べ替え"
 msgid "Replace the 3D box?"
 msgstr "3D ボックスを置き換えますか？"
 
-#: services/js_i18n_strings.py:1121 templates/logs.html:731
+#: services/js_i18n_strings.py:1121 templates/logs.html:725
 msgid "Reports"
 msgstr "レポート"
 
@@ -4601,7 +4592,7 @@ msgstr "取得済み 0/{total} - 0%"
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "取得済み {processed} / {total} - {percent}%"
 
-#: services/js_i18n_strings.py:1159 templates/logs.html:725
+#: services/js_i18n_strings.py:1159 templates/logs.html:719
 #: templates/wishlist.html:507
 msgid "Scraping"
 msgstr "取得"
@@ -4611,7 +4602,7 @@ msgid "Screen effect"
 msgstr "画面エフェクト"
 
 #: services/js_i18n_strings.py:1161 templates/compare_games.html:192
-#: templates/list_detail.html:99 templates/logs.html:812
+#: templates/list_detail.html:99 templates/logs.html:806
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
 #: templates/psn_trophy_detail.html:329
@@ -4804,7 +4795,7 @@ msgid "Signing in…"
 msgstr "サインインしています…"
 
 #: services/js_i18n_strings.py:1202 templates/chd_converter.html:234
-#: templates/logs.html:791
+#: templates/logs.html:785
 msgid "Skipped"
 msgstr "スキップ"
 
@@ -4918,7 +4909,7 @@ msgstr "同期中: {processed} / {total}"
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
 #: templates/dashboard.html:532 templates/duplicate_entries.html:24
-#: templates/list_detail.html:46 templates/logs.html:737
+#: templates/list_detail.html:46 templates/logs.html:731
 #: templates/multi_disc_organizer.html:174 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:71
 #: templates/steam_achievement_game.html:179 templates/versions_review.html:24
@@ -5092,7 +5083,7 @@ msgstr "設定されたAIプロバイダーを使用して、すべてのシス�
 msgid "Tick at least two games."
 msgstr "ゲームを2つ以上チェックしてください。"
 
-#: services/js_i18n_strings.py:1260 templates/logs.html:760
+#: services/js_i18n_strings.py:1260 templates/logs.html:754
 msgid "To"
 msgstr "終了"
 
@@ -5160,7 +5151,7 @@ msgstr ""
 "\n"
 "フィールド: {fields}"
 
-#: services/js_i18n_strings.py:1275 templates/logs.html:790
+#: services/js_i18n_strings.py:1275 templates/logs.html:784
 msgid "Updated"
 msgstr "更新済み"
 
@@ -5671,6 +5662,15 @@ msgstr "RetroAchievements のユーザー名とパスワードを入力してく
 #: services/ra_sign_in.py:102
 msgid "Sign in to RetroAchievements first."
 msgstr "先に RetroAchievements にサインインしてください。"
+
+#: services/rom_rename.py:97
+msgid "A folder with the new name already exists"
+msgstr "その新しい名前のフォルダーはすでに存在します"
+
+#: services/rom_rename.py:105 services/rom_rename.py:114
+#: services/rom_rename.py:118
+msgid "Failed to rename file"
+msgstr "ファイル名の変更に失敗しました"
 
 #: services/rpcs3_compat.py:143
 msgid "RPCS3: Playable"
@@ -6268,7 +6268,7 @@ msgid ""
 msgstr "%(system)sのゲームで獲得した実績をダウンロードします。プレイ後に実行してください。"
 
 #: templates/achievements_system.html:162 templates/changelog.html:198
-#: templates/logs.html:746 templates/setup.html:363 templates/setup.html:364
+#: templates/logs.html:740 templates/setup.html:363 templates/setup.html:364
 #: templates/setup.html:442 templates/tags.html:607
 msgid "Loading..."
 msgstr "読み込んでいます..."
@@ -6335,7 +6335,7 @@ msgstr "最初のゲームに戻る"
 #: templates/achievements_system.html:218 templates/all_games.html:125
 #: templates/game_imports.html:330 templates/game_imports.html:393
 #: templates/hltb_review.html:32 templates/local_trophies.html:102
-#: templates/logs.html:722 templates/psn_trophies.html:129
+#: templates/logs.html:716 templates/psn_trophies.html:129
 #: templates/psn_trophies.html:163 templates/psn_trophies.html:181
 #: templates/steam_achievements.html:93 templates/system_games.html:117
 #: templates/wishlist.html:26 templates/xbox_achievements.html:93
@@ -6496,7 +6496,7 @@ msgstr "カテゴリ"
 msgid "Rating"
 msgstr "レーティング"
 
-#: templates/all_games.html:104 templates/logs.html:778
+#: templates/all_games.html:104 templates/logs.html:772
 #: templates/system_games.html:96
 msgid "Source"
 msgstr "ソース"
@@ -7033,7 +7033,7 @@ msgstr "最大のゲーム"
 
 #: templates/analytics.html:657 templates/game_imports.html:223
 #: templates/game_imports.html:278 templates/game_imports.html:340
-#: templates/game_imports.html:403 templates/logs.html:795
+#: templates/game_imports.html:403 templates/logs.html:789
 msgid "Game"
 msgstr "ゲーム"
 
@@ -7339,7 +7339,7 @@ msgstr "開始を待っています..."
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:809
 #: templates/controllers.html:334 templates/game_detail.html:158
-#: templates/logs.html:750 templates/screenshot_dedup.html:549
+#: templates/logs.html:744 templates/screenshot_dedup.html:549
 #: templates/settings.html:3672 templates/wishlist.html:660
 msgid "Delete"
 msgstr "削除"
@@ -7748,7 +7748,7 @@ msgstr "ゲームインポート"
 msgid "Configuration"
 msgstr "設定"
 
-#: templates/base.html:196 templates/logs.html:716
+#: templates/base.html:196 templates/logs.html:710
 msgid "Log Viewer"
 msgstr "ログビューア"
 
@@ -8022,11 +8022,11 @@ msgstr "クイック編集"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
-#: templates/base.html:1062 templates/hltb_review.html:206
+#: templates/base.html:1062 templates/hltb_review.html:204
 msgid "Searching HowLongToBeat..."
 msgstr "HowLongToBeatを検索しています..."
 
-#: templates/base.html:1093 templates/hltb_review.html:217
+#: templates/base.html:1093 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:192
 msgid "No playtime data"
 msgstr "プレイ時間データなし"
@@ -10220,11 +10220,11 @@ msgid "Found {n} games"
 msgstr "{n}件のゲームが見つかりました"
 
 #: templates/game_detail.html:5408 templates/game_detail.html:5525
-#: templates/hltb_review.html:218
+#: templates/hltb_review.html:216
 msgid "match"
 msgstr "一致"
 
-#: templates/game_detail.html:5411 templates/hltb_review.html:216
+#: templates/game_detail.html:5411 templates/hltb_review.html:214
 #, python-brace-format
 msgid "via “{term}”"
 msgstr "「{term}」経由"
@@ -10692,159 +10692,159 @@ msgid ""
 " here."
 msgstr "ROMツールハブから一括HLTB検索を実行すると、確認用の一致がここにキューされます。"
 
-#: templates/hltb_review.html:197
+#: templates/hltb_review.html:195
 msgid "Not listed for this system"
 msgstr "このシステムでは未掲載"
 
-#: templates/hltb_review.html:198
+#: templates/hltb_review.html:196
 msgid "Came out years after this game"
 msgstr "このゲームの数年後に発売"
 
-#: templates/hltb_review.html:199
+#: templates/hltb_review.html:197
 msgid "Saved, but not listed for this system"
 msgstr "保存済み(このシステムでは未掲載)"
 
-#: templates/hltb_review.html:200
+#: templates/hltb_review.html:198
 msgid "Saved, but the title differs"
 msgstr "保存済み(タイトルが異なります)"
 
-#: templates/hltb_review.html:201
+#: templates/hltb_review.html:199
 #, python-brace-format
 msgid "{count} on another platform or year"
 msgstr "別のプラットフォームまたは年のもの {count}件"
 
-#: templates/hltb_review.html:202
+#: templates/hltb_review.html:200
 #, python-brace-format
 msgid "{count} already saved"
 msgstr "{count}件は保存済み"
 
-#: templates/hltb_review.html:203
+#: templates/hltb_review.html:201
 #, python-brace-format
 msgid ""
 "This will clear the play time from {count} games that already have one. A"
 " bulk lookup can fetch the times again."
 msgstr "すでにプレイ時間があるゲーム{count}件のプレイ時間を消去します。一括検索で再取得できます。"
 
-#: templates/hltb_review.html:204
+#: templates/hltb_review.html:202
 #, python-brace-format
 msgid ""
 "The other {count} queued matches are dropped, and those games keep what "
 "they have."
 msgstr "待機中の残り{count}件の一致は破棄され、それらのゲームは現状のままになります。"
 
-#: templates/hltb_review.html:205
+#: templates/hltb_review.html:203
 msgid "Other matches"
 msgstr "他の候補"
 
-#: templates/hltb_review.html:207
+#: templates/hltb_review.html:205
 msgid "HowLongToBeat now finds another game for this one. Pick the right one:"
 msgstr "HowLongToBeat でこのゲームに別のゲームが見つかるようになりました。正しいものを選んでください:"
 
-#: templates/hltb_review.html:208
+#: templates/hltb_review.html:206
 msgid "HowLongToBeat has no other game with this name."
 msgstr "HowLongToBeat にこの名前の他のゲームはありません。"
 
-#: templates/hltb_review.html:210
+#: templates/hltb_review.html:208
 msgid "Failed to load"
 msgstr "読み込みに失敗しました"
 
-#: templates/hltb_review.html:211
+#: templates/hltb_review.html:209
 msgid "Failed to load pending matches"
 msgstr "保留中の一致の読み込みに失敗しました"
 
-#: templates/hltb_review.html:212
+#: templates/hltb_review.html:210
 #, python-brace-format
 msgid "{count} pending"
 msgstr "保留中 {count}件"
 
-#: templates/hltb_review.html:213
+#: templates/hltb_review.html:211
 #, python-brace-format
 msgid "{count} alt-title matches"
 msgstr "別名での一致 {count}件"
 
-#: templates/hltb_review.html:214
+#: templates/hltb_review.html:212
 #, python-brace-format
 msgid "{count} low-confidence"
 msgstr "低信頼度 {count}件"
 
-#: templates/hltb_review.html:215
+#: templates/hltb_review.html:213
 #, python-brace-format
 msgid "HLTB didn't find '{title}' but matched via alternate title"
 msgstr "HLTBで「{title}」は見つかりませんでしたが、別名で一致しました"
 
-#: templates/hltb_review.html:219
+#: templates/hltb_review.html:217
 msgid "Approve"
 msgstr "承認"
 
-#: templates/hltb_review.html:220
+#: templates/hltb_review.html:218
 msgid "Reject"
 msgstr "却下"
 
-#: templates/hltb_review.html:259
+#: templates/hltb_review.html:257
 msgid "No pending matches under this filter."
 msgstr "このフィルターに該当する保留中の一致はありません。"
 
-#: templates/hltb_review.html:367
+#: templates/hltb_review.html:365
 msgid "Match approved"
 msgstr "マッチを承認しました"
 
-#: templates/hltb_review.html:369
+#: templates/hltb_review.html:367
 msgid "Failed to approve"
 msgstr "承認に失敗しました"
 
-#: templates/hltb_review.html:372
+#: templates/hltb_review.html:370
 msgid "Approve failed"
 msgstr "承認に失敗"
 
-#: templates/hltb_review.html:383
+#: templates/hltb_review.html:381
 msgid "Match rejected"
 msgstr "マッチを却下しました"
 
-#: templates/hltb_review.html:385
+#: templates/hltb_review.html:383
 msgid "Failed to reject"
 msgstr "却下に失敗しました"
 
-#: templates/hltb_review.html:388
+#: templates/hltb_review.html:386
 msgid "Reject failed"
 msgstr "却下に失敗"
 
-#: templates/hltb_review.html:396
+#: templates/hltb_review.html:394
 msgid "Approve all visible matches?"
 msgstr "表示中のマッチをすべて承認しますか?"
 
-#: templates/hltb_review.html:397
+#: templates/hltb_review.html:395
 #, python-brace-format
 msgid ""
 "HLTB pending matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr "ゲームに適用待ちのHLTBマッチ: {count}件。各ゲームで手動のクリアをしない限り元に戻せません。"
 
-#: templates/hltb_review.html:407
+#: templates/hltb_review.html:405
 #, python-brace-format
 msgid "Matches approved: {count}"
 msgstr "承認したマッチ: {count}件"
 
-#: templates/hltb_review.html:410 templates/hltb_review.html:413
+#: templates/hltb_review.html:408 templates/hltb_review.html:411
 msgid "Bulk approve failed"
 msgstr "一括承認に失敗しました"
 
-#: templates/hltb_review.html:424
+#: templates/hltb_review.html:422
 msgid "Reject all visible matches?"
 msgstr "表示中のマッチをすべて却下しますか?"
 
-#: templates/hltb_review.html:429
+#: templates/hltb_review.html:427
 #, python-brace-format
 msgid ""
 "Queued HLTB matches to drop: {count}. Nothing is written to your games; "
 "they keep what they have."
 msgstr "破棄待ちのHLTBマッチ: {count}件。ゲームには何も書き込まれず、現在の内容のままです。"
 
-#: templates/hltb_review.html:439
+#: templates/hltb_review.html:437
 #, python-brace-format
 msgid "Matches rejected: {count}"
 msgstr "却下したマッチ: {count}件"
 
-#: templates/hltb_review.html:442 templates/hltb_review.html:445
+#: templates/hltb_review.html:440 templates/hltb_review.html:443
 msgid "Bulk reject failed"
 msgstr "一括却下に失敗しました"
 
@@ -11151,100 +11151,100 @@ msgstr "パスワードを入力してください"
 msgid "Login failed"
 msgstr "ログインに失敗しました"
 
-#: templates/logs.html:744
+#: templates/logs.html:738
 msgid "File"
 msgstr "ファイル"
 
-#: templates/logs.html:757
+#: templates/logs.html:751
 msgid "Time"
 msgstr "時刻"
 
-#: templates/logs.html:766
+#: templates/logs.html:760
 msgid "Level"
 msgstr "レベル"
 
-#: templates/logs.html:768
+#: templates/logs.html:762
 msgid "DEBUG"
 msgstr "DEBUG"
 
-#: templates/logs.html:769
+#: templates/logs.html:763
 msgid "INFO"
 msgstr "INFO"
 
-#: templates/logs.html:770
+#: templates/logs.html:764
 msgid "WARN"
 msgstr "WARN"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "Errors and critical errors"
 msgstr "エラーと重大なエラー"
 
-#: templates/logs.html:771
+#: templates/logs.html:765
 msgid "ERROR"
 msgstr "ERROR"
 
-#: templates/logs.html:787
+#: templates/logs.html:781
 msgid "Outcome"
 msgstr "結果"
 
-#: templates/logs.html:789
+#: templates/logs.html:783
 msgid "All outcomes"
 msgstr "すべての結果"
 
-#: templates/logs.html:793
+#: templates/logs.html:787
 msgid "Has errors"
 msgstr "エラーあり"
 
-#: templates/logs.html:796
+#: templates/logs.html:790
 msgid "Game name..."
 msgstr "ゲーム名..."
 
-#: templates/logs.html:802 templates/reports.html:556
+#: templates/logs.html:796 templates/reports.html:556
 #: templates/settings.html:3667
 msgid "View"
 msgstr "表示"
 
-#: templates/logs.html:804
+#: templates/logs.html:798
 msgid "Grouped"
 msgstr "グループ化"
 
-#: templates/logs.html:805
+#: templates/logs.html:799
 msgid "Flat"
 msgstr "フラット"
 
-#: templates/logs.html:813
+#: templates/logs.html:807
 msgid "Filter log lines..."
 msgstr "ログ行を絞り込み..."
 
-#: templates/logs.html:816
+#: templates/logs.html:810
 msgid "Reset"
 msgstr "リセット"
 
-#: templates/logs.html:822
+#: templates/logs.html:816
 msgid "Total:"
 msgstr "合計:"
 
-#: templates/logs.html:826
+#: templates/logs.html:820
 msgid "Showing:"
 msgstr "表示中:"
 
-#: templates/logs.html:830
+#: templates/logs.html:824
 msgid "INFO:"
 msgstr "INFO:"
 
-#: templates/logs.html:834
+#: templates/logs.html:828
 msgid "WARN:"
 msgstr "WARN:"
 
-#: templates/logs.html:838
+#: templates/logs.html:832
 msgid "ERROR:"
 msgstr "ERROR:"
 
-#: templates/logs.html:842
+#: templates/logs.html:836
 msgid "Sessions:"
 msgstr "セッション:"
 
-#: templates/logs.html:850
+#: templates/logs.html:844
 msgid "Select a log file to view"
 msgstr "表示するログファイルを選択"
 
@@ -11930,11 +11930,11 @@ msgstr "ディスク上のファイル名が変更されます。バックアッ
 msgid "Rename ROM File"
 msgstr "ROMファイル名を変更"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No Items"
 msgstr "項目なし"
 
-#: templates/reports.html:1283 templates/reports.html:1448
+#: templates/reports.html:1283 templates/reports.html:1452
 msgid "No items with suggested names match your current filters."
 msgstr "現在のフィルターに一致する推奨名の項目はありません。"
 
