@@ -25,9 +25,41 @@ from tests._util import REPO_ROOT, read_source, slice_function
 # 33.1 — ProxyFix env-gated
 # -----------------------------------------------------------------------------
 def test_33_1_proxyfix_wired_under_flag():
-    src = read_source('app.py')
-    assert "RETRODB_TRUST_PROXY" in src
-    assert "ProxyFix(app.wsgi_app" in src
+    """ProxyFix must be installed only inside the RETRODB_TRUST_PROXY gate.
+    An unconditional ProxyFix would trust spoofed X-Forwarded-For headers and
+    let an attacker pick the address the login rate limit sees."""
+    import ast
+
+    tree = ast.parse(read_source('app.py'))
+
+    def proxyfix_calls(node):
+        return [
+            n for n in ast.walk(node)
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+            and n.func.id == 'ProxyFix'
+        ]
+
+    gates = [
+        n for n in tree.body
+        if isinstance(n, ast.If)
+        and ast.unparse(n.test) == "_env_flag('RETRODB_TRUST_PROXY')"
+    ]
+    assert len(gates) == 1, "expected one module-level RETRODB_TRUST_PROXY gate"
+    assert len(proxyfix_calls(gates[0])) == 1, "gate must install ProxyFix"
+    assert not gates[0].orelse
+    # No ProxyFix anywhere outside that gate.
+    assert len(proxyfix_calls(tree)) == 1, "ProxyFix used outside the gate"
+
+
+def test_33_1_proxyfix_not_installed_by_default():
+    """Control case: with the flag unset, the running app is not behind
+    ProxyFix."""
+    import app as app_module
+    from werkzeug.middleware.proxy_fix import ProxyFix
+
+    if os.environ.get('RETRODB_TRUST_PROXY'):
+        pytest.skip("RETRODB_TRUST_PROXY is set in this environment")
+    assert not isinstance(app_module.app.wsgi_app, ProxyFix)
 
 
 # -----------------------------------------------------------------------------

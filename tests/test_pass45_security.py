@@ -776,22 +776,51 @@ class TestPass45_5AtomicWrite:
         # so no window exists at all. tests/test_pass59_240_secrets.py
         # watches the file's mode mid-write.
 
-    def test_secret_key_uses_atomic_write_text(self):
+    def test_secret_key_uses_atomic_write_text(self, tmp_path, monkeypatch):
         """app._get_secret_key must route through atomic_write_text with
         mode=0o600 — bare open()+write()+chmod leaves a world-readable
-        window for the secret key."""
-        path = os.path.join(_REPO_ROOT, 'app.py')
-        with open(path, encoding='utf-8') as f:
-            body = f.read()
-        # Find the _get_secret_key function body.
-        assert 'def _get_secret_key' in body
-        # The atomic helper must be referenced inside the function.
-        # Simple substring check — if someone reverts to bare open+chmod,
-        # `atomic_write_text(key_path, key, mode=0o600)` will be gone.
-        assert 'atomic_write_text(key_path, key, mode=0o600)' in body, (
+        window for the secret key. Calls the function in a scratch folder
+        and watches how the key file is written."""
+        import builtins
+        import stat
+
+        import app as app_module
+        import services.atomic_io as atomic_io
+
+        monkeypatch.delenv('RETRODB_SECRET_KEY', raising=False)
+        monkeypatch.setattr(app_module.config, 'BASE_DIR', str(tmp_path))
+        key_path = str(tmp_path / 'data' / '.secret_key')
+
+        atomic_calls = []
+        real_atomic = atomic_io.atomic_write_text
+
+        def spy_atomic(path, text, **kw):
+            atomic_calls.append((path, text, kw.get('mode')))
+            return real_atomic(path, text, **kw)
+
+        bare_writes = []
+        real_open = builtins.open
+
+        def spy_open(file, mode='r', *a, **kw):
+            if str(file) == key_path and any(c in mode for c in 'wax+'):
+                bare_writes.append(file)
+            return real_open(file, mode, *a, **kw)
+
+        monkeypatch.setattr(atomic_io, 'atomic_write_text', spy_atomic)
+        monkeypatch.setattr(builtins, 'open', spy_open)
+        old_umask = os.umask(0o022)
+        try:
+            key = app_module._get_secret_key()
+        finally:
+            os.umask(old_umask)
+
+        assert not bare_writes, "the secret key was written with a bare open()"
+        assert atomic_calls == [(key_path, key, 0o600)], (
             "_get_secret_key must use atomic_write_text(..., mode=0o600) "
             "(Pass 45.5)"
         )
+        assert real_open(key_path, encoding='utf-8').read() == key
+        assert stat.S_IMODE(os.stat(key_path).st_mode) == 0o600
 
     def test_download_model_uses_mkstemp(self):
         """_download_model's tmp path must come from tempfile.mkstemp,

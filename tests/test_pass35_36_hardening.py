@@ -61,18 +61,29 @@ def test_35_1_fsync_helper_exists_and_handles_missing_path():
 # -----------------------------------------------------------------------------
 # 35.2 — atomic_write_json fsyncs parent directory
 # -----------------------------------------------------------------------------
-def test_35_2_atomic_write_json_fsync_dir(tmp_path):
-    """Source-level check — verify the fsync-the-parent-directory idiom is wired.
+def test_35_2_atomic_write_json_fsync_dir(tmp_path, monkeypatch):
+    """atomic_write_json fsyncs the file, then its parent directory after
+    the rename. Watches os.fsync and checks what each call was given."""
+    import services.atomic_io as atomic_io
 
-    atomic_write_json now delegates to atomic_write_text → atomic_write_bytes,
-    which fsyncs the parent directory via `fsync_path(directory)` (the helper
-    does `os.open(path, os.O_RDONLY)` + os.fsync). The dir-fsync moved out of an
-    inline `os.open(directory, ...)` in atomic_write_json's body, so assert on
-    the canonical primitive + its call site instead.
-    """
-    src = read_source(os.path.join('services', 'atomic_io.py'))
-    assert "os.open(path, os.O_RDONLY)" in src        # fsync_path primitive
-    assert "fsync_path(directory)" in src             # called by atomic_write_bytes
+    calls = []
+    real_fsync = os.fsync
+
+    def spy(fd):
+        calls.append((stat.S_ISDIR(os.fstat(fd).st_mode), os.path.exists(target)))
+        return real_fsync(fd)
+
+    target = str(tmp_path / "out.json")
+    monkeypatch.setattr(atomic_io.os, "fsync", spy)
+    atomic_io.atomic_write_json(target, {"a": 1})
+    # The file is synced before the rename, then the parent directory after
+    # it (so the new name survives a power cut).
+    assert (False, False) in calls, "file data was not fsynced"
+    assert (True, True) in calls, "parent directory was not fsynced after rename"
+
+    calls.clear()
+    atomic_io.atomic_write_bytes(target, b"x", fsync_dir=False)
+    assert all(not is_dir for is_dir, _ in calls), "fsync_dir=False still synced a dir"
 
 
 def test_35_2_atomic_write_json_still_works(tmp_path):

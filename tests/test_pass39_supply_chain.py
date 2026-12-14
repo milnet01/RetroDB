@@ -244,23 +244,38 @@ class TestPass39_5DependabotLockfileWorkflow:
         """Without --generate-hashes the auto-regen would land an
         unhashed lockfile that breaks `pip install --require-hashes` in
         the installers (Pass 39.4)."""
+        import yaml
+
         with open(self.WORKFLOW, encoding='utf-8') as f:
-            src = f.read()
+            cfg = yaml.safe_load(f)
+        # Look only at the commands the steps run: a comment in the run block
+        # that mentions the flag must not count (the workflow has one).
+        commands = []
+        for job in cfg['jobs'].values():
+            for step in job.get('steps', []):
+                run = step.get('run')
+                if not run:
+                    continue
+                code = '\n'.join(
+                    ln for ln in run.splitlines()
+                    if not ln.lstrip().startswith('#')
+                )
+                commands.extend(_join_continuations(code).splitlines())
         # Pass 57.3 moved the compiler from pip-compile to `uv pip compile`;
         # match either, since the invariant being pinned is the flag.
-        compile_lines = [
-            ln for ln in src.splitlines()
-            if 'pip-compile' in ln or 'pip compile' in ln
+        compile_cmds = [
+            c for c in commands if 'pip-compile' in c or 'pip compile' in c
         ]
-        assert compile_lines, (
-            "workflow has no lockfile-compile invocation — update this test"
+        # One for requirements.lock, one for requirements-build.lock.
+        assert len(compile_cmds) >= 2, (
+            "workflow should compile both lockfiles — update this test: "
+            f"{compile_cmds}"
         )
-        # At least one of those lines must carry --generate-hashes (the actual
-        # run command may span multiple continuation lines).
-        assert '--generate-hashes' in src, (
-            "workflow's lockfile-compile invocation must include "
-            "--generate-hashes"
-        )
+        for cmd in compile_cmds:
+            assert '--generate-hashes' in cmd, (
+                "every lockfile-compile command must include "
+                f"--generate-hashes: {cmd}"
+            )
 
 
 # -----------------------------------------------------------------------------
@@ -323,16 +338,56 @@ class TestPass59_1SpecBundlesNoSecretTrees:
         with open(os.path.join(_REPO_ROOT, rel), encoding='utf-8') as fh:
             return fh.read()
 
+    def _datas_sources(self):
+        """Every source path in retrodb.spec's DATAS, as a path relative to
+        the project root. Read from the parsed spec, so `./docs`, `docs/`,
+        `PROJECT_ROOT / 'docs'` and `os.path.join('docs')` all count, not
+        only the literal quoted name. A source this cannot work out fails the
+        test rather than slipping through."""
+        import ast
+        import pathlib
+
+        tree = ast.parse(self._read(self.SPEC))
+        datas = next(
+            n.value for n in ast.walk(tree)
+            if isinstance(n, ast.Assign) and isinstance(n.value, ast.List)
+            and any(isinstance(t, ast.Name) and t.id == 'DATAS'
+                    for t in n.targets)
+        )
+        root = pathlib.Path('/retrodb-root')
+        sources = []
+        for elt in datas.elts:
+            if isinstance(elt, ast.Starred):
+                continue  # computed lists: the changelog glob, sigstore files
+            assert isinstance(elt, ast.Tuple) and elt.elts, ast.unparse(elt)
+            try:
+                # eval of the spec's own source expression only (a string or
+                # PROJECT_ROOT / 'x'), with no builtins beyond a fixed set.
+                value = eval(
+                    compile(ast.Expression(elt.elts[0]), self.SPEC, 'eval'),
+                    {'PROJECT_ROOT': root, 'Path': pathlib.Path, 'os': os},
+                )
+            except Exception as exc:  # noqa: BLE001
+                pytest.fail(
+                    f"cannot work out DATAS source {ast.unparse(elt.elts[0])}"
+                    f" ({exc}) — teach this test about it"
+                )
+            rel = os.path.normpath(
+                os.path.relpath(os.path.join(str(root), str(value)), str(root))
+            )
+            sources.append(rel)
+        assert len(sources) > 10, "DATAS parsed to almost nothing"
+        return sources
+
     def test_spec_does_not_bundle_docs_directory(self):
         """docs/ holds maintainer-only material and one gitignored credential.
 
         Nothing reads it at runtime — `app.py::help_page` renders the
         TEMPLATE `templates/help.<locale>.html`, not a file under docs/.
+        A specific file under docs/ is fine; the directory itself, or a
+        parent of it, is not.
         """
-        src = self._read(self.SPEC)
-        # Match a datas tuple whose SOURCE is the bare docs dir, in either
-        # quote style. A specific file under docs/ is fine and is not matched.
-        offenders = re.findall(r"""\(\s*['"]docs['"]\s*,""", src)
+        offenders = [s for s in self._datas_sources() if s in ('docs', '.')]
         assert not offenders, (
             "retrodb.spec bundles the whole docs/ tree. PyInstaller's "
             "directory form has no per-file filter, so this ships "
@@ -350,11 +405,17 @@ class TestPass59_1SpecBundlesNoSecretTrees:
         changelog.<locale>.yaml globs) are deliberate and are not matched
         here, because their source is a file path, not the bare directory.
         """
-        src = self._read(self.SPEC)
+        sources = self._datas_sources()
         for risky in ('data', 'logs', 'database'):
-            found = re.findall(rf"""\(\s*['"]{risky}['"]\s*,""", src)
-            assert not found, (
+            assert risky not in sources, (
                 f"retrodb.spec bundles the whole {risky}/ tree — that "
                 f"directory holds user or maintainer secrets. Bundle "
                 f"individual files instead."
             )
+        secret_names = {
+            '.secret_key', 'psn_tokens.json', 'xbox_tokens.json',
+            'settings.json', 'scraper_settings.json', 'psn-npsso.env',
+        }
+        leaked = [s for s in sources if os.path.basename(s) in secret_names
+                  or s.endswith('.env')]
+        assert not leaked, f"retrodb.spec bundles a secret file: {leaked}"
