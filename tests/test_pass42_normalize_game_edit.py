@@ -114,13 +114,12 @@ class TestNormalizeRatingsCrossMap:
         }
         out = normalize_game_edit(payload)
         assert out['esrb_rating'] == 'T'
-        # PEGI should fill from ESRB T (12+) — we don't pin the exact value
-        # (that's tested in services/game_utils tests), only that it's not
-        # None.  This proves the cross-map fired.
-        assert out['pegi_rating'], (
-            'cross-map must fill empty PEGI from filled ESRB when both '
-            'keys are in the payload'
-        )
+        # ESRB T (13+) maps to these ratings in each other system.
+        assert {k: out[k] for k in payload} == {
+            'esrb_rating': 'T', 'pegi_rating': 'PEGI 12', 'cero_rating': 'B',
+            'usk_rating': '12', 'acb_rating': 'M', 'fpb_rating': '13',
+            'grac_rating': '12', 'classind_rating': '12',
+        }
 
     def test_pegi_empty_stays_none_when_only_pegi_passed(self):
         # Caller asks to clear PEGI; no other ratings in payload — output

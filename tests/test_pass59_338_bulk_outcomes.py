@@ -3,6 +3,8 @@
 The list lives in bulk_scrape_outcomes, so a reload or a restart still shows
 it; a fresh bulk scrape empties it, and the status reply carries its counts.
 """
+import os
+
 import pytest
 
 from services.jobs import bulk_scrape as bs
@@ -37,11 +39,28 @@ def test_outcomes_are_kept_in_order_with_reason_and_counted(empty_list):
 
 def test_every_recorded_reason_is_one_the_page_words(empty_list):
     # The browser has a sentence for each reason; a new reason needs one.
-    import os
     from tests._util import REPO_ROOT
     js = open(os.path.join(REPO_ROOT, 'static', 'js', 'bulk-scrape-outcomes.js'), encoding='utf-8').read()
     for reason in bs.OUTCOME_REASONS:
         assert f"{reason}:" in js, reason
+
+
+def test_every_reason_the_scrape_records_is_listed_and_worded():
+    # Drift guard: read the reason literals off the worker's _count and
+    # _no_match calls, so a new skip reason cannot reach the page unlisted.
+    import re
+    from tests._util import REPO_ROOT
+    src = open(os.path.join(REPO_ROOT, 'services', 'jobs', 'bulk_scrape.py'), encoding='utf-8').read()
+    used = set()
+    for m in re.finditer(r'\b(?:_count|_no_match)\(', src):
+        depth, i = 1, m.end()
+        while depth:
+            depth += {'(': 1, ')': -1}.get(src[i], 0)
+            i += 1
+        used |= {s for s in re.findall(r"'([a-z]+(?:_[a-z]+)*)'", src[m.end():i])
+                 if not s.endswith('_count')}
+    used.add('source_limit')            # _no_match swaps it in for a source at its limit
+    assert used == set(bs.OUTCOME_REASONS)
 
 
 def test_status_and_outcomes_api(empty_list, admin_test_client):

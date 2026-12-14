@@ -222,7 +222,10 @@ def test_recording_failure_is_contained(db, monkeypatch):
     errors = []
     monkeypatch.setattr(threading, 'excepthook', lambda a: errors.append(a.exc_value))
 
+    calls = []
+
     def _boom(*_a, **_k):
+        calls.append(_a)
         raise sqlite3.OperationalError('database is locked')
 
     monkeypatch.setattr(game_status, 'record_session', _boom)
@@ -232,6 +235,7 @@ def test_recording_failure_is_contained(db, monkeypatch):
                               on_exit=lambda: ran.append(1))
     entry = launcher._registry.get(token)
     entry.drain.join(timeout=10)
+    assert calls and calls[0][0] == ALICE['id'], 'the drain never reached record_session'
     assert errors == []
     assert launcher.status(token).state == 'exited'
     assert ran == [1]

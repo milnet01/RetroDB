@@ -49,15 +49,18 @@ def test_saving_without_the_launch_section_keeps_the_launch_choices(
     vdb.conn.execute("INSERT OR IGNORE INTO emulators (id, name, binary_name, args_template) "
                      "VALUES (91490, 'p59149', 'p59149', '{rom}')")
     vdb.conn.commit()
-    game_id = vdb.game('Kept', emulator_override_id=91490, launch_args_override='--keep-me')
+    game_id = vdb.game('Kept', publisher='Old Pub', emulator_override_id=91490,
+                       launch_args_override='--keep-me')
     client, csrf = admin_test_client()
 
     resp = client.post(f'/game/{game_id}', data={
-        'action': 'edit_metadata', 'edit_title': 'Kept'}, headers={'X-CSRF-Token': csrf})
+        'action': 'edit_metadata', 'edit_title': 'Kept',
+        'edit_publisher': 'Saved Pub'}, headers={'X-CSRF-Token': csrf})
 
     assert resp.status_code == 200
-    row = vdb.conn.execute("SELECT emulator_override_id, launch_args_override FROM games "
-                           "WHERE id = ?", (game_id,)).fetchone()
+    row = vdb.conn.execute("SELECT publisher, emulator_override_id, launch_args_override "
+                           "FROM games WHERE id = ?", (game_id,)).fetchone()
     vdb.conn.execute("DELETE FROM emulators WHERE id = 91490")
     vdb.conn.commit()
-    assert tuple(row) == (91490, '--keep-me')
+    # The save happened (the publisher changed), and left the launch choices alone.
+    assert tuple(row) == ('Saved Pub', 91490, '--keep-me')

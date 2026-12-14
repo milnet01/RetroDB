@@ -141,7 +141,10 @@ def test_museum_page_without_a_model_loads_no_viewer(museum_rows, admin_test_cli
     conn.commit()
     conn.close()
     client, _csrf = admin_test_client()
-    html = client.get(f'/museum/{SYSTEM_ID}').get_data(as_text=True)
+    resp = client.get(f'/museum/{SYSTEM_ID}')
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'P345 Pad' in html           # the page rendered its controllers, just without a viewer
     assert 'museum-model-button' not in html
     assert 'museumModelDialog' not in html
     assert 'js/hardware-model.js' not in html
