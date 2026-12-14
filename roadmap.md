@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=732 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=733 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10770,6 +10770,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The code checker and five libraries move to their newest versions, tested here first.
   Kind: chore.
   Source: user-2026-12-14.
+
+- 📋 [PASS-59-733] **Changing a console's type refuses a console that does not exist, in the user's language (fix, LOW).**
+  Found 2026-12-14 while fixing PASS-59-469: POST /api/update-system-type
+  (routes/systems.py api_update_system_type) runs its UPDATE and answers
+  200 "System type updated to " for a system_id no row has. Its
+  success message is an f-string outside _(). Fix: 404 when no row
+  changed; wrap the message. tests/test_review_followup_fixes.py
+  test_null_string_field_is_handled_not_500 pins today's 200 and must
+  change with the fix.
+  **Layman:** Setting the type of a console that is not there says so, instead of claiming it worked.
+  Kind: fix.
+  Source: PASS-59-469-helper-2026-12-14.
 
 ## 4.0.x — Fixes and new features for the web version
 
