@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 09:28+0200\n"
+"POT-Creation-Date: 2026-12-14 09:06+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -208,14 +208,14 @@ msgid "System not found or has no achievement games"
 msgstr "Sistem bulunamadı veya başarım içeren oyunu yok"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
-#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/bonus_discs.py:286 routes/cheats.py:32 routes/cheats.py:51
+#: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
+#: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
+#: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
+#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
+#: routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
+#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Oyun bulunamadı"
@@ -242,7 +242,7 @@ msgstr "Başarım verisi alınamadı"
 
 #: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "Sistem bulunamadı"
 
@@ -256,7 +256,7 @@ msgid "Sync already in progress for %(name)s"
 msgstr "%(name)s için senkronizasyon zaten devam ediyor"
 
 #: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:146
+#: routes/platform_import.py:705 routes/ra_sync.py:151
 msgid "That job belongs to another user"
 msgstr "Bu iş başka bir kullanıcıya ait"
 
@@ -621,10 +621,10 @@ msgstr "Bonus disk, yalnızca bir seviye olacak şekilde bir ana Oyun'a bağlan�
 #: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
 #: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
-#: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
-#: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
-#: routes/trophies.py:1857 routes/xbox_achievements.py:159
+#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
+#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
+#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
+#: routes/trophies.py:1895 routes/xbox_achievements.py:159
 #: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Bir dahili hata oluştu"
@@ -646,26 +646,10 @@ msgid "Missing game_id"
 msgstr "game_id eksik"
 
 #: routes/bulk_scrape.py:38
-msgid "No game ID provided"
-msgstr "Oyun ID'si sağlanmadı"
-
-#: routes/bulk_scrape.py:142
-msgid "No source answered. Try again later."
-msgstr "Hiçbir kaynak yanıt vermedi. Daha sonra yeniden deneyin."
-
-#: routes/bulk_scrape.py:150
-msgid "Failed to apply metadata"
-msgstr "Meta veri uygulanamadı"
-
-#: routes/bulk_scrape.py:152
-msgid "No matches found"
-msgstr "Eşleşme bulunamadı"
-
-#: routes/bulk_scrape.py:171
 msgid "No game IDs provided"
 msgstr "Oyun ID'leri sağlanmadı"
 
-#: routes/bulk_scrape.py:173
+#: routes/bulk_scrape.py:40
 msgid "Unknown scrape mode"
 msgstr "Bilinmeyen scrape modu"
 
@@ -985,7 +969,7 @@ msgstr "Güncellenecek alan yok"
 
 #: routes/games.py:1296 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1939 templates/game_imports.html:615
+#: routes/trophies.py:1977 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Oyun seçilmedi"
@@ -1457,7 +1441,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL yanıt vermedi. Daha sonra yeniden deneyin."
 
 #: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:820
+#: services/jobs/platform_sync.py:822
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Önce OpenXBL anahtarınızı Ayarlar > Profilim bölümünde ekleyin."
 
@@ -1473,7 +1457,7 @@ msgstr "PSN NPSSO yapılandırılmamış. Ayarlar → Profilim bölümünden ekl
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr "PSN oyun listesi alınamadı. Önce kupaları senkronize etmeyi deneyin."
 
-#: routes/ra_sync.py:49
+#: routes/ra_sync.py:51
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
@@ -1482,19 +1466,19 @@ msgstr ""
 "%(name)s, mevcut RetroAchievements işi bittiğinde başlayacak. Sıradaki "
 "yeri: %(num)s."
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
+#: routes/ra_sync.py:77 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
 msgid "All Systems"
 msgstr "Tüm Sistemler"
 
-#: routes/ra_sync.py:111
+#: routes/ra_sync.py:114
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "%(name)s sistemi RetroAchievements'ı desteklemiyor"
 
-#: routes/ra_sync.py:144
+#: routes/ra_sync.py:149 routes/ra_sync.py:154
 msgid "That job is no longer waiting"
 msgstr "Bu iş artık beklemiyor"
 
@@ -1928,7 +1912,7 @@ msgstr "Bu sistem için ekran görüntüsü kontrolü yok"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Her ekran görüntüsünün en az bir kopyasını tutun. Hiçbir şey silinmedi."
 
-#: routes/trophies.py:143 routes/trophies.py:1802
+#: routes/trophies.py:143 routes/trophies.py:1840
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP kütüphanesi kurulu değil. Çalıştırın: pip install psnawp"
 
@@ -1952,7 +1936,7 @@ msgstr "PSN kimlik doğrulaması başarısız oldu. NPSSO süresi dolmuş olabil
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN bağlantı hatası. Ayrıntılar için günlüğe bakın."
 
-#: routes/trophies.py:484
+#: routes/trophies.py:519
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1960,36 +1944,36 @@ msgstr ""
 "Kupaları görüntülemek için profil ayarlarınızdan RPCS3 Kupa Yolunu "
 "yapılandırın"
 
-#: routes/trophies.py:516
+#: routes/trophies.py:551
 msgid "Trophy set not found"
 msgstr "Kupa seti bulunamadı"
 
-#: routes/trophies.py:564
+#: routes/trophies.py:599
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH yapılandırılmamış"
 
-#: routes/trophies.py:567
+#: routes/trophies.py:602
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Kupa yolu bulunamadı: %(path)s"
 
-#: routes/trophies.py:871 routes/trophies.py:1663 routes/trophies.py:1773
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
 msgid "PSN game not found"
 msgstr "PSN oyunu bulunamadı"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1202
 msgid "Sync already in progress"
 msgstr "Senkronizasyon zaten devam ediyor"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1394
 msgid "Invalid npwr_id"
 msgstr "Geçersiz npwr_id"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1426
 msgid "Game not found in your PSN trophy list"
 msgstr "Oyun PSN kupa listenizde bulunamadı"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1668
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
@@ -1997,31 +1981,31 @@ msgstr ""
 "Kupa sayıları güncellendi ancak kupa listesi PlayStation’dan alınamadı. "
 "Daha sonra tekrar deneyin."
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1680
 msgid "Game not found on PSN"
 msgstr "Oyun PSN'de bulunamadı"
 
-#: routes/trophies.py:1657 routes/trophies.py:1736
+#: routes/trophies.py:1695 routes/trophies.py:1774
 msgid "Missing npwr_id"
 msgstr "npwr_id eksik"
 
-#: routes/trophies.py:1761
+#: routes/trophies.py:1799
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_id veya group_id eksik"
 
-#: routes/trophies.py:1764
+#: routes/trophies.py:1802
 msgid "Name cannot be empty"
 msgstr "Ad boş olamaz"
 
-#: routes/trophies.py:1889 routes/trophies.py:1901
+#: routes/trophies.py:1927 routes/trophies.py:1939
 msgid "No NPSSO token provided"
 msgstr "NPSSO token'ı sağlanmadı"
 
-#: routes/trophies.py:1921
+#: routes/trophies.py:1959
 msgid "Could not connect to PSN"
 msgstr "PSN'ye bağlanılamadı"
 
-#: routes/trophies.py:1948
+#: routes/trophies.py:1986
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO yapılandırılmamış"
 
@@ -5998,7 +5982,7 @@ msgstr ""
 msgid "Wait for the WebP migration to finish first."
 msgstr "Önce WebP geçişinin bitmesini bekleyin."
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
 msgid "Sync already running"
 msgstr "Eşitleme zaten çalışıyor"
 
@@ -6006,7 +5990,7 @@ msgstr "Eşitleme zaten çalışıyor"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam eşitleme başka bir çalışan işlemde zaten çalışıyor."
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
 msgid "No running sync to cancel"
 msgstr "İptal edilecek çalışan eşitleme yok"
 
@@ -6018,21 +6002,21 @@ msgstr "Steam API anahtarı veya Steam kimliği yapılandırılmamış"
 msgid "No Steam games found to sync"
 msgstr "Eşitlenecek Steam oyunu bulunamadı"
 
-#: services/jobs/platform_sync.py:633
+#: services/jobs/platform_sync.py:635
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr ""
 "Steam API anahtarı veya Steam ID yapılandırılmamış: yalnızca mağaza "
 "ayrıntıları dolduruldu."
 
-#: services/jobs/platform_sync.py:733
+#: services/jobs/platform_sync.py:735
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox eşitleme başka bir çalışan işlemde zaten çalışıyor."
 
-#: services/jobs/platform_sync.py:897
+#: services/jobs/platform_sync.py:899
 msgid "No Xbox games found to sync"
 msgstr "Eşitlenecek Xbox oyunu bulunamadı"
 
-#: services/jobs/platform_sync.py:940
+#: services/jobs/platform_sync.py:942
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."

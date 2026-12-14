@@ -44,7 +44,6 @@ CASES = [
      f'/api/achievements/sync-system/{MISSING}', None, 404),
     ('achievements: refresh a missing game', 'post',
      f'/api/achievements/refresh/{MISSING}', None, 404),
-    ('bulk_scrape: legacy scrape without a game', 'post', '/api/bulk-scrape', {}, 400),
     ('bulk_scrape: job start with no games', 'post', '/api/bulk-scrape-job/start', {}, 400),
     ('clz_import: parse with no file', 'post', '/api/clz-import/parse', None, 400),
     ('clz_import: import with no games', 'post', '/api/clz-import/import', {}, 400),

@@ -267,7 +267,6 @@ class TestEditorRequiredOnDestructiveEndpoints:
         ('games.api_game_edit', '/api/game/1/edit', 'POST'),
         ('games.api_game_apply_metadata', '/api/game/1/apply-metadata', 'POST'),
         ('games.api_games_bulk_edit', '/api/games/bulk-edit', 'POST'),
-        ('bulk_scrape.api_bulk_scrape', '/api/bulk-scrape', 'POST'),
         ('bulk_scrape.api_bulk_scrape_job_start', '/api/bulk-scrape-job/start', 'POST'),
         ('bulk_scrape.api_bulk_scrape_job_cancel', '/api/bulk-scrape-job/cancel', 'POST'),
         ('achievements.api_sync_game_achievements', '/api/achievements/sync/1', 'POST'),

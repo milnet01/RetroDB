@@ -80,7 +80,9 @@ def _hand_off_waits_for_old_worker(job, hand_off, old_job_id):
     observed_cancel = job._test_observed_cancel
     may_exit = job._test_may_exit
     done = threading.Event()
-    t = threading.Thread(target=lambda: (hand_off(), done.set()))
+    # The reply comes at once (PASS-59-440); the new job's state is set by
+    # the hand-off's background half, which must wait for the old worker.
+    t = threading.Thread(target=lambda: (hand_off(), job.join_hand_off(10), done.set()))
     t.start()
     try:
         assert observed_cancel.wait(timeout=5.0), (
@@ -189,6 +191,7 @@ class TestOneWorkerAfterHandoff:
                     assert job.swap_with_running(promoted)['success']
                 else:
                     assert job.demote_running()['success']
+                job.join_hand_off(5)
                 # Wait for the promoted worker to be up (poll, not a fixed
                 # sleep), then give a wrongly started second one time to show.
                 deadline = time.monotonic() + 5.0

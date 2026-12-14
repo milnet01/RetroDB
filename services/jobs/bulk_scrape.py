@@ -202,6 +202,7 @@ class BulkScrapeJob:
         # worker has started. A second one meanwhile queued the displaced
         # job twice and lost the first promoted job (PASS-59-243 review).
         self._handing_off = False
+        self._handoff_runner = None  # a swap's background half (join_hand_off)
         self.reset()
 
     def reset(self):
@@ -360,10 +361,13 @@ class BulkScrapeJob:
         with self._lock:
             new_job_id = f"bulk_{int(time.time())}_{next(_JOB_SEQ)}"
 
-            # If a job is currently running and not completed, queue this one
-            if self.running and not self.completed:
+            # Queue it behind a running job, and behind one that has just
+            # ended whose queue hand-off still holds the singleton: starting
+            # now would take the hand-off's place (A03#3).
+            active = self.running and not self.completed
+            if active or self._singleton_fd is not None:
                 # Reject duplicate: same system + same mode already running
-                if system_id is not None and system_id == self.system_id and scrape_mode == self.scrape_mode:
+                if active and system_id is not None and system_id == self.system_id and scrape_mode == self.scrape_mode:
                     logger.info(f"Rejected duplicate bulk scrape for {system_name} (system_id={system_id}, mode={scrape_mode}) — already running")
                     return {
                         'success': False,
@@ -426,6 +430,7 @@ class BulkScrapeJob:
                 # Set first game title immediately for UI feedback
                 self.current_game_title = first_game_title
                 self.current_index = 0
+                worker = self._new_worker()
 
         if queued_reply is not None:
             # Saved so it survives a restart; outside the lock, because the
@@ -433,8 +438,7 @@ class BulkScrapeJob:
             self._persist_queued_entry(queued_job)
             return queued_reply
 
-        # Start background thread
-        self._start_worker()
+        worker.start()
 
         return {
             'success': True,
@@ -470,26 +474,28 @@ class BulkScrapeJob:
                 return {'success': True}
             return {'success': False, 'error': 'No running job to cancel'}
 
+    # The queue rows are removed outside the lock: the write retries while
+    # the database is busy, and status polls wait on the lock (A03#7).
     def cancel_queued(self, job_id):
         """Cancel a specific queued job"""
         with self._lock:
-            for i, q in enumerate(self._queue):
-                if q['job_id'] == job_id:
-                    self._queue.pop(i)
-                    remove_queued_job(q.get('db_queue_id'))
-                    logger.info(f"Cancelled queued job {job_id}")
-                    return {'success': True}
-            return {'success': False, 'error': 'Queued job not found'}
+            i = next((i for i, q in enumerate(self._queue) if q['job_id'] == job_id), None)
+            if i is None:
+                return {'success': False, 'error': 'Queued job not found'}
+            q = self._queue.pop(i)
+        remove_queued_job(q.get('db_queue_id'))
+        logger.info(f"Cancelled queued job {job_id}")
+        return {'success': True}
 
     def cancel_all_queued(self):
         """Cancel all queued jobs"""
         with self._lock:
-            count = len(self._queue)
-            for q in self._queue:
-                remove_queued_job(q.get('db_queue_id'))
+            dropped = list(self._queue)
             self._queue.clear()
-            logger.info(f"Cancelled {count} queued jobs")
-            return {'success': True, 'cancelled_count': count}
+        for q in dropped:
+            remove_queued_job(q.get('db_queue_id'))
+        logger.info(f"Cancelled {len(dropped)} queued jobs")
+        return {'success': True, 'cancelled_count': len(dropped)}
 
     def promote_queued(self, job_id):
         """Move a queued job up in the queue (run sooner)"""
@@ -520,15 +526,39 @@ class BulkScrapeJob:
             return {'success': False, 'error': 'Job not found in queue'}
 
     def _one_hand_off_at_a_time(self, step, *args):
+        """Run a swap or demote. The queue changes at once; waiting for the
+        old worker to finish its game and starting the promoted job run in
+        the background, so the request does not wait (PF02#9). Until that
+        is done a second swap or demote is refused."""
         with self._lock:
             if self._handing_off:
                 return {'success': False, 'error': 'A swap is already under way'}
             self._handing_off = True
+        finish = None
         try:
-            return step(*args)
+            reply, finish = step(*args)
+            return reply
         finally:
-            with self._lock:
-                self._handing_off = False
+            if finish is None:
+                with self._lock:
+                    self._handing_off = False
+            else:
+                runner = threading.Thread(target=self._finish_hand_off,
+                                          args=finish, daemon=True)
+                self._handoff_runner = runner
+                try:
+                    runner.start()
+                except RuntimeError:
+                    # No thread to be had: finish here rather than leave the
+                    # old worker stopped and the hand-off flag set.
+                    self._handoff_runner = None
+                    self._finish_hand_off(*finish)
+
+    def join_hand_off(self, timeout=None):
+        """Wait for the background half of a swap or demote to finish."""
+        runner = self._handoff_runner
+        if runner is not None:
+            runner.join(timeout)
 
     def swap_with_running(self, job_id):
         """Swap a queued job with the currently running job"""
@@ -541,180 +571,124 @@ class BulkScrapeJob:
     def _swap_with_running(self, job_id):
         with self._lock:
             if not self.running or self.completed:
-                return {'success': False, 'error': 'No running job to swap'}
-
-            # Find the queued job
-            queued_index = None
-            for i, job in enumerate(self._queue):
-                if job['job_id'] == job_id:
-                    queued_index = i
-                    break
-
+                return {'success': False, 'error': 'No running job to swap'}, None
+            queued_index = next((i for i, job in enumerate(self._queue)
+                                 if job['job_id'] == job_id), None)
             if queued_index is None:
-                return {'success': False, 'error': 'Queued job not found'}
-
-            # Save current running job state
-            running_job = {
-                'job_id': self.job_id,
-                'game_ids': self.game_ids[self.current_index:],  # Remaining games only
-                'system_id': self.system_id,
-                'system_name': self.system_name,
-                'return_url': self.return_url,
-                'scrape_mode': self.scrape_mode,
-                'partial_progress': {
-                    'original_total': len(self.game_ids),
-                    'completed': self.current_index,
-                    'success': self.success_count,
-                    'failed': self.failed_count,
-                    'skipped': self.skipped_count
-                }
-            }
-
-            # Get the queued job we're promoting
+                return {'success': False, 'error': 'Queued job not found'}, None
             new_running_job = self._queue.pop(queued_index)
-
-            # Insert the old running job at position 0 (will run next after the new one completes)
-            self._queue.insert(0, running_job)
-
-            # Cancel current job (this will cause _run_scrape to exit)
-            self.cancelled = True
-            self.paused = False
-            old_thread = self._thread
-            self._handoff_thread = old_thread
-
             logger.info(f"Swapping running job {self.job_id} with queued job {job_id}")
-
-        # The promoted job leaves the queue here, not via _start_next_queued,
-        # so drop its 'queued' job_queue row too — left behind, a restart
-        # turned it into a recoverable "interrupted" scrape that had already run.
-        remove_queued_job(new_running_job.get('db_queue_id'))
-        # The displaced job waits in the queue; save it so a restart keeps it.
-        self._persist_queued_entry(running_job)
-
-        # Wait for the old worker to actually exit its current iteration
-        # before we mutate state for the new job.  A bare `time.sleep(0.5)`
-        # used to race here: the worker could wake after reset() and treat
-        # the next game as still belonging to the old job, mixing counters.
-        if old_thread is not None and old_thread.is_alive():
-            old_thread.join(timeout=60.0)
-            if old_thread.is_alive():
-                logger.warning(
-                    "Old bulk-scrape worker did not exit within 60s of cancel; "
-                    "proceeding with swap (it stops at its next check, its "
-                    "run token being old)"
-                )
-
-        # Start the new job
-        with self._lock:
-            self.reset()
-            self.job_id = new_running_job['job_id']
-            self.game_ids = new_running_job['game_ids']
-            self.system_id = new_running_job.get('system_id')
-            self.system_name = new_running_job.get('system_name', 'Multi-System')
-            self.return_url = new_running_job.get('return_url')
-            self.scrape_mode = new_running_job.get('scrape_mode', 'fill_missing')
-            self.running = True
-            self.start_time = datetime.now()
-
-            # Restore partial progress if this job was previously demoted
-            partial = new_running_job.get('partial_progress')
-            if partial:
-                remaining_count = len(self.game_ids)
-                completed_before = partial.get('completed', 0)
-
-                if completed_before > 0:
-                    self.game_ids = pad_resume_game_ids(completed_before, self.game_ids)
-                restore_progress_counts(self, completed_before, partial)
-
-                logger.info(f"Restored partial progress for promoted job: {completed_before} done, continuing with {remaining_count} remaining")
-
-        # Start the new job's background thread
-        self._start_worker()
-
-        return {'success': True, 'new_job_id': new_running_job['job_id']}
+            finish = self._displace_running(new_running_job)
+        return {'success': True, 'new_job_id': new_running_job['job_id']}, finish
 
     def _demote_running(self):
         with self._lock:
             if not self.running or self.completed:
-                return {'success': False, 'error': 'No running job to demote'}
-
+                return {'success': False, 'error': 'No running job to demote'}, None
             if not self._queue:
-                return {'success': False, 'error': 'No queued jobs to swap with'}
-
-            # Save current running job state
-            running_job = {
-                'job_id': self.job_id,
-                'game_ids': self.game_ids[self.current_index:],  # Remaining games only
-                'system_id': self.system_id,
-                'system_name': self.system_name,
-                'return_url': self.return_url,
-                'scrape_mode': self.scrape_mode,
-                'partial_progress': {
-                    'original_total': len(self.game_ids),
-                    'completed': self.current_index,
-                    'success': self.success_count,
-                    'failed': self.failed_count,
-                    'skipped': self.skipped_count
-                }
-            }
-
-            # Get the first queued job
+                return {'success': False, 'error': 'No queued jobs to swap with'}, None
             new_running_job = self._queue.pop(0)
-
-            # Insert the old running job at position 0 (front of queue)
-            self._queue.insert(0, running_job)
-
-            # Cancel current job
-            self.cancelled = True
-            self.paused = False
-            old_thread = self._thread
-            self._handoff_thread = old_thread
-
             logger.info(f"Demoting running job {self.job_id}, promoting {new_running_job['job_id']}")
+            finish = self._displace_running(new_running_job)
+        return {'success': True, 'new_job_id': new_running_job['job_id']}, finish
 
-        # As in swap_with_running: the promoted job's 'queued' row goes too.
-        remove_queued_job(new_running_job.get('db_queue_id'))
-        self._persist_queued_entry(running_job)
+    def _displace_running(self, new_running_job):
+        """Under the lock: put the running job at the front of the queue and
+        stop its worker. Its game list is settled once the worker has
+        stopped (_settle_displaced). Returns the arguments of
+        _finish_hand_off."""
+        displaced = {
+            'job_id': self.job_id,
+            'game_ids': self.game_ids[self.current_index:],
+            'system_id': self.system_id,
+            'system_name': self.system_name,
+            'return_url': self.return_url,
+            'scrape_mode': self.scrape_mode,
+            'partial_progress': {'original_total': len(self.game_ids),
+                                 'completed': self.current_index},
+        }
+        self._queue.insert(0, displaced)
+        self.cancelled = True
+        self.paused = False
+        old_thread = self._thread
+        self._handoff_thread = old_thread
+        return new_running_job, displaced, old_thread
 
-        # Same race as swap_with_running — wait for the worker to exit
-        # before we mutate state for the new job.
-        if old_thread is not None and old_thread.is_alive():
-            old_thread.join(timeout=60.0)
-            if old_thread.is_alive():
-                logger.warning(
-                    "Old bulk-scrape worker did not exit within 60s of cancel; "
-                    "proceeding with demote (it stops at its next check, its "
-                    "run token being old)"
-                )
+    def _finish_hand_off(self, new_running_job, displaced, old_thread):
+        try:
+            # The promoted job leaves the queue here, not via
+            # _start_next_queued, so drop its 'queued' job_queue row too — left
+            # behind, a restart turned it into a recoverable "interrupted"
+            # scrape that had already run.
+            remove_queued_job(new_running_job.get('db_queue_id'))
 
-        # Start the new job
-        with self._lock:
-            self.reset()
-            self.job_id = new_running_job['job_id']
-            self.game_ids = new_running_job['game_ids']
-            self.system_id = new_running_job.get('system_id')
-            self.system_name = new_running_job.get('system_name', 'Multi-System')
-            self.return_url = new_running_job.get('return_url')
-            self.scrape_mode = new_running_job.get('scrape_mode', 'fill_missing')
-            self.running = True
-            self.start_time = datetime.now()
+            # Wait for the old worker to leave its current game before the
+            # new job's state is set: a worker that woke after reset() would
+            # count the next game for the wrong job.
+            if old_thread is not None and old_thread.is_alive():
+                old_thread.join(timeout=60.0)
+                if old_thread.is_alive():
+                    logger.warning(
+                        "Old bulk-scrape worker did not exit within 60s of cancel; "
+                        "proceeding with the hand-off (it stops at its next check, "
+                        "its run token being old)"
+                    )
+            with self._lock:
+                keep = self._settle_displaced(displaced)
+            if keep:
+                # The displaced job waits in the queue; save it so a restart keeps it.
+                self._persist_queued_entry(displaced)
+            with self._lock:
+                self._take_up(new_running_job)
+                worker = self._new_worker()
+            worker.start()
+        finally:
+            with self._lock:
+                self._handing_off = False
 
-            # Restore partial progress if this job was previously demoted
-            partial = new_running_job.get('partial_progress')
-            if partial:
-                remaining_count = len(self.game_ids)
-                completed_before = partial.get('completed', 0)
+    def _settle_displaced(self, displaced):
+        """Under the lock, once the old worker has stopped: the displaced job
+        keeps only the games it did not finish. current_index is the game in
+        progress, which the worker finishes before it stops, so the finished
+        count decides (A03#8). False, and out of the queue, when none are left."""
+        done = self.success_count + self.failed_count + self.skipped_count
+        displaced['game_ids'] = self.game_ids[done:]
+        displaced['partial_progress'] = {
+            'original_total': len(self.game_ids),
+            'completed': done,
+            'success': self.success_count,
+            'failed': self.failed_count,
+            'skipped': self.skipped_count,
+        }
+        if displaced['game_ids']:
+            return True
+        self._queue = [q for q in self._queue if q is not displaced]
+        return False
 
-                if completed_before > 0:
-                    self.game_ids = pad_resume_game_ids(completed_before, self.game_ids)
-                restore_progress_counts(self, completed_before, partial)
-
-                logger.info(f"Restored partial progress for promoted job: {completed_before} done, continuing with {remaining_count} remaining")
-
-        # Start background thread
-        self._start_worker()
-
-        return {'success': True, 'new_job_id': new_running_job['job_id']}
+    def _take_up(self, job):
+        """Under the lock: make a job taken from the queue the running one,
+        with the progress it had if it was displaced before."""
+        self.reset()
+        self.job_id = job['job_id']
+        self.game_ids = job['game_ids']
+        self.system_id = job.get('system_id')
+        self.system_name = job.get('system_name', 'Multi-System')
+        self.return_url = job.get('return_url')
+        self.scrape_mode = job.get('scrape_mode', 'fill_missing')
+        self.running = True
+        self.start_time = datetime.now()
+        partial = job.get('partial_progress')
+        if partial:
+            # game_ids holds only the remaining games; placeholders keep the
+            # original total.
+            remaining_count = len(self.game_ids)
+            completed_before = partial.get('completed', 0)
+            if completed_before > 0:
+                self.game_ids = pad_resume_game_ids(completed_before, self.game_ids)
+            restore_progress_counts(self, completed_before, partial)
+            logger.info(f"Restored partial progress for job {self.job_id}: "
+                        f"{completed_before}/{partial.get('original_total', remaining_count)} done, "
+                        f"continuing with {remaining_count} remaining")
 
     def resume_from_params(self, params, progress=None):
         """Resume a bulk scrape from persisted params after server restart.
@@ -754,8 +728,9 @@ class BulkScrapeJob:
             queued_job = None
             with self._lock:
                 # If a job is already running, queue this one with partial progress
-                # (happens when "Resume All" fires multiple requests in parallel)
-                if self.running and not self.completed:
+                # (happens when "Resume All" fires multiple requests in parallel),
+                # or behind one whose queue hand-off is still to run, as start() does.
+                if (self.running and not self.completed) or self._singleton_fd is not None:
                     new_job_id = f"bulk_{int(time.time())}_{next(_JOB_SEQ)}"
                     queued_job = {
                         'job_id': new_job_id,
@@ -800,12 +775,13 @@ class BulkScrapeJob:
                     self.running = True
                     self.start_time = datetime.now()
                     restore_progress_counts(self, resume_index, progress)
+                    worker = self._new_worker()
 
             if queued_job is not None:
                 self._persist_queued_entry(queued_job)
                 return True
 
-            self._start_worker()
+            worker.start()
 
             logger.info(
                 f"Resumed bulk scrape for {system_name}: {resume_index}/{len(game_ids)} done "
@@ -837,40 +813,14 @@ class BulkScrapeJob:
                     self._singleton_fd = None
                 return False
 
-            # Get next job from queue
             next_job = self._queue.pop(0)
-            remove_queued_job(next_job.get('db_queue_id'))
-
-            # Reset and set up the new job
-            self.reset()
-            self.job_id = next_job['job_id']
-            self.game_ids = next_job['game_ids']
-            self.system_id = next_job.get('system_id')
-            self.system_name = next_job.get('system_name', 'Multi-System')
-            self.return_url = next_job.get('return_url')
-            self.scrape_mode = next_job.get('scrape_mode', 'fill_missing')
-            self.running = True
-            self.start_time = datetime.now()
-
-            # Restore partial progress if this job was previously demoted
-            partial = next_job.get('partial_progress')
-            if partial:
-                # Restore the original total by prepending placeholder IDs
-                # The actual game_ids only contains remaining games
-                remaining_count = len(self.game_ids)
-                original_total = partial.get('original_total', remaining_count)
-                completed_before = partial.get('completed', 0)
-
-                if completed_before > 0:
-                    self.game_ids = pad_resume_game_ids(completed_before, self.game_ids)
-                restore_progress_counts(self, completed_before, partial)
-
-                logger.info(f"Restored partial progress for job {self.job_id}: {completed_before}/{original_total} done, continuing with {remaining_count} remaining")
-
+            self._take_up(next_job)
             logger.info(f"Starting queued job {self.job_id} with {len(self.game_ids)} games for {self.system_name} ({len(self._queue)} remaining in queue, mode: {self.scrape_mode})")
+            worker = self._new_worker()
 
-        # Start background thread for the new job
-        self._start_worker()
+        worker.start()
+        # Outside the lock: the write retries while the database is busy.
+        remove_queued_job(next_job.get('db_queue_id'))
         return True
 
     def _persist_queued_entry(self, job):
@@ -914,29 +864,35 @@ class BulkScrapeJob:
             self._start_next_queued()
 
     def _start_worker(self):
-        """Start the scrape thread for the job now set up. The thread carries
-        that job's token and fields, read under the lock, so a swap made
-        before it runs cannot hand it another job's (PASS-59-259)."""
+        """Start the scrape thread for the job now set up."""
         with self._lock:
-            thread = threading.Thread(target=self._run_scrape, daemon=True)
-            thread.scrape_job = (self._run_token, list(self.game_ids),
-                                 self.scrape_mode, self.job_id)
-            self._thread = thread
+            thread = self._new_worker()
         thread.start()
+
+    def _new_worker(self):
+        """Under the lock, in the same hold that set the job up: make its
+        scrape thread, for the caller to start after the lock. The thread
+        carries that job's token and fields, so a swap made before it runs
+        cannot hand it another job's (PASS-59-259), and a swap made before it
+        starts waits for this thread, not the one that set the job up."""
+        thread = threading.Thread(target=self._run_scrape, daemon=True)
+        thread.scrape_job = (self._run_token, list(self.game_ids),
+                             self.scrape_mode, self.job_id, self.system_id,
+                             self.system_name, self.return_url)
+        self._thread = thread
+        return thread
 
     def _run_scrape(self):
         """Background thread that runs the actual scraping"""
-        from scraper.scraper_manager import scraper_manager, load_scraper_settings, get_match_settings, passes_match_filter
-        from services.game_metadata_service import apply_hybrid_metadata_to_game
-        from services.game_utils import arcade_search_title, is_arcade_set, derive_title_from_filename, get_system_type
 
         # Snapshot immutable job parameters at thread start — prevents corruption
         # if self is modified before this thread begins executing
         with self._lock:
             # A test may call this directly, with no thread from _start_worker.
-            _token, _game_ids, _scrape_mode, _job_id = getattr(
-                threading.current_thread(), 'scrape_job', None) or (
-                self._run_token, list(self.game_ids), self.scrape_mode, self.job_id)
+            (_token, _game_ids, _scrape_mode, _job_id, _system_id, _system_name,
+             _return_url) = getattr(threading.current_thread(), 'scrape_job', None) or (
+                self._run_token, list(self.game_ids), self.scrape_mode, self.job_id,
+                self.system_id, self.system_name, self.return_url)
 
         def _replaced():
             # Another job took over (a swap that stopped waiting for us).
@@ -980,9 +936,9 @@ class BulkScrapeJob:
         persist_id = persist_job_start('bulk_scrape', {
             'game_ids': _game_ids,
             'game_count': len(_game_ids),
-            'system_id': self.system_id,
-            'system_name': self.system_name,
-            'return_url': self.return_url,
+            'system_id': _system_id,
+            'system_name': _system_name,
+            'return_url': _return_url,
             'scrape_mode': _scrape_mode
         })
         _last_persist_time = time.time()
@@ -1021,9 +977,13 @@ class BulkScrapeJob:
                 logger.warning(f"Pre-fetch failed, will fall back to per-game queries: {e}")
 
         try:
-            # Match settings are read once, before the loop. Inside the try: a
-            # raise here used to kill the thread with `running` still True,
-            # the job_queue row 'running' and the singleton lock held.
+            # Inside the try, like the imports: a raise here used to kill the
+            # thread with `running` still True, the job_queue row 'running'
+            # and the singleton lock held (A03#10). Match settings are read
+            # once, before the loop.
+            from scraper.scraper_manager import scraper_manager, load_scraper_settings, get_match_settings, passes_match_filter
+            from services.game_metadata_service import apply_hybrid_metadata_to_game
+            from services.game_utils import arcade_search_title, is_arcade_set, derive_title_from_filename, get_system_type
             match_settings = get_match_settings()
 
             for i, game_id in enumerate(_game_ids):
@@ -1275,7 +1235,18 @@ class BulkScrapeJob:
             # Job complete — release prefetched data to free memory
             _prefetched_games.clear()
 
-            if _replaced():
+            # Checked and marked in one hold of the lock: a hand-off taking
+            # over between the two would see its new job marked finished.
+            with self._lock:
+                replaced = _replaced()
+                if not replaced:
+                    self.completed = True
+                    self.running = False
+                    self.end_time = datetime.now()
+                    _final_status = resolve_terminal_status(self.cancelled)
+                    logger.info(f"Bulk scrape completed: {self.success_count} success, {self.failed_count} failed, {self.skipped_count} skipped")
+
+            if replaced:
                 # The job running now is another's: leave its state, the
                 # queue and the hand-off alone (PASS-59-243).
                 if _progress_conn is not None:
@@ -1289,13 +1260,6 @@ class BulkScrapeJob:
                         self._handoff_thread = None
                 logger.info(f"Replaced bulk scrape worker for {_job_id} stopped")
                 return
-
-            with self._lock:
-                self.completed = True
-                self.running = False
-                self.end_time = datetime.now()
-                _final_status = resolve_terminal_status(self.cancelled)
-                logger.info(f"Bulk scrape completed: {self.success_count} success, {self.failed_count} failed, {self.skipped_count} skipped")
 
             if _progress_conn is not None:
                 try:
@@ -1335,16 +1299,18 @@ class BulkScrapeJob:
                     pass
                 _progress_conn = None
             persist_job_complete(persist_id, status='failed', error=str(e))
-            if _replaced():
-                # Another job's state; leave it (PASS-59-243).
-                with self._lock:
+            from services.log_redactor import redact
+            with self._lock:   # one hold, as on the normal end
+                replaced = _replaced()
+                if replaced:
+                    # Another job's state; leave it (PASS-59-243).
                     if self._handoff_thread is threading.current_thread():
                         self._handoff_thread = None
+                else:
+                    self.completed = True
+                    self.running = False
+                    self.error_message = redact(str(e))
+            if replaced:
                 return
-            with self._lock:
-                self.completed = True
-                self.running = False
-                from services.log_redactor import redact
-                self.error_message = redact(str(e))
             # Even on error, try to start the next queued job
             self._finish_worker()

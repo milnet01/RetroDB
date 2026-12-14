@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 09:28+0200\n"
+"POT-Creation-Date: 2026-12-14 09:06+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ja\n"
@@ -202,14 +202,14 @@ msgid "System not found or has no achievement games"
 msgstr "システムが見つからないか、実績対応ゲームがありません"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
-#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/bonus_discs.py:286 routes/cheats.py:32 routes/cheats.py:51
+#: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
+#: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
+#: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
+#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
+#: routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
+#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "ゲームが見つかりません"
@@ -236,7 +236,7 @@ msgstr "実績データを取得できませんでした"
 
 #: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "システムが見つかりません"
 
@@ -250,7 +250,7 @@ msgid "Sync already in progress for %(name)s"
 msgstr "%(name)sの同期はすでに実行中です"
 
 #: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:146
+#: routes/platform_import.py:705 routes/ra_sync.py:151
 msgid "That job belongs to another user"
 msgstr "そのジョブは別のユーザーのものです"
 
@@ -611,10 +611,10 @@ msgstr "ボーナスディスクはメインのゲームにリンクされます
 #: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
 #: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
-#: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
-#: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
-#: routes/trophies.py:1857 routes/xbox_achievements.py:159
+#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
+#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
+#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
+#: routes/trophies.py:1895 routes/xbox_achievements.py:159
 #: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "内部エラーが発生しました"
@@ -636,26 +636,10 @@ msgid "Missing game_id"
 msgstr "game_idがありません"
 
 #: routes/bulk_scrape.py:38
-msgid "No game ID provided"
-msgstr "ゲームIDが指定されていません"
-
-#: routes/bulk_scrape.py:142
-msgid "No source answered. Try again later."
-msgstr "応答した取得元がありません。しばらくしてからもう一度お試しください。"
-
-#: routes/bulk_scrape.py:150
-msgid "Failed to apply metadata"
-msgstr "メタデータの適用に失敗しました"
-
-#: routes/bulk_scrape.py:152
-msgid "No matches found"
-msgstr "一致するものが見つかりません"
-
-#: routes/bulk_scrape.py:171
 msgid "No game IDs provided"
 msgstr "ゲームIDが指定されていません"
 
-#: routes/bulk_scrape.py:173
+#: routes/bulk_scrape.py:40
 msgid "Unknown scrape mode"
 msgstr "不明なスクレイピングモード"
 
@@ -963,7 +947,7 @@ msgstr "更新するフィールドがありません"
 
 #: routes/games.py:1296 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1939 templates/game_imports.html:615
+#: routes/trophies.py:1977 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "ゲームが選択されていません"
@@ -1420,7 +1404,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL から応答がありません。しばらくしてからもう一度お試しください。"
 
 #: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:820
+#: services/jobs/platform_sync.py:822
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "先に「設定 > マイプロフィール」で OpenXBL キーを追加してください。"
 
@@ -1436,26 +1420,26 @@ msgstr "PSN NPSSOが設定されていません。「設定」→「マイプロ
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr "PSNのゲームリストの取得に失敗しました。まずトロフィーを同期してみてください。"
 
-#: routes/ra_sync.py:49
+#: routes/ra_sync.py:51
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
 "Place in line: %(num)s."
 msgstr "%(name)s は、現在の RetroAchievements のジョブが完了すると開始されます。待ち順: %(num)s。"
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
+#: routes/ra_sync.py:77 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
 msgid "All Systems"
 msgstr "すべてのシステム"
 
-#: routes/ra_sync.py:111
+#: routes/ra_sync.py:114
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "システム%(name)sはRetroAchievementsに対応していません"
 
-#: routes/ra_sync.py:144
+#: routes/ra_sync.py:149 routes/ra_sync.py:154
 msgid "That job is no longer waiting"
 msgstr "このジョブはすでに待機していません"
 
@@ -1871,7 +1855,7 @@ msgstr "このシステムにはスクリーンショットの確認がありま
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "各スクリーンショットは少なくとも1つ残してください。削除されたものはありません。"
 
-#: routes/trophies.py:143 routes/trophies.py:1802
+#: routes/trophies.py:143 routes/trophies.py:1840
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWPライブラリがインストールされていません。次を実行してください: pip install psnawp"
 
@@ -1895,72 +1879,72 @@ msgstr "PSN認証に失敗しました。NPSSOの有効期限が切れている�
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN 接続エラー。詳細はログを確認してください。"
 
-#: routes/trophies.py:484
+#: routes/trophies.py:519
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "トロフィーを表示するには、プロフィール設定でRPCS3トロフィーパスを設定してください"
 
-#: routes/trophies.py:516
+#: routes/trophies.py:551
 msgid "Trophy set not found"
 msgstr "トロフィーセットが見つかりません"
 
-#: routes/trophies.py:564
+#: routes/trophies.py:599
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATHが設定されていません"
 
-#: routes/trophies.py:567
+#: routes/trophies.py:602
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "トロフィーパスが見つかりません: %(path)s"
 
-#: routes/trophies.py:871 routes/trophies.py:1663 routes/trophies.py:1773
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
 msgid "PSN game not found"
 msgstr "PSNゲームが見つかりません"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1202
 msgid "Sync already in progress"
 msgstr "同期はすでに実行中です"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1394
 msgid "Invalid npwr_id"
 msgstr "無効な npwr_id"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1426
 msgid "Game not found in your PSN trophy list"
 msgstr "PSNのトロフィーリストにゲームが見つかりません"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1668
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
 msgstr "トロフィー数は更新されましたが、PlayStationからトロフィー一覧を取得できませんでした。しばらくしてからもう一度お試しください。"
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1680
 msgid "Game not found on PSN"
 msgstr "PSNにゲームが見つかりません"
 
-#: routes/trophies.py:1657 routes/trophies.py:1736
+#: routes/trophies.py:1695 routes/trophies.py:1774
 msgid "Missing npwr_id"
 msgstr "npwr_idがありません"
 
-#: routes/trophies.py:1761
+#: routes/trophies.py:1799
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_idまたはgroup_idがありません"
 
-#: routes/trophies.py:1764
+#: routes/trophies.py:1802
 msgid "Name cannot be empty"
 msgstr "名前を空にすることはできません"
 
-#: routes/trophies.py:1889 routes/trophies.py:1901
+#: routes/trophies.py:1927 routes/trophies.py:1939
 msgid "No NPSSO token provided"
 msgstr "NPSSOトークンが指定されていません"
 
-#: routes/trophies.py:1921
+#: routes/trophies.py:1959
 msgid "Could not connect to PSN"
 msgstr "PSN に接続できませんでした"
 
-#: routes/trophies.py:1948
+#: routes/trophies.py:1986
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSOが設定されていません"
 
@@ -5819,7 +5803,7 @@ msgstr "HowLongToBeat から応答がないため、検索を中止しました�
 msgid "Wait for the WebP migration to finish first."
 msgstr "先に WebP 移行の完了をお待ちください。"
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
 msgid "Sync already running"
 msgstr "同期はすでに実行中です"
 
@@ -5827,7 +5811,7 @@ msgstr "同期はすでに実行中です"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steamの同期は別のワーカープロセスですでに実行中です。"
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
 msgid "No running sync to cancel"
 msgstr "キャンセルする実行中の同期がありません"
 
@@ -5839,19 +5823,19 @@ msgstr "Steam APIキーまたはSteam IDが設定されていません"
 msgid "No Steam games found to sync"
 msgstr "同期するSteamのゲームが見つかりません"
 
-#: services/jobs/platform_sync.py:633
+#: services/jobs/platform_sync.py:635
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "Steam APIキーまたはSteam IDが未設定のため、ストアの詳細のみ入力されました。"
 
-#: services/jobs/platform_sync.py:733
+#: services/jobs/platform_sync.py:735
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xboxの同期は別のワーカープロセスですでに実行中です。"
 
-#: services/jobs/platform_sync.py:897
+#: services/jobs/platform_sync.py:899
 msgid "No Xbox games found to sync"
 msgstr "同期できるXboxのゲームが見つかりません"
 
-#: services/jobs/platform_sync.py:940
+#: services/jobs/platform_sync.py:942
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."

@@ -61,4 +61,4 @@ def test_a_worker_runs_the_job_it_was_started_for():
             job.game_ids, job.job_id = [8], 'second'
         gate.set()
         job._thread.join(5)
-    assert seen == [(job._run_token - 1, [7], 'fill_missing', 'first')]
+    assert seen == [(job._run_token - 1, [7], 'fill_missing', 'first', None, None, None)]

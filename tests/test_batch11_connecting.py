@@ -110,11 +110,3 @@ def test_a_refused_old_developer_id_does_not_hold_back_a_new_one():
         assert ss._usable_dev_creds('new-id', 'pw') == ('new-id', 'pw')
     finally:
         service_limits.clear()
-
-
-def test_one_game_auto_scrape_reports_no_source_as_an_error():
-    # Source check: the route needs a full scrape to reach this branch.
-    import inspect
-    from routes import bulk_scrape
-    src = inspect.getsource(bulk_scrape)
-    assert src.index("result.get('no_source')") < src.index("message=f\"Scraped from")

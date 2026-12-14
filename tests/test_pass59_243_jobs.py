@@ -120,14 +120,15 @@ def test_a_displaced_scrape_is_saved_for_after_a_restart(bulk, action):
         job.start([100, 101], system_id=1)
         job.start([200], system_id=2)
         mod.persist_job_queued.reset_mock()
-        with job._lock:
-            job.current_index = 1
+        with job._lock:   # game 100 done, 101 under way
+            job.current_index, job.success_count = 1, 1
         promoted = job._queue[0]['job_id']
         try:
             if action == 'swap':
                 assert job.swap_with_running(promoted)['success']
             else:
                 assert job.demote_running()['success']
+            job.join_hand_off(5)
             assert job._queue[0]['db_queue_id'] == 999
             (_type, params), kwargs = mod.persist_job_queued.call_args
             assert params['game_ids'] == [None, 101]
@@ -364,6 +365,7 @@ def test_a_second_swap_waits_for_the_first_to_finish(bulk, second):
             let_go.set()
             swap.join(5)
             again.join(5)
+            job.join_hand_off(5)
             assert not replies[0]['success']
             assert job.job_id == first
             assert [q['job_id'] for q in job._queue] == [running, other]

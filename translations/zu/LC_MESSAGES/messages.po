@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 09:28+0200\n"
+"POT-Creation-Date: 2026-12-14 09:06+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -211,14 +211,14 @@ msgid "System not found or has no achievement games"
 msgstr "Isistimu ayitholakali noma ayinamidlalo yezimpumelelo"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
-#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/bonus_discs.py:286 routes/cheats.py:32 routes/cheats.py:51
+#: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
+#: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
+#: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
+#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
+#: routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
+#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Umdlalo awutholakali"
@@ -245,7 +245,7 @@ msgstr "Ayikwazanga ukulanda idatha yezimpumelelo"
 
 #: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "Isistimu ayitholakali"
 
@@ -259,7 +259,7 @@ msgid "Sync already in progress for %(name)s"
 msgstr "Ukuvumelanisa sekuvele kuqhubeka kwa-%(name)s"
 
 #: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:146
+#: routes/platform_import.py:705 routes/ra_sync.py:151
 msgid "That job belongs to another user"
 msgstr "Lo msebenzi ungowomunye umsebenzisi"
 
@@ -626,10 +626,10 @@ msgstr ""
 #: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
 #: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
-#: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
-#: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
-#: routes/trophies.py:1857 routes/xbox_achievements.py:159
+#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
+#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
+#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
+#: routes/trophies.py:1895 routes/xbox_achievements.py:159
 #: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Kwenzeke iphutha langaphakathi"
@@ -651,26 +651,10 @@ msgid "Missing game_id"
 msgstr "Kushoda i-game_id"
 
 #: routes/bulk_scrape.py:38
-msgid "No game ID provided"
-msgstr "Ayikho i-ID yomdlalo enikeziwe"
-
-#: routes/bulk_scrape.py:142
-msgid "No source answered. Try again later."
-msgstr "Awukho umthombo ophenduleyo. Zama futhi emva kwesikhashana."
-
-#: routes/bulk_scrape.py:150
-msgid "Failed to apply metadata"
-msgstr "Yehlulekile ukusebenzisa i-metadata"
-
-#: routes/bulk_scrape.py:152
-msgid "No matches found"
-msgstr "Akukho okufanayo okutholakele"
-
-#: routes/bulk_scrape.py:171
 msgid "No game IDs provided"
 msgstr "Azikho ama-ID omdlalo anikeziwe"
 
-#: routes/bulk_scrape.py:173
+#: routes/bulk_scrape.py:40
 msgid "Unknown scrape mode"
 msgstr "Imodi yokukhipha idatha engaziwa"
 
@@ -990,7 +974,7 @@ msgstr "Akukho zinkambu zokubuyekeza"
 
 #: routes/games.py:1296 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1939 templates/game_imports.html:615
+#: routes/trophies.py:1977 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Ayikho imidlalo ekhethiwe"
@@ -1462,7 +1446,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "I-OpenXBL ayiphendulanga. Zama futhi emva kwesikhashana."
 
 #: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:820
+#: services/jobs/platform_sync.py:822
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr ""
 "Qala ngokufaka ukhiye wakho we-OpenXBL ku-Izilungiselelo > Iphrofayela "
@@ -1484,7 +1468,7 @@ msgstr ""
 "Yehlulekile ukulanda uhlu lwemidlalo ye-PSN. Zama ukuvumelanisa izindondo"
 " kuqala."
 
-#: routes/ra_sync.py:49
+#: routes/ra_sync.py:51
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
@@ -1493,19 +1477,19 @@ msgstr ""
 "%(name)s izoqala uma umsebenzi wamanje we-RetroAchievements uphela. "
 "Indawo yakho emgqeni: %(num)s."
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
+#: routes/ra_sync.py:77 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
 msgid "All Systems"
 msgstr "Zonke Izistimu"
 
-#: routes/ra_sync.py:111
+#: routes/ra_sync.py:114
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "Isistimu %(name)s ayisekeli i-RetroAchievements"
 
-#: routes/ra_sync.py:144
+#: routes/ra_sync.py:149 routes/ra_sync.py:154
 msgid "That job is no longer waiting"
 msgstr "Lowo msebenzi awusalindile"
 
@@ -1942,7 +1926,7 @@ msgstr ""
 "Gcina okungenani ikhophi eyodwa yesithombe-skrini ngasinye. Akukho "
 "okususiwe."
 
-#: routes/trophies.py:143 routes/trophies.py:1802
+#: routes/trophies.py:143 routes/trophies.py:1840
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "Umtapo we-PSNAWP awufakiwe. Sebenzisa: pip install psnawp"
 
@@ -1970,7 +1954,7 @@ msgstr ""
 msgid "PSN connection error. Check the log for details."
 msgstr "Iphutha lokuxhumana ne-PSN. Bheka irekhodi ukuze uthole imininingwane."
 
-#: routes/trophies.py:484
+#: routes/trophies.py:519
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1978,36 +1962,36 @@ msgstr ""
 "Sicela ulungiselele i-RPCS3 Trophy Path yakho ezilungiselelweni "
 "zephrofayela yakho ukuze ubuke izindondo"
 
-#: routes/trophies.py:516
+#: routes/trophies.py:551
 msgid "Trophy set not found"
 msgstr "Isethi yezindondo ayitholakali"
 
-#: routes/trophies.py:564
+#: routes/trophies.py:599
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "I-RPCS3_TROPHY_PATH ayilungiselelwanga"
 
-#: routes/trophies.py:567
+#: routes/trophies.py:602
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Indlela yezindondo ayitholakali: %(path)s"
 
-#: routes/trophies.py:871 routes/trophies.py:1663 routes/trophies.py:1773
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
 msgid "PSN game not found"
 msgstr "Umdlalo we-PSN awutholakali"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1202
 msgid "Sync already in progress"
 msgstr "Ukuvumelanisa sekuvele kuyaqhubeka"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1394
 msgid "Invalid npwr_id"
 msgstr "I-npwr_id ayivumelekile"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1426
 msgid "Game not found in your PSN trophy list"
 msgstr "Umdlalo awutholakali ohlwini lwakho lwezindondo ze-PSN"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1668
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
@@ -2015,31 +1999,31 @@ msgstr ""
 "Izibalo zamancoko zibuyekeziwe, kodwa uhlu lwamancoko aluzange "
 "lutholakale ku-PlayStation. Zama futhi ngemuva kwesikhathi."
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1680
 msgid "Game not found on PSN"
 msgstr "Umdlalo awutholakali ku-PSN"
 
-#: routes/trophies.py:1657 routes/trophies.py:1736
+#: routes/trophies.py:1695 routes/trophies.py:1774
 msgid "Missing npwr_id"
 msgstr "Kushoda i-npwr_id"
 
-#: routes/trophies.py:1761
+#: routes/trophies.py:1799
 msgid "Missing npwr_id or group_id"
 msgstr "Kushoda i-npwr_id noma i-group_id"
 
-#: routes/trophies.py:1764
+#: routes/trophies.py:1802
 msgid "Name cannot be empty"
 msgstr "Igama alikwazi ukuba yize"
 
-#: routes/trophies.py:1889 routes/trophies.py:1901
+#: routes/trophies.py:1927 routes/trophies.py:1939
 msgid "No NPSSO token provided"
 msgstr "Alikho ithokheni ye-NPSSO enikeziwe"
 
-#: routes/trophies.py:1921
+#: routes/trophies.py:1959
 msgid "Could not connect to PSN"
 msgstr "Ayikwazanga ukuxhuma ku-PSN"
 
-#: routes/trophies.py:1948
+#: routes/trophies.py:1986
 msgid "PSN NPSSO not configured"
 msgstr "I-PSN NPSSO ayilungiselelwanga"
 
@@ -6038,7 +6022,7 @@ msgstr ""
 msgid "Wait for the WebP migration to finish first."
 msgstr "Linda kuqala ukuthi ukudluliselwa kwe-WebP kuqede."
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
 msgid "Sync already running"
 msgstr "Ukuvumelanisa sekuyasebenza kakade"
 
@@ -6046,7 +6030,7 @@ msgstr "Ukuvumelanisa sekuyasebenza kakade"
 msgid "Steam sync is already running on another worker process."
 msgstr "Ukuvumelanisa kwe-Steam sekusebenza kakade kwelinye inqubo yabasebenzi."
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
 msgid "No running sync to cancel"
 msgstr "Akukho kuvumelanisa okusebenzayo ongakukhansela"
 
@@ -6058,21 +6042,21 @@ msgstr "Ukhiye we-Steam API noma i-Steam ID akusethiwe"
 msgid "No Steam games found to sync"
 msgstr "Ayikho imidlalo ye-Steam etholakele ongayivumelanisa"
 
-#: services/jobs/platform_sync.py:633
+#: services/jobs/platform_sync.py:635
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr ""
 "Isihluthulelo se-Steam API noma i-Steam ID akuhlelwanga: kugcwaliswe "
 "imininingwane yesitolo kuphela."
 
-#: services/jobs/platform_sync.py:733
+#: services/jobs/platform_sync.py:735
 msgid "Xbox sync is already running on another worker process."
 msgstr "Ukuvumelanisa kwe-Xbox sekusebenza kakade kwelinye inqubo yabasebenzi."
 
-#: services/jobs/platform_sync.py:897
+#: services/jobs/platform_sync.py:899
 msgid "No Xbox games found to sync"
 msgstr "Awekho amadlalo e-Xbox atholakele okuvumelanisa"
 
-#: services/jobs/platform_sync.py:940
+#: services/jobs/platform_sync.py:942
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."

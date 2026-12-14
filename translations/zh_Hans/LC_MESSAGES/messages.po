@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 09:28+0200\n"
+"POT-Creation-Date: 2026-12-14 09:06+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -202,14 +202,14 @@ msgid "System not found or has no achievement games"
 msgstr "未找到系统，或该系统没有包含成就的游戏"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
-#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/bonus_discs.py:286 routes/cheats.py:32 routes/cheats.py:51
+#: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
+#: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
+#: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
+#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
+#: routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
+#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "未找到游戏"
@@ -236,7 +236,7 @@ msgstr "无法获取成就数据"
 
 #: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "未找到系统"
 
@@ -250,7 +250,7 @@ msgid "Sync already in progress for %(name)s"
 msgstr "%(name)s 的同步已在进行中"
 
 #: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:146
+#: routes/platform_import.py:705 routes/ra_sync.py:151
 msgid "That job belongs to another user"
 msgstr "该任务属于其他用户"
 
@@ -611,10 +611,10 @@ msgstr "额外光盘只能关联到一个主游戏，仅限一级"
 #: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
 #: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
-#: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
-#: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
-#: routes/trophies.py:1857 routes/xbox_achievements.py:159
+#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
+#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
+#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
+#: routes/trophies.py:1895 routes/xbox_achievements.py:159
 #: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "发生内部错误"
@@ -636,26 +636,10 @@ msgid "Missing game_id"
 msgstr "缺少 game_id"
 
 #: routes/bulk_scrape.py:38
-msgid "No game ID provided"
-msgstr "未提供游戏 ID"
-
-#: routes/bulk_scrape.py:142
-msgid "No source answered. Try again later."
-msgstr "没有来源响应。请稍后再试。"
-
-#: routes/bulk_scrape.py:150
-msgid "Failed to apply metadata"
-msgstr "应用元数据失败"
-
-#: routes/bulk_scrape.py:152
-msgid "No matches found"
-msgstr "未找到匹配项"
-
-#: routes/bulk_scrape.py:171
 msgid "No game IDs provided"
 msgstr "未提供游戏 ID"
 
-#: routes/bulk_scrape.py:173
+#: routes/bulk_scrape.py:40
 msgid "Unknown scrape mode"
 msgstr "未知的抓取模式"
 
@@ -961,7 +945,7 @@ msgstr "没有可更新的字段"
 
 #: routes/games.py:1296 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1939 templates/game_imports.html:615
+#: routes/trophies.py:1977 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "未选择任何游戏"
@@ -1416,7 +1400,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL 没有响应。请稍后再试。"
 
 #: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:820
+#: services/jobs/platform_sync.py:822
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "请先在“设置 > 我的资料”中添加你的 OpenXBL 密钥。"
 
@@ -1432,26 +1416,26 @@ msgstr "尚未配置 PSN NPSSO。请在“设置 → 我的资料”中添加。
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr "获取 PSN 游戏列表失败。请先尝试同步奖杯。"
 
-#: routes/ra_sync.py:49
+#: routes/ra_sync.py:51
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
 "Place in line: %(num)s."
 msgstr "当前的 RetroAchievements 任务完成后,将开始运行 %(name)s。排队位置:%(num)s。"
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
+#: routes/ra_sync.py:77 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
 msgid "All Systems"
 msgstr "所有系统"
 
-#: routes/ra_sync.py:111
+#: routes/ra_sync.py:114
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "系统 %(name)s 不支持 RetroAchievements"
 
-#: routes/ra_sync.py:144
+#: routes/ra_sync.py:149 routes/ra_sync.py:154
 msgid "That job is no longer waiting"
 msgstr "该任务已不在等待中"
 
@@ -1865,7 +1849,7 @@ msgstr "此系统没有截图检查"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每张截图至少要保留一份。没有任何内容被删除。"
 
-#: routes/trophies.py:143 routes/trophies.py:1802
+#: routes/trophies.py:143 routes/trophies.py:1840
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "未安装 PSNAWP 库。请运行：pip install psnawp"
 
@@ -1889,72 +1873,72 @@ msgstr "PSN 身份验证失败。您的 NPSSO 可能已过期。"
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN 连接错误。详情请查看日志。"
 
-#: routes/trophies.py:484
+#: routes/trophies.py:519
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "请在您的个人资料设置中配置 RPCS3 奖杯路径以查看奖杯"
 
-#: routes/trophies.py:516
+#: routes/trophies.py:551
 msgid "Trophy set not found"
 msgstr "未找到奖杯组"
 
-#: routes/trophies.py:564
+#: routes/trophies.py:599
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "未配置 RPCS3_TROPHY_PATH"
 
-#: routes/trophies.py:567
+#: routes/trophies.py:602
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "未找到奖杯路径：%(path)s"
 
-#: routes/trophies.py:871 routes/trophies.py:1663 routes/trophies.py:1773
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
 msgid "PSN game not found"
 msgstr "未找到 PSN 游戏"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1202
 msgid "Sync already in progress"
 msgstr "同步已在进行中"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1394
 msgid "Invalid npwr_id"
 msgstr "无效的 npwr_id"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1426
 msgid "Game not found in your PSN trophy list"
 msgstr "在你的 PSN 奖杯列表中未找到该游戏"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1668
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
 msgstr "奖杯数量已更新，但无法从 PlayStation 获取奖杯列表。请稍后重试。"
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1680
 msgid "Game not found on PSN"
 msgstr "在 PSN 上未找到该游戏"
 
-#: routes/trophies.py:1657 routes/trophies.py:1736
+#: routes/trophies.py:1695 routes/trophies.py:1774
 msgid "Missing npwr_id"
 msgstr "缺少 npwr_id"
 
-#: routes/trophies.py:1761
+#: routes/trophies.py:1799
 msgid "Missing npwr_id or group_id"
 msgstr "缺少 npwr_id 或 group_id"
 
-#: routes/trophies.py:1764
+#: routes/trophies.py:1802
 msgid "Name cannot be empty"
 msgstr "名称不能为空"
 
-#: routes/trophies.py:1889 routes/trophies.py:1901
+#: routes/trophies.py:1927 routes/trophies.py:1939
 msgid "No NPSSO token provided"
 msgstr "未提供 NPSSO 令牌"
 
-#: routes/trophies.py:1921
+#: routes/trophies.py:1959
 msgid "Could not connect to PSN"
 msgstr "无法连接到 PSN"
 
-#: routes/trophies.py:1948
+#: routes/trophies.py:1986
 msgid "PSN NPSSO not configured"
 msgstr "未配置 PSN NPSSO"
 
@@ -5810,7 +5794,7 @@ msgstr "HowLongToBeat 没有响应，因此已停止查询。请稍后再试。"
 msgid "Wait for the WebP migration to finish first."
 msgstr "请先等待 WebP 迁移完成。"
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
 msgid "Sync already running"
 msgstr "同步已在运行"
 
@@ -5818,7 +5802,7 @@ msgstr "同步已在运行"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam 同步已在另一个工作进程中运行。"
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
 msgid "No running sync to cancel"
 msgstr "没有可取消的运行中同步"
 
@@ -5830,19 +5814,19 @@ msgstr "未配置 Steam API 密钥或 Steam ID"
 msgid "No Steam games found to sync"
 msgstr "未找到可同步的 Steam 游戏"
 
-#: services/jobs/platform_sync.py:633
+#: services/jobs/platform_sync.py:635
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "未配置 Steam API 密钥或 Steam ID：仅填充了商店详情。"
 
-#: services/jobs/platform_sync.py:733
+#: services/jobs/platform_sync.py:735
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox 同步已在另一个工作进程中运行。"
 
-#: services/jobs/platform_sync.py:897
+#: services/jobs/platform_sync.py:899
 msgid "No Xbox games found to sync"
 msgstr "没有找到可同步的 Xbox 游戏"
 
-#: services/jobs/platform_sync.py:940
+#: services/jobs/platform_sync.py:942
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."

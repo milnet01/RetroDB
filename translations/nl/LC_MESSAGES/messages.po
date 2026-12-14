@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-12 09:28+0200\n"
+"POT-Creation-Date: 2026-12-14 09:06+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -211,14 +211,14 @@ msgid "System not found or has no achievement games"
 msgstr "Systeem niet gevonden of heeft geen games met prestaties"
 
 #: routes/achievements.py:182 routes/achievements.py:478
-#: routes/bonus_discs.py:286 routes/bulk_scrape.py:49 routes/cheats.py:32
-#: routes/cheats.py:51 routes/collections.py:317 routes/collections.py:586
-#: routes/emulators.py:328 routes/emulators.py:342 routes/games.py:420
-#: routes/games.py:1002 routes/games.py:1124 routes/games.py:1223
-#: routes/games.py:1382 routes/games_ai.py:43 routes/games_media.py:40
-#: routes/games_media.py:89 routes/games_media.py:164 routes/games_media.py:229
+#: routes/bonus_discs.py:286 routes/cheats.py:32 routes/cheats.py:51
+#: routes/collections.py:317 routes/collections.py:586 routes/emulators.py:328
+#: routes/emulators.py:342 routes/games.py:420 routes/games.py:1002
+#: routes/games.py:1124 routes/games.py:1223 routes/games.py:1382
+#: routes/games_ai.py:43 routes/games_media.py:40 routes/games_media.py:89
+#: routes/games_media.py:164 routes/games_media.py:229
 #: routes/games_media.py:262 routes/launch.py:283 routes/reports.py:754
-#: routes/reports.py:900 routes/trophies.py:1373 services/cheats.py:1090
+#: routes/reports.py:900 routes/trophies.py:1408 services/cheats.py:1090
 #: services/hltb_service.py:245
 msgid "Game not found"
 msgstr "Game niet gevonden"
@@ -245,7 +245,7 @@ msgstr "Kon prestatiegegevens niet ophalen"
 
 #: routes/achievements.py:348 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:105 routes/systems.py:106
+#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "Systeem niet gevonden"
 
@@ -259,7 +259,7 @@ msgid "Sync already in progress for %(name)s"
 msgstr "Synchronisatie al bezig voor %(name)s"
 
 #: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:146
+#: routes/platform_import.py:705 routes/ra_sync.py:151
 msgid "That job belongs to another user"
 msgstr "Die taak is van een andere gebruiker"
 
@@ -624,10 +624,10 @@ msgstr "Een bonusdisc is gekoppeld aan één hoofdgame, slechts één niveau die
 #: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
 #: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:599 routes/trophies.py:797
-#: routes/trophies.py:845 routes/trophies.py:1645 routes/trophies.py:1675
-#: routes/trophies.py:1720 routes/trophies.py:1748 routes/trophies.py:1790
-#: routes/trophies.py:1857 routes/xbox_achievements.py:159
+#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
+#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
+#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
+#: routes/trophies.py:1895 routes/xbox_achievements.py:159
 #: services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "Er is een interne fout opgetreden"
@@ -649,26 +649,10 @@ msgid "Missing game_id"
 msgstr "game_id ontbreekt"
 
 #: routes/bulk_scrape.py:38
-msgid "No game ID provided"
-msgstr "Geen game-ID opgegeven"
-
-#: routes/bulk_scrape.py:142
-msgid "No source answered. Try again later."
-msgstr "Geen enkele bron gaf antwoord. Probeer het later opnieuw."
-
-#: routes/bulk_scrape.py:150
-msgid "Failed to apply metadata"
-msgstr "Toepassen van metadata mislukt"
-
-#: routes/bulk_scrape.py:152
-msgid "No matches found"
-msgstr "Geen overeenkomsten gevonden"
-
-#: routes/bulk_scrape.py:171
 msgid "No game IDs provided"
 msgstr "Geen game-ID's opgegeven"
 
-#: routes/bulk_scrape.py:173
+#: routes/bulk_scrape.py:40
 msgid "Unknown scrape mode"
 msgstr "Onbekende scrapemodus"
 
@@ -986,7 +970,7 @@ msgstr "Geen velden om bij te werken"
 
 #: routes/games.py:1296 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1939 templates/game_imports.html:615
+#: routes/trophies.py:1977 templates/game_imports.html:615
 #: templates/game_imports.html:881
 msgid "No games selected"
 msgstr "Geen games geselecteerd"
@@ -1464,7 +1448,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL gaf geen antwoord. Probeer het later opnieuw."
 
 #: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:820
+#: services/jobs/platform_sync.py:822
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Voeg eerst je OpenXBL-sleutel toe in Instellingen > Mijn profiel."
 
@@ -1484,7 +1468,7 @@ msgstr ""
 "Ophalen van PSN-gamelijst mislukt. Probeer eerst trofeeën te "
 "synchroniseren."
 
-#: routes/ra_sync.py:49
+#: routes/ra_sync.py:51
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
@@ -1493,19 +1477,19 @@ msgstr ""
 "%(name)s start zodra de huidige RetroAchievements-taak klaar is. Plek in "
 "de wachtrij: %(num)s."
 
-#: routes/ra_sync.py:75 services/js_i18n_strings.py:714
+#: routes/ra_sync.py:77 services/js_i18n_strings.py:714
 #: templates/_settings_tabs/system.html:62 templates/all_games.html:42
 #: templates/reports.html:342 templates/reports.html:423
 #: templates/reports.html:498
 msgid "All Systems"
 msgstr "Alle systemen"
 
-#: routes/ra_sync.py:111
+#: routes/ra_sync.py:114
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "Systeem %(name)s ondersteunt geen RetroAchievements"
 
-#: routes/ra_sync.py:144
+#: routes/ra_sync.py:149 routes/ra_sync.py:154
 msgid "That job is no longer waiting"
 msgstr "Die taak wacht niet meer"
 
@@ -1947,7 +1931,7 @@ msgstr ""
 "Bewaar minstens één kopie van elke schermafbeelding. Er is niets "
 "verwijderd."
 
-#: routes/trophies.py:143 routes/trophies.py:1802
+#: routes/trophies.py:143 routes/trophies.py:1840
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP-bibliotheek niet geïnstalleerd. Voer uit: pip install psnawp"
 
@@ -1973,7 +1957,7 @@ msgstr "PSN-authenticatie is mislukt. Je NPSSO is mogelijk verlopen."
 msgid "PSN connection error. Check the log for details."
 msgstr "PSN-verbindingsfout. Bekijk het logboek voor details."
 
-#: routes/trophies.py:484
+#: routes/trophies.py:519
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
@@ -1981,36 +1965,36 @@ msgstr ""
 "Configureer je RPCS3-trofeeënpad in je profielinstellingen om trofeeën te"
 " bekijken"
 
-#: routes/trophies.py:516
+#: routes/trophies.py:551
 msgid "Trophy set not found"
 msgstr "Trofeeënset niet gevonden"
 
-#: routes/trophies.py:564
+#: routes/trophies.py:599
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH niet geconfigureerd"
 
-#: routes/trophies.py:567
+#: routes/trophies.py:602
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "Trofeeënpad niet gevonden: %(path)s"
 
-#: routes/trophies.py:871 routes/trophies.py:1663 routes/trophies.py:1773
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
 msgid "PSN game not found"
 msgstr "PSN-game niet gevonden"
 
-#: routes/trophies.py:1167
+#: routes/trophies.py:1202
 msgid "Sync already in progress"
 msgstr "Synchronisatie al bezig"
 
-#: routes/trophies.py:1359
+#: routes/trophies.py:1394
 msgid "Invalid npwr_id"
 msgstr "Ongeldige npwr_id"
 
-#: routes/trophies.py:1391
+#: routes/trophies.py:1426
 msgid "Game not found in your PSN trophy list"
 msgstr "Game niet gevonden in je PSN-trofeeënlijst"
 
-#: routes/trophies.py:1630
+#: routes/trophies.py:1668
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
@@ -2018,31 +2002,31 @@ msgstr ""
 "De trofeeënaantallen zijn bijgewerkt, maar de trofeeënlijst kon niet van "
 "PlayStation worden opgehaald. Probeer het later opnieuw."
 
-#: routes/trophies.py:1642
+#: routes/trophies.py:1680
 msgid "Game not found on PSN"
 msgstr "Game niet gevonden op PSN"
 
-#: routes/trophies.py:1657 routes/trophies.py:1736
+#: routes/trophies.py:1695 routes/trophies.py:1774
 msgid "Missing npwr_id"
 msgstr "npwr_id ontbreekt"
 
-#: routes/trophies.py:1761
+#: routes/trophies.py:1799
 msgid "Missing npwr_id or group_id"
 msgstr "npwr_id of group_id ontbreekt"
 
-#: routes/trophies.py:1764
+#: routes/trophies.py:1802
 msgid "Name cannot be empty"
 msgstr "Naam mag niet leeg zijn"
 
-#: routes/trophies.py:1889 routes/trophies.py:1901
+#: routes/trophies.py:1927 routes/trophies.py:1939
 msgid "No NPSSO token provided"
 msgstr "Geen NPSSO-token opgegeven"
 
-#: routes/trophies.py:1921
+#: routes/trophies.py:1959
 msgid "Could not connect to PSN"
 msgstr "Kon geen verbinding maken met PSN"
 
-#: routes/trophies.py:1948
+#: routes/trophies.py:1986
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO niet geconfigureerd"
 
@@ -6027,7 +6011,7 @@ msgstr ""
 msgid "Wait for the WebP migration to finish first."
 msgstr "Wacht eerst tot de WebP-migratie klaar is."
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:728
+#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
 msgid "Sync already running"
 msgstr "Synchronisatie loopt al"
 
@@ -6035,7 +6019,7 @@ msgstr "Synchronisatie loopt al"
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam-synchronisatie loopt al op een ander workerproces."
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:751
+#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
 msgid "No running sync to cancel"
 msgstr "Geen lopende synchronisatie om te annuleren"
 
@@ -6047,21 +6031,21 @@ msgstr "Steam API-sleutel of Steam-ID niet ingesteld"
 msgid "No Steam games found to sync"
 msgstr "Geen Steam-games gevonden om te synchroniseren"
 
-#: services/jobs/platform_sync.py:633
+#: services/jobs/platform_sync.py:635
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr ""
 "Steam API-sleutel of Steam-ID niet ingesteld: alleen winkelgegevens zijn "
 "aangevuld."
 
-#: services/jobs/platform_sync.py:733
+#: services/jobs/platform_sync.py:735
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox-synchronisatie loopt al op een ander workerproces."
 
-#: services/jobs/platform_sync.py:897
+#: services/jobs/platform_sync.py:899
 msgid "No Xbox games found to sync"
 msgstr "Geen Xbox-games gevonden om te synchroniseren"
 
-#: services/jobs/platform_sync.py:940
+#: services/jobs/platform_sync.py:942
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."

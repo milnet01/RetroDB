@@ -152,8 +152,6 @@ alone. These remain:
 
 - `/api/psn/status` reports a state, not a failed request, and keeps 200
   on purpose.
-- `api_bulk_scrape` in `routes/bulk_scrape.py`, which answers a game it
-  skipped with `success: false, skipped: true`.
 - The archive scanner's routes in `routes/tools.py` (contents,
   remove-files, clean, create-m3u, batch-create-m3u), which return the
   scanner's own result.

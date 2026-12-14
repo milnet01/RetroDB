@@ -56,6 +56,7 @@ def test_promoted_job_queue_row_removed(action):
                 assert job.swap_with_running(promoted)['success']
             else:
                 assert job.demote_running()['success']
+            job.join_hand_off(5)
             remove.assert_called_once_with(999)
         finally:
             stop.set()
