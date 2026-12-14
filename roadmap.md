@@ -6448,7 +6448,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-416] **Reports and playlist renames stay correct and complete (bug, MEDIUM).**
+- ✅ [PASS-59-416] **Reports and playlist renames stay correct and complete (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A13#3, A13#5, A13#8, A13#9
@@ -6456,6 +6456,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** Fixes the naming reports so they skip arcade sets and do not miss real ROMs, and makes a playlist rename tell you when it fails instead of leaving a broken playlist.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -7186,7 +7187,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-461] **Help page matches where settings and tools really are (docs, LOW).**
+- ✅ [PASS-59-461] **Help page matches where settings and tools really are (docs, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: B10b#5, B10b#6, B10b#7, B10b#8, B10b#9, B10b#10, B10b#11
@@ -7194,6 +7195,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** The manual stops pointing at settings tabs, cards and options that do not exist, and states the real 7-day sign-in length.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -8456,7 +8458,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-547] **Renaming ROMs and the region check treat multi-region tags, arcade sets and placeholders correctly (bug, MEDIUM).**
+- ✅ [PASS-59-547] **Renaming ROMs and the region check treat multi-region tags, arcade sets and placeholders correctly (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L07-F01, L07-C01, L07-C02, L07-C04, L07-C05
@@ -8464,6 +8466,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** Some rename paths can write the word Publisher into a file name, rename arcade sets MAME needs, and miss "(USA, Europe)".
   Kind: fix.
   Source: review 2026-12-07.
@@ -9937,7 +9940,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-649] **Help page names Settings sections that exist (docs, LOW).**
+- ✅ [PASS-59-649] **Help page names Settings sections that exist (docs, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L29-F21
@@ -9945,11 +9948,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** Help sends readers to Settings pages that do not exist.
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-650] **Reports batch rename, tab icons and unused code are fixed (bug, MEDIUM).**
+- ✅ [PASS-59-650] **Reports batch rename, tab icons and unused code are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L32-F20, L32-F21, L32-C01, L32-C05
@@ -9958,6 +9962,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** A cancelled batch can overwrite a new one; Sales and Charts share an icon; leftovers.
   Kind: fix.
   Source: review 2026-12-07.
@@ -10274,7 +10279,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-672] **Lists either support drag-and-drop ordering or help stops promising it (docs, MEDIUM).**
+- ✅ [PASS-59-672] **Lists either support drag-and-drop ordering or help stops promising it (docs, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-M5
@@ -10284,6 +10289,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 32 (9daf570f).
   **Layman:** Help matches what Lists can do.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -10699,8 +10705,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   api_game_edit in routes/games.py does not accept hltb_main,
   hltb_extra or hltb_complete; bulk edit does not either. The only way
   in is the Lookup HLTB button, broken per PASS-59-727. Add the three
-  times to the game page's edit window and to the edit window in
-  static/js/game-modals.js (opened from the Library and system lists),
+  times to the game page's edit window and to the Library and system lists' edit window
+  (templates/base.html gem* fields, driven by GameEditModal in
+  static/js/game-modals.js),
   call _note_hand_edits, and credit the source as entered by hand
   (PASS-59-727). Ships in 4.0.0 with PASS-59-727.
   **Layman:** Let people type a game's play times themselves in the edit window, and show that they were entered by hand.
@@ -11127,6 +11134,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   for 4.0.0 (PASS-59-672) and build ordering later. Needs a position
   column (migration), a reorder route, drag handles that also work by
   keyboard, and a help line once it exists.
+  Help's Named Lists section also says lists sort "by custom order or
+  alphabetically"; no sort control was found in the list templates
+  (2026-12-14). Check it when building this.
   **Layman:** Let people drag games in a List into the order they want.
   Kind: feature.
   Source: user-decision-2026-12-14.
