@@ -109,6 +109,10 @@ def test_setup_wizard_reports_a_failed_save(monkeypatch, tmp_path):
     monkeypatch.setattr('app.atomic_write_json', lambda *a, **k: None)
     monkeypatch.setattr('app.settings_manager.load_settings', lambda: {})
     monkeypatch.setattr('app.settings_manager.save_settings', lambda s: False)
+    # Earlier tests leave accounts with chosen passwords in the shared test
+    # database, which on their own make setup count as done.
+    monkeypatch.setattr('app._accounts_show_setup_done', lambda: False)
+    monkeypatch.setattr('app.settings_manager.last_read_failed', lambda: False)
     monkeypatch.setattr(app_module.config, 'ROM_PATH', '', raising=False)
     client = app_module.app.test_client()
     with client.session_transaction() as sess:
