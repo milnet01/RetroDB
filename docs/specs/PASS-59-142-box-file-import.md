@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-142 — Import a Slipcase box file onto a game
 
-**Status:** accepted (2026-10-29).
+**Status:** built 2026-10-29 (accepted the same day).
 **Kind:** feature.
 **Source:** ROADMAP PASS-59-142 (user decisions 2026-10-23).
 **Blocker for:** PASS-59-143 (the turnable 3D box viewer reads what this stores).

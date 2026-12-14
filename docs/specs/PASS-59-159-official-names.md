@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-159 — AI proposes each game's official name; the user reviews it
 
-**Status:** accepted (2026-10-23). Review run and page withdrawn (user, 2026-11-02); the title lock stands.
+**Status:** built from 2026-10-23 (accepted the same day). Review run and page withdrawn (user, 2026-11-02); the title lock stands.
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-159 (user request and decisions 2026-10-23).
 **Pairs with:** PASS-59-106 (regional versions: a renamed game's old name

@@ -6,8 +6,7 @@ Pass 43.3 (JS-side `window.I18N`) are explicitly deferred to their own passes.
 (Roadmap headings are `#### Pass 43.N` — that is what an implementer greps in
 `roadmap.md`; `PASS-43-N` is only the Ants-MCP item-id form and never appears in
 `roadmap.md` itself — don't grep for it there.)
-**Status:** design — **cold-eyes clean** (5 loops, 2026-06-11); ready for
-implementation. See the Cold-eyes loop log at the end of this doc.
+**Status:** built (design cold-eyes clean, 5 loops, 2026-06-11). See the Cold-eyes loop log at the end of this doc.
 
 > **Roadmap-first reader, note:** roadmap `#### Pass 43.1` already carries a
 > `> Re-scoped (design pending)` banner pointing here, but its **body bullets

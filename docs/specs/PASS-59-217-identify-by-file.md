@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-217 — Identify games from the ROM file itself
 
-**Status:** accepted (2026-11-02).
+**Status:** built 2026-11-02 (accepted the same day).
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-217 (PASS-59-162 investigation, 2026-10-31).
 **Pairs with:** PASS-59-208 (wrong-game matching by title), PASS-59-210 (RetroAchievements links).

@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-106 — Regional versions of a game shown as one game
 
-**Status:** accepted (2026-10-17).
+**Status:** built 2026-10-19 (accepted 2026-10-17).
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-106 (user request and decisions 2026-10-17).
 **Blocked by:** PASS-59-105 (shipped v3.29.0: region-tagged alternate

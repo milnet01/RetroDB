@@ -1,6 +1,6 @@
 # PASS-59-66 — ROM Tools: what each tool may change and how it guards the library
 
-**Status:** accepted (2026-10-17).
+**Status:** built: describes the shipped ROM Tools (accepted 2026-10-17).
 **Kind:** docs.
 **Source:** ROADMAP PASS-59-66 (review-code sweep 2026-09-01: the ROM Tools
 findings had no statement of intent to judge against).

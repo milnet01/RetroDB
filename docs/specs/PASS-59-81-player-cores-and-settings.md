@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-81 — Best core, core download and recommended settings for the player
 
-**Status:** accepted (2026-10-19; user answered §15 Q1 to Q3, Q4 checked).
+**Status:** built 2026-10-22 for v3.31.0 (accepted 2026-10-19; user answered §15 Q1 to Q3, Q4 checked).
 Built in v3.31.0 (2026-10-22) against a stub player; only Linux is tested.
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-81 (user decisions 2026-09-26, relayed with

@@ -124,6 +124,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   4 false, 1 with nothing to check). Next: 70 fix batches by area,
   one per session, in the order in
   `.review-reports/2026-12-07/fix-batches.md` (local only).
+  2026-12-14: the step 1 to 4 ids with no bullet of their own shipped
+  per their commits: PASS-59-50 (3dea8776), 51 (7376af5d), 52
+  (410405cd), 56 (51eed2d1), 57 (ef184123), 67 (c96f085b), 69
+  (0017ac71), 110 (10b2f151), 58 (97f3bc37), 107 (ba6cc9e6), 139
+  (34abde0e).
   **Layman:** The list of what must be finished before RetroDB 4.0.0 is released.
   Kind: implement.
   Lanes: release.
@@ -164,6 +169,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   search term.", also replace that quoted message (an h4 in the
   troubleshooting section) in each templates/help.<lc>.html with the new
   msgstr.
+  Waiting-on (2026-12-14): PASS-59-113 step 7, the end-of-4.0.0
+  translation batch, which translates these strings into the 20 locales.
   **Layman:** Pop-up messages and dialogs show in your own language, not English.
   Kind: implement.
 
@@ -231,8 +238,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: implement.
   Lanes: psn, ui.
 
-- 📋 [PASS-59-155] **Cheats for games played in the player, and later the standalone emulators (MEDIUM, M).**
-  - **Status**: todo
+- 🚧 [PASS-59-155] **Cheats for games played in the player, and later the standalone emulators (MEDIUM, M).**
+  - **Status**: in-progress
   - **Ask** (user, 2026-10-22): handle cheats for the emulators, worked
     out with the RetroArch fork session.
   - **Player mechanism** (retroarch-a4, from local/fixes-2026-09 source):
@@ -304,6 +311,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     `.cht` keep cheats it could not apply).
 
   ---
+  2026-12-14: cheats in the player, DuckStation and PCSX2 are built and
+  user-tested (spec says built). Only spec §14 (does RetroArch's exit
+  rewrite keep cheats it could not apply) is open; PPSSPP and RPCS3 are
+  later items.
   **Layman:** Turn cheats on for a game before you play it.
   Kind: implement.
 
@@ -368,10 +379,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     This corrects the earlier note that the rule had met no originals.
 
   ---
+  Waiting-on (2026-12-14): the user's judgement of the ZX Spectrum and
+  C64 results, and a refusal seen on a real download. Nothing else is
+  left to build.
   **Layman:** A game's screenshots come from its own console, not from a version on another console.
   Kind: implement.
 
-- 📋 [PASS-59-169] **RetroDB updates itself from GitHub Releases (FEATURE, L).**
+- 🚧 [PASS-59-169] **RetroDB updates itself from GitHub Releases (FEATURE, L).**
   - **Status**: implemented in 3.33.0, not yet tried against a real
     published release.
   - **Asked** (user, 2026-10-27): a self-updater. Decided the same day:
@@ -394,6 +408,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     at once) and see the rollback bring the old version back.
 
   ---
+  2026-12-14: built in 3.33.0 (031d4162) and documented; set to in
+  progress because the real-release check under Verify is still owed.
   **Layman:** RetroDB can download and install its own updates.
   Kind: implement.
 
@@ -417,6 +433,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Progress** (2026-11-16): Xbox confirmed live through PASS-59-261
   (a638ecdb). Left: Steam's review summary (Steam answers with a web
   page, not data), S6 achievement language, and the `hidden` flag.
+  Waiting-on (2026-12-14): Steam's review summary waits on Steam (it
+  answers with a web page, not data). S6 achievement language and the
+  hidden flag are not waiting on anything; they are small and still to
+  do.
   **Layman:** Steam and Xbox imports keep the extra details those services already send.
   Kind: implement.
 
@@ -598,7 +618,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - M `static/js/game-modals.js:1370-1376`: Tag remove × in quick edit is a <span> with no tabindex, role or name, so keyboard and screen-reader…
   - M `templates/_settings_tabs/account.html:20,52,60`: Avatar wrapper, avatar choices and upload zone are unfocusable clickable divs, so the avatar cannot be…
   - M `templates/_settings_tabs/library.html:64-119`: Theme radiogroup options are divs with no role=radio, tabindex or aria-checked, so themes cannot be…
-  - M `templates/edit_modal.html:458`: Label for='edit_emulator_override' names a non-existent id, so the Emulator override select has no…
+  - M `templates/_modals/edit_modal.html:458`: Label for='edit_emulator_override' names a non-existent id, so the Emulator override select has no…
   - M `templates/game_detail.html:2198-2200,2220`: Screenshot delete button is shown only on hover, so keyboard and touch users land on or miss an…
   - M `templates/settings.html:1576,1586,3041,3433,3228,1953`: Naming-builder, remove controls, controller expander and bonus-disc parent picker are spans/divs…
   - M `templates/steam_achievements.html:72; xbox_achievements.html:72…`: Game search inputs and progress filter selects have no label or aria-label; placeholder is not an…
@@ -676,7 +696,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **After**: PASS-59-278.
   - **Before fixing**: confirm each claim, and its fix, against current source. Full text: off-repo `triage-2026-11-10/ledger.json` beside the review reports.
   - **Findings**:
-  - Low: static/js/utils.js:885-888,643,60; static/js/main.js:1501,1623; static/js/main.js:1660; static/js/utils.js:860; static/js/updates.js:37; templates/_macros/breadcrumb.html:15…; static/js/game-modals.js:2330,137,384,391,2238-2239…; templates/game_detail.html:46; templates/game_detail.html:265; static/js/all-games-controller.js:706-710,715,720…; templates/all_games.html:155…; templates/museum.html:4,11,37-39,131…; templates/lists.html:487-494…; templates/settings.html:2643,5073,2641-2647; templates/archive_scanner.html, chd_verify.html…; templates/archive_scanner.html:1304,1279; templates/game_imports.html:838; templates/achievements_system.html:16-24,88,104,297,342,469…; templates/local_trophy_detail.html:261,299; templates/psn_trophy_detail.html:6,195…; templates/psn_trophies.html:132-141; templates/analytics.html:2691,2748,2735,2810; templates/systems.html:11; templates/dashboard.html:236,300; templates/systems.html:78; install.py; install_gui.py:45-54; routes/launch_settings.py:65-91…
+  - Low: static/js/utils.js:885-888,643,60; static/js/main.js:1501,1623; static/js/main.js:1660; static/js/utils.js:860; static/js/updates.js:37; templates/_macros/breadcrumb.html:15…; static/js/game-modals.js:2330,137,384,391,2238-2239…; templates/game_detail.html:46; templates/game_detail.html:265; static/js/all-games-controller.js:706-710,715,720…; templates/all_games.html:155…; templates/museum.html (since split into templates/museum/):4,11,37-39,131…; templates/lists.html:487-494…; templates/settings.html:2643,5073,2641-2647; templates/archive_scanner.html, chd_verify.html…; templates/archive_scanner.html:1304,1279; templates/game_imports.html:838; templates/achievements_system.html:16-24,88,104,297,342,469…; templates/local_trophy_detail.html:261,299; templates/psn_trophy_detail.html:6,195…; templates/psn_trophies.html:132-141; templates/analytics.html:2691,2748,2735,2810; templates/systems.html:11; templates/dashboard.html:236,300; templates/systems.html:78; install.py; install_gui.py:45-54; routes/launch_settings.py:65-91…
   - Open questions (answer first): templates/game_detail.html:46; docs/specs/i18n.md §6; templates/_bulk_edit_modal.html:30; static/js/emulators-settings.js:644; templates/chd_converter.html:75; templates/achievements_system.html:421; templates/dashboard.html:303; templates/systems.html:83; docs/specs/i18n.md; docs/specs/i18n.md
 
   ---
@@ -2967,7 +2987,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Verify**: on a copy of the live DB, the twins list shows Doom /
     DOOM; applying one spelling leaves one entry with the summed count;
     a scrape bringing "doom" saves the library's spelling.
-  - **Status**: todo.
+  - **Status**: shipped.
   - **Shipped** 2026-11-10 (4.0.0): normalization.use_library_spellings
     in the scrape save and AI Fill; Settings > Normalization lists twin
     groups (case_twin_groups / apply_spellings); the AI prompt asks for
@@ -3883,7 +3903,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: split from PASS-59-325, 2026-11-21.
 
-- 📋 [PASS-59-329] **Every 3D case type checked against photos of the real case: lips, seams, tabs, finger holes.**
+- 🚧 [PASS-59-329] **Every 3D case type checked against photos of the real case: lips, seams, tabs, finger holes.**
   - **Ask**: for each case in `services/box3d/cases.py`, compare with
     photos of the real case (blank and with a game), found through
     Google Images in Chrome, and set its `CaseShape` and features:
@@ -4086,6 +4106,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   u_glow), so it reads ~200 grey, not ~155. Band signature now band=2, so
   PS3 boxes rebuild. Renders checked headless next to LaunchBox's
   Heavenly Sword crop. Awaiting the user's judgement.
+  2026-12-14: Mega Drive / Master System and the PS3 case are built
+  (6231209d, 78c7314f, d1402106, 04cfec8f, b79f3bde), so in progress;
+  the other cases still need their photos.
   **Layman:** Make each kind of 3D game box look like the real case, with its edges, finger holes and hanging tabs.
   Kind: research.
   Source: user-request-2026-11-21.
@@ -4262,7 +4285,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   ---
   User, 2026-11-25: do it before v4.0.0 (moved here from desktop
   milestone 3). Start by reviewing how the museum works today
-  (routes/museum.py, templates/museum.html, museum_system.html), then
+  (routes/museum.py, templates/museum.html, museum_system.html; since
+    split into templates/museum/), then
   three mockups. Consoles and peripherals shown in a 3D viewer like the
   cases: PASS-59-345.
   2026-11-26: museum reviewed (faults filed as PASS-59-346). The user
@@ -4522,7 +4546,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-request-2026-11-30.
 
-- 📋 [PASS-59-351] **Museum: a 3D model viewer option for every console, controller and peripheral.**
+- 🚧 [PASS-59-351] **Museum: a 3D model viewer option for every console, controller and peripheral.**
   User, 2026-11-30: "Ideally, I want everything to have a 3D model
   viewer option." Today 11 consoles + 10 controllers (PASS-59-345, CC BY
   fan models, static/models/hardware/models.json). Most other items have
@@ -5104,6 +5128,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   surface colour. Checked: check.py 53139 tris 2.1 MB, 4x zoom of all
   print, pytest 4990 passed, app walk :5001 (museum 184) at 1280 and
   375 px. Next model: ask the user.
+  2026-12-14: work has shipped (Sharp X1 b6bbc182, Xbox 360 2317f414;
+  4.0.0 changelog: 52 consoles and computers, 28 controllers), so in
+  progress, not planned.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -11430,6 +11457,10 @@ Port plan phase 4.
   - **Status**: todo.
 
   ---
+  2026-12-14: PASS-59-343 built part of this: a Sales section on the
+  Analytics page with the count of games with a figure, best sellers
+  (linked) and all-console totals. Still to do: total copies sold, and
+  the bar chart of totals per system.
   **Layman:** An Analytics card showing how many copies your games sold.
   Kind: implement.
 
@@ -11788,6 +11819,11 @@ LOC numbers in the historical rows below reflect the file size **at
 the time the pass landed**, not the current file size.  Subsequent
 edits drift the numbers; do not "correct" them — the historical figure
 is the audit trail.
+
+Finished items after 3.6.x that have no entry in the blocks above
+(about 99 ids, most PASS-59 numbers before the store began) are
+recorded only in git history (`git log --grep PASS-59-NNN`) and in
+`data/changelog.yaml`.
 
 ### v2.83.x — Refactoring waves (Passes 2–10)
 

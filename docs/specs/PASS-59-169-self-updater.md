@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-169 — RetroDB updates itself
 
-**Status:** accepted (2026-10-27).
+**Status:** built 2026-10-27 for 3.33.0 (accepted the same day); the check against a real published release is still owed.
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-169 (user request and decisions 2026-10-27:
 check + one-click install, GitHub Releases, source and standalone installs;

@@ -5,7 +5,7 @@
 **Date:** 2026-04-25
 **Target repo:** `/mnt/Storage/Scripts/Linux/RetroDB/`
 **Author:** drafted via brainstorm session in `/mnt/Storage/Scripts/Linux/RetroArch/`
-**Status:** awaiting user review
+**Status:** built (shipped as Pass 44 in v3.6.2; see the note above)
 **Implementation handoff:** the active Claude Code session working in RetroDB
 
 ---

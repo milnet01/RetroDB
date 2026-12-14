@@ -2310,7 +2310,7 @@
   Lanes: logging, security.
 
 - ✅ [PASS-59-42] **A failed settings read returns DEFAULTS, and the next save overwrites the user's file (HIGH, S)**
-  - **Target**: `services/settings_manager.py:218-228`.
+  - **Target**: `settings_manager.py:218-228` (at the repo root).
   - **Why**: `load_settings()` builds `copy.deepcopy(DEFAULT_SETTINGS)` and,
     when the `json.load` or the `open` raises, falls out of the `try` and
     returns that dict — indistinguishable to the caller from a successful load.

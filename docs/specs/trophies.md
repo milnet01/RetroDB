@@ -1,6 +1,6 @@
 # PASS-59-66 — Trophies and achievements: per-user progress across five sources
 
-**Status:** accepted (2026-10-17).
+**Status:** built: describes the shipped trophy and achievement pages (accepted 2026-10-17).
 **Kind:** docs.
 **Source:** ROADMAP PASS-59-66 (review-code sweep 2026-09-01: the trophies
 findings had no statement of intent to judge against).

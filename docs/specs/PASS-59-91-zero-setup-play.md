@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-91 — Zero-setup play: point at an emulator, RetroDB does the rest
 
-**Status:** accepted (2026-10-15).
+**Status:** built in stages from 2026-10-15 (accepted that day).
 **Kind:** implement.
 **Source:** ROADMAP PASS-59-91 (user request and decisions 2026-10-15).
 **Blocked by:** PASS-59-53, PASS-59-54, PASS-59-55 (stage 1: building

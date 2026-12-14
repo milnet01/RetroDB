@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-326 — Build a game's 3D box from its scraped scans
 
-**Status:** accepted (2026-11-21).
+**Status:** built 2026-11-21 (accepted the same day).
 **Kind:** feature.
 **Source:** ROADMAP PASS-59-326 (user, 2026-11-21).
 **Blocked by:** PASS-59-183.  **Blocker for:** PASS-59-325.

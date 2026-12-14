@@ -1,7 +1,7 @@
 # One-Click Launch, App Icon & Shutdown Button — Design
 
 **Date:** 2026-07-05
-**Status:** Approved (design); pending cold-eyes review → implementation
+**Status:** built (one-click launch, app icon and Shutdown Server all ship)
 **Type:** Feature (minor version bump)
 
 ## Goal (user's words, plain)
