@@ -36,10 +36,23 @@ def test_bulk_edit_refuses_ids_that_are_not_a_list_of_numbers(library, ids):
 
 
 def test_bulk_edit_string_id_edits_no_other_game(library):
-    client, csrf, (a, b), conn = library
-    _bulk(client, csrf, {'game_ids': f'{a}{b}', 'fields': {'publisher': 'Wrong'}})
-    rows = conn.execute("SELECT publisher FROM games WHERE id IN (?, ?)", (a, b)).fetchall()
-    assert [r[0] for r in rows] == [None, None]
+    # Games 7 and 8 exist, so the string "78" walked digit by digit would edit them.
+    client, csrf, (a, _b), conn = library
+    sid = conn.execute("SELECT system_id FROM games WHERE id = ?", (a,)).fetchone()[0]
+    taken = conn.execute("SELECT id FROM games WHERE id IN (7, 8, 78)").fetchall()
+    assert taken == []
+    for gid in (7, 8):
+        conn.execute("INSERT INTO games (id, system_id, title, rom_path) VALUES (?, ?, ?, ?)",
+                     (gid, sid, f'P249 Digit {gid}', f'/roms/p249/digit{gid}.zip'))
+    conn.commit()
+    try:
+        reply = _bulk(client, csrf, {'game_ids': '78', 'fields': {'publisher': 'Wrong'}})
+        assert reply.status_code == 400
+        rows = conn.execute("SELECT publisher FROM games WHERE id IN (7, 8)").fetchall()
+        assert [r[0] for r in rows] == [None, None]
+    finally:
+        conn.execute("DELETE FROM games WHERE id IN (7, 8)")
+        conn.commit()
 
 
 def test_bulk_edit_append_with_a_number_is_refused_not_a_crash(library):
@@ -178,9 +191,9 @@ def test_page_error_does_not_echo_the_exception(module, url, admin_test_client, 
     mod = importlib.import_module(module)
 
     def _boom(*_a, **_k):
-        raise RuntimeError('<script>leak</script>')
+        raise RuntimeError('p59-leak-marker')
     monkeypatch.setattr(mod, 'query', _boom)
     client, _ = admin_test_client()
     reply = client.get(url)
     assert reply.status_code == 500
-    assert '<script>leak' not in reply.get_data(as_text=True)
+    assert 'p59-leak-marker' not in reply.get_data(as_text=True)

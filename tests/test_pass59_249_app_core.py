@@ -67,15 +67,42 @@ def test_app_py_text_reads_name_their_encoding():
 
 def test_changelog_is_parsed_once_until_it_changes(admin_test_client, monkeypatch):
     import yaml
+    import app as app_module
+    app_module._changelog_cache.clear()
     calls = []
-    real = yaml.safe_load
-    monkeypatch.setattr(yaml, 'safe_load', lambda f: calls.append(1) or real(f))
+    real = yaml.load
+    monkeypatch.setattr(yaml, 'load', lambda f, **kw: calls.append(1) or real(f, **kw))
     client, _ = admin_test_client()
     assert client.get('/changelog').status_code == 200
     first = len(calls)
+    assert first >= 1  # the page really parsed the file
     assert client.get('/changelog?partial=1&offset=10').status_code == 200
     assert len(calls) == first
 
+
+def test_changelog_is_read_again_when_the_file_changes(tmp_path):
+    import app as app_module
+    path = tmp_path / 'changelog.yaml'
+    path.write_text('- version: "1.0.0"\n', encoding='utf-8')
+    assert app_module._changelog_file(str(path)) == [{'version': '1.0.0'}]
+    path.write_text('- version: "2.0.0"\n', encoding='utf-8')
+    os.utime(path, ns=(1, 1))
+    try:
+        assert app_module._changelog_file(str(path)) == [{'version': '2.0.0'}]
+    finally:
+        app_module._changelog_cache.pop(str(path), None)
+
+
+def test_locale_list_picks_up_a_new_language_folder(tmp_path, monkeypatch):
+    from services import i18n
+    monkeypatch.setattr(i18n, 'TRANSLATIONS_DIR', str(tmp_path))
+    monkeypatch.setattr(i18n, '_locale_cache', {})
+    assert i18n.available_locales() == ['en']
+    mo = tmp_path / 'xx' / 'LC_MESSAGES' / 'messages.mo'
+    mo.parent.mkdir(parents=True)
+    mo.write_bytes(b'')
+    os.utime(tmp_path, ns=(1, 1))
+    assert i18n.available_locales() == ['en', 'xx']
 
 def test_locale_list_reads_the_disk_once_until_it_changes(monkeypatch):
     # available_locales() runs on every request; it globbed the disk each time.

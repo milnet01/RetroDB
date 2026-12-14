@@ -106,7 +106,7 @@ def task():
 def test_an_editor_controls_the_scan_they_started(task, admin_test_client, user, allowed):
     client, csrf = admin_test_client(user=user)
     reply = client.post(f'/api/rom-tools/task/{task}/pause', headers={'X-CSRF-Token': csrf})
-    assert (reply.status_code == 200) is allowed
+    assert reply.status_code == (200 if allowed else 403)
     if allowed:
         assert client.post(f'/api/rom-tools/task/{task}/resume', headers={'X-CSRF-Token': csrf}).status_code == 200
         assert client.post(f'/api/rom-tools/task/{task}/cancel', headers={'X-CSRF-Token': csrf}).status_code == 200
@@ -117,9 +117,21 @@ def test_an_admin_controls_any_scan(task, admin_test_client):
     assert client.post(f'/api/rom-tools/task/{task}/cancel', headers={'X-CSRF-Token': csrf}).status_code == 200
 
 
-def test_an_editor_controls_a_scan_task_they_started():
-    from scraper.rom_tools import create_task
-    assert create_task('archive_scan', started_by=EDITOR['id']).started_by == EDITOR['id']
+@pytest.mark.parametrize('user, allowed', [(EDITOR, True), (OTHER_EDITOR, False)])
+def test_an_editor_controls_a_scan_task_they_started(admin_test_client, user, allowed):
+    # The scan tools keep tasks in scraper.rom_tools, not in the route registry.
+    from scraper import rom_tools
+    task = rom_tools.create_task('archive_scan', started_by=EDITOR['id'])
+    task.status = 'running'
+    try:
+        assert task.started_by == EDITOR['id']
+        client, csrf = admin_test_client(user=user)
+        reply = client.post(f'/api/rom-tools/task/{task.task_id}/pause', headers={'X-CSRF-Token': csrf})
+        assert reply.status_code == (200 if allowed else 403)
+        assert rom_tools.get_task(task.task_id).status == ('paused' if allowed else 'running')
+    finally:
+        with rom_tools._task_lock:
+            rom_tools._tasks.pop(task.task_id, None)
 
 
 # --- Collector rank ------------------------------------------------------------------
