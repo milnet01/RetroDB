@@ -43,9 +43,24 @@ def fresh_maps():
     normalization.invalidate_normalization_cache()
 
 
+# Words seen that end in no genre on purpose: not a genre at all, or moved to
+# another field (see test_split_labels). Any other word must reach a genre.
+DROPPED_ON_PURPOSE = {
+    'Arcade', 'FPV', 'Versus', 'Side-Scroller', 'Vertical-Scroller', 'Compilation', 'Indie',
+    'Fall', 'Plane', 'Various', '3D', 'RealTime 3D', 'Breakout games', '2D', 'Vehicle',
+    'Sandbox', 'Unofficial', 'Throw', 'Motorcycle', 'Water', 'Family', 'Virtual Console',
+    'Boat', 'Diagonal',
+}
+
+
 @pytest.mark.parametrize('word', _words(SEEN_GENRES))
 def test_every_genre_word_seen_ends_canonical(word):
-    assert _is_canonical('genre', normalize_genre(word)), normalize_genre(word)
+    found = normalize_genre(word)
+    assert _is_canonical('genre', found), found
+    if word in DROPPED_ON_PURPOSE:
+        assert found == '', found
+    else:
+        assert found, f'{word!r} was dropped: a genre alias is missing'
 
 
 @pytest.mark.parametrize('word,expected', [

@@ -13,7 +13,6 @@ import json
 import pytest
 
 from tests._util import REPO_ROOT  # noqa: F401  (ensures sys.path is set)
-from scraper.title_normalizer import without_accents
 
 
 class _Reply:
@@ -72,9 +71,20 @@ def test_the_part_before_the_colon_is_tried_when_the_whole_title_finds_nothing(s
 
 
 @pytest.mark.parametrize('title', ["Tony Hawk's Pro Skater 2", 'Spider-Man',
-                                   'Ratchet & Clank', 'Q*bert', 'Pokémon Snap'])
+                                   'Ratchet & Clank', 'Q*bert'])
 def test_other_punctuation_is_sent_as_written(ss, title):
     results, sent = ss(title, {})
     assert results is None
-    # A title with accents that finds nothing is asked once more without them.
-    assert sent == [title] + ([without_accents(title)] if without_accents(title) != title else [])
+    assert sent == [title]
+
+
+def test_a_title_with_accents_is_asked_once_more_without_them(ss):
+    results, sent = ss('Pokémon Snap', {})
+    assert results is None
+    assert sent == ['Pokémon Snap', 'Pokemon Snap']
+
+
+def test_the_accent_retry_finds_the_game(ss):
+    results, sent = ss('Pokémon Snap', {'Pokemon Snap': GAME})
+    assert results == GAME
+    assert sent == ['Pokémon Snap', 'Pokemon Snap']

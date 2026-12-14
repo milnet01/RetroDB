@@ -53,11 +53,25 @@ class TestStops:
         assert limits.stopped(limits.GEMINI)['reason'] == reason
         assert limits.stopped(limits.CLAUDE) is None
 
+    @pytest.mark.parametrize('status, reason', [
+        (401, limits.KEY_REJECTED),
+        (402, limits.PAYMENT_NEEDED),
+        (429, limits.LIMIT_REACHED),
+    ])
+    def test_a_refusal_stops_openai_too(self, posts, status, reason):
+        sent, answer = posts
+        answer['status'] = status
+        assert scrape_ai._call_openai('prompt', 'key', 'model') is None
+        assert sent and all('api.openai.com' in url for url in sent)
+        assert limits.stopped(limits.OPENAI)['reason'] == reason
+        assert limits.stopped(limits.GEMINI) is None
+
     @pytest.mark.parametrize('status', [200, 400, 500])
     def test_other_replies_do_not_stop_it(self, posts, status):
-        _sent, answer = posts
+        sent, answer = posts
         answer['status'] = status
         scrape_ai._call_openai('prompt', 'key', 'model')
+        assert sent and all('api.openai.com' in url for url in sent), 'the request must be sent'
         assert limits.stopped(limits.OPENAI) is None
 
     @pytest.mark.parametrize('call, provider', [

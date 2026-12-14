@@ -160,12 +160,21 @@ def test_lock_set_and_cleared(db, admin_test_client):
     # Clear scraped data leaves the locked title alone ...
     import app as app_module
     from services.game_cleanup import clear_scraped_data
-    db.conn.execute("UPDATE games SET scraped = 1 WHERE system_id = ?", (db.sid,))
+    # A third scraped game in the system has no lock: it must really be cleared.
+    gid3 = _game(db, SCRAPED_NAME, rom='Rockman 4 (Japan).nes')
+    db.conn.execute("UPDATE games SET scraped = 1, description = 'scraped text' "
+                    "WHERE system_id = ?", (db.sid,))
     db.conn.commit()
     with app_module.app.app_context():
-        clear_scraped_data(system_id=db.sid)
+        cleared, _images = clear_scraped_data(system_id=db.sid)
+    assert cleared == 3
+    for gid_ in (gid, gid2, gid3):
+        row = _row(db, gid_)
+        assert (row['scraped'], row['description']) == (0, None)
     row = _row(db, gid2)
     assert (row['title'], row['title_locked']) == (LOCKED_NAME, 1)
+    unlocked = _row(db, gid3)
+    assert unlocked['title'].startswith('Rockman 4'), unlocked['title']
 
     # ... and the per-game Reset unlocks it and takes the filename's title.
     _form_post(client, csrf, gid2, action='reset')

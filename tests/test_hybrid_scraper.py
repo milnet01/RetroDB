@@ -11,20 +11,25 @@ from scraper.hybrid_scraper import _pick_best_fallback, _pick_best_secondary
 
 
 def test_pick_best_fallback_returns_best_titled_result_without_attribute_error():
+    # The winner is listed last: a picker that keeps the first result, or
+    # one that ties on score, would hand back a sequel.
     results = [
         {'name': 'Castlevania II: Simon\'s Quest'},
-        {'name': 'Castlevania'},
         {'name': 'Castlevania III: Dracula\'s Curse'},
+        {'name': 'Castlevania'},
     ]
     best = _pick_best_fallback(results, 'Castlevania', min_title_score=0)
     assert best is not None
+    assert best['name'] == 'Castlevania'
+    # Same answer when the order is reversed: the score decides, not the order.
+    best = _pick_best_fallback(list(reversed(results)), 'Castlevania', min_title_score=0)
     assert best['name'] == 'Castlevania'
 
 
 def test_pick_best_fallback_handles_screenscraper_noms_shape():
     results = [
-        {'noms': [{'region': 'us', 'text': 'Final Fantasy VII'}]},
         {'noms': [{'region': 'us', 'text': 'Final Fantasy VIII'}]},
+        {'noms': [{'region': 'us', 'text': 'Final Fantasy VII'}]},
     ]
     best = _pick_best_fallback(results, 'Final Fantasy VII', min_title_score=0)
     assert best is not None
@@ -40,12 +45,14 @@ def test_pick_best_fallback_rejects_below_min_title_score():
 
 def test_pick_best_secondary_returns_best_match():
     candidates = [
-        {'source': 'tgdb', 'id': 1, 'name': 'Rambo III'},
-        {'source': 'tgdb', 'id': 2, 'name': 'Rambo: First Blood Part II'},
+        {'source': 'tgdb', 'id': 1, 'name': 'Rambo: First Blood Part II'},
+        {'source': 'tgdb', 'id': 2, 'name': 'Rambo III'},
     ]
     best = _pick_best_secondary(candidates, 'Rambo III', min_title_score=0)
     assert best is not None
-    assert best['id'] == 1
+    assert best['id'] == 2
+    best = _pick_best_secondary(list(reversed(candidates)), 'Rambo III', min_title_score=0)
+    assert best['id'] == 2
 
 
 def test_pick_best_secondary_uses_precomputed_score_when_present():

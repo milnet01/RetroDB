@@ -84,7 +84,7 @@ def test_rawg_earns_nothing_for_a_picture_or_a_metacritic_score():
 def test_equal_titles_are_decided_by_the_users_order_not_by_rawg_extras():
     ss = {'name': 'Doom', 'platform_match': True, 'release_date': '1993'}
     rawg = dict(ss, image='x.jpg', metacritic=90)
-    assert calculate_ss_score(ss, 'Doom') >= calculate_rawg_score(rawg, 'Doom')
+    assert calculate_ss_score(ss, 'Doom') == calculate_rawg_score(rawg, 'Doom')
 
 
 def _rawg_details(monkeypatch, platforms, tags):

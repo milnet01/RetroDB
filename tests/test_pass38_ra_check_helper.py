@@ -68,37 +68,64 @@ def temp_db_path(tmp_path, monkeypatch):
     return str(db_path)
 
 
+LINKED = (1, 77, 12, 300, 'Sonic RA')
+
+
+def _link_game(db_path):
+    """Give game 42 an existing RA link, and RA progress saved under it."""
+    conn = sqlite3.connect(db_path)
+    try:
+        with conn:
+            conn.execute(
+                "UPDATE games SET has_retroachievements = ?, ra_game_id = ?, "
+                "ra_achievement_count = ?, ra_points = ?, ra_title = ? WHERE id = 42",
+                LINKED)
+            conn.execute("INSERT INTO game_achievement_progress VALUES (42, 'ra')")
+    finally:
+        conn.close()
+
+
+def _ra_state(db_path):
+    conn = sqlite3.connect(db_path)
+    try:
+        link = conn.execute(
+            "SELECT has_retroachievements, ra_game_id, ra_achievement_count, "
+            "ra_points, ra_title FROM games WHERE id = 42").fetchone()
+        progress = conn.execute(
+            "SELECT COUNT(*) FROM game_achievement_progress WHERE game_id = 42").fetchone()[0]
+    finally:
+        conn.close()
+    return link, progress
+
+
 class TestApplyRetroachievementsCheck:
-    def test_returns_false_and_no_db_write_when_check_returns_none(
+    def test_returns_false_and_keeps_the_link_when_check_returns_none(
         self, temp_db_path, monkeypatch
     ):
-        """check_retroachievements may return None for unknown systems —
-        helper must not write to DB and must return False so the caller
-        skips appending 'retroachievements' to filled_fields."""
+        """check_retroachievements may return None when RA does not answer —
+        helper must change nothing (an existing link stays, with its progress)
+        and return False so the caller skips appending 'retroachievements'
+        to filled_fields."""
         from scraper import hybrid_scraper
 
+        _link_game(temp_db_path)
         with patch('scraper.retroachievements.check_retroachievements',
                    return_value=None):
             result = hybrid_scraper._apply_retroachievements_check(
                 42, 'Sonic the Hedgehog', 'genesis'
             )
         assert result is False
-
-        conn = sqlite3.connect(temp_db_path)
-        try:
-            row = conn.execute(
-                "SELECT has_retroachievements FROM games WHERE id = 42"
-            ).fetchone()
-        finally:
-            conn.close()
-        assert row[0] == 0  # no DB write
+        assert _ra_state(temp_db_path) == (LINKED, 1)
 
     def test_returns_false_when_has_achievements_is_false(self, temp_db_path):
         """check_retroachievements returns a dict with has_achievements=False
         for games on RA-supported systems that don't themselves have an
-        achievement set. No DB write, no 'retroachievements' append."""
+        achievement set. No 'retroachievements' append, and RA having no such
+        game clears an old link and the progress saved under it
+        (PASS-59-210)."""
         from scraper import hybrid_scraper
 
+        _link_game(temp_db_path)
         ra_info = {'has_achievements': False, 'id': 99, 'achievement_count': 0,
                    'points': 0}
         with patch('scraper.retroachievements.check_retroachievements',
@@ -107,6 +134,7 @@ class TestApplyRetroachievementsCheck:
                 42, 'Sonic the Hedgehog', 'genesis'
             )
         assert result is False
+        assert _ra_state(temp_db_path) == ((0, None, None, None, None), 0)
 
     def test_writes_ra_columns_and_returns_true_on_match(self, temp_db_path):
         """Match path — helper writes has_retroachievements=1 + the three
@@ -147,6 +175,8 @@ class TestApplyRetroachievementsCheck:
         38.1 inherited from the inline block."""
         from scraper import hybrid_scraper
 
+        _link_game(temp_db_path)
+
         def _boom(*_args, **_kwargs):
             raise RuntimeError("simulated RA outage")
 
@@ -157,6 +187,7 @@ class TestApplyRetroachievementsCheck:
                     42, 'Sonic the Hedgehog', 'genesis'
                 )
         assert result is False
+        assert _ra_state(temp_db_path) == (LINKED, 1), 'an outage must not touch the link'
         assert any('RetroAchievements check skipped' in rec.message
                    for rec in caplog.records)
 

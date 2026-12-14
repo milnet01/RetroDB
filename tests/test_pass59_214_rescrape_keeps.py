@@ -13,21 +13,29 @@ HAND_SET = {'esrb_rating': 'T', 'pegi_rating': '16', 'usk_rating': '16',
 
 
 def _scrape(force=False):
-    return hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
-                                                fill_gaps=False, force_overwrite=force)
+    """The scrape must finish: it swallows its own crashes, which would leave the
+    row as it was and let these tests pass without the scrape having run."""
+    result = hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
+                                                  fill_gaps=False, force_overwrite=force)
+    assert result['success'] is True, result
+    return result
 
 
 def test_full_rescrape_keeps_hand_set_ratings_and_controller(library):  # noqa: F811
     library.add_game(description='A violent war game', genre='Shooter', **HAND_SET)
     _scrape(force=True)
     row = library.row()
+    assert json.loads(row['scrape_history'])[-1]['scrape_mode'] == 'full_rescrape'
     assert {field: row[field] for field in HAND_SET} == HAND_SET
 
 
 def test_full_rescrape_does_not_guess_a_rating_over_one_board(library):  # noqa: F811
     library.add_game(pegi_rating='3', description='A violent war game', genre='Shooter')
     _scrape(force=True)
-    assert library.row()['pegi_rating'] == '3'
+    row = library.row()
+    assert json.loads(row['scrape_history'])[-1]['scrape_mode'] == 'full_rescrape'
+    assert row['pegi_rating'] == '3'
+    assert not row['esrb_rating'], 'no other board is guessed from the content'
 
 
 def test_a_fill_missing_scrape_still_guesses_an_empty_controller(library):  # noqa: F811
