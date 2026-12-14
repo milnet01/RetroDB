@@ -49,8 +49,14 @@ def seeded(tmp_path, monkeypatch, setup_complete):
     ids['game_ok'] = execute(game_sql, (ids['sys_ok'], f'{PROBE} A', str(rom), None))
     ids['game_norom'] = execute(game_sql, (ids['sys_ok'], f'{PROBE} D',
                                            str(rom.with_name('gone.bin')), None))
-    ids['game_bad'] = execute(game_sql, (ids['sys_bad'], f'{PROBE} B', '/x/b.bin', None))
-    ids['game_off'] = execute(game_sql, (ids['sys_ok'], f'{PROBE} C', '/x/c.bin',
+    # game_bad and game_off point at real ROMs, so only their emulator
+    # mapping (missing binary / disabled override) can turn can_launch off.
+    rom_b = rom.with_name('b.bin')
+    rom_b.write_bytes(b'rom')
+    rom_c = rom.with_name('c.bin')
+    rom_c.write_bytes(b'rom')
+    ids['game_bad'] = execute(game_sql, (ids['sys_bad'], f'{PROBE} B', str(rom_b), None))
+    ids['game_off'] = execute(game_sql, (ids['sys_ok'], f'{PROBE} C', str(rom_c),
                                          ids['emu_disabled']))
     yield ids
     execute("DELETE FROM games WHERE system_id IN (?, ?) OR title LIKE ?",

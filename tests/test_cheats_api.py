@@ -52,6 +52,19 @@ def test_inv10_a_source_not_among_the_candidates_is_refused(player_game, admin_t
     client, csrf = admin_test_client()
     resp = _put(client, csrf, player_game, {'enabled': [], 'source': source})
     assert resp.status_code == 400
+    assert resp.get_json()['error'] == "That cheat list is not one of this game's."
+    from services import player
+    assert not player._game_file(player_game, 'cht').exists()   # nothing was written
+
+
+def test_inv10_a_candidate_source_is_accepted(player_game, admin_test_client):
+    client, csrf = admin_test_client()
+    source = 'packs/retroarch/Sony - PlayStation/Crash (USA).cht'
+    resp = _put(client, csrf, player_game, {'source': source})
+    assert resp.status_code == 200, resp.get_data(as_text=True)[:300]
+    assert resp.get_json()['data']['source'] == source
+    from services import player
+    assert player._game_file(player_game, 'cht').is_file()
 
 
 def test_put_switches_a_cheat_on(player_game, admin_test_client):
@@ -67,6 +80,20 @@ def test_unknown_pack_is_refused(admin_test_client, setup_complete):
     client, csrf = admin_test_client()
     resp = client.post('/api/cheats/packs/nope', headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 404
+    assert resp.get_json()['error'] == 'No such cheat pack.'
+
+
+def test_known_pack_is_queued(admin_test_client, setup_complete, monkeypatch):
+    from services.jobs import player_cores_job
+    seen = []
+    monkeypatch.setattr(player_cores_job, 'request',
+                        lambda items, force=False: seen.append(items) or 7)
+    client, csrf = admin_test_client()
+    pack = next(iter(cheats.PACKS))
+    resp = client.post(f'/api/cheats/packs/{pack}', headers={'X-CSRF-Token': csrf})
+    assert resp.status_code == 200
+    assert resp.get_json()['job_id'] == 7
+    assert len(seen) == 1
 
 
 def test_pass_59_197_game_page_names_the_emulator(player_game, admin_test_client):

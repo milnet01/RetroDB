@@ -81,6 +81,24 @@ def test_inv11_a_cheat_problem_never_stops_a_launch(playerdb, caplog):  # noqa: 
     assert 'cheats' in caplog.text
 
 
+def test_inv11_a_cheat_problem_after_a_session_never_stops_the_cleanup(playerdb, caplog, monkeypatch):  # noqa: F811
+    from services import cheats, player
+    _game_cht()
+    ctx = _resolve()
+    assert _launch_copy(playerdb['profile']).is_file()
+
+    def boom(src, dest):
+        raise OSError('disk full')
+    monkeypatch.setattr(cheats, '_copy', boom)
+    saved = []
+    real_save = player._save_record
+    monkeypatch.setattr(player, '_save_record', lambda *a: (saved.append(a), real_save(*a))[1])
+    with caplog.at_level(logging.WARNING):
+        player.after_session(1, playerdb['rom_file'].resolve(), ctx.token)
+    assert 'in-game changes' in caplog.text and 'disk full' in caplog.text
+    assert saved, 'the rest of the session cleanup did not run'
+
+
 def test_inv11_an_unreadable_list_never_stops_a_launch(playerdb, caplog):  # noqa: F811
     from services import player
     player._game_file(1, 'cht').mkdir(parents=True)    # not a file

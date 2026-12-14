@@ -12,7 +12,9 @@ def _exe(path):
 
 
 def _listing(root):
-    return sorted(str(p) for p in root.rglob('*'))
+    """Every path with its bytes and mtime, so an in-place rewrite shows."""
+    return sorted((str(p), p.read_bytes() if p.is_file() else None, p.stat().st_mtime_ns)
+                  for p in root.rglob('*'))
 
 
 def test_duckstation_bios_missing_then_ok_and_nothing_written(tmp_path):
@@ -44,7 +46,8 @@ def test_retroarch_lists_only_required_firmware(tmp_path, monkeypatch):
     """INV-5."""
     monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     app = _exe(tmp_path / 'RetroArch-Linux-x86_64.AppImage')
-    cfg_dir = tmp_path / 'RetroArch-Linux-x86_64.AppImage.home' / '.config' / 'retroarch'
+    app_home = tmp_path / 'RetroArch-Linux-x86_64.AppImage.home'
+    cfg_dir = app_home / '.config' / 'retroarch'
     cfg_dir.mkdir(parents=True)
     (cfg_dir / 'retroarch.cfg').write_text('system_directory = "~/bios"\n')
     cores = tmp_path / 'cores'
@@ -62,3 +65,10 @@ def test_retroarch_lists_only_required_firmware(tmp_path, monkeypatch):
     status = bios_status(emu, {'retroarch_core': 'probe_libretro.so'})
     assert status['state'] == 'missing'
     assert status['missing'] == ['scph5501.bin']
+
+    # Control: the file in the AppImage's own ~/bios (not the server user's
+    # home) is found, so `~` is expanded against the right home.
+    (app_home / 'bios').mkdir()
+    (app_home / 'bios' / 'scph5501.bin').write_bytes(b'\0')
+    status = bios_status(emu, {'retroarch_core': 'probe_libretro.so'})
+    assert status == {'state': 'ok', 'missing': [], 'checked': ['scph5501.bin']}

@@ -37,6 +37,7 @@ def _systems():
 
 def test_inv3_every_core_has_a_library_name():
     cores = {c for e in _systems().values() for c in e.get('cores', [])}
+    assert cores, 'no system names a core'
     names = TABLE['_library_names']
     assert cores - set(names) == set()
     assert all(isinstance(names[c], str) and names[c].strip() for c in cores)
