@@ -107,6 +107,7 @@ class TestScreenScraper:
         calls, queue = ss_calls
         queue.append(reply(200, text='Erreur : Aucun jeu trouvé !'))
         assert _ss_search() is None
+        assert len(calls) == 1
         assert limits.stopped(limits.SCREENSCRAPER) is None
 
     def test_a_limit_said_in_words_stops(self, ss_calls):
@@ -228,6 +229,7 @@ class TestRawg:
         calls, queue = rawg
         queue.append(reply(401, text='{"error":"Invalid key"}'))
         assert scrape_rawg._make_request('games') is None
+        assert len(calls) == 1
         assert limits.stopped(limits.RAWG) is None
 
     def test_the_last_allowed_call_stops_the_next(self, rawg):
@@ -338,9 +340,12 @@ class TestRoutes:
         limits.stop(limits.SCREENSCRAPER, 3600)
         limits.stop(limits.HOWLONGTOBEAT, 3600)
         client, _csrf = admin_test_client()
-        for url in ('/api/bulk-scrape-job/status', '/api/maintenance/ss-region-repair/status',
-                    '/api/hltb/bulk/status'):
-            assert client.get(url).get_json()['service_stops'], url
+        # Each status page names only the services it uses.
+        for url, named in (('/api/bulk-scrape-job/status', 'ScreenScraper'),
+                           ('/api/maintenance/ss-region-repair/status', 'ScreenScraper'),
+                           ('/api/hltb/bulk/status', limits.NAMES[limits.HOWLONGTOBEAT])):
+            stops = client.get(url).get_json()['service_stops']
+            assert len(stops) == 1 and named in stops[0], url
 
     def test_saving_keys_lets_a_stopped_service_be_tried_again(self, admin_test_client, monkeypatch, tmp_path):
         import routes.scraper as mod
@@ -360,7 +365,8 @@ class TestRoutes:
         monkeypatch.setattr(limits.time, 'sleep', sleeps.append)
         limits.take_turn(limits.MOBYGAMES)
         client, csrf = admin_test_client()
-        client.post('/api/scraper-api-keys', json={}, headers={'X-CSRF-Token': csrf})
+        saved = client.post('/api/scraper-api-keys', json={}, headers={'X-CSRF-Token': csrf})
+        assert saved.status_code == 200, saved.get_data(as_text=True)
         limits.take_turn(limits.MOBYGAMES)
         assert sleeps and sleeps[-1] > 4
 

@@ -235,7 +235,8 @@ def test_approving_a_stored_match_does_not_lose_them(db):  # noqa: F811
     # Something must really be queued, or approve_all has nothing to approve.
     assert pending_queue.queue_stored_suspects() == 1
     assert db.execute("SELECT COUNT(*) FROM hltb_pending_matches").fetchone()[0] == 1
-    pending_queue.approve_all('stored')
+    assert pending_queue.approve_all('stored') == 1
+    assert db.execute("SELECT COUNT(*) FROM hltb_pending_matches").fetchone()[0] == 0
     assert tuple(_hltb_row(db, game_id)) == (42, 613)
 
 

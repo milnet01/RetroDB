@@ -109,6 +109,9 @@ def test_a_name_match_is_not_the_file(tmp_path, service):
     path = _zip(tmp_path / 'Mortal Kombat II (Japan).zip', g__gb=b'data')
     service.replies = [{'id': '3012', 'rom': {'romcrc': 'EBE53943'}}]
     assert _identify(path, folder='gb') is None
+    # The question went out for the Game Boy, so the refusal is the answer's.
+    assert len(service.sent) == 1
+    assert service.sent[0]['systemeid'] == str(scrape_screenscraper.get_system_id('gb'))
 
 
 @pytest.mark.parametrize('record', [
@@ -206,12 +209,13 @@ def test_a_stored_serial_is_passed_and_ps3_is_not_asked_by_serial(scrape_calls):
     assert 'BLUS-31176' not in scrape_calls.file[0]
 
 
-def test_a_missing_serial_is_read_from_the_disc_for_ps1_and_ps2(scrape_calls, monkeypatch):
+@pytest.mark.parametrize('folder, serial', [('psx', 'SCUS-94163'), ('ps2', 'SLUS-20945')])
+def test_a_missing_serial_is_read_from_the_disc_for_ps1_and_ps2(scrape_calls, monkeypatch, folder, serial):
     read = []
     monkeypatch.setattr('services.standalone_settings.disc_ids',
-                        lambda game: read.append(game) or ('SCUS-94163', None))
-    hybrid_scraper._fetch_screenscraper(_lookup(system_folder='psx'))
-    assert read and 'SCUS-94163' in scrape_calls.file[0]
+                        lambda game: read.append(game) or (serial, None))
+    hybrid_scraper._fetch_screenscraper(_lookup(system_folder=folder))
+    assert read and serial in scrape_calls.file[0]
 
 
 # --- INV-8: the id ------------------------------------------------------------------

@@ -64,10 +64,11 @@ def test_sequel_does_not_become_exact_match_for_original():
 
 def test_comma_inside_title_is_not_an_article():
     # "A" after a comma mid-title is a word, not a moved article.
-    assert calculate_title_match_score(
-        "Rock, Paper, Scissors", "Rock, Paper, Scissors") == 350
-    assert calculate_title_match_score(
-        "The Rock Paper", "Rock, Paper, A Scissors") < 300
+    # Were ", A" read as a moved article, "Rock, A Paper" would become
+    # "A Rock Paper" and score as an exact match for it.
+    assert calculate_title_match_score("A Rock Paper", "Rock, A Paper") < 300
+    # Control: a real trailing article still makes an exact match.
+    assert calculate_title_match_score("A Rock Paper", "Rock Paper, A") >= 300
 
 
 def test_unrelated_title_still_rejected():

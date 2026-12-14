@@ -109,6 +109,20 @@ def test_an_oversized_esde_picture_is_not_copied(library, monkeypatch):  # noqa:
     assert 'boxart' not in copied
 
 
+def test_the_same_esde_picture_under_a_larger_cap_is_copied(library, monkeypatch):  # noqa: F811
+    """Control for the test above: the picture is found, so only the cap held it back."""
+    import os
+    from scraper import scrape_esde
+    monkeypatch.setattr(scrape_esde.config, 'MAX_MEDIA_DOWNLOAD_BYTES', 1000)
+    library.add_game()
+    media = os.path.join(library.esde, 'downloaded_media', 'atari2600', 'covers')
+    os.makedirs(media, exist_ok=True)
+    with open(os.path.join(media, 'Fatal Run (USA).png'), 'wb') as f:
+        f.write(b'x' * 100)
+    copied = scrape_esde.copy_esde_media(1, {'name': 'Fatal Run'}, 'atari2600')
+    assert copied.get('boxart', '').startswith('1_')
+
+
 def test_a_listed_region_outside_the_options_is_kept_not_defaulted(monkeypatch):
     """'Brazil, Korea' became the default region, USA."""
     from scraper import hybrid_scraper
