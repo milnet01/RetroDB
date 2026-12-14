@@ -72,9 +72,22 @@ class TestHLTBEndpointPin:
         with open(path, encoding='utf-8') as f:
             return f.read()
 
-    def test_init_url_points_to_search_site_init(self):
-        src = self._read_source()
-        assert '/api/search/site/init' in src, (
+    def test_init_url_points_to_search_site_init(self, monkeypatch):
+        import scraper.hltb_lookup as h
+
+        urls = []
+
+        class _Resp:
+            status_code = 200
+            def json(self): return {'token': 't'}
+
+        monkeypatch.setattr(h, '_auth_token', None)
+        monkeypatch.setattr(h.service_limits, 'wait_for_turn', lambda *_a, **_k: True)
+        monkeypatch.setattr(h, 'http_get',
+                            lambda url, **_k: urls.append(url) or _Resp())
+        assert h._get_auth_token()[0] == 't'
+        assert len(urls) == 1
+        assert urls[0].split('?')[0].endswith('/api/search/site/init'), (
             'scraper/hltb_lookup.py must call /api/search/site/init — HLTB renamed '
             'the init endpoint again in 2026.  If this fails again, probe '
             'https://howlongtobeat.com/api/<NEW>/init?t=<ms> and update the '

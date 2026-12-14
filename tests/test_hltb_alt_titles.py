@@ -78,13 +78,14 @@ class TestAltTitleFallback:
 
         def fake_search(title, platform='', year=None):
             calls.append(title)
-            return [_mk_hltb_result('Doki Doki Panic', game_id=7)]
+            # A weak match (below 0.95), so the alternate loop really runs.
+            return [_mk_hltb_result('Something Else Entirely', game_id=7)]
 
         with patch.object(hltb_lookup, '_search_hltb', side_effect=fake_search):
             hltb_lookup.lookup_playtime(
                 'Doki Doki Panic',
                 system_folder='nes',
-                alternate_titles=['doki doki panic', 'DOKI DOKI PANIC'],
+                alternate_titles=['doki doki panic', 'DOKI DOKI PANIC', 'Yume Koujou'],
             )
 
         # The contract under test is de-duplication: case-equal alt titles
@@ -93,8 +94,9 @@ class TestAltTitleFallback:
         # the production code may run multiple graduated-fallback search
         # steps for the primary title, and the exact number of those steps
         # is not part of this test's contract (it's covered elsewhere).
-        unique_titles = set(calls)
-        assert unique_titles == {'Doki Doki Panic'}
+        # The distinct alternate proves the loop was entered at all.
+        assert set(calls) == {'Doki Doki Panic', 'Yume Koujou'}
+        assert calls.count('Yume Koujou') == calls.count('Doki Doki Panic')  # same ladder, once each
 
     def test_no_results_anywhere_returns_none(self):
         """If neither primary nor alternates match, return None."""
@@ -126,6 +128,20 @@ class TestAltTitleFallback:
         assert result is not None
         assert result['matched_via_alternate'] is False
 
+    def test_alternates_none_after_a_weak_match(self):
+        """A weak primary match with alternate_titles=None must still return it."""
+
+        def fake_search(title, platform='', year=None):
+            return [_mk_hltb_result('Contra Force')]
+
+        with patch.object(hltb_lookup, '_search_hltb', side_effect=fake_search):
+            result = hltb_lookup.lookup_playtime(
+                'Contra', system_folder='nes', alternate_titles=None)
+
+        assert result is not None
+        assert result['match_name'] == 'Contra Force'
+        assert result['matched_via_alternate'] is False
+
     def test_better_primary_beats_weaker_alt(self):
         """Primary with mediocre match shouldn't be replaced by a worse alt match."""
 
@@ -136,7 +152,13 @@ class TestAltTitleFallback:
                 return [_mk_hltb_result('Rockman Dash')]  # also partial
             return []
 
-        with patch.object(hltb_lookup, '_search_hltb', side_effect=fake_search):
+        searched = []
+
+        def recording_search(title, platform='', year=None):
+            searched.append(title)
+            return fake_search(title, platform, year)
+
+        with patch.object(hltb_lookup, '_search_hltb', side_effect=recording_search):
             result = hltb_lookup.lookup_playtime(
                 'Mega Man',
                 system_folder='nes',
@@ -144,6 +166,8 @@ class TestAltTitleFallback:
             )
 
         assert result is not None
+        # The alternate was really searched, and still lost.
+        assert 'Rockman' in searched
         # "Mega Man" vs "Mega Man Zero" scores higher than
         # "Rockman" vs "Rockman Dash", so primary should win.
         assert result['match_name'] == 'Mega Man Zero'
@@ -155,11 +179,12 @@ class TestAltTitleFallback:
         assert 'match_confidence' in result, (
             "match_confidence must be present so the scoring contract is testable"
         )
-        assert isinstance(result['match_confidence'], (int, float)) and \
-            result['match_confidence'] > 0, (
-            f"match_confidence must be a positive score, got "
-            f"{result['match_confidence']!r}"
-        )
+        primary = round(hltb_lookup.result_score(
+            'Mega Man', _mk_hltb_result('Mega Man Zero')) * 100)
+        alt = round(hltb_lookup.result_score(
+            'Rockman', _mk_hltb_result('Rockman Dash')) * 100)
+        assert primary > alt
+        assert result['match_confidence'] == primary
 
     def test_search_exception_returns_none(self):
         """COV-1: if `_search_hltb` raises, the top-level try/except in

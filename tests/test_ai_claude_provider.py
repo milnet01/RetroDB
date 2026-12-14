@@ -151,8 +151,22 @@ def test_searching_claude_is_told_to_search_for_sales(monkeypatch):
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
     scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert sent['output_config'] == {'effort': 'medium'}
-    prompt = scrape_ai._build_prompt('Grand Theft Auto IV', 'Microsoft Xbox 360', ['units_sold'])
-    assert 'search for this figure before answering' in prompt
+    # Sales are asked in a call of their own, with _sales_prompt.
+    prompts = []
+
+    def fake_call(prompt, api_key, model, **kw):
+        prompts.append(prompt)
+        return '{}'
+
+    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+        'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': True})
+    monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
+    scrape_ai.get_game_details(None, 'Grand Theft Auto IV', 'Microsoft Xbox 360',
+                               existing_metadata={'genre': ''})
+    sales = [p for p in prompts if '"units_sold"' in p]
+    assert len(sales) == 1
+    assert 'search for this figure before answering' in sales[0]
+    assert 'Grand Theft Auto IV' in sales[0]
 
 
 def test_answer_is_the_text_after_the_last_search(monkeypatch):
@@ -226,10 +240,10 @@ def test_settings_page_explains_the_switch(admin_test_client, setup_complete):
 
 @pytest.mark.parametrize('on', [True, False])
 def test_ai_fill_passes_the_switch_on(on, monkeypatch):
-    seen = {}
+    calls = []
 
     def fake_call(prompt, api_key, model, **kw):
-        seen.update(kw)
+        calls.append((prompt, kw))
         return '{"genre": "Action"}'
 
     monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
@@ -237,4 +251,9 @@ def test_ai_fill_passes_the_switch_on(on, monkeypatch):
     monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
     scrape_ai.get_game_details(None, 'Grand Theft Auto IV', 'Microsoft Xbox 360',
                                existing_metadata={'genre': ''})
-    assert seen.get('web_search', False) is on
+    # Two calls: the metadata one and the sales one; both must carry the switch.
+    sales = [kw for p, kw in calls if '"all_platforms_units"' in p]
+    meta = [kw for p, kw in calls if '"all_platforms_units"' not in p]
+    assert len(sales) == 1 and len(meta) == 1
+    assert sales[0].get('web_search', False) is on
+    assert meta[0].get('web_search', False) is on
