@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=731 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=732 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10761,6 +10761,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Help stops telling everyone to change an admin password that the setup wizard has usually already replaced.
   Kind: doc-fix.
   Source: Batch 34 session, 2026-12-14.
+
+- 📋 [PASS-59-732] **Fold in the two waiting dependency updates: ruff-pre-commit 0.17.7 and the five pip bumps (chore, LOW).**
+  User, 2026-12-14: make the bumps of GitHub PRs #40 (ruff-pre-commit
+  v0.17.6 to 0.17.7) and #41 (five pip-dependency updates) locally,
+  regenerate both lockfiles, run the full suite, and close both PRs when
+  the batch is pushed.
+  **Layman:** The code checker and five libraries move to their newest versions, tested here first.
+  Kind: chore.
+  Source: user-2026-12-14.
 
 ## 4.0.x — Fixes and new features for the web version
 
