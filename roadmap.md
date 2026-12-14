@@ -7200,7 +7200,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-462] **Specs match what the code does (docs, LOW).**
+- ✅ [PASS-59-462] **Specs match what the code does (docs, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A01#14, A01#15, A02#5, A02#6, A02#7, A03#15, A05#14, A05#15, A15#12,
@@ -7220,6 +7220,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 34 (0181b6ca). User decisions 2026-12-14: A02#5 the
+  migrations rows stop promising a pre-migration backup; A09b#1 the
+  unused TheGamesDB bulk, sync and platform functions are deleted.
+  A14#22 already right.
   **Layman:** The design documents describe what RetroDB really does, so later work is not built on a wrong picture.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -7980,7 +7984,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-515] **README and CONTRIBUTING answer a newcomer's questions and match the code (docs, MEDIUM).**
+- ✅ [PASS-59-515] **README and CONTRIBUTING answer a newcomer's questions and match the code (docs, MEDIUM).**
   - **Review type**: Docs (review-readme, review-ledger, check-doc-facts, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Known wrong now**: README.md's Xbox row still asks for an Azure app
@@ -7993,6 +7997,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 34 (0181b6ca). RR-R4.6 already right. The first
+  sign-in line now names the setup wizard's account.
   **Layman:** Someone new can install, set up, update and contribute from the README alone, and it no longer gives wrong Xbox or Python facts.
   Kind: doc-fix.
   Source: review 2026-12-07.
@@ -10408,8 +10414,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: Batch 8 session, 2026-12-08.
 
-- 📋 [PASS-59-683] **Locale changelogs: 4.0.0 tags whose English copy no longer matches (docs, LOW).**
+- ✅ [PASS-59-683] **Locale changelogs: 4.0.0 tags whose English copy no longer matches (docs, LOW).**
   In every data/changelog.<locale>.yaml, the 4.0.0 entry lacks the en: text of four English tags: the How Long to Beat versions line and the museum 3D models line (English reworded since), and the Duplicate Entries page and trademark-sign import lines (no matching en: copy). test_i18n_longform counts tag types only, so it passes. Bring the en: copies and translations in line.
+  Shipped in Batch 34 (0181b6ca). Labels were current; only the en:
+  copies of four tags were stale or missing.
   **Layman:** Translated release notes match the English ones again.
   Kind: doc-fix.
   Source: Batch 8 session, 2026-12-08.
