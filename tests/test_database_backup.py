@@ -43,23 +43,28 @@ class TestBackupDatabase:
         src = str(tmp_path / 'src.db')
         dst = str(tmp_path / 'dst.db')
 
+        # The writer stays open and never checkpoints, so the committed rows
+        # live only in the -wal file. A plain copy of the main file would
+        # miss them; only the online-backup API sees them.
         conn = sqlite3.connect(src)
         try:
             conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA wal_autocheckpoint=0")
             conn.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, val TEXT)")
             conn.executemany("INSERT INTO t (val) VALUES (?)", [(f"row-{i}",) for i in range(10)])
             conn.commit()
+            assert os.path.getsize(src + '-wal') > 0, "setup: rows must sit in the WAL"
+
+            backup_database(src, dst)
         finally:
             conn.close()
 
-        backup_database(src, dst)
-
         verify = sqlite3.connect(dst)
         try:
-            count = verify.execute("SELECT COUNT(*) FROM t").fetchone()[0]
+            vals = [r[0] for r in verify.execute("SELECT val FROM t ORDER BY id")]
         finally:
             verify.close()
-        assert count == 10
+        assert vals == [f"row-{i}" for i in range(10)]
 
     def test_backup_with_concurrent_open_writer(self, tmp_path):
         """Source connection still open with uncommitted writes during the
@@ -71,6 +76,10 @@ class TestBackupDatabase:
         holder = sqlite3.connect(src)
         try:
             holder.execute("PRAGMA journal_mode=WAL")
+            holder.execute("PRAGMA wal_autocheckpoint=0")
+            # Committed rows that sit only in the WAL must appear in the backup.
+            holder.execute("INSERT INTO t (val) VALUES ('committed-in-wal')")
+            holder.commit()
             # Write some uncommitted rows; they must NOT appear in backup.
             holder.execute("INSERT INTO t (val) VALUES ('uncommitted')")
 
@@ -83,7 +92,8 @@ class TestBackupDatabase:
                 verify.close()
             vals = [r[0] for r in rows]
             assert 'uncommitted' not in vals
-            assert len(vals) == 5
+            assert 'committed-in-wal' in vals
+            assert len(vals) == 6
         finally:
             holder.rollback()
             holder.close()
@@ -96,6 +106,9 @@ class TestBackupDatabase:
         src = str(tmp_path / 'src.db')
         dst = str(tmp_path / 'dst.db')
         _populate(src)
+        # An earlier good backup at dst must survive a failed one untouched.
+        with open(dst, 'wb') as fh:
+            fh.write(b'previous-good-backup')
 
         import services.database as db_mod
         real_connect = db_mod.sqlite3.connect
@@ -135,8 +148,11 @@ class TestBackupDatabase:
         monkeypatch.setattr(db_mod.sqlite3, 'connect', fake_connect)
         with pytest.raises(RuntimeError, match='integrity check'):
             backup_database(src, dst)
-        assert not os.path.exists(dst), \
-            "corrupt backup file must be removed after integrity check fails"
+        with open(dst, 'rb') as fh:
+            assert fh.read() == b'previous-good-backup', \
+                "failed backup must leave the earlier file at dst as it was"
+        assert sorted(os.listdir(tmp_path)) == ['dst.db', 'src.db'], \
+            "no .partial leftover may remain in the backups folder"
 
     def test_backup_missing_destination_dir(self, tmp_path):
         """Pin the contract for a destination whose parent directory does
@@ -152,3 +168,4 @@ class TestBackupDatabase:
 
         assert not os.path.exists(dst), \
             "no backup file should remain when the destination dir is missing"
+        assert os.listdir(tmp_path) == ['src.db']
