@@ -7382,7 +7382,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-470] **Controller catalogue and scan-folder tests exercise the real routes (test, HIGH).**
+- ✅ [PASS-59-470] **Controller catalogue and scan-folder tests exercise the real routes (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L25#1, L25#2, L25#7
@@ -7391,11 +7391,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (3d28b890), 2026-12-14: catalogue edit/delete
+  tests drive the real routes; scan-path page tested for both separators
+  (the browser save side stays a source check: no DOM here). Each fix
+  proven red by a production mutation.
   **Layman:** Two tests only search source text, so the real behaviour could break unnoticed, including losing a user's controller corrections.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-471] **Scrape, edit, play-time and museum page tests fail when the code under test fails (test, HIGH).**
+- ✅ [PASS-59-471] **Scrape, edit, play-time and museum page tests fail when the code under test fails (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L32#1, L32#3, L32#4, L32#5, L32#6, L32#7
@@ -7408,11 +7412,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (148441bc), 2026-12-14: five fixed (L32#1 already
+  fixed); save, session record, museum page, bulk outcome reasons and
+  rating cross-map now prove their claim. Each fix proven red by a
+  production mutation.
   **Layman:** Tests that stay green when a scrape crashes or a save stores nothing.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-472] **Login, password and role tests prove the exact refusal (test, HIGH).**
+- ✅ [PASS-59-472] **Login, password and role tests prove the exact refusal (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L26#1, L26#2, L26#7, L26#12, L28#3, L29#9, L30#5, L30#6
@@ -7422,11 +7430,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (ee85c954), 2026-12-14: login, password-length,
+  change-password bucket, permission and role-flag tests drive the
+  routes with exact refusals. Each fix proven red by a production
+  mutation.
   **Layman:** The tests for login, password length and roles often accept almost any answer. They will be changed to demand the exact refusal.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-473] **Build, dependency, proxy and secret-key tests check the real lines, not stray mentions (test, HIGH).**
+- ✅ [PASS-59-473] **Build, dependency, proxy and secret-key tests check the real lines, not stray mentions (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L27#1, L27#3, L27#6, L27#7, L29#10
@@ -7436,11 +7448,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (c6b2ec4d), 2026-12-14: lockfile hashes per
+  compile command, ProxyFix gate by AST plus a runtime control, spec
+  DATAS parsed, fsync order and secret-key mode checked by calling the
+  code. Each fix proven red by a production mutation.
   **Layman:** Several tests find a word anywhere in a file, even in a comment. They will be changed to check the actual setting.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-474] **Browser-code and template tests check the live code (test, HIGH).**
+- ✅ [PASS-59-474] **Browser-code and template tests check the live code (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L26#9, L27#2, L27#8, L27#9, L28#9, L29#6, L29#7, L29#8
@@ -7450,11 +7466,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (e37b8401), 2026-12-14: page-code checks look at
+  live code: CSP comment filter, toast escaping, storage parsing,
+  keydown handlers, _withTimeout run in node, focus-trap and button
+  counts. Each fix proven red by a production mutation.
   **Layman:** Tests for the page scripts and templates match one spelling or a loose count. They will check what the code really does.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-475] **Library clean-up, bulk rewrite and archive removal are proven safe (test, HIGH).**
+- ✅ [PASS-59-475] **Library clean-up, bulk rewrite and archive removal are proven safe (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: M1#1, M1#2, M1#8, M1#12
@@ -7463,6 +7483,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 37 (2ae0a099), 2026-12-14: new
+  tests/test_pass59_475_cleanup_routes.py drives Clean Missing ROMs,
+  Clear CLZ, Normalize Apply and archive remove-files with control rows.
+  Each fix proven red by a production mutation.
   **Layman:** Add tests for the buttons that delete missing games, delete imported games, rewrite genres across the whole library and remove files from archives, so a slip cannot silently wipe data.
   Kind: test.
   Source: review 2026-12-07.
