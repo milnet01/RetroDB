@@ -292,7 +292,8 @@ def test_a_game_skipped_for_the_hour_catches_up(moby, psx_library):
 
 def test_a_refused_key_lists_nothing(moby, psx_library):
     service_limits.stop(service_limits.MOBYGAMES, 3600, service_limits.KEY_REJECTED)
-    hybrid_scraper.apply_hybrid_metadata(1, 'none', None, 'psx')
+    result = hybrid_scraper.apply_hybrid_metadata(1, 'none', None, 'psx')
+    assert result['success'] is True, result  # a crash on this path would also list nothing
     assert moby == [] and _pending(psx_library) == []
 
 

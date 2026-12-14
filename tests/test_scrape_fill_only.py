@@ -43,8 +43,9 @@ def _metadata(**stored):
 def test_a_source_with_nothing_keeps_every_value(library, force):  # noqa: F811
     library.add_game(boxart='curated_box.webp', game_logo='curated_logo.webp',
                      boxart_back='curated_back.webp', **STORED)
-    hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
-                                         fill_gaps=False, force_overwrite=force)
+    result = hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
+                                                  fill_gaps=False, force_overwrite=force)
+    assert result['success'] is True, result  # a crash before the save also leaves the row alone
     row = library.row()
     assert {field: row[field] for field in STORED} == STORED
     assert row['boxart'] == 'curated_box.webp'

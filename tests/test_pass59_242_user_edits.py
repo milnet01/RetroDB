@@ -15,8 +15,11 @@ def _history(*items):
 
 
 def _scrape(force=False):
-    return hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
-                                                fill_gaps=False, force_overwrite=force)
+    result = hybrid_scraper.apply_hybrid_metadata(1, 'esde', 'nothing', 'atari2600',
+                                                  fill_gaps=False, force_overwrite=force)
+    # The scrape swallows every error and reports success False: check it ran to the save.
+    assert result['success'] is True, result
+    return result
 
 
 # --- 1. Tidying names never blanks or rewrites a stored value --------------------

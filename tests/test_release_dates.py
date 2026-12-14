@@ -2,7 +2,12 @@
 returns, storing it fill-only, and showing it."""
 import json
 
-from tests.test_pass59_205_esde_merge import library  # noqa: F401  (fixture)
+import pytest
+
+from scraper import hybrid_scraper
+from tests.test_pass59_205_esde_merge import (  # noqa: F401  (fixtures)
+    _scrape as scrape_filling, library, later_source,
+)
 from tests.test_pass59_242_user_edits import _scrape
 
 from scraper.scrape_ai import AI_FILLABLE_FIELDS, _build_prompt, _validate_field
@@ -55,11 +60,33 @@ def test_gap_fill_never_replaces_stored_dates():
     assert 'release_dates (AI)' in result['filled_fields']
 
 
-def test_hybrid_save_writes_the_column_fill_only(library):
-    # A scrape whose sources give no regional dates leaves the stored ones alone.
+@pytest.fixture
+def regional_source(later_source, monkeypatch):  # noqa: F811
+    """A later source that offers a regional date to every game it is asked about."""
+    def fill(metadata, data, db_game_id, result, fill_only=False, **_):
+        if not metadata['release_dates']:
+            metadata['release_dates'] = '{"NA": "2002-11-18"}'
+    monkeypatch.setattr(hybrid_scraper, 'apply_rawg_to_metadata', fill)
+
+
+def test_hybrid_save_writes_the_column_fill_only(library, regional_source):
+    # Control: an empty column takes what a source offers, so the save does write it.
+    library.add_game()
+    scrape_filling()
+    assert library.row()['release_dates'] == '{"NA": "2002-11-18"}'
+
+
+def test_a_source_offering_dates_never_replaces_stored_ones(library, regional_source):
     stored = '{"JP": "2002-11-17"}'
     library.add_game(release_dates=stored)
-    _scrape()
+    scrape_filling()
+    assert library.row()['release_dates'] == stored
+
+
+def test_a_scrape_with_no_regional_dates_keeps_the_stored_ones(library):
+    stored = '{"JP": "2002-11-17"}'
+    library.add_game(release_dates=stored)
+    _scrape()  # asserts the scrape reached its save
     assert library.row()['release_dates'] == stored
 
 
