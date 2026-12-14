@@ -48,7 +48,29 @@ def test_set_for_an_rx_6600(tmp_path, monkeypatch):
     assert os.environ['HSA_OVERRIDE_GFX_VERSION'] == '10.3.0'
 
 
-def test_app_py_does_not_force_the_override():
+def _app_tree():
+    import ast
     from pathlib import Path
-    src = Path(gpu_env.__file__).resolve().parent.parent.joinpath('app.py').read_text(encoding='utf-8')
-    assert "os.environ['HSA_OVERRIDE_GFX_VERSION'] =" not in src
+    path = Path(gpu_env.__file__).resolve().parent.parent / 'app.py'
+    return ast.parse(path.read_text(encoding='utf-8'))
+
+
+def test_app_py_sets_the_override_only_through_gpu_env():
+    """app.py cannot be imported here (it opens the real database, and the
+    block only runs where /dev/kfd exists), so its syntax tree is checked:
+    it calls gpu_env.apply_rdna2_override, and nothing else in it names the
+    variable, however the assignment is spelled."""
+    import ast
+    tree = _app_tree()
+    imported = [n for n in ast.walk(tree)
+                if isinstance(n, ast.ImportFrom) and n.module == 'services.gpu_env'
+                for a in n.names if a.name == 'apply_rdna2_override']
+    assert imported, 'app.py does not import apply_rdna2_override'
+    alias = next(a.asname or a.name for n in imported for a in n.names
+                 if a.name == 'apply_rdna2_override')
+    called = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+              and isinstance(n.func, ast.Name) and n.func.id == alias]
+    assert called, 'app.py never calls apply_rdna2_override'
+    named = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Constant)
+             and n.value == 'HSA_OVERRIDE_GFX_VERSION']
+    assert not named, f'app.py names HSA_OVERRIDE_GFX_VERSION itself (line {named})'

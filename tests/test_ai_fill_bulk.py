@@ -7,7 +7,7 @@ RETRODB_DB_PATH at.
 """
 import json
 import os
-from tests._util import REPO_ROOT
+from tests._util import REPO_ROOT, run_node_json
 import sqlite3
 from types import SimpleNamespace
 
@@ -190,9 +190,43 @@ def test_job_is_drained_and_resumable():
     import app as app_module
     assert isinstance(ai_fill_bulk_job, AiFillBulkJob)
     assert 'ai_fill_bulk' in app_module._RESUMABLE_JOB_TYPES
-    from tests._util import read_source
-    src = read_source('services/jobs/base.py')
-    assert "getattr(_jobs_pkg, 'ai_fill_bulk_job', None)" in src
+
+
+def test_shutdown_cancels_and_waits_for_a_running_bulk_ai_fill(monkeypatch):
+    """PASS-59-480: on SIGTERM request_shutdown cancels the running AI fill
+    and waits for its worker thread to finish."""
+    import threading
+    import time
+    from services import jobs as jobs_pkg
+    from services.jobs import base
+
+    class FakeJob:
+        running = True
+
+        def __init__(self):
+            self.cancelled = threading.Event()
+            self.finished = False
+            self._thread = threading.Thread(target=self._work)
+
+        def _work(self):
+            self.cancelled.wait(5)
+            time.sleep(0.2)
+            self.finished = True
+
+        def cancel(self):
+            self.cancelled.set()
+
+    fake = FakeJob()
+    monkeypatch.setattr(jobs_pkg, 'ai_fill_bulk_job', fake)
+    fake._thread.start()
+    try:
+        base.request_shutdown(timeout=5)
+        assert fake.cancelled.is_set()
+        assert fake.finished, 'shutdown did not wait for the worker thread'
+    finally:
+        fake.cancelled.set()
+        fake._thread.join(5)
+        base.shutdown_requested.clear()
 
 
 def test_every_ai_field_has_a_switch():
@@ -289,6 +323,26 @@ def test_toast_knows_the_ai_fill_run():
 
 def test_a_toast_without_a_paused_field_is_not_shown_paused():
     """classList.toggle('paused', undefined) flips the class, so a job whose
-    status has no `paused` field drew its toast title as paused."""
-    src = open(os.path.join(REPO_ROOT, 'static/js/toast-controller.js')).read()
-    assert 'const isPaused = data.paused;' not in src
+    status has no `paused` field drew its toast title as paused. Runs the real
+    updateActiveToastContent with a faithful classList.toggle."""
+    src = open(os.path.join(REPO_ROOT, 'static/js/toast-controller.js'), encoding='utf-8').read()
+    start = src.index('    updateActiveToastContent(toast, type, config, data) {')
+    end = src.index('\n    },\n', start) + 7
+    script = (
+        "const t = s => s; const getThemedIcon = k => k; const Notifications = {announce() {}};\n"
+        "const document = {createElement: () => mkEl()};\n"
+        "function mkEl() { const cls = new Set(); return {textContent: '', style: {setProperty() {}, width: ''},\n"
+        "  dataset: {}, classList: {cls, toggle(n, force) {\n"
+        "    const want = force === undefined ? !cls.has(n) : !!force;\n"
+        "    if (want) cls.add(n); else cls.delete(n); return want; }},\n"
+        "  setAttribute() {}, insertAdjacentElement() {}, remove() {},\n"
+        "  querySelector: function (sel) { return (this._q = this._q || {})[sel] = (this._q[sel] || mkEl()); }}; }\n"
+        "const ctl = {successCount: () => 0, fmtNum: n => String(n), _extraLine: () => '',\n"
+        + src[start:end] + "};\n"
+        "const toast = mkEl(); const config = {name: 'AI Fill', activeColor: 'a', pausedColor: 'p', completedColor: 'c'};\n"
+        "ctl.updateActiveToastContent(toast, 'ai-fill', config, {percent: 10, total: 5});\n"
+        "const title = toast.querySelector('.toast-title'), icon = toast.querySelector('.toast-icon');\n"
+        "console.log(JSON.stringify({title: title.textContent, titlePaused: title.classList.cls.has('paused'),\n"
+        "  iconPaused: icon.classList.cls.has('paused')}));\n")
+    assert run_node_json(script) == {'title': 'AI Fill Running', 'titlePaused': False,
+                                     'iconPaused': False}

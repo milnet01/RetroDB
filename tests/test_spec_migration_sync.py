@@ -11,7 +11,9 @@ This test cross-checks the spec's frozen-module list against the authoritative
 registry but not the spec fails CI instead of a user's standalone install.
 """
 
+import io
 import re
+import tokenize
 from pathlib import Path
 
 from services.migrations import MIGRATIONS
@@ -20,9 +22,17 @@ _SPEC_PATH = Path(__file__).resolve().parent.parent / "retrodb.spec"
 _PREFIX = "services.migrations.scripts."
 
 
+def _spec_code():
+    """retrodb.spec without its comments: a commented-out entry is not bundled."""
+    text = _SPEC_PATH.read_text(encoding="utf-8")
+    kept = [t for t in tokenize.generate_tokens(io.StringIO(text).readline)
+            if t.type != tokenize.COMMENT]
+    return tokenize.untokenize(kept)
+
+
 def _spec_migration_modules():
     """Extract the `services.migrations.scripts.*` strings from retrodb.spec."""
-    text = _SPEC_PATH.read_text(encoding="utf-8")
+    text = _spec_code()
     return set(re.findall(r"services\.migrations\.scripts\.[0-9A-Za-z_]+", text))
 
 
@@ -64,8 +74,10 @@ def test_spec_bundles_every_shipped_data_file_the_app_reads():
         for p in root.glob(pattern))
     read_by_app = {
         f for f in tracked
-        if f.rsplit('/', 1)[1] in code and not f.startswith('data/changelog.')}
+        if f.rsplit('/', 1)[1] in code
+        # Per-locale changelogs are bundled by a glob, not listed by name.
+        and not re.match(r'data/changelog\.[A-Za-z_]+\.yaml$', f)}
     assert 'data/emulator_seeds.json' in read_by_app, "the scan is broken"
-    spec = _SPEC_PATH.read_text(encoding="utf-8")
+    spec = _spec_code()
     missing = sorted(f for f in read_by_app if f"('{f}', 'data')" not in spec)
     assert not missing, f"retrodb.spec does not bundle: {missing}"

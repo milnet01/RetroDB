@@ -199,10 +199,13 @@ def test_live_cards_refresh_each_game_once():
         "for (let n = 1; n <= 1200; n++) {"
         " const ids = []; for (let i = Math.max(1, n - 19); i <= n; i++) ids.push(i);"
         " handler({detail: {type: 'bulk-scrape', data: {job_id: 'j', recently_scraped_ids: ids}}}); }\n"
-        "console.log(JSON.stringify(Object.keys(counts).filter(k => counts[k] !== 1).length));\n")
+        "const wrong = []; for (let n = 1; n <= 1200; n++) { if (counts[n] !== 1) wrong.push(n); }\n"
+        "console.log(JSON.stringify({wrong: wrong.slice(0, 5), extra: Object.keys(counts).length - 1200}));\n")
     res = subprocess.run([NODE, '-e', script], capture_output=True, text=True, timeout=60)
     assert res.returncode == 0, res.stderr[-1500:]
-    assert json.loads(res.stdout) == 0
+    # Every one of the 1200 finished games refreshed exactly once: a handler
+    # that refreshes nothing, or only some, fails as much as one that repeats.
+    assert json.loads(res.stdout) == {'wrong': [], 'extra': 0}
 
 
 def test_ai_fill_reply_carries_every_field_it_filled(db, admin_test_client, monkeypatch):

@@ -45,4 +45,20 @@ def test_asked_once_otherwise(title, found):
     scrape_esde.search_esde_games,
 ], ids=lambda f: f.__module__)
 def test_every_source_retries_without_accents(search):
-    assert getattr(search, '__wrapped__', None) is not None
+    """Each source's search is the accent-retry wrapper: with its inner search
+    swapped for one that finds nothing, an accented title is asked twice."""
+    inner = search.__wrapped__
+    cells = [c for c in (search.__closure__ or ()) if c.cell_contents is inner]
+    assert len(cells) == 1, 'search is not wrapped by retry_without_accents'
+    asked = []
+
+    def finds_nothing(title, *args, **kwargs):
+        asked.append(title)
+        return []
+
+    cells[0].cell_contents = finds_nothing
+    try:
+        assert search('Ghost of Yōtei', 'ps5') == []
+    finally:
+        cells[0].cell_contents = inner
+    assert asked == ['Ghost of Yōtei', 'Ghost of Yotei']

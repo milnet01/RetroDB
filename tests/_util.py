@@ -190,3 +190,21 @@ def open_db_named(path) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def run_node_json(script: str):
+    """Run a JavaScript snippet in node and return what it printed as JSON.
+
+    Skips the calling test when node is not installed. The snippet must print
+    one JSON value with console.log.
+    """
+    import json
+    import shutil
+    import subprocess
+    import pytest
+    node = shutil.which('node')
+    if node is None:
+        pytest.skip('node not available')
+    res = subprocess.run([node, '-e', script], capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, res.stderr[-1500:]
+    return json.loads(res.stdout)
