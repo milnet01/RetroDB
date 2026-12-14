@@ -71,14 +71,21 @@ def test_seeder_inserts_system_emulators(seeded_db):
     assert psx_default[0] == 'DuckStation'
 
 
-def test_seeder_skips_unknown_system_folders(seeded_db):
-    c = seeded_db.cursor()
-    cnt = c.execute("""
-        SELECT COUNT(*) FROM system_emulators se
+def test_seeder_writes_each_mapping_to_its_own_system_only(seeded_db):
+    """The fixture holds only psx and ps2: the seed's mappings for those two
+    land on them, and every other folder's mapping (wiiu, ...) is skipped."""
+    import json
+    with open(_SEEDS_PATH, encoding='utf-8') as f:
+        seed = json.load(f)
+    expected = {(m['system_folder'], m['emulator_name'])
+                for m in seed['system_emulators'] if m['system_folder'] in ('psx', 'ps2')}
+    assert any(m['system_folder'] == 'wiiu' for m in seed['system_emulators'])
+    assert expected
+    got = {(r[0], r[1]) for r in seeded_db.execute("""
+        SELECT s.folder, e.name FROM system_emulators se
         JOIN systems s ON s.id = se.system_id
-        WHERE s.folder = 'wiiu'
-    """).fetchone()[0]
-    assert cnt == 0
+        JOIN emulators e ON e.id = se.emulator_id""")}
+    assert got == expected
 
 
 def test_seeder_configures_c64_with_vice():

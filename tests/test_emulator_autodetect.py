@@ -337,8 +337,11 @@ def test_appimage_home_dirs_do_not_use_up_the_entry_cap(tmp_path, fake_home, mon
     monkeypatch.setattr('routes.launch_settings._MAX_ENTRIES_PER_ROOT', 20)
     root = tmp_path / 'emus'
     # The /mnt/Emulators shape: <Maker_System>/<Emulator>/<AppImage>.
+    # The home folder sits where its subfolders are walked (depth 2), so
+    # without the `.home` exclusion its 88 entries pass the cap of 20 before
+    # the folders after it are reached.
     for sub in ('A_Multi', 'B_Multi', 'C_Multi'):
-        home = root / sub / 'RetroArch' / 'RetroArch-Linux-x86_64.AppImage.home'
+        home = root / sub / 'RetroArch-Linux-x86_64.AppImage.home'
         for d in range(8):
             (home / f'd{d}').mkdir(parents=True)
             for i in range(10):

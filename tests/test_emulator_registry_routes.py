@@ -73,6 +73,7 @@ class TestEmulatorCRUD:
         assert rv.status_code == 200
         body = rv.get_json()
         assert body['success'] is True
+        assert [e['name'] for e in body['emulators']] == ['RetroArch']
 
     def test_player_listed_only_once_found(self, admin_client, monkeypatch, tmp_path):
         """The bundled player's row stays out of the list until its program
@@ -103,10 +104,17 @@ class TestEmulatorCRUD:
 
         monkeypatch.setattr('routes.emulators.execute', _execute)
         rv = admin_client.post('/api/emulators',
-                               json={'name': 'X', 'binary_name': 'x', 'args_template': '{rom}'},
+                               json={'name': ' Probe Emu ', 'binary_name': 'probe-bin',
+                                     'args_template': '{rom} --probe', 'is_retroarch': True,
+                                     'description': 'probe description'},
                                headers=self._csrf())
         assert rv.status_code == 201
         assert rv.get_json()['id'] == 42
+        assert 'INSERT INTO emulators' in captured['sql']
+        # name, binary_name, binary_path_override, args_template, is_retroarch,
+        # description, enabled, in the column order of the INSERT.
+        assert tuple(captured['args']) == ('Probe Emu', 'probe-bin', None, '{rom} --probe',
+                                           1, 'probe description', 1)
 
     def test_create_validates_required_fields(self, admin_client, monkeypatch):
         monkeypatch.setattr('routes.emulators.execute', lambda *a, **kw: 1)
@@ -259,6 +267,29 @@ def test_a_failed_default_keeps_the_old_default(monkeypatch, mapping, emulator_i
     assert rv.status_code in (400, 404), rv.data
 
 
+def test_a_save_that_fails_midway_keeps_the_old_default(monkeypatch, mapping):
+    """PASS-59-280: the input checks refuse before the transaction, so this
+    fails inside it: the old default is cleared, then the insert cannot bind
+    a list. The clearing must roll back."""
+    from services.database import query
+    row = query("SELECT system_id, emulator_id FROM system_emulators WHERE id = ?",
+                (mapping,), one=True)
+    client = _make_client(monkeypatch, 'admin')
+    rv = client.post(
+        '/api/system_emulators', headers={'X-CSRF-Token': _CSRF_TOKEN},
+        json={'system_id': row['system_id'], 'emulator_id': row['emulator_id'],
+              'is_default': True, 'extra_args': ['not', 'text']})
+    assert rv.status_code >= 400, rv.data
+    # A fresh read through another connection: nothing was left uncommitted.
+    from services.database import get_db
+    other = get_db()
+    try:
+        assert other.execute("SELECT is_default FROM system_emulators WHERE id = ?",
+                             (mapping,)).fetchone()[0] == 1
+    finally:
+        other.close()
+
+
 def test_resaving_a_mapping_keeps_what_was_not_sent(monkeypatch, mapping):
     """PASS-59-280: a save that leaves out the core, the extra arguments or
     the default flag keeps them, instead of blanking them."""
@@ -342,6 +373,12 @@ def test_choosing_the_offered_player_links_it(monkeypatch, unlinked_system):
 def test_player_is_not_offered_where_it_cannot_run(monkeypatch, mapping, tmp_path):
     monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))  # no real player profile (PASS-59-374)
     from services import player_cores
+    # The player's program is found, so only the core-table check can keep it out.
+    binary = tmp_path / 'retrodb-player'
+    binary.write_text('#!/bin/sh\n')
+    binary.chmod(0o755)
+    monkeypatch.setattr('services.player_install.program', lambda: binary)
+    assert player_cores.player_row() is not None
     client = _role_client(monkeypatch, 'admin')
     sys_id = next(m['system_id'] for m in client.get('/api/system_emulators').get_json()['mappings']
                   if m['id'] == mapping)
