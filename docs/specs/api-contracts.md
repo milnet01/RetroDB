@@ -395,20 +395,20 @@ HMAC because the token is opaque session state, not signed content).
   - `_csrf_token` form field (multipart uploads).
 - Failure → 403 JSON envelope (never a redirect).
 - Exempt endpoints: see [`auth.md §10 CSRF`](auth.md#10-csrf) — `auth.md` is the canonical owner of the exempt set so the list does not drift between specs.
-- Logout (`session.clear()`) drops the old token; `ensure_csrf_token` re-seeds
-  on the next request.
+- Logout (`session.clear()`) drops the old token; the `load_user`
+  `before_request` hook in `app.py` re-seeds it on the next request.
 
 ### 9.2 Client side
 
 - `base.html` exposes `<meta name="csrf-token" content="{{ csrf_token }}">`
   and patches `fetch()` to inject `X-CSRF-Token` from that meta tag on every
-  request (`templates/base.html:340-352`).
+  request (`templates/base.html`).
 - `API.get` / `API.post` / `API.postForm` (`static/js/utils.js:277-359`) ride
   on patched `fetch`, so they get the header automatically.
 - After a successful login the `/api/login` response surfaces a fresh
-  `csrf_token` in the envelope (Pass 33.8 — `routes/auth.py:120-126`). The
-  caller's JS replaces the meta tag's `content` so the next POST uses the new
-  session's token without an HTML round-trip.
+  `csrf_token` in the envelope (Pass 33.8). The login and forced
+  password-change pages do not read it: they navigate to the next page, and
+  that page's `base.html` carries the new token in its meta tag.
 
 ---
 
@@ -590,9 +590,9 @@ All of these are bugs if violated. New routes must conform; new tests should
 pin them as they're added.
 
 1. **Every `/api/*` route returns JSON, never HTML or a redirect.** API-shaped
-   responses with HTML body are unrecoverable from the JS layer. Use the
-   `permission_required` decorator (not `admin_required` / `editor_required`)
-   when the route is `/api/*` and needs role gating.
+   responses with HTML body are unrecoverable from the JS layer. Any of
+   the four gating decorators is fine on an `/api/*` route (§3.1): each
+   returns the JSON 401/403 envelope there.
 2. **Every mutating route (POST/PUT/DELETE) is CSRF-validated.** The
    `validate_csrf` `before_request` hook enforces this app-wide; the exempt
    set is small and explicit. Adding a new route exempt requires editing

@@ -96,8 +96,8 @@ source. Its `source` column is whichever sync wrote last.
 
 ### 4.3 Linking games to platform titles
 
-- **RA.** By title, never by hash. `services/achievement_linking.py::match_ra_game`
-  is the one matcher (refresh job, scrape, single-game refresh route). It tries
+- **RA.** By title, with one hash route. `services/achievement_linking.py::match_ra_game`
+  is the title matcher (refresh job, scrape, single-game refresh route). It tries
   the ROM file's name, then the title, then alternate titles, each for the same
   name or word set. Then a numbered title may take a lone RA game that adds only
   a subtitle, and last comes a word overlap above 85%. Numbers and one-letter
@@ -105,6 +105,9 @@ source. Its `source` column is whichever sync wrote last.
   (PASS-59-110, PASS-59-210). An alternate title with other numbers, or with all
   the title's words and more, is ignored. Bonus sets, hacks, demos and prototypes
   never match; homebrew and unlicensed games do, after retail ones.
+  The hash route is `match_ra_game_for_file`: on a system in `PLAIN_MD5_FOLDERS`
+  the file's MD5 names the game before any title, and an arcade set matches
+  by the MD5 of its file name (`_arcade_match`), never by title.
   `save_ra_link` is the one writer. It stores RA's own title in `games.ra_title`,
   which the game page shows. A link changing or clearing deletes that game's RA
   progress rows. RA has no manual link endpoint.
@@ -115,8 +118,8 @@ source. Its `source` column is whichever sync wrote last.
   `clean_title_for_matching` — exact on the platform's folder, then exact
   across PlayStation folders, then a numbered title plus a subtitle
   (`_psn_link_for`, the RA matcher's subtitle rule), so "Doom" never takes
-  "Doom Eternal". A sync never replaces a stored link
-  (`COALESCE(psn_games.linked_game_id, ...)`), so one set by hand stays.
+  "Doom Eternal". A sync keeps a link set by hand
+  (`link_set_by_hand = 1`) and checks every other link again, so it can replace or clear one.
   Editors can set or clear a link with `POST /api/psn/link-game`, scoped to
   their own row. Import links as Steam and Xbox do (below), and links that
   user's trophy row where it holds no link.
@@ -310,8 +313,8 @@ when they have none.
   when:* `SecretRedactor` drops the `npsso` key.
 - **INV-16** — PSN bulk-refresh pause, resume and cancel refuse a user who
   did not start the job. *Test:* none. *Breaks when:* `_owns` is bypassed.
-- **INV-17** — A sync never clears an existing PSN game link. *Test:* none.
-  *Breaks when:* `linked_game_id` loses its `COALESCE` in `_upsert_psn_title`.
+- **INV-17** — A sync keeps a PSN game link set by hand. *Test:* none.
+  *Breaks when:* `_upsert_psn_title` stops guarding `linked_game_id` with `link_set_by_hand`.
 - **INV-18** — When RA Refresh cannot fetch a console's game list, it
   counts that console's games failed and leaves their RA links as they
   were. *Test:* `tests/test_pass59_trophy_dataloss.py::test_failed_ra_list_fetch_keeps_links`.

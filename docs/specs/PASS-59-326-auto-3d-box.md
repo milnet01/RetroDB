@@ -127,7 +127,7 @@ Otherwise `build.case_for_game(system_folder, region, packaging)` returns a
    `windows3x`, `windows9x`. Any other folder gets no box: arcade sets and
    home computers came in boxes Slipcase has no case for.
 2. **Region.** A folder that names its region keeps it (`famicom`, `sfc`,
-   `saturnjp`, `megacdjp`, `megadrivejp` NTSC-J; `megacd` PAL). Otherwise
+   `saturnjp`, `megacdjp`, `megadrivejp`, `pcengine` NTSC-J; `megacd` PAL). Otherwise
    the first country code of the MobyGames group the scans came from, as
    it is the box that was scanned, else of
    `scraper/ss_regions.py::region_codes(games.region)`: `jp` is NTSC-J; a

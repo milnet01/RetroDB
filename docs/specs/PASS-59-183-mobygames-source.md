@@ -237,12 +237,13 @@ REFERENCES games(id) ON DELETE CASCADE, added_at TEXT)`.
 
 ## 5. Invariants
 
-- **INV-1** — A game MobyGames finds costs two API requests: a light
-  search and the record by id. Applying it, or fetching it again within
+- **INV-1** — A game MobyGames finds costs a light search and the record
+  by id. A search that finds nothing may ask again (vowels left open, then
+  the longest word), so up to three searches come before the record. Applying it, or fetching it again within
   10 minutes, costs none.
   *Test:* `tests/test_scrape_mobygames.py`, a fallback run and apply
   for one game with `http_get` replaced by a counter that returns a
-  saved reply; the counter reads 2, and a second fetch leaves it at 2.
+  saved reply; the counter reads 2, and a second fetch leaves it unchanged.
   *Breaks when:* the search asks for whole records, or the apply step
   or a repeat fetch asks again.
 

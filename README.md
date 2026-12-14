@@ -14,7 +14,7 @@
 - **AI Fill** - Intelligent metadata gap-filling using Gemini, OpenAI, or Claude *(requires your own AI provider API key, which is paid/usage-billed — see [API Keys](#api-keys))*
 - **Multi-Rating System** - 9 international age rating systems (ESRB, PEGI, CERO, USK, ACB, FPB, GRAC, ClassInd, CADPA) with cross-mapping
 - **Bulk Operations** - Bulk scraping, bulk editing, bulk AI Fill, compare games, and queue management with job recovery
-- **Rich Game Pages** - Game logos, a turnable 3D box (with Slipcase box import), manuals that turn like a book, release dates per region, and RPCS3 compatibility for PS3 games
+- **Rich Game Pages** - Game logos, a turnable 3D box (with import of a box saved by Slipcase, a separate box-building tool), manuals that turn like a book, release dates per region, and RPCS3 compatibility for PS3 games
 
 ### Achievements & Trophies
 - **RetroAchievements Integration** - Track achievement progress across retro games
@@ -61,7 +61,7 @@
 
 ## Quick Start
 
-> **End users:** each release offers two downloads per platform (Linux, macOS, Windows). A **Standalone** zip needs no Python: unzip it and run `start.sh`, `start.command` or `start.bat`. The plain zip runs from source and needs the steps below. **Developers:** `git clone` the repo and see [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup instead.
+> **End users:** each [release on GitHub](https://github.com/milnet01/RetroDB/releases) offers two downloads per platform (Linux, macOS, Windows). A **Standalone** zip needs no Python: unzip it and run `start.sh`, `start.command` or `start.bat`. The plain zip runs from source and needs the steps below. **Developers:** `git clone` the repo and see [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup instead.
 
 ### 1. Extract
 
@@ -69,11 +69,13 @@ Extract the RetroDB ZIP to a directory of your choice.
 
 ### 2. Install
 
+Open a terminal in the extracted folder (Command Prompt on Windows) and run:
+
 ```bash
 python install.py
 ```
 
-This installs Python dependencies, creates config files from templates, and sets up required directories. On Linux, `./setup.sh` runs the same install in a graphical installer.
+If `python` is not found on Linux or macOS, use `python3 install.py`. This installs Python dependencies, creates config files from templates, and sets up required directories. On Linux, `./setup.sh` runs the same install in a graphical installer.
 
 ### 3. Launch
 
@@ -88,7 +90,7 @@ start.bat
 python app.py
 ```
 
-Open your browser to `http://localhost:5000` and follow the setup wizard.
+Open your browser to `http://localhost:5000` and follow the setup wizard. Sign in with the first account described in [Signing in the first time](#signing-in-the-first-time). The wizard asks for your ROM folder: keep your ROMs in one folder per system, as the in-app **Help** (Getting Started) describes.
 
 ## Requirements
 
@@ -102,6 +104,8 @@ Open your browser to `http://localhost:5000` and follow the setup wizard.
 - **7-Zip** (`p7zip-full`) - 7z archive extraction
 - **unrar** - RAR archive support
 - **chdman** (`mame-tools`) - CHD conversion and verification
+
+The names in brackets are the Debian and Ubuntu packages. On macOS, run `brew install p7zip unrar rom-tools`. On Windows, install 7-Zip, WinRAR and MAME (MAME includes chdman). RetroDB looks the tools up by name on your `PATH`, so a tool must be callable from a terminal.
 
 ## Configuration
 
@@ -134,8 +138,8 @@ enabling it.
 | ScreenScraper | https://www.screenscraper.fr | Metadata, 3D boxart, videos | Free account |
 | RetroAchievements | https://retroachievements.org/controlpanel.php | Achievement tracking | Free account |
 | Steam Web API | https://steamcommunity.com/dev/apikey | Steam import & achievements | Free |
-| PlayStation | https://ca.account.sony.com/api/v1/ssocookie | Trophy sync (an NPSSO sign-in token, per user) | Free account |
-| Xbox | https://portal.azure.com | Xbox import & achievements (a Microsoft app client ID and secret, then a Microsoft sign-in) | Needs an Azure account |
+| PlayStation | https://ca.account.sony.com/api/v1/ssocookie | Trophy sync (an NPSSO sign-in token, per user; sign in to PlayStation in the same browser first, open the link, then copy the `npsso` value into **Settings → Account → My Profile**) | Free account |
+| Xbox | https://xbl.io | Xbox import & achievements (an OpenXBL API key, per user) | Free (150 requests an hour) |
 | Google Gemini | https://aistudio.google.com/apikey | AI Fill & Museum | Free tier + paid |
 | OpenAI | https://platform.openai.com/api-keys | AI Fill & Museum | Paid (usage-billed) |
 | Anthropic Claude | https://console.anthropic.com/ | AI Fill & Museum | Paid (usage-billed) |
@@ -165,12 +169,12 @@ An admin can update from **Settings**: RetroDB downloads the new version, checks
 
 To update by hand instead:
 
-1. Back up your install. Three things to copy:
+1. Stop RetroDB, then back up your install. Three things to copy:
    - `database/` — the live SQLite DB lives here (`database/roms.db`).
    - `data/` — settings and your own files (`settings.json`, `scraper_settings.json`, `rom_tools_config.json`, `standalone_settings.json`, `.secret_key`, `cheats/`, `player/`).
    - `config.py` — at the project root; copy it separately.
 2. Extract the new version over the existing installation
-3. Run `python install.py` to install any new dependencies
+3. Run `python install.py` to install any new dependencies. A **Standalone** copy has no Python to update, so skip this step
 4. Your database and settings will be preserved
 
 ## Troubleshooting
@@ -191,7 +195,7 @@ Read the red `ERROR` lines above that message: they name what failed. Check the 
 
 ### "ERROR: Port 5000 is already in use"
 
-Another program uses port 5000. The message shows how to find and stop it. Or start RetroDB on another port:
+Another program uses port 5000. The message shows how to find and stop it. Or start RetroDB on another port (`RETRODB_PORT` does the same; `PORT` wins if both are set):
 
 ```bash
 # Linux/macOS
@@ -210,11 +214,11 @@ The start scripts open the browser by themselves; `python app.py` does not. Open
 
 ### Signing in the first time
 
-The first account is `admin` with the password `admin`. RetroDB asks you to choose a new password straight away.
+On the first start, the setup wizard asks for the admin account's name and password; sign in with those. If the wizard was never finished, the account is `admin` with the password `admin`, and RetroDB asks you to choose a new password straight away.
 
 ### Other devices cannot reach RetroDB
 
-Open the **Network** address the terminal prints, such as `http://192.168.1.20:5000`, not `localhost`. If it shows `127.0.0.1`, RetroDB could not find the computer's network address; use the address your computer's network settings show. A firewall on the computer running RetroDB may also need to allow the port. If `RETRODB_HOST` is set to `127.0.0.1`, RetroDB answers only on its own computer.
+Open the **Network** address the terminal prints, such as `http://192.168.1.20:5000`, not `localhost`. If it shows `127.0.0.1`, RetroDB could not find the computer's network address; use the address your computer's network settings show. A firewall on the computer running RetroDB may also need to allow the port. `RETRODB_HOST` is an optional environment variable that picks the address RetroDB listens on; it is normally not set, and then RetroDB listens on every network address. If you set it to `127.0.0.1`, RetroDB answers only on its own computer.
 
 ### "Permission denied" when running `./start.sh`
 

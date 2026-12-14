@@ -79,7 +79,7 @@ server {
 }
 ```
 
-Set on the RetroDB process (substitute your `RETRODB_PORT` if you changed the default of `5000`):
+Set on the RetroDB process (`PORT` or `RETRODB_PORT` sets the port if you changed the default of `5000`; `PORT` wins if both are set):
 
 ```bash
 RETRODB_TRUST_PROXY=1 RETRODB_SECURE_COOKIES=true python3 app.py

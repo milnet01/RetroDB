@@ -16,3 +16,4 @@ Reviews); an empty table means no review has run.
 | impl | 2026-11-24 | none: no reviewer dispatched | - | - | - | - | §4.5: a `media` picture is cut off its plain backdrop and trimmed as it arrives; Build 3D Boxes cuts those stored before |
 | impl | 2026-12-08 | none: no reviewer dispatched | - | - | - | - | PASS-59-399: §4.5 adds the strip's small copies in box_scans/thumbs/, made on first ask and deleted with their scan |
 | amend | 2026-12-14 | none: no reviewer dispatched | - | - | - | - | PASS-59-673 (VD-L28): INV-6 names the settings route the app has, `GET /api/scraper-settings` |
+| amend | 2026-12-14 | none: no reviewer dispatched | - | - | - | - | PASS-59-462 (A09a#14): INV-1 counts the retry searches, up to three before the record |

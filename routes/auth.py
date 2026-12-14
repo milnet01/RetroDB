@@ -154,7 +154,7 @@ def api_login():
     # Pass 33.8: return the freshly-minted CSRF token so a client that
     # stashed a pre-login token (e.g. from the /login GET) can refresh it
     # without relying on a subsequent GET round-trip. The token is set by
-    # app.py's @before_request ensure_csrf_token hook once session.clear()
+    # app.py's load_user before_request hook once session.clear()
     # has emptied the session.
     from flask import session as _flask_session
     _ensure_csrf = _flask_session.get('_csrf_token')
@@ -179,7 +179,7 @@ def logout():
     token, `permanent` flag, and any other ambient state in the cookie,
     which survived into the next login. `session.clear()` wipes everything
     atomically; the next request cycles a fresh CSRF token via
-    app.py's ensure_csrf_token hook.
+    app.py's load_user hook.
     """
     if g.get('user'):
         execute("UPDATE users SET session_epoch = COALESCE(session_epoch, 0) + 1 WHERE id = ?",

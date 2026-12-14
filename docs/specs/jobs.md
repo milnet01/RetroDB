@@ -275,8 +275,9 @@ thread cancel event").
 
 `BulkScrapeJob.get_status()` returns **both** `processed` and `processing`; new jobs should too (§11 skeleton). `PSNRefreshJob` and `ImageResizeJob` return `processed` only, and in `ImageResizeJob` it counts images processed:
 
-- `processed = success_count + failed_count + skipped_count` — past tense,
-  the count rendered below the progress bar.
+- `processed` — past tense, the count rendered below the progress bar. In
+  `ImageResizeJob` it counts the images upscaled or downscaled, not those
+  skipped or failed.
 - `processing = min(processed + 1, total)` — present tense, 1-indexed,
   capped at total, rendered above the progress bar as the "N / Total"
   counter.
@@ -336,9 +337,10 @@ PASS-59-243):
    never deduplicated.
 4. User clicks "Resume" → route claims the row (`claim_recoverable_job`;
    a second click finds it taken) and calls `<job>.resume_from_params(params,
-   progress)`, which restarts the worker at `progress['current']`. **Seven
+   progress)`, which restarts the worker at `progress['current']`. **These
    classes implement resume**: `BulkScrapeJob`, `RASyncJob`, `RARefreshJob`,
-   `PSNRefreshJob`, `SteamSyncJob`, `XboxSyncJob`, `MuseumGenerateJob`.
+   `PSNRefreshJob`, `SteamSyncJob`, `XboxSyncJob`, `MuseumGenerateJob`,
+   `AiFillBulkJob`.
    Use the shared `pad_resume_game_ids` / `restore_progress_counts` /
    `try_acquire_singleton_or_warn` helpers in `services/jobs/base.py`
    (search the symbol names; line numbers drift). The remaining
@@ -368,7 +370,7 @@ it. The fields and their consumers
 | `paused` | bool | bulk_scrape, psn_refresh, ss_region_repair | paused state |
 | `current` / `total` / `percent` | int | all jobs except: `ai_fill_bulk` and `player_cores` (no `current`; they send `processed`); `mame_names` (no `percent`) | progress bar fill |
 | `processed` / `processing` | int | bulk_scrape, ai_fill_bulk, museum (both); psn_refresh, image_resize, museum_images, player_cores (`processed` only) (§7) | counter strings above + below the bar |
-| `success` / `failed` / `skipped` | int | scrape / sync jobs | result-breakdown line (icons + counts) |
+| `success` / `failed` / `skipped` | int | scrape / sync jobs (`ai_fill_bulk` sends `success_count`, `failed`, `skipped`) | result-breakdown line (icons + counts) |
 | `current_game` | string | bulk_scrape, ra_*, psn_refresh, hltb_bulk | "currently being processed" line on most job types |
 | `current_file` | string | image_resize | same line, file-rather-than-game wording |
 | `current_system` | string | ra_refresh, alt_titles_backfill | shown as subtitle on ra-refresh / appended to single-line on image-resize fallback |

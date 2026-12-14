@@ -10,3 +10,4 @@
 | amend | 2026-11-16 | none (no reviewer dispatched) | - | - | - | - | §3 item 7 gains one exception: FBNeo's cheat file goes into the user's RetroArch system folder for one session (PASS-59-155 §4.9; user, 2026-11-16). Origin: roadmap PASS-59-318. |
 | amend | 2026-11-30 | none (no reviewer dispatched) | - | - | - | - | §3 item 7 and §4.4's system_directory: with a BIOS folder set in Settings > Paths the player uses `<profile>/system`, linking the user's system folder and the BIOS files the core's `.info` names (user, 2026-11-30). Origin: roadmap PASS-59-352. Not a review. |
 | amend | 2026-12-08 | none (no reviewer dispatched) | - | - | - | - | Reset to recommended also removes the FBNeo cheat copy its `.json` names (PASS-59-155 §4.9). Origin: roadmap PASS-59-373. Not a review. |
+| amend | 2026-12-14 | none: no reviewer dispatched | - | - | - | - | PASS-59-462 (A07#16): LaunchContext line drops content_path; INV-8 run layer follows run keys or a command port |

@@ -91,9 +91,9 @@ Four decorators in `services.auth`. Apply exactly one per route — never stack.
 
 | Decorator                       | Passes when                                              | Failure response                                                   |
 |---------------------------------|----------------------------------------------------------|--------------------------------------------------------------------|
-| `@login_required`               | `g.user` is set                                          | flash + 302 to `/login?next=<url>`                                 |
-| `@editor_required`              | role in `('admin', 'editor')`                            | flash + 302 to `/login` (anon) or `/dashboard` (signed in)         |
-| `@admin_required`               | role == `'admin'`                                        | same shape as `@editor_required`                                   |
+| `@login_required`               | `g.user` is set                                          | JSON 401 on `/api/*`; flash + 302 to `/login?next=<url>` on pages  |
+| `@editor_required`              | role in `('admin', 'editor')`                            | JSON 401/403 on `/api/*`; on pages flash + 302 to `/login` (anon) or `/dashboard` (signed in) |
+| `@admin_required`               | role == `'admin'`                                        | same as `@editor_required`                                         |
 | `@permission_required(perm)`    | `has_permission(perm)` returns True                      | JSON envelope on `/api/*` (401/403), flash + 302 on page routes    |
 
 ```python

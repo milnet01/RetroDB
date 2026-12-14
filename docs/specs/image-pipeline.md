@@ -135,10 +135,10 @@ and every `Image.open(...)` call site catches it explicitly so the file
 is rejected with a distinct warning line (admin sees the bomb attempt
 in the security log rather than a generic "format normalize failed").
 
-**Pass 41.14.A** added the same cap to `compute_dhash` in
-`scraper/image_dedup.py` — without it, one bomb image inside a
-screenshot batch aborted the whole dedup loop for the game being
-scraped.
+**Pass 41.14.A** made `compute_dhash` in `scraper/image_dedup.py`
+catch `DecompressionBombError` and return None. It sets no cap of its own:
+it relies on the process-wide one. Without the catch, one bomb image inside
+a screenshot batch aborted the whole dedup loop for the game being scraped.
 
 `config.IMAGE_MAX_PIXELS` is the single source of truth. `Image.MAX_IMAGE_PIXELS`
 is a process-global singleton, so `app.py` deliberately does not set it: a
@@ -573,11 +573,11 @@ The job does **not** convert `.jpg` / `.png` to `.webp` — extensions
 are preserved. For format migration, use `WebPMigrateJob` (§12.1).
 
 **Failure handling.** Per-file exceptions raised inside
-`_standardize_with_tracking` are caught, logged at WARNING (with the
+`_standardize_with_tracking` are caught, logged at ERROR (with the
 filename), and the loop continues; the offending file is bucketed as
 `'failed'` and surfaces in the job-status snapshot via `failed_count`
-alongside `skipped` / `upscaled` / `downscaled`. The job only aborts
-early on cancel, pause, or shutdown — never on a single bad file.
+alongside `skipped` / `upscaled` / `downscaled`. The job only stops
+early on cancel or shutdown — never on a single bad file. It has no pause.
 
 ### 12.1 `WebPMigrateJob` (FU.3, v3.6.19)
 

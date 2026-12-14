@@ -6,7 +6,7 @@ Thank you for your interest in contributing to RetroDB! This guide will help you
 
 ### Prerequisites
 
-- Python 3.10+ (see [README.md § Requirements](README.md#requirements) for the supported version matrix).
+- Python 3.12 or newer (see [README.md § Requirements](README.md#requirements) for the versions CI tests).
 - pip
 - Git
 
@@ -31,6 +31,7 @@ Thank you for your interest in contributing to RetroDB! This guide will help you
    ```bash
    export RETRODB_DEBUG=true
    ```
+   On Windows Command Prompt use `set RETRODB_DEBUG=true`; in PowerShell use `$env:RETRODB_DEBUG = "true"`.
    (`DEBUG_MODE` in `config.py` reads from this env var and defaults to `false` for safety — the Werkzeug debugger exposes an RCE endpoint if the server is bound to a non-localhost address, so we don't ship with it on.)
 
 4. **Start the development server:**
@@ -59,8 +60,8 @@ RetroDB follows the conventions documented in [docs/RETRODB_DESIGN_STANDARDS.md]
 
 - **Python**: Standard Python conventions, 4-space indentation
 - **Templates**: Jinja2 with `{% extends "base.html" %}`
-- **CSS**: Modular files in `static/css/`, built with `build_css.py`. Use CSS variables from `core/variables.css`
-- **JavaScript**: Vanilla JS, no framework. Shared utilities in `static/js/utils.js`
+- **CSS**: Modular files in `static/css/`, built with `python3 build_css.py`. Commit the built file too. Use CSS variables from `core/variables.css`
+- **JavaScript**: Vanilla JS, no framework. After editing a bundled file in `static/js/`, run `python3 build_js.py` and commit the built `*.bundle.js`. Shared utilities in `static/js/utils.js`
 
 ### Inline Styles
 
@@ -101,7 +102,7 @@ RetroDB follows the conventions documented in [docs/RETRODB_DESIGN_STANDARDS.md]
 
 ### Automated tests
 
-RetroDB has a pytest suite under `tests/`:
+RetroDB has a pytest suite under `tests/`. Install the test tools first (`python3 -m pip install pytest pytest-xdist pytest-randomly beautifulsoup4`), then:
 
 ```bash
 python3 -m pytest                # run the full suite
@@ -115,17 +116,17 @@ Every push and PR runs the suite on CI (`.github/workflows/ci.yml`) along with:
 - `ruff check .`
 - `pytest`
 - `pip-audit`
-- lockfile-drift check
+- lockfile-drift check (`requirements.lock` must match `requirements.txt`; regenerate it with `uv pip compile requirements.txt --strip-extras --generate-hashes --universal -o requirements.lock`)
 - semgrep security scan
 - import smoke test
 
-New service code in `services/*.py` or `scraper/*.py` **must** ship with tests. **Every check in the list above is blocking** — ruff, pytest, pip-audit, lockfile-drift, semgrep (runs with `--error`), and the import smoke test all fail the build on regression.
+New service code in `services/*.py` or `scraper/*.py` **must** ship with tests. **Every check in the list above is blocking** — ruff, pytest, pip-audit, lockfile-drift, semgrep (runs with `--error`), and the import smoke test all fail the build on regression. To run the same checks on your machine, use `./scripts/ci_local.sh` (`--job <name>` for one check).
 
 ### Manual QA workflow
 
 For changes that touch UI or external integrations, also do:
 
-1. Start fresh. **Back up your library first** — this destroys all scanned games and settings. Either copy `database/roms.db` somewhere safe and delete the original, or point `RETRODB_DB_PATH` at a throwaway file (`export RETRODB_DB_PATH=/tmp/retrodb-qa.db`) and run the app.
+1. Start fresh. **Back up your library first** — this destroys your scanned games and each user's sign-ins (settings live in `data/`, not in the database). Either copy `database/roms.db` somewhere safe and delete the original, or point `RETRODB_DB_PATH` at a throwaway file (`export RETRODB_DB_PATH=/tmp/retrodb-qa.db`; on Windows Command Prompt, `set RETRODB_DB_PATH=%TEMP%\retrodb-qa.db`) and run the app.
 2. Complete the setup wizard
 3. Scan a ROM library
 4. Test scraping (single + bulk)

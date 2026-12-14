@@ -80,7 +80,7 @@ Notes:
   `amber`; the theme's atmosphere comes entirely from the `body::before`
   sunrise gradient and the amber-tinted `body::after` scanlines. If a future
   pass adds an amber effect (e.g. CRT phosphor flicker), wire it through the
-  same dispatch in `apply()` and `_startEffectLoop()`.
+  same dispatch in `apply()` and `_drawEffectFrame()`.
 - **Cyberpunk is special-cased twice.** In `apply()`, when `theme === 'cyberpunk'`
   the `data-theme` attribute is *removed* rather than set — because cyberpunk
   is the `:root` baseline, not an override. And `_initCyberpunkSmoke` checks
@@ -206,7 +206,7 @@ per-frame draw method based on `this._activeEffect`).
   one-stop teardown — new themes that hold state MUST clear it here.
 - `_pauseEffect()` — cancels the pending frame and timer but leaves state
   intact; the last frame stays on screen.
-- `_startEffectLoop()` — draws a frame now, then one every `_FRAME_MS`
+- `_startEffectLoop()` — draws a frame now (`_drawEffectFrame()` picks the effect's draw method), then one every `_FRAME_MS`
   (50 ms, ~20 fps; the smoke shader `_SMOKE_FRAME_MS`, 100 ms) while
   `_canAnimate()` holds. A `setTimeout` between frames, then one
   `requestAnimationFrame` to draw, so the browser wakes 20 times a second
@@ -239,7 +239,7 @@ Tiers: `high ≥ 70`, `medium ≥ 45`, `low ≥ 20`, `fallback < 20`.
   (`_getGradientImage`) capped at 60 entries to avoid unbounded growth.
 
 State is preserved across page navigations via sessionStorage
-(`_saveSmokeState` on `beforeunload`, `_restoreSmokeState` on init). If the
+(`_saveSmokeState` on `beforeunload`, `_takeSmokeState` on init). If the
 saved state is older than 5 seconds it's discarded.
 
 ---
@@ -292,7 +292,7 @@ Rules for this script:
 
 Every non-amber theme ships an animated canvas backdrop. Contract:
 
-- **Frame budget**: ~20 fps (`_FRAME_MS`), enforced by `_startEffectLoop()`.
+- **Frame budget**: ~20 fps (`_FRAME_MS`), enforced by `_startEffectLoop()`'s timer.
   Every frame repaints the whole page, so the cost follows the frame rate
   more than the effect: the smoke, which drifts slowly, runs at 10
   (`_SMOKE_FRAME_MS`) and moves by time, not by frame. New effects should
@@ -480,7 +480,7 @@ the one most easily missed.
 4. **Wire the dispatch.** Two adds in `theme.js`:
    - In `apply()` inside the `if (!reduceMotion)` branch, add
      `else if (theme === 'newtheme') { this._initNewTheme(); }`.
-   - In `_startEffectLoop()`'s loop body, add
+   - In `_drawEffectFrame()`, add
      `else if (this._activeEffect === 'newtheme') { this._drawNewThemeFrame(); }`.
 
 5. **Add teardown.** In `_destroyCanvas()`, null out any per-theme state
@@ -501,10 +501,10 @@ the one most easily missed.
    ones):
 
    ```html
-   <div class="theme-option" data-theme="newtheme" onclick="ThemeManager.apply('newtheme')">
+   <button type="button" class="theme-option" role="radio" aria-checked="false" data-theme="newtheme" data-on-click="ThemeManager.apply" data-args='["newtheme"]'>
        <div class="theme-preview newtheme-preview"></div>
        <span class="theme-name">New Theme</span>
-   </div>
+   </button>
    ```
 
    Display name here can differ from the token (see §8). Add a matching
@@ -597,7 +597,7 @@ What is **not** automated-tested:
 9. **Display name and `data-theme` token can diverge** (Cathedral / Blade
    Runner / Elite 1984) — renaming the token is a breaking change; renaming
    the display name is not.
-10. **Effect frame budget is ~20 fps.** Enforced in `_startEffectLoop()`. New
+10. **Effect frame budget is ~20 fps.** Enforced by the timer in `_startEffectLoop()`. New
     effects targeting higher fps need to argue for the CPU cost.
 
 ---

@@ -172,9 +172,8 @@ modal hides the field. Emulator rows (`routes/emulators.py`) and the
   game in `launcher.active()`, because that call also marks exits and runs
   their hooks (§4.5). `ProcessRegistry.find_running_by_game` and
   `ProcessRegistry.remove` have no caller and are deleted.
-- `LaunchContext` gains `is_player` and `content_path`, so the launcher knows
-  which sessions get the post-exit hook and what the override files are
-  named after.
+- `LaunchContext` gains `is_player`, so the launcher knows which sessions
+  get the post-exit hook.
 - `'remote'` is removed from `_ALLOWED_LAUNCHER_BACKENDS`. `get_launcher`
   loses its `remote` branch and treats any stored backend other than
   `'local'` as `'local'`, logging a warning. `get_setting` does not
@@ -459,15 +458,14 @@ Stopping a player, as the fork session read its source:
 - **INV-8** — A player launch's argv is exactly
   `[player, '--config', base, '--appendconfig', layers, *extras, '-L', core,
   rom]`, with every path absolute. `layers` is the system cfg if it exists,
-  then the game cfg, then the run cfg on macOS and Windows and for a `.m3u`
-  game. `extras`
+  then the game cfg, then the run cfg when the session has run keys or a
+  command port. `extras`
   is the system then game extra args, split, or nothing.
   *Test:* `tests/test_player_launch.py` — resolve a game whose default row
   is the player, on Linux and on a monkeypatched `darwin`, with and without
   extra args; assert the shape and `os.path.isabs` on every path.
   *Breaks when:* a relative core path, a missing game layer, a system layer
-  after the game layer, a run layer before the game layer or on a Linux
-  game with no `.m3u`, or extra args after the content path.
+  after the game layer, a run layer before the game layer or with no run keys or port, or extra args after the content path.
 
 - **INV-9** — Before every player launch, the base cfg holds every key in
   §4.4's base block with its stated value, whatever it held before.

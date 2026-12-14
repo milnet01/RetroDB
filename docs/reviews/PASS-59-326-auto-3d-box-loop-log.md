@@ -9,3 +9,4 @@
 | impl | 2026-11-24 | none: no reviewer dispatched | - | - | - | - | PASS-59-329: a built record carries the case region the build chose (§4.4) |
 | impl | 2026-12-08 | none: no reviewer dispatched | - | - | - | - | PASS-59-372: §4.5 `imported` also covers a stored import with a missing face file, and an import that lands while the box is being built (the write is conditioned on the value read) |
 | impl | 2026-12-11 | none: no reviewer dispatched | - | - | - | - | PASS-59-397: a hand- or rule-picked case is not swapped by the back card (§4.3 item 4); a changed region rebuilds (§4.4 `inputs`) |
+| amend | 2026-12-14 | none: no reviewer dispatched | - | - | - | - | PASS-59-462 (A15#12): §4.3 item 2 adds pcengine to the folders that name a region |

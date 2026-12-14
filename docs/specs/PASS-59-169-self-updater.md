@@ -131,7 +131,7 @@ version, then reloads.
  "staging_root": "<BASE_DIR>/.update/staging",
  "staging_dir": "<staging_root>/<the zip's top folder>",
  "download_dir": "<BASE_DIR>/.update/download",
- "pid": 1234, "port": 5000,
+ "pid": 1234, "port": 5000, "host": "0.0.0.0",
  "restart_argv": ["..."], "restart_cwd": "...",
  "db_path": "...", "db_backup": "...",
  "status_path": "<BASE_DIR>/data/update_status.json",
@@ -173,7 +173,7 @@ database.
 4. Start `restart_argv` in `restart_cwd`, detached, with
    `RETRODB_OPEN_BROWSER=0` (the open tab reloads itself), output appended
    to `log_path`.
-5. Poll `http://127.0.0.1:<port>/health` for up to 180 s (the standalone
+5. Poll `http://<host>:<port>/health` (`host` is the plan's server address; a wildcard or `localhost` is probed as `127.0.0.1`, `::` as `::1`) for up to 180 s (the standalone
    warms its upscaler first). Success is a 200 whose `version` is
    `to_version`.
 6. **Success:** write `status_path` `{"result": "updated", ...}`, delete the
