@@ -222,7 +222,7 @@
             <li><strong>遊戲庫</strong> &mdash; 所有遊戲，支援無限捲動、進階篩選（包含／排除）、搜尋和排序</li>
             <li><strong>系統</strong> &mdash; 瀏覽帶遊戲數量、系統圖片、規格的平台，按類型和特性篩選</li>
             <li><strong>成就</strong> &mdash; 一個頁面彙整您的所有獎盃與成就，並為 RetroAchievements、RPCS3、PSN、Steam 和 Xbox 各設一個分頁。開啟時會顯示您上次使用的分頁。</li>
-            <li><strong>分析</strong> &mdash; 跨 12 個標籤頁的圖表和合集統計，帶匯出選項</li>
+            <li><strong>分析</strong> &mdash; 分標籤頁呈現的圖表和合集統計，帶匯出選項</li>
         </ul>
 
         <h4>我的合集</h4>
@@ -598,7 +598,7 @@
         <p>管理員在 <strong>設定 &rarr; 模擬器</strong> 中設定模擬器。把存放模擬器的資料夾加入<strong>模擬器資料夾</strong>。RetroDB 會在其中找到每個模擬器（AppImage、可攜式指令碼或已安裝的 Flatpak），並將其與它能執行的系統關聯起來。對應表會把每個系統顯示一次，附帶一個用於選擇其模擬器的清單，並顯示該模擬器是否可用，以及其 BIOS 檔案是否就位。RetroDB 只讀取 BIOS 檔案，絕不會複製或下載它們。</p>
         <p>模擬器可用的遊戲，會在遊戲頁面、資料庫卡片和系統頁面上顯示<strong>遊玩</strong>按鈕。</p>
         <p>還沒有模擬器？在同一頁面的<strong>在 RetroDB 中遊玩</strong>下按<strong>取得 RetroArch</strong>。RetroDB 會從 libretro 下載官方 RetroArch，檢查下載內容，並將其設定為 <strong>RetroArch (RetroDB)</strong>，擁有自己的設定和存檔，與你已在使用的任何 RetroArch 分開。之後，在你第一次遊玩時，它會為每個系統下載最合適的核心。對於多光碟遊戲，<strong>下一張光碟</strong>無需任何設定即可使用。在這類遊戲執行時（在 Windows 和 macOS 上則是任何遊戲執行時），RetroArch 會在一個網路連接埠上監聽 RetroDB 的指令。</p>
-        <p>對於 DuckStation、PCSX2 和 RPCS3，RetroDB 還會在模擬器自己的單遊戲設定檔中，為每個遊戲設定解析度縮放和長寬比，以及遊戲是否全螢幕啟動。要修改整個系統的值，請使用對應表中的<strong>設定</strong>按鈕；要修改單一遊戲，請使用其遊戲頁面上的<strong>模擬器設定</strong>面板。這些值會在你按下遊玩時寫入。你在模擬器內部修改的設定一律優先：此後 RetroDB 不再改動它。請在遊玩前先執行一次每個模擬器，讓它建立自己的設定資料夾。</p>
+        <p>對於 DuckStation、PCSX2 和 RPCS3，RetroDB 還會在模擬器自己的單遊戲設定檔中，為每個遊戲設定解析度縮放和長寬比，以及遊戲是否全螢幕啟動。要修改整個系統的值，請使用對應表中的<strong>設定</strong>按鈕；要修改單一遊戲，請使用其遊戲頁面上的<strong>模擬器設定</strong>面板。DuckStation 和 PCSX2 只能為整個系統設定全螢幕。這些值會在你按下遊玩時寫入。你在模擬器內部修改的設定一律優先：此後 RetroDB 不再改動它。請在遊玩前先執行一次每個模擬器，讓它建立自己的設定資料夾。</p>
 
         <h4>金手指</h4>
         <p>在同一頁的<strong>金手指</strong>下，按<strong>下載</strong>取得免費的公開金手指包，或匯入你已有的金手指資料夾。RetroDB 會複製檔案，絕不改動你的資料夾；再次匯入即可取得新檔案。之後，在 RetroArch (RetroDB)、DuckStation 或 PCSX2 中遊玩的遊戲，其遊戲頁面會顯示<strong>金手指</strong>面板，每個金手指都有開／關切換。對於 RetroArch (RetroDB)，你開啟的金手指會在你下次按下遊玩時生效，而你在遊玩時於 RetroArch 自己的選單中切換的開關會被保留。對於 DuckStation 和 PCSX2，開關會直接儲存到模擬器中該遊戲的設定裡，所以在模擬器內所做的變更也會顯示在面板中。RetroDB 絕不覆寫模擬器已有的金手指檔案。開啟金手指會暫停 RetroAchievements 硬核模式；DuckStation 和 PCSX2 在硬核模式下會忽略金手指。</p>
@@ -1142,7 +1142,7 @@
         <ul>
             <li><strong>系統標籤頁</strong> &mdash; 按平台瀏覽成就（會記住你上次查看的標籤頁）</li>
             <li><strong>字母導航</strong> &mdash; 在每個系統標籤頁內按首字母跳轉到遊戲</li>
-            <li><strong>重新整理進度</strong> &mdash; 從 RetroAchievements 同步你的成就進度</li>
+            <li><strong>同步進度</strong> &mdash; 下載你在該系統遊戲中已獲得的成就。編輯者和管理員可見。</li>
             <li><strong>總體統計</strong> &mdash; 所有系統中已獲得的成就和點數</li>
             <li><strong>單遊戲進度</strong> &mdash; 透過進度條查看每款遊戲的完成百分比</li>
         </ul>
@@ -1150,7 +1150,7 @@
         <h3>同步佇列</h3>
         <p>可以將多個系統的同步加入佇列：</p>
         <ul>
-            <li>點擊任意系統的「重新整理進度」以開始或排隊同步</li>
+            <li>點擊任意系統的「同步進度」以開始或排隊同步</li>
             <li>如果已有同步正在運行，新請求會自動加入佇列</li>
             <li>當前同步完成後，佇列會自動處理</li>
             <li>Toast 通知會顯示當前進度和佇列數量</li>
@@ -1161,14 +1161,14 @@
             <li><strong>遊戲庫篩選器</strong> &mdash; 使用「含 RA」篩選器僅顯示帶有成就的遊戲</li>
             <li><strong>檢查 RA</strong> &mdash; 在遊戲詳情彈窗中點擊以搜尋成就集</li>
             <li><strong>批次抓取</strong> &mdash; 啟用「檢查 RA」選項以在抓取過程中查找成就</li>
-            <li><strong>RA 重新整理任務</strong> &mdash; 掃描系統中的所有遊戲以確定哪些支援 RA</li>
+            <li><strong>RA 重新整理任務</strong> &mdash; 掃描系統中的所有遊戲以確定哪些支援 RA。僅限管理員。</li>
         </ul>
 
         <h3>遊戲級詳情</h3>
         <p>在成就頁面上點擊任意遊戲，即可查看每款遊戲的詳細成就資訊，包括各個成就的名稱、描述、點數值和獲得狀態。</p>
 
         <div class="help-tip">
-            <strong>注意：</strong>「重新整理進度」會為已連結 RetroAchievements 的遊戲同步你的進度。
+            <strong>注意：</strong>「同步進度」會為已連結 RetroAchievements 的遊戲同步你的進度。
             要查找新的成就集，請在遊戲詳情彈窗中使用「檢查 RA」，或在批次抓取過程中啟用它。
         </div>
     </div>
@@ -1401,7 +1401,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">分析</h2>
     <div class="card-body">
-        <p>分析在 12 個標籤頁中提供全面的統計資料和視覺化圖表。所有圖表都是互動式的，並可匯出為 PNG、複製到剪貼簿或下載為 CSV。</p>
+        <p>分析在標籤頁中提供統計資料和圖表。所有圖表都是互動式的，並可匯出為 PNG、複製到剪貼簿或下載為 CSV。</p>
 
         <h3>分析標籤頁</h3>
         <table class="data-table">
@@ -1415,6 +1415,7 @@
                 <tr><td><strong>玩法</strong></td><td>類型細分、遊戲模式分析、遊戲結構分布</td></tr>
                 <tr><td><strong>遊玩時長</strong></td><td>整個合集的 HLTB 遊玩時長資料分析 &mdash; 總估算遊玩時長、平均值、分布</td></tr>
                 <tr><td><strong>評測分數</strong></td><td>媒體和使用者評分的分布與平均值</td></tr>
+                <tr><td><strong>銷售</strong></td><td>暢銷遊戲，以及在多個平台發售、只有合計銷量的遊戲。銷售數字由 AI 提供。</td></tr>
                 <tr><td><strong>年齡分級</strong></td><td>全部分級系統的年齡分級分布</td></tr>
                 <tr><td><strong>成就</strong></td><td>按系統統計的 RetroAchievements 覆蓋率和完成度</td></tr>
                 <tr><td><strong>資料品質</strong></td><td>中繼資料完整度雷達圖（簡介、封面、類型、開發商、發行商、發行日期、螢幕截圖、同人圖、影片、說明書、HLTB、分級、模式、地區）</td></tr>

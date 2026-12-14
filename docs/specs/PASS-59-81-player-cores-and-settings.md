@@ -241,7 +241,7 @@ joins it.
 
 ### 4.5 When downloads happen
 
-- **At Play.** `POST /api/launch/<game_id>` resolves the player for a game
+- **At Play.** `POST /api/game/<game_id>/launch` resolves the player for a game
   whose system has no default mapping that resolves and has a table entry,
   or whose default is the player. If the chosen core's file is missing and
   `player_core_downloads` is on, it starts the install and answers

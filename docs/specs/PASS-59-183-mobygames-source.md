@@ -277,7 +277,7 @@ REFERENCES games(id) ON DELETE CASCADE, added_at TEXT)`.
 
 - **INV-6** — The key never reaches a log, a reply or the page.
   *Test:* `tests/test_scrape_mobygames.py`, a logged request is checked
-  for the key's text, and `GET /api/scraper/settings` returns it masked.
+  for the key's text, and `GET /api/scraper-settings` returns it masked.
   *Breaks when:* a log line prints the full URL with `api_key`, or the
   field is missing from `SECRET_API_KEY_FIELDS`.
 

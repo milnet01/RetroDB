@@ -222,7 +222,7 @@
             <li><strong>Bibliotek</strong> &mdash; Alle spill med uendelig rulling, avansert filtrering (inkluder/ekskluder), søk og sortering</li>
             <li><strong>Systemer</strong> &mdash; Bla gjennom plattformer med spillantall, systembilder, spesifikasjoner, filtrering etter type og funksjoner</li>
             <li><strong>Prestasjoner</strong> &mdash; Én side for alle trofeene og prestasjonene dine, med en fane for hver av RetroAchievements, RPCS3, PSN, Steam og Xbox. Den åpnes på fanen du brukte sist.</li>
-            <li><strong>Analyse</strong> &mdash; Diagrammer og samlingsstatistikk fordelt på 12 faner med eksportmuligheter</li>
+            <li><strong>Analyse</strong> &mdash; Diagrammer og samlingsstatistikk fordelt på faner med eksportmuligheter</li>
         </ul>
 
         <h4>Min samling</h4>
@@ -598,7 +598,7 @@
         <p>Administratorer setter opp emulatorer under <strong>Innstillinger &rarr; Emulatorer</strong>. Legg mappen der emulatorene dine ligger til i <strong>Emulatormapper</strong>. RetroDB finner hver emulator der (en AppImage, et portabelt skript eller en installert Flatpak) og knytter den til systemene den kjører. Tilordningstabellen viser hvert system én gang, med en liste for å velge emulator, og om den emulatoren fungerer og om BIOS-filene er på plass. RetroDB leser bare BIOS-filer; den kopierer eller laster dem aldri ned.</p>
         <p>Spill der emulatoren fungerer får en <strong>Spill</strong>-knapp på spillsiden, på biblioteksbrikker og på systemsider.</p>
         <p>Ingen emulator ennå? Trykk <strong>Hent RetroArch</strong> under <strong>Spill i RetroDB</strong> på samme side. RetroDB laster ned den offisielle RetroArch fra libretro, sjekker nedlastingen og setter den opp som <strong>RetroArch (RetroDB)</strong>, med egne innstillinger og lagringer, holdt atskilt fra en RetroArch du allerede bruker. Deretter laster den ned den beste kjernen for hvert system første gang du spiller. For et spill på flere disker virker <strong>Neste disk</strong> uten oppsett. Mens et slikt spill kjører, og på Windows og macOS mens et hvilket som helst spill kjører, lytter RetroArch etter RetroDBs kommandoer på en nettverksport.</p>
-        <p>For DuckStation, PCSX2 og RPCS3 setter RetroDB også oppløsningsskala og sideforhold for hvert spill, i emulatorens egen innstillingsfil per spill, og om spillet starter i fullskjerm. Endre verdiene for et helt system med <strong>Innstillinger</strong>-knappen i tilordningstabellen, eller for ett spill i panelet <strong>Emulatorinnstillinger</strong> på spillsiden. De skrives når du trykker Spill. En innstilling du endrer inne i selve emulatoren gjelder alltid: RetroDB lar den være i fred fra da av. Kjør hver emulator én gang før du spiller, slik at den oppretter innstillingsmappen sin.</p>
+        <p>For DuckStation, PCSX2 og RPCS3 setter RetroDB også oppløsningsskala og sideforhold for hvert spill, i emulatorens egen innstillingsfil per spill, og om spillet starter i fullskjerm. Endre verdiene for et helt system med <strong>Innstillinger</strong>-knappen i tilordningstabellen, eller for ett spill i panelet <strong>Emulatorinnstillinger</strong> på spillsiden. DuckStation og PCSX2 tar bare imot fullskjerm for et helt system. De skrives når du trykker Spill. En innstilling du endrer inne i selve emulatoren gjelder alltid: RetroDB lar den være i fred fra da av. Kjør hver emulator én gang før du spiller, slik at den oppretter innstillingsmappen sin.</p>
 
         <h4>Juksekoder</h4>
         <p>Under <strong>Juksekoder</strong> på samme side trykker du <strong>Last ned</strong> for å hente de gratis offentlige juksekodepakkene, eller du importerer en juksekodemappe du allerede har. RetroDB kopierer filene og endrer aldri mappen din; importer på nytt for å få med nye filer. Spillsiden viser da et <strong>Juksekoder</strong>-panel for spill som spilles i RetroArch (RetroDB), DuckStation eller PCSX2, med en av/på-bryter for hver juksekode. For RetroArch (RetroDB) gjelder juksekodene du slår på neste gang du trykker Spill, og en bryter du endrer i RetroArchs egen meny mens du spiller, blir beholdt. For DuckStation og PCSX2 lagres bryterne rett i emulatorens innstillinger for det spillet, så en endring gjort inne i emulatoren vises også i panelet. RetroDB overskriver aldri en juksekodefil emulatoren allerede har. En juksekode som er på, setter RetroAchievements hardcore-modus på pause; DuckStation og PCSX2 overser juksekoder i hardcore-modus.</p>
@@ -1140,7 +1140,7 @@
         <ul>
             <li><strong>Systemfaner</strong> &mdash; Bla gjennom prestasjoner etter plattform (husker den sist viste fanen)</li>
             <li><strong>Alfabetnavigasjon</strong> &mdash; Hopp til spill etter forbokstav innenfor hver systemfane</li>
-            <li><strong>Refresh Progress</strong> &mdash; Synkroniser prestasjonsfremgangen din fra RetroAchievements</li>
+            <li><strong>Synkroniseringsfremdrift</strong> &mdash; Laster ned hvilke prestasjoner du har oppnådd i spillene i det systemet. Editorer og administratorer ser den.</li>
             <li><strong>Samlet statistikk</strong> &mdash; Opptjente prestasjoner og poeng på tvers av alle systemer</li>
             <li><strong>Fremgang per spill</strong> &mdash; Se fullføringsprosent for hvert spill med fremdriftslinjer</li>
         </ul>
@@ -1148,7 +1148,7 @@
         <h3>Synkroniseringskø</h3>
         <p>Flere systemsynkroniseringer kan settes i kø:</p>
         <ul>
-            <li>Klikk "Refresh Progress" på et system for å starte eller sette en synkronisering i kø</li>
+            <li>Klikk "Synkroniseringsfremdrift" på et system for å starte eller sette en synkronisering i kø</li>
             <li>Hvis en synkronisering allerede kjører, settes nye forespørsler automatisk i kø</li>
             <li>Køen behandles automatisk når gjeldende synkronisering er fullført</li>
             <li>Varselboble viser gjeldende fremgang og antall i kø</li>
@@ -1159,14 +1159,14 @@
             <li><strong>Biblioteksfilter</strong> &mdash; Bruk "Has RA"-filteret for å vise kun spill med prestasjoner</li>
             <li><strong>Check for RA</strong> &mdash; Klikk på spilldetaljmodaler for å søke etter et prestasjonssett</li>
             <li><strong>Masseskraping</strong> &mdash; Aktiver "Check RA"-alternativet for å finne prestasjoner under scraping</li>
-            <li><strong>RA Refresh-jobb</strong> &mdash; Skann alle spill i et system for å identifisere hvilke som har RA-støtte</li>
+            <li><strong>RA Refresh-jobb</strong> &mdash; Skann alle spill i et system for å identifisere hvilke som har RA-støtte. Bare for administratorer.</li>
         </ul>
 
         <h3>Spilldetaljer</h3>
         <p>Klikk et hvilket som helst spill på prestasjonssiden for å se detaljert prestasjonsinfo per spill, inkludert individuelle prestasjonsnavn, beskrivelser, poengverdier og oppnådd-status.</p>
 
         <div class="help-tip">
-            <strong>Merk:</strong> "Refresh Progress" synkroniserer fremgangen din for spill som allerede har RetroAchievements koblet til.
+            <strong>Merk:</strong> "Synkroniseringsfremdrift" synkroniserer fremgangen din for spill som allerede har RetroAchievements koblet til.
             For å finne NYE prestasjonssett, bruk "Check for RA" på spilldetaljmodaler eller aktiver det under masse-scraping.
         </div>
     </div>
@@ -1399,7 +1399,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analyse</h2>
     <div class="card-body">
-        <p>Analyse gir omfattende statistikk og visualiseringer fordelt på 12 faner. Alle diagrammer er interaktive og kan eksporteres som PNG, kopieres til utklippstavlen, eller lastes ned som CSV.</p>
+        <p>Analyse gir statistikk og diagrammer fordelt på faner. Alle diagrammer er interaktive og kan eksporteres som PNG, kopieres til utklippstavlen, eller lastes ned som CSV.</p>
 
         <h3>Analyse-faner</h3>
         <table class="data-table">
@@ -1413,6 +1413,7 @@
                 <tr><td><strong>Spillmekanikk</strong></td><td>Sjangerfordeling, analyse av spillmodus, fordeling av spillstruktur</td></tr>
                 <tr><td><strong>Spilletid</strong></td><td>Analyse av HLTB-spilletidsdata på tvers av samlingen din &mdash; total estimert spilletid, gjennomsnitt, fordeling</td></tr>
                 <tr><td><strong>Anmeldelsespoeng</strong></td><td>Fordeling og gjennomsnitt for kritiker- og brukerscore</td></tr>
+                <tr><td><strong>Salg</strong></td><td>Bestselgende spill, og spill solgt på tvers av flere plattformer med bare en samlet sum. Salgstallene kommer fra KI.</td></tr>
                 <tr><td><strong>Aldersgrenser</strong></td><td>Fordeling av aldersgrenser på tvers av alle vurderingssystemer</td></tr>
                 <tr><td><strong>Prestasjoner</strong></td><td>RetroAchievements-dekning og -fullføring per system</td></tr>
                 <tr><td><strong>Datakvalitet</strong></td><td>Radardiagram for metadatafullstendighet (beskrivelse, boksbilde, sjanger, utvikler, utgiver, utgivelsesdato, skjermbilder, fanart, video, manual, HLTB, aldersgrenser, spillmodus, region)</td></tr>

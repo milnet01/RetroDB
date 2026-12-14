@@ -222,7 +222,7 @@
             <li><strong>Bibliothek</strong> &mdash; Alle Spiele mit unendlichem Scrollen, erweitertem Filtern (Einschließen/Ausschließen), Suche und Sortierung</li>
             <li><strong>Systeme</strong> &mdash; Plattformen mit Spielanzahl, Systembildern, Spezifikationen, Filtern nach Typ und Funktionen durchsuchen</li>
             <li><strong>Achievements</strong> &mdash; Eine Seite für alle Ihre Trophäen und Erfolge, mit je einem Tab für RetroAchievements, RPCS3, PSN, Steam und Xbox. Sie öffnet sich mit dem zuletzt verwendeten Tab.</li>
-            <li><strong>Analyse</strong> &mdash; Diagramme und Sammlungsstatistiken über 12 Registerkarten mit Exportoptionen</li>
+            <li><strong>Analyse</strong> &mdash; Diagramme und Sammlungsstatistiken auf Registerkarten mit Exportoptionen</li>
         </ul>
 
         <h4>Meine Sammlung</h4>
@@ -598,7 +598,7 @@
         <p>Administratoren richten Emulatoren unter <strong>Einstellungen &rarr; Emulatoren</strong> ein. Fügen Sie den Ordner, in dem Ihre Emulatoren liegen, zu <strong>Emulator-Ordner</strong> hinzu. RetroDB findet dort jeden Emulator (ein AppImage, ein portables Skript oder ein installiertes Flatpak) und verknüpft ihn mit den Systemen, die er ausführt. Die Zuordnungstabelle zeigt für jedes System, ob der Emulator funktioniert und ob die BIOS-Dateien vorhanden sind. RetroDB liest BIOS-Dateien nur; es kopiert oder lädt sie nie herunter.</p>
         <p>Spiele, deren Emulator funktioniert, erhalten eine Schaltfläche <strong>Spielen</strong> auf der Spielseite, auf Bibliothekskarten und auf Systemseiten.</p>
         <p>Noch kein Emulator? Drücken Sie auf derselben Seite unter <strong>In RetroDB spielen</strong> auf <strong>RetroArch holen</strong>. RetroDB lädt das offizielle RetroArch von libretro herunter, prüft den Download und richtet es als <strong>RetroArch (RetroDB)</strong> ein, mit eigenen Einstellungen und Spielständen, getrennt von jedem RetroArch, das Sie bereits nutzen. Beim ersten Spielen lädt es dann den besten Core für jedes System herunter. Bei einem Spiel mit mehreren Discs funktioniert <strong>Nächste Disc</strong> ohne Einrichtung. Während ein solches Spiel läuft, und unter Windows und macOS während jedes Spiels, wartet RetroArch an einem Netzwerkport auf Befehle von RetroDB.</p>
-        <p>Für DuckStation, PCSX2 und RPCS3 legt RetroDB außerdem für jedes Spiel die Auflösungsskalierung und das Seitenverhältnis fest, und zwar in der eigenen Pro-Spiel-Einstellungsdatei des Emulators, sowie ob das Spiel im Vollbild startet. Ändern Sie die Werte für ein ganzes System mit der Schaltfläche <strong>Einstellungen</strong> in der Zuordnungstabelle oder für ein einzelnes Spiel im Bereich <strong>Emulator-Einstellungen</strong> auf seiner Spielseite. Sie werden geschrieben, wenn Sie auf Spielen drücken. Eine Einstellung, die Sie im Emulator selbst ändern, hat immer Vorrang: RetroDB lässt sie ab dann in Ruhe. Starten Sie jeden Emulator vor dem Spielen einmal, damit er seinen Einstellungsordner anlegt.</p>
+        <p>Für DuckStation, PCSX2 und RPCS3 legt RetroDB außerdem für jedes Spiel die Auflösungsskalierung und das Seitenverhältnis fest, und zwar in der eigenen Pro-Spiel-Einstellungsdatei des Emulators, sowie ob das Spiel im Vollbild startet. Ändern Sie die Werte für ein ganzes System mit der Schaltfläche <strong>Einstellungen</strong> in der Zuordnungstabelle oder für ein einzelnes Spiel im Bereich <strong>Emulator-Einstellungen</strong> auf seiner Spielseite. DuckStation und PCSX2 übernehmen Vollbild nur für ein ganzes System. Sie werden geschrieben, wenn Sie auf Spielen drücken. Eine Einstellung, die Sie im Emulator selbst ändern, hat immer Vorrang: RetroDB lässt sie ab dann in Ruhe. Starten Sie jeden Emulator vor dem Spielen einmal, damit er seinen Einstellungsordner anlegt.</p>
 
         <h4>Cheats</h4>
         <p>Drücken Sie unter <strong>Cheats</strong> auf derselben Seite auf <strong>Herunterladen</strong>, um die freien öffentlichen Cheat-Pakete zu holen, oder importieren Sie einen Cheat-Ordner, den Sie schon haben. RetroDB kopiert die Dateien und ändert Ihren Ordner nie; importieren Sie erneut, um neue Dateien zu übernehmen. Die Spielseite zeigt dann für Spiele, die in RetroArch (RetroDB), DuckStation oder PCSX2 gespielt werden, einen Bereich <strong>Cheats</strong> mit einem An/Aus-Schalter für jeden Cheat. Bei RetroArch (RetroDB) gelten die eingeschalteten Cheats beim nächsten Drücken von Spielen, und ein Schalter, den Sie während des Spielens im Menü von RetroArch umlegen, bleibt erhalten. Bei DuckStation und PCSX2 werden die Schalter direkt in den Einstellungen des Emulators für dieses Spiel gespeichert, sodass eine Änderung im Emulator auch im Bereich erscheint. RetroDB überschreibt nie eine Cheat-Datei, die der Emulator schon hat. Ein eingeschalteter Cheat pausiert den RetroAchievements-Hardcore-Modus; DuckStation und PCSX2 ignorieren Cheats im Hardcore-Modus.</p>
@@ -1141,7 +1141,7 @@
         <ul>
             <li><strong>System-Registerkarten</strong> &mdash; Achievements nach Plattform durchsuchen (merkt sich Ihre zuletzt angesehene Registerkarte)</li>
             <li><strong>Alphabet-Navigation</strong> &mdash; Innerhalb jeder System-Registerkarte zu Spielen nach Anfangsbuchstaben springen</li>
-            <li><strong>Fortschritt aktualisieren</strong> &mdash; Synchronisiert Ihren Achievement-Fortschritt von RetroAchievements</li>
+            <li><strong>Synchronisierungsfortschritt</strong> &mdash; Lädt herunter, welche Achievements Sie in den Spielen dieses Systems verdient haben. Editoren und Admins sehen sie.</li>
             <li><strong>Gesamtstatistik</strong> &mdash; Verdiente Achievements und Punkte über alle Systeme hinweg</li>
             <li><strong>Fortschritt pro Spiel</strong> &mdash; Zeigt den Abschlussprozentsatz für jedes Spiel mit Fortschrittsbalken</li>
         </ul>
@@ -1149,7 +1149,7 @@
         <h3>Synchronisierungswarteschlange</h3>
         <p>Mehrere Systemsynchronisierungen können in eine Warteschlange eingereiht werden:</p>
         <ul>
-            <li>Klicken Sie bei einem beliebigen System auf „Fortschritt aktualisieren“, um eine Synchronisierung zu starten oder einzureihen</li>
+            <li>Klicken Sie bei einem beliebigen System auf „Synchronisierungsfortschritt“, um eine Synchronisierung zu starten oder einzureihen</li>
             <li>Wenn bereits eine Synchronisierung läuft, werden neue Anfragen automatisch eingereiht</li>
             <li>Die Warteschlange wird automatisch abgearbeitet, wenn die aktuelle Synchronisierung abgeschlossen ist</li>
             <li>Die Toast-Benachrichtigung zeigt den aktuellen Fortschritt und die Anzahl in der Warteschlange</li>
@@ -1160,14 +1160,14 @@
             <li><strong>Bibliotheksfilter</strong> &mdash; Verwenden Sie den Filter „Hat RA“, um nur Spiele mit Achievements anzuzeigen</li>
             <li><strong>Auf RA prüfen</strong> &mdash; Klicken Sie in den Spieldetail-Dialogen, um nach einem Achievement-Set zu suchen</li>
             <li><strong>Massen-Scraping</strong> &mdash; Aktivieren Sie die Option „RA prüfen“, um beim Scraping Achievements zu finden</li>
-            <li><strong>RA-Aktualisierungsauftrag</strong> &mdash; Scannt alle Spiele eines Systems, um zu ermitteln, welche RA-Unterstützung haben</li>
+            <li><strong>RA-Aktualisierungsauftrag</strong> &mdash; Scannt alle Spiele eines Systems, um zu ermitteln, welche RA-Unterstützung haben Nur für Admins.</li>
         </ul>
 
         <h3>Details auf Spielebene</h3>
         <p>Klicken Sie auf der Achievements-Seite auf ein beliebiges Spiel, um detaillierte Achievement-Infos pro Spiel anzuzeigen, einschließlich einzelner Achievement-Namen, Beschreibungen, Punktwerte und Verdienststatus.</p>
 
         <div class="help-tip">
-            <strong>Hinweis:</strong> „Fortschritt aktualisieren“ synchronisiert Ihren Fortschritt für Spiele, die bereits mit RetroAchievements verknüpft sind.
+            <strong>Hinweis:</strong> „Synchronisierungsfortschritt“ synchronisiert Ihren Fortschritt für Spiele, die bereits mit RetroAchievements verknüpft sind.
             Um NEUE Achievement-Sets zu finden, verwenden Sie „Auf RA prüfen“ in den Spieldetail-Dialogen oder aktivieren Sie es beim Massen-Scraping.
         </div>
     </div>
@@ -1400,7 +1400,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analyse</h2>
     <div class="card-body">
-        <p>Die Analyse bietet umfassende Statistiken und Visualisierungen über 12 Registerkarten. Alle Diagramme sind interaktiv und können als PNG exportiert, in die Zwischenablage kopiert oder als CSV heruntergeladen werden.</p>
+        <p>Die Analyse bietet Statistiken und Diagramme auf Registerkarten. Alle Diagramme sind interaktiv und können als PNG exportiert, in die Zwischenablage kopiert oder als CSV heruntergeladen werden.</p>
 
         <h3>Analyse-Registerkarten</h3>
         <table class="data-table">
@@ -1414,6 +1414,7 @@
                 <tr><td><strong>Gameplay</strong></td><td>Genre-Aufschlüsselung, Analyse der Spielmodi, Verteilung der Spielstruktur</td></tr>
                 <tr><td><strong>Spielzeit</strong></td><td>Analyse der HLTB-Spielzeitdaten über Ihre Sammlung hinweg &mdash; geschätzte Gesamtspielzeit, Durchschnittswerte, Verteilung</td></tr>
                 <tr><td><strong>Bewertungspunkte</strong></td><td>Verteilungen und Durchschnittswerte der Kritiker- und Nutzerbewertungen</td></tr>
+                <tr><td><strong>Verkäufe</strong></td><td>Meistverkaufte Spiele sowie Spiele, die auf mehreren Plattformen verkauft wurden und nur eine Gesamtzahl haben. Die Verkaufszahlen stammen von der KI.</td></tr>
                 <tr><td><strong>Altersfreigaben</strong></td><td>Verteilung der Altersfreigaben über alle Bewertungssysteme</td></tr>
                 <tr><td><strong>Achievements</strong></td><td>RetroAchievements-Abdeckung und -Abschluss nach System</td></tr>
                 <tr><td><strong>Datenqualität</strong></td><td>Radardiagramm zur Metadatenvollständigkeit (Beschreibung, Boxart, Genre, Entwickler, Publisher, Veröffentlichungsdatum, Screenshots, Fanart, Video, Handbuch, HLTB, Bewertungen, Modi, Region)</td></tr>

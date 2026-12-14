@@ -224,7 +224,8 @@ setting), skipping `_BU_` backups. `TROPCONF.SFM` is parsed with `defusedxml`.
 `TROPUSR.DAT` is read big-endian with bounds checks: the table count is
 capped to the file, an entry size below 48 bytes stops the read, and one
 unreadable set is skipped without dropping the others. Any signed-in user
-can rescan their own folder (`/api/scan-trophies`).
+can rescan their folder (`/api/scan-trophies`): their own, or the global one
+when they have none.
 
 ## 5. Invariants
 

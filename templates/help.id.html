@@ -222,7 +222,7 @@
             <li><strong>Library</strong> &mdash; Semua game dengan infinite scroll, penyaringan lanjutan (sertakan/kecualikan), pencarian, dan pengurutan</li>
             <li><strong>Sistem</strong> &mdash; Jelajahi platform dengan jumlah game, gambar sistem, spesifikasi, penyaringan berdasarkan jenis dan fitur</li>
             <li><strong>Achievement</strong> &mdash; Satu halaman untuk semua trofi dan pencapaian Anda, dengan tab terpisah untuk RetroAchievements, RPCS3, PSN, Steam, dan Xbox. Halaman ini terbuka di tab yang terakhir Anda gunakan.</li>
-            <li><strong>Analitik</strong> &mdash; Grafik dan statistik koleksi di 12 tab dengan opsi ekspor</li>
+            <li><strong>Analitik</strong> &mdash; Grafik dan statistik koleksi pada tab dengan opsi ekspor</li>
         </ul>
 
         <h4>Koleksi Saya</h4>
@@ -598,7 +598,7 @@
         <p>Admin menyiapkan emulator di <strong>Pengaturan &rarr; Emulator</strong>. Tambahkan folder tempat emulator Anda berada ke <strong>Folder emulator</strong>. RetroDB menemukan setiap emulator di sana (AppImage, skrip portabel, atau Flatpak yang terpasang) dan menautkannya ke sistem yang dijalankannya. Tabel pemetaan menampilkan setiap sistem satu kali, dengan daftar untuk memilih emulatornya, serta apakah emulator itu berfungsi dan apakah file BIOS-nya sudah tersedia. RetroDB hanya membaca file BIOS; RetroDB tidak pernah menyalin atau mengunduhnya.</p>
         <p>Game yang emulatornya berfungsi mendapat tombol <strong>Mainkan</strong> di halaman game, di kartu Library, dan di halaman sistem.</p>
         <p>Belum punya emulator? Tekan <strong>Dapatkan RetroArch</strong> di bawah <strong>Main di RetroDB</strong> di halaman yang sama. RetroDB mengunduh RetroArch resmi dari libretro, memeriksa unduhannya, dan memasangnya sebagai <strong>RetroArch (RetroDB)</strong>, dengan pengaturan dan save miliknya sendiri, terpisah dari RetroArch lain yang sudah Anda pakai. Lalu RetroDB mengunduh core terbaik untuk setiap sistem saat pertama kali Anda bermain. Untuk game multi-disc, <strong>Disk berikutnya</strong> berfungsi tanpa pengaturan apa pun. Selama game seperti itu berjalan, dan di Windows dan macOS selama game apa pun berjalan, RetroArch mendengarkan perintah RetroDB di sebuah port jaringan.</p>
-        <p>Untuk DuckStation, PCSX2, dan RPCS3, RetroDB juga mengatur skala resolusi dan rasio aspek untuk setiap game, di file pengaturan per game milik emulator itu sendiri, serta apakah game dimulai dalam layar penuh. Ubah nilainya untuk satu sistem sekaligus dengan tombol <strong>Pengaturan</strong> di tabel pemetaan, atau untuk satu game di panel <strong>Pengaturan emulator</strong> pada halaman game-nya. Nilai ini ditulis saat Anda menekan Mainkan. Pengaturan yang Anda ubah di dalam emulator itu sendiri selalu diutamakan: sejak saat itu RetroDB tidak mengubahnya lagi. Jalankan setiap emulator sekali sebelum bermain, agar emulator membuat folder pengaturannya.</p>
+        <p>Untuk DuckStation, PCSX2, dan RPCS3, RetroDB juga mengatur skala resolusi dan rasio aspek untuk setiap game, di file pengaturan per game milik emulator itu sendiri, serta apakah game dimulai dalam layar penuh. Ubah nilainya untuk satu sistem sekaligus dengan tombol <strong>Pengaturan</strong> di tabel pemetaan, atau untuk satu game di panel <strong>Pengaturan emulator</strong> pada halaman game-nya. DuckStation dan PCSX2 menerima layar penuh hanya untuk satu sistem sekaligus. Nilai ini ditulis saat Anda menekan Mainkan. Pengaturan yang Anda ubah di dalam emulator itu sendiri selalu diutamakan: sejak saat itu RetroDB tidak mengubahnya lagi. Jalankan setiap emulator sekali sebelum bermain, agar emulator membuat folder pengaturannya.</p>
 
         <h4>Cheat</h4>
         <p>Di bawah <strong>Cheat</strong> pada halaman yang sama, tekan <strong>Unduh</strong> untuk mengambil paket cheat publik yang gratis, atau impor folder cheat yang sudah Anda miliki. RetroDB menyalin file-nya dan tidak pernah mengubah folder Anda; impor lagi untuk mengambil file baru. Halaman game kemudian menampilkan panel <strong>Cheat</strong> untuk game yang dimainkan di RetroArch (RetroDB), DuckStation, atau PCSX2, dengan sakelar nyala/mati untuk setiap cheat. Untuk RetroArch (RetroDB), cheat yang Anda nyalakan berlaku saat Anda menekan Mainkan berikutnya, dan sakelar yang Anda ubah di menu RetroArch sendiri selama bermain tetap disimpan. Untuk DuckStation dan PCSX2, sakelarnya disimpan langsung di pengaturan emulator untuk game tersebut, sehingga perubahan yang dibuat di dalam emulator juga tampil di panel. RetroDB tidak pernah menimpa file cheat yang sudah dimiliki emulator. Cheat yang menyala menjeda mode hardcore RetroAchievements; DuckStation dan PCSX2 mengabaikan cheat dalam mode hardcore.</p>
@@ -1142,7 +1142,7 @@
         <ul>
             <li><strong>Tab Sistem</strong> &mdash; Jelajahi achievement berdasarkan platform (mengingat tab terakhir yang Anda lihat)</li>
             <li><strong>Navigasi Alfabet</strong> &mdash; Lompat ke game berdasarkan huruf awal di dalam setiap tab sistem</li>
-            <li><strong>Refresh Progress</strong> &mdash; Sinkronkan progres achievement Anda dari RetroAchievements</li>
+            <li><strong>Progres Sinkronisasi</strong> &mdash; Unduh pencapaian mana yang sudah Anda raih di game pada sistem itu. Editor dan admin melihatnya.</li>
             <li><strong>Statistik Keseluruhan</strong> &mdash; Achievement dan poin yang diperoleh di semua sistem</li>
             <li><strong>Progres per Game</strong> &mdash; Lihat persentase penyelesaian untuk setiap game dengan bilah kemajuan</li>
         </ul>
@@ -1150,7 +1150,7 @@
         <h3>Antrean Sinkronisasi</h3>
         <p>Beberapa sinkronisasi sistem dapat diantrekan:</p>
         <ul>
-            <li>Klik "Refresh Progress" pada sistem mana pun untuk memulai atau mengantrekan sinkronisasi</li>
+            <li>Klik "Progres Sinkronisasi" pada sistem mana pun untuk memulai atau mengantrekan sinkronisasi</li>
             <li>Jika sinkronisasi sudah berjalan, permintaan baru otomatis masuk antrean</li>
             <li>Antrean diproses otomatis saat sinkronisasi saat ini selesai</li>
             <li>Notifikasi toast menampilkan kemajuan saat ini dan jumlah antrean</li>
@@ -1161,14 +1161,14 @@
             <li><strong>Filter Library</strong> &mdash; Gunakan filter "Has RA" untuk menampilkan hanya game dengan achievement</li>
             <li><strong>Check for RA</strong> &mdash; Pada modal detail game, klik untuk mencari set achievement</li>
             <li><strong>Bulk Scrape</strong> &mdash; Aktifkan opsi "Check RA" untuk menemukan achievement selama pengambilan data</li>
-            <li><strong>RA Refresh Job</strong> &mdash; Pindai semua game dalam sebuah sistem untuk mengenali mana yang punya dukungan RA</li>
+            <li><strong>RA Refresh Job</strong> &mdash; Pindai semua game dalam sebuah sistem untuk mengenali mana yang punya dukungan RA. Khusus admin.</li>
         </ul>
 
         <h3>Detail Level Game</h3>
         <p>Klik game mana pun di halaman achievement untuk melihat info achievement per game secara rinci, termasuk nama achievement masing-masing, deskripsi, nilai poin, dan status perolehan.</p>
 
         <div class="help-tip">
-            <strong>Catatan:</strong> "Refresh Progress" menyinkronkan progres Anda untuk game yang sudah tertaut dengan RetroAchievements.
+            <strong>Catatan:</strong> "Progres Sinkronisasi" menyinkronkan progres Anda untuk game yang sudah tertaut dengan RetroAchievements.
             Untuk menemukan set achievement BARU, gunakan "Check for RA" pada modal detail game atau aktifkan saat pengambilan data massal.
         </div>
     </div>
@@ -1401,7 +1401,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analitik</h2>
     <div class="card-body">
-        <p>Analytics menyediakan statistik dan visualisasi lengkap di 12 tab. Semua grafik interaktif dan dapat diekspor sebagai PNG, disalin ke clipboard, atau diunduh sebagai CSV.</p>
+        <p>Analytics menyediakan statistik dan grafik pada tab. Semua grafik interaktif dan dapat diekspor sebagai PNG, disalin ke clipboard, atau diunduh sebagai CSV.</p>
 
         <h3>Tab Analitik</h3>
         <table class="data-table">
@@ -1415,6 +1415,7 @@
                 <tr><td><strong>Gameplay</strong></td><td>Rincian genre, analisis mode permainan, distribusi struktur game</td></tr>
                 <tr><td><strong>Waktu Bermain</strong></td><td>Analisis data waktu bermain HLTB di seluruh koleksi Anda &mdash; total estimasi waktu bermain, rata-rata, distribusi</td></tr>
                 <tr><td><strong>Skor Ulasan</strong></td><td>Distribusi dan rata-rata skor kritikus dan pengguna</td></tr>
+                <tr><td><strong>Penjualan</strong></td><td>Game terlaris, dan game yang dijual di beberapa platform dengan total gabungan saja. Angka penjualan berasal dari AI.</td></tr>
                 <tr><td><strong>Rating Usia</strong></td><td>Distribusi rating usia di semua sistem rating</td></tr>
                 <tr><td><strong>Achievements</strong></td><td>Cakupan dan penyelesaian RetroAchievements berdasarkan sistem</td></tr>
                 <tr><td><strong>Kualitas Data</strong></td><td>Grafik radar kelengkapan metadata (deskripsi, boxart, genre, developer, publisher, tanggal rilis, screenshot, fanart, video, manual, HLTB, rating, mode, region)</td></tr>

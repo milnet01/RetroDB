@@ -222,7 +222,7 @@
             <li><strong>Kütüphane</strong> &mdash; Sonsuz kaydırma, gelişmiş filtreleme (dahil et/hariç tut), arama ve sıralama ile tüm oyunlar</li>
             <li><strong>Sistemler</strong> &mdash; Oyun sayıları, sistem görselleri, teknik özellikler, türe ve özelliklere göre filtreleme ile platformlara göz atın</li>
             <li><strong>Başarımlar</strong> &mdash; Tüm kupalarınız ve başarımlarınız için tek bir sayfa; RetroAchievements, RPCS3, PSN, Steam ve Xbox için ayrı sekmeler içerir. En son kullandığınız sekmede açılır.</li>
-            <li><strong>Analitik</strong> &mdash; Dışa aktarma seçenekleriyle 12 sekmede grafikler ve koleksiyon istatistikleri</li>
+            <li><strong>Analitik</strong> &mdash; Dışa aktarma seçenekleriyle sekmelerde grafikler ve koleksiyon istatistikleri</li>
         </ul>
 
         <h4>Koleksiyonum</h4>
@@ -598,7 +598,7 @@
         <p>Yöneticiler emülatörleri <strong>Ayarlar &rarr; Emülatörler</strong> bölümünden ayarlar. Emülatörlerinizin bulunduğu klasörü <strong>Emülatör klasörleri</strong> alanına ekleyin. RetroDB her emülatörü orada bulur (bir AppImage, taşınabilir bir betik veya kurulu bir Flatpak) ve çalıştırdığı sistemlerle eşleştirir. Eşleme tablosu her sistem için emülatörünün çalışıp çalışmadığını ve BIOS dosyalarının yerinde olup olmadığını gösterir. RetroDB BIOS dosyalarını yalnızca okur; asla kopyalamaz veya indirmez.</p>
         <p>Emülatörü çalışan oyunlar için oyun sayfasında, Kütüphane kartlarında ve sistem sayfalarında bir <strong>Oyna</strong> düğmesi bulunur.</p>
         <p>Henüz emülatörünüz yok mu? Aynı sayfada <strong>RetroDB'de oyna</strong> altındaki <strong>RetroArch'ı edin</strong> düğmesine basın. RetroDB resmi RetroArch'ı libretro'dan indirir, indirmeyi denetler ve onu kendi ayarları ve kayıtlarıyla, zaten kullandığınız her RetroArch'tan ayrı tutularak <strong>RetroArch (RetroDB)</strong> olarak kurar. Ardından ilk oynadığınızda her sistem için en iyi çekirdeği indirir. Çok diskli bir oyunda <strong>Sonraki disk</strong> hiçbir kurulum gerekmeden çalışır. Böyle bir oyun çalışırken, Windows ve macOS'ta ise herhangi bir oyun çalışırken, RetroArch bir ağ bağlantı noktasında RetroDB'nin komutlarını dinler.</p>
-        <p>DuckStation, PCSX2 ve RPCS3 için RetroDB ayrıca her oyunun çözünürlük ölçeğini ve en-boy oranını, emülatörün kendi oyun başına ayar dosyasında belirler; oyunun tam ekran başlayıp başlamayacağını da ayarlar. Bir sistemin tamamı için değerleri eşleme tablosundaki <strong>Ayarlar</strong> düğmesiyle, tek bir oyun için ise oyun sayfasındaki <strong>Emülatör ayarları</strong> panelinden değiştirin. Değerler Oyna'ya bastığınızda yazılır. Emülatörün kendi içinde değiştirdiğiniz bir ayar her zaman geçerlidir: RetroDB bundan sonra ona dokunmaz. Emülatör ayar klasörünü oluştursun diye oynamadan önce her emülatörü bir kez çalıştırın.</p>
+        <p>DuckStation, PCSX2 ve RPCS3 için RetroDB ayrıca her oyunun çözünürlük ölçeğini ve en-boy oranını, emülatörün kendi oyun başına ayar dosyasında belirler; oyunun tam ekran başlayıp başlamayacağını da ayarlar. Bir sistemin tamamı için değerleri eşleme tablosundaki <strong>Ayarlar</strong> düğmesiyle, tek bir oyun için ise oyun sayfasındaki <strong>Emülatör ayarları</strong> panelinden değiştirin. DuckStation ve PCSX2 tam ekranı yalnızca bir sistemin tamamı için kabul eder. Değerler Oyna'ya bastığınızda yazılır. Emülatörün kendi içinde değiştirdiğiniz bir ayar her zaman geçerlidir: RetroDB bundan sonra ona dokunmaz. Emülatör ayar klasörünü oluştursun diye oynamadan önce her emülatörü bir kez çalıştırın.</p>
 
         <h4>Hileler</h4>
         <p>Aynı sayfadaki <strong>Hileler</strong> bölümünde, ücretsiz herkese açık hile paketlerini almak için <strong>İndir</strong>'e basın veya zaten sahip olduğunuz bir hile klasörünü içe aktarın. RetroDB dosyaları kopyalar ve klasörünüzü asla değiştirmez; yeni dosyaları almak için yeniden içe aktarın. Ardından oyun sayfası, RetroArch (RetroDB), DuckStation veya PCSX2'de oynanan oyunlar için her hilenin açma/kapama anahtarıyla bir <strong>Hileler</strong> paneli gösterir. RetroArch (RetroDB) için açtığınız hileler Oyna'ya bir sonraki basışınızda uygulanır ve oynarken RetroArch'ın kendi menüsünde değiştirdiğiniz bir anahtar korunur. DuckStation ve PCSX2 için anahtarlar doğrudan emülatörün o oyuna ait ayarlarına kaydedilir; böylece emülatörün içinde yapılan bir değişiklik de panelde görünür. RetroDB emülatörde zaten bulunan bir hile dosyasının üzerine asla yazmaz. Açık bir hile RetroAchievements hardcore modunu duraklatır; DuckStation ve PCSX2 hardcore modda hileleri yok sayar.</p>
@@ -1142,7 +1142,7 @@
         <ul>
             <li><strong>Sistem Sekmeleri</strong> &mdash; Platforma göre başarımlara göz atın (son görüntülenen sekmeyi hatırlar)</li>
             <li><strong>Alfabe Gezinmesi</strong> &mdash; Her sistem sekmesinde ilk harfe göre oyunlara atlayın</li>
-            <li><strong>İlerlemeyi Yenile</strong> &mdash; RetroAchievements'tan başarım ilerlemenizi senkronize edin</li>
+            <li><strong>Senkronizasyon İlerlemesi</strong> &mdash; Bu sistemdeki oyunlarda hangi başarımları kazandığınızı indirir. Düzenleyiciler ve yöneticiler görür.</li>
             <li><strong>Genel İstatistikler</strong> &mdash; Tüm sistemlerdeki kazanılan başarımlar ve puanlar</li>
             <li><strong>Oyun Başına İlerleme</strong> &mdash; İlerleme çubuklarıyla her oyun için tamamlanma yüzdesini görün</li>
         </ul>
@@ -1150,7 +1150,7 @@
         <h3>Senkronizasyon Kuyruğu</h3>
         <p>Birden fazla sistem senkronizasyonu kuyruğa alınabilir:</p>
         <ul>
-            <li>Bir senkronizasyonu başlatmak veya kuyruğa almak için herhangi bir sistemde "İlerlemeyi Yenile" düğmesine tıklayın</li>
+            <li>Bir senkronizasyonu başlatmak veya kuyruğa almak için herhangi bir sistemde "Senkronizasyon İlerlemesi" düğmesine tıklayın</li>
             <li>Zaten bir senkronizasyon çalışıyorsa, yeni istekler otomatik olarak kuyruğa alınır</li>
             <li>Geçerli senkronizasyon tamamlandığında kuyruk otomatik olarak işlenir</li>
             <li>Toast bildirimi geçerli ilerlemeyi ve kuyruk sayısını gösterir</li>
@@ -1161,14 +1161,14 @@
             <li><strong>Kütüphane Filtresi</strong> &mdash; Yalnızca başarımlı oyunları göstermek için "RA Var" filtresini kullanın</li>
             <li><strong>RA İçin Kontrol Et</strong> &mdash; Oyun detay pencerelerinde, bir başarım seti aramak için tıklayın</li>
             <li><strong>Toplu Kazıma</strong> &mdash; Veri çekme sırasında başarımları bulmak için "RA Kontrol Et" seçeneğini etkinleştirin</li>
-            <li><strong>RA Yenileme İşi</strong> &mdash; Hangi oyunların RA desteğine sahip olduğunu belirlemek için bir sistemdeki tüm oyunları tarayın</li>
+            <li><strong>RA Yenileme İşi</strong> &mdash; Hangi oyunların RA desteğine sahip olduğunu belirlemek için bir sistemdeki tüm oyunları tarayın. Yalnızca yöneticiler.</li>
         </ul>
 
         <h3>Oyun Düzeyinde Ayrıntılar</h3>
         <p>Bireysel başarım adları, açıklamalar, puan değerleri ve kazanılma durumu dahil ayrıntılı oyun başına başarım bilgisini görmek için başarımlar sayfasındaki herhangi bir oyuna tıklayın.</p>
 
         <div class="help-tip">
-            <strong>Not:</strong> "İlerlemeyi Yenile", zaten RetroAchievements bağlantısı olan oyunlar için ilerlemenizi senkronize eder.
+            <strong>Not:</strong> "Senkronizasyon İlerlemesi", zaten RetroAchievements bağlantısı olan oyunlar için ilerlemenizi senkronize eder.
             YENİ başarım setleri bulmak için oyun detay pencerelerinde "RA İçin Kontrol Et" seçeneğini kullanın veya toplu veri çekme sırasında etkinleştirin.
         </div>
     </div>
@@ -1401,7 +1401,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analitik</h2>
     <div class="card-body">
-        <p>Analitik, 12 sekmede kapsamlı istatistikler ve görselleştirmeler sağlar. Tüm grafikler etkileşimlidir ve PNG olarak dışa aktarılabilir, panoya kopyalanabilir veya CSV olarak indirilebilir.</p>
+        <p>Analitik, sekmelerde kapsamlı istatistikler ve görselleştirmeler sağlar. Tüm grafikler etkileşimlidir ve PNG olarak dışa aktarılabilir, panoya kopyalanabilir veya CSV olarak indirilebilir.</p>
 
         <h3>Analiz Sekmeleri</h3>
         <table class="data-table">
@@ -1415,6 +1415,7 @@
                 <tr><td><strong>Oynanış</strong></td><td>Tür dağılımı, oynanış modu analizi, oyun yapısı dağılımı</td></tr>
                 <tr><td><strong>Oynama Süresi</strong></td><td>Koleksiyonunuz genelinde HLTB oynanış süresi verisi analizi &mdash; toplam tahmini oynanış süresi, ortalamalar, dağılım</td></tr>
                 <tr><td><strong>İnceleme Puanları</strong></td><td>Eleştirmen ve kullanıcı puan dağılımları ve ortalamaları</td></tr>
+                <tr><td><strong>Satışlar</strong></td><td>En çok satan oyunlar ve yalnızca toplam rakamı bilinen, birkaç platformda satılan oyunlar. Satış rakamları yapay zekadan gelir.</td></tr>
                 <tr><td><strong>Yaş Derecelendirmeleri</strong></td><td>Tüm derecelendirme sistemlerinde yaş derecelendirmesi dağılımı</td></tr>
                 <tr><td><strong>Başarımlar</strong></td><td>Sisteme göre RetroAchievements kapsamı ve tamamlanması</td></tr>
                 <tr><td><strong>Veri Kalitesi</strong></td><td>Metadata tamlığı radar grafiği (açıklama, kutu resmi, tür, geliştirici, yayıncı, piyasaya çıkış tarihi, ekran görüntüleri, fanart, video, kılavuz, HLTB, derecelendirmeler, modlar, bölge)</td></tr>

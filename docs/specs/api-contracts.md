@@ -469,7 +469,7 @@ relevant pattern by route shape; the rule is "always cap", not "always paginate"
 ## 11. Request body limits
 
 - `app.config['MAX_CONTENT_LENGTH'] = config.MAX_UPLOAD_BYTES` (`app.py:137`).
-- Default 64 MB. Override via `RETRODB_MAX_UPLOAD_MB` env var (`config.py:144-147`).
+- Default 600 MB, above the largest video upload. Override via `RETRODB_MAX_UPLOAD_MB` env var (`config.py`, `_max_upload_mb`).
 - Werkzeug raises `RequestEntityTooLarge` (413) when the view first reads
   the body, i.e. inside the handler. `@handle_api_errors` re-raises it (§4),
   and `app.py`'s 413 handler converts it to the standard envelope for `/api/*`,
@@ -478,9 +478,8 @@ relevant pattern by route shape; the rule is "always cap", not "always paginate"
 **Reverse-proxy alignment** (`docs/PROXY-DEPLOY.md`): the proxy's
 `client_max_body_size` (nginx) / equivalent (Caddy) **must be at least as high
 as `MAX_UPLOAD_BYTES`**. If the proxy cap is lower, the user sees a
-proxy-generated 413 with no JSON envelope and no useful message. Default
-example deploys ship `client_max_body_size 100m;` to leave headroom over the
-64 MB default.
+proxy-generated 413 with no JSON envelope and no useful message. The
+example deploys ship `client_max_body_size 600m;` to match the default.
 
 Per-file image cap is independently 10 MB, enforced in the image-validation
 path (`services/image_utils.py`) — distinct from the request-body cap, which

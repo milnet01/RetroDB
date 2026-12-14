@@ -161,7 +161,8 @@ bytes, so RetroDB never opens a path the editor chose.
 ### 4.4 Routes
 
 In `routes/games_media.py`, both `@editor_required`, both replying with
-`services/api_helpers.py::success` / `error`:
+`services/api_helpers.py::success` / `error`. `success` puts its argument
+under `data`, so the record arrives as `data.box_faces`:
 
 ```
 POST   /api/games/<int:game_id>/box-faces   multipart: files (repeated), replace=0|1

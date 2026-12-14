@@ -222,7 +222,7 @@
             <li><strong>Libreria</strong> &mdash; Tutti i giochi con scorrimento infinito, filtri avanzati (includi/escludi), ricerca e ordinamento</li>
             <li><strong>Sistemi</strong> &mdash; Sfoglia le piattaforme con conteggio giochi, immagini dei sistemi, specifiche, filtri per tipo e funzionalità</li>
             <li><strong>Obiettivi</strong> &mdash; Un'unica pagina per tutti i tuoi trofei e obiettivi, con una scheda per ciascuno: RetroAchievements, RPCS3, PSN, Steam e Xbox. Si apre sull'ultima scheda che hai usato.</li>
-            <li><strong>Analisi</strong> &mdash; Grafici e statistiche della collezione su 12 schede con opzioni di esportazione</li>
+            <li><strong>Analisi</strong> &mdash; Grafici e statistiche della collezione su schede con opzioni di esportazione</li>
         </ul>
 
         <h4>La mia raccolta</h4>
@@ -598,7 +598,7 @@
         <p>Gli amministratori configurano gli emulatori in <strong>Impostazioni &rarr; Emulatori</strong>. Aggiungi la cartella in cui si trovano i tuoi emulatori a <strong>Cartelle degli emulatori</strong>. RetroDB trova lì ogni emulatore (un AppImage, uno script portatile o un Flatpak installato) e lo collega ai sistemi che esegue. La tabella di associazione mostra ogni sistema una sola volta, con un elenco da cui scegliere il suo emulatore, e indica se quell'emulatore funziona e se i suoi file BIOS sono al loro posto. RetroDB legge soltanto i file BIOS; non li copia né li scarica mai.</p>
         <p>I giochi il cui emulatore funziona hanno un pulsante <strong>Gioca</strong> nella pagina del gioco, nelle schede della Libreria e nelle pagine dei sistemi.</p>
         <p>Non hai ancora un emulatore? Premi <strong>Ottieni RetroArch</strong> sotto <strong>Gioca in RetroDB</strong> nella stessa pagina. RetroDB scarica il RetroArch ufficiale da libretro, controlla il download e lo configura come <strong>RetroArch (RetroDB)</strong>, con impostazioni e salvataggi propri, separati da qualsiasi RetroArch che usi già. Poi scarica il core migliore per ogni sistema la prima volta che giochi. Per un gioco su più dischi, <strong>Disco successivo</strong> funziona senza alcuna configurazione. Mentre un gioco del genere è in esecuzione, e su Windows e macOS mentre è in esecuzione qualsiasi gioco, RetroArch ascolta i comandi di RetroDB su una porta di rete.</p>
-        <p>Per DuckStation, PCSX2 e RPCS3, RetroDB imposta anche la scala di risoluzione e il rapporto d'aspetto per ogni gioco, nel file di impostazioni per gioco dell'emulatore stesso, e se il gioco parte a schermo intero. Cambia i valori per un intero sistema con il pulsante <strong>Impostazioni</strong> nella tabella di associazione, oppure per un singolo gioco nel pannello <strong>Impostazioni emulatore</strong> della sua pagina. Vengono scritti quando premi Gioca. Un'impostazione che modifichi dentro l'emulatore ha sempre la precedenza: da quel momento RetroDB non la tocca più. Avvia ogni emulatore una volta prima di giocare, così crea la sua cartella delle impostazioni.</p>
+        <p>Per DuckStation, PCSX2 e RPCS3, RetroDB imposta anche la scala di risoluzione e il rapporto d'aspetto per ogni gioco, nel file di impostazioni per gioco dell'emulatore stesso, e se il gioco parte a schermo intero. Cambia i valori per un intero sistema con il pulsante <strong>Impostazioni</strong> nella tabella di associazione, oppure per un singolo gioco nel pannello <strong>Impostazioni emulatore</strong> della sua pagina. DuckStation e PCSX2 accettano lo schermo intero solo per un intero sistema. Vengono scritti quando premi Gioca. Un'impostazione che modifichi dentro l'emulatore ha sempre la precedenza: da quel momento RetroDB non la tocca più. Avvia ogni emulatore una volta prima di giocare, così crea la sua cartella delle impostazioni.</p>
 
         <h4>Trucchi</h4>
         <p>In <strong>Trucchi</strong>, nella stessa pagina, premi <strong>Scarica</strong> per ottenere i pacchetti di trucchi pubblici e gratuiti, oppure importa una cartella di trucchi che hai già. RetroDB copia i file e non modifica mai la tua cartella; importa di nuovo per aggiungere i file nuovi. La pagina del gioco mostra poi un pannello <strong>Trucchi</strong> per i giochi avviati in RetroArch (RetroDB), DuckStation o PCSX2, con un interruttore per ogni trucco. Per RetroArch (RetroDB) i trucchi che attivi valgono dalla prossima volta che premi Gioca, e un interruttore che cambi nel menu di RetroArch durante il gioco viene mantenuto. Per DuckStation e PCSX2 gli interruttori vengono salvati direttamente nelle impostazioni dell'emulatore per quel gioco, così anche una modifica fatta dentro l'emulatore compare nel pannello. RetroDB non sovrascrive mai un file di trucchi che l'emulatore ha già. Un trucco attivo sospende la modalità hardcore di RetroAchievements; DuckStation e PCSX2 ignorano i trucchi in modalità hardcore.</p>
@@ -1142,7 +1142,7 @@
         <ul>
             <li><strong>Schede dei sistemi</strong> &mdash; Sfoglia gli obiettivi per piattaforma (ricorda l'ultima scheda visualizzata)</li>
             <li><strong>Navigazione alfabetica</strong> &mdash; Salta ai giochi per prima lettera all'interno di ogni scheda di sistema</li>
-            <li><strong>Aggiorna avanzamento</strong> &mdash; Sincronizza i tuoi progressi degli obiettivi da RetroAchievements</li>
+            <li><strong>Avanzamento sincronizzazione</strong> &mdash; Scarica quali obiettivi hai ottenuto nei giochi di quel sistema. Lo vedono editor e amministratori.</li>
             <li><strong>Statistiche complessive</strong> &mdash; Obiettivi guadagnati e punti su tutti i sistemi</li>
             <li><strong>Progressi per gioco</strong> &mdash; Visualizza la percentuale di completamento per ogni gioco con barre di avanzamento</li>
         </ul>
@@ -1150,7 +1150,7 @@
         <h3>Coda di sincronizzazione</h3>
         <p>Più sincronizzazioni di sistema possono essere accodate:</p>
         <ul>
-            <li>Fai clic su "Aggiorna progressi" su qualsiasi sistema per avviare o accodare una sincronizzazione</li>
+            <li>Fai clic su "Avanzamento sincronizzazione" su qualsiasi sistema per avviare o accodare una sincronizzazione</li>
             <li>Se una sincronizzazione è già in esecuzione, le nuove richieste vengono accodate automaticamente</li>
             <li>La coda viene elaborata automaticamente al completamento della sincronizzazione corrente</li>
             <li>La notifica toast mostra l'avanzamento corrente e il conteggio della coda</li>
@@ -1161,14 +1161,14 @@
             <li><strong>Filtro della Libreria</strong> &mdash; Usa il filtro "Ha RA" per mostrare solo i giochi con obiettivi</li>
             <li><strong>Controlla RA</strong> &mdash; Nelle finestre modali dei dettagli del gioco, fai clic per cercare un set di obiettivi</li>
             <li><strong>Scansione in blocco</strong> &mdash; Abilita l'opzione "Controlla RA" per trovare gli obiettivi durante lo scraping</li>
-            <li><strong>Processo di aggiornamento RA</strong> &mdash; Scansiona tutti i giochi di un sistema per identificare quali hanno supporto RA</li>
+            <li><strong>Processo di aggiornamento RA</strong> &mdash; Scansiona tutti i giochi di un sistema per identificare quali hanno supporto RA. Solo per amministratori.</li>
         </ul>
 
         <h3>Dettagli a livello di gioco</h3>
         <p>Fai clic su qualsiasi gioco nella pagina degli obiettivi per vedere informazioni dettagliate sugli obiettivi per gioco, inclusi i nomi dei singoli obiettivi, le descrizioni, i valori in punti e lo stato di conseguimento.</p>
 
         <div class="help-tip">
-            <strong>Nota:</strong> "Aggiorna progressi" sincronizza i tuoi progressi per i giochi che hanno già RetroAchievements collegati.
+            <strong>Nota:</strong> "Avanzamento sincronizzazione" sincronizza i tuoi progressi per i giochi che hanno già RetroAchievements collegati.
             Per trovare NUOVI set di obiettivi, usa "Controlla RA" nelle finestre modali dei dettagli del gioco o abilitalo durante lo scraping in blocco.
         </div>
     </div>
@@ -1401,7 +1401,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analisi</h2>
     <div class="card-body">
-        <p>Le Analisi forniscono statistiche e visualizzazioni complete su 12 schede. Tutti i grafici sono interattivi e possono essere esportati come PNG, copiati negli appunti o scaricati come CSV.</p>
+        <p>Le Analisi forniscono statistiche e grafici su schede. Tutti i grafici sono interattivi e possono essere esportati come PNG, copiati negli appunti o scaricati come CSV.</p>
 
         <h3>Schede delle Analisi</h3>
         <table class="data-table">
@@ -1415,6 +1415,7 @@
                 <tr><td><strong>Gameplay</strong></td><td>Suddivisione per genere, analisi delle modalità di gioco, distribuzione della struttura del gioco</td></tr>
                 <tr><td><strong>Tempo di gioco</strong></td><td>Analisi dei dati HLTB sul tempo di gioco nella tua collezione &mdash; tempo di gioco totale stimato, medie, distribuzione</td></tr>
                 <tr><td><strong>Punteggi delle recensioni</strong></td><td>Distribuzioni e medie dei punteggi della critica e degli utenti</td></tr>
+                <tr><td><strong>Vendite</strong></td><td>I giochi più venduti e i giochi venduti su più piattaforme con solo un totale combinato. I dati di vendita provengono dall'IA.</td></tr>
                 <tr><td><strong>Classificazioni per età</strong></td><td>Distribuzione delle classificazioni per età su tutti i sistemi di classificazione</td></tr>
                 <tr><td><strong>Obiettivi</strong></td><td>Copertura e completamento RetroAchievements per sistema</td></tr>
                 <tr><td><strong>Qualità dei dati</strong></td><td>Grafico radar della completezza dei metadati (descrizione, boxart, genere, sviluppatore, editore, data di uscita, screenshot, fanart, video, manuale, HLTB, classificazioni, modalità, regione)</td></tr>

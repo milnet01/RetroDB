@@ -222,7 +222,7 @@
             <li><strong>Bibliotheek</strong> &mdash; Alle spellen met oneindig scrollen, geavanceerd filteren (in-/uitsluiten), zoeken en sorteren</li>
             <li><strong>Systemen</strong> &mdash; Blader door platforms met spelaantallen, systeemafbeeldingen, specificaties, filteren op type en functies</li>
             <li><strong>Prestaties</strong> &mdash; Eén pagina voor al je trofeeën en prestaties, met een tabblad voor elk: RetroAchievements, RPCS3, PSN, Steam en Xbox. Hij opent op het tabblad dat je het laatst hebt gebruikt.</li>
-            <li><strong>Analyse</strong> &mdash; Grafieken en collectiestatistieken verdeeld over 12 tabbladen met exportopties</li>
+            <li><strong>Analyse</strong> &mdash; Grafieken en collectiestatistieken verdeeld over tabbladen met exportopties</li>
         </ul>
 
         <h4>Mijn collectie</h4>
@@ -598,7 +598,7 @@
         <p>Beheerders stellen emulators in via <strong>Instellingen &rarr; Emulators</strong>. Voeg de map waarin uw emulators staan toe bij <strong>Emulatormappen</strong>. RetroDB vindt daar elke emulator (een AppImage, een draagbaar script of een geïnstalleerde Flatpak) en koppelt die aan de systemen die hij draait. De koppelingstabel toont elk systeem één keer, met een lijst om de emulator te kiezen, en of die emulator werkt en of de BIOS-bestanden aanwezig zijn. RetroDB leest BIOS-bestanden alleen; het kopieert of downloadt ze nooit.</p>
         <p>Spellen waarvan de emulator werkt, krijgen een knop <strong>Spelen</strong> op de spelpagina, op bibliotheekkaarten en op systeempagina's.</p>
         <p>Nog geen emulator? Druk op <strong>RetroArch ophalen</strong> onder <strong>Spelen in RetroDB</strong> op dezelfde pagina. RetroDB downloadt de officiële RetroArch van libretro, controleert de download en stelt hem in als <strong>RetroArch (RetroDB)</strong>, met eigen instellingen en opslagbestanden, los van een RetroArch die u al gebruikt. Daarna downloadt het de beste core voor elk systeem de eerste keer dat u speelt. Bij een spel met meerdere schijven werkt <strong>Volgende schijf</strong> zonder instellen. Terwijl zo'n spel draait, en op Windows en macOS terwijl welk spel dan ook draait, luistert RetroArch op een netwerkpoort naar de opdrachten van RetroDB.</p>
-        <p>Voor DuckStation, PCSX2 en RPCS3 stelt RetroDB ook per spel de resolutieschaal en de beeldverhouding in, in het eigen instellingenbestand per spel van de emulator, en of het spel op volledig scherm start. Wijzig de waarden voor een heel systeem met de knop <strong>Instellingen</strong> in de koppelingstabel, of voor één spel in het paneel <strong>Emulatorinstellingen</strong> op de spelpagina. Ze worden weggeschreven wanneer u op Spelen drukt. Een instelling die u in de emulator zelf wijzigt, wint altijd: RetroDB laat die vanaf dan met rust. Start elke emulator één keer voordat u speelt, zodat hij zijn instellingenmap aanmaakt.</p>
+        <p>Voor DuckStation, PCSX2 en RPCS3 stelt RetroDB ook per spel de resolutieschaal en de beeldverhouding in, in het eigen instellingenbestand per spel van de emulator, en of het spel op volledig scherm start. Wijzig de waarden voor een heel systeem met de knop <strong>Instellingen</strong> in de koppelingstabel, of voor één spel in het paneel <strong>Emulatorinstellingen</strong> op de spelpagina. Voor DuckStation en PCSX2 geldt volledig scherm alleen voor een heel systeem. Ze worden weggeschreven wanneer u op Spelen drukt. Een instelling die u in de emulator zelf wijzigt, wint altijd: RetroDB laat die vanaf dan met rust. Start elke emulator één keer voordat u speelt, zodat hij zijn instellingenmap aanmaakt.</p>
 
         <h4>Cheats</h4>
         <p>Druk onder <strong>Cheats</strong> op dezelfde pagina op <strong>Downloaden</strong> om de gratis openbare cheatpakketten op te halen, of importeer een cheatmap die u al hebt. RetroDB kopieert de bestanden en wijzigt uw map nooit; importeer opnieuw om nieuwe bestanden op te halen. De spelpagina toont dan een paneel <strong>Cheats</strong> voor spellen die in RetroArch (RetroDB), DuckStation of PCSX2 worden gespeeld, met een aan/uit-schakelaar voor elke cheat. Bij RetroArch (RetroDB) gelden de cheats die u aanzet vanaf de volgende keer dat u op Spelen drukt, en een schakelaar die u tijdens het spelen in het eigen menu van RetroArch omzet, blijft bewaard. Bij DuckStation en PCSX2 worden de schakelaars direct opgeslagen in de instellingen van de emulator voor dat spel, dus een wijziging in de emulator zelf verschijnt ook in het paneel. RetroDB overschrijft nooit een cheatbestand dat de emulator al heeft. Een cheat die aan staat, pauzeert de hardcore-modus van RetroAchievements; DuckStation en PCSX2 negeren cheats in de hardcore-modus.</p>
@@ -1142,7 +1142,7 @@
         <ul>
             <li><strong>Systeemtabbladen</strong> &mdash; Blader door prestaties per platform (onthoudt uw laatst bekeken tabblad)</li>
             <li><strong>Alfabetnavigatie</strong> &mdash; Spring naar spellen op eerste letter binnen elk systeemtabblad</li>
-            <li><strong>Voortgang vernieuwen</strong> &mdash; Synchroniseer uw prestatievoortgang vanuit RetroAchievements</li>
+            <li><strong>Synchronisatievoortgang</strong> &mdash; Downloadt welke prestaties u hebt behaald in de spellen van dat systeem. Bewerkers en beheerders zien dit.</li>
             <li><strong>Algemene statistieken</strong> &mdash; Behaalde prestaties en punten over alle systemen</li>
             <li><strong>Voortgang per spel</strong> &mdash; Bekijk het voltooiingspercentage per spel met voortgangsbalken</li>
         </ul>
@@ -1150,7 +1150,7 @@
         <h3>Synchronisatiewachtrij</h3>
         <p>Meerdere systeemsynchronisaties kunnen in de wachtrij worden geplaatst:</p>
         <ul>
-            <li>Klik op "Voortgang vernieuwen" bij elk systeem om een synchronisatie te starten of in de wachtrij te plaatsen</li>
+            <li>Klik op "Synchronisatievoortgang" bij elk systeem om een synchronisatie te starten of in de wachtrij te plaatsen</li>
             <li>Als er al een synchronisatie loopt, worden nieuwe verzoeken automatisch in de wachtrij geplaatst</li>
             <li>De wachtrij wordt automatisch verwerkt zodra de huidige synchronisatie is voltooid</li>
             <li>De melding toont de huidige voortgang en het aantal in de wachtrij</li>
@@ -1161,14 +1161,14 @@
             <li><strong>Bibliotheekfilter</strong> &mdash; Gebruik het filter "Heeft RA" om alleen spellen met prestaties te tonen</li>
             <li><strong>Controleren op RA</strong> &mdash; Klik in spel-detailvensters om te zoeken naar een prestatieset</li>
             <li><strong>Bulk scrapen</strong> &mdash; Schakel de optie "RA controleren" in om prestaties te vinden tijdens het scrapen</li>
-            <li><strong>RA-vernieuwingstaak</strong> &mdash; Scan alle spellen in een systeem om te bepalen welke RA-ondersteuning hebben</li>
+            <li><strong>RA-vernieuwingstaak</strong> &mdash; Scan alle spellen in een systeem om te bepalen welke RA-ondersteuning hebben. Alleen voor beheerders.</li>
         </ul>
 
         <h3>Details per spel</h3>
         <p>Klik op een spel op de prestatiepagina om gedetailleerde prestatie-informatie per spel te zien, inclusief individuele prestatienamen, beschrijvingen, puntenwaarden en behaalde status.</p>
 
         <div class="help-tip">
-            <strong>Let op:</strong> "Voortgang vernieuwen" synchroniseert uw voortgang voor spellen die al aan RetroAchievements zijn gekoppeld.
+            <strong>Let op:</strong> "Synchronisatievoortgang" synchroniseert uw voortgang voor spellen die al aan RetroAchievements zijn gekoppeld.
             Gebruik "Controleren op RA" in spel-detailvensters of schakel dit in tijdens bulk scrapen om NIEUWE prestatiesets te vinden.
         </div>
     </div>
@@ -1401,7 +1401,7 @@
 <section id="analytics" class="help-section card">
     <h2 class="card-title">Analyse</h2>
     <div class="card-body">
-        <p>Analyse biedt uitgebreide statistieken en visualisaties verdeeld over 12 tabbladen. Alle grafieken zijn interactief en kunnen worden geëxporteerd als PNG, gekopieerd naar het klembord of gedownload als CSV.</p>
+        <p>Analyse biedt uitgebreide statistieken en visualisaties verdeeld over tabbladen. Alle grafieken zijn interactief en kunnen worden geëxporteerd als PNG, gekopieerd naar het klembord of gedownload als CSV.</p>
 
         <h3>Analyse-tabbladen</h3>
         <table class="data-table">
@@ -1415,6 +1415,7 @@
                 <tr><td><strong>Gameplay</strong></td><td>Genreverdeling, analyse van spelmodi, verdeling van spelstructuur</td></tr>
                 <tr><td><strong>Speeltijd</strong></td><td>Analyse van HLTB-speeltijdgegevens voor uw hele collectie &mdash; totale geschatte speeltijd, gemiddelden, verdeling</td></tr>
                 <tr><td><strong>Reviewscores</strong></td><td>Verdelingen en gemiddelden van criticus- en gebruikersscores</td></tr>
+                <tr><td><strong>Verkoop</strong></td><td>Bestverkochte spellen, en spellen die op meerdere platforms zijn verkocht met alleen een gezamenlijk totaal. De verkoopcijfers komen van de AI.</td></tr>
                 <tr><td><strong>Leeftijdsclassificaties</strong></td><td>Verdeling van leeftijdsclassificaties over alle classificatiesystemen</td></tr>
                 <tr><td><strong>Prestaties</strong></td><td>Dekking en voltooiing van RetroAchievements per systeem</td></tr>
                 <tr><td><strong>Datakwaliteit</strong></td><td>Radardiagram van metadatavolledigheid (beschrijving, boxart, genre, ontwikkelaar, uitgever, releasedatum, screenshots, fanart, video, handleiding, HLTB, classificaties, modi, regio)</td></tr>
