@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=727 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=728 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -6852,7 +6852,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-440] **Scrape queue hand-offs stay correct and never freeze the page (bug, LOW).**
+- ✅ [PASS-59-440] **Scrape queue hand-offs stay correct and never freeze the page (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: A03#3, A03#7, A03#8, A03#9, A03#10, A03#14, PF02#9, PF02#11
@@ -6860,6 +6860,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-code-bugs-perf.json`
     (gitignored, local only).
+  Shipped in Batch 31 (c54e0df5), 2026-12-14.
   **Layman:** Starting, swapping or cancelling queued bulk scrapes could occasionally refuse a job, redo one game or freeze the screen for a moment; these small cases get closed.
   Kind: review-fix.
   Source: review 2026-12-07.
@@ -11090,6 +11091,17 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** The new game and era themes get moving backgrounds like the older themes have.
   Kind: feature.
   Source: PASS-59-724 scope decision, 2026-12-12.
+
+- 📋 [PASS-59-728] **A scrape for the swapped-in system can be queued twice while a swap finishes (FIX, S).**
+  From the swap or demote reply until the background hand-off takes up
+  the promoted job (up to the 60 s wait for the old worker), that job is
+  neither running nor in BulkScrapeJob._queue, so start() for the same
+  system and mode passes both duplicate checks and queues a second copy.
+  Older than PASS-59-440, which kept the window. Fix: treat the job held
+  by the hand-off as running in the duplicate checks.
+  **Layman:** Starting a scrape for a console just as you swap that console's scrape to the front can queue it twice, so its games get scraped twice.
+  Kind: fix.
+  Source: PASS-59-440 review lane, 2026-12-14.
 
 ## Desktop milestone 1 — browse and play
 
