@@ -73,16 +73,72 @@ def test_chd_page_presets_from_settings(pages):
     assert not _checked(html, 'optSkip')
 
 
-def test_chd_page_sends_its_tick_boxes():
-    src = read_source('templates/chd_converter.html')
-    for key in ('skip_existing', 'verify', 'delete_originals'):
-        assert re.search(rf'\b{key}\s*:', src), f"CHD page never sends {key}"
+def _request_body(src, endpoint):
+    """The text of the fetch() call to `endpoint`, up to its closing `});`."""
+    start = src.index(f"fetch('{endpoint}'")
+    return src[start:src.index('});', start)]
 
 
-def test_routes_build_the_scanner_config_from_saved_settings():
-    src = read_source('routes/tools.py')
-    assert 'ROMToolsConfig()' not in src
-    assert 'ROMToolsConfig.from_dict(' in src
+@pytest.mark.parametrize('endpoint,keys', [
+    ('/api/rom-tools/chd-converter/scan', ('skip_existing',)),
+    ('/api/rom-tools/chd-converter/convert',
+     ('skip_existing', 'verify', 'delete_originals')),
+])
+def test_chd_page_sends_its_tick_boxes(endpoint, keys):
+    body = _request_body(read_source('templates/chd_converter.html'), endpoint)
+    for key in keys:
+        assert re.search(rf'\b{key}\s*:', body), f"{endpoint} request never sends {key}"
+
+
+@pytest.mark.parametrize('route,body', [
+    ('/api/rom-tools/archive-scanner/scan', {}),
+    ('/api/rom-tools/archive-scanner/contents', {'path': 'FILE'}),
+    ('/api/rom-tools/archive-scanner/remove-files', {'archive_path': 'FILE', 'files': ['a']}),
+    ('/api/rom-tools/archive-scanner/clean', {'path': 'FILE'}),
+    ('/api/rom-tools/archive-scanner/create-m3u', {'path': 'FILE'}),
+    ('/api/rom-tools/archive-scanner/batch-create-m3u', {'paths': ['FILE']}),
+])
+def test_routes_build_the_scanner_config_from_saved_settings(
+        rom_client, monkeypatch, route, body):  # noqa: F811
+    import routes.tools as tools
+    import scraper.rom_tools as rom_tools
+    from tests.test_pass59_119_rom_tools import _inline_threads
+    post, roms = rom_client
+    _inline_threads(monkeypatch)
+    (roms / 'Game.zip').write_bytes(b'x')
+    body = {k: (str(roms / 'Game.zip') if v == 'FILE' else [str(roms / 'Game.zip')]
+                if v == ['FILE'] else v) for k, v in body.items()}
+    saved = {**tools.rom_tools_defaults(), 'chdman_path': 'saved-chdman'}
+    monkeypatch.setattr(tools, 'load_rom_tools_config', lambda: saved)
+    seen = []
+    real = rom_tools.ArchiveScanner
+
+    class Recording(real):
+        def __init__(self, config):
+            seen.append(config.chdman_path)
+            super().__init__(config)
+
+        def scan_for_issues(self, *_a, **_k):
+            return None
+
+        def get_archive_contents_detailed(self, *_a, **_k):
+            return {'success': True, 'files': []}
+
+        def remove_files_from_archive(self, *_a, **_k):
+            return {'success': True}
+
+        def clean_archive(self, *_a, **_k):
+            return {'success': True}
+
+        def create_m3u_playlist(self, *_a, **_k):
+            return {'success': False, 'error': 'stub'}
+
+        def batch_create_m3u(self, *_a, **_k):
+            return {'details': [], 'processed': 0, 'failed': 0}
+    monkeypatch.setattr(rom_tools, 'ArchiveScanner', Recording)
+    resp = post(route, body)
+    assert resp.status_code == 200, resp.get_data(as_text=True)[:300]
+    assert seen == ['saved-chdman'], seen
 
 
 def test_m3u_staging_follows_temp_path(tmp_path):
@@ -150,12 +206,43 @@ def test_scan_skips_files_reached_through_an_escaping_symlink(
     assert not any(n.startswith('escaped') for n in names), names
 
 
-def test_extracted_folder_walk_is_guarded():
-    src = read_source('scraper/rom_tools.py')
-    # Batch 20 — the walk goes through find_files_by_suffix, which holds the guard.
-    assert 'find_files_by_suffix(extract_folder' in src
-    helper = src.index('def find_files_by_suffix(')
-    assert '_safe_under_root(' in src[helper:src.index('\ndef ', helper + 1)]
+def test_find_files_by_suffix_drops_a_link_out_of_the_root(tmp_path):
+    from scraper.rom_tools import find_files_by_suffix
+    root = tmp_path / 'root'
+    root.mkdir()
+    outside = tmp_path / 'outside.sfc'
+    outside.write_bytes(b'secret')
+    (root / 'Real.sfc').write_bytes(b'x')
+    (root / 'Evil.sfc').symlink_to(outside)
+    for recursive in (True, False):
+        found = find_files_by_suffix(root, ['.sfc'], recursive=recursive)
+        assert [p.name for p in found] == ['Real.sfc'], recursive
+
+
+def test_playlist_never_lists_a_symlink_from_the_archive(tmp_path, monkeypatch):
+    """The archive names Game.sfc; it unpacks into a sub-folder (so the
+    fallback walk runs), next to a member that links out of the folder."""
+    import types
+    import zipfile
+    import scraper.rom_tools as rom_tools
+    from scraper.rom_tools import ArchiveScanner, ROMToolsConfig
+    archive = tmp_path / 'Game.zip'
+    with zipfile.ZipFile(archive, 'w') as zf:
+        zf.writestr('Game.sfc', b'x')
+        zf.writestr('Other.sfc', b'y')
+    outside = tmp_path / 'outside.sfc'
+    outside.write_bytes(b'secret')
+
+    def unpack(cmd, folder, *a, **k):
+        (folder / 'inner').mkdir()
+        (folder / 'inner' / 'Game.sfc').write_bytes(b'x')
+        (folder / 'inner' / 'Evil.sfc').symlink_to(outside)
+        return types.SimpleNamespace(returncode=0, stderr='', stdout='')
+    monkeypatch.setattr(rom_tools, '_run_extract', unpack)
+    result = ArchiveScanner(ROMToolsConfig()).create_m3u_playlist(
+        str(archive), move_to_staging=False)
+    assert result['success'], result
+    assert (tmp_path / 'Game.m3u').read_text().splitlines() == ['Game/inner/Game.sfc']
 
 
 # --- PASS-59-56: a worker that hits an error ends its task, never hangs it ---

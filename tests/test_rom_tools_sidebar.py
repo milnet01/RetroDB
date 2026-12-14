@@ -18,7 +18,12 @@ def _rom_tool_endpoints():
         body = f.read()
     start = body.index('{% macro rom_tool_tabs')
     macro = body[start:body.index('{% endmacro %}', start)]
-    return re.findall(r"url_for\('([a-z_]+\.[a-z_]+)'\)", macro)
+    # Every url_for in the macro must be a plain endpoint, so none can be
+    # skipped by the pattern (digits, arguments, double quotes).
+    calls = re.findall(r"url_for\(", macro)
+    endpoints = re.findall(r"url_for\('([\w]+\.[\w]+)'\)", macro)
+    assert len(endpoints) == len(calls), 'a url_for in rom_tool_tabs is not a plain endpoint'
+    return endpoints
 
 
 def test_tab_list_was_read():

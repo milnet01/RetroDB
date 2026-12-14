@@ -121,6 +121,20 @@ def test_name_mode_keeps_a_cue_and_its_bin_apart(dup_scan):
     assert run('name')[1] == []
 
 
+def test_name_mode_groups_by_type_as_well_as_name(dup_scan):
+    """Game.cue and Game.iso share a name but are different kinds of file;
+    the same-named .iso in another folder is a real copy. The cue names a
+    different track, so tracks_in drops nothing the name rule must handle."""
+    _post, roms, run = dup_scan
+    _cue(roms / 'Game.cue', 'Game (Track 1).bin')
+    (roms / 'Game.iso').write_bytes(b'one')
+    (roms / 'copy').mkdir()
+    (roms / 'copy' / 'Game.iso').write_bytes(b'two')
+    groups = run('name')[1]
+    assert len(groups) == 1, groups
+    assert sorted(f['name'] for f in groups[0]['files']) == ['Game.iso', 'Game.iso']
+
+
 def test_hash_mode_never_offers_a_track_two_sheets_share(dup_scan):
     _post, roms, run = dup_scan
     for name in ('Game (USA)', 'Game (USA) (Rev 1)'):

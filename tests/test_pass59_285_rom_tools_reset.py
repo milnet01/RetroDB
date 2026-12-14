@@ -8,9 +8,13 @@ import json
 import re
 
 
-def test_reset_uses_the_server_defaults(admin_test_client, monkeypatch):
+def test_reset_uses_the_server_defaults(admin_test_client, monkeypatch, tmp_path):
     import routes.tools as tools
     monkeypatch.setattr(tools, '_get_rom_path', lambda: r'D:\Games\ROMs')
+    # No saved settings: the checkout's own data/rom_tools_config.json must not
+    # decide what the page carries.
+    monkeypatch.setattr(tools, '_rom_tools_config_path',
+                        lambda: str(tmp_path / 'no_such_rom_tools_config.json'))
     client, _ = admin_test_client()
     html = client.get('/tools/settings').get_data(as_text=True)
     m = re.search(r'const d = (\{.*?\});', html)

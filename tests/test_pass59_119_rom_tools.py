@@ -242,9 +242,9 @@ def test_screenshot_scan_crash_marks_the_task_failed(rom_client, monkeypatch):  
     monkeypatch.setattr(tools, 'query', boom)
     resp = post('/api/rom-tools/screenshot-dedup/scan', {'method': 'hash'})
     task = tools._rom_tool_tasks[resp.get_json()['task_id']]
-    _wait(lambda: task['status'] != 'running', timeout=2)
+    # The worker sets status, then end_time: wait for both.
+    assert _wait(lambda: task.get('end_time') is not None, timeout=2), task['status']
     assert task['status'] == 'failed'
-    assert task.get('end_time') is not None
 
 
 # --- Scanner registry: full ids, finished tasks reaped ---------------------
@@ -258,11 +258,16 @@ def test_scanner_registry_reaps_old_finished_tasks():
     import scraper.rom_tools as rt
     old = rt.create_task('scan')
     old.status, old.end_time = 'completed', time.time() - 7200
+    # Unfinished tasks carry an old end_time too: only their status keeps
+    # them, so a zero end_time (skipped by the age test) would prove nothing.
     running = rt.create_task('scan')
-    running.status, running.end_time = 'running', 0
+    running.status, running.end_time = 'running', time.time() - 7200
+    paused = rt.create_task('scan')
+    paused.status, paused.end_time = 'paused', time.time() - 7200
     rt.create_task('scan')
     assert rt.get_task(old.task_id) is None
     assert rt.get_task(running.task_id) is running
+    assert rt.get_task(paused.task_id) is paused
 
 
 # --- Duplicate scan: method checked, symlinks out of the root ignored -------

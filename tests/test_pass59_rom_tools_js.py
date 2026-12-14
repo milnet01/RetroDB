@@ -24,16 +24,24 @@ const src = require('fs').readFileSync(process.argv[1], 'utf8');
 const any = new Proxy(function () {}, {
   get: (_t, k) => (k === 'then' ? undefined : any), apply: () => any, construct: () => any,
 });
-try {
-  vm.runInNewContext(src, {window: any, document: any, localStorage: any, navigator: any,
-    console, setTimeout() {}, setInterval() {}, fetch: () => new Promise(() => {})});
-} catch (e) {
-  // Only a missing page-bundle global (another ReferenceError) is expected
-  // here; any other load-time throw would hide a later t() call.
-  if (e.name !== 'ReferenceError' || /\b(t|tField) is not defined/.test(e.message)) {
-    console.error(e.stack); process.exit(1);
+// Only t / tField are left undefined. Any other missing global is added as a
+// stand-in and the script is run again from the top, so a load-time use of an
+// unknown global can never end the script before a later t() call runs.
+const extra = {};
+for (let attempt = 0; attempt < 500; attempt++) {
+  try {
+    vm.runInNewContext(src, {window: any, document: any, localStorage: any, navigator: any,
+      console, setTimeout() {}, setInterval() {}, fetch: () => new Promise(() => {}), ...extra});
+    process.exit(0);
+  } catch (e) {
+    const m = e.name === 'ReferenceError' && /^(\S+) is not defined/.exec(e.message);
+    if (!m || m[1] === 't' || m[1] === 'tField' || m[1] in extra) {
+      console.error(e.stack); process.exit(1);
+    }
+    extra[m[1]] = any;
   }
 }
+console.error('too many missing globals'); process.exit(1);
 """
 
 
