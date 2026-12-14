@@ -2497,8 +2497,8 @@ class TestPass45_17ModalFocusTrapRollout:
         # = ≥ 12 substrings.
         assert total >= 14, (
             f"Pass 45.17 rollout count too low: {total} data-focus-trap "
-            "occurrences (expected ≥ 12 for a 20-dialog rollout — each "
-            "modal carries 1-3 attributes)"
+            "occurrences of the bare attribute (expected ≥ 14, one per "
+            "marked modal)"
         )
 
     def test_autoattach_idempotent(self):
