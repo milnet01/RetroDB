@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=726 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=727 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10671,6 +10671,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** In the Xhosa and Zulu help pages, one line of the themes table shows stray code instead of an & sign.
   Kind: fix.
   Source: PASS-59-724 translation lane, 2026-12-12.
+
+- 📋 [PASS-59-727] **HowLongToBeat lookups fail: the site now answers with a bot-check page (FIX, M).**
+  Seen 2026-12-14: /api/search/site/init and the home page both return a
+  "Client Challenge" HTML page (a JavaScript bot check, assets under
+  /_fs-ch-*), so _get_auth_token in scraper/hltb_lookup.py fails to parse
+  JSON and every lookup returns nothing. Do not try to get past the
+  check. Recommended: read play times from IGDB's official
+  game_time_to_beats endpoint (hastily / normally / completely, with a
+  count), using the IGDB keys the scraper already has; keep HLTB as a
+  second source that fails quietly. The comment in
+  scraper/hybrid_scraper.py saying IGDB time_to_beat is deprecated is out
+  of date: it moved to its own endpoint. Other routes found: TollBit
+  licensing (paid), hosted scrapers (paid).
+  **Layman:** Play-time lookups from HowLongToBeat stopped working because the site now blocks programs; switch to IGDB's official play-time data instead.
+  Kind: fix.
+  Source: live probe and web search, 2026-12-14.
 
 ## 4.0.x — Fixes and new features for the web version
 
