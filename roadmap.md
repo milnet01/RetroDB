@@ -8030,7 +8030,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-516] **Roadmap items and spec status lines match what shipped (docs, LOW).**
+- ✅ [PASS-59-516] **Roadmap items and spec status lines match what shipped (docs, LOW).**
   - **Review type**: Records (review-ledger, check-doc-facts, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Includes**: PASS-59-169, 351, 329 and 155 marked planned though
@@ -8043,6 +8043,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 35 (6d19116f), 2026-12-14. RL-F8 settled by the user
+  2026-12-14: one line in the Done index intro, no backfill. RL-F6
+  (padded id 0298) left as is. PASS-59-64's spec line already said built
+  in part.
   **Layman:** The to-do list and design documents say truthfully what is built and what is still open.
   Kind: doc-fix.
   Source: review 2026-12-07.
