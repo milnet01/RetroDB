@@ -7273,7 +7273,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-464] **Backup tests prove the backup is safe while the database is busy and bad settings cannot wipe backups (test, HIGH).**
+- ✅ [PASS-59-464] **Backup tests prove the backup is safe while the database is busy and bad settings cannot wipe backups (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01#1, L01#6, L01#8
@@ -7281,11 +7281,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (1d679f0e), 2026-12-14: WAL rows only in the -wal
+  file must reach the backup; a failed backup leaves the earlier file
+  and no .partial; keep 0, -1, -5 delete nothing, keep 1 does.
   **Layman:** The tests for saving a copy of the database would still pass if the copy were taken in the unsafe old way.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-465] **Scraper matching and re-scrape tests prove they would catch a wrong match or a wiped value (test, HIGH).**
+- ✅ [PASS-59-465] **Scraper matching and re-scrape tests prove they would catch a wrong match or a wiped value (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05#2, L05#3, L05#4, L05#5, L05#6, L05#7, L05#9, L06#1, L06#2, L06#3
@@ -7298,11 +7301,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (500b0e35), 2026-12-14: all ten findings fixed,
+  each proven red by a production mutation. The 206 test's
+  DROPPED_ON_PURPOSE list pins today's dropped genre words (e.g. Family,
+  Fall, Plane), not checked against intent.
   **Layman:** Several scraper tests would pass even if the scrape crashed or picked the wrong game.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-466] **Scrape-save tests fail when a scrape crashes before saving (test, HIGH).**
+- ✅ [PASS-59-466] **Scrape-save tests fail when a scrape crashes before saving (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08#1, L08#2, L08#5, L09#2
@@ -7312,11 +7319,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (28a6a70c), 2026-12-14: scrape helpers assert
+  success before checking nothing changed; release dates get a control
+  that a source's dates do fill an empty column.
   **Layman:** Several tests start a scrape and only check that nothing changed. A scrape that crashed would leave things unchanged and the tests would pass. The fix is to check that the scrape reported success.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-467] **Play-button and cheat tests prove the launch and cheat rules (test, HIGH).**
+- ✅ [PASS-59-467] **Play-button and cheat tests prove the launch and cheat rules (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L10#1, L10#3, L10#4, L10#5, L10#6, L10#7, L10#8
@@ -7326,11 +7336,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (2238914c), 2026-12-14: Play-button tests use real
+  ROM files; BIOS, cheat API, cheat data and after-session cheat tests
+  gained controls and exact refusal texts.
   **Layman:** The tests for the Play button use games whose files are missing, so they pass whatever the emulator setup is. The cheat and BIOS tests also miss simple controls.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-468] **ROM Tools tests prove duplicates, archives and settings are handled safely (test, HIGH).**
+- ✅ [PASS-59-468] **ROM Tools tests prove duplicates, archives and settings are handled safely (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L12#1, L12#2, L12#3, L12#6, L13#4, L13#5, L13#6, L13#10, L13#11
@@ -7342,11 +7355,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (8d63152a), 2026-12-14: behaviour tests replace
+  source greps for the symlink guard and scanner config; the reset test
+  no longer reads the owner's rom_tools_config.json. Symlink-guard tests
+  re-proven red one at a time by the main session.
   **Layman:** Tests for the duplicate finder, archive playlists and ROM Tools pages can pass while the safety rules are broken, and one reads the owner's real settings file.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-469] **Guard and error-status tests prove the right guard fired (test, HIGH).**
+- ✅ [PASS-59-469] **Guard and error-status tests prove the right guard fired (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16#1, L16#2, L17#1, L17#9, L18#1, L18#3, L18#5, L18#7, L18#8
@@ -7358,6 +7375,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 36 (79f5cc9e, plus an order fix), 2026-12-14: exact
+  refusal texts and statuses; second admin so only the own-account guard
+  refuses. Found PASS-59-733 (missing console answers 200).
   **Layman:** Several tests pass for the wrong reason (a different refusal, or any error), so a missing safety check on setup, rename or delete could go unnoticed.
   Kind: test.
   Source: review 2026-12-07.
