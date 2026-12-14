@@ -10294,7 +10294,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-673] **Help and specs match the app (docs, LOW).**
+- ✅ [PASS-59-673] **Help and specs match the app (docs, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: VD-L10, VD-L24, VD-L25, VD-L26, VD-L27, VD-L28, VD-L29,
@@ -10304,6 +10304,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 33 (cb66785f). VD-L29: the spec now follows the code,
+  whose reply uses the app-wide envelope. VD-L24 was already right: help
+  quotes match routes/auth.py and services/auth.py.
   **Layman:** Help text and specs say what the app really does.
   Kind: doc-fix.
   Source: review 2026-12-07.
