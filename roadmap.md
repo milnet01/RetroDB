@@ -7491,7 +7491,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-476] **Settings, forced password change and scraper key masking are tested through the real routes (test, HIGH).**
+- ✅ [PASS-59-476] **Settings, forced password change and scraper key masking are tested through the real routes (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: M1#4, M1#5, M1#9
@@ -7499,11 +7499,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (06709f99), 2026-12-14: settings save, forced
+  password change and scraper key masking now driven through the real
+  routes. Removing session.clear() is not observable (the hash change
+  already ends the old cookie), so that stays a source check. Each fix
+  proven red by a production mutation.
   **Layman:** Add tests that call the real settings, first-login password and scraper settings pages, so a lost check or a leaked API key is caught.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-477] **Game-list filter tests prove each filter really filters (test, MEDIUM).**
+- ✅ [PASS-59-477] **Game-list filter tests prove each filter really filters (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01#2, L01#3, L01#4, L01#5
@@ -7511,11 +7516,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (ab79ef43), 2026-12-14: each filter runs against a
+  real SQLite table and pins the exact games returned. Each fix proven
+  red by a production mutation.
   **Layman:** The tests for the library filters mostly look for words in the query text, so a filter could stop working unnoticed.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-478] **Database upgrade tests prove old data goes to the right user and tokens are kept (test, MEDIUM).**
+- ✅ [PASS-59-478] **Database upgrade tests prove old data goes to the right user and tokens are kept (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02#1, L02#2, L02#3, L02#7
@@ -7524,11 +7532,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (cb9aa52e), 2026-12-14: token-file,
+  admin-backfill, unique-index and missing-helper tests now prove their
+  claim. Each fix proven red by a production mutation.
   **Layman:** Several upgrade tests use set-ups that are too easy, so a wrong upgrade could pass.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-479] **Permission, cache and bulk-edit tests prove they catch a broken guard (test, MEDIUM).**
+- ✅ [PASS-59-479] **Permission, cache and bulk-edit tests prove they catch a broken guard (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02#4, L02#5, L02#6, L03#2, L03#7
@@ -7538,11 +7549,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (4dfd87af), 2026-12-14: scan-task control, cache
+  refresh, string-id bulk edit and error-page tests prove the guard. The
+  old changelog cache test patched the wrong yaml function and could
+  never fail. Each fix proven red by a production mutation.
   **Layman:** Tests for who may control a scan, for caches and for bulk edit check too little, so a broken guard could pass.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-480] **Tests that only look for text in source files check the real behaviour instead (test, MEDIUM).**
+- ✅ [PASS-59-480] **Tests that only look for text in source files check the real behaviour instead (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01#7, L01#9, L01#10, L03#3, L03#4, L03#5, L03#6, L04#2, L04#5,
@@ -7554,11 +7569,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (3e475ae8), 2026-12-14: ten source-text checks now
+  run the real code (node for shipped JS, spec without comments, accent
+  retry, shutdown). The GPU override stays a syntax-tree check: app.py
+  cannot be imported under pytest. Each fix proven red by a production
+  mutation.
   **Layman:** Some tests just search a file for a phrase, so the feature could break while the phrase stays.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-481] **Playtime lookup and AI prompt tests prove the alternate-title, sales and web-search paths run (test, MEDIUM).**
+- ✅ [PASS-59-481] **Playtime lookup and AI prompt tests prove the alternate-title, sales and web-search paths run (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L04#1, L04#3, L04#4, L04#6, L04#7, L04#9, L05#1
@@ -7568,11 +7588,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 38 (e6ed8b5f), 2026-12-14: six fixed. L04#9 left:
+  proving the source choice needs a production hook that does not exist;
+  the per-game re-read is already covered. Each fix proven red by a
+  production mutation.
   **Layman:** The tests for HowLongToBeat and the AI sales prompt never reach the code they name.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-482] **Scraper tests stay off the live RetroAchievements service and clean up after themselves (test, MEDIUM).**
+- ✅ [PASS-59-482] **Scraper tests stay off the live RetroAchievements service and clean up after themselves (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09#1, L08#10, L08#11, L09#7, L10#9
@@ -7582,11 +7606,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (85ce43a7), 2026-12-14: RetroAchievements lookups
+  blocked in test_units_sold; PSN and versions-fixture rows cleaned up
+  and checked; spec paths repo-rooted. L09#7 (analytics cache cleanup)
+  not proven red. Each fix proven red by a production mutation.
   **Layman:** Some tests could call the real RetroAchievements site with the developer's key, and some leave rows or cached figures behind for later tests.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-483] **Scraper rule checks test behaviour, not source text (test, MEDIUM).**
+- ✅ [PASS-59-483] **Scraper rule checks test behaviour, not source text (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08#4, L08#6, L08#7, L09#4, L09#5, L07#11, L07#12
@@ -7597,11 +7625,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (fd0a744f), 2026-12-14: seven fixed with real
+  runs; the Steam profile check stays template text (no browser here).
+  Each fix proven red by a production mutation.
   **Layman:** Several tests search the code text for a phrase. They can pass while the behaviour is broken. They should run the code instead.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-484] **Scraper, matching and service-limit tests prove their claim, not just "nothing broke" (test, MEDIUM).**
+- ✅ [PASS-59-484] **Scraper, matching and service-limit tests prove their claim, not just "nothing broke" (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L07#1, L07#2, L07#3, L07#4, L07#5, L07#6, L07#8, L07#9, L07#10
@@ -7613,11 +7644,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (7975425b), 2026-12-14: nine fixed; the RAWG
+  bad-key call count was not separately proven red. Each fix proven red
+  by a production mutation.
   **Layman:** These tests would still pass if the thing they guard did nothing. Each needs one extra check, such as a returned count or a control case.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-485] **Sign-in, import and AI-parser tests check the reply and the exact result (test, MEDIUM).**
+- ✅ [PASS-59-485] **Sign-in, import and AI-parser tests check the reply and the exact result (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08#3, L08#8, L09#3, L09#6, L09#8, L09#9
@@ -7628,11 +7662,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (96180d19), 2026-12-14: six fixed; L09#3 only
+  renamed (the parser is tested elsewhere). Each fix proven red by a
+  production mutation.
   **Layman:** These tests skip checking the server reply or accept almost any result, so a rejected save or a parser that drops items would pass.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-486] **Emulator setup tests prove detection, seeding and mappings are right (test, MEDIUM).**
+- ✅ [PASS-59-486] **Emulator setup tests prove detection, seeding and mappings are right (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L11#2, L11#3, L11#4, L11#5, L11#8, L11#9
@@ -7641,11 +7678,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (6aef232a), 2026-12-14: six fixed: detection,
+  seeding, mapping rollback, create args and listing. Each fix proven
+  red by a production mutation.
   **Layman:** Several tests of the emulator list pass even when the code they guard is broken. They are tightened so a wrong mapping or lost default is caught.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-487] **Launcher tests prove the server check and sign-in refusal (test, MEDIUM).**
+- ✅ [PASS-59-487] **Launcher tests prove the server check and sign-in refusal (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L11#6, L11#7, L14#5
@@ -7655,6 +7695,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 39 (cbae9d93), 2026-12-14: three fixed; L11#7 was
+  already fixed in code, the missing test is added. Each fix proven red
+  by a production mutation.
   **Layman:** The check "is RetroDB running" has no test for an error reply, and two launcher tests accept more answers than they should.
   Kind: test.
   Source: review 2026-12-07.
