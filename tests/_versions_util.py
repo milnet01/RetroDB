@@ -13,6 +13,10 @@ import pytest
 
 _seq = count()
 
+# Rows a test may attach to a game it creates: (table, column naming the game).
+_GAME_ROWS = (('platform_play_time', 'game_id'), ('user_game_status', 'game_id'),
+              ('psn_games', 'linked_game_id'))
+
 
 @pytest.fixture
 def vdb():
@@ -52,11 +56,22 @@ def vdb():
             "(SELECT version_group_id FROM games WHERE version_group_id IS NOT NULL)"
         ).fetchone()[0]
 
+    def leftovers():
+        return [conn.execute(f"SELECT COUNT(*) FROM {table} WHERE {col} NOT IN "
+                             "(SELECT id FROM games)").fetchone()[0]
+                for table, col in _GAME_ROWS]
+
+    before = leftovers()
     yield SimpleNamespace(conn=conn, sid=sids[0], sid2=sids[1], game=game,
                           group_of=group_of, orphan_groups=orphan_groups)
     for sid in sids:
+        for table, col in _GAME_ROWS:
+            conn.execute(f"DELETE FROM {table} WHERE {col} IN "
+                         "(SELECT id FROM games WHERE system_id = ?)", (sid,))
         conn.execute("DELETE FROM games WHERE system_id = ?", (sid,))
         conn.execute("DELETE FROM systems WHERE id = ?", (sid,))
     conn.execute("DELETE FROM version_groups")
     conn.commit()
+    after = leftovers()
     conn.close()
+    assert after == before, 'a test left rows naming a game it created'

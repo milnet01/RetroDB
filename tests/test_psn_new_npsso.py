@@ -22,6 +22,41 @@ def _schema():
     import app  # noqa: F401  (builds the throwaway DB's schema)
 
 
+def _snapshot():
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        tokens = conn.execute("SELECT tokens, updated_at FROM user_platform_tokens "
+                              "WHERE user_id = ? AND platform = 'psn'", (UID,)).fetchone()
+        settings = conn.execute("SELECT psn_npsso FROM user_settings WHERE user_id = ?",
+                                (UID,)).fetchone()
+        return tokens, settings
+    finally:
+        conn.close()
+
+
+@pytest.fixture(autouse=True)
+def _leave_no_psn_rows():
+    """Each test puts back the user-1 PSN token and NPSSO rows it found, and
+    fails if it cannot (a leftover token would skew a later test)."""
+    before = _snapshot()
+    yield
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        conn.execute("DELETE FROM user_platform_tokens WHERE user_id = ? AND platform = 'psn'", (UID,))
+        if before[0]:
+            conn.execute("INSERT INTO user_platform_tokens (user_id, platform, tokens, updated_at) "
+                         "VALUES (?, 'psn', ?, ?)", (UID, *before[0]))
+        if before[1] is None:
+            conn.execute("DELETE FROM user_settings WHERE user_id = ?", (UID,))
+        else:
+            conn.execute("UPDATE user_settings SET psn_npsso = ? WHERE user_id = ?",
+                         (before[1][0], UID))
+        conn.commit()
+    finally:
+        conn.close()
+    assert _snapshot() == before
+
+
 def _seed(npsso, days_left=9):
     conn = sqlite3.connect(config.DB_PATH)
     try:

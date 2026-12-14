@@ -183,11 +183,11 @@ def test_download_image_no_longer_swallows_finalize_failure():
 def test_field_sources_is_gone_from_code_and_spec():
     from scraper import hybrid_scraper
     assert not hasattr(hybrid_scraper, 'FIELD_SOURCES')
-    assert 'FIELD_SOURCES' not in open('docs/specs/scrapers.md').read()
+    assert 'FIELD_SOURCES' not in open(os.path.join(REPO_ROOT, 'docs/specs/scrapers.md')).read()
 
 
 def test_spec_states_the_priority_the_code_uses():
-    spec = open('docs/specs/scrapers.md').read()
+    spec = open(os.path.join(REPO_ROOT, 'docs/specs/scrapers.md')).read()
     assert "fallback_settings['priority']" in spec
 
 
@@ -333,7 +333,7 @@ def test_no_lowercase_single_player_is_emitted():
     label."""
     for path in ('scraper/scrape_thegamesdb.py', 'scraper/scrape_esde.py',
                  'scraper/metadata_merger.py'):
-        assert 'Single-player' not in open(path).read(), path
+        assert 'Single-player' not in open(os.path.join(REPO_ROOT, path)).read(), path
 
 
 def test_bare_multiplayer_normalizes_to_the_canonical_token():

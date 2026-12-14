@@ -10,6 +10,19 @@ from tests.test_pass59_205_esde_merge import library  # noqa: F401  (fixture)
 from tests.test_pass59_242_user_edits import _ai_fill, _scrape
 
 
+@pytest.fixture(autouse=True)
+def _never_reach_retroachievements(monkeypatch):
+    """A scrape ends with a RetroAchievements check. Give it no key, so it
+    sends nothing, and fail the test if a lookup is still attempted."""
+    from scraper import retroachievements
+    monkeypatch.setattr(retroachievements, 'get_ra_credentials', lambda *a, **k: ('', ''))
+    sent = []
+    monkeypatch.setattr(retroachievements, 'search_game_by_name',
+                        lambda *a, **k: sent.append(a))
+    yield
+    assert sent == [], 'a scrape in this file reached the RetroAchievements lookup'
+
+
 @pytest.mark.parametrize('raw,expected', [
     (2400000, 2400000),
     ('2400000', 2400000),
@@ -178,7 +191,17 @@ def test_analytics_lists_best_sellers_and_totals_once(library):
         ('Hardline', 8000000, 'PS4, Xbox One, PC')]
 
 
-def test_the_analytics_page_shows_the_sales_section(library, admin_test_client):
+@pytest.fixture
+def clean_analytics_cache():
+    """The analytics page caches its figures; drop them after the test, so a
+    later test never reads this one's temporary library."""
+    from services.analytics import invalidate_analytics_cache
+    invalidate_analytics_cache()
+    yield
+    invalidate_analytics_cache()
+
+
+def test_the_analytics_page_shows_the_sales_section(library, admin_test_client, clean_analytics_cache):
     from services.analytics import invalidate_analytics_cache
     library.add_game('c.iso', id=3, title='Going Commando', units_sold=2966000)
     library.add_game('a.iso', id=1, title='Hardline',
@@ -190,7 +213,7 @@ def test_the_analytics_page_shows_the_sales_section(library, admin_test_client):
     assert 'Going Commando' in html and 'PS4, PC' in html
 
 
-def test_the_sales_section_says_when_it_has_nothing(library, admin_test_client):
+def test_the_sales_section_says_when_it_has_nothing(library, admin_test_client, clean_analytics_cache):
     from services.analytics import invalidate_analytics_cache
     library.add_game()
     invalidate_analytics_cache()
