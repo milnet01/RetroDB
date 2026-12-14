@@ -12,6 +12,8 @@ import re
 
 import pytest
 
+from tests.test_pass59_205_esde_merge import library  # noqa: F401  (fixture)
+
 
 # --------------------------------------------------------------------------
 # 59.19 — TheGamesDB ESRB parsing mis-assigned four of six real strings
@@ -44,12 +46,15 @@ def test_parse_esrb_code_rejects_non_esrb(raw):
     assert parse_esrb_code(raw) == ''
 
 
-def test_tgdb_rating_parse_has_one_home():
-    """TGDB ratings go through the shared parser, so they cannot diverge again."""
+@pytest.mark.parametrize('raw,expected', TGDB_ESRB_STRINGS)
+def test_tgdb_apply_stores_the_shared_parsers_code(raw, expected):
+    """The TGDB merge path stores what the shared parser says, so it cannot
+    diverge again: 'T - Teen' once came out as E."""
     from scraper import metadata_merger
-    src = open(metadata_merger.__file__).read()
-    assert 'parse_esrb_code' in src
-    assert "for esrb in ['E10+'" not in src
+    metadata = collections.defaultdict(lambda: None)
+    result = {'filled_fields': []}
+    metadata_merger.apply_tgdb_to_metadata(metadata, {'rating': raw}, 1, result)
+    assert metadata['esrb_rating'] == expected
 
 
 # --------------------------------------------------------------------------
@@ -82,12 +87,25 @@ def test_cross_map_leaves_given_ratings_alone():
 # 59.21 — a single ScreenScraper result bypassed the 80-point score floor
 # --------------------------------------------------------------------------
 
-def test_screenscraper_single_result_is_scored():
-    """`_pick_best_fallback` must be called unconditionally; the length test
-    accepted a lone result with no score at all (scrapers.md §6)."""
-    src = open(os.path.join(REPO_ROOT, 'scraper/hybrid_scraper.py')).read()
-    assert 'if len(ss_results) > 1 else ss_results[0]' not in src
-    assert '_pick_best_fallback(ss_results, game_title)' in src
+def _screenscraper_fallback(monkeypatch, results, title):
+    from scraper import hybrid_scraper, scrape_screenscraper
+    monkeypatch.setattr(scrape_screenscraper, 'search_game', lambda *a, **k: results)
+    monkeypatch.setattr(scrape_screenscraper, 'get_system_id', lambda folder: 1)
+    lookup = {'api_keys': {'screenscraper_username': 'u', 'screenscraper_password': 'p'},
+              'title': title, 'system_folder': 'snes', 'user_ticked': True,
+              'secondary_sources': [], 'game_id': 1}
+    return hybrid_scraper._fetch_screenscraper(lookup)
+
+
+def test_screenscraper_single_result_is_scored(monkeypatch):
+    """A lone ScreenScraper result still has to reach the 80-point score floor
+    (scrapers.md §6): the fallback refuses a poor match and keeps a good one."""
+    poor = _screenscraper_fallback(
+        monkeypatch, [{'name': 'Something Entirely Else'}], 'Alan Wake Remastered')
+    assert poor is None
+    good = _screenscraper_fallback(
+        monkeypatch, [{'name': 'Alan Wake Remastered'}], 'Alan Wake Remastered')
+    assert good == {'name': 'Alan Wake Remastered'}
 
 
 def test_pick_best_fallback_rejects_a_lone_low_scorer():
@@ -106,14 +124,19 @@ def test_pick_best_fallback_accepts_a_lone_good_match():
 # 59.22 — Full Re-scrape blanked curated region / save_type
 # --------------------------------------------------------------------------
 
-def test_force_rescrape_seeds_derived_fields_from_the_row():
+def test_force_rescrape_seeds_derived_fields_from_the_row(library, monkeypatch):
     """region and save_type are DERIVED, not source-supplied, so force mode
     must not let a default ('USA') and a folder guess overwrite curated
-    values through COALESCE."""
-    src = open(os.path.join(REPO_ROOT, 'scraper/hybrid_scraper.py')).read()
-    block = src[src.index('if force_overwrite:'):]
-    assert "for field in ('region', 'save_type'," in block
-    assert 'metadata[field] = game.get(field) or None' in block
+    values through COALESCE. Runs a real Full Re-scrape on a curated row."""
+    from scraper import hybrid_scraper
+    # The folder guess would say something else; the stored value must win.
+    monkeypatch.setattr(hybrid_scraper, 'detect_save_type', lambda *a, **k: 'Password')
+    library.add_game(rom='Fatal Run.zip', region='Japan', save_type='Battery Backup')
+    result = hybrid_scraper.apply_hybrid_metadata(
+        1, 'none', None, 'atari2600', fill_gaps=False, force_overwrite=True)
+    assert result.get('success', True) is not False, result
+    row = library.row()
+    assert (row['region'], row['save_type']) == ('Japan', 'Battery Backup')
 
 
 # --------------------------------------------------------------------------

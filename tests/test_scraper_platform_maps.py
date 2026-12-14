@@ -78,10 +78,8 @@ def test_folder_and_display_name_agree(lookup):
 def test_maps_reach_existing_installs(module, name):
     """An update never rewrites config.py, so a map kept there stays wrong."""
     tree = ast.parse((ROOT / 'scraper' / f'{module}.py').read_text(encoding='utf-8'))
-    from_config = {alias.name for node in ast.walk(tree)
-                   if isinstance(node, ast.ImportFrom) and node.module == 'config'
-                   for alias in node.names}
-    assert name not in from_config
+    # Every way of reading it counts: an import, config.NAME, getattr(config, 'NAME').
+    assert not _reads_from_config(tree, name)
     example = ast.parse((ROOT / 'config.example.py').read_text(encoding='utf-8'))
     assigned = {t.id for node in example.body if isinstance(node, ast.Assign)
                 for t in node.targets if isinstance(t, ast.Name)}

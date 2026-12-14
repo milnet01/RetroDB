@@ -70,3 +70,26 @@ def test_the_library_cards_use_the_same_suffixes():
     js = Path(__file__).parent.parent / 'static/js/all-games-controller.js'
     found = re.search(r'const COMPANY_SUFFIX = /\^(.*)\$/i;', js.read_text())
     assert found and found.group(1) == normalization._COMPANY_SUFFIX.pattern
+
+
+def test_the_library_card_splitter_keeps_a_suffix_with_its_company():
+    """Runs the controller's own firstCompany in node: a suffix after a comma
+    stays with the name, a second company does not, and a comma inside
+    brackets is part of the name."""
+    import json
+    from pathlib import Path
+    from tests._util import run_node_json
+    js = Path(__file__).parent.parent / 'static/js/all-games-controller.js'
+    cases = ['Nintendo Co., Ltd.', 'Foo299, Ltd, Bar Games', 'Foo, Bar',
+             'Majesco (licensed from Konami, Disney), Inc', 'Sega']
+    script = """
+const fs = require('fs');
+const src = fs.readFileSync(%s, 'utf8');
+const start = src.indexOf('const COMPANY_SUFFIX');
+const end = src.indexOf('const isMulti');
+const firstCompany = new Function(src.slice(start, end) + '; return firstCompany;')();
+console.log(JSON.stringify(%s.map(firstCompany)));
+""" % (json.dumps(str(js)), json.dumps(cases))
+    assert run_node_json(script) == [
+        'Nintendo Co., Ltd.', 'Foo299, Ltd', 'Foo',
+        'Majesco (licensed from Konami, Disney), Inc', 'Sega']

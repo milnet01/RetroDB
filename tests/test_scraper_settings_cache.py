@@ -93,23 +93,30 @@ class TestInvalidation:
         sm.invalidate_scraper_settings_cache()
         assert sm.load_scraper_settings()['priority'] == ['rawg', 'mobygames']
 
-    def test_both_writers_invalidate(self):
-        """Every `atomic_write_json` of the settings file is followed by an
-        invalidation. A new writer added without one reintroduces the stale
-        window, and it would not fail any behavioural test that does not
-        happen to exercise that particular route."""
+    def test_saving_settings_shows_the_new_order_at_once(
+            self, settings_file, admin_test_client, monkeypatch):
+        """The settings route writes the file and the very next read sees it,
+        not the snapshot cached before the save."""
         import routes.scraper as routes_scraper
-        from tests._util import read_module_source
+        monkeypatch.setattr(routes_scraper, 'SCRAPER_SETTINGS_FILE', str(settings_file))
+        client, csrf = admin_test_client()
+        assert sm.load_scraper_settings()['priority'] == ['igdb', 'tgdb', 'mobygames']
+        reply = client.post('/api/scraper-settings', headers={'X-CSRF-Token': csrf},
+                            json={'priority': ['rawg', 'igdb', 'mobygames']})
+        assert reply.status_code == 200, reply.get_json()
+        assert sm.load_scraper_settings()['priority'] == ['rawg', 'igdb', 'mobygames']
 
-        source = read_module_source(routes_scraper)
-        writes = source.count('atomic_write_json(SCRAPER_SETTINGS_FILE')
-        invalidations = source.count('invalidate_scraper_settings_cache()')
-        assert writes == 2, f'expected 2 settings writers, found {writes}'
-        # One call per writer, plus the import line is not a call.
-        assert invalidations == writes, (
-            f'{writes} writers but {invalidations} invalidations — '
-            'every write of scraper_settings.json must bust the cache'
-        )
+    def test_saving_api_keys_shows_the_new_key_at_once(
+            self, settings_file, admin_test_client, monkeypatch):
+        """The API-keys route does the same: no stale key for the cache's TTL."""
+        import routes.scraper as routes_scraper
+        monkeypatch.setattr(routes_scraper, 'SCRAPER_SETTINGS_FILE', str(settings_file))
+        client, csrf = admin_test_client()
+        assert sm.load_scraper_settings()['api_keys']['tgdb'] == 'REAL-KEY-1234'
+        reply = client.post('/api/scraper-api-keys', headers={'X-CSRF-Token': csrf},
+                            json={'tgdb': 'NEW-KEY-5678'})
+        assert reply.status_code == 200, reply.get_json()
+        assert sm.load_scraper_settings()['api_keys']['tgdb'] == 'NEW-KEY-5678'
 
 
 class TestOlderSavedOrder:

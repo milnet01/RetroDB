@@ -54,4 +54,7 @@ def test_profile_shows_the_steam_boxes(monkeypatch):
     # Only a mask of the stored key reaches the page (PASS-59-295).
     assert key['type'] == 'password' and key['value'] == '***RKEY'
     assert soup.select_one('#userSteamId')['value'] == '76561198012345678'
-    assert "document.getElementById('userSteamApiKey')" in str(soup)
+    # The save button posts each box's own value under the key the route reads.
+    script = ' '.join(str(s) for s in soup.find_all('script'))
+    assert "steam_api_key: document.getElementById('userSteamApiKey').value" in script
+    assert "steam_id: document.getElementById('userSteamId').value" in script
