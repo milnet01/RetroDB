@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=730 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=731 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10724,6 +10724,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Let people type a game's play times themselves in the edit window, and show that they were entered by hand.
   Kind: feature.
   Source: user-report-2026-12-14.
+
+- 📋 [PASS-59-731] **Help's security tips describe the first sign-in as it really is (docs, LOW).**
+  templates/help.html, the "Change the default password" tip in the security list, says the default admin password (admin) should be changed on first login. The setup wizard (app.py setup route) sets the admin name and password, and admin/admin exists only until it is finished (services/database_init.py). README.md was corrected in Batch 34. Reword the tip in help.html and all 20 locale manuals.
+  **Layman:** Help stops telling everyone to change an admin password that the setup wizard has usually already replaced.
+  Kind: doc-fix.
+  Source: Batch 34 session, 2026-12-14.
 
 ## 4.0.x — Fixes and new features for the web version
 
