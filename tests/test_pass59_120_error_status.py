@@ -64,6 +64,10 @@ def test_failure_answers_with_an_error_status(admin_test_client, label, method, 
     data = resp.get_json()
     assert isinstance(data, dict) and isinstance(data.get('error'), str), label
     assert (resp.status_code, data['success']) == (status, False), label
+    if status == 404:
+        # app.py answers any unknown /api path with the generic "Not found", so a
+        # removed route would still give 404: the route's own reply must be specific.
+        assert data['error'] != 'Not found', label
 
 
 def test_login_without_a_password_is_a_401_that_asks_for_one(admin_row, admin_test_client):
@@ -75,10 +79,45 @@ def test_login_without_a_password_is_a_401_that_asks_for_one(admin_row, admin_te
         (401, False, True)
 
 
-def test_deleting_your_own_account_is_a_403(admin_row, admin_test_client):
+def _user_exists(user_id):
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    try:
+        return conn.execute('SELECT 1 FROM users WHERE id = ?', (user_id,)).fetchone() is not None
+    finally:
+        conn.close()
+
+
+@pytest.fixture
+def second_admin(admin_row):
+    """A second active admin, so the last-admin guard cannot be what refuses."""
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute("INSERT INTO users (id, username, password_hash, role, is_active) "
+                 "VALUES (987001, 'p59469-admin2', 'x', 'admin', 1)")
+    conn.commit()
+    conn.close()
+    yield 987001
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute('DELETE FROM users WHERE id = 987001')
+    conn.commit()
+    conn.close()
+
+
+def test_deleting_your_own_account_is_a_403(admin_row, second_admin, admin_test_client):
+    """Two admins exist, so only the own-account guard can refuse (its text is checked)."""
     client, csrf = admin_test_client()
     resp = client.post('/api/users/1/delete', headers={'X-CSRF-Token': csrf})
-    assert (resp.status_code, resp.get_json()['success']) == (403, False)
+    data = resp.get_json()
+    assert (resp.status_code, data['success'], data['error']) == \
+        (403, False, 'Cannot delete your own account')
+    assert _user_exists(1)
+
+
+def test_deleting_another_admin_works_when_two_exist(admin_row, second_admin, admin_test_client):
+    """Control: the same setup, a different target, is allowed."""
+    client, csrf = admin_test_client()
+    resp = client.post(f'/api/users/{second_admin}/delete', headers={'X-CSRF-Token': csrf})
+    assert (resp.status_code, resp.get_json()['success']) == (200, True)
+    assert not _user_exists(second_admin)
 
 
 def test_hltb_no_match_is_a_404(admin_test_client, monkeypatch):

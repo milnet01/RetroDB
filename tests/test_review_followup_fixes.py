@@ -113,13 +113,23 @@ def test_non_object_json_body_is_400(admin_test_client, method, url, body):
     assert resp.status_code == 400, resp.get_data(as_text=True)[:300]
 
 
-@pytest.mark.parametrize('method,url,body', [
-    ('post', '/api/update-system-type', {'system_id': 999999999, 'system_type': None}),
-    ('post', '/api/dropdown-options/region', {'value': None}),
-    ('post', '/api/controllers', {'name': None, 'manufacturer': None}),
-    ('put', '/api/controllers/999999999', {'name': 'x', 'description': None, 'button_layout': None}),
+@pytest.mark.parametrize('method,url,body,status,error', [
+    ('post', '/api/update-system-type', {'system_id': 999999999, 'system_type': None}, 200, None),
+    ('post', '/api/dropdown-options/region', {'value': None}, 400, 'Value is required'),
+    ('post', '/api/controllers', {'name': None, 'manufacturer': None}, 400,
+     'Controller name is required'),
+    ('put', '/api/controllers/999999999',
+     {'name': 'x', 'description': None, 'button_layout': None}, 404, 'Controller not found'),
 ])
-def test_null_string_field_is_not_500(admin_test_client, method, url, body):
+def test_null_string_field_is_handled_not_500(admin_test_client, method, url, body, status,
+                                              error):
+    """A null text field gets the route's own answer: its status and, for a
+    refusal, its error text (a renamed or blocked route would answer 404/405)."""
     client, csrf = admin_test_client()
     resp = getattr(client, method)(url, json=body, headers={'X-CSRF-Token': csrf})
-    assert resp.status_code != 500, resp.get_data(as_text=True)[:300]
+    text = resp.get_data(as_text=True)[:300]
+    assert resp.status_code == status, text
+    data = resp.get_json()
+    assert data['success'] is (error is None), text
+    if error:
+        assert data['error'] == error, text

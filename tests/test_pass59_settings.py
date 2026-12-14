@@ -113,8 +113,13 @@ def test_setup_wizard_reports_a_failed_save(monkeypatch, tmp_path):
     client = app_module.app.test_client()
     with client.session_transaction() as sess:
         sess['_csrf_token'] = 'tok'
-    resp = client.post('/api/setup', json={'license_accepted': True},
+    resp = client.post('/api/setup', json={'license_accepted': True,
+                             'admin_username': 'p59469admin',
+                             'admin_password': 'a-long-enough-password'},
                        headers={'X-CSRF-Token': 'tok'})
     body = resp.get_json()
-    assert resp.status_code >= 400, body
+    # The save is the step that fails: an earlier refusal (setup done, missing
+    # admin, short password) would carry another text.
     assert body['success'] is False
+    assert resp.status_code == 500, body
+    assert body['error'].startswith('Could not save your settings'), body

@@ -106,6 +106,7 @@ class TestAuthGuards:
         '/api/hltb/pending',
         '/api/maintenance/alt-titles-backfill/status',
         '/api/maintenance/ss-region-repair/status',
+        '/api/mame-names/status',
         '/api/maintenance/rawg-covers/preview',
         '/api/maintenance/file-regions/preview',
         '/api/maintenance/labels/preview',
@@ -167,6 +168,8 @@ class TestAuthGuards:
         '/api/game/1/ai-fill',
         '/api/maintenance/alt-titles-backfill/start',
         '/api/maintenance/ss-region-repair/start',
+        '/api/mame-names/start',
+        '/api/mame-names/cancel',
         '/api/maintenance/rawg-covers/clear',
         '/api/maintenance/file-regions/fix',
         '/api/maintenance/labels/fix',
@@ -196,6 +199,13 @@ class TestAuthGuards:
             assert '/setup' in resp.headers.get('Location', '')
         else:
             assert resp.status_code == 200
+
+    def test_login_page_renders_once_setup_is_done(self, app_client, setup_complete):
+        """Control for the test above: with setup done there is no /setup way
+        out, so a login page that fails to render cannot pass."""
+        resp = app_client.get('/login', follow_redirects=False)
+        assert resp.status_code == 200
+        assert 'name="password"' in resp.get_data(as_text=True)
 
 
 class TestHLTBSearchAuth:

@@ -55,6 +55,10 @@ def test_failure_answers_with_an_error_status(admin_test_client, label, method, 
     data = resp.get_json()
     assert isinstance(data, dict) and isinstance(data.get('error'), str), label
     assert (resp.status_code, data['success']) == (status, False), label
+    if status == 404:
+        # app.py answers any unknown /api path with the generic "Not found", so a
+        # removed route would still give 404: the route's own reply must be specific.
+        assert data['error'] != 'Not found', label
 
 
 def test_systems_list_failure_is_a_500(admin_test_client, monkeypatch):

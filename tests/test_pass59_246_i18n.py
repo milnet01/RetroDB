@@ -33,19 +33,23 @@ def test_app_replies_are_wrapped():
     for text in ('Not found', 'Internal server error', 'Job not found or already handled',
                  'Invalid or missing CSRF token', 'No games in library',
                  'Setup has already been completed'):
-        assert f"'{text}'" not in src.replace(f"_('{text}'", ''), text
+        stripped = src.replace(f"_('{text}'", '').replace(f'_("{text}"', '')
+        assert f"'{text}'" not in stripped, text
+        assert f'"{text}"' not in stripped, text
     assert 'bulk scrape was interrupted' not in src.replace(
         "_('%(system)s bulk scrape was interrupted", '')
 
 
-def test_setup_refuses_a_second_run_in_words_not_a_crash(app_client, monkeypatch):
+def test_setup_refuses_a_second_run_in_words_not_a_crash(admin_test_client):
     """A local `import ... as _` later in the function made `_` local, so
-    this reply raised UnboundLocalError (caught by ruff F823)."""
-    import app as app_module
-    monkeypatch.setattr(app_module.settings_manager, 'load_settings',
-                        lambda: {'setup_completed': True})
-    resp = app_client.post('/api/setup', json={})
+    this reply raised UnboundLocalError (caught by ruff F823).
+
+    The request carries a valid CSRF token, so the 403 is the setup refusal and
+    not the CSRF one; the error text tells them apart."""
+    client, csrf = admin_test_client()   # load_settings says setup_completed
+    resp = client.post('/api/setup', json={}, headers={'X-CSRF-Token': csrf})
     assert resp.status_code == 403, resp.status_code
+    assert resp.get_json() == {'success': False, 'error': 'Setup has already been completed'}
 
 
 def test_library_card_text_is_wrapped():

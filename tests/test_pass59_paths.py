@@ -96,6 +96,7 @@ def test_reports_rename_rom_is_jailed(admin_client, game_outside_root):
                              json={'game_id': game_id, 'new_name': 'Renamed (USA).zip'},
                              headers=HEADERS)
     assert resp.status_code == 400
+    assert resp.get_json()['error'] == 'Destination is outside the configured ROM root'
     assert rom.exists()
 
 
@@ -104,6 +105,7 @@ def test_reports_rename_to_scraped_is_jailed(admin_client, game_outside_root):
     resp = admin_client.post('/api/reports/rename-to-scraped',
                              json={'game_id': game_id}, headers=HEADERS)
     assert resp.status_code == 400
+    assert resp.get_json()['error'] == 'Destination is outside the configured ROM root'
     assert rom.exists()
 
 
@@ -112,6 +114,7 @@ def test_games_media_rename_rom_is_jailed(admin_client, game_outside_root):
     resp = admin_client.post(f'/api/rename-rom/{game_id}',
                              json={'new_filename': 'Renamed (USA).zip'}, headers=HEADERS)
     assert resp.status_code == 400
+    assert resp.get_json()['error'] == 'Destination is outside the configured ROM root'
     assert rom.exists()
 
 
