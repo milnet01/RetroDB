@@ -112,9 +112,9 @@ def test_forced_password_change_answers_api_with_json(monkeypatch, setup_complet
     monkeypatch.setattr('app.get_user_settings', lambda _uid: {})
     client = app_module.app.test_client()
     resp = client.get('/api/games')
-    assert resp.status_code >= 400
+    assert resp.status_code == 403
     body = resp.get_json()
-    assert body is not None and body['success'] is False
+    assert body == {'success': False, 'error': 'Password change required'}
 
 
 def test_forced_password_change_still_renders_the_form_for_pages(monkeypatch, setup_complete):

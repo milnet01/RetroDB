@@ -24,6 +24,15 @@ import pytest
 from tests._util import REPO_ROOT as _REPO_ROOT, read_module_source, read_source
 
 
+@pytest.fixture(autouse=True)
+def _fresh_login_attempts(monkeypatch):
+    """The login limiter counts failures per address and conftest resets only
+    the flask limiter, so wrong guesses from earlier tests piled up for
+    127.0.0.1 and would turn a later test's answer into a 429."""
+    import services.security as sec
+    monkeypatch.setattr(sec, '_login_attempts', {})
+
+
 # =============================================================================
 # 24.1 — password required for all roles
 # =============================================================================
@@ -31,46 +40,46 @@ from tests._util import REPO_ROOT as _REPO_ROOT, read_module_source, read_source
 class TestPasswordRequiredForAllRoles:
     """api_login must verify password for editor/viewer too, not just admin."""
 
-    def test_null_password_hash_rejects_login(self):
+    def test_null_password_hash_rejects_login(self, anon_client, monkeypatch):
         """An account created before Pass 24 with password_hash=NULL is
-        dormant — login refuses until an admin sets a password."""
-        from routes import auth as auth_mod
-        # Read the module source to assert the rejection branch exists.
-        # (Full integration test would need to seed such a user; this
-        # code-path pin protects against regressions that re-introduce
-        # the passwordless branch.)
-        src = read_module_source(auth_mod)
-        assert "This account has no password set" in src
-        # And the prior `if user['role'] == 'admin':` gate is gone.
-        assert "if user['role'] == 'admin':" not in src
+        dormant: login refuses until an admin sets a password. Drive the
+        route with a password check that would say yes to anything, so only
+        the no-hash guard can refuse; the same account with a hash is the
+        control that proves the stub really would let a login through."""
+        import routes.auth as auth_mod
+        account = {'id': 7, 'password_hash': None, 'role': 'viewer', 'session_epoch': 0}
+        monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: account)
+        monkeypatch.setattr(auth_mod, 'verify_password', lambda pw, h: True)
+        monkeypatch.setattr(auth_mod, 'needs_rehash', lambda h: False)
+        monkeypatch.setattr(auth_mod, 'execute', lambda *a, **k: None)
 
-    def test_login_endpoint_rejects_missing_user_id(self, monkeypatch):
-        """ACC-1 behavioural pair: the source-grep above only confirms the
-        rejection string exists. This test calls the real endpoint with
-        an empty body and asserts the auth flow actually runs (no 500,
-        and a friendly error rather than an open-door pass).
+        resp = anon_client.post('/api/login', json={'user_id': 7, 'password': 'anything'})
+        assert resp.status_code == 403, resp.get_data(as_text=True)[:200]
+        body = resp.get_json()
+        assert body['success'] is False
+        assert body['error'] == ('This account has no password set. '
+                                 'Ask an administrator to set one.')
+        with anon_client.session_transaction() as sess:
+            assert 'user_id' not in sess
 
-        The endpoint returns HTTP 200 with `success=False` for refusal
-        modes (the project's `success()` helper wraps every response;
-        4xx status would have to come from CSRF/rate-limit middleware,
-        not the route). So we tighten the test from `< 500` (test-audit
-        c-001 LOW) by *also* asserting the success envelope is False —
-        catching the "200 OK with success=True" open-door regression."""
-        import app as app_module
-        monkeypatch.setitem(app_module.app.config, 'TESTING', True)
-        with app_module.app.test_client() as client:
-            resp = client.post('/api/login', json={})
-            assert resp.status_code < 500, f"server error: {resp.status_code}"
-            # If the status is 200 (the typical envelope path), the JSON
-            # body's `success` must be False. 4xx/429 are also legitimate
-            # refusal modes (CSRF, rate-limit) and don't need to surface
-            # a JSON envelope.
-            if resp.status_code == 200:
-                body = resp.get_json(silent=True) or {}
-                assert body.get('success') is not True, (
-                    f"open-door pass — login returned 200 with success=True "
-                    f"on empty body: {body!r}"
-                )
+        # Control: the same account holding a hash signs in.
+        account['password_hash'] = 'stub-hash'
+        resp = anon_client.post('/api/login', json={'user_id': 7, 'password': 'anything'})
+        assert resp.status_code == 200, resp.get_data(as_text=True)[:200]
+        with anon_client.session_transaction() as sess:
+            assert sess.get('user_id') == 7
+
+    def test_login_endpoint_rejects_missing_user_id(self, anon_client):
+        """An empty login body is refused with the route's own 400, and
+        nobody is signed in. (A broken or deleted route would answer 404 or
+        500; a tripped limiter 429.)"""
+        resp = anon_client.post('/api/login', json={})
+        assert resp.status_code == 400, resp.get_data(as_text=True)[:200]
+        body = resp.get_json()
+        assert body['success'] is False
+        assert body['error'] == 'No user selected'
+        with anon_client.session_transaction() as sess:
+            assert 'user_id' not in sess
 
     @pytest.mark.parametrize('role', ['editor', 'viewer'])
     def test_create_user_stores_a_hash_for_non_admin(self, admin_test_client,
@@ -155,33 +164,22 @@ class TestSessionRotationOnLogin:
             "session.clear() must come before any session[...] = ... assignment"
         )
 
-    def test_login_endpoint_reachable_and_clears_session(self, monkeypatch):
-        """ACC-2 behavioural pair: drive the real endpoint. Pre-seed an
-        attacker-style session value, hit `/api/login` with an obviously-
-        bad payload, and confirm the endpoint runs end-to-end. A regression
-        that makes `session.clear()` unreachable would show up as a 500
-        here, while the AST check above pins the ordering.
-
-        Tighten the previous `< 500` boundary by also asserting the JSON
-        envelope's `success` is False for the 200 path — catches the
-        "200 OK with success=True" open-door regression (test-audit
-        c-001 LOW)."""
-        import app as app_module
-        monkeypatch.setitem(app_module.app.config, 'TESTING', True)
-        with app_module.app.test_client() as client:
-            with client.session_transaction() as sess:
-                sess['leftover_pre_login'] = 'attacker-planted'
-            resp = client.post('/api/login', json={'user_id': 999999, 'password': 'x'})
-            assert resp.status_code < 500, f"server error: {resp.status_code}"
-            if resp.status_code == 200:
-                body = resp.get_json(silent=True) or {}
-                assert body.get('success') is not True, (
-                    f"open-door pass — login returned 200 with success=True "
-                    f"for non-existent user 999999: {body!r}"
-                )
-            # A refused login does not reach session.clear(); it must not log in.
-            with client.session_transaction() as sess:
-                assert 'user_id' not in sess
+    def test_login_unknown_user_is_refused_and_signs_nobody_in(self, anon_client, monkeypatch):
+        """A login for a user that does not exist gets the route's own 404
+        'User not found' and the planted pre-login value is not turned into a
+        session. (The lookup is stubbed so the answer does not depend on the
+        shared test database.)"""
+        import routes.auth as auth_mod
+        monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: None)
+        with anon_client.session_transaction() as sess:
+            sess['leftover_pre_login'] = 'attacker-planted'
+        resp = anon_client.post('/api/login', json={'user_id': 999999, 'password': 'x'})
+        assert resp.status_code == 404, resp.get_data(as_text=True)[:200]
+        body = resp.get_json()
+        assert body['success'] is False
+        assert body['error'] == 'User not found'
+        with anon_client.session_transaction() as sess:
+            assert 'user_id' not in sess
 
     def test_successful_login_discards_planted_session_key(self, anon_client, monkeypatch):
         """The refused-login test above cannot reach session.clear(). Drive a
@@ -227,13 +225,86 @@ class TestForcePasswordChangeMiddleware:
 # =============================================================================
 
 class TestPasswordPolicyAndRateLimit:
-    def test_min_length_raised_to_12(self):
-        from routes import auth as auth_mod
-        src = read_module_source(auth_mod)
-        # Both api_change_password and api_force_change_password now check 12.
-        assert src.count("Password must be at least 12 characters") >= 2
-        # And the old 8-char check is gone.
-        assert "Password must be at least 8 characters" not in src
+    LENGTH_MSG = 'Password must be at least 12 characters'
+
+    @staticmethod
+    def _stub_account_db(monkeypatch):
+        import routes.auth as auth_mod
+        monkeypatch.setattr(auth_mod, 'query', lambda *a, **k: None)
+        monkeypatch.setattr(auth_mod, 'execute', lambda *a, **k: 1)
+        return auth_mod
+
+    def test_create_user_needs_12_characters(self, admin_test_client, monkeypatch):
+        self._stub_account_db(monkeypatch)
+        client, csrf = admin_test_client()
+
+        def post(pw):
+            return client.post('/api/users/create', headers={'X-CSRF-Token': csrf},
+                               json={'username': 'len-check', 'role': 'viewer',
+                                     'password': pw})
+        short = post('x' * 11)
+        assert short.status_code == 422
+        assert short.get_json()['error'] == self.LENGTH_MSG
+        assert post('x' * 12).status_code == 200
+
+    def test_admin_reset_needs_12_characters(self, admin_test_client, monkeypatch):
+        """api_update_user: a short new_password is refused before any write;
+        a 12-character one gets as far as the database write (stopped here)."""
+        auth_mod = self._stub_account_db(monkeypatch)
+        monkeypatch.setattr(auth_mod, 'query',
+                            lambda *a, **k: {'id': 5, 'role': 'viewer'})
+
+        class _ReachedWrite(Exception):
+            pass
+
+        def _no_db():
+            raise _ReachedWrite()
+        monkeypatch.setattr(auth_mod, 'get_db_with_context', _no_db)
+        client, csrf = admin_test_client()
+
+        def post(pw):
+            return client.post('/api/users/5/update', headers={'X-CSRF-Token': csrf},
+                               json={'new_password': pw})
+        short = post('x' * 11)
+        assert short.status_code == 422
+        assert short.get_json()['error'] == self.LENGTH_MSG
+        with pytest.raises(_ReachedWrite):
+            post('x' * 12)
+
+    def test_change_password_needs_12_characters(self, admin_test_client, monkeypatch):
+        """api_change_password: 11 characters is a 422; 12 gets past the
+        length check and meets the next one (the current password)."""
+        auth_mod = self._stub_account_db(monkeypatch)
+        monkeypatch.setattr(auth_mod, 'query',
+                            lambda *a, **k: {'password_hash': 'h', 'session_epoch': 0})
+        monkeypatch.setattr(auth_mod, 'verify_password', lambda pw, h: False)
+        client, csrf = admin_test_client()
+
+        def post(pw):
+            return client.post('/api/profile/password',
+                               headers={'X-CSRF-Token': csrf},
+                               json={'current_password': 'old', 'new_password': pw})
+        short = post('x' * 11)
+        assert short.status_code == 422
+        assert short.get_json()['error'] == self.LENGTH_MSG
+        ok_length = post('x' * 12)
+        assert ok_length.status_code == 403
+        assert ok_length.get_json()['error'] == 'Current password is incorrect'
+
+    def test_forced_change_needs_12_characters(self, admin_test_client, monkeypatch):
+        self._stub_account_db(monkeypatch)
+        client, csrf = admin_test_client(
+            user={'id': 1, 'username': 'forced', 'role': 'admin',
+                  'force_password_change': 1})
+
+        def post(pw):
+            return client.post('/api/profile/force-change-password',
+                               headers={'X-CSRF-Token': csrf},
+                               json={'new_password': pw})
+        short = post('x' * 11)
+        assert short.status_code == 422
+        assert short.get_json()['error'] == self.LENGTH_MSG
+        assert post('x' * 12).status_code == 200
 
     # Note: rate-limit functional coverage moved to test_pass41_security.py
     # ::TestPass41_1BChangePasswordBucket — those tests run actual

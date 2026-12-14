@@ -98,31 +98,49 @@ class TestPass41_1BChangePasswordBucket:
     `f"{ip}:cpw:{user_id}"` so it's isolated from /api/login AND per-user
     (user A's failures don't block user B)."""
 
-    def test_change_password_does_not_pass_bare_ip_to_rate_limit(self):
-        # slice_function is AST-based, so a reorder of api_change_password
-        # vs api_force_change_password no longer produces a vacuous empty
-        # slice (prior bug: src[A:B] with A > B returned ""; assertion
-        # 'X not in ""' passed regardless).
-        body = slice_function(read_source('routes/auth.py'), 'api_change_password')
-        assert body, "api_change_password not found in routes/auth.py"
-        # The legacy IP-only call was the bug — a composite bucket key must
-        # be threaded in instead.
-        assert "rate_limit_login(client_ip)" not in body, (
-            "api_change_password must not bucket on bare IP (Pass 41.1.B)"
-        )
-        # The new bucket key must reference the logged-in user.
-        assert "g.user['id']" in body or "user_id" in body
+    @staticmethod
+    def _wrong_guess(client, csrf):
+        return client.post('/api/profile/password', headers={'X-CSRF-Token': csrf},
+                           json={'current_password': 'wrong',
+                                 'new_password': 'a-long-enough-password'})
 
-    def test_record_login_attempt_uses_composite_bucket(self):
-        body = slice_function(read_source('routes/auth.py'), 'api_change_password')
-        assert body, "api_change_password not found in routes/auth.py"
-        # record_login_attempt must use the same composite bucket as
-        # rate_limit_login — otherwise the failure counter goes into the
-        # wrong bucket and the lockout never triggers.
-        assert "record_login_attempt(client_ip" not in body, (
-            "api_change_password must record into the same composite bucket "
-            "(Pass 41.1.B)"
-        )
+    @staticmethod
+    def _stub_wrong_password(monkeypatch):
+        import routes.auth as auth_mod
+        monkeypatch.setattr(auth_mod, 'query',
+                            lambda *a, **k: {'password_hash': 'h', 'session_epoch': 0})
+        monkeypatch.setattr(auth_mod, 'verify_password', lambda pw, h: False)
+
+    def test_change_password_counts_in_its_own_per_user_bucket(
+            self, cleared_login_attempts, admin_test_client, monkeypatch):
+        """Drive the real route: wrong current passwords land in
+        `<ip>:cpw:<user id>`, never in the bare-IP login bucket, and the
+        sixth guess is a 429."""
+        sec = cleared_login_attempts
+        self._stub_wrong_password(monkeypatch)
+        client, csrf = admin_test_client()
+        first = self._wrong_guess(client, csrf)
+        assert first.status_code == 403
+        assert set(sec._login_attempts) == {'127.0.0.1:cpw:1'}
+        for _ in range(sec.MAX_ATTEMPTS - 1):
+            assert self._wrong_guess(client, csrf).status_code == 403
+        locked = self._wrong_guess(client, csrf)
+        assert locked.status_code == 429
+        # The login page's own bucket for the same address is untouched.
+        assert sec.rate_limit_login('127.0.0.1') is True
+
+    def test_change_password_lockout_is_per_user(
+            self, cleared_login_attempts, admin_test_client, monkeypatch):
+        """User 1 locks themselves out; user 2 on the same address is not."""
+        sec = cleared_login_attempts
+        self._stub_wrong_password(monkeypatch)
+        client, csrf = admin_test_client()
+        for _ in range(sec.MAX_ATTEMPTS):
+            self._wrong_guess(client, csrf)
+        assert self._wrong_guess(client, csrf).status_code == 429
+        client2, csrf2 = admin_test_client(
+            user={'id': 2, 'username': 'other', 'role': 'admin'})
+        assert self._wrong_guess(client2, csrf2).status_code == 403
 
     def test_change_password_bucket_isolated_from_login_bucket(self, cleared_login_attempts):
         """Functional smoke: 6 failures into a (ip, user_id) bucket must NOT

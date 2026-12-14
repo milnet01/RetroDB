@@ -95,6 +95,15 @@ class TestPass45_1TrackProgressPermission:
         assert 'csrf' not in err, (
             f"403 came from CSRF, not the permission decorator: {body!r}"
         )
+        assert body['error'] == 'You do not have permission to perform this action'
+
+    def test_same_request_is_not_refused_when_permission_is_held(self, admin_test_client):
+        """Control for the test above: with the permission in place the same
+        request is not answered by the permission gate."""
+        client, csrf = admin_test_client()
+        resp = client.post('/api/game/1/completion', json={'status': 'played'},
+                           headers={'X-CSRF-Token': csrf}, follow_redirects=False)
+        assert resp.status_code != 403, resp.get_data(as_text=True)[:200]
 
     def test_permission_denied_on_page_route_still_redirects(self):
         """Non-/api/* routes keep the existing redirect-to-dashboard
