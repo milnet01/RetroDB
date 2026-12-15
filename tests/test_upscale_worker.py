@@ -6,6 +6,7 @@ helpers that speak the same pipe format, so no model loads here.
 import subprocess
 import sys
 import textwrap
+import threading
 
 import numpy as np
 import pytest
@@ -29,8 +30,8 @@ _FAKE = textwrap.dedent('''
         os._exit(upscale_worker.GPU_HUNG_EXIT)
     if action == 'slow':
         import time
-        for _ in range(5):
-            time.sleep(0.4)
+        for _ in range(3):
+            time.sleep(0.05)
             _send(sys.stdout.buffer, 'wait')
         action = 'ok'
     if action == 'ok':
@@ -90,11 +91,32 @@ def test_a_helper_with_no_upscaler_is_asked_again_later(monkeypatch):
 
 
 def test_a_slow_model_download_is_not_killed_as_a_hang(monkeypatch):
-    """Each 'wait' restarts the call's clock (PASS-59-280)."""
-    monkeypatch.setattr(upscale_worker, 'CALL_TIMEOUT', 1)
+    """Each 'wait' restarts the call's clock (PASS-59-280). The clock is a
+    recording stand-in that never fires, so no real time decides the test."""
+    log = []
+
+    class _Clock:
+        count = 0
+
+        def __init__(self, seconds, action):
+            _Clock.count += 1
+            self.n, self.seconds = _Clock.count, seconds
+
+        def start(self):
+            log.append(('start', self.n, self.seconds))
+
+        def cancel(self):
+            log.append(('cancel', self.n))
+    monkeypatch.setattr(upscale_worker.threading, 'Timer', _Clock)
+    monkeypatch.setattr(upscale_worker, 'CALL_TIMEOUT', 7)
     remote, started = _remote(monkeypatch, 'slow')
     assert (remote.enhance(_IMG)[0] == _IMG * 2).all()
     assert started == [False] and not remote.cpu_only
+    # Three 'wait's: each one cancels the running clock and starts a new one.
+    assert [e for e in log if e[0] == 'start'] == [('start', n, 7) for n in (1, 2, 3, 4)]
+    assert [e[:2] for e in log if e[0] == 'cancel' and e[1] < 4] == [('cancel', 1), ('cancel', 2), ('cancel', 3)]
+    for n in (1, 2, 3):
+        assert log.index(('cancel', n)) < log.index(('start', n + 1, 7))
 
 
 def test_a_helper_whose_gpu_hung_is_followed_by_a_cpu_one(monkeypatch):
@@ -173,8 +195,16 @@ def test_the_helper_exits_to_free_a_hung_gpu():
     proc = subprocess.Popen([sys.executable, '-c', script], stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, cwd=_ROOT)
     upscale_worker._send(proc.stdin, 'work', _IMG)
-    assert proc.stdout.read() == b''
-    assert proc.wait(timeout=10) == upscale_worker.GPU_HUNG_EXIT
+    # stdin stays open and IDLE_SECONDS is 120: a helper that carried on would
+    # keep stdout open, so a timer kills it and the read ends with a failure.
+    guard = threading.Timer(15, proc.kill)
+    guard.start()
+    try:
+        assert proc.stdout.read() == b''
+        assert proc.wait(timeout=10) == upscale_worker.GPU_HUNG_EXIT
+    finally:
+        guard.cancel()
+        proc.kill()
 
 
 def test_the_helper_says_it_is_still_working_during_a_download():

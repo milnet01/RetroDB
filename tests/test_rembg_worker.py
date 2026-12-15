@@ -104,7 +104,7 @@ def test_the_museum_never_loads_rembg_itself(monkeypatch):
     assert 'rembg' not in sys.modules
 
 
-def test_the_real_helper_falls_back_to_cpu_then_exits_when_idle():
+def test_the_real_helper_falls_back_to_cpu_then_exits_when_its_input_closes():
     """child_main with a stand-in rembg whose GPU session fails at run time."""
     script = textwrap.dedent('''
         import sys, types
@@ -120,7 +120,7 @@ def test_the_real_helper_falls_back_to_cpu_then_exits_when_idle():
         fake.new_session, fake.remove = new_session, remove
         sys.modules['rembg'] = fake
         from services import rembg_worker, upscale_worker
-        upscale_worker.IDLE_SECONDS = 1
+        upscale_worker.IDLE_SECONDS = 60
         upscale_worker._log_to_file = lambda *_a: None
         rembg_worker._model_missing = lambda: False
         rembg_worker._providers = lambda cpu: ['CPUExecutionProvider'] if cpu else ['ROCMExecutionProvider']
@@ -135,6 +135,7 @@ def test_the_real_helper_falls_back_to_cpu_then_exits_when_idle():
     upscale_worker._send(proc.stdin, 'work', np.frombuffer(_PNG, dtype=np.uint8))
     kind, out, _ = upscale_worker._recv(proc.stdout)
     assert out.tobytes() == b'cut:' + _PNG + b'2'                     # CPU session kept
+    proc.stdin.close()      # the server letting go ends the helper at once
     assert proc.wait(timeout=10) == 0
 
 
@@ -164,7 +165,7 @@ def test_a_file_that_is_not_a_picture_keeps_the_gpu():
         fake.new_session, fake.remove = new_session, remove
         sys.modules['rembg'] = fake
         from services import rembg_worker, upscale_worker
-        upscale_worker.IDLE_SECONDS = 1
+        upscale_worker.IDLE_SECONDS = 60
         upscale_worker._log_to_file = lambda *_a: None
         rembg_worker._model_missing = lambda: False
         rembg_worker._providers = lambda cpu: ['CPUExecutionProvider'] if cpu else ['ROCMExecutionProvider']
@@ -179,6 +180,7 @@ def test_a_file_that_is_not_a_picture_keeps_the_gpu():
     upscale_worker._send(proc.stdin, 'work', np.frombuffer(_PNG, dtype=np.uint8))
     kind, out, _ = upscale_worker._recv(proc.stdout)
     assert kind == 'ok' and out.tobytes() == b"cut:[['ROCMExecutionProvider']]"
+    proc.stdin.close()      # the server letting go ends the helper at once
     assert proc.wait(timeout=10) == 0
 
 

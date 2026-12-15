@@ -45,6 +45,7 @@ def test_one_game_raising_does_not_end_the_region_repair(library, monkeypatch): 
 # --- B. The bulk-scrape queue ----------------------------------------------------
 
 import threading  # noqa: E402
+import time  # noqa: E402
 from unittest.mock import patch  # noqa: E402
 
 import pytest  # noqa: E402
@@ -354,8 +355,10 @@ def test_a_second_swap_waits_for_the_first_to_finish(bulk, second):
         swap = threading.Thread(target=job.swap_with_running, args=(first,))
         try:
             swap.start()
-            while not job.cancelled:
+            stop_at = time.monotonic() + 10
+            while not job.cancelled and time.monotonic() < stop_at:
                 threading.Event().wait(0.01)
+            assert job.cancelled, 'the swap never cancelled the running job'
             replies = []
             act = (lambda: job.swap_with_running(other)) if second == 'swap' \
                 else job.demote_running

@@ -122,11 +122,14 @@ def test_waiting_jobs_are_listed_in_order_and_once(jobs, admin_test_client):
 
 
 def test_cancel_takes_a_waiting_job_out(jobs, admin_test_client):
+    from services.jobs import ra_queue
     state, started = jobs
     client, csrf = admin_test_client()
     state['sync'] = _busy()
     headers = {'X-CSRF-Token': csrf}
     queued = client.post(f'/api/refresh-retroachievements/{SYSTEM_ID}', headers=headers).get_json()
+    watcher = ra_queue._thread
+    assert watcher is not None
 
     reply = client.post(f'/api/ra-queue/{queued["queue_id"]}/cancel', headers=headers)
     assert reply.status_code == 200 and reply.get_json()['queue'] == []
@@ -135,7 +138,9 @@ def test_cancel_takes_a_waiting_job_out(jobs, admin_test_client):
     assert gone.status_code == 404
 
     state['sync'] = _idle()
-    time.sleep(0.5)  # a few watcher ticks (POLL_SECONDS is patched down)
+    watcher.join(5)  # it ends on its next tick, the queue being empty
+    assert not watcher.is_alive()
+    assert ra_queue.start_next() is None
     assert started == []
 
 
@@ -157,10 +162,12 @@ def test_a_sync_waits_for_a_refresh_and_runs_as_its_owner(jobs):
     assert ra_queue.start_next() is None and started == []
 
     state['refresh'] = _idle()
-    assert ra_queue.start_next()['kind'] == 'sync'
+    # The watcher may start it first; either way it starts exactly once.
+    assert _wait_for(lambda: started), 'the waiting sync never started'
+    assert len(started) == 1
     kind, args, kwargs = started[0]
     assert (kind, args[0], kwargs['user_id']) == ('sync', SYSTEM_ID, 7)
-    assert ra_queue.items() == []
+    assert _wait_for(lambda: ra_queue.items() == [])
 
 
 def test_lost_race_for_the_account_waits_again(jobs, monkeypatch):

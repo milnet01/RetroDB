@@ -365,14 +365,32 @@ FAKE_APP = textwrap.dedent('''
         def log_message(self, *a):
             pass
 
-    HTTPServer(('127.0.0.1', int(sys.argv[1])), H).serve_forever()
+    class Server(HTTPServer):
+        allow_reuse_port = True      # the test holds the port until it ends
+
+    Server(('127.0.0.1', int(sys.argv[1])), H).serve_forever()
 ''')
 
 
-def _free_port():
-    with socket.socket() as s:
-        s.bind(('127.0.0.1', 0))
-        return s.getsockname()[1]
+def _reserve_port():
+    """A port nobody else can take: bound (not listening) with SO_REUSEPORT
+    and kept open, so only a server that also sets it (FAKE_APP) can bind
+    it. Closing the socket frees it, so a stranger could grab it between
+    the choice and the fake app's bind."""
+    s = socket.socket()
+    s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+    s.bind(('127.0.0.1', 0))
+    return s, s.getsockname()[1]
+
+
+def test_a_reserved_port_cannot_be_taken_by_a_stranger():
+    held, port = _reserve_port()
+    try:
+        with socket.socket() as stranger:
+            with pytest.raises(OSError):
+                stranger.bind(('127.0.0.1', port))
+    finally:
+        held.close()
 
 
 def _dead_pid():
@@ -425,7 +443,7 @@ def fake_install(tmp_path, monkeypatch):
     monkeypatch.setattr(updater_apply, 'spawn_detached', spawn)
     monkeypatch.setattr(updater_apply, 'HEALTH_WAIT', 20)
     monkeypatch.setattr(updater_apply, 'EXIT_WAIT', 5)
-    port = _free_port()
+    held_port, port = _reserve_port()
     plan = {
         'plan_version': 1, 'kind': 'source', 'from_version': '1.0.0', 'to_version': '2.0.0',
         'install_dir': str(install), 'staging_root': str(staging_root), 'staging_dir': str(tree),
@@ -437,6 +455,7 @@ def fake_install(tmp_path, monkeypatch):
         'log_path': str(tmp_path / 'update.log'),
     }
     yield install, tree, plan, db
+    held_port.close()
     for p in procs:
         if p.poll() is None:
             p.kill()

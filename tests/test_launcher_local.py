@@ -163,10 +163,15 @@ def test_inv15_sigterm_sent_at_most_once(local_launcher, tmp_path):
     assert ready.exists(), 'stub child never installed its handler'
 
     first = threading.Thread(
-        target=local_launcher.kill, args=('inv15',), kwargs={'timeout_s': 2.0})
+        target=local_launcher.kill, args=('inv15',), kwargs={'timeout_s': 1.0})
     first.start()
-    time.sleep(0.5)                      # inside the first call's grace
-    status = local_launcher.kill('inv15', timeout_s=2.0)
+    # The child writes its marker when SIGTERM lands: the first call is then
+    # certainly inside its grace, however slow the machine is.
+    deadline = time.time() + _WAIT_S
+    while not hits.exists() and time.time() < deadline:
+        time.sleep(0.01)
+    assert hits.exists(), 'the first kill never delivered SIGTERM'
+    status = local_launcher.kill('inv15', timeout_s=1.0)
     first.join(timeout=_WAIT_S)
 
     assert status.state == 'exited'
