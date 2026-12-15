@@ -102,14 +102,14 @@ RetroDB follows the conventions documented in [docs/RETRODB_DESIGN_STANDARDS.md]
 
 ### Automated tests
 
-RetroDB has a pytest suite under `tests/`. Install the test tools first (`python3 -m pip install pytest pytest-xdist pytest-randomly beautifulsoup4`), then:
+RetroDB has a pytest suite under `tests/`. Install the app's requirements and the test tools first (`python3 -m pip install -r requirements.txt pytest pytest-xdist pytest-randomly beautifulsoup4`); without `sigstore` from `requirements.txt` the updater's signature tests are skipped. Then:
 
 ```bash
 python3 -m pytest                # run the full suite
 python3 -m pytest tests/test_game_utils.py -v   # one file, verbose
 ```
 
-Most tests are unit-level; a handful (DB backup, migrations, image pipeline, observability) run as integration tests. The full suite finishes in well under a minute on a developer laptop.
+Most tests are unit-level; a handful (DB backup, migrations, image pipeline, observability) run as integration tests. The full suite takes about two minutes on a developer machine.
 
 Every push and PR runs the suite on CI (`.github/workflows/ci.yml`) along with:
 
