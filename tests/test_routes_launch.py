@@ -93,7 +93,18 @@ class TestLaunchEndpointBehavior:
         fake_ctx = MagicMock(
             token='tok-1', argv=['/usr/bin/foo', '/x'],
             game_id=1, emulator_id=1, binary=Path('/usr/bin/foo'),
+            is_player=False,
         )
+        # Nothing past the launcher may touch the shared database, queue a
+        # download or write an emulator settings file.
+        launcher.settings_written = []
+        monkeypatch.setattr('routes.launch.launches_on_player', lambda gid: False)
+        monkeypatch.setattr('routes.launch.apply_for_launch',
+                            lambda gid: launcher.settings_written.append(('settings', gid)))
+        monkeypatch.setattr('routes.launch.ra_standalone.apply_for_launch',
+                            lambda gid: launcher.settings_written.append(('ra', gid)))
+        monkeypatch.setattr('routes.launch._queue_shaders_if_needed',
+                            lambda gid: pytest.fail('queued a shader download'))
 
         monkeypatch.setattr('routes.launch.get_launcher', lambda: launcher)
         monkeypatch.setattr('routes.launch.resolve_launch_context', lambda gid: fake_ctx)
@@ -106,6 +117,7 @@ class TestLaunchEndpointBehavior:
         body = rv.get_json()
         assert body['success'] is True
         assert body['data']['token'] == 'tok-1'
+        assert launcher.settings_written == [('settings', 1), ('ra', 1)]
 
     def test_404_when_resolver_says_game_missing(self, player_client, monkeypatch):
         from services.launcher.base import LaunchResolutionError
@@ -199,7 +211,10 @@ class TestLaunchArgsOverrideNeedsManageSettings:
             self, app_module, monkeypatch, seeded_game, role, shown):
         game_id, _stored = seeded_game
         client = _make_authed_client(app_module, monkeypatch, role)
-        page = client.get(f'/game/{game_id}').get_data(as_text=True)
+        rv = client.get(f'/game/{game_id}')
+        assert rv.status_code == 200
+        page = rv.get_data(as_text=True)
+        assert 'name="edit_title"' in page, 'the edit form is not on the page'
         assert ('name="edit_launch_args_override"' in page) is shown
 
 

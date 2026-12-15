@@ -54,8 +54,10 @@ def test_unknown_serial_or_status_gives_none(compat_db):
 
 
 def test_server_error_file_gives_nothing(compat_db):
-    compat_db({}, return_code=-2)
+    # The file holds a real-looking result, so only return_code can refuse it.
+    compat_db({'BLUS30443': {'status': 'Playable'}}, return_code=-2)
     assert not rpcs3_compat.available()
+    assert rpcs3_compat.status_for_serial('BLUS-30443') is None
 
 
 def test_no_rpcs3_list_gives_nothing(tmp_path, monkeypatch):
@@ -114,8 +116,12 @@ def test_status_carries_its_label_and_hover_text(compat_db):
 def test_status_labels_are_written_once():
     from pathlib import Path
     root = Path(__file__).resolve().parent.parent
+    texts = [t for s in rpcs3_compat.STATUSES for t in rpcs3_compat._status_text(s)]
+    assert len(texts) == 2 * len(rpcs3_compat.STATUSES)
     for rel in ('templates/game_detail.html', 'static/js/game-modals.js'):
-        assert 'or crashes the emulator' not in (root / rel).read_text(), rel
+        source = (root / rel).read_text()
+        for text in texts:
+            assert text not in source, (rel, text)
 
 
 def test_game_page_and_quick_view_show_the_server_text(monkeypatch, admin_test_client):

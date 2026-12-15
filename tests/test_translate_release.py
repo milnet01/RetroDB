@@ -252,6 +252,15 @@ def test_the_key_never_appears_in_output(repo, monkeypatch, capsys):
     assert 'secret-key' not in capsys.readouterr().out
 
 
+def test_the_key_never_appears_when_the_request_itself_fails(repo, monkeypatch, capsys):
+    def boom(*a, **k):
+        raise tr.requests.RequestException('failed with key secret-key')
+    monkeypatch.setattr(tr.requests, 'post', boom)
+    assert tr._ask_claude('s', {'0': 'x'}, 'secret-key') == {}
+    out = capsys.readouterr().out
+    assert 'Claude did not answer' in out and 'secret-key' not in out
+
+
 def test_claudes_reply_is_read_past_thinking_and_code_fences(monkeypatch):
     class Reply:
         status_code = 200
