@@ -433,23 +433,25 @@ class TestPass41_4AEsdeScreenshotAppend:
     UPDATE. Pass 41.4.A handles screenshots before the loop, copying the
     DB value unconditionally after a file-existence filter."""
 
-    def test_screenshot_field_excluded_from_guarded_loop(self):
-        """The 'and not metadata.get(field)' guard loop must no longer
-        include `screenshots` — that's the whole point of the fix."""
-        import re as _re
-        body = read_source('scraper/hybrid_scraper.py')
-        # The guarded loop iterates a literal list; screenshots was a
-        # member previously. Find the relevant loop body and assert
-        # 'screenshots' is no longer in the iteration list.
-        guarded_loops = _re.findall(
-            r"for field in \[([^\]]+)\]:\s*\n[^}]*?and not metadata\.get",
-            body,
-        )
-        for loop in guarded_loops:
-            assert "'screenshots'" not in loop, (
-                "screenshots still iterated in guarded `not metadata.get` "
-                "loop — appended ES-DE screenshots will be dropped (Pass 41.4.A)"
-            )
+    def test_esde_screenshots_append_to_existing_list(self, monkeypatch):
+        """Behaviour, not source text: ES-DE screenshots copied now are
+        appended to the kept list in metadata, so the final UPDATE sees them
+        (Pass 41.4.A). The old regex found no loop in the source at all."""
+        from collections import defaultdict
+        from scraper import hybrid_scraper as hs
+        import scraper.scrape_esde as esde
+
+        monkeypatch.setattr(
+            esde, 'copy_esde_media',
+            lambda *a, **kw: {'screenshots': ['new1.jpg', 'new2.jpg']})
+        metadata = defaultdict(lambda: None)
+        metadata['screenshots'] = 'old.jpg'
+        metadata['genre'] = 'Action'
+        result = {'filled_fields': []}
+        hs._merge_esde(metadata, {}, result, 1, 'nes',
+                       force_overwrite=False, fill_only=True)
+        assert metadata['screenshots'] == 'old.jpg,new1.jpg,new2.jpg'
+        assert 'screenshots +2 (ES-DE)' in result['filled_fields']
 
 
 # -----------------------------------------------------------------------------
@@ -625,10 +627,8 @@ class TestPass41_5BIgdbTokenRefreshOn401:
         monkeypatch.setattr(igdb, '_get_igdb_credentials',
                             lambda: ('CID', 'CS'))
 
-        try:
+        with pytest.raises(RuntimeError, match='HTTP 500'):
             igdb.igdb_request('games', 'fields name;', 'TOKEN')
-        except RuntimeError:
-            pass
         # Single call — no token refresh attempted.
         assert len(call_log) == 1
         # Cache untouched.

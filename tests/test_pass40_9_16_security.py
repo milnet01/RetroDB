@@ -381,8 +381,10 @@ class TestPass40_15DownloadImageAtomic:
             status_code = 200
             headers = {'Content-Length': '12'}
 
+            PNG = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82'  # a real 1x1 PNG: text is refused (A08#1)
+
             def iter_content(self, chunk_size):
-                yield b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82'  # a real 1x1 PNG: text is refused (A08#1)
+                yield self.PNG
 
             def __enter__(self):
                 return self
@@ -399,7 +401,7 @@ class TestPass40_15DownloadImageAtomic:
         dest = tmp_path / 'sub' / 'image.png'
         ok = mod.download_image('http://example.test/img.png', str(dest))
         assert ok is True
-        assert dest.exists()
+        assert dest.read_bytes() == _Resp.PNG, 'download must be written whole'
         # No leftover tempfile in the same directory.
         leftover = list((tmp_path / 'sub').glob('.dl-*'))
         assert not leftover, f"tempfile not cleaned up: {leftover}"
@@ -421,8 +423,11 @@ class TestPass40_15DownloadImageAtomic:
                     v.value if isinstance(v, ast.Constant) else '{}'
                     for v in node.values)
                 found.append(text)
-        joined = ''.join(found)
-        assert 'UPDATE games SET {} = NULL WHERE id = ? AND {} = ?' in joined, \
+        # Implicit concatenation of adjacent literals is one JoinedStr, so the
+        # whole statement is one entry; separate statements stay separate.
+        assert any('UPDATE games SET {} = NULL' in t and 'AND {} = ?' in t
+                   and t.index('AND {} = ?') > t.index('WHERE id = ?')
+                   for t in found), \
             'stale-clear UPDATE must bind observed filename (Pass 40.15)'
 
 

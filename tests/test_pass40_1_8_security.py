@@ -325,6 +325,12 @@ class TestPass40_2ChdConvertVerifyPathValidation:
             f"expected 200 once admin is pinned, got {resp.status_code}: "
             f"{resp.get_data(as_text=True)[:200]}"
         )
+        # Positive control: the in-root file really was handed to chdman, so
+        # the loop below sees real invocations (a worker that never runs
+        # would otherwise pass vacuously).
+        assert any(str(legit) in argv for argv in seen_argv), (
+            f'legit in-root file never reached chdman: {seen_argv}'
+        )
         # No chdman invocation may have targeted /etc/passwd.
         for argv in seen_argv:
             assert '/etc/passwd' not in argv, (

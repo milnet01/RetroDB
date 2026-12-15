@@ -318,6 +318,20 @@ class TestPass45_3AiFillIntFields:
             f"AI '0' must not write a spurious zero score. Got SQL: {sql!r}"
         )
 
+    def test_ai_nonzero_critic_score_still_applies(self, monkeypatch, admin_test_client):
+        """Positive control for the zero test above: a real critic_score from
+        the AI reaches the UPDATE, so the zero test proves the guard in
+        services/ai_fill.py and not a field that is never reached."""
+        captured = self._capture_updates(
+            monkeypatch, admin_test_client,
+            ai_data={'critic_score': '70', 'critic_score_count': '10'},
+            game_row=self._row(critic_score=None, critic_score_count=None),
+        )
+        sql = captured.get('sql', '')
+        values = captured.get('values', ())
+        assert 'critic_score = ?' in sql, f"Got SQL: {sql!r}"
+        assert 70 in values, f"Expected critic_score=70, got {values!r}"
+
     def test_ai_nonzero_int_still_applies(self, monkeypatch, admin_test_client):
         """Sanity check: a real int from AI still flows through.  Curated
         players=NULL, AI returns players='2' → UPDATE writes players=2."""
