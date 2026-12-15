@@ -4,6 +4,7 @@ The HLTB auto-apply and RA Refresh hash-match tests sit with their jobs'
 other tests (test_pass59_209_hltb.py, test_pass59_210_ra_links.py).
 """
 import json
+import os
 import shutil
 import subprocess
 
@@ -92,6 +93,16 @@ def test_the_full_sync_does_not_take_a_sequel():
     assert tr._psn_link_for('Uncharted 2', 'ps3', games) == 2
     assert tr._psn_link_for('Journey', 'ps3', games) == 4
     assert tr._psn_link_for('Journey', 'ps5', games) == 3
+
+
+@pytest.fixture(autouse=True)
+def _no_psn_row_left():
+    """The PSN row these tests write is removed after each one."""
+    yield
+    import sqlite3
+    with sqlite3.connect(os.environ['RETRODB_DB_PATH']) as conn:
+        if conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'psn_games'").fetchone():
+            conn.execute("DELETE FROM psn_games WHERE npwr_id = 'NPWR241'")
 
 
 def _psn_row(conn, linked, by_hand=0):

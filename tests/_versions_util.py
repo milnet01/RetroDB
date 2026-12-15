@@ -57,7 +57,8 @@ def vdb():
         ).fetchone()[0]
 
     def leftovers():
-        return [conn.execute(f"SELECT COUNT(*) FROM {table} WHERE {col} NOT IN "
+        # IS NOT NULL: with no games at all, NULL NOT IN () is true.
+        return [conn.execute(f"SELECT COUNT(*) FROM {table} WHERE {col} IS NOT NULL AND {col} NOT IN "
                              "(SELECT id FROM games)").fetchone()[0]
                 for table, col in _GAME_ROWS]
 
