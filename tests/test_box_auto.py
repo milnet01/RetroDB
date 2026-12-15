@@ -37,8 +37,11 @@ def _system(folder):
 @pytest.fixture
 def make_game(images, setup_complete):
     made = []
+    new_systems = []
 
     def make(folder='ps2', region='USA', front=(1350, 1900), back=None, scans=None):
+        if not query("SELECT id FROM systems WHERE folder = ?", (folder,), one=True):
+            new_systems.append(folder)
         gid = execute("INSERT INTO games (system_id, title, rom_path, region) "
                       "VALUES (?, 'Box Probe', ?, ?)",
                       (_system(folder), f'/x/probe{len(made)}.iso', region))
@@ -56,6 +59,8 @@ def make_game(images, setup_complete):
     yield make
     for gid in made:
         execute("DELETE FROM games WHERE id = ?", (gid,))
+    for folder in new_systems:
+        execute("DELETE FROM systems WHERE folder = ?", (folder,))
 
 
 def _record(gid):
@@ -300,16 +305,20 @@ def test_a_ps3_cover_starts_below_the_clear_top_strip():
     assert wrap_panels_mm(case)[3] == case.height - case.top_band_mm
 
 
-def test_the_ps3_strip_carries_its_moulded_logos():
+def test_the_ps3_strip_carries_its_moulded_logos(monkeypatch):
     # PASS-59-329: the logos the user supplied, read from services/box3d/marks/.
     import numpy as np
+    from services.box3d import overlays
     from services.box3d.cases import CASE_TYPES
-    from services.box3d.overlays import BAND_MARKS, generate_front_texture
     case = CASE_TYPES['PS3 Blu-ray Case']
-    alpha = np.asarray(generate_front_texture(case, 1350, 1715))[..., 3]
-    for _file, (x0, y0, x1, y1) in BAND_MARKS.values():
-        box = alpha[round(y0 * 10):round(y1 * 10), round(x0 * 10):round(x1 * 10)]
-        assert (box > 100).mean() > 0.05
+    with_logos = np.asarray(overlays.generate_front_texture(case, 1350, 1715)).astype(int)
+    marks = dict(overlays.BAND_MARKS)
+    monkeypatch.setattr(overlays, 'BAND_MARKS', {})
+    bare = np.asarray(overlays.generate_front_texture(case, 1350, 1715)).astype(int)
+    for _file, (x0, y0, x1, y1) in marks.values():
+        sl = (slice(round(y0 * 10), round(y1 * 10)), slice(round(x0 * 10), round(x1 * 10)))
+        # The strip is solid with or without logos; the logos are what differ.
+        assert (with_logos[sl] != bare[sl]).any(axis=-1).mean() > 0.02
 
 
 def test_a_built_ps2_box_carries_its_shape(make_game, images):
@@ -645,7 +654,10 @@ def test_the_edit_window_saves_the_case_and_rebuilds(make_game, admin_test_clien
     assert query("SELECT box_case FROM games WHERE id = ?", (gid,), one=True)['box_case'] \
         == 'PS3 Greatest Hits Case'
     assert _built_case(gid) == 'PS3 Greatest Hits Case'
-    save(edit_box_case='Switch Case')       # not a PS3 case: the choice stays
+    # Not a PS3 case: the choice stays, and the rest of the form still saves.
+    assert save(edit_box_case='Switch Case', edit_title='Box Probe Two').status_code == 200
+    assert query("SELECT title FROM games WHERE id = ?", (gid,), one=True)['title'] \
+        == 'Box Probe Two'
     assert query("SELECT box_case FROM games WHERE id = ?", (gid,), one=True)['box_case'] \
         == 'PS3 Greatest Hits Case'
     save(edit_box_case='')                  # Automatic
