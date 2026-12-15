@@ -7702,7 +7702,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-488] **Player tests prove program choice, shader unpacking and sign-in keys are safe (test, MEDIUM).**
+- ✅ [PASS-59-488] **Player tests prove program choice, shader unpacking and sign-in keys are safe (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L13#1, L13#3, L13#7, L13#8, L13#9
@@ -7711,11 +7711,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 40 (63d0c25c), 2026-12-15: detection order, shader
+  unpacking, core record, signed-out launch and map_system tests each
+  fail on a broken version.
   **Layman:** Several player tests check the wrong folder or too little, so a real fault in program choice, shader unpacking or sign-in handling could slip through.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-489] **Route and compatibility tests prove permissions, error files and pages as the user sees them (test, MEDIUM).**
+- ✅ [PASS-59-489] **Route and compatibility tests prove permissions, error files and pages as the user sees them (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L14#1, L14#2, L14#3, L14#4, L14#6, L14#7
@@ -7724,11 +7727,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 40 (de32fe13), 2026-12-15: RPCS3 error file, editor
+  permission, editor page, launch side effects, status labels and the
+  key-safe request failure are proven.
   **Layman:** Tests for version linking, the game page, launching and RPCS3 status can pass while the real behaviour is broken, and one launch test may touch real files.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-490] **Library filter, settings and listing tests catch wrong answers (test, MEDIUM).**
+- ✅ [PASS-59-490] **Library filter, settings and listing tests catch wrong answers (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15#1, L15#3, L15#8, L15#12, L18#4
@@ -7738,11 +7744,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 40 (77ad5cdd), 2026-12-15: comma filter, locale save,
+  neighbors 400, gzip status and multi-disc listing are proven.
   **Layman:** Some tests accept any result, so wrong filter or save behaviour could ship.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-491] **Scraper and PS3 helper tests check real values (test, MEDIUM).**
+- ✅ [PASS-59-491] **Scraper and PS3 helper tests check real values (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16#3, L16#7, L16#8, L16#9, L16#10, L16#12, L18#2
@@ -7754,11 +7762,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 40 (4850ea55), 2026-12-15: filename title, rating
+  cross-map, inference skip, title overwrite, region fallback and
+  disc-read guard are proven.
   **Layman:** Tests use equal inputs or swallowed errors, so wrong titles, ratings or disc reads could pass.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-492] **Page-code checks look at real behaviour, not just text (test, MEDIUM).**
+- ✅ [PASS-59-492] **Page-code checks look at real behaviour, not just text (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15#2, L15#4, L15#5, L15#6, L15#7, L15#10, L15#11, L16#5, L16#6,
@@ -7771,11 +7782,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 40 (4b6218ca), 2026-12-15: page-code checks match the
+  working lines (CSRF, storage parse, focus traps, throttle, Tab,
+  popups) and have non-empty floors.
   **Layman:** Many front-end tests only search for a word in the source, so broken pages could stay green.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-493] **Job, launcher and updater tests no longer hang or fail at random on a busy machine (test, MEDIUM).**
+- ✅ [PASS-59-493] **Job, launcher and updater tests no longer hang or fail at random on a busy machine (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L20#4, L20#5, L21#1, L21#2, L21#6, L21#10, L22#2, L22#5, L22#9
@@ -7785,11 +7799,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (9409f4f9), 2026-12-15: timing guesses replaced by
+  events and deadlines; held test port; two race findings had no
+  forcible mutation (noted).
   **Layman:** Several tests depend on timing and can fail or hang with no real bug. They get proper waits and time limits.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-494] **Update, installer, cheat and upscaler tests catch the failures they promise to catch (test, MEDIUM).**
+- ✅ [PASS-59-494] **Update, installer, cheat and upscaler tests catch the failures they promise to catch (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21#3, L21#4, L21#13, L21#14, L22#1, L22#4, L22#10, L22#11
@@ -7799,11 +7816,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (297c6008), 2026-12-15: cheat take-back, launcher
+  venv, update retry, installer Pillow, version mismatch, GitHub errors
+  and drafts are proven.
   **Layman:** These tests could stay green after a real break in the update check, the start scripts or the cheat safety net. They get stricter checks.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-495] **PS3 box tests prove the logos and the case choice work (test, MEDIUM).**
+- ✅ [PASS-59-495] **PS3 box tests prove the logos and the case choice work (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L23#1, L23#6, L23#7
@@ -7811,11 +7831,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (bea4eaca), 2026-12-15: PS3 strip logos and the
+  unoffered-case save are proven; new console rows are removed.
   **Layman:** Several box tests pass even when the logo is missing or the edit form crashes.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-496] **Image resize, cleanup and upload tests check what they claim (test, MEDIUM).**
+- ✅ [PASS-59-496] **Image resize, cleanup and upload tests check what they claim (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L23#2, L23#3, L23#4, L23#5, L25#5, L25#6
@@ -7826,11 +7848,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (018cdd2e), 2026-12-15: resize naming, wide logo,
+  standardize, raw upload and variants proven; L23#2 cannot fail by
+  construction (noted).
   **Layman:** Tests that read back their own values or check things that cannot fail.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-497] **Upscale, box import and WebP conversion tests prove real results (test, MEDIUM).**
+- ✅ [PASS-59-497] **Upscale, box import and WebP conversion tests prove real results (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L24#2, L24#3, L25#3, L25#4
@@ -7838,11 +7863,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (18fa7c7a), 2026-12-15: upscale transparency, box
+  import faces, corrupt leftover and the disk guard threshold are
+  proven.
   **Layman:** These tests check only the type of the result, not that the picture or file is right.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-498] **Page and save tests check the reply and the stored result (test, MEDIUM).**
+- ✅ [PASS-59-498] **Page and save tests check the reply and the stored result (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L24#1, L24#4, L24#5, L24#6, L24#7, L25#8
@@ -7854,6 +7882,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 41 (b910de28), 2026-12-15: game page status, edit
+  save, museum facts, removed screenshots, seed photos and scanline
+  refusal are proven.
   **Layman:** Tests that ignore the page reply or never confirm something was stored.
   Kind: test.
   Source: review 2026-12-07.
