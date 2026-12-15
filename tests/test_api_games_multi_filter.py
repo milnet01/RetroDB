@@ -47,6 +47,7 @@ def test_value_with_a_comma_is_one_value(games, admin_test_client):
                    f'/api/games?system={games.sid}&publisher=Acme%2C+Inc.') \
         == ['Delta']
 
+
 def test_select_all_ids_honour_every_value(games, admin_test_client):
     client, _ = admin_test_client(settings={'setup_completed': True})
     resp = client.get(f'/api/games/ids?system={games.sid}&genre=Action&genre=Puzzle')
