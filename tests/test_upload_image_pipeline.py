@@ -60,9 +60,14 @@ def test_cover_is_converted_resized_and_given_variants(monkeypatch):
 
 def test_without_a_type_the_upload_is_kept_as_is():
     folder = gms.image_dir('boxart')
-    name = gms.save_upload(_upload(_png((300, 400))), folder, GAME_ID, 'raw',
+    raw = _png((300, 400))
+    name = gms.save_upload(_upload(raw), folder, GAME_ID, 'raw',
                            gms.ALLOWED_IMAGE_EXT)
     assert name == f'{GAME_ID}_raw.png'
+    # Kept as is: the very bytes uploaded, not a re-encode, and no small copies.
+    with open(os.path.join(folder, name), 'rb') as f:
+        assert f.read() == raw
+    assert not os.path.exists(os.path.join(folder, f'{GAME_ID}_raw-sm.png'))
 
 
 def test_screenshot_duplicates_are_dropped(monkeypatch):
@@ -91,5 +96,7 @@ def test_remove_media_file_takes_the_variants_too(monkeypatch):
     folder = gms.image_dir('boxart')
     name = gms.save_upload(_upload(_png((600, 800))), folder, GAME_ID, 'custom',
                            gms.ALLOWED_IMAGE_EXT, image_type='boxart')
+    stored = [n for n in os.listdir(folder) if n.startswith(f'{GAME_ID}_')]
+    assert sorted(stored) == [f'{GAME_ID}_custom-md.webp', f'{GAME_ID}_custom-sm.webp', name]
     gms.remove_media_file(name, 'boxart')
     assert not [n for n in os.listdir(folder) if n.startswith(f'{GAME_ID}_')]

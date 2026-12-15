@@ -143,6 +143,19 @@ def test_logo_keeps_alpha_and_size(monkeypatch, tmp_path, fmt, ext):
     assert not os.path.exists(tmp_path / f'logo-sm{ext}')
 
 
+def test_wide_logo_gets_no_small_copies(monkeypatch, tmp_path):
+    """A logo wider than a variant (160px) must still get no -sm/-md copy."""
+    import config
+    from services import image_utils
+    monkeypatch.setattr(config, 'IMAGE_FORMAT', 'webp')
+    path = tmp_path / 'logo.webp'
+    Image.new('RGBA', (600, 300), (255, 0, 0, 255)).save(path, 'WEBP')
+    image_utils.finalize_downloaded_image(str(path), 'game_logo')
+    assert os.listdir(tmp_path) == ['logo.webp']
+    with Image.open(path) as out:
+        assert out.size == (600, 300)
+
+
 # --- INV-6: Fill Missing visits a game whose only gap is its logo --------------
 
 def test_fill_missing_visits_logo_gap():

@@ -1,4 +1,5 @@
 """The Image Resize toast names the game and system of the file it is working on."""
+import os
 import sqlite3
 
 import pytest
@@ -34,6 +35,30 @@ def test_a_failed_read_does_not_stop_the_job(monkeypatch):
 
     monkeypatch.setattr('services.database.get_db_with_context', broken)
     assert image_resize._media_owners() == {}
+
+
+def test_worker_names_the_game_while_it_resizes_its_image(library, tmp_path, monkeypatch):
+    import config
+    boxart = tmp_path / 'boxart'
+    boxart.mkdir()
+    (boxart / 'box.webp').write_bytes(b'x')
+    (boxart / 'orphan.webp').write_bytes(b'x')
+    monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path))
+    monkeypatch.setattr(image_resize, 'persist_job_start', lambda *a, **k: None)
+    monkeypatch.setattr(image_resize, 'persist_job_progress', lambda *a, **k: None)
+    monkeypatch.setattr(image_resize, 'persist_job_complete', lambda *a, **k: None)
+    monkeypatch.setattr(image_resize, 'release_singleton_fd', lambda *a, **k: None)
+    job = image_resize.ImageResizeJob()
+    seen = {}
+
+    def record(path, image_type, target, preserve_rgba):
+        seen[os.path.basename(path)] = (job.current_game, job.current_system)
+        return 'skipped'
+
+    monkeypatch.setattr(image_resize, '_standardize_with_tracking', record)
+    job._worker(['boxart'])
+    assert seen['box.webp'] == ('Altered Beast', 'Sega Mega Drive')
+    assert seen['orphan.webp'] == ('', '')
 
 
 def test_status_reports_the_game_and_system():

@@ -268,15 +268,19 @@ class TestFinalizePipeline:
         path = boxart_dir / 'game.webp'
         path.write_bytes(jpeg_bytes)
 
-        # Keep standardize from trying to load Real-ESRGAN in CI — our 800x1120
-        # source is within the 80%-120% band of the 1080 target, so standardize
-        # is a no-op anyway.  Just in case, block the upscaler.
+        # An oversize source, so standardize really downscales it (the
+        # 800x1120 fixture sits inside the keep band and would be a no-op).
+        # Block the upscaler so CI never loads Real-ESRGAN.
         monkeypatch.setattr('services.image_utils._get_upscaler', lambda: None)
+        big = io.BytesIO()
+        Image.new('RGB', (1600, 2240), color=(200, 100, 50)).save(big, format='JPEG', quality=85)
+        path.write_bytes(big.getvalue())
 
         finalize_downloaded_image(str(path), 'boxart')
 
         with Image.open(path) as img:
             assert img.format == 'WEBP'
+            assert img.height == config.IMAGE_TARGET_HEIGHT
 
         assert (boxart_dir / 'game-sm.webp').exists()
         assert (boxart_dir / 'game-md.webp').exists()
