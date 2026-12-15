@@ -7,6 +7,7 @@
 # =============================================================================
 
 import os
+import re
 
 from tests._util import read_source
 
@@ -23,8 +24,11 @@ def test_29_2_csrf_shim_present_in_base_template():
     """
     src = read_source(os.path.join('templates', 'base.html'))
     assert 'window.fetch = function' in src
-    assert 'X-CSRF-Token' in src
     assert "meta[name=\"csrf-token\"]" in src
+    # The name alone also appears in guards (`.has(...)`, `!headers[...]`).
+    # Pin the two lines that actually attach the token, one per header shape.
+    assert "options.headers.set('X-CSRF-Token', token.content)" in src
+    assert "options.headers['X-CSRF-Token'] = token.content" in src
 
 
 def test_29_4_safeParseJSON_defined_and_exposed():
@@ -43,10 +47,20 @@ def test_29_4_no_unguarded_localstorage_json_parse_in_audited_files():
     """
     for fname in ('toast-controller.js', 'main.js', 'game-list.js', 'achievements.js'):
         src = _read_js(fname)
-        # No direct JSON.parse(localStorage.getItem(...)) left.
-        assert 'JSON.parse(localStorage.getItem(' not in src, (
+        # No direct JSON.parse(localStorage.getItem(...)) left, in any spacing
+        # or with window./sessionStorage.
+        direct = re.search(
+            r'JSON\.parse\(\s*(?:window\.)?(?:local|session)Storage\s*\.\s*getItem\(', src)
+        assert direct is None, (
             f"{fname} still has an unguarded JSON.parse(localStorage.getItem(...))"
         )
+        # ...nor a stored value read into a variable and parsed from there.
+        stored = re.findall(
+            r'\b([A-Za-z_$][\w$]*)\s*=\s*(?:window\.)?(?:local|session)Storage\s*\.\s*getItem\(', src)
+        for name in set(stored):
+            assert not re.search(rf'JSON\.parse\(\s*{re.escape(name)}\s*[,)]', src), (
+                f"{fname} parses stored value '{name}' without safeParseJSON"
+            )
 
 
 # test_29_1_confirmmodal_defaults_to_textcontent retired (Pass 59.35): the

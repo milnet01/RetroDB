@@ -92,9 +92,12 @@ def test_every_browser_api_call_hits_a_registered_route():
              for r in app_module.app.url_map.iter_rules()]
     files = [p for p in _template_files() + _page_js_files() if p.name not in _KNOWN_DEAD_JS]
     missing = []
+    checked = {}
     for path in files:
         src = path.read_text(encoding='utf-8')
         for m in _CALL.finditer(src):
+            kind = re.match(r'[\w.]+', m.group(0)).group(0)
+            checked[kind] = checked.get(kind, 0) + 1
             url = m.group(2).split('?')[0]
             url = re.sub(r'\$\{[^}]*\}', 'X', url)
             url = re.sub(r'\{\{.*?\}\}', 'X', url)
@@ -104,6 +107,10 @@ def test_every_browser_api_call_hits_a_registered_route():
                 line = src[:m.start()].count('\n') + 1
                 missing.append(f'{path.relative_to(ROOT)}:{line} {m.group(2)}')
     assert not missing, 'browser calls with no matching route:\n  ' + '\n  '.join(missing)
+    # A floor, so a renamed wrapper cannot quietly shrink the check to nothing.
+    assert sum(checked.values()) >= 300, checked
+    assert checked.get('fetch', 0) >= 200 and checked.get('API.get', 0) >= 40, checked
+    assert checked.get('API.post', 0) >= 50, checked
 
 
 # ---------------------------------------------------------------------------

@@ -24,7 +24,12 @@ POPUPS = (r'(?:showNotification|showConfirm|showConfirmModal|showModal|showInfoM
 _BARE_POPUP = re.compile(
     r"(?<![\w.$])" + POPUPS + r"""\(\s*(['"`])((?:\\.|(?!\1).)*?[A-Za-z](?:\\.|(?!\1).)*?)\1""",
     re.DOTALL)
-_T_LITERAL = re.compile(r"""(?<![\w.$])t\(\s*['"]""")
+_T_LITERAL = re.compile(r"""(?<![\w.$])t\(\s*['"`]""")
+# showConfirm(title, message, ...) and its kin carry their text in the second
+# argument too; showNotification's second argument is only the kind.
+_MESSAGE_POPUPS = re.compile(
+    r'(?<![\w.$])(?:showConfirm|showConfirmModal|showModal|showInfoModal)\(')
+_QUOTED_START = re.compile(r"""^(['"`])((?:\\.|(?!\1).)*?[A-Za-z](?:\\.|(?!\1).)*?)\1""", re.DOTALL)
 _SCRIPT = re.compile(r'<script\b[^>]*>(.*?)</script>', re.DOTALL | re.IGNORECASE)
 _BLOCK_COMMENT = re.compile(r'/\*.*?\*/', re.DOTALL)
 _LINE_COMMENT = re.compile(r'(?<![:\'"])//[^\n]*')
@@ -68,12 +73,62 @@ def _is_text(m):
     return bool(re.search('[A-Za-z]', body))
 
 
+def _visible_text(body):
+    """What a reader sees: no `{{ }}` or `${ }` code, no HTML tags."""
+    body = re.sub(r'\{\{.*?\}\}|\{%.*?%\}', '', body, flags=re.DOTALL)
+    body = _INTERPOLATION.sub('', body)
+    return re.sub(r'<[^>]*>', '', body)
+
+
+def _split_args(js, start):
+    """Top-level arguments of the call whose '(' ends just before `start`."""
+    args, cur, depth, quote, esc = [], '', 1, '', False
+    for ch in js[start:]:
+        if quote:
+            if esc:
+                esc = False
+            elif ch == '\\':
+                esc = True
+            elif ch == quote:
+                quote = ''
+        elif ch in '\'"`':
+            quote = ch
+        elif ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+            if depth == 0:
+                break
+        elif ch == ',' and depth == 1:
+            args.append(cur.strip())
+            cur = ''
+            continue
+        cur += ch
+    args.append(cur.strip())
+    return args
+
+
+def _bare_second_args(js):
+    """The message of each showConfirm/showModal-style call that starts with
+    plain English text."""
+    for m in _MESSAGE_POPUPS.finditer(js):
+        args = _split_args(js, m.end())
+        if len(args) < 2:
+            continue
+        q = _QUOTED_START.match(args[1])
+        if q and re.search('[A-Za-z]', _visible_text(q.group(2))):
+            yield args[1][:90]
+
+
+def _bare_in(label, js):
+    found = [f'{label}: {m.group(0)[:90]}' for m in _BARE_POPUP.finditer(js) if _is_text(m)]
+    return found + [f'{label}: message {text}' for text in _bare_second_args(js)]
+
+
 def _bare_popups(sources):
     found = []
     for path, js in sources:
-        for m in _BARE_POPUP.finditer(js):
-            if _is_text(m):
-                found.append(f'{_rel(path)}: {m.group(0)[:90]}')
+        found += _bare_in(_rel(path), js)
     return found
 
 
@@ -95,6 +150,11 @@ def test_templates_do_not_call_t_with_plain_text():
 
 
 @pytest.mark.parametrize('js, bare', [
+    ("showConfirm(t('Delete'), 'Are you sure?', go);", True),
+    ("showConfirm(t('Delete'), t('Are you sure?'), go);", False),
+    ("showModal('⚠️', `Failed ${n}`, null, true);", True),
+    ("showModal('⚠️', `${n}`, null, true);", False),
+    ("showConfirm(title, message, go);", False),
     ("showNotification('Saved', 'success');", True),
     ("showNotification(`Added ${n} games`, 'info');", True),
     ("showModal('⚠️', msg);", False),
@@ -107,5 +167,12 @@ def test_templates_do_not_call_t_with_plain_text():
     ("alert('Not found'); // i18n-skip: runs on another site", False),
 ])
 def test_bare_popup_matcher(js, bare):
-    m = _BARE_POPUP.search(_strip_comments(js))
-    assert bool(m and _is_text(m)) is bare
+    assert bool(_bare_in('x', _strip_comments(js))) is bare
+
+
+@pytest.mark.parametrize('js, hit', [
+    ("t('Saved')", True), ('t("Saved")', True), ("t(`Saved`)", True),
+    ("t(x)", False), ("format('Saved')", False),
+])
+def test_t_literal_matcher(js, hit):
+    assert bool(_T_LITERAL.search(js)) is hit

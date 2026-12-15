@@ -108,6 +108,7 @@ def test_37_2_psn_trophies_modals_activate_focus_trap():
     # red — the contract is "trap is always activated and always released
     # on every close path," not "exactly N call sites" (test-audit ACCURACY
     # fix).
+    # Balance is checked per modal below; the totals are only a floor.
     activate_count = src.count('ModalFocusTrap.activate')
     deactivate_count = src.count('ModalFocusTrap.deactivate')
     assert activate_count >= 2, (
@@ -121,23 +122,57 @@ def test_37_2_psn_trophies_modals_activate_focus_trap():
         f"calls (>=2 per activate: close button + esc/error path); "
         f"got {deactivate_count}"
     )
+    # Per modal: every function that touches a modal and activates the trap
+    # also releases it, and each explicit close function releases it itself.
+    for modal_id, close_fn in (('syncModal', 'closeSyncModal'),
+                               ('bulkRefreshModal', 'closeBulkRefreshModal')):
+        parts = re.split(r'\n(?=(?:async )?function )', src)
+        mine = [p for p in parts if f"'{modal_id}'" in p]
+        assert mine, f"no function handles {modal_id}"
+        assert sum(p.count('ModalFocusTrap.activate') for p in mine) >= 1, (
+            f"{modal_id}: the focus trap is never activated")
+        assert sum(p.count('ModalFocusTrap.deactivate') for p in mine) >= 2, (
+            f"{modal_id}: fewer than two places release the focus trap")
+        close_body = next(p for p in parts if p.startswith(f'function {close_fn}('))
+        assert 'ModalFocusTrap.deactivate(' in close_body, (
+            f"{close_fn} does not release the focus trap")
 
 
 # -----------------------------------------------------------------------------
 # 37.3 — reduced-motion guards in effects CSS
 # -----------------------------------------------------------------------------
+def _media_block(css, header):
+    """The text between the braces of the first `header { ... }` block."""
+    start = css.index(header)
+    i = css.index('{', start) + 1
+    depth, end = 1, i
+    while depth and end < len(css):
+        depth += {'{': 1, '}': -1}.get(css[end], 0)
+        end += 1
+    return css[i:end - 1]
+
+
+def _rule_body(css, selector):
+    """Declarations of the rule written exactly `selector { ... }`."""
+    m = re.search(rf'(?m)^{re.escape(selector)}\s*\{{([^}}]*)\}}', css)
+    assert m, f"no rule {selector}"
+    return m.group(1)
+
+
 def test_37_3_effects_animations_reduced_motion():
     src = read_source('static/css/effects/animations.css')
     # File-local @media block exists so defense-in-depth remains even if the
     # universal rule in reset.css is ever scoped down.
     assert '@media (prefers-reduced-motion: reduce)' in src
-    # The only animated utility class is disabled in that block.
-    assert '.highlight-jump' in src.split('@media (prefers-reduced-motion')[1]
+    # The only animated utility class is switched off inside that block.
+    block = _media_block(src, '@media (prefers-reduced-motion: reduce)')
+    assert re.search(r'\.highlight-jump\s*\{[^}]*animation:\s*none', block)
 
 
 def test_37_3_effects_backgrounds_reduced_motion():
     src = read_source('static/css/effects/backgrounds.css')
-    assert '@media (prefers-reduced-motion: reduce)' in src
+    block = _media_block(src, '@media (prefers-reduced-motion: reduce)')
+    assert re.search(r'body::after\s*\{[^}]*display:\s*none', block)
 
 
 # -----------------------------------------------------------------------------
@@ -255,15 +290,13 @@ def test_37_7_neon_blue_token_exists():
 def test_37_7_game_list_no_residual_3b82f6_or_fff_on_ratings():
     src = read_source('static/css/pages/game-list.css')
     # The previously-cited .bulk-action-btn rule no longer hardcodes #3b82f6.
-    bulk_action = src[src.index('.bulk-action-btn {'):
-                      src.index('.bulk-action-btn {') + 300]
+    bulk_action = _rule_body(src, '.bulk-action-btn')
     assert '#3b82f6' not in bulk_action
-    assert 'var(--neon-blue)' in bulk_action
+    assert re.search(r'(?<![-\w])color:\s*var\(--neon-blue\)', bulk_action)
 
     # The ESRB/PEGI badges use the text-on-color token, not #fff.
-    esrb = src[src.index('.rating-text-badge.esrb'):
-               src.index('.rating-text-badge.esrb') + 300]
+    esrb = _rule_body(src, '.rating-text-badge.esrb')
     assert '#fff' not in esrb
-    assert 'var(--text-on-color)' in esrb
+    assert re.search(r'(?<![-\w])color:\s*var\(--text-on-color\)', esrb)
 
 

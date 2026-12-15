@@ -66,9 +66,19 @@ ADMIN_ONLY = ('id="tab-scraping"', 'id="library"', 'id="rom-naming"', 'id="backu
 
 
 def _account_tab(html):
-    start = html.index('id="tab-account"')
-    end = html.find('id="tab-', start + 1)
-    return html[start:end if end != -1 else None]
+    """The account panel only: from its opening tag to the div that closes it.
+    (Cutting at the next tab fails for a viewer, who has none, and the slice
+    would then run to the end of the page.)"""
+    start = html.rindex('<div', 0, html.index('id="tab-account"'))
+    depth, pos = 0, start
+    for m in re.finditer(r'<div\b|</div>', html[start:]):
+        depth += 1 if m.group(0) != '</div>' else -1
+        if depth == 0:
+            pos = start + m.end()
+            break
+    panel = html[start:pos]
+    assert pos > start and len(panel) > 500, 'account panel not found'
+    return panel
 
 
 def test_viewer_sees_no_admin_settings(setup_complete, monkeypatch):

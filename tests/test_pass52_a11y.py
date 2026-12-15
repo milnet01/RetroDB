@@ -15,6 +15,7 @@
 
 import glob
 import os
+import re
 
 from babel.messages.pofile import read_po
 
@@ -64,8 +65,13 @@ def test_announce_region_defined_in_utils():
     assert "a11y-progress-announce" in body, "dedicated live-region id missing"
     assert "visually-hidden" in body, "region must reuse the sr-only utility class"
     assert "'aria-live'" in body and "'polite'" in body, "region must be aria-live=polite"
-    assert "force" in body, "completion must be able to bypass the throttle"
-    assert "ANNOUNCE_THROTTLE_MS" in src, "milestone throttle constant missing"
+    # The guard itself: skip when not forced and the last spoken update is
+    # recent. Naming the parameter and the constant is not the same thing.
+    assert re.search(
+        r"if \(!force && now - this\._lastAnnounceAt < this\.ANNOUNCE_THROTTLE_MS\) return;\s*"
+        r"this\._lastAnnounceAt = now;", body), "throttle guard missing or changed"
+    interval = re.search(r"ANNOUNCE_THROTTLE_MS:\s*(\d+)", src)
+    assert interval and int(interval.group(1)) >= 1000, "throttle must be a second or more"
 
 
 def test_toast_controller_announces_progress_and_completion():

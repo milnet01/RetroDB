@@ -59,4 +59,7 @@ def test_trophy_pictures_are_named_in_full():
 
 def test_the_play_screen_keeps_tab_on_itself():
     js = read_source('static/js/game-launch.js')
-    assert "e.key === 'Tab'" in js
+    # Tab is swallowed and focus put back on the screen, and the listener is
+    # on the document in the capture phase so nothing underneath sees it first.
+    assert re.search(r"e\.key === 'Tab'\) \{\s*e\.preventDefault\(\);\s*el\.focus\(", js)
+    assert "document.addEventListener('keydown', onKey, true)" in js
