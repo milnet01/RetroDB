@@ -206,6 +206,14 @@ def test_full_rescrape_does_not_delete_a_box_it_just_downloaded(
     library.add_game(boxart='1_ss_boxart.webp')
     monkeypatch.setattr(hybrid_scraper, '_fallback_order',
                         lambda *a, **k: ['rawg', 'esde'])
+    ran = []
+    real_copy = scrape_esde.copy_esde_media
+
+    def spy_copy(*a, **k):
+        copied = real_copy(*a, **k)
+        ran.append(copied)
+        return copied
+    monkeypatch.setattr(scrape_esde, 'copy_esde_media', spy_copy)
 
     def fill(metadata, data, db_game_id, result, fill_only=False, **_):
         metadata['boxart'] = '1_ss_boxart.webp'
@@ -213,6 +221,7 @@ def test_full_rescrape_does_not_delete_a_box_it_just_downloaded(
 
     _scrape(force=True)
 
+    assert ran, 'ES-DE never ran, so it proved nothing about leaving the file alone'
     assert os.path.exists(fresh)
     assert library.row()['boxart'] == '1_ss_boxart.webp'
 

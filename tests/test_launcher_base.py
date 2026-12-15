@@ -66,11 +66,15 @@ class TestLaunchStatus:
         s = LaunchStatus(state='running', exit_code=None, runtime_s=2.5)
         assert s.state == 'running'
         assert s.exit_code is None
+        # Left out, the stderr tail is empty while the game runs (the
+        # dataclass default is the one thing here the test does not pass in).
+        assert s.stderr_tail == ''
 
     def test_exited_state(self):
         s = LaunchStatus(state='exited', exit_code=0, runtime_s=120.0)
         assert s.state == 'exited'
         assert s.exit_code == 0
+        assert s.stderr_tail == ''
 
 
 class TestExceptions:

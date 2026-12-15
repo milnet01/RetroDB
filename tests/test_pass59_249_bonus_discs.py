@@ -60,6 +60,7 @@ def test_auto_link_never_picks_a_disc_it_marks_in_the_same_sweep(discs):
     # Discs were marked one at a time, so a parent picked early could be
     # marked a bonus disc later in the same sweep.
     client, csrf, add, conn, sid = discs
+    saga = add('Saga')                          # the real parent
     first = add('Saga (Bonus Disc)')            # its base title is "Saga"
     second = add('Saga (Bonus Disc) Making Of')  # a title LIKE 'Saga%' — and itself a bonus disc
     reply = client.post(f'/api/bonus-discs/auto-link?system_id={sid}', headers={'X-CSRF-Token': csrf})
@@ -67,6 +68,10 @@ def test_auto_link_never_picks_a_disc_it_marks_in_the_same_sweep(discs):
     rows = dict(conn.execute("SELECT id, parent_game_id FROM games WHERE system_id = ?", (sid,)).fetchall())
     bonus = {r[0] for r in conn.execute("SELECT id FROM games WHERE system_id = ? AND is_bonus_disc = 1", (sid,))}
     assert not any(parent in bonus for parent in rows.values() if parent)
+    # Not vacuous: both discs were marked and the first really links to Saga.
+    assert bonus == {first, second}
+    assert rows[first] == saga
+    assert rows[second] == saga
 
 
 # PASS-59-262: a person's "not a bonus disc" outlasts the next auto-link.
