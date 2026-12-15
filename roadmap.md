@@ -7889,7 +7889,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-499] **Locking, connection and folder-walk tests check each site (test, MEDIUM).**
+- ✅ [PASS-59-499] **Locking, connection and folder-walk tests check each site (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L27#4, L28#4, L28#5, L28#6, L29#11
@@ -7898,11 +7898,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (8a0b2229), 2026-12-15: lock, request-connection,
+  folder-walk, progress-lock and migration BEGIN checks now read the
+  code structure at the exact spot.
   **Layman:** Tests that guard locks, database connections and folder walks pass on a loose count. They will check every site.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-500] **Scraper, AI-fill and converter tests prove the guard they name (test, MEDIUM).**
+- ✅ [PASS-59-500] **Scraper, AI-fill and converter tests prove the guard they name (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L27#5, L27#10, L27#11, L28#1, L28#8, L29#3
@@ -7912,11 +7915,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (fe81d435), 2026-12-15: chdman reach, whole
+  download, stale-clear guard, ES-DE screenshot append, IGDB 500 and
+  critic score are proven.
   **Layman:** Some tests can pass without the guarded code ever running. They will gain a positive check so they fail if the guard goes.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-501] **Upload, validator and sanitiser tests reject bad input for real (test, MEDIUM).**
+- ✅ [PASS-59-501] **Upload, validator and sanitiser tests reject bad input for real (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L26#3, L26#4, L26#8, L26#10, L27#12, L28#2, L29#1, L29#2, L29#5
@@ -7927,11 +7933,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (ae6d90fd), 2026-12-15: rename traversal, prompt
+  sanitiser, SSRF pin, museum upload, validators, task id, bomb log,
+  pixel limit and redactor are proven.
   **Layman:** Several input-safety tests check only part of the behaviour or call a helper instead of the route. They will exercise the real path.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-502] **Log-path, cleanup and migration tests prove the real behaviour (test, MEDIUM).**
+- ✅ [PASS-59-502] **Log-path, cleanup and migration tests prove the real behaviour (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L30#1, L30#7, L30#8, L30#9
@@ -7942,11 +7951,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (998f7c0a), 2026-12-15: log path, cleanup count,
+  real migration runner and bulk-edit append refusal are proven.
   **Layman:** These tests pass on a path that looks right, a zero count, or a copied runner. They will check the real code.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-503] **Background jobs, crash recovery and PSN downloads are tested (test, MEDIUM).**
+- ✅ [PASS-59-503] **Background jobs, crash recovery and PSN downloads are tested (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: M1#3, M1#6, M1#7, M1#13, M1#14, M1#15, M1#18, M1#19, M1#20
@@ -7957,11 +7968,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (e15a1647, 2bfd0d53), 2026-12-15: PSN image
+  downloads, job recovery, progress saving, full PSN sync and the
+  museum, alt-title, wishlist, Steam and RA workers now have real tests.
   **Layman:** Add tests for job restart after a crash, saved job progress, PSN image downloads, the museum, alternate-title and wishlist workers, PSN sync and achievement handling.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-504] **Scraper web calls, archive listing, tags and manual search are tested (test, MEDIUM).**
+- ✅ [PASS-59-504] **Scraper web calls, archive listing, tags and manual search are tested (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: M1#10, M1#11, M1#16, M1#17
@@ -7970,6 +7984,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 42 (4acbb87f), 2026-12-15: http retry, 429 wait and
+  size cap, archive listing, tag and list routes and the manual search
+  reply now have real tests.
   **Layman:** Add tests for the shared web request code scrapers use, the archive content reader, the add-tag and add-to-list buttons and the manual game search.
   Kind: test.
   Source: review 2026-12-07.
