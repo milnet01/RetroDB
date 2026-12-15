@@ -5497,7 +5497,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 - ✅ [PASS-59-370] **ROM tools and renames keep files and game records in step (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A10#2 `routes/tools.py:1248`: A duplicate delete frees the space
@@ -5557,7 +5557,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 - ✅ [PASS-59-371] **Sync jobs never overwrite what you set by hand (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A16#1 `services/hltb_service.py:424`: A hand-picked HLTB match
@@ -5613,7 +5613,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 - ✅ [PASS-59-372] **Museum and 3D box jobs never overwrite your photos, text or imports (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A15#1 `services/museum_seed.py:74-75, 143-146`: A startup seed
@@ -5646,7 +5646,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 - ✅ [PASS-59-373] **Files are written safely, so a crash cannot leave them half-written (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, verify-delivery and
     review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Kind**: review-fix.
   - **Findings** (id, place, what goes wrong):
     - A07#3 `services/launch_resolver.py:172`: A crash or full disk
@@ -5733,7 +5733,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-376] **Library page and Previous/Next stay fast on big libraries (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF01#2, PF01#6, PF01#7, PF01#3, PF01#8
   - **Files**: services/game_query.py, routes/games.py, services/image_utils.py,
       services/launch_resolver.py
@@ -5756,7 +5756,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-377] **Images, the dashboard and the changelog load quickly (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF01#4, PF01#5, PF01#9
   - **Files**: app.py
   - **Fix needs a decision first**: PF01#5
@@ -5774,7 +5774,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-378] **Scraping a game and the alternate-titles backfill ask only the sources that matter (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF02#1, PF02#3, PF02#4, PF02#5, PF02#6, PF02#7
   - **Files**: scraper/hybrid_scraper.py, scraper/scraper_manager.py,
       scraper/match_scorer.py, services/jobs/alt_titles_backfill.py,
@@ -5798,7 +5798,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-379] **Create M3U lists whole discs only, and two runs cannot clobber each other (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A10#1, A10#4, A10#5
   - **Files**: scraper/rom_tools.py
   - **Details**: evidence, impact and fix per finding in
@@ -5816,7 +5816,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-380] **ROM tools stay fast on big libraries (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF06#3, PF06#6, PF06#7, PF06#8, PF06#9, PF06#10, PF06#11
   - **Files**: routes/tools.py, scraper/rom_tools.py
   - **Fix needs a decision first**: PF06#6, PF06#8, PF06#11
@@ -5836,7 +5836,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-381] **Trophy and achievement syncs report what really happened and stop locking the database (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A12#1, A12#3, A12#4, A12#5
   - **Files**: routes/trophies.py, routes/xbox_achievements.py,
       routes/steam_achievements.py, routes/achievements.py
@@ -5857,7 +5857,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-382] **Search and filters work on the achievements and Game Imports pages (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B01#1, B01#2
   - **Files**: static/js/main.js, templates/game_imports.html,
       templates/achievements_system.html
@@ -5871,7 +5871,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-383] **Edit button and console RA refresh button recover after use (bug, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B02#4, B02#8
   - **Files**: static/js/game-modals.js, static/js/game-list.js, static/js/main.js
   - **Details**: evidence, impact and fix per finding in
@@ -5887,7 +5887,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-384] **Keyboard users can use every dialog, the screenshot viewer and the scraper order list (accessibility, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B05a#2, B05a#3, B05b#1, B06#1, B06#12
   - **Files**: templates/setup.html, templates/base.html,
       templates/game_detail.html, templates/settings.html
@@ -5901,7 +5901,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-385] **The log viewer opens big logs without freezing (performance, HIGH).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF08#2, PF08#3, PF08#9, B03#7
   - **Files**: static/js/log-viewer.js
   - **Fix needs a decision first**: PF08#3
@@ -5916,7 +5916,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-386] **Upgrading an old database cannot get stuck, and migrations are safe to run twice (data-loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A02#2, A02#3, A02#8, A02#9
   - **Files**: services/migrations/scripts/007_psn_user_id.py,
       services/migrations/scripts/009_achievement_tables_user_id.py,
@@ -5936,7 +5936,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-387] **Editor actions do not make people wait as long (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF01#1, PF01#10
   - **Files**: routes/games_search.py, scraper/scraper_manager.py, routes/games.py
   - **Fix needs a decision first**: PF01#1, PF01#10
@@ -5954,7 +5954,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-388] **RetroAchievements sync never zeroes saved progress and keeps its queue honest (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A04#1, A04#8, A04#9, A04#10, A04#11, PF05#11
   - **Files**: services/jobs/ra_sync.py, routes/ra_sync.py,
       services/jobs/ra_queue.py
@@ -5974,7 +5974,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-389] **Steam and PlayStation syncs no longer lock the database during downloads (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A04#3, PF05#3, PF05#4, PF05#5
   - **Files**: services/jobs/platform_sync.py, routes/trophies.py
   - **Details**: evidence, impact and fix per finding in
@@ -5991,7 +5991,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-390] **PlayStation refresh skips needless calls and waits, and records a cancel as a cancel (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A04#13, PF05#8, PF05#9, PF05#14
   - **Files**: services/jobs/psn_refresh.py, routes/trophies.py
   - **Fix needs a decision first**: PF05#8
@@ -6010,7 +6010,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-391] **Bulk scrape bookkeeping stays cheap on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF02#2, PF02#8, PF02#10, PF02#12
   - **Files**: services/jobs/bulk_scrape.py, scraper/hybrid_scraper.py
   - **Fix needs a decision first**: PF02#10, PF02#12
@@ -6029,7 +6029,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-392] **Achievement and trophy pages open fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF05#1, PF05#2, PF05#10
   - **Files**: routes/achievements.py, routes/trophies.py
   - **Fix needs a decision first**: PF05#1, PF05#10
@@ -6048,7 +6048,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-393] **RetroAchievements refresh, Xbox sync and museum generation do less repeated work (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF05#6, PF05#7, PF05#12, PF05#13
   - **Files**: services/achievement_linking.py, services/jobs/platform_sync.py,
       routes/museum.py
@@ -6069,7 +6069,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-394] **Picture upscaling and background removal stay within memory (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A05#2, PF04#3, A05#3, PF04#4
   - **Files**: services/image_utils.py, services/rembg_worker.py,
       services/upscale_worker.py
@@ -6087,7 +6087,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-395] **Bulk image jobs and the upscale queue waste less work and go easy on games (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF04#1, PF04#2, PF04#5, PF04#6, PF04#8, PF04#9
   - **Files**: services/jobs/image_resize.py, services/image_utils.py,
       services/upscale_queue.py, services/jobs/box_build.py,
@@ -6110,7 +6110,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-396] **Library page, delete and cleanup stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF04#7, PF04#10, PF04#11, PF04#12
   - **Files**: services/image_utils.py, services/media_cleanup.py, routes/games.py
   - **Details**: evidence, impact and fix per finding in
@@ -6126,7 +6126,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-397] **3D boxes keep your case choice, update with region and survive bad box files (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A15#2, A15#8, A15#10, A15#11, A15#13
   - **Files**: services/box3d/build.py, services/box3d/cut3d.py,
       services/box3d/jewel.py, services/box_faces.py
@@ -6143,7 +6143,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-398] **Museum photo and facts screens report failures honestly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A15#5, A15#15, A15#16, A15#17
   - **Files**: routes/museum.py
   - **Details**: evidence, impact and fix per finding in
@@ -6160,7 +6160,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-399] **3D viewers and the Edit window use less graphics memory and fewer requests (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF08#1, PF08#4, PF08#5, PF08#6, PF08#7, PF08#8
   - **Files**: static/js/hardware-model.js, static/js/box-viewer.js,
       static/js/game-modals.js
@@ -6181,7 +6181,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-400] **A failed or interrupted update cleans up after itself (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A06#3, A06#4, A06#5, A06#6, A06#13
   - **Files**: updater_apply.py, services/updater.py
   - **Details**: evidence, impact and fix per finding in
@@ -6196,7 +6196,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-401] **Progress buttons and long requests tell the truth and recover (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B04#1, B04#2, B04#3, B04#4, B04#8, B04#9
   - **Files**: static/js/achievements.js, static/js/versions.js,
       static/js/updates.js, static/js/ai-fill-bulk.js
@@ -6215,7 +6215,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-402] **Normalisation page applies only what the user chose (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B04#5, B04#6
   - **Files**: static/js/settings-page.js
   - **Details**: evidence, impact and fix per finding in
@@ -6228,7 +6228,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-403] **Duplicate, help and update pages work for screen readers and every language (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B04#7, B04#10, B04#11, B04#12, B04#13
   - **Files**: static/js/duplicate-entries.js, static/js/versions.js,
       static/js/updates.js, static/js/bulk-scrape.js,
@@ -6249,7 +6249,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-404] **Translation scripts reject broken translations and retry failed ones (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B11#2, B11#3, B11#4, B11#8, B11#9, B11#10, B11#12
   - **Files**: scripts/translate_release.py, scripts/apply_po_translations.py
   - **Fix needs a decision first**: B11#2, B11#3
@@ -6267,7 +6267,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-405] **ROM tool scans cope with odd folder names and bad settings, and report errors (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A10#6, A10#7, A10#12, A10#18, A10#19, A10#20
   - **Files**: routes/tools.py, scraper/rom_tools.py, scraper/scan_roms.py
   - **Fix needs a decision first**: A10#7, A10#20
@@ -6286,7 +6286,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-406] **Library cards, naming reports and analytics stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF06#1, PF06#2, PF06#4, PF06#5, PF06#12
   - **Files**: services/launch_resolver.py, routes/reports.py,
       services/analytics.py, scraper/scan_roms.py
@@ -6305,7 +6305,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-407] **RetroArch portable installs and player mappings resolve the right core and emulator (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A07#2, A07#8, A07#14
   - **Files**: services/launch_resolver.py, services/emulator_adapters.py,
       services/player_cores.py
@@ -6323,7 +6323,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-408] **Scraper failures are told apart from "not found" and never saved as success (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A08#3, A08#9, A09a#2, A09a#8, A09b#5, A09b#8, A09b#9, PF03b#9
   - **Files**: scraper/hybrid_scraper.py, scraper/scrape_igdb.py,
       scraper/scrape_rawg.py, scraper/scrape_ai.py,
@@ -6347,7 +6347,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-409] **ES-DE gamelists are read and matched correctly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A09a#1, A09a#4, A09a#9, A09a#10
   - **Files**: scraper/scrape_esde.py, scraper/hybrid_scraper.py
   - **Fix needs a decision first**: A09a#10
@@ -6365,7 +6365,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-410] **Scrapers pick the right game, refresh media and stop on quota (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A08#4, A08#5, A08#7, A09a#5, A09a#11, A09b#3, A09b#10
   - **Files**: scraper/hybrid_scraper.py, scraper/base_scraper.py,
       scraper/service_limits.py, scraper/scrape_ai.py,
@@ -6388,7 +6388,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-411] **Page checks, AI calls and RAWG requests cost less quota, money and waiting (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF03a#1, PF03a#2, PF03a#3, PF03a#4, PF03a#9, PF03b#7
   - **Files**: routes/scraper.py, scraper/scrape_ai.py, scraper/scrape_rawg.py,
       scraper/scrape_screenscraper.py, scraper/service_limits.py
@@ -6411,7 +6411,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-412] **Picture downloads are faster and not repeated (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF03b#2, PF03b#3, PF03b#8, PF03b#14, PF03a#7
   - **Files**: scraper/metadata_merger.py, scraper/scrape_esde.py, services/ssrf.py
   - **Fix needs a decision first**: PF03b#2, PF03b#3, PF03b#8
@@ -6426,7 +6426,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-413] **HLTB lookups and review buttons are quicker (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF03b#1, PF03b#12, PF03b#13
   - **Files**: scraper/hltb_lookup.py, services/hltb_service.py
   - **Fix needs a decision first**: PF03b#1, PF03b#13
@@ -6441,7 +6441,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-414] **Searches and wishlist scraping do less needless work (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF03a#5, PF03a#6, PF03a#8, PF03b#4, PF03b#5, PF03b#6, PF03b#10,
       PF03b#11, PF03b#15
   - **Files**: scraper/scrape_igdb.py, scraper/scrape_esde.py,
@@ -6459,7 +6459,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-415] **Clear Scraped Data wipes the same fields as per-game Reset (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A11#2
   - **Files**: services/game_cleanup.py, routes/games.py
   - **Fix needs a decision first**: A11#2
@@ -6477,7 +6477,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-416] **Reports and playlist renames stay correct and complete (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A13#3, A13#5, A13#8, A13#9
   - **Files**: routes/reports.py
   - **Details**: evidence, impact and fix per finding in
@@ -6490,7 +6490,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-417] **Wishlist scrapes retry after failures and never run twice at once (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A13#6, A13#13
   - **Files**: services/wishlist_scraper.py
   - **Details**: evidence, impact and fix per finding in
@@ -6504,7 +6504,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-418] **Settings saves are safe and accept real paths (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A14#4, A14#6, A14#20, A14#21
   - **Files**: routes/settings.py, services/settings_validators.py,
       settings_manager.py
@@ -6520,7 +6520,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-419] **Regional-version summary and suggestions respect source terms and rejections (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A16#4, A16#7, A16#8
   - **Files**: services/version_groups.py, scraper/scrape_ai.py
   - **Details**: evidence, impact and fix per finding in
@@ -6534,7 +6534,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-420] **Failures show a clear message instead of false success or silence (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B01#3, B01#9, B02#7, B02#17, B02#18, B03#12
   - **Files**: static/js/main.js, static/js/all-games-controller.js,
       static/js/game-cheats.js, static/js/museum.js
@@ -6548,7 +6548,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-421] **Toasts, tabs, filters and the 3D viewers work for keyboard and screen-reader users (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B01#4, B01#6, B01#8, B02#5, B02#9, B02#10, B02#12, B02#13, B03#5
   - **Files**: static/js/toast-controller.js, static/js/game-modals.js,
       static/js/all-games-controller.js, static/js/box-viewer.js,
@@ -6564,7 +6564,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-422] **Back/forward navigation keeps the Library and job toasts working (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B01#10, B02#6
   - **Files**: static/js/toast-controller.js, static/js/all-games-controller.js
   - **Details**: evidence, impact and fix per finding in
@@ -6578,7 +6578,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-423] **PS1 boxes show discs and the box open button behaves (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B03#1, B03#8
   - **Files**: static/js/box-viewer.js
   - **Details**: evidence, impact and fix per finding in
@@ -6593,7 +6593,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-424] **Museum, ROM tools and log viewer pages handle long jobs and filters correctly (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B03#2, B03#3, B03#4, B03#6, B03#13
   - **Files**: static/js/museum.js, static/js/rom-tools.js, static/js/log-viewer.js
   - **Details**: evidence, impact and fix per finding in
@@ -6610,7 +6610,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-425] **Library page and job toasts stay fast on big libraries (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF07#1, PF07#2, PF07#3, PF07#4, PF07#5, PF07#6, PF07#7
   - **Files**: static/js/all-games-controller.js, static/js/toast-controller.js,
       static/js/theme.js
@@ -6629,7 +6629,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-426] **Screen readers can name switches, key boxes, section links, charts and filters (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B05b#4, B05b#5, B07#2, B07#3, B07#14, B07#15, B07#16, B07#18
   - **Files**: templates/rom_tools_settings.html,
       templates/_settings_tabs/scraping.html,
@@ -6651,7 +6651,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-427] **Settings pages never save over stored values after a failed load or quick clicks (data loss, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B05b#2, B05b#3, B05b#6
   - **Files**: templates/settings.html
   - **Details**: evidence, impact and fix per finding in
@@ -6664,7 +6664,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-428] **Pages tell the truth: errors show as errors, renames match, sort titles and dates are right (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B05a#4, B05a#9, B06#3, B06#5, B06#8, B06#11, B07#1, B07#9, B07#13
   - **Files**: templates/game_detail.html, templates/reports.html,
       templates/analytics.html, templates/dashboard.html,
@@ -6680,7 +6680,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-429] **Game page loads only what it needs (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF09a#1, PF09a#2, PF09a#3, PF09a#4, PF09a#5, PF09a#6, PF09a#7
   - **Files**: templates/game_detail.html, routes/games_search.py
   - **Fix needs a decision first**: PF09a#5
@@ -6694,7 +6694,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-430] **Dashboard, Settings and Analytics stop re-checking outside services and loading unseen parts (performance, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: PF09b#1, PF09b#2, PF09b#3, PF09b#4, PF09b#5, PF09b#6, PF09b#7
   - **Files**: templates/dashboard.html, templates/settings.html,
       templates/analytics.html, routes/scraper.py
@@ -6711,7 +6711,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-431] **PlayStation trophy pages show bulk-refresh progress, link games by keyboard and look up the right platform (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B08#1, B08#3, B08#4, B08#8, B08#10, B08#11
   - **Files**: templates/psn_trophies.html, templates/psn_trophy_detail.html,
       templates/local_trophies.html, routes/trophies.py
@@ -6730,7 +6730,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-432] **The archive scanner and CHD pickers use the live ROM folder and report results truthfully (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B09#2, B09#6, B09#7, B09#8, B09#9, B09#10, B09#11, B09#12
   - **Files**: templates/archive_scanner.html, templates/chd_converter.html,
       templates/chd_verify.html, templates/duplicate_finder.html,
@@ -6751,7 +6751,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-433] **ROM tools: delete choices and results are spoken by screen readers (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B09#4, B09#5, B09#19, B09#20
   - **Files**: templates/duplicate_finder.html, templates/screenshot_dedup.html,
       templates/rom_tools_hub.html, templates/logs.html
@@ -6768,7 +6768,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-434] **Game imports, lists and wishlist keep your ticks, filters and failure state (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B10a#1, B10a#2, B10a#3, B10a#10, B10a#11, B10a#12, B10a#14
   - **Files**: templates/game_imports.html, templates/wishlist.html,
       routes/collections.py, templates/lists.html
@@ -6783,7 +6783,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-435] **Bulk edit, wishlist, HLTB review, Controllers and Museum controls are named and show their selected state to screen readers (accessibility, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B10a#6, B10a#7, B10a#9, B10b#14, B10b#15, B10b#16, B10b#17
   - **Files**: templates/_bulk_edit_modal.html, templates/_bulk_scrape_modal.html,
       templates/wishlist.html, templates/hltb_review.html,
@@ -6799,7 +6799,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-436] **Small service fixes: Windows time zones, genres, analytics labels and scores, names and dates (bug, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A16#2, A16#3, A16#5, A16#6, A16#9, A16#10, A16#11, A16#12, A16#13,
       A16#14
   - **Files**: requirements.txt, requirements.lock, services/template_filters.py,
@@ -6818,7 +6818,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-437] **Remaining English text in scripts and pages is translated (i18n, MEDIUM).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B01#7, B02#11, B09#25, B09#28, B10a#8, B10b#3, B10b#4, B10b#18
   - **Files**: static/js/toast-controller.js, static/js/game-modals.js,
       static/js/game-list.js, templates/controllers.html,
@@ -6850,7 +6850,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-438] **Sign-in limits and account edits hold up under simultaneous requests and bad input (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A01#3, A01#6, A01#9, A01#11
   - **Files**: app.py, services/security.py, routes/auth.py
   - **Details**: evidence, impact and fix per finding in
@@ -6867,7 +6867,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-439] **Start-up and file saves fail loudly instead of silently (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A02#10, A02#11
   - **Files**: services/database_init.py, services/atomic_io.py
   - **Details**: evidence, impact and fix per finding in
@@ -6882,7 +6882,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-440] **Scrape queue hand-offs stay correct and never freeze the page (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A03#3, A03#7, A03#8, A03#9, A03#10, A03#14, PF02#9, PF02#11
   - **Files**: services/jobs/bulk_scrape.py, routes/bulk_scrape.py
   - **Details**: evidence, impact and fix per finding in
@@ -6895,7 +6895,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-441] **Region repair, image jobs and museum facts job handle odd data and rate limits (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A05#7, A05#9, A15#14
   - **Files**: services/jobs/ss_region_repair.py, services/jobs/image_resize.py,
       services/jobs/webp_migrate.py, services/jobs/museum.py
@@ -6909,7 +6909,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-442] **Build scripts rebuild when they must and fail when files are missing (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B04#14, B04#15, B04#16, A06#11
   - **Files**: build_css.py, build_js.py, build_dist.py
   - **Details**: evidence, impact and fix per finding in
@@ -6925,7 +6925,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-443] **Maintainer scripts and hooks report their problems (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B11#1, B11#6, B11#7, B11#16, B11#18, B11#20
   - **Files**: scripts/hook-on-static-asset-edit.sh,
       scripts/fix_onnxruntime_rocm_rocsolver.sh,
@@ -6950,7 +6950,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-444] **Launchers start RetroDB reliably on every system (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A06#9, A06#10, B11#14, B11#15
   - **Files**: start.bat, packaging/standalone/install-launcher.sh,
       scripts/retrodb_launcher.py
@@ -6966,7 +6966,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-445] **Reading disc serial numbers stays inside the library and stays small (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A10#13, A10#14
   - **Files**: services/disc_serial.py
   - **Details**: evidence, impact and fix per finding in
@@ -6979,7 +6979,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-446] **A finished game finishes its clean-up before the next launch, and a clock jump cannot kill a save (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A07#1, A07#10
   - **Files**: services/launcher/local.py
   - **Details**: evidence, impact and fix per finding in
@@ -6993,7 +6993,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-447] **Player install, launch checks and cheat copies fail safely and say why (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A07#5, A07#7, A07#9, A07#11, A07#15
   - **Files**: services/player_install.py, services/launch_resolver.py,
       services/cheats.py, services/player.py
@@ -7011,7 +7011,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-448] **Game, HLTB and media routes answer errors the way the API contract says (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A11#3, A11#4, A11#5, A11#6, A11#13
   - **Files**: routes/games_hltb.py, routes/games_media.py, routes/games.py,
       routes/games_search.py, services/game_metadata_service.py
@@ -7026,7 +7026,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-449] **Trophy and achievement pages handle rare cases cleanly (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A12#7, A12#9, A12#12, A12#14, A12#15
   - **Files**: routes/trophies.py, services/achievement_linking.py,
       routes/achievements.py, routes/collector_trophies.py
@@ -7042,7 +7042,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-450] **Steam, Xbox, PSN and CLZ imports behave the same and survive bad input (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A13#10, A13#11, A13#12
   - **Files**: routes/platform_import.py, routes/clz_import.py
   - **Details**: evidence, impact and fix per finding in
@@ -7058,7 +7058,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-451] **Collection text and PDF uploads have sensible limits (security, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A13#14, A13#15
   - **Files**: routes/collections.py, routes/clz_import.py
   - **Fix needs a decision first**: A13#15
@@ -7072,7 +7072,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-452] **Settings and maintenance replies follow the API rules (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A14#8, A14#9, A14#10, A14#11, A14#19
   - **Files**: routes/settings.py, routes/maintenance.py, routes/scraper.py,
       routes/scrape_logs.py
@@ -7094,7 +7094,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-453] **Logs and backup lists report honestly and safely (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A14#12, A14#13, A14#14, A14#15, A14#16, A14#17
   - **Files**: log_manager.py, routes/settings.py, routes/scrape_logs.py
   - **Details**: evidence, impact and fix per finding in
@@ -7110,7 +7110,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-454] **Game edit and bulk edit windows handle closing, repeat opens and unknown values correctly (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B02#14, B02#15, B02#16, B02#19, B02#20, B02#21
   - **Files**: static/js/game-modals.js, static/js/bulk-edit.js,
       static/js/all-games-controller.js
@@ -7125,7 +7125,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-455] **3D model viewer recovers from overlapping loads, failed builds and lost graphics (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B03#9, B03#10, B03#11
   - **Files**: static/js/hardware-model.js, static/js/box-viewer.js
   - **Details**: evidence, impact and fix per finding in
@@ -7141,7 +7141,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-456] **Viewers and editors see only the buttons they can use (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B07#11, B07#12
   - **Files**: templates/systems.html, templates/all_games.html,
       templates/system_games.html
@@ -7156,7 +7156,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-457] **Small display fixes: translated dropdowns and genres, theme colours (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B06#7, B06#13, B07#10
   - **Files**: templates/game_detail.html, templates/dashboard.html
   - **Details**: evidence, impact and fix per finding in
@@ -7169,7 +7169,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-458] **Achievement pages show times in your timezone, hide buttons you cannot use and never say "null%" (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B08#5, B08#9, B08#14
   - **Files**: templates/achievement_game.html,
       templates/steam_achievement_game.html,
@@ -7185,7 +7185,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-459] **ROM tool pages keep progress, logs and buttons in step with the job (bug, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B09#15, B09#16, B09#17, B09#18, B10b#13
   - **Files**: templates/duplicate_finder.html, templates/screenshot_dedup.html,
       templates/screenshot_review.html, templates/ss_region_repair.html,
@@ -7200,7 +7200,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-460] **Pages use the shared theme colours and styles (style, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B08#12, B08#13, B09#21, B09#22, B09#23, B10b#12
   - **Files**: templates/psn_trophies.html, templates/achievements_system.html,
       templates/archive_scanner.html, templates/logs.html,
@@ -7216,7 +7216,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-461] **Help page matches where settings and tools really are (docs, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: B10b#5, B10b#6, B10b#7, B10b#8, B10b#9, B10b#10, B10b#11
   - **Files**: templates/help.html, templates/help.*.html (locale copies)
   - **Details**: evidence, impact and fix per finding in
@@ -7229,7 +7229,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-462] **Specs match what the code does (docs, LOW).**
   - **Review type**: Codebase (review-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: A01#14, A01#15, A02#5, A02#6, A02#7, A03#15, A05#14, A05#15, A15#12,
       A06#14, A07#16, A09a#14, A09b#1, A11#7, A12#16, A12#17, A14#22,
       B01#11, B01#12, B05a#10, B05b#10
@@ -7257,7 +7257,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-463] **Clean Missing ROMs never deletes games on an unplugged drive (data loss, MEDIUM).**
   - **Review type**: Test (review-tests missing-test lane, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Problem**: the offline-drive guard skips a game only when its folder
     is gone. ROMs kept directly in a drive's top folder are still deleted
     when the drive is unplugged, because the empty mount folder remains.
@@ -7275,7 +7275,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-464] **Backup tests prove the backup is safe while the database is busy and bad settings cannot wipe backups (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01#1, L01#6, L01#8
   - **Files**: tests/test_database_backup.py, tests/test_backup_rotation.py
   - **Details**: evidence, impact and fix per finding in
@@ -7290,7 +7290,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-465] **Scraper matching and re-scrape tests prove they would catch a wrong match or a wiped value (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05#2, L05#3, L05#4, L05#5, L05#6, L05#7, L05#9, L06#1, L06#2, L06#3
   - **Files**: tests/test_hybrid_scraper.py, tests/test_pass38_ra_check_helper.py,
     tests/test_pass59_214_rescrape_keeps.py,
@@ -7311,7 +7311,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-466] **Scrape-save tests fail when a scrape crashes before saving (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08#1, L08#2, L08#5, L09#2
   - **Files**: tests/test_pass59_242_user_edits.py, tests/test_scrape_fill_only.py,
     tests/test_release_dates.py, tests/test_units_sold.py,
@@ -7328,7 +7328,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-467] **Play-button and cheat tests prove the launch and cheat rules (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10#1, L10#3, L10#4, L10#5, L10#6, L10#7, L10#8
   - **Files**: tests/test_api_games_can_launch.py, tests/test_bios_status.py,
     tests/test_cheats_api.py, tests/test_cheats_player.py,
@@ -7345,7 +7345,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-468] **ROM Tools tests prove duplicates, archives and settings are handled safely (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12#1, L12#2, L12#3, L12#6, L13#4, L13#5, L13#6, L13#10, L13#11
   - **Files**: tests/test_pass59_237_disc_files.py,
     tests/test_pass59_119_rom_tools.py,
@@ -7365,7 +7365,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-469] **Guard and error-status tests prove the right guard fired (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L16#1, L16#2, L17#1, L17#9, L18#1, L18#3, L18#5, L18#7, L18#8
   - **Files**: tests/test_pass59_120_error_status.py,
     tests/test_pass59_114_error_status.py,
@@ -7384,7 +7384,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-470] **Controller catalogue and scan-folder tests exercise the real routes (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L25#1, L25#2, L25#7
   - **Files**: tests/test_pass59_350_controller_catalog.py,
     tests/test_pass59_284_scan_paths.py
@@ -7401,7 +7401,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-471] **Scrape, edit, play-time and museum page tests fail when the code under test fails (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L32#1, L32#3, L32#4, L32#5, L32#6, L32#7
   - **Files**: tests/test_pass59_242_user_edits.py,
     tests/test_pass59_149_no_play_without_rom.py,
@@ -7422,7 +7422,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-472] **Login, password and role tests prove the exact refusal (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L26#1, L26#2, L26#7, L26#12, L28#3, L29#9, L30#5, L30#6
   - **Files**: tests/test_auth_hardening.py, tests/test_pass41_security.py,
     tests/test_pass45_security.py, tests/test_pass59_auth_api.py,
@@ -7440,7 +7440,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-473] **Build, dependency, proxy and secret-key tests check the real lines, not stray mentions (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L27#1, L27#3, L27#6, L27#7, L29#10
   - **Files**: tests/test_pass39_supply_chain.py,
     tests/test_pass33_34_hardening.py,
@@ -7458,7 +7458,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-474] **Browser-code and template tests check the live code (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L26#9, L27#2, L27#8, L27#9, L28#9, L29#6, L29#7, L29#8
   - **Files**: tests/test_pass40_9_16_security.py,
     tests/test_pass35_36_hardening.py, tests/test_pass41_security.py,
@@ -7476,7 +7476,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-475] **Library clean-up, bulk rewrite and archive removal are proven safe (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: M1#1, M1#2, M1#8, M1#12
   - **Files**: services/game_cleanup.py, services/normalization.py,
     routes/tools.py, routes/settings.py
@@ -7493,7 +7493,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-476] **Settings, forced password change and scraper key masking are tested through the real routes (test, HIGH).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: M1#4, M1#5, M1#9
   - **Files**: routes/settings.py, routes/auth.py, routes/scraper.py
   - **Details**: evidence, impact and fix per finding in
@@ -7510,7 +7510,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-477] **Game-list filter tests prove each filter really filters (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01#2, L01#3, L01#4, L01#5
   - **Files**: tests/test_game_query.py
   - **Details**: evidence, impact and fix per finding in
@@ -7525,7 +7525,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-478] **Database upgrade tests prove old data goes to the right user and tokens are kept (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L02#1, L02#2, L02#3, L02#7
   - **Files**: tests/test_migration_038.py, tests/test_migrations.py,
     tests/test_pass31_migrations.py, tests/test_pass59_249_database.py
@@ -7541,7 +7541,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-479] **Permission, cache and bulk-edit tests prove they catch a broken guard (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L02#4, L02#5, L02#6, L03#2, L03#7
   - **Files**: tests/test_pass59_249_collections.py,
     tests/test_pass59_249_app_core.py,
@@ -7559,7 +7559,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-480] **Tests that only look for text in source files check the real behaviour instead (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01#7, L01#9, L01#10, L03#3, L03#4, L03#5, L03#6, L04#2, L04#5,
     L04#8
   - **Files**: tests/test_spec_migration_sync.py,
@@ -7580,7 +7580,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-481] **Playtime lookup and AI prompt tests prove the alternate-title, sales and web-search paths run (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L04#1, L04#3, L04#4, L04#6, L04#7, L04#9, L05#1
   - **Files**: tests/test_hltb_alt_titles.py, tests/test_hltb_endpoint.py,
     tests/test_ai_claude_provider.py,
@@ -7598,7 +7598,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-482] **Scraper tests stay off the live RetroAchievements service and clean up after themselves (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L09#1, L08#10, L08#11, L09#7, L10#9
   - **Files**: tests/test_pass59_205_esde_merge.py, tests/test_units_sold.py,
     tests/test_psn_new_npsso.py, tests/test_duplicate_entries.py,
@@ -7616,7 +7616,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-483] **Scraper rule checks test behaviour, not source text (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08#4, L08#6, L08#7, L09#4, L09#5, L07#11, L07#12
   - **Files**: tests/test_pass59_scrapers.py, tests/test_scraper_platform_maps.py,
     tests/test_scraper_settings_cache.py,
@@ -7634,7 +7634,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-484] **Scraper, matching and service-limit tests prove their claim, not just "nothing broke" (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L07#1, L07#2, L07#3, L07#4, L07#5, L07#6, L07#8, L07#9, L07#10
   - **Files**: tests/test_pass59_article_match.py,
     tests/test_pass59_216_extra_data.py,
@@ -7653,7 +7653,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-485] **Sign-in, import and AI-parser tests check the reply and the exact result (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08#3, L08#8, L09#3, L09#6, L09#8, L09#9
   - **Files**: tests/test_psn_new_npsso.py, tests/test_ra_sign_in.py,
     tests/test_xbox_openxbl.py, tests/test_units_sold.py,
@@ -7671,7 +7671,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-486] **Emulator setup tests prove detection, seeding and mappings are right (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11#2, L11#3, L11#4, L11#5, L11#8, L11#9
   - **Files**: tests/test_emulator_autodetect.py, tests/test_emulator_seeder.py,
     tests/test_emulator_registry_routes.py
@@ -7687,7 +7687,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-487] **Launcher tests prove the server check and sign-in refusal (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11#6, L11#7, L14#5
   - **Files**: tests/test_launcher.py, tests/test_launcher_factory.py,
     tests/test_routes_launch.py
@@ -7704,7 +7704,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-488] **Player tests prove program choice, shader unpacking and sign-in keys are safe (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L13#1, L13#3, L13#7, L13#8, L13#9
   - **Files**: tests/test_retroarch_detect.py, tests/test_player_cores.py,
     tests/test_player_launch.py
@@ -7720,7 +7720,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-489] **Route and compatibility tests prove permissions, error files and pages as the user sees them (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L14#1, L14#2, L14#3, L14#4, L14#6, L14#7
   - **Files**: tests/test_rpcs3_compat.py, tests/test_version_groups_routes.py,
     tests/test_routes_launch.py, tests/test_translate_release.py
@@ -7736,7 +7736,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-490] **Library filter, settings and listing tests catch wrong answers (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L15#1, L15#3, L15#8, L15#12, L18#4
   - **Files**: tests/test_api_games_multi_filter.py, tests/test_i18n.py,
     tests/test_game_neighbors.py, tests/test_etag_and_gzip.py,
@@ -7752,7 +7752,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-491] **Scraper and PS3 helper tests check real values (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L16#3, L16#7, L16#8, L16#9, L16#10, L16#12, L18#2
   - **Files**: tests/test_pass38_run_fallbacks_helper.py,
     tests/test_pass38_normalize_ratings_helper.py,
@@ -7771,7 +7771,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-492] **Page-code checks look at real behaviour, not just text (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L15#2, L15#4, L15#5, L15#6, L15#7, L15#10, L15#11, L16#5, L16#6,
     L16#11, L16#13, L17#4, L17#5, L17#6, L17#7
   - **Files**: tests/test_pass29_frontend.py, tests/test_modal_plain_text.py,
@@ -7791,7 +7791,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-493] **Job, launcher and updater tests no longer hang or fail at random on a busy machine (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L20#4, L20#5, L21#1, L21#2, L21#6, L21#10, L22#2, L22#5, L22#9
   - **Files**: tests/test_launcher_local.py, tests/test_pass59_268_ra_queue.py,
     tests/test_pass59_243_jobs.py, tests/test_rembg_worker.py,
@@ -7808,7 +7808,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-494] **Update, installer, cheat and upscaler tests catch the failures they promise to catch (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21#3, L21#4, L21#13, L21#14, L22#1, L22#4, L22#10, L22#11
   - **Files**: tests/test_updater.py, tests/test_pass59_280_installer.py,
     tests/test_pass59_244_recover.py,
@@ -7825,7 +7825,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-495] **PS3 box tests prove the logos and the case choice work (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23#1, L23#6, L23#7
   - **Files**: tests/test_box_auto.py
   - **Details**: evidence, impact and fix per finding in
@@ -7839,7 +7839,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-496] **Image resize, cleanup and upload tests check what they claim (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23#2, L23#3, L23#4, L23#5, L25#5, L25#6
   - **Files**: tests/test_pass48_media_cleanup.py,
     tests/test_image_resize_names_the_game.py, tests/test_game_logo.py,
@@ -7857,7 +7857,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-497] **Upscale, box import and WebP conversion tests prove real results (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L24#2, L24#3, L25#3, L25#4
   - **Files**: tests/test_pass59_249_images.py, tests/test_webp_migrate.py
   - **Details**: evidence, impact and fix per finding in
@@ -7872,7 +7872,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-498] **Page and save tests check the reply and the stored result (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L24#1, L24#4, L24#5, L24#6, L24#7, L25#8
   - **Files**: tests/test_pass59_238_media.py, tests/test_pass59_175_edit_media.py,
     tests/test_pass59_181_museum_facts.py,
@@ -7891,7 +7891,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-499] **Locking, connection and folder-walk tests check each site (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L27#4, L28#4, L28#5, L28#6, L29#11
   - **Files**: tests/test_pass40_9_16_security.py, tests/test_pass41_security.py,
     tests/test_pass45_security.py
@@ -7907,7 +7907,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-500] **Scraper, AI-fill and converter tests prove the guard they name (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L27#5, L27#10, L27#11, L28#1, L28#8, L29#3
   - **Files**: tests/test_pass41_security.py, tests/test_pass45_security.py,
     tests/test_pass40_1_8_security.py,
@@ -7924,7 +7924,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-501] **Upload, validator and sanitiser tests reject bad input for real (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L26#3, L26#4, L26#8, L26#10, L27#12, L28#2, L29#1, L29#2, L29#5
   - **Files**: tests/test_auth_hardening.py, tests/test_pass32_hardening.py,
     tests/test_input_hardening_museum.py,
@@ -7942,7 +7942,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-502] **Log-path, cleanup and migration tests prove the real behaviour (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30#1, L30#7, L30#8, L30#9
   - **Files**: tests/test_pass46_frozen_paths.py,
     tests/test_pass59_destructive_ops.py,
@@ -7959,7 +7959,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-503] **Background jobs, crash recovery and PSN downloads are tested (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: M1#3, M1#6, M1#7, M1#13, M1#14, M1#15, M1#18, M1#19, M1#20
   - **Files**: services/jobs/base.py, services/jobs/museum.py,
     services/jobs/alt_titles_backfill.py,
@@ -7977,7 +7977,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-504] **Scraper web calls, archive listing, tags and manual search are tested (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: M1#10, M1#11, M1#16, M1#17
   - **Files**: scraper/base_scraper.py, scraper/rom_tools.py,
     routes/collections.py, routes/games_search.py
@@ -7993,7 +7993,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-505] **Page scripts for merge, update, bulk scrape, box viewer and manuals have behaviour tests (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: M1#js1, M1#js2, M1#js3, M1#js4, M1#js5, M1#js6, M1#js7
   - **Files**: static/js/duplicate-entries.js, static/js/updates.js,
     static/js/bulk-scrape.js, static/js/box-viewer.js,
@@ -8011,7 +8011,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-506] **Test suite stops leaving rows behind, hanging threads and timing guesses (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01#11, L01#12, L03#8, L03#9, L04#10, L05#8, L05#10, L05#11, L05#12
   - **Files**: tests/test_fresh_install_schema.py,
     tests/test_pass59_202_ss_regions.py,
@@ -8031,7 +8031,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-507] **Tests clean up after themselves so results do not depend on run order (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11#11, L11#12, L11#13, L13#12, L14#8
   - **Files**: tests/test_emulator_seeder.py, tests/test_launch_resolver.py,
     tests/test_mame_names.py, tests/test_player_cores.py,
@@ -8048,7 +8048,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-508] **Weak launcher and library tests are made real or removed (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11#10, L12#4, L12#5
   - **Files**: tests/test_launcher_base.py, tests/test_pass59_249_bonus_discs.py,
     tests/test_pass59_205_esde_merge.py
@@ -8064,7 +8064,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-509] **Test suite cleanup: leaks, empty checks and slow tests (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L15#9, L16#4, L16#14, L16#15, L17#2, L17#3, L17#8, L18#6, L18#9
   - **Files**: tests/test_i18n_longform.py, tests/test_pass38_settings_tabs.py,
     tests/test_pass49_7_review_notes.py, tests/test_pass52_a11y.py,
@@ -8083,7 +8083,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-510] **Job, launcher and request-logging tests prove what they claim (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L20#1, L20#2, L20#6, L20#7, L20#8, L20#9
   - **Files**: tests/test_observability.py, tests/test_launcher_local.py,
     tests/test_pass38_resume_helpers.py,
@@ -8100,7 +8100,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-511] **Tests clean up after themselves and no longer depend on shared state or order (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L20#3, L21#7, L21#8, L21#9, L21#15, L22#8
   - **Files**: tests/test_pass59_241_silent_failures.py,
     tests/test_psn_keepalive.py, tests/test_pass59_243_jobs.py,
@@ -8118,7 +8118,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-512] **Tests clean up the GPU flag, trophy path and model list they change (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L32#2, L32#8, L32#9
   - **Files**: tests/test_pass59_63_services.py, tests/test_pass59_118_trophies.py,
     tests/test_hardware_models.py
@@ -8133,7 +8133,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-513] **Tests stop leaving rows and settings behind in the shared test database (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L26#5, L26#11, L29#4, L30#2, L30#3, L30#10, L30#11
   - **Files**: tests/test_auth_hardening.py, tests/test_input_hardening_museum.py,
     tests/test_pass45_security.py,
@@ -8152,7 +8152,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-514] **The test run is faster: slow tests trimmed and unused plugins off (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L07#7, L08#9, L09#10, L09#11, L21#5, L21#11, L21#12, L22#3, L22#6,
     L22#7, L26#6, L28#7, L29#12, O-1
   - **Files**: tests/test_pass59_215_service_limits.py,
@@ -8176,7 +8176,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-515] **README and CONTRIBUTING answer a newcomer's questions and match the code (docs, MEDIUM).**
   - **Review type**: Docs (review-readme, review-ledger, check-doc-facts, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Known wrong now**: README.md's Xbox row still asks for an Azure app
     (Xbox uses an OpenXBL key since PASS-59-261); CONTRIBUTING.md says
     Python 3.10+ where the installer needs 3.12.
@@ -8195,7 +8195,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-516] **Roadmap items and spec status lines match what shipped (docs, LOW).**
   - **Review type**: Records (review-ledger, check-doc-facts, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Includes**: PASS-59-169, 351, 329 and 155 marked planned though
     built; spec Status lines still "accepted" for built features; three
     rows in docs/specs/migrations.md with a missing cell.
@@ -8216,7 +8216,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-517] **Static-analysis leftovers cleared: typos, shell and YAML warnings (chore, LOW).**
   - **Review type**: Tools (check-code, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Details**: list and raw tool output in
     `.review-reports/2026-12-07/check-code.md` (local only).
   - **Findings**: CC-typos, CC-typos-config, CC-SC2015, CC-yamllint, CC-B324, CC-B103,
@@ -8259,7 +8259,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-520] **Comments and docstrings in app.py say what the code does (docs, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01-F01, L01-F09, L01-F12, L01-F23, L01-F24, L01-F25,
     L01-F26, L01-F27, L01-F30
   - **Files**: app.py
@@ -8318,7 +8318,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-524] **Config, port and settings defaults are documented truthfully (docs, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01-F02, L01-F17, L01-F18, L01-F29
   - **Files**: server_port.py, config.example.py, settings_manager.py,
     app.py
@@ -8364,7 +8364,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-527] **Small core bugs: sign stripping, TGDB key name, settings cache copy, partial 007 indexes (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01-C03, L04-C01, L04-C02, L04-C04
   - **Files**: routes/platform_import.py, services/game_query.py,
     routes/settings.py, settings_manager.py,
@@ -8493,7 +8493,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-536] **Installer, ZIP builder and updater edge cases fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L02-C01, L02-C02, L02-C04, L02-C06, L02-C07
   - **Files**: build_dist.py, install_gui.py,
     packaging/standalone/install-launcher.sh, updater_apply.py,
@@ -8512,7 +8512,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-537] **Build and helper scripts no longer go stale or misreport (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L03-C03, L03-C06, L03-C07, L03-C09
   - **Files**: scripts/hook-on-static-asset-edit.sh, build_css.py,
     build_js.py, scripts/translate_release.py,
@@ -8660,7 +8660,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-547] **Renaming ROMs and the region check treat multi-region tags, arcade sets and placeholders correctly (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L07-F01, L07-C01, L07-C02, L07-C04, L07-C05
   - **Files**: routes/reports.py, routes/games_media.py
   - **Details**: evidence, impact and fix per finding in
@@ -8673,7 +8673,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-548] **Resetting or clearing games keeps arcade titles, removes media, and runs as one step; bonus-disc sweep respects existing discs (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-C01, L05-C02, L14-C02, L14-C03, L14-C04
   - **Files**: routes/bonus_discs.py, services/game_utils.py,
     services/game_cleanup.py
@@ -8690,7 +8690,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-549] **Filter counts, local search, wishlist priority, bulk append and video uploads handle edge cases (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-C03, L05-C04, L05-C08, L14-C01, L14-C05, L14-C06
   - **Files**: routes/games.py, routes/collections.py,
     routes/games_search.py, services/game_media_service.py,
@@ -8705,7 +8705,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-550] **Game page messages are translated, logging and job-control replies match their docs, and dead rating code is removed (i18n, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-C05, L05-C06, L05-C07, L14-C07
   - **Files**: routes/games.py, routes/maintenance.py,
     services/analytics.py, services/game_utils.py
@@ -8830,7 +8830,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-558] **RA aliases, PSN refresh errors, emoji and small trophy page faults are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L06-C04, L06-C02, L20-C01, L20-C03, L31-C02, L31-C03,
     L31-C05, L31-C08
   - **Files**: services/achievement_linking.py,
@@ -8978,7 +8978,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-569] **Auto-assign of default controllers handles hand-set defaults and 32x/tg16 folders (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-C02, L08-C03
   - **Files**: routes/controllers.py
   - **Details**: evidence, impact and fix per finding in
@@ -8993,7 +8993,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-570] **Small server slips in settings, launch and emulator routes are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-C05, L08-C08, L08-C09, L08-C10, L08-C11, L08-C12,
     L08-C13
   - **Files**: routes/settings.py, routes/auth.py, routes/emulators.py,
@@ -9016,7 +9016,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-571] **Settings and setup page small bugs are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L24-C05, L24-C07, L28-C02, L28-C03, L28-C04, L28-C05,
     L28-C06
   - **Files**: templates/settings.html, templates/setup.html,
@@ -9189,7 +9189,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-583] **Small settings, import and logging mistakes are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L09-C02, L09-C09, L15-C04
   - **Files**: routes/settings.py, routes/museum.py,
     routes/platform_import.py, services/i18n.py
@@ -9208,7 +9208,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-584] **Museum lists, makers and dates show the right things (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L15-C01, L15-C03, L34-C03, L34-C04
   - **Files**: services/system_catalog.py, services/formatters.py,
     templates/museum/_parts/item_attrs.html, templates/controllers.html,
@@ -9226,7 +9226,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-585] **Small scraper download and fallback faults are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10-C01
   - **Files**: scraper/metadata_merger.py, scraper/base_scraper.py,
     scraper/hybrid_scraper.py
@@ -9243,7 +9243,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-586] **AI Fill bulk reports progress correctly and does not pay twice for the same game (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L19-F01, L19-F04, L19-F05
   - **Files**: services/jobs/ai_fill_bulk.py, services/ai_fill.py
   - **Fix needs a decision first**: L19-F01, L19-F05
@@ -9425,7 +9425,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-599] **Small scraper-source bugs fixed: curly quotes, backcover tag, hidden files, filter, count, ratings (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F06, L12-F01, L11-C02, L11-C05, L12-C01, L12-C02,
     L12-C03, L12-C05, L12-C07
   - **Files**: scraper/scrape_igdb.py, scraper/scrape_esde.py,
@@ -9661,7 +9661,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-616] **ROM Tools and scan edge cases behave correctly (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L13-C02, L13-C03, L13-C04, L13-C05, L13-C06
   - **Files**: scraper/rom_tools.py, scraper/scan_roms.py,
     services/rom_scanner.py, routes/tools.py
@@ -9675,7 +9675,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-617] **Cheat import and launch edge cases behave correctly (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L18-C01, L18-C02, L18-C03, L18-C04, L18-C06, L18-C07
   - **Files**: services/cheats.py, services/player_install.py,
     services/launch_resolver.py, services/ra_standalone.py,
@@ -9695,7 +9695,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-618] **ROM Tools pages show correct progress, text and labels (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L33-C02, L33-C03, L33-C04, L33-C05
   - **Files**: templates/duplicate_finder.html,
     templates/archive_scanner.html, templates/chd_converter.html,
@@ -9796,7 +9796,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-625] **Picture and 3D box edge-case bugs are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L16-C01, L16-C02, L16-C04, L17-C02, L17-C03
   - **Files**: services/image_utils.py, services/box3d/build.py,
     services/box3d/spine.py
@@ -9920,7 +9920,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-633] **The Library system dropdowns call the Library filter (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-C01
   - **Files**: templates/all_games.html,
     static/js/all-games-controller.js, static/js/main.js
@@ -9934,7 +9934,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-634] **Library and bulk scripts handle hangs, closed windows and refusals (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-C02, L21-C05, L21-C07, L21-C09
   - **Files**: static/js/all-games-controller.js, static/js/bulk-edit.js,
     static/js/bulk-scrape.js, static/js/versions.js
@@ -9948,7 +9948,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-635] **Bulk-edit labels and relative times are translated (i18n, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-C08, L21-C10
   - **Files**: static/js/bulk-edit.js, static/js/utils.js
   - **Details**: evidence, impact and fix per finding in
@@ -9961,7 +9961,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-636] **List search, bulk ratings, wishlist titles, Systems scroll and dates behave (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30-C01, L30-C02, L30-C04, L30-C07, L30-C09
   - **Files**: templates/list_detail.html,
     templates/_bulk_edit_modal.html, templates/wishlist.html,
@@ -9976,7 +9976,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-637] **The Lists page pickers announce the chosen option (accessibility, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30-C08
   - **Files**: templates/lists.html
   - **Details**: evidence, impact and fix per finding in
@@ -10054,7 +10054,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-643] **PS3 budget cases, relaunch after core install and play-time data after save/clear behave (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L22-C02, L22-C03, L22-C05, L27-C03
   - **Files**: static/js/box-viewer.js, static/js/game-launch.js,
     static/js/game-modals.js, templates/game_detail.html
@@ -10111,7 +10111,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-647] **Job cards, confirm dialogs and filters in the page shell work as described (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23-F05, L23-C01, L23-C03, L23-C05, L23-C08
   - **Files**: static/js/main.js, static/js/toast-controller.js,
     templates/rom_tools_hub.html
@@ -10127,7 +10127,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-648] **Small dashboard, login and base-page slips are fixed (bug, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L29-C01, L29-C02, L29-C04, L29-C08, L29-C09
   - **Files**: templates/dashboard.html, templates/login.html,
     templates/base.html
@@ -10142,7 +10142,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-649] **Help page names Settings sections that exist (docs, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L29-F21
   - **Files**: templates/help.html
   - **Details**: evidence, impact and fix per finding in
@@ -10155,7 +10155,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-650] **Reports batch rename, tab icons and unused code are fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L32-F20, L32-F21, L32-C01, L32-C05
   - **Files**: templates/reports.html, templates/analytics.html,
     templates/hltb_review.html, templates/logs.html
@@ -10368,7 +10368,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-665] **Small visible style and text glitches fixed (bug, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L25-C02, L25-C03, L25-C05, L26-C01, L26-C02, L26-C03
   - **Files**: static/css/layout/layout.css,
     static/css/components/forms.css, static/css/components/tags.css,
@@ -10385,7 +10385,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-666] **Cheats are found for games whose name starts with "The" (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M3
   - **Files**: services/cheats.py
   - **Details**: evidence, impact and fix per finding in
@@ -10399,7 +10399,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-667] **The Emulators page checks the built-in player's BIOS folder (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M2
   - **Files**: services/emulator_adapters.py
   - **Fix needs a decision first**: VD-M2
@@ -10415,7 +10415,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-668] **Edit is reachable from an unscraped game's page (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M6
   - **Files**: templates/game_detail.html
   - **Fix needs a decision first**: VD-M6
@@ -10429,7 +10429,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-669] **Editors see only buttons they may use, or may use them (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M7, VD-L11, VD-L12, VD-L13
   - **Files**: routes/games_hltb.py, routes/settings.py,
     routes/maintenance.py, templates/ss_region_repair.html
@@ -10446,7 +10446,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-670] **Update release notes show as readable text (bug, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M4
   - **Files**: static/js/updates.js
   - **Details**: evidence, impact and fix per finding in
@@ -10460,7 +10460,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-671] **Small bugs from the delivery run are fixed (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-L1, VD-L2, VD-L3, VD-L4, VD-L5, VD-L14, VD-L17,
     VD-L18, VD-L19, VD-L21
   - **Files**: routes/achievements.py, routes/platform_import.py,
@@ -10481,7 +10481,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-672] **Lists either support drag-and-drop ordering or help stops promising it (docs, MEDIUM).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-M5
   - **Files**: templates/help.html, routes/collections.py,
     templates/list_detail.html
@@ -10496,7 +10496,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-673] **Help and specs match the app (docs, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-L10, VD-L24, VD-L25, VD-L26, VD-L27, VD-L28, VD-L29,
     VD-L30
   - **Files**: templates/help.html, docs/specs/api-contracts.md
@@ -10513,7 +10513,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-674] **Small promised features exist or the promise is dropped (bug, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-L6, VD-L7, VD-L8, VD-L9, VD-L15, VD-L16
   - **Files**: routes/collections.py, routes/games.py,
     templates/system_games.html, templates/steam_achievement_game.html,
@@ -10535,7 +10535,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-675] **Hard-coded English and a missing singular are translated (i18n, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-L22
   - **Files**: templates/systems.html, templates/settings.html,
     static/js/duplicate-entries.js
@@ -10550,7 +10550,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-676] **Settings logos and Box Regions pages load faster (performance, LOW).**
   - **Review type**: Delivery run (verify-delivery, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: VD-L31, VD-L32, VD-L33
   - **Files**: templates/settings.html, templates/ss_region_repair.html
   - **Fix needs a decision first**: VD-L31, VD-L32, VD-L33
