@@ -106,4 +106,7 @@ class TestMuseumUploadCap:
             content_type='multipart/form-data',
             headers={'X-CSRF-Token': csrf},
         )
-        assert resp.status_code != 413
+        # Not a 413, and not a crash either: a 500 must not pass (L26#10).
+        # The 500 bytes are no image, so the route answers 422.
+        assert resp.status_code == 422, resp.get_data(as_text=True)[:200]
+        assert resp.get_json()['error'] == 'Invalid image file'

@@ -911,7 +911,7 @@ class TestPass45_6DecompressionBomb:
             f"Image.MAX_IMAGE_PIXELS = {cap} after importing "
             "services.game_media_service (Pass 45.6)")
 
-    def test_validate_image_bytes_rejects_oversized_bomb(self, monkeypatch):
+    def test_validate_image_bytes_rejects_oversized_bomb(self, monkeypatch, caplog):
         """Functional smoke: a synthetic image whose declared dimensions
         exceed MAX_IMAGE_PIXELS must be rejected by
         ``_validate_image_bytes``, not raise an OOM."""
@@ -928,11 +928,15 @@ class TestPass45_6DecompressionBomb:
         img.save(buf, 'PNG')
         raw = buf.getvalue()
 
-        result = game_media_service._validate_image_bytes(raw)
+        import logging
+        with caplog.at_level(logging.WARNING):
+            result = game_media_service._validate_image_bytes(raw)
         assert result is False, (
             "_validate_image_bytes must reject images that trip "
             "MAX_IMAGE_PIXELS (Pass 45.6)"
         )
+        # The bomb has its own log line, not the catch-all one (L29#1).
+        assert any('decompression bomb' in r.getMessage() for r in caplog.records)
 
     def test_config_exports_image_max_pixels(self):
         """The cap must be configurable via ``config.IMAGE_MAX_PIXELS`` so
@@ -1800,7 +1804,8 @@ class TestPass45_13IgdbCacheAndRedactor:
         url = "https://retroachievements.org/API/x.php?y=SECRET_KEY_HERE&z=user"
         redacted = redact(url)
         assert 'SECRET_KEY_HERE' not in redacted
-        assert 'user' not in redacted.split('z=')[1].split('&')[0] if 'z=' in redacted else True
+        assert redacted == (
+            "https://retroachievements.org/API/x.php?y=<redacted>&z=<redacted>")
 
 
 # -----------------------------------------------------------------------------
