@@ -165,7 +165,8 @@ def test_opensuse_is_named(monkeypatch):
 
 @pytest.mark.parametrize('name', ['install.py', 'install_gui.py'])
 def test_no_unlocked_pillow_install(name):
-    assert "pip_install(['Pillow']" not in _read(name)
+    import re
+    assert not re.search(r'pip_install\([^)]*Pillow', _read(name), re.S)
 
 
 @pytest.mark.parametrize('name', ['install.py', 'install_gui.py'])
@@ -187,5 +188,8 @@ def test_gui_lets_the_app_open_the_browser():
 def test_launchers_use_retrodbs_own_python(name, venv):
     src = _read(name)
     # Once at start and once after the installer may have made the folder.
-    assert src.count('pick_venv' if name != 'start.bat' else venv) >= 2
+    if name == 'start.bat':
+        assert src.count(venv) >= 2
+    else:   # the call is a line of its own; the definition line does not count
+        assert [ln.strip() for ln in src.splitlines()].count('pick_venv') >= 2
     assert venv in src

@@ -232,9 +232,19 @@ def test_the_helper_says_it_is_still_working_during_a_download():
     assert proc.wait(timeout=10) == 0
 
 
-def test_still_working_does_nothing_outside_a_helper():
+def test_still_working_does_nothing_outside_a_helper(monkeypatch):
+    import threading
+    started = []
+
+    class _Spy(threading.Thread):
+        def start(self):
+            started.append(self.name)
+            super().start()
+    assert upscale_worker._replies is None
+    monkeypatch.setattr(upscale_worker.threading, 'Thread', _Spy)
     with upscale_worker.still_working():
         pass
+    assert started == []
 
 
 def test_a_gpu_call_that_times_out_marks_the_gpu_hung(monkeypatch):

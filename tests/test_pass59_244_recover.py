@@ -94,12 +94,26 @@ def test_a_cheat_error_of_any_kind_never_stops_a_launch(cheat_profile, monkeypat
     from services import cheats, player_cores
     profile, _own = cheat_profile
 
+    rom = Path('/roms/snes/Mario.sfc')
+
     def bad(core):
         raise ValueError('odd core name')
+    real_library = player_cores.library_name
     monkeypatch.setattr(player_cores, 'library_name', bad)
-    cheats.place_for_launch(5, 'snes9x', Path('/roms/snes/Mario.sfc'), profile)
-    monkeypatch.setattr(cheats, '_copy', lambda *a: (_ for _ in ()).throw(KeyError('x')))
-    cheats.take_back(5, Path('/roms/snes/Mario.sfc'), profile)
+    cheats.place_for_launch(5, 'snes9x', rom, profile)       # the place side
+    monkeypatch.setattr(player_cores, 'library_name', real_library)
+
+    # Take-back side: a launch copy exists, so take_back reaches the copy.
+    cheats.place_for_launch(5, 'snes9x', rom, profile)
+    assert (profile / 'cheats' / 'Snes9x' / 'Mario.cht').is_file()
+    reached = []
+
+    def boom(*a):
+        reached.append(a)
+        raise KeyError('x')
+    monkeypatch.setattr(cheats, '_copy', boom)
+    cheats.take_back(5, rom, profile)
+    assert reached, 'take_back never reached the copy, so the catch is untested'
 
 
 # --- An emulator's settings file is written safely ----------------------------------

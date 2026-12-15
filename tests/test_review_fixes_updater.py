@@ -185,7 +185,10 @@ def test_failed_check_is_retried_within_the_hour(sandbox, monkeypatch):
     monkeypatch.setattr(updater, '_http_get',
                         lambda url, **kw: calls.append(url) or FakeResponse(status=500))
     assert updater.check()['error']
-    updater._check_cache['checked_at'] = time.time() - 2 * 3600
+    updater._check_cache['checked_at'] = time.time() - 30 * 60
+    updater.check()
+    assert len(calls) == 1                       # still inside the retry delay
+    updater._check_cache['checked_at'] = time.time() - 61 * 60
     updater.check()
     assert len(calls) == 2
 

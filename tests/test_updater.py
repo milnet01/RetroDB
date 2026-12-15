@@ -236,6 +236,26 @@ def test_check_records_github_errors(sandbox, monkeypatch):
     assert result['release'] is None and result['error'] == 'no published release'
 
 
+def test_check_reports_a_github_error_status(sandbox, monkeypatch):
+    monkeypatch.setattr(updater, '_http_get', lambda url, **kw: FakeResponse(status=500))
+    assert updater.check(force=True)['error'] == 'GitHub answered 500'
+
+
+def test_check_reports_an_unreachable_github(sandbox, monkeypatch):
+    import requests
+
+    def down(url, **kw):
+        raise requests.ConnectionError('offline')
+    monkeypatch.setattr(updater, '_http_get', down)
+    assert updater.check(force=True)['error'] == 'could not reach GitHub'
+
+
+def test_check_never_offers_a_draft(sandbox, monkeypatch):
+    payload = [_gh('v4.0.2', draft=True), _gh('v4.0.1')]
+    monkeypatch.setattr(updater, '_http_get', lambda url, **kw: FakeResponse(payload=payload))
+    assert updater.check(force=True)['release']['version'] == '4.0.1'
+
+
 def _source_release_zip(tmp_path, version):
     z = tmp_path / f'RetroDB-v{version}-Linux.zip'
     _zip(z, {f'RetroDB-v{version}/app.py': (b'# app', None),
@@ -286,7 +306,7 @@ def test_download_of_another_version_is_refused(sandbox, monkeypatch, tmp_path):
     blob = _source_release_zip(tmp_path, '8.0.0')   # an 8.0.0 tree in the 9.0.0 release
     digest = hashlib.sha256(blob).hexdigest()
     job = _run_job(monkeypatch, sandbox, blob, f'{digest}  RetroDB-v9.0.0-Linux.zip\n')
-    assert job.state == 'error'
+    assert job.state == 'error' and 'expected version' in job.error
 
 
 # -----------------------------------------------------------------------------
