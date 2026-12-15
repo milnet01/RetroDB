@@ -2,6 +2,8 @@
 
 import sqlite3
 
+import pytest
+
 import config
 
 
@@ -41,6 +43,18 @@ def test_psn_refresh_error_still_reaches_its_owner(admin_test_client, monkeypatc
     monkeypatch.setattr(psn_refresh_job, 'error_message', 'PSN authentication failed: boom')
     body = client.get('/api/psn/bulk-refresh/status').get_json()
     assert body['error'] == 'PSN authentication failed: boom'
+
+
+@pytest.fixture(autouse=True)
+def _drop_made_users():
+    """Remove the users _make_user leaves behind (PASS-59-513)."""
+    yield
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        conn.execute("DELETE FROM users WHERE username LIKE 'pass59240-%'")
+        conn.commit()
+    finally:
+        conn.close()
 
 
 def _make_user(name):

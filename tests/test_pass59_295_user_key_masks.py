@@ -28,6 +28,9 @@ def _schema():
 def stored_keys():
     conn = sqlite3.connect(config.DB_PATH)
     try:
+        before = conn.execute(
+            "SELECT ra_api_key, psn_npsso, steam_api_key FROM user_settings "
+            "WHERE user_id = ?", (UID,)).fetchone()
         conn.execute(
             "INSERT INTO user_settings (user_id, ra_api_key, psn_npsso, steam_api_key) "
             "VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET "
@@ -37,7 +40,19 @@ def stored_keys():
         conn.commit()
     finally:
         conn.close()
-    return KEYS
+    yield KEYS
+    # Put the user's settings row back as it was (PASS-59-513).
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        if before is None:
+            conn.execute("DELETE FROM user_settings WHERE user_id = ?", (UID,))
+        else:
+            conn.execute(
+                "UPDATE user_settings SET ra_api_key = ?, psn_npsso = ?, "
+                "steam_api_key = ? WHERE user_id = ?", (*before, UID))
+        conn.commit()
+    finally:
+        conn.close()
 
 
 def _stored():

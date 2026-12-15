@@ -78,7 +78,6 @@ class TestMuseumUploadCap:
         """Send a real multipart upload over the museum cap; the route itself
         must answer 413 (not the 'too small'/'not an image' paths)."""
         import io
-        import config
         import routes.museum as museum
 
         class _Row:
@@ -90,7 +89,7 @@ class TestMuseumUploadCap:
                 return _Row()
 
         monkeypatch.setattr(museum, 'get_request_db', lambda: _Db())
-        monkeypatch.setattr(config, 'MUSEUM_UPLOAD_MAX_BYTES', 1024)
+        monkeypatch.setattr(museum.config, 'MUSEUM_UPLOAD_MAX_BYTES', 1024)
         client, csrf = admin_test_client()
         resp = client.post(
             '/api/museum/controller-image-upload/1',

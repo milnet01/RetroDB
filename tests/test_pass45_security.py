@@ -1004,9 +1004,11 @@ class TestPass45_7OrphanCleanupRace:
 
     def _make_layout(self, tmp_path, monkeypatch):
         """Stand up a minimal config-like layout pointing at tmp_path."""
-        import config
-        monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path / 'images'))
-        monkeypatch.setattr(config, 'STATIC_PATH', str(tmp_path / 'static'))
+        # The config object media_cleanup holds, so the paths take effect
+        # even if `import config` would now return another module object.
+        from services import media_cleanup
+        monkeypatch.setattr(media_cleanup.config, 'IMAGE_PATH', str(tmp_path / 'images'))
+        monkeypatch.setattr(media_cleanup.config, 'STATIC_PATH', str(tmp_path / 'static'))
         for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
             (tmp_path / 'images' / sub).mkdir(parents=True, exist_ok=True)
         (tmp_path / 'static' / 'videos').mkdir(parents=True, exist_ok=True)

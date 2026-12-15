@@ -140,12 +140,23 @@ def test_a_user_clears_only_their_own_ra_progress(ra_db, admin_test_client, per_
     """PASS-49-9: any signed-in user may forget their own RA progress. The
     other user's rows, the Steam and Xbox rows and the shared links stay."""
     conn, sys_id, ids = ra_db
-    conn.execute("INSERT OR IGNORE INTO users (id, username, password_hash, role) "
-                 "VALUES (2, 'viewer-4909', 'x', 'viewer')")
+    # A user of our own, not fixed id 2: INSERT OR IGNORE on id 2 could meet
+    # another test's user, and the cleanup would delete it (PASS-59-513).
+    other = conn.execute("INSERT INTO users (username, password_hash, role) "
+                         "VALUES ('viewer-4909', 'x', 'viewer')").lastrowid
+    try:
+        _clears_only_own_progress(conn, sys_id, ids, admin_test_client, per_system, other)
+    finally:
+        conn.execute("DELETE FROM game_achievement_progress WHERE user_id = ?", (other,))
+        conn.execute("DELETE FROM users WHERE id = ?", (other,))
+        conn.commit()
+
+
+def _clears_only_own_progress(conn, sys_id, ids, admin_test_client, per_system, other):
     conn.execute("INSERT INTO game_achievement_progress (game_id, user_id, source) "
-                 "VALUES (?, 2, 'ra')", (ids['ra'],))
+                 "VALUES (?, ?, 'ra')", (ids['ra'], other))
     conn.commit()
-    client, csrf = admin_test_client(user={'id': 2, 'username': 'viewer-4909',
+    client, csrf = admin_test_client(user={'id': other, 'username': 'viewer-4909',
                                            'role': 'viewer'})
     assert client.post('/api/clear-ra-data', headers={'X-CSRF-Token': csrf}).status_code == 403
     url = f'/api/clear-ra-progress/{sys_id}' if per_system else '/api/clear-ra-progress'
@@ -156,5 +167,3 @@ def test_a_user_clears_only_their_own_ra_progress(ra_db, admin_test_client, per_
         list(ids.values()))}
     assert left == {(1, 'ra'), (1, 'steam'), (1, 'xbox')}
     assert _ra_link(conn, ids['ra'])[0] == 751
-    conn.execute("DELETE FROM users WHERE id = 2")
-    conn.commit()

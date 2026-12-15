@@ -419,14 +419,11 @@ class TestPerUserPlatformTokens:
         db_path = str(tmp_path / 'tokens.db')
         # Run migrations against a real on-disk DB so the helpers can
         # connect through services.database.get_db.
-        monkeypatch.setattr('config.DB_PATH', db_path)
-        # Reset cached connection so get_db() picks up the patched path.
-        # Use monkeypatch.setattr so pytest restores the original pool ref
-        # on teardown — bare assignment would orphan any warm pool for the
-        # remainder of the test process (ISO-1 in c-001.md).
+        # Patch the config object services.database actually holds, not
+        # whatever `import config` returns now: a re-imported config module
+        # would leave the shared test DB in use (PASS-59-513).
         from services import database
-        if hasattr(database, '_db_pool'):
-            monkeypatch.setattr(database, '_db_pool', {})
+        monkeypatch.setattr(database.config, 'DB_PATH', db_path)
         conn = sqlite3.connect(db_path)
         conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, role TEXT)")
         conn.execute("INSERT INTO users (id, role) VALUES (1, 'admin'), (2, 'editor')")

@@ -38,7 +38,7 @@ def _admin_rows(db_path):
         conn.close()
 
 
-def test_setup_refuses_a_short_admin_password(monkeypatch, tmp_path):
+def test_setup_refuses_a_short_admin_password(monkeypatch, tmp_path, restore_users):
     app_module, client = _setup_client(monkeypatch, tmp_path)
     before = _admin_rows(app_module.config.DB_PATH)
     resp = client.post('/api/setup', json={
