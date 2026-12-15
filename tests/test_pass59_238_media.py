@@ -119,7 +119,7 @@ class TestViewsNeverClearScreenshotLists:
             client, _csrf = admin_test_client()
             body = client.get(f'/api/game/{game_id}/detail').get_json()
             assert body['game']['screenshots'] == ['a238.png', 'b238.png']
-            client.get(f'/game/{game_id}')
+            assert client.get(f'/game/{game_id}').status_code == 200
             assert _stored_screenshots(game_id) == 'a238.png, b238.png'
         finally:
             _drop_game(game_id)
@@ -133,7 +133,7 @@ class TestViewsNeverClearScreenshotLists:
             client, _csrf = admin_test_client()
             body = client.get(f'/api/game/{game_id}/detail').get_json()
             assert body['game']['screenshots'] == ['a238.png']
-            client.get(f'/game/{game_id}')
+            assert client.get(f'/game/{game_id}').status_code == 200
             assert _stored_screenshots(game_id) == 'a238.png, b238.png'
         finally:
             _drop_game(game_id)

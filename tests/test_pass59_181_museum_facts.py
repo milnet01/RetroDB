@@ -122,10 +122,13 @@ def test_an_editor_corrects_the_facts(admin_test_client, system_id):
 
 def test_empty_values_clear_a_fact(admin_test_client, system_id):
     client, csrf = admin_test_client()
-    client.post(f'/api/museum/facts/{system_id}', headers={'X-CSRF-Token': csrf},
-                json={'discontinued': 1996, 'rival': 'X'})
-    client.post(f'/api/museum/facts/{system_id}', headers={'X-CSRF-Token': csrf},
-                json={'discontinued': None, 'units_sold': None, 'launch_price': '', 'rival': ''})
+    first = client.post(f'/api/museum/facts/{system_id}', headers={'X-CSRF-Token': csrf},
+                        json={'discontinued': 1996, 'rival': 'X'})
+    assert first.status_code == 200
+    assert _facts(system_id) == (1996, None, None, 'X', 1)
+    second = client.post(f'/api/museum/facts/{system_id}', headers={'X-CSRF-Token': csrf},
+                         json={'discontinued': None, 'units_sold': None, 'launch_price': '', 'rival': ''})
+    assert second.status_code == 200
     assert _facts(system_id) == (None, None, None, None, 1)
 
 

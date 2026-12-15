@@ -149,6 +149,7 @@ def test_the_shipped_seed_is_complete():
     for folder, item in seed['systems'].items():
         assert item.get('history'), folder
     shipped = os.path.join(config.BASE_DIR, 'static', 'images', 'controllers')
-    for pad in seed['controllers']:
-        if pad.get('image'):
-            assert os.path.isfile(os.path.join(shipped, pad['image'])), pad['name']
+    named = [pad for pad in seed['controllers'] if pad.get('image')]
+    assert named, 'the shipped seed names no controller photo'
+    for pad in named:
+        assert os.path.isfile(os.path.join(shipped, pad['image'])), pad['name']

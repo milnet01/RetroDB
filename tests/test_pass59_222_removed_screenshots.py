@@ -75,6 +75,7 @@ def test_a_rescrape_does_not_bring_it_back(game, admin_test_client, monkeypatch)
 def test_the_record_goes_with_the_game(game):
     gid, name, image_dir = game
     dedup.remember_removed(gid, image_dir / 'screenshots' / name)
+    assert dedup.removed_hashes(gid), 'nothing was remembered before the delete'
     execute("DELETE FROM games WHERE id = ?", (gid,))
     assert dedup.removed_hashes(gid) == []
 

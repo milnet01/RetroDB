@@ -123,9 +123,10 @@ def test_small_upload_is_upscaled_later(admin_test_client, edit_game):
 
 def test_save_with_no_upload_queues_nothing(admin_test_client, edit_game):
     import services.upscale_queue as upscale_queue
-    game_id, _folder, _row = edit_game
+    game_id, _folder, row = edit_game
     client, csrf = admin_test_client()
     with patch.object(upscale_queue, 'enqueue') as enqueue:
-        rv = _post(client, csrf, game_id)
+        rv = _post(client, csrf, game_id, edit_title='Edit Media Renamed')
     assert rv.status_code == 200
+    assert row()['title'] == 'Edit Media Renamed', 'the save did nothing'
     enqueue.assert_not_called()

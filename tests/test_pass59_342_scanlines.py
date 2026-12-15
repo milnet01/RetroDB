@@ -46,8 +46,11 @@ def test_the_switch_saves_for_the_person(client):
 @pytest.mark.parametrize('bad', ['yes', 1, None])
 def test_only_true_or_false_is_saved(client, bad):
     c, headers = client
+    assert c.post('/api/users/settings', json={'hide_scanlines': True}, headers=headers).status_code == 200
+    assert _stored() == 1
     resp = c.post('/api/users/settings', json={'hide_scanlines': bad}, headers=headers)
     assert resp.status_code == 422
+    assert _stored() == 1, 'a refused value changed the stored choice'
 
 
 @pytest.mark.parametrize('hidden', [True, False])
