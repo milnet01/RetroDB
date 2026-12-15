@@ -107,6 +107,7 @@ def test_fresh_psn_sync_status_upsert_matches_partial_index():
     assert "ON CONFLICT(user_id) WHERE user_id IS NOT NULL" in sql
     conn = sqlite3.connect(config.DB_PATH)
     try:
+        conn.execute("DELETE FROM psn_sync_status WHERE user_id = 1")
         for name in ("first", "second"):
             conn.execute(sql, (1, name, 5, ""))
         conn.commit()
@@ -115,4 +116,7 @@ def test_fresh_psn_sync_status_upsert_matches_partial_index():
         ).fetchone()
         assert row[0] == "second", "upsert should have updated the existing row"
     finally:
+        # The test DB is shared by the whole run: leave no fake PSN account.
+        conn.execute("DELETE FROM psn_sync_status WHERE user_id = 1")
+        conn.commit()
         conn.close()

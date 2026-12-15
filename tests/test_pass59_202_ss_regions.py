@@ -11,6 +11,7 @@ import pytest
 
 import config
 from scraper import metadata_merger
+from scraper.ss_regions import reading_languages as _real_reading_languages
 from services import migrations
 
 SONIC_BOXES = ['au', 'br', 'eu', 'jp', 'kr', 'ss', 'us']
@@ -35,6 +36,10 @@ def usa_first(monkeypatch):
     """The shipped default settings, whatever this machine has saved."""
     monkeypatch.setattr('services.version_groups.preferred_regions',
                         lambda: ['USA', 'World', 'Europe', 'Japan'])
+    # Reading languages come from the users table: pin them, so rows another
+    # test left in the shared database cannot change the order. The two tests
+    # of the real lookup use _real_reading_languages.
+    monkeypatch.setattr('scraper.ss_regions.reading_languages', lambda: ['en'])
 
 
 @pytest.fixture
@@ -555,7 +560,6 @@ def test_changed_list_alone_feeds_the_open_page(library, monkeypatch, admin_test
 
 def test_pause_holds_the_run_until_resumed(library, monkeypatch):
     import threading
-    import time
     from services.jobs import ss_region_repair as mod
     _more_games(3)
     searches = []
@@ -564,12 +568,25 @@ def test_pause_holds_the_run_until_resumed(library, monkeypatch):
     job.running = True
     assert job.pause() == {'success': True}
     assert job.get_status()['paused'] is True
-    worker = threading.Thread(target=job._worker, args=({'screenscraper_username': 'u', 'screenscraper_password': 'p'},))
+    waited = threading.Event()
+
+    class _Poll:
+        """Stands in for the shutdown flag: each poll of the pause wait is seen."""
+        def wait(self, timeout=None):
+            waited.set()
+            return threading.Event().wait(0.01)
+
+        def is_set(self):
+            return False
+    monkeypatch.setattr(mod, 'shutdown_requested', _Poll())
+    worker = threading.Thread(target=job._worker, daemon=True,
+                              args=({'screenscraper_username': 'u', 'screenscraper_password': 'p'},))
     worker.start()
-    time.sleep(0.3)
+    assert waited.wait(5), 'the worker never reached the pause wait'
     assert searches == []
     assert job.resume() == {'success': True}
     worker.join(5)
+    assert not worker.is_alive()
     assert len(searches) == 4
     assert job.get_status()['paused'] is False
 
@@ -582,7 +599,8 @@ def test_stop_ends_a_paused_run(library, monkeypatch):
     job = mod.SsRegionRepairJob()
     job.running = True
     job.pause()
-    worker = threading.Thread(target=job._worker, args=({'screenscraper_username': 'u', 'screenscraper_password': 'p'},))
+    worker = threading.Thread(target=job._worker, daemon=True,
+                              args=({'screenscraper_username': 'u', 'screenscraper_password': 'p'},))
     worker.start()
     assert job.cancel() == {'success': True}
     worker.join(5)
@@ -608,7 +626,7 @@ def test_box_regions_page_opens(admin_test_client):
 # --- whose languages count ---------------------------------------------------
 
 def test_reading_languages_come_from_people_who_scrape(tmp_path, monkeypatch):
-    from scraper.ss_regions import reading_languages
+    reading_languages = _real_reading_languages
     from services.database_init import ensure_user_tables
     monkeypatch.setattr(config, 'DB_PATH', str(tmp_path / 'users.db'))
     ensure_user_tables()                        # seeds an admin reading 'en'
@@ -629,6 +647,6 @@ def test_reading_languages_come_from_people_who_scrape(tmp_path, monkeypatch):
 
 
 def test_reading_languages_without_user_tables_is_english(tmp_path, monkeypatch):
-    from scraper.ss_regions import reading_languages
+    reading_languages = _real_reading_languages
     monkeypatch.setattr(config, 'DB_PATH', str(tmp_path / 'empty.db'))
     assert reading_languages() == ['en']

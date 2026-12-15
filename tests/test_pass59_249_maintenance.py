@@ -48,11 +48,15 @@ def test_clear_scraped_data_deletes_images_only_for_true(monkeypatch, admin_test
 
 # --- A scan whose insert is refused carries on ------------------------------------
 
+_race_hits = []
+
+
 class _RacingCursor(sqlite3.Cursor):
     """Its existence check never sees a row: another scan inserts between them."""
 
     def execute(self, sql, params=()):
         if sql.strip().startswith('SELECT id FROM games WHERE rom_path'):
+            _race_hits.append(params)
             return super().execute('SELECT 1 WHERE 0')
         return super().execute(sql, params)
 
@@ -83,14 +87,21 @@ def test_a_scan_carries_on_past_a_rom_another_scan_added(tmp_path, monkeypatch):
     monkeypatch.setattr(scan_mod, 'get_scraper_conn', lambda: sqlite3.connect(db, factory=_RacingConn))
     real_listdir = scan_mod.os.listdir
     monkeypatch.setattr(scan_mod.os, 'listdir', lambda p: sorted(real_listdir(p)))  # A comes first
+    _race_hits.clear()
     assert scan_mod.scan_roms() == 1
+    # The race really happened: the check ran for A and was blinded.
+    assert (str(folder / 'A.md'),) in _race_hits
     conn = sqlite3.connect(db)
     assert sorted(r[0] for r in conn.execute("SELECT title FROM games")) == ['A', 'B']
 
 
 def test_there_is_one_scanner():
+    import inspect
     from services import rom_scanner
-    assert not hasattr(rom_scanner, 'run_inline_scan')
+    own = {n for n, f in inspect.getmembers(rom_scanner, inspect.isfunction)
+           if f.__module__ == rom_scanner.__name__}
+    # Only helpers; any function that runs a scan would be a second scanner.
+    assert own == {'parse_systeminfo', 'rom_type_problem'}
 
 
 # --- Calculate Storage on a folder game -------------------------------------------

@@ -24,6 +24,15 @@ def clock(monkeypatch):
     return at
 
 
+@pytest.fixture(autouse=True)
+def _no_timer_left_behind():
+    """The timer lives in a context variable of the test thread: a test that
+    fails mid-run must not leave one running for the tests after it."""
+    yield
+    apply_progress._timer.set(None)
+    apply_progress._current.set(None)
+
+
 def _timing_lines(caplog):
     return [r.getMessage() for r in caplog.records if 'Scrape timing' in r.getMessage()]
 

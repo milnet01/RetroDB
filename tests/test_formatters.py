@@ -32,8 +32,9 @@ class TestFormatSize:
 
     def test_petabytes_fallthrough(self):
         # Anything >= 1 PB falls through to the final PB formatting.
-        result = format_size(1024 ** 5)
-        assert result.endswith(" PB")
+        assert format_size(1024 ** 5) == "1.0 PB"
+        assert format_size(3 * 1024 ** 5) == "3.0 PB"
+        assert format_size(1024 ** 6) == "1024.0 PB"
 
 
 class TestGetManufacturer:
