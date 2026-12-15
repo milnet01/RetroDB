@@ -150,9 +150,16 @@ def test_an_upscale_keeps_transparency_beyond_rgba(monkeypatch, mode):
     monkeypatch.setattr(image_utils, '_get_upscaler', lambda: _Fake())
     img = Image.new(mode, (20, 20))
     if mode == 'P':
+        img.putpalette([0, 0, 0, 255, 0, 0])
         img.info['transparency'] = 0
+        img.paste(1, (10, 0, 20, 20))
+    else:
+        img.paste((100, 255), (10, 0, 20, 20))
     result = image_utils._upscale_image(img, 'controllers', 60, preserve_rgba=True)
     assert result.mode in ('RGBA', 'LA', 'PA')
+    alpha = result.convert('RGBA').getchannel('A')
+    assert alpha.getpixel((2, 30)) == 0, 'the transparent half must stay transparent'
+    assert alpha.getpixel((57, 30)) == 255, 'the opaque half must stay opaque'
 
 
 # --- Box faces -------------------------------------------------------------------
@@ -163,6 +170,10 @@ def test_two_faces_naming_one_upload_both_import(game, images):  # noqa: F811
                'S.png': one, 'S.spine.png': _png(28, 380)}
     record = box_faces.import_box_file(game, uploads)
     assert record is not None
+    assert all(record['faces'][f] for f in ('front', 'spine', 'back'))
+    assert record['faces']['front'] != record['faces']['back']
+    for face in ('front', 'spine', 'back'):
+        assert os.path.isfile(images / 'box_faces' / record['faces'][face])
 
 
 def test_removing_an_unreadable_record_removes_its_files(game, images):  # noqa: F811

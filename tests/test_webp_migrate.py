@@ -239,15 +239,13 @@ class TestMigrateOne:
 
         game_id = webp_env['insert_game'](boxart='c.jpg')
         items, _ = _build_work_list()
-        _migrate_one(items[0])
+        status, _ = _migrate_one(items[0])
 
-        if not jpg_path.exists():
-            # Original gone: the .webp the DB now points at must be real.
-            with Image.open(webp_path) as img:
-                img.verify()
-            assert webp_env['read_game'](game_id)['boxart'] == 'c.webp'
-        else:
-            assert webp_env['read_game'](game_id)['boxart'] == 'c.jpg'
+        assert status == 'converted'
+        assert not jpg_path.exists()
+        with Image.open(webp_path) as img:
+            img.verify()
+        assert webp_env['read_game'](game_id)['boxart'] == 'c.webp'
 
     def test_verification_failure_keeps_original_and_db(self, webp_env, monkeypatch):
         """If the new .webp does not pass PIL verify(), the original and DB
@@ -312,8 +310,8 @@ class TestWebPMigrateJobLifecycle:
     """End-to-end worker pass + status snapshot + disk-space guard."""
 
     def test_disk_space_guard_refuses_when_too_little_free(self, webp_env, monkeypatch):
-        """If `shutil.disk_usage(...).free < 2 * in_scope_bytes`, the job
-        must surface an error and skip the conversion loop entirely."""
+        """If `shutil.disk_usage(...).free` is under 2x the largest file, the
+        job must surface an error and skip the conversion loop entirely."""
         from services.jobs import webp_migrate as mod
         from collections import namedtuple
 
@@ -357,6 +355,31 @@ class TestWebPMigrateJobLifecycle:
         assert 'free disk' in status['error_message'].lower()
         # No conversion happened.
         assert (webp_env['tmp'] / 'images' / 'boxart' / 'g.jpg').exists()
+
+    def test_disk_space_guard_threshold_is_twice_the_largest_file(self, webp_env, monkeypatch):
+        """One byte under 2x the largest file refuses; exactly 2x proceeds."""
+        from services.jobs import webp_migrate as mod
+        from collections import namedtuple
+
+        webp_env['write_image']('boxart', 'g.jpg', fmt='JPEG')
+        webp_env['insert_game'](boxart='g.jpg')
+        items, _ = mod._build_work_list()
+        largest = max(it['size'] for it in items)
+        FakeUsage = namedtuple('DiskUsage', ['total', 'used', 'free'])
+        for name in ('persist_job_start', 'persist_job_progress', 'persist_job_complete'):
+            monkeypatch.setattr(mod, name, lambda *a, **k: 'id')
+        monkeypatch.setattr(mod, 'resolve_terminal_status', lambda *a, **k: 'completed')
+        monkeypatch.setattr(mod, 'acquire_job_singleton_lock', lambda _: 0)
+        monkeypatch.setattr(mod, 'release_singleton_fd', lambda *_a, **_k: None)
+
+        def run(free):
+            monkeypatch.setattr(mod.shutil, 'disk_usage', lambda _: FakeUsage(0, 0, free))
+            job = mod.WebPMigrateJob()
+            job._worker()
+            return job.get_status()['error_message']
+
+        assert 'free disk' in run(2 * largest - 1).lower()
+        assert run(2 * largest) is None
 
     def test_disk_space_guard_fails_closed_when_unreadable(self, webp_env, monkeypatch):
         """PASS-59-59 (d): if free space cannot be read, the guard must
