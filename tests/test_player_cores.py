@@ -85,7 +85,7 @@ def pc(tmp_path, monkeypatch):
     http = FakeHTTP()
     monkeypatch.setattr(player_cores, '_http_get', http.get)
     monkeypatch.setattr(player_cores, '_http_head', http.head)
-    player_cores.http = http
+    monkeypatch.setattr(player_cores, 'http', http, raising=False)  # undone with the rest
     return player_cores
 
 

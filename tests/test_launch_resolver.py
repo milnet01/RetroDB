@@ -63,6 +63,10 @@ def tmpdb(monkeypatch, tmp_path):
     # so a renamed constant must fail here, not write data/ (PASS-59-290).
     monkeypatch.setattr('services.launch_resolver._RETROARCH_OVERRIDES', overrides)
 
+    # Same for the keyboard-core file: a new keyboard test must not need its own patch.
+    monkeypatch.setattr('services.launch_resolver._RETROARCH_KEYBOARD_OVERRIDES',
+                        tmp_path / 'retroarch-overrides-keyboard.cfg')
+
     yield {'conn': conn, 'rom_file': rom_file, 'cores_dir': cores_dir,
            'overrides': overrides}
     conn.close()
@@ -419,8 +423,6 @@ def test_inv13_keyboard_computers_start_in_game_focus(tmpdb, monkeypatch, tmp_pa
                                                       core, focus):
     # RetroArch's keyboard hotkeys (space, enter, F1-F9, many letters) eat
     # the keys a C64 game needs; game focus sends every key to the core.
-    monkeypatch.setattr('services.launch_resolver._RETROARCH_KEYBOARD_OVERRIDES',
-                        tmp_path / 'retroarch-overrides-keyboard.cfg')
     (tmpdb['cores_dir'] / core).write_bytes(b'\x7fELF')
     tmpdb['conn'].execute("UPDATE system_emulators SET retroarch_core = ? "
                           "WHERE emulator_id = 2", (core,))
@@ -473,8 +475,6 @@ def _vice_launch(tmpdb, monkeypatch, tmp_path, opt_text=None, core='vice_x64sc_l
     (tmpdb['cores_dir'] / core).write_bytes(b'\x7fELF')
     tmpdb['conn'].execute("UPDATE system_emulators SET retroarch_core = ? "
                           "WHERE emulator_id = 2", (core,))
-    monkeypatch.setattr('services.launch_resolver._RETROARCH_KEYBOARD_OVERRIDES',
-                        tmp_path / 'retroarch-overrides-keyboard.cfg')
     _retroarch_argv(tmpdb, monkeypatch, {})
     return opt
 

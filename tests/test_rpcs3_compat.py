@@ -88,7 +88,9 @@ def test_compat_file_found_in_rpcs3_config_dir(tmp_path, monkeypatch):
     (cfg / 'GuiConfigs').mkdir(parents=True)
     (cfg / 'GuiConfigs' / 'compat_database.dat').write_text('{}')
     monkeypatch.setattr(rpcs3_compat, '_candidate_dirs', lambda: [tmp_path / 'nope', cfg])
+    # compat_file() rewrites both keys; restore both.
     monkeypatch.setitem(rpcs3_compat._path_cache, 'at', 0.0)
+    monkeypatch.setitem(rpcs3_compat._path_cache, 'path', None)
     monkeypatch.setattr(rpcs3_compat, '_PATH_TTL', 0.0)
     assert rpcs3_compat.compat_file() == cfg / 'GuiConfigs' / 'compat_database.dat'
 

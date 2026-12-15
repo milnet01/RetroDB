@@ -129,18 +129,24 @@ def test_seeder_is_idempotent(db):
     assert c.execute("SELECT COUNT(*) FROM emulators").fetchone()[0] == 0
     assert c.execute("SELECT COUNT(*) FROM system_emulators").fetchone()[0] == 0
 
-    seed_emulators_from_file(db, _SEEDS_PATH)
-    emu_before = c.execute("SELECT COUNT(*) FROM emulators").fetchone()[0]
-    se_before = c.execute("SELECT COUNT(*) FROM system_emulators").fetchone()[0]
-    # Sanity floor — seed file isn't empty.
-    assert emu_before > 0
+    try:
+        seed_emulators_from_file(db, _SEEDS_PATH)
+        emu_before = c.execute("SELECT COUNT(*) FROM emulators").fetchone()[0]
+        se_before = c.execute("SELECT COUNT(*) FROM system_emulators").fetchone()[0]
+        # Sanity floor — seed file isn't empty.
+        assert emu_before > 0
 
-    seed_emulators_from_file(db, _SEEDS_PATH)
-    emu_after = c.execute("SELECT COUNT(*) FROM emulators").fetchone()[0]
-    se_after = c.execute("SELECT COUNT(*) FROM system_emulators").fetchone()[0]
+        seed_emulators_from_file(db, _SEEDS_PATH)
+        emu_after = c.execute("SELECT COUNT(*) FROM emulators").fetchone()[0]
+        se_after = c.execute("SELECT COUNT(*) FROM system_emulators").fetchone()[0]
 
-    assert emu_after == emu_before
-    assert se_after == se_before
+        assert emu_after == emu_before
+        assert se_after == se_before
+    finally:
+        # `db` is module-scoped and the seeder commits: leave it empty.
+        db.execute("DELETE FROM system_emulators")
+        db.execute("DELETE FROM emulators")
+        db.commit()
 
 
 def test_every_seeded_and_adapter_folder_is_a_known_system():

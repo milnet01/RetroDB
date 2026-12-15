@@ -169,6 +169,10 @@ def mame_db():
     created = sid is not None
     sid = sid[0] if sid else conn.execute(
         "SELECT id FROM systems WHERE folder = 'mame'").fetchone()[0]
+    # The job counts every arcade game in the shared database, so a row another
+    # test left behind would skew the counts: fail here and name it.
+    stray = [r['rom_path'] for r in mame_names.arcade_rows(conn)]
+    assert not stray, f'arcade games left in the database by another test: {stray}'
     ids = {}
     for name in ('dyger', 'neogeo', 'amp', 'lost'):
         ids[name] = conn.execute(
