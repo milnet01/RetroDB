@@ -17,8 +17,6 @@ import glob
 import os
 import re
 
-from babel.messages.pofile import read_po
-
 from tests._util import REPO_ROOT, read_source
 
 PROGRESS_MSGID = "{job}: {current} of {total} ({percent}%)"
@@ -48,6 +46,35 @@ def _human_locales():
 
 
 HUMAN_LOCALES = _human_locales()
+
+
+def _po_entry(po_path, msgid):
+    """(msgstr, flags) of one single-line msgid in a .po file, or (None, ()).
+
+    Reads only that entry instead of parsing the whole catalog: babel's
+    read_po over every locale made this test slow, and one message is all it
+    needs. Handles a msgstr continued over several quoted lines.
+    """
+    with open(po_path, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    try:
+        at = lines.index(f'msgid "{msgid}"')
+    except ValueError:
+        return None, ()
+    flags = []
+    i = at - 1
+    while i >= 0 and lines[i].startswith("#"):
+        if lines[i].startswith("#,"):
+            flags += [x.strip() for x in lines[i][2:].split(",")]
+        i -= 1
+    assert lines[at + 1].startswith("msgstr "), f"{po_path}: unexpected layout"
+    parts = [lines[at + 1][len("msgstr "):]]
+    j = at + 2
+    while j < len(lines) and lines[j].startswith('"'):
+        parts.append(lines[j])
+        j += 1
+    msgstr = "".join(p[1:-1] for p in parts)
+    return msgstr.replace('\\"', '"').replace("\\\\", "\\"), tuple(flags)
 
 
 def _slice(src, start_marker, end_marker):
@@ -95,11 +122,9 @@ def test_progress_msgid_translated_in_every_human_locale():
     """Each shipped locale translates the announcement (not fuzzy, placeholders intact)."""
     for loc in HUMAN_LOCALES:
         po_path = os.path.join(REPO_ROOT, "translations", loc, "LC_MESSAGES", "messages.po")
-        with open(po_path, "rb") as f:
-            catalog = read_po(f)
-        msg = catalog.get(PROGRESS_MSGID)
-        assert msg is not None, f"{loc}: msgid absent from catalog"
-        assert msg.string, f"{loc}: untranslated (would fall back to English)"
-        assert "fuzzy" not in msg.flags, f"{loc}: still fuzzy — pybabel compile drops it"
+        msgstr, flags = _po_entry(po_path, PROGRESS_MSGID)
+        assert msgstr is not None, f"{loc}: msgid absent from catalog"
+        assert msgstr, f"{loc}: untranslated (would fall back to English)"
+        assert "fuzzy" not in flags, f"{loc}: still fuzzy — pybabel compile drops it"
         for placeholder in PLACEHOLDERS:
-            assert placeholder in msg.string, f"{loc}: translation dropped {placeholder}"
+            assert placeholder in msgstr, f"{loc}: translation dropped {placeholder}"

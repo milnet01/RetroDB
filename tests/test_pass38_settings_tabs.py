@@ -99,13 +99,15 @@ class TestShellIsThin:
             "block — extract it to `_settings_tabs/<tab>.html`."
         )
 
-    def test_shell_dropped_below_5500_lines(self):
-        """A coarse pin against re-bloat. Pre-split settings.html was 7,368
-        lines; the post-split shell is ~5.2k (the JS/CSS blocks dominate).
-        Pin below 5,500 to catch accidental re-inlining of a tab."""
+    def test_shell_stays_under_its_line_ceiling(self):
+        """A pin against re-bloat. Pre-split settings.html was 7,368 lines; the
+        shell now is ~4.0k (the JS/CSS blocks dominate) and the largest partial
+        is ~650, so the old 5,500 ceiling could not catch any one tab coming
+        back. The ceiling sits ~170 lines above the shell: raise it only when
+        the shell grows on purpose."""
         shell = read_source("templates/settings.html")
         line_count = shell.count("\n")
-        assert line_count < 5500, (
+        assert line_count < 4250, (
             f"settings.html is back up to {line_count} lines — check whether "
             "a tab panel was re-inlined into the shell"
         )

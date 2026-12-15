@@ -37,8 +37,11 @@ KNOWN_TAG_GAPS = set()
 @functools.lru_cache(maxsize=None)
 def _load_yaml(path):
     # Parsed once per file: several tests read every changelog. Read-only.
+    # CSafeLoader (libyaml) where installed: the pure-Python SafeLoader took
+    # ~7 s for these files. Same safe subset, same parsed result.
+    loader = getattr(yaml, 'CSafeLoader', yaml.SafeLoader)
     with open(path, encoding='utf-8') as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=loader)  # noqa: S506 - a safe loader
 
 
 def _locale_changelogs():

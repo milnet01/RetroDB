@@ -98,12 +98,28 @@ def test_invalid_saved_port_falls_back_instead_of_raising(settings_file):
     assert resolve_server_port(env={}, use_saved=True) == 5000
 
 
-def test_unreadable_settings_file_does_not_stop_the_server(tmp_path, monkeypatch):
+def test_missing_settings_file_does_not_stop_the_server(tmp_path, monkeypatch):
     monkeypatch.setattr(settings_manager, 'SETTINGS_FILE',
                         str(tmp_path / 'nope' / 'settings.json'))
     settings_manager._invalidate_cache()
     # No file at all -> defaults -> 5000, and nothing raised.
     assert resolve_server_port(env={}, use_saved=True) == 5000
+
+
+def test_unreadable_settings_file_does_not_stop_the_server(tmp_path, monkeypatch):
+    # A path that exists but cannot be read as a file (a directory in its place
+    # raises OSError on open, whoever runs the test, root included).
+    bad = tmp_path / 'settings.json'
+    bad.mkdir()
+    monkeypatch.setattr(settings_manager, 'SETTINGS_FILE', str(bad))
+    # Registered so monkeypatch puts the module's failed-read flag back.
+    monkeypatch.setattr(settings_manager, '_settings_read_failed', False)
+    settings_manager._invalidate_cache()
+    try:
+        assert resolve_server_port(env={}, use_saved=True) == 5000
+        assert settings_manager.last_read_failed() is True
+    finally:
+        settings_manager._invalidate_cache()
 
 
 def test_environment_port_survives_an_unloadable_settings_file(settings_file):

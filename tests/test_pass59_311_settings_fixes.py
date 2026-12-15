@@ -7,8 +7,29 @@
 import re
 import sqlite3
 
+import pytest
+
 import config
-from tests.test_pass59_248_hardening import _make_user, _signed_in_client
+# _drop_made_users is that module's autouse cleanup; importing it here makes it
+# run for these tests too, so the users _make_user adds do not outlive them.
+from tests.test_pass59_248_hardening import (  # noqa: F401
+    _drop_made_users, _make_user, _signed_in_client)
+
+
+@pytest.fixture(autouse=True)
+def _drop_created_users():
+    """Delete users the create route made; _make_user's own are dropped above."""
+    yield
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        ids = [r[0] for r in conn.execute(
+            "SELECT id FROM users WHERE username LIKE 'pass59311-%'")]
+        for uid in ids:
+            conn.execute("DELETE FROM user_settings WHERE user_id = ?", (uid,))
+            conn.execute("DELETE FROM users WHERE id = ?", (uid,))
+        conn.commit()
+    finally:
+        conn.close()
 
 
 def _admin(monkeypatch, name, addr):

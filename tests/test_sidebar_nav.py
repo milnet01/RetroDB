@@ -54,15 +54,20 @@ def _achievements_link(soup):
 
 
 def test_sidebar_has_no_per_platform_trophy_or_reports_links(client):
-    hrefs = {a['href'] for a in _sidebar_links(_soup(client, '/help'))}
+    links = _sidebar_links(_soup(client, '/help'))
+    assert links, 'no sidebar links found: the selector matches nothing'
+    hrefs = {a.get('href') for a in links}
+    assert all(hrefs), f'a sidebar link has an empty href: {hrefs}'
     gone = {'/trophies', '/psn-trophies', '/steam-achievements',
             '/xbox-achievements', '/reports'}
     assert not hrefs & gone, f'sidebar still links {sorted(hrefs & gone)}'
 
 
 def test_sidebar_icons_are_unique(client):
-    icons = [a.select_one('.nav-icon').get_text(strip=True)
-             for a in _sidebar_links(_soup(client, '/help'))]
+    links = _sidebar_links(_soup(client, '/help'))
+    assert links, 'no sidebar links found: the selector matches nothing'
+    icons = [a.select_one('.nav-icon').get_text(strip=True) for a in links]
+    assert all(icons), 'a sidebar link has an empty icon'
     dupes = sorted({i for i in icons if icons.count(i) > 1})
     assert not dupes, f'icons used twice: {dupes}'
 

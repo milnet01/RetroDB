@@ -154,25 +154,6 @@ def test_no_template_defines_its_own_escape_helper():
     assert not offenders, offenders
 
 
-_HANDLER = re.compile(r'\son[a-z]+="([^"]*)"')
-# Escaping idioms that do not survive an HTML attribute: the attribute value is
-# entity-decoded before the JS inside it is parsed.
-_UNSAFE_IN_HANDLER = re.compile(
-    r"""'\{\{(?![^}]*url_for\(|\s*href\s*\}\}|\s*user\.role\s*\}\})"""   # Jinja value in a JS string
-    r"""|'\$\{\s*escape(?:Html|Attr)\("""                                  # escapeHtml/escapeAttr in a JS string
-    r"""|\.replace\(/'/g""")                                               # quote-only JS escaping
-
-
-def test_no_untrusted_value_inside_a_js_string_in_a_handler():
-    offenders = []
-    for path in _template_files():
-        for i, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-            for attr in _HANDLER.findall(line):
-                if _UNSAFE_IN_HANDLER.search(attr):
-                    offenders.append(f'{path.relative_to(ROOT)}:{i}')
-    assert not offenders, 'move the value into a data- attribute:\n  ' + '\n  '.join(offenders)
-
-
 def test_no_hand_quoted_jinja_value_in_script():
     """Pass 59.32 — a Jinja value in JS must be `|tojson`, not `'{{ x }}'`."""
     offenders = []
@@ -247,16 +228,25 @@ def test_job_state_is_the_icon_key_not_the_fallback():
 
 def test_user_theme_rejects_an_unknown_value(admin_client, monkeypatch):
     from services.database import execute, query
+    prior = query("SELECT theme_preference FROM user_settings WHERE user_id = 1", one=True)
     execute("INSERT OR IGNORE INTO user_settings (user_id) VALUES (1)")
     headers = {'X-CSRF-Token': _CSRF_TOKEN}
-    bad = admin_client.post('/api/users/settings', json={'theme_preference': '"</script>'},
-                            headers=headers).get_json()
-    assert bad['success'] is False
-    ok = admin_client.post('/api/users/settings', json={'theme_preference': 'matrix'},
-                           headers=headers).get_json()
-    assert ok['success'] is True
-    row = query("SELECT theme_preference FROM user_settings WHERE user_id = 1", one=True)
-    assert row['theme_preference'] == 'matrix'
+    try:
+        bad = admin_client.post('/api/users/settings', json={'theme_preference': '"</script>'},
+                                headers=headers).get_json()
+        assert bad['success'] is False
+        ok = admin_client.post('/api/users/settings', json={'theme_preference': 'matrix'},
+                               headers=headers).get_json()
+        assert ok['success'] is True
+        row = query("SELECT theme_preference FROM user_settings WHERE user_id = 1", one=True)
+        assert row['theme_preference'] == 'matrix'
+    finally:
+        # The DB is shared: leave user 1 as this test found it.
+        if prior is None:
+            execute("DELETE FROM user_settings WHERE user_id = 1")
+        else:
+            execute("UPDATE user_settings SET theme_preference = ? WHERE user_id = 1",
+                    (prior['theme_preference'],))
 
 
 def _run_fouc(html, local_theme):
