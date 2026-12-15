@@ -8098,7 +8098,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-511] **Tests clean up after themselves and no longer depend on shared state or order (test, LOW).**
+- ✅ [PASS-59-511] **Tests clean up after themselves and no longer depend on shared state or order (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L20#3, L21#7, L21#8, L21#9, L21#15, L22#8
@@ -8109,11 +8109,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 44 (ed2f721b), 2026-12-15: tests clean up PSN/job
+  rows, accept either controller order, ignore personal git config,
+  capture only the shutdown route's threads.
   **Layman:** A few tests leave rows or patches behind that can disturb other tests. They get cleanup.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-512] **Tests clean up the GPU flag, trophy path and model list they change (test, LOW).**
+- ✅ [PASS-59-512] **Tests clean up the GPU flag, trophy path and model list they change (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L32#2, L32#8, L32#9
@@ -8122,11 +8125,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 44 (be9cdde3), 2026-12-15: GPU-hung flag, trophy path
+  and copied models.json are restored after the tests.
   **Layman:** Leftovers from a test could change the result of a later one.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-513] **Tests stop leaving rows and settings behind in the shared test database (test, LOW).**
+- ✅ [PASS-59-513] **Tests stop leaving rows and settings behind in the shared test database (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L26#5, L26#11, L29#4, L30#2, L30#3, L30#10, L30#11
@@ -8138,11 +8143,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 44 (11d4edf8), 2026-12-15: user keys, test users and
+  renamed admin are restored; config patches go to the object the code
+  holds.
   **Layman:** A few tests leave users or keys in the shared test database, or patch the wrong config object. They will clean up after themselves.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-514] **The test run is faster: slow tests trimmed and unused plugins off (test, LOW).**
+- ✅ [PASS-59-514] **The test run is faster: slow tests trimmed and unused plugins off (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L07#7, L08#9, L09#10, L09#11, L21#5, L21#11, L21#12, L22#3, L22#6,
@@ -8159,6 +8167,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 44 (4d373fa1), 2026-12-15: frozen clocks for the pace
+  tests, shared source walks and parses, short sleeps patched from the
+  test side, five unused pytest plugins off.
   **Layman:** The checks that run before every push finish sooner, so mistakes show up faster.
   Kind: test.
   Source: review 2026-12-07.
