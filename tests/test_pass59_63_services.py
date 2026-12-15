@@ -26,6 +26,8 @@ class TestGpuRunTimeout:
         # A queue nobody drains stands in for a wedged ROCm session.
         monkeypatch.setattr(image_utils, '_gpu_queue', queue.Queue())
         monkeypatch.setattr(image_utils, '_GPU_RUN_TIMEOUT', 0.05, raising=False)
+        # The timeout sets this module flag; monkeypatch puts it back afterwards.
+        monkeypatch.setattr(image_utils, '_gpu_hung', False)
 
         outcome = {}
 

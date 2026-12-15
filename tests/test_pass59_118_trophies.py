@@ -40,8 +40,8 @@ def own_ra_account(ra_db):  # noqa: F811
                  "WHERE user_id = 1")
     conn.commit()
     yield ra_db
-    conn.execute("UPDATE user_settings SET ra_username = NULL, ra_api_key = NULL "
-                 "WHERE user_id = 1")
+    conn.execute("UPDATE user_settings SET ra_username = NULL, ra_api_key = NULL, "
+                 "rpcs3_trophy_path = '' WHERE user_id = 1")
     conn.commit()
 
 

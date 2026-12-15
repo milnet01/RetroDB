@@ -65,9 +65,13 @@ def shipped_list():
     """The service reads models.json under config.STATIC_PATH."""
     target = os.path.join(config.STATIC_PATH, 'models', 'hardware')
     os.makedirs(target, exist_ok=True)
+    copied = os.path.join(target, 'models.json')
+    existed = os.path.exists(copied)
     shutil.copy(os.path.join(MODEL_DIR, 'models.json'), target)
     hardware_models._models.cache_clear()
     yield
+    if not existed and os.path.exists(copied):
+        os.remove(copied)
     hardware_models._models.cache_clear()
 
 
