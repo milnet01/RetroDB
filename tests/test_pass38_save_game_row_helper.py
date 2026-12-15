@@ -62,9 +62,9 @@ class TestSaveGameRow:
     def test_fill_only_preserves_existing_and_fills_empty(self, connection):
         from scraper import hybrid_scraper
 
-        # Existing row: publisher curated, title empty.
+        # Existing row: publisher curated, title already set (to be replaced).
         connection.execute(
-            "INSERT INTO games (id, publisher, title) VALUES (1, 'CuratedPub', NULL)"
+            "INSERT INTO games (id, publisher, title) VALUES (1, 'CuratedPub', 'Old Title')"
         )
         connection.commit()
         c = connection.cursor()
@@ -77,7 +77,18 @@ class TestSaveGameRow:
             "SELECT publisher, title FROM games WHERE id = 1"
         ).fetchone()
         assert row[0] == 'CuratedPub'   # None metadata → existing preserved
-        assert row[1] == 'New Title'    # non-None metadata → overwritten
+        assert row[1] == 'New Title'    # non-None metadata replaces 'Old Title'
+
+    def test_empty_title_is_filled(self, connection):
+        from scraper import hybrid_scraper
+
+        connection.execute("INSERT INTO games (id, title) VALUES (1, NULL)")
+        connection.commit()
+        hybrid_scraper._save_game_row(
+            connection.cursor(), _full_metadata(title='Filled'), '[]', 1)
+        connection.commit()
+        assert connection.execute(
+            "SELECT title FROM games WHERE id = 1").fetchone()[0] == 'Filled'
 
     def test_scraped_flag_and_history_written(self, connection):
         from scraper import hybrid_scraper

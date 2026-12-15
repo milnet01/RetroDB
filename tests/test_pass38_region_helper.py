@@ -153,3 +153,11 @@ class TestNormalizeRegion:
         hybrid_scraper._normalize_region(metadata, result)
         assert metadata['region'] == 'USA'
         assert 'region (default)' in result['filled_fields']
+
+        # The fallback option list is usa/europe/japan/world: the first
+        # listed part wins, not the first part.
+        for raw, want in (('Mars, Japan', 'Japan'), ('Mars, World', 'World'),
+                          ('Mars, Europe', 'Europe')):
+            md = {'region': raw}
+            hybrid_scraper._normalize_region(md, {'filled_fields': []})
+            assert md['region'] == want, raw

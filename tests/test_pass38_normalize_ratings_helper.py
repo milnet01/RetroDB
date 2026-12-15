@@ -24,6 +24,15 @@ class TestNormalizeRatings:
         hybrid_scraper._normalize_ratings(metadata, result)
         assert metadata['esrb_rating'] == 'E', \
             f"KA should normalize to E, got {metadata['esrb_rating']!r}"
+        # Cross-map ran on the normalized 'E', not on 'KA'.
+        assert metadata['pegi_rating'] == 'PEGI 3'
+        assert metadata['cero_rating'] == 'A'
+        assert metadata['usk_rating'] == '0'
+        assert metadata['acb_rating'] == 'G'
+        assert metadata['fpb_rating'] == 'A'
+        assert metadata['grac_rating'] == 'ALL'
+        assert metadata['classind_rating'] == 'L'
+        assert metadata['china_rating'] == '8+'
 
     def test_cross_map_fills_empty_rating_systems(self):
         """One filled rating + 7 empty ones → cross_map_ratings fills the
@@ -41,13 +50,24 @@ class TestNormalizeRatings:
         hybrid_scraper._normalize_ratings(metadata, result)
         # ESRB stays the source; at least some other systems get filled.
         assert metadata['esrb_rating'] == 'T'
-        filled_logs = [f for f in result['filled_fields']
-                       if 'cross-map' in f]
-        assert filled_logs, (
-            "cross_map_ratings should have filled at least one empty "
-            "rating column from ESRB:T; result['filled_fields'] was: "
-            f"{result['filled_fields']}"
-        )
+        assert metadata['pegi_rating'] == 'PEGI 12'
+        assert metadata['cero_rating'] == 'B'
+        assert metadata['usk_rating'] == '12'
+        assert metadata['acb_rating'] == 'M'
+        assert metadata['fpb_rating'] == '13'
+        assert metadata['grac_rating'] == '12'
+        assert metadata['classind_rating'] == '12'
+        assert metadata['china_rating'] == '12+'
+        assert result['filled_fields'] == [
+            'pegi_rating (cross-map→PEGI)',
+            'cero_rating (cross-map→CERO)',
+            'usk_rating (cross-map→USK)',
+            'acb_rating (cross-map→ACB)',
+            'fpb_rating (cross-map→FPB)',
+            'grac_rating (cross-map→GRAC)',
+            'classind_rating (cross-map→CLASS_IND)',
+            'china_rating (cross-map→CADPA)',
+        ]
 
     def test_no_cross_map_when_all_systems_already_filled(self):
         """When every system has a value, cross-map is a no-op — no
@@ -89,6 +109,26 @@ class TestNormalizeRatings:
         assert metadata['esrb_rating'] == 'E'
         assert metadata['pegi_rating'] == 'PEGI 3'
         assert 'ratings (inferred from content)' in result['filled_fields']
+
+    def test_inference_skipped_when_a_real_rating_exists(self, monkeypatch):
+        """A real rating (here only ESRB 'E') is cross-mapped into the other
+        systems, and content inference must never run over it."""
+        from scraper import hybrid_scraper
+
+        called = []
+        monkeypatch.setattr(hybrid_scraper, 'infer_rating_from_content',
+                            lambda m: called.append(1) or {'esrb_rating': 'M'})
+
+        metadata = {
+            'esrb_rating': 'E', 'pegi_rating': '', 'cero_rating': '',
+            'usk_rating': '', 'acb_rating': '', 'fpb_rating': '',
+            'grac_rating': '', 'classind_rating': '',
+        }
+        result = {'filled_fields': []}
+        hybrid_scraper._normalize_ratings(metadata, result)
+        assert called == []
+        assert metadata['esrb_rating'] == 'E'
+        assert 'ratings (inferred from content)' not in result['filled_fields']
 
     def test_rp_treated_as_empty_for_inference_check(self, monkeypatch):
         """'RP' (Rating Pending) is treated as no-rating for the

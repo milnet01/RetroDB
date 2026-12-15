@@ -21,11 +21,16 @@ def test_no_compat_list_reads_no_disc(monkeypatch):
     # With no list the badge can never show, so the disc is not read.
     monkeypatch.setattr(rpcs3_compat, 'available', lambda: False)
 
-    def boom(_game):
-        raise AssertionError('disc read without a compatibility list')
-    monkeypatch.setattr('services.standalone_settings.disc_ids', boom)
+    reads = []
+
+    def spy(game):
+        # ensure_serial swallows exceptions, so record the call instead.
+        reads.append(game)
+        return ('BLUS00000', 0)
+    monkeypatch.setattr('services.standalone_settings.disc_ids', spy)
     game = _ps3_game()
     rpcs3_compat.ensure_serial(game)
+    assert reads == []
     assert game['disc_serial'] is None
 
 

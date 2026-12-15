@@ -80,14 +80,15 @@ class TestRunFallbacks:
         monkeypatch.setattr('scraper.scrape_thegamesdb.search_games', _fake_search)
 
         cursor.execute(
-            "INSERT INTO games (id, system_id, rom_path, title) VALUES (1, 1, '/roms/Rambo (USA).zip', 'Rambo')"
+            "INSERT INTO games (id, system_id, rom_path, title) VALUES (1, 1, '/roms/Rambo (USA).zip', 'Stale DB Title')"
         )
         cursor.commit()
         c = cursor.cursor()
 
         metadata = {'title': '', 'genre': ''}    # title missing → derive from filename
         result = {'sources_used': [], 'filled_fields': []}
-        game = {'rom_path': '/roms/Rambo (USA).zip', 'title': 'Rambo'}
+        # The game's own title differs, so only the filename can give 'Rambo'.
+        game = {'rom_path': '/roms/Rambo (USA).zip', 'title': 'Stale DB Title'}
 
         hybrid_scraper._run_fallbacks(
             metadata, result, {}, game, 1,
