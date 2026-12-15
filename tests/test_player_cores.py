@@ -263,6 +263,9 @@ def test_shader_pack_member_outside_the_folder_fails(pc):
     with pytest.raises(pc.CoreInstallError, match='unsafe'):
         pc.install_shaders()
     assert not pc.shaders_ready()
+    # The staging folder sits in the profile, so '../escape.slangp' would
+    # land in the profile folder itself; neither it nor a parent copy may exist.
+    assert not (player.profile_dir() / 'escape.slangp').exists()
     assert not (player.profile_dir().parent / 'escape.slangp').exists()
 
 
@@ -314,9 +317,11 @@ def test_the_core_record_is_never_left_half_written(pc, monkeypatch):
     before = pc.installed()
     # Text that cannot be encoded fails part-way through the write.
     monkeypatch.setattr(pc.json, 'dumps', lambda *a, **k: '{"x": 1, "\ud800": 2}')
-    with pytest.raises(Exception):
+    with pytest.raises(UnicodeEncodeError):
         pc.install('snes9x')
     assert pc.installed() == before
+    # The failed write leaves no temporary file beside the record.
+    assert [p.name for p in pc._record_path().parent.glob('.installed.*')] == []
 
 
 # -----------------------------------------------------------------------------
@@ -423,6 +428,10 @@ def test_inv5_never_default_on_an_achievements_only_system(world):
     before = _default_emulator(m['sid'])
     player_cores.map_system(m['sid'], 'fbneo')
     assert _default_emulator(m['sid']) == before
+    # The mapping itself is still made: the player's row names the core, not default.
+    row = query("SELECT retroarch_core, is_default FROM system_emulators "
+                "WHERE system_id = ? AND emulator_id = ?", (m['sid'], world['player']), one=True)
+    assert dict(row) == {'retroarch_core': 'fbneo_libretro.so', 'is_default': 0}
 
 
 # -----------------------------------------------------------------------------

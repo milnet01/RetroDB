@@ -36,16 +36,16 @@ def test_probe_binary_returns_first_chain_hit(monkeypatch):
     coverage_gaps)."""
     from routes import launch_settings as ls
 
-    first_choice = ls._bin_chain()[0]  # canonical highest-priority candidate
-    fallback_choice = ls._bin_chain()[-1]  # last (lowest priority)
+    chain = ls._bin_chain()
+    assert len(chain) > 1
+    first_choice = chain[0]  # canonical highest-priority candidate
+    fallback_choice = chain[-1]  # last (lowest priority)
 
-    # Pretend ONLY first_choice exists; nothing else.
-    def _exists(self):
-        return str(self) == first_choice
-    monkeypatch.setattr(ls.Path, 'exists', _exists, raising=False)
+    # EVERY candidate exists and is executable, so only the walk order
+    # decides which one is returned.
+    monkeypatch.setattr(ls.Path, 'exists', lambda self: str(self) in chain, raising=False)
     monkeypatch.setattr(ls, 'os', __import__('os'))
-    # os.access in production checks X_OK; stub to True for the chain hit.
-    monkeypatch.setattr(ls.os, 'access', lambda p, mode: p == first_choice)
+    monkeypatch.setattr(ls.os, 'access', lambda p, mode: p in chain)
     monkeypatch.setattr(
         ls.shutil, 'which',
         lambda name: f"/should-not-be-called/{name}",

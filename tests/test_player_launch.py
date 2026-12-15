@@ -170,6 +170,11 @@ def test_signed_out_launch_says_nothing_about_achievements(playerdb, monkeypatch
     ctx = _resolve()
     layer = _run_layer(ctx)
     assert layer is None or not any(k.startswith('cheevos_') for k in _cfg(layer))
+    # With no run layer to look in, check every lasting file: no sign-in
+    # value may sit in any of them.
+    for path in playerdb['profile'].rglob('*.cfg'):
+        leaked = {k: v for k, v in _cfg(path).items() if k.startswith('cheevos_') and v}
+        assert not leaked, (path, leaked)
 
 
 def test_launch_uses_the_user_who_pressed_play(playerdb, monkeypatch):
