@@ -7991,7 +7991,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-505] **Page scripts for merge, update, bulk scrape, box viewer and manuals have behaviour tests (test, MEDIUM).**
+- ✅ [PASS-59-505] **Page scripts for merge, update, bulk scrape, box viewer and manuals have behaviour tests (test, MEDIUM).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: M1#js1, M1#js2, M1#js3, M1#js4, M1#js5, M1#js6, M1#js7
@@ -8002,11 +8002,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (e9dbc476, 8d3fd2d3), 2026-12-15: merge,
+  update/restart, bulk scrape, box viewer, box faces, manual reader and
+  versions scripts run in node with behaviour tests.
   **Layman:** Today the browser scripts are only syntax-checked. Add small node-based or source-pinned tests for the riskiest buttons.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-506] **Test suite stops leaving rows behind, hanging threads and timing guesses (test, LOW).**
+- ✅ [PASS-59-506] **Test suite stops leaving rows behind, hanging threads and timing guesses (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01#11, L01#12, L03#8, L03#9, L04#10, L05#8, L05#10, L05#11, L05#12
@@ -8019,11 +8022,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (5b26330b), 2026-12-15: size, scan race, single
+  scanner, pause and timer tests proven; leftovers cleared; L04#10
+  dropped (first-render warm-up, no test fault).
   **Layman:** Cleanup so tests do not leak state, hang, or depend on timing.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-507] **Tests clean up after themselves so results do not depend on run order (test, LOW).**
+- ✅ [PASS-59-507] **Tests clean up after themselves so results do not depend on run order (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L11#11, L11#12, L11#13, L13#12, L14#8
@@ -8033,11 +8039,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (9d9c941d), 2026-12-15: seeder, keyboard override,
+  arcade rows, player_cores.http and compat path cache no longer leak
+  between tests.
   **Layman:** A few tests leave leftovers behind, which can make other tests pass or fail by chance.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-508] **Weak launcher and library tests are made real or removed (test, LOW).**
+- ✅ [PASS-59-508] **Weak launcher and library tests are made real or removed (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L11#10, L12#4, L12#5
@@ -8047,11 +8056,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (0d0159eb), 2026-12-15: stderr default, bonus-disc
+  linking and ES-DE run are proven.
   **Layman:** Three tests cannot fail as written; they are given something to prove, or deleted.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-509] **Test suite cleanup: leaks, empty checks and slow tests (test, LOW).**
+- ✅ [PASS-59-509] **Test suite cleanup: leaks, empty checks and slow tests (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15#9, L16#4, L16#14, L16#15, L17#2, L17#3, L17#8, L18#6, L18#9
@@ -8063,11 +8074,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (5b30d2f0), 2026-12-15: faster YAML and catalogue
+  reads, tighter shell ceiling, no skip on a broken import, leaked users
+  and theme cleaned, dead handler test removed.
   **Layman:** Housekeeping so tests stay independent and fast.
   Kind: test.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-510] **Job, launcher and request-logging tests prove what they claim (test, LOW).**
+- ✅ [PASS-59-510] **Job, launcher and request-logging tests prove what they claim (test, LOW).**
   - **Review type**: Test (review-tests, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L20#1, L20#2, L20#6, L20#7, L20#8, L20#9
@@ -8077,6 +8091,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-review-tests-docs.json`
     (gitignored, local only).
+  Shipped in Batch 43 (97ac3060), 2026-12-15: slow-request log, stderr
+  on wait, singleton call, per-class resume padding, shutdown list and
+  distinct job ids are proven.
   **Layman:** Some checks pass even when the thing they guard is broken. They get tighter assertions.
   Kind: test.
   Source: review 2026-12-07.
