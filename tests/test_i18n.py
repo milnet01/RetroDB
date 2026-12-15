@@ -151,6 +151,21 @@ def test_validator_accepts_installed_locale(monkeypatch):
     assert resp.get_json()['success'] is True
 
 
+def test_validator_saves_the_chosen_locale(monkeypatch):
+    client, headers = _authed_client(monkeypatch)
+    writes = []
+    monkeypatch.setattr('routes.auth.execute',
+                        lambda sql, params=(): writes.append((sql, list(params))))
+    resp = client.post('/api/users/settings',
+                       json={'locale_preference': PSEUDO_LOCALE}, headers=headers)
+    assert resp.status_code == 200
+    updates = [w for w in writes if w[0].startswith('UPDATE user_settings')]
+    assert len(updates) == 1
+    sql, params = updates[0]
+    assert 'locale_preference = ?' in sql
+    assert PSEUDO_LOCALE in params
+
+
 def _settings_page(monkeypatch, user, user_settings=None):
     """Render /settings as `user`. The page needs the full settings shape, so
     the setup-gate stub carries the defaults rather than two keys."""

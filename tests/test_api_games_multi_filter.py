@@ -14,7 +14,7 @@ def games(vdb):
     d.game('Bravo', genre='RPG')
     d.game('Charlie', genre='Puzzle')
     d.game('Delta', genre='Action, RPG', publisher='Acme, Inc.')
-    d.game('Echo', publisher='Other')
+    d.game('Echo', publisher='Acme')  # shares Delta's first word, not its whole name
     return d
 
 
@@ -46,7 +46,6 @@ def test_value_with_a_comma_is_one_value(games, admin_test_client):
     assert _titles(admin_test_client,
                    f'/api/games?system={games.sid}&publisher=Acme%2C+Inc.') \
         == ['Delta']
-
 
 def test_select_all_ids_honour_every_value(games, admin_test_client):
     client, _ = admin_test_client(settings={'setup_completed': True})

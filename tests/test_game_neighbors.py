@@ -87,4 +87,5 @@ def test_folded_version_is_placed_at_its_card(vdb, admin_test_client):
 def test_missing_id_is_rejected(admin_test_client):
     client, _ = admin_test_client()
     resp = client.get('/api/games/neighbors')
+    assert resp.status_code == 400
     assert resp.get_json()['success'] is False

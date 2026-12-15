@@ -65,6 +65,21 @@ def test_single_disc_is_not_reported_as_multi_disc(rom_client, monkeypatch):  # 
     assert resp.get_json()['games'] == []
 
 
+def test_loose_discs_of_one_game_are_listed(rom_client, monkeypatch):  # noqa: F811
+    import routes.reports as reports
+    post, roms = rom_client
+    psx = roms / 'psx'
+    psx.mkdir()
+    for n in (1, 2):
+        (psx / f'Twin (Disc {n}).bin').write_bytes(b'x')
+    monkeypatch.setattr(reports, 'query', lambda *_a, **_k: {'folder': 'psx'})
+    resp = post('/api/reports/multidisc-scan', {'system': 'psx'})
+    assert resp.status_code == 200
+    games = resp.get_json()['games']
+    assert [(g['name'], g['disc_count'], g['files']) for g in games] == [
+        ('Twin', 2, ['Twin (Disc 1).bin', 'Twin (Disc 2).bin'])]
+
+
 # --- Auto-assign default controllers: longest pattern wins ----------------
 
 def test_assign_default_controller_snes_gets_snes_controller(rom_client, monkeypatch):  # noqa: F811
