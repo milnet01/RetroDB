@@ -154,10 +154,26 @@ class TestPass46_3_DependentModulesFollowConfig:
         import settings_manager
         assert settings_manager.SETTINGS_FILE == config.SETTINGS_FILE
 
-    def test_log_manager_anchored_to_config_base_dir(self):
+    def test_log_manager_anchored_to_config_base_dir(self, monkeypatch, tmp_path):
         import config
         import log_manager
         assert log_manager.LOGS_DIR == config.LOGS_DIR
+        # The repo root also holds log_manager.py and config.py, so a
+        # dirname(__file__) regression would give the same path as config's
+        # default. Move config's root somewhere else and re-import: the
+        # path must follow config, not the file's own folder.
+        try:
+            monkeypatch.setattr(config, 'LOGS_DIR', str(tmp_path / 'frozen_logs'))
+            importlib.reload(log_manager)
+            assert log_manager.LOGS_DIR == str(tmp_path / 'frozen_logs')
+
+            monkeypatch.delattr(config, 'LOGS_DIR')
+            monkeypatch.setattr(config, 'BASE_DIR', str(tmp_path))
+            importlib.reload(log_manager)
+            assert log_manager.LOGS_DIR == os.path.join(str(tmp_path), 'logs')
+        finally:
+            monkeypatch.undo()
+            importlib.reload(log_manager)
 
     def test_scraper_settings_file_follows_config(self):
         import config

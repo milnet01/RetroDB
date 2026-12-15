@@ -21,6 +21,8 @@ import sqlite3
 import pytest
 
 from tests._util import read_source, read_module_source, slice_function
+from tests.test_pass59_rom_tools import rom_client  # noqa: F401
+from tests._versions_util import vdb  # noqa: F401
 
 
 def _scraped_cols():
@@ -115,6 +117,8 @@ class TestClearScrapedDataHonoursScrapedFilter:
 
         promised = gc.preview_scraped_data()
         cleared, _ = gc.clear_scraped_data()
+        # Exactly one fixture row is scraped; 0 == 0 must not satisfy this.
+        assert promised == 1
         assert cleared == promised
 
     def test_system_scoped_clear_also_honours_the_filter(self, cleanup_db, monkeypatch):
@@ -280,9 +284,19 @@ class TestBulkEditHasNoSecondFieldList:
         # and 'dimension', so ticking Append REPLACED them instead.
         assert 'APPENDABLE_FIELDS' not in src
 
-    def test_server_still_validates_the_field(self):
-        src = read_source('routes/games.py')
-        assert 'safe_field in appendable_fields' in src
+    @pytest.mark.parametrize('field', ['region', 'players', 'modes', 'campaign',
+                                       'esrb_rating'])
+    def test_server_refuses_append_on_a_field_it_does_not_append(
+            self, rom_client, vdb, field):  # noqa: F811
+        # Behavioural, not a source pin: the server is the authority on which
+        # fields can be appended to, so ask it.
+        post, _roms = rom_client
+        gid = vdb.game('Game')
+        value = 2 if field == 'players' else 'Europe'
+        resp = post('/api/games/bulk-edit', {
+            'game_ids': [gid], 'fields': {field: value},
+            'field_modes': {field: 'append'}})
+        assert resp.status_code == 400, resp.get_json()
 
     def test_modal_toggles_are_all_server_appendable(self):
         import re

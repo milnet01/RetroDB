@@ -28,15 +28,13 @@ def _load(name):
 
 
 def _run(conn, name):
-    """Mirror `services.migrations.apply_pending` for one migration."""
-    module = _load(name)
-    try:
-        conn.execute("BEGIN IMMEDIATE")
-        module.apply(conn)
-        conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
+    """Drive one migration through the real `services.migrations.apply_pending`
+    (its own BEGIN IMMEDIATE / COMMIT / ROLLBACK), not a copy of it."""
+    from unittest import mock
+    from services import migrations
+    conn.execute("PRAGMA user_version = 0")
+    with mock.patch.object(migrations, 'MIGRATIONS', [name]):
+        migrations.apply_pending(conn)
 
 
 def _seed_admin(conn):
