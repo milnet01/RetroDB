@@ -5,6 +5,7 @@ platform page, RetroAchievements' rc_consoles.h, and for the rest the lists
 Skyscraper (ScreenScraper) and RomM (IGDB, HowLongToBeat) publish.
 """
 import ast
+import functools
 import pathlib
 
 import pytest
@@ -103,6 +104,15 @@ def _reads_from_config(tree, name):
     return False
 
 
+@functools.lru_cache(maxsize=None)
+def _parsed_sources():
+    """Every source file parsed once, shared by both parameters below."""
+    sources = [ROOT / 'app.py'] + [p for d in ('routes', 'services', 'scraper', 'tests')
+                                   for p in (ROOT / d).rglob('*.py')]
+    return tuple((str(p.relative_to(ROOT)), ast.parse(p.read_text(encoding='utf-8')))
+                 for p in sources)
+
+
 @pytest.mark.parametrize('name', ['SYSTEM_NAME_MAP', 'SYSTEM_SPECS'])
 def test_system_tables_reach_existing_installs(name):
     """PASS-59-321: the system names and specs ship outside config.py."""
@@ -110,10 +120,8 @@ def test_system_tables_reach_existing_installs(name):
     assigned = {t.id for node in example.body if isinstance(node, ast.Assign)
                 for t in node.targets if isinstance(t, ast.Name)}
     assert name not in assigned
-    sources = [ROOT / 'app.py'] + [p for d in ('routes', 'services', 'scraper', 'tests')
-                                   for p in (ROOT / d).rglob('*.py')]
-    readers = sorted(str(p.relative_to(ROOT)) for p in sources
-                     if _reads_from_config(ast.parse(p.read_text(encoding='utf-8')), name))
+    readers = sorted(path for path, tree in _parsed_sources()
+                     if _reads_from_config(tree, name))
     assert not readers
 
 

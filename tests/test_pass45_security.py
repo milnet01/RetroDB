@@ -1985,7 +1985,8 @@ class TestPass45_15UserGameViewsCascadeFK:
             )
         """)
         conn.commit()
-        return conn
+        yield conn
+        conn.close()
 
     def test_migration_adds_two_fk_clauses(self, fresh_db):
         """After migration 011, user_game_views must declare 2 FKs."""

@@ -361,8 +361,13 @@ class TestRoutes:
         MobyGames' 429 for the one already waiting (2026-11-22)."""
         import routes.scraper as mod
         monkeypatch.setattr(mod, 'SCRAPER_SETTINGS_FILE', str(tmp_path / 'scraper_settings.json'))
+        import time
+        from types import SimpleNamespace
         sleeps = []
-        monkeypatch.setattr(limits.time, 'sleep', sleeps.append)
+        # A frozen clock for the limiter alone (not the shared time module), so
+        # a slow run cannot let the pace run out between the two turns.
+        monkeypatch.setattr(limits, 'time', SimpleNamespace(
+            monotonic=lambda: 100.0, sleep=sleeps.append, time=time.time))
         limits.take_turn(limits.MOBYGAMES)
         client, csrf = admin_test_client()
         saved = client.post('/api/scraper-api-keys', json={}, headers={'X-CSRF-Token': csrf})

@@ -463,6 +463,18 @@ def fake_install(tmp_path, monkeypatch):
     monkeypatch.setattr(updater_apply, 'spawn_detached', spawn)
     monkeypatch.setattr(updater_apply, 'HEALTH_WAIT', 20)
     monkeypatch.setattr(updater_apply, 'EXIT_WAIT', 5)
+
+    class _QuickTime:
+        """updater_apply's own `time`, with its fixed one-second poll made
+        short; the shared time module is left alone."""
+        def __getattr__(self, name):
+            return getattr(time, name)
+
+        @staticmethod
+        def sleep(seconds):
+            time.sleep(min(seconds, 0.05))
+
+    monkeypatch.setattr(updater_apply, 'time', _QuickTime())
     held_port, port = _reserve_port()
     plan = {
         'plan_version': 1, 'kind': 'source', 'from_version': '1.0.0', 'to_version': '2.0.0',

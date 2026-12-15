@@ -424,8 +424,13 @@ def test_the_online_check_takes_a_place_in_line(moby, monkeypatch, admin_test_cl
     service_limits.set_pace(service_limits.MOBYGAMES, 5.0)
     monkeypatch.setattr(scraper_routes, 'get_saved_api_keys', lambda: {'mobygames_apikey': KEY})
     monkeypatch.setattr(requests, 'get', lambda *a, **k: Reply({'games': []}))
+    import time
+    from types import SimpleNamespace
     sleeps = []
-    monkeypatch.setattr(service_limits.time, 'sleep', sleeps.append)
+    # A frozen clock for the limiter alone, so a slow run cannot let the five
+    # seconds run out between the check and the search.
+    monkeypatch.setattr(service_limits, 'time', SimpleNamespace(
+        monotonic=lambda: 100.0, sleep=sleeps.append, time=time.time))
     client, _csrf = admin_test_client()
     assert client.get('/api/check-scraper/mobygames?force=1').get_json()['online'] is True
     scrape_mobygames.search_games('Final Fantasy VII', 'psx')

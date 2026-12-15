@@ -1,6 +1,7 @@
 """Browse buttons on path fields: services/path_browser.py and the admin route
 behind them. The route lists any folder on the computer, so it is admin-only.
 """
+import contextlib
 import os
 import re
 from pathlib import Path
@@ -48,8 +49,18 @@ def test_hidden_can_be_left_out(tree):
     assert '.config' not in _names(view['folders'])
 
 
-def test_filesystem_root_has_no_parent():
-    view = path_browser.list_path(os.path.abspath(os.sep))
+def test_filesystem_root_has_no_parent(monkeypatch):
+    # An empty stand-in root: the real one is never read, so a stale mount
+    # under / cannot hang the test. Only the parent and root flags are the aim.
+    root = os.path.abspath(os.sep)
+    listed = []
+
+    def scandir(path):
+        listed.append(path)
+        return contextlib.nullcontext(iter(()))
+    monkeypatch.setattr(path_browser.os, 'scandir', scandir)
+    view = path_browser.list_path(root)
+    assert listed == [root]
     assert view['parent_path'] is None and view['is_root'] is True
 
 

@@ -7,6 +7,7 @@
 # guard take minutes to build and cannot be produced on every CI run.
 # =============================================================================
 
+import functools
 import os
 import pathlib
 import re
@@ -19,6 +20,14 @@ import pytest
 from tests._util import REPO_ROOT as _REPO_ROOT
 
 sys.path.insert(0, _REPO_ROOT)
+
+
+@functools.lru_cache(maxsize=None)
+def _collected_paths():
+    """What the source ZIP would carry, walked once for every test below."""
+    import build_dist
+    return frozenset(p.replace(os.sep, '/')
+                     for p, _ in build_dist.collect_files(_REPO_ROOT, set()))
 
 
 def _read(*parts):
@@ -193,9 +202,7 @@ class TestPass59_12LauncherInstallPath:
 class TestPass59_13SourceZipEnumeration:
 
     def _collected(self):
-        import build_dist
-        return {p.replace(os.sep, '/')
-                for p, _ in build_dist.collect_files(_REPO_ROOT, set())}
+        return set(_collected_paths())
 
     @pytest.mark.skipif(shutil.which('git') is None, reason='git not available')
     def test_untracked_audit_output_never_ships(self):
@@ -264,9 +271,7 @@ class TestReferencedImagesShip:
         assert 'static/images/trophies/ra.webp' in _referenced_images()
 
     def _collected(self):
-        import build_dist
-        return {p.replace(os.sep, '/')
-                for p, _ in build_dist.collect_files(_REPO_ROOT, set())}
+        return set(_collected_paths())
 
     @pytest.mark.skipif(shutil.which('git') is None, reason='git not available')
     def test_source_zip_ships_every_referenced_image(self):

@@ -17,6 +17,7 @@ of running it, and the body is invoked synchronously under a patched os.kill.
 import os
 import signal
 import threading
+from types import SimpleNamespace
 
 import pytest
 
@@ -143,16 +144,21 @@ def test_shutdown_body_sigterms_its_own_pid(admin_client, armed_threads,
     the job drain the handler exists to provide. Either substitution leaves
     `calls` empty and reddens this test.
 
-    The body's ~1 s response-flush sleep runs for real: `time.sleep` is shared
-    with the app's background job threads, so no-op'ing it globally would spin
-    them hot for the duration.
+    The body's ~1 s response-flush sleep is replaced on the route module's own
+    `time` name only: `time.sleep` itself is shared with the app's background
+    job threads, so no-op'ing it globally would spin them hot.
     """
     admin_client.post('/api/shutdown', headers=_csrf())
     body = armed_threads[0].target
 
     calls = []
+    naps = []
+    import routes.maintenance as maint
+    monkeypatch.setattr(maint, 'time', SimpleNamespace(sleep=naps.append))
     monkeypatch.setattr(os, 'kill', lambda pid, sig: calls.append((pid, sig)))
     body()
+
+    assert naps == [1], 'the body must still wait a second for the reply to flush'
 
     assert calls == [(os.getpid(), signal.SIGTERM)], \
         f'expected one SIGTERM to our own pid, got {calls}'

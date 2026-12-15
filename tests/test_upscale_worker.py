@@ -211,12 +211,12 @@ def test_the_helper_says_it_is_still_working_during_a_download():
     script = textwrap.dedent('''
         import time
         from services import image_utils, upscale_worker
-        upscale_worker.KEEPALIVE_SECONDS = 0.2
-        upscale_worker.IDLE_SECONDS = 1
+        upscale_worker.KEEPALIVE_SECONDS = 0.1
+        upscale_worker.IDLE_SECONDS = 60
         upscale_worker._log_to_file = lambda *_a: None
         def _load():
             with upscale_worker.still_working():
-                time.sleep(1)
+                time.sleep(0.5)
             return object()
         image_utils._get_local_upscaler = _load
         image_utils._enhance_local = lambda arr: arr
@@ -229,6 +229,7 @@ def test_the_helper_says_it_is_still_working_during_a_download():
     while not kinds or kinds[-1] == 'wait':
         kinds.append(upscale_worker._recv(proc.stdout)[0])
     assert kinds[-1] == 'ok' and kinds.count('wait') >= 2
+    proc.stdin.close()      # the server letting go ends the helper at once
     assert proc.wait(timeout=10) == 0
 
 

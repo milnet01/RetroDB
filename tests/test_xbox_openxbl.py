@@ -266,6 +266,16 @@ def _xbox_sync_setup(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, '_upsert_xbox_achievements', lambda *_a: 0)
     monkeypatch.setattr(scrape_xbox, 'load_tokens', lambda _uid: {'api_key': 'KEY', 'xuid': '9'})
     monkeypatch.setattr(scrape_xbox, 'get_title_history', lambda _key: None)
+
+    class _NoWait:
+        """The pause between games, without the real half second."""
+        def wait(self, _seconds):
+            return False
+
+        def is_set(self):
+            return False
+
+    monkeypatch.setattr(mod, 'shutdown_requested', _NoWait())
     return mod
 
 

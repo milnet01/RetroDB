@@ -64,7 +64,10 @@ python_functions = ["test_*"]
 # --strict-markers: typo in @pytest.mark.<x> fails fast instead of no-op'ing.
 # --strict-config: typo in [tool.pytest.ini_options] (or in pytest.ini / setup.cfg)
 #   fails fast instead of silently ignoring a section we thought was active.
-addopts = "-ra --strict-markers --strict-config"
+# The -p no:... flags switch off installed plugins no test uses (xvfb, pytest-qt,
+# asyncio, anyio, platformdirs); a plugin that is not installed is ignored. xdist
+# and randomly stay: CI runs -n 4 and a shuffled order.
+addopts = "-ra --strict-markers --strict-config -p no:xvfb -p no:pytest-qt -p no:asyncio -p no:anyio -p no:platformdirs"
 
 # Coverage (Pass 22.3). No threshold gate yet — establish a baseline first,
 # then raise the floor in a later pass. CI prints term-missing + uploads XML.
