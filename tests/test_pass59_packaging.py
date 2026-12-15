@@ -445,13 +445,20 @@ class TestPass59_18StaleTagRefused:
         end = src.index('\n  fi\n', start) + len('\n  fi\n')
         return src[start:end]
 
+    @staticmethod
+    def _git_env():
+        """Environment that ignores the developer's own git config (gpgsign,
+        hooksPath, ...), so a throwaway repo behaves the same everywhere."""
+        return {**os.environ, 'GIT_CONFIG_GLOBAL': os.devnull,
+                'GIT_CONFIG_SYSTEM': os.devnull, 'GIT_CONFIG_NOSYSTEM': '1'}
+
     def _run_guard(self, repo, tag):
         script = ('set -euo pipefail\n'
                   'say() { printf \'%s\\n\' "$*"; }\n'
                   'die() { printf \'%s\\n\' "$*" >&2; exit 1; }\n'
                   f'TAG={tag}\n' + self._guard_block())
         return subprocess.run(['bash', '-c', script], cwd=repo,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, env=self._git_env())
 
     @pytest.mark.skipif(shutil.which('git') is None, reason='git not available')
     def test_the_guard_rejects_a_tag_at_an_older_commit(self, tmp_path):
@@ -464,7 +471,8 @@ class TestPass59_18StaleTagRefused:
 
         def git(*args, **kw):
             return subprocess.run(['git', '-C', str(repo), *args],
-                                  capture_output=True, text=True, check=True, **kw)
+                                  capture_output=True, text=True, check=True,
+                                  env=self._git_env(), **kw)
 
         git('init', '-q')
         git('config', 'user.email', 'test@example.invalid')

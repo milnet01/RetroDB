@@ -22,6 +22,19 @@ def _schema():
     import app  # noqa: F401
 
 
+@pytest.fixture(autouse=True)
+def _no_keepalive_rows_left():
+    """The synthetic users 7001-7008 these tests seed are removed after each one."""
+    yield
+    conn = sqlite3.connect(config.DB_PATH)
+    try:
+        for table in ("user_platform_tokens", "user_settings"):
+            conn.execute(f"DELETE FROM {table} WHERE user_id BETWEEN 7001 AND 7008")
+        conn.commit()
+    finally:
+        conn.close()
+
+
 def _seed_psn(uid, npsso, refresh_expires_at):
     conn = sqlite3.connect(config.DB_PATH)
     try:

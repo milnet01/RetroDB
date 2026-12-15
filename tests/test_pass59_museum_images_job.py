@@ -104,7 +104,10 @@ def test_cancel_stops_the_fetch(museum_db, no_pause, monkeypatch, admin_test_cli
     release.set()
     status = _wait_done()
     assert cancel['success'] is True
-    assert status['cancelled'] is True and calls == [a]
+    # The job's query has no ORDER BY, so either missing-image controller may
+    # come first; what matters is that the cancel stopped it after one fetch.
+    assert status['cancelled'] is True
+    assert len(calls) == 1 and calls[0] in (a, c)
 
 
 def test_no_controllers_is_a_404(no_pause, admin_test_client):

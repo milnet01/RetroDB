@@ -171,12 +171,14 @@ def test_a_second_resume_click_is_refused(admin_test_client, monkeypatch):
     from services.jobs import ai_fill_bulk_job
     monkeypatch.setattr(ai_fill_bulk_job, 'resume_from_params',
                         lambda params, progress=None: started.append(1) or True)
-    client, csrf = admin_test_client()
-    first = client.post(f'/api/jobs/resume/{job_id}', headers={'X-CSRF-Token': csrf})
-    second = client.post(f'/api/jobs/resume/{job_id}', headers={'X-CSRF-Token': csrf})
-    conn.execute("DELETE FROM job_queue WHERE id = ?", (job_id,))
-    conn.commit()
-    conn.close()
+    try:
+        client, csrf = admin_test_client()
+        first = client.post(f'/api/jobs/resume/{job_id}', headers={'X-CSRF-Token': csrf})
+        second = client.post(f'/api/jobs/resume/{job_id}', headers={'X-CSRF-Token': csrf})
+    finally:
+        conn.execute("DELETE FROM job_queue WHERE id = ?", (job_id,))
+        conn.commit()
+        conn.close()
     assert first.status_code == 200 and second.status_code == 404
     assert started == [1]
 

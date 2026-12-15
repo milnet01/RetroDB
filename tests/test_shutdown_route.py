@@ -16,6 +16,7 @@ of running it, and the body is invoked synchronously under a patched os.kill.
 """
 import os
 import signal
+import threading
 
 import pytest
 
@@ -61,7 +62,15 @@ def armed_threads(monkeypatch):
         def start(self):
             self.started = True
 
-    monkeypatch.setattr(maint.threading, 'Thread', _CapturedThread)
+    class _ThreadingProxy:
+        """maint's own view of `threading`: only Thread is replaced, and the
+        real module is left alone so no other thread made meanwhile is caught."""
+        Thread = _CapturedThread
+
+        def __getattr__(self, name):
+            return getattr(threading, name)
+
+    monkeypatch.setattr(maint, 'threading', _ThreadingProxy())
     return captured
 
 
