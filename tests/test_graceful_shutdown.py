@@ -15,14 +15,16 @@ import services.jobs as jobs_pkg
 from services.jobs import base as base_mod
 
 
-_SINGLETON_NAMES = (
-    'bulk_scrape_job', 'ra_sync_job', 'ra_refresh_job', 'psn_refresh_job',
-    'museum_generate_job', 'image_resize_job', 'steam_sync_job',
-    'xbox_sync_job', 'alt_titles_backfill_job', 'hltb_bulk_job',
-    'ss_region_repair_job', 'mame_names_job', 'player_cores_job',  # PASS-59-243
-    'museum_images_job', 'ai_fill_bulk_job', 'mobygames_catch_up_job',
-    'box_build_job',  # PASS-59-335
-)
+# Found on the package itself, not typed out here, so a new job singleton is
+# held to the shutdown list without anyone remembering to add it to a copy.
+# webp_migrate_job is left out on purpose (docs/specs/jobs.md §8: a restart
+# re-runs it by hand).
+_NOT_CANCELLED_AT_SHUTDOWN = frozenset({'webp_migrate_job'})
+_SINGLETON_NAMES = tuple(sorted(
+    name for name, val in vars(jobs_pkg).items()
+    if name.endswith('_job') and name not in _NOT_CANCELLED_AT_SHUTDOWN
+    and callable(getattr(val, 'cancel', None)) and hasattr(val, 'running')
+))
 
 
 class _FakeJob:

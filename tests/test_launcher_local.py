@@ -231,8 +231,9 @@ def test_quick_exit_status_carries_stderr(local_launcher, monkeypatch):
                               'import sys; sys.stderr.write("core missing"); sys.exit(2)'],
                         token='err')
     launcher.launch(ctx)
-    launcher.wait('err', timeout_s=_WAIT_S)
-    st = launcher.status('err')
+    # wait() already reads the status once, and that first read is the one
+    # that must carry the text; a second read would join the reader again.
+    st = launcher.wait('err', timeout_s=_WAIT_S)
     assert st.state == 'exited'
     assert 'core missing' in st.stderr_tail
 

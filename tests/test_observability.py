@@ -175,9 +175,11 @@ class TestSlowRequestLogging:
     def test_fast_request_does_not_log(self, client, caplog):
         caplog.clear()  # don't inherit records from earlier tests in the module
         with caplog.at_level(logging.WARNING):
-            resp = client.get('/health')
-            assert resp.status_code == 200
-        # /health is a probe — exempt. Also /health is instant, no warning.
+            # A normal route, not a probe: /health is exempt from the slow
+            # log whatever it takes, so it cannot show a fast request stays
+            # quiet. (An unauthenticated redirect is still a normal request.)
+            resp = client.get('/games')
+            assert resp.status_code < 500
         slow_msgs = [r for r in caplog.records if 'slow_request' in r.getMessage()]
         assert slow_msgs == []
 

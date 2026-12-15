@@ -130,6 +130,26 @@ class TestTryAcquireSingletonOrWarn:
         assert 'test_job start refused' in caplog.text
 
 
+class TestPlatformSyncPadsEachJob:
+    """platform_sync.py holds two jobs; each resume_from_params must call
+    the helper itself, not borrow the other's call elsewhere in the file."""
+
+    @pytest.mark.parametrize('cls_name', ['SteamSyncJob', 'XboxSyncJob'])
+    def test_resume_from_params_calls_pad_helper(self, cls_name):
+        import ast
+        path = os.path.join(_REPO_ROOT, 'services/jobs/platform_sync.py')
+        with open(path, encoding='utf-8') as f:
+            src = f.read()
+        cls = next(n for n in ast.parse(src).body
+                   if isinstance(n, ast.ClassDef) and n.name == cls_name)
+        fn = next(n for n in cls.body
+                  if isinstance(n, ast.FunctionDef) and n.name == 'resume_from_params')
+        called = {c.func.id for c in ast.walk(fn)
+                  if isinstance(c, ast.Call) and isinstance(c.func, ast.Name)}
+        assert 'pad_resume_game_ids' in called, (
+            f"{cls_name}.resume_from_params must call pad_resume_game_ids")
+
+
 class TestCallsitesUseHelpers:
     """Source-grep regression: every refactored job module imports the
     helpers (so a future revert to inline `[None] * resume_index + ...`
@@ -176,7 +196,8 @@ class TestCallsitesUseHelpers:
         path = os.path.join(_REPO_ROOT, rel_path)
         with open(path, encoding='utf-8') as f:
             src = f.read()
-        assert 'try_acquire_singleton_or_warn' in src, (
+        # Trailing "(": the import line alone must not satisfy this.
+        assert 'try_acquire_singleton_or_warn(' in src, (
             f"{rel_path} resume path must use try_acquire_singleton_or_warn "
             f"(Pass 38.8) so the warning string stays consistent."
         )
