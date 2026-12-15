@@ -183,11 +183,14 @@ def api_delete_log(filename):
 
         # Today's file is open for writing: emptied, not unlinked, so the
         # lines logged after it still land in it (PASS-59-373).
-        today = {os.path.abspath(log_manager.get_log_filename(c))
-                 for c in log_manager.LOGGER_CATEGORIES}
-        if os.path.abspath(filepath) in today:
-            open(filepath, 'w').close()
-            return success(message=f'Cleared {filename}', cleared=True)
+        # The file opened is the logger's own path, not one built from the
+        # request.
+        target = os.path.abspath(filepath)
+        for category in log_manager.LOGGER_CATEGORIES:
+            today = os.path.abspath(log_manager.get_log_filename(category))
+            if today == target:
+                open(today, 'w').close()
+                return success(message=f'Cleared {filename}', cleared=True)
         os.remove(filepath)
         return success(message=f'Deleted {filename}')
     except Exception as e:
