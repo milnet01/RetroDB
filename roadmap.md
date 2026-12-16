@@ -11137,6 +11137,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   are global. Unit tests and a cold review passed; a headless browser walk caught it.
   Want: a test that every utils.js function called by bare name from templates or other
   static/js files is exported on window (or the call goes through RetroDB.).
+  Where to anchor it: eslint.config.js declares these shared names as
+  readonly globals (the gate failed on formatHltbPlaytime until it was
+  added there). A test can check that each readonly global listed there
+  is assigned on window by some static/js file, since declaring a name
+  to ESLint does not export it.
   **Layman:** A page could call a helper that is hidden inside the bundled script; a test should catch that before a browser does.
   Kind: test.
   Source: batch-50-2026-12-16.

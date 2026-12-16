@@ -46,6 +46,7 @@ const shared = {
   failMessage: "readonly",
   markChosen: "readonly",
   formatBytes: "readonly",
+  formatHltbPlaytime: "readonly",
   formatNumber: "readonly",
   safeParseJSON: "readonly",
   saveOnce: "readonly",
