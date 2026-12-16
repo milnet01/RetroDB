@@ -8532,7 +8532,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-538] **Reset, bulk clear and delete use one shared column and unlink list (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-F01, L05-F09, L05-F14, L07-F25, L14-F06, L14-F07,
     L14-F22
   - **Files**: routes/games.py, routes/games_media.py,
@@ -8549,7 +8549,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-539] **Single-game scrape and manual search share one match picker, and the unused route is retired (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-F02, L05-F03, L05-F08, L14-F03
   - **Files**: routes/bulk_scrape.py, routes/games_search.py,
     services/game_metadata_service.py
@@ -8567,7 +8567,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-540] **Bonus-disc auto-link uses the same matcher and escaping as the manual link (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-F04, L05-F12, L05-F13, L14-F24
   - **Files**: routes/bonus_discs.py, routes/games.py,
     services/game_query.py
@@ -8582,7 +8582,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-541] **Game page code in routes/games.py has one list of editable fields, one card query and no stale comments (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L05-F05, L05-F06, L05-F07, L05-F10, L05-F11, L05-F15,
     L05-F16, L05-F17, L05-F18, L05-F19, L05-F20, L05-F21, L05-F22, L14-F05
   - **Files**: routes/games.py, routes/collections.py, routes/versions.py,
@@ -9827,7 +9827,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-626] **Library card and filter rules live in one place each (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-F01, L21-F02, L21-F03, L21-F04, L21-F05, L21-F06,
     L21-F07
   - **Files**: static/js/all-games-controller.js, static/js/game-modals.js
@@ -9843,7 +9843,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - ✅ [PASS-59-627] **Shared script helpers and job-start steps exist once (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-F08, L21-F09, L21-F10, L21-F11, L21-F12, L21-F13,
     L21-F14, L21-F15, L21-F16
   - **Files**: static/js/bulk-edit.js, static/js/ai-fill-bulk.js,
