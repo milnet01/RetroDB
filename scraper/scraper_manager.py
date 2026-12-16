@@ -49,6 +49,7 @@ from scraper.scraper_cache import (
     get_cached_screenscraper_result,
 )
 from scraper.match_scorer import (
+    EXACT_WORDS_SCORE,
     MIN_TITLE_SCORE,
     calculate_ss_score,
     calculate_tgdb_score,
@@ -200,7 +201,7 @@ def get_match_settings():
 
 # Title quality thresholds for criteria mode filtering
 _TITLE_QUALITY_THRESHOLDS = {
-    'exact': 280,
+    'exact': EXACT_WORDS_SCORE,
     'close': 150,
     'partial': 50,
     'any': 0,

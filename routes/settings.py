@@ -99,7 +99,8 @@ def settings():
     """Settings page"""
     try:
         # Local import: routes.scraper imports back into this package.
-        from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY, load_scraper_settings
+        from scraper.scraper_manager import (
+            DEFAULT_SCRAPER_PRIORITY, MIN_MATCH_SCORE, load_scraper_settings)
 
         api_status = get_api_status()
 
@@ -158,7 +159,7 @@ def settings():
             logger.warning(f"Could not load saved scraper settings: {e}")
 
         # Ensure match filtering settings have defaults
-        scraper_settings.setdefault('minimum_match_score', 200)
+        scraper_settings.setdefault('minimum_match_score', MIN_MATCH_SCORE)
         scraper_settings.setdefault('match_mode', 'score')
         scraper_settings.setdefault('match_criteria', {'title_quality': 'close', 'platform_required': True})
 
@@ -184,6 +185,7 @@ def settings():
                              user_key_masks=user_key_masks,
                              api_status=api_status,
                              scraper_settings=scraper_settings,
+                             default_min_match_score=MIN_MATCH_SCORE,
                              systems=systems,
                              users=users,
                              settings=user_settings)

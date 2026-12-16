@@ -41,6 +41,7 @@ from scraper.scrape_thegamesdb import (
     fetch_game_details as fetch_tgdb_details,
 )
 from scraper.scrape_igdb import (
+    GAME_DETAIL_FIELDS,
     get_platform_id as get_igdb_platform_id,
     igdb_auth,
     igdb_request
@@ -48,6 +49,7 @@ from scraper.scrape_igdb import (
 
 # Import metadata merging functions (extracted to reduce file size)
 from scraper.metadata_merger import (
+    empty_metadata,
     fill_labels,
     apply_tgdb_to_metadata,
     apply_igdb_to_metadata,
@@ -274,23 +276,11 @@ def fetch_igdb_extended(game_id):
 
         # time_to_beat was deprecated in IGDB; no play-time field is asked for here
         body = f"""
-        fields name, first_release_date,
-               release_dates.date, release_dates.y, release_dates.m, release_dates.date_format,
-               release_dates.platform, release_dates.release_region,
-               involved_companies.company.name, involved_companies.developer, involved_companies.publisher,
-               genres.name, age_ratings.category, age_ratings.rating,
-               age_ratings.organization.name, age_ratings.rating_category.rating,
-               game_modes.name, player_perspectives.name,
-               multiplayer_modes.platform, multiplayer_modes.offlinemax, multiplayer_modes.onlinemax,
-               multiplayer_modes.campaigncoop, multiplayer_modes.splitscreen,
-               multiplayer_modes.offlinecoop, multiplayer_modes.onlinecoop,
-               summary, storyline, cover.url, screenshots.url, artworks.url, artworks.artwork_type,
-               videos.video_id, alternative_names.name, alternative_names.comment,
+        fields {GAME_DETAIL_FIELDS},
                franchise.name, franchises.name, collections.name,
                similar_games.name, similar_games.cover.url,
-               game_engines.name, platforms.name,
-               game_localizations.name, game_localizations.region.name,
-               rating, rating_count, aggregated_rating, aggregated_rating_count;
+               game_engines.name,
+               game_localizations.name, game_localizations.region.name;
         where id = {game_id};
         """
 
@@ -1642,56 +1632,7 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
         own_clears = {}
 
         # Initialize metadata dict
-        metadata = {
-            'title': None,
-            'publisher': None,
-            'developer': None,
-            'release_date': None,
-            'genre': None,
-            'description': None,
-            'players': None,
-            'modes': None,
-            'esrb_rating': None,
-            'pegi_rating': None,
-            'cero_rating': None,
-            'usk_rating': None,
-            'acb_rating': None,
-            'fpb_rating': None,
-            'grac_rating': None,
-            'classind_rating': None,
-            'china_rating': None,
-            'boxart': None,
-            'boxart_3d': None,
-            'screenshots': None,
-            'fanart': None,
-            'game_logo': None,
-            'boxart_back': None,
-            'video': None,
-            'manual': None,
-            'region': None,
-            'franchise': None,
-            'similar_games': None,
-            'playtime_estimate': None,
-            'controller_support': None,
-            'save_type': None,
-            'game_structure': None,
-            'perspective': None,
-            'dimension': None,
-            'edition': None,
-            'campaign': None,
-            'other_platforms': None,
-            'critic_score': None,
-            'critic_score_count': None,
-            'user_score': None,
-            'user_score_count': None,
-            'units_sold': None,
-            'sales_all_platforms': None,
-            'release_dates': None,
-            'alternate_titles': None,
-            'moby_score': None,
-            'mobygames_id': None,
-            'box_scans': None,
-        }
+        metadata = empty_metadata()
 
         # The file name says which copy this is, so it comes before every source
         # and the AI is never asked (PASS-59-204). A stored region stays: it may

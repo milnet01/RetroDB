@@ -79,6 +79,34 @@ def safe_column(name, allowed):
     return name
 
 
+def configure_connection(conn, busy_timeout_ms, wal=False, cache_kb=None):
+    """Set the connection settings every RetroDB connection shares.
+
+    get_db(), scraper.base_scraper.get_scraper_conn() and
+    services.jobs.base._get_conn() all call this, so a connection fix is made
+    once. `busy_timeout_ms` is how long a locked database is waited for;
+    `wal` sets journal_mode=WAL, which is a file-level setting that
+    init_database() applies once (background connections repeat it);
+    `cache_kb` sets the page cache, SQLite's own default when None.
+
+    journal_size_limit is NOT file-level despite sitting next to journal_mode
+    in the docs: it is connection-scoped, and a fresh connection gets -1 (no
+    limit) regardless of what init set. Without it a connection runs with an
+    unbounded WAL that keeps its high-water mark after any large write.
+    Pinned by test_35_4_get_db_bounds_wal_size.
+    """
+    if wal:
+        conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute(f"PRAGMA busy_timeout = {int(busy_timeout_ms)}")
+    conn.execute("PRAGMA synchronous = NORMAL")
+    if cache_kb is not None:
+        conn.execute(f"PRAGMA cache_size = -{int(cache_kb)}")
+    conn.execute("PRAGMA foreign_keys = ON")  # PASS-59-63
+    conn.execute("PRAGMA temp_store = MEMORY")
+    conn.execute("PRAGMA mmap_size = 268435456")
+    conn.execute("PRAGMA journal_size_limit = 67108864")
+
+
 def get_db():
     """
     Get a database connection.
@@ -94,19 +122,7 @@ def get_db():
     # Pass 35.4 — journal_mode=WAL is a DB-file-level setting (stored in the
     # SQLite header). It's applied once at init by init_database();
     # re-issuing it per connection wastes a parse round-trip.
-    #
-    # journal_size_limit is NOT file-level despite sitting next to it in the
-    # docs — it is connection-scoped, and a fresh connection gets -1 (no
-    # limit) regardless of what init set. Without it here, every request-path
-    # connection runs with an unbounded WAL that keeps its high-water mark
-    # after any large write. Pinned by test_35_4_get_db_bounds_wal_size.
-    conn.execute("PRAGMA busy_timeout = 5000")
-    conn.execute("PRAGMA synchronous = NORMAL")
-    conn.execute("PRAGMA cache_size = -64000")
-    conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA temp_store = MEMORY")
-    conn.execute("PRAGMA mmap_size = 268435456")
-    conn.execute("PRAGMA journal_size_limit = 67108864")
+    configure_connection(conn, busy_timeout_ms=5000, cache_kb=64000)
     return conn
 
 

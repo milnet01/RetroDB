@@ -99,15 +99,10 @@ def request_shutdown(timeout=5.0):
 
 def _get_conn():
     """Get a SQLite connection with WAL mode and busy timeout for background threads."""
+    from services.database import configure_connection
     conn = sqlite3.connect(config.DB_PATH)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode = WAL")
-    conn.execute("PRAGMA busy_timeout = 30000")
-    conn.execute("PRAGMA synchronous = NORMAL")
-    conn.execute("PRAGMA foreign_keys = ON")  # PASS-59-63 — match get_db()
-    conn.execute("PRAGMA temp_store = MEMORY")
-    conn.execute("PRAGMA mmap_size = 268435456")
-    conn.execute("PRAGMA journal_size_limit = 67108864")
+    configure_connection(conn, busy_timeout_ms=30000, wal=True)
     # 0x10002 = enable per-connection statistics tracking for long-lived
     # connections.  A later PRAGMA optimize (no args) will ANALYZE any
     # tables whose stats went stale during this connection's lifetime.

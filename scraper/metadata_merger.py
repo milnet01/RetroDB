@@ -313,6 +313,66 @@ def _skip_screenshot(filename, local_path, listed, relisted):
     return False
 
 
+def empty_metadata():
+    """A new metadata dict with every field a source can fill set to None.
+
+    The one definition of the field list: apply_hybrid_metadata starts from it,
+    and the wishlist scraper seeds its own from it (less the fields it keeps no
+    file or record for). The per-source appliers fill only a falsy key, so a
+    key must exist here before any source can fill it.
+    """
+    return {
+        'title': None,
+        'publisher': None,
+        'developer': None,
+        'release_date': None,
+        'genre': None,
+        'description': None,
+        'players': None,
+        'modes': None,
+        'esrb_rating': None,
+        'pegi_rating': None,
+        'cero_rating': None,
+        'usk_rating': None,
+        'acb_rating': None,
+        'fpb_rating': None,
+        'grac_rating': None,
+        'classind_rating': None,
+        'china_rating': None,
+        'boxart': None,
+        'boxart_3d': None,
+        'screenshots': None,
+        'fanart': None,
+        'game_logo': None,
+        'boxart_back': None,
+        'video': None,
+        'manual': None,
+        'region': None,
+        'franchise': None,
+        'similar_games': None,
+        'playtime_estimate': None,
+        'controller_support': None,
+        'save_type': None,
+        'game_structure': None,
+        'perspective': None,
+        'dimension': None,
+        'edition': None,
+        'campaign': None,
+        'other_platforms': None,
+        'critic_score': None,
+        'critic_score_count': None,
+        'user_score': None,
+        'user_score_count': None,
+        'units_sold': None,
+        'sales_all_platforms': None,
+        'release_dates': None,
+        'alternate_titles': None,
+        'moby_score': None,
+        'mobygames_id': None,
+        'box_scans': None,
+    }
+
+
 def _download_screenshots_parallel(download_jobs, existing_hashes, source_label, *,
                                    urls=None, game_id=None, workers=None):
     """Two-phase screenshot fetch: download every candidate concurrently, then

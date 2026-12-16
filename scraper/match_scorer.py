@@ -30,6 +30,13 @@ logger = logging.getLogger(__name__)
 # A title equal to the search once noise is stripped scores this or more.
 EXACT_TITLE_SCORE = 300
 
+# Extra points when the two titles are also equal before noise is stripped.
+RAW_EXACT_BONUS = 50
+
+# A result holding exactly the search's words, in another order, scores this
+# before the word-order bonus; the Settings "exact" title quality starts here.
+EXACT_WORDS_SCORE = 280
+
 # The title score a match must reach before scraping accepts it on its own,
 # whatever other points it earns (PASS-59-208).
 MIN_TITLE_SCORE = 80
@@ -187,9 +194,9 @@ def calculate_title_match_score(result_title, search_title):
 
     # Exact normalized match — already in correct word order, no bonus needed.
     if result_normalized == search_normalized:
-        bonus = 50 if raw_exact else 0
-        logger.info(f"  -> EXACT MATCH: {300 + bonus} (raw_exact={raw_exact})")
-        return 300 + bonus
+        bonus = RAW_EXACT_BONUS if raw_exact else 0
+        logger.info(f"  -> EXACT MATCH: {EXACT_TITLE_SCORE + bonus} (raw_exact={raw_exact})")
+        return EXACT_TITLE_SCORE + bonus
 
     score = 0
 
@@ -197,7 +204,7 @@ def calculate_title_match_score(result_title, search_title):
         # Search is subset of result — "Rogue" finds "Assassin's Creed Rogue".
         extra_words = len(result_words) - len(search_words)
         if extra_words == 0:
-            score = 280
+            score = EXACT_WORDS_SCORE
             logger.info(f"  -> EXACT WORDS: {score}")
         elif extra_words <= 2:
             completeness = len(search_words) / len(result_words) if result_words else 0

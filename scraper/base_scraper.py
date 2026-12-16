@@ -36,15 +36,10 @@ def get_scraper_conn():
     consistent WAL journal mode and a generous busy timeout that prevents
     'database is locked' errors during concurrent bulk scrape operations.
     """
+    from services.database import configure_connection
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode = WAL")
-    conn.execute("PRAGMA busy_timeout = 30000")
-    conn.execute("PRAGMA synchronous = NORMAL")
-    conn.execute("PRAGMA foreign_keys = ON")  # PASS-59-63 — match get_db()
-    conn.execute("PRAGMA temp_store = MEMORY")
-    conn.execute("PRAGMA mmap_size = 268435456")
-    conn.execute("PRAGMA journal_size_limit = 67108864")
+    configure_connection(conn, busy_timeout_ms=30000, wal=True)
     return conn
 
 

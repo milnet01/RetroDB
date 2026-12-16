@@ -2842,7 +2842,7 @@ function resetScraperPriority() {
     reorderScraperList();
 
     // Reset match filter settings to defaults
-    scraperSettings.minimum_match_score = 200;
+    scraperSettings.minimum_match_score = {{ default_min_match_score|tojson }};
     scraperSettings.match_mode = 'score';
     scraperSettings.match_criteria = { title_quality: 'close', platform_required: true };
     const normal = document.querySelector('input[name="matchStrictness"][value="normal"]');

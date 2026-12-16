@@ -637,6 +637,23 @@ def search_games(title, system_name=None, limit=10):
 # FETCH GAME DETAILS
 # =============================================================================
 
+# The fields asked of one IGDB game. hybrid_scraper.fetch_igdb_extended asks
+# these and a few more (franchise, similar games, engines, localizations).
+GAME_DETAIL_FIELDS = """\
+name, first_release_date,
+release_dates.date, release_dates.y, release_dates.m, release_dates.date_format,
+release_dates.platform, release_dates.release_region,
+involved_companies.company.name, involved_companies.developer, involved_companies.publisher,
+genres.name, age_ratings.category, age_ratings.rating,
+age_ratings.organization.name, age_ratings.rating_category.rating,
+game_modes.name, player_perspectives.name,
+multiplayer_modes.platform, multiplayer_modes.offlinemax, multiplayer_modes.onlinemax,
+multiplayer_modes.campaigncoop, multiplayer_modes.splitscreen,
+multiplayer_modes.offlinecoop, multiplayer_modes.onlinecoop,
+summary, storyline, cover.url, screenshots.url, artworks.url, artworks.artwork_type,
+videos.video_id, alternative_names.name, alternative_names.comment,
+platforms.name, rating, rating_count, aggregated_rating, aggregated_rating_count"""
+
 def fetch_game_details(game_id):
     """Fetch detailed game information from IGDB"""
     # An id goes into the query text, so it must be a number (PASS-59-247).
@@ -648,19 +665,7 @@ def fetch_game_details(game_id):
         token = igdb_auth()
         
         body = f"""
-        fields name, first_release_date,
-               release_dates.date, release_dates.y, release_dates.m, release_dates.date_format,
-               release_dates.platform, release_dates.release_region,
-               involved_companies.company.name, involved_companies.developer, involved_companies.publisher,
-               genres.name, age_ratings.category, age_ratings.rating,
-               age_ratings.organization.name, age_ratings.rating_category.rating,
-               game_modes.name, player_perspectives.name,
-               multiplayer_modes.platform, multiplayer_modes.offlinemax, multiplayer_modes.onlinemax,
-               multiplayer_modes.campaigncoop, multiplayer_modes.splitscreen,
-               multiplayer_modes.offlinecoop, multiplayer_modes.onlinecoop,
-               summary, storyline, cover.url, screenshots.url, artworks.url, artworks.artwork_type,
-               videos.video_id, alternative_names.name, alternative_names.comment,
-               platforms.name, rating, rating_count, aggregated_rating, aggregated_rating_count;
+        fields {GAME_DETAIL_FIELDS};
         where id = {game_id};
         """
         

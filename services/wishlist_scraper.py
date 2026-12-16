@@ -69,57 +69,24 @@ def _utcnow_iso():
     return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+# Keys of the merger's dict that a wishlist item has no use for.
+_UNKEPT_METADATA_KEYS = ('game_logo', 'boxart_back', 'box_scans')
+
+
 def _empty_metadata():
     """Seed metadata dict matching the keys the apply_* functions expect.
 
-    The per-source appliers (see scraper/metadata_merger.py) mutate this dict
-    in place, only filling keys where the value is falsy — so initialising
-    every key to None lets the first source fill everything and subsequent
-    sources fill only the gaps. There is no `game_logo` or `boxart_back`
-    key: the wishlist keeps neither, and without the key the mergers download
-    none.
+    It is the merger's own empty dict (scraper/metadata_merger.py), so a key a
+    source may fill is there, less the keys the wishlist keeps no file or record
+    for: `game_logo` and `boxart_back`, which would make the mergers download
+    them, and `box_scans`. The per-source appliers fill only a falsy key, so the
+    first source fills everything and later ones fill the gaps.
     """
-    return {
-        'title': None,
-        'publisher': None,
-        'developer': None,
-        'release_date': None,
-        'genre': None,
-        'description': None,
-        'players': None,
-        'modes': None,
-        'esrb_rating': None,
-        'pegi_rating': None,
-        'cero_rating': None,
-        'usk_rating': None,
-        'acb_rating': None,
-        'fpb_rating': None,
-        'grac_rating': None,
-        'classind_rating': None,
-        'china_rating': None,
-        'boxart': None,
-        'boxart_3d': None,
-        'screenshots': None,
-        'fanart': None,
-        'video': None,
-        'manual': None,
-        'region': None,
-        'franchise': None,
-        'similar_games': None,
-        'playtime_estimate': None,
-        'controller_support': None,
-        'save_type': None,
-        'game_structure': None,
-        'perspective': None,
-        'dimension': None,
-        'edition': None,
-        'campaign': None,
-        'other_platforms': None,
-        'critic_score': None,
-        'critic_score_count': None,
-        'user_score': None,
-        'user_score_count': None,
-    }
+    from scraper.metadata_merger import empty_metadata
+    metadata = empty_metadata()
+    for key in _UNKEPT_METADATA_KEYS:
+        del metadata[key]
+    return metadata
 
 
 def _resolve_system(item):
