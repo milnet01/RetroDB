@@ -1107,6 +1107,78 @@ def _build_controller_search_queries(controller_name, manufacturer, system_name)
     return queries
 
 
+def _download_image_bytes(safe_url, pinned_ip, max_bytes):
+    """The body of an image URL already vetted by _is_public_https_url, or None.
+
+    Pass 32.7: the resolved IP is pinned for the duration of the GET so a
+    hostile DNS server can't flip the record between validation and fetch
+    (classic DNS-rebinding SSRF). The body is streamed under a byte budget so
+    a giant one never fills memory. allow_redirects is False because every
+    redirect hop was already vetted. None means no usable reply.
+    """
+    from services.ssrf import pin_host_ip
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+    }
+    with pin_host_ip(urlparse(safe_url).hostname, pinned_ip), requests.get(
+        safe_url, timeout=15, headers=headers,
+        stream=True, allow_redirects=False,
+    ) as resp:
+        if resp.status_code != 200:
+            return None
+        if not resp.headers.get('Content-Type', '').startswith('image/'):
+            return None
+
+        declared = int(resp.headers.get('Content-Length', 0) or 0)
+        if declared and declared > max_bytes:
+            logger.warning(f"Museum: response too large ({declared} > {max_bytes}): {safe_url}")
+            return None
+
+        body = bytearray()
+        for chunk in resp.iter_content(chunk_size=64 * 1024):
+            if not chunk:
+                continue
+            body.extend(chunk)
+            if len(body) > max_bytes:
+                logger.warning(f"Museum: streaming size exceeded {max_bytes}: {safe_url}")
+                return None
+        return bytes(body)
+
+
+def _download_first_usable_image(image_urls, controller_name):
+    """The bytes of the first candidate that is a real image, 200x200 or larger.
+
+    Pass 25.3 — every candidate URL goes through the SSRF guard: private IP
+    rejection, redirect cap, HEAD/GET both with allow_redirects=False.
+    Returns None when no candidate is usable.
+    """
+    from PIL import Image
+    import io
+
+    max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
+    for image_url in image_urls:
+        safe_url, pinned_ip, err = _is_public_https_url(image_url)
+        if err:
+            logger.warning(f"Museum: rejected SSRF candidate {image_url}: {err}")
+            continue
+        try:
+            data_bytes = _download_image_bytes(safe_url, pinned_ip, max_bytes)
+            if data_bytes is None or len(data_bytes) < 5000:
+                continue
+            # Check actual image dimensions
+            try:
+                w, h = Image.open(io.BytesIO(data_bytes)).size
+            except Exception:
+                continue
+            if w < 200 or h < 200:
+                continue
+            logger.info(f"Museum: Downloaded {w}x{h} image for {controller_name}")
+            return data_bytes
+        except Exception:
+            continue
+    return None
+
+
 def _fetch_and_process_image(controller_id, controller_name, manufacturer,
                              system_name, removebg_key, filename=None):
     """Search for a controller image, remove background, save as webp.
@@ -1117,9 +1189,6 @@ def _fetch_and_process_image(controller_id, controller_name, manufacturer,
     Returns:
         Filename on success, None on failure.
     """
-    from PIL import Image
-    import io
-
     queries = _build_controller_search_queries(controller_name, manufacturer, system_name)
 
     # Try each query variant until we get results
@@ -1134,79 +1203,7 @@ def _fetch_and_process_image(controller_id, controller_name, manufacturer,
         logger.warning(f"Museum: No image search results for {controller_name}")
         return None
 
-    # Try each result until we get a usable image (minimum 200x200).
-    # Pass 25.3 — every candidate URL goes through the SSRF guard: private
-    # IP rejection, redirect cap, HEAD/GET both with allow_redirects=False.
-    image_data = None
-    max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-    }
-    from services.ssrf import pin_host_ip
-    for image_url in image_urls:
-        safe_url, pinned_ip, err = _is_public_https_url(image_url)
-        if err:
-            logger.warning(f"Museum: rejected SSRF candidate {image_url}: {err}")
-            continue
-        # Pass 32.7: pin the resolved IP for the duration of the GET so a
-        # hostile DNS server can't flip the record between validation and
-        # fetch (classic DNS-rebinding SSRF).
-        parsed_host = urlparse(safe_url).hostname
-        try:
-            # Stream so we can enforce a byte budget and bail on giant bodies
-            # before they fill memory. allow_redirects is False because every
-            # redirect hop was already vetted by _is_public_https_url.
-            with pin_host_ip(parsed_host, pinned_ip), requests.get(
-                safe_url, timeout=15, headers=headers,
-                stream=True, allow_redirects=False,
-            ) as resp:
-                if resp.status_code != 200:
-                    continue
-
-                content_type = resp.headers.get('Content-Type', '')
-                if not content_type.startswith('image/'):
-                    continue
-
-                declared = int(resp.headers.get('Content-Length', 0) or 0)
-                if declared and declared > max_bytes:
-                    logger.warning(
-                        f"Museum: response too large ({declared} > {max_bytes}): {safe_url}"
-                    )
-                    continue
-
-                body = bytearray()
-                for chunk in resp.iter_content(chunk_size=64 * 1024):
-                    if not chunk:
-                        continue
-                    body.extend(chunk)
-                    if len(body) > max_bytes:
-                        logger.warning(
-                            f"Museum: streaming size exceeded {max_bytes}: {safe_url}"
-                        )
-                        body = None
-                        break
-                if body is None:
-                    continue
-                data_bytes = bytes(body)
-
-            if len(data_bytes) < 5000:
-                continue
-
-            # Check actual image dimensions
-            try:
-                img_check = Image.open(io.BytesIO(data_bytes))
-                w, h = img_check.size
-                if w < 200 or h < 200:
-                    continue
-            except Exception:
-                continue
-
-            image_data = data_bytes
-            logger.info(f"Museum: Downloaded {w}x{h} image for {controller_name}")
-            break
-        except Exception:
-            continue
-
+    image_data = _download_first_usable_image(image_urls, controller_name)
     if not image_data:
         logger.warning(f"Museum: All image downloads failed for {controller_name}")
         return None

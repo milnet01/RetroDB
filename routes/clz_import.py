@@ -244,13 +244,223 @@ def clz_import():
     return redirect(url_for('game_imports.game_imports_page', tab='clz'))
 
 
+class _PdfRefused(Exception):
+    """The PDF cannot be read; carries the reply to give the user."""
+
+    def __init__(self, message, code, **extra):
+        super().__init__(message)
+        self.message = message
+        self.code = code
+        self.extra = extra
+
+
+def _clz_columns(table, previous_map):
+    """(column map, index of the first data row) for `table`, or None to skip it.
+
+    Only the first page of a CLZ export has a header row (the one with a
+    "Platform" cell); later tables reuse `previous_map`.
+    """
+    header_row = None
+    for i, row in enumerate(table):
+        if row and any('Platform' in str(cell) for cell in row if cell):
+            header_row = i
+            break
+
+    if header_row is None:
+        # No header row: the mapping from the previous page, data from row 0.
+        return (previous_map, 0) if previous_map is not None else None
+
+    headers = [str(h).strip().lower() if h else '' for h in table[header_row]]
+    col_map = {}
+    for i, h in enumerate(headers):
+        for name in ('platform', 'title', 'release', 'publisher', 'developer', 'genre'):
+            if name in h:
+                col_map[name] = i
+                break
+    if 'title' not in col_map:
+        return None
+    return col_map, header_row + 1
+
+
+def _clz_cell(row, col_map, name, max_len):
+    """One cell as clean text: cut to `max_len` first (Pass 32.8: a 100 MB cell
+    would otherwise be a 100 MB regex input), then line breaks become spaces."""
+    idx = col_map.get(name)
+    text = str(row[idx]).strip() if idx is not None and row[idx] else ''
+    return re.sub(r'[\n\r\t]+', ' ', text[:max_len]).strip()
+
+
+def _clz_game(row, col_map, max_len):
+    """The game a table row describes, or None when it has no usable title."""
+    if not row or len(row) <= max(col_map.values()):
+        return None
+    title = str(row[col_map['title']]).strip() if row[col_map['title']] else ''
+    if not title or title.lower() in ('title', '', 'none'):
+        return None
+
+    def cell(name):
+        return _clz_cell(row, col_map, name, max_len)
+
+    def optional(name):
+        # pdfplumber writes an empty cell as None; the text can say so too.
+        text = cell(name)
+        return '' if text == 'None' else text
+
+    return {
+        'title': re.sub(r'\s+', ' ', cell('title')),
+        'clz_platform': re.sub(r'\s+', ' ', cell('platform')),
+        'release_date': optional('release'),
+        'publisher': optional('publisher'),
+        'developer': optional('developer'),
+        'genre': optional('genre'),
+    }
+
+
+def _read_clz_pdf(tmp_path, max_games, max_len):
+    """The games listed in the PDF at `tmp_path`, in page order.
+
+    Raises _PdfRefused for a PDF over the page cap or the time budget.
+    """
+    # Pass 25.5 — page-count ceiling: a pathological 10 000-page PDF would
+    # block a worker for minutes.
+    max_pages = getattr(config, 'CLZ_PDF_MAX_PAGES', 500)
+    # PASS-59-451: page and size caps still let one crafted page keep the
+    # worker busy, so the whole read also has a time budget. It is checked
+    # between pages, so one slow page can still run past it.
+    deadline = time.monotonic() + getattr(config, 'CLZ_PDF_MAX_SECONDS', 120)
+    import pdfplumber
+    games = []
+    with pdfplumber.open(tmp_path) as pdf:
+        if len(pdf.pages) > max_pages:
+            raise _PdfRefused(
+                _('PDF has %(pages)s pages; maximum is %(max)s.') % {'pages': len(pdf.pages), 'max': max_pages},
+                400)
+        # The column mapping of the last header seen (later pages have none).
+        col_map = None
+        for page in pdf.pages:
+            if time.monotonic() > deadline:
+                raise _PdfRefused(_('This PDF takes too long to read. Export a smaller one from CLZ.'),
+                                  422, field='file')
+            for table in page.extract_tables():
+                if not table:
+                    continue
+                columns = _clz_columns(table, col_map)
+                if columns is None:
+                    continue
+                col_map, first_row = columns
+                for row in table[first_row:]:
+                    game = _clz_game(row, col_map, max_len)
+                    if game is None:
+                        continue
+                    games.append(game)
+                    if len(games) >= max_games:
+                        logger.warning(
+                            f"CLZ PDF truncated at MAX_GAMES={max_games}; further rows skipped"
+                        )
+                        return games
+    return games
+
+
+def _merge_split_rows(games):
+    """Join rows that a page break cut in two.
+
+    pdfplumber extracts each page independently, so a table row that spans a
+    page break becomes two partial rows:
+      Page N  : "PlayStation"  | "Assassin's Creed: Rogue" | "Mar 20,"
+      Page N+1: "4"           | "Remastered"              | "2018"
+    A row is a continuation when its platform is unrecognized but, appended
+    to the previous row's platform, forms a known CLZ platform (or is a pure
+    number like "2", "4", "360").
+    """
+    merged_games = []
+    merge_count = 0
+    for game in games:
+        plat = game['clz_platform'].lower().strip()
+        if plat and plat not in CLZ_PLATFORM_MAP and merged_games:
+            prev = merged_games[-1]
+            combined = f"{prev['clz_platform'].lower().strip()} {plat}"
+            if combined in CLZ_PLATFORM_MAP or plat.isdigit():
+                prev['clz_platform'] = f"{prev['clz_platform']} {game['clz_platform']}".strip()
+                for field in ('title', 'release_date', 'publisher', 'developer', 'genre'):
+                    cont_val = game.get(field, '').strip()
+                    if cont_val and cont_val != 'None':
+                        prev_val = prev.get(field, '').strip()
+                        prev[field] = f"{prev_val} {cont_val}".strip() if prev_val else cont_val
+                merge_count += 1
+                continue
+
+        merged_games.append(game)
+
+    if merge_count:
+        logger.info(f"CLZ Import: Merged {merge_count} page-boundary split rows")
+    return merged_games
+
+
+def _attach_systems(games, systems_dict, may_create):
+    """Set each game's system_* fields and whether the library already has it."""
+    # Get existing games for duplicate detection (normalized for fuzzy matching).
+    # Pass 25.5 — scope the SELECT to only the systems this import actually
+    # references. On a 5 000+ game library importing a 50-game CLZ export of
+    # just PSX + PS2, this reads ~1 000 rows instead of the whole table.
+    target_system_ids = set()
+    for game in games:
+        matched_folder = CLZ_PLATFORM_MAP.get(game['clz_platform'].lower().strip())
+        if matched_folder and matched_folder in systems_dict:
+            target_system_ids.add(systems_dict[matched_folder]['id'])
+
+    existing_games = {}
+    if target_system_ids:
+        id_list = sorted(target_system_ids)
+        placeholders = ','.join('?' * len(id_list))
+        rows = query(
+            f"SELECT id, title, system_id FROM games WHERE system_id IN ({placeholders})",
+            tuple(id_list),
+        )
+        for game in rows:
+            key = (normalize_title(game['title']), game['system_id'])
+            existing_games[key] = game['id']
+
+    unmatched_platforms = set()
+    for game in games:
+        platform_lower = game['clz_platform'].lower().strip()
+        matched_folder = CLZ_PLATFORM_MAP.get(platform_lower)
+        if matched_folder and matched_folder in systems_dict:
+            system_info = systems_dict[matched_folder]
+            game['system_id'] = system_info['id']
+            game['system_name'] = system_info['name']
+            game['system_folder'] = matched_folder
+            key = (normalize_title(game['title']), system_info['id'])
+            game['existing'] = key in existing_games
+        elif matched_folder and may_create:
+            game['system_id'] = None
+            game['system_name'] = SYSTEM_NAME_MAP.get(matched_folder, matched_folder.upper())
+            game['system_folder'] = matched_folder
+            game['new_system'] = True
+            game['existing'] = False
+        else:
+            game['system_id'] = None
+            game['system_name'] = None
+            game['system_folder'] = None
+            game['existing'] = False
+            if platform_lower:
+                if matched_folder:
+                    unmatched_platforms.add(f"{platform_lower} -> {matched_folder} (system not in DB)")
+                else:
+                    unmatched_platforms.add(f"{platform_lower} (no mapping)")
+
+        game['selected'] = False
+
+    if unmatched_platforms:
+        logger.info(f"CLZ Import: Unmatched platforms: {sorted(unmatched_platforms)}")
+
+
 @bp.route('/api/clz-import/parse', methods=['POST'])
 @editor_required
 @handle_api_errors
 def api_clz_parse():
     """Parse CLZ PDF export and return game list"""
     try:
-        import pdfplumber
+        import pdfplumber  # noqa: F401  (checked here; _read_clz_pdf imports it)
     except ImportError:
         return error(
             _('pdfplumber module not installed. Please run: pip install pdfplumber --break-system-packages'),
@@ -279,259 +489,35 @@ def api_clz_parse():
         tmp.write(content)
         tmp_path = tmp.name
 
-    games = []
-
-    # Pass 25.5 — page-count ceiling + unconditional tmp cleanup. A
-    # pathological 10 000-page PDF would block a worker for minutes
-    # otherwise; the prior `os.unlink(tmp_path)` below only ran on the
-    # success path so any pdfplumber exception leaked the temp file.
-    max_pages = getattr(config, 'CLZ_PDF_MAX_PAGES', 500)
     # Pass 32.8: per-cell and per-list caps. Page count alone doesn't stop
     # a crafted PDF with a 100 MB text run in a single cell, or a "legal"
     # 500-page PDF with 500k rows — both land massive strings in re.sub
     # and subsequently in SQLite inserts.
-    MAX_CELL_LEN = getattr(config, 'CLZ_PDF_MAX_CELL_BYTES', 4096)
-    MAX_GAMES = getattr(config, 'CLZ_PDF_MAX_GAMES', 50_000)
-    # PASS-59-451: page and size caps still let one crafted page keep the
-    # worker busy, so the whole read also has a time budget. It is checked
-    # between pages, so one slow page can still run past it.
-    deadline = time.monotonic() + getattr(config, 'CLZ_PDF_MAX_SECONDS', 120)
+    max_cell_len = getattr(config, 'CLZ_PDF_MAX_CELL_BYTES', 4096)
+    max_games = getattr(config, 'CLZ_PDF_MAX_GAMES', 50_000)
     try:
-        with pdfplumber.open(tmp_path) as pdf:
-            if len(pdf.pages) > max_pages:
-                return error(
-                    _('PDF has %(pages)s pages; maximum is %(max)s.') % {'pages': len(pdf.pages), 'max': max_pages},
-                    code=400,
-                )
-            # Store column mapping from first page (subsequent pages may not have headers)
-            persistent_col_map = None
-
-            for page_num, page in enumerate(pdf.pages):
-                if time.monotonic() > deadline:
-                    return error(_('This PDF takes too long to read. Export a smaller one from CLZ.'),
-                                 422, field='file')
-                # Extract tables from the page
-                tables = page.extract_tables()
-
-                for table in tables:
-                    if not table:
-                        continue
-
-                    # Find header row (only on pages that have one)
-                    header_row = None
-                    for i, row in enumerate(table):
-                        if row and any('Platform' in str(cell) for cell in row if cell):
-                            header_row = i
-                            break
-
-                    # Determine column mapping
-                    if header_row is not None:
-                        # This page has headers - parse them
-                        headers = [str(h).strip().lower() if h else '' for h in table[header_row]]
-
-                        col_map = {}
-                        for i, h in enumerate(headers):
-                            if 'platform' in h:
-                                col_map['platform'] = i
-                            elif 'title' in h:
-                                col_map['title'] = i
-                            elif 'release' in h:
-                                col_map['release'] = i
-                            elif 'publisher' in h:
-                                col_map['publisher'] = i
-                            elif 'developer' in h:
-                                col_map['developer'] = i
-                            elif 'genre' in h:
-                                col_map['genre'] = i
-
-                        if 'title' not in col_map:
-                            continue
-
-                        # Save for subsequent pages
-                        persistent_col_map = col_map
-                        data_start_row = header_row + 1
-                    else:
-                        # No header row - use mapping from previous page
-                        if persistent_col_map is None:
-                            continue  # Can't process without knowing columns
-                        col_map = persistent_col_map
-                        data_start_row = 0  # Data starts at first row
-
-                    # Parse data rows
-                    for row in table[data_start_row:]:
-                        if not row or len(row) <= max(col_map.values()):
-                            continue
-
-                        title = str(row[col_map['title']]).strip() if col_map.get('title') is not None and row[col_map['title']] else ''
-                        if not title or title.lower() in ('title', '', 'none'):
-                            continue
-
-                        platform = str(row[col_map.get('platform', 0)]).strip() if col_map.get('platform') is not None and row[col_map.get('platform', 0)] else ''
-                        release = str(row[col_map.get('release', -1)]).strip() if col_map.get('release') is not None and col_map['release'] < len(row) and row[col_map['release']] else ''
-                        publisher = str(row[col_map.get('publisher', -1)]).strip() if col_map.get('publisher') is not None and col_map['publisher'] < len(row) and row[col_map['publisher']] else ''
-                        developer = str(row[col_map.get('developer', -1)]).strip() if col_map.get('developer') is not None and col_map['developer'] < len(row) and row[col_map['developer']] else ''
-                        genre = str(row[col_map.get('genre', -1)]).strip() if col_map.get('genre') is not None and col_map['genre'] < len(row) and row[col_map['genre']] else ''
-
-                        # Pass 32.8: truncate each cell to MAX_CELL_LEN before
-                        # the re.sub passes below. Without this a single 100 MB
-                        # cell becomes a 100 MB regex input + SQLite insert.
-                        title = title[:MAX_CELL_LEN]
-                        platform = platform[:MAX_CELL_LEN]
-                        release = release[:MAX_CELL_LEN]
-                        publisher = publisher[:MAX_CELL_LEN]
-                        developer = developer[:MAX_CELL_LEN]
-                        genre = genre[:MAX_CELL_LEN]
-
-                        # Clean up extracted text - replace newlines/tabs with spaces, normalize whitespace
-                        title = re.sub(r'[\n\r\t]+', ' ', title).strip()
-                        title = re.sub(r'\s+', ' ', title)
-                        platform = re.sub(r'[\n\r\t]+', ' ', platform).strip()
-                        platform = re.sub(r'\s+', ' ', platform)
-                        release = re.sub(r'[\n\r\t]+', ' ', release).strip()
-                        publisher = re.sub(r'[\n\r\t]+', ' ', publisher).strip()
-                        developer = re.sub(r'[\n\r\t]+', ' ', developer).strip()
-                        genre = re.sub(r'[\n\r\t]+', ' ', genre).strip()
-
-                        # Clean up None strings
-                        if release == 'None': release = ''
-                        if publisher == 'None': publisher = ''
-                        if developer == 'None': developer = ''
-                        if genre == 'None': genre = ''
-
-                        games.append({
-                            'title': title,
-                            'clz_platform': platform,
-                            'release_date': release,
-                            'publisher': publisher,
-                            'developer': developer,
-                            'genre': genre
-                        })
-                        if len(games) >= MAX_GAMES:
-                            break
-                    if len(games) >= MAX_GAMES:
-                        break
-                if len(games) >= MAX_GAMES:
-                    break
-            if len(games) >= MAX_GAMES:
-                logger.warning(
-                    f"CLZ PDF truncated at MAX_GAMES={MAX_GAMES}; further rows skipped"
-                )
+        games = _read_clz_pdf(tmp_path, max_games, max_cell_len)
+    except _PdfRefused as refused:
+        return error(refused.message, refused.code, **refused.extra)
     finally:
-        # Always clean up the temp file, even if pdfplumber raised.
+        # Pass 25.5 — always clean up the temp file, even if pdfplumber raised.
         try:
             os.unlink(tmp_path)
         except OSError:
             pass
 
-    # -----------------------------------------------------------------
-    # Merge rows split across PDF page boundaries
-    # -----------------------------------------------------------------
-    # pdfplumber extracts each page independently, so a table row that
-    # spans a page break becomes two partial rows:
-    #   Page N  : "PlayStation"  | "Assassin's Creed: Rogue" | "Mar 20,"
-    #   Page N+1: "4"           | "Remastered"              | "2018"
-    # Detect continuations: if a row's platform is unrecognized but,
-    # when appended to the previous row's platform, forms a known CLZ
-    # platform (or is a pure numeric fragment like "2", "4", "360").
-    merged_games = []
-    merge_count = 0
-    for game in games:
-        plat = game['clz_platform'].lower().strip()
-        if plat and plat not in CLZ_PLATFORM_MAP and merged_games:
-            prev = merged_games[-1]
-            combined = f"{prev['clz_platform'].lower().strip()} {plat}"
-            if combined in CLZ_PLATFORM_MAP or plat.isdigit():
-                # Merge continuation into previous row
-                prev['clz_platform'] = f"{prev['clz_platform']} {game['clz_platform']}".strip()
-                for field in ('title', 'release_date', 'publisher', 'developer', 'genre'):
-                    cont_val = game.get(field, '').strip()
-                    if cont_val and cont_val != 'None':
-                        prev_val = prev.get(field, '').strip()
-                        prev[field] = f"{prev_val} {cont_val}".strip() if prev_val else cont_val
-                merge_count += 1
-                continue
+    games = _merge_split_rows(games)
 
-        merged_games.append(game)
-
-    if merge_count:
-        logger.info(f"CLZ Import: Merged {merge_count} page-boundary split rows")
-    games = merged_games
-
-    # Get all systems for mapping
     systems = query("SELECT id, name, folder FROM systems ORDER BY name")
     systems_dict = {s['folder']: {'id': s['id'], 'name': s['name']} for s in systems}
     systems_map = {str(s['id']): s['name'] for s in systems}
+    logger.info(f"CLZ Import: Available system folders: {sorted(systems_dict.keys())}")
 
     # A system CLZ needs that the library lacks is created by the import, for
     # an admin only (Pass 31.7), never by this preview: the user has not
     # confirmed anything yet (PASS-59-249).
     may_create = bool(g.user and g.user.get('role') == 'admin')
-
-    # Log available systems for debugging
-    logger.info(f"CLZ Import: Available system folders: {sorted(systems_dict.keys())}")
-
-    # Get existing games for duplicate detection (normalized for fuzzy matching).
-    # Pass 25.5 — scope the SELECT to only the systems this import actually
-    # references. On a 5 000+ game library importing a 50-game CLZ export of
-    # just PSX + PS2, this reads ~1 000 rows instead of the whole table.
-    target_system_ids = set()
-    for game in games:
-        platform_lower = game['clz_platform'].lower().strip()
-        matched_folder = CLZ_PLATFORM_MAP.get(platform_lower)
-        if matched_folder and matched_folder in systems_dict:
-            target_system_ids.add(systems_dict[matched_folder]['id'])
-
-    existing_games = {}
-    if target_system_ids:
-        id_list = sorted(target_system_ids)
-        placeholders = ','.join('?' * len(id_list))
-        rows = query(
-            f"SELECT id, title, system_id FROM games WHERE system_id IN ({placeholders})",
-            tuple(id_list),
-        )
-        for game in rows:
-            key = (normalize_title(game['title']), game['system_id'])
-            existing_games[key] = game['id']
-
-    # Match platforms and check for duplicates
-    unmatched_platforms = set()
-    for game in games:
-        platform_lower = game['clz_platform'].lower().strip()
-
-        # Try to find matching system
-        matched_folder = CLZ_PLATFORM_MAP.get(platform_lower)
-        if matched_folder and matched_folder in systems_dict:
-            system_info = systems_dict[matched_folder]
-            game['system_id'] = system_info['id']
-            game['system_name'] = system_info['name']
-            game['system_folder'] = matched_folder
-
-            # Check if game already exists (normalized matching)
-            key = (normalize_title(game['title']), system_info['id'])
-            game['existing'] = key in existing_games
-        elif matched_folder and may_create:
-            game['system_id'] = None
-            game['system_name'] = SYSTEM_NAME_MAP.get(matched_folder, matched_folder.upper())
-            game['system_folder'] = matched_folder
-            game['new_system'] = True
-            game['existing'] = False
-        else:
-            game['system_id'] = None
-            game['system_name'] = None
-            game['system_folder'] = None
-            game['existing'] = False
-            # Track unmatched for logging
-            if platform_lower:
-                if matched_folder:
-                    unmatched_platforms.add(f"{platform_lower} -> {matched_folder} (system not in DB)")
-                else:
-                    unmatched_platforms.add(f"{platform_lower} (no mapping)")
-
-        game['selected'] = False
-
-    # Log unmatched platforms to help with debugging
-    if unmatched_platforms:
-        logger.info(f"CLZ Import: Unmatched platforms: {sorted(unmatched_platforms)}")
+    _attach_systems(games, systems_dict, may_create)
 
     logger.info(f"CLZ Import: Parsed {len(games)} games from PDF")
 
