@@ -326,10 +326,11 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
         return True
 
     # Ensure URL is absolute
+    # Only a protocol-relative address ('//host/x') is completed here. A
+    # relative path or another scheme is left as it is and refused by the SSRF
+    # gate below.
     if url.startswith('//'):
         url = 'https:' + url
-    elif not url.startswith('http'):
-        url = 'https:' + url if url.startswith('//') else url
 
     # Pass 32.6: SSRF gate. Reject non-http(s) schemes and any URL whose
     # host resolves to a private/loopback/link-local/metadata IP (e.g.

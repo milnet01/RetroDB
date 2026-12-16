@@ -141,10 +141,15 @@ def _pick_best_secondary(candidates, target_title, min_title_score=100):
     which signals the caller to do a fresh search instead of using a
     poor match (e.g. "Alan Wake II" when searching "Alan Wake Remastered").
 
+    The default floor is 100, stricter than MIN_TITLE_SCORE (80) that
+    _pick_best_fallback uses on purpose: a rejection here only costs a fresh
+    search, while a rejection there leaves the source with nothing. Do not
+    unify the two without re-running the matches they decide.
+
     Args:
         candidates: List of dicts with 'source', 'id', 'name' keys.
         target_title: The selected game's title to match against.
-        min_title_score: Minimum title match score to accept (default 100).
+        min_title_score: Minimum title match score to accept.
 
     Returns:
         Best matching candidate dict, or None if no good match.
@@ -183,7 +188,9 @@ def _pick_best_secondary(candidates, target_title, min_title_score=100):
 # HELPER FUNCTIONS
 # =============================================================================
 
-# Generic controller values that should be replaced with system default
+# Generic controller values that AI Fill (services/ai_fill.py, through
+# should_use_default_controller) replaces with the system's default. The scrape
+# itself does not read this list, so editing it changes AI Fill only.
 GENERIC_CONTROLLER_VALUES = [
     'standard controller',
     'gamepad',
@@ -235,7 +242,8 @@ def get_system_default_controller_name(system_id):
             conn.close()
 
 def should_use_default_controller(controller_value):
-    """Check if the controller value is generic and should be replaced with system default"""
+    """True when a controller value is empty or generic (GENERIC_CONTROLLER_VALUES) and
+    AI Fill should replace it with the system default. Only AI Fill calls this."""
     if not controller_value:
         return True
 
@@ -248,11 +256,6 @@ def should_use_default_controller(controller_value):
     return False
 
 # normalize_title, normalize_esrb_rating imported from scraper.metadata_normalizer
-
-
-# =============================================================================
-# METADATA FIELD DEFINITIONS
-# =============================================================================
 
 
 # =============================================================================
@@ -269,7 +272,7 @@ def fetch_igdb_extended(game_id):
     try:
         token = igdb_auth()
 
-        # Note: time_to_beat was deprecated, using external_games for HLTB instead
+        # time_to_beat was deprecated in IGDB; no play-time field is asked for here
         body = f"""
         fields name, first_release_date,
                release_dates.date, release_dates.y, release_dates.m, release_dates.date_format,
@@ -525,7 +528,7 @@ def _normalize_region(metadata, result):
     """Reduce `metadata['region']` to a single value, falling back to the
     user's `default_region` setting (default 'USA').
 
-    Two cases handled:
+    Three cases handled:
       - Multi-value ('USA, Europe, Japan' or 'USA/Europe'): pick the first
         part that matches a configured region option, else the first part.
       - Empty: use `default_region` and record `'region (default)'` in
@@ -751,10 +754,11 @@ def _save_game_row(c, metadata, scrape_history_json, db_game_id, mark_scraped=Tr
             logger.warning(f"Failed to JSON-encode alternate_titles: {_e}")
             alt_titles_json = None
 
-    # Fill-only writes across the full metadata dict. Do NOT wrap this in a
-    # try/except fallback — a failure here means the metadata dict and the
-    # UPDATE bindings have diverged (new field in merger, no column), and
-    # the scraper must fail loudly so the drift is caught in review.
+    # Fill-only writes. Do NOT wrap this in a try/except fallback: a failure
+    # here (a wrong number of bindings, a column the table lacks, a required
+    # key missing from `metadata`) must be loud. The reverse drift is NOT
+    # caught: a key in `metadata` that this UPDATE does not name is dropped
+    # without an error, so a new field needs its column added here by hand.
     # A locked title (PASS-59-159) is never written, in either mode.
     c.execute("""
         UPDATE games SET
@@ -1587,8 +1591,10 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
 
     Args:
         db_game_id: Database ID of the game
-        primary_source: 'esde', 'tgdb', 'igdb', 'rawg', 'screenscraper', or
-            'steam', which takes its store reply as primary_data
+        primary_source: 'esde', 'tgdb', 'igdb', 'rawg', 'mobygames',
+            'screenscraper', or 'steam', which takes its store reply as
+            primary_data. Any other value, such as 'none' (the MobyGames
+            catch-up), applies no primary and goes straight to the fallbacks
         mark_scraped: If False, leave `games.scraped` as it is, so a game filled
             from one source still counts as waiting for a scrape
         primary_id: ID/path for the primary source

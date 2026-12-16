@@ -96,13 +96,12 @@ def strip_title_noise(title):
     return _WHITESPACE.sub(' ', title).strip()
 
 
-# Apostrophe-like characters — all variants we want to flatten before matching.
+# Apostrophe-like characters — the one list of marks deleted before matching.
 # U+0027 = ' (ASCII), U+2019 = ' (right curly), U+2018 = ' (left curly),
 # U+02BC = ʼ (modifier), U+02BB = ʻ (turned comma), U+0060 = ` (grave),
 # U+00B4 = ´ (acute), U+2032 = ′ (prime), U+02B9 = ʹ (modifier prime).
-_APOSTROPHES = "'’‘ʼʻ`´′ʹ"
-_POSSESSIVE = re.compile(rf"[{_APOSTROPHES}]s\b")
-_ANY_APOSTROPHE = re.compile(rf"[{_APOSTROPHES}]")
+APOSTROPHES = "'’‘ʼʻ`´′ʹ"
+_ANY_APOSTROPHE = re.compile(rf"[{APOSTROPHES}]")
 _PUNCT_TO_SPACE = re.compile(r'[:\-–—/]')
 
 
@@ -110,8 +109,9 @@ def normalize_for_matching(title):
     """Normalize a title for case-insensitive word-set comparison.
 
     - Lowercases.
-    - Strips possessive 's (e.g. "Assassin's" -> "Assassin").
-    - Drops all apostrophe variants.
+    - Drops every apostrophe variant in APOSTROPHES, so a possessive keeps its
+      s ("Assassin's" -> "assassins"); this is the one apostrophe rule, and
+      match_scorer relies on it.
     - Replaces colons, dashes, and slashes with spaces.
     - Collapses whitespace.
     - Converts Roman numerals (II → 2, VII → 7) so "Rick Dangerous II" matches
@@ -120,7 +120,6 @@ def normalize_for_matching(title):
     if not title:
         return ''
     lower = title.lower()
-    lower = _POSSESSIVE.sub('', lower)
     lower = _ANY_APOSTROPHE.sub('', lower)
     lower = _PUNCT_TO_SPACE.sub(' ', lower)
     lower = _WHITESPACE.sub(' ', lower).strip()

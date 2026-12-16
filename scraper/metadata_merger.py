@@ -8,6 +8,8 @@
 #   - apply_tgdb_to_metadata()
 #   - apply_igdb_to_metadata()
 #   - apply_rawg_to_metadata()
+#   - apply_mobygames_to_metadata()
+#   - apply_steam_to_metadata()
 #   - apply_screenscraper_to_metadata()
 #   - apply_ai_to_metadata()
 #   - load_scraper_settings()
@@ -317,9 +319,9 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
     run the perceptual-hash dedup SEQUENTIALLY in the original order.
 
     Only the network fetch is parallelised. The dedup decision
-    (`keep_screenshot_if_unique`, which mutates the shared `existing_hashes` set
-    and deletes duplicate files) stays single-threaded and in order, so *which*
-    duplicate survives is deterministic and the hash set is never raced — the
+    (`keep_screenshot_if_unique`, which appends to the shared `existing_hashes`
+    list and deletes duplicate files) stays single-threaded and in order, so *which*
+    duplicate survives is deterministic and the hash list is never raced — the
     exact concern that made a naive parallel screenshot loop unsafe.
 
     Args:
@@ -329,7 +331,8 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
             failure. Distinct filenames mean the concurrent downloads never
             collide (each `_download_and_finalize` writes its own tempfile then
             os.replace()s into its own path).
-        existing_hashes: mutable list of (filename, dHash) already on the
+        existing_hashes: mutable list (not a set: each entry is a
+            (filename, dHash) tuple, and callers extend it) already on the
             game, or a zero-arg callable returning one, called only when there
             is a job (PASS-59-412); grown as unique new screenshots are kept.
         source_label: e.g. 'IGDB' — forwarded to keep_screenshot_if_unique.
@@ -1957,19 +1960,12 @@ def apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True):
         return
 
     def _should_apply(field):
-        """Check if an AI field value should be applied.
+        """True when the AI's value may be written: the field is empty, or
+        fill_only is off. The hybrid scraper only calls with fill_only=True, so
+        the AI never replaces a value the user or another source set.
 
-        This used to return True for every field in scrape_ai.VALIDATE_FIELDS
-        regardless of fill_only -- genre, modes, publisher, developer, players,
-        save_type, the nine rating columns and more. The hybrid scraper's only
-        call is fill_only=True on a NORMAL scrape, so a gap-fill silently
-        replaced hand-curated values in all of them: a second, undocumented
-        exception to the fill-only invariant beyond the ones
-        docs/specs/scrapers.md and CLAUDE.md document.
-
-        The user-invoked AI Fill path is unaffected -- routes/games_ai.py does
-        not call this function and applies its own VALIDATE_FIELDS handling,
-        which is where overwriting is the point.
+        The user-invoked AI Fill path (routes/games_ai.py) does not use this and
+        applies its own VALIDATE_FIELDS handling; overwriting is its point.
         """
         return not metadata.get(field) or not fill_only
 

@@ -364,7 +364,9 @@ class ScraperManager:
                      mobygames_when=None, mobygames_single_try=False):
         """
         Search games using ALL available sources simultaneously
-        Shows results from TheGamesDB, IGDB, ES-DE, RAWG, and ScreenScraper so user can choose
+        Shows results from TheGamesDB, IGDB, ES-DE, RAWG, ScreenScraper and
+        MobyGames (which may be asked after the others, see `mobygames_when`)
+        so user can choose
 
         `deadline` (seconds) answers with what has arrived by then, adding
         each source still searching to the list `late`; its results are
@@ -402,7 +404,7 @@ class ScraperManager:
         # Each source below is a self-contained worker that returns its list of
         # normalised candidates (or [] on failure — every worker swallows and
         # logs its own exception exactly as the old sequential blocks did). The
-        # five sources hit five independent hosts, so we fire them concurrently
+        # online sources hit independent hosts, so we fire them concurrently
         # on a thread pool: the per-game search cost drops from the SUM of the
         # round-trips to the MAX of them (the docstring's long-standing intent).
         # Results are reassembled in the canonical source order afterwards, so
@@ -565,14 +567,15 @@ class ScraperManager:
 
         def _boost(results):
             # Apply priority boost (higher priority = higher boost)
-            # Each priority position adds 10 points (max 50 for first position)
+            # Each priority position adds 10 points: the first of N listed
+            # sources gets N * 10 (60 when six are listed)
             # With sort-by-score-only in bulk scrape, this is the sole mechanism for
             # scraper preference — meaningful enough to break ties, not override better matches
             for result in results:
                 result_source = result.get('source', '')
                 for idx, prio_key in enumerate(priority):
                     if source_map.get(prio_key) == result_source:
-                        priority_boost = (len(priority) - idx) * 10  # First = 50, second = 40, etc.
+                        priority_boost = (len(priority) - idx) * 10  # First = N*10, then 10 less each
                         result['score'] = result.get('score', 0) + priority_boost
                         break
 

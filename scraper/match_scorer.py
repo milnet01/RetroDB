@@ -115,10 +115,11 @@ def _sequel_numbers_differ(words_a, words_b):
 def _comparable(title):
     """A title's words as the scorer compares them: no region or edition tags,
     article up front; accents, apostrophes and stray marks gone ("Pokémon" is
-    "Pokemon", "Conker's" is "Conkers", "R.B.I." is "RBI"). A dot between digits
-    stays: "3.5" is not "35"."""
+    "Pokemon", "Conker's" is "Conkers", "R.B.I." is "RBI"). Apostrophes go in
+    normalize_for_matching, which owns the list. A dot between digits stays:
+    "3.5" is not "35"."""
     title = without_accents(normalize_article_for_comparison(strip_title_noise(title or '')))
-    return normalize_for_matching(re.sub(r"['’`´!?]|(?<!\d)\.|\.(?!\d)", '', title))
+    return normalize_for_matching(re.sub(r"[!?]|(?<!\d)\.|\.(?!\d)", '', title))
 
 
 def canonical_title(title):
