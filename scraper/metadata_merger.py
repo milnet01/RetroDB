@@ -90,6 +90,88 @@ def fill_labels(metadata, result, field, text, source):
             result['filled_fields'].append(f'{target} ({source})')
 
 
+def _fetch_atomic(url, dest_path, *, timeout, accept=None):
+    """Fetch `url` into `dest_path` whole or not at all; True when it is there.
+
+    The one downloader core behind _download_and_finalize and
+    download_ss_media (PASS-59-589): SSRF-checked and IP-pinned on every
+    redirect hop, streamed with the MAX_MEDIA_DOWNLOAD_BYTES cap, written to a
+    tempfile beside the target, fsynced, made world-readable (mkstemp gives
+    0600, PASS-59-585) and renamed into place. A failed fetch leaves the old
+    file and no tempfile. `accept(tmp_path)`, when given, may refuse the bytes
+    just fetched (it logs its own reason) before they replace anything.
+    """
+    import tempfile
+    from services.ssrf import BlockedURL, pinned_get
+    from scraper.base_scraper import _http_session
+
+    if not url or not dest_path:
+        return False
+
+    try:
+        import config as _config
+        max_bytes = getattr(_config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
+    except Exception:
+        max_bytes = 50 * 1024 * 1024
+
+    dirname = os.path.dirname(dest_path) or '.'
+    os.makedirs(dirname, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix='.dl_', dir=dirname)
+    os.close(fd)
+    try:
+        # Pass 51.3: reuse the pooled base_scraper session so a game's images
+        # don't each pay a fresh TCP+TLS handshake. pinned_get checks every
+        # redirect hop and pins it to the address checked (Pass 45.2), in one
+        # request per hop.
+        with pinned_get(_http_session, url, max_redirects=3, timeout=timeout) as r:
+            if r.status_code != 200:
+                logger.warning(f"Download failed: HTTP {r.status_code} — {url}")
+                return False
+            declared = int(r.headers.get('Content-Length', 0) or 0)
+            if declared and declared > max_bytes:
+                logger.warning(
+                    f"Download rejected: {url} declared {declared} bytes > {max_bytes}"
+                )
+                return False
+            written = 0
+            with open(tmp_path, 'wb') as f, apply_progress.download(dest_path, declared) as dl:
+                for chunk in r.iter_content(chunk_size=8192):
+                    if not chunk:
+                        continue
+                    written += len(chunk)
+                    if written > max_bytes:
+                        logger.warning(
+                            f"Download aborted: {url} exceeded {max_bytes} bytes"
+                        )
+                        return False
+                    f.write(chunk)
+                    dl.received(written)
+                f.flush()
+                try:
+                    os.fsync(f.fileno())
+                except OSError:
+                    pass
+        if accept is not None and not accept(tmp_path):
+            return False
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, dest_path)
+        return True
+    except BlockedURL as e:
+        logger.warning(f"SSRF block: refusing to fetch {url} ({e})")
+        return False
+    except Exception as e:
+        logger.warning(f"Download error for {url}: {e}")
+        return False
+    finally:
+        # PASS-59-238 — every early return above left the temp file behind.
+        # After the os.replace it no longer exists.
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+
+
 def _download_and_finalize(url, local_path, image_type, *, timeout=15, screenshot_of=None):
     """Pass 32.15 — hardened image download helper.
 
@@ -117,51 +199,7 @@ def _download_and_finalize(url, local_path, image_type, *, timeout=15, screensho
 
     Returns True on success, False on any failure.
     """
-    import tempfile
-    from services.ssrf import BlockedURL, pinned_get
-    from scraper.base_scraper import _http_session
-
-    if not url or not local_path:
-        return False
-
-    try:
-        import config as _config
-        max_bytes = getattr(_config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
-    except Exception:
-        max_bytes = 50 * 1024 * 1024
-
-    os.makedirs(os.path.dirname(local_path), exist_ok=True)
-    dirname = os.path.dirname(local_path) or '.'
-    fd, tmp_path = tempfile.mkstemp(prefix='.dl_', dir=dirname)
-    os.close(fd)
-    try:
-        # Pass 51.3: reuse the pooled base_scraper session (mirrors
-        # base_scraper.download_image) so a game's images don't each pay a
-        # fresh TCP+TLS handshake. pinned_get checks every redirect hop and
-        # pins it to the address checked (Pass 45.2), in one request per hop.
-        with pinned_get(_http_session, url, max_redirects=3, timeout=timeout) as r:
-            if r.status_code != 200:
-                logger.warning(f"Download failed: HTTP {r.status_code} — {url}")
-                return False
-            declared = int(r.headers.get('Content-Length', 0) or 0)
-            if declared and declared > max_bytes:
-                logger.warning(
-                    f"Download rejected: {url} declared {declared} bytes > {max_bytes}"
-                )
-                return False
-            written = 0
-            with open(tmp_path, 'wb') as f, apply_progress.download(local_path, declared) as dl:
-                for chunk in r.iter_content(chunk_size=8192):
-                    if not chunk:
-                        continue
-                    written += len(chunk)
-                    if written > max_bytes:
-                        logger.warning(
-                            f"Download aborted: {url} exceeded {max_bytes} bytes"
-                        )
-                        return False
-                    f.write(chunk)
-                    dl.received(written)
+    def accept(tmp_path):
         if not downloaded_media_ok(tmp_path, local_path):
             logger.warning(f"Download rejected: not a usable file — {url}")
             return False
@@ -170,24 +208,10 @@ def _download_and_finalize(url, local_path, image_type, *, timeout=15, screensho
             if refused is not None:
                 refused.append(url)
             return False
-        # mkstemp makes the file 0600; a picture stays readable by other
-        # accounts, as a plain save is (PASS-59-585).
-        os.chmod(tmp_path, 0o644)
-        os.replace(tmp_path, local_path)
-    except BlockedURL as e:
-        logger.warning(f"SSRF block: refusing to fetch {url} ({e})")
+        return True
+
+    if not _fetch_atomic(url, local_path, timeout=timeout, accept=accept):
         return False
-    except Exception as e:
-        logger.warning(f"Download error for {url}: {e}")
-        return False
-    finally:
-        # PASS-59-238 — every early return above left the temp file behind.
-        # After the os.replace it no longer exists.
-        if os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
 
     try:
         finalize_downloaded_image(local_path, image_type)
@@ -371,6 +395,36 @@ def empty_metadata():
         'mobygames_id': None,
         'box_scans': None,
     }
+
+
+def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch, *, workers=None):
+    """The screenshot loop every source shares (PASS-59-589).
+
+    `candidates` is [(url, filename)] in preference order, `existing` the
+    game's listed screenshot names. A candidate an earlier scrape already
+    judged (_judged_before), or whose file is listed or on disk
+    (_skip_screenshot), needs no download. `fetch(url, local_path)` downloads
+    one. Returns the names to add to the game: shots already on disk but
+    unlisted first, then the downloads that survived the duplicate check.
+    """
+    judged = _judged_screenshots(db_game_id, existing)
+    relisted = []
+    jobs = []
+    urls = []
+    for url, filename in candidates:
+        local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
+        if _judged_before(judged, url, existing, relisted):
+            continue
+        if _skip_screenshot(filename, local_path, existing, relisted):
+            continue
+        urls.append(url)
+        jobs.append(lambda u=url, p=local_path, f=filename: f if fetch(u, p) else None)
+    # Fetch all screenshots concurrently, then dedup in order.
+    return relisted + _download_screenshots_parallel(
+        jobs,
+        lambda: (get_existing_screenshot_hashes(existing, db_game_id)
+                 + get_existing_screenshot_hashes(relisted)),
+        source_label, urls=urls, game_id=db_game_id, workers=workers)
 
 
 def _download_screenshots_parallel(download_jobs, existing_hashes, source_label, *,
@@ -703,6 +757,38 @@ _BOARD_RATING_TEXT = {
 }
 
 
+def _board_rating_value(field, text):
+    """The stored value for a board's rating written as text ("PEGI 12",
+    "E10+", "twelve"), or None when the board's table has no such rating."""
+    token = re.sub(r'^(?:ESRB|PEGI|CERO|USK|GRAC|CLASS_?IND|ACB)[\s_]*', '',
+                   str(text).strip().upper()).replace('+', '').strip()
+    token = _IGDB_RATING_WORDS.get(token, token)
+    return _BOARD_RATING_TEXT[field].get(token)
+
+
+# ScreenScraper's classification type → the column it fills.
+_SS_RATING_FIELDS = {
+    'ESRB': 'esrb_rating', 'PEGI': 'pegi_rating', 'CERO': 'cero_rating',
+    'USK': 'usk_rating', 'ACB': 'acb_rating', 'CLASSIND': 'classind_rating',
+    'CLASS_IND': 'classind_rating', 'GRAC': 'grac_rating',
+}
+
+
+def _ss_rating_value(field, text):
+    """The stored value for one ScreenScraper classification: the shared table
+    first. A rating the table does not list is kept as sent, except that
+    CERO and USK take only listed values; ESRB is normalised and a bare PEGI
+    age gets its "PEGI " prefix."""
+    value = _board_rating_value(field, text)
+    if value or field in ('cero_rating', 'usk_rating'):
+        return value
+    if field == 'esrb_rating':
+        return normalize_esrb_rating(text)
+    if field == 'pegi_rating' and text.isdigit():
+        return f"PEGI {text}"
+    return text if field == 'pegi_rating' else text.strip()
+
+
 def _igdb_age_rating(rating):
     """(metadata field, value) for one IGDB age_ratings entry, or (None, None)."""
     if not isinstance(rating, dict):
@@ -723,10 +809,7 @@ def _igdb_age_rating(rating):
     text = rc.get('rating') if isinstance(rc, dict) else None
     if not text:
         return field, None
-    token = re.sub(r'^(?:ESRB|PEGI|CERO|USK|GRAC|CLASS_?IND|ACB)[\s_]*', '',
-                   str(text).strip().upper()).replace('+', '').strip()
-    token = _IGDB_RATING_WORDS.get(token, token)
-    return field, _BOARD_RATING_TEXT[field].get(token)
+    return field, _board_rating_value(field, text)
 
 
 # =============================================================================
@@ -902,38 +985,20 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
     if screenshots and per_game_screenshots_fit(igdb_data, db_game_id):
         existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
         existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-        judged = _judged_screenshots(db_game_id, existing_screenshots)
 
         start_num = len(existing_screenshots) + 1
-        _jobs = []
-        _urls = []
-        relisted = []
-
+        _candidates = []
         for i, ss in enumerate(screenshots[:5]):
             if ss.get('url'):
                 url = ss['url'].replace('t_thumb', 't_screenshot_big')
                 if not url.startswith('http'):
                     url = f"https:{url}"
                 filename = f"{db_game_id}_igdb_ss{start_num + i}{preferred_image_extension('screenshots', '.jpg')}"
-                local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
+                _candidates.append((url, filename))
 
-                if _judged_before(judged, url, existing_screenshots, relisted):
-                    continue
-                if _skip_screenshot(filename, local_path, existing_screenshots, relisted):
-                    continue
-
-                _urls.append(url)
-                _jobs.append(
-                    lambda u=url, p=local_path, f=filename:
-                        f if _download_and_finalize(u, p, 'screenshots', timeout=10, screenshot_of=db_game_id) else None
-                )
-
-        # Fetch all screenshots concurrently, then dedup in order.
-        new_ss_files = relisted + _download_screenshots_parallel(
-            _jobs,
-            lambda: (get_existing_screenshot_hashes(existing_screenshots, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            'IGDB', urls=_urls, game_id=db_game_id)
+        new_ss_files = _fetch_new_screenshots(
+            db_game_id, existing_screenshots, _candidates, 'IGDB',
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=10, screenshot_of=db_game_id))
 
         if new_ss_files:
             all_screenshots = existing_screenshots + new_ss_files
@@ -1097,7 +1162,6 @@ def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=Fa
         os.makedirs(screenshot_dir, exist_ok=True)
 
         existing_ss = [s.strip() for s in metadata['screenshots'].split(',') if s.strip()] if metadata['screenshots'] else []
-        judged = _judged_screenshots(db_game_id, existing_ss)
 
         # Offset by what is already stored and skip a name that exists, the
         # same guard the IGDB / TGDB / ScreenScraper loops carry. Fixed indices
@@ -1109,29 +1173,13 @@ def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=Fa
         # the next scrape's stale prune then dropped from the DB too.
         start_num = len(existing_ss) + 1
 
-        _jobs = []
-        _urls = []
-        relisted = []
-        for i, url in enumerate(rawg_data['screenshot_urls'][:3]):
-            if url:
-                filename = f"{db_game_id}_rawg_ss{start_num + i}{preferred_image_extension('screenshots', '.jpg')}"
-                local_path = os.path.join(screenshot_dir, filename)
-                if _judged_before(judged, url, existing_ss, relisted):
-                    continue
-                if _skip_screenshot(filename, local_path, existing_ss, relisted):
-                    continue
-                _urls.append(url)
-                _jobs.append(
-                    lambda u=url, p=local_path, f=filename:
-                        f if _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id) else None
-                )
-
-        # Fetch all screenshots concurrently, then dedup in order.
-        downloaded = relisted + _download_screenshots_parallel(
-            _jobs,
-            lambda: (get_existing_screenshot_hashes(existing_ss, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            'RAWG', urls=_urls, game_id=db_game_id)
+        _candidates = [
+            (url, f"{db_game_id}_rawg_ss{start_num + i}{preferred_image_extension('screenshots', '.jpg')}")
+            for i, url in enumerate(rawg_data['screenshot_urls'][:3]) if url
+        ]
+        downloaded = _fetch_new_screenshots(
+            db_game_id, existing_ss, _candidates, 'RAWG',
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
 
         if downloaded:
             metadata['screenshots'] = ','.join(existing_ss + downloaded)
@@ -1309,26 +1357,15 @@ def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_on
         screenshot_dir = os.path.join(IMAGE_PATH, 'screenshots')
         os.makedirs(screenshot_dir, exist_ok=True)
         existing_ss = [s.strip() for s in (metadata.get('screenshots') or '').split(',') if s.strip()]
-        judged = _judged_screenshots(db_game_id, existing_ss)
         start_num = len(existing_ss) + 1
-        jobs, job_urls, relisted = [], [], []
-        for i, url in enumerate(urls[:_MOBY_SCREENSHOTS]):
-            filename = (f"{db_game_id}_moby_ss{start_num + i}"
-                        f"{preferred_image_extension('screenshots', _url_ext(url, 'png'))}")
-            local_path = os.path.join(screenshot_dir, filename)
-            if _judged_before(judged, url, existing_ss, relisted):
-                continue
-            if _skip_screenshot(filename, local_path, existing_ss, relisted):
-                continue
-            job_urls.append(url)
-            jobs.append(lambda u=url, p=local_path, f=filename:
-                        f if _download_and_finalize(u, p, 'screenshots', timeout=15,
-                                                    screenshot_of=db_game_id) else None)
-        downloaded = relisted + _download_screenshots_parallel(
-            jobs,
-            lambda: (get_existing_screenshot_hashes(existing_ss, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            label, urls=job_urls, game_id=db_game_id)
+        candidates = [
+            (url, f"{db_game_id}_moby_ss{start_num + i}"
+                  f"{preferred_image_extension('screenshots', _url_ext(url, 'png'))}")
+            for i, url in enumerate(urls[:_MOBY_SCREENSHOTS])
+        ]
+        downloaded = _fetch_new_screenshots(
+            db_game_id, existing_ss, candidates, label,
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
         if downloaded:
             metadata['screenshots'] = ','.join(existing_ss + downloaded)
             result['filled_fields'].append(f'screenshots ({label})')
@@ -1419,27 +1456,13 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result):
         screenshot_dir = os.path.join(IMAGE_PATH, 'screenshots')
         os.makedirs(screenshot_dir, exist_ok=True)
         existing = [s.strip() for s in (metadata['screenshots'] or '').split(',') if s.strip()]
-        judged = _judged_screenshots(db_game_id, existing)
-        jobs = []
-        job_urls = []
-        relisted = []
-        for i, url in enumerate(urls, start=len(existing) + 1):
-            filename = f"{db_game_id}_steam_ss{i}{preferred_image_extension('screenshots', '.jpg')}"
-            local_path = os.path.join(screenshot_dir, filename)
-            if _judged_before(judged, url, existing, relisted):
-                continue
-            if _skip_screenshot(filename, local_path, existing, relisted):
-                continue
-            job_urls.append(url)
-            jobs.append(
-                lambda u=url, p=local_path, f=filename:
-                    f if _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id) else None
-            )
-        downloaded = relisted + _download_screenshots_parallel(
-            jobs,
-            lambda: (get_existing_screenshot_hashes(existing, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            'Steam', urls=job_urls, game_id=db_game_id)
+        candidates = [
+            (url, f"{db_game_id}_steam_ss{i}{preferred_image_extension('screenshots', '.jpg')}")
+            for i, url in enumerate(urls, start=len(existing) + 1)
+        ]
+        downloaded = _fetch_new_screenshots(
+            db_game_id, existing, candidates, 'Steam',
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
         if downloaded:
             metadata['screenshots'] = ','.join(existing + downloaded)
             result['filled_fields'].append('screenshots (Steam)')
@@ -1461,56 +1484,8 @@ def download_ss_media(url, dest_path, timeout=15, image_type=None, screenshot_of
     if image_type:
         return _download_and_finalize(url, dest_path, image_type, timeout=timeout, screenshot_of=screenshot_of)
 
-    # Non-image media (manuals, videos) — still SSRF-validate and stream.
-    from services.ssrf import BlockedURL, pinned_get
-    from scraper.base_scraper import _http_session
-    try:
-        import config as _config
-        max_bytes = getattr(_config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
-    except Exception:
-        max_bytes = 50 * 1024 * 1024
-    # PASS-59-238 — write beside the file and swap it in only when whole, so
-    # a failed download never damages the copy a game already uses.
-    import tempfile
-    tmp_path = None
-    try:
-        os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-        fd, tmp_path = tempfile.mkstemp(prefix='.dl_', dir=os.path.dirname(dest_path) or '.')
-        os.close(fd)
-        # Every redirect hop checked and pinned, one request per hop (Pass 45.2).
-        with pinned_get(_http_session, url, max_redirects=3, timeout=timeout) as r:
-            if r.status_code != 200:
-                return False
-            declared = int(r.headers.get('Content-Length', 0) or 0)
-            if declared and declared > max_bytes:
-                logger.warning(f"ScreenScraper media rejected: declared {declared} > {max_bytes}")
-                return False
-            written = 0
-            with open(tmp_path, 'wb') as f, apply_progress.download(dest_path, declared) as dl:
-                for chunk in r.iter_content(chunk_size=8192):
-                    if not chunk:
-                        continue
-                    written += len(chunk)
-                    if written > max_bytes:
-                        logger.warning(f"ScreenScraper media aborted: exceeded {max_bytes} bytes")
-                        return False
-                    f.write(chunk)
-                    dl.received(written)
-        os.chmod(tmp_path, 0o644)
-        os.replace(tmp_path, dest_path)
-        return True
-    except BlockedURL as e:
-        logger.warning(f"SSRF block: refusing to fetch {url} ({e})")
-        return False
-    except Exception as e:
-        logger.warning(f"Failed to download ScreenScraper media: {e}")
-        return False
-    finally:
-        if tmp_path and os.path.exists(tmp_path):
-            try:
-                os.remove(tmp_path)
-            except OSError:
-                pass
+    # Non-image media (manuals, videos): the same fetch, with no image check.
+    return _fetch_atomic(url, dest_path, timeout=timeout)
 
 
 def _pick_media(medias, types, default_ext, own_region):
@@ -1685,41 +1660,14 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                 fill_labels(metadata, result, 'modes', ', '.join(mode_names), 'ScreenScraper')
 
     # Ratings - only fill if empty
-    classifications = ss_data.get('classifications', [])
-    for c in classifications:
-        c_type = c.get('type', '').upper()
+    for c in ss_data.get('classifications', []):
+        field = _SS_RATING_FIELDS.get(c.get('type', '').upper())
         c_text = c.get('text', '')
-        if c_type == 'ESRB' and c_text and not metadata['esrb_rating']:
-            # Normalize ESRB rating via shared normalizer (covers E, E10+, T,
-            # M, AO, RP, EC and legacy KA → E mapping).
-            metadata['esrb_rating'] = normalize_esrb_rating(c_text)
-            result['filled_fields'].append('esrb_rating (ScreenScraper)')
-        elif c_type == 'PEGI' and c_text and not metadata.get('pegi_rating'):
-            # Ensure PEGI format consistency
-            if c_text.isdigit():
-                metadata['pegi_rating'] = f"PEGI {c_text}"
-            else:
-                metadata['pegi_rating'] = c_text
-            result['filled_fields'].append('pegi_rating (ScreenScraper)')
-        elif c_type == 'CERO' and c_text and not metadata.get('cero_rating'):
-            val = c_text.strip().upper()
-            if val in ('A', 'B', 'C', 'D', 'Z'):
-                metadata['cero_rating'] = val
-                result['filled_fields'].append('cero_rating (ScreenScraper)')
-        elif c_type == 'USK' and c_text and not metadata.get('usk_rating'):
-            val = c_text.strip()
-            if val in ('0', '6', '12', '16', '18'):
-                metadata['usk_rating'] = val
-                result['filled_fields'].append('usk_rating (ScreenScraper)')
-        elif c_type == 'ACB' and c_text and not metadata.get('acb_rating'):
-            metadata['acb_rating'] = c_text.strip()
-            result['filled_fields'].append('acb_rating (ScreenScraper)')
-        elif c_type in ('CLASSIND', 'CLASS_IND') and c_text and not metadata.get('classind_rating'):
-            metadata['classind_rating'] = c_text.strip()
-            result['filled_fields'].append('classind_rating (ScreenScraper)')
-        elif c_type == 'GRAC' and c_text and not metadata.get('grac_rating'):
-            metadata['grac_rating'] = c_text.strip()
-            result['filled_fields'].append('grac_rating (ScreenScraper)')
+        if field and c_text and not metadata.get(field):
+            value = _ss_rating_value(field, c_text)
+            if value:
+                metadata[field] = value
+                result['filled_fields'].append(f'{field} (ScreenScraper)')
 
     # Also check for pre-processed rating fields from newer scraper format
     _ss_rating_fields = ['esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
@@ -1907,8 +1855,6 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     # Screenshots - ALWAYS append, never replace
     existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
     existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-    judged = _judged_screenshots(db_game_id, existing_screenshots)
-
     start_num = len(existing_screenshots)
 
     # Collect up to 5 candidate screenshot URLs — the parsed screenshot first,
@@ -1929,28 +1875,14 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     if _title_url:
         _ss_candidates.append((_title_url, _title_ext))
 
-    _jobs = []
-    _urls = []
-    relisted = []
-    for idx, (url, ext) in enumerate(_ss_candidates):
-        filename = f"{db_game_id}_ss_screenshot_{start_num + idx}{preferred_image_extension('screenshots', '.' + ext)}"
-        local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
-        if _judged_before(judged, url, existing_screenshots, relisted):
-            continue
-        if _skip_screenshot(filename, local_path, existing_screenshots, relisted):
-            continue
-        _urls.append(url)
-        _jobs.append(
-            lambda u=url, p=local_path, f=filename:
-                f if download_ss_media(u, p, timeout=10, image_type='screenshots', screenshot_of=db_game_id) else None
-        )
-
-    # Fetch all screenshots concurrently, then dedup in order.
-    ss_files = relisted + _download_screenshots_parallel(
-        _jobs,
-        lambda: (get_existing_screenshot_hashes(existing_screenshots, db_game_id)
-                 + get_existing_screenshot_hashes(relisted)),
-        'ScreenScraper', urls=_urls, game_id=db_game_id, workers=workers)
+    _candidates = [
+        (url, f"{db_game_id}_ss_screenshot_{start_num + idx}{preferred_image_extension('screenshots', '.' + ext)}")
+        for idx, (url, ext) in enumerate(_ss_candidates)
+    ]
+    ss_files = _fetch_new_screenshots(
+        db_game_id, existing_screenshots, _candidates, 'ScreenScraper',
+        lambda u, p: download_ss_media(u, p, timeout=10, image_type='screenshots', screenshot_of=db_game_id),
+        workers=workers)
 
     if ss_files:
         all_screenshots = existing_screenshots + ss_files

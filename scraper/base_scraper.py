@@ -91,29 +91,22 @@ class SourceDown(OSError):
     own errors are, so IGDB's handler passes it on too."""
 
 
-def http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=None):
-    """
-    HTTP GET request with retry logic and exponential backoff.
+def _request_with_retries(verb, url, send, retries, max_bytes):
+    """The retry loop behind http_get and http_post (PASS-59-589).
 
-    Args:
-        url: The URL to request.
-        params: Optional query parameters dict.
-        headers: Optional request headers dict.
-        timeout: Request timeout in seconds (default 30).
-        retries: Number of retry attempts after the initial request (default 2).
-        max_bytes: If set, reject responses whose body exceeds this cap
-            (Pass 32.14 — applied to AI + RA API calls).
-
-    Returns:
-        requests.Response object on success, or None on total failure.
+    `send()` makes one request. A 200 returns at once (None when its body
+    breaks max_bytes). A 429 waits for Retry-After (at most 60 s) or a jittered
+    backoff, and a 5xx or a timeout or connection error waits the backoff;
+    each retries up to `retries` times. Other statuses, and the reply of the
+    last try, are returned as they are; None after only errors.
     """
     last_error = None
 
     for attempt in range(retries + 1):
         try:
-            logger.debug(f"HTTP GET {url} (attempt {attempt + 1}/{retries + 1})")
-            response = _http_session.get(url, params=params, headers=headers, timeout=timeout)
-            if response.status_code == 200 and not _check_response_size_cap(response, max_bytes, url, 'HTTP GET'):
+            logger.debug(f"HTTP {verb} {url} (attempt {attempt + 1}/{retries + 1})")
+            response = send()
+            if response.status_code == 200 and not _check_response_size_cap(response, max_bytes, url, f'HTTP {verb}'):
                 return None
 
             if response.status_code == 200:
@@ -140,39 +133,59 @@ def http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=No
                 if attempt < retries:
                     wait_time = _backoff_delay(attempt)
                     logger.warning(
-                        f"HTTP GET server error {response.status_code}, waiting {wait_time:.1f}s before retry..."
+                        f"HTTP {verb} server error {response.status_code}, waiting {wait_time:.1f}s before retry..."
                     )
                     time.sleep(wait_time)
                     continue
                 logger.warning(
-                    f"HTTP GET server error {response.status_code} after {retries + 1} attempts - {url}"
+                    f"HTTP {verb} server error {response.status_code} after {retries + 1} attempts - {url}"
                 )
                 return response
             else:
                 # Non-retryable HTTP error (401/403/4xx/etc.)
-                logger.warning(f"HTTP GET failed: {response.status_code} - {url}")
+                logger.warning(f"HTTP {verb} failed: {response.status_code} - {url}")
                 return response
 
         except requests.exceptions.Timeout as e:
             last_error = e
-            logger.warning(f"HTTP GET timeout (attempt {attempt + 1}/{retries + 1}): {e}")
+            logger.warning(f"HTTP {verb} timeout (attempt {attempt + 1}/{retries + 1}): {e}")
             if attempt < retries:
                 time.sleep(_backoff_delay(attempt))
                 continue
         except requests.exceptions.ConnectionError as e:
             last_error = e
-            logger.warning(f"HTTP GET connection error (attempt {attempt + 1}/{retries + 1}): {e}")
+            logger.warning(f"HTTP {verb} connection error (attempt {attempt + 1}/{retries + 1}): {e}")
             if attempt < retries:
                 time.sleep(_backoff_delay(attempt))
                 continue
         except Exception as e:
-            logger.error(f"HTTP GET unexpected error: {e}")
+            logger.error(f"HTTP {verb} unexpected error: {e}")
             return None
 
     if last_error:
-        logger.error(f"HTTP GET failed after {retries + 1} attempts: {last_error}")
+        logger.error(f"HTTP {verb} failed after {retries + 1} attempts: {last_error}")
     return None
 
+
+def http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=None):
+    """
+    HTTP GET request with retry logic and exponential backoff.
+
+    Args:
+        url: The URL to request.
+        params: Optional query parameters dict.
+        headers: Optional request headers dict.
+        timeout: Request timeout in seconds (default 30).
+        retries: Number of retry attempts after the initial request (default 2).
+        max_bytes: If set, reject responses whose body exceeds this cap
+            (Pass 32.14 — applied to AI + RA API calls).
+
+    Returns:
+        requests.Response object on success, or None on total failure.
+    """
+    return _request_with_retries(
+        'GET', url, lambda: _http_session.get(url, params=params, headers=headers, timeout=timeout),
+        retries, max_bytes)
 
 def http_post(url, data=None, json_data=None, headers=None, timeout=30, retries=2, max_bytes=None):
     """
@@ -191,71 +204,10 @@ def http_post(url, data=None, json_data=None, headers=None, timeout=30, retries=
     Returns:
         requests.Response object on success, or None on total failure.
     """
-    last_error = None
-
-    for attempt in range(retries + 1):
-        try:
-            logger.debug(f"HTTP POST {url} (attempt {attempt + 1}/{retries + 1})")
-            response = _http_session.post(
-                url, data=data, json=json_data, headers=headers, timeout=timeout
-            )
-            if response.status_code == 200 and not _check_response_size_cap(response, max_bytes, url, 'HTTP POST'):
-                return None
-
-            if response.status_code == 200:
-                return response
-            elif response.status_code == 429:
-                if attempt < retries:
-                    retry_after = response.headers.get('Retry-After')
-                    if retry_after:
-                        try:
-                            wait_time = min(int(retry_after), 60)
-                        except (ValueError, TypeError):
-                            wait_time = _backoff_delay(attempt)
-                    else:
-                        wait_time = _backoff_delay(attempt)
-                    logger.warning(f"Rate limited (429), waiting {wait_time:.1f}s before retry...")
-                    time.sleep(wait_time)
-                    continue
-                else:
-                    logger.warning(f"Rate limited (429), no retries left - {url}")
-                    return response
-            elif response.status_code in _RETRYABLE_5XX:
-                # Transient server error — retry with jittered backoff (Pass 26.4)
-                if attempt < retries:
-                    wait_time = _backoff_delay(attempt)
-                    logger.warning(
-                        f"HTTP POST server error {response.status_code}, waiting {wait_time:.1f}s before retry..."
-                    )
-                    time.sleep(wait_time)
-                    continue
-                logger.warning(
-                    f"HTTP POST server error {response.status_code} after {retries + 1} attempts - {url}"
-                )
-                return response
-            else:
-                logger.warning(f"HTTP POST failed: {response.status_code} - {url}")
-                return response
-
-        except requests.exceptions.Timeout as e:
-            last_error = e
-            logger.warning(f"HTTP POST timeout (attempt {attempt + 1}/{retries + 1}): {e}")
-            if attempt < retries:
-                time.sleep(_backoff_delay(attempt))
-                continue
-        except requests.exceptions.ConnectionError as e:
-            last_error = e
-            logger.warning(f"HTTP POST connection error (attempt {attempt + 1}/{retries + 1}): {e}")
-            if attempt < retries:
-                time.sleep(_backoff_delay(attempt))
-                continue
-        except Exception as e:
-            logger.error(f"HTTP POST unexpected error: {e}")
-            return None
-
-    if last_error:
-        logger.error(f"HTTP POST failed after {retries + 1} attempts: {last_error}")
-    return None
+    return _request_with_retries(
+        'POST', url,
+        lambda: _http_session.post(url, data=data, json=json_data, headers=headers, timeout=timeout),
+        retries, max_bytes)
 
 
 _IMAGE_EXTS = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp')

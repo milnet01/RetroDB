@@ -338,7 +338,10 @@ class TestRawgScreenshotsDoNotCollide:
         # duplicate of itself, and the name stayed in games.screenshots.
         assert 'start_num = len(existing_ss) + 1' in src
         assert '_rawg_ss{start_num + i}' in src
-        assert '_skip_screenshot(filename, local_path, existing_ss, relisted)' in src
+        # The skip itself lives in the loop every source shares (PASS-59-589).
+        assert '_fetch_new_screenshots(' in src
+        assert '_skip_screenshot(filename, local_path, existing, relisted)' in slice_function(
+            read_module_source(mod), '_fetch_new_screenshots')
 
 
 class TestBatchM3uHonoursDeleteArchives:

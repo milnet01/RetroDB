@@ -64,7 +64,7 @@ from scraper.metadata_normalizer import (
     normalize_title,
     normalize_esrb_rating,
 )
-from scraper.match_scorer import MIN_TITLE_SCORE, calculate_title_match_score, canonical_title
+from scraper.match_scorer import MIN_TITLE_SCORE, calculate_title_match_score, canonical_title, result_names
 from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
 from scraper.ss_regions import own_region as game_own_region
 from scraper.scrape_rawg import platform_id as rawg_platform_id
@@ -109,7 +109,7 @@ def _pick_best_fallback(results, game_title, min_title_score=MIN_TITLE_SCORE):
             continue
         # Every regional name counts, as in calculate_ss_score: a ROM named
         # by its Japanese title matches a record that also has a US name (A08#5).
-        for name in _result_names(r):
+        for name in result_names(r):
             score = calculate_title_match_score(name, game_title)
             if score > best_score:
                 best_score, best, best_name = score, r, name
@@ -119,17 +119,6 @@ def _pick_best_fallback(results, game_title, min_title_score=MIN_TITLE_SCORE):
             return None
         logger.info(f"  Best fallback match: '{best_name}' (title_score={best_score})")
     return best
-
-
-def _result_names(result):
-    """Every name a search result goes by: its own, or each regional name of
-    a raw ScreenScraper record ('noms')."""
-    name = result.get('name', result.get('game_title', ''))
-    if name or 'noms' not in result:
-        return [name]
-    names = [item['text'] for item in result.get('noms') or []
-             if isinstance(item, dict) and item.get('text')]
-    return names or ['']
 
 
 def _pick_best_secondary(candidates, target_title, min_title_score=100):
@@ -938,17 +927,7 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
             filename = os.path.basename(rom_path)
             filename_no_ext = os.path.splitext(filename)[0]
 
-            # Clean up filename for searching
-            # Remove region tags
-            search_title = re.sub(r'\s*\((?:USA|Europe|Japan|World|En|Fr|De|Es|It|U|E|J|W)\)', '', filename_no_ext, flags=re.IGNORECASE)
-            # Remove disc indicators
-            search_title = re.sub(r'\s*\(Disc\s*\d+(?:\s*of\s*\d+)?\)', '', search_title, flags=re.IGNORECASE)
-            # Remove version tags
-            search_title = re.sub(r'\s*\(Rev\s*\d*[A-Z]?\)', '', search_title, flags=re.IGNORECASE)
-            search_title = re.sub(r'\s*\(v\d+\.?\d*\)', '', search_title, flags=re.IGNORECASE)
-            # Convert ' - ' back to ': ' for proper title matching
-            search_title = re.sub(r' - (?=[A-Z])', ': ', search_title)
-            search_title = search_title.strip()
+            search_title = _search_title_from_filename(filename_no_ext)
 
             game_title = search_title if search_title else game.get('title', '')
             logger.info(f"Using ROM filename-derived title for fallback search: '{game_title}' (from: {filename})")
@@ -1163,6 +1142,52 @@ def _fetch_mobygames(lookup):
     return record
 
 
+def _single_media_dirs():
+    """Field -> folder for the one-file media columns whose references are
+    checked against disk before a scrape (screenshots and video are checked
+    separately)."""
+    return {
+        'boxart': os.path.join(IMAGE_PATH, 'boxart'),
+        'boxart_3d': os.path.join(IMAGE_PATH, 'boxart_3d'),
+        'fanart': os.path.join(IMAGE_PATH, 'fanart'),
+        'game_logo': os.path.join(IMAGE_PATH, 'game_logos'),
+        'boxart_back': os.path.join(IMAGE_PATH, 'boxart_back'),
+        'manual': os.path.join(IMAGE_PATH, 'manuals'),
+    }
+
+
+def _clear_stale_media(conn, c, db_game_id, stale, own_clears, message):
+    """NULL the games columns whose file is gone; `stale` is [(field,
+    filename seen missing)]. The WHERE keeps the filename seen so a concurrent
+    upload that replaced the value is not wiped and its file orphaned
+    (Pass 40.15). Fields cleared here go into `own_clears`. `message` is the
+    log line, with {n} and {fields}."""
+    for field, stale_filename in stale:
+        c.execute(
+            f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
+            (db_game_id, stale_filename),
+        )
+        if c.rowcount:
+            own_clears[field] = None
+    conn.commit()
+    logger.info(message.format(n=len(stale), fields=[f for f, _ in stale]))
+
+
+def _search_title_from_filename(name_without_ext):
+    """The title to search other sources for, from a ROM file name: its tags
+    stripped as the matcher strips them (strip_title_noise), and ' - ' turned
+    back into ': ' for proper title matching."""
+    from scraper.title_normalizer import strip_title_noise
+    return re.sub(r' - (?=[A-Z])', ': ', strip_title_noise(name_without_ext)).strip()
+
+
+def _ss_credentials(keys):
+    """ScreenScraper's (username, password, devid, devpassword) from the saved
+    API keys, each '' when not set."""
+    return (keys.get('screenscraper_username', ''), keys.get('screenscraper_password', ''),
+            keys.get('screenscraper_devid', ''), keys.get('screenscraper_devpassword', ''))
+
+
 def _ss_record_by_id(ss_id, keys):
     """ScreenScraper's whole record for "gameid:systemid": the one kept from the
     search when it is still cached, else asked for by id, so a pick is never
@@ -1176,10 +1201,7 @@ def _ss_record_by_id(ss_id, keys):
         logger.info(f"Using cached ScreenScraper result (ID: {ss_id})")
         return cached
     logger.info(f"ScreenScraper cache miss for {ss_id}: fetching by id")
-    return get_game_by_id(
-        game_id, keys.get('screenscraper_username', ''), keys.get('screenscraper_password', ''),
-        keys.get('screenscraper_devid', ''), keys.get('screenscraper_devpassword', ''),
-        system_id=system_id)
+    return get_game_by_id(game_id, *_ss_credentials(keys), system_id=system_id)
 
 
 # ScreenScraper found no PS3 game by serial in a trial, 2026-11-02 (PASS-59-217).
@@ -1200,11 +1222,7 @@ def _ss_record_by_file(lookup, keys):
             serial = disc_ids({'id': lookup['game_id'], 'rom_path': rom_path,
                                'system_folder': folder})[0]
     try:
-        return identify_by_file(rom_path, folder, serial or None,
-                                keys.get('screenscraper_username', ''),
-                                keys.get('screenscraper_password', ''),
-                                keys.get('screenscraper_devid', ''),
-                                keys.get('screenscraper_devpassword', ''))
+        return identify_by_file(rom_path, folder, serial or None, *_ss_credentials(keys))
     except Exception as e:
         logger.warning(f"ScreenScraper file lookup failed for game {lookup['game_id']}: {e}")
         return None
@@ -1212,8 +1230,7 @@ def _ss_record_by_file(lookup, keys):
 
 def _fetch_screenscraper(lookup):
     keys = lookup['api_keys']
-    ss_username = keys.get('screenscraper_username', '')
-    ss_password = keys.get('screenscraper_password', '')
+    ss_username, ss_password, ss_devid, ss_devpassword = _ss_credentials(keys)
     if not ss_username or not ss_password:
         logger.info("ScreenScraper fallback skipped: missing credentials")
         return None
@@ -1236,11 +1253,7 @@ def _fetch_screenscraper(lookup):
     if not get_system_id(folder):
         logger.warning(f"ScreenScraper fallback: no system ID found for {folder}")
         return None
-    ss_results = search_game(
-        game_title, folder,
-        ss_username, ss_password,
-        keys.get('screenscraper_devid', ''), keys.get('screenscraper_devpassword', '')
-    )
+    ss_results = search_game(game_title, folder, ss_username, ss_password, ss_devid, ss_devpassword)
     if not ss_results:
         logger.info(f"ScreenScraper fallback: no results found for '{game_title}'")
         return None
@@ -1424,17 +1437,6 @@ def _run_ai_fallback(metadata, result, sources_data, db_game_id, lookup,
     else:
         logger.info(f"AI fallback: no results for '{game_title}'")
 
-def _media_ref_dirs():
-    """The folder each single-file media column keeps its files in."""
-    return {
-        'boxart': os.path.join(IMAGE_PATH, 'boxart'),
-        'boxart_3d': os.path.join(IMAGE_PATH, 'boxart_3d'),
-        'fanart': os.path.join(IMAGE_PATH, 'fanart'),
-        'game_logo': os.path.join(IMAGE_PATH, 'game_logos'),
-        'boxart_back': os.path.join(IMAGE_PATH, 'boxart_back'),
-        'manual': os.path.join(IMAGE_PATH, 'manuals'),
-    }
-
 
 def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
     """Fill mode: drop every media reference in `metadata` whose file is gone.
@@ -1445,7 +1447,7 @@ def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
     """
     # Validate media files exist on disk — clear stale DB references
     # so scrapers can re-download missing files
-    _media_dirs = _media_ref_dirs()
+    _media_dirs = _single_media_dirs()
     # Pass 40.15 — capture the (field, stale_filename) we observed at
     # stat time so the UPDATE only NULLs the cell when it still holds
     # that exact value.  Otherwise a concurrent upload between stat
@@ -1502,19 +1504,8 @@ def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
     # the new reference gets NULL'd and the just-uploaded file becomes
     # an orphan that the next media-cleanup sweep will delete.
     if stale_media:
-        for field, stale_filename in stale_media:
-            c.execute(
-                f"UPDATE games SET {field} = NULL "
-                f"WHERE id = ? AND {field} = ?",
-                (db_game_id, stale_filename),
-            )
-            if c.rowcount:
-                own_clears[field] = None
-        conn.commit()
-        logger.info(
-            f"Cleared {len(stale_media)} stale media reference(s) from DB: "
-            f"{[f for f, _ in stale_media]}"
-        )
+        _clear_stale_media(conn, c, db_game_id, stale_media, own_clears,
+                           'Cleared {n} stale media reference(s) from DB: {fields}')
 
 
 def _clear_stale_media_refs_for_overwrite(c, conn, db_game_id, game, metadata,
@@ -1529,7 +1520,7 @@ def _clear_stale_media_refs_for_overwrite(c, conn, db_game_id, game, metadata,
     # restore a stale reference to a deleted file whenever no source
     # supplies replacement media. Mirrors the fill-path stale-clear above
     # but reads from the DB row (`game`) since metadata is empty here.
-    _media_dirs = _media_ref_dirs()
+    _media_dirs = _single_media_dirs()
     _force_stale = []  # list of (field, stale_filename)
     # Pass 54.1 — same mass-missing guard as the fill-path above: only
     # treat a missing file as a clearable stale ref when its media dir
@@ -1555,18 +1546,8 @@ def _clear_stale_media_refs_for_overwrite(c, conn, db_game_id, game, metadata,
                 and not any(os.path.exists(os.path.join(ss_dir, s)) for s in ss_list)):
             _force_stale.append(('screenshots', ss_value))
     if _force_stale:
-        for field, stale_filename in _force_stale:
-            c.execute(
-                f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
-                (db_game_id, stale_filename),
-            )
-            if c.rowcount:
-                own_clears[field] = None
-        conn.commit()
-        logger.info(
-            f"Force mode: cleared {len(_force_stale)} stale media reference(s): "
-            f"{[f for f, _ in _force_stale]}"
-        )
+        _clear_stale_media(conn, c, db_game_id, _force_stale, own_clears,
+                           'Force mode: cleared {n} stale media reference(s): {fields}')
     if keep_media:
         _seed_kept_media(metadata, game, {f for f, _ in _force_stale})
 

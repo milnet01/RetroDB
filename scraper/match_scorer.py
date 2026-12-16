@@ -255,18 +255,35 @@ def calculate_title_match_score(result_title, search_title):
     return score
 
 
+def result_names(result):
+    """Every name a search result goes by, for scoring (PASS-59-589).
+
+    A parsed record gives its own name and each alternate title. A raw
+    ScreenScraper record with no name of its own gives each regional name
+    ('noms'). A ROM may carry its Japanese title while the result's main name
+    follows the user's preferred region, so every name counts.
+    """
+    name = result.get('name', result.get('game_title', ''))
+    if name or 'noms' not in result:
+        names = [name]
+    else:
+        names = [item['text'] for item in result.get('noms') or []
+                 if isinstance(item, dict) and item.get('text')] or ['']
+    names += [a.get('title', '') for a in result.get('alternate_titles') or []]
+    return names
+
+
+def _listing_bonus(result, date_key='release_date'):
+    """The bonus every source's scorer adds: +10 when the result has a release
+    date (under `date_key`), +150 when it matched the game's platform."""
+    return (10 if result.get(date_key) else 0) + (150 if result.get('platform_match') else 0)
+
+
 def calculate_ss_score(result, search_title):
     """ScreenScraper relevance score. Mutates result['title_score']."""
-    # Every regional name counts: a ROM may carry its Japanese title while the
-    # result's main name follows the user's preferred region.
-    names = [result.get('name', '')]
-    names += [a.get('title', '') for a in result.get('alternate_titles') or []]
-    score = max(calculate_title_match_score(n, search_title) for n in names)
+    score = max(calculate_title_match_score(n, search_title) for n in result_names(result))
     result['title_score'] = score
-    if result.get('release_date'):
-        score += 10
-    if result.get('platform_match'):
-        score += 150
+    score += _listing_bonus(result)
     return score + region_bonus(result.get('region'))
 
 
@@ -274,10 +291,7 @@ def calculate_tgdb_score(result, search_title):
     """TheGamesDB relevance score. Mutates result['title_score']."""
     score = calculate_title_match_score(result.get('name', ''), search_title)
     result['title_score'] = score
-    if result.get('release_date'):
-        score += 10
-    if result.get('platform_match'):
-        score += 150
+    score += _listing_bonus(result)
     return score + region_bonus(result.get('region'))
 
 
@@ -285,10 +299,7 @@ def calculate_igdb_score(result, search_title):
     """IGDB relevance score. Mutates result['title_score']."""
     score = calculate_title_match_score(result.get('name', ''), search_title)
     result['title_score'] = score
-    if result.get('first_release_date'):
-        score += 10
-    if result.get('platform_match'):
-        score += 150
+    score += _listing_bonus(result, 'first_release_date')
     return score
 
 
@@ -296,11 +307,7 @@ def calculate_rawg_score(result, search_title):
     """RAWG relevance score. Mutates result['title_score']."""
     title_score = calculate_title_match_score(result.get('name', ''), search_title)
     result['title_score'] = title_score
-    score = title_score
-    if result.get('release_date'):
-        score += 10
-    if result.get('platform_match'):
-        score += 150
+    score = title_score + _listing_bonus(result)
     logger.info(
         f"RAWG Score for '{result.get('name', '')}': title={title_score}, "
         f"platform_match={result.get('platform_match')}, total={score}"
@@ -313,11 +320,7 @@ def calculate_mobygames_score(result, search_title):
     Its title search matches part of a name, so the title score decides."""
     title_score = calculate_title_match_score(result.get('name', ''), search_title)
     result['title_score'] = title_score
-    score = title_score
-    if result.get('release_date'):
-        score += 10
-    if result.get('platform_match'):
-        score += 150
+    score = title_score + _listing_bonus(result)
     logger.info(
         f"MobyGames Score for '{result.get('name', '')}': title={title_score}, "
         f"platform_match={result.get('platform_match')}, total={score}"
