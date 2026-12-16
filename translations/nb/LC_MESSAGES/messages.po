@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 19:43+0200\n"
+"POT-Creation-Date: 2026-12-16 20:38+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nb\n"
@@ -620,17 +620,17 @@ msgstr "En bonusplate kobles til ett hovedspill, bare ett nivå"
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1442
 #: routes/games.py:1490 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
-#: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:645
-#: routes/scraper.py:666 routes/settings.py:326 routes/settings.py:353
-#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
-#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
-#: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
-#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
-#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
-#: routes/trophies.py:1895 routes/xbox_achievements.py:159
-#: services/api_helpers.py:46
+#: routes/scrape_logs.py:106 routes/scrape_logs.py:211
+#: routes/scrape_logs.py:223 routes/scrape_logs.py:255 routes/scraper.py:233
+#: routes/scraper.py:645 routes/scraper.py:666 routes/settings.py:326
+#: routes/settings.py:353 routes/settings.py:458 routes/settings.py:543
+#: routes/settings.py:576 routes/settings.py:619 routes/settings.py:633
+#: routes/settings.py:662 routes/steam_achievements.py:143
+#: routes/systems.py:165 routes/systems.py:366 routes/trophies.py:229
+#: routes/trophies.py:634 routes/trophies.py:832 routes/trophies.py:880
+#: routes/trophies.py:1683 routes/trophies.py:1713 routes/trophies.py:1758
+#: routes/trophies.py:1800 routes/trophies.py:1867
+#: routes/xbox_achievements.py:159 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "En intern feil oppstod"
 
@@ -972,7 +972,7 @@ msgstr "Ingen felt å oppdatere"
 
 #: routes/games.py:1231 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1977 templates/game_imports.html:622
+#: routes/trophies.py:1949 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "Ingen spill valgt"
@@ -1029,8 +1029,8 @@ msgstr "AI-skrapemodulen er ikke tilgjengelig"
 msgid "No filename provided"
 msgstr "Ingen filnavn angitt"
 
-#: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
+#: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:40
+#: routes/settings.py:362
 msgid "Invalid filename"
 msgstr "Ugyldig filnavn"
 
@@ -1204,92 +1204,92 @@ msgstr ""
 msgid "Next disk inserted"
 msgstr "Neste disk satt inn"
 
-#: routes/maintenance.py:93
+#: routes/maintenance.py:105
 #, python-format
 msgid "Could not finish scanning: %(folders)s"
 msgstr "Kunne ikke fullføre skanningen: %(folders)s"
 
-#: routes/maintenance.py:315
+#: routes/maintenance.py:327
 msgid "Unknown image type"
 msgstr "Ukjent bildetype"
 
-#: routes/maintenance.py:528
+#: routes/maintenance.py:537
 msgid "Add your ScreenScraper account in Settings first."
 msgstr "Legg først til ScreenScraper-kontoen din i Innstillinger."
 
-#: routes/maintenance.py:529
+#: routes/maintenance.py:538
 msgid "This fix is already running."
 msgstr "Denne reparasjonen kjører allerede."
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "USA"
 msgstr "USA"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "Europe"
 msgstr "Europa"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "Japan"
 msgstr "Japan"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "World"
 msgstr "Verden"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "United Kingdom"
 msgstr "Storbritannia"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "France"
 msgstr "Frankrike"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "Germany"
 msgstr "Tyskland"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Spain"
 msgstr "Spania"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Italy"
 msgstr "Italia"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Australia"
 msgstr "Australia"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Brazil"
 msgstr "Brasil"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Korea"
 msgstr "Korea"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "China"
 msgstr "Kina"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Asia"
 msgstr "Asia"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:587
 msgid "Any region"
 msgstr "Hvilken som helst region"
 
-#: routes/maintenance.py:586
+#: routes/maintenance.py:595
 msgid "Box"
 msgstr "Eske"
 
-#: routes/maintenance.py:586
+#: routes/maintenance.py:595
 msgid "3D box"
 msgstr "3D-eske"
 
-#: routes/maintenance.py:586 templates/_modals/boxart_zoom_modal.html:20
+#: routes/maintenance.py:595 templates/_modals/boxart_zoom_modal.html:20
 #: templates/_modals/manual_reader_modal.html:9 templates/analytics.html:543
 #: templates/analytics.html:2579 templates/game_detail.html:125
 msgid "Manual"
@@ -1550,20 +1550,19 @@ msgstr ""
 "Dette spillet har endret seg siden skanningen, så det nye navnet ville "
 "vært %(name)s. Skann på nytt, og gi det nytt navn etterpå."
 
-#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
-#: routes/scrape_logs.py:177 routes/scrape_logs.py:235
+#: routes/scrape_logs.py:42
 msgid "Invalid log file"
 msgstr "Ugyldig loggfil"
 
-#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+#: routes/scrape_logs.py:125 routes/scrape_logs.py:171
 msgid "The log file could not be read"
 msgstr "Loggfilen kunne ikke leses"
 
-#: routes/scrape_logs.py:110 routes/tools.py:607
+#: routes/scrape_logs.py:127 routes/tools.py:607
 msgid "File not found"
 msgstr "Filen ble ikke funnet"
 
-#: routes/scrape_logs.py:117
+#: routes/scrape_logs.py:134
 #, python-format
 msgid ""
 "[Only the end of this %(size)s MB log is shown. Download it for the whole"
@@ -1572,8 +1571,8 @@ msgstr ""
 "[Bare slutten av denne loggen på %(size)s MB vises. Last den ned for å få"
 " hele filen.]"
 
-#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
-#: routes/scrape_logs.py:241
+#: routes/scrape_logs.py:173 routes/scrape_logs.py:195
+#: routes/scrape_logs.py:250
 msgid "Log file not found"
 msgstr "Loggfilen ble ikke funnet"
 
@@ -1896,7 +1895,7 @@ msgstr "Dette systemet har ingen kontroll av skjermbilder"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Behold minst én kopi av hvert skjermbilde. Ingenting ble slettet."
 
-#: routes/trophies.py:143 routes/trophies.py:1840
+#: routes/trophies.py:143 routes/trophies.py:1812
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "PSNAWP-biblioteket er ikke installert. Kjør: pip install psnawp"
 
@@ -1939,7 +1938,7 @@ msgstr "RPCS3_TROPHY_PATH er ikke konfigurert"
 msgid "Trophy path not found: %(path)s"
 msgstr "Trofésti ikke funnet: %(path)s"
 
-#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1783
 msgid "PSN game not found"
 msgstr "PSN-spillet ble ikke funnet"
 
@@ -1967,27 +1966,27 @@ msgstr ""
 msgid "Game not found on PSN"
 msgstr "Spillet ble ikke funnet på PSN"
 
-#: routes/trophies.py:1695 routes/trophies.py:1774
+#: routes/trophies.py:1695
 msgid "Missing npwr_id"
 msgstr "Mangler npwr_id"
 
-#: routes/trophies.py:1799
+#: routes/trophies.py:1771
 msgid "Missing npwr_id or group_id"
 msgstr "Mangler npwr_id eller group_id"
 
-#: routes/trophies.py:1802
+#: routes/trophies.py:1774
 msgid "Name cannot be empty"
 msgstr "Navnet kan ikke være tomt"
 
-#: routes/trophies.py:1927 routes/trophies.py:1939
+#: routes/trophies.py:1899 routes/trophies.py:1911
 msgid "No NPSSO token provided"
 msgstr "Ingen NPSSO-token angitt"
 
-#: routes/trophies.py:1959
+#: routes/trophies.py:1931
 msgid "Could not connect to PSN"
 msgstr "Kunne ikke koble til PSN"
 
-#: routes/trophies.py:1986
+#: routes/trophies.py:1958
 msgid "PSN NPSSO not configured"
 msgstr "PSN NPSSO er ikke konfigurert"
 

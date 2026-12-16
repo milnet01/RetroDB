@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 19:43+0200\n"
+"POT-Creation-Date: 2026-12-16 20:38+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -609,17 +609,17 @@ msgstr "额外光盘只能关联到一个主游戏，仅限一级"
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1442
 #: routes/games.py:1490 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
-#: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:645
-#: routes/scraper.py:666 routes/settings.py:326 routes/settings.py:353
-#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
-#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
-#: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
-#: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
-#: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
-#: routes/trophies.py:1758 routes/trophies.py:1786 routes/trophies.py:1828
-#: routes/trophies.py:1895 routes/xbox_achievements.py:159
-#: services/api_helpers.py:46
+#: routes/scrape_logs.py:106 routes/scrape_logs.py:211
+#: routes/scrape_logs.py:223 routes/scrape_logs.py:255 routes/scraper.py:233
+#: routes/scraper.py:645 routes/scraper.py:666 routes/settings.py:326
+#: routes/settings.py:353 routes/settings.py:458 routes/settings.py:543
+#: routes/settings.py:576 routes/settings.py:619 routes/settings.py:633
+#: routes/settings.py:662 routes/steam_achievements.py:143
+#: routes/systems.py:165 routes/systems.py:366 routes/trophies.py:229
+#: routes/trophies.py:634 routes/trophies.py:832 routes/trophies.py:880
+#: routes/trophies.py:1683 routes/trophies.py:1713 routes/trophies.py:1758
+#: routes/trophies.py:1800 routes/trophies.py:1867
+#: routes/xbox_achievements.py:159 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "发生内部错误"
 
@@ -949,7 +949,7 @@ msgstr "没有可更新的字段"
 
 #: routes/games.py:1231 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1977 templates/game_imports.html:622
+#: routes/trophies.py:1949 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "未选择任何游戏"
@@ -1004,8 +1004,8 @@ msgstr "AI 抓取模块不可用"
 msgid "No filename provided"
 msgstr "未提供文件名"
 
-#: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
+#: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:40
+#: routes/settings.py:362
 msgid "Invalid filename"
 msgstr "无效的文件名"
 
@@ -1174,92 +1174,92 @@ msgstr ""
 msgid "Next disk inserted"
 msgstr "已插入下一张光盘"
 
-#: routes/maintenance.py:93
+#: routes/maintenance.py:105
 #, python-format
 msgid "Could not finish scanning: %(folders)s"
 msgstr "无法完成扫描：%(folders)s"
 
-#: routes/maintenance.py:315
+#: routes/maintenance.py:327
 msgid "Unknown image type"
 msgstr "未知的图片类型"
 
-#: routes/maintenance.py:528
+#: routes/maintenance.py:537
 msgid "Add your ScreenScraper account in Settings first."
 msgstr "请先在设置中添加你的 ScreenScraper 账户。"
 
-#: routes/maintenance.py:529
+#: routes/maintenance.py:538
 msgid "This fix is already running."
 msgstr "此修复已在运行。"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "USA"
 msgstr "美国"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "Europe"
 msgstr "欧洲"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "Japan"
 msgstr "日本"
 
-#: routes/maintenance.py:574
+#: routes/maintenance.py:583
 msgid "World"
 msgstr "全球"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "United Kingdom"
 msgstr "英国"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "France"
 msgstr "法国"
 
-#: routes/maintenance.py:575
+#: routes/maintenance.py:584
 msgid "Germany"
 msgstr "德国"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Spain"
 msgstr "西班牙"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Italy"
 msgstr "意大利"
 
-#: routes/maintenance.py:576
+#: routes/maintenance.py:585
 msgid "Australia"
 msgstr "澳大利亚"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Brazil"
 msgstr "巴西"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Korea"
 msgstr "韩国"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "China"
 msgstr "中国"
 
-#: routes/maintenance.py:577
+#: routes/maintenance.py:586
 msgid "Asia"
 msgstr "亚洲"
 
-#: routes/maintenance.py:578
+#: routes/maintenance.py:587
 msgid "Any region"
 msgstr "任意地区"
 
-#: routes/maintenance.py:586
+#: routes/maintenance.py:595
 msgid "Box"
 msgstr "盒子"
 
-#: routes/maintenance.py:586
+#: routes/maintenance.py:595
 msgid "3D box"
 msgstr "3D 盒子"
 
-#: routes/maintenance.py:586 templates/_modals/boxart_zoom_modal.html:20
+#: routes/maintenance.py:595 templates/_modals/boxart_zoom_modal.html:20
 #: templates/_modals/manual_reader_modal.html:9 templates/analytics.html:543
 #: templates/analytics.html:2579 templates/game_detail.html:125
 msgid "Manual"
@@ -1508,28 +1508,27 @@ msgid ""
 " again, then rename."
 msgstr "该游戏在扫描之后发生了变化,因此新名称将是 %(name)s。请重新扫描,然后再重命名。"
 
-#: routes/scrape_logs.py:102 routes/scrape_logs.py:148
-#: routes/scrape_logs.py:177 routes/scrape_logs.py:235
+#: routes/scrape_logs.py:42
 msgid "Invalid log file"
 msgstr "日志文件无效"
 
-#: routes/scrape_logs.py:108 routes/scrape_logs.py:156
+#: routes/scrape_logs.py:125 routes/scrape_logs.py:171
 msgid "The log file could not be read"
 msgstr "无法读取日志文件"
 
-#: routes/scrape_logs.py:110 routes/tools.py:607
+#: routes/scrape_logs.py:127 routes/tools.py:607
 msgid "File not found"
 msgstr "未找到文件"
 
-#: routes/scrape_logs.py:117
+#: routes/scrape_logs.py:134
 #, python-format
 msgid ""
 "[Only the end of this %(size)s MB log is shown. Download it for the whole"
 " file.]"
 msgstr "[仅显示此 %(size)s MB 日志的末尾部分。下载可获取完整文件。]"
 
-#: routes/scrape_logs.py:158 routes/scrape_logs.py:182
-#: routes/scrape_logs.py:241
+#: routes/scrape_logs.py:173 routes/scrape_logs.py:195
+#: routes/scrape_logs.py:250
 msgid "Log file not found"
 msgstr "未找到日志文件"
 
@@ -1840,7 +1839,7 @@ msgstr "此系统没有截图检查"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每张截图至少要保留一份。没有任何内容被删除。"
 
-#: routes/trophies.py:143 routes/trophies.py:1840
+#: routes/trophies.py:143 routes/trophies.py:1812
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "未安装 PSNAWP 库。请运行：pip install psnawp"
 
@@ -1883,7 +1882,7 @@ msgstr "未配置 RPCS3_TROPHY_PATH"
 msgid "Trophy path not found: %(path)s"
 msgstr "未找到奖杯路径：%(path)s"
 
-#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1811
+#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1783
 msgid "PSN game not found"
 msgstr "未找到 PSN 游戏"
 
@@ -1909,27 +1908,27 @@ msgstr "奖杯数量已更新，但无法从 PlayStation 获取奖杯列表。�
 msgid "Game not found on PSN"
 msgstr "在 PSN 上未找到该游戏"
 
-#: routes/trophies.py:1695 routes/trophies.py:1774
+#: routes/trophies.py:1695
 msgid "Missing npwr_id"
 msgstr "缺少 npwr_id"
 
-#: routes/trophies.py:1799
+#: routes/trophies.py:1771
 msgid "Missing npwr_id or group_id"
 msgstr "缺少 npwr_id 或 group_id"
 
-#: routes/trophies.py:1802
+#: routes/trophies.py:1774
 msgid "Name cannot be empty"
 msgstr "名称不能为空"
 
-#: routes/trophies.py:1927 routes/trophies.py:1939
+#: routes/trophies.py:1899 routes/trophies.py:1911
 msgid "No NPSSO token provided"
 msgstr "未提供 NPSSO 令牌"
 
-#: routes/trophies.py:1959
+#: routes/trophies.py:1931
 msgid "Could not connect to PSN"
 msgstr "无法连接到 PSN"
 
-#: routes/trophies.py:1986
+#: routes/trophies.py:1958
 msgid "PSN NPSSO not configured"
 msgstr "未配置 PSN NPSSO"
 
