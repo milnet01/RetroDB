@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from services.disc_files import _inside
+from services.disc_files import _inside, _playlist_entries, _read, track_names
 
 logger = logging.getLogger(__name__)
 
@@ -66,12 +66,14 @@ def _image_reader(path: Path, mode_hint: Optional[str] = None) -> SectorReader:
 
 
 def _cue_reader(cue: Path) -> Optional[SectorReader]:
-    text = cue.read_text(errors='replace')
-    file_m = re.search(r'^\s*FILE\s+"?(.+?)"?\s+BINARY', text, re.IGNORECASE | re.MULTILINE)
-    track_m = re.search(r'^\s*TRACK\s+\d+\s+MODE([12])/(\d+)', text, re.IGNORECASE | re.MULTILINE)
-    if not file_m or not track_m:
+    # The sheet is read and its FILE line parsed by disc_files, as the ROM
+    # tools do (a name that is not UTF-8 keeps its bytes and still opens).
+    text = _read(str(cue))
+    names = track_names(text, '.cue') if text is not None else []
+    track_m = re.search(r'^\s*TRACK\s+\d+\s+MODE([12])/(\d+)', text or '', re.IGNORECASE | re.MULTILINE)
+    if not names or not track_m:
         return None
-    data = cue.parent / file_m.group(1)
+    data = cue.parent / names[0]
     # Keep to the cue's own folder and to regular files, as
     # disc_files.sheet_tracks does: a ../ or absolute name must not open
     # another file, and a named pipe would block the scan.
@@ -265,12 +267,11 @@ def _read_disc_ids(rom_path, system_folder: str) -> tuple:
             return (_ps3_folder_id(path) or ps3_id_from_name(path.name)), None
         ext = path.suffix.lower()
         if ext == '.m3u':
-            first = next((ln.strip() for ln in path.read_text(errors='replace').splitlines()
-                          if ln.strip() and not ln.startswith('#')), '')
+            first = next((disc for _line, disc in _playlist_entries(str(path))), '')
             # A playlist's disc stays inside its folder, as a cue's FILE does.
-            if not first or not _inside(str(path.parent / first), str(path.parent)):
+            if not first or not _inside(first, str(path.parent)):
                 return '', None
-            return read_disc_ids(path.parent / first, system_folder)
+            return read_disc_ids(Path(first), system_folder)
         if ext == '.chd':
             reader = _chd_reader(path)
         elif ext == '.cue':

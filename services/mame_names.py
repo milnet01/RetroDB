@@ -15,8 +15,8 @@ from datetime import datetime
 import defusedxml.ElementTree as ET
 
 from scraper.metadata_normalizer import alt_title_entry, merge_alt_titles
-from scraper.scan_roms import clean_title
-from services.game_utils import ARCADE_SET_FOLDERS, generate_sort_title
+from services.game_utils import (ARCADE_SET_FOLDERS, derive_title_from_filename,
+                                 generate_sort_title)
 
 BIOS = 'BIOS'
 SOURCE = 'mame_list'
@@ -125,7 +125,7 @@ def changes_for(row, machine, category):
     title = row['title'] or ''
     description = machine.get('description')
     if (description and not row['title_locked'] and description != title
-            and title.lower() in (stem.lower(), clean_title(filename).lower())):
+            and title.lower() in (stem.lower(), derive_title_from_filename(filename).lower())):
         alts = merge_alt_titles(row['alternate_titles'],
                                 [alt_title_entry(stem, source='mame')],
                                 primary_title=description)

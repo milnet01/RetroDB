@@ -6,7 +6,6 @@
 
 import os
 import logging
-import re
 import sys
 from datetime import datetime, timezone
 
@@ -16,8 +15,8 @@ import config
 import settings_manager
 from services.system_catalog import SYSTEM_NAME_MAP
 from scraper.base_scraper import get_scraper_conn
-from services.rom_scanner import RomPathNotConfigured
-from services.game_utils import find_image_file
+from services.rom_scanner import RomPathNotConfigured, parse_systeminfo
+from services.game_utils import derive_title_from_filename, find_image_file
 
 logger = logging.getLogger(__name__)
 
@@ -25,73 +24,58 @@ logger = logging.getLogger(__name__)
 # HELPER FUNCTIONS
 # =============================================================================
 
-def parse_systeminfo(system_path):
-    """Parse ES-DE systeminfo.txt for supported extensions"""
-    info_file = os.path.join(system_path, 'systeminfo.txt')
-    extensions = set()
-    
-    if not os.path.exists(info_file):
-        return extensions
-    
-    current_key = None
-    
-    try:
-        with open(info_file, 'r', encoding='utf-8', errors='ignore') as f:
-            for line in f:
-                line = line.strip()
-                
-                if not line:
-                    current_key = None
-                    continue
-                
-                if line.endswith(':'):
-                    current_key = line[:-1].strip().lower()
-                    continue
-                
-                if current_key == 'supported file extensions':
-                    for ext in line.split():
-                        if ext.startswith('.'):
-                            extensions.add(ext.lower())
-    except Exception as e:
-        logger.error(f"Error parsing systeminfo.txt: {e}")
-    
-    return extensions
+def _rom_entries(system_path, is_ps3, extensions):
+    """(path, file name) of each ROM in one system folder, in directory order.
+
+    PS3 keeps .PS3 game folders and .iso files, whatever systeminfo.txt
+    lists; every other system keeps the regular files whose extension it
+    lists. Hidden entries and systeminfo.txt itself are never ROMs. A PS3
+    folder that cannot be listed is logged and gives none; any other listing
+    error reaches the caller, which records the system as failed.
+    """
+    if is_ps3:
+        try:
+            names = os.listdir(system_path)
+        except OSError as e:
+            logger.error(f"Cannot read PS3 directory: {e}")
+            return
+    else:
+        names = os.listdir(system_path)
+
+    for name in names:
+        path = os.path.join(system_path, name)
+        if name.startswith('.') or name == 'systeminfo.txt':
+            continue
+        if is_ps3:
+            wanted = ((os.path.isdir(path) and name.upper().endswith('.PS3'))
+                      or (os.path.isfile(path) and name.lower().endswith('.iso')))
+        else:
+            wanted = (os.path.isfile(path)
+                      and os.path.splitext(name)[1].lower() in extensions)
+        if wanted:
+            yield path, name
 
 
-_TITLE_TAG = re.compile(
-    r'\((?:USA|Europe|Japan|World|En|Fr|De|Es|It|U|E|J|W'
-    r'|Demo|Proto|Beta|Sample|Unl|Hack|PD|Pirate)\)'
-    r'|\[!\]'
-    r'|\(Rev(?![a-z])'               # (Rev A), (Rev 1) — not (Revenge)
-    r'|\(v\d'                        # (v1.1) — not (vol. 2)
-    r'|\[[bhaoptf](?:\d|\])')         # [b1], [h1C], [a] — not [hyper]
+def _add_game(c, system_id, path, name):
+    """Insert one ROM that is not in the library yet; True when it was added.
 
-
-def clean_title(filename):
-    """Convert ROM filename into a clean title"""
-    name = os.path.splitext(filename)[0]
-    
-    # Cut at the first tag. PASS-59-616 — a tag start ("(v", "[h") counts
-    # only as a whole tag, so "Game (vol. 2)" and "Space [hyper]" keep theirs.
-    cut = _TITLE_TAG.search(name)
-    if cut:
-        name = name[:cut.start()]
-    
-    # Clean up remaining artifacts
-    name = name.replace('_', ' ')
-    name = name.replace('  ', ' ')
-    
-    # Normalize colon formatting: " : " -> ": " and " :" -> ":"
-    name = name.replace(' : ', ': ')
-    name = name.replace(' :', ':')
-    
-    # Convert ' - ' to ': ' for subtitle separation (common ROM naming convention)
-    # Only convert if followed by uppercase letter (indicates subtitle)
-    name = re.sub(r' - (?=[A-Z])', ': ', name)
-    
-    name = name.strip()
-    
-    return name
+    The title comes from the file name through derive_title_from_filename,
+    the one title rule (PASS-59-106). The INSERT OR IGNORE and the rowcount
+    check cover another scan adding the same rom_path since the SELECT
+    (rom_path is UNIQUE).
+    """
+    c.execute("SELECT id FROM games WHERE rom_path = ?", (path,))
+    if c.fetchone():
+        return False
+    title = derive_title_from_filename(name)
+    c.execute("""
+        INSERT OR IGNORE INTO games (system_id, title, rom_path, scraped, created_at)
+        VALUES (?, ?, ?, 0, ?)
+    """, (system_id, title, path, datetime.now(timezone.utc).isoformat()))
+    if c.rowcount == 0:
+        return False
+    logger.debug(f"Added game: {title}")
+    return True
 
 
 # =============================================================================
@@ -185,8 +169,13 @@ def scan_roms(failed=None):
         # consoles it finished; the next one adds the rest.
         conn.commit()
         
-        # Get supported extensions from systeminfo.txt
-        extensions = parse_systeminfo(system_path)
+        # Get supported extensions from systeminfo.txt. The shared reader raises
+        # on an unreadable file; this system is skipped, the scan goes on.
+        try:
+            extensions = parse_systeminfo(system_path)
+        except OSError as e:
+            logger.error(f"Error parsing systeminfo.txt: {e}")
+            extensions = set()
         
         # Special handling for PS3 - scan for .PS3 folders AND .iso files
         is_ps3 = folder.lower() == 'ps3'
@@ -200,102 +189,10 @@ def scan_roms(failed=None):
         
         # Scan for ROM files (and PS3 folders)
         try:
-            # For PS3, we scan for .PS3 folders and .iso files (non-recursive)
-            if is_ps3:
-                # Scan top-level directory only (no recursion)
-                try:
-                    entries = os.listdir(system_path)
-                except OSError as e:
-                    logger.error(f"Cannot read PS3 directory: {e}")
-                    entries = []
-                
-                for entry in entries:
-                    entry_path = os.path.join(system_path, entry)
-                    
-                    # Skip hidden files
-                    if entry.startswith('.'):
-                        continue
-                    
-                    # Check for .PS3 game folders
-                    if os.path.isdir(entry_path) and entry.upper().endswith('.PS3'):
-                        # Check if game already exists
-                        c.execute("SELECT id FROM games WHERE rom_path = ?", (entry_path,))
-                        if c.fetchone():
-                            continue
-                        
-                        # Clean up the title (remove .PS3 extension from folder name)
-                        title = clean_title(entry[:-4])
-                        
-                        # Insert new game
-                        c.execute("""
-                            INSERT OR IGNORE INTO games (system_id, title, rom_path, scraped, created_at)
-                            VALUES (?, ?, ?, 0, ?)
-                        """, (system_id, title, entry_path, datetime.now(timezone.utc).isoformat()))
-                        if c.rowcount == 0:
-                            continue  # another scan added it since the check (rom_path is UNIQUE)
-
-                        rom_count += 1
-                        new_games += 1
-                        logger.debug(f"Added PS3 game (folder): {title}")
-                    
-                    # Check for .iso files (RPCS3 now supports ISO)
-                    elif os.path.isfile(entry_path) and entry.lower().endswith('.iso'):
-                        # Check if game already exists
-                        c.execute("SELECT id FROM games WHERE rom_path = ?", (entry_path,))
-                        if c.fetchone():
-                            continue
-                        
-                        # Clean up the title (remove .iso extension)
-                        title = clean_title(entry)
-                        
-                        # Insert new game
-                        c.execute("""
-                            INSERT OR IGNORE INTO games (system_id, title, rom_path, scraped, created_at)
-                            VALUES (?, ?, ?, 0, ?)
-                        """, (system_id, title, entry_path, datetime.now(timezone.utc).isoformat()))
-                        if c.rowcount == 0:
-                            continue  # another scan added it since the check (rom_path is UNIQUE)
-
-                        rom_count += 1
-                        new_games += 1
-                        logger.debug(f"Added PS3 game (ISO): {title}")
-            else:
-                # Regular ROM scanning for non-PS3 systems
-                for file in os.listdir(system_path):
-                    file_path = os.path.join(system_path, file)
-                    
-                    # Skip special files
-                    if file.startswith('.') or file == 'systeminfo.txt':
-                        continue
-                    
-                    # Skip directories for non-PS3 systems
-                    if not os.path.isfile(file_path):
-                        continue
-                    
-                    # Check extension
-                    ext = os.path.splitext(file)[1].lower()
-                    if ext not in extensions:
-                        continue
-                    
-                    # Check if game already exists
-                    c.execute("SELECT id FROM games WHERE rom_path = ?", (file_path,))
-                    if c.fetchone():
-                        continue
-                    
-                    # Clean up the title
-                    title = clean_title(file)
-                    
-                    # Insert new game
-                    c.execute("""
-                        INSERT OR IGNORE INTO games (system_id, title, rom_path, scraped, created_at)
-                        VALUES (?, ?, ?, 0, ?)
-                    """, (system_id, title, file_path, datetime.now(timezone.utc).isoformat()))
-                    if c.rowcount == 0:
-                        continue  # another scan added it since the check (rom_path is UNIQUE)
-
+            for path, name in _rom_entries(system_path, is_ps3, extensions):
+                if _add_game(c, system_id, path, name):
                     rom_count += 1
                     new_games += 1
-                
         except Exception as e:
             logger.error(f"Error scanning {folder}: {e}")
             if failed is not None:

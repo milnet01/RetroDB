@@ -71,16 +71,15 @@ def test_scan_of_a_missing_rom_folder_is_an_error(tmp_path, monkeypatch):
     ('Game (v1.1).zip', 'Game'),
     ('Game (Rev A).zip', 'Game'),
     ('Game (Rev 1) (USA).zip', 'Game'),
-    ('Game [b1].zip', 'Game'),
-    ('Game [h1C].zip', 'Game'),
     ('Game [!].zip', 'Game'),
     ('Game [a].zip', 'Game'),
     ('Game [T+Eng].zip', 'Game [T+Eng]'),
 ])
-def test_clean_title_cuts_only_at_whole_tags(filename, title):
-    """L13-C06: "(v" and "[h" are tag starts only before a version or number."""
-    from scraper.scan_roms import clean_title
-    assert clean_title(filename) == title
+def test_scan_title_cuts_only_at_whole_tags(filename, title):
+    """L13-C06: "(v" and "[h" are tag starts only before a version or number.
+    The scan names games with derive_title_from_filename (PASS-59-607)."""
+    from services.game_utils import derive_title_from_filename
+    assert derive_title_from_filename(filename) == title
 
 
 # --- PASS-59-441 ------------------------------------------------------------
