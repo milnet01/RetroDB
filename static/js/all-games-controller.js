@@ -1174,13 +1174,15 @@ const AllGamesController = (function() {
     // The filters with a toggle button of their own: the one list that clear,
     // restore, the active-filter test and the filter tags all read. A new toggle
     // filter is one row here plus its export and button in the templates.
+    // `remove` is the tag's whole data-on-click attribute, written out so the
+    // page's list of allowed handlers finds it (services/action_names.py).
     const TOGGLE_FILTERS = [
-        {key: 'ra_only', btn: '.ra-filter-btn', action: 'toggleRAFilter', icon: '&#127942;',
+        {key: 'ra_only', btn: '.ra-filter-btn', remove: 'data-on-click="AllGamesController.toggleRAFilter"', icon: '&#127942;',
          cls: 'filter-tag ra-tag', label: () => t('Has Achievements')},
-        {key: 'show_bonus', btn: '.bonus-filter-btn', action: 'toggleBonusDiscFilter', icon: '&#127873;',
+        {key: 'show_bonus', btn: '.bonus-filter-btn', remove: 'data-on-click="AllGamesController.toggleBonusDiscFilter"', icon: '&#127873;',
          cls: 'filter-tag', style: 'background:rgba(168,85,247,0.15);border-color:#a855f7;color:#a855f7;',
          label: () => t('Showing Bonus Discs')},
-        {key: 'unscraped', btn: '.unscraped-filter-btn', action: 'toggleUnscrapedFilter', icon: '&#128237;',
+        {key: 'unscraped', btn: '.unscraped-filter-btn', remove: 'data-on-click="AllGamesController.toggleUnscrapedFilter"', icon: '&#128237;',
          cls: 'filter-tag', label: () => t('Unscraped')}
     ];
 
@@ -1281,7 +1283,7 @@ const AllGamesController = (function() {
                 TOGGLE_FILTERS.filter(f => filters[f.key] === '1').forEach(f => {
                     const label = f.label();
                     html += `<span class="${f.cls}"${f.style ? ` style="${f.style}"` : ''}>${f.icon} ${esc(label)}
-                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: label}))}" data-on-click="AllGamesController.${f.action}">&#215;</button></span>`;
+                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: label}))}" ${f.remove}>&#215;</button></span>`;
                 });
 
                 DOM.keepFocus(tags, () => { tags.innerHTML = html; }, document.getElementById('gameSearch'));

@@ -94,3 +94,13 @@ def test_source_labels_listed_once():
 def test_meta_filter_buttons_share_one_builder():
     assert CTRL.count('class="meta-value meta-clickable"') == 1
     assert CTRL.count('metaFilterRow(') == 4  # the four meta rows
+
+
+def test_filter_tag_remove_buttons_name_known_handlers():
+    """The x on a toggle filter's tag must name a handler the page allows:
+    main.js refuses a data-on-click name the source does not write out whole
+    (services/action_names.py, PASS-59-276)."""
+    from services.action_names import names_in
+    names = names_in((JS / 'all-games-controller.js').read_text(encoding='utf-8'))
+    for handler in ('toggleRAFilter', 'toggleBonusDiscFilter', 'toggleUnscrapedFilter'):
+        assert f'AllGamesController.{handler}' in names, handler
