@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=744 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=746 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8623,9 +8623,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-544] **Maintenance, log and analytics code say what they do and keep rules in one place (readability, LOW).**
+- ✅ [PASS-59-544] **Maintenance, log and analytics code say what they do and keep rules in one place (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L07-F24, L07-F27, L07-F28, L07-F29, L07-F30, L07-F32,
     L07-F26, L07-F31, L07-F33, L07-F34
   - **Files**: routes/maintenance.py, services/analytics.py,
@@ -8633,6 +8633,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, e46dc662): _game_data_changed clears
+  both caches after scan, clean-missing, clear-CLZ and clear-scraped;
+  _count_listed_values replaces seven loops; unrated count from
+  RATING_SYSTEM_KEYS; _bad_log_name is the one log-name guard (400
+  path-like, 403 bad prefix); comments on scores, the Batch N fallback,
+  system_ logs and legacy aliases. L07-F24 needed no change (job_reply
+  already used).
   **Layman:** Cache clearing, score scaling, filename guards and similar rules are written once or explained.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8832,9 +8839,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-557] **Unused trophy and achievement code is removed (dead code, LOW).**
+- ✅ [PASS-59-557] **Unused trophy and achievement code is removed (dead code, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L06-F05, L31-F20, L31-F21, L06-C05
   - **Files**: scraper/retroachievements.py,
     templates/achievements_system.html, templates/psn_trophies.html,
@@ -8843,6 +8850,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, 5451e9f1, 6baa871a, 4dbb13c7): removed
+  get_user_game_progress, three unused JS functions and gameProgress on
+  the system achievements page, and the unread data-on-error-final
+  attribute. L06-C05 decided by the user 2026-12-16: nothing called
+  /api/psn/save-hltb, so the route is removed; the psn_games hltb_*
+  columns and their data stay.
   **Layman:** Delete code and saved values nothing uses.
   Kind: chore.
   Source: review 2026-12-07.
@@ -9426,14 +9439,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-595] **IGDB search and detail queries share one definition and clear comments (readability, LOW).**
+- ✅ [PASS-59-595] **IGDB search and detail queries share one definition and clear comments (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F05, L11-F09, L11-F11, L11-F29
   - **Files**: scraper/scrape_igdb.py, scraper/hybrid_scraper.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, be5e0df6): search_games split into
+  _add_without_version_filter and _format_search_result; the remaster
+  retry scorer is named and its constants explained; header says IGDB
+  can be primary. L11-F05 needed no change (GAME_DETAIL_FIELDS already
+  shared, PASS-59-590).
   **Layman:** The IGDB detail query and retry scoring are copied elsewhere.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9456,27 +9474,35 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-597] **The allowed-values vocabulary and ESRB mapping live in one place (readability, LOW).**
+- ✅ [PASS-59-597] **The allowed-values vocabulary and ESRB mapping live in one place (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F08, L11-F26
   - **Files**: scraper/scrape_ai.py, scraper/scrape_screenscraper.py,
     services/metadata_normalizer.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, e64407b4, 0e20ee7f, e6c61523): the field
+  vocabulary lives in scraper/field_vocabulary.py (scrape_ai
+  re-exports); one ESRB_SPELLINGS table feeds the AI, the normalizer and
+  ScreenScraper (KA counts as E); not rated means no rating everywhere
+  (user, 2026-12-16); docs name the new home.
   **Layman:** ESRB spellings and allowed values are kept apart from each other.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-598] **Comments in the AI scraper and MobyGames say what the code does (readability, LOW).**
+- ✅ [PASS-59-598] **Comments in the AI scraper and MobyGames say what the code does (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F13, L11-F16, L11-F19, L11-F25, L11-F27, L11-F28
   - **Files**: scraper/scrape_ai.py, scraper/scrape_mobygames.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, e64407b4): scrape_ai and
+  scrape_mobygames comments match the code; the AI prompt gives one
+  critic-source order.
   **Layman:** Several comments in the AI scraper no longer match the code.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9605,9 +9631,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-607] **The ROM scan has one copy of each shared rule (readability, MEDIUM).**
+- ✅ [PASS-59-607] **The ROM scan has one copy of each shared rule (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L13-F05, L13-F06, L13-F08, L13-F09, L13-F10, L13-F23
   - **Files**: scraper/scan_roms.py, services/rom_scanner.py,
     services/disc_serial.py, services/game_utils.py
@@ -9615,6 +9641,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 51, 8be7d793, 44cb9de4, 8a140910, 5898c3e8):
+  the scan uses rom_scanner.parse_systeminfo and
+  game_utils.derive_title_from_filename (clean_title deleted; L13-F06
+  decided by the user 2026-12-16: one cleaner), with is_computer_system
+  as Reset Title passes it; strip_rom_tags drops numbered dump marks
+  ([b1], [h1C]); one _add_game and _rom_entries replace the three insert
+  blocks and the PS3 branch; disc_serial reads cue and m3u through
+  disc_files (cue_files keeps unquoted names with spaces; the data file
+  is the first BINARY one); mame_names accepts older underscore titles.
   **Layman:** Scanning, renaming and launching each carry their own copy of the type-list, title and disc-sheet rules, and they disagree.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11152,6 +11187,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The bulk HLTB job reads alternate titles with its own copy of a shared helper.
   Kind: refactor.
   Source: batch-50-2026-12-16.
+
+- 📋 [PASS-59-745] **An older Xhosa changelog line has a run-together word (doc-fix, LOW).**
+  data/changelog.xh.yaml: an older line holds "amagamaeefayile" (found while translating the Batch 51 line, where the same slip was fixed). Fold into the planned native-speaker check of the xh and zu lines.
+  **Layman:** One Xhosa release note joins two words, amagamaeefayile; it should read amagama eefayile.
+  Kind: doc-fix.
+  Source: Batch 51, 2026-12-16.
+
+- 📋 [PASS-59-746] **A bad-dump file can be offered as a regional version of the good one (investigate, LOW).**
+  Batch 51 cold review: strip_rom_tags now drops [b1]/[h1C], so "Game [b1]" and "Game (USA)" share a file title, and version suggestions (version_groups, title key from derive_title_from_filename) may pair a bad dump with the good copy. [a] already behaved this way. Check whether suggestions should skip files carrying a dump mark.
+  **Layman:** Since titles now drop marks like [b1], a bad copy of a game may be suggested as another region of it.
+  Kind: investigate.
+  Source: Batch 51, 2026-12-16.
 
 ## 4.0.x — Fixes and new features for the web version
 
