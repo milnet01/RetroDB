@@ -398,17 +398,12 @@ def _screenscraper_params(api_keys):
 
     The developer id and password come BEFORE the user's ssid and password.
     """
-    params = []
-    if api_keys.get('screenscraper_devid') and api_keys.get('screenscraper_devpassword'):
-        params.append(('devid', api_keys['screenscraper_devid']))
-        params.append(('devpassword', api_keys['screenscraper_devpassword']))
-    params.extend([
-        ('softname', 'RetroDB'),
-        ('output', 'json'),
-        ('ssid', api_keys.get('screenscraper_username', '')),
-        ('sspassword', api_keys.get('screenscraper_password', '')),
-    ])
-    return params
+    from scraper.scrape_screenscraper import auth_params
+    return auth_params(
+        api_keys.get('screenscraper_username', ''),
+        api_keys.get('screenscraper_password', ''),
+        api_keys.get('screenscraper_devid'),
+        api_keys.get('screenscraper_devpassword'))
 
 
 # ---- one live check per service --------------------------------------------

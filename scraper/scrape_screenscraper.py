@@ -212,7 +212,8 @@ def calculate_checksums(file_path):
     if not os.path.exists(file_path) or not os.path.isfile(file_path):
         return checksums
     
-    # Skip large files (> 100MB) to avoid memory issues
+    # Skip files over 100MB: hashing them takes too long. Memory is not the
+    # reason; the file is read in 8 KB chunks.
     file_size = os.path.getsize(file_path)
     if file_size > 100 * 1024 * 1024:
         logger.debug(f"Skipping checksum for large file: {file_path}")
@@ -244,18 +245,8 @@ def calculate_checksums(file_path):
 def check_credentials(username, password, dev_id=None, dev_password=None):
     """Test if ScreenScraper credentials are valid"""
     try:
-        # Build params with correct order: devid/devpassword MUST come before ssid/sspassword
-        params = []
-        if dev_id and dev_password:
-            params.append(("devid", dev_id))
-            params.append(("devpassword", dev_password))
-        params.extend([
-            ("softname", SOFTWARE_NAME),
-            ("ssid", username),
-            ("sspassword", password),
-            ("output", "json")
-        ])
-        
+        params = auth_params(username, password, dev_id, dev_password)
+
         response = http_get(USER_INFO_URL, params=params, timeout=30)
 
         if response is not None and response.status_code == 200:
@@ -343,20 +334,11 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
             break
             
         try:
-            # Build params with correct order: devid/devpassword MUST come before ssid/sspassword
-            params = []
-            if use_dev and current_dev_id and current_dev_pass:
-                params.append(("devid", current_dev_id))
-                params.append(("devpassword", current_dev_pass))
-            params.extend([
-                ("softname", SOFTWARE_NAME),
-                ("ssid", username),
-                ("sspassword", password),
-                ("output", "json"),
+            params = auth_params(username, password, current_dev_id, current_dev_pass) + [
                 ("recherche", sanitized_title),
                 ("systemeid", str(system_id)),
-            ])
-            
+            ]
+
             logger.debug(f"ScreenScraper API URL: {GAME_SEARCH_URL}")
             response = _ss_request_with_retry(GAME_SEARCH_URL, params, timeout=60)
 
@@ -371,37 +353,32 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
             logger.info(f"ScreenScraper response status: {response.status_code}")
             
             if response.status_code == 200:
-                # Check for empty response (common "not found" response)
-                if not response.text or not response.text.strip():
+                kind = _classify_reply(response)
+                response_text = (response.text or '').strip()
+                if kind == REPLY_EMPTY:
                     logger.info("ScreenScraper: Empty response (game not found)")
                     return None
-                
-                # Check if response looks like JSON before parsing
-                response_text = response.text.strip()
-                if not response_text.startswith('{') and not response_text.startswith('['):
-                    # Plain text response - likely an error or "not found" message
-                    response_lower = response_text.lower()
-                    if "aucun jeu" in response_lower or "no game" in response_lower:
-                        logger.info("ScreenScraper: No game found")
-                        return None
-                    elif _stop_on_quota_words(response_lower):
-                        return None
-                    elif _names_dev_login(response_lower):
-                        # Dev credentials rejected - retry without them
-                        if attempt == 0 and dev_id:
-                            logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
-                            service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
-                            continue  # Try again without dev credentials
-                        else:
-                            logger.warning(f"ScreenScraper: Credentials error: {response_text[:100]}")
-                            return None
-                    elif "erreur" in response_lower or "error" in response_lower:
-                        logger.info(f"ScreenScraper: API message: {response_text[:100]}")
-                        return None
-                    else:
-                        logger.info(f"ScreenScraper: Non-JSON response (game not found): {response_text[:50]}")
+                if kind == REPLY_NOT_FOUND:
+                    logger.info("ScreenScraper: No game found")
                     return None
-                
+                if kind == REPLY_QUOTA:
+                    return None
+                if kind == REPLY_DEV_LOGIN:
+                    # Dev credentials rejected - retry without them
+                    if attempt == 0 and dev_id:
+                        logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
+                        service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
+                        continue  # Try again without dev credentials
+                    logger.warning(f"ScreenScraper: Credentials error: {response_text[:100]}")
+                    return None
+                if kind == REPLY_ERROR:
+                    logger.info(f"ScreenScraper: API message: {response_text[:100]}")
+                    return None
+                if kind == REPLY_OTHER:
+                    logger.info(f"ScreenScraper: Non-JSON response (game not found): {response_text[:50]}")
+                    return None
+
+
                 # Try to parse JSON
                 try:
                     data = response.json()
@@ -470,7 +447,9 @@ def get_game_info(rom_path, system_folder, username, password, dev_id=None, dev_
         use_checksums: Whether to calculate and use file checksums
     
     Returns:
-        Dictionary with game data or None if not found
+        Dictionary with game data, None if not found, or an {"error": ...,
+        "message": ...} dictionary (timeout, rate_limit, api_closed) that is
+        not game data: check for "error" first.
     """
     system_id = get_system_id(system_folder)
     if not system_id:
@@ -765,8 +744,9 @@ def select_best_media(media_list, own_region=None):
     return ordered[0] if ordered else None
 
 
-def get_localized_text(items, text_key="text", lang_key=None, region_key=None, any_language=True):
+def get_localized_text(items, text_key="text", lang_key=None, prefer_region=False, any_language=True):
     """Get text from a list of localized items, preferring English. With
+    prefer_region, items are ordered by their "region" field (by_region). With
     any_language false, text in no wanted language gives ""."""
     if not items:
         return ""
@@ -779,7 +759,7 @@ def get_localized_text(items, text_key="text", lang_key=None, region_key=None, a
                     return item.get(text_key, "")
     
     # Try region-based selection
-    if region_key:
+    if prefer_region:
         for item in by_region(items):
             return item.get(text_key, "")
     
@@ -832,13 +812,12 @@ def scrape(game_title, system_folder, rom_path=None, settings=None):
     # Fall back to title search
     games = search_game(game_title, system_folder, username, password, dev_id, dev_password)
     if games and len(games) > 0:
-        # Get full info for first match
+        # Only the basic search fields (id and title) come back, not full info
         first_match = games[0]
-        # Return basic info from search
         return {
             "source": "ScreenScraper",
             "screenscraper_id": first_match.get("id"),
-            "title": get_localized_text((first_match.get("noms") or []), "text", region_key="region"),
+            "title": get_localized_text((first_match.get("noms") or []), "text", prefer_region=True),
         }
     
     return None
@@ -879,7 +858,7 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
             logger.warning(f"ScreenScraper API error: {response.status_code}")
             return None
 
-        if _stop_on_quota_words(_plain_text_reply(response)):
+        if _classify_reply(response) == REPLY_QUOTA:
             return None
         data = response.json()
         _note_account_limits(data)
@@ -933,8 +912,10 @@ def identify_by_file(rom_path, system_folder, serial, username, password,
     return None
 
 
-def _auth_params(username, password, dev_id, dev_password):
-    """Credentials, with devid and devpassword first as the service requires."""
+def auth_params(username, password, dev_id, dev_password):
+    """The login parameters every ScreenScraper request carries, with devid and
+    devpassword first as the service requires. The one place that builds them;
+    routes/scraper.py uses it too."""
     params = []
     if dev_id and dev_password:
         params.append(("devid", dev_id))
@@ -975,12 +956,36 @@ def _stop_on_quota_words(response_lower):
     return False
 
 
-def _plain_text_reply(response):
-    """The lower-cased body of a 200 reply that is not JSON, else ''."""
+# What a 200 reply from ScreenScraper turned out to be (_classify_reply).
+REPLY_JSON = 'json'
+REPLY_EMPTY = 'empty'
+REPLY_NOT_FOUND = 'not_found'
+REPLY_QUOTA = 'quota'
+REPLY_DEV_LOGIN = 'dev_login'
+REPLY_ERROR = 'error'
+REPLY_OTHER = 'other'
+
+
+def _classify_reply(response):
+    """What a 200 reply is: one of the REPLY_* kinds. The single place that
+    reads a reply's words, so a new phrase is added once. A reply naming the
+    quota also stops the service (PASS-59-247). Used by _search_once,
+    get_game_by_id and _jeu_from_reply."""
     text = (getattr(response, 'text', '') or '').strip()
-    if not text or text.startswith(('{', '[')):
-        return ''
-    return text.lower()
+    if not text:
+        return REPLY_EMPTY
+    if text.startswith(('{', '[')):
+        return REPLY_JSON
+    lower = text.lower()
+    if "aucun jeu" in lower or "no game" in lower:
+        return REPLY_NOT_FOUND
+    if _stop_on_quota_words(lower):
+        return REPLY_QUOTA
+    if _names_dev_login(lower):
+        return REPLY_DEV_LOGIN
+    if "erreur" in lower or "error" in lower:
+        return REPLY_ERROR
+    return REPLY_OTHER
 
 
 def _body_start(response, limit=200):
@@ -1034,12 +1039,12 @@ def _request_with_dev_fallback(url, username, password, dev_id, dev_password, ex
     refuses it, as the search does (A09b#2). A not-found is never retried."""
     dev_id, dev_password = _usable_dev_creds(dev_id, dev_password)
     response = _ss_request_with_retry(
-        url, _auth_params(username, password, dev_id, dev_password) + list(extra), timeout=60)
+        url, auth_params(username, password, dev_id, dev_password) + list(extra), timeout=60)
     if dev_id and dev_password and _dev_creds_rejected(response):
         logger.warning("ScreenScraper: Dev credentials rejected, retrying without them...")
         service_limits.remember(_dev_note(dev_id), _DEV_REJECTED_SECONDS)
         response = _ss_request_with_retry(
-            url, _auth_params(username, password, None, None) + list(extra), timeout=60)
+            url, auth_params(username, password, None, None) + list(extra), timeout=60)
     return response
 
 
@@ -1047,7 +1052,7 @@ def _jeu_from_reply(response):
     """A jeuInfos reply's game record, or None for anything else."""
     if response is None or response.status_code != 200:
         return None
-    if _stop_on_quota_words(_plain_text_reply(response)):
+    if _classify_reply(response) == REPLY_QUOTA:
         return None
     try:
         data = response.json()
@@ -1094,13 +1099,16 @@ def _note_account_limits(data):
 
 
 def _ss_request_with_retry(url, params, timeout=60, retries=2):
-    """One ScreenScraper call at a time: a free account's maxthreads is 1."""
+    """Take the one-at-a-time lock (a free account's maxthreads is 1), then make
+    the call with _ss_request, which does the retrying. Call this, not
+    _ss_request: it skips the lock."""
     with _one_at_a_time:
         return _ss_request(url, params, timeout, retries)
 
 
 def _ss_request(url, params, timeout, retries):
-    """Make a ScreenScraper API request with retry logic for transient failures.
+    """One ScreenScraper request with its retries, WITHOUT the lock: go through
+    _ss_request_with_retry. Retry logic covers transient failures.
 
     Retries on timeouts, 429 (too fast) and 5xx (server errors) with exponential
     backoff. 430 and 431 mean the day's limit is spent, so they stop the service
