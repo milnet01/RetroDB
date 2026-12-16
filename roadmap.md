@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=738 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=739 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10150,15 +10150,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-646] **Small naming and dead-code traps in the game pop-up files are cleared (readability, LOW).**
+- ✅ [PASS-59-646] **Small naming and dead-code traps in the game pop-up files are cleared (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L22-F13, L22-F14, L22-F15, L22-F17, L22-F19, L22-F20
   - **Files**: static/js/game-modals.js, static/js/game-box-faces.js
   - **Fix needs a decision first**: L22-F19
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 48 (ef4a5209, e5ac0ea3). The saved platform list comes only
+  from getOtherPlatformsValue (the unused hidden field is gone); the 3D box
+  function is applyBoxRecord; the file header lists what game-modals.js holds
+  (L22-F19 decided 2026-12-16: no split); 32 uncalled window exports removed.
+  L22-F13 dismissed: PASS-59-454 made the unknown campaign state real, so the
+  toggle stays three-state, now pinned by test_pass59_646_modal_cleanup.py.
   **Layman:** Unused variables and exports mislead readers.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10339,15 +10345,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-660] **Comments and class names in reports, imports and logs templates are true (readability, LOW).**
+- ✅ [PASS-59-660] **Comments and class names in reports, imports and logs templates are true (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L32-F10, L32-F17, L32-F18, L32-F19
   - **Files**: templates/game_imports.html, templates/logs.html,
     templates/hltb_review.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 48 (25c1cb5c). The shared table comment names Steam, Xbox
+  and PSN; REVIEW_CHIP_REASONS lists the reasons that get a chip; the empty
+  and error message class is log-empty-message; the Module and Outcome
+  dropdowns share log-filter-select, whose rule says so.
   **Layman:** Stale comments and shared class names mislead.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11033,12 +11043,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: Batch 47 sweep 2026-12-16 (PASS-59-545).
 
-- 📋 [PASS-59-738] **main.js drops the unused confirmReset and its third reset warning (dead-code, LOW).**
+- ✅ [PASS-59-738] **main.js drops the unused confirmReset and its third reset warning (dead-code, LOW).**
   - **Files**: static/js/main.js (`confirmReset`, exported on RetroDB and window; no template or script calls it).
   - **Fix**: delete it after a grep of templates, static/js and tests; PASS-59-645 made the game page share one warning.
+  Shipped in Batch 48 (26525253). confirmReset and its RetroDB and window
+  exports are gone; its two strings left the catalogs.
   **Layman:** An unused reset prompt with its own wording would mislead the next editor.
   Kind: chore.
   Source: Batch 47 sweep 2026-12-16 (PASS-59-645).
+
+- 📋 [PASS-59-739] **build_js.py once kept a stale games.bundle.js after a source edit (bug, LOW)**
+  Seen 2026-12-16: static/js/game-modals.js was edited, and a plain
+  `python3 build_js.py` about 10 seconds later rewrote games.bundle.js
+  (new mtime) with the old code; the next plain run said up to date;
+  `--force` built it right. is_output_fresh compares mtimes. Cause not
+  found. Fix: find it, or key freshness on content hashes.
+  **Layman:** A rebuild of the page scripts can quietly keep old code, so a fix might not reach the browser.
+  Kind: fix.
+  Source: Batch 48 2026-12-16.
 
 ## 4.0.x — Fixes and new features for the web version
 
