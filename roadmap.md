@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=733 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=736 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8530,7 +8530,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-538] **Reset, bulk clear and delete use one shared column and unlink list (readability, MEDIUM).**
+- ✅ [PASS-59-538] **Reset, bulk clear and delete use one shared column and unlink list (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-F01, L05-F09, L05-F14, L07-F25, L14-F06, L14-F07,
@@ -8541,11 +8541,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (dd50a76b). L05-F01 and L05-F14 were already fixed
+  (PASS-59-415; the bulk_scrape query is gone).
   **Layman:** Today three places each keep their own list of what to wipe or unlink when a game is reset or deleted, and the lists have drifted apart.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-539] **Single-game scrape and manual search share one match picker, and the unused route is retired (readability, MEDIUM).**
+- ✅ [PASS-59-539] **Single-game scrape and manual search share one match picker, and the unused route is retired (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-F02, L05-F03, L05-F08, L14-F03
@@ -8555,11 +8557,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (191a5170, eeda37bd). The unused single-game route
+  was already retired (PASS-59-440). L14-F03: the wrapper documents the
+  two jobs that bypass it; routing them through it would change
+  behaviour.
   **Layman:** One live copy of the match-picking and filename-cleaning rules, so a fix reaches every screen.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-540] **Bonus-disc auto-link uses the same matcher and escaping as the manual link (readability, MEDIUM).**
+- ✅ [PASS-59-540] **Bonus-disc auto-link uses the same matcher and escaping as the manual link (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-F04, L05-F12, L05-F13, L14-F24
@@ -8568,11 +8574,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (d7695445). The copies of the LIKE escaping in
+  routes/trophies.py are left for PASS-59-735.
   **Layman:** The sweep follows the same parent-matching rules as the helpers, so improving one improves both.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-541] **Game page code in routes/games.py has one list of editable fields, one card query and no stale comments (readability, MEDIUM).**
+- ✅ [PASS-59-541] **Game page code in routes/games.py has one list of editable fields, one card query and no stale comments (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L05-F05, L05-F06, L05-F07, L05-F10, L05-F11, L05-F15,
@@ -8582,6 +8590,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (406dfff4). L05-F05, splitting the edit branch of
+  game_detail, is left for PASS-59-734.
   **Layman:** Fewer copies of the field list and card query, and comments and dead flags that no longer mislead.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9815,7 +9825,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-626] **Library card and filter rules live in one place each (readability, MEDIUM).**
+- ✅ [PASS-59-626] **Library card and filter rules live in one place each (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21-F01, L21-F02, L21-F03, L21-F04, L21-F05, L21-F06,
@@ -9824,11 +9834,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (561d3a8c, 7ec345e9: the toggle filters' tag x was
+  refused by the handler allowlist until the table held the whole
+  attribute).
   **Layman:** Score colours, progress badges, rating columns and toggle filters are each written several times in the Library scripts, so a change reaches only some copies.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-627] **Shared script helpers and job-start steps exist once (readability, MEDIUM).**
+- ✅ [PASS-59-627] **Shared script helpers and job-start steps exist once (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L21-F08, L21-F09, L21-F10, L21-F11, L21-F12, L21-F13,
@@ -9840,6 +9853,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 45 (6b5eb112, 8d1b1c96). L21-F16 is the same bug as
+  PASS-59-420. The getThemedIcon fallback in game-list.js is left for
+  PASS-59-736.
   **Layman:** Error messages, job status loops, bulk-mode exit, API helpers and bulk-edit loaders are copied between scripts and have already drifted.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10602,8 +10618,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 8 session, 2026-12-08.
 
-- 📋 [PASS-59-682] **Code comments cite review-report ids no one can look up (readability, LOW).**
+- ✅ [PASS-59-682] **Code comments cite review-report ids no one can look up (readability, LOW).**
   Comments such as (B06#8), (B02#2), (B07#17) in templates/game_detail.html, static/js/game-modals.js, static/js/all-games-controller.js, templates/_modals/edit_modal.html and templates/reports.html point into the gitignored .review-reports ledgers. Replace each with its roadmap id (PASS-59-NNN) or drop it where the comment already says why.
+  Shipped in Batch 45 (404837e1). Every tag already said why in words,
+  so each was dropped; tests/test_pass59_682_no_ledger_refs.py keeps
+  them out.
   **Layman:** Code comments point to records anyone can find.
   Kind: refactor.
   Source: Batch 8 session, 2026-12-08.
@@ -10947,6 +10966,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Setting the type of a console that is not there says so, instead of claiming it worked.
   Kind: fix.
   Source: PASS-59-469-helper-2026-12-14.
+
+- 📋 [PASS-59-734] **Split the edit branch of the game page into smaller steps (readability, MEDIUM).**
+  L05-F05 (review-readability 2026-12-07): the edit branch of game_detail in routes/games.py still holds about 30 single-use locals and the UPDATE value tuple. Left out of PASS-59-541 as a larger restructure.
+  **Layman:** The game page's save code is broken into named steps, so a change to one field does not mean reading 300 lines.
+  Kind: refactor.
+  Source: Batch 45 session, 2026-12-16.
+
+- 📋 [PASS-59-735] **routes/trophies.py uses the shared LIKE escaping (readability, LOW).**
+  L05-F13 and L14-F24 also name inline copies of the LIKE escaping in routes/trophies.py; use services/game_query.escape_like. Left out of PASS-59-540 because the file was outside its list.
+  **Layman:** Trophy searches treat % and _ in a title the same way as every other search.
+  Kind: refactor.
+  Source: Batch 45 session, 2026-12-16.
+
+- 📋 [PASS-59-736] **game-list.js drops its getThemedIcon fallback map (readability, LOW).**
+  The _ti fallback in static/js/game-list.js copies the guard PASS-59-627 removed from bulk-scrape.js (L21-F13); getThemedIcon is in the core bundle, which loads first.
+  **Layman:** One less copy of the theme icons, so a new icon shows the same everywhere.
+  Kind: refactor.
+  Source: Batch 45 session, 2026-12-16.
 
 ## 4.0.x — Fixes and new features for the web version
 
