@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=746 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=748 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9528,14 +9528,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-600] **The ES-DE importer is split and its comments are true (readability, LOW).**
+- ✅ [PASS-59-600] **The ES-DE importer is split and its comments are true (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12-F08, L12-F09, L12-F14, L12-F15, L12-F18, L12-F19
   - **Files**: scraper/scrape_esde.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 52): copy_esde_media helpers are
+  module-level; one list of ES-DE folders feeds the gamelist and media
+  searches (media search now also checks Windows AppData; AppData
+  gamelists are now tried before the legacy EmulationStation folders);
+  comments made true. L12-F19 was already fixed on main.
   **Layman:** The ES-DE importer has oversized functions and comments that disagree with the code.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9590,22 +9595,29 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-604] **Platform and region tables each have one copy (readability, LOW).**
+- ✅ [PASS-59-604] **Platform and region tables each have one copy (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12-F06, L12-F07, L12-F17
   - **Files**: scraper/scrape_esde.py, scraper/scrape_thegamesdb.py,
     services/game_utils.py, config.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 52): scraper/platform_names.py and
+  scraper/filename_regions.py are the one home of the platform-name and
+  region tables; TheGamesDB uses the shared region reader (more tags now
+  recognised). The two platform tables conflict on 9 keys, so ES-DE
+  keeps its own names for those; a fixture test pins every name as
+  before. The config TGDB_SYSTEM_MAP was already gone (its test is a
+  guard, not red-then-green).
   **Layman:** Platform-name, region and TheGamesDB tables are copied.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-605] **Unused scraper code removed (dead-code, LOW).**
+- ✅ [PASS-59-605] **Unused scraper code removed (dead-code, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F33, L12-F25, L11-C06
   - **Files**: scraper/scrape_screenscraper.py, scraper/scrape_esde.py,
     services/wishlist_scraper.py
@@ -9613,6 +9625,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 52): scrape(), get_game_info,
+  parse_game_data and the helpers only they used are removed from
+  scrape_screenscraper.py, with user approval 2026-12-16 (this
+  supersedes the PASS-59-594 note that they stay); redundant shutil and
+  get_db imports gone. Follow-up: PASS-59-747.
   **Layman:** Unreached scraper functions and redundant imports remain.
   Kind: chore.
   Source: review 2026-12-07.
@@ -11199,6 +11216,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Since titles now drop marks like [b1], a bad copy of a game may be suggested as another region of it.
   Kind: investigate.
   Source: Batch 51, 2026-12-16.
+
+- 📋 [PASS-59-747] **The ScreenScraper merger drops its reads of the old flat record shape (readability, LOW).**
+    - **Files**: scraper/metadata_merger.py (apply_screenscraper_to_metadata), tests/test_metadata_merger.py
+    - **Details**: PASS-59-605 removed parse_game_data, the only producer of the flat shape (title, description, genres as a string). search_game, get_game_by_id and identify_by_file all return raw jeu records. Remove the flat-key fallbacks and test_parsed_record_shape_applies_text_fields.
+  **Layman:** Leftover code reads a ScreenScraper record shape nothing sends any more.
+  Kind: chore.
+  Source: review 2026-12-16 (Batch 52 cold review).
+
+- 📋 [PASS-59-748] **Unused imports Ruff reports are removed (dead-code, LOW).**
+    - **Files**: scraper/metadata_merger.py (requests), scraper/scraper_manager.py (two), services/updater.py (subprocess, timezone)
+    - **Details**: found by the Batch 52 helper running Ruff; they predate Batch 52. Check each with rg (a test may patch the name on the module) before removing.
+  **Layman:** A few files import things they never use.
+  Kind: chore.
+  Source: review 2026-12-16 (Batch 52 cold review).
 
 ## 4.0.x — Fixes and new features for the web version
 
