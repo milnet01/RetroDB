@@ -73,6 +73,10 @@ def test_scan_of_a_missing_rom_folder_is_an_error(tmp_path, monkeypatch):
     ('Game (Rev 1) (USA).zip', 'Game'),
     ('Game [!].zip', 'Game'),
     ('Game [a].zip', 'Game'),
+    ('Game [b1].zip', 'Game'),
+    ('Game [h1C].zip', 'Game'),
+    ('Game [a2] [o1] [p1] [t1] [f1].zip', 'Game'),
+    ('Game [f].zip', 'Game'),
     ('Game [T+Eng].zip', 'Game [T+Eng]'),
 ])
 def test_scan_title_cuts_only_at_whole_tags(filename, title):

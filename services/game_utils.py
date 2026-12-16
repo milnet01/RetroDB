@@ -1293,8 +1293,10 @@ def strip_rom_tags(name):
     # Remove Disc indicators like (Disc 1 of 3) - must be done before general parentheses removal
     name = re.sub(r'\s*\((?:Disc|Disk)\s*\d+(?:\s*of\s*\d+)?\)', '', name, flags=re.IGNORECASE)
 
-    # Dump flags: [!] [b] [a] [h] [o] [t]
-    name = re.sub(r'\s*\[[!abhot]\]', '', name, flags=re.IGNORECASE)
+    # Dump flags: [!] and a flag letter with an optional number or letters
+    # after it: [b] [b1] [h1C] [a2] [o1] [p1] [t1] [f1]. A word such as [hyper]
+    # or a translation tag such as [T+Eng] stays.
+    name = re.sub(r'\s*\[(?:!|[abhotpf](?:\d\w*)?)\]', '', name, flags=re.IGNORECASE)
     
     # A double-dot extension ("Title (Pub)..zip") leaves a dot after the last tag
     name = re.sub(r'(?<=\))\.+$', '', name)

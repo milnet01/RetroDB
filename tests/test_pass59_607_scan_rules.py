@@ -75,6 +75,14 @@ def test_the_scan_names_games_with_derive_title_from_filename(tmp_path, monkeypa
     assert _titles(db) == ['Game', 'Game Three', 'Game Two', 'Zelda: Link']
 
 
+def test_numbered_dump_marks_are_dropped_but_words_and_translations_stay():
+    from services.game_utils import derive_title_from_filename as d
+    assert d('Game [b1].zip') == 'Game'
+    assert d('Game [h1C] [o1].zip') == 'Game'
+    assert d('Space [hyper].zip') == 'Space [hyper]'
+    assert d('Game [T+Eng].zip') == 'Game [T+Eng]'
+
+
 def test_ps3_folders_and_isos_are_named_and_added_the_same_way(tmp_path, monkeypatch):
     """L13-F08/F09: one insert path for a PS3 folder, a PS3 ISO and a file."""
     scan_mod, db = _scan_setup(tmp_path, monkeypatch,
