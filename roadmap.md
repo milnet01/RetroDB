@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=739 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=742 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9091,9 +9091,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-575] **AI provider tables and probe requests are written once (readability, MEDIUM).**
+- ✅ [PASS-59-575] **AI provider tables and probe requests are written once (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L09-F05, L09-F09, L09-F10, L09-F19, L09-F20, L09-F25,
     L09-F26
   - **Files**: routes/scraper.py, routes/settings.py, routes/museum.py,
@@ -9101,6 +9101,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (9579f722). One provider table, provider_call()
+  and provider_auth_headers(); the Settings key test sends the Gemini
+  key in a header, not the address. Limit headers share only the common
+  part.
   **Layman:** The provider list, defaults and test-call code are copied in several files and have already drifted. After this, adding a provider is one edit.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9118,15 +9122,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-577] **The longest route functions are split into readable steps (readability, MEDIUM).**
+- ✅ [PASS-59-577] **The longest route functions are split into readable steps (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L09-F15, L09-F16, L09-F17, L09-F18
   - **Files**: routes/scraper.py, routes/clz_import.py, routes/museum.py
   - **Fix needs a decision first**: L09-F18
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (9579f722, bb3c73db). Scraper checks and allowance
+  are one function per service; CLZ parse and the museum image fetch are
+  split into named steps in the same files (user, 2026-12-16).
   **Layman:** Very long functions with deep nesting hide the flow of the code. They are split into named steps.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9279,9 +9286,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-587] **Comments in the scraper core say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-587] **Comments in the scraper core say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10-F01, L10-F03, L10-F14, L10-F16, L10-F18, L10-F22,
     L10-F25, L10-F26, L10-F27, L10-F28, L10-F29, L10-F30, L10-F31, L10-F32
   - **Files**: scraper/hybrid_scraper.py, scraper/scraper_manager.py,
@@ -9291,25 +9298,31 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (50fce51a). Comments say what the code does
+  (scrapers.md line for L10-F01 too); one APOSTROPHES list and rule
+  (user, 2026-12-16), match scores pinned unchanged.
+  services/achievement_linking.py keeps its own list: PASS-59-741.
   **Layman:** Wrong or stale comments and docstrings in the scraper are corrected, and the apostrophe rule is stated once.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-588] **The scrape function names its flags truthfully and fails on unknown sources (readability, MEDIUM).**
+- ✅ [PASS-59-588] **The scrape function names its flags truthfully and fails on unknown sources (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10-F02, L10-F08, L10-F11, L10-F17
   - **Files**: scraper/hybrid_scraper.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (df1bc6b0). Fallback helpers take media_force; an
+  unknown fallback source raises ValueError.
   **Layman:** media_force is named as such, unknown fallback sources raise, and the long function is easier to follow.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-589] **The scraper core keeps one copy of each repeated rule (readability, MEDIUM).**
+- ✅ [PASS-59-589] **The scraper core keeps one copy of each repeated rule (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10-F04, L10-F05, L10-F06, L10-F07, L10-F12, L10-F13,
     L10-F15, L10-F23, L10-F24
   - **Files**: scraper/metadata_merger.py, scraper/base_scraper.py,
@@ -9318,13 +9331,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (d3099b8a, e7eb6c40). One downloader core
+  _fetch_atomic (fsync, 0644) with the cited names as wrappers (user,
+  2026-12-16); base_scraper.download_image kept apart for its SSRF pin
+  path. One retry loop, one screenshot loop (TGDB still its own:
+  PASS-59-740). ScreenScraper ratings now read the shared table, so they
+  are stored in the same form as IGDB.
   **Layman:** Downloaders, retry loops, screenshot blocks, title cleaners, ratings and credentials each live in one place.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-590] **Settings constants and connection setup live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-590] **Settings constants and connection setup live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L10-F09, L10-F10, L10-F19, L10-F20, L10-F21, L19-F15
   - **Files**: scraper/scraper_manager.py, scraper/match_scorer.py,
     scraper/hybrid_scraper.py, services/wishlist_scraper.py,
@@ -9332,6 +9351,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 49 (ea7eaaa7, 427ba94a). empty_metadata(),
+  GAME_DETAIL_FIELDS, MIN_MATCH_SCORE (Settings Reset reads it, pinned),
+  configure_connection for all three connection setups.
   **Layman:** The match score default, exact score, IGDB fields, wishlist seed dict and database connection settings are each defined once.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11061,6 +11083,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A rebuild of the page scripts can quietly keep old code, so a fix might not reach the browser.
   Kind: fix.
   Source: Batch 48 2026-12-16.
+
+- 📋 [PASS-59-740] **The TheGamesDB screenshot loop joins the shared one and gets the relist fix (bug, LOW)**
+  Batch 49 (PASS-59-589, L10-F06) moved five sources onto metadata_merger._fetch_new_screenshots. TGDB kept its own loop because its file name is built inside its downloader, so it still lacks the relist fix (_skip_screenshot). Fix: let the shared loop take a name per candidate, then move TGDB onto it.
+  **Layman:** Screenshots from one source can still be downloaded twice when they are already on disk.
+  Kind: fix.
+  Source: Batch 49 2026-12-16.
+
+- 📋 [PASS-59-741] **services/achievement_linking.py keeps a third apostrophe list and possessive rule (readability, LOW)**
+  Batch 49 (PASS-59-587) made title_normalizer.APOSTROPHES the one list for scraper matching. achievement_linking.py has its own list and possessive rule. Fix: use the shared list, pinning current link results first.
+  **Layman:** Game titles with apostrophes may be matched one way for scraping and another for achievements.
+  Kind: chore.
+  Source: Batch 49 2026-12-16.
+
+- 📋 [PASS-59-742] **The RAWG screenshot test again checks that RAWG passes its own screenshot list (tests, LOW)**
+  Batch 49 (PASS-59-589) moved the skip into _fetch_new_screenshots; tests/test_pass59_destructive_ops.py TestRawgScreenshotsDoNotCollide no longer checks that the RAWG merger passes existing_ss into it. Restore that check.
+  **Layman:** A test lost one check when the screenshot code was shared.
+  Kind: chore.
+  Source: Batch 49 2026-12-16.
 
 ## 4.0.x — Fixes and new features for the web version
 
