@@ -16,7 +16,7 @@ import settings_manager
 from services.system_catalog import SYSTEM_NAME_MAP
 from scraper.base_scraper import get_scraper_conn
 from services.rom_scanner import RomPathNotConfigured, parse_systeminfo
-from services.game_utils import derive_title_from_filename, find_image_file
+from services.game_utils import derive_title_from_filename, find_image_file, get_system_type
 
 logger = logging.getLogger(__name__)
 
@@ -56,18 +56,19 @@ def _rom_entries(system_path, is_ps3, extensions):
             yield path, name
 
 
-def _add_game(c, system_id, path, name):
+def _add_game(c, system_id, path, name, is_computer=False):
     """Insert one ROM that is not in the library yet; True when it was added.
 
     The title comes from the file name through derive_title_from_filename,
-    the one title rule (PASS-59-106). The INSERT OR IGNORE and the rowcount
+    the one title rule (PASS-59-106); a computer system also drops the year
+    and publisher tags, as Reset Title does. The INSERT OR IGNORE and the rowcount
     check cover another scan adding the same rom_path since the SELECT
     (rom_path is UNIQUE).
     """
     c.execute("SELECT id FROM games WHERE rom_path = ?", (path,))
     if c.fetchone():
         return False
-    title = derive_title_from_filename(name)
+    title = derive_title_from_filename(name, is_computer)
     c.execute("""
         INSERT OR IGNORE INTO games (system_id, title, rom_path, scraped, created_at)
         VALUES (?, ?, ?, 0, ?)
@@ -189,8 +190,9 @@ def scan_roms(failed=None):
         
         # Scan for ROM files (and PS3 folders)
         try:
+            is_computer = get_system_type(folder) == 'computer'
             for path, name in _rom_entries(system_path, is_ps3, extensions):
-                if _add_game(c, system_id, path, name):
+                if _add_game(c, system_id, path, name, is_computer):
                     rom_count += 1
                     new_games += 1
         except Exception as e:

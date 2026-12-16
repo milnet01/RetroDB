@@ -136,3 +136,18 @@ def test_a_playlist_naming_a_non_utf8_disc_is_read(tmp_path):
     m3u = tmp_path / 'game.m3u'
     m3u.write_bytes(b'disc\xe9.iso\n')
     assert read_disc_ids(m3u, 'ps2') == ('SLUS-12345', '33333333')
+
+
+def test_a_computer_system_scan_drops_year_and_publisher_tags(tmp_path, monkeypatch):
+    """L3: the scan passes is_computer_system as Reset Title does."""
+    import scraper.scan_roms as scan_mod
+    name = 'Alien 8 (UK) (1985) (Ultimate).zip'
+    scan_mod, db = _scan_setup(tmp_path, monkeypatch, {'zxspectrum': [name], 'nes': [name]})
+    monkeypatch.setattr(scan_mod, 'get_system_type',
+                        lambda folder: 'computer' if folder == 'zxspectrum' else 'console')
+    assert scan_mod.scan_roms() == 2
+    conn = sqlite3.connect(db)
+    rows = dict(conn.execute('SELECT s.folder, g.title FROM games g JOIN systems s ON s.id = g.system_id'))
+    conn.close()
+    assert rows['zxspectrum'] == 'Alien 8'
+    assert rows['nes'] != 'Alien 8'

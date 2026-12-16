@@ -248,3 +248,10 @@ def test_routes_refuse_a_viewer_and_a_missing_file(admin_test_client):
     for body in ({}, {'list_path': '/no/such/file.xml'}):
         resp = client.post('/api/mame-names/start', json=body, headers={'X-CSRF-Token': csrf})
         assert resp.status_code == 400
+
+
+def test_a_title_made_from_an_underscored_file_name_is_still_replaced():
+    """Older scans turned '_' into a space: gnw_smb.zip was stored as 'gnw smb'."""
+    row = _row(title='gnw smb', rom_path='/r/mame/gnw_smb.zip')
+    changes = mame_names.changes_for(row, {'description': 'Game & Watch: Super Mario Bros.'}, None)
+    assert changes['title'] == 'Game & Watch: Super Mario Bros.'

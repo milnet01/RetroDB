@@ -125,7 +125,8 @@ def changes_for(row, machine, category):
     title = row['title'] or ''
     description = machine.get('description')
     if (description and not row['title_locked'] and description != title
-            and title.lower() in (stem.lower(), derive_title_from_filename(filename).lower())):
+            and title.lower() in (stem.lower(), stem.replace('_', ' ').lower(),
+                                  derive_title_from_filename(filename).lower())):
         alts = merge_alt_titles(row['alternate_titles'],
                                 [alt_title_entry(stem, source='mame')],
                                 primary_title=description)
