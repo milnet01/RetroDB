@@ -1801,7 +1801,7 @@ const AllGamesController = (function() {
 
                 const newWrapper = renderGameCard(game);
                 // The scrape changed this game: an Edit opened next must load
-                // it fresh, or Save would post the old values back (B02#3).
+                // it fresh, or Save would post the old values back.
                 if (window.GameDetailModal) {
                     window.GameDetailModal.cache.delete(game.id);
                     window.GameDetailModal.cache.delete(String(game.id));

@@ -1391,7 +1391,7 @@ async function executeBatchRename() {
             failures.push({ name: item.filename, error: error.message });
         }
         
-        // A cancelled run's last reply must not write into a reopened dialog (B07#17).
+        // A cancelled run's last reply must not write into a reopened dialog.
         if (runToken !== batchRunToken) break;
 
         // Update counts

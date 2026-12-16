@@ -89,7 +89,7 @@
                                 {% for r in region_list %}
                                 <option value="{{ r }}"{% if r == (game.region or '') %} selected{% endif %}>{{ r }}</option>
                                 {% endfor %}
-                                {# A stored region the list lacks keeps its own option, so Save does not blank it (B02#2). #}
+                                {# A stored region the list lacks keeps its own option, so Save does not blank it. #}
                                 {% if game.region and game.region not in region_list %}
                                 <option value="{{ game.region }}" selected>{{ game.region }}</option>
                                 {% endif %}

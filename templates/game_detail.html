@@ -4038,7 +4038,7 @@ function initEditExclusiveToggle() {
     label.textContent = isExclusive ? {{ _('Exclusive')|tojson }} : {{ _('Multi-platform')|tojson }};
     input.style.display = isExclusive ? 'none' : 'block';
     // A blank value is unknown, not exclusive: it stays blank on save until
-    // the user flips the switch (B06#2).
+    // the user flips the switch.
     if (isExclusive && currentValue) input.value = 'Exclusive';
 }
 
@@ -4431,7 +4431,7 @@ async function populateEmulatorOverrides() {
     // Reset to (auto) only — the option from server-rendered HTML.
     while (sel.options.length > 1) sel.remove(1);
     // The saved choice stays selected until the list arrives, and if it never
-    // does, so a save meanwhile keeps it instead of clearing it (B06#4).
+    // does, so a save meanwhile keeps it instead of clearing it.
     let placeholder = null;
     if (current) {
         placeholder = new Option({{ _('Saved emulator')|tojson }}, String(current), true, true);
@@ -4903,7 +4903,7 @@ function deleteGame(gameId) {
     // Remember where user came from (for redirect after delete)
     // Only a page of this site: a referrer merely naming our host elsewhere in
     // its address must not send the user off-site after the delete.
-    // Never back to this game's own page, which no longer exists (B06#9).
+    // Never back to this game's own page, which no longer exists.
     const sameSite = (() => {
         try {
             const ref = new URL(document.referrer);
@@ -5018,7 +5018,7 @@ async function performSearch(event) {
         const systemName = {{ game.system_name|tojson }};
         const response = await fetch(`/api/games/search?title=${encodeURIComponent(title)}&system=${encodeURIComponent(systemName)}&folder=${encodeURIComponent(systemFolder)}&rom_path=${encodeURIComponent(currentRomPath || '')}`);
         const data = await response.json();
-        // An error reply is not "no results" (B06#8): the catch below says so.
+        // An error reply is not "no results": the catch below says so.
         if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
 
         if (data.results && data.results.length > 0) {
@@ -5273,7 +5273,7 @@ function generateSortTitle() {
 let currentFilterType = '';
 let currentFilterValue = '';
 let currentFilterSort = 'title';
-// Each request's number: a slower, older reply never overwrites a newer one (B06#10).
+// Each request's number: a slower, older reply never overwrites a newer one.
 let filterRequestSeq = 0;
 
 function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
@@ -5319,7 +5319,7 @@ function openGameDetailFilterModal(filterType, filterValue, sortBy = null) {
     const seq = ++filterRequestSeq;
     fetch(fetchUrl)
         .then(response => response.json().then(data => {
-            // An error reply is not an empty list (B06#8).
+            // An error reply is not an empty list.
             if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
             return data;
         }))
@@ -5568,7 +5568,7 @@ function cancelHLTB() {
     document.getElementById('hltbPending').style.display = 'none';
     // Show saved section if there was previously saved data
     const savedSection = document.getElementById('hltbSaved');
-    // Any saved time counts, not only Main Story (B06#11).
+    // Any saved time counts, not only Main Story.
     const hasData = [...savedSection.querySelectorAll('.hltb-results .hltb-value')]
         .some(el => el.textContent.trim() !== '--');
     if (hasData) {

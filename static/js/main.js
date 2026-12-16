@@ -1537,7 +1537,7 @@ const KeyboardShortcuts = {
         }
 
         // An open dialog owns the keyboard: a shortcut that navigates away
-        // would drop its unsaved edits (B01#5).
+        // would drop its unsaved edits.
         if (window.ModalFocusTrap && ModalFocusTrap._stack.length) {
             this.clearPending();
             return;
