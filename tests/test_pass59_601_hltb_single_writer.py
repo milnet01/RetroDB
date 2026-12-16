@@ -140,6 +140,9 @@ def test_pages_build_the_playtime_text_through_the_one_helper():
         assert 'Main+Extras: $' not in _read(rel), rel
         assert 'formatHltbPlaytime(' in _read(rel), rel
     assert 'RetroDB.formatHltbPlaytime = formatHltbPlaytime;' in _read('static/js/utils.js')
+    # The bundle wraps utils.js in a function, and the pages call the bare
+    # name, so it must be exported on window too (missed until a browser walk).
+    assert 'window.formatHltbPlaytime = formatHltbPlaytime;' in _read('static/js/utils.js')
 
 
 @pytest.mark.skipif(NODE is None, reason='node not available')

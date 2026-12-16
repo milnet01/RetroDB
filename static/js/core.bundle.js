@@ -1264,6 +1264,7 @@ window.formatBytes = formatBytes;
 window.formatNumber = formatNumber;
 window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
+window.formatHltbPlaytime = formatHltbPlaytime;
 window.failMessage = failMessage;
 window.createJobPoller = createJobPoller;
 window.createLatestGuard = createLatestGuard;
