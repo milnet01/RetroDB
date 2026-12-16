@@ -2565,28 +2565,30 @@ whenChartVisible(lengthCtx, () => {
 const metadataRadarCtx = document.getElementById('metadataRadarChart');
 whenChartVisible(metadataRadarCtx, () => {
     const mqData = {{ metadata_quality|tojson }};
+    // One list drives both the axis labels and the values: [metadata_quality key, label].
+    const radarFields = [
+        ['description', {{ _('Description')|tojson }}],
+        ['boxart', {{ _('Boxart')|tojson }}],
+        ['genre', {{ _('Genre')|tojson }}],
+        ['developer', {{ _('Developer')|tojson }}],
+        ['publisher', {{ _('Publisher')|tojson }}],
+        ['release_date', {{ _('Release Date')|tojson }}],
+        ['screenshots', {{ _('Screenshots')|tojson }}],
+        ['fanart', {{ _('Fanart')|tojson }}],
+        ['video', {{ _('Video')|tojson }}],
+        ['manual', {{ _('Manual')|tojson }}],
+        ['hltb', {{ _('HLTB')|tojson }}],
+        ['ratings', {{ _('Ratings')|tojson }}],
+        ['modes', {{ _('Modes')|tojson }}],
+        ['region', {{ _('Region')|tojson }}],
+    ];
     new Chart(metadataRadarCtx, {
         type: 'radar',
         data: {
-            labels: [{{ _('Description')|tojson }}, {{ _('Boxart')|tojson }}, {{ _('Genre')|tojson }}, {{ _('Developer')|tojson }}, {{ _('Publisher')|tojson }}, {{ _('Release Date')|tojson }}, {{ _('Screenshots')|tojson }}, {{ _('Fanart')|tojson }}, {{ _('Video')|tojson }}, {{ _('Manual')|tojson }}, {{ _('HLTB')|tojson }}, {{ _('Ratings')|tojson }}, {{ _('Modes')|tojson }}, {{ _('Region')|tojson }}],
+            labels: radarFields.map(field => field[1]),
             datasets: [{
                 label: {{ (_('Completeness') ~ ' %')|tojson }},
-                data: [
-                    mqData.description || 0,
-                    mqData.boxart || 0,
-                    mqData.genre || 0,
-                    mqData.developer || 0,
-                    mqData.publisher || 0,
-                    mqData.release_date || 0,
-                    mqData.screenshots || 0,
-                    mqData.fanart || 0,
-                    mqData.video || 0,
-                    mqData.manual || 0,
-                    mqData.hltb || 0,
-                    mqData.ratings || 0,
-                    mqData.modes || 0,
-                    mqData.region || 0
-                ],
+                data: radarFields.map(field => mqData[field[0]] || 0),
                 borderColor: theme.accent,
                 backgroundColor: withAlpha(theme.accent, 0.15),
                 borderWidth: 2,

@@ -6,6 +6,17 @@
 <style>
 .import-container { max-width: 1200px; margin: 0 auto; }
 
+/* The search box above each tab's preview table. */
+.import-search {
+    padding: 6px 12px;
+    background: var(--bg-darker);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    min-width: 200px;
+}
+
 .import-header {
     display: flex;
     align-items: center;
@@ -213,8 +224,7 @@
             <div class="preview-controls">
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectAllNew" data-args='["clz"]'>☑️ {{ _('Select All New') }}</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="deselectAll" data-args='["clz"]'>☐ {{ _('Deselect All') }}</button>
-                <input type="text" id="clzSearch" placeholder="{{ _('Search games...') }}"
-                       style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
+                <input type="text" id="clzSearch" placeholder="{{ _('Search games...') }}" class="import-search">
             </div>
             <div class="preview-table-container">
                 <table class="data-table">
@@ -268,8 +278,7 @@
             <div class="preview-controls">
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectAllNew" data-args='["steam"]'>☑️ {{ _('Select All New') }}</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="deselectAll" data-args='["steam"]'>☐ {{ _('Deselect All') }}</button>
-                <input type="text" id="steamSearch" placeholder="{{ _('Search games...') }}"
-                       style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
+                <input type="text" id="steamSearch" placeholder="{{ _('Search games...') }}" class="import-search">
             </div>
             <div class="preview-table-container">
                 <table class="data-table">
@@ -323,8 +332,7 @@
             <div class="preview-controls">
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectAllNew" data-args='["xbox"]'>☑️ {{ _('Select All New') }}</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="deselectAll" data-args='["xbox"]'>☐ {{ _('Deselect All') }}</button>
-                <input type="text" id="xboxSearch" placeholder="{{ _('Search games...') }}"
-                       style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
+                <input type="text" id="xboxSearch" placeholder="{{ _('Search games...') }}" class="import-search">
             </div>
             <div class="import-platform-filters" id="xboxPlatformFilters">
                 <button type="button" class="import-platform-filter-btn active" aria-pressed="true" data-platform="all" data-on-click="setPlatformFilter" data-args='["xbox", "all"]'>{{ _('All') }}</button>
@@ -386,8 +394,7 @@
             <div class="preview-controls">
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectAllNew" data-args='["psn"]'>☑️ {{ _('Select All New') }}</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-on-click="deselectAll" data-args='["psn"]'>☐ {{ _('Deselect All') }}</button>
-                <input type="text" id="psnSearch" placeholder="{{ _('Search games...') }}"
-                       style="padding: 6px 12px; background: var(--bg-darker); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.85rem; min-width: 200px;">
+                <input type="text" id="psnSearch" placeholder="{{ _('Search games...') }}" class="import-search">
             </div>
             <div class="import-platform-filters" id="psnPlatformFilters">
                 <button type="button" class="import-platform-filter-btn active" aria-pressed="true" data-platform="all" data-on-click="setPlatformFilter" data-args='["psn", "all"]'>{{ _('All') }}</button>
@@ -674,42 +681,56 @@ if (clzUploadArea) {
 // =============================================================================
 // STEAM
 // =============================================================================
-async function fetchSteamLibrary() {
-    const btn = document.getElementById('steamFetchBtn');
+// One fetch of a platform's library: button and overlay state, the counts,
+// the table, the saved search and the "games found" notice. Steam, Xbox and PSN
+// differ only in the request, the profile card and the extra notices.
+async function fetchLibrary(platform, opts) {
+    const btn = document.getElementById(platform + 'FetchBtn');
     btn.disabled = true; btn.innerHTML = '⏳ Fetching...';
     const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = 'Fetching Steam library...';
+    document.getElementById('loadingText').textContent = opts.loadingText;
     overlay.classList.add('active');
     try {
-        const resp = await fetch('/api/steam/fetch-library', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                steam_api_key: document.getElementById('steamApiKey').value.trim() || undefined,
-                steam_id: document.getElementById('steamId').value.trim() || undefined,
-            }),
-        });
+        const request = { method: 'POST', headers: { 'Content-Type': 'application/json' } };
+        if (opts.body) request.body = JSON.stringify(opts.body);
+        const resp = await fetch(opts.url, request);
         const data = await resp.json();
         if (!data.success) throw new Error(data.error || {{ _('Failed')|tojson }});
-        state.steam.games = data.games;
-        state.steam.filtered = data.games;
-        if (data.profile) {
-            const profileEl = document.getElementById('steamProfile');
-            document.getElementById('steamAvatar').src = data.profile.avatarfull || '';
-            document.getElementById('steamPersona').textContent = data.profile.personaname;
-            document.getElementById('steamSteamId').textContent = data.profile.steamid;
-            profileEl.style.display = data.profile.personaname ? 'flex' : 'none';
-        }
-        document.getElementById('steamTotal').textContent = formatNumber(data.total);
-        document.getElementById('steamNew').textContent = formatNumber(data.total - data.already_imported);
-        document.getElementById('steamExisting').textContent = formatNumber(data.already_imported);
-        renderTable('steam');
-        document.getElementById('steamPreview').classList.add('active');
-        if (document.getElementById('steamSearch') && document.getElementById('steamSearch').value) {
-            filterGames('steam');
-        }
-        showNotification(t({{ _('Games found: {total} ({existing} already imported)')|tojson }}, {total: formatNumber(data.total), existing: data.already_imported}), 'success');
+        state[platform].games = data.games;
+        state[platform].filtered = data.games;
+        if (opts.showProfile && data.profile) opts.showProfile(data.profile);
+        document.getElementById(platform + 'Total').textContent = formatNumber(data.total);
+        document.getElementById(platform + 'New').textContent = formatNumber(data.total - data.already_imported);
+        document.getElementById(platform + 'Existing').textContent = formatNumber(data.already_imported);
+        renderTable(platform);
+        document.getElementById(platform + 'Preview').classList.add('active');
+        if (opts.restoreFilter !== false) applyRestoredFilter(platform);
+        const searchBox = document.getElementById(platform + 'Search');
+        if (searchBox && searchBox.value) filterGames(platform);
+        showNotification(t(opts.foundMessage, {total: formatNumber(data.total), existing: data.already_imported}), 'success');
+        if (opts.afterNotice) opts.afterNotice(data);
     } catch (e) { showNotification(e.message, 'error'); }
     finally { overlay.classList.remove('active'); btn.disabled = false; btn.innerHTML = '📡 Fetch Library'; }
+}
+
+async function fetchSteamLibrary() {
+    await fetchLibrary('steam', {
+        loadingText: 'Fetching Steam library...',
+        url: '/api/steam/fetch-library',
+        body: {
+            steam_api_key: document.getElementById('steamApiKey').value.trim() || undefined,
+            steam_id: document.getElementById('steamId').value.trim() || undefined,
+        },
+        restoreFilter: false,
+        showProfile(profile) {
+            const profileEl = document.getElementById('steamProfile');
+            document.getElementById('steamAvatar').src = profile.avatarfull || '';
+            document.getElementById('steamPersona').textContent = profile.personaname;
+            document.getElementById('steamSteamId').textContent = profile.steamid;
+            profileEl.style.display = profile.personaname ? 'flex' : 'none';
+        },
+        foundMessage: {{ _('Games found: {total} ({existing} already imported)')|tojson }},
+    });
 }
 
 // =============================================================================
@@ -744,32 +765,16 @@ async function checkXboxStatus() {
 }
 
 async function fetchXboxLibrary() {
-    const btn = document.getElementById('xboxFetchBtn');
-    btn.disabled = true; btn.innerHTML = '⏳ Fetching...';
-    const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = 'Fetching Xbox library...';
-    overlay.classList.add('active');
-    try {
-        const resp = await fetch('/api/xbox/fetch-library', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
-        const data = await resp.json();
-        if (!data.success) throw new Error(data.error || {{ _('Failed')|tojson }});
-        state.xbox.games = data.games;
-        state.xbox.filtered = data.games;
-        document.getElementById('xboxTotal').textContent = formatNumber(data.total);
-        document.getElementById('xboxNew').textContent = formatNumber(data.total - data.already_imported);
-        document.getElementById('xboxExisting').textContent = formatNumber(data.already_imported);
-        renderTable('xbox');
-        document.getElementById('xboxPreview').classList.add('active');
-        applyRestoredFilter('xbox');
-        if (document.getElementById('xboxSearch') && document.getElementById('xboxSearch').value) {
-            filterGames('xbox');
-        }
-        showNotification(t({{ _('Xbox games found: {total} ({existing} already imported)')|tojson }}, {total: formatNumber(data.total), existing: data.already_imported}), 'success');
-        if (data.left_out) {
-            showNotification(t({{ _('{count} apps and phone-only titles were left out.')|tojson }}, {count: formatNumber(data.left_out)}), 'info');
-        }
-    } catch (e) { showNotification(e.message, 'error'); }
-    finally { overlay.classList.remove('active'); btn.disabled = false; btn.innerHTML = '📡 Fetch Library'; }
+    await fetchLibrary('xbox', {
+        loadingText: 'Fetching Xbox library...',
+        url: '/api/xbox/fetch-library',
+        foundMessage: {{ _('Xbox games found: {total} ({existing} already imported)')|tojson }},
+        afterNotice(data) {
+            if (data.left_out) {
+                showNotification(t({{ _('{count} apps and phone-only titles were left out.')|tojson }}, {count: formatNumber(data.left_out)}), 'info');
+            }
+        },
+    });
 }
 
 // =============================================================================
@@ -785,27 +790,30 @@ function renderTable(platform) {
         if (game.platform) tr.dataset.platform = game.platform;
         const isNew = !game.already_imported;
         const idx = state[platform].games.indexOf(game);
+        // The tick box and the Status cell are the same on every platform.
+        const checkboxCell = `<td class="checkbox-cell"><input type="checkbox" class="${platform}-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.name || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs(String(platform))}"></td>`;
+        const statusCell = `<td>${!isNew ? '<span class="status-existing">Already imported</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">New</span>')}</td>`;
         if (platform === 'steam') {
-            tr.innerHTML = `<td class="checkbox-cell"><input type="checkbox" class="${platform}-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.name || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs(String(platform))}"></td>
+            tr.innerHTML = checkboxCell + `
                 <td class="icon-cell">${game.icon_url ? `<img src="${escapeHtml(game.icon_url)}" alt="" loading="lazy" data-on-error="hide">` : ''}</td>
                 <td>${escapeHtml(game.name)}</td>
                 <td>${game.playtime > 0 ? formatPlaytime(game.playtime) : '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td>${game.last_played > 0 ? formatTimestamp(game.last_played) : '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${!isNew ? '<span class="status-existing">Already imported</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">New</span>')}</td>`;
+                ` + statusCell;
         } else if (platform === 'psn') {
             const progress = game.trophy_progress || 0;
-            tr.innerHTML = `<td class="checkbox-cell"><input type="checkbox" class="${platform}-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.name || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs(String(platform))}"></td>
+            tr.innerHTML = checkboxCell + `
                 <td class="icon-cell">${game.icon_url ? `<img src="${escapeHtml(game.icon_url)}" alt="" loading="lazy" data-on-error="hide">` : ''}</td>
                 <td>${escapeHtml(game.name)}</td>
                 <td><span class="platform-badge">${escapeHtml(game.system_name || game.platform_display)}</span></td>
                 <td><div class="trophy-progress-bar"><div class="trophy-progress-track"><div class="trophy-progress-fill" style="width:${progress}%"></div></div><span class="trophy-progress-text">${progress}%</span></div></td>
-                <td>${!isNew ? '<span class="status-existing">Already imported</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">New</span>')}</td>`;
+                ` + statusCell;
         } else {
-            tr.innerHTML = `<td class="checkbox-cell"><input type="checkbox" class="${platform}-checkbox" aria-label="${escapeHtml(SELECT_ROW_LABEL.replace('{name}', () => game.name || ''))}" data-index="${idx}" ${!isNew ? 'disabled' : ''} data-on-change="updateSelection" data-args="${actionArgs(String(platform))}"></td>
+            tr.innerHTML = checkboxCell + `
                 <td>${escapeHtml(game.name)}</td>
                 <td><span class="platform-badge">${escapeHtml(game.system_name || game.platform_display)}</span></td>
                 <td>${game.earned_gamerscore > 0 ? `${formatNumber(game.earned_gamerscore)} / ${formatNumber(game.total_gamerscore)}` : '<span style="color:var(--text-muted)">—</span>'}</td>
-                <td>${!isNew ? '<span class="status-existing">Already imported</span>' : (game.will_link ? `<span class="status-new">${escapeHtml({{ _('In your library: link it')|tojson }})}</span>` : '<span class="status-new">New</span>')}</td>`;
+                ` + statusCell;
         }
         const cb = tr.querySelector('.' + platform + '-checkbox');
         if (cb && !cb.disabled && ticked.has(String(idx))) cb.checked = true;
@@ -950,38 +958,20 @@ async function checkPsnStatus() {
 }
 
 async function fetchPsnLibrary() {
-    const btn = document.getElementById('psnFetchBtn');
-    btn.disabled = true; btn.innerHTML = '⏳ Fetching...';
-    const overlay = document.getElementById('loadingOverlay');
-    document.getElementById('loadingText').textContent = 'Fetching PSN library...';
-    overlay.classList.add('active');
-    try {
-        const resp = await fetch('/api/psn/fetch-library', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
-        const data = await resp.json();
-        if (!data.success) throw new Error(data.error || {{ _('Failed')|tojson }});
-        state.psn.games = data.games;
-        state.psn.filtered = data.games;
-        if (data.profile && data.profile.username) {
-            const profileEl = document.getElementById('psnProfile');
-            document.getElementById('psnUsername').textContent = data.profile.username;
+    await fetchLibrary('psn', {
+        loadingText: 'Fetching PSN library...',
+        url: '/api/psn/fetch-library',
+        showProfile(profile) {
+            if (!profile.username) return;
+            document.getElementById('psnUsername').textContent = profile.username;
             document.getElementById('psnDetail').textContent = 'PlayStation Network';
-            if (data.profile.avatar_url) {
-                document.getElementById('psnAvatar').src = data.profile.avatar_url;
+            if (profile.avatar_url) {
+                document.getElementById('psnAvatar').src = profile.avatar_url;
             }
-            profileEl.style.display = 'flex';
-        }
-        document.getElementById('psnTotal').textContent = formatNumber(data.total);
-        document.getElementById('psnNew').textContent = formatNumber(data.total - data.already_imported);
-        document.getElementById('psnExisting').textContent = formatNumber(data.already_imported);
-        renderTable('psn');
-        document.getElementById('psnPreview').classList.add('active');
-        applyRestoredFilter('psn');
-        if (document.getElementById('psnSearch') && document.getElementById('psnSearch').value) {
-            filterGames('psn');
-        }
-        showNotification(t({{ _('PSN games found: {total} ({existing} already imported)')|tojson }}, {total: formatNumber(data.total), existing: data.already_imported}), 'success');
-    } catch (e) { showNotification(e.message, 'error'); }
-    finally { overlay.classList.remove('active'); btn.disabled = false; btn.innerHTML = '📡 Fetch Library'; }
+            document.getElementById('psnProfile').style.display = 'flex';
+        },
+        foundMessage: {{ _('PSN games found: {total} ({existing} already imported)')|tojson }},
+    });
 }
 
 // =============================================================================

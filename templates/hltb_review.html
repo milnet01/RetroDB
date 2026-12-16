@@ -226,6 +226,10 @@ function hltbInFilter(item, filter) {
     return filter === 'all' || (REVIEW_FILTERS[filter] || [filter]).includes(item.reason);
 }
 
+// Chips at or above this percent show green. Display only: the bulk job's
+// own auto-apply cutoff is confidence_threshold (95) in services/hltb_service.py.
+const HLTB_CONF_HIGH_PCT = 85;
+
 function hltbRenderPending() {
     const list = document.getElementById('hltbReviewList');
     const summary = document.getElementById('hltbReviewSummary');
@@ -260,7 +264,7 @@ function hltbRenderPending() {
 
     list.innerHTML = filtered.map(item => {
         const conf = Math.round(item.confidence || 0);
-        const confClass = conf >= 85 ? 'conf-high' : 'conf-low';
+        const confClass = conf >= HLTB_CONF_HIGH_PCT ? 'conf-high' : 'conf-low';
         const altChip = item.matched_via_alternate && item.search_term_used
             ? `<span class="meta-chip alt" title="${escapeHtml(REVIEW_TEXT.alt_chip_title.replace('{title}', () => item.game_title))}">&#9889; ${escapeHtml(REVIEW_TEXT.alt_chip.replace('{term}', () => item.search_term_used))}</span>`
             : '';
