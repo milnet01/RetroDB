@@ -527,7 +527,7 @@ your migration — not in the runner.
 | # | File | Purpose | Notes |
 | --- | --- | --- | --- |
 | 001 | `001_baseline.py` | Snapshot of the v2.91.0 schema (`systems`, `games`, `tags`, `lists`, `wishlist`, `job_queue`, …) | Idempotent; uses its own local `_add_column_if_missing` (predates `_helpers.py`). |
-| 002 | `002_normalize_genres.py` | Rewrite legacy genre values to canonical hyphenated forms (`FPS` → `First-Person-Shooter`, etc.). | Pure data migration; matches `FIELD_SCHEMAS` in `scraper/scrape_ai.py`. |
+| 002 | `002_normalize_genres.py` | Rewrite legacy genre values to canonical hyphenated forms (`FPS` → `First-Person-Shooter`, etc.). | Pure data migration; matches `FIELD_SCHEMAS` in `scraper/field_vocabulary.py`. |
 | 003 | `003_normalize_pegi.py` | Promote bare PEGI numbers (`12`) to `PEGI 12`. | Pure data migration. |
 | 004 | `004_games_updated_at.py` | Add `games.updated_at` + INSERT/UPDATE triggers. | Pass 21 ETag scheme keys off `MAX(updated_at)`; triggers free callers from stamping it manually. |
 | 005 | `005_collections_owner_id.py` | Add `owner_id` to `tags` / `lists` / `wishlist`; backfill to first admin. | Pass 27.1 — multi-user data ownership round 1. Uses `_admin_user_id` helper. |

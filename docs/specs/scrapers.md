@@ -170,7 +170,7 @@ The hybrid orchestrator's UPDATE (`hybrid_scraper.py::_save_game_row`) is the sa
 
 **Exceptions.** Five writes break or tighten fill-only:
 
-- **AI Fill corrects scraped values** (PASS-59-211). In `services/ai_fill.py`, a field in `scrape_ai.VALIDATE_FIELDS` that was not edited by hand takes the AI's value when it differs. The old value is kept under `replaced` in that run's `scrape_history` entry.
+- **AI Fill corrects scraped values** (PASS-59-211). In `services/ai_fill.py`, a field in `VALIDATE_FIELDS` in `scraper/field_vocabulary.py` that was not edited by hand takes the AI's value when it differs. The old value is kept under `replaced` in that run's `scrape_history` entry.
 - **An own-region date fills out a stored one** (PASS-59-207). `metadata_merger._fill_release_date` lets an IGDB or ScreenScraper date for the game's own region replace a stored year or month it agrees with (§12 "How exact a date is").
 - **Full Re-scrape** (`force_overwrite=True` in `hybrid_scraper`) overwrites any field a source provides; the user opted in. A field no source fills keeps its value (PASS-59-214). ES-DE in this mode deletes old box art only once it has copied a replacement. Box scans are replaced per source: a source that answers replaces its own scans, and the others stay. A sort title is regenerated only when the title changes or none is stored, so a typed one stays.
 - **AI Fill renames to the official title** (§12 "Official title"). The replaced name is kept as an alternate title.
@@ -249,7 +249,7 @@ Integration with scoring: `calculate_title_match_score` always runs `strip_title
 
 ## 8. Per-field normalization
 
-Multi-value text columns are comma-separated; the canonical forms are pinned by `scraper/scrape_ai.py::FIELD_SCHEMAS` and `services/game_utils.py` (CLAUDE.md "Schema / data shapes"):
+Multi-value text columns are comma-separated; the canonical forms are pinned by `scraper/field_vocabulary.py::FIELD_SCHEMAS` and `services/game_utils.py` (CLAUDE.md "Schema / data shapes"):
 
 A word in these columns ends as a `FIELD_SCHEMAS` value or one added to the field's dropdown; any other word is dropped (PASS-59-206). `metadata_merger.fill_labels` converts each source's text, so a source whose words are all dropped leaves the field open for the next. Words belonging in another field (`FPV`, `3D`, `Sandbox`) fill it only when empty. `canonicalize_metadata` runs once more after the merge, for values already stored and to make `players` and `modes` agree. A `normalization_rules` row whose target is not such a value is ignored. The Tidy Genres, Perspectives and Modes card applies the same conversion to stored rows.
 
@@ -348,7 +348,7 @@ Text-only. AI never returns images, screenshots, videos, or manuals — `AI_FILL
 
 **What AI Fill corrects** (PASS-59-242). In `VALIDATE_FIELDS` it replaces a stored value it disagrees with, once both are in stored form (`1-4` players is 4; a list compares as a set). A value credited `manual` is never replaced (user, 2026-11-04). A value credited `MobyGames` is neither shown to the AI nor replaced, because MobyGames' Terms of Use forbid grounding an AI with its content (user, 2026-11-23); pinned by `tests/test_pass59_242_user_edits.py`. Every edit path credits a person for each changed field of `field_sources.HAND_EDITED_FIELDS` through `routes/games.py::_note_hand_edits`.
 
-**`FIELD_SCHEMAS`** pins canonical values for every dropdown-style field (`genre`, `game_structure`, `perspective`, `dimension`, `modes`, `save_type`, `other_platforms`, every rating system). The AI prompt presents these allowlists to the model; the response validator enforces them post-call (drops or maps unknown values). The full schema and prompt construction live in `scraper/scrape_ai.py` — do not duplicate the strings here, they drift.
+**`FIELD_SCHEMAS`** pins canonical values for every dropdown-style field (`genre`, `game_structure`, `perspective`, `dimension`, `modes`, `save_type`, `other_platforms`, every rating system). The AI prompt presents these allowlists to the model; the response validator enforces them post-call (drops or maps unknown values). The full schema lives in `scraper/field_vocabulary.py` and the prompt construction in `scraper/scrape_ai.py` — do not duplicate the strings here, they drift.
 
 **`PLATFORM_ALIASES`** maps non-canonical platform names the AI may produce (`ps1` → `PlayStation`, `playstation portable` → `PSP`).
 
@@ -466,7 +466,7 @@ End-to-end checklist for a new remote source `foo`:
 - Every image download MUST go through `base_scraper.download_image` or `metadata_merger._download_and_finalize` — both gate on SSRF, walk the redirect chain, pin the resolved IP, stream with `MAX_MEDIA_DOWNLOAD_BYTES` cap (50 MB default), and write atomically (Pass 25.7, 32.6, 32.7, 40.7, 40.15, 45.2).
 - Every API call from a `scraper/` module goes through `base_scraper.http_get` / `http_post` — backoff with jitter on 429/5xx, optional `max_bytes` cap (Pass 26.4, 32.14). Route-level key and status probes in `routes/scraper.py` are exempt (§10).
 - `players` is INTEGER; ranges like `"1-4"` are normalised to the max (4) via `re.findall + max` before save. `normalize_players_value` is the canonical helper for route-layer writes (Pass 40.6).
-- `genre` values are hyphenated and constrained to `FIELD_SCHEMAS` in `scrape_ai.py`. New genres added to either list must be added to both.
+- `genre` values are hyphenated and constrained to `FIELD_SCHEMAS` in `field_vocabulary.py`. New genres added to either list must be added to both.
 - Curated DB-default controllers always override scraped/AI controller values (`get_system_default_controller_name`), never one a person typed (credited `manual`, PASS-59-242).
 - Per-source primary fetches are wrapped in `try / except`; on failure the orchestrator logs and falls through to gap-fill (Pass 41.4.B). The final UPDATE is **not** wrapped — drift between the metadata dict and the binding tuple must fail loudly.
 - ScreenScraper search results are cached for 10 min. Settings JSON is cached for 30 s. Per-source circuit breakers open after 5 failures, recover after 120 s.
