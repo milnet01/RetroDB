@@ -107,7 +107,8 @@ class TestRoutes:
 
     def test_ai_fill_says_why_it_got_nothing(self, admin_test_client, monkeypatch):
         import services.ai_fill as ai_fill
-        monkeypatch.setattr(ai_fill, 'load_game', lambda game_id: {'id': game_id})
+        import services.game_query as game_query
+        monkeypatch.setattr(game_query, 'load_game', lambda game_id: {'id': game_id})
         monkeypatch.setattr(ai_fill, 'fill_game', lambda game: None)
         limits.stop(limits.GEMINI, 3600, limits.PAYMENT_NEEDED)
         client, csrf = admin_test_client()

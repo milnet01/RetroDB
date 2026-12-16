@@ -93,3 +93,12 @@ def test_setting_names_follow_the_provider_name(provider):
     from services.scraper_settings_validators import _ALLOWED_API_KEY_FIELDS
     assert f'ai_{provider}_api_key' in _ALLOWED_API_KEY_FIELDS
     assert f'ai_{provider}_model' in _ALLOWED_API_KEY_FIELDS
+
+
+def test_museum_reply_as_a_one_object_list_still_reads():
+    """A museum reply that is a list holding the object reads as that object,
+    as it did before the shared extractor (cold review, Batch 50)."""
+    from services.jobs import museum
+    assert museum._parse_museum_response('[{"history": "h"}]') == {'history': 'h'}
+    assert museum._parse_museum_response('```json\n[{"history": "h"}]\n```') == {'history': 'h'}
+    assert museum._parse_museum_response('[1, 2]') == {}

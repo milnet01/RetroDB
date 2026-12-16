@@ -527,10 +527,28 @@ def _parse_museum_response(raw_text):
 
     data = json_object(raw_text)
     if data is None:
+        data = _first_listed_object(raw_text)
+    if data is None:
         if raw_text:
             logger.warning(f"Museum: Failed to parse AI response: {raw_text.strip()[:200]}")
         return {}
     return data
+
+
+def _first_listed_object(raw_text):
+    """The object a reply holds as the first item of a JSON list
+    ('[{"history": ...}]'), fenced or not; None otherwise."""
+    text = (raw_text or '').strip()
+    if text.startswith('```'):
+        text = text.split('\n', 1)[1] if '\n' in text else ''
+        text = text.rsplit('```', 1)[0].strip()
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return None
+    if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict):
+        return parsed[0]
+    return None
 
 
 # PASS-59-181 — the console facts the museum views show. The limits hold for

@@ -82,7 +82,23 @@ def test_search_and_credential_requests_use_auth_params(monkeypatch):
     assert seen[1] == base
 
 
-def test_localized_text_prefers_region_only_by_switch():
+def test_localized_text_prefers_region_only_by_switch(monkeypatch):
     items = [{'region': 'jp', 'text': 'JP'}, {'region': 'us', 'text': 'US'}]
-    assert ss.get_localized_text(items, prefer_region=True) in ('JP', 'US')
+    monkeypatch.setattr(ss, 'by_region', lambda found: list(reversed(found)))
+    assert ss.get_localized_text(items, prefer_region=True) == 'US'
     assert ss.get_localized_text(items) == 'JP'
+
+
+MIXED = 'Erreur : Aucun jeu trouve (quota depasse)'
+
+
+def test_not_found_wins_over_quota_words(monkeypatch):
+    """A not-found reply that also names the quota is not-found and stops
+    nothing, on every live path (the one intended change of PASS-59-594)."""
+    stops = []
+    monkeypatch.setattr(ss.service_limits, 'stop', lambda *a, **k: stops.append(a))
+    assert ss._classify_reply(Reply(MIXED)) == ss.REPLY_NOT_FOUND
+    assert ss._jeu_from_reply(Reply(MIXED)) is None
+    monkeypatch.setattr(ss, '_request_with_dev_fallback', lambda *a, **k: Reply(MIXED))
+    assert ss.get_game_by_id(1, 'u', 'p') is None
+    assert stops == []

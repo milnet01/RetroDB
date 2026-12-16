@@ -36,7 +36,7 @@ _REPLY_FIELDS = (
 def api_game_ai_fill(game_id):
     """Fill missing metadata fields using AI scraper with smart overwrite logic."""
     try:
-        from services.ai_fill import load_game
+        from services.game_query import load_game
         game = load_game(game_id)
 
         if not game:

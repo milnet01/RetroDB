@@ -184,7 +184,8 @@ class AiFillBulkJob:
         persist_id = None
         status, error = 'completed', None
         try:
-            from services.ai_fill import columns_for, fill_game, load_game
+            from services.ai_fill import columns_for, fill_game
+            from services.game_query import load_game
             fields = columns_for(groups)
             conn = _get_conn()
             try:

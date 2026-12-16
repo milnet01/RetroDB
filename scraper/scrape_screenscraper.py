@@ -327,7 +327,7 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
     dev_id, dev_password = _usable_dev_creds(dev_id, dev_password)
     # Try with dev credentials first, then without if they fail
     for attempt, use_dev_creds in enumerate([(True, dev_id, dev_password), (False, None, None)]):
-        use_dev, current_dev_id, current_dev_pass = use_dev_creds
+        _, current_dev_id, current_dev_pass = use_dev_creds
         
         # Skip second attempt if we didn't have dev credentials to begin with
         if attempt == 1 and not dev_id:

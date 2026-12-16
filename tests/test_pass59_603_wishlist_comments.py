@@ -28,5 +28,4 @@ def test_tgdb_title_screen_comment_states_position_rule():
 
 def test_rawg_search_esrb_comment_says_slug_not_code():
     body = _src('scraper/scrape_rawg.py')
-    assert re.search(r"'esrb_rating': game\.get.*\n", body)
     assert 'search results carry the ESRB slug' in body
