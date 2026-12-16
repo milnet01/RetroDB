@@ -1724,16 +1724,31 @@ const GameEditModal = {
 
         hidden.value = value || '';
 
-        const isYes = value === 'Yes' || value === '1' || value === 1;
-        const isNo = value === 'No' || value === '0' || value === 0;
-        toggle.checked = isYes;
-        label.textContent = isYes ? t('Yes') : isNo ? t('No') : t('Unknown');
+        if (value === 'Yes' || value === '1' || value === 1) {
+            toggle.checked = true;
+            toggle.indeterminate = false;
+            label.textContent = t('Yes');
+        } else if (value === 'No' || value === '0' || value === 0) {
+            toggle.checked = false;
+            toggle.indeterminate = false;
+            label.textContent = t('No');
+        } else {
+            toggle.checked = false;
+            toggle.indeterminate = true;
+            label.textContent = t('Unknown');
+        }
     },
 
     updateCampaignLabel() {
         const toggle = document.getElementById('gemCampaignToggle');
         const hidden = document.getElementById('gemCampaign');
         const label = document.getElementById('gemCampaignLabel');
+
+        if (toggle.indeterminate) {
+            // First click from indeterminate goes to checked
+            toggle.indeterminate = false;
+            toggle.checked = true;
+        }
 
         if (toggle.checked) {
             hidden.value = 'Yes';

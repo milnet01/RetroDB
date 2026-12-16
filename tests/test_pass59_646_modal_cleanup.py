@@ -1,5 +1,5 @@
 """PASS-59-646: game-modals.js and game-box-faces.js say what they do and carry
-no dead state or dead window exports (L22-F13, F14, F15, F17, F19, F20)."""
+no dead state or dead window exports (L22-F14, F15, F17, F19, F20; F13 pinned as kept)."""
 import pathlib
 import re
 
@@ -26,14 +26,16 @@ DEAD_EXPORTS = [
 ]
 
 
-def test_campaign_toggle_has_no_three_state_handling():
+def test_campaign_toggle_keeps_its_unknown_state():
+    # L22-F13 was stale: PASS-59-454 made the unknown state real, so the
+    # toggle stays three-state (indeterminate reads as "mixed" to a screen reader).
     start = MODALS.index('    initCampaignToggle(')
     block = MODALS[start:MODALS.index('\n    },\n', start)]
-    assert 'indeterminate' not in block
+    assert 'toggle.indeterminate = true' in block
+    assert "t('Unknown')" in block
     upd = MODALS[MODALS.index('    updateCampaignLabel('):]
     upd = upd[:upd.index('\n    },\n')]
-    assert 'indeterminate' not in upd
-    assert "t('Unknown')" in block  # what is shown stays
+    assert 'if (toggle.indeterminate)' in upd
 
 
 def test_unused_pending_hltb_data_is_gone():
