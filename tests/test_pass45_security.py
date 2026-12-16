@@ -604,7 +604,9 @@ class TestPass45_4XssSinks:
         innerHTML must go through escapeHtml. game-modals.js:670-689 used
         to interpolate them raw."""
         body = self._read('static/js/game-modals.js')
-        # The savedDiv.innerHTML block must escape main_story / main_extra
+        # The one shared saved-panel builder (HLTBManager.updateSavedDisplay,
+        # used by the edit window and the game page) must escape main_story
+        # / main_extra / completionist. The savedDiv.innerHTML block must escape main_story / main_extra
         # / completionist.
         assert 'escapeHtml(String(data.main_story' in body, (
             "game-modals.js must escape data.main_story before innerHTML "

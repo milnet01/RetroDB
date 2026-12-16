@@ -230,5 +230,8 @@ def test_clearing_play_time_drops_the_match_id_and_players():
 def test_the_saved_play_time_panel_keeps_the_player_count():
     src = (ROOT / 'templates/game_detail.html').read_text(encoding='utf-8')
     confirm = src[src.index('async function confirmHLTB()'):src.index('function cancelHLTB()')]
-    assert 'pendingHltbData.players' in confirm.split('savedSection.innerHTML')[0]
-    assert "Players who timed it: {count}" in confirm
+    # The panel is the shared builder's (PASS-59-638); it keeps the count.
+    assert 'HLTBManager.updateSavedDisplay(' in confirm
+    modals = (ROOT / 'static/js/game-modals.js').read_text(encoding='utf-8')
+    assert 'formatNumber(data.players)' in modals
+    assert "Players who timed it: {count}" in modals

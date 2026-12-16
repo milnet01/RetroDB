@@ -5512,41 +5512,9 @@ async function confirmHLTB() {
 
         const data = await response.json();
         if (data.success) {
-            // Update saved section with match header
+            // The one shared saved-panel builder (game-modals.js), escaping every value.
+            HLTBManager.updateSavedDisplay({savedDivId: 'hltbSaved', clearFnName: 'clearHLTB'}, pendingHltbData);
             const savedSection = document.getElementById('hltbSaved');
-            const confidence = Math.round(pendingHltbData.confidence);
-            let headerHtml = '';
-            if (pendingHltbData.match_name) {
-                headerHtml = `<div class="hltb-match-header">
-                    <span class="hltb-match-title">${escapeHtml(pendingHltbData.match_name)}</span>
-                    ${pendingHltbData.match_platform ? `<span class="hltb-match-platform">${escapeHtml(pendingHltbData.match_platform)}</span>` : ''}
-                    ${pendingHltbData.platform_mismatch ? `<span class="hltb-match-warning">${escapeHtml({{ _('Platform not found')|tojson }})}</span>` : ''}
-                    ${pendingHltbData.release_year ? `<span class="hltb-match-year">${escapeHtml(String(pendingHltbData.release_year))}</span>` : ''}
-                    ${confidence > 0 ? `<span class="hltb-match-confidence">${confidence}% ${escapeHtml({{ _('match')|tojson }})}</span>` : ''}
-                    ${pendingHltbData.players ? `<span class="hltb-match-platform">${escapeHtml(t({{ _('Players who timed it: {count}')|tojson }}, {count: formatNumber(pendingHltbData.players)}))}</span>` : ''}
-                </div>`;
-            }
-
-            savedSection.innerHTML = `
-                ${headerHtml}
-                <div class="hltb-results">
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Main Story')|tojson }})}</span>
-                        <span class="hltb-value">${escapeHtml(String(pendingHltbData.main_story))}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Main + Extras')|tojson }})}</span>
-                        <span class="hltb-value">${escapeHtml(String(pendingHltbData.main_extra))}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Completionist')|tojson }})}</span>
-                        <span class="hltb-value">${escapeHtml(String(pendingHltbData.completionist))}</span>
-                    </div>
-                </div>
-                <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                    <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">✕ ${escapeHtml({{ _('Clear')|tojson }})}</button>
-                </div>
-            `;
 
             // Hide pending, show saved
             document.getElementById('hltbPending').style.display = 'none';

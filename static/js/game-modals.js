@@ -899,7 +899,7 @@ const HLTBManager = {
                 ${data.platform_mismatch ? `<span class="hltb-match-warning">${escapeHtml(t('Platform not found'))}</span>` : ''}
                 ${data.release_year ? `<span class="hltb-match-year">${escapeHtml(String(data.release_year))}</span>` : ''}
                 ${confidence > 0 ? `<span class="hltb-match-confidence">${escapeHtml(t('{confidence}% match', {confidence: confidence}))}</span>` : ''}
-                ${data.players ? `<span class="hltb-match-platform">${escapeHtml(t('Players who timed it: {count}', {count: data.players}))}</span>` : ''}
+                ${data.players ? `<span class="hltb-match-platform">${escapeHtml(t('Players who timed it: {count}', {count: formatNumber(data.players)}))}</span>` : ''}
             </div>`;
         }
 
@@ -926,7 +926,7 @@ const HLTBManager = {
                 </div>
             </div>
             <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                <button class="btn btn-sm btn-danger" data-hltb-clear>${escapeHtml(t('✕ Clear'))}</button>
+                <button type="button" class="btn btn-sm btn-danger" data-hltb-clear>${escapeHtml(t('✕ Clear'))}</button>
             </div>
         `;
         // Pass 45.4 — drop the inline onclick form that interpolated
