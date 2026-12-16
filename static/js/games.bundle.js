@@ -94,6 +94,17 @@ window.AlphabetNav = AlphabetNav;
 
 window.RetroDB = window.RetroDB || {};
 
+function _leaveBulkMode() {
+    if (typeof exitBulkMode === 'function') {
+        exitBulkMode();
+    } else if (typeof toggleBulkMode === 'function') {
+        const bulkModeBtn = document.getElementById('bulkModeBtn');
+        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
+            toggleBulkMode();
+        }
+    }
+}
+
 const BulkScrapeController = {
     pollingInterval: null,  // Flag: true when registered with toast controller's shared poller
 
@@ -147,8 +158,7 @@ const BulkScrapeController = {
         el.successLive.textContent = '0';
         el.failedLive.textContent = '0';
         el.skippedLive.textContent = '0';
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ paused: '⏸️', resume: '▶️', cancelled: '❌', 'stat-success': '✅', 'stat-failed': '❌', 'stat-skipped': '⏭️' }[k] || k);
-        el.pauseIcon.textContent = _ti('paused');
+        el.pauseIcon.textContent = getThemedIcon('paused');
         el.pauseText.textContent = t('Pause');
         el.pauseBtn.classList.remove('btn-success');
         el.pauseBtn.classList.add('btn-warning');
@@ -171,7 +181,7 @@ const BulkScrapeController = {
      */
     async start(gameIds, systemId = null, scrapeMode = 'fill_missing') {
         if (gameIds.length === 0) {
-            const _wi = typeof getThemedIcon === 'function' ? getThemedIcon('warning') : '⚠️';
+            const _wi = getThemedIcon('warning');
             showModal(_wi + ' ' + t('No Games Selected'), t('Please select at least one game to scrape.'));
             return;
         }
@@ -190,29 +200,15 @@ const BulkScrapeController = {
 
             if (data.success) {
                 if (data.queued) {
-                    const _qi = typeof getThemedIcon === 'function' ? getThemedIcon('queued') : '📋';
+                    const _qi = getThemedIcon('queued');
                     showModal(_qi + ' ' + t('Queued'), t('Your bulk scrape has been queued (position {position}). It will start automatically when the current scrape finishes.', {position: data.queue_position}));
 
-                    if (typeof exitBulkMode === 'function') {
-                        exitBulkMode();
-                    } else if (typeof toggleBulkMode === 'function') {
-                        const bulkModeBtn = document.getElementById('bulkModeBtn');
-                        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                            toggleBulkMode();
-                        }
-                    }
+                    _leaveBulkMode();
                 } else {
                     this.resetUI(gameIds.length, data.first_game);
                     this.startPolling();
 
-                    if (typeof exitBulkMode === 'function') {
-                        exitBulkMode();
-                    } else if (typeof toggleBulkMode === 'function') {
-                        const bulkModeBtn = document.getElementById('bulkModeBtn');
-                        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                            toggleBulkMode();
-                        }
-                    }
+                    _leaveBulkMode();
 
                     if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
                         const initialData = {
@@ -244,7 +240,7 @@ const BulkScrapeController = {
                 showNotification(error.message, 'warning');
                 return;
             }
-            const _ei3 = typeof getThemedIcon === 'function' ? getThemedIcon('error') : '❌';
+            const _ei3 = getThemedIcon('error');
             showModal(_ei3 + ' ' + t('Error'),
                 error.status ? error.message : t('Network error starting bulk scrape'));
         }
@@ -293,18 +289,17 @@ const BulkScrapeController = {
 
         const processed = data.processed || 0;
 
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ paused: '⏸️', resume: '▶️', cancelled: '❌' }[k] || k);
         if (data.paused) {
-            el.status.textContent = `${_ti('paused')} ${t('Paused - Click Resume to continue')}`;
-            el.pauseIcon.textContent = _ti('resume');
+            el.status.textContent = `${getThemedIcon('paused')} ${t('Paused - Click Resume to continue')}`;
+            el.pauseIcon.textContent = getThemedIcon('resume');
             el.pauseText.textContent = t('Resume');
             el.pauseBtn.classList.remove('btn-warning');
             el.pauseBtn.classList.add('btn-success');
         } else if (data.cancelled) {
-            el.status.textContent = `${_ti('cancelled')} ${t('Cancelled')}`;
+            el.status.textContent = `${getThemedIcon('cancelled')} ${t('Cancelled')}`;
         } else {
             el.status.textContent = t('Scraped {processed} / {total} - {percent}%', {processed: formatNumber(processed), total: formatNumber(data.total), percent: percent});
-            el.pauseIcon.textContent = _ti('paused');
+            el.pauseIcon.textContent = getThemedIcon('paused');
             el.pauseText.textContent = t('Pause');
             el.pauseBtn.classList.remove('btn-success');
             el.pauseBtn.classList.add('btn-warning');
@@ -329,9 +324,8 @@ const BulkScrapeController = {
         el.progress.textContent = formatNumber(data.processed || data.total || 0);
         el.total.textContent = formatNumber(data.total || 0);
 
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ cancelled: '❌' }[k] || k);
         if (data.cancelled) {
-            el.status.textContent = `${_ti('cancelled')} ${t('Cancelled by user')}`;
+            el.status.textContent = `${getThemedIcon('cancelled')} ${t('Cancelled by user')}`;
         } else {
             el.status.textContent = t('Bulk scraping complete!');
             el.currentGame.textContent = t('Done');
@@ -402,7 +396,7 @@ const BulkScrapeController = {
      * Cancel bulk scrape via backend API
      */
     cancel() {
-        const _wi2 = typeof getThemedIcon === 'function' ? getThemedIcon('warning') : '⚠️';
+        const _wi2 = getThemedIcon('warning');
         showConfirm(
             _wi2 + ' ' + t('Cancel Bulk Scrape'),
             t('Are you sure you want to cancel the bulk scrape?\n\nNote: the current game will finish scraping (usually 10–60 seconds) before the cancel takes effect — the progress toast will keep updating during that window.'),
@@ -439,14 +433,7 @@ const BulkScrapeController = {
             UnifiedToastController.adjustPollingSpeed('bulk-scrape', true);
         }
 
-        if (typeof exitBulkMode === 'function') {
-            exitBulkMode();
-        } else if (typeof toggleBulkMode === 'function') {
-            const bulkModeBtn = document.getElementById('bulkModeBtn');
-            if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                toggleBulkMode();
-            }
-        }
+        _leaveBulkMode();
     },
 
     /**
@@ -580,16 +567,17 @@ const BulkEditController = (function() {
     }
 
     /**
-     * Load game_structure dropdown options from API
+     * Fill one dropdown from /api/dropdown-options/<kind>: the "don't change"
+     * entry, then each option labelled in the viewer's language.
      */
-    async function loadGameStructureOptions() {
-        const select = document.getElementById('bulkEditGameStructure');
+    async function loadDropdownOptions(selectId, kind) {
+        const select = document.getElementById(selectId);
         if (!select) return;
 
         select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
 
         try {
-            const data = await API.get('/api/dropdown-options/game_structure', {
+            const data = await API.get(`/api/dropdown-options/${kind}`, {
                 signal: _abortController ? _abortController.signal : undefined
             });
 
@@ -603,93 +591,14 @@ const BulkEditController = (function() {
             }
         } catch (err) {
             if (err.name === 'AbortError') return;
-            console.error('Failed to load game structure options:', err);
+            console.error(`Failed to load ${kind.replace('_', ' ')} options:`, err);
         }
     }
 
-    /**
-     * Load perspective dropdown options from API
-     */
-    async function loadPerspectiveOptions() {
-        const select = document.getElementById('bulkEditPerspective');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/perspective', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load perspective options:', err);
-        }
-    }
-
-    /**
-     * Load dimension dropdown options from API
-     */
-    async function loadDimensionOptions() {
-        const select = document.getElementById('bulkEditDimension');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/dimension', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load dimension options:', err);
-        }
-    }
-
-    /**
-     * Load genre dropdown options from API
-     */
-    async function loadGenreOptions() {
-        const select = document.getElementById('bulkEditGenre');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/genre', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load genre options:', err);
-        }
-    }
+    const loadGameStructureOptions = () => loadDropdownOptions('bulkEditGameStructure', 'game_structure');
+    const loadPerspectiveOptions = () => loadDropdownOptions('bulkEditPerspective', 'perspective');
+    const loadDimensionOptions = () => loadDropdownOptions('bulkEditDimension', 'dimension');
+    const loadGenreOptions = () => loadDropdownOptions('bulkEditGenre', 'genre');
 
     /**
      * Collect changed fields from the form
@@ -973,24 +882,11 @@ const RARefreshController = {
                     return;
                 }
 
-                if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
-                    const initialData = {
-                        running: true,
-                        completed: false,
-                        current_system: systemName || t('Unknown System'),
-                        current_game: t('Starting...'),
-                        total: data.game_count || 0,
-                        current: 0,
-                        processed: 0,
-                        success: 0,
-                        failed: 0,
-                        percent: 0,
-                        paused: false
-                    };
-                    UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), initialData);
-                    UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
-                    UnifiedToastController.broadcast('job-started', 'ra-refresh', initialData);
-                }
+                RetroDB.showRaRefreshStarted({
+                    current_system: systemName || t('Unknown System'),
+                    current_game: t('Starting...'),
+                    total: data.game_count || 0,
+                });
 
                 btn.innerHTML = `<span class="filter-icon">${_ti('running')}</span> ${t('Running...')}`;
                 if (typeof showNotification !== 'undefined') {
@@ -1060,8 +956,8 @@ window.addEventListener('pagehide', (e) => {
 
 window.RetroDB = window.RetroDB || {};
 
-/** Rating system column mapping */
-const _MODAL_RATING_COLS = {
+/** Rating system column mapping (shared: the library cards read it as window.RATING_COLUMNS) */
+const RATING_COLUMNS = {
     esrb: 'esrb_rating', pegi: 'pegi_rating', cero: 'cero_rating',
     usk: 'usk_rating', acb: 'acb_rating', fpb: 'fpb_rating',
     grac: 'grac_rating', classind: 'classind_rating', china: 'china_rating'
@@ -1074,11 +970,11 @@ const _MODAL_RATING_COLS = {
  */
 function _getAllRatingsFromGame(game) {
     const imgMap = window.RATING_IMAGE_MAP || {};
-    const keys = window.RATING_SYSTEM_KEYS || Object.keys(_MODAL_RATING_COLS);
+    const keys = window.RATING_SYSTEM_KEYS || Object.keys(RATING_COLUMNS);
     const names = window.RATING_SYSTEM_NAMES || {};
     const ratings = [];
     for (const sysKey of keys) {
-        const col = _MODAL_RATING_COLS[sysKey];
+        const col = RATING_COLUMNS[sysKey];
         const val = game[col];
         if (val) {
             ratings.push({
@@ -1102,10 +998,10 @@ function _getPreferredRatingFromGame(game) {
     const pref = window.PREFERRED_RATING_SYSTEM || 'esrb';
     const imgMap = window.RATING_IMAGE_MAP || {};
     const sysNames = window.RATING_SYSTEM_NAMES || {};
-    const keys = window.RATING_SYSTEM_KEYS || Object.keys(_MODAL_RATING_COLS);
+    const keys = window.RATING_SYSTEM_KEYS || Object.keys(RATING_COLUMNS);
     const label = sysNames[pref] || pref.toUpperCase();
 
-    const prefCol = _MODAL_RATING_COLS[pref];
+    const prefCol = RATING_COLUMNS[pref];
     if (prefCol && game[prefCol]) {
         return { value: game[prefCol], image: imgMap[`${pref}:${game[prefCol]}`] || '', label, crossmapped: false };
     }
@@ -1114,7 +1010,7 @@ function _getPreferredRatingFromGame(game) {
     const t2r = window.TIER_TO_RATING || {};
     for (const sysKey of keys) {
         if (sysKey === pref) continue;
-        const col = _MODAL_RATING_COLS[sysKey];
+        const col = RATING_COLUMNS[sysKey];
         const val = game[col];
         if (val) {
             const tier = r2t[`${sysKey}:${val}`];
@@ -1139,16 +1035,52 @@ function rpcs3CompatBadgeHtml(compat) {
     return `<span class="game-badge rpcs3-compat compat-${escapeHtml(compat.status)}" title="${escapeHtml(compat.title)}">🧩 ${escapeHtml(compat.label)}</span>`;
 }
 
+/** Colour class for a critic or user score: judged on the rounded score the badge shows. */
+function scoreBadgeClass(score) {
+    const rounded = Math.round(score);
+    return rounded >= 75 ? 'score-good' : rounded >= 50 ? 'score-mixed' : 'score-bad';
+}
+
+/** Colour class for an achievement or trophy completion percentage. */
+function achievementPctClass(pct) {
+    return pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
+}
+
+/** RA / Steam / Xbox progress badge, or '' when the game has no synced progress. */
+function achievementBadgeHtml(game) {
+    if (!(game.achievement_total > 0 && game.achievement_earned != null)) return '';
+    const earned = game.achievement_earned;
+    const pct = Math.round((earned / game.achievement_total) * 100);
+    const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
+    const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
+    const src = game.achievement_source || 'ra';
+    const label = srcLabels[src] || 'Achievements';
+    const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${label}">`;
+    return `<span class="game-badge achievement-progress ${src} ${achievementPctClass(pct)}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+}
+
+/** PSN and RPCS3 trophy progress badges ('' for a source with no trophies). */
+function trophyBadgesHtml(game) {
+    let html = '';
+    if (game.psn_total > 0 && game.psn_earned != null) {
+        const pct = Math.round((game.psn_earned / game.psn_total) * 100);
+        html += `<span class="game-badge achievement-progress psn ${achievementPctClass(pct)}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+    }
+    if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
+        const pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
+        html += `<span class="game-badge achievement-progress rpcs3 ${achievementPctClass(pct)}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+    }
+    return html;
+}
+
 /** Score, sales and RPCS3 badges shown after the age ratings in the quick view. */
 function _buildScoreBadgesHtml(game) {
     let html = '';
     if (game.critic_score) {
-        const scoreClass = game.critic_score >= 75 ? 'score-good' : (game.critic_score >= 50 ? 'score-mixed' : 'score-bad');
-        html += `<span class="game-badge score-badge ${scoreClass}">⭐ ${Math.round(game.critic_score)}</span>`;
+        html += `<span class="game-badge score-badge ${scoreBadgeClass(game.critic_score)}">⭐ ${Math.round(game.critic_score)}</span>`;
     }
     if (game.user_score) {
-        const userScoreClass = game.user_score >= 75 ? 'score-good' : (game.user_score >= 50 ? 'score-mixed' : 'score-bad');
-        html += `<span class="game-badge score-badge user-score ${userScoreClass}">👤 ${Math.round(game.user_score)}</span>`;
+        html += `<span class="game-badge score-badge user-score ${scoreBadgeClass(game.user_score)}">👤 ${Math.round(game.user_score)}</span>`;
     }
     if (game.units_sold) {
         html += `<span class="game-badge sales-badge">📈 ${escapeHtml(t('{count} sold', {count: formatNumber(game.units_sold)}))}</span>`;
@@ -1372,31 +1304,11 @@ const GameDetailModal = {
         const raEl = document.getElementById('gdmAchievements');
         let achHtml = '';
 
-        if (game.achievement_total > 0 && game.achievement_earned != null) {
-            const earned = game.achievement_earned;
-            const pct = Math.round((earned / game.achievement_total) * 100);
-            const pctClass = pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
-            const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
-            const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
-            const src = game.achievement_source || 'ra';
-            const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${srcLabels[src] || 'Achievements'}">`;
-            const label = srcLabels[src] || 'Achievements';
-            achHtml += `<span class="game-badge achievement-progress ${src} ${pctClass}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
-        } else if (game.has_retroachievements && game.ra_achievement_count) {
+        achHtml += achievementBadgeHtml(game);
+        if (!achHtml && game.has_retroachievements && game.ra_achievement_count) {
             achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${t('{count} Achievements', {count: formatNumber(game.ra_achievement_count)})}</span>`;
         }
-
-        if (game.psn_total > 0 && game.psn_earned != null) {
-            const psnPct = Math.round((game.psn_earned / game.psn_total) * 100);
-            const psnClass = psnPct >= 100 ? 'ach-complete' : psnPct >= 50 ? 'ach-good' : 'ach-low';
-            achHtml += `<span class="game-badge achievement-progress psn ${psnClass}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${psnPct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${psnPct}%"></span></span></span>`;
-        }
-
-        if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
-            const rpcs3Pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
-            const rpcs3Class = rpcs3Pct >= 100 ? 'ach-complete' : rpcs3Pct >= 50 ? 'ach-good' : 'ach-low';
-            achHtml += `<span class="game-badge achievement-progress rpcs3 ${rpcs3Class}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${rpcs3Pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${rpcs3Pct}%"></span></span></span>`;
-        }
+        achHtml += trophyBadgesHtml(game);
 
         if (achHtml) {
             raEl.innerHTML = achHtml;
@@ -3138,6 +3050,10 @@ Object.defineProperty(window, 'currentGameDetailId', {
 });
 
 window.rpcs3CompatBadgeHtml = rpcs3CompatBadgeHtml;
+window.RATING_COLUMNS = RATING_COLUMNS;
+window.scoreBadgeClass = scoreBadgeClass;
+window.achievementBadgeHtml = achievementBadgeHtml;
+window.trophyBadgesHtml = trophyBadgesHtml;
 window.openGameDetailModal = (gameId) => GameDetailModal.open(gameId);
 window.populateGameDetailModal = (game) => GameDetailModal.populate(game);
 window.showGameDetailError = (message) => GameDetailModal.showError(message);
