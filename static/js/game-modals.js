@@ -11,8 +11,8 @@ window.RetroDB = window.RetroDB || {};
 // HELPERS
 // =============================================================================
 
-/** Rating system column mapping */
-const _MODAL_RATING_COLS = {
+/** Rating system column mapping (shared: the library cards read it as window.RATING_COLUMNS) */
+const RATING_COLUMNS = {
     esrb: 'esrb_rating', pegi: 'pegi_rating', cero: 'cero_rating',
     usk: 'usk_rating', acb: 'acb_rating', fpb: 'fpb_rating',
     grac: 'grac_rating', classind: 'classind_rating', china: 'china_rating'
@@ -25,11 +25,11 @@ const _MODAL_RATING_COLS = {
  */
 function _getAllRatingsFromGame(game) {
     const imgMap = window.RATING_IMAGE_MAP || {};
-    const keys = window.RATING_SYSTEM_KEYS || Object.keys(_MODAL_RATING_COLS);
+    const keys = window.RATING_SYSTEM_KEYS || Object.keys(RATING_COLUMNS);
     const names = window.RATING_SYSTEM_NAMES || {};
     const ratings = [];
     for (const sysKey of keys) {
-        const col = _MODAL_RATING_COLS[sysKey];
+        const col = RATING_COLUMNS[sysKey];
         const val = game[col];
         if (val) {
             ratings.push({
@@ -53,11 +53,11 @@ function _getPreferredRatingFromGame(game) {
     const pref = window.PREFERRED_RATING_SYSTEM || 'esrb';
     const imgMap = window.RATING_IMAGE_MAP || {};
     const sysNames = window.RATING_SYSTEM_NAMES || {};
-    const keys = window.RATING_SYSTEM_KEYS || Object.keys(_MODAL_RATING_COLS);
+    const keys = window.RATING_SYSTEM_KEYS || Object.keys(RATING_COLUMNS);
     const label = sysNames[pref] || pref.toUpperCase();
 
     // Direct value
-    const prefCol = _MODAL_RATING_COLS[pref];
+    const prefCol = RATING_COLUMNS[pref];
     if (prefCol && game[prefCol]) {
         return { value: game[prefCol], image: imgMap[`${pref}:${game[prefCol]}`] || '', label, crossmapped: false };
     }
@@ -67,7 +67,7 @@ function _getPreferredRatingFromGame(game) {
     const t2r = window.TIER_TO_RATING || {};
     for (const sysKey of keys) {
         if (sysKey === pref) continue;
-        const col = _MODAL_RATING_COLS[sysKey];
+        const col = RATING_COLUMNS[sysKey];
         const val = game[col];
         if (val) {
             const tier = r2t[`${sysKey}:${val}`];
@@ -92,16 +92,52 @@ function rpcs3CompatBadgeHtml(compat) {
     return `<span class="game-badge rpcs3-compat compat-${escapeHtml(compat.status)}" title="${escapeHtml(compat.title)}">🧩 ${escapeHtml(compat.label)}</span>`;
 }
 
+/** Colour class for a critic or user score: judged on the rounded score the badge shows. */
+function scoreBadgeClass(score) {
+    const rounded = Math.round(score);
+    return rounded >= 75 ? 'score-good' : rounded >= 50 ? 'score-mixed' : 'score-bad';
+}
+
+/** Colour class for an achievement or trophy completion percentage. */
+function achievementPctClass(pct) {
+    return pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
+}
+
+/** RA / Steam / Xbox progress badge, or '' when the game has no synced progress. */
+function achievementBadgeHtml(game) {
+    if (!(game.achievement_total > 0 && game.achievement_earned != null)) return '';
+    const earned = game.achievement_earned;
+    const pct = Math.round((earned / game.achievement_total) * 100);
+    const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
+    const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
+    const src = game.achievement_source || 'ra';
+    const label = srcLabels[src] || 'Achievements';
+    const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${label}">`;
+    return `<span class="game-badge achievement-progress ${src} ${achievementPctClass(pct)}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+}
+
+/** PSN and RPCS3 trophy progress badges ('' for a source with no trophies). */
+function trophyBadgesHtml(game) {
+    let html = '';
+    if (game.psn_total > 0 && game.psn_earned != null) {
+        const pct = Math.round((game.psn_earned / game.psn_total) * 100);
+        html += `<span class="game-badge achievement-progress psn ${achievementPctClass(pct)}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+    }
+    if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
+        const pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
+        html += `<span class="game-badge achievement-progress rpcs3 ${achievementPctClass(pct)}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+    }
+    return html;
+}
+
 /** Score, sales and RPCS3 badges shown after the age ratings in the quick view. */
 function _buildScoreBadgesHtml(game) {
     let html = '';
     if (game.critic_score) {
-        const scoreClass = game.critic_score >= 75 ? 'score-good' : (game.critic_score >= 50 ? 'score-mixed' : 'score-bad');
-        html += `<span class="game-badge score-badge ${scoreClass}">⭐ ${Math.round(game.critic_score)}</span>`;
+        html += `<span class="game-badge score-badge ${scoreBadgeClass(game.critic_score)}">⭐ ${Math.round(game.critic_score)}</span>`;
     }
     if (game.user_score) {
-        const userScoreClass = game.user_score >= 75 ? 'score-good' : (game.user_score >= 50 ? 'score-mixed' : 'score-bad');
-        html += `<span class="game-badge score-badge user-score ${userScoreClass}">👤 ${Math.round(game.user_score)}</span>`;
+        html += `<span class="game-badge score-badge user-score ${scoreBadgeClass(game.user_score)}">👤 ${Math.round(game.user_score)}</span>`;
     }
     if (game.units_sold) {
         html += `<span class="game-badge sales-badge">📈 ${escapeHtml(t('{count} sold', {count: formatNumber(game.units_sold)}))}</span>`;
@@ -358,35 +394,13 @@ const GameDetailModal = {
         const raEl = document.getElementById('gdmAchievements');
         let achHtml = '';
 
-        // Unified achievement progress (RA / Steam / Xbox)
-        if (game.achievement_total > 0 && game.achievement_earned != null) {
-            const earned = game.achievement_earned;
-            const pct = Math.round((earned / game.achievement_total) * 100);
-            const pctClass = pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
-            const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
-            const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
-            const src = game.achievement_source || 'ra';
-            const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${srcLabels[src] || 'Achievements'}">`;
-            const label = srcLabels[src] || 'Achievements';
-            achHtml += `<span class="game-badge achievement-progress ${src} ${pctClass}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
-        } else if (game.has_retroachievements && game.ra_achievement_count) {
+        // Unified achievement progress (RA / Steam / Xbox), PSN and RPCS3 trophies
+        achHtml += achievementBadgeHtml(game);
+        if (!achHtml && game.has_retroachievements && game.ra_achievement_count) {
             // Fallback: show RA count without progress if no user sync
             achHtml += `<span class="ra-badge-modal">${getThemedIcon('ra-sync', '🏆')} ${t('{count} Achievements', {count: formatNumber(game.ra_achievement_count)})}</span>`;
         }
-
-        // PSN trophies
-        if (game.psn_total > 0 && game.psn_earned != null) {
-            const psnPct = Math.round((game.psn_earned / game.psn_total) * 100);
-            const psnClass = psnPct >= 100 ? 'ach-complete' : psnPct >= 50 ? 'ach-good' : 'ach-low';
-            achHtml += `<span class="game-badge achievement-progress psn ${psnClass}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${psnPct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${psnPct}%"></span></span></span>`;
-        }
-
-        // RPCS3 local trophies
-        if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
-            const rpcs3Pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
-            const rpcs3Class = rpcs3Pct >= 100 ? 'ach-complete' : rpcs3Pct >= 50 ? 'ach-good' : 'ach-low';
-            achHtml += `<span class="game-badge achievement-progress rpcs3 ${rpcs3Class}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${rpcs3Pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${rpcs3Pct}%"></span></span></span>`;
-        }
+        achHtml += trophyBadgesHtml(game);
 
         if (achHtml) {
             raEl.innerHTML = achHtml;
@@ -2300,6 +2314,10 @@ Object.defineProperty(window, 'currentGameDetailId', {
 });
 
 window.rpcs3CompatBadgeHtml = rpcs3CompatBadgeHtml;
+window.RATING_COLUMNS = RATING_COLUMNS;
+window.scoreBadgeClass = scoreBadgeClass;
+window.achievementBadgeHtml = achievementBadgeHtml;
+window.trophyBadgesHtml = trophyBadgesHtml;
 window.openGameDetailModal = (gameId) => GameDetailModal.open(gameId);
 window.populateGameDetailModal = (game) => GameDetailModal.populate(game);
 window.showGameDetailError = (message) => GameDetailModal.showError(message);

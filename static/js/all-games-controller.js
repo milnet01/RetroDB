@@ -103,12 +103,7 @@ const AllGamesController = (function() {
     // RATING SYSTEM HELPERS
     // =========================================================================
 
-    // Map system key → db_column (API property name)
-    const _RATING_COLUMNS = {
-        esrb: 'esrb_rating', pegi: 'pegi_rating', cero: 'cero_rating',
-        usk: 'usk_rating', acb: 'acb_rating', fpb: 'fpb_rating',
-        grac: 'grac_rating', classind: 'classind_rating', china: 'china_rating'
-    };
+    // Map system key → db_column: window.RATING_COLUMNS, defined once in game-modals.js
 
     /**
      * Get the preferred rating for a game, cross-mapping if needed.
@@ -118,10 +113,10 @@ const AllGamesController = (function() {
     function _getPreferredRating(game) {
         const pref = window.PREFERRED_RATING_SYSTEM || 'esrb';
         const imgMap = window.RATING_IMAGE_MAP || {};
-        const keys = window.RATING_SYSTEM_KEYS || Object.keys(_RATING_COLUMNS);
+        const keys = window.RATING_SYSTEM_KEYS || Object.keys(window.RATING_COLUMNS);
 
         // Direct value in preferred system
-        const prefCol = _RATING_COLUMNS[pref];
+        const prefCol = window.RATING_COLUMNS[pref];
         if (prefCol && game[prefCol]) {
             return {
                 system: pref,
@@ -136,7 +131,7 @@ const AllGamesController = (function() {
         const t2r = window.TIER_TO_RATING || {};
         for (const sysKey of keys) {
             if (sysKey === pref) continue;
-            const col = _RATING_COLUMNS[sysKey];
+            const col = window.RATING_COLUMNS[sysKey];
             const val = game[col];
             if (val) {
                 const tier = r2t[`${sysKey}:${val}`];
@@ -163,11 +158,11 @@ const AllGamesController = (function() {
      */
     function _getAllRatings(game) {
         const imgMap = window.RATING_IMAGE_MAP || {};
-        const keys = window.RATING_SYSTEM_KEYS || Object.keys(_RATING_COLUMNS);
+        const keys = window.RATING_SYSTEM_KEYS || Object.keys(window.RATING_COLUMNS);
         const names = window.RATING_SYSTEM_NAMES || {};
         const ratings = [];
         for (const sysKey of keys) {
-            const col = _RATING_COLUMNS[sysKey];
+            const col = window.RATING_COLUMNS[sysKey];
             const val = game[col];
             if (val) {
                 ratings.push({
@@ -445,6 +440,7 @@ const AllGamesController = (function() {
         }
     }
 
+    /** Clear the grid and load page 1; returns the fetch's promise. */
     function resetAndFetch() {
         currentPage = 0;
         loadedCount = 0;
@@ -452,9 +448,10 @@ const AllGamesController = (function() {
         const grid = document.getElementById('gamesGrid');
         if (grid) grid.innerHTML = '';
         setEmptyState(false);
-        fetchGames(1, false);
+        const fetched = fetchGames(1, false);
         saveState();
         updateFilterDisplay();
+        return fetched;
     }
 
     // =========================================================================
@@ -719,20 +716,24 @@ const AllGamesController = (function() {
 
         // Meta grid
         let metaHtml = '';
+        // A meta row whose value is a button that filters the list by it
+        const metaFilterRow = (label, field, value, shown, ariaValue) =>
+            `<div class="meta-item"><span class="meta-label">${esc(label)}</span><button type="button" class="meta-value meta-clickable" data-on-click="AllGamesController.metaFilterClick" data-args="${actionArgs(field, value, '$event')}" data-stop data-prevent aria-label="${esc(t('Filter by {field}: {value}', {field: label, value: ariaValue}))}" title="${esc(t('Click to filter, Shift+click to exclude'))}">${shown}</button></div>`;
+        const clipped = (s) => esc(s.substring(0, 20)) + (s.length > 20 ? '...' : '');
         if (game.genre) {
             const firstGenre = game.genre.split(',')[0].trim();
-            metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Genre'))}</span><button type="button" class="meta-value meta-clickable" data-on-click="AllGamesController.metaFilterClick" data-args="${actionArgs('genre', firstGenre, '$event')}" data-stop data-prevent aria-label="${esc(t('Filter by {field}: {value}', {field: t('Genre'), value: tField(firstGenre)}))}" title="${esc(t('Click to filter, Shift+click to exclude'))}">${esc(tField(firstGenre))}</button></div>`;
+            metaHtml += metaFilterRow(t('Genre'), 'genre', firstGenre, esc(tField(firstGenre)), tField(firstGenre));
         }
         if (game.franchise) {
-            metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Series'))}</span><button type="button" class="meta-value meta-clickable" data-on-click="AllGamesController.metaFilterClick" data-args="${actionArgs('franchise', game.franchise, '$event')}" data-stop data-prevent aria-label="${esc(t('Filter by {field}: {value}', {field: t('Series'), value: game.franchise}))}" title="${esc(t('Click to filter, Shift+click to exclude'))}">${esc(game.franchise.substring(0, 20))}${game.franchise.length > 20 ? '...' : ''}</button></div>`;
+            metaHtml += metaFilterRow(t('Series'), 'franchise', game.franchise, clipped(game.franchise), game.franchise);
         }
         if (game.developer) {
             const firstDev = firstCompany(game.developer);
-            metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Developer'))}</span><button type="button" class="meta-value meta-clickable" data-on-click="AllGamesController.metaFilterClick" data-args="${actionArgs('developer', firstDev, '$event')}" data-stop data-prevent aria-label="${esc(t('Filter by {field}: {value}', {field: t('Developer'), value: firstDev}))}" title="${esc(t('Click to filter, Shift+click to exclude'))}">${esc(firstDev.substring(0, 20))}${firstDev.length > 20 ? '...' : ''}</button></div>`;
+            metaHtml += metaFilterRow(t('Developer'), 'developer', firstDev, clipped(firstDev), firstDev);
         }
         if (game.publisher) {
             const firstPub = firstCompany(game.publisher);
-            metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Publisher'))}</span><button type="button" class="meta-value meta-clickable" data-on-click="AllGamesController.metaFilterClick" data-args="${actionArgs('publisher', firstPub, '$event')}" data-stop data-prevent aria-label="${esc(t('Filter by {field}: {value}', {field: t('Publisher'), value: firstPub}))}" title="${esc(t('Click to filter, Shift+click to exclude'))}">${esc(firstPub.substring(0, 20))}${firstPub.length > 20 ? '...' : ''}</button></div>`;
+            metaHtml += metaFilterRow(t('Publisher'), 'publisher', firstPub, clipped(firstPub), firstPub);
         }
         if (game.release_date) {
             metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Year'))}</span><span class="meta-value">${esc(game.release_date.substring(0, 4))}</span></div>`;
@@ -772,36 +773,16 @@ const AllGamesController = (function() {
         }
         if (game.critic_score) {
             const cs = Math.round(game.critic_score);
-            const csClass = cs >= 75 ? 'score-good' : cs >= 50 ? 'score-mixed' : 'score-bad';
+            const csClass = window.scoreBadgeClass(game.critic_score);
             ratingBadges += `<span class="game-badge score-badge critic-score ${csClass}" title="${esc(t('Critic Score ({count} reviews)', {count: game.critic_score_count || '?'}))}">&#11088; ${cs}</span>`;
         }
         if (game.user_score) {
             const us = Math.round(game.user_score);
-            const usClass = us >= 75 ? 'score-good' : us >= 50 ? 'score-mixed' : 'score-bad';
+            const usClass = window.scoreBadgeClass(game.user_score);
             ratingBadges += `<span class="game-badge score-badge user-score ${usClass}" title="${esc(t('User Score ({count} ratings)', {count: game.user_score_count || '?'}))}">&#128100; ${us}</span>`;
         }
         ratingBadges += window.rpcs3CompatBadgeHtml(game.rpcs3_compat);
-        if (game.achievement_total > 0 && game.achievement_earned != null) {
-            const earned = game.achievement_earned;
-            const pct = Math.round((earned / game.achievement_total) * 100);
-            const pctClass = pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
-            const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
-            const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
-            const src = game.achievement_source || 'ra';
-            const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${srcLabels[src] || 'Achievements'}">`;
-            const label = srcLabels[src] || 'Achievements';
-            ratingBadges += `<span class="game-badge achievement-progress ${src} ${pctClass}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
-        }
-        if (game.psn_total > 0 && game.psn_earned != null) {
-            const psnPct = game.psn_total > 0 ? Math.round((game.psn_earned / game.psn_total) * 100) : 0;
-            const psnClass = psnPct >= 100 ? 'ach-complete' : psnPct >= 50 ? 'ach-good' : 'ach-low';
-            ratingBadges += `<span class="game-badge achievement-progress psn ${psnClass}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${psnPct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${psnPct}%"></span></span></span>`;
-        }
-        if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
-            const rpcs3Pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
-            const rpcs3Class = rpcs3Pct >= 100 ? 'ach-complete' : rpcs3Pct >= 50 ? 'ach-good' : 'ach-low';
-            ratingBadges += `<span class="game-badge achievement-progress rpcs3 ${rpcs3Class}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${rpcs3Pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${rpcs3Pct}%"></span></span></span>`;
-        }
+        ratingBadges += window.achievementBadgeHtml(game) + window.trophyBadgesHtml(game);
 
         // PASS-59-91 §4.5 — Play from the card without opening the game page,
         // from the card's top-right corner (hidden in bulk-select mode).
@@ -915,6 +896,13 @@ const AllGamesController = (function() {
         resetAndFetch();
     }
 
+    // The Source filter's values and labels, in picker order: one list for the
+    // picker and for the tag that shows a chosen source.
+    function sourceFilterLabels() {
+        return [['rom', t('ROM Files')], ['clz', t('CLZ Imports')], ['steam', t('Steam Imports')],
+                ['xbox', t('Xbox Imports')], ['psn', t('PSN Imports')]];
+    }
+
     function openFilterModal(filterType) {
         toggleFilterButtons(false);
         const modal = document.getElementById('filterModal');
@@ -955,22 +943,10 @@ const AllGamesController = (function() {
 
         // Special: source (include only, no exclude support)
         if (filterType === 'source') {
-            optionsEl.innerHTML = `
-                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', 'rom')}">
-                    <span class="filter-option-name">${esc(t('ROM Files'))}</span>
-                </button>
-                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', 'clz')}">
-                    <span class="filter-option-name">${esc(t('CLZ Imports'))}</span>
-                </button>
-                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', 'steam')}">
-                    <span class="filter-option-name">${esc(t('Steam Imports'))}</span>
-                </button>
-                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', 'xbox')}">
-                    <span class="filter-option-name">${esc(t('Xbox Imports'))}</span>
-                </button>
-                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', 'psn')}">
-                    <span class="filter-option-name">${esc(t('PSN Imports'))}</span>
-                </button>`;
+            optionsEl.innerHTML = sourceFilterLabels().map(([key, label]) => `
+                <button type="button" class="filter-option" data-on-click="AllGamesController.applyFilter" data-args="${actionArgs('source', key)}">
+                    <span class="filter-option-name">${esc(label)}</span>
+                </button>`).join('');
             modal.classList.add('active');
             _activateFilterModalTrap(modal);
             return;
@@ -980,7 +956,7 @@ const AllGamesController = (function() {
         if (filterType === 'rating') {
             const opts = window.FILTER_OPTIONS || {};
             const sysNames = window.RATING_SYSTEM_NAMES || {};
-            const keys = window.RATING_SYSTEM_KEYS || Object.keys(_RATING_COLUMNS);
+            const keys = window.RATING_SYSTEM_KEYS || Object.keys(window.RATING_COLUMNS);
             let html = '';
             for (const sysKey of keys) {
                 const items = opts[sysKey] || [];
@@ -1186,16 +1162,27 @@ const AllGamesController = (function() {
         const typeFilter = document.getElementById('systemTypeFilter');
         if (typeFilter) typeFilter.value = '';
 
-        // Reset RA and bonus button states
-        setFilterBtnPressed(document.querySelector('.ra-filter-btn'), false);
-        setFilterBtnPressed(document.querySelector('.bonus-filter-btn'), false);
-        setFilterBtnPressed(document.querySelector('.unscraped-filter-btn'), false);
+        // Reset the toggle filter buttons
+        TOGGLE_FILTERS.forEach(f => setFilterBtnPressed(document.querySelector(f.btn), false));
 
         // Remove active alphabet button
         document.querySelectorAll('.alphabet-btn.active').forEach(b => b.classList.remove('active'));
 
         resetAndFetch();
     }
+
+    // The filters with a toggle button of their own: the one list that clear,
+    // restore, the active-filter test and the filter tags all read. A new toggle
+    // filter is one row here plus its export and button in the templates.
+    const TOGGLE_FILTERS = [
+        {key: 'ra_only', btn: '.ra-filter-btn', action: 'toggleRAFilter', icon: '&#127942;',
+         cls: 'filter-tag ra-tag', label: () => t('Has Achievements')},
+        {key: 'show_bonus', btn: '.bonus-filter-btn', action: 'toggleBonusDiscFilter', icon: '&#127873;',
+         cls: 'filter-tag', style: 'background:rgba(168,85,247,0.15);border-color:#a855f7;color:#a855f7;',
+         label: () => t('Showing Bonus Discs')},
+        {key: 'unscraped', btn: '.unscraped-filter-btn', action: 'toggleUnscrapedFilter', icon: '&#128237;',
+         cls: 'filter-tag', label: () => t('Unscraped')}
+    ];
 
     // Keep the visual state and the screen-reader state of a filter toggle together.
     function setFilterBtnPressed(btn, on) {
@@ -1204,48 +1191,26 @@ const AllGamesController = (function() {
         btn.setAttribute('aria-pressed', String(on));
     }
 
-    function toggleRAFilter() {
+    function toggleFilter(key) {
         clearLetterJump();
-        const btn = document.querySelector('.ra-filter-btn');
-        if (filters.ra_only === '1') {
-            delete filters.ra_only;
+        const btn = document.querySelector(TOGGLE_FILTERS.find(f => f.key === key).btn);
+        if (filters[key] === '1') {
+            delete filters[key];
             setFilterBtnPressed(btn, false);
         } else {
-            filters.ra_only = '1';
+            filters[key] = '1';
             setFilterBtnPressed(btn, true);
         }
         resetAndFetch();
     }
 
-    function toggleBonusDiscFilter() {
-        clearLetterJump();
-        const btn = document.querySelector('.bonus-filter-btn');
-        if (filters.show_bonus === '1') {
-            delete filters.show_bonus;
-            setFilterBtnPressed(btn, false);
-        } else {
-            filters.show_bonus = '1';
-            setFilterBtnPressed(btn, true);
-        }
-        resetAndFetch();
-    }
-
-    function toggleUnscrapedFilter() {
-        clearLetterJump();
-        const btn = document.querySelector('.unscraped-filter-btn');
-        if (filters.unscraped === '1') {
-            delete filters.unscraped;
-            setFilterBtnPressed(btn, false);
-        } else {
-            filters.unscraped = '1';
-            setFilterBtnPressed(btn, true);
-        }
-        resetAndFetch();
-    }
+    const toggleRAFilter = () => toggleFilter('ra_only');
+    const toggleBonusDiscFilter = () => toggleFilter('show_bonus');
+    const toggleUnscrapedFilter = () => toggleFilter('unscraped');
 
     // Filters with their own toggle button (or implicit), so no tag is drawn
     function displayedFilters() {
-        const hiddenKeys = ['show_bonus', 'ra_only', 'unscraped', 'letter'];
+        const hiddenKeys = [...TOGGLE_FILTERS.map(f => f.key), 'letter'];
         if (cfg.systemId) hiddenKeys.push('system');
         return Object.entries(filters).filter(([k]) => !hiddenKeys.includes(k));
     }
@@ -1256,8 +1221,8 @@ const AllGamesController = (function() {
     function hasActiveFilters({ letter = true } = {}) {
         return displayedFilters().length > 0
             || Object.keys(excludeFilters).length > 0
-            || filters.ra_only === '1' || filters.show_bonus === '1'
-            || filters.unscraped === '1' || (letter && !!filters.letter);
+            || TOGGLE_FILTERS.some(f => filters[f.key] === '1')
+            || (letter && !!filters.letter);
     }
 
     function updateFilterDisplay() {
@@ -1285,8 +1250,7 @@ const AllGamesController = (function() {
 
                 // What a single-value filter shows: a system's name, not its
                 // id; the picker's own label for a type; a named source.
-                const sourceLabels = {rom: t('ROM Files'), clz: t('CLZ Imports'), steam: t('Steam Imports'),
-                                      xbox: t('Xbox Imports'), psn: t('PSN Imports')};
+                const sourceLabels = Object.fromEntries(sourceFilterLabels());
                 const pickerIds = {system: 'systemFilter', system_type: 'systemTypeFilter'};
                 const filterLabel = (k, v) => {
                     const picker = pickerIds[k] && document.getElementById(pickerIds[k]);
@@ -1314,19 +1278,11 @@ const AllGamesController = (function() {
                 }).join('');
                 let html = tagHtml(displayFilters, false) + tagHtml(displayExcludeFilters, true);
 
-                if (filters.ra_only === '1') {
-                    html += `<span class="filter-tag ra-tag">&#127942; ${esc(t('Has Achievements'))}
-                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: t('Has Achievements')}))}" data-on-click="AllGamesController.toggleRAFilter">&#215;</button></span>`;
-                }
-                if (filters.show_bonus === '1') {
-                    html += `<span class="filter-tag" style="background:rgba(168,85,247,0.15);border-color:#a855f7;color:#a855f7;">
-                        &#127873; ${esc(t('Showing Bonus Discs'))}
-                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: t('Showing Bonus Discs')}))}" data-on-click="AllGamesController.toggleBonusDiscFilter">&#215;</button></span>`;
-                }
-                if (filters.unscraped === '1') {
-                    html += `<span class="filter-tag">&#128237; ${esc(t('Unscraped'))}
-                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: t('Unscraped')}))}" data-on-click="AllGamesController.toggleUnscrapedFilter">&#215;</button></span>`;
-                }
+                TOGGLE_FILTERS.filter(f => filters[f.key] === '1').forEach(f => {
+                    const label = f.label();
+                    html += `<span class="${f.cls}"${f.style ? ` style="${f.style}"` : ''}>${f.icon} ${esc(label)}
+                        <button type="button" class="filter-tag-remove btn-bare" aria-label="${esc(t('Remove {name}', {name: label}))}" data-on-click="AllGamesController.${f.action}">&#215;</button></span>`;
+                });
 
                 DOM.keepFocus(tags, () => { tags.innerHTML = html; }, document.getElementById('gameSearch'));
             } else {
@@ -1434,20 +1390,13 @@ const AllGamesController = (function() {
 
                 // Not in DOM yet — use API letter param as a transparent navigation jump
                 filters.letter = letter;
-                currentPage = 0;
-                loadedCount = 0;
-                hasMore = true;
-                const gridEl = document.getElementById('gamesGrid');
-                if (gridEl) gridEl.innerHTML = '';
-                fetchGames(1, false).then(() => {
+                resetAndFetch().then(() => {
                     // The reload starts at this letter: bring its first game
                     // into view, unless another click came first (PASS-59-333).
                     const first = activeLetterJump === letter &&
                         document.querySelector('#gamesGrid .game-card-wrapper');
                     if (first) scrollToJumpTarget(first);
                 });
-                saveState();
-                updateFilterDisplay();
             });
         });
 
@@ -1689,15 +1638,8 @@ const AllGamesController = (function() {
                     const tf = document.getElementById('systemTypeFilter');
                     if (tf) tf.value = filters.system_type;
                 }
-                if (filters.ra_only === '1') {
-                    setFilterBtnPressed(document.querySelector('.ra-filter-btn'), true);
-                }
-                if (filters.unscraped === '1') {
-                    setFilterBtnPressed(document.querySelector('.unscraped-filter-btn'), true);
-                }
-                if (filters.show_bonus === '1') {
-                    setFilterBtnPressed(document.querySelector('.bonus-filter-btn'), true);
-                }
+                TOGGLE_FILTERS.filter(f => filters[f.key] === '1')
+                    .forEach(f => setFilterBtnPressed(document.querySelector(f.btn), true));
                 if (filters.letter) {
                     activeLetterJump = filters.letter;
                     const btn = document.querySelector(`.alphabet-btn[data-letter="${filters.letter}"]`);

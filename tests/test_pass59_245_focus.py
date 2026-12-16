@@ -27,7 +27,7 @@ def test_no_focus_rule_names_a_fixed_cyan():
 def test_card_filter_links_are_buttons():
     js = read_source('static/js/all-games-controller.js')
     assert '<span class="meta-value meta-clickable"' not in js
-    assert js.count('<button type="button" class="meta-value meta-clickable"') == 4
+    assert js.count('<button type="button" class="meta-value meta-clickable"') == 1  # the one metaFilterRow builder
 
 
 def test_the_running_games_indicator_is_a_button_that_says_when_it_is_open():
