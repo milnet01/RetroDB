@@ -217,7 +217,7 @@ _CARD_COLUMNS = (
 )
 
 
-def build_game_card(row, rpcs3_info=None, include_source_flag=False):
+def build_game_card(row, rpcs3_info=None):
     """Shape a games JOIN systems row into the card-data dict used by
     /api/games and /api/games/card-data.
 
@@ -228,8 +228,6 @@ def build_game_card(row, rpcs3_info=None, include_source_flag=False):
              achievement_pct, achievement_source, psn_earned, psn_total.
         rpcs3_info: optional dict with 'earned' and 'total' from RPCS3 local
                     trophies (PS3 only).
-        include_source_flag: if True, also emit 'is_clz_import' for legacy
-                             consumers of /api/games.
 
     Returns:
         dict: card-compatible dict matching the keys both endpoints used.
@@ -274,8 +272,6 @@ def build_game_card(row, rpcs3_info=None, include_source_flag=False):
             existing=boxart_dir_listing('boxart_3d'),
         )
 
-    if include_source_flag:
-        card['is_clz_import'] = import_source == 'clz'
     return card
 
 

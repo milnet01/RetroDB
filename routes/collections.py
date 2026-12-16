@@ -34,6 +34,9 @@ bp = Blueprint('collections', __name__)
 _COLOUR = re.compile(r'^#[0-9a-fA-F]{6}$')
 
 
+DEFAULT_TAG_COLOUR = '#4cc9f0'
+
+
 def _text(value):
     """Text a request sent, stripped; None when it sent something else."""
     return value.strip() if isinstance(value, str) else None
@@ -192,7 +195,7 @@ def api_create_tag():
         return error(_('Tag name is required'), 400)
 
     name = _text(data['name'])
-    color = _text(data.get('color', '#4cc9f0'))
+    color = _text(data.get('color', DEFAULT_TAG_COLOUR))
     if not color or not _COLOUR.match(color):
         return _colour_error()
     too_long = _length_error(name=name)
@@ -317,7 +320,7 @@ def api_add_tag_to_game(game_id):
         return error(_('Game not found'), 404)
 
     tag_id = data.get('tag_id')
-    tag_name = data.get('tag_name', '').strip() if data.get('tag_name') else None
+    tag_name = _text(data.get('tag_name')) or None
 
     if not tag_id and not tag_name:
         return error(_('Either tag_id or tag_name is required'), 400)
@@ -341,9 +344,9 @@ def api_add_tag_to_game(game_id):
         if not tag:
             new_id = execute(
                 "INSERT INTO tags (name, color, owner_id, created_at) VALUES (?, ?, ?, ?)",
-                (tag_name, '#4cc9f0', g.user['id'], _utcnow_iso())
+                (tag_name, DEFAULT_TAG_COLOUR, g.user['id'], _utcnow_iso())
             )
-            tag = {'id': new_id, 'name': tag_name, 'color': '#4cc9f0'}
+            tag = {'id': new_id, 'name': tag_name, 'color': DEFAULT_TAG_COLOUR}
             logger.info(f"Auto-created tag '{tag_name}' (id={new_id}, owner={g.user['id']})")
 
     # Check if association already exists
@@ -669,13 +672,13 @@ def api_add_to_wishlist():
     scrape immediately after inserting.
     """
     data = request.get_json()
-    if not data or not data.get('title', '').strip():
+    title = _text(data.get('title')) if data else None
+    if not title:
         return error(_('Title is required'), 400)
 
-    title = data['title'].strip()
-    system_name = data.get('system_name', '').strip()
+    system_name = _text(data.get('system_name', '')) or ''
     system_id = data.get('system_id')
-    notes = data.get('notes', '').strip()
+    notes = _text(data.get('notes', '')) or ''
     priority = data.get('priority', 2)
     game_id = data.get('game_id')
     scrape_now = bool(data.get('scrape'))
@@ -761,9 +764,9 @@ def api_update_wishlist_item(item_id):
     title = _text(data.get('title', item['title']))
     if not title:
         return error(_('Title is required'), 400)
-    system_name = (data.get('system_name', item['system_name']) or '').strip()
+    system_name = _text(data.get('system_name', item['system_name']) or '') or ''
     system_id = data.get('system_id', item['system_id']) if 'system_id' in data else item['system_id']
-    notes = (data.get('notes', item['notes']) or '').strip()
+    notes = _text(data.get('notes', item['notes']) or '') or ''
     priority = data.get('priority', item['priority'])
     game_id = data.get('game_id', item['game_id'])
 

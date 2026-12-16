@@ -26,6 +26,16 @@ MULTI_FILTER_FIELDS = ('genre', 'franchise', 'developer', 'publisher',
                        'modes', 'perspective', 'dimension', 'arcade_category')
 
 
+def systems_with_games():
+    """The systems that hold at least one game, by name, for the tools pages'
+    system pickers."""
+    return query("""
+        SELECT s.id, s.name FROM systems s
+        WHERE EXISTS (SELECT 1 FROM games g WHERE g.system_id = s.id)
+        ORDER BY s.name COLLATE NOCASE
+    """)
+
+
 def escape_like(value):
     """Escape special SQL LIKE characters so %, _, \\ are matched literally."""
     return value.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
@@ -254,6 +264,54 @@ GAME_SORTS = {
 }
 
 
+# The card query up to its WHERE: the Library lists and /api/games/card-data
+# both build on it. It binds user_id three times, for the achievement join,
+# the status join (PASS-59-332) and the PSN subquery, in that order, ahead of
+# the WHERE's own values.
+CARD_SELECT_SQL = f"""
+    SELECT g.id, g.title, g.sort_title, g.system_id, g.emulator_override_id,
+       g.boxart, g.boxart_3d,
+       g.fanart, g.game_logo, g.genre, g.franchise, g.developer, g.publisher,
+       g.release_date, g.modes, g.esrb_rating, g.pegi_rating,
+       g.cero_rating, g.usk_rating, g.acb_rating, g.fpb_rating,
+       g.grac_rating, g.classind_rating, g.china_rating,
+       g.critic_score, g.critic_score_count, g.user_score, g.user_score_count,
+       {STATUS_COLUMN}, g.scraped, g.has_retroachievements,
+       g.is_bonus_disc, g.rom_path, g.disc_serial, g.ra_achievement_count,
+       s.name AS system_name, s.folder AS system_folder, s.system_type,
+       COALESCE(bc.bonus_count, 0) AS bonus_count,
+       {VERSION_COLUMNS},
+       gap.earned_achievements,
+       CASE WHEN COALESCE(gap.total_achievements, 0) > 0
+            THEN gap.total_achievements
+            ELSE g.ra_achievement_count END AS achievement_total,
+       gap.completion_percentage AS achievement_pct,
+       gap.source AS achievement_source,
+       psn.psn_earned, psn.psn_total, psn.psn_progress
+FROM games g
+JOIN systems s ON g.system_id = s.id
+LEFT JOIN (
+    SELECT parent_game_id, COUNT(*) AS bonus_count
+    FROM games
+    WHERE is_bonus_disc = 1
+    GROUP BY parent_game_id
+) bc ON bc.parent_game_id = g.id
+LEFT JOIN game_achievement_progress gap ON gap.game_id = g.id AND gap.user_id = ?
+{STATUS_JOIN}
+LEFT JOIN (
+    SELECT pg.linked_game_id,
+           (pg.earned_bronze + pg.earned_silver + pg.earned_gold + pg.earned_platinum) AS psn_earned,
+           COUNT(pt.id) AS psn_total,
+           pg.progress AS psn_progress
+    FROM psn_games pg
+    LEFT JOIN psn_trophies pt ON pt.psn_game_id = pg.id
+    WHERE pg.linked_game_id IS NOT NULL
+      AND pg.user_id = ?
+    GROUP BY pg.linked_game_id
+) psn ON psn.linked_game_id = g.id
+"""
+
+
 def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
                        group_versions=True):
     """Build dynamic WHERE clause for game queries from filter params.
@@ -377,52 +435,7 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     else:
         # Pass 31.1 / 31.2 — psn and gap joins scope by user_id, so each
         # user sees only their own progress on game cards.
-        psn_user_clause = "AND pg.user_id = ?"
-        gap_user_clause = "AND gap.user_id = ?"
-        sql = f"""
-            SELECT g.id, g.title, g.sort_title, g.system_id, g.emulator_override_id,
-                   g.boxart, g.boxart_3d,
-                   g.fanart, g.game_logo, g.genre, g.franchise, g.developer, g.publisher,
-                   g.release_date, g.modes, g.esrb_rating, g.pegi_rating,
-                   g.cero_rating, g.usk_rating, g.acb_rating, g.fpb_rating,
-                   g.grac_rating, g.classind_rating, g.china_rating,
-                   g.critic_score, g.critic_score_count, g.user_score, g.user_score_count,
-                   {STATUS_COLUMN}, g.scraped, g.has_retroachievements,
-                   g.is_bonus_disc, g.rom_path, g.disc_serial, g.ra_achievement_count,
-                   s.name AS system_name, s.folder AS system_folder, s.system_type,
-                   COALESCE(bc.bonus_count, 0) AS bonus_count,
-                   {VERSION_COLUMNS},
-                   gap.earned_achievements,
-                   CASE WHEN COALESCE(gap.total_achievements, 0) > 0
-                        THEN gap.total_achievements
-                        ELSE g.ra_achievement_count END AS achievement_total,
-                   gap.completion_percentage AS achievement_pct,
-                   gap.source AS achievement_source,
-                   psn.psn_earned, psn.psn_total, psn.psn_progress
-            FROM games g
-            JOIN systems s ON g.system_id = s.id
-            LEFT JOIN (
-                SELECT parent_game_id, COUNT(*) AS bonus_count
-                FROM games
-                WHERE is_bonus_disc = 1
-                GROUP BY parent_game_id
-            ) bc ON bc.parent_game_id = g.id
-            LEFT JOIN game_achievement_progress gap ON gap.game_id = g.id {gap_user_clause}
-            {STATUS_JOIN}
-            LEFT JOIN (
-                SELECT pg.linked_game_id,
-                       (pg.earned_bronze + pg.earned_silver + pg.earned_gold + pg.earned_platinum) AS psn_earned,
-                       COUNT(pt.id) AS psn_total,
-                       pg.progress AS psn_progress
-                FROM psn_games pg
-                LEFT JOIN psn_trophies pt ON pt.psn_game_id = pg.id
-                WHERE pg.linked_game_id IS NOT NULL
-                  {psn_user_clause}
-                GROUP BY pg.linked_game_id
-            ) psn ON psn.linked_game_id = g.id
-            WHERE {where}
-            ORDER BY {order_by}
-        """
+        sql = f"{CARD_SELECT_SQL}\n            WHERE {where}\n            ORDER BY {order_by}"
         # The gap JOIN, the status JOIN (PASS-59-332) and the psn subquery
         # each consume one user_id bind, in that order, before the WHERE
         # bindings.

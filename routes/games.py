@@ -1,7 +1,7 @@
 # =============================================================================
 # RETRODB - Games Blueprint
 # =============================================================================
-# Handles game pages, game API endpoints, HLTB lookup, and game management.
+# Handles game pages, game API endpoints, and game management.
 # =============================================================================
 
 from flask import Blueprint, render_template, request, jsonify, redirect, url_for, flash, g, make_response, abort
@@ -33,7 +33,7 @@ from services.field_sources import (
 from services.game_query import (
     get_retroachievements_info, get_trophy_info_for_game,
     get_bonus_discs_for_game, _get_filter_options, _build_games_query,
-    invalidate_filter_cache, VERSION_COLUMNS, MULTI_FILTER_FIELDS,
+    invalidate_filter_cache, CARD_SELECT_SQL, MULTI_FILTER_FIELDS,
     listed_sql, one_row_per_group, whole_value_param, whole_value_sql,
 )
 from services.analytics import invalidate_analytics_cache
@@ -79,6 +79,18 @@ logger = logging.getLogger(__name__)
 
 bp = Blueprint('games', __name__)
 
+# The game fields the edit window changes as text: the form POST on the game
+# page and the JSON edit route both take exactly these.
+EDITABLE_FIELDS = (
+    'title', 'sort_title', 'franchise', 'similar_games', 'edition',
+    'release_date', 'region', 'publisher', 'developer',
+    'genre', 'modes', 'players', 'units_sold', 'campaign', 'game_structure', 'perspective', 'dimension',
+    'controller_support', 'save_type', 'other_platforms',
+    'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
+    'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating',
+    'description',
+)
+
 # Scraper manager with graceful fallback when scrapers are unavailable.
 # The apply path is served by services.game_metadata_service (imported above)
 # so routes/games.py and both bulk-scrape sites share one code path. Search
@@ -86,10 +98,7 @@ bp = Blueprint('games', __name__)
 try:
     from scraper.scraper_manager import scraper_manager
     search_games = scraper_manager.search_games
-    SCRAPER_AVAILABLE = True
 except ImportError:
-    SCRAPER_AVAILABLE = False
-
     def search_games(*args, **kwargs):
         return []
 
@@ -235,7 +244,7 @@ def api_games():
         rpcs3_trophy_map = {}
 
     games = [
-        build_game_card(row, lookup_rpcs3_info(row, rpcs3_trophy_map), include_source_flag=True)
+        build_game_card(row, lookup_rpcs3_info(row, rpcs3_trophy_map))
         for row in rows
     ]
     _add_can_launch(games, rows)
@@ -335,49 +344,7 @@ def api_games_card_data():
         return error(_('Provide 1-50 valid IDs'), 400)
 
     placeholders = ','.join('?' * len(game_ids))
-    sql = f"""
-        SELECT g.id, g.title, g.sort_title, g.system_id, g.emulator_override_id,
-               g.boxart, g.boxart_3d,
-               g.fanart, g.game_logo, g.genre, g.franchise, g.developer, g.publisher,
-               g.release_date, g.modes, g.esrb_rating, g.pegi_rating,
-               g.cero_rating, g.usk_rating, g.acb_rating, g.fpb_rating,
-               g.grac_rating, g.classind_rating, g.china_rating,
-               g.critic_score, g.critic_score_count, g.user_score, g.user_score_count,
-               {game_status.STATUS_COLUMN}, g.scraped, g.has_retroachievements,
-               g.is_bonus_disc, g.rom_path, g.disc_serial, g.ra_achievement_count,
-               s.name AS system_name, s.folder AS system_folder, s.system_type,
-               COALESCE(bc.bonus_count, 0) AS bonus_count,
-               {VERSION_COLUMNS},
-               gap.earned_achievements,
-               CASE WHEN COALESCE(gap.total_achievements, 0) > 0
-                    THEN gap.total_achievements
-                    ELSE g.ra_achievement_count END AS achievement_total,
-               gap.completion_percentage AS achievement_pct,
-               gap.source AS achievement_source,
-               psn.psn_earned, psn.psn_total, psn.psn_progress
-        FROM games g
-        JOIN systems s ON g.system_id = s.id
-        LEFT JOIN (
-            SELECT parent_game_id, COUNT(*) AS bonus_count
-            FROM games
-            WHERE is_bonus_disc = 1
-            GROUP BY parent_game_id
-        ) bc ON bc.parent_game_id = g.id
-        LEFT JOIN game_achievement_progress gap ON gap.game_id = g.id AND gap.user_id = ?
-        {game_status.STATUS_JOIN}
-        LEFT JOIN (
-            SELECT pg.linked_game_id,
-                   (pg.earned_bronze + pg.earned_silver + pg.earned_gold + pg.earned_platinum) AS psn_earned,
-                   COUNT(pt.id) AS psn_total,
-                   pg.progress AS psn_progress
-            FROM psn_games pg
-            LEFT JOIN psn_trophies pt ON pt.psn_game_id = pg.id
-            WHERE pg.linked_game_id IS NOT NULL
-              AND pg.user_id = ?
-            GROUP BY pg.linked_game_id
-        ) psn ON psn.linked_game_id = g.id
-        WHERE g.id IN ({placeholders})
-    """
+    sql = f"{CARD_SELECT_SQL} WHERE g.id IN ({placeholders})"
     rows = query(sql, (g.user['id'], g.user['id'], g.user['id'], *game_ids))
 
     try:
@@ -472,17 +439,10 @@ def game_detail(game_id):
                         request.form.get('edit_controller_support_custom', '').strip()
                         or request.form.get('edit_controller_support', '').strip()
                     )
-                    _form_keys = (
-                        'title', 'sort_title', 'publisher', 'developer',
-                        'genre', 'release_date', 'region', 'franchise',
-                        'other_platforms', 'modes', 'campaign', 'game_structure',
-                        'perspective', 'dimension', 'players', 'units_sold',
-                        'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-                        'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating',
-                        'china_rating',
-                        'save_type', 'similar_games', 'edition', 'description',
-                        'launch_args_override',
-                    )
+                    # controller_support is set just below; the launch
+                    # arguments only the form carries.
+                    _form_keys = tuple(k for k in EDITABLE_FIELDS
+                                       if k != 'controller_support') + ('launch_args_override',)
                     # A field the form did not send keeps its value; it was
                     # blanked before (PASS-59-242).
                     def _stored(key):
@@ -798,6 +758,8 @@ def game_detail(game_id):
         if game_dict.get('screenshots'):
             game_dict['screenshots'] = ', '.join(shown_screenshots(game_dict['screenshots'])) or None
 
+        # The page's code and template read a field as game.x, game['x'] or
+        # game.get('x'); a missing field reads as None rather than raising.
         class GameObj:
             def __init__(self, d):
                 for k, v in d.items():
@@ -1208,15 +1170,7 @@ def api_game_edit(game_id):
     if not game:
         return error(_('Game not found'), 404)
 
-    allowed_fields = [
-        'title', 'sort_title', 'franchise', 'similar_games', 'edition',
-        'release_date', 'region', 'publisher', 'developer',
-        'genre', 'modes', 'players', 'units_sold', 'campaign', 'game_structure', 'perspective', 'dimension',
-        'controller_support', 'save_type', 'other_platforms',
-        'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-        'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating',
-        'description'
-    ]
+    allowed_fields = EDITABLE_FIELDS
 
     # Pass 42.1 — single source of truth shared with the form-POST edit
     # path: strip + empty-as-None, release_date validation, players coercion
@@ -1457,8 +1411,7 @@ def api_games_bulk_edit():
         game_status.set_by_hand(g.user['id'], game_ids, hand_status)
 
     # Pass 34.7: keep structured — user_id + field names + count only.
-    from flask import g as _flask_g
-    user_id = getattr(_flask_g, 'user', None) and _flask_g.user.get('id')
+    user_id = getattr(g, 'user', None) and g.user.get('id')
     logger.info(
         "games_bulk_edit count=%d user_id=%s fields=%s",
         len(game_ids), user_id, list(fields.keys()),
@@ -1543,12 +1496,6 @@ def api_track_view(game_id):
         return error(_('An internal error occurred'), 500)
 
 
-# Pass 41.9 — `/api/recently-viewed` deleted. Zero callers (the dashboard
-# uses an inline `query()` against `app.py:1008`, never this endpoint).
-# The cross-user leak it formerly returned is now closed at source: the
-# dashboard query joins `user_game_views` per-user (see app.py).
-
-
 @bp.route('/api/filter-games')
 @login_required
 @handle_api_errors
@@ -1586,7 +1533,9 @@ def api_filter_games():
     limit_clause = f"LIMIT {int(getattr(config, 'MAX_LIST_ROWS', 500))}"
 
     # The Library's own rules: no bonus discs or BIOS sets, and one row per
-    # version group (PASS-59-249).
+    # version group (PASS-59-249). The dashboard's "Single" and "Multi" player
+    # buckets also match by player count; every other value matches whole, as
+    # the Library's modes filter does.
     if filter_type == 'modes' and 'single' in filter_value.lower():
         match, match_values = f"(g.{column} LIKE '%Single%' OR g.players = 1)", []
     elif filter_type == 'modes' and 'multi' in filter_value.lower():

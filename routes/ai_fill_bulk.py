@@ -12,7 +12,7 @@ from flask_babel import gettext as _
 from scraper.service_limits import AI_SOURCES
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import editor_required
-from services.database import query
+from services.game_query import systems_with_games
 from services.service_stop_text import stop_sentences
 
 bp = Blueprint('ai_fill_bulk', __name__)
@@ -21,11 +21,7 @@ bp = Blueprint('ai_fill_bulk', __name__)
 @bp.route('/tools/ai-fill-bulk')
 @editor_required
 def ai_fill_bulk_page():
-    systems = query("""
-        SELECT s.id, s.name FROM systems s
-        WHERE EXISTS (SELECT 1 FROM games g WHERE g.system_id = s.id)
-        ORDER BY s.name COLLATE NOCASE
-    """)
+    systems = systems_with_games()
     return render_template('ai_fill_bulk.html', systems=systems,
                            fill_switches=_fill_switches())
 

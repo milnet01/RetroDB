@@ -11,7 +11,7 @@ from flask import Blueprint, render_template, request
 from flask_babel import gettext as _
 
 from services.auth import editor_required
-from services.database import query
+from services.game_query import systems_with_games
 from services.api_helpers import handle_api_errors, success, error
 from services import version_groups
 
@@ -39,11 +39,7 @@ def _game_ids():
 @editor_required
 def versions_review():
     """Review page: suggested version groups to link or reject."""
-    systems = query("""
-        SELECT s.id, s.name FROM systems s
-        WHERE EXISTS (SELECT 1 FROM games g WHERE g.system_id = s.id)
-        ORDER BY s.name COLLATE NOCASE
-    """)
+    systems = systems_with_games()
     return render_template('versions_review.html', systems=systems)
 
 
