@@ -104,14 +104,24 @@ def _within_allowed_root(candidate, allowed_roots):
     return False
 
 
+def _esde_data_folders():
+    """The folders ES-DE keeps its gamelists and downloaded_media in, tried in
+    this order: the Linux folders, Flatpak, then Windows."""
+    home = os.path.expanduser('~')
+    return [
+        os.path.join(home, '.es-de'),
+        os.path.join(home, 'ES-DE'),
+        os.path.join(home, '.var', 'app', 'org.es_de.frontend', 'data', 'ES-DE'),
+        os.path.join(home, 'AppData', 'Roaming', 'ES-DE'),
+    ]
+
+
 def find_gamelist_xml(system_folder):
     """
     Find the gamelist.xml file for a system
     ES-DE stores gamelists in various locations depending on configuration
     """
-    # Get user home directory
     home = os.path.expanduser('~')
-    
     possible_paths = []
     
     # If custom path is set in config, check it first
@@ -130,13 +140,9 @@ def find_gamelist_xml(system_folder):
             os.path.join(rom_path, system_folder, '.gamelist.xml'),
         ])
     possible_paths.extend([
-        # ES-DE default locations (Linux)
-        os.path.join(home, '.es-de', 'gamelists', system_folder, 'gamelist.xml'),
-        os.path.join(home, 'ES-DE', 'gamelists', system_folder, 'gamelist.xml'),
-        
-        # ES-DE Flatpak location
-        os.path.join(home, '.var', 'app', 'org.es_de.frontend', 'data', 'ES-DE', 'gamelists', system_folder, 'gamelist.xml'),
-        
+        *(os.path.join(folder, 'gamelists', system_folder, 'gamelist.xml')
+          for folder in _esde_data_folders()),
+
         # Legacy EmulationStation locations
         os.path.join(home, '.emulationstation', 'gamelists', system_folder, 'gamelist.xml'),
         
@@ -145,10 +151,6 @@ def find_gamelist_xml(system_folder):
         
         # Batocera/Recalbox locations
         os.path.join('/userdata', 'system', '.emulationstation', 'gamelists', system_folder, 'gamelist.xml'),
-        
-        # Windows ES-DE location
-        os.path.join(home, 'ES-DE', 'gamelists', system_folder, 'gamelist.xml'),
-        os.path.join(home, 'AppData', 'Roaming', 'ES-DE', 'gamelists', system_folder, 'gamelist.xml'),
     ])
     
     for path in possible_paths:
@@ -520,12 +522,8 @@ def _find_esde_media_base(system_folder, esde_gl_path, esde_base):
         possible_media_bases.append(os.path.join(parent_of_base, 'downloaded_media', system_folder))
 
     # Also check common ES-DE locations
-    home = os.path.expanduser('~')
-    possible_media_bases.extend([
-        os.path.join(home, '.es-de', 'downloaded_media', system_folder),
-        os.path.join(home, 'ES-DE', 'downloaded_media', system_folder),
-        os.path.join(home, '.var', 'app', 'org.es_de.frontend', 'data', 'ES-DE', 'downloaded_media', system_folder),
-    ])
+    possible_media_bases.extend(os.path.join(folder, 'downloaded_media', system_folder)
+                                for folder in _esde_data_folders())
 
     for path in possible_media_bases:
         if os.path.exists(path):
@@ -551,6 +549,121 @@ def _media_names(rom_path, esde_data):
         if filename:
             names += [filename, os.path.splitext(filename)[0]]
     return list(dict.fromkeys(names))
+
+
+def _find_media_by_rom_name(downloaded_media_base, names, media_type):
+    """Find media file in ES-DE downloaded_media/{system}/{media_type}/"""
+    if not downloaded_media_base:
+        return None
+    media_folder = os.path.join(downloaded_media_base, media_type)
+    if not os.path.exists(media_folder):
+        logger.debug(f"  Media folder not found: {media_folder}")
+        return None
+    for name in names:
+        for ext in ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.mp4', '.mkv', '.avi', '.webm', '.pdf']:
+            media_path = os.path.join(media_folder, name + ext)
+            if os.path.exists(media_path):
+                logger.info(f"  Found {media_type}: {os.path.basename(media_path)}")
+                return media_path
+    logger.debug(f"  No {media_type} found for: {names}")
+    return None
+
+
+def _resolve_media_path(media_path, gamelist_dir, esde_base, downloaded_media_base, system_folder):
+    """Resolve a media path from gamelist.xml to an existing file, or None.
+
+    Pass 25.1 - path-traversal guard. Earlier versions accepted any
+    absolute `/`-prefixed path verbatim, so a crafted gamelist.xml
+    entry `<image>/etc/passwd</image>` would happily return that path
+    and the caller would then copy it into `IMAGE_PATH`. We now verify the
+    resolved path sits under an allowlist of known ES-DE / ROM roots via
+    `os.path.commonpath`, which handles `..` segments and
+    symlinks-as-components correctly.
+    """
+    if not media_path:
+        return None
+
+    def allowed(candidate):
+        roots = _allowed_esde_roots(gamelist_dir, esde_base, downloaded_media_base)
+        return _within_allowed_root(candidate, roots)
+
+    if media_path.startswith('/'):
+        if os.path.exists(media_path) and allowed(media_path):
+            return media_path
+        if os.path.exists(media_path):
+            logger.warning(
+                f"  Rejected ES-DE media path outside allowed roots: {media_path}"
+            )
+        return None
+
+    media_path = _media_ref_relative(media_path)
+    if media_path.startswith('/'):
+        if os.path.exists(media_path) and allowed(media_path):
+            return media_path
+        return None
+
+    # Try relative to gamelist directory
+    possible_bases = []
+    if gamelist_dir:
+        possible_bases.append(gamelist_dir)
+    if esde_base:
+        possible_bases.append(os.path.join(esde_base, 'downloaded_media', system_folder))
+        possible_bases.append(esde_base)
+    if _get_rom_path():
+        possible_bases.append(os.path.join(_get_rom_path(), system_folder))
+
+    for base in possible_bases:
+        full_path = os.path.join(base, media_path)
+        if os.path.exists(full_path) and allowed(full_path):
+            logger.info(f"  Found media at: {full_path}")
+            return full_path
+
+    return None
+
+
+def _copy_media(db_game_id, src_path, dest_folder, stem):
+    """Copy one ES-DE file into the folder RetroDB serves it from; the new
+    file name, or None when its type or size is not allowed."""
+    ext = os.path.splitext(src_path)[1].lower()
+    if not _esde_ext_allowed(dest_folder, ext):
+        logger.warning(f"  Not copying {dest_folder}: {src_path} is not a {dest_folder} file type")
+        return None
+    filename = f"{db_game_id}_{stem}{ext}"
+    root = STATIC_PATH if dest_folder == 'videos' else IMAGE_PATH
+    dest_dir = os.path.join(root, dest_folder)
+    os.makedirs(dest_dir, exist_ok=True)
+    dest_path = os.path.join(dest_dir, filename)
+    # The caps a download has, so a stray huge file is not copied
+    # (PASS-59-247): videos and manuals the upload cap, pictures the
+    # scraper's download cap.
+    cap = (getattr(config, 'MAX_VIDEO_SIZE', 500 * 1024 * 1024)
+           if dest_folder in ('videos', 'manuals')
+           else getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024))
+    try:
+        if os.path.getsize(src_path) > cap:
+            logger.warning(f"  Not copying {dest_folder}: {src_path} is over {cap} bytes")
+            return None
+        # Copied beside the target, then renamed over it: a failed
+        # copy never truncates the art already there (A09a#7).
+        tmp_path = os.path.join(dest_dir, f'.{filename}.part')
+        try:
+            shutil.copy2(src_path, tmp_path)
+            os.replace(tmp_path, dest_path)
+        finally:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+        # Standardize image size for supported types
+        if dest_folder in ('boxart', 'screenshots', 'boxart_3d', 'boxart_back'):
+            try:
+                from services.image_utils import standardize_downloaded_image
+                standardize_downloaded_image(dest_path, dest_folder)
+            except Exception as e:
+                logger.warning(f"  Could not resize {dest_folder} image {filename}: {e}")
+        logger.info(f"  Copied to {dest_folder}: {filename}")
+        return filename
+    except Exception as e:
+        logger.error(f"  Failed to copy {dest_folder}: {e}")
+        return None
 
 
 # field, gamelist tag, downloaded_media folder, destination folder and file
@@ -618,128 +731,20 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
         downloaded_media_base = _find_esde_media_base(system_folder, esde_gl_path, esde_base)
         logger.info(f"Copying ES-DE media for game {db_game_id}: names {names}, "
                     f"from {downloaded_media_base}")
-
-        def find_media_by_rom_name(media_type):
-            """Find media file in ES-DE downloaded_media/{system}/{media_type}/"""
-            if not downloaded_media_base:
-                return None
-            media_folder = os.path.join(downloaded_media_base, media_type)
-            if not os.path.exists(media_folder):
-                logger.debug(f"  Media folder not found: {media_folder}")
-                return None
-            for name in names:
-                for ext in ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.mp4', '.mkv', '.avi', '.webm', '.pdf']:
-                    media_path = os.path.join(media_folder, name + ext)
-                    if os.path.exists(media_path):
-                        logger.info(f"  Found {media_type}: {os.path.basename(media_path)}")
-                        return media_path
-            logger.debug(f"  No {media_type} found for: {names}")
-            return None
-
-        # Helper function to resolve ES-DE media paths from gamelist.xml.
-        #
-        # Pass 25.1 — path-traversal guard. Earlier versions accepted any
-        # absolute `/`-prefixed path verbatim, so a crafted gamelist.xml
-        # entry `<image>/etc/passwd</image>` would happily return that path
-        # and the outer `copy_media()` would then `shutil.copy2` it into
-        # `IMAGE_PATH`. We now verify the resolved path sits under an
-        # allowlist of known ES-DE / ROM roots via `os.path.commonpath`,
-        # which handles `..` segments and symlinks-as-components correctly.
-        def _check_allowed(candidate):
-            roots = _allowed_esde_roots(gamelist_dir, esde_base, downloaded_media_base)
-            return _within_allowed_root(candidate, roots)
-
-        def resolve_media_path(media_path):
-            if not media_path:
-                return None
-
-            if media_path.startswith('/'):
-                if os.path.exists(media_path) and _check_allowed(media_path):
-                    return media_path
-                if os.path.exists(media_path):
-                    logger.warning(
-                        f"  Rejected ES-DE media path outside allowed roots: {media_path}"
-                    )
-                return None
-
-            media_path = _media_ref_relative(media_path)
-            if media_path.startswith('/'):
-                if os.path.exists(media_path) and _check_allowed(media_path):
-                    return media_path
-                return None
-
-            # Try relative to gamelist directory
-            possible_bases = []
-            if gamelist_dir:
-                possible_bases.append(gamelist_dir)
-            if esde_base:
-                possible_bases.append(os.path.join(esde_base, 'downloaded_media', system_folder))
-                possible_bases.append(esde_base)
-            if _get_rom_path():
-                possible_bases.append(os.path.join(_get_rom_path(), system_folder))
-
-            for base in possible_bases:
-                full_path = os.path.join(base, media_path)
-                if os.path.exists(full_path) and _check_allowed(full_path):
-                    logger.info(f"  Found media at: {full_path}")
-                    return full_path
-
-            return None
-
-        def copy_media(src_path, dest_folder, stem):
-            ext = os.path.splitext(src_path)[1].lower()
-            if not _esde_ext_allowed(dest_folder, ext):
-                logger.warning(f"  Not copying {dest_folder}: {src_path} is not a {dest_folder} file type")
-                return None
-            filename = f"{db_game_id}_{stem}{ext}"
-            root = STATIC_PATH if dest_folder == 'videos' else IMAGE_PATH
-            dest_dir = os.path.join(root, dest_folder)
-            os.makedirs(dest_dir, exist_ok=True)
-            dest_path = os.path.join(dest_dir, filename)
-            # The caps a download has, so a stray huge file is not copied
-            # (PASS-59-247): videos and manuals the upload cap, pictures the
-            # scraper's download cap.
-            cap = (getattr(config, 'MAX_VIDEO_SIZE', 500 * 1024 * 1024)
-                   if dest_folder in ('videos', 'manuals')
-                   else getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024))
-            try:
-                if os.path.getsize(src_path) > cap:
-                    logger.warning(f"  Not copying {dest_folder}: {src_path} is over {cap} bytes")
-                    return None
-                # Copied beside the target, then renamed over it: a failed
-                # copy never truncates the art already there (A09a#7).
-                tmp_path = os.path.join(dest_dir, f'.{filename}.part')
-                try:
-                    shutil.copy2(src_path, tmp_path)
-                    os.replace(tmp_path, dest_path)
-                finally:
-                    if os.path.exists(tmp_path):
-                        os.remove(tmp_path)
-                # Standardize image size for supported types
-                if dest_folder in ('boxart', 'screenshots', 'boxart_3d', 'boxart_back'):
-                    try:
-                        from services.image_utils import standardize_downloaded_image
-                        standardize_downloaded_image(dest_path, dest_folder)
-                    except Exception as e:
-                        logger.warning(f"  Could not resize {dest_folder} image {filename}: {e}")
-                logger.info(f"  Copied to {dest_folder}: {filename}")
-                return filename
-            except Exception as e:
-                logger.error(f"  Failed to copy {dest_folder}: {e}")
-                return None
+        where = (gamelist_dir, esde_base, downloaded_media_base, system_folder)
 
         for field, tag, media_type, dest_folder, tag_stem, folder_stem in _ESDE_SINGLE_MEDIA:
             if existing.get(field):
                 logger.info(f"  Skipping {field} import - already has: {existing[field]}")
                 continue
             filename = None
-            tag_src = resolve_media_path(esde_data.get(tag, ''))
+            tag_src = _resolve_media_path(esde_data.get(tag, ''), *where)
             if tag_src:
-                filename = copy_media(tag_src, dest_folder, tag_stem)
+                filename = _copy_media(db_game_id, tag_src, dest_folder, tag_stem)
             if not filename:
-                folder_src = find_media_by_rom_name(media_type)
+                folder_src = _find_media_by_rom_name(downloaded_media_base, names, media_type)
                 if folder_src:
-                    filename = copy_media(folder_src, dest_folder, folder_stem)
+                    filename = _copy_media(db_game_id, folder_src, dest_folder, folder_stem)
             if filename:
                 copied[field] = filename
 
@@ -747,8 +752,8 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
         # (PASS-59-328). Re-encoded to WebP like a downloaded scan.
         from services import box_scans
         if not box_scans.has_kind(existing.get('box_scans'), 'media'):
-            src = (resolve_media_path(esde_data.get('physicalmedia', ''))
-                   or find_media_by_rom_name('physicalmedia'))
+            src = (_resolve_media_path(esde_data.get('physicalmedia', ''), *where)
+                   or _find_media_by_rom_name(downloaded_media_base, names, 'physicalmedia'))
             cap = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
             if src and os.path.getsize(src) <= cap:
                 import secrets
@@ -783,7 +788,8 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
         hashes = None  # read at the first candidate (PASS-59-412)
         new_screenshots = []
         for tag, media_type, stem in _ESDE_SCREENSHOTS:
-            src = resolve_media_path(esde_data.get(tag, '')) or find_media_by_rom_name(media_type)
+            src = (_resolve_media_path(esde_data.get(tag, ''), *where)
+                   or _find_media_by_rom_name(downloaded_media_base, names, media_type))
             if not src:
                 continue
             ext = os.path.splitext(src)[1].lower()
@@ -791,7 +797,7 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
                 continue
             if hashes is None:
                 hashes = get_existing_screenshot_hashes(listed, db_game_id)
-            filename = copy_media(src, 'screenshots', stem)
+            filename = _copy_media(db_game_id, src, 'screenshots', stem)
             if filename and keep_screenshot_if_unique(
                     os.path.join(IMAGE_PATH, 'screenshots', filename),
                     filename, hashes, 'ES-DE'):
@@ -887,6 +893,8 @@ def import_system_logos():
                     # match: "gb" is inside "background_gbstyle".
                     stem = os.path.splitext(file)[0].lower()
                     folder = os.path.basename(root).lower()
+                    # Only these systems get a logo from the theme folders; the
+                    # downloaded_media folders above are read for every system.
                     for system in ['nes', 'snes', 'n64', 'gb', 'gba', 'gbc', 'nds', 'psx', 'ps2', 
                                    'genesis', 'megadrive', 'dreamcast', 'saturn', 'gamegear',
                                    'atari2600', 'atari7800', 'mame', 'arcade', 'neogeo']:
