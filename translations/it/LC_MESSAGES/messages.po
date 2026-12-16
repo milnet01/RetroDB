@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 17:48+0200\n"
+"POT-Creation-Date: 2026-12-16 18:39+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -159,7 +159,7 @@ msgstr "Nessun gioco nella libreria"
 msgid "Setup has already been completed"
 msgstr "La configurazione è già stata completata"
 
-#: app.py:1810 routes/settings.py:571 routes/tools.py:424
+#: app.py:1810 routes/settings.py:558 routes/tools.py:424
 msgid "Permission denied"
 msgstr "Autorizzazione negata"
 
@@ -189,7 +189,7 @@ msgstr "La password deve contenere almeno 12 caratteri"
 msgid "Unknown time zone"
 msgstr "Fuso orario sconosciuto"
 
-#: app.py:1855 routes/settings.py:537
+#: app.py:1855 routes/settings.py:524
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "%(field)s non valido: %(result)s"
@@ -244,8 +244,8 @@ msgid "Could not fetch achievement data"
 msgstr "Impossibile recuperare i dati degli obiettivi"
 
 #: routes/achievements.py:348 routes/controllers.py:458
-#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:478
+#: routes/museum.py:540 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "Sistema non trovato"
 
@@ -579,7 +579,7 @@ msgstr "Cambio password non necessario"
 msgid "No file provided"
 msgstr "Nessun file fornito"
 
-#: routes/auth.py:674 routes/museum.py:821
+#: routes/auth.py:674 routes/museum.py:811
 msgid "No file selected"
 msgstr "Nessun file selezionato"
 
@@ -599,7 +599,7 @@ msgstr ""
 "Il caricamento degli avatar richiede Pillow; chiedi all'operatore di "
 "installare i requisiti del progetto."
 
-#: routes/auth.py:718 routes/museum.py:853
+#: routes/auth.py:718 routes/museum.py:843
 msgid "Invalid image file"
 msgstr "File immagine non valido"
 
@@ -623,10 +623,10 @@ msgstr "Un disco bonus è collegato a un gioco principale, un solo livello"
 #: routes/games.py:1495 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
-#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
-#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
+#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
+#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
 #: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
@@ -638,8 +638,8 @@ msgstr "Si è verificato un errore interno"
 
 #: routes/bonus_discs.py:306 routes/bonus_discs.py:337
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:556
-#: routes/settings.py:236 routes/settings.py:516 routes/settings.py:599
+#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:546
+#: routes/settings.py:223 routes/settings.py:503 routes/settings.py:586
 #: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Il corpo della richiesta deve essere un oggetto JSON"
@@ -672,7 +672,18 @@ msgstr "Questo pacchetto di trucchi non esiste."
 msgid "Enter a folder to import."
 msgstr "Inserisci una cartella da importare."
 
-#: routes/clz_import.py:256
+#: routes/clz_import.py:336
+#, python-format
+msgid "PDF has %(pages)s pages; maximum is %(max)s."
+msgstr "Il PDF ha %(pages)s pagine; il massimo è %(max)s."
+
+#: routes/clz_import.py:342
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr ""
+"Questo PDF richiede troppo tempo per la lettura. Esportane uno più "
+"piccolo da CLZ."
+
+#: routes/clz_import.py:466
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -680,35 +691,24 @@ msgstr ""
 "Modulo pdfplumber non installato. Esegui: pip install pdfplumber --break-"
 "system-packages"
 
-#: routes/clz_import.py:261
+#: routes/clz_import.py:471
 msgid "No file uploaded"
 msgstr "Nessun file caricato"
 
-#: routes/clz_import.py:265
+#: routes/clz_import.py:475
 msgid "File must be a PDF"
 msgstr "Il file deve essere un PDF"
 
-#: routes/clz_import.py:272
+#: routes/clz_import.py:482
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "File troppo grande (%(size)sMB). La dimensione massima è 50MB"
 
-#: routes/clz_import.py:275
+#: routes/clz_import.py:485
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "File PDF non valido (magic bytes errati)"
 
-#: routes/clz_import.py:303
-#, python-format
-msgid "PDF has %(pages)s pages; maximum is %(max)s."
-msgstr "Il PDF ha %(pages)s pagine; il massimo è %(max)s."
-
-#: routes/clz_import.py:311
-msgid "This PDF takes too long to read. Export a smaller one from CLZ."
-msgstr ""
-"Questo PDF richiede troppo tempo per la lettura. Esportane uno più "
-"piccolo da CLZ."
-
-#: routes/clz_import.py:563
+#: routes/clz_import.py:549
 msgid "No games to import"
 msgstr "Nessun gioco da importare"
 
@@ -716,7 +716,7 @@ msgstr "Nessun gioco da importare"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "Il colore di un tag si scrive come #4cc9f0"
 
-#: routes/collections.py:60 routes/settings.py:243
+#: routes/collections.py:60 routes/settings.py:230
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "Questo testo è troppo lungo (al massimo %(max)s caratteri)"
@@ -815,8 +815,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Il controller \"%(name)s\" esiste già"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:738
-#: routes/museum.py:814 routes/museum.py:893
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:728
+#: routes/museum.py:804 routes/museum.py:883
 msgid "Controller not found"
 msgstr "Controller non trovato"
 
@@ -1034,7 +1034,7 @@ msgid "No filename provided"
 msgstr "Nessun nome file fornito"
 
 #: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:375
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
 msgid "Invalid filename"
 msgstr "Nome file non valido"
 
@@ -1314,88 +1314,88 @@ msgstr "Scegli prima una lista MAME."
 msgid "MAME Names is already running."
 msgstr "MAME Names è già in esecuzione."
 
-#: routes/museum.py:484 routes/scraper.py:883
+#: routes/museum.py:482 routes/scraper.py:938
 msgid "No AI provider configured"
 msgstr "Nessun provider AI configurato"
 
-#: routes/museum.py:497
+#: routes/museum.py:491
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Provider sconosciuto: %(provider)s"
 
-#: routes/museum.py:515
+#: routes/museum.py:505
 msgid "Empty AI response"
 msgstr "Risposta AI vuota"
 
-#: routes/museum.py:522
+#: routes/museum.py:512
 msgid "No usable content in AI response"
 msgstr "Nessun contenuto utilizzabile nella risposta AI"
 
-#: routes/museum.py:560
+#: routes/museum.py:550
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "L'anno deve essere compreso tra %(low)d e %(high)d."
 
-#: routes/museum.py:564
+#: routes/museum.py:554
 msgid "Units sold must be a whole number."
 msgstr "Le unità vendute devono essere un numero intero."
 
-#: routes/museum.py:566
+#: routes/museum.py:556
 msgid "Units sold is too large."
 msgstr "Le unità vendute sono troppe."
 
-#: routes/museum.py:571
+#: routes/museum.py:561
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Massimo %(limit)d caratteri."
 
-#: routes/museum.py:761
+#: routes/museum.py:751
 msgid "Could not find a suitable image for this controller"
 msgstr "Impossibile trovare un'immagine adatta per questo controller"
 
-#: routes/museum.py:778
+#: routes/museum.py:768
 msgid "No controllers found"
 msgstr "Nessun controller trovato"
 
-#: routes/museum.py:781
+#: routes/museum.py:771
 msgid "An image fetch is already running"
 msgstr "Un recupero immagini è già in corso"
 
-#: routes/museum.py:817
+#: routes/museum.py:807
 msgid "No image file provided"
 msgstr "Nessun file immagine fornito"
 
-#: routes/museum.py:833
+#: routes/museum.py:823
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "File troppo grande (%(size)s MB). Il massimo è %(max)s MB."
 
-#: routes/museum.py:843
+#: routes/museum.py:833
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "File troppo grande (> %(max)s MB)."
 
-#: routes/museum.py:846
+#: routes/museum.py:836
 msgid "File is too small"
 msgstr "Il file è troppo piccolo"
 
-#: routes/museum.py:863
+#: routes/museum.py:853
 msgid "Uploaded, but the background could not be removed."
 msgstr "Caricata, ma non è stato possibile rimuovere lo sfondo."
 
-#: routes/museum.py:870
+#: routes/museum.py:860
 msgid "Failed to process image"
 msgstr "Impossibile elaborare l'immagine"
 
-#: routes/museum.py:896
+#: routes/museum.py:886
 msgid "No image to process"
 msgstr "Nessuna immagine da elaborare"
 
-#: routes/museum.py:900
+#: routes/museum.py:890
 msgid "Image file not found"
 msgstr "File immagine non trovato"
 
-#: routes/museum.py:910 routes/museum.py:913 routes/museum.py:917
+#: routes/museum.py:900 routes/museum.py:903 routes/museum.py:907
 #: services/js_i18n_strings.py:738
 msgid "Background removal failed"
 msgstr "Rimozione dello sfondo non riuscita"
@@ -1588,69 +1588,70 @@ msgstr ""
 msgid "Log file not found"
 msgstr "File di log non trovato"
 
-#: routes/scraper.py:240
+#: routes/scraper.py:248
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "impostazioni dello scraper non valide: %(reason)s"
 
-#: routes/scraper.py:301
+#: routes/scraper.py:309
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "chiavi API non valide: %(reason)s"
 
-#: routes/scraper.py:661
+#: routes/scraper.py:667
+#, python-format
+msgid "Allowance check not supported for %(scraper)s"
+msgstr "Controllo del limite non supportato per %(scraper)s"
+
+#: routes/scraper.py:715
 msgid "No TGDB API key configured"
 msgstr "Nessuna chiave API TGDB configurata"
 
-#: routes/scraper.py:758
+#: routes/scraper.py:774
 msgid "No ScreenScraper credentials configured"
 msgstr "Nessuna credenziale ScreenScraper configurata"
 
-#: routes/scraper.py:794
-msgid "Invalid JSON response from ScreenScraper"
-msgstr "Risposta JSON non valida da ScreenScraper"
-
-#: routes/scraper.py:797
-msgid "Error parsing API response"
-msgstr "Errore nell'analisi della risposta API"
-
-#: routes/scraper.py:799
+#: routes/scraper.py:781
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper ha risposto HTTP %(code)s"
 
-#: routes/scraper.py:814
+#: routes/scraper.py:800
+msgid "Invalid JSON response from ScreenScraper"
+msgstr "Risposta JSON non valida da ScreenScraper"
+
+#: routes/scraper.py:803
+msgid "Error parsing API response"
+msgstr "Errore nell'analisi della risposta API"
+
+#: routes/scraper.py:820
 msgid "No RAWG API key configured"
 msgstr "Nessuna chiave API RAWG configurata"
 
-#: routes/scraper.py:863
+#: routes/scraper.py:856
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements non pubblica i limiti di frequenza."
 
-#: routes/scraper.py:929
+#: routes/scraper.py:946
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Provider AI sconosciuto: %(provider)s"
 
-#: routes/scraper.py:932
-msgid "No response from AI provider"
-msgstr "Nessuna risposta dal provider AI"
-
-#: routes/scraper.py:937 routes/scraper.py:938
+#: routes/scraper.py:960 routes/scraper.py:961
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s ha rifiutato la chiave API. Controlla la chiave e salvala di"
 " nuovo."
 
-#: routes/scraper.py:939
+#: routes/scraper.py:962
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr ""
 "%(provider)s chiede un pagamento: l’account non ha credito o la "
 "fatturazione è disattivata."
 
-#: routes/scraper.py:940
+#: routes/scraper.py:963
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1659,44 +1660,39 @@ msgstr ""
 "%(provider)s segnala che è stato raggiunto un limite di utilizzo. Riprova"
 " più tardi o controlla il tuo piano."
 
-#: routes/scraper.py:942
+#: routes/scraper.py:965
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s ha risposto con l’errore %(code)s."
 
-#: routes/scraper.py:1035
+#: routes/scraper.py:990
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Errore di connessione: %(error)s"
 
-#: routes/scraper.py:1038
-#, python-format
-msgid "Allowance check not supported for %(scraper)s"
-msgstr "Controllo del limite non supportato per %(scraper)s"
-
-#: routes/settings.py:240
+#: routes/settings.py:227
 msgid "Value is required"
 msgstr "Il valore è obbligatorio"
 
-#: routes/settings.py:268
+#: routes/settings.py:255
 msgid "Option already exists"
 msgstr "L'opzione esiste già"
 
-#: routes/settings.py:381
+#: routes/settings.py:368
 msgid "Backup file not found"
 msgstr "File di backup non trovato"
 
-#: routes/settings.py:399
+#: routes/settings.py:386
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr ""
 "È in esecuzione un'operazione in background. Attendi che termini prima di"
 " ripristinare."
 
-#: routes/settings.py:427
+#: routes/settings.py:414
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "Il backup non ha superato il controllo di integrità; ripristino annullato."
 
-#: routes/settings.py:436
+#: routes/settings.py:423
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
@@ -1704,56 +1700,56 @@ msgstr ""
 "Questo backup proviene da una versione più recente di RetroDB. Aggiorna "
 "prima RetroDB, poi ripristinalo."
 
-#: routes/settings.py:459
+#: routes/settings.py:446
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Non è stato possibile copiare il Backup; non è stato modificato nulla."
 
-#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
+#: routes/settings.py:539 routes/settings.py:616 routes/settings.py:659
 #: routes/tools.py:349 services/js_i18n_strings.py:896
 #: templates/settings.html:973 templates/settings.html:2766
 msgid "Failed to save settings"
 msgstr "Impossibile salvare le impostazioni"
 
-#: routes/settings.py:608 routes/tools.py:341
+#: routes/settings.py:595 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Chiave di impostazione sconosciuta: %(key)s"
 
-#: routes/settings.py:614 routes/tools.py:344
+#: routes/settings.py:601 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Valore non valido per '%(key)s': %(reason)s"
 
-#: routes/settings.py:643
+#: routes/settings.py:630
 msgid "Failed to reset settings"
 msgstr "Impossibile ripristinare le impostazioni"
 
-#: routes/settings.py:665
+#: routes/settings.py:652
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "impostazioni di logging non valide: %(reason)s"
 
-#: routes/settings.py:688 routes/settings.py:716
+#: routes/settings.py:675 routes/settings.py:703
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Campo non valido. Deve essere \"genre\" o \"modes\""
 
-#: routes/settings.py:719
+#: routes/settings.py:706
 msgid "No mappings provided"
 msgstr "Nessuna mappatura fornita"
 
-#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
+#: routes/settings.py:723 routes/settings.py:736 routes/settings.py:748
 msgid "Invalid field"
 msgstr "Campo non valido"
 
-#: routes/settings.py:751
+#: routes/settings.py:738
 msgid "No spellings chosen"
 msgstr "Nessuna grafia scelta"
 
-#: routes/settings.py:774
+#: routes/settings.py:761
 msgid "No name to keep"
 msgstr "Nessun nome da mantenere"
 
-#: routes/settings.py:776
+#: routes/settings.py:763
 msgid "No names ticked to merge"
 msgstr "Nessun nome spuntato da unire"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 17:48+0200\n"
+"POT-Creation-Date: 2026-12-16 18:39+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -154,7 +154,7 @@ msgstr "遊戲庫中沒有遊戲"
 msgid "Setup has already been completed"
 msgstr "設定已經完成"
 
-#: app.py:1810 routes/settings.py:571 routes/tools.py:424
+#: app.py:1810 routes/settings.py:558 routes/tools.py:424
 msgid "Permission denied"
 msgstr "權限被拒絕"
 
@@ -182,7 +182,7 @@ msgstr "密碼長度至少為 12 個字元"
 msgid "Unknown time zone"
 msgstr "未知的時區"
 
-#: app.py:1855 routes/settings.py:537
+#: app.py:1855 routes/settings.py:524
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "無效的 %(field)s：%(result)s"
@@ -235,8 +235,8 @@ msgid "Could not fetch achievement data"
 msgstr "無法取得成就資料"
 
 #: routes/achievements.py:348 routes/controllers.py:458
-#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:478
+#: routes/museum.py:540 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "未找到系統"
 
@@ -568,7 +568,7 @@ msgstr "無需更改密碼"
 msgid "No file provided"
 msgstr "未提供檔案"
 
-#: routes/auth.py:674 routes/museum.py:821
+#: routes/auth.py:674 routes/museum.py:811
 msgid "No file selected"
 msgstr "未選擇檔案"
 
@@ -586,7 +586,7 @@ msgid ""
 "project requirements."
 msgstr "上傳頭像需要 Pillow；請聯絡操作員安裝專案相依套件。"
 
-#: routes/auth.py:718 routes/museum.py:853
+#: routes/auth.py:718 routes/museum.py:843
 msgid "Invalid image file"
 msgstr "無效的圖片檔案"
 
@@ -610,10 +610,10 @@ msgstr "額外光碟可連結到一款主遊戲,且僅限一層"
 #: routes/games.py:1495 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
-#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
-#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
+#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
+#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
 #: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
@@ -625,8 +625,8 @@ msgstr "發生內部錯誤"
 
 #: routes/bonus_discs.py:306 routes/bonus_discs.py:337
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:556
-#: routes/settings.py:236 routes/settings.py:516 routes/settings.py:599
+#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:546
+#: routes/settings.py:223 routes/settings.py:503 routes/settings.py:586
 #: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "請求正文必須是 JSON 物件"
@@ -659,39 +659,39 @@ msgstr "沒有這個金手指包。"
 msgid "Enter a folder to import."
 msgstr "請輸入要匯入的資料夾。"
 
-#: routes/clz_import.py:256
+#: routes/clz_import.py:336
+#, python-format
+msgid "PDF has %(pages)s pages; maximum is %(max)s."
+msgstr "該 PDF 共有 %(pages)s 頁，最多允許 %(max)s 頁。"
+
+#: routes/clz_import.py:342
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr "此 PDF 讀取時間過長。請從 CLZ 匯出一個較小的檔案。"
+
+#: routes/clz_import.py:466
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
 msgstr "未安裝 pdfplumber 模組。請執行：pip install pdfplumber --break-system-packages"
 
-#: routes/clz_import.py:261
+#: routes/clz_import.py:471
 msgid "No file uploaded"
 msgstr "未上傳檔案"
 
-#: routes/clz_import.py:265
+#: routes/clz_import.py:475
 msgid "File must be a PDF"
 msgstr "檔案必須為 PDF"
 
-#: routes/clz_import.py:272
+#: routes/clz_import.py:482
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "檔案過大（%(size)sMB）。最大允許 50MB"
 
-#: routes/clz_import.py:275
+#: routes/clz_import.py:485
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "無效的 PDF 檔案（魔數位元組錯誤）"
 
-#: routes/clz_import.py:303
-#, python-format
-msgid "PDF has %(pages)s pages; maximum is %(max)s."
-msgstr "該 PDF 共有 %(pages)s 頁，最多允許 %(max)s 頁。"
-
-#: routes/clz_import.py:311
-msgid "This PDF takes too long to read. Export a smaller one from CLZ."
-msgstr "此 PDF 讀取時間過長。請從 CLZ 匯出一個較小的檔案。"
-
-#: routes/clz_import.py:563
+#: routes/clz_import.py:549
 msgid "No games to import"
 msgstr "沒有可匯入的遊戲"
 
@@ -699,7 +699,7 @@ msgstr "沒有可匯入的遊戲"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "標籤顏色的寫法如 #4cc9f0"
 
-#: routes/collections.py:60 routes/settings.py:243
+#: routes/collections.py:60 routes/settings.py:230
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "此文字過長（最多 %(max)s 個字元）"
@@ -798,8 +798,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "手把「%(name)s」已存在"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:738
-#: routes/museum.py:814 routes/museum.py:893
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:728
+#: routes/museum.py:804 routes/museum.py:883
 msgid "Controller not found"
 msgstr "未找到手把"
 
@@ -1005,7 +1005,7 @@ msgid "No filename provided"
 msgstr "未提供檔名"
 
 #: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:375
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
 msgid "Invalid filename"
 msgstr "無效的檔案名稱"
 
@@ -1277,88 +1277,88 @@ msgstr "請先選擇 MAME 清單。"
 msgid "MAME Names is already running."
 msgstr "MAME 命名已在執行中。"
 
-#: routes/museum.py:484 routes/scraper.py:883
+#: routes/museum.py:482 routes/scraper.py:938
 msgid "No AI provider configured"
 msgstr "未配置 AI 提供方"
 
-#: routes/museum.py:497
+#: routes/museum.py:491
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "未知來源：%(provider)s"
 
-#: routes/museum.py:515
+#: routes/museum.py:505
 msgid "Empty AI response"
 msgstr "AI 回應為空"
 
-#: routes/museum.py:522
+#: routes/museum.py:512
 msgid "No usable content in AI response"
 msgstr "AI 回應中沒有可用內容"
 
-#: routes/museum.py:560
+#: routes/museum.py:550
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "年份必須介於 %(low)d 和 %(high)d 之間。"
 
-#: routes/museum.py:564
+#: routes/museum.py:554
 msgid "Units sold must be a whole number."
 msgstr "銷售數量必須是整數。"
 
-#: routes/museum.py:566
+#: routes/museum.py:556
 msgid "Units sold is too large."
 msgstr "售出數量過大。"
 
-#: routes/museum.py:571
+#: routes/museum.py:561
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "請限制在 %(limit)d 個字元以內。"
 
-#: routes/museum.py:761
+#: routes/museum.py:751
 msgid "Could not find a suitable image for this controller"
 msgstr "未能為此手把找到合適的圖片"
 
-#: routes/museum.py:778
+#: routes/museum.py:768
 msgid "No controllers found"
 msgstr "未找到任何手把"
 
-#: routes/museum.py:781
+#: routes/museum.py:771
 msgid "An image fetch is already running"
 msgstr "圖片擷取已在執行"
 
-#: routes/museum.py:817
+#: routes/museum.py:807
 msgid "No image file provided"
 msgstr "未提供圖片檔案"
 
-#: routes/museum.py:833
+#: routes/museum.py:823
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "檔案過大（%(size)s MB）。上限為 %(max)s MB。"
 
-#: routes/museum.py:843
+#: routes/museum.py:833
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "檔案過大（> %(max)s MB）。"
 
-#: routes/museum.py:846
+#: routes/museum.py:836
 msgid "File is too small"
 msgstr "檔案太小"
 
-#: routes/museum.py:863
+#: routes/museum.py:853
 msgid "Uploaded, but the background could not be removed."
 msgstr "已上傳，但無法移除背景。"
 
-#: routes/museum.py:870
+#: routes/museum.py:860
 msgid "Failed to process image"
 msgstr "處理圖片失敗"
 
-#: routes/museum.py:896
+#: routes/museum.py:886
 msgid "No image to process"
 msgstr "沒有可處理的圖片"
 
-#: routes/museum.py:900
+#: routes/museum.py:890
 msgid "Image file not found"
 msgstr "未找到圖片檔案"
 
-#: routes/museum.py:910 routes/museum.py:913 routes/museum.py:917
+#: routes/museum.py:900 routes/museum.py:903 routes/museum.py:907
 #: services/js_i18n_strings.py:738
 msgid "Background removal failed"
 msgstr "背景移除失敗"
@@ -1533,162 +1533,158 @@ msgstr "[僅顯示此 %(size)s MB 日誌的末尾部分。下載可取得完整�
 msgid "Log file not found"
 msgstr "未找到日誌檔案"
 
-#: routes/scraper.py:240
+#: routes/scraper.py:248
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "抓取器設定無效：%(reason)s"
 
-#: routes/scraper.py:301
+#: routes/scraper.py:309
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "API 金鑰無效：%(reason)s"
 
-#: routes/scraper.py:661
+#: routes/scraper.py:667
+#, python-format
+msgid "Allowance check not supported for %(scraper)s"
+msgstr "%(scraper)s 不支援配額檢查"
+
+#: routes/scraper.py:715
 msgid "No TGDB API key configured"
 msgstr "尚未設定 TGDB API 金鑰"
 
-#: routes/scraper.py:758
+#: routes/scraper.py:774
 msgid "No ScreenScraper credentials configured"
 msgstr "尚未設定 ScreenScraper 憑證"
 
-#: routes/scraper.py:794
-msgid "Invalid JSON response from ScreenScraper"
-msgstr "ScreenScraper 返回的 JSON 回應無效"
-
-#: routes/scraper.py:797
-msgid "Error parsing API response"
-msgstr "解析 API 回應時出錯"
-
-#: routes/scraper.py:799
+#: routes/scraper.py:781
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper 回傳了 HTTP %(code)s"
 
-#: routes/scraper.py:814
+#: routes/scraper.py:800
+msgid "Invalid JSON response from ScreenScraper"
+msgstr "ScreenScraper 返回的 JSON 回應無效"
+
+#: routes/scraper.py:803
+msgid "Error parsing API response"
+msgstr "解析 API 回應時出錯"
+
+#: routes/scraper.py:820
 msgid "No RAWG API key configured"
 msgstr "未設定 RAWG API 金鑰"
 
-#: routes/scraper.py:863
+#: routes/scraper.py:856
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements 未公布速率限制。"
 
-#: routes/scraper.py:929
+#: routes/scraper.py:946
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "未知的 AI 提供方：%(provider)s"
 
-#: routes/scraper.py:932
-msgid "No response from AI provider"
-msgstr "AI 提供方無回應"
-
-#: routes/scraper.py:937 routes/scraper.py:938
+#: routes/scraper.py:960 routes/scraper.py:961
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr "%(provider)s 拒絕了該 API 金鑰。請檢查金鑰並重新儲存。"
 
-#: routes/scraper.py:939
+#: routes/scraper.py:962
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s 要求付款：帳戶沒有餘額，或已關閉計費。"
 
-#: routes/scraper.py:940
+#: routes/scraper.py:963
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
 " plan."
 msgstr "%(provider)s 表示已達使用上限。請稍後再試，或檢查您的方案。"
 
-#: routes/scraper.py:942
+#: routes/scraper.py:965
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s 回傳錯誤 %(code)s。"
 
-#: routes/scraper.py:1035
+#: routes/scraper.py:990
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "連接錯誤：%(error)s"
 
-#: routes/scraper.py:1038
-#, python-format
-msgid "Allowance check not supported for %(scraper)s"
-msgstr "%(scraper)s 不支援配額檢查"
-
-#: routes/settings.py:240
+#: routes/settings.py:227
 msgid "Value is required"
 msgstr "此值為必填項"
 
-#: routes/settings.py:268
+#: routes/settings.py:255
 msgid "Option already exists"
 msgstr "選項已存在"
 
-#: routes/settings.py:381
+#: routes/settings.py:368
 msgid "Backup file not found"
 msgstr "未找到備份檔案"
 
-#: routes/settings.py:399
+#: routes/settings.py:386
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr "有背景任務正在執行。請等待其完成後再還原。"
 
-#: routes/settings.py:427
+#: routes/settings.py:414
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "備份未通過完整性檢查；已中止還原。"
 
-#: routes/settings.py:436
+#: routes/settings.py:423
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
 msgstr "此備份來自較新版本的 RetroDB。請先更新 RetroDB，再還原它。"
 
-#: routes/settings.py:459
+#: routes/settings.py:446
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "無法複製備份進來,沒有任何變更。"
 
-#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
+#: routes/settings.py:539 routes/settings.py:616 routes/settings.py:659
 #: routes/tools.py:349 services/js_i18n_strings.py:896
 #: templates/settings.html:973 templates/settings.html:2766
 msgid "Failed to save settings"
 msgstr "儲存設定失敗"
 
-#: routes/settings.py:608 routes/tools.py:341
+#: routes/settings.py:595 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的設定鍵：%(key)s"
 
-#: routes/settings.py:614 routes/tools.py:344
+#: routes/settings.py:601 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值無效：%(reason)s"
 
-#: routes/settings.py:643
+#: routes/settings.py:630
 msgid "Failed to reset settings"
 msgstr "重置設定失敗"
 
-#: routes/settings.py:665
+#: routes/settings.py:652
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "日誌設定無效：%(reason)s"
 
-#: routes/settings.py:688 routes/settings.py:716
+#: routes/settings.py:675 routes/settings.py:703
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "無效的欄位。必須為「genre」或「modes」"
 
-#: routes/settings.py:719
+#: routes/settings.py:706
 msgid "No mappings provided"
 msgstr "未提供對應"
 
-#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
+#: routes/settings.py:723 routes/settings.py:736 routes/settings.py:748
 msgid "Invalid field"
 msgstr "欄位無效"
 
-#: routes/settings.py:751
+#: routes/settings.py:738
 msgid "No spellings chosen"
 msgstr "未選擇寫法"
 
-#: routes/settings.py:774
+#: routes/settings.py:761
 msgid "No name to keep"
 msgstr "沒有要保留的名稱"
 
-#: routes/settings.py:776
+#: routes/settings.py:763
 msgid "No names ticked to merge"
 msgstr "未勾選要合併的名稱"
 

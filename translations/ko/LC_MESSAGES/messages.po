@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 17:48+0200\n"
+"POT-Creation-Date: 2026-12-16 18:39+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -155,7 +155,7 @@ msgstr "라이브러리에 게임이 없습니다"
 msgid "Setup has already been completed"
 msgstr "설정이 이미 완료되었습니다"
 
-#: app.py:1810 routes/settings.py:571 routes/tools.py:424
+#: app.py:1810 routes/settings.py:558 routes/tools.py:424
 msgid "Permission denied"
 msgstr "권한이 거부되었습니다"
 
@@ -183,7 +183,7 @@ msgstr "비밀번호는 최소 12자 이상이어야 합니다"
 msgid "Unknown time zone"
 msgstr "알 수 없는 시간대"
 
-#: app.py:1855 routes/settings.py:537
+#: app.py:1855 routes/settings.py:524
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "잘못된 %(field)s: %(result)s"
@@ -236,8 +236,8 @@ msgid "Could not fetch achievement data"
 msgstr "업적 데이터를 가져올 수 없습니다"
 
 #: routes/achievements.py:348 routes/controllers.py:458
-#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:478
+#: routes/museum.py:540 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "시스템을 찾을 수 없습니다"
 
@@ -569,7 +569,7 @@ msgstr "비밀번호 변경이 필요하지 않습니다"
 msgid "No file provided"
 msgstr "제공된 파일이 없습니다"
 
-#: routes/auth.py:674 routes/museum.py:821
+#: routes/auth.py:674 routes/museum.py:811
 msgid "No file selected"
 msgstr "선택된 파일이 없습니다"
 
@@ -587,7 +587,7 @@ msgid ""
 "project requirements."
 msgstr "아바타 업로드에는 Pillow가 필요합니다. 운영자에게 프로젝트 요구 사항 설치를 요청하세요."
 
-#: routes/auth.py:718 routes/museum.py:853
+#: routes/auth.py:718 routes/museum.py:843
 msgid "Invalid image file"
 msgstr "잘못된 이미지 파일입니다"
 
@@ -611,10 +611,10 @@ msgstr "보너스 디스크는 메인 게임 하나에만 연결되며, 한 단�
 #: routes/games.py:1495 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
-#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
-#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
+#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
+#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
 #: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
@@ -626,8 +626,8 @@ msgstr "내부 오류가 발생했습니다"
 
 #: routes/bonus_discs.py:306 routes/bonus_discs.py:337
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:556
-#: routes/settings.py:236 routes/settings.py:516 routes/settings.py:599
+#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:546
+#: routes/settings.py:223 routes/settings.py:503 routes/settings.py:586
 #: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "요청 본문은 JSON 객체여야 합니다"
@@ -660,7 +660,16 @@ msgstr "해당 치트 팩이 없습니다."
 msgid "Enter a folder to import."
 msgstr "가져올 폴더를 입력하세요."
 
-#: routes/clz_import.py:256
+#: routes/clz_import.py:336
+#, python-format
+msgid "PDF has %(pages)s pages; maximum is %(max)s."
+msgstr "PDF에 %(pages)s페이지가 있습니다. 최대는 %(max)s입니다."
+
+#: routes/clz_import.py:342
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr "이 PDF는 읽는 데 너무 오래 걸립니다. CLZ에서 더 작은 파일을 내보내세요."
+
+#: routes/clz_import.py:466
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -668,33 +677,24 @@ msgstr ""
 "pdfplumber 모듈이 설치되어 있지 않습니다. 다음을 실행하세요: pip install pdfplumber --break-"
 "system-packages"
 
-#: routes/clz_import.py:261
+#: routes/clz_import.py:471
 msgid "No file uploaded"
 msgstr "업로드된 파일이 없습니다"
 
-#: routes/clz_import.py:265
+#: routes/clz_import.py:475
 msgid "File must be a PDF"
 msgstr "파일은 PDF여야 합니다"
 
-#: routes/clz_import.py:272
+#: routes/clz_import.py:482
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "파일이 너무 큽니다 (%(size)sMB). 최대 크기는 50MB입니다"
 
-#: routes/clz_import.py:275
+#: routes/clz_import.py:485
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "잘못된 PDF 파일입니다 (잘못된 매직 바이트)"
 
-#: routes/clz_import.py:303
-#, python-format
-msgid "PDF has %(pages)s pages; maximum is %(max)s."
-msgstr "PDF에 %(pages)s페이지가 있습니다. 최대는 %(max)s입니다."
-
-#: routes/clz_import.py:311
-msgid "This PDF takes too long to read. Export a smaller one from CLZ."
-msgstr "이 PDF는 읽는 데 너무 오래 걸립니다. CLZ에서 더 작은 파일을 내보내세요."
-
-#: routes/clz_import.py:563
+#: routes/clz_import.py:549
 msgid "No games to import"
 msgstr "가져올 게임이 없습니다"
 
@@ -702,7 +702,7 @@ msgstr "가져올 게임이 없습니다"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "태그 색상은 #4cc9f0 같은 형식으로 입력합니다"
 
-#: routes/collections.py:60 routes/settings.py:243
+#: routes/collections.py:60 routes/settings.py:230
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "이 텍스트는 너무 깁니다(최대 %(max)s자)"
@@ -801,8 +801,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "컨트롤러 \"%(name)s\"이(가) 이미 존재합니다"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:738
-#: routes/museum.py:814 routes/museum.py:893
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:728
+#: routes/museum.py:804 routes/museum.py:883
 msgid "Controller not found"
 msgstr "컨트롤러를 찾을 수 없습니다"
 
@@ -1008,7 +1008,7 @@ msgid "No filename provided"
 msgstr "제공된 파일 이름이 없습니다"
 
 #: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:375
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
 msgid "Invalid filename"
 msgstr "잘못된 파일 이름입니다"
 
@@ -1282,88 +1282,88 @@ msgstr "먼저 MAME 목록을 선택하세요."
 msgid "MAME Names is already running."
 msgstr "MAME 이름 지정이 이미 실행 중입니다."
 
-#: routes/museum.py:484 routes/scraper.py:883
+#: routes/museum.py:482 routes/scraper.py:938
 msgid "No AI provider configured"
 msgstr "설정된 AI 공급자가 없습니다"
 
-#: routes/museum.py:497
+#: routes/museum.py:491
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "알 수 없는 공급자: %(provider)s"
 
-#: routes/museum.py:515
+#: routes/museum.py:505
 msgid "Empty AI response"
 msgstr "AI 응답이 비어 있습니다"
 
-#: routes/museum.py:522
+#: routes/museum.py:512
 msgid "No usable content in AI response"
 msgstr "AI 응답에 사용 가능한 콘텐츠가 없습니다"
 
-#: routes/museum.py:560
+#: routes/museum.py:550
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "연도는 %(low)d에서 %(high)d 사이여야 합니다."
 
-#: routes/museum.py:564
+#: routes/museum.py:554
 msgid "Units sold must be a whole number."
 msgstr "판매 수량은 정수여야 합니다."
 
-#: routes/museum.py:566
+#: routes/museum.py:556
 msgid "Units sold is too large."
 msgstr "판매량 값이 너무 큽니다."
 
-#: routes/museum.py:571
+#: routes/museum.py:561
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "%(limit)d자 이내로 입력해 주세요."
 
-#: routes/museum.py:761
+#: routes/museum.py:751
 msgid "Could not find a suitable image for this controller"
 msgstr "이 컨트롤러에 적합한 이미지를 찾을 수 없습니다"
 
-#: routes/museum.py:778
+#: routes/museum.py:768
 msgid "No controllers found"
 msgstr "컨트롤러를 찾을 수 없습니다"
 
-#: routes/museum.py:781
+#: routes/museum.py:771
 msgid "An image fetch is already running"
 msgstr "이미지 가져오기가 이미 실행 중입니다"
 
-#: routes/museum.py:817
+#: routes/museum.py:807
 msgid "No image file provided"
 msgstr "제공된 이미지 파일이 없습니다"
 
-#: routes/museum.py:833
+#: routes/museum.py:823
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "파일이 너무 큽니다 (%(size)s MB). 최대는 %(max)s MB입니다."
 
-#: routes/museum.py:843
+#: routes/museum.py:833
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "파일이 너무 큽니다 (> %(max)s MB)."
 
-#: routes/museum.py:846
+#: routes/museum.py:836
 msgid "File is too small"
 msgstr "파일이 너무 작습니다"
 
-#: routes/museum.py:863
+#: routes/museum.py:853
 msgid "Uploaded, but the background could not be removed."
 msgstr "업로드했지만 배경을 제거하지 못했습니다."
 
-#: routes/museum.py:870
+#: routes/museum.py:860
 msgid "Failed to process image"
 msgstr "이미지 처리에 실패했습니다"
 
-#: routes/museum.py:896
+#: routes/museum.py:886
 msgid "No image to process"
 msgstr "처리할 이미지가 없습니다"
 
-#: routes/museum.py:900
+#: routes/museum.py:890
 msgid "Image file not found"
 msgstr "이미지 파일을 찾을 수 없습니다"
 
-#: routes/museum.py:910 routes/museum.py:913 routes/museum.py:917
+#: routes/museum.py:900 routes/museum.py:903 routes/museum.py:907
 #: services/js_i18n_strings.py:738
 msgid "Background removal failed"
 msgstr "배경 제거에 실패했습니다"
@@ -1538,162 +1538,158 @@ msgstr "[이 %(size)s MB 로그는 끝부분만 표시됩니다. 전체 파일�
 msgid "Log file not found"
 msgstr "로그 파일을 찾을 수 없습니다"
 
-#: routes/scraper.py:240
+#: routes/scraper.py:248
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "잘못된 스크레이퍼 설정입니다: %(reason)s"
 
-#: routes/scraper.py:301
+#: routes/scraper.py:309
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "잘못된 API 키입니다: %(reason)s"
 
-#: routes/scraper.py:661
+#: routes/scraper.py:667
+#, python-format
+msgid "Allowance check not supported for %(scraper)s"
+msgstr "%(scraper)s에 대해서는 허용량 확인이 지원되지 않습니다"
+
+#: routes/scraper.py:715
 msgid "No TGDB API key configured"
 msgstr "설정된 TGDB API 키가 없습니다"
 
-#: routes/scraper.py:758
+#: routes/scraper.py:774
 msgid "No ScreenScraper credentials configured"
 msgstr "설정된 ScreenScraper 자격 증명이 없습니다"
 
-#: routes/scraper.py:794
-msgid "Invalid JSON response from ScreenScraper"
-msgstr "ScreenScraper에서 잘못된 JSON 응답을 받았습니다"
-
-#: routes/scraper.py:797
-msgid "Error parsing API response"
-msgstr "API 응답 파싱 중 오류가 발생했습니다"
-
-#: routes/scraper.py:799
+#: routes/scraper.py:781
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper가 HTTP %(code)s 응답을 반환했습니다"
 
-#: routes/scraper.py:814
+#: routes/scraper.py:800
+msgid "Invalid JSON response from ScreenScraper"
+msgstr "ScreenScraper에서 잘못된 JSON 응답을 받았습니다"
+
+#: routes/scraper.py:803
+msgid "Error parsing API response"
+msgstr "API 응답 파싱 중 오류가 발생했습니다"
+
+#: routes/scraper.py:820
 msgid "No RAWG API key configured"
 msgstr "설정된 RAWG API 키가 없습니다"
 
-#: routes/scraper.py:863
+#: routes/scraper.py:856
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements는 요청 제한을 공개하지 않습니다."
 
-#: routes/scraper.py:929
+#: routes/scraper.py:946
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "알 수 없는 AI 공급자: %(provider)s"
 
-#: routes/scraper.py:932
-msgid "No response from AI provider"
-msgstr "AI 공급자로부터 응답이 없습니다"
-
-#: routes/scraper.py:937 routes/scraper.py:938
+#: routes/scraper.py:960 routes/scraper.py:961
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr "%(provider)s에서 API 키를 거부했습니다. 키를 확인하고 다시 저장하세요."
 
-#: routes/scraper.py:939
+#: routes/scraper.py:962
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s에서 결제를 요구합니다: 계정에 크레딧이 없거나 결제가 꺼져 있습니다."
 
-#: routes/scraper.py:940
+#: routes/scraper.py:963
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
 " plan."
 msgstr "%(provider)s에서 사용 한도에 도달했다고 합니다. 나중에 다시 시도하거나 요금제를 확인하세요."
 
-#: routes/scraper.py:942
+#: routes/scraper.py:965
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s에서 오류 %(code)s로 응답했습니다."
 
-#: routes/scraper.py:1035
+#: routes/scraper.py:990
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "연결 오류: %(error)s"
 
-#: routes/scraper.py:1038
-#, python-format
-msgid "Allowance check not supported for %(scraper)s"
-msgstr "%(scraper)s에 대해서는 허용량 확인이 지원되지 않습니다"
-
-#: routes/settings.py:240
+#: routes/settings.py:227
 msgid "Value is required"
 msgstr "값은 필수입니다"
 
-#: routes/settings.py:268
+#: routes/settings.py:255
 msgid "Option already exists"
 msgstr "옵션이 이미 존재합니다"
 
-#: routes/settings.py:381
+#: routes/settings.py:368
 msgid "Backup file not found"
 msgstr "백업 파일을 찾을 수 없습니다"
 
-#: routes/settings.py:399
+#: routes/settings.py:386
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr "백그라운드 작업이 실행 중입니다. 복원하기 전에 작업이 완료될 때까지 기다리세요."
 
-#: routes/settings.py:427
+#: routes/settings.py:414
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "백업이 무결성 검사에 실패하여 복원이 중단되었습니다."
 
-#: routes/settings.py:436
+#: routes/settings.py:423
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
 msgstr "이 백업은 더 새로운 버전의 RetroDB에서 만들어졌습니다. 먼저 RetroDB를 업데이트한 다음 복원하세요."
 
-#: routes/settings.py:459
+#: routes/settings.py:446
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "백업을 복사해 넣지 못했습니다. 변경된 내용은 없습니다."
 
-#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
+#: routes/settings.py:539 routes/settings.py:616 routes/settings.py:659
 #: routes/tools.py:349 services/js_i18n_strings.py:896
 #: templates/settings.html:973 templates/settings.html:2766
 msgid "Failed to save settings"
 msgstr "설정 저장에 실패했습니다"
 
-#: routes/settings.py:608 routes/tools.py:341
+#: routes/settings.py:595 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "알 수 없는 설정 키: %(key)s"
 
-#: routes/settings.py:614 routes/tools.py:344
+#: routes/settings.py:601 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "'%(key)s'에 대한 잘못된 값: %(reason)s"
 
-#: routes/settings.py:643
+#: routes/settings.py:630
 msgid "Failed to reset settings"
 msgstr "설정 초기화에 실패했습니다"
 
-#: routes/settings.py:665
+#: routes/settings.py:652
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "잘못된 로깅 설정입니다: %(reason)s"
 
-#: routes/settings.py:688 routes/settings.py:716
+#: routes/settings.py:675 routes/settings.py:703
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "잘못된 필드입니다. \"genre\" 또는 \"modes\"여야 합니다"
 
-#: routes/settings.py:719
+#: routes/settings.py:706
 msgid "No mappings provided"
 msgstr "제공된 매핑이 없습니다"
 
-#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
+#: routes/settings.py:723 routes/settings.py:736 routes/settings.py:748
 msgid "Invalid field"
 msgstr "잘못된 필드입니다"
 
-#: routes/settings.py:751
+#: routes/settings.py:738
 msgid "No spellings chosen"
 msgstr "선택한 표기가 없습니다"
 
-#: routes/settings.py:774
+#: routes/settings.py:761
 msgid "No name to keep"
 msgstr "유지할 이름이 없습니다"
 
-#: routes/settings.py:776
+#: routes/settings.py:763
 msgid "No names ticked to merge"
 msgstr "병합할 이름이 선택되지 않았습니다"
 

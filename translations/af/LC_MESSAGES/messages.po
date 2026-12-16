@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 17:48+0200\n"
+"POT-Creation-Date: 2026-12-16 18:39+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: af\n"
@@ -157,7 +157,7 @@ msgstr "Geen speletjies in biblioteek nie"
 msgid "Setup has already been completed"
 msgstr "Opstelling is reeds voltooi"
 
-#: app.py:1810 routes/settings.py:571 routes/tools.py:424
+#: app.py:1810 routes/settings.py:558 routes/tools.py:424
 msgid "Permission denied"
 msgstr "Toestemming geweier"
 
@@ -187,7 +187,7 @@ msgstr "Wagwoord moet ten minste 12 karakters wees"
 msgid "Unknown time zone"
 msgstr "Onbekende tydsone"
 
-#: app.py:1855 routes/settings.py:537
+#: app.py:1855 routes/settings.py:524
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "Ongeldige %(field)s: %(result)s"
@@ -242,8 +242,8 @@ msgid "Could not fetch achievement data"
 msgstr "Kon nie prestasiedata verkry nie"
 
 #: routes/achievements.py:348 routes/controllers.py:458
-#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:480
-#: routes/museum.py:550 routes/ra_sync.py:108 routes/systems.py:106
+#: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:478
+#: routes/museum.py:540 routes/ra_sync.py:108 routes/systems.py:106
 msgid "System not found"
 msgstr "Stelsel nie gevind nie"
 
@@ -577,7 +577,7 @@ msgstr "Wagwoordverandering nie vereis nie"
 msgid "No file provided"
 msgstr "Geen lêer verskaf nie"
 
-#: routes/auth.py:674 routes/museum.py:821
+#: routes/auth.py:674 routes/museum.py:811
 msgid "No file selected"
 msgstr "Geen lêer gekies nie"
 
@@ -597,7 +597,7 @@ msgstr ""
 "Avatar-oplaaie vereis Pillow; vra asseblief die operateur om die projek "
 "se vereistes te installeer."
 
-#: routes/auth.py:718 routes/museum.py:853
+#: routes/auth.py:718 routes/museum.py:843
 msgid "Invalid image file"
 msgstr "Ongeldige beeldlêer"
 
@@ -621,10 +621,10 @@ msgstr "'n Bonusskyf skakel na 'n hoofspeletjie, slegs een vlak"
 #: routes/games.py:1495 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:225 routes/scraper.py:641
-#: routes/scraper.py:1042 routes/settings.py:339 routes/settings.py:366
-#: routes/settings.py:471 routes/settings.py:556 routes/settings.py:589
-#: routes/settings.py:632 routes/settings.py:646 routes/settings.py:675
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
+#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
+#: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
 #: routes/trophies.py:229 routes/trophies.py:634 routes/trophies.py:832
 #: routes/trophies.py:880 routes/trophies.py:1683 routes/trophies.py:1713
@@ -636,8 +636,8 @@ msgstr "'n Interne fout het voorgekom"
 
 #: routes/bonus_discs.py:306 routes/bonus_discs.py:337
 #: routes/controllers.py:246 routes/controllers.py:316
-#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:556
-#: routes/settings.py:236 routes/settings.py:516 routes/settings.py:599
+#: routes/controllers.py:452 routes/controllers.py:504 routes/museum.py:546
+#: routes/settings.py:223 routes/settings.py:503 routes/settings.py:586
 #: routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "Versoekliggaam moet 'n JSON-objek wees"
@@ -670,7 +670,16 @@ msgstr "Daar is nie so 'n kulkodepak nie."
 msgid "Enter a folder to import."
 msgstr "Voer 'n vouer in om in te voer."
 
-#: routes/clz_import.py:256
+#: routes/clz_import.py:336
+#, python-format
+msgid "PDF has %(pages)s pages; maximum is %(max)s."
+msgstr "PDF het %(pages)s bladsye; maksimum is %(max)s."
+
+#: routes/clz_import.py:342
+msgid "This PDF takes too long to read. Export a smaller one from CLZ."
+msgstr "Hierdie PDF neem te lank om te lees. Voer ’n kleiner een uit CLZ uit."
+
+#: routes/clz_import.py:466
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
@@ -678,33 +687,24 @@ msgstr ""
 "pdfplumber-module nie geïnstalleer nie. Voer asseblief uit: pip install "
 "pdfplumber --break-system-packages"
 
-#: routes/clz_import.py:261
+#: routes/clz_import.py:471
 msgid "No file uploaded"
 msgstr "Geen lêer opgelaai nie"
 
-#: routes/clz_import.py:265
+#: routes/clz_import.py:475
 msgid "File must be a PDF"
 msgstr "Lêer moet 'n PDF wees"
 
-#: routes/clz_import.py:272
+#: routes/clz_import.py:482
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "Lêer te groot (%(size)sMB). Maksimum grootte is 50MB"
 
-#: routes/clz_import.py:275
+#: routes/clz_import.py:485
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "Ongeldige PDF-lêer (verkeerde magiese grepe)"
 
-#: routes/clz_import.py:303
-#, python-format
-msgid "PDF has %(pages)s pages; maximum is %(max)s."
-msgstr "PDF het %(pages)s bladsye; maksimum is %(max)s."
-
-#: routes/clz_import.py:311
-msgid "This PDF takes too long to read. Export a smaller one from CLZ."
-msgstr "Hierdie PDF neem te lank om te lees. Voer ’n kleiner een uit CLZ uit."
-
-#: routes/clz_import.py:563
+#: routes/clz_import.py:549
 msgid "No games to import"
 msgstr "Geen speletjies om in te voer nie"
 
@@ -712,7 +712,7 @@ msgstr "Geen speletjies om in te voer nie"
 msgid "A tag colour is written like #4cc9f0"
 msgstr "'n Etiketkleur word geskryf soos #4cc9f0"
 
-#: routes/collections.py:60 routes/settings.py:243
+#: routes/collections.py:60 routes/settings.py:230
 #, python-format
 msgid "This text is too long (at most %(max)s characters)"
 msgstr "Hierdie teks is te lank (hoogstens %(max)s karakters)"
@@ -811,8 +811,8 @@ msgid "Controller \"%(name)s\" already exists"
 msgstr "Beheerder \"%(name)s\" bestaan reeds"
 
 #: routes/controllers.py:335 routes/controllers.py:378
-#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:738
-#: routes/museum.py:814 routes/museum.py:893
+#: routes/controllers.py:465 routes/controllers.py:516 routes/museum.py:728
+#: routes/museum.py:804 routes/museum.py:883
 msgid "Controller not found"
 msgstr "Beheerder nie gevind nie"
 
@@ -1030,7 +1030,7 @@ msgid "No filename provided"
 msgstr "Geen lêernaam verskaf nie"
 
 #: routes/games_media.py:85 routes/reports.py:720 routes/scrape_logs.py:145
-#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:375
+#: routes/scrape_logs.py:174 routes/scrape_logs.py:230 routes/settings.py:362
 msgid "Invalid filename"
 msgstr "Ongeldige lêernaam"
 
@@ -1308,88 +1308,88 @@ msgstr "Kies eers 'n MAME-lys."
 msgid "MAME Names is already running."
 msgstr "MAME Names loop reeds."
 
-#: routes/museum.py:484 routes/scraper.py:883
+#: routes/museum.py:482 routes/scraper.py:938
 msgid "No AI provider configured"
 msgstr "Geen KI-verskaffer opgestel nie"
 
-#: routes/museum.py:497
+#: routes/museum.py:491
 #, python-format
 msgid "Unknown provider: %(provider)s"
 msgstr "Onbekende verskaffer: %(provider)s"
 
-#: routes/museum.py:515
+#: routes/museum.py:505
 msgid "Empty AI response"
 msgstr "Leë KI-antwoord"
 
-#: routes/museum.py:522
+#: routes/museum.py:512
 msgid "No usable content in AI response"
 msgstr "Geen bruikbare inhoud in KI-antwoord nie"
 
-#: routes/museum.py:560
+#: routes/museum.py:550
 #, python-format
 msgid "The year must be between %(low)d and %(high)d."
 msgstr "Die jaar moet tussen %(low)d en %(high)d wees."
 
-#: routes/museum.py:564
+#: routes/museum.py:554
 msgid "Units sold must be a whole number."
 msgstr "Eenhede verkoop moet 'n heelgetal wees."
 
-#: routes/museum.py:566
+#: routes/museum.py:556
 msgid "Units sold is too large."
 msgstr "Eenhede verkoop is te groot."
 
-#: routes/museum.py:571
+#: routes/museum.py:561
 #, python-format
 msgid "Keep this to %(limit)d characters."
 msgstr "Hou dit tot %(limit)d karakters."
 
-#: routes/museum.py:761
+#: routes/museum.py:751
 msgid "Could not find a suitable image for this controller"
 msgstr "Kon nie 'n geskikte beeld vir hierdie beheerder vind nie"
 
-#: routes/museum.py:778
+#: routes/museum.py:768
 msgid "No controllers found"
 msgstr "Geen beheerders gevind nie"
 
-#: routes/museum.py:781
+#: routes/museum.py:771
 msgid "An image fetch is already running"
 msgstr "'n Beeldaflaai loop reeds"
 
-#: routes/museum.py:817
+#: routes/museum.py:807
 msgid "No image file provided"
 msgstr "Geen beeldlêer verskaf nie"
 
-#: routes/museum.py:833
+#: routes/museum.py:823
 #, python-format
 msgid "File too large (%(size)s MB). Maximum is %(max)s MB."
 msgstr "Lêer te groot (%(size)s MB). Maksimum is %(max)s MB."
 
-#: routes/museum.py:843
+#: routes/museum.py:833
 #, python-format
 msgid "File too large (> %(max)s MB)."
 msgstr "Lêer te groot (> %(max)s MB)."
 
-#: routes/museum.py:846
+#: routes/museum.py:836
 msgid "File is too small"
 msgstr "Lêer is te klein"
 
-#: routes/museum.py:863
+#: routes/museum.py:853
 msgid "Uploaded, but the background could not be removed."
 msgstr "Opgelaai, maar die agtergrond kon nie verwyder word nie."
 
-#: routes/museum.py:870
+#: routes/museum.py:860
 msgid "Failed to process image"
 msgstr "Kon nie beeld verwerk nie"
 
-#: routes/museum.py:896
+#: routes/museum.py:886
 msgid "No image to process"
 msgstr "Geen beeld om te verwerk nie"
 
-#: routes/museum.py:900
+#: routes/museum.py:890
 msgid "Image file not found"
 msgstr "Beeldlêer nie gevind nie"
 
-#: routes/museum.py:910 routes/museum.py:913 routes/museum.py:917
+#: routes/museum.py:900 routes/museum.py:903 routes/museum.py:907
 #: services/js_i18n_strings.py:738
 msgid "Background removal failed"
 msgstr "Agtergrondverwydering het misluk"
@@ -1578,69 +1578,70 @@ msgstr ""
 msgid "Log file not found"
 msgstr "Loglêer nie gevind nie"
 
-#: routes/scraper.py:240
+#: routes/scraper.py:248
 #, python-format
 msgid "invalid scraper settings: %(reason)s"
 msgstr "ongeldige skraper-instellings: %(reason)s"
 
-#: routes/scraper.py:301
+#: routes/scraper.py:309
 #, python-format
 msgid "invalid api keys: %(reason)s"
 msgstr "ongeldige API-sleutels: %(reason)s"
 
-#: routes/scraper.py:661
+#: routes/scraper.py:667
+#, python-format
+msgid "Allowance check not supported for %(scraper)s"
+msgstr "Toelaagkontrole word nie vir %(scraper)s ondersteun nie"
+
+#: routes/scraper.py:715
 msgid "No TGDB API key configured"
 msgstr "Geen TGDB API-sleutel opgestel nie"
 
-#: routes/scraper.py:758
+#: routes/scraper.py:774
 msgid "No ScreenScraper credentials configured"
 msgstr "Geen ScreenScraper-geloofsbriewe opgestel nie"
 
-#: routes/scraper.py:794
-msgid "Invalid JSON response from ScreenScraper"
-msgstr "Ongeldige JSON-antwoord van ScreenScraper"
-
-#: routes/scraper.py:797
-msgid "Error parsing API response"
-msgstr "Fout tydens ontleding van API-antwoord"
-
-#: routes/scraper.py:799
+#: routes/scraper.py:781
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper het HTTP %(code)s geantwoord"
 
-#: routes/scraper.py:814
+#: routes/scraper.py:800
+msgid "Invalid JSON response from ScreenScraper"
+msgstr "Ongeldige JSON-antwoord van ScreenScraper"
+
+#: routes/scraper.py:803
+msgid "Error parsing API response"
+msgstr "Fout tydens ontleding van API-antwoord"
+
+#: routes/scraper.py:820
 msgid "No RAWG API key configured"
 msgstr "Geen RAWG API-sleutel opgestel nie"
 
-#: routes/scraper.py:863
+#: routes/scraper.py:856
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements publiseer nie tempobeperkings nie."
 
-#: routes/scraper.py:929
+#: routes/scraper.py:946
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Onbekende KI-verskaffer: %(provider)s"
 
-#: routes/scraper.py:932
-msgid "No response from AI provider"
-msgstr "Geen antwoord van KI-verskaffer nie"
-
-#: routes/scraper.py:937 routes/scraper.py:938
+#: routes/scraper.py:960 routes/scraper.py:961
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s het die API-sleutel geweier. Gaan die sleutel na en stoor "
 "dit weer."
 
-#: routes/scraper.py:939
+#: routes/scraper.py:962
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr ""
 "%(provider)s vra betaling: die rekening het geen krediet nie of "
 "fakturering is af."
 
-#: routes/scraper.py:940
+#: routes/scraper.py:963
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1649,42 +1650,37 @@ msgstr ""
 "%(provider)s sê ’n gebruikslimiet is bereik. Probeer later weer of gaan "
 "jou plan na."
 
-#: routes/scraper.py:942
+#: routes/scraper.py:965
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s het met fout %(code)s geantwoord."
 
-#: routes/scraper.py:1035
+#: routes/scraper.py:990
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Verbindingsfout: %(error)s"
 
-#: routes/scraper.py:1038
-#, python-format
-msgid "Allowance check not supported for %(scraper)s"
-msgstr "Toelaagkontrole word nie vir %(scraper)s ondersteun nie"
-
-#: routes/settings.py:240
+#: routes/settings.py:227
 msgid "Value is required"
 msgstr "Waarde is vereis"
 
-#: routes/settings.py:268
+#: routes/settings.py:255
 msgid "Option already exists"
 msgstr "Opsie bestaan reeds"
 
-#: routes/settings.py:381
+#: routes/settings.py:368
 msgid "Backup file not found"
 msgstr "Rugsteunlêer nie gevind nie"
 
-#: routes/settings.py:399
+#: routes/settings.py:386
 msgid "A background job is running. Wait for it to finish before restoring."
 msgstr "'n Agtergrondtaak loop tans. Wag totdat dit klaar is voordat jy herstel."
 
-#: routes/settings.py:427
+#: routes/settings.py:414
 msgid "Backup failed its integrity check; restore aborted."
 msgstr "Rugsteun het sy integriteitstoets gedruip; herstel is gestaak."
 
-#: routes/settings.py:436
+#: routes/settings.py:423
 msgid ""
 "This backup comes from a newer version of RetroDB. Update RetroDB first, "
 "then restore it."
@@ -1692,56 +1688,56 @@ msgstr ""
 "Hierdie rugsteun kom van 'n nuwer weergawe van RetroDB. Dateer RetroDB "
 "eers op en herstel dit dan."
 
-#: routes/settings.py:459
+#: routes/settings.py:446
 msgid "The backup could not be copied in; nothing was changed."
 msgstr "Die rugsteun kon nie ingekopieer word nie; niks is verander nie."
 
-#: routes/settings.py:552 routes/settings.py:629 routes/settings.py:672
+#: routes/settings.py:539 routes/settings.py:616 routes/settings.py:659
 #: routes/tools.py:349 services/js_i18n_strings.py:896
 #: templates/settings.html:973 templates/settings.html:2766
 msgid "Failed to save settings"
 msgstr "Kon nie instellings stoor nie"
 
-#: routes/settings.py:608 routes/tools.py:341
+#: routes/settings.py:595 routes/tools.py:341
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Onbekende instellingsleutel: %(key)s"
 
-#: routes/settings.py:614 routes/tools.py:344
+#: routes/settings.py:601 routes/tools.py:344
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ongeldige waarde vir '%(key)s': %(reason)s"
 
-#: routes/settings.py:643
+#: routes/settings.py:630
 msgid "Failed to reset settings"
 msgstr "Kon nie instellings terugstel nie"
 
-#: routes/settings.py:665
+#: routes/settings.py:652
 #, python-format
 msgid "invalid logging settings: %(reason)s"
 msgstr "ongeldige loginstellings: %(reason)s"
 
-#: routes/settings.py:688 routes/settings.py:716
+#: routes/settings.py:675 routes/settings.py:703
 msgid "Invalid field. Must be \"genre\" or \"modes\""
 msgstr "Ongeldige veld. Moet \"genre\" of \"modes\" wees"
 
-#: routes/settings.py:719
+#: routes/settings.py:706
 msgid "No mappings provided"
 msgstr "Geen toewysings verskaf nie"
 
-#: routes/settings.py:736 routes/settings.py:749 routes/settings.py:761
+#: routes/settings.py:723 routes/settings.py:736 routes/settings.py:748
 msgid "Invalid field"
 msgstr "Ongeldige veld"
 
-#: routes/settings.py:751
+#: routes/settings.py:738
 msgid "No spellings chosen"
 msgstr "Geen spellings gekies nie"
 
-#: routes/settings.py:774
+#: routes/settings.py:761
 msgid "No name to keep"
 msgstr "Geen naam om te behou nie"
 
-#: routes/settings.py:776
+#: routes/settings.py:763
 msgid "No names ticked to merge"
 msgstr "Geen name gemerk om saam te voeg nie"
 
