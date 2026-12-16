@@ -1040,7 +1040,10 @@ def _validate_field(field_name, value):
         if not canonical and field_name == 'dimension':
             canonical = DIMENSION_ALIASES.get(value.lower())
         if not canonical and field_name in RATING_ALIASES:
-            canonical = RATING_ALIASES[field_name].get(value.lower())
+            aliases = RATING_ALIASES[field_name]
+            if value.lower() in aliases and aliases[value.lower()] is None:
+                return ''  # a known "no rating" spelling, e.g. "Not Rated"
+            canonical = aliases.get(value.lower())
         if canonical:
             return canonical
         logger.info(f"AI field '{field_name}': rejected invalid value '{value}'")

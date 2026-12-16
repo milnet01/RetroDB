@@ -20,8 +20,8 @@
 from services.game_utils import RATING_COLUMNS
 
 # ESRB spellings (upper case) -> code. Includes KA / K-A, the pre-1998 rating
-# replaced by E. Not here: "NOT RATED", which the AI table and the normalizer
-# treat differently (see RATING_ALIASES below).
+# replaced by E. "NOT RATED" is not here: it means no rating (None), in the
+# normalizer and in the AI table (RATING_ALIASES below).
 ESRB_SPELLINGS = {
     'KA': 'E',
     'K-A': 'E',
@@ -239,12 +239,12 @@ DIMENSION_ALIASES = {
 
 # Aliases for rating values AI may return in non-canonical form
 RATING_ALIASES = {
-    # "not rated" is RP here; metadata_normalizer.normalize_esrb_rating maps
-    # it to no rating instead. Kept apart on purpose until one is chosen.
+    # None means "no rating": the AI answer is dropped. Only "rating pending"
+    # is RP.
     'esrb_rating': {
         **{spelling.lower(): code for spelling, code in ESRB_SPELLINGS.items()},
-        'not rated': 'RP',
-        'unrated': 'RP',
+        'not rated': None,
+        'unrated': None,
     },
     'pegi_rating': {
         '3': 'PEGI 3', 'pegi3': 'PEGI 3',

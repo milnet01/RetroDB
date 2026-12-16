@@ -49,9 +49,16 @@ def test_screenscraper_keeps_a_code_it_does_not_know_and_a_known_code():
     assert _screenscraper_esrb(' something new ') == 'SOMETHING NEW'
 
 
-def test_not_rated_stays_different_on_purpose():
-    assert metadata_normalizer.normalize_esrb_rating('NOT RATED') is None
-    assert scrape_ai.RATING_ALIASES['esrb_rating']['not rated'] == 'RP'
+@pytest.mark.parametrize('spelling', ['not rated', 'Not Rated', 'unrated', 'UNRATED'])
+def test_not_rated_means_no_rating_everywhere(spelling):
+    if spelling.lower() == 'not rated':
+        assert metadata_normalizer.normalize_esrb_rating(spelling.upper()) is None
+    assert scrape_ai.RATING_ALIASES['esrb_rating'][spelling.lower()] is None
+    assert scrape_ai._validate_field('esrb_rating', spelling) == ''
+
+
+def test_rating_pending_is_still_rp():
+    assert scrape_ai.RATING_ALIASES['esrb_rating']['rating pending'] == 'RP'
 
 
 def test_score_instruction_does_not_give_a_second_source_order():
