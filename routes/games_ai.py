@@ -13,6 +13,7 @@ from flask_babel import gettext as _
 from scraper.service_limits import AI_SOURCES
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import editor_required
+from services.game_utils import RATING_COLUMNS
 from services.service_stop_text import stop_sentences
 
 logger = logging.getLogger(__name__)
@@ -22,8 +23,7 @@ bp = Blueprint('games_ai', __name__)
 _REPLY_FIELDS = (
     'id', 'title', 'sort_title', 'title_locked', 'genre', 'description', 'developer',
     'publisher', 'release_date', 'release_dates', 'players', 'modes', 'units_sold',
-    'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating',
-    'grac_rating', 'classind_rating', 'china_rating',
+    *RATING_COLUMNS,
     'critic_score', 'critic_score_count', 'user_score', 'user_score_count',
     'region', 'franchise', 'similar_games', 'controller_support', 'save_type',
     'game_structure', 'perspective', 'dimension', 'campaign', 'other_platforms', 'edition',

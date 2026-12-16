@@ -143,15 +143,14 @@ def detect_system_type(system_folder):
     """The kind of system a folder name is ('Console', 'Handheld', 'Computer',
     'Engine', 'Arcade'), or None when nothing matches.
 
-    Falls back to a folder that contains a known name ('snes_eu' -> 'snes').
+    Falls back to a folder that contains a known name; the longest name wins
+    ('snes_eu' -> 'snes', not the 'nes' inside it).
     Pass 48.5: never the reverse, or 'nes' would match inside 'snes'."""
     folder = (system_folder or '').lower().strip()
     if folder in SYSTEM_TYPE_MAP:
         return SYSTEM_TYPE_MAP[folder]
-    for key, stype in SYSTEM_TYPE_MAP.items():
-        if key in folder:
-            return stype
-    return None
+    inside = [key for key in SYSTEM_TYPE_MAP if key in folder]
+    return SYSTEM_TYPE_MAP[max(inside, key=len)] if inside else None
 
 
 def get_system_type(system_folder):
@@ -549,9 +548,11 @@ RATING_IMAGE_MAP = {
     ('china', '16+'): 'CHINA/CHINA_16.svg',
 }
 
-# DB column names for all rating systems (order matters for cross-map preference)
-RATING_DB_COLUMNS = ['esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating']
-RATING_SYSTEM_KEYS = ['esrb', 'pegi', 'cero', 'usk', 'acb', 'fpb', 'grac', 'classind', 'china']
+# The boards in RATING_SYSTEMS order, which is also the cross-map preference
+# order. Every list of boards or rating columns is derived from here.
+RATING_SYSTEM_KEYS = list(RATING_SYSTEMS)
+# Each board's games column, in the same order.
+RATING_COLUMNS = tuple(RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS)
 
 
 ESRB_CODES = ('E10+', 'EC', 'E', 'T', 'M', 'AO', 'RP')
@@ -597,6 +598,15 @@ def map_rating(from_system, from_value, to_system):
     return _TIER_TO_RATING.get((to_system, tier))
 
 
+def _game_value(game, column):
+    """One column of a game given as a dict or a sqlite3.Row; None when absent."""
+    if hasattr(game, 'get'):
+        return game.get(column)
+    if hasattr(game, 'keys') and column in game.keys():
+        return game[column]
+    return None
+
+
 def get_preferred_rating(game, preferred_system):
     """Get a game's rating in the preferred system, cross-mapping if needed.
 
@@ -609,7 +619,7 @@ def get_preferred_rating(game, preferred_system):
     """
     # Try direct value first
     col = RATING_SYSTEMS.get(preferred_system, {}).get('db_column', '')
-    direct = game.get(col) if hasattr(game, 'get') else (game[col] if col in (game.keys() if hasattr(game, 'keys') else []) else None)
+    direct = _game_value(game, col)
     if direct:
         img = RATING_IMAGE_MAP.get((preferred_system, direct), '')
         return (direct, img, False)
@@ -619,7 +629,7 @@ def get_preferred_rating(game, preferred_system):
         if sys_key == preferred_system:
             continue
         src_col = RATING_SYSTEMS[sys_key]['db_column']
-        src_val = game.get(src_col) if hasattr(game, 'get') else (game[src_col] if src_col in (game.keys() if hasattr(game, 'keys') else []) else None)
+        src_val = _game_value(game, src_col)
         if src_val:
             mapped = map_rating(sys_key, src_val, preferred_system)
             if mapped:
@@ -638,7 +648,7 @@ def get_all_ratings(game):
     ratings = []
     for sys_key in RATING_SYSTEM_KEYS:
         col = RATING_SYSTEMS[sys_key]['db_column']
-        val = game.get(col) if hasattr(game, 'get') else (game[col] if col in (game.keys() if hasattr(game, 'keys') else []) else None)
+        val = _game_value(game, col)
         if val:
             ratings.append({
                 'system': sys_key,
@@ -697,9 +707,10 @@ def get_rating_crossmap_js():
 # perspective, franchise) when scrapers and AI fill cannot provide ratings.
 # Uses the existing maturity tier system to generate every regional rating.
 
-# Genre -> maturity tier mapping (conservative — errs toward higher rating)
+# Genre -> maturity tier mapping (conservative — errs toward higher rating).
+# Each entry carries its own tier; the headings only group the kinds of game.
 _GENRE_TIER = {
-    # Tier 0-1: Family-friendly
+    # Family-friendly
     'Educational':          0,
     'Puzzle':               1,
     'Board-Card':           1,
@@ -707,7 +718,7 @@ _GENRE_TIER = {
     'Music-Rhythm':         1,
     'Party':                1,
     'Casual':               1,
-    # Tier 1-2: Mild content
+    # Mild content
     'Platformer':           1,
     'Action-Platformer':    1,
     'Driving':              1,
@@ -720,7 +731,7 @@ _GENRE_TIER = {
     'Simulation':           2,
     'Visual-Novel':         2,
     'Light-Gun':            2,
-    # Tier 2-3: Teen content
+    # Teen content
     'Adventure':            2,
     'Action':               3,
     'Action-Adventure':     3,
@@ -734,7 +745,7 @@ _GENRE_TIER = {
     'Shoot-em-up':          2,
     'Vehicular-Combat':     3,
     'MMORPG':               3,
-    # Tier 3-4: Mature content
+    # Mature content
     'Shooter':              3,
     'First-Person-Shooter': 3,
     'Fighting':             3,
@@ -743,7 +754,7 @@ _GENRE_TIER = {
     'Stealth':              3,
     'Battle-Royale':        3,
     'Hunting':              2,
-    # Tier 4-5: Strong mature content
+    # Strong mature content
     'Survival':             3,
     'Horror':               4,
     'Survival-Horror':      4,
@@ -799,34 +810,38 @@ _CONTENT_KEYWORDS_TIER = {
     ],
 }
 
-# Known franchise -> tier overrides (strong signals from well-known series)
+# Known franchise -> tier overrides (strong signals from well-known series).
+# Grouped by the tier each entry carries; the highest match in a title wins.
 _FRANCHISE_TIER = {
-    # Family-friendly franchises (tier 1)
+    # Tier 1: family-friendly
     'mario':          1, 'super mario':    1, 'kirby':          1,
     'yoshi':          1, 'donkey kong':    1, 'animal crossing': 1,
     'pokemon':        1, 'tetris':         1, 'pac-man':        1,
     'sonic':          1, 'mega man':       1, 'rayman':         1,
     'lego':           1, 'littlebigplanet': 1, 'sackboy':       1,
-    'crash bandicoot': 1, 'spyro':        1, 'ratchet & clank': 2,
-    'jak and daxter': 2, 'sly cooper':    2,
-    # Teen franchises (tier 3)
-    'zelda':          2, 'legend of zelda': 2, 'metroid':       3,
-    'final fantasy':  3, 'kingdom hearts': 2, 'fire emblem':   3,
-    'persona':        3, 'tales of':      2, 'dragon quest':  2,
-    'star fox':       2, 'star wars':     3, 'halo':          3,
-    'fortnite':       3, 'overwatch':     3, 'destiny':       3,
-    'uncharted':      3, 'tomb raider':   3, 'metal gear':    3,
-    'batman':         3, 'spider-man':    3,
-    # Mature franchises (tier 4+)
+    'crash bandicoot': 1, 'spyro':         1,
+    # Tier 2: mild action and adventure
+    'ratchet & clank': 2, 'jak and daxter': 2, 'sly cooper':   2,
+    'zelda':          2, 'legend of zelda': 2, 'kingdom hearts': 2,
+    'tales of':       2, 'dragon quest':  2, 'star fox':       2,
+    # Tier 3: teen
+    'metroid':        3, 'final fantasy': 3, 'fire emblem':    3,
+    'persona':        3, 'star wars':     3, 'halo':           3,
+    'fortnite':       3, 'overwatch':     3, 'destiny':        3,
+    'uncharted':      3, 'tomb raider':   3, 'metal gear':     3,
+    'batman':         3, 'spider-man':    3, 'dark souls':     3,
+    'devil may cry':  3,
+    # Tier 4: mature
     'grand theft auto': 4, 'gta':         4, 'call of duty':  4,
     'resident evil':  4, 'silent hill':   4, 'dead space':    4,
     'doom':           4, 'mortal kombat': 4, 'diablo':        4,
     'the witcher':    4, 'witcher':       4, 'god of war':    4,
-    'gears of war':   4, 'dark souls':    3, 'bloodborne':    4,
-    'bayonetta':      4, 'devil may cry': 3, 'red dead':      4,
-    'assassin\'s creed': 4, 'far cry':    4, 'hitman':        4,
-    'last of us':     4, 'cyberpunk':     4, 'saints row':    4,
-    'max payne':      4, 'manhunt':       6, 'postal':        6,
+    'gears of war':   4, 'bloodborne':    4, 'bayonetta':     4,
+    'red dead':       4, 'assassin\'s creed': 4, 'far cry':   4,
+    'hitman':         4, 'last of us':    4, 'cyberpunk':     4,
+    'saints row':     4, 'max payne':     4,
+    # Tier 6: the extreme end
+    'manhunt':        6, 'postal':        6,
 }
 
 # Retro systems that predate modern rating standards (pre-ESRB, 1994)
@@ -838,7 +853,8 @@ _RETRO_SYSTEMS = frozenset({
     'pcengine', 'pcenginecd', 'supergrafx', 'tg16', 'tg-cd',
     'neogeo', 'neogeocd', 'neogeomvs',
     'atari2600', 'atari5200', 'atari7800', 'atarijaguar', 'atarilynx',
-    'colecovision', 'intellivision', 'vectrex', 'odyssey2',
+    'jaguar', 'lynx', 'sms', 'gg', 'sfc',
+    'colecovision', 'coleco', 'intellivision', 'vectrex', 'odyssey2',
     '3do', 'cdi',
     # Retro computers
     'c64', 'c128', 'vic20', 'amiga', 'amstradcpc', 'cpc',
@@ -846,7 +862,7 @@ _RETRO_SYSTEMS = frozenset({
     'atarist', 'atari800', 'atarixe',
     'apple2', 'apple2gs',
     'dos', 'pc88', 'pc98', 'x68000', 'fm7', 'fmtowns',
-    'samcoupe', 'bbc', 'acorn', 'dragon32', 'ti99',
+    'samcoupe', 'bbc', 'bbcmicro', 'acorn', 'dragon32', 'ti99',
 })
 
 
@@ -868,7 +884,7 @@ def infer_rating_from_content(game):
     # Don't infer if any rating already exists
     for sys_key in RATING_SYSTEM_KEYS:
         col = RATING_SYSTEMS[sys_key]['db_column']
-        val = game.get(col) if hasattr(game, 'get') else None
+        val = _game_value(game, col)
         if val:
             return {}
 

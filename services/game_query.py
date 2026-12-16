@@ -159,10 +159,10 @@ def invalidate_filter_cache():
 
 
 def _get_filter_options(system_id=None):
-    """Get unique values for filter dropdowns (genre, franchise, developer, publisher, modes, rating).
+    """Get unique values for filter dropdowns (every MULTI_FILTER_FIELDS field and each rating board).
 
-    Fetches all five comma-separated fields in a single query to avoid 5 separate
-    round-trips, then splits values in Python (necessary for comma-delimited data).
+    Reads every field in a single query instead of one per field, then splits
+    values in Python (necessary for comma-delimited data).
     Results are cached for 60 seconds to avoid re-computing on every page load.
     """
     cache_key = f"filter_{system_id or 'all'}"

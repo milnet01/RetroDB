@@ -18,8 +18,10 @@ import time
 import threading
 
 import config
+from settings_manager import DEFAULT_REGION_OPTIONS
 from scraper import service_limits
 from scraper.base_scraper import http_get, http_post, safe_json
+from services.game_utils import RATING_COLUMNS
 
 logger = logging.getLogger(__name__)
 
@@ -34,9 +36,7 @@ SCRAPER_SETTINGS_FILE = getattr(config, 'SCRAPER_SETTINGS_FILE', None) or os.pat
 # Fields the AI scraper can fill (text-only, no media)
 AI_FILLABLE_FIELDS = [
     'genre', 'description', 'developer', 'publisher', 'release_date',
-    'players', 'modes', 'esrb_rating', 'pegi_rating', 'cero_rating',
-    'usk_rating', 'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating',
-    'china_rating',
+    'players', 'modes', *RATING_COLUMNS,
     'region', 'franchise', 'similar_games', 'controller_support', 'save_type',
     'game_structure', 'perspective', 'dimension', 'campaign',
     'other_platforms', 'edition',
@@ -322,9 +322,7 @@ RATING_ALIASES = {
 VALIDATE_FIELDS = {
     'genre', 'modes', 'game_structure', 'perspective', 'dimension',
     'save_type', 'campaign', 'players', 'edition', 'other_platforms',
-    'publisher', 'developer', 'esrb_rating', 'pegi_rating',
-    'cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating',
-    'grac_rating', 'classind_rating', 'china_rating',
+    'publisher', 'developer', *RATING_COLUMNS,
 }
 
 # Provider configurations
@@ -610,9 +608,9 @@ def _build_prompt(title, system_name, missing_fields, existing_values=None,
             try:
                 from settings_manager import load_settings as _load_s
                 _s = _load_s()
-                region_opts = _s.get('region_options', ['USA', 'Europe', 'Japan', 'World'])
+                region_opts = _s.get('region_options', DEFAULT_REGION_OPTIONS)
             except Exception:
-                region_opts = ['USA', 'Europe', 'Japan', 'World']
+                region_opts = DEFAULT_REGION_OPTIONS
             field_instructions.append(
                 '"region": a SINGLE region value from this list: '
                 + ', '.join(_sanitize_prompt_input(r, max_len=64) for r in region_opts)

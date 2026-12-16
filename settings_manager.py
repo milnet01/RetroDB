@@ -52,6 +52,10 @@ def default_scan_paths() -> str:
     return os.pathsep.join(folders)
 
 
+# The region choices a fresh install offers. Anything that needs the list when
+# the setting is missing reads this one.
+DEFAULT_REGION_OPTIONS = ('USA', 'Europe', 'Japan', 'World')
+
 # Default values for user-editable settings
 DEFAULT_SETTINGS = {
     # Setup wizard completion flag
@@ -99,7 +103,7 @@ DEFAULT_SETTINGS = {
     },
 
     # Region options and default
-    'region_options': ['USA', 'Europe', 'Japan', 'World'],
+    'region_options': list(DEFAULT_REGION_OPTIONS),
     'default_region': 'USA',
 
     # Article placement in game titles and ROM filenames

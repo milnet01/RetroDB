@@ -18,6 +18,7 @@ from datetime import datetime
 from services import apply_progress, rpcs3_compat
 from services.game_utils import (
     map_rating,
+    RATING_COLUMNS,
     RATING_SYSTEM_KEYS,
     generate_sort_title,
     normalize_players_value,
@@ -32,11 +33,7 @@ logger = logging.getLogger(__name__)
 _RP_VALUES = frozenset({'RP', 'rp'})
 
 # Field groups used by normalize_game_edit (Pass 42.1).
-_GAME_EDIT_RATING_KEYS = (
-    'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-    'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating',
-    'china_rating',
-)
+_GAME_EDIT_RATING_KEYS = RATING_COLUMNS
 
 
 def cross_map_ratings(ratings):
@@ -154,7 +151,7 @@ def normalize_game_edit(payload):
     # Rating cross-map.  Only run when at least one rating key is present
     # in the payload, and only assign back the keys the caller actually
     # included (so a JSON caller updating just `esrb_rating` does not have
-    # the other seven systems written by side effect).
+    # the other eight systems written by side effect).
     rating_keys_present = [k for k in _GAME_EDIT_RATING_KEYS if k in payload]
     if rating_keys_present:
         rating_input = {
@@ -210,8 +207,7 @@ def import_source_for_rom_path(rom_path):
 _CARD_COLUMNS = (
     'id', 'title', 'sort_title', 'system_id', 'boxart', 'boxart_3d', 'fanart',
     'game_logo', 'genre', 'franchise', 'developer', 'publisher', 'release_date', 'modes',
-    'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating', 'acb_rating',
-    'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating',
+    *RATING_COLUMNS,
     'critic_score', 'critic_score_count', 'user_score', 'user_score_count',
     'completion_status', 'scraped', 'has_retroachievements', 'is_bonus_disc',
 )

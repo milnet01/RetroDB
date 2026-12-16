@@ -25,7 +25,7 @@ from services.game_utils import (
     get_ra_supported_systems,
     get_preferred_rating, get_all_ratings,
     normalize_players_value,
-    RATING_SYSTEMS, RATING_SYSTEM_KEYS,
+    RATING_COLUMNS, RATING_SYSTEMS, RATING_SYSTEM_KEYS,
 )
 from services.field_sources import (
     HAND_EDITED_FIELDS, ai_marks, hand_edit_history, rating_board_starts,
@@ -86,8 +86,7 @@ EDITABLE_FIELDS = (
     'release_date', 'region', 'publisher', 'developer',
     'genre', 'modes', 'players', 'units_sold', 'campaign', 'game_structure', 'perspective', 'dimension',
     'controller_support', 'save_type', 'other_platforms',
-    'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-    'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating',
+    *RATING_COLUMNS,
     'description',
 )
 
@@ -1258,8 +1257,7 @@ def api_games_bulk_edit():
     # can't bypass the validator by mutating the list in flight.
     bulk_allowed_fields = frozenset({
         'completion_status', 'genre', 'publisher', 'developer',
-        'esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-        'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating', 'china_rating',
+        *RATING_COLUMNS,
         'region', 'players',
         'game_structure', 'perspective', 'dimension', 'campaign', 'franchise', 'modes',
     })

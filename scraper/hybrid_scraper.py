@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import IMAGE_PATH, STATIC_PATH
+from settings_manager import DEFAULT_REGION_OPTIONS
 from services.field_sources import credits as field_credits
 from services.normalization import NAME_FIELDS, canonicalize_metadata, use_library_spellings
 from services.release_dates import year_gap_with_own_region
@@ -542,11 +543,11 @@ def _normalize_region(metadata, result):
         _stg = _load_settings()
         region_opts = [
             r.lower()
-            for r in _stg.get('region_options', ['USA', 'Europe', 'Japan', 'World'])
+            for r in _stg.get('region_options', DEFAULT_REGION_OPTIONS)
         ]
         default_region = _stg.get('default_region', 'USA')
     except Exception:
-        region_opts = ['usa', 'europe', 'japan', 'world']
+        region_opts = [r.lower() for r in DEFAULT_REGION_OPTIONS]
         default_region = 'USA'
 
     region_value = _REGION_ALIASES.get(str(metadata.get('region') or '').lower(), metadata.get('region') or '')

@@ -17,8 +17,8 @@ from services.database import query, get_db_with_context
 
 logger = logging.getLogger(__name__)
 
-# Strict whitelist of allowed column names for dynamic SQL.
-# These are the only values accepted as the 'field' parameter.
+# Strict whitelist of column names for dynamic SQL. The preview and apply pair
+# accepts only these as 'field'; other functions here take other fields.
 _ALLOWED_FIELDS = frozenset(('genre', 'modes'))
 
 # Every field with one set of names, and the dropdown_options category holding

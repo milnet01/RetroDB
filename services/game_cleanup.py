@@ -15,7 +15,7 @@ import logging
 import os
 
 from services.database import execute, get_db, get_db_with_context, query
-from services.game_utils import reset_game_title_from_filename
+from services.game_utils import RATING_COLUMNS, reset_game_title_from_filename
 from services.media_cleanup import GAMES_MEDIA_SQL, delete_game_images
 from services.normalization import canonicalize_metadata
 from services.release_dates import source_date
@@ -31,9 +31,8 @@ VIRTUAL_ROM_PREFIXES = ('clz_import/', 'steam_import/', 'xbox_import/', 'psn_imp
 
 _SCRAPED_FIELDS = (
     'description', 'genre', 'publisher', 'developer', 'release_date',
-    'players', 'modes', 'perspective', 'dimension', 'game_structure', 'esrb_rating', 'pegi_rating',
-    'cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating',
-    'grac_rating', 'classind_rating', 'china_rating', 'region',
+    'players', 'modes', 'perspective', 'dimension', 'game_structure',
+    *RATING_COLUMNS, 'region',
     'franchise', 'similar_games', 'playtime_estimate', 'controller_support',
     'save_type', 'critic_score', 'critic_score_count', 'user_score',
     'user_score_count', 'units_sold', 'sales_all_platforms', 'release_dates', 'boxart', 'boxart_3d', 'screenshots', 'fanart',

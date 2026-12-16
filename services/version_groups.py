@@ -29,8 +29,6 @@ SIGNALS = ('igdb_id', 'screenscraper_id', 'title', 'alternate_title')
 # Region names that mean the same place for the preferred-version rank (§4.2).
 _REGION_ALIASES = {'usa': ('USA', 'North America'), 'north america': ('USA', 'North America')}
 
-_DEFAULT_REGION_OPTIONS = ['USA', 'Europe', 'Japan', 'World']
-
 # GoodTools one-letter region tags, read as exact tags: "(U)" is USA.
 _GOODTOOLS_CODES = {'usa': 'U', 'europe': 'E', 'japan': 'J', 'world': 'W'}
 
@@ -160,7 +158,7 @@ def preferred_regions():
     rank and the scraper's region bonus."""
     settings = settings_manager.load_settings()
     default = (settings.get('default_region') or 'USA').strip()
-    options = settings.get('region_options') or _DEFAULT_REGION_OPTIONS
+    options = settings.get('region_options') or settings_manager.DEFAULT_REGION_OPTIONS
     return list(dict.fromkeys(r.strip() for r in [default, 'World', *options] if r and r.strip()))
 
 
