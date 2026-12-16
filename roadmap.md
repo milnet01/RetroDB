@@ -10930,6 +10930,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   v0.17.6 to 0.17.7) and #41 (five pip-dependency updates) locally,
   regenerate both lockfiles, run the full suite, and close both PRs when
   the batch is pushed.
+  User, 2026-12-16: also fold in PR #42 (8 pip-dependency updates, newer
+  than #41); close #40, #41 and #42 when the batch is pushed.
   **Layman:** The code checker and five libraries move to their newest versions, tested here first.
   Kind: chore.
   Source: user-2026-12-14.
