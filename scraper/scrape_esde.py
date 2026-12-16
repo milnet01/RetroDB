@@ -106,7 +106,7 @@ def _within_allowed_root(candidate, allowed_roots):
 
 def _esde_data_folders():
     """The folders ES-DE keeps its gamelists and downloaded_media in, tried in
-    this order: the Linux folders, Flatpak, then Windows."""
+    this order: the home folders, Flatpak, then Windows AppData."""
     home = os.path.expanduser('~')
     return [
         os.path.join(home, '.es-de'),

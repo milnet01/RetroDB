@@ -125,8 +125,8 @@
 #     request. Direct sibling of the os-exec rule above.
 #
 #   python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1
-#     Anchor: scraper/scrape_screenscraper.py `calculate_checksums()` sends the
-#     ROM's SHA-1 because ScreenScraper's API looks games up by it.
+#     Anchor: services/box3d/build.py hashes the scan names with SHA-1
+#     (usedforsecurity=False) for a short cache key, not for security.
 #
 #   python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected
 #     Anchor: hardcoded vendor hosts (see "Known-safe network calls" above).

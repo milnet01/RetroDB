@@ -1549,8 +1549,8 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
         result['filled_fields'].append('matched by file (ScreenScraper)')
 
     # `ss_data` is a raw jeu record. Each text field below reads the raw key
-    # first, then a flat key (title, description, ...) for a record already
-    # in that shape.
+    # first, then a flat key (title, description, ...); no current caller
+    # sends the flat shape (PASS-59-747).
 
     # Title - always set when primary source (fill_only=False), matching IGDB/RAWG
     title = get_regional(ss_data.get('noms')) or ss_data.get('title')

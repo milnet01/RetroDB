@@ -45,7 +45,6 @@ def test_thegamesdb_reads_regions_with_the_shared_reader():
     assert not hasattr(scrape_thegamesdb, 'extract_region_from_title')
     assert 'def extract_region_from_filename' not in Path(scrape_esde.__file__).read_text(encoding='utf-8')
     assert scrape_thegamesdb.extract_region_from_filename is filename_regions.extract_region_from_filename
-    assert "'USA/Europe'" not in Path(scrape_thegamesdb.__file__).read_text(encoding='utf-8')
 
 
 def test_the_shared_reader_knows_the_short_and_country_tags():

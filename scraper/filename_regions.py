@@ -1,8 +1,8 @@
 """The region tag in a ROM's file name or a game's title: (USA), (E), (Japan, USA)."""
 import re
 
-# The first row that matches wins, so a row for several regions sits where it
-# cannot be hidden by a shorter one.
+# The first row that matches wins, so a name with two tags takes the one
+# listed higher: "Game (Fr) (USA)" reads as USA.
 REGION_TAGS = (
     (r'\(USA\)', 'USA'),
     (r'\(US\)', 'USA'),
