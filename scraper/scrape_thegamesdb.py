@@ -781,7 +781,8 @@ def _fetch_game_images(game_id):
                             elif img_type == 'clearlogo':
                                 logo_urls.append(images_base_url + img.get('filename', ''))
 
-                    # The merge takes five, so a title screen keeps a place.
+                    # The merge takes five. One title screen is kept and goes in after the first four
+                    # screenshots (last, when there are fewer); the other title screens are dropped.
                     screenshot_urls = screenshot_urls[:4] + titlescreen_urls[:1] + screenshot_urls[4:]
                     logger.info(f"Found {len(screenshot_urls)} screenshots, {len(fanart_urls)} fanart for game {game_id}")
     except Exception as e:

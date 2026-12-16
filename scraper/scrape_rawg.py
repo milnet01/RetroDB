@@ -264,6 +264,8 @@ def search_games(title, system_folder=None, limit=10):
             'matched_platform': matched_platform_name,  # Specific matched platform
             'rating': game.get('rating'),  # RAWG user rating (0-5)
             'metacritic': game.get('metacritic'),  # Metacritic score
+            # Same key as get_game_details, different format: search results carry the ESRB slug
+            # (e.g. 'teen'); details carry the mapped code ('T').
             'esrb_rating': game.get('esrb_rating', {}).get('slug') if game.get('esrb_rating') else None
         }
         

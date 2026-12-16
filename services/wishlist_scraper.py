@@ -40,8 +40,8 @@ SCRAPE_PENDING_SQL = (
 )
 
 
-# Columns the wishlist scraper writes into. Must match services/database_init.py
-# wishlist_columns. Kept as a whitelist so the UPDATE statement below can't be
+# Columns the wishlist scraper writes into. Must match `wishlist_columns` in
+# services/migrations/scripts/001_baseline.py. Kept as a whitelist so the UPDATE statement below can't be
 # tricked into writing other columns via dict mutation.
 _WRITABLE_METADATA_COLUMNS = (
     'boxart', 'boxart_3d', 'fanart', 'screenshots', 'video', 'manual',
@@ -249,7 +249,7 @@ def _scrape_wishlist_item(item_id):
     # 3. Gap-fill from remaining supported+enabled sources.
     # For each remaining source, re-search with the primary's canonical title
     # (if we got one) so we match the *same game*, not a same-named one, then
-    # apply the first result. apply_* only fills empty keys, so this naturally
+    # apply the highest-scoring result. apply_* only fills empty keys, so this naturally
     # gap-fills without overwriting.
     canonical_title = metadata.get('title') or title
     used_sources = {primary_source}
