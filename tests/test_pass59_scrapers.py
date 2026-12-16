@@ -284,27 +284,6 @@ def test_igdb_apply_survives_an_unexpanded_reference(bad_field, payload):
 # 59.28 — ScreenScraper lost a whole record on an explicit null
 # --------------------------------------------------------------------------
 
-def test_screenscraper_null_field_keeps_the_record():
-    """`jeu.get("developpeur", {})` does not fire its default when the key is
-    present with JSON null, so this was None.get -> AttributeError, aborting
-    parse_game_data and losing the entire record."""
-    from scraper import scrape_screenscraper
-    jeu = {
-        'noms': [{'region': 'us', 'text': 'Test Game'}],
-        'developpeur': None,
-        'editeur': None,
-        'joueurs': None,
-        'note': None,
-        'dates': None,
-        'genres': [],
-        'classifications': [{'type': None, 'text': None}],
-        'medias': [],
-    }
-    result = scrape_screenscraper.parse_game_data(jeu)
-    assert result is not None
-    assert result.get('developer') in ('', None)
-
-
 def test_screenscraper_has_no_remaining_null_unsafe_defaults():
     src = open(os.path.join(REPO_ROOT, 'scraper/scrape_screenscraper.py')).read()
     assert not re.search(r'\.get\([^)]*,\s*\{\}\)\s*\.', src)

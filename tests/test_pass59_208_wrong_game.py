@@ -221,18 +221,6 @@ def test_a_picked_screenscraper_game_is_fetched_by_id_when_the_cache_expired(mon
     assert 'jeuid' not in sent
 
 
-def test_screenscraper_rom_lookup_keeps_the_id_and_reads_the_matched_rom():
-    from scraper.hybrid_scraper import source_game_id
-    from scraper.scrape_screenscraper import parse_game_data
-    parsed = parse_game_data({
-        'id': '3192',
-        'rom': {'romfilename': 'Sonic (USA).zip', 'romregions': 'us'},
-        'roms': [{'romfilename': '002 Sonic 2.bin', 'regions': {}}],
-    })
-    assert source_game_id(parsed) == 3192
-    assert parsed['rom_info'] == {'romfilename': 'Sonic (USA).zip', 'romregions': 'us'}
-
-
 def test_esde_search_leaves_out_a_sequel(monkeypatch):
     from scraper import scrape_esde
     monkeypatch.setattr(scrape_esde, 'find_gamelist_xml', lambda folder: 'gamelist.xml')

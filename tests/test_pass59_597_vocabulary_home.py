@@ -3,7 +3,7 @@ import inspect
 
 import pytest
 
-from scraper import field_vocabulary, metadata_normalizer, scrape_ai, scrape_screenscraper
+from scraper import field_vocabulary, metadata_normalizer, scrape_ai
 
 
 def test_vocabulary_lives_in_field_vocabulary_and_scrape_ai_reexports_it():
@@ -29,24 +29,12 @@ SPELLINGS = ['Everyone', 'Everyone 10+', 'E10', 'Teen', 'Mature', 'Mature 17+', 
              'Rating Pending', 'Early Childhood', 'KA', 'K-A', 'Kids to Adults']
 
 
-def _screenscraper_esrb(text):
-    jeu = {'classifications': [{'type': 'ESRB', 'text': text}]}
-    return scrape_screenscraper.parse_game_data(jeu)['esrb_rating']
-
-
 @pytest.mark.parametrize('spelling', SPELLINGS)
 def test_every_source_maps_an_esrb_spelling_the_same_way(spelling):
     from_normalizer = metadata_normalizer.normalize_esrb_rating(spelling)
     from_ai = scrape_ai.RATING_ALIASES['esrb_rating'][spelling.lower()]
-    from_screenscraper = _screenscraper_esrb(spelling)
-    assert from_normalizer == from_ai == from_screenscraper
+    assert from_normalizer == from_ai
     assert from_normalizer in scrape_ai.FIELD_SCHEMAS['esrb_rating']
-
-
-def test_screenscraper_keeps_a_code_it_does_not_know_and_a_known_code():
-    assert _screenscraper_esrb('e10+') == 'E10+'
-    assert _screenscraper_esrb('E') == 'E'
-    assert _screenscraper_esrb(' something new ') == 'SOMETHING NEW'
 
 
 @pytest.mark.parametrize('spelling', ['not rated', 'Not Rated', 'unrated', 'UNRATED'])

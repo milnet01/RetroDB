@@ -1548,9 +1548,9 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     if ss_data.get('_matched_file'):
         result['filled_fields'].append('matched by file (ScreenScraper)')
 
-    # `ss_data` is either a raw jeu record (search cache) or the flat dict
-    # scrape_screenscraper.parse_game_data returns (ROM lookup on a cache
-    # miss). Each text field below reads the raw key first, then the flat one.
+    # `ss_data` is a raw jeu record. Each text field below reads the raw key
+    # first, then a flat key (title, description, ...) for a record already
+    # in that shape.
 
     # Title - always set when primary source (fill_only=False), matching IGDB/RAWG
     title = get_regional(ss_data.get('noms')) or ss_data.get('title')
@@ -1705,7 +1705,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                 pass
 
     # Media downloads
-    # Handle both raw API format (medias list) and parsed format (media dict from parse_game_data)
+    # Handle both raw API format (medias list) and parsed format (a flat `media` dict of ready URLs)
     medias = ss_data.get('medias', [])
     parsed_media = ss_data.get('media', {})
     workers = _screenscraper_workers()

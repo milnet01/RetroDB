@@ -188,15 +188,6 @@ def test_search_result_prefers_the_same_regions():
     assert ScraperManager._pick_ss_region([]) == (None, None)
 
 
-def test_rom_lookup_path_follows_the_game_region():
-    from scraper.scrape_screenscraper import parse_game_data
-    jeu = {'noms': NAMES, 'dates': DATES, 'medias': _media('box-2D', SONIC_BOXES)}
-    parsed = parse_game_data(jeu, 'Japan')
-    assert parsed['title'] == 'Rockman'
-    assert parsed['release_date'] == '1992-11-21'
-    assert parsed['media']['boxart_front'].endswith('/jp')
-
-
 def test_search_scores_against_every_regional_name():
     from scraper.match_scorer import calculate_ss_score
     us_only = {'name': 'Mega Man', 'alternate_titles': []}

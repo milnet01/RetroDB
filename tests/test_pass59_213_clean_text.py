@@ -7,7 +7,7 @@ import sqlite3
 
 import pytest
 
-from scraper import hybrid_scraper, metadata_merger, metadata_normalizer, scrape_esde, scrape_rawg, scrape_screenscraper
+from scraper import hybrid_scraper, metadata_merger, metadata_normalizer, scrape_esde, scrape_rawg
 from services import migrations
 from services.normalization import canonical_companies, canonicalize_metadata, clean_description
 
@@ -62,13 +62,11 @@ def _merge_screenscraper(synopsis):
 def test_screenscraper_french_only_description_leaves_the_field_open():
     french = [{'langue': 'fr', 'text': 'Un jeu'}]
     assert not _merge_screenscraper(french)
-    assert not scrape_screenscraper.parse_game_data({'synopsis': french})['description']
 
 
 def test_screenscraper_english_description_is_taken():
     both = [{'langue': 'fr', 'text': 'Un jeu'}, {'langue': 'en', 'text': 'A game'}]
     assert _merge_screenscraper(both) == 'A game'
-    assert scrape_screenscraper.parse_game_data({'synopsis': both})['description'] == 'A game'
 
 
 def test_igdb_prefers_the_summary_over_the_story():

@@ -401,9 +401,8 @@ class TestApplyScreenScraper:
         assert meta['acb_rating'] == 'M'
 
     def test_parsed_record_shape_applies_text_fields(self, blank):
-        # A cache miss on the primary path falls back to get_game_info, which
-        # returns parse_game_data's flat dict (genres as a string). Iterating
-        # that string raised AttributeError and lost the whole record.
+        # A record in the flat shape (genres as a string). Iterating that
+        # string raised AttributeError and lost the whole record.
         meta, result = blank
         parsed = {
             'title': 'Sonic the Hedgehog', 'description': 'Gotta go fast.',

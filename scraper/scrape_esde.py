@@ -1052,7 +1052,6 @@ def import_system_logos():
     ES-DE stores system images in the themes folder
     Supports: png, webp, jpg, jpeg, svg
     """
-    import shutil
     
     # Supported image extensions (in order of preference)
     SUPPORTED_EXTENSIONS = ['.png', '.webp', '.jpg', '.jpeg', '.svg']

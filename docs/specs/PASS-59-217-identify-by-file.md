@@ -14,8 +14,8 @@ A scrape asks ScreenScraper about the user's own file before it trusts a title s
 
 ## 2. Problem
 
-1. All normal ScreenScraper matching is by title. `hybrid_scraper._fetch_screenscraper` and bulk scrape use `search_game`. No scrape reaches `get_game_info`, the checksum lookup, and its `parse_game_data` drops most of the record.
-2. `scrape_screenscraper.calculate_checksums` hashes the zip as a whole. Most of the library is zip files.
+1. All normal ScreenScraper matching is by title. `hybrid_scraper._fetch_screenscraper` and bulk scrape use `search_game`. No scrape reached the old checksum lookup (`get_game_info`), which has since been removed with its `parse_game_data`, which dropped most of the record.
+2. The old checksum helper, since removed, hashed the zip as a whole. Most of the library is zip files.
 3. `games.disc_serial` is stored and never sent. Files over 100 MB get no checksum.
 4. The RetroAchievements badge rests on a title match (`achievement_linking.match_ra_game`). It says the game has achievements, not that this copy can earn them. `retroachievements.calculate_rom_hash` has no caller.
 
@@ -66,7 +66,7 @@ def identify_by_file(rom_path, system_folder, serial, username, password,
 
 The caller passes `games.disc_serial`. For `psx` and `ps2` with no stored serial, the caller reads one with `services.disc_serial.read_disc_ids` and saves it, as `standalone_settings` does. `ps3` is not asked by serial, from §2's trial.
 
-The raw record goes through `apply_screenscraper_to_metadata`, the same as a search result, so no field is lost. `get_game_info` and `parse_game_data` are not used by this and stay as they are.
+The raw record goes through `apply_screenscraper_to_metadata`, the same as a search result, so no field is lost. The old `get_game_info` and `parse_game_data` are gone.
 
 ### 4.3 Where a scrape uses it — `scraper/hybrid_scraper.py`
 

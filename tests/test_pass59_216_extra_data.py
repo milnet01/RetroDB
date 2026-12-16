@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scraper import hybrid_scraper, metadata_merger, scrape_ai, scrape_screenscraper, scrape_thegamesdb
+from scraper import hybrid_scraper, metadata_merger, scrape_ai, scrape_thegamesdb
 from tests.test_pass59_161_screenshots_own_system import downloads  # noqa: F401  (a fixture)
 from tests.test_pass59_205_esde_merge import library  # noqa: F401  (a fixture)
 from tests.test_pass59_209_hltb import _game, db  # noqa: F401  (db is a fixture)
@@ -135,15 +135,6 @@ def test_screenscraper_title_screen_is_among_the_shots(monkeypatch, tmp_path):
 def test_screenscraper_game_with_no_title_screen_is_unchanged(monkeypatch, tmp_path):
     medias = [{'type': 'ss', 'url': 'http://x/s.png', 'region': 'wor'}]
     assert _ss_urls(monkeypatch, tmp_path, {'medias': medias}) == ['http://x/s.png']
-
-
-def test_a_rom_lookup_keeps_each_regions_date():
-    jeu = {'dates': [{'region': 'jp', 'text': '1993-01-02'}, {'region': 'us', 'text': '1994-03-04'}]}
-    parsed = scrape_screenscraper.parse_game_data(jeu, 'us')
-    metadata = _metadata()
-    metadata_merger.apply_screenscraper_to_metadata(metadata, parsed, 1, _result())
-    assert metadata['release_date'] == '1994-03-04'
-    assert '1993-01-02' in str(metadata['release_dates'])
 
 
 # --- Other consoles ---------------------------------------------------------

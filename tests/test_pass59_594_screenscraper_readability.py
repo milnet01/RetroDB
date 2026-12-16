@@ -82,13 +82,6 @@ def test_search_and_credential_requests_use_auth_params(monkeypatch):
     assert seen[1] == base
 
 
-def test_localized_text_prefers_region_only_by_switch(monkeypatch):
-    items = [{'region': 'jp', 'text': 'JP'}, {'region': 'us', 'text': 'US'}]
-    monkeypatch.setattr(ss, 'by_region', lambda found: list(reversed(found)))
-    assert ss.get_localized_text(items, prefer_region=True) == 'US'
-    assert ss.get_localized_text(items) == 'JP'
-
-
 MIXED = 'Erreur : Aucun jeu trouve (quota depasse)'
 
 

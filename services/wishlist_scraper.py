@@ -457,7 +457,6 @@ def scrape_unscraped_items_async(owner_id=None):
 def free_stuck_scrapes():
     """At startup: items left 'scraping' by the last run go back to
     'unscraped', so scrape-all tries them again. Returns the count."""
-    from services.database import get_db
     conn = get_db()
     try:
         cur = conn.execute("UPDATE wishlist SET scrape_status = 'unscraped' "

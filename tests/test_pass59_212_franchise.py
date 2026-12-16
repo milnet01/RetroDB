@@ -6,7 +6,7 @@ import sqlite3
 
 import pytest
 
-from scraper import hybrid_scraper, metadata_merger, scrape_rawg, scrape_screenscraper
+from scraper import hybrid_scraper, metadata_merger, scrape_rawg
 from services import migrations
 
 
@@ -55,15 +55,6 @@ def test_igdb_prefers_a_named_franchise_over_a_collection(monkeypatch):
     franchise, _ = _igdb(monkeypatch, {'franchises': [{'name': 'Mario'}],
                                        'collections': [{'name': 'Mario Kart'}]})
     assert franchise == 'Mario'
-
-
-def test_screenscraper_repeat_is_kept_once():
-    parsed = scrape_screenscraper.parse_game_data({'familles': [
-        {'noms': [{'langue': 'fr', 'text': 'Centipede'}]},
-        {'noms': [{'langue': 'fr', 'text': 'Atari'}]},
-        {'noms': [{'langue': 'fr', 'text': 'Centipede'}]},
-    ]})
-    assert parsed['franchise'] == 'Centipede, Atari'
 
 
 def test_screenscraper_merge_keeps_a_repeat_once():
