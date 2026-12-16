@@ -1067,18 +1067,6 @@ def psn_trophy_detail(npwr_id):
             'main_extra': times['main_extra'],
             'completionist': times['completionist']
         }
-    elif any(psn_game.get(k) for k in ('hltb_main', 'hltb_extra', 'hltb_complete')):
-        # No linked game, or one without a playtime: show the times saved on
-        # the PSN game itself (api_psn_save_hltb) so a look-up survives a reload.
-        hltb_data = {
-            'title': psn_game.get('hltb_title'),
-            'platform': None,
-            'confidence': None,
-            'main_story': psn_game.get('hltb_main') or '--',
-            'main_extra': psn_game.get('hltb_extra') or '--',
-            'completionist': psn_game.get('hltb_complete') or '--',
-            'from_psn': True,
-        }
 
     return render_template('psn_trophy_detail.html',
                          psn_game=psn_game,
@@ -1768,34 +1756,6 @@ def api_psn_search_games():
     except Exception as e:
         logger.error(f"PSN game search error: {e}")
         return jsonify({'results': [], 'error': _('An internal error occurred')})
-
-
-@bp.route('/api/psn/save-hltb', methods=['POST'])
-@editor_required
-def api_psn_save_hltb():
-    """Save HLTB match for a PSN game (Pass 31.6 — owner-scoped)."""
-    data = json_body()
-    npwr_id = data.get('npwr_id')
-    hltb_id = data.get('hltb_id')
-    hltb_title = data.get('hltb_title')
-    hltb_main = data.get('hltb_main')
-    hltb_extra = data.get('hltb_extra')
-    hltb_complete = data.get('hltb_complete')
-
-    if not npwr_id:
-        return error(_('Missing npwr_id'), 400)
-
-    try:
-        execute("""
-            UPDATE psn_games
-            SET hltb_id = ?, hltb_title = ?, hltb_main = ?, hltb_extra = ?, hltb_complete = ?
-            WHERE npwr_id = ? AND user_id = ?
-        """, (hltb_id, hltb_title, hltb_main, hltb_extra, hltb_complete, npwr_id, g.user['id']))
-        
-        return success()
-        
-    except Exception:
-        return error(_('An internal error occurred'), 500)
 
 
 @bp.route('/api/psn/edit-group-name', methods=['POST'])

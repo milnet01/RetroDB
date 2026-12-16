@@ -420,7 +420,7 @@ def test_psn_cached_token_error_is_generic(monkeypatch):
 # --- A12#11: null or non-object bodies answer 400 ---------------------------
 
 @pytest.mark.parametrize('route', [
-    '/api/psn/link-game', '/api/psn/save-hltb', '/api/psn/edit-group-name',
+    '/api/psn/link-game', '/api/psn/edit-group-name',
     '/api/psn/save-npsso', '/api/psn/bulk-refresh/start',
 ])
 @pytest.mark.parametrize('body', ['null', '[1]', '"x"'])

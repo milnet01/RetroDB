@@ -214,7 +214,7 @@
                             <span class="hltb-value" id="hltbComplete">{{ hltb_data.completionist if hltb_data else '--' }}</span>
                         </div>
                     </div>
-                    {% if _can_edit and not (hltb_data and hltb_data.from_psn) %}
+                    {% if _can_edit %}
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                         <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">✕ {{ _('Clear') }}</button>
                     </div>
@@ -223,27 +223,6 @@
 
                 <div style="margin-top: var(--spacing-sm); font-size: 0.75rem; color: var(--text-muted);">
                     <span style="color: var(--neon-green);">✓</span> {{ _('Synced with linked game') }}
-                </div>
-                {% elif hltb_data %}
-                <!-- No linked game: the times saved on the PSN game, read-only -->
-                {% if hltb_data.title %}
-                <div class="hltb-match-header">
-                    <span class="hltb-match-title">{{ hltb_data.title }}</span>
-                </div>
-                {% endif %}
-                <div class="hltb-results">
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">{{ _('Main Story') }}</span>
-                        <span class="hltb-value">{{ hltb_data.main_story }}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">{{ _('Main + Extras') }}</span>
-                        <span class="hltb-value">{{ hltb_data.main_extra }}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">{{ _('Completionist') }}</span>
-                        <span class="hltb-value">{{ hltb_data.completionist }}</span>
-                    </div>
                 </div>
                 {% else %}
                 <!-- No linked game - show message -->
