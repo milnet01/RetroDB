@@ -74,7 +74,9 @@ function page(ids) {
   return {els, document, ready: async () => { for (const fn of loaded) await fn(); await flush(); }};
 }
 const notes = [];
-const baseCtx = {console, setTimeout, URL, URLSearchParams, Number, AbortSignal, Promise, JSON, Array,
+// The page scripts call the shared failMessage from utils.js: run the real one.
+const failMessage = new Function('return ' + /function failMessage[\s\S]*?\n}/.exec(fs.readFileSync('static/js/utils.js', 'utf8'))[0])();
+const baseCtx = {console, failMessage, setTimeout, URL, URLSearchParams, Number, AbortSignal, Promise, JSON, Array,
   t: (s, p) => s.replace(/\{(\w+)\}/g, (_m, k) => p[k]),
   showNotification: (msg, type) => notes.push([msg, type]), debounce: fn => fn};
 function load(file, extra) {

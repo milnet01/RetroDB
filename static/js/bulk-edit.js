@@ -67,16 +67,17 @@ const BulkEditController = (function() {
     }
 
     /**
-     * Load game_structure dropdown options from API
+     * Fill one dropdown from /api/dropdown-options/<kind>: the "don't change"
+     * entry, then each option labelled in the viewer's language.
      */
-    async function loadGameStructureOptions() {
-        const select = document.getElementById('bulkEditGameStructure');
+    async function loadDropdownOptions(selectId, kind) {
+        const select = document.getElementById(selectId);
         if (!select) return;
 
         select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
 
         try {
-            const data = await API.get('/api/dropdown-options/game_structure', {
+            const data = await API.get(`/api/dropdown-options/${kind}`, {
                 signal: _abortController ? _abortController.signal : undefined
             });
 
@@ -90,93 +91,14 @@ const BulkEditController = (function() {
             }
         } catch (err) {
             if (err.name === 'AbortError') return;
-            console.error('Failed to load game structure options:', err);
+            console.error(`Failed to load ${kind.replace('_', ' ')} options:`, err);
         }
     }
 
-    /**
-     * Load perspective dropdown options from API
-     */
-    async function loadPerspectiveOptions() {
-        const select = document.getElementById('bulkEditPerspective');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/perspective', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load perspective options:', err);
-        }
-    }
-
-    /**
-     * Load dimension dropdown options from API
-     */
-    async function loadDimensionOptions() {
-        const select = document.getElementById('bulkEditDimension');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/dimension', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load dimension options:', err);
-        }
-    }
-
-    /**
-     * Load genre dropdown options from API
-     */
-    async function loadGenreOptions() {
-        const select = document.getElementById('bulkEditGenre');
-        if (!select) return;
-
-        select.innerHTML = `<option value="">${t("-- Don't change --")}</option>`;
-
-        try {
-            const data = await API.get('/api/dropdown-options/genre', {
-                signal: _abortController ? _abortController.signal : undefined
-            });
-
-            if (data.success && data.options) {
-                data.options.forEach(opt => {
-                    const option = document.createElement('option');
-                    option.value = opt.value;
-                    option.textContent = tField(opt.value);
-                    select.appendChild(option);
-                });
-            }
-        } catch (err) {
-            if (err.name === 'AbortError') return;
-            console.error('Failed to load genre options:', err);
-        }
-    }
+    const loadGameStructureOptions = () => loadDropdownOptions('bulkEditGameStructure', 'game_structure');
+    const loadPerspectiveOptions = () => loadDropdownOptions('bulkEditPerspective', 'perspective');
+    const loadDimensionOptions = () => loadDropdownOptions('bulkEditDimension', 'dimension');
+    const loadGenreOptions = () => loadDropdownOptions('bulkEditGenre', 'genre');
 
     /**
      * Collect changed fields from the form

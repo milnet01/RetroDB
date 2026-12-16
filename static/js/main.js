@@ -1211,6 +1211,29 @@ document.addEventListener('retrodb:job-status', (e) => {
     }
 });
 
+// The toast and fast polling for an RA refresh the server has just started.
+// `initialData` overrides the toast's first numbers and labels. Shared with
+// game-list.js (a console page's Refresh RA button).
+function showRaRefreshStarted(initialData) {
+    if (typeof UnifiedToastController === 'undefined' || !UnifiedToastController.showActiveToast) return;
+    const data = Object.assign({
+        running: true,
+        completed: false,
+        current_system: t('Starting...'),
+        current_game: t('Initializing...'),
+        total: 0,
+        current: 0,
+        processed: 0,
+        success: 0,
+        failed: 0,
+        percent: 0,
+        paused: false
+    }, initialData);
+    UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), data);
+    UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
+    UnifiedToastController.broadcast('job-started', 'ra-refresh', data);
+}
+
 async function refreshRetroAchievements() {
     showConfirm(
         t('🔍 Find Games with Achievements'),
@@ -1239,24 +1262,7 @@ async function refreshRetroAchievements() {
                     }
                     
                     // Create active toast immediately using UnifiedToastController
-                    if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
-                        const initialData = {
-                            running: true,
-                            completed: false,
-                            current_system: t('Starting...'),
-                            current_game: t('Initializing...'),
-                            total: 0,
-                            current: 0,
-                            processed: 0,
-                            success: 0,
-                            failed: 0,
-                            percent: 0,
-                            paused: false
-                        };
-                        UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), initialData);
-                        UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
-                        UnifiedToastController.broadcast('job-started', 'ra-refresh', initialData);
-                    }
+                    showRaRefreshStarted();
 
                     // Update button to show running state
                     if (btn) {
@@ -1841,6 +1847,7 @@ RetroDB.shutdownServer = shutdownServer;
 RetroDB.cleanMissingRoms = cleanMissingRoms;
 RetroDB.clearClzImports = clearClzImports;
 RetroDB.refreshRetroAchievements = refreshRetroAchievements;
+RetroDB.showRaRefreshStarted = showRaRefreshStarted;
 RetroDB.cancelRARefresh = cancelRARefresh;
 RetroDB.clearRAData = clearRAData;
 RetroDB.confirmReset = confirmReset;

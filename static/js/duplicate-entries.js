@@ -16,10 +16,6 @@
         file: () => t('ROM file'),
     };
 
-    function failMessage(err, fallback) {
-        return (err && err.status && err.message) ? err.message : fallback;
-    }
-
     function init() {
         const list = document.getElementById('duplicateGroups');
         const status = document.getElementById('duplicateStatus');

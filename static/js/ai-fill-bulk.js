@@ -6,10 +6,6 @@
 (function () {
     'use strict';
 
-    function failMessage(err, fallback) {
-        return (err && err.status && err.message) ? err.message : fallback;
-    }
-
     // The bulk fill's switches, remembered in this browser.
     const FILL_SWITCHES_KEY = 'aiFillBulkFields';
 
@@ -23,7 +19,6 @@
         const includeDone = document.getElementById('fillIncludeDone');
         const progress = document.getElementById('fillProgress');
         const progressBar = document.getElementById('fillProgressBar');
-        let pollTimer = null;
         let count = 0;
 
         const saved = Storage.get(FILL_SWITCHES_KEY);
@@ -98,25 +93,15 @@
             return running;
         }
 
-        let pollMisses = 0;
-        async function poll() {
-            clearTimeout(pollTimer);
-            try {
-                const status = await API.get('/api/ai-fill-bulk/status');
-                pollMisses = 0;
-                if (showRun(status)) {
-                    pollTimer = setTimeout(poll, 2000);
-                } else if (status.completed) {
-                    loadCount();
-                }
-            } catch (err) {
-                // The run goes on without the page: keep asking, more
-                // slowly, and give up after several misses (PASS-59-277).
-                runStatus.textContent = failMessage(err, t('Could not read the run status.'));
-                if (++pollMisses < 10) pollTimer = setTimeout(poll, 5000);
-                else runBtn.disabled = false;
-            }
-        }
+        // The run goes on without the page: keep asking, more slowly, and
+        // give up after several misses (PASS-59-277).
+        const poll = createJobPoller({
+            url: '/api/ai-fill-bulk/status',
+            show: showRun,
+            onDone: status => { if (status.completed) loadCount(); },
+            onMiss: err => { runStatus.textContent = failMessage(err, t('Could not read the run status.')); },
+            onGiveUp: () => { runBtn.disabled = false; },
+        });
 
         async function start() {
             runBtn.disabled = true;

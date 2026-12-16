@@ -322,6 +322,53 @@ async function _apiHttpError(response) {
     return err;
 }
 
+// PASS-59-627: the one place a request's timeout, error log and cleanup live.
+// `build(opts)` returns the fetch init for the verb.
+async function _apiFetch(label, url, options, build) {
+    const { opts, cleanup } = _withTimeout(options);
+    try {
+        const response = await fetch(url, build(opts));
+        if (!response.ok) {
+            throw await _apiHttpError(response);
+        }
+        return await response.json();
+    } catch (error) {
+        _logApiError(label, error);
+        throw error;
+    } finally {
+        if (cleanup) cleanup();
+    }
+}
+
+// The server's own message from a failed API call, else the page's fallback.
+function failMessage(err, fallback) {
+    return (err && err.status && err.message) ? err.message : fallback;
+}
+
+// A job-status poller for a page: asks `url` every 2 s while `show(status)`
+// returns true; a miss is shown by `onMiss(err)`, the next ask comes 5 s
+// later, and after 10 misses in a row `onGiveUp()` lets the user try again.
+// Calling the returned function again restarts the one chain, never a second.
+// `onDone(status)` runs once the job is no longer running.
+function createJobPoller({ url, show, onMiss, onGiveUp, onDone }) {
+    let timer = null;
+    let misses = 0;
+    async function poll() {
+        clearTimeout(timer);
+        try {
+            const status = await API.get(url);
+            misses = 0;
+            if (show(status)) timer = setTimeout(poll, 2000);
+            else if (onDone) onDone(status);
+        } catch (err) {
+            onMiss(err);
+            if (++misses < 10) timer = setTimeout(poll, 5000);
+            else onGiveUp();
+        }
+    }
+    return poll;
+}
+
 const API = {
     /**
      * Make a GET request
@@ -330,22 +377,10 @@ const API = {
      * @returns {Promise<Object>} - Response data
      */
     async get(url, options = {}) {
-        const { opts, cleanup } = _withTimeout(options);
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                ...opts
-            });
-            if (!response.ok) {
-                throw await _apiHttpError(response);
-            }
-            return await response.json();
-        } catch (error) {
-            _logApiError('API GET error:', error);
-            throw error;
-        } finally {
-            if (cleanup) cleanup();
-        }
+        return _apiFetch('API GET error:', url, options, opts => ({
+            method: 'GET',
+            ...opts
+        }));
     },
 
     /**
@@ -356,27 +391,15 @@ const API = {
      * @returns {Promise<Object>} - Response data
      */
     async post(url, data = {}, options = {}) {
-        const { opts, cleanup } = _withTimeout(options);
-        try {
-            const response = await fetch(url, {
-                ...opts,
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...opts.headers
-                },
-                body: JSON.stringify(data),
-            });
-            if (!response.ok) {
-                throw await _apiHttpError(response);
-            }
-            return await response.json();
-        } catch (error) {
-            _logApiError('API POST error:', error);
-            throw error;
-        } finally {
-            if (cleanup) cleanup();
-        }
+        return _apiFetch('API POST error:', url, options, opts => ({
+            ...opts,
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                ...opts.headers
+            },
+            body: JSON.stringify(data),
+        }));
     },
 
     /**
@@ -387,23 +410,11 @@ const API = {
      * @returns {Promise<Object>} - Response data
      */
     async postForm(url, formData, options = {}) {
-        const { opts, cleanup } = _withTimeout(options);
-        try {
-            const response = await fetch(url, {
-                method: 'POST',
-                body: formData,
-                signal: opts.signal,
-            });
-            if (!response.ok) {
-                throw await _apiHttpError(response);
-            }
-            return await response.json();
-        } catch (error) {
-            _logApiError('API POST form error:', error);
-            throw error;
-        } finally {
-            if (cleanup) cleanup();
-        }
+        return _apiFetch('API POST form error:', url, options, opts => ({
+            method: 'POST',
+            body: formData,
+            signal: opts.signal,
+        }));
     }
 };
 
@@ -1283,6 +1294,11 @@ RetroDB.formatRatio = formatRatio;
 RetroDB.t = t;
 RetroDB.tField = tField;
 RetroDB.escapeHtml = escapeHtml;
+RetroDB.actionArgs = actionArgs;
+RetroDB.safeParseJSON = safeParseJSON;
+RetroDB.scrollMotion = scrollMotion;
+RetroDB.failMessage = failMessage;
+RetroDB.createJobPoller = createJobPoller;
 RetroDB.copyToClipboard = copyToClipboard;
 RetroDB.Storage = Storage;
 RetroDB.API = API;
@@ -1306,6 +1322,8 @@ window.formatBytes = formatBytes;
 window.formatNumber = formatNumber;
 window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
+window.failMessage = failMessage;
+window.createJobPoller = createJobPoller;
 window.actionArgs = actionArgs;
 window.safeParseJSON = safeParseJSON;
 window.copyToClipboard = copyToClipboard;

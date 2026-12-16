@@ -10,6 +10,18 @@ window.RetroDB = window.RetroDB || {};
 // BULK SCRAPE CONTROLLER
 // ============================================
 
+// Leave bulk-select mode where the page has it (the Library's, and its older toggle).
+function _leaveBulkMode() {
+    if (typeof exitBulkMode === 'function') {
+        exitBulkMode();
+    } else if (typeof toggleBulkMode === 'function') {
+        const bulkModeBtn = document.getElementById('bulkModeBtn');
+        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
+            toggleBulkMode();
+        }
+    }
+}
+
 const BulkScrapeController = {
     pollingInterval: null,  // Flag: true when registered with toast controller's shared poller
     
@@ -63,8 +75,7 @@ const BulkScrapeController = {
         el.successLive.textContent = '0';
         el.failedLive.textContent = '0';
         el.skippedLive.textContent = '0';
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ paused: '⏸️', resume: '▶️', cancelled: '❌', 'stat-success': '✅', 'stat-failed': '❌', 'stat-skipped': '⏭️' }[k] || k);
-        el.pauseIcon.textContent = _ti('paused');
+        el.pauseIcon.textContent = getThemedIcon('paused');
         el.pauseText.textContent = t('Pause');
         el.pauseBtn.classList.remove('btn-success');
         el.pauseBtn.classList.add('btn-warning');
@@ -88,7 +99,7 @@ const BulkScrapeController = {
      */
     async start(gameIds, systemId = null, scrapeMode = 'fill_missing') {
         if (gameIds.length === 0) {
-            const _wi = typeof getThemedIcon === 'function' ? getThemedIcon('warning') : '⚠️';
+            const _wi = getThemedIcon('warning');
             showModal(_wi + ' ' + t('No Games Selected'), t('Please select at least one game to scrape.'));
             return;
         }
@@ -108,33 +119,18 @@ const BulkScrapeController = {
             if (data.success) {
                 if (data.queued) {
                     // Job was queued, show queued notification and exit bulk mode
-                    const _qi = typeof getThemedIcon === 'function' ? getThemedIcon('queued') : '📋';
+                    const _qi = getThemedIcon('queued');
                     showModal(_qi + ' ' + t('Queued'), t('Your bulk scrape has been queued (position {position}). It will start automatically when the current scrape finishes.', {position: data.queue_position}));
                     
                     // Exit bulk mode if the function exists on this page
-                    if (typeof exitBulkMode === 'function') {
-                        exitBulkMode();
-                    } else if (typeof toggleBulkMode === 'function') {
-                        // Fallback: toggle bulk mode off if we're in bulk mode
-                        const bulkModeBtn = document.getElementById('bulkModeBtn');
-                        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                            toggleBulkMode();
-                        }
-                    }
+                    _leaveBulkMode();
                 } else {
                     // Job started immediately, show modal with first game and poll
                     this.resetUI(gameIds.length, data.first_game);
                     this.startPolling();
 
                     // Exit bulk mode since scrape has started
-                    if (typeof exitBulkMode === 'function') {
-                        exitBulkMode();
-                    } else if (typeof toggleBulkMode === 'function') {
-                        const bulkModeBtn = document.getElementById('bulkModeBtn');
-                        if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                            toggleBulkMode();
-                        }
-                    }
+                    _leaveBulkMode();
 
                     // Create active toast immediately - don't wait for poll
                     if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
@@ -170,7 +166,7 @@ const BulkScrapeController = {
                 showNotification(error.message, 'warning');
                 return;
             }
-            const _ei3 = typeof getThemedIcon === 'function' ? getThemedIcon('error') : '❌';
+            const _ei3 = getThemedIcon('error');
             showModal(_ei3 + ' ' + t('Error'),
                 error.status ? error.message : t('Network error starting bulk scrape'));
         }
@@ -222,18 +218,17 @@ const BulkScrapeController = {
         // Use processed count (completed games) for the status line
         const processed = data.processed || 0;
         
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ paused: '⏸️', resume: '▶️', cancelled: '❌' }[k] || k);
         if (data.paused) {
-            el.status.textContent = `${_ti('paused')} ${t('Paused - Click Resume to continue')}`;
-            el.pauseIcon.textContent = _ti('resume');
+            el.status.textContent = `${getThemedIcon('paused')} ${t('Paused - Click Resume to continue')}`;
+            el.pauseIcon.textContent = getThemedIcon('resume');
             el.pauseText.textContent = t('Resume');
             el.pauseBtn.classList.remove('btn-warning');
             el.pauseBtn.classList.add('btn-success');
         } else if (data.cancelled) {
-            el.status.textContent = `${_ti('cancelled')} ${t('Cancelled')}`;
+            el.status.textContent = `${getThemedIcon('cancelled')} ${t('Cancelled')}`;
         } else {
             el.status.textContent = t('Scraped {processed} / {total} - {percent}%', {processed: formatNumber(processed), total: formatNumber(data.total), percent: percent});
-            el.pauseIcon.textContent = _ti('paused');
+            el.pauseIcon.textContent = getThemedIcon('paused');
             el.pauseText.textContent = t('Pause');
             el.pauseBtn.classList.remove('btn-success');
             el.pauseBtn.classList.add('btn-warning');
@@ -260,9 +255,8 @@ const BulkScrapeController = {
         el.progress.textContent = formatNumber(data.processed || data.total || 0);
         el.total.textContent = formatNumber(data.total || 0);
 
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ cancelled: '❌' }[k] || k);
         if (data.cancelled) {
-            el.status.textContent = `${_ti('cancelled')} ${t('Cancelled by user')}`;
+            el.status.textContent = `${getThemedIcon('cancelled')} ${t('Cancelled by user')}`;
             // Keep the last game title visible
         } else {
             el.status.textContent = t('Bulk scraping complete!');
@@ -337,7 +331,7 @@ const BulkScrapeController = {
      * Cancel bulk scrape via backend API
      */
     cancel() {
-        const _wi2 = typeof getThemedIcon === 'function' ? getThemedIcon('warning') : '⚠️';
+        const _wi2 = getThemedIcon('warning');
         // v3.6.7 — cancel is cooperative: the scrape loop only checks the
         // cancel flag between games, so the *current* game's scrape still
         // finishes (typically 10-60 s for a single API + media download).
@@ -386,15 +380,7 @@ const BulkScrapeController = {
         }
 
         // Exit bulk mode if the function exists on this page
-        if (typeof exitBulkMode === 'function') {
-            exitBulkMode();
-        } else if (typeof toggleBulkMode === 'function') {
-            // Fallback: toggle bulk mode off if we're in bulk mode
-            const bulkModeBtn = document.getElementById('bulkModeBtn');
-            if (bulkModeBtn && bulkModeBtn.classList.contains('active')) {
-                toggleBulkMode();
-            }
-        }
+        _leaveBulkMode();
     },
     
     /**

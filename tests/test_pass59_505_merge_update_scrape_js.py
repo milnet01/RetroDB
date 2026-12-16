@@ -171,7 +171,8 @@ def test_refused_install_shows_error_and_no_overlay():
 
 _BULK = r"""
 const posts = []; const modals = [];
-const ctx = {console, t: s => s, formatNumber: String, document: {addEventListener() {}, getElementById: () => null},
+const ctx = {console, t: s => s, formatNumber: String, getThemedIcon: k => k,
+  document: {addEventListener() {}, getElementById: () => null},
   showModal: (a, b) => modals.push(a), showNotification() {},
   API: {post: async (url, body) => { posts.push([url, body]); return {success: false, error: 'no'}; }},
   location: {href: 'http://x/games'}};

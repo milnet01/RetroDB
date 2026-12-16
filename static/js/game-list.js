@@ -168,24 +168,11 @@ const RARefreshController = {
                 }
 
                 // RA Refresh started successfully - show active toast
-                if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
-                    const initialData = {
-                        running: true,
-                        completed: false,
-                        current_system: systemName || t('Unknown System'),
-                        current_game: t('Starting...'),
-                        total: data.game_count || 0,
-                        current: 0,
-                        processed: 0,
-                        success: 0,
-                        failed: 0,
-                        percent: 0,
-                        paused: false
-                    };
-                    UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), initialData);
-                    UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
-                    UnifiedToastController.broadcast('job-started', 'ra-refresh', initialData);
-                }
+                RetroDB.showRaRefreshStarted({
+                    current_system: systemName || t('Unknown System'),
+                    current_game: t('Starting...'),
+                    total: data.game_count || 0,
+                });
 
                 // Update button to show running state
                 btn.innerHTML = `<span class="filter-icon">${_ti('running')}</span> ${t('Running...')}`;

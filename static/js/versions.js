@@ -12,10 +12,6 @@
 (function () {
     'use strict';
 
-    function failMessage(err, fallback) {
-        return (err && err.status && err.message) ? err.message : fallback;
-    }
-
     // =========================================================================
     // GAME PAGE
     // =========================================================================
