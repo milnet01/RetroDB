@@ -6,6 +6,9 @@
 #   clean_missing_roms()  — drop games whose ROM files no longer exist on disk
 #   clear_clz_imports()   — drop every game with a clz_import/ placeholder path
 #   clear_scraped_data()  — null scraped metadata columns + reset titles
+#   fix_labels(), fix_release_dates(), fix_ai_region_mismatches() — tidy stored
+#                           names, dates and AI regions
+#   delete_games_detached() — the one "unlink, then delete" every removal uses
 # =============================================================================
 
 import logging
@@ -13,7 +16,7 @@ import os
 
 from services.database import execute, get_db, get_db_with_context, query
 from services.game_utils import reset_game_title_from_filename
-from services.media_cleanup import delete_game_images
+from services.media_cleanup import GAMES_MEDIA_SQL, delete_game_images
 from services.normalization import canonicalize_metadata
 from services.release_dates import source_date
 from services import upscale_queue
@@ -46,6 +49,25 @@ def scraped_fields_null_clause():
     and the game page's Reset both use it, so they clear the same fields
     (PASS-59-415). The names are this module's constants, never input."""
     return ', '.join(f"{field} = NULL" for field in _SCRAPED_FIELDS)
+
+
+def delete_games_detached(conn, game_ids):
+    """Delete these games on `conn`, first unlinking every row that points at
+    them: bonus discs lose their parent and PSN games their link. A new table
+    that points at games is unlinked here, once. The caller owns the
+    transaction and the clean-up after it (_after_removal)."""
+    ids = list(game_ids)
+    CHUNK = 500   # SQLite caps host parameters near 999
+    for start in range(0, len(ids), CHUNK):
+        chunk = ids[start:start + CHUNK]
+        placeholders = ','.join('?' * len(chunk))
+        conn.execute(
+            f"UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
+            f"WHERE parent_game_id IN ({placeholders})", chunk)
+        conn.execute(
+            f"UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 "
+            f"WHERE linked_game_id IN ({placeholders})", chunk)
+        conn.execute(f"DELETE FROM games WHERE id IN ({placeholders})", chunk)
 
 
 def _is_empty_dir(path):
@@ -106,30 +128,16 @@ def clean_missing_roms():
 
     missing_ids = [m['id'] for m in missing]
 
-    # Batch the rewrites + deletes into a single transaction. SQLite caps
-    # host-parameter lists at ~999 by default; chunk to stay safely below.
-    CHUNK = 500
+    # One transaction for the reads and the deletes (chunked for SQLite's
+    # host-parameter cap).
     rows = []
     with get_db_with_context() as conn:
-        for start in range(0, len(missing_ids), CHUNK):
-            chunk = missing_ids[start:start + CHUNK]
-            placeholders = ','.join('?' * len(chunk))
-            rows += conn.execute(f"SELECT * FROM games WHERE id IN ({placeholders})",
-                                 chunk).fetchall()
-            conn.execute(
-                f"UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
-                f"WHERE parent_game_id IN ({placeholders})",
-                chunk,
-            )
-            conn.execute(
-                f"UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 "
-                f"WHERE linked_game_id IN ({placeholders})",
-                chunk,
-            )
-            conn.execute(
-                f"DELETE FROM games WHERE id IN ({placeholders})",
-                chunk,
-            )
+        for start in range(0, len(missing_ids), 500):
+            chunk = missing_ids[start:start + 500]
+            rows += conn.execute(
+                f"SELECT * FROM games WHERE id IN ({','.join('?' * len(chunk))})",
+                chunk).fetchall()
+        delete_games_detached(conn, missing_ids)
 
     _after_removal(rows)
     for m in missing:
@@ -159,15 +167,7 @@ def clear_clz_imports():
     # (PASS-59-548).
     with get_db_with_context() as conn:
         rows = conn.execute("SELECT * FROM games WHERE rom_path LIKE 'clz_import/%'").fetchall()
-        conn.execute(
-            "UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 "
-            "WHERE parent_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
-        )
-        conn.execute(
-            "UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 "
-            "WHERE linked_game_id IN (SELECT id FROM games WHERE rom_path LIKE 'clz_import/%')"
-        )
-        conn.execute("DELETE FROM games WHERE rom_path LIKE 'clz_import/%'")
+        delete_games_detached(conn, [row['id'] for row in rows])
     _after_removal(rows)
     logger.info(f"Removed {count} CLZ Import games")
 
@@ -224,15 +224,12 @@ def clear_scraped_data(system_id=None, delete_images=False):
     # is the promise this function is measured against.
     if system_id:
         games = query(
-            "SELECT id, boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual, "
-            "box_scans, box_faces FROM games WHERE system_id = ? AND scraped = 1",
+            f"SELECT id, {GAMES_MEDIA_SQL}, box_scans, box_faces "
+            "FROM games WHERE system_id = ? AND scraped = 1",
             (system_id,),
         )
     else:
-        games = query(
-            "SELECT id, boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual, "
-            "box_scans, box_faces FROM games WHERE scraped = 1"
-        )
+        games = query(f"SELECT id, {GAMES_MEDIA_SQL}, box_scans, box_faces FROM games WHERE scraped = 1")
 
     game_ids_to_reset = [g['id'] for g in games]
 

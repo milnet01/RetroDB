@@ -16,7 +16,8 @@ from services.analytics import invalidate_analytics_cache
 from services.api_helpers import handle_api_errors, success, error
 from services import upscale_queue
 from services.auth import editor_required, login_required
-from services.database import query, execute
+from services.database import query, execute, get_db_with_context
+from services.game_cleanup import delete_games_detached
 from services.game_query import invalidate_filter_cache
 from services.disc_files import sheets_naming
 from services.game_utils import is_arcade_set
@@ -41,11 +42,8 @@ def api_delete_game(game_id):
     if not game:
         return error(_('Game not found'), 404)
 
-    # Unlink any records that reference this game via foreign keys
-    execute("UPDATE games SET parent_game_id = NULL, is_bonus_disc = 0 WHERE parent_game_id = ?", (game_id,))
-    execute("UPDATE psn_games SET linked_game_id = NULL, link_set_by_hand = 0 WHERE linked_game_id = ?", (game_id,))
-
-    execute("DELETE FROM games WHERE id = ?", (game_id,))
+    with get_db_with_context() as conn:
+        delete_games_detached(conn, [game_id])
     upscale_queue.forget_cleared()
     delete_unshared_media(game)
 

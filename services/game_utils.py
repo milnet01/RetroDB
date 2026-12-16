@@ -1414,7 +1414,7 @@ def reset_game_title_from_filename(game_id, conn=None):
             return title or None
 
         # Check if it's a computer system
-        is_computer = system_folder.lower() in COMPUTER_SYSTEMS
+        is_computer = get_system_type(system_folder) == 'computer'
         
         # Derive title from filename
         new_title = derive_title_from_filename(rom_path, is_computer)

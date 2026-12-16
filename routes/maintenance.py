@@ -37,6 +37,8 @@ from services.game_cleanup import (
     preview_scraped_data,
 )
 from services.media_cleanup import (
+    GAMES_MEDIA_SQL,
+    WISHLIST_MEDIA_SQL,
     clean_orphaned_files,
     clear_missing_media_refs,
     clear_rawg_covers,
@@ -150,8 +152,8 @@ def api_clear_scraped_data():
 
 def _scan_orphaned_media():
     """The orphan scan over every game and wishlist row (PASS-59-238)."""
-    games = query("SELECT id, boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual FROM games")
-    wishlist = query("SELECT id, boxart, boxart_3d, screenshots, fanart, video, manual FROM wishlist")
+    games = query(f"SELECT id, {GAMES_MEDIA_SQL} FROM games")
+    wishlist = query(f"SELECT id, {WISHLIST_MEDIA_SQL} FROM wishlist")
     return find_orphaned_media(games, wishlist)
 
 
@@ -202,10 +204,7 @@ def api_missing_media_refs_preview():
     affected games/fields plus any directories held back by the Pass 54.1
     mass-missing guard so the UI can warn before the user clears anything.
     """
-    games = query(
-        "SELECT id, title, boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual "
-        "FROM games"
-    )
+    games = query(f"SELECT id, title, {GAMES_MEDIA_SQL} FROM games")
     affected, guarded = find_missing_media_refs(games)
     ref_count = sum(len(g['fields']) for g in affected)
     return success(

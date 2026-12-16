@@ -193,6 +193,8 @@ def test_page_error_does_not_echo_the_exception(module, url, admin_test_client, 
     def _boom(*_a, **_k):
         raise RuntimeError('p59-leak-marker')
     monkeypatch.setattr(mod, 'query', _boom)
+    if hasattr(mod, 'load_game'):   # the game page loads its row through it
+        monkeypatch.setattr(mod, 'load_game', _boom)
     client, _ = admin_test_client()
     reply = client.get(url)
     assert reply.status_code == 500

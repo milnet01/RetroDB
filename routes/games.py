@@ -50,6 +50,7 @@ from services.game_metadata_service import (
     normalize_game_edit, cross_map_ratings, edit_title_lock,
     import_source_for_rom_path,
 )
+from services.ai_fill import load_game
 from services import apply_progress, game_status, rpcs3_compat, upscale_queue
 
 # The completion-status whitelist, shared by the single-edit endpoint
@@ -409,12 +410,7 @@ def api_games_card_data():
 def game_detail(game_id):
     """Individual game detail and scraping page"""
     try:
-        game = query("""
-            SELECT g.*, s.name AS system_name, s.folder AS system_folder, s.id AS system_id
-            FROM games g
-            JOIN systems s ON g.system_id = s.id
-            WHERE g.id = ?
-        """, (game_id,), one=True)
+        game = load_game(game_id)
 
         if not game:
             flash(_("Game not found"), "error")
@@ -731,12 +727,7 @@ def game_detail(game_id):
                     invalidate_analytics_cache()
                     upscale_queue.forget_cleared()
 
-                    game = query("""
-                        SELECT g.*, s.name AS system_name, s.folder AS system_folder
-                        FROM games g
-                        JOIN systems s ON g.system_id = s.id
-                        WHERE g.id = ?
-                    """, (game_id,), one=True)
+                    game = load_game(game_id)
 
                 except Exception as e:
                     message = _("An error occurred updating metadata")
@@ -776,12 +767,7 @@ def game_detail(game_id):
                     )
                     message = _("All metadata cleared. Title reset to: %(title)s", title=new_title)
 
-                    game = query("""
-                        SELECT g.*, s.name AS system_name, s.folder AS system_folder
-                        FROM games g
-                        JOIN systems s ON g.system_id = s.id
-                        WHERE g.id = ?
-                    """, (game_id,), one=True)
+                    game = load_game(game_id)
 
                 except Exception as e:
                     message = _("An error occurred resetting metadata")

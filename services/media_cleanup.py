@@ -209,6 +209,10 @@ def delete_unshared_media(row, box_faces=True):
 _GAMES_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logo',
                         'boxart_back', 'video', 'manual')
 _WISHLIST_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'video', 'manual')
+# The one SELECT list of media columns, for every query that reads a game's or
+# wishlist item's files; a new media type is added to the tuples above only.
+GAMES_MEDIA_SQL = ', '.join(_GAMES_MEDIA_COLUMNS)
+WISHLIST_MEDIA_SQL = ', '.join(_WISHLIST_MEDIA_COLUMNS)
 
 
 def names_still_used(values):
@@ -664,10 +668,7 @@ def clear_missing_media_refs():
     """
     from services.database import get_db_with_context, query, safe_column
 
-    games = query(
-        "SELECT id, title, boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual "
-        "FROM games"
-    )
+    games = query(f"SELECT id, title, {GAMES_MEDIA_SQL} FROM games")
     affected, guarded = find_missing_media_refs(games)
     if not affected:
         return 0, 0, guarded
