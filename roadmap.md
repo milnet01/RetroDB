@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=742 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=744 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9387,22 +9387,28 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-593] **One AI-reply reader, one provider list and one failure path (readability, MEDIUM).**
+- ✅ [PASS-59-593] **One AI-reply reader, one provider list and one failure path (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F02, L11-F07, L11-F15, L11-F20
   - **Files**: scraper/scrape_ai.py, routes/scraper.py,
     services/jobs/museum.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 439deaea + 5c850d41): public names for
+  the AI calls (get_active_provider, call_gemini/openai/claude,
+  json_object, official_title_context); museum replies use the shared
+  extractor (a one-object list still reads); _reply_data is the one
+  failure path; a test pins every PROVIDERS entry is wired everywhere,
+  so _ai_test_request keeps its per-provider bodies but cannot miss one.
   **Layman:** The AI code reads replies three ways and lists providers in many places.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-594] **ScreenScraper replies and login are handled in one place each (readability, MEDIUM).**
+- ✅ [PASS-59-594] **ScreenScraper replies and login are handled in one place each (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F03, L11-F04, L11-F14, L11-F17, L11-F30, L11-F31,
     L11-F32
   - **Files**: scraper/scrape_screenscraper.py, routes/scraper.py
@@ -9410,6 +9416,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 4e22084f + 5c850d41): _classify_reply is
+  the one reply reader for the live paths; get_game_info and
+  parse_game_data left as they are (user, 2026-12-16; PASS-59-217 pins
+  them). auth_params shared with routes/scraper.py. Intended change: a
+  not-found reply that also names the quota no longer stops
+  ScreenScraper (pinned).
   **Layman:** Reading a ScreenScraper reply and building its login are done several ways.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9426,15 +9438,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-596] **AI fill reads clearly: honest names, one game query, no stray calls (readability, MEDIUM).**
+- ✅ [PASS-59-596] **AI fill reads clearly: honest names, one game query, no stray calls (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L11-F10, L11-F12, L11-F18, L11-F21, L11-F22, L11-F23,
     L11-F24
   - **Files**: services/ai_fill.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 56c733e3 + 5c850d41): fill_game split
+  into named steps, the field filter and changed-meanwhile guard run
+  after every fix-up; pending renamed answered; load_game moved to
+  services/game_query.py and used by its callers; one filter-cache drop;
+  tracked/untracked missing lists pinned against AI_FILLABLE_FIELDS.
   **Layman:** AI fill mixes many fix-ups with misleading names.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9497,40 +9514,52 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-601] **One writer for an HLTB match and one playtime text (readability, MEDIUM).**
+- ✅ [PASS-59-601] **One writer for an HLTB match and one playtime text (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12-F03, L12-F04, L12-F16, L12-F02
   - **Files**: services/hltb_service.py, services/jobs/hltb_bulk.py,
     routes/games.py, static/js/game-modals.js
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 0d00a77e + 1314dbaf): write_match is the
+  one HLTB match writer; match_platform_text and playtime_text are
+  single copies; formatHltbPlaytime in utils.js is the one page-side
+  text, exported on window (a browser walk caught it missing before
+  push).
   **Layman:** HLTB match saving and playtime text are written in several copies.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-602] **The HLTB lookup reads clearly and its comments are true (readability, MEDIUM).**
+- ✅ [PASS-59-602] **The HLTB lookup reads clearly and its comments are true (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12-F10, L12-F11, L12-F13, L12-F22
   - **Files**: scraper/hltb_lookup.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 28a2c39d): lookup_playtime closures
+  became _Ladder; comments on the init token, the players count and the
+  current endpoint corrected.
   **Layman:** The HLTB lookup has a stale comment and a long chain of closures.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-603] **The wishlist scraper shares one metadata seed and has true comments (readability, MEDIUM).**
+- ✅ [PASS-59-603] **The wishlist scraper shares one metadata seed and has true comments (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L12-F05, L12-F12, L12-F20, L12-F21, L12-F23
   - **Files**: services/wishlist_scraper.py, scraper/scrape_thegamesdb.py,
     scraper/scrape_rawg.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-16 (Batch 50, 9932c58c): comments fixed (wishlist
+  columns home, highest-scoring result, TGDB title-screen placement,
+  RAWG slug vs code). L12-F05 was already fixed by PASS-59-590 (shared
+  empty_metadata seed).
   **Layman:** The wishlist scraper copies the main metadata seed and has wrong comments.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11101,6 +11130,23 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A test lost one check when the screenshot code was shared.
   Kind: chore.
   Source: Batch 49 2026-12-16.
+
+- 📋 [PASS-59-743] **A test catches a shared JS helper the pages call but the bundle does not export (test, LOW).**
+  Batch 50 added formatHltbPlaytime to static/js/utils.js and three pages called the bare
+  name, but the core bundle wraps utils.js in a function and only window.<name> exports
+  are global. Unit tests and a cold review passed; a headless browser walk caught it.
+  Want: a test that every utils.js function called by bare name from templates or other
+  static/js files is exported on window (or the call goes through RetroDB.).
+  **Layman:** A page could call a helper that is hidden inside the bundled script; a test should catch that before a browser does.
+  Kind: test.
+  Source: batch-50-2026-12-16.
+
+- 📋 [PASS-59-744] **The HLTB bulk job keeps its own copy of the alternate-title reader (refactor, LOW).**
+  services/jobs/hltb_bulk.py _extract_alt_titles_list duplicates extract_alt_titles.
+  Noted by Batch 50 lane C (PASS-59-601); no finding named it.
+  **Layman:** The bulk HLTB job reads alternate titles with its own copy of a shared helper.
+  Kind: refactor.
+  Source: batch-50-2026-12-16.
 
 ## 4.0.x — Fixes and new features for the web version
 
