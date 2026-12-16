@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=736 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=738 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8637,9 +8637,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-545] **Rating, platform and franchise tables in game_utils.py derive from one source (readability, LOW).**
+- ✅ [PASS-59-545] **Rating, platform and franchise tables in game_utils.py derive from one source (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L14-F08, L14-F09, L14-F10, L14-F14, L14-F15, L14-F18,
     L14-F19, L14-F20, L14-F23, L14-F25, L14-F26
   - **Files**: services/game_metadata_service.py, services/game_utils.py,
@@ -8648,6 +8648,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 (2937b8ce). RATING_SYSTEM_KEYS and the new
+  RATING_COLUMNS derive from RATING_SYSTEMS; the retro rating cap covers
+  lynx, jaguar, sms, gg, sfc, coleco and bbcmicro; detect_system_type
+  takes the longest matching name;
+  settings_manager.DEFAULT_REGION_OPTIONS is the one region default.
+  L14-F18 had partly changed: the SELECT was already derived, only the
+  docstring was wrong. L14-F15 (split game_utils.py) dismissed: the two
+  halves share only the file, and a split would touch every importer for
+  no behaviour gain. Lists left out: PASS-59-737.
   **Layman:** Adding a rating board or system means one edit, and table headings match their entries.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9878,14 +9887,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-629] **Unused code in the Library scripts is removed (dead-code, LOW).**
+- ✅ [PASS-59-629] **Unused code in the Library scripts is removed (dead-code, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-F32, L21-F33, L21-F34
   - **Files**: static/js/versions.js, static/js/all-games-controller.js
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 with no new code: all three findings were already
+  fixed before the batch (totalPages removed in 818b89f9, the repeated
+  psn_total check in 561d3a8c, and initReviewPage no longer takes root).
+  Re-verified against current source 2026-12-16.
   **Layman:** An unused parameter, an unused variable and a repeated check clutter the Library scripts.
   Kind: chore.
   Source: review 2026-12-07.
@@ -10030,15 +10043,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-639] **The seven "pick several tags" fields share one helper (readability, MEDIUM).**
+- ✅ [PASS-59-639] **The seven "pick several tags" fields share one helper (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L22-F04, L27-F04, L27-F07
   - **Files**: templates/game_detail.html, static/js/game-modals.js
   - **Fix needs a decision first**: L22-F04
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 (ee87eeec). One TagPicker class in
+  static/js/game-modals.js, driven by TAG_KINDS, serves the edit pop-up
+  and the game page; the pop-up names tests and base.html pin are kept
+  (user, 2026-12-16). The dead loadControllerOptions is gone.
   **Layman:** Genre, mode, save type and four more tag fields are written out seven times in two places.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10098,9 +10115,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-644] **The game page style sheet has no duplicate, empty or mislabelled rules (readability, MEDIUM).**
+- ✅ [PASS-59-644] **The game page style sheet has no duplicate, empty or mislabelled rules (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L27-F05, L27-F06, L27-F11, L27-F12, L27-F13, L27-F14
   - **Files**: templates/game_detail.html,
     templates/_modals/filter_modal.html,
@@ -10108,19 +10125,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 (088d71b3). L27-F12 partly: the .modal rules do
+  style the cover zoom, which needs them, so the heading says so instead
+  of scoping the selector.
   **Layman:** Duplicate and misleading CSS on the game page.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-645] **The game page script uses the server platform names and one reset warning (readability, MEDIUM).**
+- ✅ [PASS-59-645] **The game page script uses the server platform names and one reset warning (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L27-F02, L27-F08, L27-F09, L27-F10, L27-F15, L27-F16,
     L27-F17, L27-F18
   - **Files**: templates/game_detail.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 (086a4669). PLATFORM_NAME_MAP comes from
+  services/game_utils.py through tojson; Clear and Reset share
+  confirmClearMetadata, and viewers no longer see Reset; performSearch
+  is split; isSessionExpired is the one sign-in check. The unused
+  confirmReset in main.js: PASS-59-738.
   **Layman:** Stale copies and unexplained differences in the game page script.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10284,15 +10309,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-658] **Imports, analytics and HLTB review lists have one copy (readability, MEDIUM).**
+- ✅ [PASS-59-658] **Imports, analytics and HLTB review lists have one copy (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L32-F05, L32-F07, L32-F09, L32-F11, L32-F12
   - **Files**: templates/game_imports.html, templates/analytics.html,
     templates/hltb_review.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 47 (afad8596). One fetchLibrary for Steam, Xbox and
+  PSN; one radarFields list; one .import-search class;
+  HLTB_CONF_HIGH_PCT names the 85.
   **Layman:** Row cells, fetch steps, radar fields and the 85 threshold are repeated.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10997,6 +11025,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** One less copy of the theme icons, so a new icon shows the same everywhere.
   Kind: refactor.
   Source: Batch 45 session, 2026-12-16.
+
+- 📋 [PASS-59-737] **The ScreenScraper rating fill and other partial rating lists read the one board list (readability, LOW).**
+  - **Files**: scraper/metadata_merger.py (`_ss_rating_fields`, which also lacks china_rating), services/ai_fill.py, scraper/wishlist_scraper.py, services/bulk_scrape.py.
+  - **Fix**: derive from `RATING_COLUMNS` in services/game_utils.py, as PASS-59-545 did elsewhere. Check first whether ScreenScraper ever sends a China rating.
+  **Layman:** Adding a rating board should need one edit; these lists were left out of the first pass.
+  Kind: refactor.
+  Source: Batch 47 sweep 2026-12-16 (PASS-59-545).
+
+- 📋 [PASS-59-738] **main.js drops the unused confirmReset and its third reset warning (dead-code, LOW).**
+  - **Files**: static/js/main.js (`confirmReset`, exported on RetroDB and window; no template or script calls it).
+  - **Fix**: delete it after a grep of templates, static/js and tests; PASS-59-645 made the game page share one warning.
+  **Layman:** An unused reset prompt with its own wording would mislead the next editor.
+  Kind: chore.
+  Source: Batch 47 sweep 2026-12-16 (PASS-59-645).
 
 ## 4.0.x — Fixes and new features for the web version
 
