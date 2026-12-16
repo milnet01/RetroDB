@@ -364,11 +364,13 @@ function debounceGameSearch() {
 }
 
 // A slower, older reply never overwrites a newer one (L30-C01).
-const listSearchGuard = createLatestGuard();
+// Made at the first search: the shared helper (utils.js) loads after this script.
+let listSearchGuard = null;
 
 async function searchGamesForList() {
     const query = document.getElementById('addGameSearchInput').value.trim();
     const results = document.getElementById('addGameResults');
+    listSearchGuard = listSearchGuard || createLatestGuard();
     const isLatest = listSearchGuard.begin();
 
     if (query.length < 2) {

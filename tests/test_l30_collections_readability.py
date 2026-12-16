@@ -157,3 +157,20 @@ def test_pages_render_with_the_shared_lists(admin_test_client):
     tags = client.get('/tags')
     assert tags.status_code == 200
     assert 'const DEFAULT_TAG_COLOUR = "#4cc9f0"' in tags.get_data(as_text=True)
+
+
+def test_no_page_calls_the_new_helpers_as_its_script_loads():
+    """core.bundle.js loads with defer, after a template's own <script>, so a
+    page that calls a utils.js helper at the top level of its script fails
+    before the helper exists (compare's search box died this way)."""
+    import re
+    from pathlib import Path
+    top_level_call = re.compile(
+        r'^(?:const|let|var)\s+\w+\s*=\s*'
+        r'(?:createLatestGuard|showLoadFailure|saveOnce|markChosen)\(',
+        re.M)
+    offenders = [
+        str(p) for p in Path('templates').rglob('*.html')
+        if top_level_call.search(p.read_text(encoding='utf-8'))
+    ]
+    assert offenders == []

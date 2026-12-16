@@ -479,8 +479,9 @@ const AllGamesController = (function() {
 
     // Masonry state
     // Rows a card takes when its height cannot be measured (a hidden card
-    // reads 0): a typical card, 280px plus the 16px gap. Revisit it if the
-    // card height in the CSS changes.
+    // reads 0). Grid rows are 1px (grid-auto-rows in game-list.css), so this
+    // is an estimated card height plus the 16px gap. Revisit it if the card
+    // height in the CSS changes.
     const MASONRY_FALLBACK_SPAN = 296;
     let masonryColumnEnds = [];
     let masonryItemCount = 0;
@@ -892,7 +893,7 @@ const AllGamesController = (function() {
     // A value is included or excluded, never both: that matches no game.
     // The String() comparison is not redundant: for a single-value type the
     // stored value and the clicked one can differ in type (1 and '1'), so the
-    // strict !== above keeps it and the filter would sit in both lists.
+    // strict !== filter keeps it and the filter would sit in both lists.
     function dropFromOther(store, type, value) {
         if (!(type in store)) return;
         const left = asList(store[type]).filter(v => v !== value);

@@ -569,8 +569,10 @@ function debounceCompareSearch() {
 }
 
 // Typing and Enter both search: only the newest search may fill the list.
-const compareSearchGuard = createLatestGuard();
+// Made at the first search: the shared helper (utils.js) loads after this script.
+let compareSearchGuard = null;
 async function searchForCompare() {
+    compareSearchGuard = compareSearchGuard || createLatestGuard();
     const isLatest = compareSearchGuard.begin();
     const q = document.getElementById('compareSearchInput').value.trim();
     const results = document.getElementById('compareSearchResults');
