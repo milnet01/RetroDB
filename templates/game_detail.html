@@ -1086,10 +1086,6 @@
     color: var(--neon-orange);
 }
 
-.critic-score {
-    /* Critic scores get a slight star glow */
-}
-
 .user-score {
     /* User scores are slightly muted */
     opacity: 0.9;
@@ -1672,10 +1668,11 @@ body:has(.game-fanart-bg.active)::before {
 .game-boxart-empty {
     width: 100%;
     aspect-ratio: 3/4;
-    background: var(--card-bg);
+    background: var(--bg-medium);
     border: 2px dashed var(--card-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     font-size: 3rem;
@@ -2332,67 +2329,15 @@ body:has(.game-fanart-bg.active)::before {
     
 }
 
-/* Two Column Layout (legacy - keeping for modal compatibility) */
-.game-layout {
-    display: flex;
-    gap: var(--spacing-xl);
-}
-
-/* Left Column: Boxart */
-.game-boxart-column {
-    flex-shrink: 0;
-    width: 300px;
-}
-
+/* Cover image: radius and shadow (the box-art rules above own the hover and zoom) */
 .game-boxart-image {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
 }
 
-.game-boxart-empty {
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: var(--bg-medium);
-    border: 2px dashed var(--card-border);
-    border-radius: var(--radius-lg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-}
-
 .boxart-empty-icon { font-size: 4rem; margin-bottom: var(--spacing-md); }
-.boxart-empty-text { font-size: 1rem; }
 
-/* Quick Stats - Glass Effect */
-.quick-stats {
-    margin-top: var(--spacing-lg);
-    background: rgba(20, 28, 40, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid color-mix(in srgb, var(--primary-cyan) 15%, transparent);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.stat-row {
-    display: flex;
-    justify-content: space-between;
-    padding: var(--spacing-sm) var(--spacing-md);
-    border-bottom: 1px solid var(--card-border);
-}
-
-.stat-row:last-child { border-bottom: none; }
-.stat-label { color: var(--text-muted); font-size: 0.85rem; }
-.stat-value { color: var(--text-primary); font-size: 0.85rem; }
-
-/* Right Column: Info */
-.game-info-column {
-    flex: 1;
-    min-width: 0;
-}
-
+/* Game page body: info sections, file info, filters, similar games, video, RetroAchievements */
 /* Info Sections - Glass Effect */
 .info-section {
     background: rgba(20, 28, 40, 0.7);
@@ -3118,7 +3063,7 @@ body:has(.game-fanart-bg.active)::before {
     justify-content: flex-end;
 }
 
-/* Screenshot Modal */
+/* Screenshot viewer and cover zoom: both are a .modal, so these rules serve both */
 .modal {
     z-index: 3000;
     background-color: rgba(0, 0, 0, 0.95);
@@ -3314,16 +3259,6 @@ body:has(.game-fanart-bg.active)::before {
 
 /* Responsive */
 @media (max-width: 900px) {
-    .game-layout {
-        flex-direction: column;
-    }
-    
-    .game-boxart-column {
-        width: 100%;
-        max-width: 350px;
-        margin: 0 auto;
-    }
-    
     .details-grid {
         grid-template-columns: 1fr;
     }
@@ -3422,7 +3357,7 @@ body:has(.game-fanart-bg.active)::before {
     font-size: 0.9rem;
 }
 
-/* Modal Overlay (for HLTB, etc.) */
+/* Modal overlay (the manual reader) */
 .modal-overlay {
     display: none;
     z-index: 2500;
