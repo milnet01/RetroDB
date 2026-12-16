@@ -10,7 +10,14 @@ import shutil
 
 SHEETS = ('.cue', '.gdi')
 
-_CUE_FILE = re.compile(r'^\s*FILE\s+(?:"([^"]+)"|(\S+))', re.IGNORECASE | re.MULTILINE)
+# A quoted name, or an unquoted one that runs up to the final type word and may
+# hold spaces ("FILE Game Name.bin BINARY"). Groups: quoted name, its type,
+# unquoted name, its type.
+_CUE_TYPES = r'BINARY|MOTOROLA|AIFF|WAVE|MP3'
+_CUE_FILE = re.compile(
+    r'^[ \t]*FILE[ \t]+(?:"([^"]+)"[ \t]*(\w*)'
+    r'|(.+?)(?:[ \t]+(' + _CUE_TYPES + r'))?[ \t\r]*$)',
+    re.IGNORECASE | re.MULTILINE)
 # A .gdi track line: number, start sector, type, sector size, file name, offset.
 _GDI_TRACK = re.compile(r'^\s*\d+\s+\d+\s+\d+\s+\d+\s+(?:"([^"]+)"|(\S+))')
 
@@ -25,12 +32,19 @@ def _read(path):
         return None
 
 
+def cue_files(text):
+    """(name, type) of each FILE line of a .cue's text, in sheet order; the
+    type is upper case, or '' when the line has none."""
+    return [((m.group(1) or m.group(3)).strip(), (m.group(2) or m.group(4) or '').upper())
+            for m in _CUE_FILE.finditer(text)]
+
+
 def track_names(text, ext):
     """The track file names a sheet's text names, as written, in sheet order.
     `ext` is the sheet's extension (.cue or .gdi)."""
     if ext == '.cue':
-        matches = _CUE_FILE.finditer(text)
-    elif ext == '.gdi':
+        return [name for name, _type in cue_files(text)]
+    if ext == '.gdi':
         matches = filter(None, (_GDI_TRACK.match(line) for line in text.splitlines()[1:]))
     else:
         return []

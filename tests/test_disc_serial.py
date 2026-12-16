@@ -266,3 +266,19 @@ def test_m3u_naming_a_disc_outside_its_folder_is_not_read(tmp_path):
     _write_iso(lib / 'disc1.iso', _iso())
     (lib / 'ok.m3u').write_text('disc1.iso\n')
     assert read_disc_ids(lib / 'ok.m3u', 'ps2') == ('SLUS-12345', '33333333')
+
+
+def test_cue_data_file_is_the_first_binary_line_not_a_leading_audio_one(tmp_path):
+    raw = b''
+    for data in _iso():
+        frame = bytearray(2352)
+        frame[1:11] = b'\xff' * 10
+        frame[15] = 2
+        frame[24:24 + SECTOR] = data
+        raw += bytes(frame)
+    (tmp_path / 'Game Data.bin').write_bytes(raw)
+    (tmp_path / 'intro.wav').write_bytes(b'RIFF')
+    cue = tmp_path / 'game.cue'
+    cue.write_text('FILE "intro.wav" WAVE\n  TRACK 01 AUDIO\n'
+                   'FILE Game Data.bin BINARY\n  TRACK 02 MODE2/2352\n    INDEX 01 00:00:00\n')
+    assert read_disc_ids(cue, 'psx') == ('SLUS-12345', None)

@@ -420,3 +420,10 @@ def test_dedup_removes_a_spare_copy(shots):
     resp = delete('a.webp')
     assert resp.get_json()['results']['deleted'] == 1
     assert not (folder / 'a.webp').exists() and (folder / 'b.webp').exists()
+
+
+def test_an_unquoted_cue_name_may_hold_spaces():
+    from services.disc_files import cue_files, track_names
+    text = 'FILE Game Name.bin BINARY\r\n  TRACK 01 MODE1/2352\r\nFILE "Quoted Two.wav" WAVE\nFILE plain.bin\n'
+    assert track_names(text, '.cue') == ['Game Name.bin', 'Quoted Two.wav', 'plain.bin']
+    assert cue_files(text) == [('Game Name.bin', 'BINARY'), ('Quoted Two.wav', 'WAVE'), ('plain.bin', '')]

@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 from typing import Callable, Optional
 
-from services.disc_files import _inside, _playlist_entries, _read, track_names
+from services.disc_files import _inside, _playlist_entries, _read, cue_files
 
 logger = logging.getLogger(__name__)
 
@@ -69,11 +69,12 @@ def _cue_reader(cue: Path) -> Optional[SectorReader]:
     # The sheet is read and its FILE line parsed by disc_files, as the ROM
     # tools do (a name that is not UTF-8 keeps its bytes and still opens).
     text = _read(str(cue))
-    names = track_names(text, '.cue') if text is not None else []
+    files = cue_files(text) if text is not None else []
     track_m = re.search(r'^\s*TRACK\s+\d+\s+MODE([12])/(\d+)', text or '', re.IGNORECASE | re.MULTILINE)
-    if not names or not track_m:
+    if not files or not track_m:
         return None
-    data = cue.parent / names[0]
+    # The data file is the first BINARY one; a sheet that types none uses the first.
+    data = cue.parent / next((n for n, kind in files if kind == 'BINARY'), files[0][0])
     # Keep to the cue's own folder and to regular files, as
     # disc_files.sheet_tracks does: a ../ or absolute name must not open
     # another file, and a named pipe would block the scan.
