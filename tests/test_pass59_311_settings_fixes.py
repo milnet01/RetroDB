@@ -332,3 +332,12 @@ def test_plain_words_on_the_emulators_page(setup_complete, monkeypatch, tmp_path
         assert gone not in html, gone
     for new in ('Program location', 'Command-line options (advanced)', '/home/you/Emulators'):
         assert new in html, new
+
+
+def test_reset_button_restores_the_scrapers_minimum_match_score(setup_complete, monkeypatch):
+    """PASS-59-590: the Settings page's Reset puts back MIN_MATCH_SCORE,
+    rendered from the constant rather than a second literal."""
+    from scraper import scraper_manager
+    monkeypatch.setattr(scraper_manager, 'MIN_MATCH_SCORE', 175)
+    page = _settings_page(monkeypatch, 'admin', '10.59.311.40')
+    assert 'scraperSettings.minimum_match_score = 175;' in page
