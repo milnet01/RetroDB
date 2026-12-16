@@ -34,7 +34,10 @@ def psn_row():
 
 def test_detail_page_ignores_times_saved_on_the_psn_game(psn_row, admin_test_client):
     client, _csrf = admin_test_client()
-    html = client.get(f'/psn-trophies/{NPWR}').get_data(as_text=True)
+    response = client.get(f'/psn-trophies/{NPWR}')
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert 'Saved Quest' in html  # the real detail page, not a redirect or error page
     assert 'Saved Quest HLTB' not in html
     for value in ('11 hrs', '22 hrs', '33 hrs'):
         assert value not in html

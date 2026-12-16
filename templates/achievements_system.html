@@ -284,23 +284,17 @@ const systemName = {{ system.name|tojson }};
 const gameCount = {{ games|length }};
 const raConfigured = {{ 'true' if ra_configured else 'false' }};
 
-// Progress tracking
-let gameProgress = new Map();
-
 {% if ra_configured %}
 // Initialize game progress tracking from pre-populated HTML
 function initializeFromHTML() {
     let gamesStarted = 0;
     
     document.querySelectorAll('.achievement-game-card').forEach(card => {
-        const gameId = card.dataset.gameId;
         const earnedEl = card.querySelector('[data-earned]');
         const totalEl = card.querySelector('[data-total]');
         
         const earned = earnedEl ? parseInt(earnedEl.textContent) || 0 : 0;
         const total = totalEl ? parseInt(totalEl.textContent) || 0 : 0;
-        
-        gameProgress.set(gameId, { earned, total, card });
         
         if (earned > 0) gamesStarted++;
     });
