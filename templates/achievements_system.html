@@ -310,57 +310,6 @@ function initializeFromHTML() {
     if (startedEl) startedEl.textContent = gamesStarted;
 }
 
-function updateGamesFromData(games) {
-    Object.entries(games).forEach(([gameId, data]) => {
-        const card = document.querySelector(`.achievement-game-card[data-game-id="${gameId}"]`);
-        if (!card) return;
-        
-        const earned = data.unlocked_count || data.earned || 0;
-        const total = data.total_count || data.total || parseInt(card.querySelector('[data-total]')?.textContent || '0');
-        const percentage = total > 0 ? Math.round((earned / total) * 100) : 0;
-        
-        // Update progress bar
-        const fill = card.querySelector('[data-progress-fill]');
-        if (fill) fill.style.width = percentage + '%';
-        
-        // Update text
-        const earnedEl = card.querySelector('[data-earned]');
-        if (earnedEl) earnedEl.textContent = formatNumber(earned);
-        
-        // Update progress status
-        let status = 'not-started';
-        if (percentage >= 100) status = 'completed';
-        else if (earned > 0) status = 'in-progress';
-        card.dataset.progress = status;
-        
-        // Store in map
-        gameProgress.set(gameId.toString(), { earned, total, card });
-    });
-}
-
-function updateSystemStats() {
-    let totalEarned = 0;
-    let totalPoints = 0;
-    let gamesStarted = 0;
-    
-    gameProgress.forEach(({ earned }) => {
-        totalEarned += earned;
-        if (earned > 0) gamesStarted++;
-    });
-    
-    const earnedEl = document.getElementById('systemEarned');
-    const startedEl = document.getElementById('systemStarted');
-    
-    if (earnedEl) earnedEl.textContent = formatNumber(totalEarned);
-    if (startedEl) startedEl.textContent = gamesStarted;
-}
-
-async function loadSyncResults() {
-    // Reload the page to get fresh data from database
-    // This ensures all stats (overall, system, games) are properly refreshed
-    window.location.reload();
-}
-
 // Format relative time for last synced
 function formatRelativeTime(dateString) {
     if (!dateString) return 'Never synced';

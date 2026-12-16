@@ -1258,7 +1258,7 @@ const PSNTrophyController = (function() {
         const cdnSrc = escapeHtml(game.icon_url || '');
         const imgFallbackAttrs = cdnSrc
             ? ' data-on-error-fallback-src="' + cdnSrc + '"'
-            : ' data-on-error-final="emoji"';
+            : '';
 
         const checkboxDisplay = bulkMode ? 'block' : 'none';
         const isSelected = selectedGames.has(game.npwr_id);

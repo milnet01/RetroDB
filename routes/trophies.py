@@ -1067,6 +1067,18 @@ def psn_trophy_detail(npwr_id):
             'main_extra': times['main_extra'],
             'completionist': times['completionist']
         }
+    elif any(psn_game.get(k) for k in ('hltb_main', 'hltb_extra', 'hltb_complete')):
+        # No linked game, or one without a playtime: show the times saved on
+        # the PSN game itself (api_psn_save_hltb) so a look-up survives a reload.
+        hltb_data = {
+            'title': psn_game.get('hltb_title'),
+            'platform': None,
+            'confidence': None,
+            'main_story': psn_game.get('hltb_main') or '--',
+            'main_extra': psn_game.get('hltb_extra') or '--',
+            'completionist': psn_game.get('hltb_complete') or '--',
+            'from_psn': True,
+        }
 
     return render_template('psn_trophy_detail.html',
                          psn_game=psn_game,
