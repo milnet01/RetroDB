@@ -138,6 +138,19 @@ function formatRatio(numerator, denominator) {
 }
 
 /**
+ * The stored playtime text for a pending HLTB match, as the save routes expect
+ * it: 'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs'. A time the search
+ * did not find is already '--' in the pending data. The server builds the same
+ * text in services/hltb_service.py playtime_text (which leaves a missing time
+ * out); services/playtime.py parses it.
+ * @param {{main_story: string, main_extra: string, completionist: string}} pending
+ * @returns {string}
+ */
+function formatHltbPlaytime(pending) {
+    return `Main: ${pending.main_story} | Main+Extras: ${pending.main_extra} | 100%: ${pending.completionist}`;
+}
+
+/**
  * Translate a UI string by its English source text.
  * @param {string} msgid - English source string (must be a literal at call
  *   sites so build_js.py / pybabel can extract it).
@@ -1219,6 +1232,7 @@ RetroDB.throttle = throttle;
 RetroDB.formatBytes = formatBytes;
 RetroDB.formatNumber = formatNumber;
 RetroDB.formatRatio = formatRatio;
+RetroDB.formatHltbPlaytime = formatHltbPlaytime;
 RetroDB.t = t;
 RetroDB.tField = tField;
 RetroDB.escapeHtml = escapeHtml;

@@ -1718,7 +1718,7 @@ const HLTBManager = {
         const pending = HLTBManager.pendingData[ctx.name];
         if (!pending) return;
 
-        const playtime = `Main: ${pending.main_story} | Main+Extras: ${pending.main_extra} | 100%: ${pending.completionist}`;
+        const playtime = formatHltbPlaytime(pending);
 
         const savePromise = ctx.customSave
             ? ctx.customSave(pending, playtime)

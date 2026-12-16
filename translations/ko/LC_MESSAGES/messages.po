@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 18:39+0200\n"
+"POT-Creation-Date: 2026-12-16 19:43+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -205,13 +205,13 @@ msgstr "시스템을 찾을 수 없거나 업적이 있는 게임이 없습니�
 #: routes/achievements.py:182 routes/achievements.py:478
 #: routes/bonus_discs.py:293 routes/cheats.py:32 routes/cheats.py:51
 #: routes/collections.py:323 routes/collections.py:592 routes/emulators.py:328
-#: routes/emulators.py:342 routes/games.py:382 routes/games.py:950
-#: routes/games.py:1072 routes/games.py:1171 routes/games.py:1321
+#: routes/emulators.py:342 routes/games.py:382 routes/games.py:945
+#: routes/games.py:1067 routes/games.py:1166 routes/games.py:1316
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
 #: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:727
 #: routes/reports.py:827 routes/trophies.py:1408 services/cheats.py:1090
-#: services/hltb_service.py:245
+#: services/hltb_service.py:292
 msgid "Game not found"
 msgstr "게임을 찾을 수 없습니다"
 
@@ -607,12 +607,12 @@ msgstr "보너스 디스크와 상위 게임은 같은 시스템에 있어야 �
 msgid "A bonus disc links to a main game, one level only"
 msgstr "보너스 디스크는 메인 게임 하나에만 연결되며, 한 단계까지만 가능합니다"
 
-#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1447
-#: routes/games.py:1495 routes/platform_import.py:361
+#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1442
+#: routes/games.py:1490 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
-#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:645
+#: routes/scraper.py:666 routes/settings.py:326 routes/settings.py:353
 #: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
 #: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
@@ -865,7 +865,7 @@ msgstr "전체 화면은 시스템별로 설정 > 에뮬레이터에서 지정�
 msgid "That value is not one of the choices."
 msgstr "해당 값은 선택 항목에 없습니다."
 
-#: routes/emulators.py:344 services/standalone_settings.py:372
+#: routes/emulators.py:344 services/standalone_settings.py:370
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr "RetroDB는 DuckStation, PCSX2, RPCS3의 게임별 설정만 관리합니다."
 
@@ -927,71 +927,71 @@ msgstr "메타데이터를 초기화하는 중 오류가 발생했습니다"
 msgid "Game not found after update"
 msgstr "업데이트 후 게임을 찾을 수 없습니다"
 
-#: routes/games.py:1076
+#: routes/games.py:1071
 msgid "No game selected."
 msgstr "선택한 게임이 없습니다."
 
-#: routes/games.py:1100
+#: routes/games.py:1095
 msgid "This metadata apply is no longer running."
 msgstr "이 메타데이터 적용은 더 이상 실행 중이 아닙니다."
 
-#: routes/games.py:1109
+#: routes/games.py:1104
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
 " still missing)"
 msgstr "%(sources)s에서 메타데이터를 적용했습니다! (%(filled)d개 필드 입력, %(missing)d개 아직 누락)"
 
-#: routes/games.py:1118
+#: routes/games.py:1113
 msgid "Failed to apply metadata."
 msgstr "메타데이터 적용에 실패했습니다."
 
-#: routes/games.py:1199 routes/games.py:1245
+#: routes/games.py:1194 routes/games.py:1240
 msgid "No fields to update"
 msgstr "업데이트할 필드가 없습니다"
 
-#: routes/games.py:1236 routes/platform_import.py:262
+#: routes/games.py:1231 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
 #: routes/trophies.py:1977 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "선택된 게임이 없습니다"
 
-#: routes/games.py:1242
+#: routes/games.py:1237
 msgid "Invalid game selection"
 msgstr "잘못된 게임 선택"
 
-#: routes/games.py:1254
+#: routes/games.py:1249
 msgid "Invalid completion status"
 msgstr "잘못된 완료 상태입니다"
 
-#: routes/games.py:1297
+#: routes/games.py:1292
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "%(field)s에는 내용을 추가할 수 없습니다"
 
-#: routes/games.py:1301 services/api_helpers.py:114
+#: routes/games.py:1296 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s은(는) 텍스트여야 합니다"
 
-#: routes/games.py:1313
+#: routes/games.py:1308
 msgid "No valid fields to update"
 msgstr "업데이트할 유효한 필드가 없습니다"
 
-#: routes/games.py:1439
+#: routes/games.py:1434
 msgid "Invalid status"
 msgstr "잘못된 상태입니다"
 
-#: routes/games.py:1483
+#: routes/games.py:1478
 msgid "Not authenticated"
 msgstr "인증되지 않았습니다"
 
-#: routes/games.py:1508
+#: routes/games.py:1503
 msgid "Filter type and value required"
 msgstr "필터 유형과 값이 필요합니다"
 
-#: routes/games.py:1521
+#: routes/games.py:1516
 msgid "Invalid filter type"
 msgstr "잘못된 필터 유형입니다"
 
@@ -1282,7 +1282,7 @@ msgstr "먼저 MAME 목록을 선택하세요."
 msgid "MAME Names is already running."
 msgstr "MAME 이름 지정이 이미 실행 중입니다."
 
-#: routes/museum.py:482 routes/scraper.py:938
+#: routes/museum.py:482 routes/scraper.py:933
 msgid "No AI provider configured"
 msgstr "설정된 AI 공급자가 없습니다"
 
@@ -1548,68 +1548,68 @@ msgstr "잘못된 스크레이퍼 설정입니다: %(reason)s"
 msgid "invalid api keys: %(reason)s"
 msgstr "잘못된 API 키입니다: %(reason)s"
 
-#: routes/scraper.py:667
+#: routes/scraper.py:662
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "%(scraper)s에 대해서는 허용량 확인이 지원되지 않습니다"
 
-#: routes/scraper.py:715
+#: routes/scraper.py:710
 msgid "No TGDB API key configured"
 msgstr "설정된 TGDB API 키가 없습니다"
 
-#: routes/scraper.py:774
+#: routes/scraper.py:769
 msgid "No ScreenScraper credentials configured"
 msgstr "설정된 ScreenScraper 자격 증명이 없습니다"
 
-#: routes/scraper.py:781
+#: routes/scraper.py:776
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper가 HTTP %(code)s 응답을 반환했습니다"
 
-#: routes/scraper.py:800
+#: routes/scraper.py:795
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "ScreenScraper에서 잘못된 JSON 응답을 받았습니다"
 
-#: routes/scraper.py:803
+#: routes/scraper.py:798
 msgid "Error parsing API response"
 msgstr "API 응답 파싱 중 오류가 발생했습니다"
 
-#: routes/scraper.py:820
+#: routes/scraper.py:815
 msgid "No RAWG API key configured"
 msgstr "설정된 RAWG API 키가 없습니다"
 
-#: routes/scraper.py:856
+#: routes/scraper.py:851
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements는 요청 제한을 공개하지 않습니다."
 
-#: routes/scraper.py:946
+#: routes/scraper.py:941
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "알 수 없는 AI 공급자: %(provider)s"
 
-#: routes/scraper.py:960 routes/scraper.py:961
+#: routes/scraper.py:955 routes/scraper.py:956
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr "%(provider)s에서 API 키를 거부했습니다. 키를 확인하고 다시 저장하세요."
 
-#: routes/scraper.py:962
+#: routes/scraper.py:957
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s에서 결제를 요구합니다: 계정에 크레딧이 없거나 결제가 꺼져 있습니다."
 
-#: routes/scraper.py:963
+#: routes/scraper.py:958
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
 " plan."
 msgstr "%(provider)s에서 사용 한도에 도달했다고 합니다. 나중에 다시 시도하거나 요금제를 확인하세요."
 
-#: routes/scraper.py:965
+#: routes/scraper.py:960
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s에서 오류 %(code)s로 응답했습니다."
 
-#: routes/scraper.py:990
+#: routes/scraper.py:985
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "연결 오류: %(error)s"
@@ -2064,33 +2064,33 @@ msgstr "치트는 플레이어, DuckStation, PCSX2, MAME에서 작동합니다."
 msgid "FinalBurn Neo's cheats are switched on in RetroArch's menu while you play."
 msgstr "FinalBurn Neo의 치트는 게임을 실행하는 중에 RetroArch 메뉴에서 켭니다."
 
-#: services/hltb_service.py:134
+#: services/hltb_service.py:137
 msgid "Unknown review filter"
 msgstr "알 수 없는 검토 필터입니다"
 
-#: services/hltb_service.py:255 services/hltb_service.py:330
+#: services/hltb_service.py:302 services/hltb_service.py:369
 msgid "HowLongToBeat is not answering. Try again later."
 msgstr "HowLongToBeat이 응답하지 않습니다. 나중에 다시 시도하세요."
 
-#: services/hltb_service.py:258
+#: services/hltb_service.py:305
 #, python-format
 msgid "No HLTB match found for \"%(title)s\""
 msgstr "\"%(title)s\"에 대한 HLTB 일치 항목을 찾을 수 없습니다"
 
-#: services/hltb_service.py:302
+#: services/hltb_service.py:341
 msgid "No search query provided"
 msgstr "제공된 검색어가 없습니다"
 
-#: services/hltb_service.py:333
+#: services/hltb_service.py:372
 #, python-format
 msgid "No HLTB match found for \"%(query)s\""
 msgstr "\"%(query)s\"에 대한 HLTB 일치 항목을 찾을 수 없습니다"
 
-#: services/hltb_service.py:349
+#: services/hltb_service.py:388
 msgid "No playtime provided"
 msgstr "제공된 플레이 시간이 없습니다"
 
-#: services/hltb_service.py:442
+#: services/hltb_service.py:464
 msgid "Pending match not found"
 msgstr "대기 중인 일치 항목을 찾을 수 없습니다"
 
@@ -5507,17 +5507,17 @@ msgstr "🛑 서버 종료"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 누락된 ROM 정리"
 
-#: services/launch_resolver.py:195
+#: services/launch_resolver.py:196
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "알 수 없는 템플릿 변수: %(name)s"
 
-#: services/launch_resolver.py:275 services/player.py:280
+#: services/launch_resolver.py:276 services/player.py:280
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "%(field)s %(value)s을(를) 해석할 수 없습니다: %(error)s"
 
-#: services/launch_resolver.py:280
+#: services/launch_resolver.py:281
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -5526,88 +5526,88 @@ msgstr ""
 "/settings/emulators에서 경로를 설정하거나(행의 편집 → 실행 파일 경로 재정의) 자동 감지를 클릭하세요. 또는 "
 "패키지 관리자로 에뮬레이터를 설치해 PATH에 있도록 하세요."
 
-#: services/launch_resolver.py:294
+#: services/launch_resolver.py:295
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "실행 파일 경로 재정의가 실행할 수 있는 프로그램이 아닙니다: %(path)s."
 
-#: services/launch_resolver.py:308
+#: services/launch_resolver.py:309
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "PATH에서 에뮬레이터 프로그램을 찾을 수 없습니다: %(name)s."
 
-#: services/launch_resolver.py:343
+#: services/launch_resolver.py:344
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "시스템 %(system)s에 설정된 에뮬레이터가 없습니다"
 
-#: services/launch_resolver.py:490
+#: services/launch_resolver.py:491
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr "%(name)s은(는) args_template에서 %(token)s의 일부가 아닌 하나의 온전한 인수여야 합니다"
 
-#: services/launch_resolver.py:495
+#: services/launch_resolver.py:496
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "args_template의 %(token)s을(를) 읽을 수 없습니다: %(error)s"
 
-#: services/launch_resolver.py:527
+#: services/launch_resolver.py:528
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "ROM 파일을 찾을 수 없습니다: %(path)s"
 
-#: services/launch_resolver.py:529
+#: services/launch_resolver.py:530
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM 경로가 파일이나 폴더가 아닙니다: %(path)s"
 
-#: services/launch_resolver.py:533
+#: services/launch_resolver.py:534
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM 경로가 설정된 스캔 폴더 밖에 있습니다: %(path)s"
 
-#: services/launch_resolver.py:537
+#: services/launch_resolver.py:538
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s을(를) 실행하지 않습니다: %(problem)s"
 
-#: services/launch_resolver.py:620
+#: services/launch_resolver.py:621
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "플레이어에 시스템 %(system)s용 코어가 없습니다"
 
-#: services/launch_resolver.py:625
+#: services/launch_resolver.py:626
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "이 컴퓨터용으로 빌드된 %(system)s 코어가 없습니다."
 
-#: services/launch_resolver.py:644 services/player.py:341
+#: services/launch_resolver.py:645 services/player.py:341
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "플레이어 설정을 쓸 수 없습니다 (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:690
+#: services/launch_resolver.py:687
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "게임 %(id)s을(를) 찾을 수 없습니다"
 
-#: services/launch_resolver.py:696
+#: services/launch_resolver.py:693
 msgid "The emulator chosen for this game no longer exists"
 msgstr "이 게임에 선택된 에뮬레이터가 더 이상 존재하지 않습니다"
 
-#: services/launch_resolver.py:698
+#: services/launch_resolver.py:695
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "에뮬레이터 %(name)s이(가) 꺼져 있습니다"
 
-#: services/launch_resolver.py:713
+#: services/launch_resolver.py:710
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
 "for it"
 msgstr "시스템 %(system)s에 RetroArch가 선택되어 있지만 RetroArch 코어가 설정되지 않았습니다"
 
-#: services/launch_resolver.py:718
+#: services/launch_resolver.py:715
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "RetroArch 코어를 찾을 수 없습니다: %(path)s"
@@ -5762,20 +5762,20 @@ msgstr "RetroDB가 이 디스크의 부트 파일을 읽을 수 없어 PCSX2의 
 msgid "Settings path outside the data folder."
 msgstr "설정 경로가 데이터 폴더 밖에 있습니다."
 
-#: services/standalone_settings.py:364 templates/game_detail.html:111
+#: services/standalone_settings.py:362 templates/game_detail.html:111
 msgid "No emulator is set up for this system."
 msgstr "이 시스템에 설정된 에뮬레이터가 없습니다."
 
-#: services/standalone_settings.py:382
+#: services/standalone_settings.py:380
 #, python-format
 msgid "Run %(name)s once so it creates its settings, then play again."
 msgstr "%(name)s을(를) 한 번 실행해 설정을 만든 다음 다시 플레이하세요."
 
-#: services/standalone_settings.py:486
+#: services/standalone_settings.py:484
 msgid "The player has no core for this system."
 msgstr "플레이어에 이 시스템용 코어가 없습니다."
 
-#: services/jobs/hltb_bulk.py:41
+#: services/jobs/hltb_bulk.py:42
 msgid ""
 "HowLongToBeat is not answering, so the lookup was stopped. Try again "
 "later."

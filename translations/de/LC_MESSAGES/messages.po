@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 18:39+0200\n"
+"POT-Creation-Date: 2026-12-16 19:43+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -213,13 +213,13 @@ msgstr "System nicht gefunden oder hat keine Spiele mit Achievements"
 #: routes/achievements.py:182 routes/achievements.py:478
 #: routes/bonus_discs.py:293 routes/cheats.py:32 routes/cheats.py:51
 #: routes/collections.py:323 routes/collections.py:592 routes/emulators.py:328
-#: routes/emulators.py:342 routes/games.py:382 routes/games.py:950
-#: routes/games.py:1072 routes/games.py:1171 routes/games.py:1321
+#: routes/emulators.py:342 routes/games.py:382 routes/games.py:945
+#: routes/games.py:1067 routes/games.py:1166 routes/games.py:1316
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
 #: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:727
 #: routes/reports.py:827 routes/trophies.py:1408 services/cheats.py:1090
-#: services/hltb_service.py:245
+#: services/hltb_service.py:292
 msgid "Game not found"
 msgstr "Spiel nicht gefunden"
 
@@ -621,12 +621,12 @@ msgstr "Bonus-Disc und Hauptspiel müssen sich im selben System befinden"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "Eine Bonus-Disc ist mit einem Hauptspiel verknüpft, nur eine Ebene"
 
-#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1447
-#: routes/games.py:1495 routes/platform_import.py:361
+#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1442
+#: routes/games.py:1490 routes/platform_import.py:361
 #: routes/platform_import.py:670 routes/platform_import.py:1062
 #: routes/scrape_logs.py:90 routes/scrape_logs.py:198 routes/scrape_logs.py:210
-#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:650
-#: routes/scraper.py:671 routes/settings.py:326 routes/settings.py:353
+#: routes/scrape_logs.py:246 routes/scraper.py:233 routes/scraper.py:645
+#: routes/scraper.py:666 routes/settings.py:326 routes/settings.py:353
 #: routes/settings.py:458 routes/settings.py:543 routes/settings.py:576
 #: routes/settings.py:619 routes/settings.py:633 routes/settings.py:662
 #: routes/steam_achievements.py:143 routes/systems.py:165 routes/systems.py:366
@@ -881,7 +881,7 @@ msgstr "Vollbild wird pro System festgelegt, unter Einstellungen > Emulatoren."
 msgid "That value is not one of the choices."
 msgstr "Dieser Wert gehört nicht zu den Auswahlmöglichkeiten."
 
-#: routes/emulators.py:344 services/standalone_settings.py:372
+#: routes/emulators.py:344 services/standalone_settings.py:370
 msgid "RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only."
 msgstr ""
 "RetroDB verwaltet spielbezogene Einstellungen nur für DuckStation, PCSX2 "
@@ -949,15 +949,15 @@ msgstr "Beim Zurücksetzen der Metadaten ist ein Fehler aufgetreten"
 msgid "Game not found after update"
 msgstr "Spiel nach der Aktualisierung nicht gefunden"
 
-#: routes/games.py:1076
+#: routes/games.py:1071
 msgid "No game selected."
 msgstr "Kein Spiel ausgewählt."
 
-#: routes/games.py:1100
+#: routes/games.py:1095
 msgid "This metadata apply is no longer running."
 msgstr "Dieser Metadaten-Vorgang läuft nicht mehr."
 
-#: routes/games.py:1109
+#: routes/games.py:1104
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
@@ -966,56 +966,56 @@ msgstr ""
 "Metadaten von %(sources)s angewendet! (%(filled)d Felder ausgefüllt, "
 "%(missing)d fehlen noch)"
 
-#: routes/games.py:1118
+#: routes/games.py:1113
 msgid "Failed to apply metadata."
 msgstr "Metadaten konnten nicht angewendet werden."
 
-#: routes/games.py:1199 routes/games.py:1245
+#: routes/games.py:1194 routes/games.py:1240
 msgid "No fields to update"
 msgstr "Keine Felder zum Aktualisieren"
 
-#: routes/games.py:1236 routes/platform_import.py:262
+#: routes/games.py:1231 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
 #: routes/trophies.py:1977 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "Keine Spiele ausgewählt"
 
-#: routes/games.py:1242
+#: routes/games.py:1237
 msgid "Invalid game selection"
 msgstr "Ungültige Spielauswahl"
 
-#: routes/games.py:1254
+#: routes/games.py:1249
 msgid "Invalid completion status"
 msgstr "Ungültiger Abschlussstatus"
 
-#: routes/games.py:1297
+#: routes/games.py:1292
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "%(field)s kann nicht ergänzt werden"
 
-#: routes/games.py:1301 services/api_helpers.py:114
+#: routes/games.py:1296 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s muss Text sein"
 
-#: routes/games.py:1313
+#: routes/games.py:1308
 msgid "No valid fields to update"
 msgstr "Keine gültigen Felder zum Aktualisieren"
 
-#: routes/games.py:1439
+#: routes/games.py:1434
 msgid "Invalid status"
 msgstr "Ungültiger Status"
 
-#: routes/games.py:1483
+#: routes/games.py:1478
 msgid "Not authenticated"
 msgstr "Nicht authentifiziert"
 
-#: routes/games.py:1508
+#: routes/games.py:1503
 msgid "Filter type and value required"
 msgstr "Filtertyp und -wert erforderlich"
 
-#: routes/games.py:1521
+#: routes/games.py:1516
 msgid "Invalid filter type"
 msgstr "Ungültiger Filtertyp"
 
@@ -1319,7 +1319,7 @@ msgstr "Wähle zuerst eine MAME-Liste aus."
 msgid "MAME Names is already running."
 msgstr "MAME Names läuft bereits."
 
-#: routes/museum.py:482 routes/scraper.py:938
+#: routes/museum.py:482 routes/scraper.py:933
 msgid "No AI provider configured"
 msgstr "Kein AI-Anbieter konfiguriert"
 
@@ -1613,60 +1613,60 @@ msgstr "ungültige Scraper-Einstellungen: %(reason)s"
 msgid "invalid api keys: %(reason)s"
 msgstr "ungültige API-Schlüssel: %(reason)s"
 
-#: routes/scraper.py:667
+#: routes/scraper.py:662
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Kontingentprüfung für %(scraper)s nicht unterstützt"
 
-#: routes/scraper.py:715
+#: routes/scraper.py:710
 msgid "No TGDB API key configured"
 msgstr "Kein TGDB-API-Schlüssel konfiguriert"
 
-#: routes/scraper.py:774
+#: routes/scraper.py:769
 msgid "No ScreenScraper credentials configured"
 msgstr "Keine ScreenScraper-Anmeldedaten konfiguriert"
 
-#: routes/scraper.py:781
+#: routes/scraper.py:776
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper antwortete mit HTTP %(code)s"
 
-#: routes/scraper.py:800
+#: routes/scraper.py:795
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "Ungültige JSON-Antwort von ScreenScraper"
 
-#: routes/scraper.py:803
+#: routes/scraper.py:798
 msgid "Error parsing API response"
 msgstr "Fehler beim Parsen der API-Antwort"
 
-#: routes/scraper.py:820
+#: routes/scraper.py:815
 msgid "No RAWG API key configured"
 msgstr "Kein RAWG-API-Schlüssel konfiguriert"
 
-#: routes/scraper.py:856
+#: routes/scraper.py:851
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements veröffentlicht keine Ratenlimits."
 
-#: routes/scraper.py:946
+#: routes/scraper.py:941
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Unbekannter AI-Anbieter: %(provider)s"
 
-#: routes/scraper.py:960 routes/scraper.py:961
+#: routes/scraper.py:955 routes/scraper.py:956
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s hat den API-Schlüssel abgelehnt. Prüfen Sie den Schlüssel "
 "und speichern Sie ihn erneut."
 
-#: routes/scraper.py:962
+#: routes/scraper.py:957
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr ""
 "%(provider)s verlangt eine Zahlung: Das Konto hat kein Guthaben oder die "
 "Abrechnung ist aus."
 
-#: routes/scraper.py:963
+#: routes/scraper.py:958
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1675,12 +1675,12 @@ msgstr ""
 "%(provider)s meldet, dass ein Nutzungslimit erreicht ist. Versuchen Sie "
 "es später erneut oder prüfen Sie Ihren Tarif."
 
-#: routes/scraper.py:965
+#: routes/scraper.py:960
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s antwortete mit Fehler %(code)s."
 
-#: routes/scraper.py:990
+#: routes/scraper.py:985
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Verbindungsfehler: %(error)s"
@@ -2162,33 +2162,33 @@ msgstr ""
 "Die Cheats von FinalBurn Neo schaltest du während des Spielens im "
 "RetroArch-Menü ein."
 
-#: services/hltb_service.py:134
+#: services/hltb_service.py:137
 msgid "Unknown review filter"
 msgstr "Unbekannter Prüffilter"
 
-#: services/hltb_service.py:255 services/hltb_service.py:330
+#: services/hltb_service.py:302 services/hltb_service.py:369
 msgid "HowLongToBeat is not answering. Try again later."
 msgstr "HowLongToBeat antwortet nicht. Versuchen Sie es später erneut."
 
-#: services/hltb_service.py:258
+#: services/hltb_service.py:305
 #, python-format
 msgid "No HLTB match found for \"%(title)s\""
 msgstr "Kein HLTB-Treffer für \"%(title)s\" gefunden"
 
-#: services/hltb_service.py:302
+#: services/hltb_service.py:341
 msgid "No search query provided"
 msgstr "Keine Suchanfrage angegeben"
 
-#: services/hltb_service.py:333
+#: services/hltb_service.py:372
 #, python-format
 msgid "No HLTB match found for \"%(query)s\""
 msgstr "Kein HLTB-Treffer für \"%(query)s\" gefunden"
 
-#: services/hltb_service.py:349
+#: services/hltb_service.py:388
 msgid "No playtime provided"
 msgstr "Keine Spielzeit angegeben"
 
-#: services/hltb_service.py:442
+#: services/hltb_service.py:464
 msgid "Pending match not found"
 msgstr "Ausstehender Treffer nicht gefunden"
 
@@ -5710,17 +5710,17 @@ msgstr "🛑 Server herunterfahren"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Fehlende ROMs bereinigen"
 
-#: services/launch_resolver.py:195
+#: services/launch_resolver.py:196
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Unbekannte Vorlagenvariable: %(name)s"
 
-#: services/launch_resolver.py:275 services/player.py:280
+#: services/launch_resolver.py:276 services/player.py:280
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "%(field)s %(value)s kann nicht gelesen werden: %(error)s"
 
-#: services/launch_resolver.py:280
+#: services/launch_resolver.py:281
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -5731,85 +5731,85 @@ msgstr ""
 "installieren Sie den Emulator mit Ihrer Paketverwaltung, damit er im PATH"
 " liegt."
 
-#: services/launch_resolver.py:294
+#: services/launch_resolver.py:295
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr "Der eigene Programmpfad ist kein ausführbares Programm: %(path)s."
 
-#: services/launch_resolver.py:308
+#: services/launch_resolver.py:309
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Emulatorprogramm nicht im PATH gefunden: %(name)s."
 
-#: services/launch_resolver.py:343
+#: services/launch_resolver.py:344
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Kein Emulator für das System %(system)s eingerichtet"
 
-#: services/launch_resolver.py:490
+#: services/launch_resolver.py:491
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s muss in args_template ein ganzes Argument sein, nicht Teil von "
 "%(token)s"
 
-#: services/launch_resolver.py:495
+#: services/launch_resolver.py:496
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "args_template bei %(token)s nicht lesbar: %(error)s"
 
-#: services/launch_resolver.py:527
+#: services/launch_resolver.py:528
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "ROM-Datei nicht gefunden: %(path)s"
 
-#: services/launch_resolver.py:529
+#: services/launch_resolver.py:530
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM-Pfad ist weder Datei noch Ordner: %(path)s"
 
-#: services/launch_resolver.py:533
+#: services/launch_resolver.py:534
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM-Pfad liegt außerhalb der eingerichteten Scan-Ordner: %(path)s"
 
-#: services/launch_resolver.py:537
+#: services/launch_resolver.py:538
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s wird nicht gestartet: %(problem)s"
 
-#: services/launch_resolver.py:620
+#: services/launch_resolver.py:621
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Der Player hat keinen Core für das System %(system)s"
 
-#: services/launch_resolver.py:625
+#: services/launch_resolver.py:626
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Für diesen Computer ist kein Core für %(system)s gebaut."
 
-#: services/launch_resolver.py:644 services/player.py:341
+#: services/launch_resolver.py:645 services/player.py:341
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr ""
 "Die Player-Einstellungen können nicht geschrieben werden (%(file)s): "
 "%(error)s"
 
-#: services/launch_resolver.py:690
+#: services/launch_resolver.py:687
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Spiel %(id)s nicht gefunden"
 
-#: services/launch_resolver.py:696
+#: services/launch_resolver.py:693
 msgid "The emulator chosen for this game no longer exists"
 msgstr "Der für dieses Spiel gewählte Emulator existiert nicht mehr"
 
-#: services/launch_resolver.py:698
+#: services/launch_resolver.py:695
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "Der Emulator %(name)s ist ausgeschaltet"
 
-#: services/launch_resolver.py:713
+#: services/launch_resolver.py:710
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -5818,7 +5818,7 @@ msgstr ""
 "Für das System %(system)s ist RetroArch gewählt, aber kein RetroArch-Core"
 " eingestellt"
 
-#: services/launch_resolver.py:718
+#: services/launch_resolver.py:715
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "RetroArch-Core nicht gefunden: %(path)s"
@@ -5987,22 +5987,22 @@ msgstr ""
 msgid "Settings path outside the data folder."
 msgstr "Einstellungspfad außerhalb des Datenordners."
 
-#: services/standalone_settings.py:364 templates/game_detail.html:111
+#: services/standalone_settings.py:362 templates/game_detail.html:111
 msgid "No emulator is set up for this system."
 msgstr "Für dieses System ist kein Emulator eingerichtet."
 
-#: services/standalone_settings.py:382
+#: services/standalone_settings.py:380
 #, python-format
 msgid "Run %(name)s once so it creates its settings, then play again."
 msgstr ""
 "Starten Sie %(name)s einmal, damit es seine Einstellungen anlegt, und "
 "spielen Sie dann erneut."
 
-#: services/standalone_settings.py:486
+#: services/standalone_settings.py:484
 msgid "The player has no core for this system."
 msgstr "Der Player hat keinen Core für dieses System."
 
-#: services/jobs/hltb_bulk.py:41
+#: services/jobs/hltb_bulk.py:42
 msgid ""
 "HowLongToBeat is not answering, so the lookup was stopped. Try again "
 "later."
