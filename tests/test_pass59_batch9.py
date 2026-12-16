@@ -183,7 +183,9 @@ def test_bulk_edit_close_releases_the_trap_only_when_open():
 def test_bulk_edit_dropdown_labels_are_translated():
     src = read_source('static/js/bulk-edit.js')
     assert 'option.textContent = opt.value;' not in src
-    assert src.count('option.textContent = tField(opt.value);') == 4
+    # One loader fills all four dropdowns (PASS-59-627).
+    assert src.count('option.textContent = tField(opt.value);') == 1
+    assert len(re.findall(r"loadDropdownOptions\('bulkEdit\w+', '\w+'\)", src)) == 4
 
 
 def test_relative_times_are_translated():
