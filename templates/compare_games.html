@@ -102,7 +102,9 @@
             {% set val1 = games[1][field] if games[1][field] is not none else '' %}
             {% set v0_str = val0|string %}
             {% set v1_str = val1|string %}
-            <tr class="{% if v0_str == v1_str and v0_str %}match{% elif v0_str != v1_str and v0_str and v1_str %}diff{% endif %}">
+            {# One state for the row and its badge: same, empty (both blank) or diff (they differ, even if one is blank). #}
+            {% set state = 'same' if (v0_str == v1_str and v0_str) else ('empty' if (not v0_str and not v1_str) else 'diff') %}
+            <tr class="{{ {'same': 'match', 'diff': 'diff'}.get(state, '') }}">
                 <td class="compare-label">{{ label }}</td>
                 <td class="compare-value">
                     {% if field == 'file_size' and val0 %}
@@ -131,9 +133,9 @@
                     {% endif %}
                 </td>
                 <td class="compare-match-indicator">
-                    {% if v0_str == v1_str and v0_str %}
+                    {% if state == 'same' %}
                         <span class="match-badge same">{{ _('Same') }}</span>
-                    {% elif not v0_str and not v1_str %}
+                    {% elif state == 'empty' %}
                         <span class="match-badge empty">—</span>
                     {% else %}
                         <span class="match-badge diff">{{ _('Diff') }}</span>
@@ -513,25 +515,6 @@
     color: var(--text-muted);
 }
 
-/* Form */
-.form-control {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: var(--primary-cyan);
-}
-
 @media (max-width: 768px) {
     .compare-selector {
         flex-direction: column;
@@ -586,9 +569,9 @@ function debounceCompareSearch() {
 }
 
 // Typing and Enter both search: only the newest search may fill the list.
-let compareSearchSeq = 0;
+const compareSearchGuard = createLatestGuard();
 async function searchForCompare() {
-    const seq = ++compareSearchSeq;
+    const isLatest = compareSearchGuard.begin();
     const q = document.getElementById('compareSearchInput').value.trim();
     const results = document.getElementById('compareSearchResults');
 
@@ -602,7 +585,7 @@ async function searchForCompare() {
     try {
         const resp = await fetch(`/api/games/find?q=${encodeURIComponent(q)}&limit=20`);
         const data = await resp.json();
-        if (seq !== compareSearchSeq) return;
+        if (!isLatest()) return;
 
         if (!data.success || !data.games || data.games.length === 0) {
             results.innerHTML = '<div class="compare-search-hint">' + {{ _('No games found.')|tojson }} + '</div>';
@@ -622,6 +605,7 @@ async function searchForCompare() {
             `;
         }).join('');
     } catch (e) {
+        if (!isLatest()) return;
         console.error('Error searching:', e);
         results.innerHTML = '<div class="compare-search-hint" style="color: var(--neon-red);">' + {{ _('Error searching games.')|tojson }} + '</div>';
     }

@@ -199,7 +199,7 @@ def test_lists_icon_picker_announces_the_choice():
     src = read_source('templates/lists.html')
     icons = re.findall(r'<button[^>]*class="list-icon-option[^>]*>', src)
     assert icons and all('aria-pressed=' in b for b in icons)
-    assert "setAttribute('aria-pressed'" in src
+    assert "markChosen('.list-icon-option'" in src  # sets aria-pressed (utils.js)
     assert src.count('markListIcon();') == 3   # new list, edit list, pick
 
 

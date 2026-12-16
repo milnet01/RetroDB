@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
+{# The priorities, once: the filter tabs, the picker and the script read this. #}
+{% set priorities = [
+    {'id': 1, 'label': _('Must Have'), 'color': 'var(--neon-red)'},
+    {'id': 2, 'label': _('High'), 'color': 'var(--neon-orange)'},
+    {'id': 3, 'label': _('Medium'), 'color': 'var(--primary-cyan)'},
+    {'id': 4, 'label': _('Low'), 'color': 'var(--text-secondary)'},
+    {'id': 5, 'label': _('Someday'), 'color': 'var(--text-muted)'},
+] %}
+{% set default_priority = 2 %}
 
 {% block title %}{{ _('Wishlist') }} - RetroDB{% endblock %}
 
@@ -24,11 +33,9 @@
 <!-- Priority Filter Tabs -->
 <div class="wishlist-filters">
     <button type="button" class="filter-tab active" aria-pressed="true" data-filter="all" data-on-click="filterWishlist" data-args='["all", "$this"]'>{{ _('All') }}</button>
-    <button type="button" class="filter-tab" aria-pressed="false" data-filter="1" data-on-click="filterWishlist" data-args='["1", "$this"]'>{{ _('Must Have') }}</button>
-    <button type="button" class="filter-tab" aria-pressed="false" data-filter="2" data-on-click="filterWishlist" data-args='["2", "$this"]'>{{ _('High') }}</button>
-    <button type="button" class="filter-tab" aria-pressed="false" data-filter="3" data-on-click="filterWishlist" data-args='["3", "$this"]'>{{ _('Medium') }}</button>
-    <button type="button" class="filter-tab" aria-pressed="false" data-filter="4" data-on-click="filterWishlist" data-args='["4", "$this"]'>{{ _('Low') }}</button>
-    <button type="button" class="filter-tab" aria-pressed="false" data-filter="5" data-on-click="filterWishlist" data-args='["5", "$this"]'>{{ _('Someday') }}</button>
+    {% for p in priorities %}
+    <button type="button" class="filter-tab" aria-pressed="false" data-filter="{{ p.id }}" data-on-click="filterWishlist" data-args='["{{ p.id }}", "$this"]'>{{ p.label }}</button>
+    {% endfor %}
 </div>
 
 <!-- Wishlist Items -->
@@ -79,21 +86,11 @@
             <div class="form-group">
                 <div class="form-label" id="wishlistPriorityLabel">{{ _('Priority') }}</div>
                 <div class="priority-picker" id="priorityPicker" role="group" aria-labelledby="wishlistPriorityLabel">
-                    <button type="button" class="priority-option" aria-pressed="false" data-priority="1" data-on-click="selectPriority" data-args='["$this"]'>
-                        <span class="priority-dot" style="background: var(--neon-red);"></span> {{ _('Must Have') }}
+                    {% for p in priorities %}
+                    <button type="button" class="priority-option{% if p.id == default_priority %} active{% endif %}" aria-pressed="{{ 'true' if p.id == default_priority else 'false' }}" data-priority="{{ p.id }}" data-on-click="selectPriority" data-args='["$this"]'>
+                        <span class="priority-dot" style="background: {{ p.color }};"></span> {{ p.label }}
                     </button>
-                    <button type="button" class="priority-option active" aria-pressed="true" data-priority="2" data-on-click="selectPriority" data-args='["$this"]'>
-                        <span class="priority-dot" style="background: var(--neon-orange);"></span> {{ _('High') }}
-                    </button>
-                    <button type="button" class="priority-option" aria-pressed="false" data-priority="3" data-on-click="selectPriority" data-args='["$this"]'>
-                        <span class="priority-dot" style="background: var(--primary-cyan);"></span> {{ _('Medium') }}
-                    </button>
-                    <button type="button" class="priority-option" aria-pressed="false" data-priority="4" data-on-click="selectPriority" data-args='["$this"]'>
-                        <span class="priority-dot" style="background: var(--text-secondary);"></span> {{ _('Low') }}
-                    </button>
-                    <button type="button" class="priority-option" aria-pressed="false" data-priority="5" data-on-click="selectPriority" data-args='["$this"]'>
-                        <span class="priority-dot" style="background: var(--text-muted);"></span> {{ _('Someday') }}
-                    </button>
+                    {% endfor %}
                 </div>
             </div>
             <div class="form-group">
@@ -179,24 +176,9 @@
     box-shadow: var(--shadow-md);
 }
 
-.wishlist-item[data-priority="1"] {
-    border-left-color: var(--neon-red);
-}
-
-.wishlist-item[data-priority="2"] {
-    border-left-color: var(--neon-orange);
-}
-
-.wishlist-item[data-priority="3"] {
-    border-left-color: var(--primary-cyan);
-}
-
-.wishlist-item[data-priority="4"] {
-    border-left-color: var(--text-secondary);
-}
-
-.wishlist-item[data-priority="5"] {
-    border-left-color: var(--text-muted);
+/* Each card sets --priority-color from the priority list. */
+.wishlist-item[data-priority] {
+    border-left-color: var(--priority-color);
 }
 
 .wishlist-priority-badge {
@@ -458,24 +440,6 @@
     margin-bottom: var(--spacing-xs);
 }
 
-.form-control {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: var(--primary-cyan);
-}
-
 @media (max-width: 768px) {
     .wishlist-item {
         flex-direction: column;
@@ -491,16 +455,15 @@
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
 let allItems = [];
-let selectedPriority = 2;
+const PRIORITIES = {{ priorities|tojson }};
+const DEFAULT_PRIORITY = {{ default_priority }};
+const SCRAPE_PENDING_STATUSES = {{ scrape_pending_statuses|tojson }};
+let selectedPriority = DEFAULT_PRIORITY;
 let activeFilter = 'all';
 let systemsList = []; // Populated from /api/systems — maps system_name -> id
 let pollTimer = null;
 
-const PRIORITY_LABELS = { 1: {{ _('Must Have')|tojson }}, 2: {{ _('High')|tojson }}, 3: {{ _('Medium')|tojson }}, 4: {{ _('Low')|tojson }}, 5: {{ _('Someday')|tojson }} };
-const PRIORITY_COLORS = {
-    1: 'var(--neon-red)', 2: 'var(--neon-orange)', 3: 'var(--primary-cyan)',
-    4: 'var(--text-secondary)', 5: 'var(--text-muted)'
-};
+const PRIORITY_BY_ID = Object.fromEntries(PRIORITIES.map(p => [p.id, p]));
 
 const SCRAPE_STATUS_LABELS = {
     unscraped: {{ _('Unscraped')|tojson }},
@@ -540,10 +503,7 @@ async function loadSystems() {
 let loadWishlistShown = false;
 function loadWishlistFailed(message) {
     if (loadWishlistShown) return;
-    showNotification(message || {{ _('Could not load your wishlist.')|tojson }}, 'error');
-    const grid = document.getElementById('wishlistGrid');
-    grid.style.display = '';
-    grid.innerHTML = '<div class="text-muted">' + escapeHtml({{ _('Could not load your wishlist.')|tojson }}) + '</div>';
+    showLoadFailure('wishlistGrid', message, {{ _('Could not load your wishlist.')|tojson }});
 }
 
 async function loadWishlist() {
@@ -552,7 +512,8 @@ async function loadWishlist() {
         const data = await resp.json();
         if (data.success) {
             const items = data.items || [];
-            // The poll repeats every 3 s while a scrape runs; most replies match
+            // The poll repeats every 3 s while a scrape runs; most replies are the same
+            // list, so only a changed one is drawn again.
             const same = loadWishlistShown && JSON.stringify(items) === JSON.stringify(allItems);
             allItems = items;
             loadWishlistShown = true;
@@ -608,9 +569,10 @@ function renderWishlist() {
 }
 
 function renderWishlistCard(item) {
-    const p = item.priority || 2;
-    const label = PRIORITY_LABELS[p] || PRIORITY_LABELS[3];
-    const color = PRIORITY_COLORS[p] || 'var(--primary-cyan)';
+    // An unset or unknown priority shows as the default one, label and colour alike.
+    const p = PRIORITY_BY_ID[item.priority] ? item.priority : DEFAULT_PRIORITY;
+    const label = PRIORITY_BY_ID[p].label;
+    const color = PRIORITY_BY_ID[p].color;
     const date = item.added_at ? formatDate(item.added_at) : '';
 
     // Prefer the scraper-linked system name over the free-text one
@@ -637,7 +599,7 @@ function renderWishlistCard(item) {
     const rescrapeIcon = status === 'scraping' ? '&#8987;' : '&#128270;';
 
     return `
-        <div class="wishlist-item" data-priority="${p}" data-id="${item.id}">
+        <div class="wishlist-item" data-priority="${p}" data-id="${item.id}" style="--priority-color: ${color};">
             <div class="wishlist-priority-badge" style="background: color-mix(in srgb, ${color} 12%, transparent); color: ${color}; border: 1px solid color-mix(in srgb, ${color} 25%, transparent);">
                 <span class="priority-dot" style="background: ${color};"></span>
                 ${label}
@@ -667,22 +629,12 @@ function updateScrapeAllBtn() {
     const btn = document.getElementById('wishlistScrapeAllBtn');
     if (!btn) return;
     const pending = allItems.filter(i =>
-        !i.scrape_status || ['unscraped', 'failed', 'no_match'].includes(i.scrape_status)
+        !i.scrape_status || SCRAPE_PENDING_STATUSES.includes(i.scrape_status)
     ).length;
     btn.disabled = pending === 0;
     btn.innerHTML = pending > 0
         ? '<span class="btn-icon">&#128270;</span> ' + {{ _('Scrape All ({n})')|tojson }}.replace('{n}', pending)
         : '<span class="btn-icon">&#128270;</span> ' + {{ _('Scrape All')|tojson }};
-}
-
-// Marks the one chosen button of a set, for sight (.active) and for screen
-// readers (aria-pressed), which a class alone does not reach (B10a#7).
-function markChosen(selector, isChosen) {
-    document.querySelectorAll(selector).forEach(b => {
-        const chosen = isChosen(b);
-        b.classList.toggle('active', chosen);
-        b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
-    });
 }
 
 function filterWishlist(filter, btn) {
@@ -691,12 +643,8 @@ function filterWishlist(filter, btn) {
     renderWishlist();
 }
 
-function _wishlistTrapTrigger() {
-    return document.activeElement;
-}
-
 function openAddWishlistModal() {
-    const trigger = _wishlistTrapTrigger();
+    const trigger = document.activeElement;
     document.getElementById('wishlistModalTitle').textContent = {{ _('Add to Wishlist')|tojson }};
     document.getElementById('wishlistSaveBtn').textContent = {{ _('Add to Wishlist')|tojson }};
     document.getElementById('wishlistEditId').value = '';
@@ -706,8 +654,8 @@ function openAddWishlistModal() {
     document.getElementById('wishlistNotesInput').value = '';
     document.getElementById('wishlistScrapeCheckbox').checked = true;
     document.getElementById('wishlistScrapeCheckRow').style.display = '';
-    selectedPriority = 2;
-    markChosen('.priority-option', o => o.dataset.priority === '2');
+    selectedPriority = DEFAULT_PRIORITY;
+    markChosen('.priority-option', o => o.dataset.priority === String(DEFAULT_PRIORITY));
     const modal = document.getElementById('wishlistModal');
     modal.classList.add('active');
     document.getElementById('wishlistTitleInput').focus();
@@ -717,7 +665,7 @@ function openAddWishlistModal() {
 }
 
 function openEditWishlistModal(itemId) {
-    const trigger = _wishlistTrapTrigger();
+    const trigger = document.activeElement;
     const item = allItems.find(i => i.id === itemId);
     if (!item) return;
 
@@ -729,7 +677,7 @@ function openEditWishlistModal(itemId) {
     document.getElementById('wishlistSystemIdInput').value = item.system_id || '';
     document.getElementById('wishlistNotesInput').value = item.notes || '';
     document.getElementById('wishlistScrapeCheckRow').style.display = 'none';
-    selectedPriority = item.priority || 2;
+    selectedPriority = item.priority || DEFAULT_PRIORITY;
     markChosen('.priority-option', o => o.dataset.priority === String(selectedPriority));
     const modal = document.getElementById('wishlistModal');
     modal.classList.add('active');
@@ -766,9 +714,6 @@ async function saveWishlistItem() {
         return;
     }
 
-    const saveBtn = document.getElementById('wishlistSaveBtn');
-    saveBtn.disabled = true;
-
     const editId = document.getElementById('wishlistEditId').value;
     const systemName = document.getElementById('wishlistSystemInput').value.trim();
     const systemId = resolveSystemId(systemName);
@@ -783,7 +728,8 @@ async function saveWishlistItem() {
     };
     if (scrapeOnAdd) payload.scrape = true;
 
-    try {
+    // One request at a time: a double click made two items (PASS-59-283).
+    await saveOnce(document.getElementById('wishlistSaveBtn'), async () => {
         let resp;
         if (editId) {
             resp = await fetch(`/api/wishlist/${editId}`, {
@@ -810,12 +756,7 @@ async function saveWishlistItem() {
         } else {
             showNotification(data.error || {{ _('Failed to save.')|tojson }}, 'error');
         }
-    } catch (e) {
-        console.error('Error saving wishlist item:', e);
-        showNotification({{ _('Error saving wishlist item.')|tojson }}, 'error');
-    } finally {
-        saveBtn.disabled = false;
-    }
+    }, {{ _('Error saving wishlist item.')|tojson }});
 }
 
 async function scrapeWishlistItem(itemId) {

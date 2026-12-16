@@ -323,25 +323,6 @@
     pointer-events: none;
 }
 
-/* Form Styles */
-.form-control {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: var(--primary-cyan);
-}
-
 @media (max-width: 768px) {
     .page-actions {
         flex-wrap: wrap;
@@ -382,13 +363,13 @@ function debounceGameSearch() {
     gameSearchTimeout = setTimeout(searchGamesForList, 300);
 }
 
-// Each search's number: a slower, older reply never overwrites a newer one (L30-C01).
-let listSearchSeq = 0;
+// A slower, older reply never overwrites a newer one (L30-C01).
+const listSearchGuard = createLatestGuard();
 
 async function searchGamesForList() {
     const query = document.getElementById('addGameSearchInput').value.trim();
     const results = document.getElementById('addGameResults');
-    const seq = ++listSearchSeq;
+    const isLatest = listSearchGuard.begin();
 
     if (query.length < 2) {
         results.innerHTML = '<div class="add-game-hint">' + {{ _('Type at least 2 characters to search.')|tojson }} + '</div>';
@@ -400,7 +381,7 @@ async function searchGamesForList() {
     try {
         const resp = await fetch(`/api/games/find?q=${encodeURIComponent(query)}&limit=20`);
         const data = await resp.json();
-        if (seq !== listSearchSeq) return;
+        if (!isLatest()) return;
 
         if (!data.success || !data.games || data.games.length === 0) {
             results.innerHTML = '<div class="add-game-hint">' + {{ _('No games found matching your search.')|tojson }} + '</div>';
@@ -427,7 +408,7 @@ async function searchGamesForList() {
             `;
         }).join('');
     } catch (e) {
-        if (seq !== listSearchSeq) return;
+        if (!isLatest()) return;
         console.error('Error searching games:', e);
         results.innerHTML = '<div class="add-game-hint" style="color: var(--neon-red);">' + {{ _('Error searching games.')|tojson }} + '</div>';
     }

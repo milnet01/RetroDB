@@ -275,24 +275,6 @@
     margin-bottom: var(--spacing-xs);
 }
 
-.form-control {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: var(--primary-cyan);
-}
-
 @media (max-width: 768px) {
     .lists-grid {
         grid-template-columns: 1fr;
@@ -313,10 +295,7 @@ document.addEventListener('DOMContentLoaded', loadLists);
 let loadListsShown = false;
 function loadListsFailed(message) {
     if (loadListsShown) return;
-    showNotification(message || {{ _('Could not load your lists.')|tojson }}, 'error');
-    const grid = document.getElementById('listsGrid');
-    grid.style.display = '';
-    grid.innerHTML = '<div class="text-muted">' + escapeHtml({{ _('Could not load your lists.')|tojson }}) + '</div>';
+    showLoadFailure('listsGrid', message, {{ _('Could not load your lists.')|tojson }});
 }
 
 async function loadLists() {
@@ -422,14 +401,8 @@ function closeListModal() {
     if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
 }
 
-// The chosen icon is marked for sight (active) and for screen readers
-// (aria-pressed), which a class alone does not reach.
 function markListIcon() {
-    document.querySelectorAll('.list-icon-option').forEach(o => {
-        const chosen = o.dataset.icon === selectedListIcon;
-        o.classList.toggle('active', chosen);
-        o.setAttribute('aria-pressed', chosen ? 'true' : 'false');
-    });
+    markChosen('.list-icon-option', o => o.dataset.icon === selectedListIcon);
 }
 
 function selectListIcon(el) {
@@ -452,10 +425,7 @@ async function saveList() {
     };
 
     // One request at a time: a double click made two lists (PASS-59-283).
-    const saveBtn = document.getElementById('listSaveBtn');
-    if (saveBtn.disabled) return;
-    saveBtn.disabled = true;
-    try {
+    await saveOnce(document.getElementById('listSaveBtn'), async () => {
         let resp;
         if (editId) {
             resp = await fetch(`/api/lists/${editId}`, {
@@ -479,12 +449,7 @@ async function saveList() {
         } else {
             showNotification(data.error || {{ _('Failed to save list.')|tojson }}, 'error');
         }
-    } catch (e) {
-        console.error('Error saving list:', e);
-        showNotification({{ _('Error saving list.')|tojson }}, 'error');
-    } finally {
-        saveBtn.disabled = false;
-    }
+    }, {{ _('Error saving list.')|tojson }});
 }
 
 function confirmDeleteList(listId, listName) {

@@ -8,6 +8,25 @@
     overflow-wrap: anywhere;
 }
 
+/* Shared by the collection pages (tags, lists, list detail, wishlist, compare). */
+.form-control {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--bg-darker);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color var(--transition-fast);
+    box-sizing: border-box;
+}
+
+.form-control:focus {
+    border-color: var(--primary-cyan);
+}
+
 /* =============================================================================
    TEXT INPUTS
    ============================================================================= */

@@ -31,6 +31,14 @@ from services.database import query, execute, get_db
 
 logger = logging.getLogger(__name__)
 
+# Statuses that "scrape all" picks up, besides a missing status. The wishlist
+# page gets this tuple too, so its Scrape All count cannot drift from the job.
+SCRAPE_PENDING_STATUSES = ('unscraped', 'failed', 'no_match')
+SCRAPE_PENDING_SQL = (
+    "(scrape_status IS NULL OR scrape_status IN ("
+    + ", ".join("'%s'" % s for s in SCRAPE_PENDING_STATUSES) + "))"
+)
+
 
 # Columns the wishlist scraper writes into. Must match services/database_init.py
 # wishlist_columns. Kept as a whitelist so the UPDATE statement below can't be
@@ -415,17 +423,15 @@ def scrape_unscraped_items(owner_id=None):
             by admin "scrape all" calls.
     """
     if owner_id is None:
-        items = query("""
+        items = query(f"""
             SELECT id FROM wishlist
-            WHERE scrape_status IS NULL
-               OR scrape_status IN ('unscraped', 'failed', 'no_match')
+            WHERE {SCRAPE_PENDING_SQL}
             ORDER BY added_at DESC
         """)
     else:
-        items = query("""
+        items = query(f"""
             SELECT id FROM wishlist
-            WHERE (scrape_status IS NULL
-                   OR scrape_status IN ('unscraped', 'failed', 'no_match'))
+            WHERE {SCRAPE_PENDING_SQL}
               AND owner_id = ?
             ORDER BY added_at DESC
         """, (owner_id,))

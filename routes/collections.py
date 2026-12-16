@@ -21,6 +21,7 @@ from services.game_query import listed_sql
 from services.media_cleanup import delete_unshared_media
 from services.auth import login_required, permission_required, has_permission
 from services.api_helpers import handle_api_errors, success, error
+from services.wishlist_scraper import SCRAPE_PENDING_SQL, SCRAPE_PENDING_STATUSES
 
 logger = logging.getLogger(__name__)
 
@@ -102,7 +103,8 @@ def tags_page():
         GROUP BY t.id
         ORDER BY t.name COLLATE NOCASE
     """, owner_params)
-    return render_template('tags.html', tags=tags)
+    return render_template('tags.html', tags=tags,
+                           default_tag_colour=DEFAULT_TAG_COLOUR)
 
 
 @bp.route('/lists')
@@ -162,7 +164,8 @@ def wishlist_page():
         WHERE {owner_sql}
         ORDER BY w.priority ASC, w.added_at DESC
     """, owner_params)
-    return render_template('wishlist.html', items=items)
+    return render_template('wishlist.html', items=items,
+                           scrape_pending_statuses=list(SCRAPE_PENDING_STATUSES))
 
 
 # =============================================================================
@@ -861,8 +864,7 @@ def api_scrape_all_wishlist():
     owner_sql, owner_params = _owner_clause()
     unscraped_count = query(f"""
         SELECT COUNT(*) AS c FROM wishlist
-        WHERE (scrape_status IS NULL
-               OR scrape_status IN ('unscraped', 'failed', 'no_match'))
+        WHERE {SCRAPE_PENDING_SQL}
           AND {owner_sql}
     """, owner_params, one=True)['c']
 

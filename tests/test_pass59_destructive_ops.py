@@ -304,8 +304,8 @@ class TestBulkEditHasNoSecondFieldList:
         server = read_source('routes/games.py')
         listed = re.search(r"appendable_fields = \[(.*?)\]", server, re.S).group(1)
         allowed = set(re.findall(r"'([a-z_]+)'", listed))
-        rendered = set(re.findall(
-            r"class=\"bulk-append-toggle\" data-field=\"([a-z_]+)\"", modal))
+        # Each switch is one append_toggle('field', ...) call (L30-F13).
+        rendered = set(re.findall(r"\{\{ append_toggle\('([a-z_]+)'", modal))
         assert rendered, "no append toggles found -- selector drifted"
         assert rendered <= allowed, (
             f"modal offers Append for fields the server will not append: "

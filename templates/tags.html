@@ -51,7 +51,7 @@
             <div class="form-group" style="margin-top: var(--spacing-md);">
                 <div class="form-label" id="tagColorLabel">{{ _('Tag Color') }}</div>
                 <div class="tag-color-picker" id="tagColorPicker" role="group" aria-labelledby="tagColorLabel">
-                    <button type="button" class="tag-color-swatch active" data-color="#4cc9f0" style="background: #4cc9f0;" data-on-click="selectTagColor" data-args='["$this"]' title="{{ _('Cyan') }}" aria-label="{{ _('Cyan') }}" aria-pressed="true"></button>
+                    <button type="button" class="tag-color-swatch active" data-color="{{ default_tag_colour }}" style="background: {{ default_tag_colour }};" data-on-click="selectTagColor" data-args='["$this"]' title="{{ _('Cyan') }}" aria-label="{{ _('Cyan') }}" aria-pressed="true"></button>
                     <button type="button" class="tag-color-swatch" data-color="#f72585" style="background: #f72585;" data-on-click="selectTagColor" data-args='["$this"]' title="{{ _('Magenta') }}" aria-label="{{ _('Magenta') }}" aria-pressed="false"></button>
                     <button type="button" class="tag-color-swatch" data-color="#22c55e" style="background: #22c55e;" data-on-click="selectTagColor" data-args='["$this"]' title="{{ _('Green') }}" aria-label="{{ _('Green') }}" aria-pressed="false"></button>
                     <button type="button" class="tag-color-swatch" data-color="#ef4444" style="background: #ef4444;" data-on-click="selectTagColor" data-args='["$this"]' title="{{ _('Red') }}" aria-label="{{ _('Red') }}" aria-pressed="false"></button>
@@ -345,24 +345,6 @@
     margin-bottom: var(--spacing-xs);
 }
 
-.form-control {
-    width: 100%;
-    padding: var(--spacing-sm) var(--spacing-md);
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color var(--transition-fast);
-    box-sizing: border-box;
-}
-
-.form-control:focus {
-    border-color: var(--primary-cyan);
-}
-
 @media (max-width: 768px) {
     .tags-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -383,7 +365,8 @@
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
 let allTags = [];
-let selectedTagColor = '#4cc9f0';
+const DEFAULT_TAG_COLOUR = {{ default_tag_colour|tojson }};
+let selectedTagColor = DEFAULT_TAG_COLOUR;
 let expandedTagId = null;
 
 document.addEventListener('DOMContentLoaded', loadTags);
@@ -393,10 +376,7 @@ document.addEventListener('DOMContentLoaded', loadTags);
 let loadTagsShown = false;
 function loadTagsFailed(message) {
     if (loadTagsShown) return;
-    showNotification(message || {{ _('Could not load your tags.')|tojson }}, 'error');
-    const grid = document.getElementById('tagsGrid');
-    grid.style.display = '';
-    grid.innerHTML = '<div class="text-muted">' + escapeHtml({{ _('Could not load your tags.')|tojson }}) + '</div>';
+    showLoadFailure('tagsGrid', message, {{ _('Could not load your tags.')|tojson }});
 }
 
 async function loadTags() {
@@ -435,7 +415,7 @@ function renderTags() {
     grid.innerHTML = allTags.map(tag => `
         <div class="tag-card" data-on-click="toggleTagGames" data-args="${actionArgs(tag.id)}" data-tag-id="${tag.id}">
             <div class="tag-card-top">
-                <button type="button" class="tag-pill" aria-controls="tagGamesPanel" style="background: ${escapeHtml(tag.color || '#4cc9f0')}; color: ${tagTextColor(tag.color || '#4cc9f0')};">${escapeHtml(tag.name)}</button>
+                <button type="button" class="tag-pill" aria-controls="tagGamesPanel" style="background: ${escapeHtml(tag.color || DEFAULT_TAG_COLOUR)}; color: ${tagTextColor(tag.color || DEFAULT_TAG_COLOUR)};">${escapeHtml(tag.name)}</button>
                 <div class="tag-card-actions" data-on-click data-stop>
                     <button type="button" class="tag-action-btn" data-on-click="openEditTagModal" data-args="${actionArgs(tag.id)}" title="${escapeHtml({{ _('Edit tag')|tojson }})}" aria-label="${escapeHtml({{ _('Edit tag')|tojson }})}">&#9998;</button>
                     <button type="button" class="tag-action-btn danger" data-name="${escapeHtml(tag.name)}" data-on-click="confirmDeleteTag" data-args="${actionArgs(tag.id, '$this.dataset.name')}" title="${escapeHtml({{ _('Delete tag')|tojson }})}" aria-label="${escapeHtml({{ _('Delete tag')|tojson }})}">&#10005;</button>
@@ -465,11 +445,8 @@ function openCreateTagModal() {
     document.getElementById('tagSaveBtn').textContent = {{ _('Create Tag')|tojson }};
     document.getElementById('tagEditId').value = '';
     document.getElementById('tagNameInput').value = '';
-    selectedTagColor = '#4cc9f0';
-    document.querySelectorAll('.tag-color-swatch').forEach(s => {
-        s.classList.toggle('active', s.dataset.color === selectedTagColor);
-        s.setAttribute('aria-pressed', String(s.dataset.color === selectedTagColor));
-    });
+    selectedTagColor = DEFAULT_TAG_COLOUR;
+    markTagColour();
     const modal = document.getElementById('tagModal');
     modal.classList.add('active');
     document.getElementById('tagNameInput').focus();
@@ -487,11 +464,8 @@ function openEditTagModal(tagId) {
     document.getElementById('tagSaveBtn').textContent = {{ _('Save Changes')|tojson }};
     document.getElementById('tagEditId').value = tag.id;
     document.getElementById('tagNameInput').value = tag.name;
-    selectedTagColor = tag.color || '#4cc9f0';
-    document.querySelectorAll('.tag-color-swatch').forEach(s => {
-        s.classList.toggle('active', s.dataset.color === selectedTagColor);
-        s.setAttribute('aria-pressed', String(s.dataset.color === selectedTagColor));
-    });
+    selectedTagColor = tag.color || DEFAULT_TAG_COLOUR;
+    markTagColour();
     const modal = document.getElementById('tagModal');
     modal.classList.add('active');
     document.getElementById('tagNameInput').focus();
@@ -507,12 +481,12 @@ function closeTagModal() {
 
 function selectTagColor(el) {
     selectedTagColor = el.dataset.color;
-    document.querySelectorAll('.tag-color-swatch').forEach(s => {
-        s.classList.remove('active');
-        s.setAttribute('aria-pressed', 'false');
-    });
-    el.classList.add('active');
-    el.setAttribute('aria-pressed', 'true');
+    markTagColour();
+}
+
+// The swatch of the chosen colour is the one marked.
+function markTagColour() {
+    markChosen('.tag-color-swatch', s => s.dataset.color === selectedTagColor);
 }
 
 async function saveTag() {
@@ -526,10 +500,7 @@ async function saveTag() {
     const payload = { name: name, color: selectedTagColor };
 
     // One request at a time: a double click made two tags (PASS-59-283).
-    const saveBtn = document.getElementById('tagSaveBtn');
-    if (saveBtn.disabled) return;
-    saveBtn.disabled = true;
-    try {
+    await saveOnce(document.getElementById('tagSaveBtn'), async () => {
         let resp;
         if (editId) {
             resp = await fetch(`/api/tags/${editId}`, {
@@ -553,12 +524,7 @@ async function saveTag() {
         } else {
             showNotification(data.error || {{ _('Failed to save tag.')|tojson }}, 'error');
         }
-    } catch (e) {
-        console.error('Error saving tag:', e);
-        showNotification({{ _('Error saving tag.')|tojson }}, 'error');
-    } finally {
-        saveBtn.disabled = false;
-    }
+    }, {{ _('Error saving tag.')|tojson }});
 }
 
 function confirmDeleteTag(tagId, tagName) {
@@ -598,7 +564,7 @@ async function toggleTagGames(tagId) {
     const tag = allTags.find(t => t.id === tagId);
     if (!tag) return;
 
-    document.getElementById('tagGamesPill').style.background = tag.color || '#4cc9f0';
+    document.getElementById('tagGamesPill').style.background = tag.color || DEFAULT_TAG_COLOUR;
     document.getElementById('tagGamesName').textContent = tag.name;
     document.getElementById('tagGamesCount').textContent = ((tag.game_count || 0) === 1 ? {{ _('1 game')|tojson }} : {{ _('{count} games')|tojson }}.replace('{count}', formatNumber(tag.game_count || 0)));
 
@@ -640,6 +606,5 @@ function closeTagGamesPanel() {
     document.getElementById('tagGamesPanel').style.display = 'none';
 }
 
-// Escape HTML helper
 </script>
 {% endblock %}

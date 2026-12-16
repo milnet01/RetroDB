@@ -12,6 +12,63 @@ window.RetroDB = window.RetroDB || {};
 // =============================================================================
 
 /**
+ * Newest-search-wins guard. begin() numbers a search and returns a function
+ * that says whether that search is still the newest; a slower, older reply
+ * checks it and drops itself (the two game-search boxes use this).
+ */
+function createLatestGuard() {
+    let newest = 0;
+    return {
+        begin() {
+            const mine = ++newest;
+            return () => mine === newest;
+        }
+    };
+}
+
+/**
+ * A failed first load of a collection page (tags, lists, wishlist): a toast
+ * and a line in the grid. The caller skips this when the page already shows
+ * its items, so a failed reload keeps them.
+ */
+function showLoadFailure(gridId, apiMessage, fallbackText) {
+    showNotification(apiMessage || fallbackText, 'error');
+    const grid = document.getElementById(gridId);
+    grid.style.display = '';
+    grid.innerHTML = '<div class="text-muted">' + escapeHtml(fallbackText) + '</div>';
+}
+
+/**
+ * One save at a time: a second click while the button is disabled does
+ * nothing, so a double click cannot make two rows. Runs work(), turns an
+ * error into a toast with errorText, and re-enables the button.
+ */
+async function saveOnce(btn, work, errorText) {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+        await work();
+    } catch (e) {
+        console.error(errorText, e);
+        showNotification(errorText, 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+/**
+ * Marks the one chosen button of a set, for sight (.active) and for screen
+ * readers (aria-pressed), which a class alone does not reach.
+ */
+function markChosen(selector, isChosen) {
+    document.querySelectorAll(selector).forEach(b => {
+        const chosen = isChosen(b);
+        b.classList.toggle('active', chosen);
+        b.setAttribute('aria-pressed', chosen ? 'true' : 'false');
+    });
+}
+
+/**
  * Debounce function to limit execution rate
  * @param {Function} func - Function to debounce
  * @param {number} wait - Wait time in milliseconds
@@ -1300,6 +1357,10 @@ RetroDB.safeParseJSON = safeParseJSON;
 RetroDB.scrollMotion = scrollMotion;
 RetroDB.failMessage = failMessage;
 RetroDB.createJobPoller = createJobPoller;
+RetroDB.createLatestGuard = createLatestGuard;
+RetroDB.showLoadFailure = showLoadFailure;
+RetroDB.saveOnce = saveOnce;
+RetroDB.markChosen = markChosen;
 RetroDB.copyToClipboard = copyToClipboard;
 RetroDB.Storage = Storage;
 RetroDB.API = API;
@@ -1325,6 +1386,10 @@ window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
 window.failMessage = failMessage;
 window.createJobPoller = createJobPoller;
+window.createLatestGuard = createLatestGuard;
+window.showLoadFailure = showLoadFailure;
+window.saveOnce = saveOnce;
+window.markChosen = markChosen;
 window.actionArgs = actionArgs;
 window.safeParseJSON = safeParseJSON;
 window.copyToClipboard = copyToClipboard;

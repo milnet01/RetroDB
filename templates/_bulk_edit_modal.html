@@ -1,3 +1,15 @@
+{% from "_macros/rating_options.html" import esrb_options, pegi_options %}
+{# The Replace / Append switch under a multi-value field. #}
+{% macro append_toggle(field, label) %}
+<div class="bulk-edit-mode-toggle">
+    <span class="text-muted bulk-edit-mode-label">{{ _('Replace') }}</span>
+    <label class="toggle-switch bulk-edit-mode-switch">
+        <input type="checkbox" class="bulk-append-toggle" data-field="{{ field }}" aria-label="{{ label }}: {{ _('Append') }}">
+        <span class="toggle-slider"></span>
+    </label>
+    <span class="text-muted bulk-edit-mode-label">{{ _('Append') }}</span>
+</div>
+{% endmacro %}
 <!-- Bulk Edit Modal - Shared Component -->
 <!-- Usage: include '_bulk_edit_modal.html' in your template -->
 
@@ -38,42 +50,21 @@
                         <option value="">{{ _("-- Don't change --") }}</option>
                         <!-- Populated dynamically -->
                     </select>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="genre" aria-label="{{ _('Genre') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('genre', _('Genre')) }}
                 </div>
 
                 <!-- Publisher (append toggle) -->
                 <div class="edit-field">
                     <label for="bulkEditPublisher">{{ _('Publisher') }}</label>
                     <input type="text" id="bulkEditPublisher" class="form-input" data-field="publisher" placeholder='{{ _("Don't change") }}'>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="publisher" aria-label="{{ _('Publisher') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('publisher', _('Publisher')) }}
                 </div>
 
                 <!-- Developer (append toggle) -->
                 <div class="edit-field">
                     <label for="bulkEditDeveloper">{{ _('Developer') }}</label>
                     <input type="text" id="bulkEditDeveloper" class="form-input" data-field="developer" placeholder='{{ _("Don't change") }}'>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="developer" aria-label="{{ _('Developer') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('developer', _('Developer')) }}
                 </div>
 
                 <!-- ESRB Rating -->
@@ -81,13 +72,7 @@
                     <label for="bulkEditEsrb">{{ _('ESRB Rating') }}</label>
                     <select id="bulkEditEsrb" class="form-select" data-field="esrb_rating">
                         <option value="">{{ _("-- Don't change --") }}</option>
-                        <option value="EC">{{ _('EC - Early Childhood') }}</option>
-                        <option value="E">{{ _('E - Everyone') }}</option>
-                        <option value="E10+">{{ _('E10+ - Everyone 10+') }}</option>
-                        <option value="T">{{ _('T - Teen') }}</option>
-                        <option value="M">{{ _('M - Mature') }}</option>
-                        <option value="AO">{{ _('AO - Adults Only') }}</option>
-                        <option value="RP">{{ _('RP - Rating Pending') }}</option>
+                        {{ esrb_options() }}
                     </select>
                 </div>
 
@@ -96,11 +81,7 @@
                     <label for="bulkEditPegi">{{ _('PEGI Rating') }}</label>
                     <select id="bulkEditPegi" class="form-select" data-field="pegi_rating">
                         <option value="">{{ _("-- Don't change --") }}</option>
-                        <option value="PEGI 3">{{ _('PEGI 3') }}</option>
-                        <option value="PEGI 7">{{ _('PEGI 7') }}</option>
-                        <option value="PEGI 12">{{ _('PEGI 12') }}</option>
-                        <option value="PEGI 16">{{ _('PEGI 16') }}</option>
-                        <option value="PEGI 18">{{ _('PEGI 18') }}</option>
+                        {{ pegi_options() }}
                     </select>
                 </div>
 
@@ -123,14 +104,7 @@
                         <option value="">{{ _("-- Don't change --") }}</option>
                         <!-- Populated dynamically -->
                     </select>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="game_structure" aria-label="{{ _('Game Structure') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('game_structure', _('Game Structure')) }}
                 </div>
 
                 <!-- Perspective (dropdown + append toggle) -->
@@ -139,14 +113,7 @@
                     <select id="bulkEditPerspective" class="form-select" data-field="perspective">
                         <option value="">{{ _("-- Don't change --") }}</option>
                     </select>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="perspective" aria-label="{{ _('Perspective') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('perspective', _('Perspective')) }}
                 </div>
 
                 <!-- Dimension (dropdown + append toggle) -->
@@ -155,14 +122,7 @@
                     <select id="bulkEditDimension" class="form-select" data-field="dimension">
                         <option value="">{{ _("-- Don't change --") }}</option>
                     </select>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="dimension" aria-label="{{ _('Dimension') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('dimension', _('Dimension')) }}
                 </div>
 
                 <!-- Campaign -->
@@ -179,14 +139,7 @@
                 <div class="edit-field">
                     <label for="bulkEditFranchise">{{ _('Franchise') }}</label>
                     <input type="text" id="bulkEditFranchise" class="form-input" data-field="franchise" placeholder='{{ _("Don't change") }}'>
-                    <div class="bulk-edit-mode-toggle" style="margin-top: var(--spacing-xs); display: flex; align-items: center; gap: var(--spacing-xs);">
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Replace') }}</span>
-                        <label class="toggle-switch" style="transform: scale(0.75);">
-                            <input type="checkbox" class="bulk-append-toggle" data-field="franchise" aria-label="{{ _('Franchise') }}: {{ _('Append') }}">
-                            <span class="toggle-slider"></span>
-                        </label>
-                        <span class="text-muted" style="font-size: 0.8rem;">{{ _('Append') }}</span>
-                    </div>
+                    {{ append_toggle('franchise', _('Franchise')) }}
                 </div>
             </div>
         </div>

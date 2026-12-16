@@ -1,0 +1,28 @@
+{# The <option> lists of the age-rating dropdowns, once.
+
+    Usage:
+        {% from "_macros/rating_options.html" import esrb_options, pegi_options %}
+        <select>{{ esrb_options(game.esrb_rating) }}</select>
+
+    `selected` is the stored value to mark, or none for no mark (the bulk
+    editor). The caller writes its own empty first option.
+#}
+{% macro esrb_options(selected=none) %}
+{%- for value, label in [
+    ('EC', _('EC - Early Childhood')),
+    ('E', _('E - Everyone')),
+    ('E10+', _('E10+ - Everyone 10+')),
+    ('T', _('T - Teen')),
+    ('M', _('M - Mature')),
+    ('AO', _('AO - Adults Only')),
+    ('RP', _('RP - Rating Pending')),
+] %}
+<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ label }}</option>
+{%- endfor %}
+{% endmacro %}
+
+{% macro pegi_options(selected=none) %}
+{%- for value in ['PEGI 3', 'PEGI 7', 'PEGI 12', 'PEGI 16', 'PEGI 18'] %}
+<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ value }}</option>
+{%- endfor %}
+{% endmacro %}
