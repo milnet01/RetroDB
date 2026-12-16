@@ -307,7 +307,7 @@
                 
                 <!-- Completion Status Dropdown -->
                 <div class="completion-dropdown-wrapper">
-                    <select id="completionStatus" class="completion-select" aria-label="{{ _('Completion status') }}" data-on-change="updateCompletionStatus" data-args='[{{ game.id|tojson }}, "$this.value"]'{% if not has_permission('track_progress') %} disabled{% endif %}>
+                    <select id="completionStatus" class="completion-select" aria-label="{{ _('Completion status') }}" data-on-change="updateCompletionStatus" data-args='[{{ game.id|tojson }}, "$this.value"]'{% if not has_perm('track_progress') %} disabled{% endif %}>
                         <option value="not_started" {% if not game.completion_status or game.completion_status == 'not_started' %}selected{% endif %}>📋 {{ _('Not Started') }}</option>
                         <option value="in_progress" {% if game.completion_status == 'in_progress' %}selected{% endif %}>🎮 {{ _('In Progress') }}</option>
                         <option value="played" {% if game.completion_status == 'played' %}selected{% endif %}>🕹️ {{ _('Played') }}</option>
@@ -316,7 +316,7 @@
                     </select>
                 </div>
             </div>
-            {% if has_permission('track_progress') %}
+            {% if has_perm('track_progress') %}
             <p id="playQuestion" class="play-question" data-game-id="{{ game.id }}"{% if not play_question %} hidden{% endif %}>
                 <span class="play-question-text">{% if play_question %}{{ _('You played this for %(minutes)s min. Mark it In Progress?', minutes=play_question.minutes) }}{% endif %}</span>
                 <button type="button" class="btn btn-sm btn-primary" data-play-answer="yes">{{ _('Yes') }}</button>
@@ -505,6 +505,9 @@
             </div>
             {% endif %}
 
+            {# Age ratings: an admin sees every board's rating; anyone else sees only the one
+               board they chose in their settings (pref_rating, cross-mapped when the game
+               lacks that board's own rating), as an image. #}
             <!-- Age Ratings -->
             {% if current_user and current_user.role == 'admin' and all_ratings %}
             <div class="hero-age-ratings">
@@ -935,15 +938,12 @@
                     {% endif %}
                     <span class="history-sources">
                         {% set primary = entry.get('primary_source', '') | lower %}
-                        {% set source_name_map = {'esde': 'ES-DE', 'tgdb': 'TheGamesDB', 'igdb': 'IGDB', 'screenscraper': 'ScreenScraper', 'rawg': 'RAWG', 'mobygames': 'MobyGames'} %}
                         {% for source in entry['sources_used'] %}
+                            {# The history keeps a scraper's id ('esde', 'rawg') as the primary and its
+                               display name ('ES-DE', 'RAWG') in the list; folding case, spaces and
+                               hyphens makes them equal. TheGamesDB's id is 'tgdb', the one exception. #}
                             {% set source_lower = source | lower | replace(' ', '') | replace('-', '') %}
-                            {% set is_primary = (source_lower == primary) or 
-                                               (source == 'ES-DE' and primary == 'esde') or 
-                                               (source == 'TheGamesDB' and primary == 'tgdb') or 
-                                               (source == 'ScreenScraper' and primary == 'screenscraper') or
-                                               (source == 'RAWG' and primary == 'rawg') or
-                                               (source == 'MobyGames' and primary == 'mobygames') %}
+                            {% set is_primary = (source_lower == primary) or (source == 'TheGamesDB' and primary == 'tgdb') %}
                             {% if is_primary %}
                             <span class="source-badge source-{{ source | lower | replace(' ', '-') }} primary-source" title="{{ _('Primary scraper') }}">{{ source }}</span>
                             {% else %}
@@ -3754,16 +3754,12 @@ body:has(.game-fanart-bg.active)::before {
 const gameId = {{ game.id }};
 const systemFolder = {{ game.system_folder|tojson }};
 
-// The edit modal's media Delete buttons and the scrape modal's Reset button.
+// The edit modal's media Delete buttons. (The Clear and Reset buttons share
+// confirmClearMetadata, far below.)
 function confirmRemoveMedia(field, title, message) {
     showConfirm(title, message, function() {
         document.querySelector(`input[name=${field}]`).value = '1';
         document.getElementById('editMetadataForm').submit();
-    });
-}
-function confirmResetMetadata() {
-    showConfirm('🗑️ ' + {{ _('Reset Metadata')|tojson }}, {{ _('Reset all metadata including boxart and screenshots? This cannot be undone.')|tojson }}, function() {
-        document.getElementById('resetMetadataForm').submit();
     });
 }
 
@@ -3858,7 +3854,7 @@ async function confirmRename() {
         });
         // A sign-in page or proxy error is not JSON: say so, as deleteScreenshot does.
         if (!(response.headers.get('content-type') || '').includes('application/json')) {
-            errorEl.textContent = response.redirected || response.status === 401
+            errorEl.textContent = isSessionExpired(response)
                 ? {{ _('Session expired — please log in again')|tojson }}
                 : {{ _('Server error — please try again')|tojson }};
             errorEl.classList.add('show');
@@ -4051,6 +4047,8 @@ window.addEventListener('resize', updateScreenshotsScrollable);
 // ============================================
 // CLEAR METADATA
 // ============================================
+// The page's Clear button and the scrape window's Reset button both come here:
+// one warning for the one "reset" action the server runs.
 
 function confirmClearMetadata() {
     showConfirm(
@@ -4301,40 +4299,162 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// The scrapers a search shows: column icon and title, and the result "source"
+// values each one answers with. The key is also the column header's CSS class.
+const SCRAPER_SOURCES = {
+    esde: { icon: '📁', title: 'ES-DE', sourceMatch: ['esde'] },
+    tgdb: { icon: '🎮', title: 'TheGamesDB', sourceMatch: ['thegamesdb', 'tgdb'] },
+    igdb: { icon: '🌐', title: 'IGDB', sourceMatch: ['igdb'] },
+    rawg: { icon: '🎲', title: 'RAWG', sourceMatch: ['rawg'] },
+    mobygames: { icon: '🕹️', title: 'MobyGames', sourceMatch: ['mobygames'] },
+    screenscraper: { icon: '🖥️', title: 'ScreenScraper', sourceMatch: ['screenscraper'] }
+};
+
+// The server's platform-name table (PLATFORM_NAME_MAP in services/game_utils.py),
+// so a platform is renamed in one place.
+const PLATFORM_NAME_MAP = {{ platform_name_map|tojson }};
+
+function normalizePlatformName(platformName) {
+    if (!platformName) return 'Unknown';
+    return PLATFORM_NAME_MAP[platformName.toLowerCase().trim()] || platformName.trim();
+}
+
+// The platform chip of one search result: the matched platform if the scraper
+// gave one (with a check mark), else its first platform.
+function scrapeResultPlatformHtml(result) {
+    let platformName = '';
+    let matchMark = '';
+    if (result.platform_match) {
+        matchMark = '✓ ';
+        if (result.matched_platform) platformName = result.matched_platform;
+    }
+    if (!platformName) {
+        if (result.platforms && result.platforms.length > 0) {
+            platformName = result.platforms[0].name || result.platforms[0].abbreviation || '';
+        } else if (result.platform) {
+            platformName = result.platform;
+        }
+    }
+    if (!platformName) return '';
+    const matchClass = result.platform_match ? ' platform-match' : '';
+    return `<span class="result-platform${matchClass}">🎮 ${matchMark}${escapeHtml(normalizePlatformName(platformName))}</span>`;
+}
+
+// The region chip: the scraper's region, else one read from the platform
+// name (e.g. "ps2 (USA)").
+function scrapeResultRegionHtml(result) {
+    if (result.region) {
+        return `<span class="result-region">🌍 ${escapeHtml(result.region)}</span>`;
+    }
+    const regionMatch = result.platform ? result.platform.match(/\(([A-Z]{2,3})\)/i) : null;
+    return regionMatch ? `<span class="result-region">🌍 ${escapeHtml(regionMatch[1].toUpperCase())}</span>` : '';
+}
+
+function scrapeResultHtml(result) {
+    let year = '';
+    if (result.release_date) {
+        year = result.release_date.substring(0, 4);
+    } else if (result.first_release_date) {
+        year = new Date(result.first_release_date * 1000).getUTCFullYear();  // IGDB dates are UTC midnight
+    }
+    const encodedId = encodeURIComponent(result.id).replace(/'/g, '%27');
+    return `
+        <div class="scrape-result-item-compact">
+            <label class="scrape-select-checkbox" title="${escapeHtml({{ _('Select for hybrid scraping')|tojson }})}">
+                <input type="checkbox" class="scrape-select-input" aria-label="${escapeHtml({{ _('Select for hybrid scraping')|tojson }})}"
+                       data-source="${result.source}" data-id="${encodedId}" data-name="${escapeHtml(result.name)}" />
+                <span class="scrape-select-mark"></span>
+            </label>
+            <div class="result-info-compact">
+                <div class="result-title-compact">${escapeHtml(result.name)}</div>
+                <div class="result-meta-compact">
+                    ${scrapeResultPlatformHtml(result)}
+                    ${scrapeResultRegionHtml(result)}
+                    ${year ? `<span class="result-year">📅 ${year}</span>` : ''}
+                </div>
+            </div>
+            <button class="btn btn-success btn-xs apply-btn"
+                    data-source="${result.source}"
+                    data-id="${encodedId}">
+                ${escapeHtml({{ _('Apply')|tojson }})}
+            </button>
+        </div>
+    `;
+}
+
+// One column per enabled scraper (in priority order), best score first.
+function scrapeColumnsHtml(data, enabledScrapers) {
+    return enabledScrapers.map(key => {
+        const config = SCRAPER_SOURCES[key];
+        const results = data.results
+            .filter(r => config.sourceMatch.includes(r.source))
+            .sort((a, b) => (b.score || 0) - (a.score || 0));
+        const emptyMsg = (data.late || []).includes(key)
+            ? t({{ _('{source} did not answer in time')|tojson }}, {source: config.title})
+            : t({{ _('No {source} results')|tojson }}, {source: config.title});
+        return `
+            <div class="scrape-column">
+                <div class="scrape-column-header ${key}">
+                    <span class="column-icon">${config.icon}</span>
+                    <span class="column-title">${config.title}</span>
+                    <span class="column-count">${results.length}</span>
+                </div>
+                <div class="scrape-column-results">
+                    ${results.length === 0
+                        ? `<div class="scrape-column-empty">${emptyMsg}</div>`
+                        : results.map(scrapeResultHtml).join('')}
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// Fill the results area with the columns, and size the window to fit them.
+function showScrapeColumns(resultsDiv, data, enabledScrapers) {
+    // One row of columns at least 260px wide where the screen has room,
+    // else even rows (3 + 3, not 5 + 1); the window fits what it holds.
+    const columnCount = enabledScrapers.length;
+    const room = Math.min(window.innerWidth * 0.95, 1760) - 80;
+    const perRow = Math.max(1, Math.min(columnCount, Math.floor(room / 260)));
+    const gridColumns = Math.ceil(columnCount / Math.ceil(columnCount / perRow));
+    const modalContent = document.querySelector('#scrapeModal .scrape-modal-content');
+    if (modalContent) {
+        modalContent.style.maxWidth = `${Math.max(gridColumns, 2) * 280 + 80}px`;
+    }
+    resultsDiv.innerHTML = `
+        <div class="scrape-results-grid" style="grid-template-columns: repeat(${gridColumns}, 1fr);">
+            ${scrapeColumnsHtml(data, enabledScrapers)}
+        </div>
+    `;
+}
+
 // Perform search via AJAX
 async function performSearch(event) {
     event.preventDefault();
-    
+
     const searchInput = document.getElementById('scrapeSearchInput');
     const resultsDiv = document.getElementById('scrapeResults');
     const title = searchInput.value.trim();
-    
+
     if (!title) return;
-    
+
     // Show loading
     resultsDiv.innerHTML = '<div class="scrape-results-loading">🔍 ' + escapeHtml({{ _('Searching all sources...')|tojson }}) + '</div>';
-    
+
     try {
         // First, get scraper settings for priority and enabled status
         const settingsResponse = await fetch('/api/scraper-settings');
         const scraperSettings = await settingsResponse.json();
-        
+
         const priority = scraperSettings.priority || ['screenscraper', 'esde', 'tgdb', 'igdb', 'rawg', 'mobygames'];
         const enabled = scraperSettings.enabled || {};
-        
+        const enabledScrapers = priority.filter(s => enabled[s] && SCRAPER_SOURCES[s]);
+
         // Update subtitle with enabled scrapers
-        const scraperNames = {
-            'esde': 'ES-DE',
-            'tgdb': 'TheGamesDB',
-            'igdb': 'IGDB',
-            'rawg': 'RAWG',
-            'mobygames': 'MobyGames',
-            'screenscraper': 'ScreenScraper'
-        };
-        const enabledNames = priority.filter(s => enabled[s] && scraperNames[s]).map(s => scraperNames[s]);
-        document.getElementById('scrapeModalSubtitle').textContent = 
-            t({{ _('Search {sources} for metadata and boxart.')|tojson }}, {sources: enabledNames.join(', ')});
-        
+        document.getElementById('scrapeModalSubtitle').textContent =
+            t({{ _('Search {sources} for metadata and boxart.')|tojson }},
+              {sources: enabledScrapers.map(s => SCRAPER_SOURCES[s].title).join(', ')});
+
         // Now search
         const systemName = {{ game.system_name|tojson }};
         const response = await fetch(`/api/games/search?title=${encodeURIComponent(title)}&system=${encodeURIComponent(systemName)}&folder=${encodeURIComponent(systemFolder)}&rom_path=${encodeURIComponent(currentRomPath || '')}`);
@@ -4343,196 +4463,12 @@ async function performSearch(event) {
         if (!response.ok || data.success === false) throw new Error(data.error || 'HTTP ' + response.status);
 
         if (data.results && data.results.length > 0) {
-            // Scraper config for display
-            const scraperConfig = {
-                'esde': { icon: '📁', title: 'ES-DE', headerClass: 'esde', sourceMatch: ['esde'] },
-                'tgdb': { icon: '🎮', title: 'TheGamesDB', headerClass: 'tgdb', sourceMatch: ['thegamesdb', 'tgdb'] },
-                'igdb': { icon: '🌐', title: 'IGDB', headerClass: 'igdb', sourceMatch: ['igdb'] },
-                'rawg': { icon: '🎲', title: 'RAWG', headerClass: 'rawg', sourceMatch: ['rawg'] },
-                'mobygames': { icon: '🕹️', title: 'MobyGames', headerClass: 'mobygames', sourceMatch: ['mobygames'] },
-                'screenscraper': { icon: '🖥️', title: 'ScreenScraper', headerClass: 'screenscraper', sourceMatch: ['screenscraper'] }
-            };
-            
-            // Group results by source and sort by score within each group
-            const resultsBySource = {};
-            for (const key of Object.keys(scraperConfig)) {
-                resultsBySource[key] = data.results
-                    .filter(r => scraperConfig[key].sourceMatch.includes(r.source))
-                    .sort((a, b) => (b.score || 0) - (a.score || 0));  // Sort by score descending
-            }
-            
-            // Build column HTML renderer
-            // Platform name normalization map
-            const PLATFORM_NAME_MAP = {
-                // PlayStation family
-                'playstation': 'PlayStation', 'playstation 1': 'PlayStation', 'playstation1': 'PlayStation',
-                'psx': 'PlayStation', 'ps1': 'PlayStation',
-                'playstation 2': 'PlayStation 2', 'playstation2': 'PlayStation 2', 'ps2': 'PlayStation 2',
-                'ps2 (usa)': 'PlayStation 2', 'ps2 (eur)': 'PlayStation 2', 'ps2 (jpn)': 'PlayStation 2',
-                'sony playstation 2': 'PlayStation 2',
-                'playstation 3': 'PlayStation 3', 'playstation3': 'PlayStation 3', 'ps3': 'PlayStation 3',
-                'playstation 4': 'PlayStation 4', 'ps4': 'PlayStation 4',
-                'playstation 5': 'PlayStation 5', 'ps5': 'PlayStation 5',
-                'playstation portable': 'PSP', 'psp': 'PSP',
-                'playstation vita': 'PS Vita', 'psvita': 'PS Vita', 'ps vita': 'PS Vita',
-                // Nintendo family
-                'nintendo entertainment system': 'NES', 'nintendo entertainment system (nes)': 'NES', 'nes': 'NES',
-                'super nintendo entertainment system': 'SNES', 'super nintendo': 'SNES', 'snes': 'SNES',
-                'nintendo 64': 'Nintendo 64', 'n64': 'Nintendo 64',
-                'nintendo gamecube': 'GameCube', 'gamecube': 'GameCube', 'gc': 'GameCube',
-                'wii': 'Wii', 'nintendo wii': 'Wii', 'wii u': 'Wii U', 'wiiu': 'Wii U',
-                'nintendo switch': 'Switch', 'switch': 'Switch',
-                'game boy': 'Game Boy', 'gameboy': 'Game Boy', 'gb': 'Game Boy',
-                'game boy color': 'GBC', 'gbc': 'GBC',
-                'game boy advance': 'GBA', 'gba': 'GBA',
-                'nintendo ds': 'Nintendo DS', 'nds': 'Nintendo DS', 'ds': 'Nintendo DS',
-                'nintendo 3ds': '3DS', '3ds': '3DS',
-                // Sega family
-                'sega master system': 'Master System', 'master system': 'Master System',
-                'sega genesis': 'Genesis', 'genesis': 'Genesis', 'sega mega drive': 'Genesis', 'mega drive': 'Genesis',
-                'sega saturn': 'Saturn', 'saturn': 'Saturn',
-                'sega dreamcast': 'Dreamcast', 'dreamcast': 'Dreamcast', 'dc': 'Dreamcast',
-                'game gear': 'Game Gear', 'gamegear': 'Game Gear',
-                // Microsoft family
-                'xbox': 'Xbox', 'microsoft xbox': 'Xbox',
-                'xbox 360': 'Xbox 360', 'xbox360': 'Xbox 360',
-                'xbox one': 'Xbox One', 'xboxone': 'Xbox One',
-                // PC/Arcade
-                'pc': 'PC', 'pc (microsoft windows)': 'PC', 'windows': 'PC',
-                'arcade': 'Arcade', 'dos': 'DOS', 'linux': 'Linux', 'mac': 'Mac',
-            };
-            
-            function normalizePlatformName(platformName) {
-                if (!platformName) return 'Unknown';
-                const key = platformName.toLowerCase().trim();
-                return PLATFORM_NAME_MAP[key] || platformName;
-            }
-            
-            const renderResults = (results, emptyMsg) => {
-                if (results.length === 0) {
-                    return `<div class="scrape-column-empty">${emptyMsg}</div>`;
-                }
-                return results.map(result => {
-                    let year = '';
-                    if (result.release_date) {
-                        year = result.release_date.substring(0, 4);
-                    } else if (result.first_release_date) {
-                        year = new Date(result.first_release_date * 1000).getUTCFullYear();  // IGDB dates are UTC midnight
-                    }
-                    
-                    let platformHtml = '';
-                    let platformName = '';
-                    let platformMatchIndicator = '';
-                    
-                    // Check for platform match (mainly for RAWG)
-                    if (result.platform_match) {
-                        platformMatchIndicator = '✓ ';  // Check mark for matched platform
-                        // Use the specific matched platform name if available
-                        if (result.matched_platform) {
-                            platformName = result.matched_platform;
-                        }
-                    }
-                    
-                    // Fallback to first platform if no matched platform
-                    if (!platformName) {
-                        if (result.platforms && result.platforms.length > 0) {
-                            platformName = result.platforms[0].name || result.platforms[0].abbreviation || '';
-                        } else if (result.platform) {
-                            platformName = result.platform;
-                        }
-                    }
-                    
-                    if (platformName) {
-                        const normalizedPlatform = normalizePlatformName(platformName);
-                        const matchClass = result.platform_match ? ' platform-match' : '';
-                        platformHtml = `<span class="result-platform${matchClass}">🎮 ${platformMatchIndicator}${escapeHtml(normalizedPlatform)}</span>`;
-                    }
-                    
-                    let regionHtml = '';
-                    if (result.region) {
-                        regionHtml = `<span class="result-region">🌍 ${escapeHtml(result.region)}</span>`;
-                    } else {
-                        // Try to extract region from platform if available (e.g., "ps2 (USA)")
-                        if (result.platform) {
-                            const regionMatch = result.platform.match(/\(([A-Z]{2,3})\)/i);
-                            if (regionMatch) {
-                                regionHtml = `<span class="result-region">🌍 ${escapeHtml(regionMatch[1].toUpperCase())}</span>`;
-                            }
-                        }
-                    }
-                    
-                    const encodedId = encodeURIComponent(result.id).replace(/'/g, '%27');
-                    return `
-                        <div class="scrape-result-item-compact">
-                            <label class="scrape-select-checkbox" title="${escapeHtml({{ _('Select for hybrid scraping')|tojson }})}">
-                                <input type="checkbox" class="scrape-select-input" aria-label="${escapeHtml({{ _('Select for hybrid scraping')|tojson }})}"
-                                       data-source="${result.source}" data-id="${encodedId}" data-name="${escapeHtml(result.name)}" />
-                                <span class="scrape-select-mark"></span>
-                            </label>
-                            <div class="result-info-compact">
-                                <div class="result-title-compact">${escapeHtml(result.name)}</div>
-                                <div class="result-meta-compact">
-                                    ${platformHtml}
-                                    ${regionHtml}
-                                    ${year ? `<span class="result-year">📅 ${year}</span>` : ''}
-                                </div>
-                            </div>
-                            <button class="btn btn-success btn-xs apply-btn"
-                                    data-source="${result.source}"
-                                    data-id="${encodedId}">
-                                ${escapeHtml({{ _('Apply')|tojson }})}
-                            </button>
-                        </div>
-                    `;
-                }).join('');
-            };
-            
-            // Build columns dynamically based on priority and enabled status
-            const enabledScrapers = priority.filter(s => enabled[s] && scraperConfig[s]);
-            const columnCount = enabledScrapers.length;
-
-            // One row of columns at least 260px wide where the screen has room,
-            // else even rows (3 + 3, not 5 + 1); the window fits what it holds.
-            const room = Math.min(window.innerWidth * 0.95, 1760) - 80;
-            const perRow = Math.max(1, Math.min(columnCount, Math.floor(room / 260)));
-            const gridColumns = Math.ceil(columnCount / Math.ceil(columnCount / perRow));
-            const modalContent = document.querySelector('#scrapeModal .scrape-modal-content');
-            if (modalContent) {
-                modalContent.style.maxWidth = `${Math.max(gridColumns, 2) * 280 + 80}px`;
-            }
-
-            let columnsHtml = '';
-            for (const scraperKey of enabledScrapers) {
-                const config = scraperConfig[scraperKey];
-                const results = resultsBySource[scraperKey] || [];
-                columnsHtml += `
-                    <div class="scrape-column">
-                        <div class="scrape-column-header ${config.headerClass}">
-                            <span class="column-icon">${config.icon}</span>
-                            <span class="column-title">${config.title}</span>
-                            <span class="column-count">${results.length}</span>
-                        </div>
-                        <div class="scrape-column-results">
-                            ${renderResults(results, (data.late || []).includes(scraperKey)
-                                ? t({{ _('{source} did not answer in time')|tojson }}, {source: config.title})
-                                : t({{ _('No {source} results')|tojson }}, {source: config.title}))}
-                        </div>
-                    </div>
-                `;
-            }
-
-            resultsDiv.innerHTML = `
-                <div class="scrape-results-grid" style="grid-template-columns: repeat(${gridColumns}, 1fr);">
-                    ${columnsHtml}
-                </div>
-            `;
+            showScrapeColumns(resultsDiv, data, enabledScrapers);
         } else if (data.late && data.late.length) {
             // PASS-59-387: the search stops waiting after a few seconds.
-            const SOURCE_TITLES = {esde: 'ES-DE', tgdb: 'TheGamesDB', igdb: 'IGDB', rawg: 'RAWG',
-                                   mobygames: 'MobyGames', screenscraper: 'ScreenScraper'};
             resultsDiv.innerHTML = '<div class="scrape-results-placeholder">' + escapeHtml(
                 t({{ _('No results yet. Still searching when the time ran out: {sources}. Try again.')|tojson }},
-                  {sources: data.late.map(k => SOURCE_TITLES[k] || k).join(', ')})) + '</div>';
+                  {sources: data.late.map(k => SCRAPER_SOURCES[k] ? SCRAPER_SOURCES[k].title : k).join(', ')})) + '</div>';
         } else {
             resultsDiv.innerHTML = '<div class="scrape-results-placeholder">' + escapeHtml({{ _('No results found. Try a different search term.')|tojson }}) + '</div>';
         }
@@ -4926,6 +4862,8 @@ function closeBoxartZoom(event) {
 // 3D Boxart Toggle - initialize based on user preference
 let showing3DBoxart = {{ 'true' if user_settings.get('preferred_boxart', '2d') == '3d' and game.boxart_3d else 'false' }};
 
+// The toggle's "2D" / "3D" and its icons are the same in every language, so
+// they are written here and in the button's markup, not translated.
 function toggleBoxartView() {
     const boxart2d = document.getElementById('boxart2d');
     const boxart3d = document.getElementById('boxart3d');
@@ -4976,7 +4914,8 @@ function toggleBoxartBack() {
     if (frontToggle) frontToggle.style.display = showingBoxBack ? 'none' : '';
     btn.classList.toggle('active', showingBoxBack);
     btn.setAttribute('aria-pressed', String(showingBoxBack));
-    // Labels come translated from the page: this script's strings are not extracted.
+    // The Back / Front labels are translated in the button's markup (data-label-*,
+    // data-title-*) and only read here.
     btn.title = showingBoxBack ? btn.dataset.titleFront : btn.dataset.titleBack;
     document.getElementById('boxartBackText').textContent =
         showingBoxBack ? btn.dataset.labelFront : btn.dataset.labelBack;
@@ -5018,6 +4957,11 @@ document.addEventListener('DOMContentLoaded', function() {
 // SCREENSHOT DELETION
 // ============================================
 
+// A reply that is not JSON because the sign-in page (or a 401) answered.
+function isSessionExpired(response) {
+    return response.redirected || response.status === 401;
+}
+
 async function deleteScreenshot(filename) {
     showConfirm(
         '🗑️ ' + {{ _('Delete Screenshot')|tojson }},
@@ -5033,7 +4977,7 @@ async function deleteScreenshot(filename) {
                 // Handle non-JSON responses (e.g. login redirect on session expiry)
                 const contentType = response.headers.get('content-type') || '';
                 if (!contentType.includes('application/json')) {
-                    if (response.redirected || response.url.includes('/login')) {
+                    if (isSessionExpired(response)) {
                         showNotification({{ _('Session expired — please log in again')|tojson }}, 'warning');
                         return;
                     }

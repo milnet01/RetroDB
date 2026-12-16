@@ -29,16 +29,13 @@
             </div>
         </div>
 
-        {% if game.scraped %}
+        {# Reset runs the "reset" action, which the route allows an editor and an admin (PASS-59-681). #}
+        {% if game.scraped and has_perm('edit') %}
         <div class="scrape-modal-footer">
-            <form method="POST" id="resetMetadataForm">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
-                <input type="hidden" name="action" value="reset">
-                <button type="button" class="btn btn-danger btn-sm" data-on-click="confirmResetMetadata">
-                    <span class="btn-icon">🗑️</span>
-                    {{ _('Reset Metadata') }}
-                </button>
-            </form>
+            <button type="button" class="btn btn-danger btn-sm" data-on-click="confirmClearMetadata">
+                <span class="btn-icon">🗑️</span>
+                {{ _('Reset Metadata') }}
+            </button>
         </div>
         {% endif %}
     </div>

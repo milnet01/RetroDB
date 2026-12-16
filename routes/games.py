@@ -25,7 +25,7 @@ from services.game_utils import (
     get_ra_supported_systems,
     get_preferred_rating, get_all_ratings,
     normalize_players_value,
-    RATING_COLUMNS, RATING_SYSTEMS, RATING_SYSTEM_KEYS,
+    RATING_COLUMNS, RATING_SYSTEMS, RATING_SYSTEM_KEYS, PLATFORM_NAME_MAP,
 )
 from services.field_sources import (
     HAND_EDITED_FIELDS, ai_marks, hand_edit_history, rating_board_starts,
@@ -891,6 +891,7 @@ def game_detail(game_id):
                                           'name': pref_rating_name,
                                           'region': pref_rating_region, 'system': pref_sys},
                              all_ratings=all_ratings,
+                             platform_name_map=PLATFORM_NAME_MAP,
                              ai_mark=ai_mark,
                              guess_board_starts=', '.join(rating_board_starts(shown_guesses)),
                              retroachievements=get_retroachievements_info(game),
