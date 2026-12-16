@@ -9860,9 +9860,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-628] **Comments and names in the Library scripts say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-628] **Comments and names in the Library scripts say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L21-F22, L21-F23, L21-F17, L21-F18, L21-F19, L21-F20,
     L21-F21, L21-F24, L21-F25, L21-F26, L21-F27, L21-F28, L21-F29,
     L21-F30, L21-F31
@@ -9872,6 +9872,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 46 (b8e989a3, d4b8d90b). selectAllVisible is now
+  selectAllMatching; the masonry fallback is a named constant.
   **Layman:** Wrong, garbled or misleading comments and names in the Library scripts would send the next editor to the wrong place.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9888,9 +9890,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-630] **Page scripts for search, saving, tags and priorities are shared, not pasted (readability, MEDIUM).**
+- ✅ [PASS-59-630] **Page scripts for search, saving, tags and priorities are shared, not pasted (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30-F01, L30-F02, L30-F06, L30-F07, L30-F08, L30-F09,
     L30-F10
   - **Files**: templates/list_detail.html, templates/compare_games.html,
@@ -9899,13 +9901,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 46 (58e885b6, d4b8d90b). L30-F01: list_detail already
+  had the newest-search guard; compare's error path lacked it, and both
+  now share createLatestGuard(). L30-F02: the bulk list already had all
+  seven ESRB options; both editors now read one macro.
   **Layman:** The list and compare searches, the failed-load and save code, tag colours and wishlist priorities are copied between pages and have drifted.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-631] **Page markup and styles repeated across templates become shared pieces (readability, MEDIUM).**
+- ✅ [PASS-59-631] **Page markup and styles repeated across templates become shared pieces (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30-F03, L30-F04, L30-F05, L30-F11, L30-F12, L30-F13,
     L30-F14
   - **Files**: templates/all_games.html, templates/system_games.html,
@@ -9914,13 +9920,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 46 (58e885b6, abd96c29). The Library and console
+  pages draw their controls from _macros/library_controls.html.
   **Layman:** The Library header and filters, form and dropdown styles, system types, the switch and the ROM Tools header are pasted into many templates.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-632] **Template comments and names are accurate (readability, MEDIUM).**
+- ✅ [PASS-59-632] **Template comments and names are accurate (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L30-F15, L30-F16, L30-F17, L30-F18, L30-F19, L30-F20,
     L30-F21, L30-F22, L30-F23, L30-F24, L30-F25
   - **Files**: templates/systems.html, templates/tags.html,
@@ -9930,6 +9938,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 46 (58e885b6, abd96c29).
   **Layman:** Unexplained numbers, stale or unfinished comments and borrowed class names in page templates mislead the next editor.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10004,15 +10013,19 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: accessibility.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-638] **Sort titles and the play-time panel are built in one place (readability, MEDIUM).**
+- ✅ [PASS-59-638] **Sort titles and the play-time panel are built in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L22-F01, L22-F02, L27-F01, L27-F03
   - **Files**: templates/game_detail.html, static/js/game-modals.js
   - **Fix needs a decision first**: L22-F02, L27-F03
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 46 (974eff25). L22-F01 and L27-F01 were already fixed
+  by PASS-59-428 and PASS-59-454: sortTitleFor() in game-modals.js is
+  the one copy. The play-time panel now has one builder,
+  HLTBManager.updateSavedDisplay.
   **Layman:** The game page and the pop-up each make sort titles and the play-time panel their own way, so a fix reaches only one.
   Kind: refactor.
   Source: review 2026-12-07.
