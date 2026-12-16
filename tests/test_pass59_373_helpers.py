@@ -100,8 +100,10 @@ def test_a_new_environment_leaves_one_in_use(tmp_path):
         packages_for() { echo ruff; }
     ''') + f'BASE_PATH={str(stubs)!r}:"$PATH"\nENV_ROOT={str(root)!r}\n' \
         + _enter_env_source() + '\nenter_env lint-and-smoke 3.13 && echo "ENTERED $VIRTUAL_ENV"\n'
+    # On GitHub, enter_env installs into the runner's Python and builds nothing.
+    env = {k: v for k, v in os.environ.items() if k != 'GITHUB_ACTIONS'}
     out = subprocess.run(['bash', '-c', script], cwd=REPO_ROOT, capture_output=True,
-                         text=True, timeout=60)
+                         text=True, timeout=60, env=env)
     assert 'ENTERED ' in out.stdout, out.stdout + out.stderr
     built = out.stdout.split('ENTERED ', 1)[1].strip()
     assert os.path.isfile(os.path.join(built, '.ready'))
