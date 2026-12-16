@@ -98,10 +98,10 @@ HLTB_HEADERS = {
     'origin': 'https://howlongtobeat.com'
 }
 
-# Cache auth token + hp fingerprint to avoid repeated init requests.
-# HLTB's /api/find/init returns three fields — token + hpKey + hpVal — and
-# all three must be echoed back on every search, with hpKey/hpVal also
-# injected as a body key and sent as x-hp-* headers.
+# Cache the auth token (and the hp fingerprint, when init sends one) to avoid
+# repeated init requests. /api/search/site/init now returns only {token}, so
+# hpKey/hpVal stay None; if HLTB sends them again, they must be echoed on every
+# search as a body key and as x-hp-* headers.
 _auth_token = None
 _hp_key = None
 _hp_val = None
@@ -180,17 +180,12 @@ def _get_auth_token():
         return _auth_token, _hp_key, _hp_val
 
     try:
-        # HLTB endpoint rename history (whack-a-mole, expect more):
-        #   pre-2026-04   /api/finder        — 404
-        #   2026-04..05   /api/find/init     — 404 (renamed again ~2026-05)
-        #   2026-05..07   /api/bleed/init    — 404 (renamed again 2026-07/09)
-        #   2026-09+      /api/search/site/init — current (found 2026-10-17
-        #                                      in the site's own JS chunks:
-        #                                      grep "api/" in _next/static/
-        #                                      chunks/*.js)
-        # The search endpoint moves in lockstep with init. Since the
-        # /api/search/site rename the init response carries only {token};
-        # hpKey/hpVal are gone, which the `if hk and hv` guard tolerates.
+        # HLTB endpoint: /api/search/site/init is current (2026-10). HLTB
+        # renames it every few months, and the search endpoint moves with it.
+        # To find the next name, grep "api/" in the site's own JS chunks
+        # (_next/static/chunks/*.js). Past names, all dead (404): /api/finder,
+        # /api/find/init, /api/bleed/init. The init response carries only
+        # {token}; the `if hk and hv` guard in _build_request tolerates that.
         init_url = f"{HLTB_BASE_URL}/api/search/site/init?t={int(time.time() * 1000)}"
         if not service_limits.wait_for_turn(service_limits.HOWLONGTOBEAT):
             return None, None, None
@@ -345,6 +340,105 @@ def _seconds_to_hours(seconds):
     return round(seconds / 3600, 1)
 
 
+# A title scoring at least this is a near-exact match. The wider search steps
+# stop at one on the game's own platform: a year filter alone could return only
+# "Art of Fighting 2" for a search of "Art of Fighting" (1992).
+GOOD_MATCH = 0.95
+
+
+class _Ladder:
+    """One lookup's fixed inputs and the search ladder built from them.
+
+    The steps run narrow to wide: platform and year, platform, year, none.
+    `unreachable` collects the labels of steps HLTB did not answer.
+    """
+
+    def __init__(self, game_title, system_folder, year):
+        self.game_title = game_title
+        self.hltb_platform = ''
+        if system_folder:
+            self.hltb_platform = SYSTEM_TO_HLTB_PLATFORM.get(system_folder.lower(), '')
+        self.wanted_year = int(release_year(year) or 0)
+        self.steps = []
+        if self.hltb_platform and year:
+            self.steps.append(('platform+year', self.hltb_platform, year))
+        if self.hltb_platform:
+            self.steps.append(('platform', self.hltb_platform, None))
+        if year:
+            self.steps.append(('year', '', year))
+        self.steps.append(('unfiltered', '', None))
+        self.unreachable = []
+
+    def year_gap(self, found):
+        """How far a result's year is from ours."""
+        if not self.wanted_year:
+            return 0
+        found_year = found.get('release_world')
+        return abs(found_year - self.wanted_year) if found_year else 9999
+
+    def fits_platform(self, found):
+        """On the game's own platform, or nothing to tell by."""
+        listed = _platform_text(found)
+        return not self.hltb_platform or not listed or on_platform(self.hltb_platform, listed)
+
+    def rank(self, found, score):
+        """Higher is better: a near-exact title, then the game's own platform,
+        then the closer title, then the nearest year."""
+        return (score >= GOOD_MATCH, self.fits_platform(found), score, -self.year_gap(found))
+
+    def search_title(self, search_title):
+        """Run the graduated-fallback search for one title.
+
+        Returns (best_result, best_score, scored), where scored holds every
+        result seen as (result, score). A wider step runs until a near-exact
+        title on the game's own platform turns up.
+        """
+        seen = {}
+        best = None
+        for label, plat, yr in self.steps:
+            rows = _search_hltb(search_title, platform=plat, year=yr)
+            if rows is None:
+                # HLTB did not answer: a wider step would only ask again.
+                self.unreachable.append(label)
+                break
+            for r in rows:
+                key = r.get('game_id') or id(r)
+                if key in seen:
+                    continue
+                seen[key] = (r, result_score(search_title, r))
+                if best is None or self.rank(*seen[key]) > self.rank(*best):
+                    best = seen[key]
+            best_name = best[0].get('game_name', '') if best else ''
+            best_score = best[1] if best else 0.0
+            logger.info(f"HLTB: [{label}] for '{search_title}' best={best_name!r} score={best_score:.4f}")
+            if best and best[1] >= GOOD_MATCH and self.fits_platform(best[0]):
+                break
+        if not best:
+            return None, 0.0, []
+        return best[0], best[1], list(seen.values())
+
+    def describe(self, found, score):
+        """One result in the shape lookup_playtime returns."""
+        profile_platform = _platform_text(found) or None
+        release_world = found.get('release_world') or None
+        return {
+            'game_id': found.get('game_id'),
+            # HLTB's count of users who timed the game (comp_all_count), NOT
+            # how many players the game supports; games.players is that.
+            'players': found.get('comp_all_count') or None,
+            'match_name': found.get('game_name', self.game_title),
+            'match_platform': profile_platform,
+            'match_confidence': round(score * 100),
+            'platform_mismatch': not self.fits_platform(found),
+            'year_mismatch': bool(self.wanted_year and release_world
+                                  and release_world > self.wanted_year + YEAR_MISMATCH_GAP),
+            'main_story': _seconds_to_hours(found.get('comp_main', 0)),
+            'main_plus_sides': _seconds_to_hours(found.get('comp_plus', 0)),
+            'completionist': _seconds_to_hours(found.get('comp_100', 0)),
+            'release_world': release_world,
+        }
+
+
 def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=None,
                     raise_unavailable=False):
     """
@@ -370,79 +464,10 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
         match found, that raises HLTBUnavailable instead of returning None.
     """
     try:
-        # Resolve HLTB platform from system folder
-        hltb_platform = ''
-        if system_folder:
-            hltb_platform = SYSTEM_TO_HLTB_PLATFORM.get(system_folder.lower(), '')
-
-        # Graduated fallback: try narrower filters first, widen if no good
-        # title match is found. A "good match" requires score >= 0.95
-        # (near-exact title). This prevents e.g. year=1994 returning only
-        # "Art of Fighting 2" when the user searched "Art of Fighting" (1992).
-        GOOD_MATCH = 0.95
-        wanted_year = int(release_year(year) or 0)
-
-        def _year_gap(found):
-            """How far a result's year is from ours."""
-            if not wanted_year:
-                return 0
-            found_year = found.get('release_world')
-            return abs(found_year - wanted_year) if found_year else 9999
-
-        def _fits_platform(found):
-            """On the game's own platform, or nothing to tell by."""
-            listed = _platform_text(found)
-            return not hltb_platform or not listed or on_platform(hltb_platform, listed)
-
-        def _rank(found, score):
-            """Higher is better: a near-exact title, then the game's own platform,
-            then the closer title, then the nearest year."""
-            return (score >= GOOD_MATCH, _fits_platform(found), score, -_year_gap(found))
-
-        search_steps = []
-        if hltb_platform and year:
-            search_steps.append(('platform+year', hltb_platform, year))
-        if hltb_platform:
-            search_steps.append(('platform', hltb_platform, None))
-        if year:
-            search_steps.append(('year', '', year))
-        search_steps.append(('unfiltered', '', None))
-
-        unreachable = []
-
-        def _run_search_for_title(search_title):
-            """Run graduated-fallback search for one title.
-
-            Returns (best_result, best_score, scored), where scored holds every
-            result seen as (result, score). A wider step runs until a near-exact
-            title on the game's own platform turns up.
-            """
-            seen = {}
-            best = None
-            for label, plat, yr in search_steps:
-                rows = _search_hltb(search_title, platform=plat, year=yr)
-                if rows is None:
-                    # HLTB did not answer: a wider step would only ask again.
-                    unreachable.append(label)
-                    break
-                for r in rows:
-                    key = r.get('game_id') or id(r)
-                    if key in seen:
-                        continue
-                    seen[key] = (r, result_score(search_title, r))
-                    if best is None or _rank(*seen[key]) > _rank(*best):
-                        best = seen[key]
-                best_name = best[0].get('game_name', '') if best else ''
-                best_score = best[1] if best else 0.0
-                logger.info(f"HLTB: [{label}] for '{search_title}' best={best_name!r} score={best_score:.4f}")
-                if best and best[1] >= GOOD_MATCH and _fits_platform(best[0]):
-                    break
-            if not best:
-                return None, 0.0, []
-            return best[0], best[1], list(seen.values())
+        ladder = _Ladder(game_title, system_folder, year)
 
         # Try the primary title first.
-        result, best_score, scored = _run_search_for_title(game_title)
+        result, best_score, scored = ladder.search_title(game_title)
         search_term_used = game_title
 
         # If the primary title didn't yield a great match, try alternates
@@ -454,7 +479,7 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
             # MAX_ALTERNATES are asked: each costs up to four paced requests.
             tried = {canonical_title(game_title) or game_title.lower()}
             for alt in alternate_titles:
-                if unreachable or len(tried) > MAX_ALTERNATES:
+                if ladder.unreachable or len(tried) > MAX_ALTERNATES:
                     break
                 if not alt:
                     continue
@@ -466,7 +491,7 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                     continue
                 tried.add(alt_key)
                 logger.info(f"HLTB: Retrying with alternate title '{alt_clean}' (primary score={best_score:.4f})")
-                alt_result, alt_score, alt_scored = _run_search_for_title(alt_clean)
+                alt_result, alt_score, alt_scored = ladder.search_title(alt_clean)
                 if alt_result and alt_score > best_score:
                     result = alt_result
                     best_score = alt_score
@@ -477,44 +502,25 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
                     break
 
         if not result:
-            if unreachable and raise_unavailable:
+            if ladder.unreachable and raise_unavailable:
                 raise HLTBUnavailable(f"HLTB did not answer for '{game_title}'")
             logger.info(f"HLTB: No results for '{game_title}'"
                         + (f" or {len(alternate_titles)} alternate(s)" if alternate_titles else ""))
             return None
 
-        def _describe(found, score):
-            """One result in the shape this function returns."""
-            profile_platform = _platform_text(found) or None
-            release_world = found.get('release_world') or None
-            return {
-                'game_id': found.get('game_id'),
-                'players': found.get('comp_all_count') or None,
-                'match_name': found.get('game_name', game_title),
-                'match_platform': profile_platform,
-                'match_confidence': round(score * 100),
-                'platform_mismatch': not _fits_platform(found),
-                'year_mismatch': bool(wanted_year and release_world
-                                      and release_world > wanted_year + YEAR_MISMATCH_GAP),
-                'main_story': _seconds_to_hours(found.get('comp_main', 0)),
-                'main_plus_sides': _seconds_to_hours(found.get('comp_plus', 0)),
-                'completionist': _seconds_to_hours(found.get('comp_100', 0)),
-                'release_world': release_world,
-            }
-
-        found = _describe(result, best_score)
+        found = ladder.describe(result, best_score)
         found['search_term_used'] = search_term_used
         found['matched_via_alternate'] = search_term_used.lower() != game_title.lower()
 
         # Several same-named games, none on the game's platform: the person
         # picks. Nearest year first, so the first choice is the one shown.
         if found['platform_mismatch']:
-            logger.info(f"HLTB: Platform mismatch — requested '{hltb_platform}', "
+            logger.info(f"HLTB: Platform mismatch — requested '{ladder.hltb_platform}', "
                         f"result has '{found['match_platform']}'")
             named = sorted((pair for pair in scored if pair[1] >= GOOD_MATCH),
-                           key=lambda pair: _rank(*pair), reverse=True)
+                           key=lambda pair: ladder.rank(*pair), reverse=True)
             if len(named) > 1:
-                found['choices'] = [_describe(*pair) for pair in named]
+                found['choices'] = [ladder.describe(*pair) for pair in named]
 
         logger.info(f"HLTB: Found '{found['match_name']}' for '{game_title}' "
                     f"(main={found['main_story']}h, extra={found['main_plus_sides']}h, "
