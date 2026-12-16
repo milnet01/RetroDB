@@ -165,7 +165,7 @@ class MuseumGenerateJob:
 
     def _worker(self, system_ids=None):
         """Background worker — loops systems and generates AI content."""
-        from scraper.scrape_ai import _get_active_provider, provider_call
+        from scraper.scrape_ai import get_active_provider, provider_call
 
         conn = None
         persist_id = None
@@ -208,7 +208,7 @@ class MuseumGenerateJob:
                 return
 
             # Check AI provider availability
-            provider_config = _get_active_provider()
+            provider_config = get_active_provider()
             if not provider_config:
                 with self._lock:
                     self.running = False
@@ -522,56 +522,15 @@ Rules:
 
 
 def _parse_museum_response(raw_text):
-    """Parse AI response JSON for museum content."""
-    import re
+    """The JSON object a museum AI reply holds, or {} (the shared extractor)."""
+    from scraper.scrape_ai import json_object
 
-    if not raw_text:
+    data = json_object(raw_text)
+    if data is None:
+        if raw_text:
+            logger.warning(f"Museum: Failed to parse AI response: {raw_text.strip()[:200]}")
         return {}
-
-    text = raw_text.strip()
-
-    # Strip markdown code fences
-    if text.startswith('```'):
-        text = re.sub(r'^```(?:json)?\s*\n?', '', text)
-        text = re.sub(r'\n?```\s*$', '', text)
-        text = text.strip()
-
-    try:
-        data = json.loads(text)
-        if isinstance(data, dict):
-            return data
-    except json.JSONDecodeError:
-        pass
-
-    # Try to find JSON object in text
-    match = re.search(r'\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}', text, re.DOTALL)
-    if match:
-        try:
-            data = json.loads(match.group())
-            if isinstance(data, dict):
-                return data
-        except json.JSONDecodeError:
-            pass
-
-    # Try more aggressive extraction for nested JSON
-    brace_start = text.find('{')
-    if brace_start >= 0:
-        depth = 0
-        for i in range(brace_start, len(text)):
-            if text[i] == '{':
-                depth += 1
-            elif text[i] == '}':
-                depth -= 1
-                if depth == 0:
-                    try:
-                        data = json.loads(text[brace_start:i + 1])
-                        if isinstance(data, dict):
-                            return data
-                    except json.JSONDecodeError:
-                        break
-
-    logger.warning(f"Museum: Failed to parse AI response: {text[:200]}")
-    return {}
+    return data
 
 
 # PASS-59-181 — the console facts the museum views show. The limits hold for

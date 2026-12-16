@@ -36,7 +36,7 @@ def test_request_sends_no_sampling_parameters(monkeypatch):
     monkeypatch.setattr(scrape_ai, 'http_post', fake_post)
     monkeypatch.setattr(scrape_ai, 'safe_json',
                         lambda _r: {'content': [{'type': 'text', 'text': '{}'}]})
-    assert scrape_ai._call_claude('prompt', 'key', 'claude-haiku-5-5') == '{}'
+    assert scrape_ai.call_claude('prompt', 'key', 'claude-haiku-5-5') == '{}'
     assert sent['model'] == 'claude-haiku-5-5'
     assert not {'temperature', 'top_p', 'top_k'} & set(sent)
 
@@ -62,20 +62,20 @@ def test_text_after_a_thinking_block_is_read(monkeypatch):
     _reply(monkeypatch, {'stop_reason': 'end_turn', 'content': [
         {'type': 'thinking', 'thinking': '', 'signature': 'x'},
         {'type': 'text', 'text': '{"genre": "Action"}'}]})
-    assert scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5') == '{"genre": "Action"}'
+    assert scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5') == '{"genre": "Action"}'
 
 
 def test_reply_cut_off_before_text_is_none(monkeypatch):
     _reply(monkeypatch, {'stop_reason': 'max_tokens', 'content': [
         {'type': 'thinking', 'thinking': '', 'signature': 'x'}]})
-    assert scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5') is None
+    assert scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5') is None
 
 
 def test_request_keeps_thinking_short_with_room_to_answer(monkeypatch):
     """Effort is the thinking control all three 5.5 models accept; thinking
     counts toward max_tokens, so 2048 could end before the answer."""
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-opus-5-5')
+    scrape_ai.call_claude('p', 'k', 'claude-opus-5-5')
     assert sent['output_config'] == {'effort': 'low'}
     assert sent['max_tokens'] >= 8192
     assert 'thinking' not in sent  # Sonnet and Opus 5.5 answer 400 to "disabled"
@@ -95,7 +95,7 @@ def test_key_test_reports_a_refused_key(status, word, admin_test_client, setup_c
         status_code = status
         headers = {}
 
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'claude-haiku-5-5', 'project_id': ''})
     monkeypatch.setattr(rs.requests, 'post', lambda *a, **k: _Reply())
     client, _csrf = admin_test_client()
@@ -122,13 +122,13 @@ def test_settings_page_has_the_key_test_button(admin_test_client, setup_complete
 
 def test_no_search_unless_asked(monkeypatch):
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5')
+    scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5')
     assert 'tools' not in sent
 
 
 def test_search_is_capped_per_game(monkeypatch):
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
+    scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert sent['tools'] == [{'type': 'web_search_20250305', 'name': 'web_search',
                               'max_uses': scrape_ai.CLAUDE_MAX_SEARCHES}]
     assert scrape_ai.CLAUDE_MAX_SEARCHES == 5
@@ -138,10 +138,10 @@ def test_only_a_searching_request_is_cached(monkeypatch):
     # Each search re-reads the prompt and earlier results, so caching pays;
     # a request without search is read once, and a cache write costs more.
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
+    scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert sent['cache_control'] == {'type': 'ephemeral'}
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5')
+    scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5')
     assert 'cache_control' not in sent
 
 
@@ -149,7 +149,7 @@ def test_searching_claude_is_told_to_search_for_sales(monkeypatch):
     """At low effort, with nothing in the prompt asking for a search, Claude
     answered GTA IV without searching and left units_sold blank."""
     sent = _reply(monkeypatch, {'content': [{'type': 'text', 'text': '{}'}]})
-    scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
+    scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert sent['output_config'] == {'effort': 'medium'}
     # Sales are asked in a call of their own, with _sales_prompt.
     prompts = []
@@ -158,9 +158,9 @@ def test_searching_claude_is_told_to_search_for_sales(monkeypatch):
         prompts.append(prompt)
         return '{}'
 
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': True})
-    monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
+    monkeypatch.setattr(scrape_ai, 'call_claude', fake_call)
     scrape_ai.get_game_details(None, 'Grand Theft Auto IV', 'Microsoft Xbox 360',
                                existing_metadata={'genre': ''})
     sales = [p for p in prompts if '"units_sold"' in p]
@@ -178,7 +178,7 @@ def test_answer_is_the_text_after_the_last_search(monkeypatch):
         {'type': 'web_search_tool_result', 'tool_use_id': 's1', 'content': []},
         {'type': 'text', 'text': '{"units_sold": '},
         {'type': 'text', 'text': '"11000000"}', 'citations': [{'url': 'u'}]}]})
-    raw = scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
+    raw = scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert raw == '{"units_sold": "11000000"}'
 
 
@@ -201,7 +201,7 @@ def test_paused_search_turn_is_continued(monkeypatch):
 
     monkeypatch.setattr(scrape_ai, 'http_post', fake_post)
     monkeypatch.setattr(scrape_ai, 'safe_json', lambda _r: replies[len(calls) - 1])
-    raw = scrape_ai._call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
+    raw = scrape_ai.call_claude('p', 'k', 'claude-haiku-5-5', web_search=True)
     assert raw == '{"genre": "Action"}'
     assert calls == [['user'], ['user', 'assistant']]
 
@@ -215,7 +215,7 @@ def test_switch_is_read_from_the_saved_settings(saved, expected, tmp_path, monke
     path = tmp_path / 'scraper_settings.json'
     path.write_text(json.dumps({'api_keys': keys}))
     monkeypatch.setattr(scrape_ai, 'SCRAPER_SETTINGS_FILE', str(path))
-    assert scrape_ai._get_active_provider()['web_search'] is expected
+    assert scrape_ai.get_active_provider()['web_search'] is expected
 
 
 def test_switch_can_be_saved():
@@ -246,9 +246,9 @@ def test_ai_fill_passes_the_switch_on(on, monkeypatch):
         calls.append((prompt, kw))
         return '{"genre": "Action"}'
 
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': on})
-    monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
+    monkeypatch.setattr(scrape_ai, 'call_claude', fake_call)
     scrape_ai.get_game_details(None, 'Grand Theft Auto IV', 'Microsoft Xbox 360',
                                existing_metadata={'genre': ''})
     # Two calls: the metadata one and the sales one; both must carry the switch.

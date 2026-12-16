@@ -277,9 +277,9 @@ def test_the_ai_is_asked_only_about_the_chosen_fields(monkeypatch):
     def fake_call(prompt, api_key, model, **kw):
         seen['prompt'], seen['kw'] = prompt, kw
         return '{"genre": "Action"}'
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': True})
-    monkeypatch.setattr(scrape_ai, '_call_claude', fake_call)
+    monkeypatch.setattr(scrape_ai, 'call_claude', fake_call)
     scrape_ai.get_game_details(None, 'Halo 3', 'Microsoft Xbox 360',
                                existing_metadata={}, only_fields={'genre'})
     assert '"genre"' in seen['prompt'] and '"units_sold"' not in seen['prompt']

@@ -17,7 +17,7 @@ from scraper import scrape_ai
 # ---- provider_call: the provider-to-function table, written once ----------
 
 @pytest.mark.parametrize('provider,fn_name', [
-    ('gemini', '_call_gemini'), ('openai', '_call_openai'), ('claude', '_call_claude')])
+    ('gemini', 'call_gemini'), ('openai', 'call_openai'), ('claude', 'call_claude')])
 def test_provider_call_picks_the_function(provider, fn_name):
     fn, kwargs = scrape_ai.provider_call({'provider': provider, 'project_id': ''})
     assert fn is getattr(scrape_ai, fn_name)
@@ -53,7 +53,7 @@ def _probe(admin_test_client, monkeypatch, cfg, headers=None):
         return _Reply(sent_headers)
 
     sent_headers = headers
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: cfg)
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: cfg)
     monkeypatch.setattr(rs.requests, 'post', fake_post)
     client, _csrf = admin_test_client()
     body = client.get('/api/scraper-allowance/ai').get_json()

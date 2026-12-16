@@ -49,7 +49,7 @@ class TestStops:
     def test_a_refusal_stops_that_provider(self, posts, status, reason):
         _sent, answer = posts
         answer['status'] = status
-        assert scrape_ai._call_gemini('prompt', 'key', 'model') is None
+        assert scrape_ai.call_gemini('prompt', 'key', 'model') is None
         assert limits.stopped(limits.GEMINI)['reason'] == reason
         assert limits.stopped(limits.CLAUDE) is None
 
@@ -61,7 +61,7 @@ class TestStops:
     def test_a_refusal_stops_openai_too(self, posts, status, reason):
         sent, answer = posts
         answer['status'] = status
-        assert scrape_ai._call_openai('prompt', 'key', 'model') is None
+        assert scrape_ai.call_openai('prompt', 'key', 'model') is None
         assert sent and all('api.openai.com' in url for url in sent)
         assert limits.stopped(limits.OPENAI)['reason'] == reason
         assert limits.stopped(limits.GEMINI) is None
@@ -70,14 +70,14 @@ class TestStops:
     def test_other_replies_do_not_stop_it(self, posts, status):
         sent, answer = posts
         answer['status'] = status
-        scrape_ai._call_openai('prompt', 'key', 'model')
+        scrape_ai.call_openai('prompt', 'key', 'model')
         assert sent and all('api.openai.com' in url for url in sent), 'the request must be sent'
         assert limits.stopped(limits.OPENAI) is None
 
     @pytest.mark.parametrize('call, provider', [
-        (scrape_ai._call_gemini, limits.GEMINI),
-        (scrape_ai._call_openai, limits.OPENAI),
-        (scrape_ai._call_claude, limits.CLAUDE),
+        (scrape_ai.call_gemini, limits.GEMINI),
+        (scrape_ai.call_openai, limits.OPENAI),
+        (scrape_ai.call_claude, limits.CLAUDE),
     ])
     def test_a_stopped_provider_is_not_asked(self, posts, call, provider):
         sent, _answer = posts

@@ -16,7 +16,7 @@ class _Resp:
 
 def _setup(monkeypatch, provider, resp, project_id=''):
     seen = {}
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': provider, 'api_key': 'k', 'model': 'm1', 'project_id': project_id})
 
     def fake_get(url, **kw):

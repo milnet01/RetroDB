@@ -331,9 +331,9 @@ class TestMuseumRouteTopGames:
         conn.execute("INSERT INTO systems VALUES (7, 'Console', 'console')")
         monkeypatch.setattr(museum_route, 'get_request_db', lambda: conn)
 
-        monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+        monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
             'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
-        monkeypatch.setattr(scrape_ai, '_call_gemini', lambda *a, **k: json.dumps(
+        monkeypatch.setattr(scrape_ai, 'call_gemini', lambda *a, **k: json.dumps(
             {'history': 'h', 'summary': 's'}))
 
         sentinel = json.dumps([{'title': 'Shared', 'rank': 1, 'source': 'ai'}])

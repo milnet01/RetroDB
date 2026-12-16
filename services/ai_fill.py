@@ -212,7 +212,7 @@ def fill_game(game, fields=None):
 
     # The AI's official name replaces the title; the old one is kept as
     # an alternate title. A locked title is never asked about
-    # (scrape_ai._official_title_context), so it is never replaced.
+    # (scrape_ai.official_title_context), so it is never replaced.
     title_val = (game.get('title', '') or '').strip()
     official = ai_data.get('official_title')
     if official and official != title_val and not game.get('title_locked'):

@@ -262,16 +262,16 @@ def test_the_refusal_check_reads_only_the_start_of_an_error_page():
 @pytest.fixture
 def ai(monkeypatch):
     from scraper import scrape_ai
-    monkeypatch.setattr(scrape_ai, '_get_active_provider',
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
                         lambda: {'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
-    monkeypatch.setattr(scrape_ai, '_official_title_context', lambda game_id: None)
+    monkeypatch.setattr(scrape_ai, 'official_title_context', lambda game_id: None)
     monkeypatch.setattr(service_limits, 'stopped', lambda source: None)
     return scrape_ai
 
 
 def test_an_empty_ai_answer_does_not_raise_for_the_breaker(ai, monkeypatch):
     # The provider answered, but with no text (a safety block).
-    monkeypatch.setattr(ai, '_call_gemini', lambda *a, **k: None)
+    monkeypatch.setattr(ai, 'call_gemini', lambda *a, **k: None)
     assert ai.get_game_details(1, 'Zelda', 'SNES', existing_metadata={},
                                only_fields=['genre'], raise_on_failure=True) is None
 

@@ -232,11 +232,11 @@ def test_rawg_search_that_finds_nothing_does_not_raise(monkeypatch):
 
 @pytest.fixture
 def silent_ai(monkeypatch):
-    monkeypatch.setattr(scrape_ai, '_get_active_provider',
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
                         lambda: {'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
     # Down: no reply at all, as _post_to_ai records it.
-    monkeypatch.setattr(scrape_ai, '_call_gemini', lambda *a, **k: scrape_ai._note_outage(None))
-    monkeypatch.setattr(scrape_ai, '_official_title_context', lambda game_id: None)
+    monkeypatch.setattr(scrape_ai, 'call_gemini', lambda *a, **k: scrape_ai._note_outage(None))
+    monkeypatch.setattr(scrape_ai, 'official_title_context', lambda game_id: None)
     monkeypatch.setattr(service_limits, 'stopped', lambda source: None)
 
 

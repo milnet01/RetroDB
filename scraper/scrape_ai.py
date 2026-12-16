@@ -337,6 +337,7 @@ PROVIDERS = {
             'gemini-2.5-pro': 'Gemini 2.5 Pro — $1.25 / $10.00',
         },
         'default_model': 'gemini-2.5-flash-lite',
+        'info_url': 'https://generativelanguage.googleapis.com/v1beta/models/{model}',
     },
     'openai': {
         'name': 'OpenAI',
@@ -345,6 +346,7 @@ PROVIDERS = {
             'gpt-4o': 'GPT-4o — $2.50 / $10.00',
         },
         'default_model': 'gpt-4o-mini',
+        'info_url': 'https://api.openai.com/v1/models/{model}',
     },
     # Claude prices checked 2026-10-29 (platform.claude.com pricing page).
     # Haiku 5.5 costs more above 100,000 prompt tokens; a game prompt is
@@ -357,6 +359,7 @@ PROVIDERS = {
             'claude-opus-5-5': 'Claude Opus 5.5 — $4.00 / $20.00',
         },
         'default_model': 'claude-haiku-5-5',
+        'info_url': 'https://api.anthropic.com/v1/models/{model}',
     },
 }
 
@@ -365,7 +368,7 @@ PROVIDERS = {
 # SETTINGS HELPERS
 # =============================================================================
 
-def _get_active_provider():
+def get_active_provider():
     """Read scraper_settings.json and return active AI provider config.
 
     Returns:
@@ -384,19 +387,11 @@ def _get_active_provider():
         if not provider:
             return None
 
-        key_map = {
-            'gemini': 'ai_gemini_api_key',
-            'openai': 'ai_openai_api_key',
-            'claude': 'ai_claude_api_key',
-        }
-        model_map = {
-            'gemini': 'ai_gemini_model',
-            'openai': 'ai_openai_model',
-            'claude': 'ai_claude_model',
-        }
-
-        api_key = api_keys.get(key_map.get(provider, ''), '')
-        model = api_keys.get(model_map.get(provider, ''), '')
+        # The setting names follow the provider name (pinned by
+        # test_pass59_593_ai_shared); an unknown provider reads nothing.
+        known = provider in PROVIDERS
+        api_key = api_keys.get(f'ai_{provider}_api_key', '') if known else ''
+        model = api_keys.get(f'ai_{provider}_model', '') if known else ''
 
         if not api_key:
             return None
@@ -433,9 +428,9 @@ def provider_call(provider_config):
     this module does not know; callers decide how to report that.
     """
     call_fn = {
-        'gemini': _call_gemini,
-        'openai': _call_openai,
-        'claude': _call_claude,
+        'gemini': call_gemini,
+        'openai': call_openai,
+        'claude': call_claude,
     }.get(provider_config['provider'])
     kwargs = {}
     if provider_config['provider'] == 'gemini' and provider_config.get('project_id'):
@@ -531,7 +526,7 @@ def _build_prompt(title, system_name, missing_fields, existing_values=None,
         can_search: False when the provider has no web search tool here.
         official_title_for: Optional {'rom_file', 'region'} of the game's ROM;
                         when given, the prompt also asks for the official title
-                        as released in that region (see _official_title_context).
+                        as released in that region (see official_title_context).
 
     Returns:
         str prompt
@@ -866,7 +861,19 @@ def _post_to_ai(provider, url, **kwargs):
     return response
 
 
-def _call_gemini(prompt, api_key, model, project_id=''):
+def _reply_data(response, label):
+    """The JSON body of a provider's 200 reply; None, with the failure logged, otherwise.
+
+    The one failure report the three provider callers share.
+    """
+    if response is None or response.status_code != 200:
+        status = response.status_code if response is not None else 'No response'
+        logger.error(f"{label} API error: {status}")
+        return None
+    return safe_json(response) or None
+
+
+def call_gemini(prompt, api_key, model, project_id=''):
     """Call Google Gemini API with retry on empty response.
 
     Returns:
@@ -898,12 +905,7 @@ def _call_gemini(prompt, api_key, model, project_id=''):
     for attempt in range(1, max_attempts + 1):
         response = _post_to_ai(service_limits.GEMINI, url, json_data=payload, headers=headers,
                                 timeout=60, retries=1, max_bytes=max_bytes)
-        if response is None or response.status_code != 200:
-            status = response.status_code if response is not None else 'No response'
-            logger.error(f"Gemini API error: {status}")
-            return None
-
-        data = safe_json(response)
+        data = _reply_data(response, 'Gemini')
         if not data:
             return None
 
@@ -940,7 +942,7 @@ def _call_gemini(prompt, api_key, model, project_id=''):
     return None
 
 
-def _call_openai(prompt, api_key, model, **_kwargs):
+def call_openai(prompt, api_key, model, **_kwargs):
     """Call OpenAI Responses API with web search and JSON mode.
 
     Uses the Responses API (/v1/responses) with web_search_preview tool
@@ -969,12 +971,7 @@ def _call_openai(prompt, api_key, model, **_kwargs):
     max_bytes = getattr(config, 'MAX_API_RESPONSE_BYTES', 10 * 1024 * 1024)
     response = _post_to_ai(service_limits.OPENAI, url, json_data=payload, headers=headers,
                             timeout=90, retries=1, max_bytes=max_bytes)
-    if response is None or response.status_code != 200:
-        status = response.status_code if response is not None else 'No response'
-        logger.error(f"OpenAI API error: {status}")
-        return None
-
-    data = safe_json(response)
+    data = _reply_data(response, 'OpenAI')
     if not data:
         return None
 
@@ -1016,7 +1013,7 @@ def _claude_answer_text(content):
     return ''.join(parts)
 
 
-def _call_claude(prompt, api_key, model, web_search=False, **_kwargs):
+def call_claude(prompt, api_key, model, web_search=False, **_kwargs):
     """Call Anthropic Claude API.
 
     web_search lets Claude search the web, up to CLAUDE_MAX_SEARCHES times.
@@ -1065,12 +1062,7 @@ def _call_claude(prompt, api_key, model, web_search=False, **_kwargs):
         response = _post_to_ai(service_limits.CLAUDE, url, json_data=payload, headers=headers,
                                timeout=120 if web_search else 60, retries=1,
                                max_bytes=max_bytes)
-        if response is None or response.status_code != 200:
-            status = response.status_code if response is not None else 'No response'
-            logger.error(f"Claude API error: {status}")
-            return None
-
-        data = safe_json(response)
+        data = _reply_data(response, 'Claude')
         if not data:
             return None
         try:
@@ -1133,7 +1125,7 @@ def _parse_ai_response(raw_text):
         pass
 
     # Try to find JSON object in text
-    data = _json_object(text)
+    data = json_object(text)
     if data:
         return _validate_all_fields(data)
 
@@ -1363,7 +1355,7 @@ def _validate_field(field_name, value):
 # PUBLIC INTERFACE
 # =============================================================================
 
-def _official_title_context(game_id):
+def official_title_context(game_id):
     """The ROM file and region AI Fill names the official title for, or None
     when the game has no ROM (an import's rom_path is a made-up key) or its
     title is locked (PASS-59-159 §4.3)."""
@@ -1428,7 +1420,7 @@ def _parse_sales(raw_text, title):
 
     An answer parse_units_sold refuses is logged as written, so a figure the
     parser should have read can be found (PASS-59-343)."""
-    data = _json_object(raw_text) or {}
+    data = json_object(raw_text) or {}
     out = {}
 
     def read(key):
@@ -1472,7 +1464,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     Returns:
         dict of metadata fields filled by AI, or None on failure.
     """
-    provider_config = _get_active_provider()
+    provider_config = get_active_provider()
     if not provider_config:
         logger.warning("AI scraper: no provider configured")
         return None
@@ -1501,7 +1493,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     if ask_sales:
         missing_fields.remove('units_sold')
 
-    official_for = (_official_title_context(game_id)
+    official_for = (official_title_context(game_id)
                     if only_fields is None or 'title' in only_fields else None)
     if not missing_fields and not official_for and not ask_sales:
         logger.info(f"AI scraper: no missing fields for '{title}'")
@@ -1602,7 +1594,7 @@ _MAX_DIFFERENCE_LEN = 400
 
 def active_provider_name():
     """The configured AI provider's name, or None when AI is not set up."""
-    provider_config = _get_active_provider()
+    provider_config = get_active_provider()
     return provider_config['provider'] if provider_config else None
 
 
@@ -1639,7 +1631,7 @@ Respond with JSON only, in this shape:
 {{"differences": ["one short sentence per difference"]}}"""
 
 
-def _json_object(raw_text):
+def json_object(raw_text):
     """The JSON object an AI reply holds, fenced or with words around it; None
     when there is none."""
     if not raw_text:
@@ -1670,7 +1662,7 @@ def _json_object(raw_text):
 
 def _parse_differences(raw_text):
     """The `differences` list from an AI reply; None when it cannot be read."""
-    data = _json_object(raw_text)
+    data = json_object(raw_text)
     items = data.get('differences') if data else None
     if not isinstance(items, list):
         return None
@@ -1685,7 +1677,7 @@ def summarize_version_differences(system_name, versions):
     `versions` are services.version_groups.members() rows. Returns a list of
     short sentences (empty when none are known), or None on any failure.
     """
-    provider_config = _get_active_provider()
+    provider_config = get_active_provider()
     if not provider_config:
         return None
     call_fn, kwargs = provider_call(provider_config)
@@ -1729,7 +1721,7 @@ def check_api_status():
     Returns:
         dict with 'online' (bool) and optional 'reason' (str).
     """
-    provider_config = _get_active_provider()
+    provider_config = get_active_provider()
     if not provider_config:
         return {'online': False, 'reason': 'No AI provider configured'}
 
@@ -1738,15 +1730,11 @@ def check_api_status():
     model = provider_config['model']
 
     try:
-        # Pass 26.2 — key in header, not querystring (see _call_gemini).
+        # Pass 26.2 — key in header, not querystring (see call_gemini).
         headers = provider_auth_headers(provider, api_key, provider_config.get('project_id', ''))
         if headers is None:
             return {'online': False, 'reason': f'Unknown provider: {provider}'}
-        url = {
-            'gemini': f'https://generativelanguage.googleapis.com/v1beta/models/{model}',
-            'openai': f'https://api.openai.com/v1/models/{model}',
-            'claude': f'https://api.anthropic.com/v1/models/{model}',
-        }[provider]
+        url = PROVIDERS[provider]['info_url'].format(model=model)
         response = http_get(url, headers=headers, timeout=15, retries=0)
 
         if response is not None and response.status_code in (401, 403):

@@ -36,20 +36,20 @@ def test_reply_keeps_official_title():
 
 
 def test_locked_or_romless_game_not_asked(db):
-    from scraper.scrape_ai import _official_title_context
+    from scraper.scrape_ai import official_title_context
     gid = _game(db, 'Mega Man')
-    assert _official_title_context(gid)['rom_file'].endswith('Rockman 2 (Japan).nes')
-    assert _official_title_context(_game(db, 'Locked', rom='L.nes', title_locked=1)) is None
-    assert _official_title_context(_game(db, 'No ROM', rom_path='')) is None
-    assert _official_title_context(_game(db, 'CLZ', rom_path='clz_import/1')) is None
+    assert official_title_context(gid)['rom_file'].endswith('Rockman 2 (Japan).nes')
+    assert official_title_context(_game(db, 'Locked', rom='L.nes', title_locked=1)) is None
+    assert official_title_context(_game(db, 'No ROM', rom_path='')) is None
+    assert official_title_context(_game(db, 'CLZ', rom_path='clz_import/1')) is None
 
 
 @pytest.mark.parametrize('prefix', ['steam_import/', 'xbox_import/', 'psn_import/'])
 def test_store_imports_not_asked(db, prefix):
     """Steam, Xbox and PSN imports have no ROM file either: their rom_path
     is a made-up key, so there is no file name to read a region from."""
-    from scraper.scrape_ai import _official_title_context
-    assert _official_title_context(_game(db, 'Store', rom_path=prefix + '123')) is None
+    from scraper.scrape_ai import official_title_context
+    assert official_title_context(_game(db, 'Store', rom_path=prefix + '123')) is None
 
 
 def test_scrape_applies_official_title(db):
@@ -83,11 +83,11 @@ def _ai_fill(client, csrf, gid):
 
 def test_ai_fill_button_updates_title(db, admin_test_client, monkeypatch):
     import scraper.scrape_ai as scrape_ai
-    from scraper.scrape_ai import _official_title_context
+    from scraper.scrape_ai import official_title_context
     gid = _game(db, 'Mega Man')
     monkeypatch.setattr(scrape_ai, 'get_game_details', lambda game_id, *a, **k: (
         {'official_title': 'Rockman', 'old_title_region': 'US'}
-        if _official_title_context(game_id) else {'genre': 'Platformer'}))
+        if official_title_context(game_id) else {'genre': 'Platformer'}))
     client, csrf = admin_test_client()
     body = _ai_fill(client, csrf, gid)
     assert body['game']['title'] == 'Rockman' and 'title' in body['filled_fields']
@@ -132,9 +132,9 @@ def test_ai_fill_button_keeps_title_locked_during_the_call(db, admin_test_client
 
 def _stub_provider(monkeypatch, reply):
     import scraper.scrape_ai as scrape_ai
-    monkeypatch.setattr(scrape_ai, '_get_active_provider',
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
                         lambda: {'provider': 'claude', 'api_key': 'k', 'model': 'm'})
-    monkeypatch.setattr(scrape_ai, '_call_claude', lambda *a, **k: json.dumps(reply))
+    monkeypatch.setattr(scrape_ai, 'call_claude', lambda *a, **k: json.dumps(reply))
 
 
 def test_rejected_name_not_applied_by_ai_fill(db, monkeypatch):

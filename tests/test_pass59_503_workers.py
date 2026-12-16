@@ -71,9 +71,9 @@ def _run_museum(monkeypatch, d, overwrite, answers):
         return answers
 
     monkeypatch.setattr(museum, 'shutdown_requested', _NoWait())
-    monkeypatch.setattr(scrape_ai, '_get_active_provider',
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
                         lambda: {'provider': 'openai', 'api_key': 'k', 'model': 'm'})
-    monkeypatch.setattr(scrape_ai, '_call_openai', fake_call)
+    monkeypatch.setattr(scrape_ai, 'call_openai', fake_call)
     job = museum.MuseumGenerateJob()
     job.running = True
     job.overwrite = overwrite

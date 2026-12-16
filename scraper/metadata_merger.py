@@ -1918,15 +1918,15 @@ def _apply_ai_official_title(metadata, ai_data, db_game_id, result):
     2026-10-27), keeping the name it replaces as an alternate title.
 
     The AI is asked only for games whose title is not locked
-    (scrape_ai._official_title_context). The lock is read again here: a
+    (scrape_ai.official_title_context). The lock is read again here: a
     title locked while the AI answered is kept by _save_game_row, so no
     alternate title or history line may claim a rename either."""
     official = ai_data.get('official_title')
     current = metadata.get('title')
     if not official or official == current:
         return
-    from scraper.scrape_ai import _official_title_context
-    if not _official_title_context(db_game_id):
+    from scraper.scrape_ai import official_title_context
+    if not official_title_context(db_game_id):
         return
     if current and current.lower() != official.lower():
         alts = merge_alt_titles(

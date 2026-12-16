@@ -128,7 +128,7 @@ def _ask_claude(system, payload, key):
             'https://api.anthropic.com/v1/messages',
             headers={'x-api-key': key, 'anthropic-version': '2023-06-01',
                      'Content-Type': 'application/json'},
-            # Same shape as scrape_ai._call_claude: Sonnet 5.5 takes no temperature.
+            # Same shape as scrape_ai.call_claude: Sonnet 5.5 takes no temperature.
             json={'model': MODEL, 'max_tokens': 16000, 'output_config': {'effort': 'low'},
                   'system': system,
                   'messages': [{'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]},

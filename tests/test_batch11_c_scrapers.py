@@ -197,7 +197,7 @@ def test_a_saved_model_not_offered_is_replaced_by_the_default(tmp_path, monkeypa
         'ai_provider': 'claude', 'ai_claude_api_key': 'k',
         'ai_claude_model': 'claude-haiku-4-5-20251001'}}))
     monkeypatch.setattr(scrape_ai, 'SCRAPER_SETTINGS_FILE', str(path))
-    assert scrape_ai._get_active_provider()['model'] == scrape_ai.PROVIDERS['claude']['default_model']
+    assert scrape_ai.get_active_provider()['model'] == scrape_ai.PROVIDERS['claude']['default_model']
 
 
 def test_a_saved_model_that_is_offered_is_kept(tmp_path, monkeypatch):
@@ -207,13 +207,13 @@ def test_a_saved_model_that_is_offered_is_kept(tmp_path, monkeypatch):
     path.write_text(json.dumps({'api_keys': {
         'ai_provider': 'claude', 'ai_claude_api_key': 'k', 'ai_claude_model': keep}}))
     monkeypatch.setattr(scrape_ai, 'SCRAPER_SETTINGS_FILE', str(path))
-    assert scrape_ai._get_active_provider()['model'] == keep
+    assert scrape_ai.get_active_provider()['model'] == keep
 
 
 # --- A09a#11: the shared extractor reads replies with words and braces --------
 
 def test_an_ai_reply_with_prose_braces_and_deep_nesting_is_read():
     reply = 'Sure {as asked}. Here: {"genre": "Action", "x": {"a": {"b": {"c": 1}}}} done {ok}'
-    assert scrape_ai._json_object(reply)['genre'] == 'Action'
+    assert scrape_ai.json_object(reply)['genre'] == 'Action'
     parsed = scrape_ai._parse_ai_response(reply)
     assert parsed.get('genre')

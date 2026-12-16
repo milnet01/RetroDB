@@ -932,8 +932,8 @@ def _ai_test_request(provider, model, prompt):
 
 def _allowance_ai(api_keys):
     """Test the AI key with a minimal call, and read the rate limits from its reply."""
-    from scraper.scrape_ai import _get_active_provider, PROVIDERS, provider_auth_headers
-    provider_config = _get_active_provider()
+    from scraper.scrape_ai import get_active_provider, PROVIDERS, provider_auth_headers
+    provider_config = get_active_provider()
     if not provider_config:
         return error(_('No AI provider configured'), 400)
 

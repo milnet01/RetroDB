@@ -465,7 +465,7 @@ def museum_system(system_id):
 @editor_required
 def generate_system(system_id):
     """Generate AI content for a single system."""
-    from scraper.scrape_ai import _get_active_provider, provider_call
+    from scraper.scrape_ai import get_active_provider, provider_call
     from services.jobs.museum import (
         _build_museum_prompt, _parse_museum_response, clean_museum_facts, save_museum_content,
     )
@@ -477,7 +477,7 @@ def generate_system(system_id):
     if not system:
         return jsonify({'success': False, 'error': _('System not found')}), 404
 
-    provider_config = _get_active_provider()
+    provider_config = get_active_provider()
     if not provider_config:
         return jsonify({'success': False, 'error': _('No AI provider configured')}), 400
 

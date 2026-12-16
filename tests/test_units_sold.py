@@ -89,14 +89,14 @@ def _fake_ai(monkeypatch, replies):
     """get_game_details with a fake Claude: each call takes the next reply and
     records its prompt and whether it searched."""
     calls = []
-    monkeypatch.setattr(scrape_ai, '_get_active_provider', lambda: {
+    monkeypatch.setattr(scrape_ai, 'get_active_provider', lambda: {
         'provider': 'claude', 'api_key': 'k', 'model': 'm', 'web_search': True})
-    monkeypatch.setattr(scrape_ai, '_official_title_context', lambda game_id: None)
+    monkeypatch.setattr(scrape_ai, 'official_title_context', lambda game_id: None)
 
     def call(prompt, key, model, web_search=False, **k):
         calls.append({'prompt': prompt, 'search': web_search})
         return replies[len(calls) - 1]
-    monkeypatch.setattr(scrape_ai, '_call_claude', call)
+    monkeypatch.setattr(scrape_ai, 'call_claude', call)
     return calls
 
 
