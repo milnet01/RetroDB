@@ -11,7 +11,7 @@ paths:
 
 ### Page wiring
 - A box that takes a path gets `browse_button()` from `_macros/browse_button.html` beside it, in a `.path-input-row`, and a row in `tests/test_path_browser.py`. The button shows for admins only: `/api/settings/browse-paths` can list any folder on the computer.
-- Both `/games` (Library) and `/system/<id>` use `AllGamesController` — keep them in sync.
+- Both `/games` (Library) and `/system/<id>` use `AllGamesController` and draw their filter, A–Z, sort and select bars from `_macros/library_controls.html` — keep them in sync.
 - The game page's Previous / Next links follow the list it was opened from (`?from=library`, else its console). `AllGamesController` saves each list's filter and sort params per tab via `RetroDB.saveGameNavContext`; the game page sends them to `/api/games/neighbors`.
 
 ---

@@ -1,15 +1,10 @@
 (function(){
 /**
- * RetroDB Filtering & Sorting Module
- * Shared filtering functionality for games lists
- * Version: 2.0.0
+ * RetroDB A-Z jump navigation
+ * AlphabetNav: A-Z quick navigation (used by achievements, trophies, etc.)
  *
- * Features:
- * - AlphabetNav: A-Z quick navigation (used by achievements, trophies, etc.)
- *
- * Note: FilterController, SortController, and BulkSelectionController were
- * removed in v2.0.0 — they were unused dead code superseded by
- * AllGamesController (all-games-controller.js) for game list pages.
+ * The Library's filters and sorting live in AllGamesController
+ * (all-games-controller.js).
  */
 
 window.RetroDB = window.RetroDB || {};
@@ -106,7 +101,7 @@ function _leaveBulkMode() {
 }
 
 const BulkScrapeController = {
-    pollingInterval: null,  // Flag: true when registered with toast controller's shared poller
+    isPollRegistered: false,  // true while registered with the toast controller's shared poller (not a timer id)
 
     /**
      * Initialize bulk scrape UI elements
@@ -348,11 +343,11 @@ const BulkScrapeController = {
      * Start polling for status updates
      */
     startPolling() {
-        if (!this.pollingInterval) {
+        if (!this.isPollRegistered) {
             if (typeof UnifiedToastController !== 'undefined') {
                 UnifiedToastController.registerPollCallback('bulk-scrape', (data) => this.handlePollData(data));
             }
-            this.pollingInterval = true;  // Flag that we're registered
+            this.isPollRegistered = true;
         }
     },
 
@@ -360,8 +355,8 @@ const BulkScrapeController = {
      * Stop receiving poll updates
      */
     stopPolling() {
-        if (this.pollingInterval) {
-            this.pollingInterval = null;
+        if (this.isPollRegistered) {
+            this.isPollRegistered = false;
             if (typeof UnifiedToastController !== 'undefined') {
                 UnifiedToastController.unregisterPollCallback('bulk-scrape');
             }
@@ -1774,7 +1769,7 @@ const HLTBManager = {
                 ${data.platform_mismatch ? `<span class="hltb-match-warning">${escapeHtml(t('Platform not found'))}</span>` : ''}
                 ${data.release_year ? `<span class="hltb-match-year">${escapeHtml(String(data.release_year))}</span>` : ''}
                 ${confidence > 0 ? `<span class="hltb-match-confidence">${escapeHtml(t('{confidence}% match', {confidence: confidence}))}</span>` : ''}
-                ${data.players ? `<span class="hltb-match-platform">${escapeHtml(t('Players who timed it: {count}', {count: data.players}))}</span>` : ''}
+                ${data.players ? `<span class="hltb-match-platform">${escapeHtml(t('Players who timed it: {count}', {count: formatNumber(data.players)}))}</span>` : ''}
             </div>`;
         }
 
@@ -1795,7 +1790,7 @@ const HLTBManager = {
                 </div>
             </div>
             <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                <button class="btn btn-sm btn-danger" data-hltb-clear>${escapeHtml(t('✕ Clear'))}</button>
+                <button type="button" class="btn btn-sm btn-danger" data-hltb-clear>${escapeHtml(t('✕ Clear'))}</button>
             </div>
         `;
         const clearBtn = savedDiv.querySelector('[data-hltb-clear]');
