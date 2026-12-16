@@ -50,7 +50,7 @@ from services.game_metadata_service import (
     normalize_game_edit, cross_map_ratings, edit_title_lock,
     import_source_for_rom_path,
 )
-from services.ai_fill import load_game
+from services.game_query import load_game
 from services import apply_progress, game_status, rpcs3_compat, upscale_queue
 
 # The completion-status whitelist, shared by the single-edit endpoint
@@ -939,12 +939,7 @@ def game_detail(game_id):
 @login_required
 def api_game_detail(game_id):
     """Get game detail for modal display"""
-    game = query("""
-        SELECT g.*, s.name AS system_name, s.folder AS system_folder
-        FROM games g
-        JOIN systems s ON g.system_id = s.id
-        WHERE g.id = ?
-    """, (game_id,), one=True)
+    game = load_game(game_id)
 
     if not game:
         return error(_('Game not found'), 404)

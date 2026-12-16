@@ -48,6 +48,7 @@ from flask_babel import gettext as _
 
 from services.atomic_io import atomic_write_text
 from services.database import query
+from services.game_query import load_game
 from services.launcher.base import LaunchContext, LaunchResolutionError
 from services import cheats, player, player_cores, player_install, ra_sign_in
 from services.rom_scanner import rom_type_problem
@@ -681,11 +682,7 @@ def resolve_launch_context(game_id: int) -> LaunchContext:
     core and the full argv, as the header's algorithm sets out. Raises
     LaunchResolutionError with a message for the user when it cannot."""
     # g.*: a table without has_retroachievements (a test's) still resolves.
-    game = query("""
-        SELECT g.*, s.name AS system_name, s.folder AS system_folder
-        FROM games g JOIN systems s ON s.id = g.system_id
-        WHERE g.id = ?
-    """, (game_id,), one=True)
+    game = load_game(game_id)
     if not game:
         raise LaunchResolutionError(_('Game %(id)s not found', id=game_id))
 

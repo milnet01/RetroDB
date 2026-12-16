@@ -42,6 +42,8 @@ def tmpdb(monkeypatch, tmp_path):
         return [dict(r) for r in rows]
 
     monkeypatch.setattr('services.launch_resolver.query', _query, raising=False)
+    # The game row is read through game_query.load_game (PASS-59-596).
+    monkeypatch.setattr('services.game_query.query', _query)
     # The player's fallback (PASS-59-81) reads the same rows.
     monkeypatch.setattr('services.player_cores.query', _query)
 

@@ -236,6 +236,7 @@ class TestPass45_3AiFillIntFields:
             return None
 
         monkeypatch.setattr(ga, 'query', fake_query)
+        monkeypatch.setattr('services.game_query.query', fake_query)  # load_game's read
         monkeypatch.setattr(ga, 'execute', fake_execute)
         monkeypatch.setattr(ga, 'invalidate_analytics_cache', lambda: None)
         monkeypatch.setattr(ga, 'cross_map_ratings', lambda d: d)

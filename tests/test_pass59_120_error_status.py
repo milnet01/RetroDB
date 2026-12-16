@@ -133,9 +133,11 @@ def test_ai_fill_with_no_data_is_a_502(admin_test_client, monkeypatch):
     import services.ai_fill as games_ai
     import scraper.scrape_ai as scrape_ai
     import scraper.hybrid_scraper as hybrid_scraper
-    monkeypatch.setattr(games_ai, 'query', lambda *a, **k: {
+    fake_row = lambda *a, **k: {  # noqa: E731
         'id': 1, 'title': 'Quiet Game', 'system_id': 1, 'system_folder': 'snes',
-        'system_name': 'SNES', 'rom_path': '/roms/snes/q.zip'})
+        'system_name': 'SNES', 'rom_path': '/roms/snes/q.zip'}
+    monkeypatch.setattr(games_ai, 'query', fake_row)
+    monkeypatch.setattr('services.game_query.query', fake_row)  # load_game's read
     monkeypatch.setattr(hybrid_scraper, 'get_system_default_controller_name',
                         lambda *a, **k: None)
     monkeypatch.setattr(scrape_ai, 'get_game_details', lambda *a, **k: None)

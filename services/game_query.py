@@ -26,6 +26,20 @@ MULTI_FILTER_FIELDS = ('genre', 'franchise', 'developer', 'publisher',
                        'modes', 'perspective', 'dimension', 'arcade_category')
 
 
+def load_game(game_id):
+    """The game row with its system's name and folder, or None.
+
+    The one "game plus its system" read for a single game: AI fill, the game
+    detail, the launcher and the standalone-settings page all use it.
+    """
+    return query("""
+        SELECT g.*, s.name AS system_name, s.folder AS system_folder
+        FROM games g
+        JOIN systems s ON g.system_id = s.id
+        WHERE g.id = ?
+    """, (game_id,), one=True)
+
+
 def systems_with_games():
     """The systems that hold at least one game, by name, for the tools pages'
     system pickers."""

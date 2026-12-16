@@ -349,10 +349,8 @@ def _context(game_id) -> dict:
     from services.launch_resolver import (
         LaunchResolutionError, _resolve_binary, has_achievements, pick_launch_mapping,
     )
-    game = query("""
-        SELECT g.*, s.folder AS system_folder, s.name AS system_name
-        FROM games g JOIN systems s ON s.id = g.system_id WHERE g.id = ?
-    """, (game_id,), one=True)
+    from services.game_query import load_game
+    game = load_game(game_id)
     if not game:
         return {'game': None}
     ctx = {'game': game, 'emulator': None, 'table': {}, 'file': None,
