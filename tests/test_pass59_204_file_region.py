@@ -10,7 +10,7 @@ import pytest
 
 import config
 from scraper import hybrid_scraper
-from scraper.scrape_esde import extract_region_from_filename
+from scraper.filename_regions import extract_region_from_filename
 from services import ai_fill, game_cleanup, migrations
 
 AI_GUESS = 'Japan'

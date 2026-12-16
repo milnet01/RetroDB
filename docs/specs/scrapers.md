@@ -55,7 +55,7 @@ Two modes:
 
 Walk order:
 
-Before step 1, a region tag in the ROM's file name (`extract_region_from_filename`) fills an empty `region`, so no source and no AI answers for it; a stored region stays, Full Re-scrape included (PASS-59-204). AI Fill also leaves `region` alone on a tagged file.
+Before step 1, a region tag in the ROM's file name (`filename_regions.extract_region_from_filename`, which TheGamesDB's result titles use too) fills an empty `region`, so no source and no AI answers for it; a stored region stays, Full Re-scrape included (PASS-59-204). AI Fill also leaves `region` alone on a tagged file.
 
 1. **Primary fetch** — `_pick_best_secondary` if the user picked from search results, else freshly fetched via the source-specific `fetch_*_extended` / `fetch_*_game_details`. Each primary dispatch is wrapped in `try / except` (Pass 41.4.B) so a malformed response from one provider falls through to gap-fill rather than aborting the whole hybrid apply.
 2. **Apply primary** — call the matching `apply_<src>_to_metadata(metadata, data, db_game_id, result, fill_only=False)` from `metadata_merger.py`. `fill_only=False` lets the primary overwrite `title` only (other fields stay fill-only across both modes), unless the title is locked (§ Title lock below).

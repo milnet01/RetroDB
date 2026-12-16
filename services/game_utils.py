@@ -1577,32 +1577,6 @@ def generate_sort_title(title):
 
 
 # =============================================================================
-# PLATFORM NORMALIZATION
-# =============================================================================
-
-def normalize_platform_name(platform_name):
-    """
-    Normalize a platform name to a standard display format.
-    
-    Args:
-        platform_name: Raw platform name from various sources
-    
-    Returns:
-        str: Standardized platform name for display
-    """
-    if not platform_name:
-        return 'Unknown'
-    
-    # Try lowercase match
-    key = platform_name.lower().strip()
-    if key in PLATFORM_NAME_MAP:
-        return PLATFORM_NAME_MAP[key]
-    
-    # Return original as-is if no mapping found (don't .title() — it breaks acronyms)
-    return platform_name.strip()
-
-
-# =============================================================================
 # FILE UTILITIES
 # =============================================================================
 

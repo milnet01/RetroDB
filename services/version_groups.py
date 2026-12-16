@@ -209,7 +209,7 @@ def members(game_id):
           AND g.version_group_id = (SELECT version_group_id FROM games WHERE id = ?)
         ORDER BY {rank_sql}, g.id
     """, (game_id, *rank_params))
-    from scraper.scrape_esde import extract_region_from_filename
+    from scraper.filename_regions import extract_region_from_filename
     result = []
     for row in rows:
         version = dict(row)

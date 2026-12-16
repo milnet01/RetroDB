@@ -480,7 +480,7 @@ def _build_prompt(title, system_name, missing_fields, existing_values=None,
             field_instructions.append(_units_sold_instruction(system_name))
 
     if official_title_for:
-        from scraper.scrape_esde import extract_region_from_filename
+        from scraper.filename_regions import extract_region_from_filename
         rom_file = os.path.basename(official_title_for.get('rom_file') or '')
         region = (extract_region_from_filename(rom_file)
                   or official_title_for.get('region') or 'unknown')

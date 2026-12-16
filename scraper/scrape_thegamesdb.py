@@ -6,7 +6,6 @@
 # =============================================================================
 
 import os
-import re
 import logging
 import sys
 import time
@@ -16,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from config import IMAGE_PATH
 
 from scraper import service_limits
+from scraper.filename_regions import extract_region_from_filename
 from scraper.base_scraper import SourceDown, http_get, download_image
 from scraper.title_normalizer import retry_without_accents
 import config as _config
@@ -263,35 +263,6 @@ def _resolve_genre_names(genre_ids):
             names.append(info['name'])
     return names
 
-
-# =============================================================================
-# HELPER FUNCTIONS
-# =============================================================================
-
-def extract_region_from_title(title):
-    """Extract region from game title parentheses"""
-    if not title:
-        return None
-
-    region_patterns = {
-        r'\(USA\)': 'USA',
-        r'\(US\)': 'USA',
-        r'\(Europe\)': 'Europe',
-        r'\(EU\)': 'Europe',
-        r'\(Japan\)': 'Japan',
-        r'\(JP\)': 'Japan',
-        r'\(World\)': 'World',
-        r'\(PAL\)': 'PAL',
-        r'\(NTSC\)': 'NTSC',
-        r'\(USA, Europe\)': 'USA/Europe',
-        r'\(Japan, USA\)': 'Japan/USA',
-    }
-
-    for pattern, region in region_patterns.items():
-        if re.search(pattern, title, re.IGNORECASE):
-            return region
-
-    return None
 
 # =============================================================================
 # SYSTEM ID MAPPING
@@ -607,7 +578,7 @@ def _search_platform(title, system_name, system_id, limit):
                             platform_match = (str(platform_id) == str(system_id))
 
                         # Extract region from title or region_id
-                        region = extract_region_from_title(game_title)
+                        region = extract_region_from_filename(game_title)
                         if not region:
                             region_id = game.get('region_id')
                             if region_id:

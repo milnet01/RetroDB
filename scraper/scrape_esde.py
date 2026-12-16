@@ -17,7 +17,9 @@ import config
 from config import IMAGE_PATH, STATIC_PATH
 from scraper.base_scraper import get_scraper_conn
 from scraper.image_dedup import get_existing_screenshot_hashes, keep_screenshot_if_unique
+from scraper.filename_regions import extract_region_from_filename
 from scraper.match_scorer import sequel_agreement_checker
+from scraper.platform_names import esde_platform_name
 from scraper.title_normalizer import retry_without_accents
 
 # Import settings_manager for dynamic path resolution
@@ -100,207 +102,6 @@ def _within_allowed_root(candidate, allowed_roots):
         except ValueError:
             continue
     return False
-
-
-# =============================================================================
-# PLATFORM NAME NORMALIZATION
-# =============================================================================
-
-PLATFORM_NAME_MAP = {
-    # PlayStation family
-    'psx': 'PlayStation', 'ps1': 'PlayStation', 'playstation': 'PlayStation',
-    'ps2': 'PlayStation 2', 'playstation2': 'PlayStation 2',
-    'ps3': 'PlayStation 3', 'playstation3': 'PlayStation 3',
-    'ps4': 'PlayStation 4', 'ps5': 'PlayStation 5',
-    'psp': 'PSP', 'psvita': 'PS Vita',
-    # Nintendo family
-    'nes': 'NES', 'famicom': 'NES', 'fds': 'Famicom Disk System',
-    'snes': 'SNES', 'sfc': 'SNES', 'superfamicom': 'SNES',
-    'n64': 'Nintendo 64', 'gc': 'GameCube', 'gamecube': 'GameCube',
-    'wii': 'Wii', 'wiiu': 'Wii U', 'switch': 'Switch',
-    'gb': 'Game Boy', 'gbc': 'GBC', 'gba': 'GBA',
-    'nds': 'Nintendo DS', 'n3ds': '3DS', '3ds': '3DS',
-    'virtualboy': 'Virtual Boy',
-    # Sega family
-    'mastersystem': 'Master System', 'sms': 'Master System',
-    'genesis': 'Genesis', 'megadrive': 'Genesis', 'md': 'Genesis',
-    'segacd': 'Sega CD', 'sega32x': '32X', '32x': '32X',
-    'saturn': 'Saturn', 'dreamcast': 'Dreamcast', 'dc': 'Dreamcast',
-    'gamegear': 'Game Gear', 'gg': 'Game Gear',
-    'sg-1000': 'SG-1000', 'sg1000': 'SG-1000',
-    # Microsoft family
-    'xbox': 'Xbox', 'xbox360': 'Xbox 360', 'xboxone': 'Xbox One',
-    # Atari family
-    'atari2600': 'Atari 2600', 'atari5200': 'Atari 5200',
-    'atari7800': 'Atari 7800', 'atarilynx': 'Atari Lynx',
-    'atarijaguar': 'Atari Jaguar', 'atarist': 'Atari ST',
-    'atari800': 'Atari 8-bit', 'atari8bit': 'Atari 8-bit',  # Atari 400/800/XL/XE
-    'atarixe': 'Atari 8-bit', 'atarixl': 'Atari 8-bit',
-    # PC/Computer
-    'dos': 'DOS', 'pc': 'PC', 'windows': 'PC',
-    'amiga': 'Amiga', 'amiga1200': 'Amiga', 'amiga500': 'Amiga',
-    'amigacd32': 'Amiga CD32',
-    'c64': 'Commodore 64', 'commodore64': 'Commodore 64',
-    'c128': 'Commodore 128', 'vic20': 'VIC-20',
-    'amstradcpc': 'Amstrad CPC', 'cpc': 'Amstrad CPC',
-    'msx': 'MSX', 'msx2': 'MSX2', 'msxturbor': 'MSX turbo R',
-    'zxspectrum': 'ZX Spectrum', 'spectrum': 'ZX Spectrum',
-    'bbc': 'BBC Micro', 'bbcmicro': 'BBC Micro',
-    'apple2': 'Apple II', 'appleii': 'Apple II',
-    'pc88': 'PC-88', 'pc98': 'PC-98',
-    'x68000': 'X68000', 'fm7': 'FM-7', 'fmtowns': 'FM Towns',
-    'scummvm': 'ScummVM',
-    # Neo Geo
-    'neogeo': 'Neo Geo', 'neogeoaes': 'Neo Geo', 'neogeocd': 'Neo Geo CD',
-    'ngp': 'Neo Geo Pocket', 'ngpc': 'Neo Geo Pocket Color',
-    # TurboGrafx / PC Engine
-    'tg16': 'TurboGrafx-16', 'pcengine': 'TurboGrafx-16',
-    'tg-cd': 'TurboGrafx-CD', 'pcenginecd': 'TurboGrafx-CD',
-    'supergrafx': 'SuperGrafx',
-    # Others
-    '3do': '3DO', 'arcade': 'Arcade', 'mame': 'Arcade',
-    'fbneo': 'Arcade', 'fba': 'Arcade', 'naomi': 'Arcade',
-    'wonderswan': 'WonderSwan', 'wonderswancolor': 'WonderSwan Color',
-    'colecovision': 'ColecoVision', 'coleco': 'ColecoVision',
-    'intellivision': 'Intellivision',
-    'odyssey2': 'Odyssey 2', 'videopac': 'Odyssey 2',
-    'channelf': 'Channel F', 'fairchildchannelf': 'Channel F',
-    'vectrex': 'Vectrex',
-    'jaguar': 'Atari Jaguar', 'jaguarcd': 'Atari Jaguar CD',
-    # Handhelds
-    'lynx': 'Atari Lynx',
-    'pokemini': 'Pokemon Mini',
-    'supervision': 'Supervision', 'gamate': 'Gamate',
-}
-
-# Mapping from external scraper names to standardized names
-# This handles variations returned by ScreenScraper, IGDB, TGDB, etc.
-EXTERNAL_PLATFORM_NAME_MAP = {
-    # ScreenScraper variations
-    'atari 8bit': 'Atari 8-bit', 'atari8bit': 'Atari 8-bit',
-    'atari 800': 'Atari 8-bit', 'atari800': 'Atari 8-bit',
-    'atari 400': 'Atari 8-bit', 'atari 130xe': 'Atari 8-bit',
-    'atari 65xe': 'Atari 8-bit', 'atari 1200xl': 'Atari 8-bit',
-    'atari computers': 'Atari 8-bit',
-    # Nintendo
-    'nes': 'NES', 'nintendo entertainment system': 'NES',
-    'nintendo entertainment system (nes)': 'NES',  # TGDB format
-    'famicom': 'NES', 'nintendo famicom': 'NES',
-    'famicom disk system': 'Famicom Disk System',
-    'super nintendo': 'SNES', 'super famicom': 'SNES', 'super nes': 'SNES',
-    'super nintendo (snes)': 'SNES',  # TGDB format
-    'super nintendo entertainment system': 'SNES',  # IGDB format
-    'nintendo 64': 'Nintendo 64', 'n64': 'Nintendo 64',
-    'nintendo gamecube': 'GameCube', 'gamecube': 'GameCube',
-    'nintendo wii': 'Wii', 'nintendo wii u': 'Wii U',
-    'nintendo switch': 'Switch',
-    'nintendo ds': 'Nintendo DS', 'nds': 'Nintendo DS',
-    'nintendo 3ds': '3DS', '3ds': '3DS',
-    'game boy': 'Game Boy', 'nintendo game boy': 'Game Boy',
-    'game boy color': 'GBC', 'nintendo game boy color': 'GBC',
-    'game boy advance': 'GBA', 'nintendo game boy advance': 'GBA',
-    'virtual boy': 'Virtual Boy', 'nintendo virtual boy': 'Virtual Boy',
-    # Sony
-    'playstation': 'PlayStation', 'sony playstation': 'PlayStation',
-    'playstation 2': 'PlayStation 2', 'ps2': 'PlayStation 2',
-    'sony playstation 2': 'PlayStation 2',
-    'playstation 3': 'PlayStation 3', 'ps3': 'PlayStation 3',
-    'sony playstation 3': 'PlayStation 3',
-    'playstation 4': 'PlayStation 4', 'ps4': 'PlayStation 4',
-    'sony playstation 4': 'PlayStation 4',
-    'playstation 5': 'PlayStation 5', 'ps5': 'PlayStation 5',
-    'sony playstation 5': 'PlayStation 5',
-    'playstation portable': 'PSP', 'sony playstation portable': 'PSP',
-    'playstation vita': 'PS Vita', 'psvita': 'PS Vita',
-    'sony playstation vita': 'PS Vita',
-    # Sega
-    'sega mega drive': 'Genesis', 'mega drive': 'Genesis',
-    'sega genesis': 'Genesis',
-    'sega mega drive/genesis': 'Genesis',  # IGDB format
-    'sega master system': 'Master System',
-    'sega master system/mark iii': 'Master System',  # IGDB format
-    'sega saturn': 'Saturn', 'sega dreamcast': 'Dreamcast',
-    'dreamcast': 'Dreamcast',
-    'sega game gear': 'Game Gear', 'game gear': 'Game Gear',
-    'sega cd': 'Sega CD',
-    'sega 32x': '32X', '32x': '32X',
-    'sega sg-1000': 'SG-1000',
-    # Microsoft
-    'microsoft xbox': 'Xbox', 'xbox': 'Xbox',
-    'microsoft xbox 360': 'Xbox 360', 'xbox 360': 'Xbox 360',
-    'microsoft xbox one': 'Xbox One', 'xbox one': 'Xbox One',
-    # SNK / Neo Geo
-    'neo geo': 'Neo Geo', 'neo-geo': 'Neo Geo', 'snk neo geo': 'Neo Geo',
-    'neo geo aes': 'Neo Geo',  # IGDB format
-    'neo geo cd': 'Neo Geo CD', 'neo-geo cd': 'Neo Geo CD',
-    'neo geo pocket': 'Neo Geo Pocket', 'neo geo pocket color': 'Neo Geo Pocket Color',
-    # NEC / TurboGrafx
-    'turbografx-16': 'TurboGrafx-16', 'turbografx 16': 'TurboGrafx-16',
-    'turbografx-16/pc engine': 'TurboGrafx-16',  # IGDB format
-    'pc engine': 'TurboGrafx-16', 'nec pc engine': 'TurboGrafx-16',
-    'turbografx cd': 'TurboGrafx-CD', 'pc engine cd': 'TurboGrafx-CD',
-    'supergrafx': 'SuperGrafx',
-    'pc-fx': 'PC-FX',
-    # Other consoles
-    '3do': '3DO', 'panasonic 3do': '3DO', '3do interactive multiplayer': '3DO',
-    'colecovision': 'ColecoVision', 'coleco vision': 'ColecoVision',
-    'mattel intellivision': 'Intellivision', 'intellivision': 'Intellivision',
-    'vectrex': 'Vectrex', 'gce vectrex': 'Vectrex',
-    'wonderswan': 'WonderSwan', 'bandai wonderswan': 'WonderSwan',
-    'wonderswan color': 'WonderSwan Color',
-    # Computers
-    'commodore 64': 'Commodore 64', 'c64': 'Commodore 64',
-    'commodore c64/128/max': 'Commodore 64',  # IGDB format
-    'amiga': 'Amiga', 'commodore amiga': 'Amiga',
-    'amiga cd32': 'Amiga CD32',
-    'atari 2600': 'Atari 2600', 'atari vcs': 'Atari 2600',
-    'atari 5200': 'Atari 5200', 'atari 7800': 'Atari 7800',
-    'atari lynx': 'Atari Lynx', 'atari jaguar': 'Atari Jaguar',
-    'atari st': 'Atari ST', 'atari st/ste': 'Atari ST',
-    'msx': 'MSX', 'msx2': 'MSX2', 'msx turbo r': 'MSX turbo R',
-    'zx spectrum': 'ZX Spectrum', 'sinclair zx spectrum': 'ZX Spectrum',
-    'amstrad cpc': 'Amstrad CPC',
-    'pc': 'PC', 'dos': 'DOS', 'pc dos': 'DOS', 'ms-dos': 'DOS',
-    'windows': 'PC', 'microsoft windows': 'PC',
-    'pc-88': 'PC-88', 'pc-98': 'PC-98',
-    'x68000': 'X68000', 'sharp x68000': 'X68000',
-    'fm towns': 'FM Towns',
-    'bbc micro': 'BBC Micro',
-    'apple ii': 'Apple II',
-    'scummvm': 'ScummVM',
-    # Arcade
-    'arcade': 'Arcade', 'coin-op': 'Arcade',
-}
-
-def normalize_platform_name(folder_name):
-    """Convert system folder name to a display-friendly platform name"""
-    if not folder_name:
-        return 'Unknown'
-    # Strip any region suffixes and lowercase for lookup
-    clean_name = folder_name.lower().strip()
-    return PLATFORM_NAME_MAP.get(clean_name, folder_name.upper())
-
-
-def normalize_external_platform_name(platform_name):
-    """
-    Normalize platform names from external scrapers to standard names.
-    Use this when processing platforms returned by ScreenScraper, IGDB, TGDB, etc.
-    """
-    if not platform_name:
-        return None
-    
-    clean_name = platform_name.lower().strip()
-    
-    # First try exact match in external map
-    if clean_name in EXTERNAL_PLATFORM_NAME_MAP:
-        return EXTERNAL_PLATFORM_NAME_MAP[clean_name]
-    
-    # Then try the folder name map
-    if clean_name in PLATFORM_NAME_MAP:
-        return PLATFORM_NAME_MAP[clean_name]
-    
-    # Return original with title case if no match
-    return platform_name.title()
 
 
 def find_gamelist_xml(system_folder):
@@ -476,45 +277,6 @@ def _read_gamelist_xml(xml_path):
         return []
 
 
-def extract_region_from_filename(filename):
-    """Extract region from ROM filename using common patterns"""
-    import re
-    
-    region_patterns = {
-        r'\(USA\)': 'USA',
-        r'\(US\)': 'USA', 
-        r'\(U\)': 'USA',
-        r'\(Europe\)': 'Europe',
-        r'\(EU\)': 'Europe',
-        r'\(E\)': 'Europe',
-        r'\(Japan\)': 'Japan',
-        r'\(JP\)': 'Japan',
-        r'\(J\)': 'Japan',
-        r'\(World\)': 'World',
-        r'\(W\)': 'World',
-        r'\((?:Fr|France)\)': 'France',
-        r'\((?:De|Germany)\)': 'Germany',
-        r'\((?:Es|Spain)\)': 'Spain',
-        r'\((?:It|Italy)\)': 'Italy',
-        r'\((?:Br|Brazil)\)': 'Brazil',
-        r'\((?:K|Korea)\)': 'Korea',
-        r'\((?:Ch|China)\)': 'China',
-        r'\(Asia\)': 'Asia',
-        r'\(PAL\)': 'PAL',
-        r'\(NTSC\)': 'NTSC',
-        r'\(USA, Europe\)': 'USA/Europe',
-        r'\(Japan, USA\)': 'Japan/USA',
-        r'\(JU\)': 'Japan/USA',
-        r'\(UE\)': 'USA/Europe',
-    }
-    
-    for pattern, region in region_patterns.items():
-        if re.search(pattern, filename, re.IGNORECASE):
-            return region
-    
-    return None
-
-
 def derive_game_modes(players_str):
     """Derive canonical game modes from an ES-DE players string ("1-4").
 
@@ -644,9 +406,9 @@ def search_esde_games(title, system_folder, limit=10):
                 'image_path': game.get('image', ''),
                 'screenshot_path': game.get('screenshot', ''),
                 'system_folder': system_folder,
-                'platform': normalize_platform_name(system_folder),
+                'platform': esde_platform_name(system_folder),
                 'platform_match': True,  # ES-DE results are always from the correct system
-                'matched_platform': normalize_platform_name(system_folder),
+                'matched_platform': esde_platform_name(system_folder),
                 'esde_data': game
             })
     

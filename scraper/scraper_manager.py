@@ -276,8 +276,8 @@ try:
     from .scrape_esde import (
         search_esde_games as search_esde,
         fetch_esde_game_details as fetch_esde,
-        normalize_external_platform_name,
     )
+    from .platform_names import normalize_external_platform_name
     ESDE_AVAILABLE = True
 except ImportError:
     logger.warning("ES-DE scraper module not available")

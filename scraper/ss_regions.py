@@ -136,7 +136,7 @@ def own_region(game, ss_record=None):
     The file name comes first because the stored value can be the AI's guess
     (PASS-59-162, merge_and_stored finding 1).
     """
-    from scraper.scrape_esde import extract_region_from_filename
+    from scraper.filename_regions import extract_region_from_filename
     name = os.path.basename(game.get('rom_path') or '')
     file_regions = ''
     if ss_record and ss_record.get('_matched_file'):

@@ -7,7 +7,7 @@ import sqlite3
 
 import pytest
 
-from scraper import hybrid_scraper, metadata_merger, metadata_normalizer, scrape_esde, scrape_rawg
+from scraper import filename_regions, hybrid_scraper, metadata_merger, metadata_normalizer, scrape_rawg
 from services import migrations
 from services.normalization import canonical_companies, canonicalize_metadata, clean_description
 
@@ -155,7 +155,7 @@ def test_stored_region_is_one_value(value, clean):
     ('Game (Brazil).zip', 'Brazil'), ('Game (Fr).zip', 'France'),
 ])
 def test_file_name_regions_in_full(name, region):
-    assert scrape_esde.extract_region_from_filename(name) == region
+    assert filename_regions.extract_region_from_filename(name) == region
 
 
 # --- stored rows --------------------------------------------------------------

@@ -385,7 +385,7 @@ def _ai_region_mismatches():
 
     A stored value that is one of a two-region file's regions agrees with it.
     """
-    from scraper.scrape_esde import extract_region_from_filename
+    from scraper.filename_regions import extract_region_from_filename
 
     rows = query("""SELECT id, rom_path, region FROM games
                     WHERE scrape_history LIKE '%"region (AI)"%'""")

@@ -141,7 +141,7 @@ def fill_game(game, fields=None):
                       else set(ai_fields) | {'title'}) - from_moby
 
     # The file name decides the region, so the AI is not asked (PASS-59-204).
-    from scraper.scrape_esde import extract_region_from_filename
+    from scraper.filename_regions import extract_region_from_filename
     file_region = extract_region_from_filename(os.path.basename(game.get('rom_path') or ''))
     if file_region:
         prompt_values['region'] = prompt_values.get('region') or file_region

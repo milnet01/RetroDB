@@ -34,9 +34,7 @@ _PROGRESS_SOURCE_LABELS = {
 
 # Import individual scrapers
 from scraper.base_scraper import get_scraper_conn
-from scraper.scrape_esde import (
-    extract_region_from_filename
-)
+from scraper.filename_regions import extract_region_from_filename
 from scraper.scrape_thegamesdb import (
     fetch_game_details as fetch_tgdb_details,
 )
