@@ -4,7 +4,8 @@
 # Shared helpers for game metadata merging:
 #   - Rating cross-mapping (manual edit + AI fill).
 #   - Game-card dict shaping for /api/games and /api/games/card-data.
-#   - Unified metadata-apply orchestrator (apply_hybrid_metadata_to_game)
+#   - Metadata-apply orchestrator (apply_hybrid_metadata_to_game; its
+#     docstring names the two jobs that bypass it)
 #     used by routes/games.py and services/jobs/bulk_scrape.py so both
 #     go through the same source-name normalization + secondary-source build
 #     instead of each reaching into scraper_manager or scraper.hybrid_scraper
@@ -311,7 +312,16 @@ def apply_hybrid_metadata_to_game(db_game_id, primary_source, primary_id, system
                                   keep_media=False, automatic_pick=False):
     """Apply primary-source metadata, then fill gaps from secondary scrapers.
 
-    Unified entry point shared by every apply path:
+    Entry point for the game page's Apply and the bulk scrape job. It adds
+    source-name normalization, the secondary-source list, the upscale-later
+    hold, the progress timer and the MobyGames catch-up start. Two jobs call
+    `scraper.hybrid_scraper.apply_hybrid_metadata` directly and bypass all of
+    that on purpose: Steam sync (services/jobs/platform_sync.py, passes
+    `mark_scraped=False`) and the MobyGames catch-up (services/jobs/
+    mobygames_catch_up.py, passes `only_source`; going through here would start
+    the catch-up from inside itself). This wrapper takes neither argument. A
+    step added here reaches only the paths below, not those two.
+
       - Manual edit (routes/games.py) passes `explicit_secondary`, the
         results the user ticked; only those sources and AI fill gaps.
       - Background bulk (services/jobs/bulk_scrape.py) passes pre-curated `primary_data` +
