@@ -449,7 +449,7 @@ class TestPass41_4AEsdeScreenshotAppend:
         metadata['genre'] = 'Action'
         result = {'filled_fields': []}
         hs._merge_esde(metadata, {}, result, 1, 'nes',
-                       force_overwrite=False, fill_only=True)
+                       media_force=False, fill_only=True)
         assert metadata['screenshots'] == 'old.jpg,new1.jpg,new2.jpg'
         assert 'screenshots +2 (ES-DE)' in result['filled_fields']
 

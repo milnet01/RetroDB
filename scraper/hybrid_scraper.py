@@ -908,7 +908,7 @@ def _fallback_order(primary_source, sources_data, restrict_to_selected,
 
 def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
                    primary_source, system_folder, secondary_sources,
-                   restrict_to_selected, force_overwrite, c, only_source=None,
+                   restrict_to_selected, media_force, c, only_source=None,
                    searched_empty=None):
     """Fill still-empty metadata fields from secondary scrapers.
 
@@ -1029,7 +1029,7 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
                         if data:
                             _apply_fallback(fallback_source, data, metadata, result,
                                             sources_data, db_game_id, system_folder,
-                                            force_overwrite, own_region=game_own_region(game, data))
+                                            media_force, own_region=game_own_region(game, data))
                 except Exception as fallback_error:
                     logger.warning(f"Fallback scraper {fallback_source} failed: {fallback_error}")
                 apply_progress.step_done()
@@ -1037,7 +1037,9 @@ def _run_fallbacks(metadata, result, sources_data, game, db_game_id,
 
 def _fetch_fallback(source, lookup):
     """Search `source` for the game and fetch its detail record, or None.
-    Runs on a pool thread; touches no shared state."""
+    Runs on a pool thread, one per source at once. It does use shared state:
+    the source's circuit breaker, and the MobyGames catch-up list
+    (add_pending). Anything else added here must be safe across threads."""
     with apply_progress.timed(f"fetch {_PROGRESS_SOURCE_LABELS.get(source, source)}"):
         try:
             fetch = _FALLBACK_FETCHERS[source]
@@ -1295,7 +1297,7 @@ def _use_esde_rating(metadata, result):
 
 
 def _merge_esde(metadata, details, result, db_game_id, system_folder,
-                force_overwrite, fill_only):
+                media_force, fill_only):
     """Merge one ES-DE row into `metadata`, as primary or as a fallback.
 
     Text fills only what is empty. The title follows the other sources: a
@@ -1331,7 +1333,7 @@ def _merge_esde(metadata, details, result, db_game_id, system_folder,
 
     from scraper.scrape_esde import copy_esde_media
     copied = copy_esde_media(db_game_id, details, system_folder,
-                             existing=metadata, force_overwrite=force_overwrite)
+                             existing=metadata, force_overwrite=media_force)
     for field in ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'video', 'manual'):
         fill(field, copied.get(field))
     if copied.get('boxart'):
@@ -1349,16 +1351,20 @@ def _merge_esde(metadata, details, result, db_game_id, system_folder,
 
 
 def _apply_fallback(source, data, metadata, result, sources_data, db_game_id,
-                    system_folder, force_overwrite, own_region=None):
-    """Apply one fetched fallback record, fill-only, on the caller's thread."""
+                    system_folder, media_force, own_region=None):
+    """Apply one fetched fallback record, fill-only, on the caller's thread.
+
+    `media_force` is the media flag (Full Re-scrape without Keep media), not
+    the text-field flag. A source this chain has no branch for raises, so a
+    new fallback source cannot be credited to another one by mistake."""
     sources_data[source] = data
     if source == 'esde':
         _merge_esde(metadata, data, result, db_game_id, system_folder,
-                    force_overwrite, fill_only=True)
+                    media_force, fill_only=True)
         label = 'ES-DE'
     elif source == 'tgdb':
         apply_tgdb_to_metadata(metadata, data, db_game_id, result, fill_only=True,
-                               media_force=force_overwrite)
+                               media_force=media_force)
         label = 'TheGamesDB'
     elif source == 'igdb':
         apply_igdb_to_metadata(metadata, data, db_game_id, result, fill_only=True,
@@ -1374,10 +1380,12 @@ def _apply_fallback(source, data, metadata, result, sources_data, db_game_id,
                                     platform_id=moby_platform_id(system_folder),
                                     own_region=own_region)
         label = 'MobyGames'
-    else:
+    elif source == 'rawg':
         apply_rawg_to_metadata(metadata, data, db_game_id, result, fill_only=True,
                                platform_id=rawg_platform_id(system_folder))
         label = 'RAWG'
+    else:
+        raise ValueError(f"No fallback applier for source {source!r}")
     if label not in result['sources_used']:
         result['sources_used'].append(label)
 
@@ -1421,6 +1429,153 @@ def _run_ai_fallback(metadata, result, sources_data, db_game_id, lookup,
             result['sources_used'].append('AI')
     else:
         logger.info(f"AI fallback: no results for '{game_title}'")
+
+def _media_ref_dirs():
+    """The folder each single-file media column keeps its files in."""
+    return {
+        'boxart': os.path.join(IMAGE_PATH, 'boxart'),
+        'boxart_3d': os.path.join(IMAGE_PATH, 'boxart_3d'),
+        'fanart': os.path.join(IMAGE_PATH, 'fanart'),
+        'game_logo': os.path.join(IMAGE_PATH, 'game_logos'),
+        'boxart_back': os.path.join(IMAGE_PATH, 'boxart_back'),
+        'manual': os.path.join(IMAGE_PATH, 'manuals'),
+    }
+
+
+def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
+    """Fill mode: drop every media reference in `metadata` whose file is gone.
+
+    `metadata` starts from the stored row here, so a dropped reference is
+    also cleared in the database, or the save's COALESCE would restore it. The
+    clears this makes are recorded in `own_clears`.
+    """
+    # Validate media files exist on disk — clear stale DB references
+    # so scrapers can re-download missing files
+    _media_dirs = _media_ref_dirs()
+    # Pass 40.15 — capture the (field, stale_filename) we observed at
+    # stat time so the UPDATE only NULLs the cell when it still holds
+    # that exact value.  Otherwise a concurrent upload between stat
+    # and UPDATE gets its new reference wiped and the file orphaned.
+    stale_media = []  # list of (field, stale_filename)
+    for field, directory in _media_dirs.items():
+        value = metadata.get(field)
+        if value:
+            if not os.path.exists(os.path.join(directory, value)):
+                # Pass 54.1 — skip the clear when the whole media dir is
+                # gone/empty (unmounted drive / bulk deletion); erasing
+                # the ref then would lose the record of every game's art.
+                if not media_dir_is_healthy(directory):
+                    logger.warning(f"Media dir {directory} missing/empty — "
+                                   f"preserving DB ref {field}={value} (mass-missing guard)")
+                    continue
+                logger.warning(f"Media file missing from disk, clearing: {field}={value}")
+                metadata[field] = None
+                stale_media.append((field, value))
+
+    # Video lives in STATIC_PATH/videos/
+    video_value = metadata.get('video')
+    if video_value:
+        _video_dir = os.path.join(STATIC_PATH, 'videos')
+        if not os.path.exists(os.path.join(_video_dir, video_value)):
+            if not media_dir_is_healthy(_video_dir):
+                logger.warning(f"Media dir {_video_dir} missing/empty — "
+                               f"preserving DB ref video={video_value} (mass-missing guard)")
+            else:
+                logger.warning(f"Media file missing from disk, clearing: video={video_value}")
+                metadata['video'] = None
+                stale_media.append(('video', video_value))
+
+    # Screenshots: filter out individual missing files
+    screenshots_value = metadata.get('screenshots')
+    if screenshots_value:
+        ss_dir = os.path.join(IMAGE_PATH, 'screenshots')
+        ss_list = [s.strip() for s in screenshots_value.split(',') if s.strip()]
+        valid_ss = [s for s in ss_list if os.path.exists(os.path.join(ss_dir, s))]
+        if len(valid_ss) < len(ss_list) and not media_dir_is_healthy(ss_dir):
+            # Whole screenshots dir gone/empty — don't prune every ref.
+            logger.warning(f"Media dir {ss_dir} missing/empty — preserving "
+                           f"{len(ss_list)} screenshot ref(s) (mass-missing guard)")
+        elif len(valid_ss) < len(ss_list):
+            missing = [s for s in ss_list if s not in valid_ss]
+            logger.warning(f"Screenshot files missing from disk, removing: {missing}")
+            metadata['screenshots'] = ','.join(valid_ss) if valid_ss else None
+            stale_media.append(('screenshots', screenshots_value))
+
+    # Clear stale references from DB so COALESCE doesn't restore them.
+    # Pass 40.15 — the conditional `AND <field> = ?` WHERE protects
+    # against a concurrent upload that may have replaced the value
+    # between our os.path.exists check and this write.  Without it
+    # the new reference gets NULL'd and the just-uploaded file becomes
+    # an orphan that the next media-cleanup sweep will delete.
+    if stale_media:
+        for field, stale_filename in stale_media:
+            c.execute(
+                f"UPDATE games SET {field} = NULL "
+                f"WHERE id = ? AND {field} = ?",
+                (db_game_id, stale_filename),
+            )
+            if c.rowcount:
+                own_clears[field] = None
+        conn.commit()
+        logger.info(
+            f"Cleared {len(stale_media)} stale media reference(s) from DB: "
+            f"{[f for f, _ in stale_media]}"
+        )
+
+
+def _clear_stale_media_refs_for_overwrite(c, conn, db_game_id, game, metadata,
+                                          own_clears, keep_media):
+    """Full Re-scrape: clear in the database every media reference whose file
+    is gone. `metadata` starts empty here, so the stored row `game` is read.
+    With `keep_media`, the media still on disk is put back into `metadata`.
+    """
+    # Pass 48.1 — even in force mode, validate the DB's existing media
+    # against disk and NULL any reference whose file is gone. Force mode
+    # starts from empty metadata, so the apply COALESCE would otherwise
+    # restore a stale reference to a deleted file whenever no source
+    # supplies replacement media. Mirrors the fill-path stale-clear above
+    # but reads from the DB row (`game`) since metadata is empty here.
+    _media_dirs = _media_ref_dirs()
+    _force_stale = []  # list of (field, stale_filename)
+    # Pass 54.1 — same mass-missing guard as the fill-path above: only
+    # treat a missing file as a clearable stale ref when its media dir
+    # is still present and populated (a gone/empty dir means an
+    # unmounted drive or bulk deletion, not a genuine per-file removal).
+    for field, directory in _media_dirs.items():
+        value = game.get(field)
+        if (value and not os.path.exists(os.path.join(directory, value))
+                and media_dir_is_healthy(directory)):
+            _force_stale.append((field, value))
+    video_value = game.get('video')
+    _video_dir = os.path.join(STATIC_PATH, 'videos')
+    if (video_value and not os.path.exists(os.path.join(_video_dir, video_value))
+            and media_dir_is_healthy(_video_dir)):
+        _force_stale.append(('video', video_value))
+    # Screenshots: clear the column only when EVERY referenced file is
+    # gone (single-value clears can't express a partial prune here).
+    ss_value = game.get('screenshots')
+    if ss_value:
+        ss_dir = os.path.join(IMAGE_PATH, 'screenshots')
+        ss_list = [s.strip() for s in ss_value.split(',') if s.strip()]
+        if (ss_list and media_dir_is_healthy(ss_dir)
+                and not any(os.path.exists(os.path.join(ss_dir, s)) for s in ss_list)):
+            _force_stale.append(('screenshots', ss_value))
+    if _force_stale:
+        for field, stale_filename in _force_stale:
+            c.execute(
+                f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
+                (db_game_id, stale_filename),
+            )
+            if c.rowcount:
+                own_clears[field] = None
+        conn.commit()
+        logger.info(
+            f"Force mode: cleared {len(_force_stale)} stale media reference(s): "
+            f"{[f for f, _ in _force_stale]}"
+        )
+    if keep_media:
+        _seed_kept_media(metadata, game, {f for f, _ in _force_stale})
+
 
 def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                           secondary_sources=None, fill_gaps=True, force_overwrite=False,
@@ -1561,140 +1716,11 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                         metadata[field] = existing_value
                     # Don't add to filled_fields since these are pre-existing
 
-            # Validate media files exist on disk — clear stale DB references
-            # so scrapers can re-download missing files
-            _media_dirs = {
-                'boxart': os.path.join(IMAGE_PATH, 'boxart'),
-                'boxart_3d': os.path.join(IMAGE_PATH, 'boxart_3d'),
-                'fanart': os.path.join(IMAGE_PATH, 'fanart'),
-                'game_logo': os.path.join(IMAGE_PATH, 'game_logos'),
-                'boxart_back': os.path.join(IMAGE_PATH, 'boxart_back'),
-                'manual': os.path.join(IMAGE_PATH, 'manuals'),
-            }
-            # Pass 40.15 — capture the (field, stale_filename) we observed at
-            # stat time so the UPDATE only NULLs the cell when it still holds
-            # that exact value.  Otherwise a concurrent upload between stat
-            # and UPDATE gets its new reference wiped and the file orphaned.
-            stale_media = []  # list of (field, stale_filename)
-            for field, directory in _media_dirs.items():
-                value = metadata.get(field)
-                if value:
-                    if not os.path.exists(os.path.join(directory, value)):
-                        # Pass 54.1 — skip the clear when the whole media dir is
-                        # gone/empty (unmounted drive / bulk deletion); erasing
-                        # the ref then would lose the record of every game's art.
-                        if not media_dir_is_healthy(directory):
-                            logger.warning(f"Media dir {directory} missing/empty — "
-                                           f"preserving DB ref {field}={value} (mass-missing guard)")
-                            continue
-                        logger.warning(f"Media file missing from disk, clearing: {field}={value}")
-                        metadata[field] = None
-                        stale_media.append((field, value))
-
-            # Video lives in STATIC_PATH/videos/
-            video_value = metadata.get('video')
-            if video_value:
-                _video_dir = os.path.join(STATIC_PATH, 'videos')
-                if not os.path.exists(os.path.join(_video_dir, video_value)):
-                    if not media_dir_is_healthy(_video_dir):
-                        logger.warning(f"Media dir {_video_dir} missing/empty — "
-                                       f"preserving DB ref video={video_value} (mass-missing guard)")
-                    else:
-                        logger.warning(f"Media file missing from disk, clearing: video={video_value}")
-                        metadata['video'] = None
-                        stale_media.append(('video', video_value))
-
-            # Screenshots: filter out individual missing files
-            screenshots_value = metadata.get('screenshots')
-            if screenshots_value:
-                ss_dir = os.path.join(IMAGE_PATH, 'screenshots')
-                ss_list = [s.strip() for s in screenshots_value.split(',') if s.strip()]
-                valid_ss = [s for s in ss_list if os.path.exists(os.path.join(ss_dir, s))]
-                if len(valid_ss) < len(ss_list) and not media_dir_is_healthy(ss_dir):
-                    # Whole screenshots dir gone/empty — don't prune every ref.
-                    logger.warning(f"Media dir {ss_dir} missing/empty — preserving "
-                                   f"{len(ss_list)} screenshot ref(s) (mass-missing guard)")
-                elif len(valid_ss) < len(ss_list):
-                    missing = [s for s in ss_list if s not in valid_ss]
-                    logger.warning(f"Screenshot files missing from disk, removing: {missing}")
-                    metadata['screenshots'] = ','.join(valid_ss) if valid_ss else None
-                    stale_media.append(('screenshots', screenshots_value))
-
-            # Clear stale references from DB so COALESCE doesn't restore them.
-            # Pass 40.15 — the conditional `AND <field> = ?` WHERE protects
-            # against a concurrent upload that may have replaced the value
-            # between our os.path.exists check and this write.  Without it
-            # the new reference gets NULL'd and the just-uploaded file becomes
-            # an orphan that the next media-cleanup sweep will delete.
-            if stale_media:
-                for field, stale_filename in stale_media:
-                    c.execute(
-                        f"UPDATE games SET {field} = NULL "
-                        f"WHERE id = ? AND {field} = ?",
-                        (db_game_id, stale_filename),
-                    )
-                    if c.rowcount:
-                        own_clears[field] = None
-                conn.commit()
-                logger.info(
-                    f"Cleared {len(stale_media)} stale media reference(s) from DB: "
-                    f"{[f for f, _ in stale_media]}"
-                )
+            _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears)
         else:
             logger.info(f"Force overwrite mode - starting with empty metadata for game {db_game_id}")
-            # Pass 48.1 — even in force mode, validate the DB's existing media
-            # against disk and NULL any reference whose file is gone. Force mode
-            # starts from empty metadata, so the apply COALESCE would otherwise
-            # restore a stale reference to a deleted file whenever no source
-            # supplies replacement media. Mirrors the fill-path stale-clear above
-            # but reads from the DB row (`game`) since metadata is empty here.
-            _media_dirs = {
-                'boxart': os.path.join(IMAGE_PATH, 'boxart'),
-                'boxart_3d': os.path.join(IMAGE_PATH, 'boxart_3d'),
-                'fanart': os.path.join(IMAGE_PATH, 'fanart'),
-                'game_logo': os.path.join(IMAGE_PATH, 'game_logos'),
-                'boxart_back': os.path.join(IMAGE_PATH, 'boxart_back'),
-                'manual': os.path.join(IMAGE_PATH, 'manuals'),
-            }
-            _force_stale = []  # list of (field, stale_filename)
-            # Pass 54.1 — same mass-missing guard as the fill-path above: only
-            # treat a missing file as a clearable stale ref when its media dir
-            # is still present and populated (a gone/empty dir means an
-            # unmounted drive or bulk deletion, not a genuine per-file removal).
-            for field, directory in _media_dirs.items():
-                value = game.get(field)
-                if (value and not os.path.exists(os.path.join(directory, value))
-                        and media_dir_is_healthy(directory)):
-                    _force_stale.append((field, value))
-            video_value = game.get('video')
-            _video_dir = os.path.join(STATIC_PATH, 'videos')
-            if (video_value and not os.path.exists(os.path.join(_video_dir, video_value))
-                    and media_dir_is_healthy(_video_dir)):
-                _force_stale.append(('video', video_value))
-            # Screenshots: clear the column only when EVERY referenced file is
-            # gone (single-value clears can't express a partial prune here).
-            ss_value = game.get('screenshots')
-            if ss_value:
-                ss_dir = os.path.join(IMAGE_PATH, 'screenshots')
-                ss_list = [s.strip() for s in ss_value.split(',') if s.strip()]
-                if (ss_list and media_dir_is_healthy(ss_dir)
-                        and not any(os.path.exists(os.path.join(ss_dir, s)) for s in ss_list)):
-                    _force_stale.append(('screenshots', ss_value))
-            if _force_stale:
-                for field, stale_filename in _force_stale:
-                    c.execute(
-                        f"UPDATE games SET {field} = NULL WHERE id = ? AND {field} = ?",
-                        (db_game_id, stale_filename),
-                    )
-                    if c.rowcount:
-                        own_clears[field] = None
-                conn.commit()
-                logger.info(
-                    f"Force mode: cleared {len(_force_stale)} stale media reference(s): "
-                    f"{[f for f, _ in _force_stale]}"
-                )
-            if keep_media:
-                _seed_kept_media(metadata, game, {f for f, _ in _force_stale})
+            _clear_stale_media_refs_for_overwrite(
+                c, conn, db_game_id, game, metadata, own_clears, keep_media)
         # ES-DE replaces media only when this is set.
         media_force = force_overwrite and not keep_media
         if media_force:

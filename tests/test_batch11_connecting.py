@@ -25,7 +25,7 @@ def test_hybrid_passes_media_force_to_tgdb():
     src = inspect.getsource(hybrid_scraper)
     assert 'apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result,\n' \
            '                                           media_force=media_force)' in src
-    assert 'fill_only=True,\n                               media_force=force_overwrite)' in src
+    assert 'fill_only=True,\n                               media_force=media_force)' in src
 
 
 def test_rawg_fallback_names_the_library_game(monkeypatch):
