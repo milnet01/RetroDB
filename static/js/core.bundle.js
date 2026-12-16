@@ -3968,14 +3968,6 @@ function initializeConfirmDialogs() {
     });
 }
 
-function confirmReset(form) {
-    if (window.event) window.event.preventDefault();
-    showConfirm(t('🗑️ Reset Metadata'), t('Are you sure you want to reset all metadata for this game? This will delete boxart and screenshots.'), () => {
-        form.submit();
-    });
-    return false;
-}
-
 async function scanLibrary(btnArg) {
     const btn = btnArg instanceof Element ? btnArg : document.getElementById('scanLibraryBtn');
     if (!btn) return;
@@ -4774,7 +4766,6 @@ RetroDB.refreshRetroAchievements = refreshRetroAchievements;
 RetroDB.showRaRefreshStarted = showRaRefreshStarted;
 RetroDB.cancelRARefresh = cancelRARefresh;
 RetroDB.clearRAData = clearRAData;
-RetroDB.confirmReset = confirmReset;
 RetroDB.openModal = openModal;
 RetroDB.closeScreenshotModal = closeScreenshotModal;
 RetroDB.filterSystems = filterSystems;
@@ -4794,7 +4785,6 @@ window.clearClzImports = clearClzImports;
 window.refreshRetroAchievements = refreshRetroAchievements;
 window.cancelRARefresh = cancelRARefresh;
 window.clearRAData = clearRAData;
-window.confirmReset = confirmReset;
 window.openModal = openModal;
 window.closeScreenshotModal = closeScreenshotModal;
 window.syncScreenshotModal = syncScreenshotModal;

@@ -56,7 +56,6 @@ JS_I18N_KEYS = [
     'Are you sure you want to cancel the bulk scrape?\n\nNote: the current game will finish scraping (usually 10–60 seconds) before the cancel takes effect — the progress toast will keep updating during that window.',
     'Are you sure you want to cancel?',
     'Are you sure you want to delete "{filename}"?',
-    'Are you sure you want to reset all metadata for this game? This will delete boxart and screenshots.',
     'Are you sure you want to restart the server?',
     'Are you sure you want to shut down the server? You will need to start it again manually.',
     'Are you sure?',
@@ -674,7 +673,6 @@ JS_I18N_KEYS = [
     '🔍 Lookup HLTB',
     '🗑️ Clear HLTB Data',
     '🗑️ Clear RetroAchievements Data',
-    '🗑️ Reset Metadata',
     '🛑 Shut Down Server',
     '🧹 Clean Missing ROMs',
 ]
@@ -729,7 +727,6 @@ _EXTRACTION_ANCHORS = (
     _('Are you sure you want to cancel the bulk scrape?\n\nNote: the current game will finish scraping (usually 10–60 seconds) before the cancel takes effect — the progress toast will keep updating during that window.'),
     _('Are you sure you want to cancel?'),
     _('Are you sure you want to delete "{filename}"?'),
-    _('Are you sure you want to reset all metadata for this game? This will delete boxart and screenshots.'),
     _('Are you sure you want to restart the server?'),
     _('Are you sure you want to shut down the server? You will need to start it again manually.'),
     _('Are you sure?'),
@@ -1347,7 +1344,6 @@ _EXTRACTION_ANCHORS = (
     _('🔍 Lookup HLTB'),
     _('🗑️ Clear HLTB Data'),
     _('🗑️ Clear RetroAchievements Data'),
-    _('🗑️ Reset Metadata'),
     _('🛑 Shut Down Server'),
     _('🧹 Clean Missing ROMs'),
 )

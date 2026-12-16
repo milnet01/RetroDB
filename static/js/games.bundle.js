@@ -944,9 +944,10 @@ window.addEventListener('pagehide', (e) => {
 (function(){
 /**
  * RetroDB Game Modals Module
- * Handles Game Detail Modal and Game Edit Modal functionality
- * Extracted from base.html for better maintainability
- * Version: 1.22.0
+ * Holds the game detail pop-up, the game edit pop-up (tabs, tag pickers,
+ * toggles, save), HLTBManager (the HLTB lookup also used by the achievement
+ * and trophy pages), previous/next game navigation, the date mask, AI Fill,
+ * and the shared rating and badge helpers the library cards read.
  */
 
 window.RetroDB = window.RetroDB || {};
@@ -2055,7 +2056,6 @@ window.TagPicker = TagPicker;
 
 const GameEditModal = {
     currentData: null,
-    pendingHltbData: null,
     _dropdownAbortController: null,
 
     hltbContext: {
@@ -2197,7 +2197,6 @@ const GameEditModal = {
         document.getElementById('gemHltbPending').style.display = 'none';
         document.getElementById('gemHltbLookupBtn').disabled = false;
         document.getElementById('gemHltbLookupBtn').innerHTML = t('🔍 Lookup HLTB');
-        this.pendingHltbData = null;
 
         const wasOpen = editModal.classList.contains('active');
         editModal.classList.add('active');
@@ -2341,7 +2340,6 @@ const GameEditModal = {
         const editModal = document.getElementById('gameEditModal');
         editModal.classList.remove('active');
         this.currentData = null;
-        this.pendingHltbData = null;
         if (this._dropdownAbortController) {
             this._dropdownAbortController.abort();
             this._dropdownAbortController = null;
@@ -2532,7 +2530,6 @@ const GameEditModal = {
         const toggle = document.getElementById('gemExclusiveToggle');
         const label = document.getElementById('gemExclusiveLabel');
         const input = document.getElementById('gemOtherPlatforms');
-        const hidden = document.getElementById('gemOtherPlatformsHidden');
 
         const isExclusive = !otherPlatforms || otherPlatforms.toLowerCase() === 'exclusive';
         this._otherPlatformsUnknown = !otherPlatforms;
@@ -2541,24 +2538,20 @@ const GameEditModal = {
         label.textContent = isExclusive ? t('Exclusive') : t('Multi-platform');
         input.style.display = isExclusive ? 'none' : 'block';
         input.value = isExclusive ? '' : otherPlatforms;
-        hidden.value = otherPlatforms || '';
     },
 
     updateExclusiveToggle() {
         const toggle = document.getElementById('gemExclusiveToggle');
         const label = document.getElementById('gemExclusiveLabel');
         const input = document.getElementById('gemOtherPlatforms');
-        const hidden = document.getElementById('gemOtherPlatformsHidden');
 
         this._otherPlatformsUnknown = false;
         if (toggle.checked) {
             label.textContent = t('Exclusive');
             input.style.display = 'none';
-            hidden.value = 'Exclusive';
         } else {
             label.textContent = t('Multi-platform');
             input.style.display = 'block';
-            hidden.value = input.value;
         }
     },
 
@@ -2625,94 +2618,47 @@ RetroDB.HLTBManager = HLTBManager;
 RetroDB.gameDetailUrl = gameDetailUrl;
 RetroDB.saveGameNavContext = saveGameNavContext;
 
-window.gameDetailCache = GameDetailModal.cache;
-window.currentGameDetailId = null;
-Object.defineProperty(window, 'currentGameDetailId', {
-    get: () => GameDetailModal.currentId,
-    set: (v) => { GameDetailModal.currentId = v; }
-});
-
 window.rpcs3CompatBadgeHtml = rpcs3CompatBadgeHtml;
 window.RATING_COLUMNS = RATING_COLUMNS;
 window.scoreBadgeClass = scoreBadgeClass;
 window.achievementBadgeHtml = achievementBadgeHtml;
 window.trophyBadgesHtml = trophyBadgesHtml;
 window.openGameDetailModal = (gameId) => GameDetailModal.open(gameId);
-window.populateGameDetailModal = (game) => GameDetailModal.populate(game);
-window.showGameDetailError = (message) => GameDetailModal.showError(message);
 window.closeGameDetailModal = () => GameDetailModal.close();
 
 window.HLTBManager = HLTBManager;
-
-window.currentEditGameData = null;
-Object.defineProperty(window, 'currentEditGameData', {
-    get: () => GameEditModal.currentData,
-    set: (v) => { GameEditModal.currentData = v; }
-});
 
 window.openGameEditModal = () => GameEditModal.open();
 window.switchEditTab = (tabId) => GameEditModal.switchTab(tabId);
 window.generateModalSortTitle = () => GameEditModal.generateSortTitle();
 window.saveGameEdits = () => GameEditModal.save();
 window.closeGameEditModal = () => GameEditModal.close();
-window.updateHltbDisplay = (game) => GameEditModal.updateHltbDisplay(game);
 window.updateGameCompletion = () => GameEditModal.updateCompletion();
 
-window.gemHltbCtx = GameEditModal.hltbContext;
 window.lookupHltbFromModal = () => HLTBManager.lookup(GameEditModal.hltbContext);
 window.saveHltbFromModal = () => HLTBManager.save(GameEditModal.hltbContext);
 window.cancelHltbFromModal = () => HLTBManager.cancel(GameEditModal.hltbContext);
 window.clearHltbFromModal = () => HLTBManager.clear(GameEditModal.hltbContext);
 
-window.loadModalGenreDropdown = () => GameEditModal.loadGenreDropdown();
-window.updateModalGenreDropdown = () => GameEditModal.updateGenreDropdown();
-window.initModalGenreTags = (s) => GameEditModal.initGenreTags(s);
 window.addModalGenre = (g) => GameEditModal.addGenre(g);
-window.removeModalGenre = (g) => GameEditModal.removeGenre(g);
 
-window.loadModalModesDropdown = () => GameEditModal.loadModesDropdown();
-window.updateModalModesDropdown = () => GameEditModal.updateModesDropdown();
-window.initModalModesTags = (s) => GameEditModal.initModesTags(s);
 window.addModalMode = (m) => GameEditModal.addMode(m);
-window.removeModalMode = (m) => GameEditModal.removeMode(m);
 
-window.loadModalSaveTypeDropdown = () => GameEditModal.loadSaveTypeDropdown();
-window.updateModalSaveTypeDropdown = () => GameEditModal.updateSaveTypeDropdown();
-window.initModalSaveTypeTags = (s) => GameEditModal.initSaveTypeTags(s);
 window.addModalSaveType = (t) => GameEditModal.addSaveType(t);
-window.removeModalSaveType = (t) => GameEditModal.removeSaveType(t);
 
-window.loadModalControllerDropdown = (id) => GameEditModal.loadControllerDropdown(id);
-window.updateModalControllerDropdown = () => GameEditModal.updateControllerDropdown();
-window.initModalControllerTags = (s) => GameEditModal.initControllerTags(s);
 window.addModalController = (c) => GameEditModal.addController(c);
-window.removeModalController = (c) => GameEditModal.removeController(c);
 
-window.initModalCampaignToggle = (v) => GameEditModal.initCampaignToggle(v);
 window.updateModalCampaignLabel = () => GameEditModal.updateCampaignLabel();
 
-window.initModalExclusiveToggle = (p) => GameEditModal.initExclusiveToggle(p);
 window.updateModalExclusiveToggle = () => GameEditModal.updateExclusiveToggle();
 window.getOtherPlatformsValue = () => GameEditModal.getOtherPlatformsValue();
 window.updateGemFranchiseToggle = () => GameEditModal.updateFranchiseToggle();
 
-window.loadModalGameStructureDropdown = () => GameEditModal.loadGameStructureDropdown();
 window.addModalGameStructure = (v) => GameEditModal.addGameStructure(v);
-window.removeModalGameStructure = (v) => GameEditModal.removeGameStructure(v);
 
-window.loadModalPerspectiveDropdown = () => GameEditModal.loadPerspectiveDropdown();
 window.addModalPerspective = (v) => GameEditModal.addPerspective(v);
-window.removeModalPerspective = (v) => GameEditModal.removePerspective(v);
 
-window.loadModalDimensionDropdown = () => GameEditModal.loadDimensionDropdown();
 window.addModalDimension = (v) => GameEditModal.addDimension(v);
-window.removeModalDimension = (v) => GameEditModal.removeDimension(v);
-
-window.formatHltbTime = (hours) => {
-    if (!hours || hours === 0) return '-';
-    if (hours < 1) return Math.round(hours * 60) + ' mins';
-    return hours.toFixed(1).replace('.0', '') + ' hrs';
-};
 
 window.addEventListener('beforeunload', () => {
     GameDetailModal.cache.clear();
