@@ -1033,19 +1033,209 @@ function sortTitleFor(title) {
 }
 window.sortTitleFor = sortTitleFor;
 
+// =============================================================================
+// TAG PICKER (shared by the edit pop-up and the game page's edit window)
+// =============================================================================
+// One picker keeps one comma list in a hidden input: chips show it, a select
+// adds to it. The hidden input is the only copy of the list, so a save reads
+// what the user sees. The pop-up drives it through GameEditModal's methods;
+// the game page (templates/game_detail.html) through TagPicker.forPage().
+
+// Per field: the pop-up method names (group = load/update/init, one = add/
+// remove), the dropdown-options field, the chip class, and the element ids for
+// the pop-up (modal) and the game page (page).
+const TAG_KINDS = [
+    {key: 'genre', group: 'Genre', one: 'Genre', field: 'genre', chip: 'genre-tag',
+     modal: ['gemGenreContainer', 'gemGenreHidden', 'gemGenreDropdown'],
+     page: ['genreContainer', 'edit_genre_hidden', 'genreDropdown']},
+    {key: 'modes', group: 'Modes', one: 'Mode', field: 'game_modes', chip: 'genre-tag',
+     modal: ['gemModesContainer', 'gemModesHidden', 'gemModesDropdown'],
+     page: ['modesContainer', 'edit_modes_hidden', 'modesDropdown']},
+    {key: 'save_type', group: 'SaveType', one: 'SaveType', field: 'save_type', chip: 'genre-tag',
+     modal: ['gemSaveTypeContainer', 'gemSaveTypeHidden', 'gemSaveTypeDropdown'],
+     page: ['saveTypeContainer', 'edit_save_type_hidden', 'saveTypeDropdown']},
+    {key: 'controller', group: 'Controller', one: 'Controller', chip: 'controller-tag',
+     // Controllers come per system, as a defaults group and an others group.
+     url: (systemId) => systemId ? `/api/systems/${systemId}/controllers` : null,
+     parse: (data) => {
+         const name = (c) => (typeof c === 'string' ? c : (c.name || ''));
+         const defaults = (data.default_controllers || []).map(name).filter(Boolean);
+         const isDefault = new Set(defaults.map(n => n.toLowerCase()));
+         const others = (data.controllers || []).map(name).filter(n => n && !isDefault.has(n.toLowerCase()));
+         return [{label: '★ System Defaults', values: defaults}, {label: 'Other Controllers', values: others}];
+     },
+     modal: ['gemControllerContainer', 'gemControllerHidden', 'gemControllerDropdown'],
+     page: ['controllerContainer', 'edit_controller_hidden', 'controllerDropdown']},
+    {key: 'game_structure', group: 'GameStructure', one: 'GameStructure', field: 'game_structure', chip: 'genre-tag',
+     modal: ['gemGameStructureContainer', 'gemGameStructureHidden', 'gemGameStructureDropdown'],
+     page: ['gameStructureContainer', 'edit_game_structure_hidden', 'gameStructureDropdown']},
+    {key: 'perspective', group: 'Perspective', one: 'Perspective', field: 'perspective', chip: 'genre-tag',
+     modal: ['gemPerspectiveContainer', 'gemPerspectiveHidden', 'gemPerspectiveDropdown'],
+     page: ['perspectiveContainer', 'edit_perspective_hidden', 'perspectiveDropdown']},
+    {key: 'dimension', group: 'Dimension', one: 'Dimension', field: 'dimension', chip: 'genre-tag',
+     modal: ['gemDimensionContainer', 'gemDimensionHidden', 'gemDimensionDropdown'],
+     page: ['dimensionContainer', 'edit_dimension_hidden', 'dimensionDropdown']},
+];
+
+class TagPicker {
+    constructor(kind, ids) {
+        this.kind = kind;
+        [this.containerId, this.hiddenId, this.dropdownId] = ids;
+        // The dropdown's options as groups ({label|null, values}); null until loaded.
+        this.groups = null;
+    }
+
+    // The picker of one field in one scope ('modal' or 'page'), made on first use.
+    static get(scope, key) {
+        const id = scope + ':' + key;
+        if (!TagPicker._made[id]) {
+            const kind = TAG_KINDS.find(k => k.key === key);
+            TagPicker._made[id] = new TagPicker(kind, kind[scope]);
+        }
+        return TagPicker._made[id];
+    }
+
+    static forModal(key) { return TagPicker.get('modal', key); }
+    static forPage(key) { return TagPicker.get('page', key); }
+
+    // One removable chip. It shows the translated label and keeps the
+    // canonical value in data-value; removal matches on that (PASS-59-63).
+    static chip(container, className, value, onRemove) {
+        const tag = document.createElement('span');
+        tag.className = className;
+        tag.textContent = tField(value) + ' ';
+        tag.dataset.value = value;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = className === 'controller-tag' ? 'remove-controller' : 'remove-genre';
+        btn.setAttribute('aria-label', t('Remove {name}', {name: tField(value)}));
+        btn.textContent = '×';
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            DOM.keepFocus(container, onRemove,
+                container.parentElement.querySelector('select, input:not([type="hidden"])'));
+        });
+        tag.appendChild(btn);
+        container.appendChild(tag);
+    }
+
+    _container() { return document.getElementById(this.containerId); }
+    _hidden() { return document.getElementById(this.hiddenId); }
+
+    values() {
+        const hidden = this._hidden();
+        return hidden && hidden.value ? hidden.value.split(',').map(v => v.trim()).filter(Boolean) : [];
+    }
+
+    _addChip(value) {
+        TagPicker.chip(this._container(), this.kind.chip, value, () => this.remove(value));
+    }
+
+    // Show a saved comma list: the hidden input takes it as given.
+    init(valueString) {
+        const container = this._container();
+        const hidden = this._hidden();
+        if (!container || !hidden) return;
+        container.textContent = '';
+        hidden.value = valueString || '';
+        this.values().forEach(v => this._addChip(v));
+        this.refreshDropdown();
+    }
+
+    add(value) {
+        value = (value || '').trim();
+        const hidden = this._hidden();
+        if (!value || !hidden) return;
+        const list = this.values();
+        if (list.some(v => v.toLowerCase() === value.toLowerCase())) return;
+        list.push(value);
+        hidden.value = list.join(', ');
+        this._addChip(value);
+        this.refreshDropdown();
+    }
+
+    remove(value) {
+        const hidden = this._hidden();
+        const container = this._container();
+        if (!hidden || !container) return;
+        const gone = value.toLowerCase();
+        hidden.value = this.values().filter(v => v.toLowerCase() !== gone).join(', ');
+        container.querySelectorAll('.' + this.kind.chip).forEach(tag => {
+            if ((tag.dataset.value || '').toLowerCase() === gone) tag.remove();
+        });
+        this.refreshDropdown();
+    }
+
+    // The select's first option (the "+ Add ..." prompt, translated in the
+    // markup) stays; the rest is rebuilt from the loaded options minus what is
+    // already chosen.
+    refreshDropdown() {
+        const dropdown = document.getElementById(this.dropdownId);
+        if (!dropdown || !this.groups) return;
+        const chosen = new Set(this.values().map(v => v.toLowerCase()));
+        const nodes = [];
+        for (const group of this.groups) {
+            const options = group.values.filter(v => !chosen.has(v.toLowerCase())).map(v => {
+                const option = document.createElement('option');
+                option.value = v;
+                option.textContent = tField(v);
+                return option;
+            });
+            if (!options.length) continue;
+            if (group.label) {
+                const optgroup = document.createElement('optgroup');
+                optgroup.label = group.label;
+                options.forEach(o => optgroup.appendChild(o));
+                nodes.push(optgroup);
+            } else {
+                nodes.push(...options);
+            }
+        }
+        const placeholder = dropdown.firstElementChild;
+        dropdown.replaceChildren(...(placeholder ? [placeholder] : []), ...nodes);
+    }
+
+    // Ask the server for the options. A failed ask leaves them unloaded, so the
+    // next ensureLoaded() asks again. options.signal cancels; options.systemId
+    // is the controller list's system.
+    load(options = {}) {
+        const kind = this.kind;
+        const url = kind.url ? kind.url(options.systemId) : '/api/dropdown-options/' + kind.field;
+        if (!url) return Promise.resolve();
+        return API.get(url, {signal: options.signal})
+            .then(data => {
+                if (!data.success) return;
+                if (kind.parse) {
+                    this.groups = kind.parse(data);
+                } else if (data.options) {
+                    this.groups = [{label: null, values: data.options.map(o => o.value || o)}];
+                }
+                this.refreshDropdown();
+            })
+            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load ' + kind.key + ' options:', err); });
+    }
+
+    // Ask once: adding or removing a chip redraws from the copy (PF09a#6).
+    ensureLoaded(options = {}) {
+        return this.groups ? Promise.resolve() : this.load(options);
+    }
+
+    // The select's own choice becomes a chip, and the select goes back to its prompt.
+    addFromDropdown() {
+        const dropdown = document.getElementById(this.dropdownId);
+        if (!dropdown || !dropdown.value) return;
+        this.add(dropdown.value);
+        dropdown.value = '';
+    }
+}
+TagPicker._made = {};
+TagPicker.kinds = TAG_KINDS;
+window.TagPicker = TagPicker;
+
 const GameEditModal = {
     currentData: null,
     pendingHltbData: null,
     _dropdownAbortController: null,
-
-    // Dropdown options storage
-    genreOptions: [],
-    modesOptions: [],
-    saveTypeOptions: [],
-    gameStructureOptions: [],
-    perspectiveOptions: [],
-    dimensionOptions: [],
-    controllerOptions: { defaults: [], others: [] },
 
     // HLTB context configuration for modal
     hltbContext: {
@@ -1514,391 +1704,15 @@ const GameEditModal = {
     },
 
     // =========================================================================
-    // TAG CREATION HELPER
+    // TAG PICKERS
     // =========================================================================
+    // The seven pickers (genre, modes, save type, controller, game structure,
+    // perspective, dimension) are one TagPicker each; their methods are made
+    // from TAG_KINDS below the object: load<Group>Dropdown, update<Group>Dropdown,
+    // init<Group>Tags, add<One>, remove<One>. A new picker is a new TAG_KINDS row.
 
     _createTag(container, className, value, onRemove) {
-        const tag = document.createElement('span');
-        tag.className = className;
-        // Display the translated label (canonical genre/perspective/etc.); the
-        // stored value + remove callback keep the canonical English token (43-2).
-        tag.textContent = tField(value) + ' ';
-        // PASS-59-63: removal matches on this, never on the translated text.
-        tag.dataset.value = value;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = className === 'controller-tag' ? 'remove-controller' : 'remove-genre';
-        btn.setAttribute('aria-label', t('Remove {name}', {name: tField(value)}));
-        btn.textContent = '×';
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            DOM.keepFocus(container, onRemove,
-                container.parentElement.querySelector('select, input:not([type="hidden"])'));
-        });
-        tag.appendChild(btn);
-        container.appendChild(tag);
-    },
-
-    // =========================================================================
-    // GENRE TAG SYSTEM
-    // =========================================================================
-
-    loadGenreDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/genre', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.genreOptions = data.options;
-                    this.updateGenreDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load genres:', err); });
-    },
-
-    updateGenreDropdown() {
-        const dropdown = document.getElementById('gemGenreDropdown');
-        const currentGenres = document.getElementById('gemGenreHidden').value.split(',').map(g => g.trim().toLowerCase()).filter(g => g);
-
-        dropdown.innerHTML = `<option value="">${escapeHtml(t('+ Add genre...'))}</option>`;
-        this.genreOptions.forEach(opt => {
-            const genreValue = opt.value || opt;
-            if (!currentGenres.includes(genreValue.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = genreValue;
-                option.textContent = genreValue;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initGenreTags(genreString) {
-        const container = document.getElementById('gemGenreContainer');
-        const hidden = document.getElementById('gemGenreHidden');
-        container.innerHTML = '';
-        hidden.value = genreString;
-
-        if (!genreString) return;
-
-        genreString.split(',').forEach(genre => {
-            genre = genre.trim();
-            if (genre) {
-                this._createTag(container, 'genre-tag', genre, () => this.removeGenre(genre));
-            }
-        });
-    },
-
-    addGenre(genre) {
-        if (!genre) return;
-
-        const hidden = document.getElementById('gemGenreHidden');
-        const container = document.getElementById('gemGenreContainer');
-        const currentGenres = hidden.value ? hidden.value.split(',').map(g => g.trim()) : [];
-
-        if (currentGenres.some(g => g.toLowerCase() === genre.toLowerCase())) return;
-
-        currentGenres.push(genre);
-        hidden.value = currentGenres.join(', ');
-
-        this._createTag(container, 'genre-tag', genre, () => this.removeGenre(genre));
-
-        this.updateGenreDropdown();
-    },
-
-    removeGenre(genre) {
-        const hidden = document.getElementById('gemGenreHidden');
-        const container = document.getElementById('gemGenreContainer');
-
-        const currentGenres = hidden.value.split(',').map(g => g.trim()).filter(g => g.toLowerCase() !== genre.toLowerCase());
-        hidden.value = currentGenres.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === genre.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateGenreDropdown();
-    },
-
-    // =========================================================================
-    // GAME MODES TAG SYSTEM
-    // =========================================================================
-
-    loadModesDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/game_modes', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.modesOptions = data.options;
-                    this.updateModesDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load game modes:', err); });
-    },
-
-    updateModesDropdown() {
-        const dropdown = document.getElementById('gemModesDropdown');
-        const currentModes = document.getElementById('gemModesHidden').value.split(',').map(m => m.trim().toLowerCase()).filter(m => m);
-
-        dropdown.innerHTML = '<option value="">+ Add mode...</option>';
-        this.modesOptions.forEach(opt => {
-            const modeValue = opt.value || opt;
-            if (!currentModes.includes(modeValue.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = modeValue;
-                option.textContent = modeValue;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initModesTags(modesString) {
-        const container = document.getElementById('gemModesContainer');
-        const hidden = document.getElementById('gemModesHidden');
-        container.innerHTML = '';
-        hidden.value = modesString;
-
-        if (!modesString) return;
-
-        modesString.split(',').forEach(mode => {
-            mode = mode.trim();
-            if (mode) {
-                this._createTag(container, 'genre-tag', mode, () => this.removeMode(mode));
-            }
-        });
-    },
-
-    addMode(mode) {
-        if (!mode) return;
-
-        const hidden = document.getElementById('gemModesHidden');
-        const container = document.getElementById('gemModesContainer');
-        const currentModes = hidden.value ? hidden.value.split(',').map(m => m.trim()) : [];
-
-        if (currentModes.some(m => m.toLowerCase() === mode.toLowerCase())) return;
-
-        currentModes.push(mode);
-        hidden.value = currentModes.join(', ');
-
-        this._createTag(container, 'genre-tag', mode, () => this.removeMode(mode));
-
-        this.updateModesDropdown();
-    },
-
-    removeMode(mode) {
-        const hidden = document.getElementById('gemModesHidden');
-        const container = document.getElementById('gemModesContainer');
-
-        const currentModes = hidden.value.split(',').map(m => m.trim()).filter(m => m.toLowerCase() !== mode.toLowerCase());
-        hidden.value = currentModes.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === mode.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateModesDropdown();
-    },
-
-    // =========================================================================
-    // SAVE TYPE TAG SYSTEM
-    // =========================================================================
-
-    loadSaveTypeDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/save_type', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.saveTypeOptions = data.options;
-                    this.updateSaveTypeDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load save types:', err); });
-    },
-
-    updateSaveTypeDropdown() {
-        const dropdown = document.getElementById('gemSaveTypeDropdown');
-        const currentSaveTypes = document.getElementById('gemSaveTypeHidden').value.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
-
-        dropdown.innerHTML = '<option value="">+ Add save type...</option>';
-        this.saveTypeOptions.forEach(opt => {
-            const saveTypeValue = opt.value || opt;
-            if (!currentSaveTypes.includes(saveTypeValue.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = saveTypeValue;
-                option.textContent = saveTypeValue;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initSaveTypeTags(saveTypeString) {
-        const container = document.getElementById('gemSaveTypeContainer');
-        const hidden = document.getElementById('gemSaveTypeHidden');
-        container.innerHTML = '';
-        hidden.value = saveTypeString;
-
-        if (!saveTypeString) return;
-
-        saveTypeString.split(',').forEach(saveType => {
-            saveType = saveType.trim();
-            if (saveType) {
-                this._createTag(container, 'genre-tag', saveType, () => this.removeSaveType(saveType));
-            }
-        });
-    },
-
-    addSaveType(saveType) {
-        if (!saveType) return;
-
-        const hidden = document.getElementById('gemSaveTypeHidden');
-        const container = document.getElementById('gemSaveTypeContainer');
-        const currentSaveTypes = hidden.value ? hidden.value.split(',').map(s => s.trim()) : [];
-
-        if (currentSaveTypes.some(s => s.toLowerCase() === saveType.toLowerCase())) return;
-
-        currentSaveTypes.push(saveType);
-        hidden.value = currentSaveTypes.join(', ');
-
-        this._createTag(container, 'genre-tag', saveType, () => this.removeSaveType(saveType));
-
-        this.updateSaveTypeDropdown();
-    },
-
-    removeSaveType(saveType) {
-        const hidden = document.getElementById('gemSaveTypeHidden');
-        const container = document.getElementById('gemSaveTypeContainer');
-
-        const currentSaveTypes = hidden.value.split(',').map(s => s.trim()).filter(s => s.toLowerCase() !== saveType.toLowerCase());
-        hidden.value = currentSaveTypes.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === saveType.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateSaveTypeDropdown();
-    },
-
-    // =========================================================================
-    // CONTROLLER TAG SYSTEM
-    // =========================================================================
-
-    loadControllerDropdown(systemId) {
-        if (!systemId) return;
-
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get(`/api/systems/${systemId}/controllers`, { signal })
-            .then(data => {
-                if (data.success) {
-                    this.controllerOptions.defaults = data.default_controllers || [];
-                    this.controllerOptions.others = data.controllers || [];
-                    this.updateControllerDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load controllers:', err); });
-    },
-
-    updateControllerDropdown() {
-        const dropdown = document.getElementById('gemControllerDropdown');
-        const currentControllers = document.getElementById('gemControllerHidden').value.split(',').map(c => c.trim().toLowerCase()).filter(c => c);
-
-        dropdown.innerHTML = '<option value="">+ Add controller...</option>';
-
-        // Helper to get controller name from object or string
-        const getCtrlName = (ctrl) => {
-            if (typeof ctrl === 'string') return ctrl;
-            return ctrl.name || '';
-        };
-
-        // Get list of default controller names for comparison
-        const defaultNames = this.controllerOptions.defaults.map(d => getCtrlName(d).toLowerCase());
-
-        // defaults is an array of objects with {id, name, manufacturer, ...}
-        if (this.controllerOptions.defaults.length > 0) {
-            const defGroup = document.createElement('optgroup');
-            defGroup.label = '★ System Defaults';
-            this.controllerOptions.defaults.forEach(ctrl => {
-                const ctrlName = getCtrlName(ctrl);
-                if (ctrlName && !currentControllers.includes(ctrlName.toLowerCase())) {
-                    const opt = document.createElement('option');
-                    opt.value = ctrlName;
-                    opt.textContent = ctrlName;
-                    defGroup.appendChild(opt);
-                }
-            });
-            if (defGroup.children.length > 0) dropdown.appendChild(defGroup);
-        }
-
-        // others is an array of objects with {id, name, manufacturer, ...}
-        if (this.controllerOptions.others.length > 0) {
-            const otherGroup = document.createElement('optgroup');
-            otherGroup.label = 'Other Controllers';
-            this.controllerOptions.others.forEach(ctrl => {
-                const ctrlName = getCtrlName(ctrl);
-                if (ctrlName && !currentControllers.includes(ctrlName.toLowerCase()) &&
-                    !defaultNames.includes(ctrlName.toLowerCase())) {
-                    const opt = document.createElement('option');
-                    opt.value = ctrlName;
-                    opt.textContent = ctrlName;
-                    otherGroup.appendChild(opt);
-                }
-            });
-            if (otherGroup.children.length > 0) dropdown.appendChild(otherGroup);
-        }
-    },
-
-    initControllerTags(controllerString) {
-        const container = document.getElementById('gemControllerContainer');
-        const hidden = document.getElementById('gemControllerHidden');
-        container.innerHTML = '';
-        hidden.value = controllerString;
-
-        if (!controllerString) return;
-
-        controllerString.split(',').forEach(ctrl => {
-            ctrl = ctrl.trim();
-            if (ctrl) {
-                this._createTag(container, 'controller-tag', ctrl, () => this.removeController(ctrl));
-            }
-        });
-    },
-
-    addController(controller) {
-        if (!controller) return;
-        controller = controller.trim();
-        if (!controller) return;
-
-        const hidden = document.getElementById('gemControllerHidden');
-        const container = document.getElementById('gemControllerContainer');
-        const currentControllers = hidden.value ? hidden.value.split(',').map(c => c.trim()) : [];
-
-        if (currentControllers.some(c => c.toLowerCase() === controller.toLowerCase())) return;
-
-        currentControllers.push(controller);
-        hidden.value = currentControllers.join(', ');
-
-        this._createTag(container, 'controller-tag', controller, () => this.removeController(controller));
-
-        this.updateControllerDropdown();
-    },
-
-    removeController(controller) {
-        const hidden = document.getElementById('gemControllerHidden');
-        const container = document.getElementById('gemControllerContainer');
-
-        const currentControllers = hidden.value.split(',').map(c => c.trim()).filter(c => c.toLowerCase() !== controller.toLowerCase());
-        hidden.value = currentControllers.join(', ');
-
-        container.querySelectorAll('.controller-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === controller.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateControllerDropdown();
+        TagPicker.chip(container, className, value, onRemove);
     },
 
     // =========================================================================
@@ -2029,252 +1843,21 @@ const GameEditModal = {
             input.style.display = 'block';
         }
     },
-
-    // =========================================================================
-    // GAME STRUCTURE TAG SYSTEM
-    // =========================================================================
-
-    loadGameStructureDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/game_structure', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.gameStructureOptions = data.options;
-                    this.updateGameStructureDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load game structures:', err); });
-    },
-
-    updateGameStructureDropdown() {
-        const dropdown = document.getElementById('gemGameStructureDropdown');
-        const currentStructures = document.getElementById('gemGameStructureHidden').value.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
-
-        dropdown.innerHTML = '<option value="">+ Add structure...</option>';
-        this.gameStructureOptions.forEach(opt => {
-            const structValue = opt.value || opt;
-            if (!currentStructures.includes(structValue.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = structValue;
-                option.textContent = structValue;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initGameStructureTags(structureString) {
-        const container = document.getElementById('gemGameStructureContainer');
-        const hidden = document.getElementById('gemGameStructureHidden');
-        container.innerHTML = '';
-        hidden.value = structureString;
-
-        if (!structureString) return;
-
-        structureString.split(',').forEach(structure => {
-            structure = structure.trim();
-            if (structure) {
-                this._createTag(container, 'genre-tag', structure, () => this.removeGameStructure(structure));
-            }
-        });
-    },
-
-    addGameStructure(structure) {
-        if (!structure) return;
-
-        const hidden = document.getElementById('gemGameStructureHidden');
-        const container = document.getElementById('gemGameStructureContainer');
-        const currentStructures = hidden.value ? hidden.value.split(',').map(s => s.trim()) : [];
-
-        if (currentStructures.some(s => s.toLowerCase() === structure.toLowerCase())) return;
-
-        currentStructures.push(structure);
-        hidden.value = currentStructures.join(', ');
-
-        this._createTag(container, 'genre-tag', structure, () => this.removeGameStructure(structure));
-
-        this.updateGameStructureDropdown();
-    },
-
-    removeGameStructure(structure) {
-        const hidden = document.getElementById('gemGameStructureHidden');
-        const container = document.getElementById('gemGameStructureContainer');
-
-        const currentStructures = hidden.value.split(',').map(s => s.trim()).filter(s => s.toLowerCase() !== structure.toLowerCase());
-        hidden.value = currentStructures.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === structure.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateGameStructureDropdown();
-    },
-
-    // =========================================================================
-    // PERSPECTIVE TAG SYSTEM
-    // =========================================================================
-
-    loadPerspectiveDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/perspective', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.perspectiveOptions = data.options;
-                    this.updatePerspectiveDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load perspectives:', err); });
-    },
-
-    updatePerspectiveDropdown() {
-        const dropdown = document.getElementById('gemPerspectiveDropdown');
-        if (!dropdown) return;
-        const currentPerspectives = document.getElementById('gemPerspectiveHidden').value.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
-
-        dropdown.innerHTML = '<option value="">+ Add perspective...</option>';
-        this.perspectiveOptions.forEach(opt => {
-            const val = opt.value || opt;
-            if (!currentPerspectives.includes(val.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = val;
-                option.textContent = val;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initPerspectiveTags(perspectiveString) {
-        const container = document.getElementById('gemPerspectiveContainer');
-        const hidden = document.getElementById('gemPerspectiveHidden');
-        container.innerHTML = '';
-        hidden.value = perspectiveString;
-
-        if (!perspectiveString) return;
-
-        perspectiveString.split(',').forEach(perspective => {
-            perspective = perspective.trim();
-            if (perspective) {
-                this._createTag(container, 'genre-tag', perspective, () => this.removePerspective(perspective));
-            }
-        });
-    },
-
-    addPerspective(perspective) {
-        if (!perspective) return;
-
-        const hidden = document.getElementById('gemPerspectiveHidden');
-        const container = document.getElementById('gemPerspectiveContainer');
-        const currentPerspectives = hidden.value ? hidden.value.split(',').map(s => s.trim()) : [];
-
-        if (currentPerspectives.some(s => s.toLowerCase() === perspective.toLowerCase())) return;
-
-        currentPerspectives.push(perspective);
-        hidden.value = currentPerspectives.join(', ');
-
-        this._createTag(container, 'genre-tag', perspective, () => this.removePerspective(perspective));
-
-        this.updatePerspectiveDropdown();
-    },
-
-    removePerspective(perspective) {
-        const hidden = document.getElementById('gemPerspectiveHidden');
-        const container = document.getElementById('gemPerspectiveContainer');
-
-        const currentPerspectives = hidden.value.split(',').map(s => s.trim()).filter(s => s.toLowerCase() !== perspective.toLowerCase());
-        hidden.value = currentPerspectives.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === perspective.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updatePerspectiveDropdown();
-    },
-
-    // =========================================================================
-    // DIMENSION TAG SYSTEM
-    // =========================================================================
-
-    loadDimensionDropdown() {
-        const signal = this._dropdownAbortController ? this._dropdownAbortController.signal : undefined;
-        API.get('/api/dropdown-options/dimension', { signal })
-            .then(data => {
-                if (data.success && data.options) {
-                    this.dimensionOptions = data.options;
-                    this.updateDimensionDropdown();
-                }
-            })
-            .catch(err => { if (err.name !== 'AbortError') console.error('Failed to load dimensions:', err); });
-    },
-
-    updateDimensionDropdown() {
-        const dropdown = document.getElementById('gemDimensionDropdown');
-        if (!dropdown) return;
-        const currentDimensions = document.getElementById('gemDimensionHidden').value.split(',').map(s => s.trim().toLowerCase()).filter(s => s);
-
-        dropdown.innerHTML = '<option value="">+ Add dimension...</option>';
-        this.dimensionOptions.forEach(opt => {
-            const val = opt.value || opt;
-            if (!currentDimensions.includes(val.toLowerCase())) {
-                const option = document.createElement('option');
-                option.value = val;
-                option.textContent = val;
-                dropdown.appendChild(option);
-            }
-        });
-    },
-
-    initDimensionTags(dimensionString) {
-        const container = document.getElementById('gemDimensionContainer');
-        const hidden = document.getElementById('gemDimensionHidden');
-        container.innerHTML = '';
-        hidden.value = dimensionString;
-
-        if (!dimensionString) return;
-
-        dimensionString.split(',').forEach(dimension => {
-            dimension = dimension.trim();
-            if (dimension) {
-                this._createTag(container, 'genre-tag', dimension, () => this.removeDimension(dimension));
-            }
-        });
-    },
-
-    addDimension(dimension) {
-        if (!dimension) return;
-
-        const hidden = document.getElementById('gemDimensionHidden');
-        const container = document.getElementById('gemDimensionContainer');
-        const currentDimensions = hidden.value ? hidden.value.split(',').map(s => s.trim()) : [];
-
-        if (currentDimensions.some(s => s.toLowerCase() === dimension.toLowerCase())) return;
-
-        currentDimensions.push(dimension);
-        hidden.value = currentDimensions.join(', ');
-
-        this._createTag(container, 'genre-tag', dimension, () => this.removeDimension(dimension));
-
-        this.updateDimensionDropdown();
-    },
-
-    removeDimension(dimension) {
-        const hidden = document.getElementById('gemDimensionHidden');
-        const container = document.getElementById('gemDimensionContainer');
-
-        const currentDimensions = hidden.value.split(',').map(s => s.trim()).filter(s => s.toLowerCase() !== dimension.toLowerCase());
-        hidden.value = currentDimensions.join(', ');
-
-        container.querySelectorAll('.genre-tag').forEach(tag => {
-            if ((tag.dataset.value || '').toLowerCase() === dimension.toLowerCase()) {
-                tag.remove();
-            }
-        });
-
-        this.updateDimensionDropdown();
-    }
 };
+
+// The pop-up's seven pickers, as the methods its markup and tests name:
+// load<Group>Dropdown, update<Group>Dropdown, init<Group>Tags, add<One>, remove<One>.
+for (const kind of TAG_KINDS) {
+    const picker = () => TagPicker.forModal(kind.key);
+    GameEditModal['load' + kind.group + 'Dropdown'] = function (systemId) {
+        const abort = this._dropdownAbortController;
+        return picker().load({signal: abort ? abort.signal : undefined, systemId});
+    };
+    GameEditModal['update' + kind.group + 'Dropdown'] = () => picker().refreshDropdown();
+    GameEditModal['init' + kind.group + 'Tags'] = (valueString) => picker().init(valueString);
+    GameEditModal['add' + kind.one] = (value) => picker().add(value);
+    GameEditModal['remove' + kind.one] = (value) => picker().remove(value);
+}
 
 // =============================================================================
 // KEYBOARD AND BFCACHE SUPPORT
