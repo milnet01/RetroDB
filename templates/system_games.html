@@ -2,6 +2,7 @@
 {% from "_macros/breadcrumb.html" import breadcrumb %}
 {% set needs_games_bundle = true %}
 {% set adaptive_layout = true %}
+{% from "_macros/library_controls.html" import library_filter_bar, library_alphabet_nav, library_count_bar, library_bulk_bar with context %}
 
 {% block title %}{{ system.name }} - RetroDB{% endblock %}
 
@@ -30,137 +31,12 @@
     </div>
 </div>
 
-<!-- Filter Bar -->
-<div class="filter-bar-new glass-panel" role="search" aria-label="{{ _('Game filters') }}">
-    <div class="filter-bar-top">
-        <div class="search-box-integrated">
-            <span class="search-icon-inside">🔍</span>
-            <input type="text"
-                   id="gameSearch"
-                   class="search-input-integrated"
-                   placeholder="{{ _('Search games...') }}"
-                   autocomplete="off"
-                   aria-label="{{ _('Search games') }}"
-                   style="padding-left: 36px;">
-            <button type="button" class="search-clear-btn" id="searchClearBtn" data-on-click="clearSearch" title="{{ _('Clear search') }}" aria-label="{{ _('Clear search') }}">×</button>
-        </div>
-        {% if ra_supported %}
-        <button type="button" class="filter-btn refresh-ra-btn" data-on-click="refreshRAForSystem" data-args='{{ [system.id, system.name]|tojson }}' id="refreshRABtn" title="{{ _('Refresh RetroAchievements data for this system') }}">
-            <span class="filter-icon">🔄</span> {{ _('Refresh RA') }}
-        </button>
-        {% endif %}
-        <div class="bulk-controls">
-            <button type="button" class="filter-btn filters-toggle-btn" data-on-click="toggleFilterButtons" id="filtersToggleBtn" aria-expanded="false" aria-controls="filterButtons">
-                <span class="filter-icon">🎛️</span> {{ _('Filters') }}
-            </button>
-            {# Select only leads to editing and scraping (PASS-59-456). #}
-            {% if has_permission('edit') %}
-            <button type="button" class="filter-btn bulk-btn" data-on-click="toggleBulkMode" id="bulkModeBtn" aria-pressed="false">
-                <span class="filter-icon">☑️</span> {{ _('Select') }}
-            </button>
-            {% endif %}
-        </div>
-    </div>
+<!-- Filter bar, jump-to letters and the count/sort row: shared with all_games.html -->
+{{ library_filter_bar(filter_options, ra_system=system if ra_supported else none) }}
 
-    <div class="filter-buttons" id="filterButtons">
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["genre"]'>
-            <span class="filter-icon">🎭</span> {{ _('Genre') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["franchise"]'>
-            <span class="filter-icon">📚</span> {{ _('Series') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["publisher"]'>
-            <span class="filter-icon">🏢</span> {{ _('Publisher') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["developer"]'>
-            <span class="filter-icon">👨‍💻</span> {{ _('Developer') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["modes"]'>
-            <span class="filter-icon">👥</span> {{ _('Players') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["perspective"]'>
-            <span class="filter-icon">👁️</span> {{ _('Perspective') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["dimension"]'>
-            <span class="filter-icon">📐</span> {{ _('Dimension') }}
-        </button>
-        {% if filter_options.arcade_category %}
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["arcade_category"]'>
-            <span class="filter-icon">🕹️</span> {{ _('Category') }}
-        </button>
-        {% endif %}
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["rating"]'>
-            <span class="filter-icon">⭐</span> {{ _('Rating') }}
-        </button>
-        <button type="button" class="filter-btn" data-on-click="openFilterModal" data-args='["source"]'>
-            <span class="filter-icon">📋</span> {{ _('Source') }}
-        </button>
-        <button type="button" class="filter-btn ra-filter-btn" data-on-click="toggleRAFilter">
-            <span class="filter-icon">🏆</span> {{ _('Has Achievements') }}
-        </button>
-        <button type="button" class="filter-btn unscraped-filter-btn" data-on-click="toggleUnscrapedFilter" title="{{ _('Show only games that have not been scraped yet') }}">
-            <span class="filter-icon">📭</span> {{ _('Unscraped') }}
-        </button>
-        <button type="button" class="filter-btn bonus-filter-btn" data-on-click="toggleBonusDiscFilter" title="{{ _('Show/hide bonus discs (hidden by default)') }}">
-            <span class="filter-icon">🎁</span> {{ _('Bonus Discs') }}
-        </button>
-        <button type="button" class="filter-btn clear-btn" data-on-click="clearFilters" id="clearFiltersBtn" disabled>
-            <span class="filter-icon">✕</span> {{ _('Clear') }}
-        </button>
-    </div>
-</div>
+{{ library_alphabet_nav() }}
 
-<!-- Alphabet Jump Navigation -->
-<div class="alphabet-nav glass-panel" id="alphabetNav" role="navigation" aria-label="{{ _('Alphabetical jump navigation') }}">
-    <span class="alphabet-label">{{ _('Jump to:') }}</span>
-    <div class="alphabet-letters">
-        <button class="alphabet-btn alphabet-all" data-letter="" title="{{ _('Show every game again') }}">{{ _('All') }}</button>
-        <button class="alphabet-btn" data-letter="#">#</button>
-        <button class="alphabet-btn" data-letter="A">A</button>
-        <button class="alphabet-btn" data-letter="B">B</button>
-        <button class="alphabet-btn" data-letter="C">C</button>
-        <button class="alphabet-btn" data-letter="D">D</button>
-        <button class="alphabet-btn" data-letter="E">E</button>
-        <button class="alphabet-btn" data-letter="F">F</button>
-        <button class="alphabet-btn" data-letter="G">G</button>
-        <button class="alphabet-btn" data-letter="H">H</button>
-        <button class="alphabet-btn" data-letter="I">I</button>
-        <button class="alphabet-btn" data-letter="J">J</button>
-        <button class="alphabet-btn" data-letter="K">K</button>
-        <button class="alphabet-btn" data-letter="L">L</button>
-        <button class="alphabet-btn" data-letter="M">M</button>
-        <button class="alphabet-btn" data-letter="N">N</button>
-        <button class="alphabet-btn" data-letter="O">O</button>
-        <button class="alphabet-btn" data-letter="P">P</button>
-        <button class="alphabet-btn" data-letter="Q">Q</button>
-        <button class="alphabet-btn" data-letter="R">R</button>
-        <button class="alphabet-btn" data-letter="S">S</button>
-        <button class="alphabet-btn" data-letter="T">T</button>
-        <button class="alphabet-btn" data-letter="U">U</button>
-        <button class="alphabet-btn" data-letter="V">V</button>
-        <button class="alphabet-btn" data-letter="W">W</button>
-        <button class="alphabet-btn" data-letter="X">X</button>
-        <button class="alphabet-btn" data-letter="Y">Y</button>
-        <button class="alphabet-btn" data-letter="Z">Z</button>
-    </div>
-</div>
-
-<!-- Games Count -->
-<div class="games-count-bar">
-    <span class="showing-text">{{ _('SHOWING') }} <span id="visibleCount">0</span> {{ _('OF') }} <span id="totalFilteredCount">{{ total_games|format_number }}</span> {{ _('GAMES') }}</span>
-    <div class="active-filter-tags" id="activeFilterTags" aria-label="{{ _('Active filters') }}"></div>
-    <label class="sort-control">
-        <span class="sort-label">{{ _('Sort by') }}</span>
-        <select id="gamesSort" class="sort-select">
-            <option value="name">{{ _('Name') }}</option>
-            <option value="release_new">{{ _('Newest release') }}</option>
-            <option value="release_old">{{ _('Oldest release') }}</option>
-            <option value="critic_score">{{ _('Critic score') }}</option>
-            <option value="user_score">{{ _('User score') }}</option>
-            <option value="added">{{ _('Recently added') }}</option>
-        </select>
-    </label>
-</div>
+{{ library_count_bar(total_games) }}
 
 <!-- Games Grid (populated by JS) -->
 <div class="games-grid-new" id="gamesGrid"></div>
@@ -180,39 +56,7 @@
     <p style="color: var(--text-muted); margin-top: 1rem;">{{ _('Loading games...') }}</p>
 </div>
 
-<!-- Select tools: sticks to the bottom of the window while selecting
-     (PASS-59-158), so nothing above it moves. -->
-<div class="bulk-action-bar glass-panel" id="bulkActionBar" role="toolbar" aria-label="{{ _('Selected games') }}" hidden>
-    <button type="button" class="filter-btn bulk-action-btn" data-on-click="selectAllMatching" id="selectAllBtn">
-        <span class="filter-icon">✅</span> {{ _('Select All') }}
-    </button>
-    <button type="button" class="filter-btn bulk-action-btn" data-on-click="selectAllUnscraped" id="selectUnscrapedBtn">
-        <span class="filter-icon">📋</span> {{ _('Select Unscraped') }}
-    </button>
-    <div class="bulk-mode-selector" id="bulkModeSelector">
-        <div class="scrape-mode-toggle">
-            <span class="mode-label mode-off">🔄 {{ _('Full Re-scrape') }}</span>
-            <label class="toggle-switch">
-                <input type="checkbox" id="scrapeModeToggle" aria-label="{{ _('Toggle between full re-scrape and fill missing mode') }}" checked />
-                <span class="toggle-slider"></span>
-            </label>
-            <span class="mode-label mode-on">📝 {{ _('Fill Missing') }}</span>
-        </div>
-        <label class="keep-media-option" title="{{ _('Full Re-scrape keeps the art, videos and manuals already downloaded instead of fetching them again') }}">
-            <input type="checkbox" id="keepMediaToggle" />
-            {{ _('Keep existing media') }}
-        </label>
-    </div>
-    <button type="button" class="filter-btn bulk-scrape-btn" data-on-click="startBulkScrape" id="bulkScrapeBtn">
-        <span class="filter-icon">⬇️</span> {{ _('Scrape Selected') }} (<span id="selectedCount">0</span>)
-    </button>
-    <button type="button" class="filter-btn bulk-action-btn" data-on-click="startBulkEdit" id="bulkEditBtn">
-        <span class="filter-icon">✏️</span> {{ _('Edit Selected') }} (<span id="selectedEditCount">0</span>)
-    </button>
-    <button type="button" class="filter-btn" data-on-click="toggleBulkMode">
-        <span class="filter-icon">✕</span> {{ _('Done') }}
-    </button>
-</div>
+{{ library_bulk_bar() }}
 
 <!-- Infinite Scroll Trigger -->
 <div id="infiniteScrollTrigger" style="height: 1px;"></div>
@@ -269,9 +113,5 @@
             pageKey: 'retrodb_system_{{ system.id }}'
         });
     });
-
-    // The Refresh RA button passes this console's id and name to the bundled
-    // window.refreshRAForSystem (game-list.js); a page-level function of the
-    // same name was shadowed by it and sent no id.
 </script>
 {% endblock %}

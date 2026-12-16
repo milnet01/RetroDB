@@ -1,0 +1,11 @@
+{# The system types, in one place: the Library, Systems and Museum type
+   pickers all render these. A new type is added here and in
+   services/game_utils.py (SYSTEM_TYPE_MAP). The values are the stored
+   `system_type` strings, so they are never translated. #}
+{% macro system_type_options() -%}
+<option value="Console">🎮 {{ _('Console') }}</option>
+<option value="Handheld">📱 {{ _('Handheld') }}</option>
+<option value="Computer">💻 {{ _('Computer') }}</option>
+<option value="Arcade">🕹️ {{ _('Arcade') }}</option>
+<option value="Engine">⚙️ {{ _('Engine') }}</option>
+{%- endmacro %}

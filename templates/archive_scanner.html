@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
-{% from "_macros/nav_tabs.html" import rom_tool_tabs %}
+{% from "_macros/nav_tabs.html" import rom_tool_header, rom_tool_tabs %}
 
 {% block title %}Archive Scanner - RetroDB{% endblock %}
 
@@ -557,10 +557,7 @@
 
 {% block content %}
 <div class="page-box data-page">
-<div class="page-header">
-    <h1>🔧 {{ _('ROM Tools') }}</h1>
-    <p>{{ _('Manage, organize, and optimize your ROM collection.') }}</p>
-</div>
+{{ rom_tool_header() }}
 
 <!-- Tool Tabs -->
 {{ rom_tool_tabs('archive_scanner') }}

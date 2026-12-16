@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros/system_type_options.html" import system_type_options %}
 {% set adaptive_layout = true %}
 {% from "_macros/legal_disclaimer.html" import trademark_notice %}
 
@@ -34,11 +35,7 @@
     <div class="filter-buttons">
         <select id="systemTypeFilter" class="filter-select" aria-label="{{ _('Filter by type') }}" data-on-change="applySystemFilters">
             <option value="">{{ _('All Types') }}</option>
-            <option value="Console">🎮 {{ _('Console') }}</option>
-            <option value="Handheld">📱 {{ _('Handheld') }}</option>
-            <option value="Computer">💻 {{ _('Computer') }}</option>
-            <option value="Arcade">🕹️ {{ _('Arcade') }}</option>
-            <option value="Engine">⚙️ {{ _('Engine') }}</option>
+            {{ system_type_options() }}
         </select>
         <select id="featureFilter" class="filter-select" aria-label="{{ _('Filter by feature') }}" data-on-change="applySystemFilters">
             <option value="">{{ _('All Features') }}</option>
@@ -137,62 +134,11 @@
 
 {% block styles %}
 <style>
-/* Glitch text effect */
-.glitch-text {
-    position: relative;
-}
-
-.glitch-text::before,
-.glitch-text::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.8;
-}
-
-.glitch-text::before {
-    left: 2px;
-    text-shadow: -2px 0 var(--secondary-magenta);
-    clip: rect(24px, 550px, 90px, 0);
-}
-
-.glitch-text::after {
-    left: -2px;
-    text-shadow: -2px 0 var(--primary-cyan);
-    clip: rect(85px, 550px, 140px, 0);
-}
-
-/* The flicker plays while the pointer is over the title, not all the time:
-   an endless animation repaints the page every frame. */
-.glitch-text:hover::before {
-    animation: glitch-anim 3s infinite linear alternate-reverse;
-}
-
-.glitch-text:hover::after {
-    animation: glitch-anim2 3s infinite linear alternate-reverse;
-}
-
-@keyframes glitch-anim {
-    0% { clip: rect(20px, 9999px, 40px, 0); }
-    50% { clip: rect(10px, 9999px, 30px, 0); }
-    100% { clip: rect(30px, 9999px, 50px, 0); }
-}
-
-@keyframes glitch-anim2 {
-    0% { clip: rect(80px, 9999px, 100px, 0); }
-    50% { clip: rect(50px, 9999px, 70px, 0); }
-    100% { clip: rect(60px, 9999px, 80px, 0); }
-}
-
-/* Glass panel */
-.glass-panel {
+/* The title's glitch effect (.glitch-text) is the shared one in
+   static/css/pages/game-list.css. The specs popup is more opaque than the
+   shared .glass-panel so the specs stay readable over the grid. */
+.specs-modal-content.glass-panel {
     background: rgba(20, 28, 40, 0.9);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid color-mix(in srgb, var(--primary-cyan) 20%, transparent);
 }
 
 /* Page Title with accent */
@@ -239,6 +185,10 @@
 .systems-page {
     --card-min: 280px;
     --card-gap: var(--spacing-lg);
+    /* Vertical space under each card, and the card height in 1px grid rows
+       used until layoutSystemMasonry() has measured it. The script reads both. */
+    --card-row-gap: var(--spacing-md);
+    --card-fallback-rows: 310;
 }
 
 /* New Systems Grid — masonry layout (left-to-right reading order) */
@@ -253,7 +203,7 @@
 /* System Card Wrapper */
 .system-card-wrapper {
     position: relative;
-    grid-row-end: span 310;
+    grid-row-end: span var(--card-fallback-rows);
     align-self: start;
 }
 
@@ -697,12 +647,7 @@ function showSpecs(folder, event) {
         
         // Add system type first if available
         if (systemType) {
-            html += `
-                <div class="spec-item">
-                    <div class="spec-label">📦 Type</div>
-                    <div class="spec-value"><span class="system-type-tag ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></div>
-                </div>
-            `;
+            html += systemTypeSpecItem(systemType);
         }
         
         const specLabels = {
@@ -746,12 +691,7 @@ function showSpecs(folder, event) {
         
         if (systemType) {
             html += `
-                <div class="specs-grid">
-                    <div class="spec-item">
-                        <div class="spec-label">📦 Type</div>
-                        <div class="spec-value"><span class="system-type-tag ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></div>
-                    </div>
-                </div>
+                <div class="specs-grid">${systemTypeSpecItem(systemType)}</div>
                 <div class="no-specs" style="margin-top: var(--spacing-md);">No additional specifications available for this system.</div>
             `;
         } else {
@@ -765,6 +705,16 @@ function showSpecs(folder, event) {
     loadHardwareImage(folder.toLowerCase());
     
     modal.classList.add('active');
+}
+
+// The Type tile of the specs popup, with or without the rest of the specs.
+function systemTypeSpecItem(systemType) {
+    return `
+        <div class="spec-item">
+            <div class="spec-label">📦 Type</div>
+            <div class="spec-value"><span class="system-type-tag ${escapeHtml(systemType.toLowerCase())}">${escapeHtml(systemType)}</span></div>
+        </div>
+    `;
 }
 
 function loadHardwareImage(folder) {
@@ -837,7 +787,8 @@ function searchSystems(value) {
     applyFilters();
 }
 
-// Filter systems by type
+// The Type and Features pickers call this; applyFilters() does the work
+// (search, type and feature together).
 function applySystemFilters() {
     applyFilters();
 }
@@ -984,7 +935,10 @@ function layoutSystemMasonry() {
     const grid = document.querySelector('.systems-grid-new');
     if (!grid) return;
 
-    const gap = 16;
+    // --card-row-gap and --card-fallback-rows are set on .systems-page.
+    const gridStyle = getComputedStyle(grid);
+    const gap = parseFloat(gridStyle.getPropertyValue('--card-row-gap'));
+    const fallbackSpan = parseInt(gridStyle.getPropertyValue('--card-fallback-rows'), 10);
     const wrappers = Array.from(grid.querySelectorAll('.system-card-wrapper:not(.hidden)'));
     if (wrappers.length === 0) return;
 
@@ -1003,7 +957,7 @@ function layoutSystemMasonry() {
         if (!card) return;
 
         const h = card.getBoundingClientRect().height;
-        const span = h > 0 ? Math.ceil(h) + gap : 310;
+        const span = h > 0 ? Math.ceil(h) + gap : fallbackSpan;
 
         const col = itemCount % columns;
         wrapper.style.gridColumn = String(col + 1);

@@ -13,10 +13,10 @@ def test_select_all_is_named_for_every_match():
     js = _src('static/js/all-games-controller.js')
     assert 'selectAllVisible' not in js
     assert 'window.selectAllMatching = () => selectAllMatching();' in js
-    for page in ('templates/all_games.html', 'templates/system_games.html'):
-        html = _src(page)
-        assert 'data-on-click="selectAllMatching"' in html
-        assert 'selectAllVisible' not in html
+    # Both Library pages draw the select tools from one shared macro.
+    html = _src('templates/_macros/library_controls.html')
+    assert 'data-on-click="selectAllMatching"' in html
+    assert 'selectAllVisible' not in html
 
 
 def test_bulk_scrape_flag_is_not_named_like_a_timer():

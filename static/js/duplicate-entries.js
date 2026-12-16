@@ -48,17 +48,17 @@
 
         function renderGroup(group, index) {
             const card = document.createElement('li');
-            card.className = 'card version-suggestion';
+            card.className = 'card duplicate-group';
 
             const heading = document.createElement('div');
-            heading.className = 'version-signals';
+            heading.className = 'duplicate-signals';
             const chip = document.createElement('span');
-            chip.className = 'version-signal';
+            chip.className = 'duplicate-signal';
             chip.textContent = group.system || '';
             heading.appendChild(chip);
 
             const games = document.createElement('ul');
-            games.className = 'version-suggestion-games';
+            games.className = 'duplicate-group-games';
             for (const game of group.games) {
                 const li = document.createElement('li');
                 const label = document.createElement('label');
@@ -75,7 +75,7 @@
                 source.className = 'duplicate-source';
                 source.textContent = (SOURCE_LABELS[game.source] || (() => game.source))();
                 const file = document.createElement('span');
-                file.className = 'version-file';
+                file.className = 'duplicate-file';
                 file.textContent = game.source === 'file' ? game.file : '';
                 label.append(radio, ' ', link, source, ' ', file);
                 li.appendChild(label);
@@ -83,11 +83,11 @@
             }
 
             const hint = document.createElement('p');
-            hint.className = 'version-file';
+            hint.className = 'duplicate-file';
             hint.textContent = t('The ticked entry is kept.');
 
             const actions = document.createElement('div');
-            actions.className = 'version-suggestion-actions';
+            actions.className = 'duplicate-group-actions';
             const mergeBtn = document.createElement('button');
             mergeBtn.type = 'button';
             mergeBtn.className = 'btn btn-primary btn-sm';
