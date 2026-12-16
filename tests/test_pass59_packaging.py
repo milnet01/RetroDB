@@ -30,6 +30,16 @@ def _collected_paths():
                      for p, _ in build_dist.collect_files(_REPO_ROOT, set()))
 
 
+def _walked_paths():
+    """What the source ZIP carries without git, scanned fresh each time.
+
+    Never through _collected_paths(): its cache would keep this walk and hand
+    it to the tests that expect the git list, in whatever order they run."""
+    import build_dist
+    return {p.replace(os.sep, '/')
+            for p, _ in build_dist.collect_files(_REPO_ROOT, set())}
+
+
 def _read(*parts):
     with open(os.path.join(_REPO_ROOT, *parts), encoding='utf-8') as fh:
         return fh.read()
@@ -281,13 +291,13 @@ class TestReferencedImagesShip:
     def test_fallback_walk_ships_every_referenced_image(self, monkeypatch):
         import build_dist
         monkeypatch.setattr(build_dist, '_tracked_files', lambda base: None)
-        missing = _referenced_images() - self._collected()
+        missing = _referenced_images() - _walked_paths()
         assert not missing, f'not in the no-git ZIP: {sorted(missing)}'
 
     def test_fallback_walk_still_drops_downloaded_trophy_art(self, monkeypatch):
         import build_dist
         monkeypatch.setattr(build_dist, '_tracked_files', lambda base: None)
-        collected = self._collected()
+        collected = _walked_paths()
         assert not any(p.startswith('static/images/trophies/NPWR')
                        for p in collected)
 
