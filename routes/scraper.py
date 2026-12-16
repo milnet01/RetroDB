@@ -127,9 +127,12 @@ def mask_api_keys_for_response(api_keys):
     return masked
 
 
-def get_saved_api_keys():
-    """Get API keys from saved settings, falling back to config.py"""
-    keys = {
+def api_key_defaults():
+    """Every API-key field with its config.py fallback (empty where config has none).
+
+    The one table behind both the saved-keys reader below and the Settings page.
+    """
+    return {
         'tgdb': getattr(config, 'THEGAMESDB_API_KEY', ''),
         'tgdb_public': getattr(config, 'THEGAMESDB_PUBLIC_API_KEY', ''),
         'igdb_client_id': getattr(config, 'IGDB_CLIENT_ID', ''),
@@ -150,7 +153,12 @@ def get_saved_api_keys():
         'steam_api_key': '',
         'steam_id': '',
     }
-    
+
+
+def get_saved_api_keys():
+    """Get API keys from saved settings, falling back to config.py"""
+    keys = api_key_defaults()
+
     try:
         # Pass 57.5 — via the manager helper, not a fresh open(): this runs on
         # every /api/check-scraper request.
@@ -366,276 +374,277 @@ def api_check_scraper(scraper):
     return response
 
 
+def _http_error_reason(e, fields, by_status=None):
+    """Why a service refused a request: its own message, else a fixed one.
+
+    Reads the first of `fields` found in the JSON body of the HTTPError `e`.
+    When the body cannot be read as JSON, `by_status` maps a status code to
+    a fixed message. With neither, the reason is 'HTTP <code>'.
+    """
+    reason = f'HTTP {e.code}'
+    try:
+        data = json.loads(e.read().decode('utf-8'))
+        for field in fields:
+            if field in data:
+                reason = data[field]
+                break
+    except (ValueError, KeyError, OSError):
+        reason = (by_status or {}).get(e.code, reason)
+    return reason
+
+
+def _screenscraper_params(api_keys):
+    """The query for ScreenScraper's ssuserInfos.php, in the order it needs.
+
+    The developer id and password come BEFORE the user's ssid and password.
+    """
+    params = []
+    if api_keys.get('screenscraper_devid') and api_keys.get('screenscraper_devpassword'):
+        params.append(('devid', api_keys['screenscraper_devid']))
+        params.append(('devpassword', api_keys['screenscraper_devpassword']))
+    params.extend([
+        ('softname', 'RetroDB'),
+        ('output', 'json'),
+        ('ssid', api_keys.get('screenscraper_username', '')),
+        ('sspassword', api_keys.get('screenscraper_password', '')),
+    ])
+    return params
+
+
+# ---- one live check per service --------------------------------------------
+# Each takes the saved API keys and the request timeout and returns the JSON
+# reply for /api/check-scraper/<scraper>.
+
+def _check_tgdb(api_keys, timeout):
+    """TheGamesDB: try the public key first (per-IP), then the private (monthly pool)."""
+    scraper = 'tgdb'
+    tgdb_public = api_keys.get('tgdb_public', '') or getattr(config, 'THEGAMESDB_PUBLIC_API_KEY', '')
+    tgdb_private = api_keys.get('tgdb') or getattr(config, 'THEGAMESDB_API_KEY', '')
+
+    keys_to_try = []
+    if tgdb_public:
+        keys_to_try.append(('public', tgdb_public))
+    if tgdb_private:
+        keys_to_try.append(('private', tgdb_private))
+
+    if not keys_to_try:
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
+
+    last_error = 'Connection error'
+    for key_type, key in keys_to_try:
+        try:
+            url = f'https://api.thegamesdb.net/v1/Platforms?apikey={key}'
+            req = urllib.request.Request(url, headers={'User-Agent': 'RetroDB/1.0'})
+            urllib.request.urlopen(req, timeout=timeout)
+            result = {'online': True, 'scraper': scraper}
+            if key_type == 'private' and tgdb_public:
+                result['note'] = 'Public key failed, using private key'
+            return jsonify(result)
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):
+                logger.warning(f"TGDB {key_type} key returned {e.code}, trying next...")
+                last_error = f'{key_type.title()} key: monthly limit reached or invalid'
+                continue
+            last_error = _http_error_reason(
+                e, ('message', 'error', 'status'), {401: 'Invalid API key'})
+        except Exception as e:
+            logger.error(f"TGDB check error ({key_type}): {e}")
+            last_error = 'Connection error'
+
+    return jsonify({'online': False, 'scraper': scraper, 'reason': last_error})
+
+
+def _check_igdb(api_keys, timeout):
+    """IGDB: ask Twitch for a token with the saved client id and secret."""
+    scraper = 'igdb'
+    client_id = api_keys.get('igdb_client_id', '')
+    client_secret = api_keys.get('igdb_client_secret', '')
+    if not (client_id and client_secret):
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'No credentials'})
+    try:
+        url = f'https://id.twitch.tv/oauth2/token?client_id={client_id}&client_secret={client_secret}&grant_type=client_credentials'
+        req = urllib.request.Request(url, method='POST', headers={'User-Agent': 'RetroDB/1.0'})
+        urllib.request.urlopen(req, timeout=timeout)
+        return jsonify({'online': True, 'scraper': scraper})
+    except urllib.error.HTTPError as e:
+        reason = _http_error_reason(
+            e, ('message', 'error'),
+            {401: 'Invalid client ID or secret', 403: 'Access forbidden'})
+        return jsonify({'online': False, 'scraper': scraper, 'reason': reason})
+    except Exception as e:
+        logger.error(f"IGDB check error: {e}")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
+
+
+def _check_rawg(api_keys, timeout):
+    """RAWG.io: one games request; a good reply has a "results" array."""
+    scraper = 'rawg'
+    rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '')
+    if not rawg_key:
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
+    try:
+        url = f'https://api.rawg.io/api/games?key={rawg_key}&page_size=1'
+        req = urllib.request.Request(url, headers={'User-Agent': 'RetroDB/1.0'})
+        response = urllib.request.urlopen(req, timeout=timeout)
+        data = response.read().decode('utf-8')
+        if '"results"' in data:
+            return jsonify({'online': True, 'scraper': scraper})
+        # No results: say what RAWG said, if it said anything.
+        try:
+            json_data = json.loads(data)
+            if 'error' in json_data:
+                return jsonify({'online': False, 'scraper': scraper, 'reason': json_data['error']})
+            elif 'detail' in json_data:
+                return jsonify({'online': False, 'scraper': scraper, 'reason': json_data['detail']})
+        except (ValueError, KeyError):
+            pass
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Invalid response'})
+    except urllib.error.HTTPError as e:
+        reason = _http_error_reason(
+            e, ('error', 'detail'),
+            {401: 'Invalid API key', 403: 'Access forbidden', 429: 'Rate limit exceeded'})
+        return jsonify({'online': False, 'scraper': scraper, 'reason': reason})
+    except Exception as e:
+        logger.error(f"RAWG check error: {e}")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
+
+
+def _check_mobygames(api_keys, timeout):
+    """MobyGames: one request only; the key goes in params so it is URL-encoded
+    and never logged."""
+    scraper = 'mobygames'
+    moby_key = api_keys.get('mobygames_apikey', '')
+    if not moby_key:
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
+    # Its place in line, not its stop (scrapers.md §10): MobyGames
+    # refuses a request sooner than its pace allows.
+    service_limits.take_turn(service_limits.MOBYGAMES)
+    try:
+        r = requests.get(
+            'https://api.mobygames.com/v2/games',
+            # The id alone: whole records took up to 50 s (2026-11-21).
+            params={'title': 'Tetris', 'limit': 1, 'include': 'game_id',
+                    'api_key': moby_key},
+            headers={'User-Agent': 'RetroDB/1.0'},
+            timeout=timeout,
+        )
+    except (requests.RequestException, OSError):
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
+    # A check does not wait its turn (scrapers.md §10), but what the reply
+    # says of the key and the hour applies to scrapes too.
+    from scraper.scrape_mobygames import read_limits
+    read_limits(r)
+    if r.status_code == 200:
+        return jsonify({'online': True, 'scraper': scraper})
+    if r.status_code in (401, 403):
+        reason = 'Invalid API key'
+    elif r.status_code == 429:
+        reason = 'Rate limit exceeded'
+    else:
+        reason = f'HTTP {r.status_code}'
+    return jsonify({'online': False, 'scraper': scraper, 'reason': reason})
+
+
+def _check_screenscraper(api_keys, timeout):
+    """ScreenScraper: its user-info call. Needs a longer timeout (30 s): the API can be slow."""
+    scraper = 'screenscraper'
+    ss_username = api_keys.get('screenscraper_username', '')
+    ss_password = api_keys.get('screenscraper_password', '')
+    ss_devid = api_keys.get('screenscraper_devid', '')
+    ss_devpassword = api_keys.get('screenscraper_devpassword', '')
+
+    # Pass 33.11: downgrade username/devid to DEBUG; INFO only sees
+    # booleans so routine check output never holds the raw credentials.
+    logger.debug(
+        f"ScreenScraper check - username: {ss_username}, "
+        f"has_password: {bool(ss_password)}, devid: {ss_devid}, "
+        f"has_devpass: {bool(ss_devpassword)}"
+    )
+    logger.info(
+        "ScreenScraper check configured: "
+        f"has_username={bool(ss_username)}, has_password={bool(ss_password)}, "
+        f"has_devid={bool(ss_devid)}, has_devpass={bool(ss_devpassword)}"
+    )
+
+    if not (ss_username and ss_password):
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'No credentials'})
+    try:
+        params = _screenscraper_params(api_keys)
+        url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
+        # Pass 33.11: raw devid is credential material, so it is
+        # not logged (PASS-59-362).
+        logger.debug("ScreenScraper checking with a developer id")
+
+        response = requests.get(url, params=params, timeout=30, headers={'User-Agent': 'RetroDB/1.0'})
+        data = response.text
+
+        # Pass 33.11: the check endpoint's upstream response body can
+        # contain the logged-in user's ssid / session envelope. Log
+        # only the status code at INFO; body preview stays at DEBUG.
+        logger.info(f"ScreenScraper response status: {response.status_code}")
+        logger.debug(f"ScreenScraper response (first 300 chars): {data[:300]}")
+
+        if response.status_code == 200:
+            if '"ssuser"' in data or '"success": "true"' in data or '"success":"true"' in data:
+                return jsonify({'online': True, 'scraper': scraper})
+            elif 'Erreur de login' in data or 'login' in data.lower():
+                return jsonify({'online': False, 'scraper': scraper, 'reason': 'Invalid credentials'})
+            else:
+                return jsonify({'online': False, 'scraper': scraper, 'reason': 'Unknown response'})
+        elif response.status_code == 403:
+            return jsonify({'online': False, 'scraper': scraper, 'reason': 'Access denied - check dev credentials'})
+        else:
+            return jsonify({'online': False, 'scraper': scraper, 'reason': f'HTTP {response.status_code}'})
+
+    except requests.exceptions.Timeout:
+        logger.error("ScreenScraper timeout after 30 seconds")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Timeout - API may be slow'})
+    except requests.exceptions.ConnectionError as e:
+        logger.error(f"ScreenScraper connection error: {e}")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection failed'})
+    except Exception as e:
+        logger.error(f"ScreenScraper check error: {type(e).__name__}: {e}")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': f'Error: {type(e).__name__}'})
+
+
+def _check_ai(api_keys, timeout):
+    """The AI metadata provider: scrape_ai.check_api_status reads the model's info."""
+    scraper = 'ai'
+    try:
+        from scraper.scrape_ai import check_api_status as check_ai_status
+        result = check_ai_status()
+        return jsonify({
+            'online': result.get('online', False),
+            'scraper': scraper,
+            'reason': result.get('reason', ''),
+            'provider': result.get('provider', ''),
+            'model': result.get('model', '')
+        })
+    except ImportError:
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'AI module not available'})
+    except Exception as e:
+        logger.error(f"AI check error: {e}")
+        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
+
+
+_LIVE_CHECKS = {
+    'tgdb': _check_tgdb,
+    'igdb': _check_igdb,
+    'rawg': _check_rawg,
+    'mobygames': _check_mobygames,
+    'screenscraper': _check_screenscraper,
+    'ai': _check_ai,
+}
+
+
 def _check_scraper_live(scraper):
     """One live call to the scraper's own service."""
-    # Get API keys from saved settings
     api_keys = get_saved_api_keys()
-    
+    check = _LIVE_CHECKS.get(scraper)
     try:
-        timeout = 5
-        
-        if scraper == 'tgdb':
-            # Check TheGamesDB — try public key first (per-IP), fall back to private (monthly pool)
-            tgdb_public = api_keys.get('tgdb_public', '') or getattr(config, 'THEGAMESDB_PUBLIC_API_KEY', '')
-            tgdb_private = api_keys.get('tgdb') or getattr(config, 'THEGAMESDB_API_KEY', '')
-
-            keys_to_try = []
-            if tgdb_public:
-                keys_to_try.append(('public', tgdb_public))
-            if tgdb_private:
-                keys_to_try.append(('private', tgdb_private))
-
-            if not keys_to_try:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
-
-            last_error = 'Connection error'
-            for key_type, key in keys_to_try:
-                try:
-                    url = f'https://api.thegamesdb.net/v1/Platforms?apikey={key}'
-                    req = urllib.request.Request(url, headers={'User-Agent': 'RetroDB/1.0'})
-                    response = urllib.request.urlopen(req, timeout=timeout)
-                    result = {'online': True, 'scraper': scraper}
-                    if key_type == 'private' and tgdb_public:
-                        result['note'] = 'Public key failed, using private key'
-                    return jsonify(result)
-                except urllib.error.HTTPError as e:
-                    if e.code in (403, 429):
-                        logger.warning(f"TGDB {key_type} key returned {e.code}, trying next...")
-                        last_error = f'{key_type.title()} key: monthly limit reached or invalid'
-                        continue
-                    # Non-403/429 error — read the response body for details
-                    error_reason = f'HTTP {e.code}'
-                    try:
-                        error_body = e.read().decode('utf-8')
-                        error_data = json.loads(error_body)
-                        if 'message' in error_data:
-                            error_reason = error_data['message']
-                        elif 'error' in error_data:
-                            error_reason = error_data['error']
-                        elif 'status' in error_data:
-                            error_reason = error_data['status']
-                    except (ValueError, KeyError, OSError):
-                        if e.code == 401:
-                            error_reason = 'Invalid API key'
-                    last_error = error_reason
-                except Exception as e:
-                    logger.error(f"TGDB check error ({key_type}): {e}")
-                    last_error = 'Connection error'
-
-            return jsonify({'online': False, 'scraper': scraper, 'reason': last_error})
-                
-        elif scraper == 'igdb':
-            # Check IGDB (need to check if we have credentials)
-            client_id = api_keys.get('igdb_client_id', '')
-            client_secret = api_keys.get('igdb_client_secret', '')
-            
-            if client_id and client_secret:
-                # Try to get a token
-                try:
-                    url = f'https://id.twitch.tv/oauth2/token?client_id={client_id}&client_secret={client_secret}&grant_type=client_credentials'
-                    req = urllib.request.Request(url, method='POST', headers={'User-Agent': 'RetroDB/1.0'})
-                    response = urllib.request.urlopen(req, timeout=timeout)
-                    return jsonify({'online': True, 'scraper': scraper})
-                except urllib.error.HTTPError as e:
-                    # Try to read the actual error message from response body
-                    error_reason = f'HTTP {e.code}'
-                    try:
-                        error_body = e.read().decode('utf-8')
-                        error_data = json.loads(error_body)
-                        if 'message' in error_data:
-                            error_reason = error_data['message']
-                        elif 'error' in error_data:
-                            error_reason = error_data['error']
-                    except (ValueError, KeyError, OSError):
-                        if e.code == 401:
-                            error_reason = 'Invalid client ID or secret'
-                        elif e.code == 403:
-                            error_reason = 'Access forbidden'
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': error_reason})
-                except Exception as e:
-                    logger.error(f"IGDB check error: {e}")
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
-            else:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'No credentials'})
-                
-        elif scraper == 'rawg':
-            # Check RAWG.io
-            rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '')
-            if rawg_key:
-                try:
-                    url = f'https://api.rawg.io/api/games?key={rawg_key}&page_size=1'
-                    req = urllib.request.Request(url, headers={'User-Agent': 'RetroDB/1.0'})
-                    response = urllib.request.urlopen(req, timeout=timeout)
-                    data = response.read().decode('utf-8')
-                    # Check if we got a valid response (should have "results" array)
-                    if '"results"' in data:
-                        return jsonify({'online': True, 'scraper': scraper})
-                    else:
-                        # Check if response contains an error message
-                        try:
-                            json_data = json.loads(data)
-                            if 'error' in json_data:
-                                return jsonify({'online': False, 'scraper': scraper, 'reason': json_data['error']})
-                            elif 'detail' in json_data:
-                                return jsonify({'online': False, 'scraper': scraper, 'reason': json_data['detail']})
-                        except (ValueError, KeyError):
-                            pass
-                        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Invalid response'})
-                except urllib.error.HTTPError as e:
-                    # Try to read the actual error message from response body
-                    error_reason = f'HTTP {e.code}'
-                    try:
-                        error_body = e.read().decode('utf-8')
-                        error_data = json.loads(error_body)
-                        # RAWG returns error messages in 'error' or 'detail' field
-                        if 'error' in error_data:
-                            error_reason = error_data['error']
-                        elif 'detail' in error_data:
-                            error_reason = error_data['detail']
-                    except (ValueError, KeyError, OSError):
-                        # Fallback to generic messages based on status code
-                        if e.code == 401:
-                            error_reason = 'Invalid API key'
-                        elif e.code == 403:
-                            error_reason = 'Access forbidden'
-                        elif e.code == 429:
-                            error_reason = 'Rate limit exceeded'
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': error_reason})
-                except Exception as e:
-                    logger.error(f"RAWG check error: {e}")
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
-            else:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
-
-        elif scraper == 'mobygames':
-            # One request only; the key goes in params so it is URL-encoded
-            # and never logged.
-            moby_key = api_keys.get('mobygames_apikey', '')
-            if not moby_key:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
-            # Its place in line, not its stop (scrapers.md §10): MobyGames
-            # refuses a request sooner than its pace allows.
-            from scraper import service_limits
-            service_limits.take_turn(service_limits.MOBYGAMES)
-            try:
-                r = requests.get(
-                    'https://api.mobygames.com/v2/games',
-                    # The id alone: whole records took up to 50 s (2026-11-21).
-                    params={'title': 'Tetris', 'limit': 1, 'include': 'game_id',
-                            'api_key': moby_key},
-                    headers={'User-Agent': 'RetroDB/1.0'},
-                    timeout=timeout,
-                )
-            except (requests.RequestException, OSError):
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
-            # A check does not wait its turn (scrapers.md §10), but what the reply
-            # says of the key and the hour applies to scrapes too.
-            from scraper.scrape_mobygames import read_limits
-            read_limits(r)
-            if r.status_code == 200:
-                return jsonify({'online': True, 'scraper': scraper})
-            if r.status_code in (401, 403):
-                reason = 'Invalid API key'
-            elif r.status_code == 429:
-                reason = 'Rate limit exceeded'
-            else:
-                reason = f'HTTP {r.status_code}'
-            return jsonify({'online': False, 'scraper': scraper, 'reason': reason})
-
-        elif scraper == 'screenscraper':
-            # Check ScreenScraper - needs longer timeout as their API can be slow
-            ss_username = api_keys.get('screenscraper_username', '')
-            ss_password = api_keys.get('screenscraper_password', '')
-            ss_devid = api_keys.get('screenscraper_devid', '')
-            ss_devpassword = api_keys.get('screenscraper_devpassword', '')
-            
-            # Pass 33.11: downgrade username/devid to DEBUG; INFO only sees
-            # booleans so routine check output never holds the raw credentials.
-            logger.debug(
-                f"ScreenScraper check - username: {ss_username}, "
-                f"has_password: {bool(ss_password)}, devid: {ss_devid}, "
-                f"has_devpass: {bool(ss_devpassword)}"
-            )
-            logger.info(
-                "ScreenScraper check configured: "
-                f"has_username={bool(ss_username)}, has_password={bool(ss_password)}, "
-                f"has_devid={bool(ss_devid)}, has_devpass={bool(ss_devpassword)}"
-            )
-            
-            if ss_username and ss_password:
-                try:
-                    # Build params with correct order - devid/devpassword BEFORE ssid/sspassword
-                    params = []
-                    if ss_devid and ss_devpassword:
-                        params.append(('devid', ss_devid))
-                        params.append(('devpassword', ss_devpassword))
-                    params.extend([
-                        ('softname', 'RetroDB'),
-                        ('output', 'json'),
-                        ('ssid', ss_username),
-                        ('sspassword', ss_password)
-                    ])
-                    
-                    url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
-                    # Pass 33.11: raw devid is credential material, so it is
-                    # not logged (PASS-59-362).
-                    logger.debug("ScreenScraper checking with a developer id")
-
-                    # Use requests library with 30 second timeout
-                    response = requests.get(url, params=params, timeout=30, headers={'User-Agent': 'RetroDB/1.0'})
-                    data = response.text
-
-                    # Pass 33.11: the check endpoint's upstream response body can
-                    # contain the logged-in user's ssid / session envelope. Log
-                    # only the status code at INFO; body preview stays at DEBUG.
-                    logger.info(f"ScreenScraper response status: {response.status_code}")
-                    logger.debug(f"ScreenScraper response (first 300 chars): {data[:300]}")
-                    
-                    if response.status_code == 200:
-                        if '"ssuser"' in data or '"success": "true"' in data or '"success":"true"' in data:
-                            return jsonify({'online': True, 'scraper': scraper})
-                        elif 'Erreur de login' in data or 'login' in data.lower():
-                            return jsonify({'online': False, 'scraper': scraper, 'reason': 'Invalid credentials'})
-                        else:
-                            return jsonify({'online': False, 'scraper': scraper, 'reason': 'Unknown response'})
-                    elif response.status_code == 403:
-                        return jsonify({'online': False, 'scraper': scraper, 'reason': 'Access denied - check dev credentials'})
-                    else:
-                        return jsonify({'online': False, 'scraper': scraper, 'reason': f'HTTP {response.status_code}'})
-                        
-                except requests.exceptions.Timeout:
-                    logger.error("ScreenScraper timeout after 30 seconds")
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': 'Timeout - API may be slow'})
-                except requests.exceptions.ConnectionError as e:
-                    logger.error(f"ScreenScraper connection error: {e}")
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection failed'})
-                except Exception as e:
-                    logger.error(f"ScreenScraper check error: {type(e).__name__}: {e}")
-                    return jsonify({'online': False, 'scraper': scraper, 'reason': f'Error: {type(e).__name__}'})
-            else:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'No credentials'})
-        
-        elif scraper == 'ai':
-            # Check AI metadata provider
-            try:
-                from scraper.scrape_ai import check_api_status as check_ai_status
-                result = check_ai_status()
-                return jsonify({
-                    'online': result.get('online', False),
-                    'scraper': scraper,
-                    'reason': result.get('reason', ''),
-                    'provider': result.get('provider', ''),
-                    'model': result.get('model', '')
-                })
-            except ImportError:
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'AI module not available'})
-            except Exception as e:
-                logger.error(f"AI check error: {e}")
-                return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
-
-        else:
+        if check is None:
             return jsonify({'online': False, 'scraper': scraper, 'reason': 'Unknown scraper'})
-
+        return check(api_keys, 5)
     except Exception as e:
         logger.error(f"Error checking scraper {scraper}: {e}")
         return jsonify({'online': False, 'scraper': scraper, 'error': _('An internal error occurred')})
@@ -651,392 +660,342 @@ def api_scraper_allowance(scraper):
     ScreenScraper returns: maxrequestsperday, requeststoday, maxrequestspermin, etc.
     """
     api_keys = get_saved_api_keys()
-    
+    allowance = _ALLOWANCES.get(scraper)
+
     try:
-        if scraper == 'tgdb':
-            tgdb_private = api_keys.get('tgdb') or getattr(config, 'THEGAMESDB_API_KEY', '')
-            tgdb_public = api_keys.get('tgdb_public', '') or getattr(config, 'THEGAMESDB_PUBLIC_API_KEY', '')
-
-            if not tgdb_private and not tgdb_public:
-                return error(_('No TGDB API key configured'), 400)
-
-            result = {
-                'success': True,
-                'scraper': 'tgdb',
-                'public_key_configured': bool(tgdb_public),
-                'private_key_configured': bool(tgdb_private),
-            }
-
-            # The allowance check is the one call the API says it does not count.
-            if tgdb_private:
-                try:
-                    url = f'https://api.thegamesdb.net/v1/API/Limit?apikey={tgdb_private}'
-                    r = requests.get(url, timeout=10)
-
-                    # Try to parse allowance data from response body regardless of status code
-                    data = None
-                    try:
-                        data = r.json()
-                    except (ValueError, json.JSONDecodeError):
-                        pass
-
-                    if data and data.get('remaining_monthly_allowance') is not None:
-                        refresh_timer = data.get('allowance_refresh_timer')
-
-                        reset_date = None
-                        if refresh_timer is not None:
-                            try:
-                                secs = int(refresh_timer)
-                                if secs > 0:
-                                    reset_dt = datetime.now(timezone.utc) + timedelta(seconds=secs)
-                                    reset_date = reset_dt.strftime('%Y-%m-%d %H:%M UTC')
-                            except (ValueError, TypeError):
-                                pass
-
-                        result['remaining_monthly'] = data.get('remaining_monthly_allowance', 'Unknown')
-                        result['extra_allowance'] = data.get('extra_allowance', 0)
-                        result['refresh_timer'] = refresh_timer if refresh_timer else 'Unknown'
-                        result['reset_date'] = reset_date
-                        result['raw'] = {
-                            'remaining_monthly_allowance': data.get('remaining_monthly_allowance'),
-                            'extra_allowance': data.get('extra_allowance'),
-                            'allowance_refresh_timer': data.get('allowance_refresh_timer')
-                        }
-                    elif r.status_code in (403, 429):
-                        result['remaining_monthly'] = 0
-                        result['private_key_error'] = 'Monthly allowance exceeded'
-                    elif r.status_code != 200:
-                        result['private_key_error'] = f'HTTP {r.status_code}'
-                except Exception as e:
-                    logger.error(f"TGDB private key allowance check error: {e}")
-                    result['private_key_error'] = 'Connection error'
-
-            if tgdb_public:
-                try:
-                    url = f'https://api.thegamesdb.net/v1/API/Limit?apikey={tgdb_public}'
-                    r = requests.get(url, timeout=10)
-
-                    # Try to parse allowance data from response body regardless of status code
-                    pub_data = None
-                    try:
-                        pub_data = r.json()
-                    except (ValueError, json.JSONDecodeError):
-                        pass
-
-                    if pub_data and pub_data.get('remaining_monthly_allowance') is not None:
-                        result['public_key_status'] = 'active'
-                        result['public_remaining_monthly'] = pub_data.get('remaining_monthly_allowance')
-                        result['public_extra_allowance'] = pub_data.get('extra_allowance', 0)
-                        pub_refresh = pub_data.get('allowance_refresh_timer')
-                        if pub_refresh is not None:
-                            try:
-                                secs = int(pub_refresh)
-                                if secs > 0:
-                                    reset_dt = datetime.now(timezone.utc) + timedelta(seconds=secs)
-                                    result['public_reset_date'] = reset_dt.strftime('%Y-%m-%d %H:%M UTC')
-                            except (ValueError, TypeError):
-                                pass
-                    elif r.status_code in (403, 429):
-                        result['public_key_status'] = 'exhausted'
-                        result['public_remaining_monthly'] = 0
-                    elif r.status_code == 200:
-                        result['public_key_status'] = 'active'
-                    else:
-                        result['public_key_status'] = f'HTTP {r.status_code}'
-                except (requests.RequestException, OSError):
-                    result['public_key_status'] = 'error'
-
-            return jsonify(result)
-        
-        elif scraper == 'screenscraper':
-            ss_username = api_keys.get('screenscraper_username', '')
-            ss_password = api_keys.get('screenscraper_password', '')
-            ss_devid = api_keys.get('screenscraper_devid', '')
-            ss_devpassword = api_keys.get('screenscraper_devpassword', '')
-            
-            if not ss_username or not ss_password:
-                return error(_('No ScreenScraper credentials configured'), 400)
-            
-            # ScreenScraper ssuserInfos.php endpoint returns quota info
-            params = []
-            if ss_devid and ss_devpassword:
-                params.append(('devid', ss_devid))
-                params.append(('devpassword', ss_devpassword))
-            params.extend([
-                ('softname', 'RetroDB'),
-                ('output', 'json'),
-                ('ssid', ss_username),
-                ('sspassword', ss_password)
-            ])
-            
-            url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
-            r = requests.get(url, params=params, timeout=30)  # Increased timeout - SS can be slow
-            
-            if r.status_code == 200:
-                try:
-                    data = r.json()
-                    user_data = data.get('response', {}).get('ssuser', {})
-                    if not user_data:
-                        # Try alternate response format
-                        user_data = data.get('ssuser', {})
-                    return success(
-                        scraper='screenscraper',
-                        max_requests_per_day=user_data.get('maxrequestsperday', 'Unknown'),
-                        requests_today=user_data.get('requeststoday', 0),
-                        max_requests_per_min=user_data.get('maxrequestspermin', 'Unknown'),
-                        max_download_speed=user_data.get('maxdownloadspeed', 'Unknown'),
-                        max_threads=user_data.get('maxthreads', 'Unknown'),
-                        user_level=user_data.get('niveau', 'Unknown'),
-                        contribution=user_data.get('contribution', 'Unknown'),
-                        raw=user_data,
-                    )
-                except json.JSONDecodeError:
-                    return error(_('Invalid JSON response from ScreenScraper'), 502)
-                except Exception as e:
-                    logger.error(f"Error parsing ScreenScraper response: {e}")
-                    return error(_('Error parsing API response'), 502)
-            else:
-                return error(_('ScreenScraper answered HTTP %(code)s') % {'code': r.status_code}, 502)
-        
-        elif scraper == 'igdb':
-            # IGDB doesn't have a public rate limit endpoint
-            # But we can report that it uses OAuth tokens which have their own limits
-            return success(
-                scraper='igdb',
-                note='IGDB uses Twitch OAuth tokens. Rate limits are typically 4 requests/second.',
-                limit_type='requests_per_second',
-                limit=4,
-            )
-
-        elif scraper == 'rawg':
-            rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '') or getattr(config, 'RAWG_API_KEY', '')
-            if not rawg_key:
-                return error(_('No RAWG API key configured'), 400)
-
-            # Make a lightweight API call to check for rate limit headers
-            try:
-                r = requests.get(f'https://api.rawg.io/api/games?key={rawg_key}&page_size=1', timeout=10)
-                headers = r.headers
-
-                # Monthly reset: 1st of next month
-                now = datetime.now(timezone.utc)
-                if now.month == 12:
-                    reset_dt = now.replace(year=now.year + 1, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
-                else:
-                    reset_dt = now.replace(month=now.month + 1, day=1, hour=0, minute=0, second=0, microsecond=0)
-                reset_date = reset_dt.strftime('%Y-%m-%d %H:%M UTC')
-
-                result = {
-                    'success': True,
-                    'scraper': 'rawg',
-                    'limit_type': 'requests_per_month',
-                    'limit': 20000,
-                    'reset_date': reset_date,
-                }
-
-                # Check for standard rate limit headers
-                remaining = headers.get('X-RateLimit-Remaining') or headers.get('x-ratelimit-remaining')
-                limit = headers.get('X-RateLimit-Limit') or headers.get('x-ratelimit-limit')
-                if remaining is not None:
-                    result['remaining'] = int(remaining)
-                if limit is not None:
-                    result['limit'] = int(limit)
-
-                return jsonify(result)
-            except (requests.RequestException, OSError, ValueError):
-                # Fallback to static info if API call fails
-                now = datetime.now(timezone.utc)
-                if now.month == 12:
-                    reset_dt = now.replace(year=now.year + 1, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
-                else:
-                    reset_dt = now.replace(month=now.month + 1, day=1, hour=0, minute=0, second=0, microsecond=0)
-                return success(
-                    scraper='rawg',
-                    limit_type='requests_per_month',
-                    limit=20000,
-                    reset_date=reset_dt.strftime('%Y-%m-%d %H:%M UTC'),
-                )
-
-        elif scraper == 'retroachievements':
-            return success(
-                scraper='retroachievements',
-                note=_('RetroAchievements does not publish rate limits.'),
-                limit_type='unknown',
-            )
-
-        elif scraper == 'mobygames':
-            # No allowance to ask for: MobyGames sets a pace per plan, which
-            # each reply states and service_limits keeps to. Asking would
-            # spend a request.
-            return success(
-                scraper='mobygames',
-                key_configured=bool(api_keys.get('mobygames_apikey')),
-                limit_type='pace',
-            )
-
-        elif scraper == 'ai':
-            # Check AI provider rate limits by making a minimal API call
-            # and reading rate limit headers from the response
-            from scraper.scrape_ai import _get_active_provider, PROVIDERS
-            provider_config = _get_active_provider()
-            if not provider_config:
-                return error(_('No AI provider configured'), 400)
-
-            provider = provider_config['provider']
-            api_key = provider_config['api_key']
-            model = provider_config['model']
-            provider_name = PROVIDERS.get(provider, {}).get('name', provider)
-            test_prompt = 'Return this exact JSON: {"status": "ok"}'
-
-            try:
-                response = None
-                if provider == 'gemini':
-                    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}'
-                    payload = {
-                        'contents': [{'parts': [{'text': test_prompt}]}],
-                        'generationConfig': {'maxOutputTokens': 20}
-                    }
-                    gemini_headers = {'Content-Type': 'application/json'}
-                    project_id = provider_config.get('project_id', '')
-                    if project_id:
-                        gemini_headers['x-goog-user-project'] = project_id
-                    response = requests.post(url, json=payload,
-                                             headers=gemini_headers, timeout=15)
-                elif provider == 'openai':
-                    url = 'https://api.openai.com/v1/chat/completions'
-                    payload = {
-                        'model': model,
-                        'messages': [{'role': 'user', 'content': test_prompt}],
-                        'max_tokens': 20,
-                    }
-                    response = requests.post(url, json=payload, headers={
-                        'Content-Type': 'application/json',
-                        'Authorization': f'Bearer {api_key}',
-                    }, timeout=15)
-                elif provider == 'claude':
-                    url = 'https://api.anthropic.com/v1/messages'
-                    payload = {
-                        'model': model,
-                        'max_tokens': 20,
-                        'messages': [{'role': 'user', 'content': test_prompt}],
-                    }
-                    response = requests.post(url, json=payload, headers={
-                        'Content-Type': 'application/json',
-                        'x-api-key': api_key,
-                        'anthropic-version': '2023-06-01',
-                    }, timeout=15)
-                else:
-                    return error(_('Unknown AI provider: %(provider)s') % {'provider': provider}, 400)
-
-                if response is None:
-                    return error(_('No response from AI provider'), 502)
-                # A refused key is not a working one: say what the provider
-                # answered, so a 402 (no credit) does not look like success.
-                if response.status_code != 200:
-                    refused = {
-                        401: _('%(provider)s refused the API key. Check the key and save it again.'),
-                        403: _('%(provider)s refused the API key. Check the key and save it again.'),
-                        402: _('%(provider)s wants payment: the account has no credit or billing is off.'),
-                        429: _('%(provider)s says a usage limit is reached. Try again later or check your plan.'),
-                    }.get(response.status_code,
-                          _('%(provider)s answered with error %(code)s.'))
-                    return error(refused % {'provider': provider_name,
-                                            'code': response.status_code}, 502)
-
-                h = response.headers
-                result = {
-                    'success': True,
-                    'scraper': 'ai',
-                    'provider': provider_name,
-                    'model': model,
-                }
-
-                # Extract rate limit headers (provider-specific)
-                if provider == 'claude':
-                    # Anthropic headers: anthropic-ratelimit-requests-limit, -remaining, -reset
-                    #                    anthropic-ratelimit-tokens-limit, -remaining, -reset
-                    #                    anthropic-ratelimit-input-tokens-limit, -remaining, -reset
-                    req_limit = h.get('anthropic-ratelimit-requests-limit')
-                    req_remaining = h.get('anthropic-ratelimit-requests-remaining')
-                    req_reset = h.get('anthropic-ratelimit-requests-reset')
-                    tok_limit = h.get('anthropic-ratelimit-tokens-limit')
-                    tok_remaining = h.get('anthropic-ratelimit-tokens-remaining')
-                    tok_reset = h.get('anthropic-ratelimit-tokens-reset')
-                    input_tok_limit = h.get('anthropic-ratelimit-input-tokens-limit')
-                    input_tok_remaining = h.get('anthropic-ratelimit-input-tokens-remaining')
-
-                    if req_limit is not None:
-                        result['requests_limit'] = int(req_limit)
-                    if req_remaining is not None:
-                        result['requests_remaining'] = int(req_remaining)
-                    if req_reset:
-                        result['requests_reset'] = req_reset
-                    if tok_limit is not None:
-                        result['tokens_limit'] = int(tok_limit)
-                    if tok_remaining is not None:
-                        result['tokens_remaining'] = int(tok_remaining)
-                    if tok_reset:
-                        result['tokens_reset'] = tok_reset
-                    if input_tok_limit is not None:
-                        result['input_tokens_limit'] = int(input_tok_limit)
-                    if input_tok_remaining is not None:
-                        result['input_tokens_remaining'] = int(input_tok_remaining)
-
-                elif provider == 'openai':
-                    # OpenAI headers: x-ratelimit-limit-requests, x-ratelimit-remaining-requests
-                    #                 x-ratelimit-limit-tokens, x-ratelimit-remaining-tokens
-                    #                 x-ratelimit-reset-requests, x-ratelimit-reset-tokens
-                    req_limit = h.get('x-ratelimit-limit-requests')
-                    req_remaining = h.get('x-ratelimit-remaining-requests')
-                    req_reset = h.get('x-ratelimit-reset-requests')
-                    tok_limit = h.get('x-ratelimit-limit-tokens')
-                    tok_remaining = h.get('x-ratelimit-remaining-tokens')
-                    tok_reset = h.get('x-ratelimit-reset-tokens')
-
-                    if req_limit is not None:
-                        result['requests_limit'] = int(req_limit)
-                    if req_remaining is not None:
-                        result['requests_remaining'] = int(req_remaining)
-                    if req_reset:
-                        result['requests_reset'] = req_reset
-                    if tok_limit is not None:
-                        result['tokens_limit'] = int(tok_limit)
-                    if tok_remaining is not None:
-                        result['tokens_remaining'] = int(tok_remaining)
-                    if tok_reset:
-                        result['tokens_reset'] = tok_reset
-
-                elif provider == 'gemini':
-                    # Gemini uses standard headers when available
-                    req_limit = h.get('x-ratelimit-limit')
-                    req_remaining = h.get('x-ratelimit-remaining')
-                    req_reset = h.get('x-ratelimit-reset')
-
-                    if req_limit is not None:
-                        result['requests_limit'] = int(req_limit)
-                    if req_remaining is not None:
-                        result['requests_remaining'] = int(req_remaining)
-                    if req_reset:
-                        result['requests_reset'] = req_reset
-
-                    # Gemini free tier: 15 RPM / 1500 RPD for Flash, 2 RPM / 50 RPD for Pro
-                    if not result.get('requests_limit'):
-                        if 'flash' in model.lower():
-                            result['static_rpm'] = 15
-                            result['static_rpd'] = 1500
-                        elif 'pro' in model.lower():
-                            result['static_rpm'] = 2
-                            result['static_rpd'] = 50
-
-                return jsonify(result)
-
-            except (requests.RequestException, OSError, ValueError) as e:
-                logger.error(f"AI rate limit check error: {e}")
-                return error(_('Connection error: %(error)s') % {'error': type(e).__name__}, 502)
-
-        else:
+        if allowance is None:
             return error(_('Allowance check not supported for %(scraper)s') % {'scraper': scraper}, 404)
-    
+        return allowance(api_keys)
     except Exception as e:
         logger.error(f"Error checking allowance for {scraper}: {e}")
         return error(_('An internal error occurred'), 500)
+
+
+# ---- one allowance reader per service ---------------------------------------
+# Each takes the saved API keys and returns the JSON reply for
+# /api/scraper-allowance/<scraper>.
+
+def _reset_date_after(seconds):
+    """'YYYY-MM-DD HH:MM UTC' for `seconds` from now, or None when not a positive number."""
+    try:
+        secs = int(seconds)
+    except (ValueError, TypeError):
+        return None
+    if secs <= 0:
+        return None
+    return (datetime.now(timezone.utc) + timedelta(seconds=secs)).strftime('%Y-%m-%d %H:%M UTC')
+
+
+def _next_month_reset():
+    """The 1st of next month, 00:00 UTC, as 'YYYY-MM-DD HH:MM UTC'."""
+    now = datetime.now(timezone.utc)
+    if now.month == 12:
+        reset_dt = now.replace(year=now.year + 1, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    else:
+        reset_dt = now.replace(month=now.month + 1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    return reset_dt.strftime('%Y-%m-%d %H:%M UTC')
+
+
+def _tgdb_limit_body(key):
+    """The JSON body of TheGamesDB's allowance call for `key`, and the response."""
+    r = requests.get(f'https://api.thegamesdb.net/v1/API/Limit?apikey={key}', timeout=10)
+    # Parse the allowance from the body whatever the status code.
+    try:
+        data = r.json()
+    except (ValueError, json.JSONDecodeError):
+        data = None
+    return r, data
+
+
+def _allowance_tgdb(api_keys):
+    tgdb_private = api_keys.get('tgdb') or getattr(config, 'THEGAMESDB_API_KEY', '')
+    tgdb_public = api_keys.get('tgdb_public', '') or getattr(config, 'THEGAMESDB_PUBLIC_API_KEY', '')
+
+    if not tgdb_private and not tgdb_public:
+        return error(_('No TGDB API key configured'), 400)
+
+    result = {
+        'success': True,
+        'scraper': 'tgdb',
+        'public_key_configured': bool(tgdb_public),
+        'private_key_configured': bool(tgdb_private),
+    }
+
+    # The allowance check is the one call the API says it does not count.
+    if tgdb_private:
+        try:
+            r, data = _tgdb_limit_body(tgdb_private)
+            if data and data.get('remaining_monthly_allowance') is not None:
+                refresh_timer = data.get('allowance_refresh_timer')
+                result['remaining_monthly'] = data.get('remaining_monthly_allowance', 'Unknown')
+                result['extra_allowance'] = data.get('extra_allowance', 0)
+                result['refresh_timer'] = refresh_timer if refresh_timer else 'Unknown'
+                result['reset_date'] = (_reset_date_after(refresh_timer)
+                                        if refresh_timer is not None else None)
+                result['raw'] = {
+                    'remaining_monthly_allowance': data.get('remaining_monthly_allowance'),
+                    'extra_allowance': data.get('extra_allowance'),
+                    'allowance_refresh_timer': data.get('allowance_refresh_timer')
+                }
+            elif r.status_code in (403, 429):
+                result['remaining_monthly'] = 0
+                result['private_key_error'] = 'Monthly allowance exceeded'
+            elif r.status_code != 200:
+                result['private_key_error'] = f'HTTP {r.status_code}'
+        except Exception as e:
+            logger.error(f"TGDB private key allowance check error: {e}")
+            result['private_key_error'] = 'Connection error'
+
+    if tgdb_public:
+        try:
+            r, pub_data = _tgdb_limit_body(tgdb_public)
+            if pub_data and pub_data.get('remaining_monthly_allowance') is not None:
+                result['public_key_status'] = 'active'
+                result['public_remaining_monthly'] = pub_data.get('remaining_monthly_allowance')
+                result['public_extra_allowance'] = pub_data.get('extra_allowance', 0)
+                pub_reset = _reset_date_after(pub_data.get('allowance_refresh_timer'))
+                if pub_reset:
+                    result['public_reset_date'] = pub_reset
+            elif r.status_code in (403, 429):
+                result['public_key_status'] = 'exhausted'
+                result['public_remaining_monthly'] = 0
+            elif r.status_code == 200:
+                result['public_key_status'] = 'active'
+            else:
+                result['public_key_status'] = f'HTTP {r.status_code}'
+        except (requests.RequestException, OSError):
+            result['public_key_status'] = 'error'
+
+    return jsonify(result)
+
+
+def _allowance_screenscraper(api_keys):
+    if not api_keys.get('screenscraper_username') or not api_keys.get('screenscraper_password'):
+        return error(_('No ScreenScraper credentials configured'), 400)
+
+    # ssuserInfos.php returns the quota info.
+    url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
+    r = requests.get(url, params=_screenscraper_params(api_keys), timeout=30)  # SS can be slow
+
+    if r.status_code != 200:
+        return error(_('ScreenScraper answered HTTP %(code)s') % {'code': r.status_code}, 502)
+    try:
+        data = r.json()
+        user_data = data.get('response', {}).get('ssuser', {})
+        if not user_data:
+            # Try alternate response format
+            user_data = data.get('ssuser', {})
+        return success(
+            scraper='screenscraper',
+            max_requests_per_day=user_data.get('maxrequestsperday', 'Unknown'),
+            requests_today=user_data.get('requeststoday', 0),
+            max_requests_per_min=user_data.get('maxrequestspermin', 'Unknown'),
+            max_download_speed=user_data.get('maxdownloadspeed', 'Unknown'),
+            max_threads=user_data.get('maxthreads', 'Unknown'),
+            user_level=user_data.get('niveau', 'Unknown'),
+            contribution=user_data.get('contribution', 'Unknown'),
+            raw=user_data,
+        )
+    except json.JSONDecodeError:
+        return error(_('Invalid JSON response from ScreenScraper'), 502)
+    except Exception as e:
+        logger.error(f"Error parsing ScreenScraper response: {e}")
+        return error(_('Error parsing API response'), 502)
+
+
+def _allowance_igdb(api_keys):
+    # IGDB has no rate limit endpoint. It uses Twitch OAuth tokens, which
+    # have limits of their own.
+    return success(
+        scraper='igdb',
+        note='IGDB uses Twitch OAuth tokens. Rate limits are typically 4 requests/second.',
+        limit_type='requests_per_second',
+        limit=4,
+    )
+
+
+def _allowance_rawg(api_keys):
+    rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '') or getattr(config, 'RAWG_API_KEY', '')
+    if not rawg_key:
+        return error(_('No RAWG API key configured'), 400)
+
+    # A lightweight call, to read the rate limit headers.
+    try:
+        r = requests.get(f'https://api.rawg.io/api/games?key={rawg_key}&page_size=1', timeout=10)
+        headers = r.headers
+
+        result = {
+            'success': True,
+            'scraper': 'rawg',
+            'limit_type': 'requests_per_month',
+            'limit': 20000,
+            'reset_date': _next_month_reset(),
+        }
+
+        remaining = headers.get('X-RateLimit-Remaining') or headers.get('x-ratelimit-remaining')
+        limit = headers.get('X-RateLimit-Limit') or headers.get('x-ratelimit-limit')
+        if remaining is not None:
+            result['remaining'] = int(remaining)
+        if limit is not None:
+            result['limit'] = int(limit)
+
+        return jsonify(result)
+    except (requests.RequestException, OSError, ValueError):
+        # The call failed: report the static monthly figures.
+        return success(
+            scraper='rawg',
+            limit_type='requests_per_month',
+            limit=20000,
+            reset_date=_next_month_reset(),
+        )
+
+
+def _allowance_retroachievements(api_keys):
+    return success(
+        scraper='retroachievements',
+        note=_('RetroAchievements does not publish rate limits.'),
+        limit_type='unknown',
+    )
+
+
+def _allowance_mobygames(api_keys):
+    # No allowance to ask for: MobyGames sets a pace per plan, which
+    # each reply states and service_limits keeps to. Asking would
+    # spend a request.
+    return success(
+        scraper='mobygames',
+        key_configured=bool(api_keys.get('mobygames_apikey')),
+        limit_type='pace',
+    )
+
+
+# The rate-limit headers each AI provider sends, as
+# (result key, header name, is a whole number). A number is kept when the
+# header is present; a text value (a reset time) only when it is not empty.
+_AI_LIMIT_HEADERS = {
+    'claude': (
+        ('requests_limit', 'anthropic-ratelimit-requests-limit', True),
+        ('requests_remaining', 'anthropic-ratelimit-requests-remaining', True),
+        ('requests_reset', 'anthropic-ratelimit-requests-reset', False),
+        ('tokens_limit', 'anthropic-ratelimit-tokens-limit', True),
+        ('tokens_remaining', 'anthropic-ratelimit-tokens-remaining', True),
+        ('tokens_reset', 'anthropic-ratelimit-tokens-reset', False),
+        ('input_tokens_limit', 'anthropic-ratelimit-input-tokens-limit', True),
+        ('input_tokens_remaining', 'anthropic-ratelimit-input-tokens-remaining', True),
+    ),
+    'openai': (
+        ('requests_limit', 'x-ratelimit-limit-requests', True),
+        ('requests_remaining', 'x-ratelimit-remaining-requests', True),
+        ('requests_reset', 'x-ratelimit-reset-requests', False),
+        ('tokens_limit', 'x-ratelimit-limit-tokens', True),
+        ('tokens_remaining', 'x-ratelimit-remaining-tokens', True),
+        ('tokens_reset', 'x-ratelimit-reset-tokens', False),
+    ),
+    # Gemini sends the standard headers when it sends any.
+    'gemini': (
+        ('requests_limit', 'x-ratelimit-limit', True),
+        ('requests_remaining', 'x-ratelimit-remaining', True),
+        ('requests_reset', 'x-ratelimit-reset', False),
+    ),
+}
+
+
+def _read_limit_headers(headers, provider):
+    """The provider's rate-limit headers as result fields (see _AI_LIMIT_HEADERS)."""
+    found = {}
+    for key, header, is_number in _AI_LIMIT_HEADERS[provider]:
+        value = headers.get(header)
+        if is_number:
+            if value is not None:
+                found[key] = int(value)
+        elif value:
+            found[key] = value
+    return found
+
+
+def _ai_test_request(provider, model, prompt):
+    """(url, body) of a tiny generation request for `provider`, or None if unknown."""
+    if provider == 'gemini':
+        return (f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+                {'contents': [{'parts': [{'text': prompt}]}],
+                 'generationConfig': {'maxOutputTokens': 20}})
+    if provider == 'openai':
+        return ('https://api.openai.com/v1/chat/completions',
+                {'model': model, 'messages': [{'role': 'user', 'content': prompt}],
+                 'max_tokens': 20})
+    if provider == 'claude':
+        return ('https://api.anthropic.com/v1/messages',
+                {'model': model, 'max_tokens': 20,
+                 'messages': [{'role': 'user', 'content': prompt}]})
+    return None
+
+
+def _allowance_ai(api_keys):
+    """Test the AI key with a minimal call, and read the rate limits from its reply."""
+    from scraper.scrape_ai import _get_active_provider, PROVIDERS, provider_auth_headers
+    provider_config = _get_active_provider()
+    if not provider_config:
+        return error(_('No AI provider configured'), 400)
+
+    provider = provider_config['provider']
+    model = provider_config['model']
+    provider_name = PROVIDERS.get(provider, {}).get('name', provider)
+
+    request_parts = _ai_test_request(provider, model, 'Return this exact JSON: {"status": "ok"}')
+    if request_parts is None:
+        return error(_('Unknown AI provider: %(provider)s') % {'provider': provider}, 400)
+    url, payload = request_parts
+    # The key goes in a header, never the address (Pass 26.2).
+    headers = {'Content-Type': 'application/json'}
+    headers.update(provider_auth_headers(
+        provider, provider_config['api_key'], provider_config.get('project_id', '')))
+
+    try:
+        response = requests.post(url, json=payload, headers=headers, timeout=15)
+
+        # A refused key is not a working one: say what the provider
+        # answered, so a 402 (no credit) does not look like success.
+        if response.status_code != 200:
+            refused = {
+                401: _('%(provider)s refused the API key. Check the key and save it again.'),
+                403: _('%(provider)s refused the API key. Check the key and save it again.'),
+                402: _('%(provider)s wants payment: the account has no credit or billing is off.'),
+                429: _('%(provider)s says a usage limit is reached. Try again later or check your plan.'),
+            }.get(response.status_code,
+                  _('%(provider)s answered with error %(code)s.'))
+            return error(refused % {'provider': provider_name,
+                                    'code': response.status_code}, 502)
+
+        result = {
+            'success': True,
+            'scraper': 'ai',
+            'provider': provider_name,
+            'model': model,
+        }
+        result.update(_read_limit_headers(response.headers, provider))
+
+        # Gemini free tier: 15 RPM / 1500 RPD for Flash, 2 RPM / 50 RPD for Pro
+        if provider == 'gemini' and not result.get('requests_limit'):
+            if 'flash' in model.lower():
+                result['static_rpm'] = 15
+                result['static_rpd'] = 1500
+            elif 'pro' in model.lower():
+                result['static_rpm'] = 2
+                result['static_rpd'] = 50
+
+        return jsonify(result)
+
+    except (requests.RequestException, OSError, ValueError) as e:
+        logger.error(f"AI rate limit check error: {e}")
+        return error(_('Connection error: %(error)s') % {'error': type(e).__name__}, 502)
+
+
+_ALLOWANCES = {
+    'tgdb': _allowance_tgdb,
+    'screenscraper': _allowance_screenscraper,
+    'igdb': _allowance_igdb,
+    'rawg': _allowance_rawg,
+    'retroachievements': _allowance_retroachievements,
+    'mobygames': _allowance_mobygames,
+    'ai': _allowance_ai,
+}

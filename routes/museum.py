@@ -465,9 +465,7 @@ def museum_system(system_id):
 @editor_required
 def generate_system(system_id):
     """Generate AI content for a single system."""
-    from scraper.scrape_ai import (
-        _get_active_provider, _call_gemini, _call_openai, _call_claude,
-    )
+    from scraper.scrape_ai import _get_active_provider, provider_call
     from services.jobs.museum import (
         _build_museum_prompt, _parse_museum_response, clean_museum_facts, save_museum_content,
     )
@@ -487,21 +485,13 @@ def generate_system(system_id):
     api_key = provider_config['api_key']
     model = provider_config['model']
 
-    call_fn = {
-        'gemini': _call_gemini,
-        'openai': _call_openai,
-        'claude': _call_claude,
-    }.get(provider)
+    call_fn, kwargs = provider_call(provider_config)
 
     if not call_fn:
         return jsonify({'success': False, 'error': _('Unknown provider: %(provider)s') % {'provider': provider}}), 400
 
     specs = SYSTEM_SPECS.get(system['folder'], {})
     prompt = _build_museum_prompt(system['name'], specs)
-
-    kwargs = {}
-    if provider == 'gemini' and provider_config.get('project_id'):
-        kwargs['project_id'] = provider_config['project_id']
 
     # PASS-59-63 — the bulk job's top-games logic, shared rather than copied:
     # stores the DB's ten when it has them, keeps critic scores, passes

@@ -165,9 +165,7 @@ class MuseumGenerateJob:
 
     def _worker(self, system_ids=None):
         """Background worker — loops systems and generates AI content."""
-        from scraper.scrape_ai import (
-            _get_active_provider, _call_gemini, _call_openai, _call_claude,
-        )
+        from scraper.scrape_ai import _get_active_provider, provider_call
 
         conn = None
         persist_id = None
@@ -230,15 +228,7 @@ class MuseumGenerateJob:
             api_key = provider_config['api_key']
             model = provider_config['model']
 
-            call_kwargs = {}
-            if provider == 'gemini' and provider_config.get('project_id'):
-                call_kwargs['project_id'] = provider_config['project_id']
-
-            call_fn = {
-                'gemini': _call_gemini,
-                'openai': _call_openai,
-                'claude': _call_claude,
-            }.get(provider)
+            call_fn, call_kwargs = provider_call(provider_config)
 
             if not call_fn:
                 with self._lock:

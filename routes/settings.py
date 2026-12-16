@@ -118,6 +118,7 @@ def settings():
             """)
 
         # Load saved scraper settings
+        from routes.scraper import api_key_defaults
         scraper_settings = {
             'priority': list(DEFAULT_SCRAPER_PRIORITY),
             'enabled': {
@@ -130,23 +131,7 @@ def settings():
                 'screenscraper': getattr(config, 'SCRAPER_SCREENSCRAPER_ENABLED', True),
                 'ai': False
             },
-            'api_keys': {
-                'tgdb': getattr(config, 'THEGAMESDB_API_KEY', ''),
-                'igdb_client_id': getattr(config, 'IGDB_CLIENT_ID', ''),
-                'igdb_client_secret': getattr(config, 'IGDB_CLIENT_SECRET', ''),
-                'rawg': getattr(config, 'RAWG_API_KEY', ''),
-                'mobygames_apikey': '',
-                'ra_username': getattr(config, 'RETROACHIEVEMENTS_USERNAME', ''),
-                'ra_apikey': getattr(config, 'RETROACHIEVEMENTS_API_KEY', ''),
-                'ai_provider': getattr(config, 'AI_METADATA_PROVIDER', ''),
-                'ai_gemini_api_key': getattr(config, 'AI_GEMINI_API_KEY', ''),
-                'ai_gemini_model': '',
-                'ai_openai_api_key': getattr(config, 'AI_OPENAI_API_KEY', ''),
-                'ai_openai_model': '',
-                'ai_claude_api_key': getattr(config, 'AI_CLAUDE_API_KEY', ''),
-                'ai_claude_model': '',
-                'ai_claude_web_search': ''
-            }
+            'api_keys': api_key_defaults(),
         }
 
         # Override with saved settings if available.

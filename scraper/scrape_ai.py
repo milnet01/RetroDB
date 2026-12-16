@@ -425,6 +425,42 @@ def _get_active_provider():
         return None
 
 
+def provider_call(provider_config):
+    """The call function and its extra keyword arguments for the active provider.
+
+    The one place that maps a provider name to its `_call_*` function, and
+    that hands a Gemini billing project on. Returns (None, {}) for a provider
+    this module does not know; callers decide how to report that.
+    """
+    call_fn = {
+        'gemini': _call_gemini,
+        'openai': _call_openai,
+        'claude': _call_claude,
+    }.get(provider_config['provider'])
+    kwargs = {}
+    if provider_config['provider'] == 'gemini' and provider_config.get('project_id'):
+        kwargs['project_id'] = provider_config['project_id']
+    return call_fn, kwargs
+
+
+def provider_auth_headers(provider, api_key, project_id=''):
+    """The headers that authenticate a request to `provider`, or None if unknown.
+
+    The key goes in a header, never the address (Pass 26.2). Used by the
+    key-status check here and by the Settings key test in routes/scraper.py.
+    """
+    if provider == 'gemini':
+        headers = {'x-goog-api-key': api_key}
+        if project_id:
+            headers['x-goog-user-project'] = project_id
+        return headers
+    if provider == 'openai':
+        return {'Authorization': f'Bearer {api_key}'}
+    if provider == 'claude':
+        return {'x-api-key': api_key, 'anthropic-version': '2023-06-01'}
+    return None
+
+
 # =============================================================================
 # PROMPT CONSTRUCTION
 # =============================================================================
@@ -1485,20 +1521,10 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     api_key = provider_config['api_key']
     model = provider_config['model']
 
-    call_map = {
-        'gemini': _call_gemini,
-        'openai': _call_openai,
-        'claude': _call_claude,
-    }
-
-    call_fn = call_map.get(provider)
+    call_fn, kwargs = provider_call(provider_config)
     if not call_fn:
         logger.error(f"AI scraper: unknown provider '{provider}'")
         return None
-
-    kwargs = {}
-    if provider == 'gemini' and provider_config.get('project_id'):
-        kwargs['project_id'] = provider_config['project_id']
 
     result = {}
     answered = False
@@ -1662,13 +1688,9 @@ def summarize_version_differences(system_name, versions):
     provider_config = _get_active_provider()
     if not provider_config:
         return None
-    call_fn = {'gemini': _call_gemini, 'openai': _call_openai,
-               'claude': _call_claude}.get(provider_config['provider'])
+    call_fn, kwargs = provider_call(provider_config)
     if not call_fn:
         return None
-    kwargs = {}
-    if provider_config.get('project_id'):
-        kwargs['project_id'] = provider_config['project_id']
     raw_text = call_fn(_build_versions_prompt(system_name, versions),
                        provider_config['api_key'], provider_config['model'], **kwargs)
     result = _parse_differences(raw_text)
@@ -1716,24 +1738,15 @@ def check_api_status():
     model = provider_config['model']
 
     try:
-        if provider == 'gemini':
-            # Pass 26.2 — key in header, not querystring (see _call_gemini).
-            url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}'
-            headers = {'x-goog-api-key': api_key}
-            project_id = provider_config.get('project_id', '')
-            if project_id:
-                headers['x-goog-user-project'] = project_id
-        elif provider == 'openai':
-            url = f'https://api.openai.com/v1/models/{model}'
-            headers = {'Authorization': f'Bearer {api_key}'}
-        elif provider == 'claude':
-            url = f'https://api.anthropic.com/v1/models/{model}'
-            headers = {
-                'x-api-key': api_key,
-                'anthropic-version': '2023-06-01',
-            }
-        else:
+        # Pass 26.2 — key in header, not querystring (see _call_gemini).
+        headers = provider_auth_headers(provider, api_key, provider_config.get('project_id', ''))
+        if headers is None:
             return {'online': False, 'reason': f'Unknown provider: {provider}'}
+        url = {
+            'gemini': f'https://generativelanguage.googleapis.com/v1beta/models/{model}',
+            'openai': f'https://api.openai.com/v1/models/{model}',
+            'claude': f'https://api.anthropic.com/v1/models/{model}',
+        }[provider]
         response = http_get(url, headers=headers, timeout=15, retries=0)
 
         if response is not None and response.status_code in (401, 403):
