@@ -61,7 +61,7 @@ def test_migration_030_survives_its_helpers_going_missing(monkeypatch):
     migrations._load('030_tidy_stored_text').apply(control)
     assert control.execute("SELECT description FROM games").fetchone()[0] != 'a &amp; b'
 
-    monkeypatch.setitem(sys.modules, 'scraper.scrape_ai', None)
+    monkeypatch.setitem(sys.modules, 'scraper.field_vocabulary', None)
     migrations._load('030_tidy_stored_text').apply(conn)
     # The skip path was taken: the text is left exactly as stored.
     assert conn.execute("SELECT description FROM games").fetchone()[0] == 'a &amp; b'

@@ -19,6 +19,8 @@
 import json
 import re
 
+from scraper.field_vocabulary import ESRB_SPELLINGS
+
 
 def normalize_title(title):
     """Normalize title formatting.
@@ -61,23 +63,9 @@ def normalize_title(title):
 # ESRB rating normalization map.
 # KA (Kids to Adults) was replaced by E (Everyone) in 1998; older scraper
 # data carries KA / K-A and human-readable forms that need collapsing.
-_ESRB_NORMALIZATION = {
-    'NOT RATED': None,
-    'KA': 'E',
-    'K-A': 'E',
-    'KIDS TO ADULTS': 'E',
-    'E10': 'E10+',
-    'EVERYONE 10+': 'E10+',
-    'EVERYONE 10': 'E10+',
-    'EVERYONE': 'E',
-    'TEEN': 'T',
-    'MATURE': 'M',
-    'MATURE 17+': 'M',
-    'ADULTS ONLY': 'AO',
-    'ADULTS ONLY 18+': 'AO',
-    'RATING PENDING': 'RP',
-    'EARLY CHILDHOOD': 'EC',
-}
+# The spellings are shared with the AI answer table and the ScreenScraper
+# parser (scraper.field_vocabulary.ESRB_SPELLINGS); only "not rated" is here.
+_ESRB_NORMALIZATION = {**ESRB_SPELLINGS, 'NOT RATED': None}
 
 
 def normalize_esrb_rating(rating):

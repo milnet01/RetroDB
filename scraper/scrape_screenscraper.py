@@ -19,6 +19,7 @@ from services import rom_identity
 from services.game_utils import is_arcade_set
 
 from . import service_limits
+from .metadata_normalizer import normalize_esrb_rating
 from .base_scraper import SourceDown, http_get, _http_session
 from .ss_regions import by_region
 from scraper.title_normalizer import retry_without_accents
@@ -664,24 +665,8 @@ def parse_game_data(jeu, own_region=None):
         if rating_type == "PEGI" and rating_text:
             result["pegi_rating"] = f"PEGI {rating_text}"
         elif rating_type == "ESRB" and rating_text:
-            # Normalize ESRB rating text
-            esrb_text = rating_text.upper().strip()
-            if esrb_text in ['E', 'EVERYONE']:
-                result["esrb_rating"] = 'E'
-            elif esrb_text in ['E10', 'E10+', 'EVERYONE 10+']:
-                result["esrb_rating"] = 'E10+'
-            elif esrb_text in ['T', 'TEEN']:
-                result["esrb_rating"] = 'T'
-            elif esrb_text in ['M', 'MATURE', 'MATURE 17+']:
-                result["esrb_rating"] = 'M'
-            elif esrb_text in ['AO', 'ADULTS ONLY', 'ADULTS ONLY 18+']:
-                result["esrb_rating"] = 'AO'
-            elif esrb_text in ['RP', 'RATING PENDING']:
-                result["esrb_rating"] = 'RP'
-            elif esrb_text in ['EC', 'EARLY CHILDHOOD']:
-                result["esrb_rating"] = 'EC'
-            else:
-                result["esrb_rating"] = esrb_text
+            # One spelling table for every source (PASS-59-597).
+            result["esrb_rating"] = normalize_esrb_rating(rating_text.upper().strip())
     
     # Get media URLs
     medias = (jeu.get("medias") or [])

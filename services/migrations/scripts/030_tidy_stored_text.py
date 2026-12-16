@@ -42,7 +42,7 @@ def apply(conn):
     # This is a tidy, not a schema change: if the helpers are renamed, skip it
     # rather than fail every upgrade from below version 30 at boot.
     try:
-        from scraper.scrape_ai import FIELD_SCHEMAS, PLATFORM_ALIASES
+        from scraper.field_vocabulary import FIELD_SCHEMAS, PLATFORM_ALIASES
         from services.normalization import canonical_companies, clean_description
     except ImportError as e:
         logger.warning(f"Migration 030: stored text left as it is; its helpers are missing ({e})")

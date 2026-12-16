@@ -214,7 +214,7 @@ def _answer_to_sets(game, ai_data, ai_fields, hand_edited, from_moby, file_regio
     overrides an earlier assignment instead of appending a duplicate
     `col = ?`. `replaced` maps a corrected column to the value it had.
     """
-    from scraper.scrape_ai import VALIDATE_FIELDS
+    from scraper.field_vocabulary import VALIDATE_FIELDS
 
     filled_fields = []
     replaced = {}

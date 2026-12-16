@@ -10,7 +10,7 @@ import json
 import re
 from datetime import datetime
 
-from scraper.scrape_ai import VALIDATE_FIELDS
+from scraper.field_vocabulary import VALIDATE_FIELDS
 from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS
 
 _RATING_COLUMNS = tuple(RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS)

@@ -4,8 +4,10 @@
 # One endpoint, GET /v2/games. A game found costs two requests: a light title
 # search, then the game's whole record by id. A search asking for whole records
 # took 12 to 50 seconds; the light search took under a second and the record
-# by id about one (measured 2026-11-21). A record is kept for ten minutes, so
-# applying a search result picked moments ago asks nothing more. Spec:
+# by id about one (measured 2026-11-21). The record fetched by id is kept for
+# ten minutes (only fetch_game_details fills the cache; a search returns light
+# records and keeps none), so applying a game whose details were just fetched
+# asks nothing more. Spec:
 # docs/specs/PASS-59-183-mobygames-source.md.
 #
 # MobyGames allows few requests and says how many in every reply, so the pace

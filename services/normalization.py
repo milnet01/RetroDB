@@ -377,7 +377,7 @@ def _canonical_values(field):
     if field in _canonical_cache and (now - _canonical_cache_time.get(field, 0)) < _COMBINED_MAP_CACHE_TTL:
         return _canonical_cache[field]
 
-    from scraper.scrape_ai import FIELD_SCHEMAS
+    from scraper.field_vocabulary import FIELD_SCHEMAS
     values = {v.lower(): v for v in FIELD_SCHEMAS[field]}
     try:
         rows = query("SELECT value FROM dropdown_options WHERE category = ?",
