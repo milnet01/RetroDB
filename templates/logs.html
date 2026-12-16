@@ -215,8 +215,8 @@
     outline: none;
 }
 
-/* Module filter select */
-.log-module-select {
+/* Module and Outcome filter selects share this look */
+.log-filter-select {
     background: var(--bg-darker);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-sm);
@@ -228,7 +228,7 @@
     cursor: pointer;
 }
 
-.log-module-select:focus {
+.log-filter-select:focus {
     border-color: var(--primary-cyan);
     outline: none;
     box-shadow: 0 0 8px color-mix(in srgb, var(--primary-cyan) 20%, transparent);
@@ -406,7 +406,7 @@
     gap: 12px;
 }
 
-.log-empty-icon {
+.log-empty-message {
     font-size: 3rem;
     opacity: 0.4;
 }
@@ -675,7 +675,7 @@
     }
 
     .log-file-select,
-    .log-module-select {
+    .log-filter-select {
         min-width: 100%;
     }
 
@@ -770,7 +770,7 @@
 
     <div class="toolbar-group">
         <label for="logModuleFilter">{{ _('Source') }}</label>
-        <select id="logModuleFilter" class="log-module-select" data-on-change="LogViewer.setModuleFilter" data-args='["$this.value"]'>
+        <select id="logModuleFilter" class="log-filter-select" data-on-change="LogViewer.setModuleFilter" data-args='["$this.value"]'>
             <option value="">{{ _('All Sources') }}</option>
         </select>
     </div>
@@ -779,7 +779,7 @@
 
     <div class="toolbar-group" id="scrapeFilterGroup">
         <label for="logOutcomeFilter">{{ _('Outcome') }}</label>
-        <select id="logOutcomeFilter" class="log-module-select" data-on-change="LogViewer.setOutcomeFilter" data-args='["$this.value"]'>
+        <select id="logOutcomeFilter" class="log-filter-select" data-on-change="LogViewer.setOutcomeFilter" data-args='["$this.value"]'>
             <option value="">{{ _('All outcomes') }}</option>
             <option value="success">{{ _('Updated') }}</option>
             <option value="skipped">{{ _('Skipped') }}</option>
@@ -841,7 +841,7 @@
 <!-- Log Content -->
 <div class="log-container" id="logContainer">
     <div class="log-empty">
-        <div class="log-empty-icon">{{ _('Select a log file to view') }}</div>
+        <div class="log-empty-message">{{ _('Select a log file to view') }}</div>
     </div>
 </div>
 </div>

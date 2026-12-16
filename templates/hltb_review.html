@@ -217,6 +217,10 @@ const REVIEW_TEXT = {
     approve: {{ _('Approve')|tojson }},
     reject: {{ _('Reject')|tojson }},
 };
+// Reasons that show a chip on a row, worded in REVIEW_TEXT. alt_title and
+// low_confidence are left out on purpose: the row's own tint and the summary
+// line already say those.
+const REVIEW_CHIP_REASONS = ['wrong_platform', 'wrong_year', 'stored_platform', 'stored_title'];
 const REVIEW_FILTERS = {
     other_game: ['wrong_platform', 'wrong_year'],
     stored: ['stored_platform', 'stored_title'],
@@ -272,7 +276,7 @@ function hltbRenderPending() {
             ? `<span class="meta-chip">${escapeHtml(item.match_platform)}</span>`
             : '';
         const playtime = item.playtime || REVIEW_TEXT.no_playtime;
-        const reasonChip = REVIEW_TEXT[item.reason]
+        const reasonChip = REVIEW_CHIP_REASONS.includes(item.reason)
             ? `<span class="meta-chip alt">${escapeHtml(REVIEW_TEXT[item.reason])}</span>`
             : '';
         return `

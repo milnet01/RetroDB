@@ -191,7 +191,7 @@ const LogViewer = {
             document.getElementById('fileActions').style.display = 'none';
             document.getElementById('logStatsBar').style.display = 'none';
             document.getElementById('logContainer').innerHTML =
-                `<div class="log-empty"><div class="log-empty-icon">${t('No log files in this category')}</div></div>`;
+                `<div class="log-empty"><div class="log-empty-message">${t('No log files in this category')}</div></div>`;
         }
     },
 
@@ -208,7 +208,7 @@ const LogViewer = {
             // Another file was picked while this one loaded; it owns the view.
             if (this.currentFile !== filename) return;
             if (!data.success) {
-                container.innerHTML = `<div class="log-empty"><div class="log-empty-icon">${escapeHtml(data.error || t('Error loading file'))}</div></div>`;
+                container.innerHTML = `<div class="log-empty"><div class="log-empty-message">${escapeHtml(data.error || t('Error loading file'))}</div></div>`;
                 return;
             }
 
@@ -220,7 +220,7 @@ const LogViewer = {
             this.render();
         } catch (e) {
             if (this.currentFile !== filename) return;
-            container.innerHTML = `<div class="log-empty"><div class="log-empty-icon">${t('Error loading log file')}</div></div>`;
+            container.innerHTML = `<div class="log-empty"><div class="log-empty-message">${t('Error loading log file')}</div></div>`;
             console.error('Error loading log file:', e);
         }
     },
@@ -498,7 +498,7 @@ const LogViewer = {
         const container = document.getElementById('logContainer');
 
         if (filtered.length === 0) {
-            container.innerHTML = `<div class="log-empty"><div class="log-empty-icon">${t('No log lines match current filters')}</div></div>`;
+            container.innerHTML = `<div class="log-empty"><div class="log-empty-message">${t('No log lines match current filters')}</div></div>`;
             return;
         }
 
@@ -540,7 +540,7 @@ const LogViewer = {
         const container = document.getElementById('logContainer');
 
         if (filtered.length === 0) {
-            container.innerHTML = `<div class="log-empty"><div class="log-empty-icon">${t('No sessions match current filters')}</div></div>`;
+            container.innerHTML = `<div class="log-empty"><div class="log-empty-message">${t('No sessions match current filters')}</div></div>`;
             return;
         }
 
