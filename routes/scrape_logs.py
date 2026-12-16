@@ -18,6 +18,9 @@ from services.security import safe_filename
 
 logger = logging.getLogger(__name__)
 
+# The first four match log_manager.LOGGER_CATEGORIES. 'system_' is kept on
+# purpose: that category no longer writes files, but old system_*.log files
+# may still sit in logs/ and must stay viewable and deletable.
 VALID_PREFIXES = ('scraping_', 'rom_tools_', 'rom_reports_', 'image_resize_', 'system_')
 
 # The viewer shows at most this much of a log, its end; Download gives the
@@ -25,6 +28,19 @@ VALID_PREFIXES = ('scraping_', 'rom_tools_', 'rom_reports_', 'image_resize_', 's
 VIEW_MAX_BYTES = 5 * 1024 * 1024
 
 logs_bp = Blueprint('logs', __name__)
+
+
+def _bad_log_name(filename):
+    """The error reply for a log name the viewer must not open, else None.
+
+    One guard for every log route: a path-like name is 400, a name outside
+    VALID_PREFIXES is 403. A tightened rule is changed here once.
+    """
+    if not safe_filename(filename):
+        return error(_('Invalid filename'), 400)
+    if not filename.startswith(VALID_PREFIXES):
+        return error(_('Invalid log file'), 403)
+    return None
 
 
 # =============================================================================
@@ -98,8 +114,9 @@ def api_log_content(filename):
     Accepts any valid category prefix, not just scraping_.
     Returns category field so JS knows the log type.
     """
-    if not any(filename.startswith(p) for p in VALID_PREFIXES):
-        return error(_('Invalid log file'), 403)
+    bad = _bad_log_name(filename)
+    if bad:
+        return bad
 
     try:
         content = log_manager.get_full_log_content(filename, max_bytes=VIEW_MAX_BYTES)
@@ -141,11 +158,9 @@ def api_log_content(filename):
 @handle_api_errors
 def api_download_log(filename):
     """Download a log file"""
-    if not safe_filename(filename):
-        return error(_('Invalid filename'), 400)
-
-    if not any(filename.startswith(p) for p in VALID_PREFIXES):
-        return error(_('Invalid log file'), 403)
+    bad = _bad_log_name(filename)
+    if bad:
+        return bad
 
     # The text, not the file: redacted again for logs written before a
     # pattern existed (PASS-59-267).
@@ -170,11 +185,9 @@ def api_download_log(filename):
 def api_delete_log(filename):
     """Delete a log file"""
     try:
-        if not safe_filename(filename):
-            return error(_('Invalid filename'), 400)
-
-        if not any(filename.startswith(p) for p in VALID_PREFIXES):
-            return error(_('Invalid log file'), 403)
+        bad = _bad_log_name(filename)
+        if bad:
+            return bad
 
         filepath = os.path.join(log_manager.LOGS_DIR, filename)
 
@@ -226,13 +239,9 @@ def api_list_logs_compat():
 def api_view_log_compat(filename):
     """Backward-compat alias for settings page — returns content as array of lines"""
     try:
-        if not safe_filename(filename):
-            return error(_('Invalid filename'), 400)
-
-        # Pass 48.5 — enforce the same VALID_PREFIXES allowlist the sibling log
-        # endpoints use; this compat alias previously checked only safe_filename.
-        if not any(filename.startswith(p) for p in VALID_PREFIXES):
-            return error(_('Invalid log file'), 400)
+        bad = _bad_log_name(filename)
+        if bad:
+            return bad
 
         lines = request.args.get('lines', 100, type=int)
         content = log_manager.get_log_content(filename, lines=lines)
@@ -247,18 +256,18 @@ def api_view_log_compat(filename):
 
 
 # =============================================================================
-# LEGACY API REDIRECT
+# LEGACY API ALIASES (answered directly, no redirect)
 # =============================================================================
 
 @logs_bp.route('/api/scrape-logs/files')
 @permission_required('system_functions')
 def api_scrape_log_files_legacy():
-    """Legacy endpoint — redirects to new API"""
+    """Old URL, same answer as the new one. Not an HTTP redirect: the new handler is called directly."""
     return api_log_files()
 
 
 @logs_bp.route('/api/scrape-logs/content/<filename>')
 @permission_required('system_functions')
 def api_scrape_log_content_legacy(filename):
-    """Legacy endpoint — redirects to new API"""
+    """Old URL, same answer as the new one. Not an HTTP redirect: the new handler is called directly."""
     return api_log_content(filename)

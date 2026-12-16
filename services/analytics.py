@@ -93,18 +93,27 @@ def _get_decade_data():
     return [r['decade'] for r in rows], [r['cnt'] for r in rows]
 
 
+def _count_listed_values(column, limit=None):
+    """Count the values of a comma-separated games column, most common first.
+
+    Returns (labels, counts). `column` is one of our own column names, never
+    request input. Any change to how values are split or folded (case, say)
+    is made here once. Developer and publisher use split_names instead,
+    because company names hold commas.
+    """
+    counts = {}
+    for row in query(f"SELECT {column} FROM games WHERE {column} IS NOT NULL AND {column} != ''"):
+        for value in row[column].split(','):
+            value = value.strip()
+            if value:
+                counts[value] = counts.get(value, 0) + 1
+    ranked = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:limit]
+    return [v[0] for v in ranked], [v[1] for v in ranked]
+
+
 def _get_genre_data():
     """Get top 10 genres by game count."""
-    genre_counts = {}
-    games_with_genre = query("SELECT genre FROM games WHERE genre IS NOT NULL AND genre != ''")
-    for game in games_with_genre:
-        for genre in game['genre'].split(','):
-            genre = genre.strip()
-            if genre:
-                genre_counts[genre] = genre_counts.get(genre, 0) + 1
-
-    sorted_genres = sorted(genre_counts.items(), key=lambda x: x[1], reverse=True)[:10]
-    return [g[0] for g in sorted_genres], [g[1] for g in sorted_genres]
+    return _count_listed_values('genre', 10)
 
 
 def _get_storage_by_system():
@@ -335,24 +344,18 @@ def _get_rating_data():
     rating_total = sum(rating_data)
     top_rating = rating_labels[0] if rating_labels else None  # template shows "N/A"
 
-    no_rating_count = query("""
+    # A game with a rating on no board; the columns come from RATING_SYSTEM_KEYS
+    # so a new board is counted as rated (PASS-59-544).
+    rating_cols = [RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS]
+    no_rating_count = query(f"""
         SELECT COUNT(*) as count FROM games
-        WHERE (esrb_rating IS NULL OR esrb_rating = '')
-        AND (pegi_rating IS NULL OR pegi_rating = '')
-        AND (cero_rating IS NULL OR cero_rating = '')
-        AND (usk_rating IS NULL OR usk_rating = '')
-        AND (acb_rating IS NULL OR acb_rating = '')
-        AND (fpb_rating IS NULL OR fpb_rating = '')
-        AND (grac_rating IS NULL OR grac_rating = '')
-        AND (classind_rating IS NULL OR classind_rating = '')
-        AND (china_rating IS NULL OR china_rating = '')
+        WHERE {' AND '.join(f"({c} IS NULL OR {c} = '')" for c in rating_cols)}
     """, one=True)['count']
 
     # PASS-59-63 — one bucket per game. Independent SUM(CASE) columns
     # counted a game with ESRB M and PEGI 16 in two buckets. Each game now
     # uses its preferred-system rating, else the first rated board in
     # RATING_SYSTEM_KEYS order (the order get_preferred_rating falls back in).
-    rating_cols = [RATING_SYSTEMS[k]['db_column'] for k in RATING_SYSTEM_KEYS]
     any_rated = ' OR '.join(f"(g.{c} IS NOT NULL AND g.{c} != '')" for c in rating_cols)
     rated_games = query(f"""
         SELECT s.id AS system_id, s.name, {', '.join('g.' + c for c in rating_cols)}
@@ -413,51 +416,14 @@ def _get_developer_publisher_data():
 
 def _get_franchise_data():
     """Get top franchises by game count."""
-    rows = query("SELECT franchise FROM games WHERE franchise IS NOT NULL AND franchise != ''")
-    counts = {}
-    for row in rows:
-        for f in row['franchise'].split(','):
-            f = f.strip()
-            if f:
-                counts[f] = counts.get(f, 0) + 1
-    sorted_f = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:15]
-    return [f[0] for f in sorted_f], [f[1] for f in sorted_f]
+    return _count_listed_values('franchise', 15)
 
 
 def _get_gameplay_data():
     """Get perspective, dimension, modes, and player count distributions."""
-    persp_rows = query("SELECT perspective FROM games WHERE perspective IS NOT NULL AND perspective != ''")
-    persp_counts = {}
-    for row in persp_rows:
-        for p in row['perspective'].split(','):
-            p = p.strip()
-            if p:
-                persp_counts[p] = persp_counts.get(p, 0) + 1
-    sorted_persp = sorted(persp_counts.items(), key=lambda x: x[1], reverse=True)
-    persp_labels = [p[0] for p in sorted_persp]
-    persp_data = [p[1] for p in sorted_persp]
-
-    dim_rows = query("SELECT dimension FROM games WHERE dimension IS NOT NULL AND dimension != ''")
-    dim_counts = {}
-    for row in dim_rows:
-        for d in row['dimension'].split(','):
-            d = d.strip()
-            if d:
-                dim_counts[d] = dim_counts.get(d, 0) + 1
-    sorted_dim = sorted(dim_counts.items(), key=lambda x: x[1], reverse=True)
-    dim_labels = [d[0] for d in sorted_dim]
-    dim_data = [d[1] for d in sorted_dim]
-
-    mode_rows = query("SELECT modes FROM games WHERE modes IS NOT NULL AND modes != ''")
-    mode_counts = {}
-    for row in mode_rows:
-        for m in row['modes'].split(','):
-            m = m.strip()
-            if m:
-                mode_counts[m] = mode_counts.get(m, 0) + 1
-    sorted_modes = sorted(mode_counts.items(), key=lambda x: x[1], reverse=True)[:10]
-    mode_labels = [m[0] for m in sorted_modes]
-    mode_data = [m[1] for m in sorted_modes]
+    persp_labels, persp_data = _count_listed_values('perspective')
+    dim_labels, dim_data = _count_listed_values('dimension')
+    mode_labels, mode_data = _count_listed_values('modes', 10)
 
     player_rows = query("""
         SELECT
@@ -564,19 +530,11 @@ def _get_year_data():
 
 def _get_region_data():
     """Get region distribution."""
-    rows = query("SELECT region FROM games WHERE region IS NOT NULL AND region != ''")
-    counts = {}
-    for row in rows:
-        for r in row['region'].split(','):
-            r = r.strip()
-            if r:
-                counts[r] = counts.get(r, 0) + 1
-    sorted_r = sorted(counts.items(), key=lambda x: x[1], reverse=True)[:10]
-    return [r[0] for r in sorted_r], [r[1] for r in sorted_r]
+    return _count_listed_values('region', 10)
 
 
 def _get_collection_growth():
-    """Get collection growth over time using created_at or ID as fallback."""
+    """Collection size by month of created_at; with no dates, an even ramp of "Batch N" steps (not real history)."""
     rows = query("""
         SELECT SUBSTR(created_at, 1, 7) as month, COUNT(*) as count
         FROM games
@@ -593,6 +551,8 @@ def _get_collection_growth():
             cumulative.append(total)
         return labels, cumulative
 
+    # No dates at all: this is not the order games were added. It cuts the
+    # total into about 20 equal "Batch N" steps, so the chart is a straight ramp.
     total_count = query("SELECT COUNT(*) as c FROM games", one=True)['c']
     if total_count == 0:
         return [], []
@@ -654,7 +614,9 @@ def _get_score_scatter():
     """)
     scatter_data = []
     for r in rows:
-        user = r['user_score']  # 0-100, as every scraper stores it (PASS-59-436)
+        # user_score is 0-100 for every scraper (PASS-59-436), and the averages
+        # above rely on that too. No 0-10 data is expected, so no rescaling.
+        user = r['user_score']
         scatter_data.append({
             'x': round(r['critic_score'], 1),
             'y': round(user, 1),
@@ -665,16 +627,7 @@ def _get_score_scatter():
 
 def _get_minor_analytics():
     """Get save type, media completeness, bonus discs, editions data."""
-    save_rows = query("SELECT save_type FROM games WHERE save_type IS NOT NULL AND save_type != ''")
-    save_counts = {}
-    for row in save_rows:
-        for s in row['save_type'].split(','):
-            s = s.strip()
-            if s:
-                save_counts[s] = save_counts.get(s, 0) + 1
-    sorted_saves = sorted(save_counts.items(), key=lambda x: x[1], reverse=True)[:10]
-    save_labels = [s[0] for s in sorted_saves]
-    save_data = [s[1] for s in sorted_saves]
+    save_labels, save_data = _count_listed_values('save_type', 10)
 
     bonus_count = query("SELECT COUNT(*) as c FROM games WHERE is_bonus_disc = 1", one=True)['c']
 
@@ -687,9 +640,9 @@ def _get_minor_analytics():
 # =============================================================================
 # ANALYTICS CONTEXT CACHE
 # =============================================================================
-# The /analytics page runs ~20 aggregate queries and splits several comma-
-# separated columns in Python. For a library of several thousand games this is
-# a multi-hundred-millisecond page load that repeats on every refresh. Game
+# The /analytics page runs dozens of queries (each helper runs one to several)
+# and splits several comma-separated columns in Python. For a library of
+# several thousand games this is a multi-hundred-millisecond page load that repeats on every refresh. Game
 # data only changes when the user edits/bulk-scrapes/AI-fills, so a short TTL
 # plus explicit invalidation gives near-free repeat renders without going
 # stale.

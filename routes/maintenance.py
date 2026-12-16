@@ -67,6 +67,18 @@ def api_status():
     })
 
 
+def _game_data_changed():
+    """Drop both caches after a route changed game rows (PASS-59-544).
+
+    The analytics page and the filter lists (genres, regions and so on) are
+    cached apart; a route that adds, removes or rewrites games clears both.
+    A new route that changes game data calls this. Routes that only touch
+    media paths clear the analytics cache alone: no filter list shows them.
+    """
+    invalidate_analytics_cache()
+    invalidate_filter_cache()
+
+
 @bp.route('/api/scan', methods=['POST'])
 @admin_required
 @handle_api_errors
@@ -86,7 +98,7 @@ def api_scan():
         return error(str(exc), 400)
 
     if new_games:
-        invalidate_analytics_cache()
+        _game_data_changed()
     message = f'Found {new_games} new games'
     if failed:
         # PASS-59-405 — say which systems the scan could not finish.
@@ -102,7 +114,7 @@ def api_clean_missing_roms():
     """Remove games from database whose ROM files no longer exist"""
     removed, removed_games = clean_missing_roms()
     if removed:
-        invalidate_analytics_cache()
+        _game_data_changed()
     return success(
         removed=removed,
         removed_games=removed_games,
@@ -118,7 +130,7 @@ def api_clear_clz_imports():
     removed, removed_games = clear_clz_imports()
     if removed == 0:
         return success(removed=0, removed_games=[], message='No CLZ Import games found')
-    invalidate_analytics_cache()
+    _game_data_changed()
     return success(
         removed=removed,
         removed_games=removed_games,
@@ -146,7 +158,7 @@ def api_clear_scraped_data():
         delete_images=data.get('delete_images') is True,  # never a "false" string
     )
     if cleared:
-        invalidate_analytics_cache()
+        _game_data_changed()
     return success(cleared=cleared, images_deleted=images_deleted)
 
 
@@ -458,8 +470,7 @@ def api_file_regions_fix():
     """Replace AI regions that contradict the ROM's file name."""
     fixed = fix_ai_region_mismatches()
     if fixed:
-        invalidate_analytics_cache()
-        invalidate_filter_cache()
+        _game_data_changed()
     return success(fixed=fixed)
 
 
@@ -482,8 +493,7 @@ def api_labels_fix():
     """Give stored genres, perspectives, modes and player counts one set of names."""
     fixed = fix_labels()
     if fixed:
-        invalidate_analytics_cache()
-        invalidate_filter_cache()
+        _game_data_changed()
     return success(fixed=fixed)
 
 
@@ -506,8 +516,7 @@ def api_release_dates_fix():
     """Cut stored release dates back to what their source knew."""
     fixed = fix_release_dates()
     if fixed:
-        invalidate_analytics_cache()
-        invalidate_filter_cache()
+        _game_data_changed()
     return success(fixed=fixed)
 
 
