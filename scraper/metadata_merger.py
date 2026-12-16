@@ -115,9 +115,15 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
         max_bytes = 50 * 1024 * 1024
 
     dirname = os.path.dirname(dest_path) or '.'
-    os.makedirs(dirname, exist_ok=True)
-    fd, tmp_path = tempfile.mkstemp(prefix='.dl_', dir=dirname)
-    os.close(fd)
+    try:
+        os.makedirs(dirname, exist_ok=True)
+        fd, tmp_path = tempfile.mkstemp(prefix='.dl_', dir=dirname)
+        os.close(fd)
+    except OSError as e:
+        # A full disk or an unwritable folder is a failed download, not a
+        # crash of the scrape worker.
+        logger.warning(f"Download error for {url}: cannot write to {dirname}: {e}")
+        return False
     try:
         # Pass 51.3: reuse the pooled base_scraper session so a game's images
         # don't each pay a fresh TCP+TLS handshake. pinned_get checks every

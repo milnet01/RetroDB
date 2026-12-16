@@ -341,3 +341,16 @@ def test_a_rating_already_held_is_kept():
         meta, {'classifications': [{'type': 'ESRB', 'text': 'T'}]}, db_game_id=1,
         result={'filled_fields': []})
     assert meta['esrb_rating'] == 'M'
+
+def test_fetch_atomic_returns_false_when_the_folder_cannot_be_prepared(monkeypatch, tmp_path):
+    """A full disk or a folder it may not write makes the download fail
+    (False), as download_ss_media did before the shared core; it must not
+    raise into the scrape worker."""
+    from scraper import metadata_merger as mm
+
+    def refuse(*a, **k):
+        raise OSError(28, 'No space left on device')
+
+    monkeypatch.setattr(mm.os, 'makedirs', refuse)
+    assert mm._fetch_atomic('https://example.com/m.pdf',
+                            str(tmp_path / 'manuals' / 'm.pdf'), timeout=5) is False
