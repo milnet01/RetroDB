@@ -28,8 +28,7 @@ def _method_block(source, first, last):
 _RUN = r"""
 const els = {};
 function el(id, extra) { return els[id] = Object.assign({id, value: '', checked: false, style: {}, textContent: ''}, extra || {}); }
-el('gemExclusiveToggle'); el('gemExclusiveLabel'); el('gemOtherPlatforms'); el('gemOtherPlatformsHidden');
-global.document = { getElementById: id => els[id] };
+el('gemExclusiveToggle'); el('gemExclusiveLabel'); el('gemOtherPlatforms');global.document = { getElementById: id => els[id] };
 global.t = s => s;
 const modal = eval('({' + METHODS + '})');
 const out = {};

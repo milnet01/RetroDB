@@ -35,7 +35,9 @@
         }
     }
 
-    function showNote(record) {
+    // Show or clear the 3D box: hand the record to the viewer, then update the
+    // hint, the status line and the Remove button to match.
+    function applyBoxRecord(record) {
         if (window.BoxViewer) BoxViewer.setRecord(record);
         const hint = document.getElementById('boxFacesHint');
         if (hint) hint.hidden = !record;
@@ -60,7 +62,7 @@
         if (replace) form.append('replace', '1');
         const {status, data} = await send(gameId, 'POST', form);
         if (data.success) {
-            showNote(data.data.box_faces);
+            applyBoxRecord(data.data.box_faces);
             showNotification(t('3D box imported.'), 'success');
         } else if (status === 409 && data.reason === 'exists') {
             showConfirm(t('Replace the 3D box?'),
@@ -92,7 +94,7 @@
                     async () => {
                         const {data} = await send(removeBtn.dataset.gameId, 'DELETE');
                         if (data.success) {
-                            showNote(null);
+                            applyBoxRecord(null);
                             showNotification(t('3D box removed.'), 'success');
                         } else {
                             showNotification(data.error || t('The 3D box could not be removed.'), 'error');
