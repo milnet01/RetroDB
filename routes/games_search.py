@@ -47,20 +47,8 @@ def api_search_games():
     if not title:
         return error(_('Title required'), 400)
 
-    clean_title = title
-    patterns_to_remove = [
-        r'\(USA\)', r'\(Europe\)', r'\(Japan\)', r'\(World\)', r'\(En\)', r'\(Fr\)', r'\(De\)',
-        r'\(U\)', r'\(E\)', r'\(J\)', r'\(UE\)', r'\(JU\)',
-        r'\(Rev \d+\)', r'\(Rev[A-Z]\)', r'\(v\d+\.\d+\)',
-        r'\[!\]', r'\[b\]', r'\[a\]', r'\[h\]', r'\[o\]', r'\[t\]',
-        r'\(Disc \d+\)', r'\(Disk \d+\)',
-        r'\(Beta\)', r'\(Proto\)', r'\(Demo\)', r'\(Sample\)',
-        r'\(Unl\)', r'\(PD\)', r'\(Pirate\)',
-    ]
-
-    for pattern in patterns_to_remove:
-        clean_title = re.sub(pattern, '', clean_title, flags=re.IGNORECASE)
-
+    from services.game_utils import strip_rom_tags
+    clean_title = strip_rom_tags(title)
     clean_title = re.sub(r'\s+', ' ', clean_title).strip()
 
     if len(clean_title) < 2:

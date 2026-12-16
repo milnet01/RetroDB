@@ -1267,6 +1267,50 @@ def arcade_search_title(title):
     return re.sub(r'\s*[\(\[][^)\]]*[\)\]]', '', title or '').strip() or title
 
 
+def strip_rom_tags(name):
+    """Remove the tags a ROM file name carries from a name that has no extension.
+
+    Disc/Disk numbers, dump flags ([!], [b]), region and language tags (alone or
+    comma-joined), revision/version tags and edition tags. The one list behind
+    derive_title_from_filename and the manual-search title (PASS-59-539).
+    """
+    # Remove Disc indicators like (Disc 1 of 3) - must be done before general parentheses removal
+    name = re.sub(r'\s*\((?:Disc|Disk)\s*\d+(?:\s*of\s*\d+)?\)', '', name, flags=re.IGNORECASE)
+
+    # Dump flags: [!] [b] [a] [h] [o] [t]
+    name = re.sub(r'\s*\[[!abhot]\]', '', name, flags=re.IGNORECASE)
+    
+    # A double-dot extension ("Title (Pub)..zip") leaves a dot after the last tag
+    name = re.sub(r'(?<=\))\.+$', '', name)
+
+    # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
+    region = (r'(?:USA|Europe|Japan|World|UK|Germany|France|Spain|Italy|Australia'
+              r'|Brazil|Korea|China|Taiwan|Asia|U|E|J|W|En|Fr|De|Es|It|Ja)')
+    name = re.sub(r'\s*\(' + region + r'(?:,\s*' + region + r')*\)', '', name,
+                  flags=re.IGNORECASE)
+    
+    # Version/Revision tags to remove
+    version_tags = [
+        r'\(Rev\s*\d*[A-Z]?\)', r'\(v\d+\.?\d*\)', r'\(Version\s*\d+\.?\d*\)',
+        r'\(Beta\)', r'\(Proto\)', r'\(Demo\)', r'\(Sample\)', r'\(Unl\)',
+        r'\(Hack\)', r'\(PD\)', r'\(Pirate\)',
+    ]
+    
+    for tag in version_tags:
+        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
+    
+    # Edition tags to remove (keep these common ones)
+    edition_tags = [
+        r'\(Greatest Hits\)', r"\(Player's Choice\)", r'\(Platinum\)',
+        r"\(Collector's Edition\)", r'\(Limited Edition\)', r'\(Special Edition\)',
+        r'\(Game of the Year\)', r'\(GOTY\)', r'\(Remastered\)',
+    ]
+    
+    for tag in edition_tags:
+        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
+    return name
+
+
 def derive_title_from_filename(rom_path, is_computer_system=False):
     """
     Convert a ROM filename back to a proper game title following naming standards.
@@ -1297,37 +1341,7 @@ def derive_title_from_filename(rom_path, is_computer_system=False):
     # Remove file extension
     name = os.path.splitext(filename)[0]
     
-    # Remove Disc indicators like (Disc 1 of 3) - must be done before general parentheses removal
-    name = re.sub(r'\s*\(Disc\s*\d+(?:\s*of\s*\d+)?\)', '', name, flags=re.IGNORECASE)
-    
-    # A double-dot extension ("Title (Pub)..zip") leaves a dot after the last tag
-    name = re.sub(r'(?<=\))\.+$', '', name)
-
-    # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
-    region = (r'(?:USA|Europe|Japan|World|UK|Germany|France|Spain|Italy|Australia'
-              r'|Brazil|Korea|China|Taiwan|Asia|U|E|J|W|En|Fr|De|Es|It|Ja)')
-    name = re.sub(r'\s*\(' + region + r'(?:,\s*' + region + r')*\)', '', name,
-                  flags=re.IGNORECASE)
-    
-    # Version/Revision tags to remove
-    version_tags = [
-        r'\(Rev\s*\d*[A-Z]?\)', r'\(v\d+\.?\d*\)', r'\(Version\s*\d+\.?\d*\)',
-        r'\(Beta\)', r'\(Proto\)', r'\(Demo\)', r'\(Sample\)', r'\(Unl\)',
-        r'\(Hack\)', r'\(PD\)', r'\(Pirate\)',
-    ]
-    
-    for tag in version_tags:
-        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
-    
-    # Edition tags to remove (keep these common ones)
-    edition_tags = [
-        r'\(Greatest Hits\)', r"\(Player's Choice\)", r'\(Platinum\)',
-        r"\(Collector's Edition\)", r'\(Limited Edition\)', r'\(Special Edition\)',
-        r'\(Game of the Year\)', r'\(GOTY\)', r'\(Remastered\)',
-    ]
-    
-    for tag in edition_tags:
-        name = re.sub(r'\s*' + tag, '', name, flags=re.IGNORECASE)
+    name = strip_rom_tags(name)
     
     # For computer systems, remove (Year) and every tag after it (publisher, format)
     if is_computer_system:

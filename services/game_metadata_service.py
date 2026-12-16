@@ -5,8 +5,7 @@
 #   - Rating cross-mapping (manual edit + AI fill).
 #   - Game-card dict shaping for /api/games and /api/games/card-data.
 #   - Unified metadata-apply orchestrator (apply_hybrid_metadata_to_game)
-#     used by routes/games.py,
-#     routes/bulk_scrape.py, and services/jobs/bulk_scrape.py so all three
+#     used by routes/games.py and services/jobs/bulk_scrape.py so both
 #     go through the same source-name normalization + secondary-source build
 #     instead of each reaching into scraper_manager or scraper.hybrid_scraper
 #     directly.
@@ -315,8 +314,7 @@ def apply_hybrid_metadata_to_game(db_game_id, primary_source, primary_id, system
     Unified entry point shared by every apply path:
       - Manual edit (routes/games.py) passes `explicit_secondary`, the
         results the user ticked; only those sources and AI fill gaps.
-      - Single-game bulk (routes/bulk_scrape.py) and background bulk
-        (services/jobs/bulk_scrape.py) pass pre-curated `primary_data` +
+      - Background bulk (services/jobs/bulk_scrape.py) passes pre-curated `primary_data` +
         `secondary_sources` directly.
 
     Args:
