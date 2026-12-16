@@ -108,9 +108,9 @@
     // Initialize with system-specific configuration
     document.addEventListener('DOMContentLoaded', function() {
         AllGamesController.init({
-            systemId: {{ system.id }},
+            systemId: {{ system.id|tojson }}, // nosemgrep: var-in-script-tag
             showSystemBadge: false,
-            pageKey: 'retrodb_system_{{ system.id }}'
+            pageKey: 'retrodb_system_' + {{ system.id|tojson }} // nosemgrep: var-in-script-tag
         });
     });
 </script>
