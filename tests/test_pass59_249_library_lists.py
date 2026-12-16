@@ -35,23 +35,34 @@ def test_bulk_edit_refuses_ids_that_are_not_a_list_of_numbers(library, ids):
     assert reply.status_code == 400
 
 
+def _free_digit_pair(conn):
+    """Two one-digit game ids, and the id their digits spell, all unused.
+    Other test files share this database and leave games behind, so fixed
+    ids (7, 8, 78) were taken in some test orders."""
+    taken = {r[0] for r in conn.execute("SELECT id FROM games WHERE id < 100")}
+    for x in range(1, 10):
+        for y in range(1, 10):
+            if x != y and not {x, y, 10 * x + y} & taken:
+                return x, y
+    pytest.skip('no free pair of one-digit game ids')
+
+
 def test_bulk_edit_string_id_edits_no_other_game(library):
-    # Games 7 and 8 exist, so the string "78" walked digit by digit would edit them.
+    # Games x and y exist, so the string "xy" walked digit by digit would edit them.
     client, csrf, (a, _b), conn = library
     sid = conn.execute("SELECT system_id FROM games WHERE id = ?", (a,)).fetchone()[0]
-    taken = conn.execute("SELECT id FROM games WHERE id IN (7, 8, 78)").fetchall()
-    assert taken == []
-    for gid in (7, 8):
+    x, y = _free_digit_pair(conn)
+    for gid in (x, y):
         conn.execute("INSERT INTO games (id, system_id, title, rom_path) VALUES (?, ?, ?, ?)",
                      (gid, sid, f'P249 Digit {gid}', f'/roms/p249/digit{gid}.zip'))
     conn.commit()
     try:
-        reply = _bulk(client, csrf, {'game_ids': '78', 'fields': {'publisher': 'Wrong'}})
+        reply = _bulk(client, csrf, {'game_ids': f'{x}{y}', 'fields': {'publisher': 'Wrong'}})
         assert reply.status_code == 400
-        rows = conn.execute("SELECT publisher FROM games WHERE id IN (7, 8)").fetchall()
+        rows = conn.execute("SELECT publisher FROM games WHERE id IN (?, ?)", (x, y)).fetchall()
         assert [r[0] for r in rows] == [None, None]
     finally:
-        conn.execute("DELETE FROM games WHERE id IN (7, 8)")
+        conn.execute("DELETE FROM games WHERE id IN (?, ?)", (x, y))
         conn.commit()
 
 
