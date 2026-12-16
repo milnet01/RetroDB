@@ -4,9 +4,9 @@ import json
 
 import pytest
 
+from services.hltb_service import playtime_text
 from services.jobs.hltb_bulk import (
     classify_match,
-    _format_playtime_str,
     _extract_alt_titles_list,
 )
 
@@ -37,28 +37,28 @@ class TestFormatPlaytimeStr:
         """All three playtimes present → joined with ' | ' separator in the
         canonical 'Main | Main+Extras | 100%' order. format_playtime drops
         trailing .0 from whole-hour values (8.0 → '8 hrs', not '8.0 hrs')."""
-        s = _format_playtime_str(6.5, 8.0, 12.0)
+        s = playtime_text(6.5, 8.0, 12.0)
         assert s == 'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs'
 
     def test_main_and_extra_no_completionist(self):
         """COV-2: two-part join (no completionist) must use a single ' | '
         separator — no trailing pipe, no missing piece."""
-        s = _format_playtime_str(6.5, 8.0, None)
+        s = playtime_text(6.5, 8.0, None)
         assert s == 'Main: 6.5 hrs | Main+Extras: 8 hrs'
 
     def test_only_main(self):
-        s = _format_playtime_str(6.5, None, None)
+        s = playtime_text(6.5, None, None)
         assert s == 'Main: 6.5 hrs'
 
     def test_all_none(self):
-        assert _format_playtime_str(None, None, None) is None
+        assert playtime_text(None, None, None) is None
 
     def test_main_missing_extras_and_completionist_present(self):
         """Main absent but Extras + Completionist present — function must
         emit the available pair without trying to format the None Main.
         Uncovered branch flagged by audit (LOW): the (None, 8.0, 12.0)
         partial-present input combination."""
-        s = _format_playtime_str(None, 8.0, 12.0)
+        s = playtime_text(None, 8.0, 12.0)
         # Pin the exact canonical string. Previous substring check
         # (`'8' in s and '12' in s`) would have passed for any ordering
         # or labelling — including a regression that swaps Extras with
@@ -68,7 +68,7 @@ class TestFormatPlaytimeStr:
     def test_zero_treated_as_missing(self):
         """A zero playtime is the API's 'no data' sentinel — the formatter
         must treat 0 the same as None and skip that part of the string."""
-        assert _format_playtime_str(0, 0, 0) is None
+        assert playtime_text(0, 0, 0) is None
 
 
 class TestExtractAltTitlesList:

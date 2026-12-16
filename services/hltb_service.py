@@ -92,10 +92,13 @@ def extract_alt_titles(alternate_titles_json):
     return titles
 
 
-def _normalize_match_platform(match_platform):
+def match_platform_text(match_platform):
+    """A match's platform (a list, or text) as one comma-separated string, or
+    None when empty. The one place that turns the list into text; callers that
+    send it to the page use `or ''`."""
     if isinstance(match_platform, (list, tuple)):
-        return ', '.join(str(p) for p in match_platform) if match_platform else ''
-    return match_platform or ''
+        return ', '.join(str(p) for p in match_platform) or None
+    return match_platform or None
 
 
 def _whole_number(value):
@@ -148,17 +151,61 @@ def _resolve_filter_clause(filter_value):
     return ("", ())
 
 
-def _playtime_text(found):
-    """'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs', or None."""
+def playtime_text(main_story, main_plus_sides, completionist):
+    """The stored playtime text, 'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs',
+    or None. A missing time is left out. The page builds the same text in
+    formatHltbPlaytime (static/js/utils.js), which shows a missing time as '--'.
+    services/playtime.py parses it."""
     from scraper.hltb_lookup import format_playtime
     parts = []
-    if found['main_story']:
-        parts.append(f"Main: {format_playtime(found['main_story'])}")
-    if found['main_plus_sides']:
-        parts.append(f"Main+Extras: {format_playtime(found['main_plus_sides'])}")
-    if found['completionist']:
-        parts.append(f"100%: {format_playtime(found['completionist'])}")
+    if main_story:
+        parts.append(f"Main: {format_playtime(main_story)}")
+    if main_plus_sides:
+        parts.append(f"Main+Extras: {format_playtime(main_plus_sides)}")
+    if completionist:
+        parts.append(f"100%: {format_playtime(completionist)}")
     return ' | '.join(parts) if parts else None
+
+
+def _playtime_text(found):
+    """playtime_text of one lookup_playtime match."""
+    return playtime_text(found['main_story'], found['main_plus_sides'], found['completionist'])
+
+
+# Columns write_match may keep when the new value is NULL (see keep_old).
+_KEEPABLE_COLUMNS = ('playtime_estimate', 'hltb_id', 'hltb_players')
+
+
+def write_match(run, game_id, *, playtime, match_name, match_platform, confidence,
+                hltb_id, players, reviewed, keep_old=(), only_unreviewed=False):
+    """The one statement that writes an HLTB match onto a game.
+
+    run(sql, params) executes it: `execute`, or a job's own connection.
+    match_platform is a list or text; confidence a 0-100 percent (see
+    _normalize_confidence). reviewed is True once a person confirmed the match.
+    keep_old names columns (from _KEEPABLE_COLUMNS) that keep their stored value
+    when the new one is NULL. only_unreviewed leaves a confirmed match alone.
+    """
+    unknown = set(keep_old) - set(_KEEPABLE_COLUMNS)
+    if unknown:
+        raise ValueError(f'cannot keep {sorted(unknown)}')
+
+    def slot(column):
+        return f"COALESCE(?, {column})" if column in keep_old else "?"
+
+    guard = " AND COALESCE(hltb_match_reviewed, 0) = 0" if only_unreviewed else ""
+    run(f"""
+        UPDATE games SET
+            playtime_estimate = {slot('playtime_estimate')},
+            hltb_match_name = ?,
+            hltb_match_platform = ?,
+            hltb_match_confidence = ?,
+            hltb_match_reviewed = {1 if reviewed else 0},
+            hltb_id = {slot('hltb_id')},
+            hltb_players = {slot('hltb_players')}
+        WHERE id = ?{guard}
+    """, (playtime, match_name, match_platform_text(match_platform),
+          _normalize_confidence(confidence), hltb_id, players, game_id))
 
 
 def _lookup_reply(found):
@@ -168,7 +215,7 @@ def _lookup_reply(found):
         'players': found.get('players'),
         'playtime': _playtime_text(found),
         'match_name': found['match_name'],
-        'match_platform': _normalize_match_platform(found.get('match_platform', '')),
+        'match_platform': match_platform_text(found.get('match_platform')) or '',
         'confidence': found['match_confidence'],
         'platform_mismatch': found.get('platform_mismatch', False),
         'release_year': found.get('release_world'),
@@ -261,20 +308,12 @@ class HLTBLookup:
         playtime_str = reply['playtime']
 
         if playtime_str and not preview:
-            execute("""
-                UPDATE games SET
-                    playtime_estimate = ?,
-                    hltb_match_name = ?,
-                    hltb_match_platform = ?,
-                    hltb_match_confidence = ?,
-                    hltb_match_reviewed = 0,
-                    hltb_id = ?,
-                    hltb_players = ?
-                WHERE id = ?
-            """, (playtime_str, result['match_name'],
-                  _normalize_match_platform(result.get('match_platform')) or None,
-                  _normalize_confidence(result['match_confidence']),
-                  result.get('game_id'), result.get('players'), game_id))
+            write_match(execute, game_id, playtime=playtime_str,
+                        match_name=result['match_name'],
+                        match_platform=result.get('match_platform'),
+                        confidence=result['match_confidence'],
+                        hltb_id=result.get('game_id'), players=result.get('players'),
+                        reviewed=False)
             _drop_listing_caches()
 
         return {
@@ -348,25 +387,13 @@ class HLTBLookup:
         if not playtime:
             raise MissingPlaytime(_('No playtime provided'))
 
-        match_name = payload.get('match_name')
-        match_platform = payload.get('match_platform')
-        if isinstance(match_platform, (list, tuple)):
-            match_platform = ', '.join(str(p) for p in match_platform) if match_platform else None
-
-        confidence = _normalize_confidence(payload.get('confidence'))
-
-        execute("""
-            UPDATE games SET
-                playtime_estimate = ?,
-                hltb_match_name = ?,
-                hltb_match_platform = ?,
-                hltb_match_confidence = ?,
-                hltb_match_reviewed = 1,
-                hltb_id = ?,
-                hltb_players = ?
-            WHERE id = ?
-        """, (playtime, match_name, match_platform, confidence,
-              _whole_number(payload.get('hltb_id')), _whole_number(payload.get('players')), game_id))
+        write_match(execute, game_id, playtime=playtime,
+                    match_name=payload.get('match_name'),
+                    match_platform=payload.get('match_platform'),
+                    confidence=payload.get('confidence'),
+                    hltb_id=_whole_number(payload.get('hltb_id')),
+                    players=_whole_number(payload.get('players')),
+                    reviewed=True)
         _drop_listing_caches()
         _drop_queued(game_id)
 
@@ -411,21 +438,16 @@ class HLTBPendingQueue:
         return items
 
     def _apply(self, pending_row):
-        confidence_frac = _normalize_confidence(pending_row.get('confidence'))
-        execute("""
-            UPDATE games SET
-                playtime_estimate = ?,
-                hltb_match_name = ?,
-                hltb_match_platform = ?,
-                hltb_match_confidence = ?,
-                hltb_match_reviewed = 1,
-                hltb_id = COALESCE(?, hltb_id),
-                hltb_players = COALESCE(?, hltb_players)
-            WHERE id = ?
-        """, (pending_row.get('playtime'), pending_row.get('match_name'),
-              pending_row.get('match_platform'), confidence_frac,
-              pending_row.get('hltb_id'), pending_row.get('players'),
-              pending_row['game_id']))
+        # keep_old: queue_stored_suspects queues a saved match without its
+        # HLTB ID or player count, so applying that row must not erase them.
+        write_match(execute, pending_row['game_id'],
+                    playtime=pending_row.get('playtime'),
+                    match_name=pending_row.get('match_name'),
+                    match_platform=pending_row.get('match_platform'),
+                    confidence=pending_row.get('confidence'),
+                    hltb_id=pending_row.get('hltb_id'),
+                    players=pending_row.get('players'),
+                    reviewed=True, keep_old=('hltb_id', 'hltb_players'))
         _drop_listing_caches()
         execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_row['id'],))
 

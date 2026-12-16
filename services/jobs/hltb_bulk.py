@@ -22,6 +22,7 @@ import time
 from datetime import datetime, timezone
 
 from scraper import service_limits
+from services.hltb_service import match_platform_text, playtime_text, write_match
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -69,19 +70,6 @@ def classify_match(result, primary_title, confidence_threshold):
     if confidence < confidence_threshold:
         return 'queue_low_conf'
     return 'auto_apply'
-
-
-def _format_playtime_str(main_story, main_extra, completionist):
-    """Produce the 'Main: 6.5 hrs | Main+Extras: 8 hrs | 100%: 12 hrs' string."""
-    from scraper.hltb_lookup import format_playtime
-    parts = []
-    if main_story:
-        parts.append(f"Main: {format_playtime(main_story)}")
-    if main_extra:
-        parts.append(f"Main+Extras: {format_playtime(main_extra)}")
-    if completionist:
-        parts.append(f"100%: {format_playtime(completionist)}")
-    return ' | '.join(parts) if parts else None
 
 
 def _extract_alt_titles_list(alternate_titles_json):
@@ -315,38 +303,30 @@ class HLTBBulkLookupJob:
                                 self.no_match_count += 1
                             continue
 
-                        playtime_str = _format_playtime_str(
+                        playtime_str = playtime_text(
                             result.get('main_story'),
                             result.get('main_plus_sides'),
                             result.get('completionist'),
                         )
 
                         if decision == 'auto_apply':
-                            confidence_frac = (result.get('match_confidence', 0) or 0) / 100.0
-                            match_platform = result.get('match_platform')
-                            if isinstance(match_platform, (list, tuple)):
-                                match_platform = ', '.join(str(p) for p in match_platform) or None
-                            write_conn.execute("""
-                                UPDATE games SET
-                                    playtime_estimate = COALESCE(?, playtime_estimate),
-                                    hltb_match_name = ?,
-                                    hltb_match_platform = ?,
-                                    hltb_match_confidence = ?,
-                                    hltb_match_reviewed = 0,
-                                    hltb_id = COALESCE(?, hltb_id),
-                                    hltb_players = COALESCE(?, hltb_players)
-                                WHERE id = ? AND COALESCE(hltb_match_reviewed, 0) = 0
-                            """, (playtime_str, result.get('match_name'),
-                                  match_platform, confidence_frac,
-                                  result.get('game_id'), result.get('players'),
-                                  game['id']))
+                            # A re-lookup keeps what is stored where HLTB sent
+                            # nothing, and never overwrites a confirmed match.
+                            write_match(write_conn.execute, game['id'],
+                                        playtime=playtime_str,
+                                        match_name=result.get('match_name'),
+                                        match_platform=result.get('match_platform'),
+                                        confidence=result.get('match_confidence', 0) or 0,
+                                        hltb_id=result.get('game_id'),
+                                        players=result.get('players'),
+                                        reviewed=False,
+                                        keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'),
+                                        only_unreviewed=True)
                             with self._lock:
                                 self.auto_applied_count += 1
                         else:
                             reason = _QUEUE_REASONS[decision]
-                            match_platform = result.get('match_platform')
-                            if isinstance(match_platform, (list, tuple)):
-                                match_platform = ', '.join(str(p) for p in match_platform) or None
+                            match_platform = match_platform_text(result.get('match_platform'))
                             # Upsert: replace prior pending for this game if any.
                             write_conn.execute("""
                                 INSERT INTO hltb_pending_matches (

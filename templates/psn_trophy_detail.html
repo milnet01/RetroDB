@@ -799,7 +799,7 @@ const psnHltbCtx = {
         if (!linkedGameId) {
             return Promise.resolve({ success: false, error: 'No linked game' });
         }
-        const formattedPlaytime = `Main: ${pending.main_story} | Main+Extras: ${pending.main_extra} | 100%: ${pending.completionist}`;
+        const formattedPlaytime = formatHltbPlaytime(pending);
         return fetch(`/api/hltb-save/${linkedGameId}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

@@ -4685,7 +4685,7 @@ async function confirmHLTB() {
 
     try {
         // Build playtime string
-        const playtime = `Main: ${pendingHltbData.main_story} | Main+Extras: ${pendingHltbData.main_extra} | 100%: ${pendingHltbData.completionist}`;
+        const playtime = formatHltbPlaytime(pendingHltbData);
 
         // Save HLTB data to database
         const response = await fetch('/api/hltb-save/{{ game.id }}', {
