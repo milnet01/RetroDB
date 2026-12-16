@@ -45,6 +45,16 @@ def find_potential_parent_games(bonus_game_id, system_id):
     if not base_title:
         return []
 
+    return parent_candidates(base_title, system_id, bonus_game_id)
+
+
+def parent_candidates(base_title, system_id, exclude_id, limit=10, run=query):
+    """The main games in a system that a bonus disc with this base title may
+    belong to, best match first. The manual link list and the auto-link sweep
+    both use it, so they follow one set of matching rules.
+
+    `run` is how the SELECT runs: the sweep passes its own connection's
+    execute, so a disc it has just flagged is not offered as a parent."""
     # Strip edition suffixes to get core title for broader matching
     # "Call of Duty 3 Special Edition" -> "Call of Duty 3"
     # "Mortal Kombat - Armageddon Kollectors Edition" -> "Mortal Kombat - Armageddon"
@@ -62,10 +72,7 @@ def find_potential_parent_games(bonus_game_id, system_id):
     base_normalized = normalize_for_search(base_title)
     core_normalized = normalize_for_search(core_title)
 
-    # Escape special LIKE characters so %, _, \ in titles are matched literally
-    def escape_like(value):
-        return value.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-
+    # escape_like: so %, _, \ in titles are matched literally
     base_escaped = escape_like(base_title)
     core_escaped = escape_like(core_title)
     base_norm_escaped = escape_like(base_normalized)
@@ -78,7 +85,7 @@ def find_potential_parent_games(bonus_game_id, system_id):
     # spaces, then runs of spaces to one (PASS-59-548).
     norm = ("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(title, ':', ' '), '-', ' '), '–', ' '), "
             "'  ', ' '), '  ', ' ')")
-    potential_parents = query(f"""
+    rows = run(f"""
         SELECT id, title, boxart
         FROM games
         WHERE system_id = ?
@@ -105,14 +112,14 @@ def find_potential_parent_games(bonus_game_id, system_id):
             END,
             length(title) DESC,
             title
-        LIMIT 10
-    """, (system_id, bonus_game_id,
+        LIMIT ?
+    """, (system_id, exclude_id,
           f"{base_escaped}%", f"{core_escaped}%",
           f"{base_norm_escaped}%", f"{core_norm_escaped}%",
           base_title, core_title,
-          base_title, core_title, base_normalized, core_normalized))
+          base_title, core_title, base_normalized, core_normalized, limit))
 
-    return [dict(row) for row in potential_parents]
+    return [dict(row) for row in rows]
 
 
 def auto_detect_bonus_discs(system_id=None):
@@ -411,25 +418,14 @@ def api_auto_link_bonus_discs():
         for game in result['games']:
             # Try to find and link parent
             if game['base_title']:
-                # Escape LIKE wildcards so a base_title containing % or _ matches
-                # literally instead of over-matching unrelated titles.
-                base_like = escape_like(game['base_title'])
-                # Look for exact or close title match
-                parent = conn.execute("""
-                    SELECT id FROM games
-                    WHERE system_id = ?
-                      AND id != ?
-                      AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
-                      AND (title = ? OR title LIKE ? ESCAPE '\\')
-                    ORDER BY
-                        CASE WHEN title = ? THEN 0 ELSE 1 END
-                    LIMIT 1
-                """, (game['system_id'], game['id'], game['base_title'],
-                      f"{base_like}%", game['base_title'])).fetchone()
-
-                if parent:
+                # The same matching the manual link list uses, run on this
+                # transaction so the discs flagged above are not parents.
+                parents = parent_candidates(
+                    game['base_title'], game['system_id'], game['id'], limit=1,
+                    run=lambda sql, params: conn.execute(sql, params).fetchall())
+                if parents:
                     conn.execute("UPDATE games SET parent_game_id = ? WHERE id = ?",
-                                 (parent['id'], game['id']))
+                                 (parents[0]['id'], game['id']))
                     linked_count += 1
 
     return success(

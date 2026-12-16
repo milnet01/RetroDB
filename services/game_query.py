@@ -332,8 +332,7 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
 
     if params.get('search'):
         conditions.append("(g.title LIKE ? ESCAPE '\\' OR COALESCE(g.sort_title, '') LIKE ? ESCAPE '\\')")
-        escaped = params['search'].replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-        search_val = f"%{escaped}%"
+        search_val = f"%{escape_like(params['search'])}%"
         values.extend([search_val] * 2)
 
     if params.get('letter'):

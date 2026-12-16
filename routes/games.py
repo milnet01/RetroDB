@@ -988,7 +988,7 @@ def api_game_detail(game_id):
         return error(_('Game not found'), 404)
 
     bonus_count = query(
-        "SELECT COUNT(*) as cnt FROM games WHERE parent_game_id = ?",
+        "SELECT COUNT(*) as cnt FROM games WHERE parent_game_id = ? AND is_bonus_disc = 1",
         (game_id,), one=True
     )['cnt']
 

@@ -160,14 +160,14 @@ def test_bonus_sweep_is_atomic(db, admin_test_client, monkeypatch):
 
     def _fail_second(value):
         calls.append(value)
-        if len(calls) == 2:
+        if value.startswith('Bar'):     # the second disc's parent search
             raise RuntimeError('interrupted')
         return value
 
     monkeypatch.setattr(bonus, 'escape_like', _fail_second)
     client, csrf = admin_test_client()
     client.post(f'/api/bonus-discs/auto-link?system_id={db.sid}', headers={'X-CSRF-Token': csrf})
-    assert len(calls) == 2
+    assert any(c.startswith('Bar') for c in calls)
     assert [_row(db, i)['is_bonus_disc'] for i in ids] == [0, 0]
 
 
