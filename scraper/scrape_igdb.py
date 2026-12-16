@@ -1,10 +1,14 @@
 # =============================================================================
 # IGDB SCRAPER
 # =============================================================================
-# Fallback scraper for game metadata when TheGamesDB fails
+# IGDB search and detail lookups. IGDB is a secondary source (gap-fill after the
+# primary scraper) and can also be the primary source: hybrid_scraper's
+# apply_hybrid_metadata uses it when the user picks IGDB. A change here
+# therefore reaches both paths.
 # =============================================================================
 
 import os
+import re
 import logging
 import threading
 import sys
@@ -406,7 +410,6 @@ def _clean_search_title(title):
     """A title as the IGDB search sees it. A result's name goes through the
     same cleaning before the two are compared, so "Kirby's" equals "Kirbys"
     (PASS-59-414 PF03a#5)."""
-    import re
     search_title = title
     
     # Remove/replace all apostrophe variants (ASCII and Unicode curly quotes)
@@ -431,6 +434,146 @@ def _clean_search_title(title):
     return search_title
 
 
+# The remaster retry (below) judges how well the first results match with its
+# own loose check, not match_scorer: it only asks "was the title found at all?".
+# Tuning match_scorer does not change when the retry fires; change these.
+_RETRY_EXACT_SCORE = 300   # same words in the same order
+_RETRY_WORDS_SCORE = 250   # all the searched words are in the result's name
+_RETRY_BELOW_SCORE = 200   # a best score under this triggers the retry
+
+
+def _loose_title_key(cleaned_title):
+    """A cleaned title with punctuation folded to spaces and roman numerals
+    normalised, for the loose comparison in _best_loose_title_score. The
+    caller passes a title already through _clean_search_title, which has
+    dropped the apostrophes."""
+    from scraper.base_scraper import normalize_roman_numerals
+    return normalize_roman_numerals(
+        re.sub(r'\s+', ' ', re.sub(r'[:\-\u2013\u2014/]', ' ', cleaned_title.lower())).strip()
+    )
+
+
+def _best_loose_title_score(search_title, results):
+    """The best of _RETRY_EXACT_SCORE / _RETRY_WORDS_SCORE / 0 over results."""
+    search_key = _loose_title_key(search_title)
+    s_words = set(search_key.split())
+    best = 0
+    for r in results:
+        r_key = _loose_title_key(_clean_search_title(r.get('name', '')))
+        if r_key == search_key:
+            return _RETRY_EXACT_SCORE
+        r_words = set(r_key.split())
+        if s_words <= r_words or r_words == s_words:
+            best = max(best, _RETRY_WORDS_SCORE)
+    return best
+
+
+def _add_without_version_filter(results, search_title, platform_id, limit, token):
+    """Searches again without the version_parent filter and appends any game
+    not already in results (in place). version_parent = null excludes remasters
+    on IGDB, which are filed as versions of the original."""
+    vp_where = f'platforms = ({platform_id})' if platform_id else ''
+    vp_body = f"""
+    search "{search_title}";
+    fields {_SEARCH_FIELDS};
+    {"where " + vp_where + ";" if vp_where else ""}
+    limit {limit};
+    """
+    vp_results = igdb_request("games", vp_body, token)
+    if not vp_results:
+        return
+    existing_ids = {r.get('id') for r in results}
+    added = 0
+    for vr in vp_results:
+        if vr.get('id') not in existing_ids:
+            results.append(vr)
+            added += 1
+    if added:
+        logger.info(f"IGDB remaster fallback: added {added} additional result(s)")
+
+
+# IGDB region codes
+_REGION_NAMES = {
+    1: 'Europe', 2: 'USA', 3: 'Australia', 4: 'New Zealand',
+    5: 'Japan', 6: 'China', 7: 'Asia', 8: 'World'
+}
+
+
+def _format_search_result(game, platform_id):
+    """One IGDB game as the search result the UI lists: region from the release
+    dates (USA, then World, else the first), whether it is on the searched
+    platform, and its alternate titles."""
+    # Try to get region from release dates
+    region = None
+    release_dates = game.get('release_dates', [])
+    if release_dates:
+        # Prefer USA or World region
+        for rd in release_dates:
+            r = rd.get('region')
+            if r == 2:  # USA
+                region = 'USA'
+                break
+            elif r == 8:  # World
+                region = 'World'
+                break
+        if not region and release_dates:
+            region = _REGION_NAMES.get(release_dates[0].get('region'))
+
+    # Check if platform matches the searched platform
+    platform_match = False
+    matched_platform_name = None
+    platforms_list = game.get('platforms', [])
+
+    logger.info(f"IGDB platform check for '{game.get('name', '')}': platform_id={platform_id} (type={type(platform_id).__name__}), platforms_list={platforms_list}")
+
+    if platform_id and platforms_list:
+        # Convert platform_id to int for comparison
+        search_platform_id = int(platform_id) if platform_id else None
+
+        for plat in platforms_list:
+            plat_id = plat.get('id') if isinstance(plat, dict) else plat
+            # Convert to int for consistent comparison
+            try:
+                plat_id_int = int(plat_id) if plat_id is not None else None
+            except (ValueError, TypeError):
+                plat_id_int = None
+
+            logger.info(f"  Checking: plat_id={plat_id_int}, search_platform_id={search_platform_id}")
+
+            if plat_id_int is not None and plat_id_int == search_platform_id:
+                platform_match = True
+                matched_platform_name = plat.get('name', '') if isinstance(plat, dict) else None
+                logger.info(f"  MATCH FOUND! matched_platform={matched_platform_name}")
+                break
+
+    if not platform_match:
+        logger.info(f"  No platform match for '{game.get('name', '')}'")
+
+    # Alternate names — {name, comment} pairs where comment is usually
+    # a region hint like "Japanese title" or "JP". Surface for UI preview.
+    alt_titles = []
+    for alt in game.get('alternative_names') or []:
+        alt_name = alt.get('name', '').strip() if isinstance(alt, dict) else ''
+        if alt_name:
+            alt_titles.append({
+                'title': alt_name,
+                'region': (alt.get('comment') or '').strip() or None,
+            })
+
+    return {
+        'id': str(game.get('id')),
+        'name': game.get('name', ''),
+        'first_release_date': game.get('first_release_date'),
+        'platforms': platforms_list,
+        'summary': game.get('summary', ''),
+        'region': region,
+        'source': 'igdb',
+        'platform_match': platform_match,
+        'matched_platform': matched_platform_name,
+        'alternate_titles': alt_titles,
+    }
+
+
 @retry_without_accents
 def search_games(title, system_name=None, limit=10):
     """Search games on IGDB using proper search endpoint"""
@@ -438,7 +581,6 @@ def search_games(title, system_name=None, limit=10):
         token = igdb_auth()
         
         search_title = _clean_search_title(title)
-        import re
         
         # Get platform ID if available. A system IGDB does not list is not
         # searched: games from other platforms would match instead.
@@ -467,51 +609,14 @@ def search_games(title, system_name=None, limit=10):
         logger.debug(f"IGDB query: {body}")
         results = igdb_request("games", body, token)
 
-        # Remaster/remake fallback: version_parent = null excludes remasters
-        # on IGDB (they're marked as versions of the original).  If the best
-        # title match so far is poor, retry WITHOUT the version_parent filter
-        # so titles like "Alan Wake Remastered" can be found.
+        # Remaster/remake fallback: if the best title match so far is poor, search
+        # again without the version_parent filter, so titles like
+        # "Alan Wake Remastered" can be found.
         if results:
-            from scraper.base_scraper import normalize_roman_numerals
-            _search_norm = normalize_roman_numerals(
-                re.sub(r'\s+', ' ', re.sub(r'[:\-\u2013\u2014/]', ' ', search_title.lower())).strip()
-            )
-            best_title_score = 0
-            for r in results:
-                r_name = _clean_search_title(r.get('name', ''))
-                r_norm = normalize_roman_numerals(
-                    re.sub(r'\s+', ' ', re.sub(r'[:\-\u2013\u2014/]', ' ', r_name.lower())).strip()
-                )
-                if r_norm == _search_norm:
-                    best_title_score = 300
-                    break
-                r_words = set(r_norm.split())
-                s_words = set(_search_norm.split())
-                if s_words <= r_words or r_words == s_words:
-                    best_title_score = max(best_title_score, 250)
-
-            if best_title_score < 200:
+            best_title_score = _best_loose_title_score(search_title, results)
+            if best_title_score < _RETRY_BELOW_SCORE:
                 logger.info(f"IGDB: best title score {best_title_score} is low — retrying without version_parent filter (remaster fallback)")
-                vp_where = ''
-                if platform_id:
-                    vp_where = f'platforms = ({platform_id})'
-                vp_body = f"""
-                search "{search_title}";
-                fields {_SEARCH_FIELDS};
-                {"where " + vp_where + ";" if vp_where else ""}
-                limit {limit};
-                """
-                vp_results = igdb_request("games", vp_body, token)
-                if vp_results:
-                    # Merge: add any new games not already in results
-                    existing_ids = {r.get('id') for r in results}
-                    added = 0
-                    for vr in vp_results:
-                        if vr.get('id') not in existing_ids:
-                            results.append(vr)
-                            added += 1
-                    if added:
-                        logger.info(f"IGDB remaster fallback: added {added} additional result(s)")
+                _add_without_version_filter(results, search_title, platform_id, limit, token)
 
         # If still no results, try alternative search strategies
         if not results:
@@ -540,85 +645,7 @@ def search_games(title, system_name=None, limit=10):
 
         results = [g for g in results if not _is_someone_elses_add_on(g, title)]
 
-        # IGDB region codes
-        region_map = {
-            1: 'Europe', 2: 'USA', 3: 'Australia', 4: 'New Zealand',
-            5: 'Japan', 6: 'China', 7: 'Asia', 8: 'World'
-        }
-        
-        # Format results
-        formatted = []
-        for game in results:
-            # Try to get region from release dates
-            region = None
-            release_dates = game.get('release_dates', [])
-            if release_dates:
-                # Prefer USA or World region
-                for rd in release_dates:
-                    r = rd.get('region')
-                    if r == 2:  # USA
-                        region = 'USA'
-                        break
-                    elif r == 8:  # World
-                        region = 'World'
-                        break
-                if not region and release_dates:
-                    region = region_map.get(release_dates[0].get('region'))
-            
-            # Check if platform matches the searched platform
-            platform_match = False
-            matched_platform_name = None
-            platforms_list = game.get('platforms', [])
-            
-            logger.info(f"IGDB platform check for '{game.get('name', '')}': platform_id={platform_id} (type={type(platform_id).__name__}), platforms_list={platforms_list}")
-            
-            if platform_id and platforms_list:
-                # Convert platform_id to int for comparison
-                search_platform_id = int(platform_id) if platform_id else None
-                
-                for plat in platforms_list:
-                    plat_id = plat.get('id') if isinstance(plat, dict) else plat
-                    # Convert to int for consistent comparison
-                    try:
-                        plat_id_int = int(plat_id) if plat_id is not None else None
-                    except (ValueError, TypeError):
-                        plat_id_int = None
-                    
-                    logger.info(f"  Checking: plat_id={plat_id_int}, search_platform_id={search_platform_id}")
-                    
-                    if plat_id_int is not None and plat_id_int == search_platform_id:
-                        platform_match = True
-                        matched_platform_name = plat.get('name', '') if isinstance(plat, dict) else None
-                        logger.info(f"  MATCH FOUND! matched_platform={matched_platform_name}")
-                        break
-            
-            if not platform_match:
-                logger.info(f"  No platform match for '{game.get('name', '')}'")
-            
-            # Alternate names — {name, comment} pairs where comment is usually
-            # a region hint like "Japanese title" or "JP". Surface for UI preview.
-            alt_titles = []
-            for alt in game.get('alternative_names') or []:
-                alt_name = alt.get('name', '').strip() if isinstance(alt, dict) else ''
-                if alt_name:
-                    alt_titles.append({
-                        'title': alt_name,
-                        'region': (alt.get('comment') or '').strip() or None,
-                    })
-
-            formatted.append({
-                'id': str(game.get('id')),
-                'name': game.get('name', ''),
-                'first_release_date': game.get('first_release_date'),
-                'platforms': platforms_list,
-                'summary': game.get('summary', ''),
-                'region': region,
-                'source': 'igdb',
-                'platform_match': platform_match,
-                'matched_platform': matched_platform_name,
-                'alternate_titles': alt_titles,
-            })
-        
+        formatted = [_format_search_result(game, platform_id) for game in results]
         logger.info(f"IGDB found {len(formatted)} results")
         return formatted
 
