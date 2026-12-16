@@ -204,7 +204,7 @@ const AllGamesController = (function() {
             filters.system = cfg.systemId;
         }
 
-        // Init shared controllers from game-list.js
+        // Init the shared controllers defined in game-list.js
         FanartController.init();
         BackToTopController.init();
 
@@ -478,9 +478,15 @@ const AllGamesController = (function() {
     }
 
     // Masonry state
+    // Rows a card takes when its height cannot be measured (a hidden card
+    // reads 0): a typical card, 280px plus the 16px gap. Revisit it if the
+    // card height in the CSS changes.
+    const MASONRY_FALLBACK_SPAN = 296;
     let masonryColumnEnds = [];
     let masonryItemCount = 0;
-    let _imageRelayoutTimer = null;
+    // Debounces the re-layout after a card changes height (not after an
+    // image loads: see the note below).
+    let _cardRelayoutTimer = null;
     let _filterBarResizeObserver = null;
 
     // A card can grow after it is placed: its rating icons get their size
@@ -501,8 +507,8 @@ const AllGamesController = (function() {
                 }
             });
             if (_resizedCards.size === 0) return;
-            clearTimeout(_imageRelayoutTimer);
-            _imageRelayoutTimer = setTimeout(() => {
+            clearTimeout(_cardRelayoutTimer);
+            _cardRelayoutTimer = setTimeout(() => {
                 const cards = Array.from(_resizedCards);
                 _resizedCards.clear();
                 if (!cards.every(shiftColumnBelow)) window.relayoutMasonry();
@@ -524,7 +530,7 @@ const AllGamesController = (function() {
         const h = Math.ceil(card.getBoundingClientRect().height);
         const start = Number(wrapper.style.gridRowStart);
         const end = Number(wrapper.style.gridRowEnd);
-        const delta = (h > 0 ? h + gap : 296) - (end - start);
+        const delta = (h > 0 ? h + gap : MASONRY_FALLBACK_SPAN) - (end - start);
         card.dataset.masonryHeight = String(h);
         if (delta === 0) return true;
         const wrappers = Array.from(grid.querySelectorAll('.game-card-wrapper'));
@@ -594,7 +600,7 @@ const AllGamesController = (function() {
         items.forEach((wrapper, i) => {
             const h = heights[i];
             if (h === null) return;
-            const span = h > 0 ? Math.ceil(h) + gap : 296;
+            const span = h > 0 ? Math.ceil(h) + gap : MASONRY_FALLBACK_SPAN;
             const card = wrapper.querySelector('.game-card-new');
             card.dataset.masonryHeight = String(Math.ceil(h));
             if (_cardResizeObserver) _cardResizeObserver.observe(card);
@@ -739,7 +745,9 @@ const AllGamesController = (function() {
             metaHtml += `<div class="meta-item"><span class="meta-label">${esc(t('Year'))}</span><span class="meta-value">${esc(game.release_date.substring(0, 4))}</span></div>`;
         }
 
-        // Rating badges — age ratings first so they group on their own row
+        // Badge row under the title: age ratings first (they group on their
+        // own row), then completion status, critic and user score, RPCS3
+        // compatibility, achievements and trophies.
         let ratingBadges = '';
         // Age rating badges — admin sees all, users see preferred only
         if (window.IS_ADMIN) {
@@ -882,6 +890,9 @@ const AllGamesController = (function() {
     // =========================================================================
 
     // A value is included or excluded, never both: that matches no game.
+    // The String() comparison is not redundant: for a single-value type the
+    // stored value and the clicked one can differ in type (1 and '1'), so the
+    // strict !== above keeps it and the filter would sit in both lists.
     function dropFromOther(store, type, value) {
         if (!(type in store)) return;
         const left = asList(store[type]).filter(v => v !== value);
@@ -1464,8 +1475,11 @@ const AllGamesController = (function() {
         updateSelectedCount();
     }
 
-    async function selectAllVisible() {
-        // Use the /api/games/ids endpoint to get ALL IDs matching current filters
+    // Selects every game matching the current filters, not only the cards
+    // loaded so far. It is named for the whole match because a destructive
+    // bulk action may follow.
+    async function selectAllMatching() {
+        // /api/games/ids returns ALL IDs matching current filters
         // (not just the ones loaded in the DOM via infinite scroll)
         try {
             const params = filterParams();
@@ -1688,7 +1702,8 @@ const AllGamesController = (function() {
     // GLOBAL EXPORTS (for onclick handlers in HTML)
     // =========================================================================
 
-    // Override globals from game-list.js for this page
+    // The names the templates call. filterGames is also defined in main.js;
+    // this page replaces that one.
     window.filterGames = () => resetAndFetch();
     window.openFilterModal = (type) => openFilterModal(type);
     window.closeFilterModal = () => closeFilterModal();
@@ -1711,7 +1726,7 @@ const AllGamesController = (function() {
 
     window.toggleBulkMode = () => toggleBulkMode();
     window.exitBulkMode = () => { if (bulkMode) toggleBulkMode(); };
-    window.selectAllVisible = () => selectAllVisible();
+    window.selectAllMatching = () => selectAllMatching();
     window.selectAllUnscraped = () => selectAllUnscraped();
     window.toggleGameSelection = (id) => toggleGameSelection(id);
     window.startBulkScrape = () => startBulkScrape();
@@ -1744,7 +1759,7 @@ const AllGamesController = (function() {
         if (currentFetchController) { currentFetchController.abort(); currentFetchController = null; }
         clearTimeout(searchTimeout);
         clearTimeout(scrollSaveTimer);
-        clearTimeout(_imageRelayoutTimer);
+        clearTimeout(_cardRelayoutTimer);
         if (_cardResizeObserver) _cardResizeObserver.disconnect();
         window.removeEventListener('scroll', _onScrollSave);
         clearTimeout(_resizeRelayoutTimer);
@@ -1783,7 +1798,6 @@ const AllGamesController = (function() {
      * @param {number|number[]} gameIds - Single game ID or array of IDs
      */
     async function refreshCards(gameIds) {
-        if (!cfg) return; // Controller not initialized
         const ids = Array.isArray(gameIds) ? gameIds : [gameIds];
         if (ids.length === 0) return;
 

@@ -1,14 +1,9 @@
 /**
- * RetroDB Filtering & Sorting Module
- * Shared filtering functionality for games lists
- * Version: 2.0.0
+ * RetroDB A-Z jump navigation
+ * AlphabetNav: A-Z quick navigation (used by achievements, trophies, etc.)
  *
- * Features:
- * - AlphabetNav: A-Z quick navigation (used by achievements, trophies, etc.)
- *
- * Note: FilterController, SortController, and BulkSelectionController were
- * removed in v2.0.0 — they were unused dead code superseded by
- * AllGamesController (all-games-controller.js) for game list pages.
+ * The Library's filters and sorting live in AllGamesController
+ * (all-games-controller.js).
  */
 
 window.RetroDB = window.RetroDB || {};

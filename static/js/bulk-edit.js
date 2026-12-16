@@ -132,14 +132,10 @@ const BulkEditController = (function() {
      * @returns {Object} - Object mapping field names to 'append' or 'replace'
      */
     function collectAppendModes() {
-        // Every rendered .bulk-append-toggle IS an appendable field -- the
-        // modal only emits the toggle for those -- and routes/games.py
-        // re-validates each one against its own appendable_fields list before
-        // acting. A second copy of that list here bought nothing and silently
-        // drifted: it was missing 'perspective' and 'dimension', so ticking
-        // Append on either dropped the mode, the server fell through to its
-        // replace branch, and the control did the exact opposite of its label
-        // on a bulk path with no undo. Read the DOM, let the server decide.
+        // Every rendered .bulk-append-toggle is an appendable field (the modal
+        // only emits the toggle for those), and routes/games.py re-checks each
+        // against its own appendable_fields. Keep no field list here: read the
+        // DOM and let the server decide.
         const modes = {};
         document.querySelectorAll('.bulk-append-toggle').forEach(toggle => {
             const field = toggle.dataset.field;

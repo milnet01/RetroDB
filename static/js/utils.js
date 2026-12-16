@@ -292,12 +292,12 @@ function _withTimeout(opts) {
     const ac = new AbortController();
     // A timeout aborts with its own reason, so it still logs (see
     // _logApiError) while a caller's or page-unload abort does not.
-    const t = setTimeout(
+    const timeoutId = setTimeout(
         () => ac.abort(new DOMException('API request timed out', 'TimeoutError')),
         _API_DEFAULT_TIMEOUT_MS);
     return {
         opts: Object.assign({}, opts, { signal: ac.signal }),
-        cleanup: () => clearTimeout(t),
+        cleanup: () => clearTimeout(timeoutId),
     };
 }
 
@@ -909,7 +909,7 @@ const DateUtils = {
 };
 
 // =============================================================================
-// STICKY SCROLL UTILITIES
+// SCROLL MOTION
 /**
  * The `behavior` for a script's scroll: 'smooth', or 'auto' (instant) when the
  * user asks for reduced motion. The CSS reduced-motion rule cannot stop a
@@ -920,6 +920,7 @@ function scrollMotion() {
 }
 
 // =============================================================================
+// STICKY SCROLL UTILITIES
 // Universal scroll offset calculation for pages with sticky nav/tab bars.
 // Mark any sticky navigation element with the `data-sticky-nav` attribute.
 // StickyScroll automatically sums the heights of all stacked sticky headers
@@ -1122,8 +1123,8 @@ const ModalFocusTrap = {
                 return;
             }
             // Pass 36.8 — centralize arrow-key navigation for image/screenshot
-            // lightboxes. Only fires when focus is inside an <input>/<textarea>
-            // is not in play (caret-left in a text field must still work).
+            // lightboxes. It fires only when focus is outside a text field,
+            // so the caret keys still work while typing.
             if (e.key === 'ArrowLeft' && onArrowLeft && !_isTypingTarget(e.target)) {
                 e.preventDefault();
                 onArrowLeft();

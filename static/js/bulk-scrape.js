@@ -23,7 +23,7 @@ function _leaveBulkMode() {
 }
 
 const BulkScrapeController = {
-    pollingInterval: null,  // Flag: true when registered with toast controller's shared poller
+    isPollRegistered: false,  // true while registered with the toast controller's shared poller (not a timer id)
     
     /**
      * Initialize bulk scrape UI elements
@@ -280,13 +280,13 @@ const BulkScrapeController = {
      * Start polling for status updates
      */
     startPolling() {
-        if (!this.pollingInterval) {
+        if (!this.isPollRegistered) {
             // Register with the toast controller as the single shared poller
             // Both the modal and toast receive data from the same fetch
             if (typeof UnifiedToastController !== 'undefined') {
                 UnifiedToastController.registerPollCallback('bulk-scrape', (data) => this.handlePollData(data));
             }
-            this.pollingInterval = true;  // Flag that we're registered
+            this.isPollRegistered = true;
         }
     },
 
@@ -294,8 +294,8 @@ const BulkScrapeController = {
      * Stop receiving poll updates
      */
     stopPolling() {
-        if (this.pollingInterval) {
-            this.pollingInterval = null;
+        if (this.isPollRegistered) {
+            this.isPollRegistered = false;
             if (typeof UnifiedToastController !== 'undefined') {
                 UnifiedToastController.unregisterPollCallback('bulk-scrape');
             }
@@ -425,7 +425,7 @@ const BulkScrapeController = {
         }
         
         // Note: We do NOT start modal polling here just because a job is running.
-        // The toast poller in base.html handles background updates.
+        // The UnifiedToastController poller handles background updates.
         // Modal polling only starts when the modal is explicitly opened.
     }
 };
@@ -441,8 +441,8 @@ window.BulkScrapeController = BulkScrapeController;
 // GLOBAL FUNCTION WRAPPERS (backward compatibility)
 // ============================================
 // These maintain backward compatibility with onclick handlers in HTML
-// Note: startBulkScrape() must be defined by each page (games.html, all_games.html)
-// because it needs access to page-specific variables like selectedGames and systemId
+// Note: startBulkScrape() is defined by AllGamesController (all-games-controller.js),
+// which holds the page state it needs, like selectedGames and systemId
 
 window.toggleBulkPause = function() {
     BulkScrapeController.togglePause();
