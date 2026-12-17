@@ -1045,6 +1045,16 @@ function _isTypingTarget(target) {
     return false;
 }
 
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    const scope = document.querySelector('.settings-tab-panel.active') || document;
+    scope.querySelectorAll('.subnav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + sectionId);
+    });
+    StickyScroll.to(section);
+}
+
 let _focusOutsideModal = null;
 document.addEventListener('focusin', (e) => {
     if (e.target instanceof Element && !e.target.closest('[data-focus-trap]')) {
@@ -1283,6 +1293,7 @@ window.DOM = DOM;
 window.DateUtils = DateUtils;
 window.StickyScroll = StickyScroll;
 window.scrollMotion = scrollMotion;
+window.scrollToSection = scrollToSection;
 window.ModalFocusTrap = ModalFocusTrap;
 
 })();
