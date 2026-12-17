@@ -19,6 +19,8 @@ const shared = {
   BulkScrapeOutcomes: "readonly",
   // static/js/bulk-scrape.js
   BulkScrapeController: "readonly",
+  // static/js/filters.js
+  AlphabetNav: "readonly",
   // static/js/game-list.js
   BackToTopController: "readonly",
   FanartController: "readonly",

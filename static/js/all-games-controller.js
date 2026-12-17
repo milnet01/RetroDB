@@ -379,6 +379,9 @@ const AllGamesController = (function() {
         document.getElementById('gamesEmptyClear').style.display = filtered ? '' : 'none';
     }
 
+    // The PSN trophy list (templates/psn_trophies.html) has a twin of this
+    // loader, the search box, the infinite scroll and the letter jump; fix a
+    // shared bug in both.
     async function fetchGames(page, append) {
         // For infinite scroll (append), skip if already loading to prevent duplicate pages
         if (append && isLoading) return;

@@ -138,7 +138,11 @@ def test_pages_build_the_playtime_text_through_the_one_helper():
     for rel in ('static/js/game-modals.js', 'templates/game_detail.html',
                 'templates/psn_trophy_detail.html'):
         assert 'Main+Extras: $' not in _read(rel), rel
+    # The PSN page saves through HLTBManager's own save, which uses the helper.
+    for rel in ('static/js/game-modals.js', 'templates/game_detail.html'):
         assert 'formatHltbPlaytime(' in _read(rel), rel
+    assert 'bindPanel(' in _read('templates/psn_trophy_detail.html')
+    assert 'customSave' not in _read('templates/psn_trophy_detail.html')
     assert 'RetroDB.formatHltbPlaytime = formatHltbPlaytime;' in _read('static/js/utils.js')
     # The bundle wraps utils.js in a function, and the pages call the bare
     # name, so it must be exported on window too (missed until a browser walk).

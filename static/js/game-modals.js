@@ -986,6 +986,42 @@ const HLTBManager = {
             })
             .catch(() => showNotification(t('Error clearing HLTB data'), 'error'));
         });
+    },
+
+    /**
+     * Wire the playtime box of an achievement or trophy game page (markup:
+     * templates/_macros/game_page.html). Builds the page's context and defines
+     * the four handlers the box's buttons call: <prefix>LookupHLTB,
+     * <prefix>ConfirmHLTB, <prefix>CancelHLTB and <prefix>ClearHLTB.
+     * @param {string} prefix - Names the handlers; also the context's name
+     * @param {number} gameId - The library game the playtime belongs to
+     * @param {string} systemFolder - The game's console folder
+     * @returns {Object} The context
+     */
+    bindPanel(prefix, gameId, systemFolder) {
+        const ctx = {
+            name: prefix,
+            gameId: gameId,
+            systemFolder: systemFolder,
+            searchInputId: 'hltbSearchQuery',
+            lookupBtnId: 'hltbLookupBtn',
+            pendingDivId: 'hltbPending',
+            savedDivId: 'hltbSaved',
+            matchHeaderId: 'hltbMatchHeader',
+            mainTimeId: 'hltbPendingMain',
+            extrasTimeId: 'hltbPendingExtra',
+            completeTimeId: 'hltbPendingComplete',
+            clearFnName: prefix + 'ClearHLTB',
+            get hasSavedData() {
+                const savedDiv = document.getElementById('hltbSaved');
+                return savedDiv && savedDiv.style.display !== 'none';
+            }
+        };
+        window[prefix + 'LookupHLTB'] = () => HLTBManager.lookup(ctx);
+        window[prefix + 'ConfirmHLTB'] = () => HLTBManager.save(ctx);
+        window[prefix + 'CancelHLTB'] = () => HLTBManager.cancel(ctx);
+        window[prefix + 'ClearHLTB'] = () => HLTBManager.clear(ctx);
+        return ctx;
     }
 };
 

@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
+{% from "_macros/game_page.html" import key_details, hltb_search, hltb_pending, hltb_clear with context %}
 {% set needs_games_bundle = true %}
 {# Link, unlink and HLTB need the edit permission (PASS-59-286) #}
 {% set _can_edit = has_permission('edit') %}
@@ -8,6 +9,38 @@
 {% block title %}{{ psn_game.title }} Trophies - RetroDB{% endblock %}
 
 {% block content %}
+{% macro trophy_item(trophy, unlocked) %}
+{% set _metal = trophy.trophy_type|trophy_type_name %}
+{% set _metal_img = url_for('static', filename='images/trophies/' + _metal + '.png') %}
+<div class="trophy-item {{ 'unlocked' if unlocked else 'locked' }}">
+    <div class="trophy-item-icon">
+        <img src="{{ url_for('static', filename='images/trophies/' + psn_game.npwr_id + '/TROP' + '%03d'|format(trophy.trophy_id) + '.PNG') }}"
+             alt="{{ trophy.name }}"
+             class="psn-trophy-icon"
+             data-on-error-fallback-src="{{ trophy.icon_url or '' }}"
+             data-on-error-final-src="{{ _metal_img }}">
+        <img src="{{ _metal_img }}"
+             class="trophy-type-badge"
+             alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
+             data-on-error="hide">
+    </div>
+    <div class="trophy-item-info">
+        <div class="trophy-item-name">{{ trophy.name }}</div>
+        <div class="trophy-item-desc">{{ trophy.description or _('No description') }}</div>
+        <div class="trophy-item-meta">
+            <span class="trophy-type-label {{ trophy.trophy_type|lower }}">
+                {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
+            </span>
+            {% if trophy.rarity %}
+            <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
+            {% endif %}
+            {% if unlocked and trophy.earned_date %}
+            <span class="trophy-timestamp">🕐 {{ trophy.earned_date|tz('short') }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}
 <div class="page-box detail-page">
 <!-- Fanart Background -->
 {% if game and game.fanart %}
@@ -24,10 +57,12 @@
 <div class="game-page-header">
     <h1 class="game-page-title">{{ psn_game.title }}</h1>
     <div class="header-buttons">
+        {% if _can_edit %}
         <button type="button" class="btn btn-secondary" data-on-click="refreshTrophies" id="refreshBtn">
             <span class="btn-icon">🔄</span>
             {{ _('Refresh') }}
         </button>
+        {% endif %}
         {% if game %}
         <a href="{{ url_for('games.game_detail', game_id=game.id) }}?from=trophies" class="btn btn-secondary">
             <span class="btn-icon">🎮</span>
@@ -77,34 +112,7 @@
             </div>
 
             <!-- Key Details -->
-            {% if game %}
-            <div class="key-details">
-                {% if game.publisher %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Publisher') }}</span>
-                    <span class="kd-value">{{ game.publisher }}</span>
-                </div>
-                {% endif %}
-                {% if game.developer %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Developer') }}</span>
-                    <span class="kd-value">{{ game.developer }}</span>
-                </div>
-                {% endif %}
-                {% if game.genre %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Genre') }}</span>
-                    <span class="kd-value">{{ game.genre }}</span>
-                </div>
-                {% endif %}
-                {% if game.franchise %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Franchise') }}</span>
-                    <span class="kd-value">{{ game.franchise }}</span>
-                </div>
-                {% endif %}
-            </div>
-            {% endif %}
+            {{ key_details(game, true, _('Franchise')) }}
         </div>
     </div>
 
@@ -153,38 +161,8 @@
                 {% if game %}
                 <!-- Linked game exists - HLTB is synced with RetroDB game -->
                 {% if _can_edit %}
-                <input type="text"
-                       id="hltbSearchQuery"
-                       class="hltb-search-input"
-                       value="{{ psn_game.title }}"
-                       placeholder="{{ _('Search game title...') }}">
-
-                <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="lookupHLTB">
-                    🔍 {{ _('Lookup HLTB') }}
-                </button>
-
-                <!-- Pending results (shown before confirmation) -->
-                <div id="hltbPending" style="display: none;">
-                    <div class="hltb-match-header" id="hltbMatchHeader"></div>
-                    <div class="hltb-results">
-                        <div class="hltb-time-row">
-                            <span class="hltb-label">{{ _('Main Story') }}</span>
-                            <span class="hltb-value" id="hltbPendingMain">--</span>
-                        </div>
-                        <div class="hltb-time-row">
-                            <span class="hltb-label">{{ _('Main + Extras') }}</span>
-                            <span class="hltb-value" id="hltbPendingExtra">--</span>
-                        </div>
-                        <div class="hltb-time-row">
-                            <span class="hltb-label">{{ _('Completionist') }}</span>
-                            <span class="hltb-value" id="hltbPendingComplete">--</span>
-                        </div>
-                    </div>
-                    <div class="hltb-actions" style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
-                        <button type="button" class="btn btn-sm btn-primary" data-on-click="confirmHLTB">✓ {{ _('Save') }}</button>
-                        <button type="button" class="btn btn-sm btn-secondary" data-on-click="cancelHLTB">✕ {{ _('Cancel') }}</button>
-                    </div>
-                </div>
+                {{ hltb_search('psn', psn_game.title) }}
+                {{ hltb_pending('psn') }}
                 {% endif %}
 
                 <!-- Saved results -->
@@ -215,9 +193,7 @@
                         </div>
                     </div>
                     {% if _can_edit %}
-                    <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                        <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">✕ {{ _('Clear') }}</button>
-                    </div>
+                    {{ hltb_clear('psn') }}
                     {% endif %}
                 </div>
 
@@ -360,67 +336,8 @@
                         </div>
                         {% endif %}
                         {% for trophy in group_data.trophies %}
-                        <div class="trophy-item unlocked">
-                            <div class="trophy-item-icon">
-                                <img src="{{ url_for('static', filename='images/trophies/' + psn_game.npwr_id + '/TROP' + '%03d'|format(trophy.trophy_id) + '.PNG') }}"
-                                     alt="{{ trophy.name }}"
-                                     class="psn-trophy-icon"
-                                     data-on-error-fallback-src="{{ trophy.icon_url or '' }}"
-                                     data-on-error-final-src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}">
-                                <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
-                                     class="trophy-type-badge"
-                                     alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                     data-on-error="hide">
-                            </div>
-                            <div class="trophy-item-info">
-                                <div class="trophy-item-name">{{ trophy.name }}</div>
-                                <div class="trophy-item-desc">{{ trophy.description or _('No description') }}</div>
-                                <div class="trophy-item-meta">
-                                    <span class="trophy-type-label {{ trophy.trophy_type|lower }}">
-                                        {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
-                                    </span>
-                                    {% if trophy.rarity %}
-                                    <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
-                                    {% endif %}
-                                    {% if trophy.earned_date %}
-                                    <span class="trophy-timestamp">🕐 {{ trophy.earned_date|tz('short') }}</span>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
+                        {{ trophy_item(trophy, true) }}
                         {% endfor %}
-                    {% endfor %}
-                {% elif unlocked_trophies %}
-                    {% for trophy in unlocked_trophies %}
-                    <div class="trophy-item unlocked">
-                        <div class="trophy-item-icon">
-                            {% if trophy.icon_url %}
-                            <img src="{{ trophy.icon_url }}" alt="{{ trophy.name }}">
-                            {% else %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                 data-on-error="src" data-on-error-src="{{ url_for('static', filename='images/trophies/default_trophy.png') }}">
-                            {% endif %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
-                                 class="trophy-type-badge"
-                                 alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                 data-on-error="hide">
-                        </div>
-                        <div class="trophy-item-info">
-                            <div class="trophy-item-name">{{ trophy.name }}</div>
-                            <div class="trophy-item-desc">{{ trophy.description or _('No description') }}</div>
-                            <div class="trophy-item-meta">
-                                <span class="trophy-type-label {{ trophy.trophy_type|lower }}">
-                                    {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
-                                </span>
-                                {% if trophy.rarity %}
-                                <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
-                                {% endif %}
-                                {% if trophy.earned_date %}
-                                <span class="trophy-timestamp">🕐 {{ trophy.earned_date|tz('short') }}</span>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
                     {% endfor %}
                 {% else %}
                     <div class="trophy-empty">{{ _('No trophies unlocked yet') }}</div>
@@ -446,61 +363,8 @@
                         </div>
                         {% endif %}
                         {% for trophy in group_data.trophies %}
-                        <div class="trophy-item locked">
-                            <div class="trophy-item-icon">
-                                <img src="{{ url_for('static', filename='images/trophies/' + psn_game.npwr_id + '/TROP' + '%03d'|format(trophy.trophy_id) + '.PNG') }}"
-                                     alt="{{ trophy.name }}"
-                                     class="psn-trophy-icon"
-                                     data-on-error-fallback-src="{{ trophy.icon_url or '' }}"
-                                     data-on-error-final-src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}">
-                                <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
-                                     class="trophy-type-badge"
-                                     alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                     data-on-error="hide">
-                            </div>
-                            <div class="trophy-item-info">
-                                <div class="trophy-item-name">{{ trophy.name }}</div>
-                                <div class="trophy-item-desc">{{ trophy.description or _('No description') }}</div>
-                                <div class="trophy-item-meta">
-                                    <span class="trophy-type-label {{ trophy.trophy_type|lower }}">
-                                        {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
-                                    </span>
-                                    {% if trophy.rarity %}
-                                    <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
-                                    {% endif %}
-                                </div>
-                            </div>
-                        </div>
+                        {{ trophy_item(trophy, false) }}
                         {% endfor %}
-                    {% endfor %}
-                {% elif locked_trophies %}
-                    {% for trophy in locked_trophies %}
-                    <div class="trophy-item locked">
-                        <div class="trophy-item-icon">
-                            {% if trophy.icon_url %}
-                            <img src="{{ trophy.icon_url }}" alt="{{ trophy.name }}">
-                            {% else %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}" alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                 data-on-error="src" data-on-error-src="{{ url_for('static', filename='images/trophies/default_trophy.png') }}">
-                            {% endif %}
-                            <img src="{{ url_for('static', filename='images/trophies/' + {'P':'platinum','G':'gold','S':'silver','B':'bronze'}.get(trophy.trophy_type, 'bronze') + '.png') }}"
-                                 class="trophy-type-badge"
-                                 alt="{{ {'P': _('Platinum'), 'G': _('Gold'), 'S': _('Silver'), 'B': _('Bronze')}.get(trophy.trophy_type, trophy.trophy_type) }}"
-                                 data-on-error="hide">
-                        </div>
-                        <div class="trophy-item-info">
-                            <div class="trophy-item-name">{{ trophy.name }}</div>
-                            <div class="trophy-item-desc">{{ trophy.description or _('No description') }}</div>
-                            <div class="trophy-item-meta">
-                                <span class="trophy-type-label {{ trophy.trophy_type|lower }}">
-                                    {% if trophy.trophy_type == 'P' %}{{ _('Platinum') }}{% elif trophy.trophy_type == 'G' %}{{ _('Gold') }}{% elif trophy.trophy_type == 'S' %}{{ _('Silver') }}{% else %}{{ _('Bronze') }}{% endif %}
-                                </span>
-                                {% if trophy.rarity %}
-                                <span class="psn-trophy-rarity">{{ trophy.rarity|round(1) }}% {{ trophy.rarity_label or '' }}</span>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
                     {% endfor %}
                 {% else %}
                     <div class="trophy-empty">{{ _('All trophies unlocked!') }} 🎉</div>
@@ -525,10 +389,7 @@
     text-transform: uppercase;
 }
 
-.platform-ps3 { background: rgba(168, 85, 247, 0.2); border: 1px solid var(--neon-purple); color: var(--neon-purple); }
-.platform-ps4 { background: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #3b82f6; }
-.platform-ps5 { background: color-mix(in srgb, var(--primary-cyan) 20%, transparent); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); }
-.platform-psvita { background: rgba(245, 158, 11, 0.2); border: 1px solid var(--neon-orange); color: var(--neon-orange); }
+/* The PSN platform badge colours live in components/badges.css. */
 
 .psn-trophy-rarity {
     font-size: 0.75rem;
@@ -683,10 +544,10 @@
 }
 
 /* PSN trophy type badge mapping: P/G/S/B lowercase for shared .trophy-type-label */
-.trophy-type-label.p { background: #a8c8dc; color: #111; }
-.trophy-type-label.g { background: #ffd700; color: #111; }
-.trophy-type-label.s { background: #c0c0c0; color: #111; }
-.trophy-type-label.b { background: #cd7f32; color: #111; }
+.trophy-type-label.p { background: var(--trophy-display-platinum); color: var(--trophy-display-text); }
+.trophy-type-label.g { background: var(--trophy-display-gold); color: var(--trophy-display-text); }
+.trophy-type-label.s { background: var(--trophy-display-silver); color: var(--trophy-display-text); }
+.trophy-type-label.b { background: var(--trophy-display-bronze); color: var(--trophy-display-text); }
 </style>
 {% endblock %}
 
@@ -697,10 +558,10 @@ const npwrId = {{ psn_game.npwr_id|tojson }};
 // FU.1 — replace the inline `onerror=…` fallback dance with delegated
 // listeners. CSP enforcing forbids the inline form; the visible behaviour
 // is the same.
-//   .psn-trophy-icon: try local PNG → IGDB icon (fallback-src) → default
-//                     trophy-type PNG (final-src).
-//   #psnHeroBoxart:    try local PSN icon → IGDB icon (fallback-src) →
-//                     emoji placeholder div.
+//   .psn-trophy-icon: try local PNG → the icon address PSN gave
+//                     (fallback-src) → default trophy-type PNG (final-src).
+//   #psnHeroBoxart:    try local PSN icon → the icon address PSN gave
+//                     (fallback-src) → emoji placeholder div.
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.psn-trophy-icon').forEach(function(img) {
         img.addEventListener('error', function() {
@@ -714,7 +575,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (fallback) {
                     this.src = fallback;
                 } else {
-                    // No IGDB fallback — jump straight to the default.
+                    // PSN gave no icon address — jump straight to the default.
                     const finalSrc = this.dataset.onErrorFinalSrc;
                     if (finalSrc) this.src = finalSrc;
                     this.dataset.fb = '2';
@@ -777,65 +638,10 @@ const linkedGameId = {{ game.id if game else 'null' }};
 // (the same map the PSN sync uses), so the search does not fall back to ps4.
 const psnSystemFolder = {{ ((game.system_folder if game and game.system_folder else {'PS3': 'ps3', 'PS4': 'ps4', 'PS5': 'ps5', 'PSVITA': 'psvita', 'PS VITA': 'psvita'}.get((psn_game.platform or '')|upper, '')))|tojson }};
 
-const psnHltbCtx = {
-    name: 'psn',
-    gameId: linkedGameId,
-    systemFolder: psnSystemFolder,
-    searchInputId: 'hltbSearchQuery',
-    lookupBtnId: 'hltbLookupBtn',
-    pendingDivId: 'hltbPending',
-    savedDivId: 'hltbSaved',
-    matchHeaderId: 'hltbMatchHeader',
-    mainTimeId: 'hltbPendingMain',
-    extrasTimeId: 'hltbPendingExtra',
-    completeTimeId: 'hltbPendingComplete',
-    clearFnName: 'clearHLTB',
-    get hasSavedData() {
-        const savedDiv = document.getElementById('hltbSaved');
-        return savedDiv && savedDiv.style.display !== 'none';
-    },
-    // Save to linked RetroDB game (same API as game edit modal)
-    customSave: function(pending, playtime) {
-        if (!linkedGameId) {
-            return Promise.resolve({ success: false, error: 'No linked game' });
-        }
-        const formattedPlaytime = formatHltbPlaytime(pending);
-        return fetch(`/api/hltb-save/${linkedGameId}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                playtime: formattedPlaytime,
-                match_name: pending.match_name,
-                match_platform: pending.match_platform,
-                confidence: pending.confidence,
-                // The save writes both; left out, they would be erased.
-                hltb_id: pending.hltb_id,
-                players: pending.players
-            })
-        }).then(r => r.json());
-    },
-    // Clear from linked RetroDB game
-    customClear: function() {
-        if (!linkedGameId) {
-            return Promise.resolve({ success: false, error: 'No linked game' });
-        }
-        return fetch(`/api/hltb-clear/${linkedGameId}`, {
-            method: 'POST'
-        }).then(r => r.json());
-    }
-};
-
-// Wrapper functions that call the shared HLTBManager
-function lookupHLTB() {
-    if (!linkedGameId) {
-        showNotification({{ _('Link this PSN game to a RetroDB game first')|tojson }}, 'warning');
-        return;
-    }
-    HLTBManager.lookup(psnHltbCtx);
-}
-function confirmHLTB() { HLTBManager.save(psnHltbCtx); }
-function cancelHLTB() { HLTBManager.cancel(psnHltbCtx); }
-function clearHLTB() { HLTBManager.clear(psnHltbCtx); }
+// Saves to and clears from the linked RetroDB game (the panel shows only when
+// a game is linked).
+// The games bundle loads after this script, so the box is wired once the page is ready.
+document.addEventListener('DOMContentLoaded', () => HLTBManager.bindPanel('psn', linkedGameId, psnSystemFolder));
 
 // =========================================
 // Game Linking Functions

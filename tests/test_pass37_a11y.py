@@ -109,8 +109,10 @@ def test_37_2_psn_trophies_modals_activate_focus_trap():
     # on every close path," not "exactly N call sites" (test-audit ACCURACY
     # fix).
     # Balance is checked per modal below; the totals are only a floor.
+    # A close path releases the trap by calling hideModal(), which deactivates it.
+    assert 'ModalFocusTrap.deactivate(modal)' in src[src.index('function hideModal('):]
     activate_count = src.count('ModalFocusTrap.activate')
-    deactivate_count = src.count('ModalFocusTrap.deactivate')
+    deactivate_count = src.count('ModalFocusTrap.deactivate') + src.count('hideModal(') - 1
     assert activate_count >= 2, (
         f"Expected at least 2 ModalFocusTrap.activate calls "
         f"(sync + bulk modal); got {activate_count}"
@@ -131,10 +133,10 @@ def test_37_2_psn_trophies_modals_activate_focus_trap():
         assert mine, f"no function handles {modal_id}"
         assert sum(p.count('ModalFocusTrap.activate') for p in mine) >= 1, (
             f"{modal_id}: the focus trap is never activated")
-        assert sum(p.count('ModalFocusTrap.deactivate') for p in mine) >= 2, (
+        assert sum(p.count('ModalFocusTrap.deactivate') + p.count('hideModal(') for p in mine) >= 2, (
             f"{modal_id}: fewer than two places release the focus trap")
         close_body = next(p for p in parts if p.startswith(f'function {close_fn}('))
-        assert 'ModalFocusTrap.deactivate(' in close_body, (
+        assert 'ModalFocusTrap.deactivate(' in close_body or 'hideModal(' in close_body, (
             f"{close_fn} does not release the focus trap")
 
 

@@ -1,0 +1,17 @@
+{# The A-Z "Jump to" bar of the achievement and trophy list pages. AlphabetNav
+   (static/js/filters.js) or the page's own script wires the buttons.
+   all_title: tooltip of the All button.
+   aria_label: when given, the bar is a labelled navigation region with the
+   glass look. #}
+{% macro letter_jump_bar(all_title, aria_label=none) %}
+<div class="alphabet-nav{% if aria_label %} glass-panel{% endif %}" id="alphabetNav" data-sticky-nav{% if aria_label %} role="navigation" aria-label="{{ aria_label }}"{% endif %}>
+    <span class="alphabet-label">{{ _('Jump to:') }}</span>
+    <div class="alphabet-letters">
+        <button class="alphabet-btn alphabet-all" data-letter="" title="{{ all_title }}">{{ _('All') }}</button>
+        <button class="alphabet-btn" data-letter="#">#</button>
+        {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+        <button class="alphabet-btn" data-letter="{{ letter }}">{{ letter }}</button>
+        {% endfor %}
+    </div>
+</div>
+{% endmacro %}

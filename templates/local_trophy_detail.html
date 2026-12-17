@@ -2,6 +2,7 @@
 {% set adaptive_layout = true %}
 {% set needs_games_bundle = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
+{% from "_macros/game_page.html" import key_details with context %}
 
 {% block title %}{{ trophy_set.title }} Trophies - RetroDB{% endblock %}
 
@@ -81,34 +82,7 @@
             </div>
             
             <!-- Key Details -->
-            {% if game %}
-            <div class="key-details">
-                {% if game.publisher %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Publisher') }}</span>
-                    <span class="kd-value">{{ game.publisher }}</span>
-                </div>
-                {% endif %}
-                {% if game.developer %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Developer') }}</span>
-                    <span class="kd-value">{{ game.developer }}</span>
-                </div>
-                {% endif %}
-                {% if game.genre %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Genre') }}</span>
-                    <span class="kd-value">{{ game.genre }}</span>
-                </div>
-                {% endif %}
-                {% if game.franchise %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Franchise') }}</span>
-                    <span class="kd-value">{{ game.franchise }}</span>
-                </div>
-                {% endif %}
-            </div>
-            {% endif %}
+            {{ key_details(game, true, _('Franchise')) }}
         </div>
     </div>
 
@@ -323,6 +297,9 @@
 {% if game %}
 // Ask before saving one match. data is the lookup reply, which carries the
 // alternate-title note; match is the reply itself or one of its choices.
+// This page has no search box: one Lookup button asks for the best match and a
+// confirm dialog accepts it, so it does not use HLTBManager's lookup panel
+// (the other game pages, templates/_macros/game_page.html).
 function confirmHltbMatch(data, match) {
     // Format time helper
     const formatTime = (hours) => {
@@ -385,24 +362,24 @@ function confirmHltbMatch(data, match) {
                 ${matchHeader}
                 <div class="hltb-results">
                     <div class="hltb-time-row">
-                        <span class="hltb-label">Main Story</span>
+                        <span class="hltb-label">${escapeHtml({{ _('Main Story')|tojson }})}</span>
                         <span class="hltb-value">${formatTime(match.main_story)}</span>
                     </div>
                     <div class="hltb-time-row">
-                        <span class="hltb-label">Main + Extras</span>
+                        <span class="hltb-label">${escapeHtml({{ _('Main + Extras')|tojson }})}</span>
                         <span class="hltb-value">${formatTime(match.main_plus_sides)}</span>
                     </div>
                     <div class="hltb-time-row">
-                        <span class="hltb-label">Completionist</span>
+                        <span class="hltb-label">${escapeHtml({{ _('Completionist')|tojson }})}</span>
                         <span class="hltb-value">${formatTime(match.completionist)}</span>
                     </div>
                 </div>
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
-                        <span class="btn-icon">🔄</span> Refresh
+                        <span class="btn-icon">🔄</span> ${escapeHtml({{ _('Refresh')|tojson }})}
                     </button>
                     <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">
-                        <span class="btn-icon">✕</span> Clear
+                        <span class="btn-icon">✕</span> ${escapeHtml({{ _('Clear')|tojson }})}
                     </button>
                 </div>`;
         }
@@ -413,7 +390,7 @@ async function lookupHLTB() {
     const btn = document.getElementById('hltbBtn');
     if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span class="btn-icon">⏳</span> Searching...';
+        btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Searching...')|tojson }});
     }
 
     try {
@@ -469,10 +446,10 @@ async function clearHLTB() {
 
                 const section = document.getElementById('hltbSection');
                 section.innerHTML = `
-                    <div class="hltb-empty">No playtime data</div>
+                    <div class="hltb-empty">${escapeHtml({{ _('No playtime data')|tojson }})}</div>
                     <div class="hltb-actions">
                         <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
-                            <span class="btn-icon">🔍</span> Lookup HLTB
+                            <span class="btn-icon">🔍</span> ${escapeHtml({{ _('Lookup HLTB')|tojson }})}
                         </button>
                     </div>`;
             } catch (error) {

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros/letter_jump.html" import letter_jump_bar with context %}
 {% set adaptive_layout = true %}
 {% from "_macros/nav_tabs.html" import achievement_tabs %}
 {% set needs_games_bundle = true %}
@@ -96,16 +97,7 @@
 
 <!-- Alphabet Jump Navigation -->
 {% if trophy_sets|length >= 20 %}
-<div class="alphabet-nav" id="alphabetNav" data-sticky-nav>
-    <span class="alphabet-label">{{ _('Jump to:') }}</span>
-    <div class="alphabet-letters">
-        <button class="alphabet-btn alphabet-all" data-letter="" title="{{ _('Back to the first game') }}">{{ _('All') }}</button>
-        <button class="alphabet-btn" data-letter="#">#</button>
-        {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
-        <button class="alphabet-btn" data-letter="{{ letter }}">{{ letter }}</button>
-        {% endfor %}
-    </div>
-</div>
+{{ letter_jump_bar(_('Back to the first game')) }}
 {% endif %}
 
 <!-- Games List -->
@@ -227,10 +219,10 @@
     font-weight: bold;
 }
 
-.trophy-stat.platinum .trophy-stat-value { color: #a8c8dc; }
-.trophy-stat.gold .trophy-stat-value { color: #ffd700; }
-.trophy-stat.silver .trophy-stat-value { color: #c0c0c0; }
-.trophy-stat.bronze .trophy-stat-value { color: #cd7f32; }
+.trophy-stat.platinum .trophy-stat-value { color: var(--trophy-display-platinum); }
+.trophy-stat.gold .trophy-stat-value { color: var(--trophy-display-gold); }
+.trophy-stat.silver .trophy-stat-value { color: var(--trophy-display-silver); }
+.trophy-stat.bronze .trophy-stat-value { color: var(--trophy-display-bronze); }
 
 /* PASS-59-104 — the page caps at 4 columns of this grid. Its card tokens
    come from .achievements-page so every Achievements tab is the same width. */
@@ -345,10 +337,10 @@
     height: 16px;
 }
 
-.trophy-mini.platinum { color: #a8c8dc; }
-.trophy-mini.gold { color: #ffd700; }
-.trophy-mini.silver { color: #c0c0c0; }
-.trophy-mini.bronze { color: #cd7f32; }
+.trophy-mini.platinum { color: var(--trophy-display-platinum); }
+.trophy-mini.gold { color: var(--trophy-display-gold); }
+.trophy-mini.silver { color: var(--trophy-display-silver); }
+.trophy-mini.bronze { color: var(--trophy-display-bronze); }
 
 /* Modal styles */
 .modal {

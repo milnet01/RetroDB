@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
+{% from "_macros/game_page.html" import key_details, hltb_panel with context %}
 {% set needs_games_bundle = true %}
 
 {% block title %}{{ game.title }} Steam Achievements - RetroDB{% endblock %}
@@ -73,22 +74,7 @@
             </div>
 
             <!-- Key Details -->
-            {% if game.publisher or game.developer %}
-            <div class="key-details">
-                {% if game.publisher %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Publisher') }}</span>
-                    <span class="kd-value">{{ (game.publisher|company_names)[0] }}</span>
-                </div>
-                {% endif %}
-                {% if game.developer %}
-                <div class="kd-item">
-                    <span class="kd-label">{{ _('Developer') }}</span>
-                    <span class="kd-value">{{ (game.developer|company_names)[0] }}</span>
-                </div>
-                {% endif %}
-            </div>
-            {% endif %}
+            {{ key_details(game) }}
         </div>
     </div>
 
@@ -121,56 +107,7 @@
 
     <!-- Bottom Row: HLTB + More Details -->
     <div class="bottom-row">
-        <div class="bottom-section">
-            <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
-            <div class="hltb-section" id="hltbSection">
-                {% if has_permission('edit') %}
-                <input type="text" id="hltbSearchQuery" class="hltb-search-input"
-                       value="{{ game.title }}" placeholder="{{ _('Search game title...') }}">
-                <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="steamLookupHLTB">🔍 {{ _('Lookup HLTB') }}</button>
-                {% endif %}
-
-                <div id="hltbPending" style="display: none;">
-                    <div class="hltb-match-header" id="hltbMatchHeader"></div>
-                    <div class="hltb-results">
-                        <div class="hltb-time-row"><span class="hltb-label">{{ _('Main Story') }}</span><span class="hltb-value" id="hltbPendingMain">--</span></div>
-                        <div class="hltb-time-row"><span class="hltb-label">{{ _('Main + Extras') }}</span><span class="hltb-value" id="hltbPendingExtra">--</span></div>
-                        <div class="hltb-time-row"><span class="hltb-label">{{ _('Completionist') }}</span><span class="hltb-value" id="hltbPendingComplete">--</span></div>
-                    </div>
-                    <div class="hltb-actions" style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
-                        <button type="button" class="btn btn-sm btn-primary" data-on-click="steamConfirmHLTB">✓ {{ _('Save') }}</button>
-                        <button type="button" class="btn btn-sm btn-secondary" data-on-click="steamCancelHLTB">✕ {{ _('Cancel') }}</button>
-                    </div>
-                </div>
-
-                <div id="hltbSaved" style="{% if game.playtime_estimate %}display: block;{% else %}display: none;{% endif %}">
-                    {% if game.hltb_match_name %}
-                    <div class="hltb-match-header">
-                        <span class="hltb-match-title">{{ game.hltb_match_name }}</span>
-                        {% if game.hltb_match_platform %}<span class="hltb-match-platform">{{ game.hltb_match_platform }}</span>{% endif %}
-                        {% if game.hltb_match_confidence %}<span class="hltb-match-confidence">{{ [(game.hltb_match_confidence * 100) | round | int, 100] | min }}% match</span>{% endif %}
-                    </div>
-                    {% endif %}
-                    <div class="hltb-results">
-                        {% if game.playtime_estimate %}
-                        {% set playtime_parts = game.playtime_estimate.split(' | ') %}
-                        {% for part in playtime_parts %}
-                        {% set kv = part.split(': ') %}
-                        <div class="hltb-time-row">
-                            <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% else %}{{ kv[0] }}{% endif %}</span>
-                            <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
-                        </div>
-                        {% endfor %}
-                        {% endif %}
-                    </div>
-                    {% if has_permission('edit') %}
-                    <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
-                        <button type="button" class="btn btn-sm btn-danger" data-on-click="steamClearHLTB">✕ {{ _('Clear') }}</button>
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
+        {{ hltb_panel('steam', game) }}
 
         <div class="bottom-section">
             <h3 class="section-title-sm">📋 {{ _('More Details') }}</h3>
@@ -277,7 +214,9 @@
     <div class="empty-state-icon">🟦</div>
     <div class="empty-state-title">{{ _('No Individual Achievement Data') }}</div>
     <div class="empty-state-text">
-        {% trans %}Click <strong>Refresh</strong> above to sync individual achievements from Steam.{% endtrans %}
+        {% if has_permission('edit') %}
+            {% trans %}Click <strong>Refresh</strong> above to sync individual achievements from Steam.{% endtrans %}
+        {% endif %}
     </div>
 </div>
 {% endif %}
@@ -311,29 +250,7 @@ async function refreshAchievements() {
     }
 }
 
-// HLTB context
-const steamHltbCtx = {
-    name: 'steam',
-    gameId: {{ game.id }},
-    systemFolder: {{ game.system_folder|tojson }},
-    searchInputId: 'hltbSearchQuery',
-    lookupBtnId: 'hltbLookupBtn',
-    pendingDivId: 'hltbPending',
-    savedDivId: 'hltbSaved',
-    matchHeaderId: 'hltbMatchHeader',
-    mainTimeId: 'hltbPendingMain',
-    extrasTimeId: 'hltbPendingExtra',
-    completeTimeId: 'hltbPendingComplete',
-    clearFnName: 'steamClearHLTB',
-    get hasSavedData() {
-        const savedDiv = document.getElementById('hltbSaved');
-        return savedDiv && savedDiv.style.display !== 'none';
-    }
-};
-
-function steamLookupHLTB() { HLTBManager.lookup(steamHltbCtx); }
-function steamConfirmHLTB() { HLTBManager.save(steamHltbCtx); }
-function steamCancelHLTB() { HLTBManager.cancel(steamHltbCtx); }
-function steamClearHLTB() { HLTBManager.clear(steamHltbCtx); }
+// The games bundle loads after this script, so the box is wired once the page is ready.
+document.addEventListener('DOMContentLoaded', () => HLTBManager.bindPanel('steam', {{ game.id }}, {{ game.system_folder|tojson }}));
 </script>
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_macros/letter_jump.html" import letter_jump_bar with context %}
 {% set adaptive_layout = true %}
 {% from "_macros/nav_tabs.html" import achievement_tabs %}
 {% set needs_games_bundle = true %}
@@ -159,7 +160,7 @@
         <button type="button" class="filter-btn bulk-btn" data-on-click="PSNTrophyController.toggleBulkMode" id="psnBulkModeBtn">
             <span class="filter-icon">☑️</span> <span id="psnBulkModeText">{{ _('Select') }}</span>
         </button>
-        <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectAllVisible" id="psnSelectAllBtn" style="display: none;">
+        <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectAllMatching" id="psnSelectAllBtn" style="display: none;">
             <span class="filter-icon">✅</span> {{ _('All') }}
         </button>
         <button type="button" class="filter-btn bulk-action-btn psn-bulk-action" data-on-click="PSNTrophyController.selectNotSynced" id="psnSelectNotSyncedBtn" style="display: none;" title="{{ _('Select games without synced trophy details') }}">
@@ -175,39 +176,7 @@
 </div>
 
 <!-- Alphabet Jump Navigation -->
-<div class="alphabet-nav glass-panel" id="alphabetNav" data-sticky-nav role="navigation" aria-label="{{ _('Alphabetical jump navigation') }}">
-    <span class="alphabet-label">{{ _('Jump to:') }}</span>
-    <div class="alphabet-letters">
-        <button class="alphabet-btn alphabet-all" data-letter="" title="{{ _('Show every game again') }}">{{ _('All') }}</button>
-        <button class="alphabet-btn" data-letter="#">#</button>
-        <button class="alphabet-btn" data-letter="A">A</button>
-        <button class="alphabet-btn" data-letter="B">B</button>
-        <button class="alphabet-btn" data-letter="C">C</button>
-        <button class="alphabet-btn" data-letter="D">D</button>
-        <button class="alphabet-btn" data-letter="E">E</button>
-        <button class="alphabet-btn" data-letter="F">F</button>
-        <button class="alphabet-btn" data-letter="G">G</button>
-        <button class="alphabet-btn" data-letter="H">H</button>
-        <button class="alphabet-btn" data-letter="I">I</button>
-        <button class="alphabet-btn" data-letter="J">J</button>
-        <button class="alphabet-btn" data-letter="K">K</button>
-        <button class="alphabet-btn" data-letter="L">L</button>
-        <button class="alphabet-btn" data-letter="M">M</button>
-        <button class="alphabet-btn" data-letter="N">N</button>
-        <button class="alphabet-btn" data-letter="O">O</button>
-        <button class="alphabet-btn" data-letter="P">P</button>
-        <button class="alphabet-btn" data-letter="Q">Q</button>
-        <button class="alphabet-btn" data-letter="R">R</button>
-        <button class="alphabet-btn" data-letter="S">S</button>
-        <button class="alphabet-btn" data-letter="T">T</button>
-        <button class="alphabet-btn" data-letter="U">U</button>
-        <button class="alphabet-btn" data-letter="V">V</button>
-        <button class="alphabet-btn" data-letter="W">W</button>
-        <button class="alphabet-btn" data-letter="X">X</button>
-        <button class="alphabet-btn" data-letter="Y">Y</button>
-        <button class="alphabet-btn" data-letter="Z">Z</button>
-    </div>
-</div>
+{{ letter_jump_bar(_('Show every game again'), _('Alphabetical jump navigation')) }}
 
 <!-- Games Count -->
 <div class="games-count-bar">
@@ -683,35 +652,7 @@
     margin-top: 2px;
 }
 
-.platform-ps3 {
-    background: color-mix(in srgb, var(--accent-psn) 20%, transparent);
-    color: var(--brand-psn-light);
-    border: 1px solid color-mix(in srgb, var(--accent-psn) 30%, transparent);
-}
-
-.platform-ps4 {
-    background: color-mix(in srgb, var(--brand-psn-deep) 20%, transparent);
-    color: var(--neon-blue);
-    border: 1px solid color-mix(in srgb, var(--brand-psn-deep) 30%, transparent);
-}
-
-.platform-ps5 {
-    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
-    color: var(--text-secondary);
-    border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
-}
-
-.platform-vita {
-    background: color-mix(in srgb, var(--primary-cyan-dark) 20%, transparent);
-    color: var(--primary-cyan-light);
-    border: 1px solid color-mix(in srgb, var(--primary-cyan-dark) 30%, transparent);
-}
-
-.platform-psvita {
-    background: color-mix(in srgb, var(--primary-cyan-dark) 20%, transparent);
-    color: var(--primary-cyan-light);
-    border: 1px solid color-mix(in srgb, var(--primary-cyan-dark) 30%, transparent);
-}
+/* The PSN platform badge colours live in components/badges.css. */
 
 /* Progress Bar */
 .psn-trophy-game-progress {
@@ -863,6 +804,12 @@
 
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
+// Closes a pop-up and releases its keyboard focus lock; every close path calls this.
+function hideModal(modal) {
+    modal.classList.remove('active');
+    if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+}
+
 const SELECT_ROW_LABEL = {{ _('Select {name}')|tojson }};
 // ============================================
 // SERVER DATA
@@ -1135,6 +1082,9 @@ const PSNTrophyController = (function() {
         return params.toString();
     }
 
+    // This loader, the search box, the infinite scroll and the letter jump are
+    // a twin of static/js/all-games-controller.js (the Library). The PSN copy
+    // shows a Retry button on failure; fix a shared bug in both.
     async function fetchGames(page, append) {
         if (append && isLoading) return;
         if (!append && currentFetchController) {
@@ -1442,93 +1392,37 @@ const PSNTrophyController = (function() {
         updateSelectedCount();
     }
 
-    async function selectAllVisible() {
-        // Use API to get all IDs matching current filters
+    // Selects every game that matches the current filters, loaded on screen or
+    // not (the server lists their ids). filterType narrows it: 'not_synced' or
+    // 'incomplete'. Cards on screen are ticked or un-ticked to match.
+    async function selectMatching(filterType) {
         const params = new URLSearchParams();
         for (const [k, v] of Object.entries(filters)) {
             if (v !== undefined && v !== null && v !== '') params.set(k, v);
         }
+        if (filterType) params.set('filter_type', filterType);
         try {
             const resp = await fetch('/api/psn/games/ids?' + params.toString());
             const data = await resp.json();
             if (data.ids) {
                 selectedGames.clear();
                 data.ids.forEach(id => selectedGames.add(id));
-                // Update visible checkboxes
                 document.querySelectorAll('.psn-trophy-game-wrapper').forEach(wrapper => {
-                    const npwrId = wrapper.dataset.npwrId;
                     const cb = wrapper.querySelector('.game-checkbox');
-                    if (selectedGames.has(npwrId)) {
-                        wrapper.classList.add('selected');
-                        if (cb) cb.checked = true;
-                    }
+                    const picked = selectedGames.has(wrapper.dataset.npwrId);
+                    wrapper.classList.toggle('selected', picked);
+                    if (cb) cb.checked = picked;
                 });
             }
         } catch (e) {
-            console.error('Select all error:', e);
+            console.error('Select error:', e);
         }
         updateSelectedCount();
     }
 
-    async function selectNotSynced() {
-        const params = new URLSearchParams();
-        for (const [k, v] of Object.entries(filters)) {
-            if (v !== undefined && v !== null && v !== '') params.set(k, v);
-        }
-        params.set('filter_type', 'not_synced');
-        try {
-            const resp = await fetch('/api/psn/games/ids?' + params.toString());
-            const data = await resp.json();
-            if (data.ids) {
-                selectedGames.clear();
-                data.ids.forEach(id => selectedGames.add(id));
-                document.querySelectorAll('.psn-trophy-game-wrapper').forEach(wrapper => {
-                    const npwrId = wrapper.dataset.npwrId;
-                    const cb = wrapper.querySelector('.game-checkbox');
-                    if (selectedGames.has(npwrId)) {
-                        wrapper.classList.add('selected');
-                        if (cb) cb.checked = true;
-                    } else {
-                        wrapper.classList.remove('selected');
-                        if (cb) cb.checked = false;
-                    }
-                });
-            }
-        } catch (e) {
-            console.error('Select not-synced error:', e);
-        }
-        updateSelectedCount();
-    }
-
-    async function selectIncomplete() {
-        const params = new URLSearchParams();
-        for (const [k, v] of Object.entries(filters)) {
-            if (v !== undefined && v !== null && v !== '') params.set(k, v);
-        }
-        params.set('filter_type', 'incomplete');
-        try {
-            const resp = await fetch('/api/psn/games/ids?' + params.toString());
-            const data = await resp.json();
-            if (data.ids) {
-                selectedGames.clear();
-                data.ids.forEach(id => selectedGames.add(id));
-                document.querySelectorAll('.psn-trophy-game-wrapper').forEach(wrapper => {
-                    const npwrId = wrapper.dataset.npwrId;
-                    const cb = wrapper.querySelector('.game-checkbox');
-                    if (selectedGames.has(npwrId)) {
-                        wrapper.classList.add('selected');
-                        if (cb) cb.checked = true;
-                    } else {
-                        wrapper.classList.remove('selected');
-                        if (cb) cb.checked = false;
-                    }
-                });
-            }
-        } catch (e) {
-            console.error('Select incomplete error:', e);
-        }
-        updateSelectedCount();
-    }
+    function selectAllMatching() { return selectMatching(''); }
+    function selectNotSynced() { return selectMatching('not_synced'); }
+    function selectIncomplete() { return selectMatching('incomplete'); }
 
     function updateSelectedCount() {
         const countEl = document.getElementById('psnSelectedCount');
@@ -1548,7 +1442,7 @@ const PSNTrophyController = (function() {
         toggleBulkMode: toggleBulkMode,
         exitBulkMode: exitBulkMode,
         toggleGameSelection: toggleGameSelection,
-        selectAllVisible: selectAllVisible,
+        selectAllMatching: selectAllMatching,
         selectNotSynced: selectNotSynced,
         selectIncomplete: selectIncomplete,
         getSelectedIds: getSelectedIds,
@@ -1601,8 +1495,7 @@ async function syncTrophies() {
             if (status) status.textContent = 'Error: ' + (data.error || 'Sync failed');
             setTimeout(() => {
                 if (modal) {
-                    modal.classList.remove('active');
-                    if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+                    hideModal(modal);
                 }
                 if (btn) btn.disabled = false;
             }, 3000);
@@ -1611,8 +1504,7 @@ async function syncTrophies() {
         if (status) status.textContent = 'Failed to start sync: ' + error.message;
         setTimeout(() => {
             if (modal) {
-                modal.classList.remove('active');
-                if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+                hideModal(modal);
             }
             if (btn) btn.disabled = false;
         }, 3000);
@@ -1653,8 +1545,7 @@ async function pollSyncStatus() {
             if (status) status.textContent = 'Error: ' + (s.error || 'Sync failed');
             setTimeout(() => {
                 const m = document.getElementById('syncModal');
-                m.classList.remove('active');
-                if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(m);
+                hideModal(m);
                 document.getElementById('syncTrophiesBtn').disabled = false;
             }, 3000);
         } else if (s.phase === 'idle') {
@@ -1674,8 +1565,7 @@ async function pollSyncStatus() {
 function closeSyncModal() {
     if (syncPolling) { clearInterval(syncPolling); syncPolling = null; }
     const modal = document.getElementById('syncModal');
-    modal.classList.remove('active');
-    if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+    hideModal(modal);
     document.getElementById('syncTrophiesBtn').disabled = false;
     window.location.reload();
 }
@@ -1740,15 +1630,13 @@ async function startBulkRefresh() {
         } else {
             document.getElementById('bulkRefreshStatus').textContent = 'Error: ' + (data.error || 'Failed to start');
             setTimeout(() => {
-                modal.classList.remove('active');
-                if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+                hideModal(modal);
             }, 2000);
         }
     } catch (error) {
         document.getElementById('bulkRefreshStatus').textContent = 'Network error: ' + error.message;
         setTimeout(() => {
-            modal.classList.remove('active');
-            if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+            hideModal(modal);
         }, 2000);
     }
 }
@@ -1847,8 +1735,7 @@ async function cancelBulkRefresh() {
 function psnRunInBackground() {
     stopBulkRefreshPolling();
     const modal = document.getElementById('bulkRefreshModal');
-    modal.classList.remove('active');
-    if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+    hideModal(modal);
     PSNTrophyController.exitBulkMode();
 
     // Trigger toast controller to pick up the running job immediately
@@ -1864,8 +1751,7 @@ function psnRunInBackground() {
 function closeBulkRefreshModal(reload) {
     stopBulkRefreshPolling();
     const modal = document.getElementById('bulkRefreshModal');
-    modal.classList.remove('active');
-    if (typeof ModalFocusTrap !== 'undefined') ModalFocusTrap.deactivate(modal);
+    hideModal(modal);
     PSNTrophyController.exitBulkMode();
     if (reload) window.location.reload();
 }

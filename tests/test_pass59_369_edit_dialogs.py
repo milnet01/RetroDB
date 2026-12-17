@@ -115,8 +115,10 @@ def test_cancelled_batch_rename_writes_no_counts():
 
 
 def test_psn_hltb_save_sends_id_and_players():
-    src = read_source('templates/psn_trophy_detail.html')
-    body = src[src.index('customSave: function'):src.index('customClear: function')]
+    # The PSN page uses HLTBManager's own save, which sends both.
+    assert 'bindPanel(' in read_source('templates/psn_trophy_detail.html')
+    src = read_source('static/js/game-modals.js')
+    body = src[src.index('    save(ctx) {'):src.index('updateSavedDisplay(ctx, data)')]
     assert 'hltb_id: pending.hltb_id' in body and 'players: pending.players' in body
 
 

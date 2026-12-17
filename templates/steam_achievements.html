@@ -2,6 +2,7 @@
 {% set adaptive_layout = true %}
 {% from "_macros/nav_tabs.html" import achievement_tabs %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
+{% from "_macros/letter_jump.html" import letter_jump_bar with context %}
 {% set needs_games_bundle = true %}
 
 {% block title %}{{ _('Steam Achievements') }} - RetroDB{% endblock %}
@@ -24,7 +25,7 @@
     <div style="display: flex; gap: var(--spacing-sm);">
         {# Sync needs the editor role (PASS-59-286) #}
         {% if current_user and current_user.role in ('admin', 'editor') %}
-        <button type="button" data-on-click="syncAll" class="btn btn-primary" id="syncAllBtn">
+        <button type="button" data-on-click="syncAll" class="btn btn-primary" id="syncAllBtn" data-api-prefix="/api/steam-achievements" data-started-msg="{{ _('Steam achievement sync started') }}">
             <span class="btn-icon">🔄</span>
             <span class="btn-text">{{ _('Sync All') }}</span>
         </button>
@@ -87,16 +88,7 @@
 
 <!-- Alphabet Jump Navigation -->
 {% if games|length >= 20 %}
-<div class="alphabet-nav" id="alphabetNav" data-sticky-nav>
-    <span class="alphabet-label">{{ _('Jump to:') }}</span>
-    <div class="alphabet-letters">
-        <button class="alphabet-btn alphabet-all" data-letter="" title="{{ _('Back to the first game') }}">{{ _('All') }}</button>
-        <button class="alphabet-btn" data-letter="#">#</button>
-        {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
-        <button class="alphabet-btn" data-letter="{{ letter }}">{{ letter }}</button>
-        {% endfor %}
-    </div>
-</div>
+{{ letter_jump_bar(_('Back to the first game')) }}
 {% endif %}
 
 <!-- Games Grid -->
@@ -153,109 +145,6 @@
 {% endblock %}
 
 {% block scripts %}
-<script nonce="{{ csp_nonce }}">
-let syncPollInterval = null;
-
-async function syncAll() {
-    const btn = document.getElementById('syncAllBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Starting...')|tojson }});
-
-    try {
-        const resp = await fetch('/api/steam-achievements/sync-all', { method: 'POST' });
-        const data = await resp.json();
-
-        if (data.success) {
-            showNotification({{ _('Steam achievement sync started')|tojson }}, 'info');
-            btn.innerHTML = '<span class="btn-icon">🔄</span> Syncing...';
-            syncPollInterval = setInterval(pollSyncStatus, 2000);
-        } else {
-            showNotification(data.error || {{ _('Failed to start sync')|tojson }}, 'error');
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
-        }
-    } catch (e) {
-        showNotification(t({{ _('Sync error: {error}')|tojson }}, {error: e.message}), 'error');
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
-    }
-}
-
-async function pollSyncStatus() {
-    try {
-        const resp = await fetch('/api/steam-achievements/sync-status');
-        const data = await resp.json();
-        const btn = document.getElementById('syncAllBtn');
-
-        if (data.completed || data.cancelled) {
-            clearInterval(syncPollInterval);
-            syncPollInterval = null;
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
-
-            if (data.error) {
-                showNotification(t({{ _('Sync error: {error}')|tojson }}, {error: data.error}), 'error');
-            } else {
-                // A run that only filled store details says so (VD-L3).
-                if (data.note) {
-                    showNotification(data.note, 'warning');
-                } else {
-                    showNotification(t({{ _('Sync complete: {synced} synced, {skipped} skipped')|tojson }}, {synced: formatNumber(data.success), skipped: formatNumber(data.skipped)}), 'success');
-                }
-                setTimeout(() => window.location.reload(), 1500);
-            }
-        } else if (data.running) {
-            btn.innerHTML = `<span class="btn-icon">🔄</span> ${formatNumber(data.current)} / ${formatNumber(data.total)}`;
-        } else {
-            // Neither running nor finished: the run is gone (a restart),
-            // so stop asking and give the button back (PASS-59-277).
-            clearInterval(syncPollInterval);
-            syncPollInterval = null;
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔄</span> <span class="btn-text">' + escapeHtml({{ _('Sync All')|tojson }}) + '</span>';
-        }
-    } catch (e) {
-        console.error('Poll error:', e);
-    }
-}
-
-function filterGames() {
-    const search = document.getElementById('gameSearch')?.value.toLowerCase() || '';
-    const progressFilter = document.getElementById('progressFilter')?.value || '';
-
-    document.querySelectorAll('.achievement-game-card').forEach(card => {
-        const title = card.dataset.title;
-        const progress = card.dataset.progress;
-
-        const matchSearch = !search || title.includes(search);
-        const matchProgress = !progressFilter || progress === progressFilter;
-
-        card.style.display = matchSearch && matchProgress ? '' : 'none';
-    });
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    if (typeof AlphabetNav !== 'undefined') {
-        AlphabetNav.init({ itemSelector: '.achievement-game-card' });
-    }
-
-    // Check if sync is already running
-    fetch('/api/steam-achievements/sync-status')
-        .then(r => r.json())
-        .then(data => {
-            const btn = document.getElementById('syncAllBtn');
-            if (btn && data.running && !data.completed) {
-                btn.disabled = true;
-                btn.innerHTML = `<span class="btn-icon">🔄</span> ${formatNumber(data.current)} / ${formatNumber(data.total)}`;
-                syncPollInterval = setInterval(pollSyncStatus, 2000);
-            }
-        })
-        .catch(() => {});
-});
-
-window.addEventListener('beforeunload', () => {
-    if (syncPollInterval) clearInterval(syncPollInterval);
-});
-</script>
+<script src="{{ asset_url('js/achievement-list.js') }}" defer></script>
 {% endblock %}
 

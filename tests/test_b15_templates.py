@@ -23,12 +23,16 @@ def test_hltb_and_refresh_buttons_gated_on_edit():
         s = _t(name)
         i = s.index(marker)
         assert "has_permission('edit')" in s[max(0, i - 120):i], name
+    # The three pages draw the playtime box from one macro; its search box and
+    # Clear button are editor-only.
     for name in ('achievement_game.html', 'steam_achievement_game.html', 'xbox_achievement_game.html'):
-        s = _t(name)
-        i = s.index('id="hltbSearchQuery"')
-        assert "has_permission('edit')" in s[max(0, i - 200):i], name
-        j = s.index('ClearHLTB"')
-        assert "has_permission('edit')" in s[max(0, j - 300):j], name
+        assert "hltb_panel(" in _t(name), name
+    s = _t('_macros/game_page.html')
+    panel = s[s.index('{% macro hltb_panel'):]
+    i = panel.index('{{ hltb_search(')
+    assert "has_permission('edit')" in panel[max(0, i - 120):i]
+    j = panel.index('{{ hltb_clear(')
+    assert "has_permission('edit')" in panel[max(0, j - 120):j]
     s = _t('local_trophy_detail.html')
     assert s.count("has_permission('edit')") >= 2
 

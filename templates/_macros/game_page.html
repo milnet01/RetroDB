@@ -1,0 +1,122 @@
+{# Pieces the achievement and trophy game pages share (RetroAchievements, Steam,
+   Xbox, PSN, RPCS3). The playtime panel's buttons call <prefix>LookupHLTB,
+   <prefix>ConfirmHLTB, <prefix>CancelHLTB and <prefix>ClearHLTB, which
+   HLTBManager.bindPanel(prefix, ...) defines (static/js/game-modals.js). #}
+
+{# Publisher and developer print through company_names, so every page shows
+   them the same way. genre: also show the genre. franchise_label: also show
+   the franchise under this label. #}
+{% macro key_details(game, genre=false, franchise_label=none) %}
+{% if game and (game.publisher or game.developer or (genre and game.genre) or (franchise_label and game.franchise)) %}
+<div class="key-details">
+    {% if game.publisher %}
+    <div class="kd-item">
+        <span class="kd-label">{{ _('Publisher') }}</span>
+        <span class="kd-value">{{ (game.publisher|company_names)[0] }}</span>
+    </div>
+    {% endif %}
+    {% if game.developer %}
+    <div class="kd-item">
+        <span class="kd-label">{{ _('Developer') }}</span>
+        <span class="kd-value">{{ (game.developer|company_names)[0] }}</span>
+    </div>
+    {% endif %}
+    {% if genre and game.genre %}
+    <div class="kd-item">
+        <span class="kd-label">{{ _('Genre') }}</span>
+        <span class="kd-value">{{ game.genre }}</span>
+    </div>
+    {% endif %}
+    {% if franchise_label and game.franchise %}
+    <div class="kd-item">
+        <span class="kd-label">{{ franchise_label }}</span>
+        <span class="kd-value">{{ game.franchise }}</span>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{# The search box and Lookup button (editors only; the caller checks). #}
+{% macro hltb_search(prefix, query) %}
+<input type="text"
+       id="hltbSearchQuery"
+       class="hltb-search-input"
+       value="{{ query }}"
+       placeholder="{{ _('Search game title...') }}">
+
+<button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="{{ prefix }}LookupHLTB">
+    🔍 {{ _('Lookup HLTB') }}
+</button>
+{% endmacro %}
+
+{# The found-but-not-saved result, shown after a lookup. #}
+{% macro hltb_pending(prefix) %}
+<div id="hltbPending" style="display: none;">
+    <div class="hltb-match-header" id="hltbMatchHeader"></div>
+    <div class="hltb-results">
+        <div class="hltb-time-row">
+            <span class="hltb-label">{{ _('Main Story') }}</span>
+            <span class="hltb-value" id="hltbPendingMain">--</span>
+        </div>
+        <div class="hltb-time-row">
+            <span class="hltb-label">{{ _('Main + Extras') }}</span>
+            <span class="hltb-value" id="hltbPendingExtra">--</span>
+        </div>
+        <div class="hltb-time-row">
+            <span class="hltb-label">{{ _('Completionist') }}</span>
+            <span class="hltb-value" id="hltbPendingComplete">--</span>
+        </div>
+    </div>
+    <div class="hltb-actions" style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
+        <button type="button" class="btn btn-sm btn-primary" data-on-click="{{ prefix }}ConfirmHLTB">✓ {{ _('Save') }}</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-on-click="{{ prefix }}CancelHLTB">✕ {{ _('Cancel') }}</button>
+    </div>
+</div>
+{% endmacro %}
+
+{# The Clear button under saved playtimes (editors only; the caller checks). #}
+{% macro hltb_clear(prefix) %}
+<div class="hltb-actions" style="margin-top: var(--spacing-sm);">
+    <button type="button" class="btn btn-sm btn-danger" data-on-click="{{ prefix }}ClearHLTB">✕ {{ _('Clear') }}</button>
+</div>
+{% endmacro %}
+
+{# The whole "How Long to Beat" box of a game page whose playtime is stored
+   on the game itself (RetroAchievements, Steam, Xbox). #}
+{% macro hltb_panel(prefix, game) %}
+<div class="bottom-section">
+    <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
+    <div class="hltb-section" id="hltbSection">
+        {% if has_permission('edit') %}
+        {{ hltb_search(prefix, game.title) }}
+        {% endif %}
+
+        {{ hltb_pending(prefix) }}
+
+        <div id="hltbSaved" style="{% if game.playtime_estimate %}display: block;{% else %}display: none;{% endif %}">
+            {% if game.hltb_match_name %}
+            <div class="hltb-match-header">
+                <span class="hltb-match-title">{{ game.hltb_match_name }}</span>
+                {% if game.hltb_match_platform %}<span class="hltb-match-platform">{{ game.hltb_match_platform }}</span>{% endif %}
+                {% if game.hltb_match_confidence %}<span class="hltb-match-confidence">{{ [(game.hltb_match_confidence * 100) | round | int, 100] | min }}% match</span>{% endif %}
+            </div>
+            {% endif %}
+            <div class="hltb-results">
+                {% if game.playtime_estimate %}
+                {% for part in game.playtime_estimate.split(' | ') %}
+                {% set kv = part.split(': ') %}
+                <div class="hltb-time-row">
+                    <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% else %}{{ kv[0] }}{% endif %}</span>
+                    <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% if has_permission('edit') %}
+            {{ hltb_clear(prefix) }}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}
