@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=753 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=756 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -10356,21 +10356,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-651] **Toast job types are described in one place (readability, MEDIUM).**
+- ✅ [PASS-59-651] **Toast job types are described in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23-F02, L23-F03, L23-F04, L23-F13, L23-F19
   - **Files**: static/js/toast-controller.js
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, 9d1b3893): each job type is one
+  ToastTypes record (URLs, stack order, stats, detail lines) that
+  polling, cancel, pause and the card read; one _cardView for create and
+  update; the redraw check uses the drawn values. box-build, hltb-bulk
+  and alt-titles-backfill got their own stack positions. All five
+  findings fixed.
   **Layman:** Adding a background job means editing many lists that have already drifted.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-652] **Comments in the app-shell scripts say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-652] **Comments in the app-shell scripts say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23-F07, L23-F09, L23-F10, L23-F11, L23-F12, L23-F15,
     L23-F16, L23-F17, L23-F18, L23-F23
   - **Files**: static/js/main.js, static/js/toast-controller.js,
@@ -10378,56 +10384,80 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, 7fdeccba): comments in main.js,
+  toast-controller.js, theme.js and log-viewer.js say what the code
+  does; F10 and F15 comments only, no behaviour change. All ten findings
+  fixed.
   **Layman:** Several comments in main.js, toast-controller.js, theme.js and log-viewer.js are wrong or stale.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-653] **Notification styles live only in toasts.css (readability, MEDIUM).**
+- ✅ [PASS-59-653] **Notification styles live only in toasts.css (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23-F01
   - **Files**: static/js/main.js, static/css/components/toasts.css
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, 57c810ef): the stylesheet main.js
+  injected is gone; toasts.css is the one copy, so pop-ups follow the
+  theme (user, 2026-12-17). L23-F01 and L25-F02 fixed.
   **Layman:** A second injected copy overrides the real stylesheet.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-654] **Repeated shell rules are kept in one place each (readability, MEDIUM).**
+- ✅ [PASS-59-654] **Repeated shell rules are kept in one place each (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L23-F06, L23-F14, L23-F20, L23-F21, L23-F22
   - **Files**: static/js/main.js, static/js/theme.js,
     static/js/apply-progress.js
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, 57acf27c): one startJobCard for the
+  job start sequence; REMOVED_PREVIEW_LIMIT in game_cleanup.py, with
+  main.js counting the rest; isErrorLevel in log-viewer.js (CRITICAL
+  counts as an error); one Matrix font size; five scripts leave the CSRF
+  header to the base.html fetch wrapper. All five findings fixed.
   **Layman:** Job start sequence, preview cap, Matrix sizes and fetch headers are copied several times.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-655] **Repeated page blocks become shared macros (readability, MEDIUM).**
+- ✅ [PASS-59-655] **Repeated page blocks become shared macros (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L29-F03, L29-F04, L29-F05, L29-F06, L32-F06, L32-F08,
     L32-F13, L32-F14
   - **Files**: templates/dashboard.html, templates/analytics.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, 8deb0448, review fix 6d52c850):
+  box-art cell, scraper rows and score bands are macros; one
+  initNavScrollSpy for Dashboard, Analytics and Settings; shared chart
+  options and one heading rule on Analytics. L32-F06 and L32-F14 partly:
+  the JS score-band copy stays as the browser home, and the RA headings
+  keep their own look.
   **Layman:** Box-art cell, scraper rows, score bands, scroll highlight and chart options are copied.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-656] **Base and login lists have one copy (readability, MEDIUM).**
+- ✅ [PASS-59-656] **Base and login lists have one copy (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L29-F13, L29-F14, L29-F15, L29-F16, L29-F22, L29-F01
   - **Files**: templates/base.html, templates/login.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 55 (2026-12-17, fc3230f7, 99f660cb): one
+  rating_options macro fed by RATING_VALUES; ACHIEVEMENT_TABS in app.py;
+  one default region list (default_region_options); login avatar via
+  get_avatar_url; readJsonReply for three pages; the game detail and
+  edit windows moved out of base.html into _modals/ (user, 2026-12-17).
+  All six findings fixed.
   **Layman:** Age ratings, platforms, regions, avatar URL and error handling are retyped; base.html is oversized.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11293,6 +11323,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** On the PSN trophies page, big counts such as 7 004 / 22 080 break onto two lines inside their boxes, even on a wide screen.
   Kind: fix.
   Source: Batch 54 2026-12-17.
+
+- 📋 [PASS-59-754] **An error pop-up no longer covers a success pop-up shown at the same time (bug, LOW).**
+  Found walking Batch 55 headless: errors go to the assertive container (#notification-container-assertive), other types to #notification-container; both sit at the same corner, so the cards overlap. Seen before and after Batch 55 (PASS-59-653). Files: static/js/utils.js showNotification, static/css/components/toasts.css.
+  **Layman:** When an error and another message show together, the error sits on top of the other one.
+  Kind: fix.
+  Source: Batch 55 page walk, 2026-12-17.
+
+- 📋 [PASS-59-755] **Settings builds the default avatar address in its own script (readability, LOW).**
+  Rest of L29-F15: login.html now uses app.py get_avatar_url (PASS-59-656); templates/settings.html still rebuilds the default form in script.
+  **Layman:** The settings page works out the default profile picture address itself, a third copy of a rule the server already has.
+  Kind: refactor.
+  Source: Batch 55 lane report, 2026-12-17.
+
+- 📋 [PASS-59-756] **The cross-tab job-completed message is named for what it does (readability, LOW).**
+  static/js/toast-controller.js broadcasts job-completed for a job that stopped without completing, so other tabs do one last poll. PASS-59-652 made the comment true; a rename such as job-ended would match the name to the use.
+  **Layman:** A message other browser tabs get when a job stops is called job-completed even when the job did not complete.
+  Kind: refactor.
+  Source: Batch 55 lane report, 2026-12-17.
 
 ## 4.0.x — Fixes and new features for the web version
 
