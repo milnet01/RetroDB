@@ -6,8 +6,6 @@ only its own section.
 ## fixer
 
 - `config.py` and `node_modules` in a worktree are local. Never commit them.
-- Before touching a topic, read its `.claude/rules/` file (`CLAUDE.md` lists
-  them). A rule there governs.
 - Run the covering tests as
   `nice -n 10 python3 -m pytest <files or -k expr> -q -p no:cacheprovider`.
 - Touched JS: run `npx --no-install eslint <files>`. A new shared JS helper
