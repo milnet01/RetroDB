@@ -140,49 +140,6 @@
 }
 
 /* =============================================================================
-   PSN STAT BOXES (Trophy Page)
-   ============================================================================= */
-
-.psn-stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-}
-
-.psn-stat-box {
-    padding: var(--spacing-md);
-    background: color-mix(in srgb, var(--card-bg) 70%, transparent);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-md);
-    text-align: center;
-}
-
-.psn-stat-icon {
-    font-size: 1.5rem;
-    margin-bottom: var(--spacing-xs);
-}
-
-.psn-stat-value {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-}
-
-.psn-stat-value.platinum { color: var(--trophy-platinum); }
-.psn-stat-value.gold { color: var(--trophy-gold); }
-.psn-stat-value.silver { color: var(--trophy-silver); }
-.psn-stat-value.bronze { color: var(--trophy-bronze); }
-
-.psn-stat-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-}
-
-/* =============================================================================
    STAT BOX COLOR VARIANTS
    ============================================================================= */
 

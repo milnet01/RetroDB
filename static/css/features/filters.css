@@ -86,52 +86,14 @@ input.search-input::placeholder {
 }
 
 /* =============================================================================
-   PLATFORM FILTER TABS
+   FILTER COUNT (the number inside a filter button)
    ============================================================================= */
-
-.platform-filters {
-    display: flex;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-lg);
-    flex-wrap: wrap;
-}
-
-.platform-filter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 16px;
-    background: color-mix(in srgb, var(--card-bg) 80%, transparent);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-md);
-    color: var(--text-secondary);
-    font-family: var(--font-primary);
-    font-size: 0.85rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-}
-
-.platform-filter-btn:hover {
-    border-color: var(--primary-cyan);
-    color: var(--text-primary);
-}
-
-.platform-filter-btn.active {
-    background: color-mix(in srgb, var(--primary-cyan) 15%, transparent);
-    border-color: var(--primary-cyan);
-    color: var(--primary-cyan);
-}
 
 .filter-count {
     font-size: 0.7rem;
     padding: 2px 6px;
     background: rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-full);
-}
-
-.platform-filter-btn.active .filter-count {
-    background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
 }
 
 /* =============================================================================
@@ -175,25 +137,4 @@ input.search-input::placeholder {
 
 .bulk-game-item:last-child {
     border-bottom: none;
-}
-
-/* =============================================================================
-   PSN SEARCH & SORT ROW
-   ============================================================================= */
-
-.psn-search-sort-row {
-    display: flex;
-    gap: var(--spacing-md);
-    margin-bottom: var(--spacing-lg);
-    align-items: center;
-}
-
-.psn-search-wrapper {
-    flex: 1;
-    position: relative;
-}
-
-.psn-search-wrapper .search-input {
-    width: 100%;
-    padding-left: calc(var(--search-icon-offset, var(--spacing-md)) + var(--search-icon-width, 2rem) + var(--search-icon-gap, var(--spacing-sm)));
 }
