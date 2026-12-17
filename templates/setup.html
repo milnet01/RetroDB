@@ -381,7 +381,7 @@ async function setupBrowseFolder(inputId) {
 
         if (data.success) {
             folderBrowserCurrentPath = data.current_path;
-            folderBrowserCallback = inputId;
+            folderBrowserInputId = inputId;
             renderSetupFolderBrowser(data);
         } else {
             list.innerHTML = '<div style="padding: 1rem; color: var(--neon-red);">' + {{ _('Error:')|tojson }} + ' ' + escapeHtml(data.error || {{ _('Unknown error')|tojson }}) + '</div>';

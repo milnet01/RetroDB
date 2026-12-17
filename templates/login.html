@@ -314,7 +314,7 @@ function loginUser(userId, password) {
             window.location.href = data.redirect || '/dashboard';
         } else {
             if (data.needs_password) {
-                // Show password modal if admin didn't provide password
+                // The password was left empty: ask for it in the password modal
                 document.getElementById('selectedUserId').value = userId;
                 document.getElementById('passwordModal').classList.add('active');
                 document.getElementById('passwordInput').focus();

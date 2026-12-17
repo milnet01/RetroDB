@@ -8,9 +8,9 @@
 
 {% block content %}
 <div class="page-box grid-4 dashboard-page">
-<!-- Pass 50.2 — proactive PSN session-expiry notice (shown only when the
-     session is expiring soon or has lapsed; hidden by default + dismissible). -->
-<div id="psnSessionBanner" role="alert"
+<!-- PSN notice (Pass 50.2): shown only when Sony has refused the saved token;
+     hidden by default and dismissible. -->
+<div id="psnRefusedBanner" role="alert"
      style="display:none; align-items:center; gap:10px; margin:0 0 16px; padding:10px 14px; border-radius:8px;"></div>
 
 <!-- Sticky Dashboard Navigation -->
@@ -1174,8 +1174,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let checkedCount = 0;
     const totalToCheck = scrapers.length;
 
-    // The check calls each outside service, so it is an admin's; anyone else
-    // sees "Configured", never a false "offline" banner (PASS-59-284).
     function showBanner() {
         const banner = document.getElementById('apiWarningBanner');
         if (!banner) return;
@@ -1210,6 +1208,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const indicator = statusEl.querySelector('.status-indicator');
             const badge = statusEl.querySelector('.status-badge');
 
+            // The check calls each outside service, so it is an admin's; anyone
+            // else sees "Configured", never a false "offline" banner (PASS-59-284).
             if (!window.IS_ADMIN) {
                 indicator.classList.remove('checking');
                 badge.classList.remove('checking');
@@ -1292,8 +1292,8 @@ document.addEventListener('DOMContentLoaded', () => initNavScrollSpy('.dashboard
 // the one case the user must act on: a lapsed 10-day session signs in again
 // from the NPSSO by itself (PASS-59-111). Dismissible for the browser session
 // so it can't nag on every load.
-(function psnExpiryNotice() {
-    const banner = document.getElementById('psnSessionBanner');
+(function psnRefusedTokenNotice() {
+    const banner = document.getElementById('psnRefusedBanner');
     if (!banner) return;
     if (sessionStorage.getItem('psnBannerDismissed') === '1') return;
     fetch('/api/psn/token-info').then(r => r.json()).then(data => {

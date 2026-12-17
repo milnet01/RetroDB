@@ -1,5 +1,9 @@
 {# Page-link tab strips shared by a family of pages (Pass 53.3).
 
+    Permission checks here use has_perm(), the app-wide Jinja global: an
+    imported macro does not see the per-request has_permission that base.html
+    gets from the context processor.
+
     Usage:
         {% from "_macros/nav_tabs.html" import achievement_tabs, rom_tool_header, rom_tool_tabs %}
         {{ achievement_tabs('psn') }}

@@ -1,11 +1,11 @@
 {% from "_macros/rating_options.html" import rating_options %}
     <!-- Game Edit Modal -->
     <div id="gameEditModal" class="game-edit-modal" data-on-click="closeGameEditModal" data-self-only>
-        <div class="game-edit-modal-content" role="dialog" aria-modal="true" aria-labelledby="gemTitle">
+        <div class="game-edit-modal-content" role="dialog" aria-modal="true" aria-labelledby="gemHeading">
             <button type="button" class="game-edit-modal-close" data-on-click="closeGameEditModal" aria-label="{{ _('Close edit modal') }}">&times;</button>
 
             <div class="gem-header">
-                <h2 id="gemTitle" class="gem-title">{{ _('Edit Game') }}</h2>
+                <h2 id="gemHeading" class="gem-title">{{ _('Edit Game') }}</h2>
                 <div class="gem-tabs" role="tablist" aria-label="{{ _('Edit game sections') }}">
                     <button type="button" class="gem-tab active" data-tab="quick" data-on-click="switchEditTab" data-args='["quick"]' role="tab" aria-selected="true" aria-controls="gemTabQuick">⚡ {{ _('Quick') }}</button>
                     <button type="button" class="gem-tab" data-tab="identity" data-on-click="switchEditTab" data-args='["identity"]' role="tab" aria-selected="false" aria-controls="gemTabIdentity">📝 {{ _('Identity') }}</button>

@@ -440,7 +440,7 @@
         Object.defineProperty(window, 'RETRODB_ACTIONS', {value: Object.freeze({{ page_action_names() | tojson }})}); // nosemgrep: var-in-script-tag
     </script>
 
-    <!-- Core JavaScript Bundle (utils + page-lifecycle + toast-controller + main) - loaded on every page -->
+    <!-- Core JavaScript Bundle (utils + toast-controller + bulk-scrape-outcomes + main + global-search) - loaded on every page -->
     <script defer src="{{ asset_url('js/core.bundle.js') }}"></script>
     {% if needs_games_bundle %}
     <!-- Games JavaScript Bundle (filters + bulk-scrape + bulk-edit + game-list + game-modals) - loaded only on templates that opt in via {% raw %}{% set needs_games_bundle = true %}{% endraw %} -->
@@ -476,18 +476,11 @@
             modalQueue.push([title, message, onConfirm, showCancel, onCancel, options]);
             return;
         }
-        // Pass 40.13 — default to textContent; require explicit
-        // {allowHtml: true} opt-in.  The previous
-        // `message.includes('<') && message.includes('>')` heuristic was a
-        // blocklist XSS sink: it innerHTML-rendered any string that
-        // happened to contain both brackets, then stripped only <script>
-        // tags — missing <img onerror=>, <svg onload=>,
-        // <iframe src=javascript:>, and every other event handler.  The
-        // day a server echoed user-controlled text containing both `<`
-        // and `>` (e.g. an error like "Bad ROM <foo> tag detected"),
-        // every page that called showModal became a reflected-XSS sink.
-        // grep across templates/ + static/js/ shows zero callers passing
-        // intentional HTML, so the auto-detect was pure footgun.  CWE-79.
+        // Text by default; HTML only when the caller passes {allowHtml: true}
+        // (settings, reports, controllers, museum, settings-page.js,
+        // bulk-scrape-outcomes.js do). Guessing from a "<" and ">" in the
+        // message once let a server error holding both render as HTML
+        // (CWE-79), so the caller must opt in.
         document.getElementById('customModalTitle').textContent = title;
         const msgEl = document.getElementById('customModalMessage');
         if (options && options.allowHtml === true) {
@@ -588,7 +581,8 @@
     // ==========================================================================
     // Folder Browser Functions
     // ==========================================================================
-    let folderBrowserCallback = null;
+    // Id of the text box the chosen folder is written into.
+    let folderBrowserInputId = null;
     let folderBrowserCurrentPath = null;
     let folderBrowserScope = null;
 
@@ -605,7 +599,7 @@
     }
 
     async function openFolderBrowser(inputId, basePath = null, scope = null) {
-        folderBrowserCallback = inputId;
+        folderBrowserInputId = inputId;
         folderBrowserScope = scope;
         document.getElementById('folderBrowserTitle').textContent = scope === 'file'
             ? '📄 ' + {{ _('Choose a File')|tojson }}
@@ -731,8 +725,8 @@
     }
 
     function selectFilePath(path) {
-        if (folderBrowserCallback && path) {
-            const inputEl = document.getElementById(folderBrowserCallback);
+        if (folderBrowserInputId && path) {
+            const inputEl = document.getElementById(folderBrowserInputId);
             if (inputEl) {
                 inputEl.value = path;
                 // Trigger change event
@@ -744,7 +738,7 @@
     
     function closeFolderBrowser() {
         document.getElementById('folderBrowserModal').classList.remove('active');
-        folderBrowserCallback = null;
+        folderBrowserInputId = null;
         if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
     }
     
@@ -909,7 +903,8 @@
     // PAGE CLEANUP - Clear intervals and references on page unload
     // =============================================================================
     window.addEventListener('beforeunload', function() {
-        // Clear any page-specific intervals (games.html sets these)
+        // Clear page-specific intervals; no page sets window.pageIntervals or
+        // window.pageTimeouts today, so these are for a page that registers timers.
         if (typeof window.pageIntervals !== 'undefined') {
             window.pageIntervals.forEach(function(interval) {
                 clearInterval(interval);
