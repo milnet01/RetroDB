@@ -10490,9 +10490,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-659] **Comments in base and dashboard templates are true (readability, LOW).**
+- ✅ [PASS-59-659] **Comments in base and dashboard templates are true (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L29-F07, L29-F08, L29-F09, L29-F10, L29-F11, L29-F12,
     L29-F17, L29-F19, L29-F20
   - **Files**: templates/base.html, templates/dashboard.html,
@@ -10500,6 +10500,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 56 (2026-12-17, e872f0ce): comments in base,
+  dashboard, login and nav_tabs now match the code; gemTitle became
+  gemHeading, the PSN banner is named for a refused token
+  (psnRefusedBanner), folderBrowserCallback became folderBrowserInputId,
+  and nav_tabs says why it uses has_perm. All nine findings fixed.
   **Layman:** Stale comments mislead.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10521,9 +10526,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-661] **Each shared style rule is defined once, so edits take effect (readability, MEDIUM).**
+- ✅ [PASS-59-661] **Each shared style rule is defined once, so edits take effect (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L25-F01, L25-F03, L25-F06, L25-F07, L25-F12, L25-F14,
     L25-F15, L26-F04, L26-F05, L26-F08, L26-F09, L26-F18
   - **Files**: static/css/components/forms.css,
@@ -10536,6 +10541,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 56 (2026-12-17, 9848b19c, fed03c86): .filter-select,
+  .glass-panel, .game-hero, .game-card-wrapper,
+  .game-boxart-placeholder, .card-play-btn, .modal-content and the
+  progress bars each have one rule. .glass-panel follows the theme (user
+  decision 2026-12-17); toast position is the script's
+  (positionContainer), the dead phone CSS is gone. Test:
+  tests/test_pass59_661_663_css_single_definitions.py. All twelve
+  findings fixed.
   **Layman:** Several page styles are written two or three times, and the last copy silently wins, so changing the first does nothing.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10565,9 +10578,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-663] **Comments in the stylesheets say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-663] **Comments in the stylesheets say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L25-F04, L25-F05, L25-F08, L25-F09, L25-F13, L25-F16,
     L25-F17, L25-F18, L25-F19, L26-F11, L26-F12, L26-F13, L26-F14,
     L26-F15, L26-F16
@@ -10582,6 +10595,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 56 (2026-12-17, 6cdb53bd, fed03c86): stylesheet
+  comments corrected (z-index order, responsive.css scope, trophy
+  colours, fonts, typography, backgrounds, masonry span, detail-page
+  list); dead close-button focus rule and hyphen status selectors
+  removed; museum rules moved from pages.css into museum-views.css (user
+  decision 2026-12-17); .cards-page width derived from --card-min. All
+  fifteen findings fixed.
   **Layman:** Several comments in the CSS files are wrong or missing, so a stranger would trust false statements.
   Kind: refactor.
   Source: review 2026-12-07.
