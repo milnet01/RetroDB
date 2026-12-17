@@ -1053,7 +1053,7 @@ static/css/
 ├── layout/             # 2. LAYOUT
 │   ├── layout.css      #    Page grid, main content area
 │   ├── sidebar.css     #    Sidebar navigation
-│   └── responsive.css  #    Media queries (loaded LAST)
+│   └── responsive.css  #    Page-wide media queries (loaded LAST)
 ├── components/         # 3. BASE COMPONENTS — reusable UI primitives
 │   ├── buttons.css     #    .btn, .btn-primary, .btn-danger, etc.
 │   ├── forms.css       #    .form-group, .form-input, .form-select, toggles
@@ -1095,7 +1095,7 @@ static/css/
 | **Page-specific layout** | `pages/*.css` | Tab arrangements, page headers, section ordering that only apply to one page |
 | **Animations & keyframes** | `effects/animations.css` | Shared keyframes and transition definitions |
 | **Utility classes** | `utilities.css` | `.text-success`, `.d-flex`, `.mb-lg`, spacing/display/text helpers |
-| **Media queries** | `layout/responsive.css` | All breakpoint overrides |
+| **Media queries** | `layout/responsive.css` | Page-wide breakpoint overrides; a component or page keeps its own few breakpoint rules beside its other rules |
 
 ### Rules
 

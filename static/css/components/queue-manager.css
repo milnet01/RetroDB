@@ -3,8 +3,8 @@
    Styles for the queue manager modal overlay
    ============================================================================= */
 
-/* Opened from a queued toast, so it must sit above the toast stack
-   (10000) and below notifications (10002), which report its refusals. */
+/* Opened from a queued toast. It sits above the modal level (10000) and below
+   notifications (10002), which report its refusals, and the toast stack (10200). */
 #queueManagerModal {
     z-index: 10001;
 }

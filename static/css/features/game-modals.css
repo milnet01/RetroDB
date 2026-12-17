@@ -109,13 +109,13 @@
 }
 
 .gdm-year, .gdm-players {
-    background: rgba(var(--toast-color-rgb, 76, 201, 240), 0.15);
+    background: color-mix(in srgb, var(--primary-cyan) 15%, transparent);
     color: var(--text-primary);
     padding: 2px 8px;
     border-radius: var(--radius-sm);
     font-size: 0.8rem;
     font-weight: 600;
-    border: 1px solid rgba(var(--toast-color-rgb, 76, 201, 240), 0.25);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 25%, transparent);
 }
 
 /* GDM Ratings */
@@ -154,8 +154,7 @@
     font-weight: 600;
 }
 
-.gdm-completion .status-in_progress,
-.gdm-completion .status-in-progress {
+.gdm-completion .status-in_progress {
     background: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
     color: var(--primary-cyan);
     border: 1px solid color-mix(in srgb, var(--primary-cyan) 30%, transparent);
@@ -173,8 +172,7 @@
     border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
-.gdm-completion .status-100_percent,
-.gdm-completion .status-100-percent {
+.gdm-completion .status-100_percent {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(247, 37, 133, 0.2));
     color: var(--completion-gold);
     border: 1px solid rgba(245, 158, 11, 0.3);

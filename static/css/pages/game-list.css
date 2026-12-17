@@ -777,12 +777,12 @@
    GAMES GRID
    ============================================================================= */
 
-/* PASS-59-104 — a card page is as wide as 4 columns of the largest card a
-   1fr column grows to before a 5th would fit, plus 3 gaps. */
+/* PASS-59-104 — a card page stops widening 1px before a 5th column would fit,
+   so it shows at most 4 columns (the same limit as .page-box.grid-4). */
 .cards-page {
     --card-min: 380px;
     --card-gap: var(--spacing-lg);
-    max-width: calc(4 * 480px + 3 * var(--card-gap));
+    max-width: calc(5 * var(--card-min) + 4 * var(--card-gap) - 1px);
     margin-inline: auto;
 }
 
@@ -793,6 +793,11 @@
     column-gap: var(--spacing-lg);
 }
 
+/* The grid's rows are 1px, and all-games-controller.js lays the cards out as a
+   masonry: it sets each wrapper's grid-column and grid-row from the card's
+   measured height plus a 16px gap. The span 296 (and the 296px in
+   contain-intrinsic-size) is only the first-paint height, the same number as
+   MASONRY_FALLBACK_SPAN there; change them together. */
 .game-card-wrapper {
     grid-row-end: span 296;
     align-self: start;
