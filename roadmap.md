@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=748 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=750 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8349,15 +8349,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-526] **Trademark signs are stripped by one shared list (readability, MEDIUM).**
+- ✅ [PASS-59-526] **Trademark signs are stripped by one shared list (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L04-F03
   - **Files**: services/achievement_linking.py, routes/platform_import.py,
     services/game_query.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-17 with Batch 53: already done in Batch 27 (c85b67d1)
+  under PASS-59-527; game_utils.TRADEMARK_SIGNS serves imports, linking
+  and the duplicate finder.
   **Layman:** Titles are cleaned the same way on import, in matching and in the duplicate finder.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8744,9 +8747,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-551] **PSN trophy rows and RA progress are each written by one shared function (readability, MEDIUM).**
+- ✅ [PASS-59-551] **PSN trophy rows and RA progress are each written by one shared function (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L06-F01, L06-F03
   - **Files**: routes/trophies.py, services/jobs/psn_refresh.py,
     routes/achievements.py, services/jobs/ra_sync.py
@@ -8754,13 +8757,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-17 in Batch 53 (6b85899b). One save_psn_game_trophies
+  for single-game sync and bulk refresh (user chose the sync rules,
+  2026-12-17); one _upsert_ra_progress keeps stored points when RA sends
+  no list. Tests red first.
   **Layman:** Two code paths save the same data with different rules; they should share one.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-552] **Comments in the trophy routes and PSN/RA jobs say what the code really does (readability, MEDIUM).**
+- ✅ [PASS-59-552] **Comments in the trophy routes and PSN/RA jobs say what the code really does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L06-F02, L06-F06, L06-F07, L06-F08, L06-F09, L06-F17,
     L06-F18, L06-F19, L06-F20, L06-F21, L20-F05, L20-F06, L20-F07,
     L20-F08, L31-F18, L31-F19
@@ -8772,13 +8779,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-17 in Batch 53 (e4e83e77, 1c1d7fe0, 213083a7). L06-F02
+  was already true after 551.
   **Layman:** Several comments say something false or old; fix them so the next editor is not misled.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-553] **Trophy and achievement routes keep each shared rule in one place (readability, MEDIUM).**
+- ✅ [PASS-59-553] **Trophy and achievement routes keep each shared rule in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L06-F10, L06-F11, L06-F12, L06-F13, L06-F14, L06-F15,
     L06-F16, L06-F22, L06-F23
   - **Files**: routes/trophies.py, routes/achievements.py,
@@ -8787,6 +8796,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-17 in Batch 53 (1d7e9d86). L06-F15 shared only within
+  the trophy and achievement routes (user, 2026-12-17). L06-F23 deferred
+  to PASS-59-749.
   **Layman:** Filters, folder lists and settings reads are copied; each should live once.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8820,9 +8832,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-556] **Trophy and achievement pages share their playtime panel, sync script, colours and header (readability, MEDIUM).**
+- ✅ [PASS-59-556] **Trophy and achievement pages share their playtime panel, sync script, colours and header (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L31-F03, L31-F04, L31-F06, L31-F07, L31-F08, L31-F09,
     L31-F10, L31-F11, L31-F12, L31-F13, L31-F14, L31-F16, L31-F17,
     L31-F15, L31-F05
@@ -8835,6 +8847,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-17 in Batch 53 (1c1d7fe0). L31-F06: only the PSN game
+  page Refresh was ungated; now editor-only. F07, F09 and F13 partly:
+  RPCS3 playtime keeps its own code, headers differ, PSN grid loader
+  twin noted. Walked headless on :5001.
   **Layman:** Copied page code has drifted; share it so a fix lands everywhere.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11230,6 +11246,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A few files import things they never use.
   Kind: chore.
   Source: review 2026-12-16 (Batch 52 cold review).
+
+- 📋 [PASS-59-749] **PSN sign-in moves out of the trophy pages file (readability, LOW)**
+  routes/trophies.py holds both local RPCS3 trophies and PSN sign-in and sync, and background jobs import PSN sign-in from this routes file. Move the PSN client and token helpers to a service module. Deferred by the user 2026-12-17: it changes how the jobs load that code.
+  **Layman:** Tidy-up: PSN sign-in code moves to its own file so the trophy pages file does one job.
+  Kind: refactor.
+  Source: review 2026-12-07 (L06-F23), deferred in Batch 53.
+
+- 📋 [PASS-59-750] **PSN sync routes follow the viewer rule; a PSN title with no platform is skipped, not failed (bug, LOW)**
+  POST /api/psn/sync, /api/psn/sync/<npwr_id> and /api/psn/bulk-refresh/* are login_required, so a viewer can still sync their own PSN rows although docs/specs/auth.md gives viewers no mutating permission and the PSN game page now hides Refresh from them. Also: a title with no platform raises PSNTrophyListError; the bulk refresh counts it failed and warns on every run, and Refresh answers 502 "try again later" for a condition that never clears. Count it skipped, log at info, and give a message without "try again".
+  **Layman:** Viewers cannot start PSN syncs by any route, and a PSN game with no console listed stops showing as a failure.
+  Kind: fix.
+  Source: Batch 53 cold review 2026-12-17.
 
 ## 4.0.x — Fixes and new features for the web version
 
