@@ -108,7 +108,7 @@ def test_analytics_charts_share_their_options():
     assert html.count('function barOptions(') == 1
     assert html.count('function pieOptions(') == 1
     assert 'maintainAspectRatio: false' in html
-    # Only the helper (and the two charts with their own axes) spell it out.
+    # Only the helper spells it out.
     assert html.count('maintainAspectRatio: false') == 1
     assert html.count('withAlpha(theme.border, 0.3)') == 1
 
@@ -117,7 +117,15 @@ def test_analytics_section_headings_have_one_rule():
     html = _read('analytics.html')
     # The grouped rule ends at the score list; one more rule makes that list's headings plain.
     assert len(re.findall(r'^\.(?:score|age|devpub|gameplay|playtime|metadata|dq|leaderboard)[\w-]* h4 \{', html, re.M)) == 2
-    assert html.count('.leaderboard-section h4,') == 1
+    grouped = html.split('.score-chart-section h4,', 1)[1].split('{', 1)[0]
+    for section in ('devpub-chart', 'devpub-franchise', 'metadata-radar', 'metadata-bars'):
+        assert f'.{section}-section h4' in grouped, section
+    # A selector list that styles a heading styles only headings.
+    style = html.split('<style', 1)[1].split('</style>', 1)[0]
+    for selectors in re.findall(r'([^{}]+)\{', style):
+        names = [s.strip() for s in selectors.split(',') if s.strip() and not s.strip().startswith('/*')]
+        if any(n.endswith(' h4') for n in names):
+            assert all(n.endswith(' h4') for n in names), names
 
 
 def test_dashboard_and_analytics_render_with_the_shared_script(library, client):  # noqa: F811

@@ -50,8 +50,10 @@ def test_every_job_type_has_its_own_stack_position_and_urls():
     ids = [row[0] for row in got]
     assert 'box-build' in ids and len(ids) == len(set(ids))
     assert len({row[1] for row in got}) == len(got), 'two job types share a stack position'
-    assert all(row[2].endswith('/status') and row[3].endswith('/cancel') or row[3].endswith('sync-cancel')
-               for row in got)
+    for job_id, _, endpoint, cancel_url in got:
+        # ra-sync is the one job whose URLs end in sync-status / sync-cancel.
+        assert endpoint.endswith('/status') or endpoint.endswith('/sync-status'), job_id
+        assert cancel_url.endswith('/cancel') or cancel_url.endswith('/sync-cancel'), job_id
 
 
 @needs_node

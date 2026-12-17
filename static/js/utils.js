@@ -1215,7 +1215,10 @@ function initNavScrollSpy(linkSelector, { activeOffset, scrollTo, onActive } = {
         });
     });
 
-    window.addEventListener('scroll', debounce(updateActiveLink, 50));
+    // Update while scrolling (at most every 50 ms), and once more when it stops.
+    const whileScrolling = throttle(updateActiveLink, 50);
+    const whenStopped = debounce(updateActiveLink, 60);
+    window.addEventListener('scroll', () => { whileScrolling(); whenStopped(); });
     updateActiveLink();
 }
 

@@ -1316,7 +1316,6 @@ const UnifiedToastController = {
     },
 
     /**
-     * Show or update an active toast    /**
      * Show or update an active toast
      */
     showActiveToast(type, config, data) {

@@ -1093,7 +1093,9 @@ function initNavScrollSpy(linkSelector, { activeOffset, scrollTo, onActive } = {
         });
     });
 
-    window.addEventListener('scroll', debounce(updateActiveLink, 50));
+    const whileScrolling = throttle(updateActiveLink, 50);
+    const whenStopped = debounce(updateActiveLink, 60);
+    window.addEventListener('scroll', () => { whileScrolling(); whenStopped(); });
     updateActiveLink();
 }
 
@@ -2533,7 +2535,6 @@ const UnifiedToastController = {
     },
 
     /**
-     * Show or update an active toast    /**
      * Show or update an active toast
      */
     showActiveToast(type, config, data) {

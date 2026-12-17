@@ -474,11 +474,12 @@ function filterSystems(query) {
     }
 }
 
-// The default search filter for a table or card grid. Pages with their own
-// filterGames (Library, achievements, Steam, Xbox, Game Imports) define it
-// before this bundle loads, and the `window.filterGames` assignment at the
-// bottom of this file leaves theirs in place: the search box then calls the
-// page's function, and editing this one changes nothing on those pages.
+// The default search filter for a table or card grid. Some pages replace it,
+// so editing this one changes nothing there. Game Imports defines its own
+// before this deferred bundle runs, and the guarded `window.filterGames`
+// assignment at the bottom of this file leaves it in place. The Library
+// (all-games-controller.js, in games.bundle.js) and the achievements, Steam
+// and Xbox lists (achievement-list.js) load after this bundle and overwrite it.
 function filterGames(query) {
     const rows = document.querySelectorAll('.games-table tbody tr, .game-card');
     const normalizedQuery = query.toLowerCase().trim();
@@ -1794,9 +1795,8 @@ window.openModal = openModal;
 window.closeScreenshotModal = closeScreenshotModal;
 window.syncScreenshotModal = syncScreenshotModal;
 window.filterSystems = filterSystems;
-// A page's own filterGames (Library, achievements, Game Imports) loads
-// first, since this bundle is deferred; overwriting it broke their search
-// and dropdowns (PASS-59-382, PASS-59-633).
+// Keep a filterGames a page defined before this deferred bundle ran (Game
+// Imports); overwriting it broke that page's search and dropdowns.
 if (typeof window.filterGames !== 'function') window.filterGames = filterGames;
 window.sortItems = sortItems;
 window.KeyboardShortcuts = KeyboardShortcuts;

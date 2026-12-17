@@ -1,5 +1,6 @@
-{# The score bands every page colours by. The same 75 / 50 rating bands are in
-   scoreBadgeClass (static/js/game-modals.js) for the lists the browser draws. #}
+{# The score bands every page colours by. scoreBadgeClass (static/js/game-modals.js)
+   uses the same 75 / 50 bands for the lists the browser draws, but rounds the
+   score first, so 74.6 is "good" there and "mixed" here. #}
 
 {# Class of a critic or user score badge: 75 and up good, 50 and up mixed. #}
 {% macro rating_class(score) -%}
