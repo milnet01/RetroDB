@@ -133,7 +133,7 @@ const BulkScrapeController = {
                     _leaveBulkMode();
 
                     // Create active toast immediately - don't wait for poll
-                    if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
+                    if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.startJobCard) {
                         const initialData = {
                             running: true,
                             completed: false,
@@ -149,9 +149,7 @@ const BulkScrapeController = {
                             percent: 0,
                             paused: false
                         };
-                        UnifiedToastController.showActiveToast('bulk-scrape', UnifiedToastController.getTypeConfig('bulk-scrape'), initialData);
-                        UnifiedToastController.adjustPollingSpeed('bulk-scrape', true);
-                        UnifiedToastController.broadcast('job-started', 'bulk-scrape', initialData);
+                        UnifiedToastController.startJobCard('bulk-scrape', initialData);
                     }
                 }
             } else {

@@ -15,11 +15,6 @@
     const status = document.getElementById('launch-status');
     if (!ind || !cnt) return;
 
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
     let timer = null;
     let popover = null;
     let shownCount = null;
@@ -53,7 +48,6 @@
         try {
             const rv = await fetch(`/api/launch/${token}/disk-next`, {
                 method: 'POST',
-                headers: {'X-CSRF-Token': csrfToken()},
             });
             const body = await rv.json().catch(() => ({}));
             showNotification(body.message || body.error || t('Next disk failed'),
@@ -69,7 +63,6 @@
         try {
             const rv = await fetch(`/api/launch/${token}/kill`, {
                 method: 'POST',
-                headers: {'X-CSRF-Token': csrfToken()},
             });
             if (!rv.ok) {
                 const body = await rv.json().catch(() => ({}));

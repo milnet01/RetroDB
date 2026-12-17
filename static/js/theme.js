@@ -32,6 +32,7 @@ const ThemeManager = {
     _boundResize: null,
 
     // Matrix-specific state
+    MATRIX_FONT_SIZE: 14,  // the glyph size and the column width
     _columns: [],
 
     // Ocean-specific state
@@ -452,14 +453,7 @@ void main() {
         this._canvas.height = window.innerHeight;
 
         // Recalculate matrix columns on resize
-        if (this._activeEffect === 'matrix') {
-            const fontSize = 14;
-            const colCount = Math.floor(this._canvas.width / fontSize);
-            this._columns = [];
-            for (let i = 0; i < colCount; i++) {
-                this._columns[i] = Math.random() * this._canvas.height / fontSize | 0;
-            }
-        }
+        if (this._activeEffect === 'matrix') this._resetMatrixColumns();
 
         // Remap fallback blob positions proportionally on resize
         if (this._activeEffect === 'cyberpunk' && oldW > 0 && oldH > 0) {
@@ -525,14 +519,19 @@ void main() {
         this._createCanvas('matrixRainCanvas');
         this._activeEffect = 'matrix';
 
-        const fontSize = 14;
+        this._resetMatrixColumns();
+
+        this._startEffectLoop();
+    },
+
+    // One column per glyph width, each starting at a random row.
+    _resetMatrixColumns() {
+        const fontSize = this.MATRIX_FONT_SIZE;
         const colCount = Math.floor(this._canvas.width / fontSize);
         this._columns = [];
         for (let i = 0; i < colCount; i++) {
             this._columns[i] = Math.random() * this._canvas.height / fontSize | 0;
         }
-
-        this._startEffectLoop();
     },
 
     _drawMatrixFrame() {
@@ -540,7 +539,7 @@ void main() {
         const canvas = this._canvas;
         if (!ctx || !canvas) return;
 
-        const fontSize = 14;
+        const fontSize = this.MATRIX_FONT_SIZE;
         const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
         // Fade effect

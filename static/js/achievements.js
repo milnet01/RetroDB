@@ -118,9 +118,7 @@ const RASync = {
                 percent: 0,
                 paused: false
             };
-            UnifiedToastController.showActiveToast('ra-sync', UnifiedToastController.getTypeConfig('ra-sync'), initialData);
-            UnifiedToastController.adjustPollingSpeed('ra-sync', true);
-            UnifiedToastController.broadcast('job-started', 'ra-sync', initialData);
+            UnifiedToastController.startJobCard('ra-sync', initialData);
         }
 
         if (btn) {

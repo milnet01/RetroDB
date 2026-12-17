@@ -13,11 +13,6 @@
 (function () {
     'use strict';
 
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
     // A library card's Play button is icon-only (PASS-59-91 §4.5).
@@ -146,7 +141,7 @@
         if (!el || !btn || !el.contains(btn)) return;
         const rv = await fetch(`/api/game/${el.dataset.gameId}/play-question`, {
             method: 'POST',
-            headers: {'X-CSRF-Token': csrfToken(), 'Content-Type': 'application/json'},
+            headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({answer: btn.dataset.playAnswer === 'yes'}),
         }).catch(() => null);
         const body = rv && rv.ok ? await rv.json().catch(() => null) : null;
@@ -215,7 +210,6 @@
         try {
             const rv = await fetch(`/api/game/${gid}/launch`, {
                 method: 'POST',
-                headers: {'X-CSRF-Token': csrfToken()},
             });
             const body = await rv.json().catch(() => ({}));
 
@@ -232,7 +226,6 @@
                     // surfaces as a second confusing "already running" 409.
                     const killRv = await fetch(`/api/launch/${body.existing_token}/kill`, {
                         method: 'POST',
-                        headers: {'X-CSRF-Token': csrfToken()},
                     });
                     if (!killRv.ok) {
                         const killBody = await killRv.json().catch(() => ({}));
@@ -241,7 +234,6 @@
                     // Retry the launch once
                     const rv2 = await fetch(`/api/game/${gid}/launch`, {
                         method: 'POST',
-                        headers: {'X-CSRF-Token': csrfToken()},
                     });
                     await finish(rv2, await rv2.json().catch(() => ({})),
                                  () => t('Launched (replaced previous instance)'));

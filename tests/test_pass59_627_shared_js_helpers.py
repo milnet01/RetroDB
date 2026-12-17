@@ -66,7 +66,7 @@ def test_bulk_scrape_leaves_bulk_mode_in_one_place_and_trusts_getthemedicon():
 
 def test_ra_refresh_toast_start_exists_once():
     both = _js('main.js') + _js('game-list.js')
-    assert both.count("UnifiedToastController.showActiveToast('ra-refresh'") == 1
+    assert both.count("UnifiedToastController.startJobCard('ra-refresh'") == 1
 
 
 _RUN = r"""

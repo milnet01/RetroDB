@@ -16,11 +16,6 @@
     const RADIUS = 52;
     const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
     // t() takes string literals only (docs/specs/i18n.md §6), so each label
     // is spelled out rather than built from the media kind.
     function stepText(step) {
@@ -120,7 +115,7 @@
         try {
             const rv = await fetch(`/api/game/${gameId}/apply-metadata`, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()},
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                     game_source: gameSource,
                     secondary_selections: secondarySelections,

@@ -1098,8 +1098,9 @@ async function cleanMissingRoms() {
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
                             }
-                            if (data.removed > 50) {
-                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - 50)}))}</li>`;
+                            // The server lists only the first few removals.
+                            if (data.removed > data.removed_games.length) {
+                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - data.removed_games.length)}))}</li>`;
                             }
                             html += `</ul></div>`;
                             resultDiv.innerHTML = html;
@@ -1155,8 +1156,9 @@ async function clearClzImports() {
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
                             }
-                            if (data.removed > 50) {
-                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - 50)}))}</li>`;
+                            // The server lists only the first few removals.
+                            if (data.removed > data.removed_games.length) {
+                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - data.removed_games.length)}))}</li>`;
                             }
                             html += `</ul></div>`;
                             resultDiv.innerHTML = html;
@@ -1211,7 +1213,7 @@ document.addEventListener('retrodb:job-status', (e) => {
 // `initialData` overrides the toast's first numbers and labels. Shared with
 // game-list.js (a console page's Refresh RA button).
 function showRaRefreshStarted(initialData) {
-    if (typeof UnifiedToastController === 'undefined' || !UnifiedToastController.showActiveToast) return;
+    if (typeof UnifiedToastController === 'undefined' || !UnifiedToastController.startJobCard) return;
     const data = Object.assign({
         running: true,
         completed: false,
@@ -1225,9 +1227,7 @@ function showRaRefreshStarted(initialData) {
         percent: 0,
         paused: false
     }, initialData);
-    UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), data);
-    UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
-    UnifiedToastController.broadcast('job-started', 'ra-refresh', data);
+    UnifiedToastController.startJobCard('ra-refresh', data);
 }
 
 async function refreshRetroAchievements() {

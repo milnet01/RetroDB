@@ -28,6 +28,10 @@ logger = logging.getLogger(__name__)
 # these have no on-disk ROM, so don't treat them as "missing".
 VIRTUAL_ROM_PREFIXES = ('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/')
 
+# How many removed games the two clean-up actions list back to the page. The
+# page counts the rest from the list it receives, so this is the only copy.
+REMOVED_PREVIEW_LIMIT = 50
+
 
 _SCRAPED_FIELDS = (
     'description', 'genre', 'publisher', 'developer', 'release_date',
@@ -82,7 +86,7 @@ def clean_missing_roms():
     """Remove games from the DB whose rom_path is not a real, present file.
 
     Returns (removed_count, removed_games_preview) where the preview is
-    capped at the first 50 removals for UI display.
+    capped at the first REMOVED_PREVIEW_LIMIT removals for UI display.
 
     Pass 32.4: one SELECT to enumerate candidates, filesystem checks in
     Python, then one single-transaction batched UPDATE/DELETE so we never
@@ -142,14 +146,14 @@ def clean_missing_roms():
     for m in missing:
         logger.info(f"Removed missing ROM: {m['title']} ({m['path']})")
 
-    return len(missing), missing[:50]
+    return len(missing), missing[:REMOVED_PREVIEW_LIMIT]
 
 
 def clear_clz_imports():
     """Delete every game whose rom_path begins with clz_import/.
 
-    Returns (removed_count, removed_games_preview) — preview is the first 50
-    titles by alphabetical order.
+    Returns (removed_count, removed_games_preview) — preview is the first
+    REMOVED_PREVIEW_LIMIT titles by alphabetical order.
     """
     count_row = query("SELECT COUNT(*) as count FROM games WHERE rom_path LIKE 'clz_import/%'", one=True)
     count = count_row['count'] if count_row else 0
@@ -158,7 +162,8 @@ def clear_clz_imports():
         return 0, []
 
     clz_games = query(
-        "SELECT id, title, rom_path FROM games WHERE rom_path LIKE 'clz_import/%' ORDER BY title LIMIT 50"
+        "SELECT id, title, rom_path FROM games WHERE rom_path LIKE 'clz_import/%' ORDER BY title LIMIT ?",
+        (REMOVED_PREVIEW_LIMIT,),
     )
     removed_games = [{'id': g['id'], 'title': g['title'], 'path': g['rom_path']} for g in clz_games]
 

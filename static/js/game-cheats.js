@@ -31,15 +31,10 @@
     // Open or folded, remembered across games.
     const OPEN_KEY = 'cheatsPanelOpen';
 
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
     async function put(panel, body) {
         const resp = await fetch(`/api/games/${panel.dataset.gameId}/cheats`, {
             method: 'PUT',
-            headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()},
+            headers: {'Content-Type': 'application/json'},
             body: JSON.stringify(body),
         });
         const data = await resp.json().catch(() => ({}));

@@ -386,10 +386,15 @@ const LogViewer = {
         }
     },
 
+    // CRITICAL counts as an error wherever lines are sorted or counted.
+    isErrorLevel(level) {
+        return level === 'ERROR' || level === 'CRITICAL';
+    },
+
     finalizeSession(session) {
         for (const line of session.lines) {
             line.session = session;
-            if (line.level === 'ERROR' || line.level === 'CRITICAL') session.hasErrors = true;
+            if (this.isErrorLevel(line.level)) session.hasErrors = true;
             const named = line.message.match(this.OUTCOME_TITLE);
             const title = named && named.slice(1).find(Boolean);
             if (title && title !== session.title) {
@@ -407,7 +412,7 @@ const LogViewer = {
                 session.outcome = 'skipped';
                 return;
             }
-            if (line.level === 'ERROR' || this.OUTCOME_NO_RESULTS.test(line.message)) {
+            if (this.isErrorLevel(line.level) || this.OUTCOME_NO_RESULTS.test(line.message)) {
                 session.outcome = 'error';
                 return;
             }
@@ -633,7 +638,7 @@ const LogViewer = {
         for (const line of this.rawLines) {
             if (line.level === 'INFO') info++;
             else if (line.level === 'WARNING') warn++;
-            else if (line.level === 'ERROR' || line.level === 'CRITICAL') error++;
+            else if (this.isErrorLevel(line.level)) error++;
         }
         document.getElementById('statInfo').textContent = formatNumber(info);
         document.getElementById('statWarn').textContent = formatNumber(warn);

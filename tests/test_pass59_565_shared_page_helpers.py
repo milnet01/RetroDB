@@ -28,8 +28,12 @@ def test_emulators_page_polls_one_item_through_one_helper():
 
 
 def test_scripts_leave_csrf_header_to_base_fetch_wrapper():
-    for rel in ('static/js/emulators-settings.js', 'static/js/ra-sign-in.js'):
+    for rel in ('static/js/emulators-settings.js', 'static/js/ra-sign-in.js',
+                'static/js/apply-progress.js', 'static/js/game-box-faces.js',
+                'static/js/game-cheats.js', 'static/js/game-launch.js',
+                'static/js/launch-indicator.js'):
         assert 'X-CSRF-Token' not in _read(rel), rel
+        assert 'csrf-token' not in _read(rel), rel
 
 
 def test_rom_tools_has_no_unused_progress_tracker():

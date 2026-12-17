@@ -1272,6 +1272,16 @@ const UnifiedToastController = {
     },
 
     /**
+     * A page has just started a job: draw its card now with `initialData`,
+     * poll fast, and tell the other tabs. The first poll then takes over.
+     */
+    startJobCard(type, initialData) {
+        this.showActiveToast(type, this.getTypeConfig(type), initialData);
+        this.adjustPollingSpeed(type, true);
+        this.broadcast('job-started', type, initialData);
+    },
+
+    /**
      * Get type configuration
      */
     getTypeConfig(type) {

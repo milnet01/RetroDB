@@ -250,7 +250,7 @@ _FACES_SETUP = r"""
 const calls = [], confirms = [], queue = [], records = [];
 class FormData { constructor() { this.e = []; } append(k, v, n) { this.e.push([k, n || v]); } }
 const fetchStub = async (url, opts) => {
-  calls.push({url, method: opts.method, token: opts.headers['X-CSRF-Token'], body: opts.body && opts.body.e});
+  calls.push({url, method: opts.method, body: opts.body && opts.body.e});
   const r = queue.shift();
   return {status: r.status, json: async () => r.json};
 };
@@ -273,7 +273,7 @@ console.log(JSON.stringify({calls, value: input.value, notes, records, status: p
   label: p.els.boxFacesLabel.textContent, caseName: p.els.boxFacesCase.textContent,
   built: p.els.boxFacesRemoveBtn.dataset.built, hint: p.els.boxFacesHint.hidden}));
 """)
-    assert out['calls'] == [{'url': '/api/games/7/box-faces', 'method': 'POST', 'token': 'tok',
+    assert out['calls'] == [{'url': '/api/games/7/box-faces', 'method': 'POST',
                              'body': [['files', 'a.box.json']]}]
     assert out['value'] == ''
     assert out['notes'] == [['3D box imported.', 'success']]

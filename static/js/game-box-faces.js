@@ -13,18 +13,12 @@
 (function () {
     'use strict';
 
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
     // A network failure answers like an empty reply, so each caller shows
     // its own error message instead of an unhandled rejection (PASS-59-283).
     async function send(gameId, method, body) {
         try {
             const resp = await fetch(`/api/games/${gameId}/box-faces`, {
                 method,
-                headers: {'X-CSRF-Token': csrfToken()},
                 body,
             });
             const data = await resp.json().catch(() => ({}));
