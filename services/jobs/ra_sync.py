@@ -278,7 +278,8 @@ class RASyncJob:
                 persist_job_complete(persist_id, status='completed', error="No games with RA IDs in this system")
                 return
 
-            # Reuse a single connection for all DB writes, commit every 10 games
+            # Reuse a single connection for all DB writes; each game commits
+            # as soon as it is saved (see the per-game commit below).
             ra_conn = _get_conn()
             # One connection to RA for the whole run, not one per game.
             ra_http = requests.Session()

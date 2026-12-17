@@ -447,7 +447,10 @@ def api_get_stored_achievements(system_id):
 @bp.route('/api/achievements/refresh/<int:game_id>', methods=['POST'])
 @editor_required
 def api_refresh_achievements(game_id):
-    """Refresh achievements from RetroAchievements API"""
+    """Re-match which RetroAchievements game this game links to.
+
+    Does not refresh progress (that is /api/achievements/sync/<id>). A changed
+    link deletes the RA progress rows saved under the old one."""
     from scraper.retroachievements import check_retroachievements
     from services.achievement_linking import save_ra_link
     from services.database import get_db

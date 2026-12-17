@@ -81,10 +81,10 @@ def _current_user_id():
     """Resolve the user_id to attach PSN tokens to.
 
     Most callers run inside a request with `g.user` populated. Background
-    syncs that go through `_run_psn_full_sync` capture the user_id at
-    dispatch time and reach back through closures, so this fallback is
-    only hit if a misconfigured caller invokes a token helper without a
-    request context — in which case there's nothing to authenticate as.
+    syncs such as `_run_psn_full_sync` take `user_id` as an argument and pass
+    it to the token helpers, so this fallback is only hit by a caller that
+    gives neither a user_id nor a request context — in which case there is
+    nothing to authenticate as.
     """
     if g and getattr(g, 'user', None):
         return g.user['id']
@@ -712,6 +712,8 @@ def psn_trophies():
         'ps5': platforms.get('PS5', 0),
         'ps4': platforms.get('PS4', 0),
         'ps3': platforms.get('PS3', 0),
+        # No code writes 'Vita' (extract_psn_platform gives 'PSVITA'); it is
+        # counted only for a stored row spelled that way.
         'vita': platforms.get('PSVITA', 0) + platforms.get('Vita', 0)
     }
 
@@ -970,7 +972,9 @@ def psn_trophy_detail(npwr_id):
     # Organize locked trophies by group
     locked_by_group = {}
     
-    # Smart DLC detection: if platinum is earned, locked trophies must be DLC
+    # A game whose platinum is earned but still has locked trophies must have
+    # DLC (they cannot be base-game trophies). Only has_dlc below uses this;
+    # the grouping above is by stored group_id.
     platinum_earned = any(
         t.get('trophy_type') == 'P' and bool(t.get('earned')) 
         for t in trophies_list
@@ -1019,17 +1023,14 @@ def psn_trophy_detail(npwr_id):
         'bronze_total': psn_game.get('total_bronze', 0)
     }
     
-    # Check if game has DLC:
-    # - Multiple distinct group_ids from database, OR
-    # - Inferred DLC (platinum earned but locked trophies exist), OR
-    # - Any non-default group_id in locked_by_group
+    # The game has DLC when its trophies sit in more than one stored group, or
+    # when its platinum is earned and trophies are still locked.
     has_dlc = (
-        len(groups_list) > 1 or 
-        'dlc_inferred' in locked_by_group or
+        len(groups_list) > 1 or
         (platinum_earned and len(locked_trophies) > 0)
     )
-    
-    logger.debug(f"PSN Trophy Detail - has_dlc: {has_dlc}, groups_list: {len(groups_list)}, dlc_inferred in locked: {'dlc_inferred' in locked_by_group}")
+
+    logger.debug(f"PSN Trophy Detail - has_dlc: {has_dlc}, groups_list: {len(groups_list)}")
     logger.debug(f"  locked_by_group keys: {list(locked_by_group.keys())}")
     for gid, gdata in locked_by_group.items():
         logger.debug(f"  Group '{gid}': name='{gdata['name']}', count={len(gdata['trophies'])}")
@@ -1760,12 +1761,12 @@ def api_psn_status():
 
     # Test the connection (uses token cache)
     try:
-        psnawp, error = create_psn_client(psn_npsso)
-        if error:
+        psnawp, psn_error = create_psn_client(psn_npsso)
+        if psn_error:
             return jsonify({
                 'success': False,
                 'configured': True,
-                'error': error
+                'error': psn_error
             })
         client = psnawp.me()
         online_id = client.online_id
@@ -1893,9 +1894,8 @@ def api_psn_bulk_refresh_status():
     exactly this leak 900 lines up in this file for the per-game sync
     states, and the bulk-refresh singleton was left carrying it.
 
-    Filtered here rather than in get_status() because that method is shared
-    with ten other job status routes and its output is what the owner's own
-    toast renders.
+    Filtered here rather than in get_status(), which reports the job as it is
+    and does not know who is asking.
     """
     from services.jobs import psn_refresh_job
     status = psn_refresh_job.get_status()

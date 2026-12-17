@@ -77,7 +77,8 @@ def run_psn_keepalive(threshold_days=KEEPALIVE_THRESHOLD_DAYS, now=None):
             continue
         exp = tokens.get('refresh_token_expires_at', 0) or 0
         if exp <= now:
-            # Already expired — DO NOT ping. The user must re-enter NPSSO.
+            # Already expired — DO NOT ping. The next sync signs in again from
+            # the stored NPSSO; nothing is asked of the user.
             skipped_expired += 1
             continue
         if exp > deadline:

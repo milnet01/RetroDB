@@ -353,10 +353,10 @@ class PSNRefreshJob:
                 # way to stop it. If the join timed out, the abandoned
                 # thread kept iterating `client.trophy_titles()` and
                 # mutating shared state (trophy_titles dict, fetch_count,
-                # self.current_game_title). The event below is set both on
-                # user-cancel and on timeout, so the abandoned thread sees
-                # the signal on its next iteration and exits without
-                # writing further.
+                # self.current_game_title). The event below is set on timeout,
+                # so the abandoned thread sees the signal on its next
+                # iteration and exits without writing further. The thread
+                # also reads self.cancelled itself, for a user cancel.
                 fetch_cancelled = threading.Event()
 
                 def _fetch_titles():

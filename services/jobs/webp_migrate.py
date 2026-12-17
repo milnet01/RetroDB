@@ -413,8 +413,8 @@ def _migrate_one(item):
         except Exception:
             pass
 
-    # Verify the new file opens cleanly — _save_image swallows its own
-    # errors, so the only way to know the WebP is good is to re-read it.
+    # Verify the new file opens cleanly. _save_image logs a failed save and
+    # returns False, which is not read here; the re-read decides.
     if not os.path.exists(new_full_path):
         logger.error(f"WebP migration: save reported no error but {new_full_path} is missing")
         return ('failed', 0)

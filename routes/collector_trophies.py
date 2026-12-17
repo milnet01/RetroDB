@@ -340,6 +340,9 @@ def _gather_collection_stats(user_id):
     """, (user_id,), one=True)['s']
     stats['total_achievements_earned'] = (ra_earned or 0) + (steam_earned or 0) + (xbox_earned or 0) + (psn_earned or 0)
 
+    # No source filter, on purpose: a game completed through RetroAchievements,
+    # Steam or Xbox counts (unlike ra_earned above, which would count Steam and
+    # Xbox earns twice). Adding one would drop Steam and Xbox completions.
     ra_full = query(
         "SELECT COUNT(*) AS c FROM game_achievement_progress "
         "WHERE completion_percentage >= 100 AND user_id = ?",
@@ -363,10 +366,6 @@ def _gather_collection_stats(user_id):
     stats['total_hltb_hours'] = int(total_hours)
 
     # --- Collection: genres, franchise concentration, manufacturer spread ---
-    # Pass 45.9 — loop variable was named `g`, which shadows `flask.g` for
-    # the rest of the request scope (and corrupts every helper that reads
-    # `from flask import g; g.user`). Same regression Pass 41.8.A swept
-    # across the codebase. Renamed to `genre_part`.
     genre_rows = query("SELECT genre FROM games WHERE genre IS NOT NULL AND genre != ''")
     genres = set()
     for r in genre_rows:

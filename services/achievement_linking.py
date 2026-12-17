@@ -1,8 +1,10 @@
 # =============================================================================
 # RETRODB - Achievement Linking Service
 # =============================================================================
-# Pure title-matching helpers used to link games to external achievement /
-# trophy providers (RetroAchievements, RPCS3 local trophies, PSN, Steam, Xbox).
+# Title-matching helpers used to link games to external achievement / trophy
+# providers (RetroAchievements, RPCS3 local trophies, PSN, Steam, Xbox). Not
+# all of it is pure: save_ra_link writes to the database, the RA hash matching
+# reads ROM files, and the PS3 matcher imports routes.trophies lazily.
 #
 # Originally lived in routes/trophies.py and was imported from routes/games.py
 # via a cross-module import. Pulled out so it can be reused by background sync
