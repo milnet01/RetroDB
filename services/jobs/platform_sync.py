@@ -189,6 +189,41 @@ def _upsert_steam_progress(cursor, game_id, user_id, app_id, result):
     ))
 
 
+def _upsert_ra_progress(cursor, game_id, user_id, ra_game_id, earned, total,
+                        earned_points, total_points, has_list):
+    """UPSERT game_achievement_progress for a RetroAchievements game
+    (PASS-59-551). Used by the bulk sync job and the single-game route.
+
+    `has_list` is whether the reply carried the per-achievement list. Without
+    one, the points sums are 0 even though the game has achievements, so a
+    stored row keeps its points instead of losing them (Pass 48.4); a new row
+    still gets 0.
+    """
+    keep_points = 1 if (not has_list and total > 0) else 0
+    cursor.execute("""
+        INSERT INTO game_achievement_progress
+            (game_id, user_id, ra_game_id, earned_achievements, total_achievements,
+             earned_points, total_points, completion_percentage, last_synced, source)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'ra')
+        ON CONFLICT(game_id, user_id) DO UPDATE SET
+            ra_game_id = excluded.ra_game_id,
+            earned_achievements = excluded.earned_achievements,
+            total_achievements = excluded.total_achievements,
+            earned_points = CASE WHEN ? THEN game_achievement_progress.earned_points
+                                 ELSE excluded.earned_points END,
+            total_points = CASE WHEN ? THEN game_achievement_progress.total_points
+                                ELSE excluded.total_points END,
+            completion_percentage = excluded.completion_percentage,
+            last_synced = excluded.last_synced,
+            source = 'ra'
+    """, (
+        game_id, user_id, ra_game_id, earned, total, earned_points, total_points,
+        round(earned / total * 100, 1) if total > 0 else 0,
+        datetime.now(timezone.utc).isoformat(),
+        keep_points, keep_points,
+    ))
+
+
 def _upsert_xbox_progress(cursor, game_id, user_id, title_id, result):
     """UPSERT game_achievement_progress for an Xbox game (Pass 38.7).
 

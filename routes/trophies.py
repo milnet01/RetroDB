@@ -13,11 +13,11 @@ import requests
 import threading
 
 import config
-from services.database import query, execute, execute_many
+from services.database import query, execute, get_db
 from services.api_helpers import success, error, job_reply, json_body
 from services.auth import login_required, admin_required, editor_required, get_user_settings
 from services.jobs.base import _download_psn_trophy_image as download_psn_trophy_image
-from services.jobs.base import is_valid_npwr_id
+from services.jobs.base import is_valid_npwr_id, _commit_with_retry
 
 # PSN API imports
 try:
@@ -1162,6 +1162,173 @@ def _psn_trophy_counts(title):
     return counts
 
 
+class PSNTrophyListError(Exception):
+    """A game's counts were saved but its trophy list was not."""
+
+
+def _trophy_type_letter(raw):
+    """One letter (P, G, S or B) for a PSN trophy type: an enum, a value or text."""
+    name = 'bronze'
+    if raw is not None:
+        if hasattr(raw, 'name'):
+            name = raw.name.lower()
+        elif hasattr(raw, 'value'):
+            name = str(raw.value).lower()
+        else:
+            name = str(raw).lower().split('.')[-1]
+    return trophy_type_to_letter(name)
+
+
+def _psn_trophy_row(trophy, psn_game_id, user_id, group_names, by_hand, made_up):
+    """One psn_trophies row for a PSN trophy object, or None when it has no id.
+    Returns (row, earned_date, icon_url)."""
+    trophy_id = getattr(trophy, 'trophy_id', None)
+    if trophy_id is None:
+        return None
+    group_id = getattr(trophy, 'trophy_group_id', None) or 'default'
+    group_name = trophy_group_name(group_id, by_hand, group_names, made_up)
+    icon = getattr(trophy, 'trophy_icon_url', None)
+    earned = getattr(trophy, 'earned', None)
+    if earned is None:
+        earned = getattr(trophy, 'is_earned', None)
+    earned_date = None
+    when = getattr(trophy, 'earned_date_time', None)
+    if when:
+        earned_date = when.isoformat()
+        earned = True  # a date means it is earned
+    rarity = getattr(trophy, 'trophy_earn_rate', None)
+    _rarity_class, rarity_label = calculate_rarity_class(rarity)
+    # Pass 31.1 — user_id on psn_trophies is a denormalised lookup aid; the
+    # owner also follows from psn_games.user_id.
+    row = (psn_game_id, user_id, trophy_id, group_id, group_name,
+           getattr(trophy, 'trophy_name', '') or '',
+           getattr(trophy, 'trophy_detail', '') or '',
+           _trophy_type_letter(getattr(trophy, 'trophy_type', None)), icon,
+           rarity, rarity_label, 1 if earned else 0, earned_date)
+    return row, earned_date, icon
+
+
+def _psn_group_names(client, npwr_id, platform_enum, trophies):
+    """Group id to Sony's group name. A game whose trophies all sit in the
+    default group has no DLC to name, so the paced call is skipped
+    (PASS-59-390). A failed call leaves the names made up from the ids."""
+    names = {'default': 'Base Game'}
+    if all((getattr(t, 'trophy_group_id', None) or 'default') == 'default'
+           for t in trophies):
+        return names
+    try:
+        summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
+        for grp in getattr(summary, 'trophy_groups', None) or ():
+            gid = getattr(grp, 'trophy_group_id', None)
+            gname = getattr(grp, 'trophy_group_name', None)
+            if gid and gname:
+                names[gid] = gname
+    except Exception as ge:
+        logger.warning(f"Could not fetch trophy groups summary: {ge}")
+    return names
+
+
+def save_psn_game_trophies(client, npwr_id, psn_game, target_title, conn, user_id):
+    """Save one PSN game for one user: its title, platform, icon and counts,
+    then its trophies. Shared by the single-game sync and the bulk refresh
+    (PASS-59-551), so both follow one set of rules. Returns the number of
+    trophies saved.
+
+    Network calls come before each write, so the write lock is held only for
+    the brief batch. The counts are committed before the trophy list is
+    fetched; a failure after that raises PSNTrophyListError and leaves the
+    game unmarked, so it is synced again (PASS-59-381). `conn` is the
+    caller's connection and stays open."""
+    counts = _psn_trophy_counts(target_title)
+    icon_url = getattr(target_title, 'title_icon_url', None) or None
+    if icon_url:
+        download_psn_trophy_image(npwr_id, icon_url)
+    count_sets = ',\n            '.join(f'{c} = COALESCE(?, {c})' for c in _PSN_COUNT_COLUMNS)
+    conn.execute(f"""
+        UPDATE psn_games SET
+            title = ?,
+            platform = ?,
+            icon_url = COALESCE(?, icon_url),
+            {count_sets},
+            last_updated = datetime('now')
+        WHERE npwr_id = ? AND user_id = ?
+    """, (target_title.title_name, extract_psn_platform(target_title), icon_url,
+          *(counts[c] for c in _PSN_COUNT_COLUMNS), npwr_id, user_id))
+    _commit_with_retry(conn)
+
+    try:
+        title_platform = target_title.title_platform
+        if not title_platform:
+            raise PSNTrophyListError("No platform available")
+        platform_enum = next(iter(title_platform))
+        # include_progress is required for earned status and dates; "all"
+        # fetches the base game and every DLC group.
+        trophies = list(client.trophies(
+            np_communication_id=npwr_id, platform=platform_enum,
+            trophy_group_id="all", include_progress=True))
+        group_names = _psn_group_names(client, npwr_id, platform_enum, trophies)
+        # Names a person typed, which a sync keeps.
+        by_hand = {r['group_id']: r['group_name'] for r in conn.execute(
+            "SELECT DISTINCT group_id, group_name FROM psn_trophies "
+            "WHERE psn_game_id = ? AND group_name_set_by_hand = 1", (psn_game['id'],))}
+        made_up = {}
+
+        rows, icon_jobs, dates = [], [], []
+        for trophy in trophies:
+            try:
+                built = _psn_trophy_row(trophy, psn_game['id'], user_id,
+                                        group_names, by_hand, made_up)
+            except Exception as te:
+                logger.warning(f"Error syncing trophy: {te}")
+                continue
+            if built is None:
+                continue
+            row, earned_date, icon = built
+            rows.append(row)
+            if icon:
+                icon_jobs.append((icon, row[2]))
+            if row[11] and earned_date:
+                dates.append(earned_date)
+        _download_trophy_icons(npwr_id, icon_jobs)
+
+        conn.executemany("""
+            INSERT INTO psn_trophies (
+                psn_game_id, user_id, trophy_id, group_id, group_name,
+                name, description, trophy_type, icon_url,
+                rarity, rarity_label, earned, earned_date
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(psn_game_id, trophy_id) DO UPDATE SET
+                group_id = excluded.group_id,
+                group_name = excluded.group_name,
+                name = excluded.name,
+                description = excluded.description,
+                trophy_type = excluded.trophy_type,
+                icon_url = excluded.icon_url,
+                rarity = excluded.rarity,
+                rarity_label = excluded.rarity_label,
+                earned = excluded.earned,
+                earned_date = excluded.earned_date
+        """, rows)
+        # Marked synced only once the trophies are saved (PASS-59-381).
+        conn.execute("""
+            UPDATE psn_games SET
+                trophies_synced = 1,
+                first_trophy_earned = COALESCE(?, first_trophy_earned),
+                last_trophy_earned = COALESCE(?, last_trophy_earned)
+            WHERE npwr_id = ? AND user_id = ?
+        """, (min(dates, default=None), max(dates, default=None), npwr_id, user_id))
+        _commit_with_retry(conn)
+    except PSNTrophyListError:
+        raise
+    except Exception as te:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+        raise PSNTrophyListError(str(te)) from te
+    return len(rows)
+
+
 def _upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id):
     """Insert or update one psn_games row from the full sync (Pass 31.1 —
     per-user rows; conflict key is (npwr_id, user_id)). A new row gets 0 for
@@ -1432,237 +1599,15 @@ def api_psn_sync_game(npwr_id):
             psn_game[c] if counts[c] is None else counts[c]
             for c in ('progress', 'earned_trophies', 'total_trophies'))
 
-        # Get icon URL
-        icon_url = None
-        if hasattr(target_title, 'title_icon_url') and target_title.title_icon_url:
-            icon_url = target_title.title_icon_url
-        
-        # Extract platform using helper
-        platform = extract_psn_platform(target_title)
-        
-        # Update game in database
-        count_sets = ',\n                '.join(
-            f'{c} = COALESCE(?, {c})' for c in _PSN_COUNT_COLUMNS)
-        execute(f"""
-            UPDATE psn_games SET
-                title = ?,
-                platform = ?,
-                icon_url = COALESCE(?, icon_url),
-                {count_sets},
-                last_updated = datetime('now')
-            WHERE npwr_id = ? AND user_id = ?
-        """, (
-            target_title.title_name,
-            platform,
-            icon_url,
-            *(counts[c] for c in _PSN_COUNT_COLUMNS),
-            npwr_id,
-            user_id,
-        ))
-
-        # Download game icon locally
-        if icon_url:
-            download_psn_trophy_image(npwr_id, icon_url)
-
-        # Sync individual trophies
-        trophies_synced = 0
-        first_trophy_date = None
-        last_trophy_date = None
-        
         try:
-            logger.info(f"Attempting to sync individual trophies for {npwr_id}")
-            
-            # title_platform is a frozenset of PlatformType enums - extract one
-            title_platform = target_title.title_platform
-            if title_platform and len(title_platform) > 0:
-                # Get first platform from the frozenset
-                platform_enum = next(iter(title_platform))
-                logger.info(f"Using platform_enum: {platform_enum}, type: {type(platform_enum)}")
-            else:
-                logger.warning(f"No platform found for {npwr_id}, skipping trophy sync")
-                raise Exception("No platform available")
-            
-            # Get trophies using the proper PlatformType enum
-            # include_progress=True is required to get earned status and dates
-            # trophy_group_id="all" fetches ALL trophy groups including DLC
-            trophies = list(client.trophies(
-                np_communication_id=npwr_id, 
-                platform=platform_enum, 
-                trophy_group_id="all",  # CRITICAL: "all" gets base game + DLC trophies
-                include_progress=True
-            ))
-            
-            logger.info(f"Total trophies fetched: {len(trophies)}")
-            
-            # Fetch trophy group summaries to get proper DLC names
-            # PSN provides group names via trophy_groups_summary, not individual trophies
-            group_names_from_api = {'default': 'Base Game'}
+            conn = get_db()
             try:
-                groups_summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
-                if hasattr(groups_summary, 'trophy_groups'):
-                    for grp in groups_summary.trophy_groups:
-                        gid = getattr(grp, 'trophy_group_id', None)
-                        gname = getattr(grp, 'trophy_group_name', None)
-                        if gid and gname:
-                            group_names_from_api[gid] = gname
-                            logger.info(f"Group from API: {gid} -> {gname}")
-            except Exception as ge:
-                logger.warning(f"Could not fetch trophy groups summary: {ge}")
-            
-            seen_groups = {}  # group_id -> name made up this sync
-
-            # Check for existing custom names (user-edited)
-            existing_groups = query("""
-                SELECT DISTINCT group_id, group_name FROM psn_trophies
-                WHERE psn_game_id = ? AND group_name_set_by_hand = 1
-            """, (psn_game['id'],))
-            # Pass 41.8 — `tg` instead of `g` to avoid shadowing flask.g.
-            custom_group_names = {tg['group_id']: tg['group_name'] for tg in existing_groups} if existing_groups else {}
-
-            # Rows are written in one batch after the loop: one commit per
-            # trophy made a 100-trophy game 100 separate transactions.
-            trophy_rows = []
-            icon_jobs = []
-            for trophy in trophies:
-                try:
-                    # Extract trophy data
-                    trophy_id = trophy.trophy_id if hasattr(trophy, 'trophy_id') else None
-                    if trophy_id is None:
-                        continue
-                    
-                    # Debug: log trophy attributes for first trophy
-                    if not trophy_rows:
-                        logger.info(f"Trophy object type: {type(trophy)}")
-                        logger.info(f"Trophy attributes: {[a for a in dir(trophy) if not a.startswith('_')]}")
-                    
-                    # Get group info from API
-                    group_id = getattr(trophy, 'trophy_group_id', None) or 'default'
-                    
-                    # Debug: log group info for first 5 trophies
-                    if len(trophy_rows) < 5:
-                        api_name = group_names_from_api.get(group_id, 'NOT_FOUND')
-                        logger.info(f"Trophy {trophy_id}: group_id={group_id!r}, api_name={api_name!r}")
-                    
-                    group_name = trophy_group_name(group_id, custom_group_names,
-                                                   group_names_from_api, seen_groups)
-                    
-                    # Get trophy details
-                    trophy_name = getattr(trophy, 'trophy_name', '') or ''
-                    trophy_detail = getattr(trophy, 'trophy_detail', '') or ''
-                    
-                    # Get trophy type - handle enum properly
-                    trophy_type_raw = getattr(trophy, 'trophy_type', None)
-                    trophy_type_str = 'bronze'  # default
-                    if trophy_type_raw is not None:
-                        # Try .name attribute first (for enums like TrophyType.GOLD)
-                        if hasattr(trophy_type_raw, 'name'):
-                            trophy_type_str = trophy_type_raw.name.lower()
-                        elif hasattr(trophy_type_raw, 'value'):
-                            trophy_type_str = str(trophy_type_raw.value).lower()
-                        else:
-                            trophy_type_str = str(trophy_type_raw).lower()
-                            # Handle enum format like "TrophyType.GOLD"
-                            if '.' in trophy_type_str:
-                                trophy_type_str = trophy_type_str.split('.')[-1].lower()
-                    trophy_type = trophy_type_to_letter(trophy_type_str)
-                    
-                    trophy_icon = getattr(trophy, 'trophy_icon_url', None)
-
-                    # Trophy icons are downloaded together after this loop.
-                    if trophy_icon:
-                        icon_jobs.append((trophy_icon, trophy_id))
-
-                    # Earned status - check multiple possible attributes
-                    earned = getattr(trophy, 'earned', None)
-                    if earned is None:
-                        earned = getattr(trophy, 'is_earned', None)
-                    if earned is None:
-                        earned = False
-                    
-                    # Debug log for first few trophies - show trophy type details
-                    if len(trophy_rows) < 3:
-                        logger.info(f"Trophy {trophy_id}: name='{trophy_name}', raw_type={type(trophy_type_raw).__name__}:{trophy_type_raw}, str={trophy_type_str}, letter={trophy_type}, earned={earned}")
-                    
-                    earned_date = None
-                    if hasattr(trophy, 'earned_date_time') and trophy.earned_date_time:
-                        earned_date = trophy.earned_date_time.isoformat()
-                        # If we have an earned date, the trophy must be earned
-                        earned = True
-                    
-                    # Track first and last trophy dates
-                    if earned and earned_date:
-                        if first_trophy_date is None or earned_date < first_trophy_date:
-                            first_trophy_date = earned_date
-                        if last_trophy_date is None or earned_date > last_trophy_date:
-                            last_trophy_date = earned_date
-                    
-                    # Rarity
-                    rarity = getattr(trophy, 'trophy_earn_rate', None)
-                    rarity_class, rarity_label = calculate_rarity_class(rarity)
-                    
-                    # Pass 31.1 — trophies carry their owner's user_id for
-                    # direct filtering. The psn_game_id already cascades owner
-                    # via psn_games.user_id, so user_id on psn_trophies is a
-                    # denormalised lookup aid.
-                    trophy_rows.append((
-                        psn_game['id'],
-                        user_id,
-                        trophy_id,
-                        group_id,
-                        group_name,
-                        trophy_name,
-                        trophy_detail,
-                        trophy_type,
-                        trophy_icon,
-                        rarity,
-                        rarity_label,
-                        1 if earned else 0,
-                        earned_date
-                    ))
-                    
-                except Exception as te:
-                    logger.warning(f"Error syncing trophy: {te}")
-                    continue
-            
-            _download_trophy_icons(npwr_id, icon_jobs)
-
-            if trophy_rows:
-                execute_many("""
-                        INSERT INTO psn_trophies (
-                            psn_game_id, user_id, trophy_id, group_id, group_name,
-                            name, description, trophy_type, icon_url,
-                            rarity, rarity_label, earned, earned_date
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                        ON CONFLICT(psn_game_id, trophy_id) DO UPDATE SET
-                            group_id = excluded.group_id,
-                            group_name = excluded.group_name,
-                            name = excluded.name,
-                            description = excluded.description,
-                            trophy_type = excluded.trophy_type,
-                            icon_url = excluded.icon_url,
-                            rarity = excluded.rarity,
-                            rarity_label = excluded.rarity_label,
-                            earned = excluded.earned,
-                            earned_date = excluded.earned_date
-                    """, trophy_rows)
-            trophies_synced = len(trophy_rows)
-            # Marked synced only once the trophies are saved (PASS-59-381).
-            execute("UPDATE psn_games SET trophies_synced = 1 "
-                    "WHERE npwr_id = ? AND user_id = ?", (npwr_id, user_id))
-
-            # Update first and last trophy dates if we found any
-            if first_trophy_date or last_trophy_date:
-                execute("""
-                    UPDATE psn_games SET
-                        first_trophy_earned = COALESCE(?, first_trophy_earned),
-                        last_trophy_earned = COALESCE(?, last_trophy_earned)
-                    WHERE npwr_id = ? AND user_id = ?
-                """, (first_trophy_date, last_trophy_date, npwr_id, user_id))
-                    
-        except Exception as te:
+                trophies_synced = save_psn_game_trophies(
+                    client, npwr_id, psn_game, target_title, conn, user_id)
+            finally:
+                conn.close()
+        except PSNTrophyListError as te:
             logger.warning(f"Could not sync individual trophies for {npwr_id}: {te}")
-            import traceback
-            logger.warning(f"Trophy sync traceback: {traceback.format_exc()}")
             # The counts are saved, but the trophies are not: say so, and
             # leave the game unmarked so it is synced again (PASS-59-381).
             return error(_('Trophy counts were updated, but the trophy list '

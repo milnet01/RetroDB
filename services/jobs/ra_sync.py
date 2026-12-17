@@ -8,7 +8,6 @@ import threading
 import time
 import sqlite3
 import logging
-from datetime import datetime, timezone
 
 from services.jobs.base import (
     _get_conn, _commit_with_retry, _get_ra_credentials,
@@ -18,6 +17,7 @@ from services.jobs.base import (
     pad_resume_game_ids, restore_progress_counts,
     try_acquire_singleton_or_warn,
 )
+from services.jobs.platform_sync import _upsert_ra_progress
 
 logger = logging.getLogger(__name__)
 
@@ -339,8 +339,6 @@ class RASyncJob:
                             # Update game with achievement data
                             total_achievements = data.get('NumAchievements', 0)
                             earned = data.get('NumAwardedToUser', 0)
-                            now_iso = datetime.now(timezone.utc).isoformat()
-                            pct = round(earned / total_achievements * 100, 1) if total_achievements > 0 else 0
 
                             # Calculate points from individual achievements
                             achievements = data.get('Achievements', {})
@@ -352,37 +350,15 @@ class RASyncJob:
                             earned_points = sum(int(a.get('Points', 0)) for a in achievements
                                                 if a.get('DateEarned') is not None)
 
-                            # Pass 48.4 — when the API omits the per-achievement
-                            # Achievements payload but the game does have
-                            # achievements (total_achievements > 0), the points
-                            # sums collapse to 0. Skip the points columns on the
-                            # UPDATE path so a transient empty payload can't wipe
-                            # a previously-synced good value. (A brand-new row
-                            # still inserts 0 — there's no prior value to keep.)
-                            skip_points = 1 if (not achievements and total_achievements > 0) else 0
-
                             # Update total count on games table
                             ra_cursor.execute(
                                 "UPDATE games SET ra_achievement_count = ? WHERE id = ?",
                                 (total_achievements, game['id']))
 
-                            # Upsert into game_achievement_progress (Pass 31.2 — per user).
-                            ra_cursor.execute("""
-                                INSERT INTO game_achievement_progress
-                                    (game_id, user_id, ra_game_id, earned_achievements, total_achievements,
-                                     earned_points, total_points, completion_percentage, last_synced, source)
-                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'ra')
-                                ON CONFLICT(game_id, user_id) DO UPDATE SET
-                                    ra_game_id = excluded.ra_game_id,
-                                    earned_achievements = excluded.earned_achievements,
-                                    total_achievements = excluded.total_achievements,
-                                    earned_points = CASE WHEN ? THEN game_achievement_progress.earned_points ELSE excluded.earned_points END,
-                                    total_points = CASE WHEN ? THEN game_achievement_progress.total_points ELSE excluded.total_points END,
-                                    completion_percentage = excluded.completion_percentage,
-                                    last_synced = excluded.last_synced,
-                                    source = 'ra'
-                            """, (game['id'], self._user_id, game['ra_game_id'], earned, total_achievements,
-                                  earned_points, total_points, pct, now_iso, skip_points, skip_points))
+                            _upsert_ra_progress(
+                                ra_cursor, game['id'], self._user_id, game['ra_game_id'],
+                                earned, total_achievements, earned_points, total_points,
+                                has_list=bool(achievements))
                             # Commit each game's writes immediately. Batching
                             # across games left prior successes uncommitted, so
                             # the NEXT game's except-branch rollback() discarded

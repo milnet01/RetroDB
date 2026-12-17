@@ -10,7 +10,7 @@ import json
 import logging
 
 from services.analytics import invalidate_analytics_cache
-from services.database import query, execute
+from services.database import query, get_db
 from services.auth import login_required, editor_required, get_user_ra_credentials
 from services.api_helpers import handle_api_errors, success, error, job_reply
 from services.jobs import ra_sync_job, ra_refresh_job, ra_queue
@@ -287,7 +287,6 @@ def api_get_achievements(game_id):
 def api_sync_game_achievements(game_id):
     """Sync achievements for a single game from RetroAchievements API and store locally"""
     from scraper.retroachievements import get_user_game_progress_custom
-    from datetime import datetime, timezone
 
     game = query("SELECT ra_game_id FROM games WHERE id = ?", (game_id,), one=True)
 
@@ -301,34 +300,25 @@ def api_sync_game_achievements(game_id):
     progress = get_user_game_progress_custom(game['ra_game_id'], username, api_key)
 
     if progress:
-        # Store in local database (Pass 31.2 — per user).
-        now = datetime.now(timezone.utc).isoformat()
-        execute("""
-            INSERT INTO game_achievement_progress
-            (game_id, user_id, ra_game_id, earned_achievements, total_achievements,
-             earned_points, total_points, completion_percentage, last_synced, source)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'ra')
-            ON CONFLICT(game_id, user_id) DO UPDATE SET
-                ra_game_id = excluded.ra_game_id,
-                source = 'ra',
-                earned_achievements = excluded.earned_achievements,
-                total_achievements = excluded.total_achievements,
-                earned_points = excluded.earned_points,
-                total_points = excluded.total_points,
-                completion_percentage = excluded.completion_percentage,
-                last_synced = excluded.last_synced
-        """, (
-            game_id,
-            g.user['id'],
-            game['ra_game_id'],
-            progress.get('unlocked_count', 0),
+        # Store in local database (Pass 31.2 — per user). The counts RA reports
+        # hold when the list came back empty; the list's own counts do not.
+        from services.jobs.platform_sync import _upsert_ra_progress
+        total = progress.get('num_achievements')
+        if not isinstance(total, int):
             # PASS-59-118 — the scraper's key; `total_count` stored 0.
-            progress.get('achievement_count', 0),
-            progress.get('earned_points', 0),
-            progress.get('total_points', 0),
-            progress.get('completion_percentage', 0),
-            now
-        ))
+            total = progress.get('achievement_count', 0)
+        earned = progress.get('num_awarded')
+        if not isinstance(earned, int):
+            earned = progress.get('unlocked_count', 0)
+        conn = get_db()
+        try:
+            _upsert_ra_progress(
+                conn.cursor(), game_id, g.user['id'], game['ra_game_id'], earned, total,
+                progress.get('earned_points', 0), progress.get('total_points', 0),
+                has_list=bool(progress.get('achievements')))
+            conn.commit()
+        finally:
+            conn.close()
 
         return success(data=progress)
     else:

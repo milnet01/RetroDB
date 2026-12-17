@@ -7,7 +7,6 @@
 import threading
 import time
 import logging
-import requests
 from datetime import datetime
 from services.log_redactor import redact
 
@@ -18,7 +17,7 @@ except ImportError:  # no library: the refresh refuses to start anyway
         """Stands in for PSNAWP's own error when the library is missing."""
 
 from services.jobs.base import (
-    _get_conn, _commit_with_retry, _download_psn_trophy_image,
+    _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
     resolve_terminal_status, shutdown_requested,
     acquire_job_singleton_lock, release_singleton_fd,
@@ -568,206 +567,9 @@ class PSNRefreshJob:
             persist_job_complete(persist_id, status='failed', error=redact(str(e)))
 
     def _sync_game_trophies(self, client, npwr_id, psn_game, target_title, conn):
-        """Sync individual trophies for a game (extracted from trophies.py logic)
-
-        All network I/O (API calls, image downloads) is performed BEFORE any DB
-        writes to minimize the time the SQLite write lock is held.  This prevents
-        lock contention when other background jobs run concurrently.
-
-        Args:
-            conn: Persistent SQLite connection from the caller (avoids per-game connection churn)
-        """
-        # =====================================================================
-        # PHASE 1: Gather data (CPU + network I/O, NO DB writes)
-        # =====================================================================
-
-        # Get trophy counts (CPU only — reads from in-memory target_title object).
-        # PASS-59-117 — a block PSN omitted is None, and the write keeps the
-        # stored value instead of zeroing it.
-        from routes.trophies import _psn_trophy_counts, _PSN_COUNT_COLUMNS
-        counts = [_psn_trophy_counts(target_title)[c] for c in _PSN_COUNT_COLUMNS]
-        count_sets = ', '.join(f'{c} = COALESCE(?, {c})' for c in _PSN_COUNT_COLUMNS)
-
-        # Download game icon (network I/O, no lock)
-        icon_url = target_title.title_icon_url if hasattr(target_title, 'title_icon_url') else None
-        if icon_url:
-            _download_psn_trophy_image(npwr_id, icon_url)
-
-        # Get platform for API call
-        title_platform = target_title.title_platform
-        if not title_platform or len(title_platform) == 0:
-            # No trophies to fetch — still update counts via a quick write
-            c = conn.cursor()
-            c.execute(f"""
-                UPDATE psn_games SET
-                    {count_sets},
-                    last_updated = datetime('now'), trophies_synced = 1
-                WHERE npwr_id = ? AND user_id = ?
-            """, (*counts, npwr_id, self._user_id))
-            _commit_with_retry(conn)
-            return 0
-
-        platform_enum = next(iter(title_platform))
-
-        # Fetch all trophies from PSN API (network I/O, no lock)
-        trophies = list(client.trophies(
-            np_communication_id=npwr_id,
-            platform=platform_enum,
-            trophy_group_id="all",
-            include_progress=True
-        ))
-
-        # Get trophy group names (network I/O, no lock). A game whose trophies
-        # all sit in the default group has no DLC to name, so the paced call
-        # is skipped and it keeps "Base Game" (PASS-59-390).
-        group_names = {'default': 'Base Game'}
-        has_dlc = any((getattr(t, 'trophy_group_id', None) or 'default') != 'default'
-                      for t in trophies)
-        if has_dlc:
-            try:
-                groups_summary = client.trophy_groups_summary(npwr_id, platform=platform_enum)
-                if hasattr(groups_summary, 'trophy_groups'):
-                    for g in groups_summary.trophy_groups:
-                        gid = getattr(g, 'trophy_group_id', None)
-                        gname = getattr(g, 'trophy_group_name', None)
-                        if gid and gname:
-                            group_names[gid] = gname
-            except (requests.RequestException, OSError, ValueError, PSNAWPError) as e:
-                logger.warning(f"Failed to fetch trophy group names for {npwr_id}: {e}")
-
-        # Names a person typed, which a sync keeps (a read, so no write lock).
-        from routes.trophies import trophy_group_name
-        stored_names = {r['group_id']: r['group_name'] for r in conn.execute(
-            "SELECT DISTINCT group_id, group_name FROM psn_trophies "
-            "WHERE psn_game_id = ? AND group_name_set_by_hand = 1", (psn_game['id'],))}
-        made_up_names = {}
-
-        # Process each trophy: download icons + prepare DB params (network I/O + CPU, no lock)
-        trophy_rows = []
-        first_trophy_date = None
-        last_trophy_date = None
-
-        for trophy in trophies:
-            try:
-                trophy_id = trophy.trophy_id if hasattr(trophy, 'trophy_id') else None
-                if trophy_id is None:
-                    continue
-
-                group_id = getattr(trophy, 'trophy_group_id', None) or 'default'
-                group_name = trophy_group_name(group_id, stored_names, group_names, made_up_names)
-
-                trophy_name = getattr(trophy, 'trophy_name', '') or ''
-                trophy_detail = getattr(trophy, 'trophy_detail', '') or ''
-
-                # Trophy type
-                trophy_type_raw = getattr(trophy, 'trophy_type', None)
-                trophy_type_str = 'bronze'
-                if trophy_type_raw is not None:
-                    if hasattr(trophy_type_raw, 'name'):
-                        trophy_type_str = trophy_type_raw.name.lower()
-                    elif hasattr(trophy_type_raw, 'value'):
-                        trophy_type_str = str(trophy_type_raw.value).lower()
-                    else:
-                        trophy_type_str = str(trophy_type_raw).lower()
-                        if '.' in trophy_type_str:
-                            trophy_type_str = trophy_type_str.split('.')[-1].lower()
-
-                trophy_type = {'platinum': 'P', 'gold': 'G', 'silver': 'S', 'bronze': 'B'}.get(trophy_type_str, 'B')
-                trophy_icon = getattr(trophy, 'trophy_icon_url', None)
-
-                # Download trophy icon (network I/O, no lock)
-                if trophy_icon:
-                    _download_psn_trophy_image(npwr_id, trophy_icon, trophy_id=trophy_id)
-
-                # Earned status
-                earned = getattr(trophy, 'earned', None)
-                if earned is None:
-                    earned = getattr(trophy, 'is_earned', None)
-                if earned is None:
-                    earned = False
-
-                earned_date = None
-                if hasattr(trophy, 'earned_date_time') and trophy.earned_date_time:
-                    earned_date = trophy.earned_date_time.isoformat()
-                    earned = True
-
-                if earned and earned_date:
-                    if first_trophy_date is None or earned_date < first_trophy_date:
-                        first_trophy_date = earned_date
-                    if last_trophy_date is None or earned_date > last_trophy_date:
-                        last_trophy_date = earned_date
-
-                rarity = getattr(trophy, 'trophy_earn_rate', None)
-                rarity_label = 'Common'
-                if rarity is not None:
-                    try:
-                        rarity = float(rarity)
-                        if rarity <= 5:
-                            rarity_label = 'Ultra Rare'
-                        elif rarity <= 15:
-                            rarity_label = 'Very Rare'
-                        elif rarity <= 30:
-                            rarity_label = 'Rare'
-                    except (ValueError, TypeError):
-                        pass
-
-                # Collect params for batch INSERT (no DB write yet).
-                # Pass 31.1 — user_id on psn_trophies for direct filtering.
-                trophy_rows.append((
-                    psn_game['id'], self._user_id, trophy_id, group_id, group_name,
-                    trophy_name, trophy_detail, trophy_type, trophy_icon,
-                    rarity, rarity_label, 1 if earned else 0, earned_date
-                ))
-
-            except Exception as te:
-                logger.warning(f"Error processing trophy: {te}")
-                continue
-
-        # =====================================================================
-        # PHASE 2: Batch DB write (lock held only during fast in-memory writes)
-        # =====================================================================
-
-        c = conn.cursor()
-
-        # Update game counts (Pass 31.1 — per user)
-        c.execute(f"""
-            UPDATE psn_games SET
-                {count_sets},
-                last_updated = datetime('now'), trophies_synced = 1
-            WHERE npwr_id = ? AND user_id = ?
-        """, (*counts, npwr_id, self._user_id))
-
-        # Batch upsert all trophies
-        for row in trophy_rows:
-            c.execute("""
-                INSERT INTO psn_trophies (
-                    psn_game_id, user_id, trophy_id, group_id, group_name,
-                    name, description, trophy_type, icon_url,
-                    rarity, rarity_label, earned, earned_date
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(psn_game_id, trophy_id) DO UPDATE SET
-                    group_id = excluded.group_id,
-                    group_name = excluded.group_name,
-                    name = excluded.name,
-                    description = excluded.description,
-                    trophy_type = excluded.trophy_type,
-                    icon_url = excluded.icon_url,
-                    rarity = excluded.rarity,
-                    rarity_label = excluded.rarity_label,
-                    earned = excluded.earned,
-                    earned_date = excluded.earned_date
-            """, row)
-
-        # Update first/last trophy dates (Pass 31.1 — per user)
-        if first_trophy_date or last_trophy_date:
-            c.execute("""
-                UPDATE psn_games SET
-                    first_trophy_earned = COALESCE(?, first_trophy_earned),
-                    last_trophy_earned = COALESCE(?, last_trophy_earned)
-                WHERE npwr_id = ? AND user_id = ?
-            """, (first_trophy_date, last_trophy_date, npwr_id, self._user_id))
-
-        # Commit all changes for this game — lock held only for this brief batch
-        _commit_with_retry(conn)
-
-        return len(trophy_rows)
+        """Sync one game's counts and trophies on the caller's persistent
+        connection. The rules are the single-game sync's: one shared function
+        (PASS-59-551)."""
+        from routes.trophies import save_psn_game_trophies
+        return save_psn_game_trophies(client, npwr_id, psn_game, target_title,
+                                      conn, self._user_id)

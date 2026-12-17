@@ -23,7 +23,10 @@ def _bulk_sync(conn, title):
     job = PSNRefreshJob()
     job._user_id = 1
     psn_game = conn.execute("SELECT * FROM psn_games WHERE npwr_id = ?", (NPWR,)).fetchone()
-    job._sync_game_trophies(None, NPWR, psn_game, title, conn)
+    # A title with no platform has no trophy list to fetch, and that is an error.
+    title.title_platform = frozenset({'PS4'})
+    client = SimpleNamespace(trophies=lambda **_k: [])
+    job._sync_game_trophies(client, NPWR, psn_game, title, conn)
 
 
 def test_bulk_refresh_keeps_counts_when_blocks_missing(db):  # noqa: F811

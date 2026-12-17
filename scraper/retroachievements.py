@@ -398,6 +398,9 @@ def get_user_game_progress_custom(game_id, username, api_key, timeout=30, retrie
                 'image_box_art': f"https://media.retroachievements.org{data.get('ImageBoxArt')}" if data.get('ImageBoxArt') else None,
                 'achievements': achievements,
                 'achievement_count': len(achievements),
+                # What RA says the game has, which holds when the list is empty.
+                'num_achievements': data.get('NumAchievements'),
+                'num_awarded': data.get('NumAwardedToUser'),
                 'player_count': players,
                 'unlocked_count': unlocked_count,
                 'unlocked_hardcore': unlocked_hardcore,
