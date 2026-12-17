@@ -14,7 +14,7 @@ from flask_babel import gettext, lazy_gettext as _
 
 # Single source of truth for WHICH scraper.scrape_ai.FIELD_SCHEMAS keys get
 # label translation. FIELD_SCHEMAS also holds non-label keys (save_type, the
-# eight *_rating keys, other_platforms, campaign) which this layer must NOT
+# nine *_rating keys, other_platforms, campaign) which this layer must NOT
 # touch. tests/test_i18n_labels.py reads this tuple to pin (a) coverage and
 # (b) cross-field uniqueness against FIELD_SCHEMAS over exactly these keys.
 I18N_LABEL_FIELDS = ('genre', 'perspective', 'dimension', 'modes', 'game_structure')
@@ -61,8 +61,10 @@ _CANONICAL_LABEL_ANCHORS = (
 
 # Plain-string view of the same canonical set, for field_labels_map() to build
 # window.FIELD_LABELS. Derived from the anchors so the two never drift (str() of
-# a lazy_gettext proxy is its msgid before any translation is applied — safe here
-# because we only stringify the source text, not a translated result).
+# a lazy_gettext proxy runs the translation, so it gives the English msgid only
+# while no request locale is active — as at import, where this line runs. Do not
+# reuse this str(anchor) inside a request, or import this module for the first
+# time there: the keys would come out translated).
 CANONICAL_LABELS = tuple(str(anchor) for anchor in _CANONICAL_LABEL_ANCHORS)
 
 

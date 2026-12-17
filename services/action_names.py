@@ -26,7 +26,8 @@ _cache = {'key': None, 'names': ()}
 
 
 def source_files(template_dir, js_dir):
-    """Every template, and every hand-written JS file (bundles are built from them)."""
+    """Every template in any subfolder, and every hand-written JS file directly in
+    js_dir (bundles and the vendor subfolder are left out)."""
     paths = []
     for root, _dirs, files in os.walk(template_dir):
         paths.extend(os.path.join(root, f) for f in files if f.endswith('.html'))

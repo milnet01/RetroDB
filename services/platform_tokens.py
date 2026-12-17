@@ -5,8 +5,8 @@
 # data/xbox_tokens.json) — installs with multiple users leaked the first user
 # to authenticate to everyone else. Tokens now live in the
 # `user_platform_tokens` table keyed by `(user_id, platform)`; this module is
-# the single shared accessor so adding a third platform (Steam OAuth, etc.)
-# only needs to wire a new value through these helpers.
+# the single shared accessor, used by PSN, Xbox and RetroAchievements; a new
+# platform only needs to wire a new value through these helpers.
 #
 # Tokens are stored as JSON-encoded text. The threat model matches the legacy
 # files: the DB is 0o600 on disk so plaintext storage is acceptable. If a
@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 
 def load_tokens(user_id, platform):
-    """Return the cached OAuth token dict for (user_id, platform), or None.
+    """Return the cached credential dict for (user_id, platform), or None.
 
     Args:
         user_id: integer users.id of the owner.
@@ -45,7 +45,10 @@ def load_tokens(user_id, platform):
 
 
 def save_tokens(user_id, platform, tokens):
-    """Persist an OAuth token dict for (user_id, platform), replacing any prior."""
+    """Persist a credential dict (OAuth tokens or an API key) for (user_id, platform).
+
+    Replaces any prior record.
+    """
     if not user_id:
         logger.warning("save_tokens called with no user_id (platform=%s) — refusing", platform)
         return

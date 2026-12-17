@@ -23,7 +23,7 @@ import config
 # pseudolocale catalog under ``eo`` (Esperanto) — a real CLDR code Babel
 # parses, which the project does not otherwise ship — while the Settings
 # dropdown always labels it the fixed string "Pseudo" (see
-# templates/_settings_tabs/library.html).
+# templates/_settings_tabs/account.html).
 PSEUDO_LOCALE = 'eo'
 
 # Absolute path to the committed catalog tree. Rooted at BUNDLE_DIR (read-only
@@ -44,9 +44,10 @@ def available_locales():
     """Return sorted locale codes for every compiled catalog plus implicit 'en'.
 
     Enumerates ``translations/<code>/LC_MESSAGES/messages.mo``. 'en' is the
-    source language and needs no catalog. Used by the locale selector, the
-    ``/api/users/settings`` validation, and the Settings dropdown so the three
-    can never drift.
+    source language and needs no catalog. This list includes the pseudolocale:
+    the Settings dropdown, the ``/api/users/settings`` validator and the
+    saved-preference check must call ``selectable_locales`` instead, or
+    non-admins are offered the test language.
 
     It runs on every request, so the list is read again only when the
     catalog folder changes, as adding a language folder does (PASS-59-249).
