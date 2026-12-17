@@ -19,6 +19,10 @@ where it differs from this file.
 - `config.py` and `node_modules` in the worktree are local. Never commit
   them.
 - Scratch goes where the brief says, never `/tmp`.
+- Never `git stash`: all worktrees share one stash list, so a stash or pop
+  can move another lane's uncommitted work. To prove a test red, save
+  `git show HEAD:<path>` to scratch and test against that copy. Nothing
+  checks this.
 
 ## Before each edit
 
