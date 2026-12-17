@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
+{% from "_macros/boxart_cell.html" import boxart_cell %}
+{% from "_macros/scraper_status.html" import scraper_status_row %}
+{% from "_macros/score_bands.html" import health_color, health_band, health_label %}
 
 {% block title %}Dashboard - RetroDB{% endblock %}
 
@@ -112,7 +115,7 @@
             <circle class="health-ring-bg" cx="60" cy="60" r="52" />
             <circle class="health-ring-fill" cx="60" cy="60" r="52"
                     stroke-dasharray="{{ (stats.health_score / 100 * 326.73)|round(1) }} 326.73"
-                    style="--score-color: {% if stats.health_score >= 80 %}var(--neon-green){% elif stats.health_score >= 60 %}var(--neon-cyan){% elif stats.health_score >= 40 %}var(--neon-orange){% else %}var(--neon-red){% endif %}" />
+                    style="--score-color: {{ health_color(stats.health_score) }}" />
         </svg>
         <div class="health-score-value">{{ stats.health_score|round(0)|int }}%</div>
     </div>
@@ -120,8 +123,8 @@
         <h3 class="health-score-title">{{ _('Collection Health') }}</h3>
         <p class="health-score-desc">{{ _('Metadata completeness across your library') }}</p>
         <div class="health-score-breakdown">
-            <span class="health-pill {% if stats.health_score >= 80 %}good{% elif stats.health_score >= 60 %}okay{% elif stats.health_score >= 40 %}warn{% else %}bad{% endif %}">
-                {% if stats.health_score >= 80 %}{{ _('Excellent') }}{% elif stats.health_score >= 60 %}{{ _('Good') }}{% elif stats.health_score >= 40 %}{{ _('Fair') }}{% else %}{{ _('Needs Work') }}{% endif %}
+            <span class="health-pill {{ health_band(stats.health_score) }}">
+                {{ health_label(stats.health_score) }}
             </span>
         </div>
     </div>
@@ -137,7 +140,7 @@
                     <circle class="health-ring-bg" cx="40" cy="40" r="34" />
                     <circle class="health-ring-fill" cx="40" cy="40" r="34"
                             stroke-dasharray="{{ (field.pct / 100 * 213.63)|round(1) }} 213.63"
-                            style="--score-color: {% if field.pct >= 80 %}var(--neon-green){% elif field.pct >= 60 %}var(--neon-cyan){% elif field.pct >= 40 %}var(--neon-orange){% else %}var(--neon-red){% endif %}" />
+                            style="--score-color: {{ health_color(field.pct) }}" />
                 </svg>
                 <span class="health-mini-value">{{ field.pct|round(0)|int }}%</span>
             </div>
@@ -335,18 +338,7 @@
                 {% for game in continue_playing[:5] %}
                 <tr>
                     <td>
-                        {% set prefer_3d = user_settings.get('preferred_boxart', '2d') == '3d' %}
-                        {% set use_3d = prefer_3d and game.boxart_3d %}
-                        {% set boxart_to_show = game.boxart_3d if use_3d else game.boxart %}
-                        {% set boxart_folder = 'boxart_3d' if use_3d else 'boxart' %}
-
-                        {% if boxart_to_show %}
-                            <img src="{{ url_for('static', filename='images/' + boxart_folder + '/' + boxart_to_show) }}"
-                                 alt="{{ game.title }}" class="game-row-boxart{% if use_3d %} boxart-3d{% endif %}" loading="lazy" decoding="async" data-on-error="hide-show-next">
-                            <div class="game-row-boxart-placeholder" style="display: none;">🎮</div>
-                        {% else %}
-                            <div class="game-row-boxart-placeholder">🎮</div>
-                        {% endif %}
+                        {{ boxart_cell(game, user_settings) }}
                     </td>
                     <td>
                         <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title">
@@ -396,18 +388,7 @@
                 {% for game in recent_games[:5] %}
                 <tr data-on-click="navigateTo" data-args='[{{ url_for('games.game_detail', game_id=game.id)|tojson }}]' style="cursor: pointer;">
                     <td>
-                        {% set prefer_3d = user_settings.get('preferred_boxart', '2d') == '3d' %}
-                        {% set use_3d = prefer_3d and game.boxart_3d %}
-                        {% set boxart_to_show = game.boxart_3d if use_3d else game.boxart %}
-                        {% set boxart_folder = 'boxart_3d' if use_3d else 'boxart' %}
-
-                        {% if boxart_to_show %}
-                            <img src="{{ url_for('static', filename='images/' + boxart_folder + '/' + boxart_to_show) }}"
-                                 alt="{{ game.title }}" class="game-row-boxart{% if use_3d %} boxart-3d{% endif %}" loading="lazy" decoding="async" data-on-error="hide-show-next">
-                            <div class="game-row-boxart-placeholder" style="display: none;">🎮</div>
-                        {% else %}
-                            <div class="game-row-boxart-placeholder">🎮</div>
-                        {% endif %}
+                        {{ boxart_cell(game, user_settings) }}
                     </td>
                     <td>
                         <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title" data-on-click data-stop>
@@ -471,18 +452,7 @@
                 {% for game in recently_viewed[:5] %}
                 <tr>
                     <td>
-                        {% set prefer_3d = user_settings.get('preferred_boxart', '2d') == '3d' %}
-                        {% set use_3d = prefer_3d and game.boxart_3d %}
-                        {% set boxart_to_show = game.boxart_3d if use_3d else game.boxart %}
-                        {% set boxart_folder = 'boxart_3d' if use_3d else 'boxart' %}
-
-                        {% if boxart_to_show %}
-                            <img src="{{ url_for('static', filename='images/' + boxart_folder + '/' + boxart_to_show) }}"
-                                 alt="{{ game.title }}" class="game-row-boxart{% if use_3d %} boxart-3d{% endif %}" loading="lazy" decoding="async" data-on-error="hide-show-next">
-                            <div class="game-row-boxart-placeholder" style="display: none;">🎮</div>
-                        {% else %}
-                            <div class="game-row-boxart-placeholder">🎮</div>
-                        {% endif %}
+                        {{ boxart_cell(game, user_settings) }}
                     </td>
                     <td>
                         <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title">
@@ -537,18 +507,7 @@
                 {% for game in recently_scraped[:5] %}
                 <tr>
                     <td>
-                        {% set prefer_3d = user_settings.get('preferred_boxart', '2d') == '3d' %}
-                        {% set use_3d = prefer_3d and game.boxart_3d %}
-                        {% set boxart_to_show = game.boxart_3d if use_3d else game.boxart %}
-                        {% set boxart_folder = 'boxart_3d' if use_3d else 'boxart' %}
-
-                        {% if boxart_to_show %}
-                            <img src="{{ url_for('static', filename='images/' + boxart_folder + '/' + boxart_to_show) }}"
-                                 alt="{{ game.title }}" class="game-row-boxart{% if use_3d %} boxart-3d{% endif %}" loading="lazy" decoding="async" data-on-error="hide-show-next">
-                            <div class="game-row-boxart-placeholder" style="display: none;">🎮</div>
-                        {% else %}
-                            <div class="game-row-boxart-placeholder">🎮</div>
-                        {% endif %}
+                        {{ boxart_cell(game, user_settings) }}
                     </td>
                     <td>
                         <a href="{{ url_for('games.game_detail', game_id=game.id) }}" class="game-row-title">
@@ -598,35 +557,11 @@
         <span class="status-badge connected">{{ _('Available') }}</span>
     </div>
 
-    <div class="status-item" id="status-rawg">
-        <div class="status-info">
-            <span class="status-indicator {{ 'checking' if api_status.rawg else 'offline' }}"></span>
-            <span class="status-name">RAWG.io API</span>
-        </div>
-        <span class="status-badge {{ 'checking' if api_status.rawg else 'offline' }}">
-            {{ _('Checking...') if api_status.rawg else (_('Disabled') if api_status._disabled.rawg else _('Not Configured')) }}
-        </span>
-    </div>
+    {{ scraper_status_row('rawg', 'RAWG.io API', api_status) }}
 
-    <div class="status-item" id="status-mobygames">
-        <div class="status-info">
-            <span class="status-indicator {{ 'checking' if api_status.mobygames else 'offline' }}"></span>
-            <span class="status-name">MobyGames API</span>
-        </div>
-        <span class="status-badge {{ 'checking' if api_status.mobygames else 'offline' }}">
-            {{ _('Checking...') if api_status.mobygames else (_('Disabled') if api_status._disabled.mobygames else _('Not Configured')) }}
-        </span>
-    </div>
+    {{ scraper_status_row('mobygames', 'MobyGames API', api_status) }}
 
-    <div class="status-item" id="status-igdb">
-        <div class="status-info">
-            <span class="status-indicator {{ 'checking' if api_status.igdb else 'offline' }}"></span>
-            <span class="status-name">IGDB API</span>
-        </div>
-        <span class="status-badge {{ 'checking' if api_status.igdb else 'offline' }}">
-            {{ _('Checking...') if api_status.igdb else (_('Disabled') if api_status._disabled.igdb else _('Not Configured')) }}
-        </span>
-    </div>
+    {{ scraper_status_row('igdb', 'IGDB API', api_status) }}
 
     <div class="status-item" id="status-retroachievements">
         <div class="status-info">
@@ -638,25 +573,9 @@
         </span>
     </div>
 
-    <div class="status-item" id="status-screenscraper">
-        <div class="status-info">
-            <span class="status-indicator {{ 'checking' if api_status.screenscraper else 'offline' }}"></span>
-            <span class="status-name">ScreenScraper API</span>
-        </div>
-        <span class="status-badge {{ 'checking' if api_status.screenscraper else 'offline' }}">
-            {{ _('Checking...') if api_status.screenscraper else (_('Disabled') if api_status._disabled.screenscraper else _('Not Configured')) }}
-        </span>
-    </div>
+    {{ scraper_status_row('screenscraper', 'ScreenScraper API', api_status) }}
 
-    <div class="status-item" id="status-tgdb">
-        <div class="status-info">
-            <span class="status-indicator {{ 'checking' if api_status.tgdb else 'offline' }}"></span>
-            <span class="status-name">TheGamesDB API</span>
-        </div>
-        <span class="status-badge {{ 'checking' if api_status.tgdb else 'offline' }}">
-            {{ _('Checking...') if api_status.tgdb else (_('Disabled') if api_status._disabled.tgdb else _('Not Configured')) }}
-        </span>
-    </div>
+    {{ scraper_status_row('tgdb', 'TheGamesDB API', api_status) }}
 </section>
 </div>
 {% endblock %}
@@ -1248,10 +1167,9 @@ function randomGame() {
 // Async API status checking + warning banner
 document.addEventListener('DOMContentLoaded', function() {
     // The configured services: their badges start as "Checking...".
-    const scrapers = ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper'].filter(s => {
-        const el = document.getElementById(`status-${s}`);
-        return el && el.querySelector('.status-badge.checking');
-    });
+    const scrapers = Array.from(document.querySelectorAll('.status-item[data-scraper]'))
+        .map(el => el.dataset.scraper)
+        .filter(s => document.querySelector(`#status-${s} .status-badge.checking`));
     let offlineCount = 0;
     let checkedCount = 0;
     const totalToCheck = scrapers.length;
@@ -1367,59 +1285,8 @@ document.addEventListener('DOMContentLoaded', function() {
     checkJobs();
 });
 
-// Dashboard Nav Scroll Spy
-document.addEventListener('DOMContentLoaded', function() {
-    const navLinks = document.querySelectorAll('.dashboard-nav-link');
-    const sections = [];
-
-    navLinks.forEach(link => {
-        const sectionId = link.getAttribute('href').substring(1);
-        const section = document.getElementById(sectionId);
-        if (section) {
-            sections.push({ id: sectionId, element: section, link: link });
-        }
-    });
-
-    function updateActiveLink() {
-        const scrollY = window.scrollY;
-        const offset = (typeof StickyScroll !== 'undefined' ? StickyScroll.getStickyOffset() : 0) + 100;
-
-        let currentSection = sections[0];
-
-        for (const section of sections) {
-            const sectionTop = section.element.getBoundingClientRect().top + window.pageYOffset - offset;
-            if (scrollY >= sectionTop) {
-                currentSection = section;
-            }
-        }
-
-        navLinks.forEach(link => link.classList.remove('active'));
-        if (currentSection) {
-            currentSection.link.classList.add('active');
-        }
-    }
-
-    // Smooth scroll for nav links
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href').substring(1);
-            if (typeof StickyScroll !== 'undefined') {
-                StickyScroll.to(targetId);
-            } else {
-                document.getElementById(targetId)?.scrollIntoView({ behavior: scrollMotion() });
-            }
-        });
-    });
-
-    let scrollTimeout;
-    window.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(updateActiveLink, 50);
-    });
-
-    updateActiveLink();
-});
+// Dashboard nav: highlight the section in view; links scroll to it
+document.addEventListener('DOMContentLoaded', () => initNavScrollSpy('.dashboard-nav-link'));
 
 // Pass 50.2 — PSN notice. Shows only when Sony has refused the saved NPSSO,
 // the one case the user must act on: a lapsed 10-day session signs in again

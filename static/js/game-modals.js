@@ -93,7 +93,8 @@ function rpcs3CompatBadgeHtml(compat) {
     return `<span class="game-badge rpcs3-compat compat-${escapeHtml(compat.status)}" title="${escapeHtml(compat.title)}">🧩 ${escapeHtml(compat.label)}</span>`;
 }
 
-/** Colour class for a critic or user score: judged on the rounded score the badge shows. */
+/** Colour class for a critic or user score: judged on the rounded score the badge shows.
+ *  The pages' own badges use rating_class in templates/_macros/score_bands.html (same bands). */
 function scoreBadgeClass(score) {
     const rounded = Math.round(score);
     return rounded >= 75 ? 'score-good' : rounded >= 50 ? 'score-mixed' : 'score-bad';

@@ -1,0 +1,20 @@
+{# The score bands every page colours by. The same 75 / 50 rating bands are in
+   scoreBadgeClass (static/js/game-modals.js) for the lists the browser draws. #}
+
+{# Class of a critic or user score badge: 75 and up good, 50 and up mixed. #}
+{% macro rating_class(score) -%}
+{% if score and score >= 75 %}score-good{% elif score and score >= 50 %}score-mixed{% else %}score-bad{% endif %}
+{%- endmacro %}
+
+{# Collection health bands (percent): 80 good, 60 okay, 40 warn, else bad. #}
+{% macro health_band(score) -%}
+{% if score >= 80 %}good{% elif score >= 60 %}okay{% elif score >= 40 %}warn{% else %}bad{% endif %}
+{%- endmacro %}
+
+{% macro health_color(score) -%}
+{{ {'good': 'var(--neon-green)', 'okay': 'var(--neon-cyan)', 'warn': 'var(--neon-orange)', 'bad': 'var(--neon-red)'}[health_band(score)|trim] }}
+{%- endmacro %}
+
+{% macro health_label(score) -%}
+{% set band = health_band(score)|trim %}{% if band == 'good' %}{{ _('Excellent') }}{% elif band == 'okay' %}{{ _('Good') }}{% elif band == 'warn' %}{{ _('Fair') }}{% else %}{{ _('Needs Work') }}{% endif %}
+{%- endmacro %}

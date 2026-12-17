@@ -51,6 +51,7 @@ const shared = {
   formatBytes: "readonly",
   formatHltbPlaytime: "readonly",
   formatNumber: "readonly",
+  initNavScrollSpy: "readonly",
   safeParseJSON: "readonly",
   saveOnce: "readonly",
   scrollMotion: "readonly",

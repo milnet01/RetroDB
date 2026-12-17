@@ -1172,6 +1172,53 @@ function scrollToSection(sectionId) {
     StickyScroll.to(section);
 }
 
+// A page's in-page nav bar: marks the link of the section in view as the
+// scroll moves, and a click scrolls to its section. linkSelector picks the
+// links (href="#section-id"). Options:
+//   activeOffset: px above the viewport top where a section counts as reached
+//     (default: the sticky bars' height + 100)
+//   scrollTo(sectionId): what a click does (default: StickyScroll.to, or plain
+//     scrolling when StickyScroll is missing)
+//   onActive(link): called with the link just marked
+// Call it inside a DOMContentLoaded handler: the page's script runs before
+// this bundle loads.
+function initNavScrollSpy(linkSelector, { activeOffset, scrollTo, onActive } = {}) {
+    const navLinks = document.querySelectorAll(linkSelector);
+    const sections = [];
+    navLinks.forEach(link => {
+        const element = document.getElementById(link.getAttribute('href').substring(1));
+        if (element) sections.push({ element, link });
+    });
+
+    function updateActiveLink() {
+        const offset = activeOffset ? activeOffset()
+            : (typeof StickyScroll !== 'undefined' ? StickyScroll.getStickyOffset() : 0) + 100;
+        let current = sections[0];
+        for (const section of sections) {
+            const sectionTop = section.element.getBoundingClientRect().top + window.pageYOffset - offset;
+            if (window.scrollY >= sectionTop) current = section;
+        }
+        navLinks.forEach(link => link.classList.remove('active'));
+        if (current) {
+            current.link.classList.add('active');
+            if (onActive) onActive(current.link);
+        }
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            if (scrollTo) scrollTo(targetId);
+            else if (typeof StickyScroll !== 'undefined') StickyScroll.to(targetId);
+            else document.getElementById(targetId)?.scrollIntoView({ behavior: scrollMotion() });
+        });
+    });
+
+    window.addEventListener('scroll', debounce(updateActiveLink, 50));
+    updateActiveLink();
+}
+
 // The last element focused outside an auto-trapped modal: its trigger, when
 // the open path has already moved focus inside before the trap mounts.
 let _focusOutsideModal = null;
@@ -1440,4 +1487,5 @@ window.DateUtils = DateUtils;
 window.StickyScroll = StickyScroll;
 window.scrollMotion = scrollMotion;
 window.scrollToSection = scrollToSection;
+window.initNavScrollSpy = initNavScrollSpy;
 window.ModalFocusTrap = ModalFocusTrap;

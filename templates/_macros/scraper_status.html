@@ -1,0 +1,16 @@
+{# One row of the dashboard's System Status card for a scraper service.
+   key is the service's name in api_status and the "status-<key>" id the
+   dashboard script finds the row by; its data-scraper attribute is what makes
+   the script check it. The badge starts as "Checking..." for a configured
+   service. #}
+{% macro scraper_status_row(key, name, api_status) %}
+<div class="status-item" id="status-{{ key }}" data-scraper="{{ key }}">
+    <div class="status-info">
+        <span class="status-indicator {{ 'checking' if api_status[key] else 'offline' }}"></span>
+        <span class="status-name">{{ name }}</span>
+    </div>
+    <span class="status-badge {{ 'checking' if api_status[key] else 'offline' }}">
+        {{ _('Checking...') if api_status[key] else (_('Disabled') if api_status._disabled[key] else _('Not Configured')) }}
+    </span>
+</div>
+{% endmacro %}

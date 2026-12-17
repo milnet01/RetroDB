@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
+{% from "_macros/score_bands.html" import rating_class %}
 {% set needs_games_bundle = true %}
 {% set adaptive_layout = true %}
 
@@ -281,12 +282,12 @@
 
                 <!-- Critic/User Scores -->
                 {% if game.critic_score %}
-                <span class="game-badge score-badge critic-score {% if game.critic_score >= 75 %}score-good{% elif game.critic_score >= 50 %}score-mixed{% else %}score-bad{% endif %}" title="{% trans count=ai_mark.critic_score_count or '?' %}Critic Score ({{ count }} reviews){% endtrans %}{% if ai_mark.critic_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
+                <span class="game-badge score-badge critic-score {{ rating_class(game.critic_score) }}" title="{% trans count=ai_mark.critic_score_count or '?' %}Critic Score ({{ count }} reviews){% endtrans %}{% if ai_mark.critic_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
                     ⭐ {{ game.critic_score|round|int }}{% if ai_mark.critic_score %} <span class="ai-mark">{{ _('AI') }}</span>{% endif %}
                 </span>
                 {% endif %}
                 {% if game.user_score %}
-                <span class="game-badge score-badge user-score {% if game.user_score >= 75 %}score-good{% elif game.user_score >= 50 %}score-mixed{% else %}score-bad{% endif %}" title="{% trans count=ai_mark.user_score_count or '?' %}User Score ({{ count }} ratings){% endtrans %}{% if ai_mark.user_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
+                <span class="game-badge score-badge user-score {{ rating_class(game.user_score) }}" title="{% trans count=ai_mark.user_score_count or '?' %}User Score ({{ count }} ratings){% endtrans %}{% if ai_mark.user_score %} {{ _('From the AI, not checked against a review site.') }}{% endif %}">
                     👤 {{ game.user_score|round|int }}{% if ai_mark.user_score %} <span class="ai-mark">{{ _('AI') }}</span>{% endif %}
                 </span>
                 {% endif %}

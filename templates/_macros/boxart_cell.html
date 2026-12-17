@@ -1,0 +1,15 @@
+{# The cover image of a game row (dashboard tables). user_settings picks 2D or
+   3D box art; a 3D choice falls back to the 2D image when the game has no 3D
+   one, and a missing image leaves the controller icon. #}
+{% macro boxart_cell(game, user_settings) %}
+{% set use_3d = user_settings.get('preferred_boxart', '2d') == '3d' and game.boxart_3d %}
+{% set boxart_to_show = game.boxart_3d if use_3d else game.boxart %}
+{% set boxart_folder = 'boxart_3d' if use_3d else 'boxart' %}
+{% if boxart_to_show %}
+<img src="{{ url_for('static', filename='images/' + boxart_folder + '/' + boxart_to_show) }}"
+     alt="{{ game.title }}" class="game-row-boxart{% if use_3d %} boxart-3d{% endif %}" loading="lazy" decoding="async" data-on-error="hide-show-next">
+<div class="game-row-boxart-placeholder" style="display: none;">🎮</div>
+{% else %}
+<div class="game-row-boxart-placeholder">🎮</div>
+{% endif %}
+{% endmacro %}

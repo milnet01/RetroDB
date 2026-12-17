@@ -3456,74 +3456,26 @@ async function refreshSystemNames() {
 // The dropdown lists load when the Data tab first shows (runTabFirstLoad), and
 // the logo table when the Customization tab opens (switchSettingsTab).
 
-// Settings Navigation - Highlight active section on scroll
+// Settings navigation: highlight the section in view, keep its link on screen
+// in the scrolling bar; links scroll to the section below the bar.
 document.addEventListener('DOMContentLoaded', function() {
-    const navLinks = document.querySelectorAll('.settings-nav-link');
-    const sections = [];
-    
-    // Get all sections referenced by nav links
-    navLinks.forEach(link => {
-        const sectionId = link.getAttribute('href').substring(1);
-        const section = document.getElementById(sectionId);
-        if (section) {
-            sections.push({ id: sectionId, element: section, link: link });
-        }
-    });
-    
-    // Update active link on scroll
-    function updateActiveNav() {
-        const scrollPos = window.scrollY + 100; // Offset for sticky nav
-        
-        let activeSection = sections[0];
-        
-        for (const section of sections) {
-            if (section.element.offsetTop <= scrollPos) {
-                activeSection = section;
-            }
-        }
-        
-        // Update active class
-        navLinks.forEach(link => link.classList.remove('active'));
-        if (activeSection) {
-            activeSection.link.classList.add('active');
-            
-            // Scroll the nav to show active link
+    initNavScrollSpy('.settings-nav-link', {
+        activeOffset: () => 100,
+        onActive: (link) => {
             const nav = document.querySelector('.settings-nav-inner');
-            const linkRect = activeSection.link.getBoundingClientRect();
+            const linkRect = link.getBoundingClientRect();
             const navRect = nav.getBoundingClientRect();
-            
             if (linkRect.left < navRect.left || linkRect.right > navRect.right) {
-                activeSection.link.scrollIntoView({ behavior: scrollMotion(), inline: 'center', block: 'nearest' });
+                link.scrollIntoView({ behavior: scrollMotion(), inline: 'center', block: 'nearest' });
             }
-        }
-    }
-    
-    // Throttle scroll handler
-    let scrollTimeout;
-    window.addEventListener('scroll', function() {
-        if (scrollTimeout) return;
-        scrollTimeout = setTimeout(function() {
-            updateActiveNav();
-            scrollTimeout = null;
-        }, 50);
-    });
-    
-    // Smooth scroll on click
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const sectionId = this.getAttribute('href').substring(1);
+        },
+        scrollTo: (sectionId) => {
             const section = document.getElementById(sectionId);
-            if (section) {
-                const navHeight = document.querySelector('.settings-nav').offsetHeight;
-                const targetPos = section.offsetTop - navHeight - 10;
-                window.scrollTo({ top: targetPos, behavior: scrollMotion() });
-            }
-        });
+            if (!section) return;
+            const navHeight = document.querySelector('.settings-nav').offsetHeight;
+            window.scrollTo({ top: section.offsetTop - navHeight - 10, behavior: scrollMotion() });
+        }
     });
-    
-    // Initial update
-    updateActiveNav();
 });
 
 // =============================================================================
