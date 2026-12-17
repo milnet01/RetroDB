@@ -205,7 +205,7 @@ const BulkScrapeController = {
 
                     _leaveBulkMode();
 
-                    if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.showActiveToast) {
+                    if (typeof UnifiedToastController !== 'undefined' && UnifiedToastController.startJobCard) {
                         const initialData = {
                             running: true,
                             completed: false,
@@ -221,9 +221,7 @@ const BulkScrapeController = {
                             percent: 0,
                             paused: false
                         };
-                        UnifiedToastController.showActiveToast('bulk-scrape', UnifiedToastController.getTypeConfig('bulk-scrape'), initialData);
-                        UnifiedToastController.adjustPollingSpeed('bulk-scrape', true);
-                        UnifiedToastController.broadcast('job-started', 'bulk-scrape', initialData);
+                        UnifiedToastController.startJobCard('bulk-scrape', initialData);
                     }
                 }
             } else {
@@ -1031,7 +1029,8 @@ function rpcs3CompatBadgeHtml(compat) {
     return `<span class="game-badge rpcs3-compat compat-${escapeHtml(compat.status)}" title="${escapeHtml(compat.title)}">🧩 ${escapeHtml(compat.label)}</span>`;
 }
 
-/** Colour class for a critic or user score: judged on the rounded score the badge shows. */
+/** Colour class for a critic or user score: judged on the rounded score the badge shows.
+ *  The pages' own badges use rating_class in templates/_macros/score_bands.html (same bands). */
 function scoreBadgeClass(score) {
     const rounded = Math.round(score);
     return rounded >= 75 ? 'score-good' : rounded >= 50 ? 'score-mixed' : 'score-bad';

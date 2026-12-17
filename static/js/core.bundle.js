@@ -371,6 +371,11 @@ function failMessage(err, fallback) {
     return (err && err.status && err.message) ? err.message : fallback;
 }
 
+function readJsonReply(response) {
+    return response.json().catch(() => ({success: false,
+        error: t('The server answered with an error.') + ' (' + response.status + ')'}));
+}
+
 function createJobPoller({ url, show, onMiss, onGiveUp, onDone }) {
     let timer = null;
     let misses = 0;
@@ -1055,6 +1060,43 @@ function scrollToSection(sectionId) {
     StickyScroll.to(section);
 }
 
+function initNavScrollSpy(linkSelector, { activeOffset, scrollTo, onActive } = {}) {
+    const navLinks = document.querySelectorAll(linkSelector);
+    const sections = [];
+    navLinks.forEach(link => {
+        const element = document.getElementById(link.getAttribute('href').substring(1));
+        if (element) sections.push({ element, link });
+    });
+
+    function updateActiveLink() {
+        const offset = activeOffset ? activeOffset()
+            : (typeof StickyScroll !== 'undefined' ? StickyScroll.getStickyOffset() : 0) + 100;
+        let current = sections[0];
+        for (const section of sections) {
+            const sectionTop = section.element.getBoundingClientRect().top + window.pageYOffset - offset;
+            if (window.scrollY >= sectionTop) current = section;
+        }
+        navLinks.forEach(link => link.classList.remove('active'));
+        if (current) {
+            current.link.classList.add('active');
+            if (onActive) onActive(current.link);
+        }
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href').substring(1);
+            if (scrollTo) scrollTo(targetId);
+            else if (typeof StickyScroll !== 'undefined') StickyScroll.to(targetId);
+            else document.getElementById(targetId)?.scrollIntoView({ behavior: scrollMotion() });
+        });
+    });
+
+    window.addEventListener('scroll', debounce(updateActiveLink, 50));
+    updateActiveLink();
+}
+
 let _focusOutsideModal = null;
 document.addEventListener('focusin', (e) => {
     if (e.target instanceof Element && !e.target.closest('[data-focus-trap]')) {
@@ -1250,6 +1292,7 @@ RetroDB.actionArgs = actionArgs;
 RetroDB.safeParseJSON = safeParseJSON;
 RetroDB.scrollMotion = scrollMotion;
 RetroDB.failMessage = failMessage;
+RetroDB.readJsonReply = readJsonReply;
 RetroDB.createJobPoller = createJobPoller;
 RetroDB.createLatestGuard = createLatestGuard;
 RetroDB.showLoadFailure = showLoadFailure;
@@ -1276,6 +1319,7 @@ window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
 window.formatHltbPlaytime = formatHltbPlaytime;
 window.failMessage = failMessage;
+window.readJsonReply = readJsonReply;
 window.createJobPoller = createJobPoller;
 window.createLatestGuard = createLatestGuard;
 window.showLoadFailure = showLoadFailure;
@@ -1294,6 +1338,7 @@ window.DateUtils = DateUtils;
 window.StickyScroll = StickyScroll;
 window.scrollMotion = scrollMotion;
 window.scrollToSection = scrollToSection;
+window.initNavScrollSpy = initNavScrollSpy;
 window.ModalFocusTrap = ModalFocusTrap;
 
 })();
@@ -1301,8 +1346,9 @@ window.ModalFocusTrap = ModalFocusTrap;
 (function(){
 /**
  * RetroDB Unified Toast Controller
- * Handles all toast notifications: Bulk Scrape, RA Sync, RA Refresh, PSN Refresh,
- * Image Resize, AI Fill. Their colours are the theme's (CSS variables).
+ * Handles all job toast notifications: Bulk Scrape, RA Sync, RA Refresh,
+ * PSN Refresh, Image Resize, Build 3D Boxes, AI Fill, Bulk HLTB Lookup and
+ * Alternate Titles. Their colours are the theme's (CSS variables).
  * Version: 1.21.0
  *
  * Polling strategy (v1.21.0):
@@ -1314,10 +1360,38 @@ window.ModalFocusTrap = ModalFocusTrap;
 
 window.RetroDB = window.RetroDB || {};
 
+const SCRAPE_STATS = [
+    { name: 'success', css: 'success', icon: 'stat-success' },
+    { name: 'failed', css: 'failed', icon: 'stat-failed' },
+    { name: 'skipped', css: 'skipped', icon: 'stat-skipped' }
+];
+const FOUND_STATS = [
+    { name: 'success', css: 'success', icon: 'ra-sync', label: () => t('found') }
+];
+const RESIZE_STATS = [
+    { name: 'upscaled', css: 'success', glyph: '⬆️' },
+    { name: 'downscaled', css: 'failed', glyph: '⬇️' },
+    { name: 'skipped', css: 'skipped', icon: 'stat-skipped' }
+];
+
+const GAME_OR_SYSTEM = ['current_game', 'current_system'];
+const NO_LINE = () => '';
+const SYSTEM_NAME = (d) => d.system_name || '';
+const CURRENT_SYSTEM = (d) => d.current_system || '';
+
 const ToastTypes = {
     BULK_SCRAPE: {
         id: 'bulk-scrape',
         get name() { return t('Bulk Scrape'); },
+        endpoint: '/api/bulk-scrape-job/status',
+        cancelUrl: '/api/bulk-scrape-job/cancel',
+        pause: { pause: '/api/bulk-scrape-job/pause', resume: '/api/bulk-scrape-job/resume' },
+        priority: 100,
+        countsProcessing: true,
+        stats: SCRAPE_STATS,
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: SYSTEM_NAME,
+        extraLine: NO_LINE,
         icon: '⏳',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
@@ -1327,6 +1401,13 @@ const ToastTypes = {
     RA_SYNC: {
         id: 'ra-sync',
         get name() { return t('RA Sync'); },
+        endpoint: '/api/achievements/sync-status',
+        cancelUrl: '/api/achievements/sync-cancel',
+        priority: 101,
+        stats: SCRAPE_STATS,
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: SYSTEM_NAME,
+        extraLine: NO_LINE,
         icon: '🏆',
         activeColor: 'var(--neon-orange)',
         queuedColor: 'color-mix(in srgb, var(--neon-orange) 80%, black)',
@@ -1336,6 +1417,13 @@ const ToastTypes = {
     RA_REFRESH: {
         id: 'ra-refresh',
         get name() { return t('RA Refresh'); },
+        endpoint: '/api/refresh-retroachievements/status',
+        cancelUrl: '/api/refresh-retroachievements/cancel',
+        priority: 102,
+        stats: FOUND_STATS,
+        subtitleFields: ['current_game'],
+        systemName: CURRENT_SYSTEM,
+        extraLine: NO_LINE,
         icon: '🔄',
         activeColor: 'var(--neon-purple)',
         queuedColor: 'color-mix(in srgb, var(--neon-purple) 80%, black)',
@@ -1345,6 +1433,14 @@ const ToastTypes = {
     PSN_REFRESH: {
         id: 'psn-refresh',
         get name() { return t('PSN Refresh'); },
+        endpoint: '/api/psn/bulk-refresh/status',
+        cancelUrl: '/api/psn/bulk-refresh/cancel',
+        pause: { pause: '/api/psn/bulk-refresh/pause', resume: '/api/psn/bulk-refresh/resume' },
+        priority: 103,
+        stats: SCRAPE_STATS,
+        subtitleFields: ['current_game'],
+        systemName: NO_LINE,
+        extraLine: (d) => d.current_npwr || '',
         icon: '🏆',
         activeColor: 'var(--accent-psn)',
         queuedColor: 'color-mix(in srgb, var(--accent-psn) 70%, black)',
@@ -1354,6 +1450,14 @@ const ToastTypes = {
     IMAGE_RESIZE: {
         id: 'image-resize',
         get name() { return t('Image Resize'); },
+        endpoint: '/api/maintenance/image-resize/status',
+        cancelUrl: '/api/maintenance/image-resize/cancel',
+        priority: 104,
+        stats: RESIZE_STATS,
+        subtitleFields: ['current_game', 'current_file'],
+        systemName: (d) => (d.current_type
+            ? (d.current_system ? `${d.current_system} · ${d.current_type}` : d.current_type) : ''),
+        extraLine: (d) => (d.current_game ? (d.current_file || '') : ''),
         icon: '🖼️',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
@@ -1363,6 +1467,13 @@ const ToastTypes = {
     BOX_BUILD: {
         id: 'box-build',
         get name() { return t('Build 3D Boxes'); },
+        endpoint: '/api/maintenance/box-build/status',
+        cancelUrl: '/api/maintenance/box-build/cancel',
+        priority: 106,
+        stats: SCRAPE_STATS,
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: CURRENT_SYSTEM,
+        extraLine: NO_LINE,
         icon: '📦',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
@@ -1372,6 +1483,15 @@ const ToastTypes = {
     AI_FILL: {
         id: 'ai-fill',
         get name() { return t('AI Fill'); },
+        endpoint: '/api/ai-fill-bulk/status',
+        cancelUrl: '/api/ai-fill-bulk/cancel',
+        priority: 105,
+        editorOnly: true,
+        countsProcessing: true,
+        stats: SCRAPE_STATS,
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: SYSTEM_NAME,
+        extraLine: NO_LINE,
         icon: '🤖',
         activeColor: 'var(--secondary-magenta)',
         queuedColor: 'var(--secondary-magenta-dark)',
@@ -1381,6 +1501,13 @@ const ToastTypes = {
     HLTB_BULK: {
         id: 'hltb-bulk',
         get name() { return t('Bulk HLTB Lookup'); },
+        endpoint: '/api/hltb/bulk/status',
+        cancelUrl: '/api/hltb/bulk/cancel',
+        priority: 107,
+        stats: [],
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: NO_LINE,
+        extraLine: NO_LINE,
         icon: '⏱',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
@@ -1390,6 +1517,13 @@ const ToastTypes = {
     ALT_TITLES: {
         id: 'alt-titles-backfill',
         get name() { return t('Alternate Titles'); },
+        endpoint: '/api/maintenance/alt-titles-backfill/status',
+        cancelUrl: '/api/maintenance/alt-titles-backfill/cancel',
+        priority: 108,
+        stats: [],
+        subtitleFields: GAME_OR_SYSTEM,
+        systemName: NO_LINE,
+        extraLine: NO_LINE,
         icon: '🌐',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
@@ -1397,6 +1531,9 @@ const ToastTypes = {
         pausedColor: 'var(--neon-orange)'
     }
 };
+
+const ToastTypeById = Object.fromEntries(
+    Object.values(ToastTypes).map((config) => [config.id, config]));
 
 const ThemeIcons = {
     cyberpunk: {
@@ -1710,11 +1847,6 @@ const UnifiedToastController = {
     _initialized: false,          // Guard against duplicate init
     _resizeHandler: null,         // Stored for cleanup
 
-    _extraLine(type, data) {
-        if (type === 'psn-refresh') return data.current_npwr || '';
-        if (type === 'image-resize' && data.current_game) return data.current_file || '';
-        return '';
-    },
     _visibilityHandler: null,     // Stored for cleanup
     _broadcastChannel: null,      // BroadcastChannel for cross-tab communication
     activePollIntervalMs: 2000,   // 2 seconds when operation is active
@@ -1997,8 +2129,8 @@ const UnifiedToastController = {
         this.container.style.setProperty('left', leftPos + 'px', 'important');
         this.container.style.setProperty('width', toastWidth + 'px', 'important');
 
-        this.container.querySelectorAll('.unified-toast').forEach(t => {
-            t.style.width = toastWidth + 'px';
+        this.container.querySelectorAll('.unified-toast').forEach(card => {
+            card.style.width = toastWidth + 'px';
         });
 
         this._currentToastWidth = toastWidth;
@@ -2035,16 +2167,9 @@ const UnifiedToastController = {
      * No idle polling is started — only active jobs get polled.
      */
     startPolling() {
-        this.pollingEndpoints.set('bulk-scrape', '/api/bulk-scrape-job/status');
-        this.pollingEndpoints.set('ra-sync', '/api/achievements/sync-status');
-        this.pollingEndpoints.set('ra-refresh', '/api/refresh-retroachievements/status');
-        this.pollingEndpoints.set('psn-refresh', '/api/psn/bulk-refresh/status');
-        this.pollingEndpoints.set('image-resize', '/api/maintenance/image-resize/status');
-        this.pollingEndpoints.set('box-build', '/api/maintenance/box-build/status');
-        this.pollingEndpoints.set('hltb-bulk', '/api/hltb/bulk/status');
-        this.pollingEndpoints.set('alt-titles-backfill', '/api/maintenance/alt-titles-backfill/status');
-        if (window.IS_EDITOR) {
-            this.pollingEndpoints.set('ai-fill', '/api/ai-fill-bulk/status');
+        for (const config of Object.values(ToastTypes)) {
+            if (config.editorOnly && !window.IS_EDITOR) continue;
+            this.pollingEndpoints.set(config.id, config.endpoint);
         }
 
         for (const type of this.pollingEndpoints.keys()) {
@@ -2096,9 +2221,8 @@ const UnifiedToastController = {
     },
 
     /**
-     * Adjust polling speed for a specific type based on whether it's active.
-     * When isActive is true, ensures active (2s) polling is running.
-     * When false, stops polling for this type.
+     * Mark a job active or not. Active starts its 2s polling; not active
+     * stops its polling.
      */
     adjustPollingSpeed(type, isActive) {
         this.activeOperations.set(type, isActive);
@@ -2365,24 +2489,51 @@ const UnifiedToastController = {
     },
 
     /**
-     * Get type configuration
+     * A page has just started a job: draw its card now with `initialData`,
+     * poll fast, and tell the other tabs. The first poll then takes over.
      */
-    getTypeConfig(type) {
-        switch(type) {
-            case 'bulk-scrape': return ToastTypes.BULK_SCRAPE;
-            case 'ra-sync': return ToastTypes.RA_SYNC;
-            case 'ra-refresh': return ToastTypes.RA_REFRESH;
-            case 'psn-refresh': return ToastTypes.PSN_REFRESH;
-            case 'image-resize': return ToastTypes.IMAGE_RESIZE;
-            case 'box-build': return ToastTypes.BOX_BUILD;
-            case 'ai-fill': return ToastTypes.AI_FILL;
-            case 'hltb-bulk': return ToastTypes.HLTB_BULK;
-            case 'alt-titles-backfill': return ToastTypes.ALT_TITLES;
-            default: return null;
-        }
+    startJobCard(type, initialData) {
+        this.showActiveToast(type, this.getTypeConfig(type), initialData);
+        this.adjustPollingSpeed(type, true);
+        this.broadcast('job-started', type, initialData);
     },
 
     /**
+     * Get type configuration
+     */
+    getTypeConfig(type) {
+        return ToastTypeById[type] || null;
+    },
+
+    /**
+     * Everything a job's card draws, worked out from its status. The card is
+     * built from this when it is created and rewritten from it on each poll,
+     * and the update is skipped when it has not changed since the last poll.
+     */
+    _cardView(config, data) {
+        const stats = config.stats.map((stat) => ({
+            ...stat,
+            value: stat.name === 'success' ? this.successCount(data) : (data[stat.name] || 0),
+        }));
+        let currentItem = '';
+        for (const field of config.subtitleFields) {
+            currentItem = currentItem || data[field];
+        }
+        return {
+            isPaused: !!data.paused,  // classList.toggle flips on undefined
+            isComplete: !!data.completed,
+            percent: data.percent || 0,
+            total: data.total || 0,
+            current: config.countsProcessing ? (data.processing || 1) : (data.current || 0),
+            currentItem: currentItem || t('Processing...'),
+            systemName: config.systemName(data),
+            extraLine: config.extraLine(data),
+            stats,
+        };
+    },
+
+    /**
+     * Show or update an active toast    /**
      * Show or update an active toast
      */
     showActiveToast(type, config, data) {
@@ -2408,9 +2559,8 @@ const UnifiedToastController = {
         const toast = document.createElement('div');
         toast.className = `unified-toast active-toast ${type}-toast`;
         toast.dataset.type = type;
-        const priority = type === 'bulk-scrape' ? '100' : (type === 'ra-sync' ? '101' : (type === 'ra-refresh' ? '102' : (type === 'image-resize' ? '104' : (type === 'ai-fill' ? '105' : '103'))));
-        toast.dataset.priority = priority;
-        toast.style.order = 100 - parseInt(priority);
+        toast.dataset.priority = String(config.priority);
+        toast.style.order = 100 - config.priority;
 
         const borderColor = data.paused ? config.pausedColor : config.activeColor;
         toast.style.setProperty('--toast-color', borderColor);
@@ -2424,89 +2574,21 @@ const UnifiedToastController = {
      * Get HTML for active toast
      */
     getActiveToastHTML(type, config, data) {
-        const isPaused = !!data.paused;  // classList.toggle flips on undefined
-        const percent = data.percent || 0;
-        const total = data.total || 0;
-        const current = (type === 'bulk-scrape' || type === 'ai-fill') ? (data.processing || 1) : (data.current || 0);
-
-        let currentItem;
-        if (type === 'image-resize') {
-            currentItem = data.current_game || data.current_file || t('Processing...');
-        } else if (type === 'ra-refresh' || type === 'psn-refresh') {
-            currentItem = data.current_game || t('Processing...');
-        } else {
-            currentItem = data.current_game || data.current_system || t('Processing...');
-        }
-
+        const view = this._cardView(config, data);
+        const { isPaused, percent, total, current, currentItem } = view;
         const fmt = (n) => this.fmtNum(n);
-        const si = { s: getThemedIcon('stat-success'), f: getThemedIcon('stat-failed'), k: getThemedIcon('stat-skipped') };
-        let statsHTML = '';
-        if (type === 'bulk-scrape') {
-            statsHTML = `
+        const statsHTML = view.stats.length ? `
                 <div class="toast-stats">
-                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(this.successCount(data))}</span></span>
-                    <span class="stat failed">${si.f} <span class="stat-value" data-stat="failed">${fmt(data.failed)}</span></span>
-                    <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
+                    ${view.stats.map((stat) => `<span class="stat ${stat.css}">${stat.glyph || getThemedIcon(stat.icon)} <span class="stat-value" data-stat="${stat.name}">${fmt(stat.value)}</span>${stat.label ? ' ' + this.escapeHtml(stat.label()) : ''}</span>`).join('\n                    ')}
                 </div>
-            `;
-        } else if (type === 'ra-refresh') {
-            statsHTML = `
-                <div class="toast-stats">
-                    <span class="stat success">${getThemedIcon('ra-sync')} <span class="stat-value" data-stat="success">${fmt(data.success)}</span> ${this.escapeHtml(t('found'))}</span>
-                </div>
-            `;
-        } else if (type === 'box-build') {
-            statsHTML = `
-                <div class="toast-stats">
-                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(this.successCount(data))}</span></span>
-                    <span class="stat failed">${si.f} <span class="stat-value" data-stat="failed">${fmt(data.failed)}</span></span>
-                    <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
-                </div>
-            `;
-        } else if (type === 'psn-refresh' || type === 'ai-fill') {
-            statsHTML = `
-                <div class="toast-stats">
-                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(this.successCount(data))}</span></span>
-                    <span class="stat failed">${si.f} <span class="stat-value" data-stat="failed">${fmt(data.failed)}</span></span>
-                    <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
-                </div>
-            `;
-        } else if (type === 'ra-sync') {
-            statsHTML = `
-                <div class="toast-stats">
-                    <span class="stat success">${si.s} <span class="stat-value" data-stat="success">${fmt(data.success)}</span></span>
-                    <span class="stat failed">${si.f} <span class="stat-value" data-stat="failed">${fmt(data.failed)}</span></span>
-                    <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
-                </div>
-            `;
-        } else if (type === 'image-resize') {
-            statsHTML = `
-                <div class="toast-stats">
-                    <span class="stat success">⬆️ <span class="stat-value" data-stat="upscaled">${fmt(data.upscaled)}</span></span>
-                    <span class="stat failed">⬇️ <span class="stat-value" data-stat="downscaled">${fmt(data.downscaled)}</span></span>
-                    <span class="stat skipped">${si.k} <span class="stat-value" data-stat="skipped">${fmt(data.skipped)}</span></span>
-                </div>
-            `;
-        }
+            ` : '';
 
-        let systemNameValue = '';
-        if (type === 'bulk-scrape' && data.system_name) {
-            systemNameValue = data.system_name;
-        } else if ((type === 'ra-sync' || type === 'ai-fill') && data.system_name) {
-            systemNameValue = data.system_name;
-        } else if ((type === 'ra-refresh' || type === 'box-build') && data.current_system) {
-            systemNameValue = data.current_system;
-        } else if (type === 'image-resize' && data.current_type) {
-            systemNameValue = data.current_system
-                ? `${data.current_system} · ${data.current_type}` : data.current_type;
-        }
-        const systemNameHTML = systemNameValue
-            ? `<div class="toast-system-name" data-system-name>${this.escapeHtml(systemNameValue)}</div>`
+        const systemNameHTML = view.systemName
+            ? `<div class="toast-system-name" data-system-name>${this.escapeHtml(view.systemName)}</div>`
             : '';
 
-        const extraLine = this._extraLine(type, data);
-        const extraLineHTML = extraLine
-            ? `<div class="toast-system-name" data-extra-line>${this.escapeHtml(extraLine)}</div>`
+        const extraLineHTML = view.extraLine
+            ? `<div class="toast-system-name" data-extra-line>${this.escapeHtml(view.extraLine)}</div>`
             : '';
 
         return `
@@ -2528,7 +2610,7 @@ const UnifiedToastController = {
                     </div>
                 </div>
                 <div class="toast-controls">
-                    ${type === 'bulk-scrape' || type === 'psn-refresh' ? `
+                    ${config.pause ? `
                     <button class="toast-btn pause" data-toast-action="pause" data-toast-type="${this.escapeHtml(type)}" title="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}" aria-label="${this.escapeHtml(isPaused ? t('Resume') : t('Pause'))}">
                         <span data-pause-icon aria-hidden="true">${getThemedIcon(isPaused ? 'resume' : 'paused')}</span>
                     </button>
@@ -2545,27 +2627,17 @@ const UnifiedToastController = {
      * Update active toast content
      */
     updateActiveToastContent(toast, type, config, data) {
-        const stateSignature = `${type}-${data.paused}-${data.completed}-${data.percent}-${data.current}-${data.total}-${data.current_game || ''}-${data.current_system || ''}-${data.system_name || ''}-${data.current_file || ''}-${data.current_type || ''}-${data.current_npwr || ''}-${this.successCount(data)}-${data.failed}-${data.skipped}-${data.upscaled || 0}-${data.downscaled || 0}`;
+        const view = this._cardView(config, data);
+        const { isPaused, isComplete, percent, total, current, currentItem } = view;
+
+        const stateSignature = JSON.stringify([type, view.isPaused, view.isComplete, view.percent,
+            view.total, view.current, view.currentItem, view.systemName, view.extraLine,
+            view.stats.map((stat) => stat.value)]);
         if (toast.dataset.lastState === stateSignature) {
-            return;  // Skip update - nothing changed
+            return;
         }
         toast.dataset.lastState = stateSignature;
 
-        const isPaused = !!data.paused;  // classList.toggle flips on undefined
-        const percent = data.percent || 0;
-        const total = data.total || 0;
-        const current = (type === 'bulk-scrape' || type === 'ai-fill') ? (data.processing || 1) : (data.current || 0);
-
-        let currentItem;
-        if (type === 'image-resize') {
-            currentItem = data.current_game || data.current_file || t('Processing...');
-        } else if (type === 'ra-refresh' || type === 'psn-refresh') {
-            currentItem = data.current_game || t('Processing...');
-        } else {
-            currentItem = data.current_game || data.current_system || t('Processing...');
-        }
-
-        const isComplete = data.completed;
         const borderColor = isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
         toast.style.setProperty('--toast-color', borderColor);
 
@@ -2583,17 +2655,7 @@ const UnifiedToastController = {
         }
 
         let systemNameEl = toast.querySelector('[data-system-name]');
-        let systemNameValue = '';
-        if (type === 'bulk-scrape' && data.system_name) {
-            systemNameValue = data.system_name;
-        } else if ((type === 'ra-sync' || type === 'ai-fill') && data.system_name) {
-            systemNameValue = data.system_name;
-        } else if ((type === 'ra-refresh' || type === 'box-build') && data.current_system) {
-            systemNameValue = data.current_system;
-        } else if (type === 'image-resize' && data.current_type) {
-            systemNameValue = data.current_system
-                ? `${data.current_system} · ${data.current_type}` : data.current_type;
-        }
+        const systemNameValue = view.systemName;
         if (systemNameValue) {
             if (systemNameEl) {
                 systemNameEl.textContent = systemNameValue;
@@ -2612,22 +2674,20 @@ const UnifiedToastController = {
         const subtitle = toast.querySelector('[data-subtitle]');
         if (subtitle) subtitle.textContent = currentItem;
 
-        if (type === 'psn-refresh' || type === 'image-resize') {
-            const extraLine = this._extraLine(type, data);
-            let extraEl = toast.querySelector('[data-extra-line]');
-            if (extraLine) {
-                if (extraEl) {
-                    extraEl.textContent = extraLine;
-                } else if (subtitle) {
-                    const extraDiv = document.createElement('div');
-                    extraDiv.className = 'toast-system-name';
-                    extraDiv.setAttribute('data-extra-line', '');
-                    extraDiv.textContent = extraLine;
-                    subtitle.insertAdjacentElement('afterend', extraDiv);
-                }
-            } else if (extraEl) {
-                extraEl.remove();
+        const extraLine = view.extraLine;
+        let extraEl = toast.querySelector('[data-extra-line]');
+        if (extraLine) {
+            if (extraEl) {
+                extraEl.textContent = extraLine;
+            } else if (subtitle) {
+                const extraDiv = document.createElement('div');
+                extraDiv.className = 'toast-system-name';
+                extraDiv.setAttribute('data-extra-line', '');
+                extraDiv.textContent = extraLine;
+                subtitle.insertAdjacentElement('afterend', extraDiv);
             }
+        } else if (extraEl) {
+            extraEl.remove();
         }
 
         const progressFill = toast.querySelector('[data-progress]');
@@ -2642,28 +2702,9 @@ const UnifiedToastController = {
         const percentEl = toast.querySelector('[data-percent]');
         if (percentEl) percentEl.textContent = percent;
 
-        if (type === 'bulk-scrape' || type === 'ra-sync' || type === 'ra-refresh' || type === 'psn-refresh' || type === 'ai-fill' || type === 'box-build') {
-            const successEl = toast.querySelector('[data-stat="success"]');
-            if (successEl) successEl.textContent = this.fmtNum(this.successCount(data));
-        }
-
-        if (type === 'bulk-scrape' || type === 'ra-sync' || type === 'psn-refresh' || type === 'ai-fill' || type === 'box-build') {
-            const failedEl = toast.querySelector('[data-stat="failed"]');
-            if (failedEl) failedEl.textContent = this.fmtNum(data.failed);
-
-            const skippedEl = toast.querySelector('[data-stat="skipped"]');
-            if (skippedEl) skippedEl.textContent = this.fmtNum(data.skipped);
-        }
-
-        if (type === 'image-resize') {
-            const upscaledEl = toast.querySelector('[data-stat="upscaled"]');
-            if (upscaledEl) upscaledEl.textContent = this.fmtNum(data.upscaled);
-
-            const downscaledEl = toast.querySelector('[data-stat="downscaled"]');
-            if (downscaledEl) downscaledEl.textContent = this.fmtNum(data.downscaled);
-
-            const skippedEl = toast.querySelector('[data-stat="skipped"]');
-            if (skippedEl) skippedEl.textContent = this.fmtNum(data.skipped);
+        for (const stat of view.stats) {
+            const statEl = toast.querySelector(`[data-stat="${stat.name}"]`);
+            if (statEl) statEl.textContent = this.fmtNum(stat.value);
         }
 
         const pauseIcon = toast.querySelector('[data-pause-icon]');
@@ -2825,23 +2866,10 @@ const UnifiedToastController = {
      */
     async togglePause(type) {
         try {
-            let endpoint;
-            switch(type) {
-                case 'bulk-scrape': {
-                    const status = await API.get('/api/bulk-scrape-job/status');
-                    endpoint = status.paused ? '/api/bulk-scrape-job/resume' : '/api/bulk-scrape-job/pause';
-                    break;
-                }
-                case 'psn-refresh': {
-                    const psnStatus = await API.get('/api/psn/bulk-refresh/status');
-                    endpoint = psnStatus.paused ? '/api/psn/bulk-refresh/resume' : '/api/psn/bulk-refresh/pause';
-                    break;
-                }
-            }
-
-            if (endpoint) {
-                await API.post(endpoint);
-            }
+            const config = this.getTypeConfig(type);
+            if (!config || !config.pause) return;
+            const status = await API.get(config.endpoint);
+            await API.post(status.paused ? config.pause.resume : config.pause.pause);
         } catch (e) {
             console.error(`Error toggling pause for ${type}:`, e);
             showNotification(e.message || t('Could not pause or resume it'), 'error');
@@ -2867,39 +2895,9 @@ const UnifiedToastController = {
      */
     async performCancel(type) {
         try {
-            let endpoint;
-            switch(type) {
-                case 'bulk-scrape':
-                    endpoint = '/api/bulk-scrape-job/cancel';
-                    break;
-                case 'ra-sync':
-                    endpoint = '/api/achievements/sync-cancel';
-                    break;
-                case 'ra-refresh':
-                    endpoint = '/api/refresh-retroachievements/cancel';
-                    break;
-                case 'psn-refresh':
-                    endpoint = '/api/psn/bulk-refresh/cancel';
-                    break;
-                case 'image-resize':
-                    endpoint = '/api/maintenance/image-resize/cancel';
-                    break;
-                case 'box-build':
-                    endpoint = '/api/maintenance/box-build/cancel';
-                    break;
-                case 'ai-fill':
-                    endpoint = '/api/ai-fill-bulk/cancel';
-                    break;
-                case 'hltb-bulk':
-                    endpoint = '/api/hltb/bulk/cancel';
-                    break;
-                case 'alt-titles-backfill':
-                    endpoint = '/api/maintenance/alt-titles-backfill/cancel';
-                    break;
-            }
-
-            if (endpoint) {
-                await API.post(endpoint);
+            const config = this.getTypeConfig(type);
+            if (config) {
+                await API.post(config.cancelUrl);
                 this._clearCancelled(type);
             }
         } catch (e) {
@@ -2994,7 +2992,8 @@ const UnifiedToastController = {
     },
 
     /**
-     * Restore saved toast state on page load
+     * Remove the browser-storage keys older versions left behind. Nothing is
+     * restored: a job's state comes from its status endpoint.
      */
     restoreSavedState() {
         localStorage.removeItem('bulkScrapeJustStarted');
@@ -3820,7 +3819,7 @@ function initializeScreenshots() {
             const currentThumbs = Array.from(container.querySelectorAll('.screenshot-thumb'));
             const index = currentThumbs.indexOf(thumb);
             if (index >= 0) {
-                RetroDBState.screenshots = currentThumbs.map(t => t.querySelector('img')?.src || '');
+                RetroDBState.screenshots = currentThumbs.map(thumbEl => thumbEl.querySelector('img')?.src || '');
                 openScreenshotModal(index);
             }
         });
@@ -4129,8 +4128,8 @@ async function cleanMissingRoms() {
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
                             }
-                            if (data.removed > 50) {
-                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - 50)}))}</li>`;
+                            if (data.removed > data.removed_games.length) {
+                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - data.removed_games.length)}))}</li>`;
                             }
                             html += `</ul></div>`;
                             resultDiv.innerHTML = html;
@@ -4186,8 +4185,8 @@ async function clearClzImports() {
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
                             }
-                            if (data.removed > 50) {
-                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - 50)}))}</li>`;
+                            if (data.removed > data.removed_games.length) {
+                                html += `<li>${escapeHtml(t('... and {n} more', {n: formatNumber(data.removed - data.removed_games.length)}))}</li>`;
                             }
                             html += `</ul></div>`;
                             resultDiv.innerHTML = html;
@@ -4236,7 +4235,7 @@ document.addEventListener('retrodb:job-status', (e) => {
 });
 
 function showRaRefreshStarted(initialData) {
-    if (typeof UnifiedToastController === 'undefined' || !UnifiedToastController.showActiveToast) return;
+    if (typeof UnifiedToastController === 'undefined' || !UnifiedToastController.startJobCard) return;
     const data = Object.assign({
         running: true,
         completed: false,
@@ -4250,9 +4249,7 @@ function showRaRefreshStarted(initialData) {
         percent: 0,
         paused: false
     }, initialData);
-    UnifiedToastController.showActiveToast('ra-refresh', UnifiedToastController.getTypeConfig('ra-refresh'), data);
-    UnifiedToastController.adjustPollingSpeed('ra-refresh', true);
-    UnifiedToastController.broadcast('job-started', 'ra-refresh', data);
+    UnifiedToastController.startJobCard('ra-refresh', data);
 }
 
 async function refreshRetroAchievements() {
@@ -4383,91 +4380,6 @@ styleSheet.textContent = `
     .tooltip.active {
         opacity: 1;
         transform: translateY(0);
-    }
-
-    .notification-container {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        z-index: 10200;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .notification {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 16px;
-        background: var(--card-bg, #141a23);
-        border: 1px solid var(--card-border, #2a3542);
-        border-radius: 8px;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
-        opacity: 0;
-        transform: translateX(100%);
-        transition: all 0.3s ease;
-        min-width: 280px;
-    }
-
-    .notification-success {
-        border-color: var(--neon-green);
-        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-green) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
-    }
-
-    .notification-success .notification-icon {
-        color: var(--neon-green);
-    }
-
-    .notification-error {
-        border-color: var(--neon-red);
-        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-red) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
-    }
-
-    .notification-error .notification-icon {
-        color: var(--neon-red);
-    }
-
-    .notification-warning {
-        border-color: var(--neon-orange);
-        background: linear-gradient(90deg, color-mix(in srgb, var(--neon-orange) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
-    }
-
-    .notification-warning .notification-icon {
-        color: var(--neon-orange);
-    }
-
-    .notification-info {
-        border-color: var(--primary-cyan);
-        background: linear-gradient(90deg, color-mix(in srgb, var(--primary-cyan) 10%, transparent) 0%, var(--card-bg, #141a23) 100%);
-    }
-
-    .notification-info .notification-icon {
-        color: var(--primary-cyan);
-    }
-
-    .notification-icon {
-        font-size: 1.2rem;
-        font-weight: bold;
-    }
-
-    .notification-message {
-        flex: 1;
-        color: var(--text-primary, #e8eaed);
-    }
-
-    .notification-close {
-        background: none;
-        border: none;
-        color: var(--text-muted, #5f6368);
-        cursor: pointer;
-        font-size: 1.2rem;
-        padding: 0;
-        line-height: 1;
-    }
-
-    .notification-close:hover {
-        color: var(--text-primary, #e8eaed);
     }
 `;
 document.head.appendChild(styleSheet);
