@@ -314,8 +314,10 @@ def test_status_reply_is_flat_for_the_toast(admin_test_client):
 
 def test_toast_knows_the_ai_fill_run():
     src = open(os.path.join(REPO_ROOT, 'static/js/toast-controller.js')).read()
-    assert "this.pollingEndpoints.set('ai-fill', '/api/ai-fill-bulk/status');" in src
-    assert "endpoint = '/api/ai-fill-bulk/cancel';" in src
+    record = src.split("id: 'ai-fill',", 1)[1].split("pausedColor", 1)[0]
+    assert "endpoint: '/api/ai-fill-bulk/status'," in record
+    assert "cancelUrl: '/api/ai-fill-bulk/cancel'," in record
+    assert "editorOnly: true," in record
     # Toast colours are theme variables, not fixed colours.
     types = src.split('const ToastTypes = {', 1)[1].split('};', 1)[0]
     assert '#' not in types
@@ -328,6 +330,8 @@ def test_a_toast_without_a_paused_field_is_not_shown_paused():
     src = open(os.path.join(REPO_ROOT, 'static/js/toast-controller.js'), encoding='utf-8').read()
     start = src.index('    updateActiveToastContent(toast, type, config, data) {')
     end = src.index('\n    },\n', start) + 7
+    view_start = src.index('    _cardView(config, data) {')
+    view_end = src.index('\n    },\n', view_start) + 7
     script = (
         "const t = s => s; const getThemedIcon = k => k; const Notifications = {announce() {}};\n"
         "const document = {createElement: () => mkEl()};\n"
@@ -337,9 +341,11 @@ def test_a_toast_without_a_paused_field_is_not_shown_paused():
         "    if (want) cls.add(n); else cls.delete(n); return want; }},\n"
         "  setAttribute() {}, insertAdjacentElement() {}, remove() {},\n"
         "  querySelector: function (sel) { return (this._q = this._q || {})[sel] = (this._q[sel] || mkEl()); }}; }\n"
-        "const ctl = {successCount: () => 0, fmtNum: n => String(n), _extraLine: () => '',\n"
-        + src[start:end] + "};\n"
-        "const toast = mkEl(); const config = {name: 'AI Fill', activeColor: 'a', pausedColor: 'p', completedColor: 'c'};\n"
+        "const NO_LINE = () => ''; const GAME_OR_SYSTEM = ['current_game', 'current_system'];\n"
+        "const ctl = {successCount: () => 0, fmtNum: n => String(n),\n"
+        + src[view_start:view_end] + src[start:end] + "};\n"
+        "const toast = mkEl(); const config = {name: 'AI Fill', activeColor: 'a', pausedColor: 'p', completedColor: 'c',\n"
+        "  stats: [], subtitleFields: GAME_OR_SYSTEM, systemName: NO_LINE, extraLine: NO_LINE};\n"
         "ctl.updateActiveToastContent(toast, 'ai-fill', config, {percent: 10, total: 5});\n"
         "const title = toast.querySelector('.toast-title'), icon = toast.querySelector('.toast-icon');\n"
         "console.log(JSON.stringify({title: title.textContent, titlePaused: title.classList.cls.has('paused'),\n"

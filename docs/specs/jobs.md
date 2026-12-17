@@ -555,9 +555,12 @@ Wire-up checklist:
    (look at `routes/maintenance.py` for the simplest pattern, or
    `routes/bulk_scrape.py` for full queue handling).
 4. **Add the toast-type wiring** in
-   `static/js/toast-controller.js` — extend the `getTypeConfig(type)` switch
-   (around line 1063; grep the symbol name to find it) and the detail-line
-   dispatch that follows.
+   `static/js/toast-controller.js` — add one record to `ToastTypes`. It holds
+   the job's id, colours, `endpoint` (status URL), `cancelUrl`, `pause`
+   (if it can pause), its own `priority` (stack position), `stats`,
+   `subtitleFields`, `systemName` and `extraLine`; the header comment above
+   `ToastTypes` explains each field. Polling, cancel, pause, the card and its
+   update check all read that record. Add a `ThemeIcons` entry per theme too.
 5. **(Optional) resume support** — implement `resume_from_params(params,
    progress)`; use `pad_resume_game_ids` + `restore_progress_counts` +
    `try_acquire_singleton_or_warn` from `base.py:382-415` to keep the
