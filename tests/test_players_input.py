@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.mark.parametrize('template, input_id', [
     ('templates/_modals/edit_modal.html', 'edit_players'),
-    ('templates/base.html', 'gemPlayers'),
+    ('templates/_modals/game_edit_modal.html', 'gemPlayers'),
 ])
 def test_players_input_has_no_upper_cap(template, input_id):
     src = (ROOT / template).read_text(encoding='utf-8')

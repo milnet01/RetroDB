@@ -50,9 +50,8 @@ def _composite_id_pairs(prefix):
     'template_rel,prefix,scope_marker',
     [
         ('templates/_modals/edit_modal.html', 'edit', None),
-        # base.html's gem-* modal is one of several blocks in a large file;
-        # scope to the gem-* tab-content section.
-        ('templates/base.html', 'gem', 'gemTabQuick'),
+        # The quick editor's gem-* modal: scope to its tab-content section.
+        ('templates/_modals/game_edit_modal.html', 'gem', 'gemTabQuick'),
     ],
 )
 def test_37_1_composite_labels_have_group_role(template_rel, prefix, scope_marker):

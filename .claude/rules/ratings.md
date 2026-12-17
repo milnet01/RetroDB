@@ -17,8 +17,10 @@ during scrape / AI Fill / manual edit. User preference: `preferred_rating_system
 `RATING_SYSTEM_KEYS` order is cross-map source priority — China is appended last
 so Western boards win as the source. No Western scraper supplies a China rating
 (inference / AI-fill / manual only). Adding a board = extend the tables in
-`game_utils.py` + a migration + both edit modals (`_modals/edit_modal.html`
-`edit_*`, `base.html` `gem*`) + settings dropdown + compare table + the scraper /
+`game_utils.py` (`RATING_VALUES` feeds every dropdown through
+`_macros/rating_options.html`, which also holds the label table) + a migration +
+both edit modals (`_modals/edit_modal.html` `edit_*`,
+`_modals/game_edit_modal.html` `gem*`) + settings dropdown + compare table + the scraper /
 AI-fill / save paths + JS rating maps + `settings_validators._ALLOWED_RATING_SYSTEMS`.
 
 Rating images live in `static/images/ratings/{SYSTEM}/`. `RATING_IMAGE_MAP` in

@@ -780,7 +780,7 @@ A script that scrolls passes `behavior: scrollMotion()` (`static/js/utils.js`), 
 ## 12. Game Modals
 
 ### Overview
-Game cards open modals instead of navigating to pages. Located in `base.html`.
+Game cards open modals instead of navigating to pages. Located in `templates/_modals/game_detail_modal.html` and `game_edit_modal.html`, included by `base.html`.
 
 ### Detail Modal
 - Class prefix: `.gdm-*`

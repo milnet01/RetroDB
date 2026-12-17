@@ -83,9 +83,9 @@ def test_game_popup_gets_file_size_and_rom_path(admin_test_client, db):
 def test_game_popup_shows_tags_size_and_path_rows():
     js = read_source('static/js/game-modals.js')
     assert "/api/games/${gameId}/tags" in js
-    base = read_source('templates/base.html')
+    detail = read_source('templates/_modals/game_detail_modal.html')
     for row in ('gdmTagsRow', 'gdmFileSizeRow', 'gdmRomPathRow'):
-        assert f'id="{row}"' in base
+        assert f'id="{row}"' in detail
 
 
 def test_system_page_shows_the_type_badge(admin_test_client, db):

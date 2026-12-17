@@ -1518,7 +1518,7 @@ class TestPass41_13BGemToggleForAttr:
     pattern; the explicit for= is now removed."""
 
     def test_toggle_label_has_no_for_attr(self):
-        body = read_source('templates/base.html')
+        body = read_source('templates/_modals/game_edit_modal.html')
         # Strip {# Jinja comments #} so the explanatory comment naming the
         # historical attribute doesn't false-positive.
         import re as _re
