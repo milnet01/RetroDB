@@ -10,10 +10,16 @@ def _read(rel):
 
 
 def _rule_files(selector):
-    """Source CSS files that open a rule whose selector list is exactly `selector`."""
+    """One entry per top-level rule whose selector list is exactly `selector`.
+
+    A file listed twice holds two copies. Not seen: copies indented inside
+    @media (breakpoint overrides are allowed there), copies that open a
+    selector list, and template <style> blocks.
+    """
     pattern = re.compile(r'^' + re.escape(selector) + r'\s*\{', re.M)
     return sorted(str(p.relative_to(CSS)) for p in CSS.rglob('*.css')
-                  if p.name != 'main.min.css' and pattern.search(p.read_text(encoding='utf-8')))
+                  if p.name != 'main.min.css'
+                  for _ in pattern.findall(p.read_text(encoding='utf-8')))
 
 
 def test_each_shared_rule_has_one_home():
@@ -30,7 +36,9 @@ def test_each_shared_rule_has_one_home():
 
 
 def test_toast_position_belongs_to_the_script():
-    assert 'positionContainer()' in _read('components/toasts.css')
+    toasts = _read('components/toasts.css')
+    assert 'positionContainer()' in toasts
+    assert not re.search(r'@media[^{]*\{[^@]*\.unified-toast-container', toasts)
     assert 'unified-toast-container' not in _read('layout/responsive.css')
 
 
