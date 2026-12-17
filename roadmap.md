@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=756 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=757 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11361,6 +11361,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A message other browser tabs get when a job stops is called job-completed even when the job did not complete.
   Kind: refactor.
   Source: Batch 55 lane report, 2026-12-17.
+
+- 📋 [PASS-59-757] **Afrikaans: check the word for a game controller (translation, LOW)**
+  The af catalog translates "Controller" as "Beheerder" and "Controllers"
+  as "Beheerders" (museum dialogs and hall_system.html). In Afrikaans
+  beheerder usually means a manager or administrator. A native speaker
+  should pick the game-controller word; the af changelog lines follow the
+  catalog until then.
+  **Layman:** The Afrikaans screens may call a game controller a "manager".
+  Kind: fix.
+  Source: translator lane, Batch 56 changelog, 2026-12-17.
 
 ## 4.0.x — Fixes and new features for the web version
 
