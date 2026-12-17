@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=750 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=753 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8971,9 +8971,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-565] **Shared page JavaScript helpers are used instead of hand copies (readability, MEDIUM).**
+- ✅ [PASS-59-565] **Shared page JavaScript helpers are used instead of hand copies (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L24-F03, L24-F04, L24-F05, L24-F06, L24-F07, L24-F08,
     L24-F12, L24-F13, L24-F14
   - **Files**: static/js/rom-tools.js, static/js/emulators-settings.js,
@@ -8982,6 +8982,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 54 (2026-12-17, 33fe9812): one scrollToSection in
+  utils.js for Settings, Controllers and Emulators; one core-item poll
+  (waitForCoreItem); one sync-button reset (RASync.restoreButton);
+  unused ProgressTracker removed; CSRF header left to the base.html
+  fetch wrapper; true comments. All nine findings fixed (L28-F14 with
+  L24-F13). Cheat-pack download progress now names the pack.
   **Layman:** Progress bars, status polling and button resets are written by hand many times with drift.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9180,9 +9186,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-579] **Small helper services state plainly what they do (readability, MEDIUM).**
+- ✅ [PASS-59-579] **Small helper services state plainly what they do (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L15-F05, L15-F07, L15-F08, L15-F09, L15-F10, L15-F16,
     L15-F17, L15-F04
   - **Files**: services/template_filters.py, services/i18n_labels.py,
@@ -9192,6 +9198,10 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 54 (2026-12-17, 96c61a76): i18n_labels, i18n,
+  action_names and platform_tokens comments and docstrings say what the
+  code does. L15-F04 and L15-F05 were already fixed (psn_trophy_detail
+  uses trophy_type_name; timestamp_to_date is gone).
   **Layman:** Date, trophy-name, language and token helpers have copies, misleading comments or missing notes. They are tidied up.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10500,9 +10510,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-662] **PSN, achievement and trophy pages use the shared styles instead of their own copies (readability, MEDIUM).**
+- ✅ [PASS-59-662] **PSN, achievement and trophy pages use the shared styles instead of their own copies (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L26-F01, L26-F02, L26-F03, L26-F06, L26-F07, L26-F10,
     L26-F17
   - **Files**: static/css/features/trophies.css,
@@ -10514,6 +10524,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 54 (2026-12-17, 7188fc61): one copy each of the PSN
+  stats bar, filter button and game card (in psn_trophies.html), the
+  achievement overview (achievements.css) and the score badge
+  (badges.css); unused PSN detail and search styles deleted after a
+  search for every use (user decision 2026-12-17). Kept look verified
+  identical by computed styles and a before/after screenshot. L26-F06
+  closed with 579.
   **Layman:** Some pages carry a private copy of styles that also exist in the shared files, so restyling the shared file misses them.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11258,6 +11275,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Viewers cannot start PSN syncs by any route, and a PSN game with no console listed stops showing as a failure.
   Kind: fix.
   Source: Batch 53 cold review 2026-12-17.
+
+- 📋 [PASS-59-751] **Unused BatchOperations helper leaves rom-tools.js (dead-code, LOW)**
+  static/js/rom-tools.js `BatchOperations` appears to have no callers (found by the Batch 54 lane next to L24-F14, which only fixed its comment). Confirm no template or script calls it, then delete it with its export.
+  **Layman:** A batch-confirm helper in the ROM Tools script that no page calls is removed.
+  Kind: refactor.
+  Source: Batch 54 2026-12-17.
+
+- 📋 [PASS-59-752] **PSN profile bar and trophy mini-badges have one style copy (readability, LOW)**
+  templates/psn_trophies.html repeats `.psn-profile-bar`, `.psn-avatar` and `.trophy-mini-badge` / `.tmb-*` from static/css/features/trophies.css. Batch 54 left them because merging could change the look; keep the version that wins today, as PASS-59-662 did.
+  **Layman:** The PSN page keeps its own copy of two styles that also sit in the shared trophy styles; one copy each stays.
+  Kind: refactor.
+  Source: Batch 54 2026-12-17.
+
+- 📋 [PASS-59-753] **PSN stats bar trophy counts fit on one line (ui, LOW)**
+  Seen in the Batch 54 walk at 1280 px: each `.psn-stat-box` value wraps ("46 / 605" over two lines); the same before the batch. Fit the value on one line (smaller font or wider box) at desktop and 375 px.
+  **Layman:** On the PSN trophies page, big counts such as 7 004 / 22 080 break onto two lines inside their boxes, even on a wide screen.
+  Kind: fix.
+  Source: Batch 54 2026-12-17.
 
 ## 4.0.x — Fixes and new features for the web version
 
