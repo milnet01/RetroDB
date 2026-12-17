@@ -881,25 +881,6 @@ async function reloadLogoReference() {
     }
 }
 
-function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (section) {
-        // Update subnav active state
-        const activePanel = document.querySelector('.settings-tab-panel.active');
-        if (activePanel) {
-            activePanel.querySelectorAll('.subnav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + sectionId) {
-                    link.classList.add('active');
-                }
-            });
-        }
-        
-        // Scroll to section using universal sticky offset
-        StickyScroll.to(section);
-    }
-}
-
 // Restore active tab on page load
 document.addEventListener('DOMContentLoaded', function() {
     // URL hash first, then the last tab this browser used.

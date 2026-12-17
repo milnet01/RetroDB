@@ -8,7 +8,7 @@
 (function () {
     'use strict';
 
-    const URL = '/api/retroachievements/sign-in';
+    const SIGN_IN_URL = '/api/retroachievements/sign-in';
     const box = document.getElementById('raPlay');
     if (!box) return;
     const el = (id) => document.getElementById(id);
@@ -31,10 +31,8 @@
     }
 
     async function send(method, url, body) {
-        const headers = {'Content-Type': 'application/json'};
-        const token = document.querySelector('meta[name="csrf-token"]');
-        if (token) headers['X-CSRF-Token'] = token.getAttribute('content');
-        const rv = await fetch(url, {method, headers, body: body && JSON.stringify(body)});
+        // base.html's fetch wrapper adds the CSRF token.
+        const rv = await fetch(url, {method, headers: {'Content-Type': 'application/json'}, body: body && JSON.stringify(body)});
         const data = await rv.json().catch(() => ({}));
         if (!rv.ok || !data.success) throw new Error(data.error || t('No answer from RetroDB'));
         return data;
@@ -46,7 +44,7 @@
         el('raPlaySignIn').disabled = true;
         note.textContent = t('Signing in…');
         try {
-            show(await send('POST', URL, {username: el('userRaUsername').value.trim(), password: value}));
+            show(await send('POST', SIGN_IN_URL, {username: el('userRaUsername').value.trim(), password: value}));
             note.textContent = '';
         } catch (e) {
             note.textContent = e.message;
@@ -63,7 +61,7 @@
     });
     el('raPlaySignOut').addEventListener('click', async () => {
         try {
-            show(await send('DELETE', URL));
+            show(await send('DELETE', SIGN_IN_URL));
             note.textContent = '';
         } catch (e) {
             note.textContent = e.message;
@@ -80,5 +78,5 @@
     });
 
     // Without the state the box stays hidden; say why in the console.
-    send('GET', URL).then(show).catch(e => console.error('RetroAchievements sign-in state failed to load:', e));
+    send('GET', SIGN_IN_URL).then(show).catch(e => console.error('RetroAchievements sign-in state failed to load:', e));
 })();

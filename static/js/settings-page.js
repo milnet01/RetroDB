@@ -2,7 +2,7 @@
  * RetroDB Settings Page Module
  *
  * Holds only what the inline script in templates/settings.html does not
- * define: the field-normalization manager.
+ * define: the field-normalization manager and the company merge (CompanyMerge).
  * Everything else on the settings page lives in that inline script.
  *
  * Pass 59.35 — this file used to carry a second copy of the settings

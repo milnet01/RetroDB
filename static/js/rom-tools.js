@@ -5,7 +5,6 @@
  *
  * Features:
  * - TaskPoller: Async job status polling
- * - ProgressTracker: Progress bar management
  * - SessionState: Session storage for preserving state
  */
 
@@ -197,96 +196,6 @@ const TaskPoller = {
 };
 
 // =============================================================================
-// PROGRESS TRACKER - Manages progress bar UI
-// =============================================================================
-
-const ProgressTracker = {
-    elements: {
-        bar: null,
-        status: null,
-        count: null,
-        container: null
-    },
-
-    /**
-     * Initialize progress tracker
-     * @param {Object} elementIds - IDs of progress elements
-     */
-    init(elementIds = {}) {
-        this.elements = {
-            bar: document.getElementById(elementIds.bar || 'progressBar'),
-            status: document.getElementById(elementIds.status || 'progressStatus'),
-            count: document.getElementById(elementIds.count || 'progressCount'),
-            container: document.getElementById(elementIds.container || 'progressSection')
-        };
-    },
-
-    /**
-     * Show the progress section
-     */
-    show() {
-        if (this.elements.container) {
-            this.elements.container.style.display = 'block';
-        }
-    },
-
-    /**
-     * Hide the progress section
-     */
-    hide() {
-        if (this.elements.container) {
-            this.elements.container.style.display = 'none';
-        }
-    },
-
-    /**
-     * Update progress
-     * @param {number} percent - Progress percentage (0-100)
-     * @param {string} status - Status text
-     * @param {number} current - Current count
-     * @param {number} total - Total count
-     */
-    update(percent, status = '', current = null, total = null) {
-        const roundedPercent = Math.round(percent || 0);
-
-        if (this.elements.bar) {
-            this.elements.bar.style.width = roundedPercent + '%';
-            if (roundedPercent > 0) {
-                this.elements.bar.textContent = roundedPercent + '%';
-                this.elements.bar.style.minWidth = '50px';
-            } else {
-                this.elements.bar.textContent = '';
-                this.elements.bar.style.minWidth = '0';
-            }
-        }
-
-        if (this.elements.status && status) {
-            this.elements.status.textContent = status;
-        }
-
-        if (this.elements.count && current !== null && total !== null) {
-            this.elements.count.textContent = `${formatNumber(current)} / ${formatNumber(total)}`;
-        }
-    },
-
-    /**
-     * Reset progress to initial state
-     */
-    reset() {
-        this.update(0, t('Ready'), 0, 0);
-    },
-
-    /**
-     * Update from task object
-     * @param {Object} task - Task status object
-     */
-    updateFromTask(task) {
-        const status = task.current_file ? t('Processing: {file}', {file: task.current_file}) : t('Processing...');
-        this.update(task.percent || 0, status, task.progress, task.total);
-    }
-};
-
-// =============================================================================
 // SESSION STATE - Preserves state across page reloads
 // =============================================================================
 
@@ -364,7 +273,7 @@ const BatchOperations = {
             errorMessage = t('Operation failed')
         } = options;
 
-        // Show confirmation if title/message provided
+        // Always ask first: the title and message have defaults
         showConfirm(title, message, async () => {
             await this._doExecute(endpoint, data, onSuccess, onError, successMessage, errorMessage);
         });
@@ -608,7 +517,6 @@ window.addEventListener('pagehide', (e) => {
 // =============================================================================
 
 window.TaskPoller = TaskPoller;
-window.ProgressTracker = ProgressTracker;
 window.SessionState = SessionState;
 window.BatchOperations = BatchOperations;
 window.ResultsTable = ResultsTable;

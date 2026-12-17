@@ -12,22 +12,18 @@
 // emulator_scan_paths setting; adding one scans with apply=true) and the
 // per-system mapping table, filled from GET /api/system_emulators.
 //
-// The section bar under the tabs scrolls to a card and marks the one in view,
-// as on the Settings tabs. Each download's progress shows beside its button.
+// The section bar under the tabs scrolls to a card (scrollToSection, utils.js)
+// and marks the one in view, as on the Settings tabs. Each download's progress shows beside its button.
 // =============================================================================
 
 (function () {
     'use strict';
 
     const $ = (sel) => document.querySelector(sel);
-    const csrfToken = () => {
-        const m = document.querySelector('meta[name="csrf-token"]');
-        return m ? m.getAttribute('content') : '';
-    };
-
+    // base.html's fetch wrapper adds the CSRF token to every non-GET request.
     const fetchJSON = async (url, opts = {}) => {
         opts.headers = Object.assign(
-            {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken()},
+            {'Content-Type': 'application/json'},
             opts.headers || {}
         );
         const rv = await fetch(url, opts);
@@ -577,6 +573,31 @@
         return st.total ? Math.floor((st.processed + part) / st.total * 100) : 0;
     }
 
+    // The note's name for a job's queue item: RetroArch, a cheat pack, or a core.
+    function itemLabel(queueName) {
+        if (queueName === RETROARCH_ITEM) return 'RetroArch';
+        if (queueName && queueName.startsWith(CHEATS_PREFIX)) {
+            const pack = queueName.slice(CHEATS_PREFIX.length);
+            return PACK_LABELS()[pack] || pack;
+        }
+        return queueName;
+    }
+
+    // Follow the core job until it has settled one queue item, writing its
+    // progress into `note`. Resolves {outcome: 'done'}, {outcome: 'failed',
+    // error} or {outcome: 'stopped'} (the job ended without settling it).
+    async function waitForCoreItem(queueName, note) {
+        for (;;) {
+            await new Promise((r) => setTimeout(r, 1000));
+            const st = (await fetchJSON('/api/player/cores/status')).data || {};
+            note.textContent = progressText(st, itemLabel(queueName));
+            const error = (st.errors || {})[queueName];
+            if (error) return {outcome: 'failed', error};
+            if ((st.success || []).includes(queueName)) return {outcome: 'done'};
+            if (!st.running) return {outcome: 'stopped'};
+        }
+    }
+
     // One line for the note beside a download button. A single file sent
     // without a size (GitHub's cheat zips) shows the amount so far instead.
     function progressText(st, item) {
@@ -597,25 +618,15 @@
             raStatus.textContent = t('Starting…');
             try {
                 await fetchJSON('/api/player/retroarch/install', {method: 'POST'});
-                for (;;) {
-                    await new Promise((r) => setTimeout(r, 1000));
-                    const st = (await fetchJSON('/api/player/cores/status')).data || {};
-                    raStatus.textContent = progressText(st, 'RetroArch');
-                    const failed = (st.errors || {})[RETROARCH_ITEM];
-                    if (failed) {
-                        raStatus.textContent = t('RetroArch was not installed: {error}', {error: failed});
-                        break;
-                    }
-                    if ((st.success || []).includes(RETROARCH_ITEM)) {
-                        raStatus.textContent = t('RetroArch is installed.');
-                        window.location.reload();
-                        return;
-                    }
-                    if (!st.running) {
-                        raStatus.textContent = t('RetroArch was not installed.');
-                        break;
-                    }
+                const result = await waitForCoreItem(RETROARCH_ITEM, raStatus);
+                if (result.outcome === 'done') {
+                    raStatus.textContent = t('RetroArch is installed.');
+                    window.location.reload();
+                    return;
                 }
+                raStatus.textContent = result.outcome === 'failed'
+                    ? t('RetroArch was not installed: {error}', {error: result.error})
+                    : t('RetroArch was not installed.');
             } catch (e) {
                 raStatus.textContent = e.message;
             }
@@ -625,8 +636,9 @@
 
     // ----- PASS-59-155 — cheat packs and imports ----------------------------
 
-    // The core job's queue name for a pack (services/jobs/player_cores.py).
-    const CHEATS_ITEM = (pack) => `_cheats_${pack}`;
+    // The core job's queue name for a pack is this prefix plus the pack
+    // (services/jobs/player_cores.py).
+    const CHEATS_PREFIX = '_cheats_';
     const PACK_LABELS = () => ({
         retroarch: t('RetroArch cheats (libretro)'),
         duckstation: t('DuckStation cheats'),
@@ -666,24 +678,14 @@
         note.textContent = t('Starting…');
         try {
             await fetchJSON(`/api/cheats/packs/${pack}`, {method: 'POST'});
-            for (;;) {
-                await new Promise((r) => setTimeout(r, 1000));
-                const st = (await fetchJSON('/api/player/cores/status')).data || {};
-                note.textContent = progressText(st, PACK_LABELS()[pack] || pack);
-                const failed = (st.errors || {})[CHEATS_ITEM(pack)];
-                if (failed) {
-                    note.textContent = t('The cheats were not downloaded: {error}', {error: failed});
-                    break;
-                }
-                if ((st.success || []).includes(CHEATS_ITEM(pack))) {
-                    await renderCheatPacks();
-                    return;
-                }
-                if (!st.running) {
-                    note.textContent = t('The cheats were not downloaded.');
-                    break;
-                }
+            const result = await waitForCoreItem(CHEATS_PREFIX + pack, note);
+            if (result.outcome === 'done') {
+                await renderCheatPacks();
+                return;
             }
+            note.textContent = result.outcome === 'failed'
+                ? t('The cheats were not downloaded: {error}', {error: result.error})
+                : t('The cheats were not downloaded.');
         } catch (e) {
             note.textContent = e.message;
         }
@@ -745,7 +747,7 @@
                 refreshMappings();
                 return;
             }
-            const item = st.current_item === RETROARCH_ITEM ? 'RetroArch' : st.current_item;
+            const item = itemLabel(st.current_item);
             playerStatus.textContent = t('Downloading {core} ({done} of {total})… {percent}%',
                 {core: item || '…', done: st.processed, total: st.total, percent: jobPercent(st)});
             await new Promise((r) => setTimeout(r, 1000));
@@ -779,14 +781,6 @@
     const sectionLinks = [...document.querySelectorAll('#subnav-emulators .subnav-link')];
     const markSection = (id) => sectionLinks.forEach(
         (a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
-
-    // The subnav_link macro calls this by name.
-    window.scrollToSection = (id) => {
-        const section = document.getElementById(id);
-        if (!section) return;
-        markSection(id);
-        StickyScroll.to(section);
-    };
 
     // The section in view is the last one whose top has reached the bar.
     // Measured from the bar itself, because the bars above it are taller

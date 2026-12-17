@@ -343,15 +343,6 @@ const CTRL_TEXT = {
     assignNetwork: {{ _('Network error while assigning controllers')|tojson }}
 };
 
-function scrollToSection(sectionId) {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
-    document.querySelectorAll('.subnav-link').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + sectionId);
-    });
-    StickyScroll.to(section);
-}
-
 // =============================================================================
 // CONTROLLER MANAGEMENT
 // =============================================================================

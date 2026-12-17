@@ -130,7 +130,7 @@
         }`;
 
     let root, stage, canvas, statusEl, gl = null, prog = null, loc = {};
-    let model = null;           // {draws, centre, radius, textures, buffers, vaos}
+    let model = null;           // {draws, centre, radius, made: {buffers, vaos, textures}}
     let loading = null;         // the ticket of the load under way; a newer show() wins
     let loads = 0;              // tickets: two loads of one url are still two (PASS-59-399)
     let shown = null;           // {url, opts} of the model on show, to rebuild after a lost context

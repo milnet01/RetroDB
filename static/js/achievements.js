@@ -16,6 +16,25 @@ const RASync = {
     isLoading: false,
     pollTimeout: null,
 
+    /** The sync button's resting label. */
+    showIdleLabel(btn) {
+        btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
+    },
+
+    /**
+     * Put the sync button back: its resting label, enabled.
+     * @param {HTMLElement|null} btn - The button, if the page has one
+     * @param {number} delayMs - Wait this long first (0 = now)
+     */
+    restoreButton(btn, delayMs = 0) {
+        if (!btn) return;
+        const restore = () => {
+            this.showIdleLabel(btn);
+            btn.disabled = false;
+        };
+        if (delayMs) setTimeout(restore, delayMs); else restore();
+    },
+
     /**
      * Sync RetroAchievements for a system
      * @param {number} systemId - System ID
@@ -61,10 +80,7 @@ const RASync = {
             console.error('Error starting sync:', e);
             if (btn) {
                 btn.innerHTML = '<span class="btn-icon">❌</span> ' + t('Network error');
-                setTimeout(() => {
-                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                    btn.disabled = false;
-                }, 3000);
+                this.restoreButton(btn, 3000);
             }
             this.isLoading = false;
         }
@@ -81,10 +97,7 @@ const RASync = {
 
         if (btn) {
             btn.innerHTML = '<span class="btn-icon">📋</span> ' + t('Queued');
-            setTimeout(() => {
-                btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                btn.disabled = false;
-            }, 2000);
+            this.restoreButton(btn, 2000);
         }
         if (statusEl) statusEl.style.display = 'none';
         this.isLoading = false;
@@ -125,10 +138,7 @@ const RASync = {
         if (data.already_running) {
             if (btn) {
                 btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Already Syncing');
-                setTimeout(() => {
-                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                    btn.disabled = false;
-                }, 2000);
+                this.restoreButton(btn, 2000);
             }
             if (typeof showModal === 'function') {
                 showModal('ℹ️ ' + t('Sync In Progress'), data.error || t('This system is already being synced.'));
@@ -136,10 +146,7 @@ const RASync = {
         } else {
             if (btn) {
                 btn.innerHTML = `<span class="btn-icon">❌</span> ${escapeHtml(data.error || t('Sync failed'))}`;
-                setTimeout(() => {
-                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                    btn.disabled = false;
-                }, 3000);
+                this.restoreButton(btn, 3000);
             }
         }
         this.isLoading = false;
@@ -175,9 +182,7 @@ const RASync = {
                 if (btn) {
                     btn.innerHTML = `<span class="btn-icon">${icon}</span> ${label}`;
                     btn.disabled = false;
-                    setTimeout(() => {
-                        btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                    }, 3000);
+                    setTimeout(() => this.showIdleLabel(btn), 3000);
                 }
                 if (statusEl) {
                     statusEl.textContent = failed ? t('Sync failed') : (cancelled ? t('Sync cancelled') : t('Just synced'));
@@ -195,10 +200,7 @@ const RASync = {
                 }
             } else {
                 // Not running
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                }
+                this.restoreButton(btn);
                 this.isLoading = false;
             }
         } catch (error) {
@@ -208,10 +210,7 @@ const RASync = {
                 this.pollTimeout = setTimeout(() => this.pollStatus(options), 2000);
             } else {
                 this.pollFailures = 0;
-                if (btn) {
-                    btn.disabled = false;
-                    btn.innerHTML = '<span class="btn-icon">🔄</span> ' + t('Sync Progress');
-                }
+                this.restoreButton(btn);
                 this.isLoading = false;
                 if (typeof showNotification === 'function') {
                     showNotification(t('Lost contact with the sync. Check the sync status and try again.'), 'error');

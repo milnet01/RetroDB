@@ -53,6 +53,7 @@ const shared = {
   safeParseJSON: "readonly",
   saveOnce: "readonly",
   scrollMotion: "readonly",
+  scrollToSection: "readonly",
   showLoadFailure: "readonly",
   showNotification: "readonly",
   t: "readonly",

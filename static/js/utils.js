@@ -1152,6 +1152,19 @@ function _isTypingTarget(target) {
     return false;
 }
 
+// A section bar's link (the subnav_link macro calls this by name): mark the
+// link to `sectionId` and scroll the section clear of the sticky bars. On the
+// Settings page only the open tab's links are marked.
+function scrollToSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+    const scope = document.querySelector('.settings-tab-panel.active') || document;
+    scope.querySelectorAll('.subnav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + sectionId);
+    });
+    StickyScroll.to(section);
+}
+
 // The last element focused outside an auto-trapped modal: its trigger, when
 // the open path has already moved focus inside before the trap mounts.
 let _focusOutsideModal = null;
@@ -1417,4 +1430,5 @@ window.DOM = DOM;
 window.DateUtils = DateUtils;
 window.StickyScroll = StickyScroll;
 window.scrollMotion = scrollMotion;
+window.scrollToSection = scrollToSection;
 window.ModalFocusTrap = ModalFocusTrap;
