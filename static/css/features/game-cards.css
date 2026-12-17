@@ -14,13 +14,13 @@
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
     overflow: hidden;
-    transition: all var(--transition-normal);
+    transition: transform var(--transition-normal);
 }
 
 .game-card-wrapper:hover {
     border-color: var(--primary-cyan);
     box-shadow: 0 0 20px color-mix(in srgb, var(--primary-cyan) 20%, transparent);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
 }
 
 /* =============================================================================
@@ -28,14 +28,14 @@
    ============================================================================= */
 
 .game-hero {
-    display: grid;
-    grid-template-columns: 300px 1fr;
+    display: flex;
     gap: var(--spacing-xl);
     margin-bottom: var(--spacing-xl);
-    background: var(--card-bg);
+    background: color-mix(in srgb, var(--bg-medium) 85%, transparent);
+    backdrop-filter: blur(10px);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
+    padding: var(--spacing-lg);
     position: relative;
     overflow: hidden;
 }
@@ -90,8 +90,9 @@
 
 .game-boxart-placeholder {
     width: 100%;
+    height: 100%;
     aspect-ratio: 3/4;
-    background: var(--bg-lighter);
+    background: linear-gradient(135deg, var(--bg-medium), var(--bg-dark));
     border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;

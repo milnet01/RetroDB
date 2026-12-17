@@ -110,25 +110,7 @@ select option {
     padding: 0.5rem;
 }
 
-/* Styled Select Variant */
-.styled-select {
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    padding: 0.75rem 2.5rem 0.75rem 1rem;
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    cursor: pointer;
-    background-image: var(--select-arrow);
-    background-repeat: no-repeat;
-    background-position: right calc(1rem + 5px) center, right 1rem center;
-    background-size: 5px 5px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
+/* Styled Select Variant: looks like the select rule above, with a single-glow focus ring */
 
 .styled-select:hover {
     border-color: var(--primary-cyan);
@@ -258,30 +240,7 @@ select option {
 
 /* Search box styles are in features/filters.css (canonical location) */
 
-/* =============================================================================
-   FILTER SELECT
-   ============================================================================= */
-
-.filter-select {
-    padding: var(--spacing-md) var(--spacing-lg);
-    padding-right: 2.5rem;
-    /* background-color, not the shorthand: the shorthand would clear the
-       select rule's --select-arrow and leave no arrow. */
-    background-color: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-family: var(--font-primary);
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    min-width: 150px;
-}
-
-.filter-select:focus {
-    outline: none;
-    border-color: var(--primary-cyan);
-}
+/* .filter-select is in features/filters.css (canonical location) */
 
 /* =============================================================================
    LOCKED PATH INPUT

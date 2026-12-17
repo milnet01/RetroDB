@@ -865,11 +865,13 @@ Each job type can display contextual detail on separate lines — never concaten
 For semi-transparent overlays with blur:
 ```css
 .glass-panel {
-    background: rgba(20, 28, 40, 0.9);
+    background: color-mix(in srgb, var(--card-bg) 80%, transparent);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(76, 201, 240, 0.2);
+    border: 1px solid color-mix(in srgb, var(--primary-cyan) 20%, transparent);
 }
 ```
+
+The one definition is in `static/css/components/cards.css`; it follows the theme. A page that needs a denser panel overrides only the background.
 
 ---
 

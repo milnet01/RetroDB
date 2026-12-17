@@ -138,7 +138,7 @@
    static/css/pages/game-list.css. The specs popup is more opaque than the
    shared .glass-panel so the specs stay readable over the grid. */
 .specs-modal-content.glass-panel {
-    background: rgba(20, 28, 40, 0.9);
+    background: color-mix(in srgb, var(--card-bg) 90%, transparent);
 }
 
 /* Page Title with accent */
@@ -580,28 +580,11 @@
     gap: var(--spacing-sm);
 }
 
+/* The page's tighter .filter-select; the rest is in features/filters.css */
 .filter-select {
     padding: var(--spacing-sm) var(--spacing-md);
     padding-right: 30px;
-    background-color: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-md);
-    color: var(--text-primary);
-    font-size: 0.95rem;
-    cursor: pointer;
-    outline: none;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: var(--select-arrow);
-    background-repeat: no-repeat;
     background-position: right calc(10px + 5px) center, right 10px center;
-    background-size: 5px 5px;
-    min-width: 150px;
-}
-
-.filter-select:focus {
-    border-color: var(--primary-cyan);
 }
 
 .filter-select option {

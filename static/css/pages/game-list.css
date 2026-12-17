@@ -181,12 +181,7 @@
    GLASS MORPHISM EFFECTS
    ============================================================================= */
 
-.glass-panel {
-    background: rgba(20, 28, 40, 0.7);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid color-mix(in srgb, var(--primary-cyan) 20%, transparent);
-}
+/* .glass-panel is in components/cards.css */
 
 .glass-card {
     background: rgba(20, 28, 40, 0.5);
@@ -801,7 +796,6 @@
 .game-card-wrapper {
     grid-row-end: span 296;
     align-self: start;
-    transition: transform var(--transition-normal);
     contain: layout style paint;
     content-visibility: auto;
     contain-intrinsic-size: auto 380px 296px;
@@ -817,10 +811,6 @@
     transition: all var(--transition-normal);
     border: 1px solid transparent;
     min-height: 240px;
-}
-
-.game-card-wrapper:hover {
-    transform: translateY(-4px);
 }
 
 .game-card-new:hover {
@@ -868,17 +858,14 @@
     cursor: pointer;
     box-shadow: var(--shadow-md);
     transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-/* A drawn triangle, not the ▶ glyph: a glyph's ink sits above its line box's
-   centre. The polygon's centroid is (50, 50), the circle's centre. */
-.card-play-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 0;
 }
 
+/* A drawn triangle, not the ▶ glyph: a glyph's ink sits above its line box's
+   centre. The polygon's centroid is (50, 50), the circle's centre. */
 .card-play-btn svg {
     width: 60%;
     height: 60%;
@@ -1505,15 +1492,6 @@
 
 .game-card-new:hover .game-boxart-img {
     transform: scale(1.05);
-}
-
-.game-boxart-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, var(--bg-medium), var(--bg-dark));
 }
 
 .placeholder-icon {

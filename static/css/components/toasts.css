@@ -50,15 +50,8 @@ body:has(.sidebar.collapsed) .unified-toast-container {
     left: calc(var(--sidebar-collapsed-width, 70px) + 20px);
 }
 
-/* Mobile: full width at bottom */
-@media (max-width: 768px) {
-    .unified-toast-container {
-        left: 16px;
-        right: 16px;
-        width: auto;
-        max-width: none;
-    }
-}
+/* Left and width are set by ToastController.positionContainer() (toast-controller.js),
+   on phones too; the bottom offset on a phone is in layout/mobile-nav.css. */
 
 /* =============================================================================
    BASE TOAST STYLES
@@ -294,7 +287,6 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 }
 
 .toast-btn.pause:hover,
-.toast-btn.pause.is-paused,
 .toast-ctrl-btn.pause:hover {
     background: color-mix(in srgb, var(--neon-orange) 20%, transparent);
     color: var(--neon-orange);

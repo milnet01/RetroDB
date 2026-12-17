@@ -140,27 +140,8 @@
         padding: var(--spacing-xs);
     }
 
-    .tool-tab {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.8rem;
-    }
-
-    /* Hidden from sight only: a screen reader still names the tab (§11) */
-    .tool-tab .tab-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-    }
-
-    .tool-tab .tab-icon {
-        font-size: 1.25rem;
-    }
+    /* .tool-tab on a phone (padding, font size, hidden label, icon size) is in
+       layout/responsive.css, which loads last. */
 
     .system-tab {
         padding: 0.5rem 0.75rem;

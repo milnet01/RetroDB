@@ -7,17 +7,24 @@
    STANDARD PROGRESS BAR
    ============================================================================= */
 
-.progress-container {
+/* The track and fill rules are shared with the ROM Tools bar
+   (.progress-bar-container / .progress-bar-fill, below). */
+.progress-container,
+.progress-bar-container {
     background: var(--bg-darker);
     border: 2px solid var(--neon-cyan);
     border-radius: var(--radius-md);
     height: 36px;
     overflow: hidden;
-    position: relative;
     box-shadow: 0 0 15px color-mix(in srgb, var(--neon-cyan) 30%, transparent);
 }
 
-.progress-bar {
+.progress-container {
+    position: relative;
+}
+
+.progress-bar,
+.progress-bar-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--neon-cyan), var(--accent-purple));
     border-radius: calc(var(--radius-md) - 2px);
@@ -29,6 +36,9 @@
     font-weight: 700;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
     transition: width 0.3s ease;
+}
+
+.progress-bar {
     min-width: 0;
 }
 
@@ -302,32 +312,16 @@
 
 /* =============================================================================
    TOOL PROGRESS BAR (ROM Tools variant)
-   Thinner variant used by Archive Scanner, CHD tools, Duplicate Finder, etc.
+   The same 36px bar under other class names, used by Archive Scanner, CHD tools,
+   Duplicate Finder, etc. Shared rules are with the standard bar, above.
    ============================================================================= */
 
 .progress-bar-container {
-    background: var(--bg-darker);
-    border: 2px solid var(--neon-cyan);
-    border-radius: var(--radius-md);
-    height: 36px;
-    overflow: hidden;
     margin-bottom: 0.5rem;
-    box-shadow: 0 0 15px color-mix(in srgb, var(--primary-cyan) 30%, transparent);
 }
 
 .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--neon-cyan), var(--accent-purple));
     width: 0%;
-    transition: width 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    border-radius: calc(var(--radius-md) - 2px);
 }
 
 .progress-details {
