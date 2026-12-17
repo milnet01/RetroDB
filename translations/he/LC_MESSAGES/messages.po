@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 20:38+0200\n"
+"POT-Creation-Date: 2026-12-17 11:13+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -94,9 +94,9 @@ msgstr "תיקון אזור של קופסה ומדריך"
 msgid "AI fill run"
 msgstr "הרצת מילוי AI"
 
-#: app.py:1491 services/js_i18n_strings.py:1262 templates/analytics.html:638
-#: templates/base.html:1231 templates/local_trophy_detail.html:223
-#: templates/local_trophy_detail.html:227
+#: app.py:1491 services/js_i18n_strings.py:1270 templates/analytics.html:638
+#: templates/base.html:1231 templates/local_trophy_detail.html:197
+#: templates/local_trophy_detail.html:201
 msgid "Unknown"
 msgstr "לא ידוע"
 
@@ -122,7 +122,7 @@ msgstr "%(job)s הופסקה"
 msgid "%(job)s was queued"
 msgstr "%(job)s נוספה לתור"
 
-#: app.py:1516 services/js_i18n_strings.py:1120
+#: app.py:1516 services/js_i18n_strings.py:1125
 #: templates/archive_scanner.html:1617 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "המשך"
@@ -195,15 +195,15 @@ msgid ""
 "then try again."
 msgstr "לא ניתן לשמור את ההגדרות שלך. ודא שניתן לכתוב בתיקיית הנתונים ונסה שוב."
 
-#: routes/achievements.py:59
+#: routes/achievements.py:60
 msgid "No games with RetroAchievements found in your library"
 msgstr "לא נמצאו משחקים עם RetroAchievements בספרייה שלך"
 
-#: routes/achievements.py:120
+#: routes/achievements.py:121
 msgid "System not found or has no achievement games"
 msgstr "המערכת לא נמצאה או שאין בה משחקים עם הישגים"
 
-#: routes/achievements.py:182 routes/achievements.py:478
+#: routes/achievements.py:178 routes/achievements.py:467
 #: routes/bonus_discs.py:293 routes/cheats.py:32 routes/cheats.py:51
 #: routes/collections.py:323 routes/collections.py:592 routes/emulators.py:328
 #: routes/emulators.py:342 routes/games.py:382 routes/games.py:945
@@ -211,56 +211,56 @@ msgstr "המערכת לא נמצאה או שאין בה משחקים עם היש
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
 #: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:727
-#: routes/reports.py:827 routes/trophies.py:1408 services/cheats.py:1090
+#: routes/reports.py:827 routes/trophies.py:1565 services/cheats.py:1090
 #: services/hltb_service.py:292
 msgid "Game not found"
 msgstr "המשחק לא נמצא"
 
-#: routes/achievements.py:186
+#: routes/achievements.py:182
 msgid "This game does not have RetroAchievements data"
 msgstr "למשחק זה אין נתוני RetroAchievements"
 
-#: routes/achievements.py:281
+#: routes/achievements.py:277
 msgid "No progress data - click Refresh to sync"
 msgstr "אין נתוני התקדמות - לחץ על רענון לסנכרון"
 
-#: routes/achievements.py:295
+#: routes/achievements.py:290
 msgid "Game not linked to RetroAchievements"
 msgstr "המשחק אינו מקושר ל-RetroAchievements"
 
-#: routes/achievements.py:299
+#: routes/achievements.py:294
 msgid "RetroAchievements not configured"
 msgstr "RetroAchievements לא הוגדר"
 
-#: routes/achievements.py:335
+#: routes/achievements.py:321
 msgid "Could not fetch achievement data"
 msgstr "לא ניתן לאחזר נתוני הישגים"
 
-#: routes/achievements.py:348 routes/controllers.py:458
+#: routes/achievements.py:334 routes/controllers.py:458
 #: routes/controllers.py:510 routes/museum.py:383 routes/museum.py:478
-#: routes/museum.py:540 routes/ra_sync.py:108 routes/systems.py:106
+#: routes/museum.py:540 routes/ra_sync.py:96 routes/systems.py:106
 msgid "System not found"
 msgstr "המערכת לא נמצאה"
 
-#: routes/achievements.py:359
+#: routes/achievements.py:345
 msgid "No games with RetroAchievements in this system"
 msgstr "אין משחקים עם RetroAchievements במערכת זו"
 
-#: routes/achievements.py:369
+#: routes/achievements.py:355
 #, python-format
 msgid "Sync already in progress for %(name)s"
 msgstr "סנכרון כבר מתבצע עבור %(name)s"
 
-#: routes/achievements.py:402 routes/platform_import.py:398
-#: routes/platform_import.py:705 routes/ra_sync.py:151
+#: routes/achievements.py:388 routes/platform_import.py:398
+#: routes/platform_import.py:705 routes/ra_sync.py:139
 msgid "That job belongs to another user"
 msgstr "משימה זו שייכת למשתמש אחר"
 
-#: routes/achievements.py:484
+#: routes/achievements.py:473
 msgid "Could not get an answer from RetroAchievements"
 msgstr "לא התקבלה תשובה מ-RetroAchievements"
 
-#: routes/achievements.py:498
+#: routes/achievements.py:487
 msgid "No RetroAchievements found for this game"
 msgstr "לא נמצאו RetroAchievements עבור משחק זה"
 
@@ -273,48 +273,44 @@ msgstr "שם רשמי"
 msgid "Game Description"
 msgstr "תיאור המשחק"
 
-#: routes/ai_fill_bulk.py:35 services/js_i18n_strings.py:934
+#: routes/ai_fill_bulk.py:35 services/js_i18n_strings.py:939
 #: templates/_bulk_edit_modal.html:48 templates/_bulk_edit_modal.html:53
+#: templates/_macros/game_page.html:26
 #: templates/_macros/library_controls.html:66
 #: templates/_modals/edit_modal.html:121 templates/_settings_tabs/data.html:21
-#: templates/_settings_tabs/data.html:98 templates/achievement_game.html:251
+#: templates/_settings_tabs/data.html:98 templates/achievement_game.html:150
 #: templates/analytics.html:536 templates/analytics.html:2572
 #: templates/base.html:965 templates/base.html:1181
 #: templates/compare_games.html:73 templates/dashboard.html:390
-#: templates/game_detail.html:360 templates/local_trophy_detail.html:100
-#: templates/psn_trophy_detail.html:96 templates/psn_trophy_detail.html:264
+#: templates/game_detail.html:360 templates/psn_trophy_detail.html:240
 #: templates/reports.html:1182 templates/settings.html:1413
-#: templates/steam_achievement_game.html:184
-#: templates/xbox_achievement_game.html:177
+#: templates/steam_achievement_game.html:121
+#: templates/xbox_achievement_game.html:114
 msgid "Genre"
 msgstr "ז'אנר"
 
-#: routes/ai_fill_bulk.py:36 services/js_i18n_strings.py:838
+#: routes/ai_fill_bulk.py:36 services/js_i18n_strings.py:842
 #: templates/_bulk_edit_modal.html:65 templates/_bulk_edit_modal.html:67
+#: templates/_macros/game_page.html:20
 #: templates/_macros/library_controls.html:75
 #: templates/_modals/edit_modal.html:105 templates/_settings_tabs/data.html:102
-#: templates/achievement_game.html:89 templates/analytics.html:537
-#: templates/analytics.html:2573 templates/base.html:963
-#: templates/base.html:1167 templates/compare_games.html:70
-#: templates/game_detail.html:350 templates/local_trophy_detail.html:94
-#: templates/psn_trophy_detail.html:90 templates/reports.html:1182
-#: templates/settings.html:1412 templates/steam_achievement_game.html:86
-#: templates/xbox_achievement_game.html:75
+#: templates/analytics.html:537 templates/analytics.html:2573
+#: templates/base.html:963 templates/base.html:1167
+#: templates/compare_games.html:70 templates/game_detail.html:350
+#: templates/reports.html:1182 templates/settings.html:1412
 msgid "Developer"
 msgstr "מפתח"
 
-#: routes/ai_fill_bulk.py:37 services/js_i18n_strings.py:1088
+#: routes/ai_fill_bulk.py:37 services/js_i18n_strings.py:1093
 #: templates/_bulk_edit_modal.html:58 templates/_bulk_edit_modal.html:60
+#: templates/_macros/game_page.html:14
 #: templates/_macros/library_controls.html:72
 #: templates/_modals/edit_modal.html:100 templates/_settings_tabs/data.html:101
-#: templates/achievement_game.html:83 templates/analytics.html:538
-#: templates/analytics.html:2574 templates/base.html:964
-#: templates/base.html:1163 templates/compare_games.html:71
-#: templates/game_detail.html:340 templates/game_detail.html:840
-#: templates/local_trophy_detail.html:88 templates/psn_trophy_detail.html:84
-#: templates/reports.html:1182 templates/settings.html:1411
-#: templates/steam_achievement_game.html:80
-#: templates/xbox_achievement_game.html:69
+#: templates/analytics.html:538 templates/analytics.html:2574
+#: templates/base.html:964 templates/base.html:1163
+#: templates/compare_games.html:71 templates/game_detail.html:340
+#: templates/game_detail.html:840 templates/reports.html:1182
+#: templates/settings.html:1411
 msgid "Publisher"
 msgstr "מוציא לאור"
 
@@ -337,7 +333,7 @@ msgstr "עותקים שנמכרו"
 
 #: routes/ai_fill_bulk.py:41 templates/_bulk_edit_modal.html:96
 #: templates/_macros/library_controls.html:78
-#: templates/_modals/edit_modal.html:143 templates/achievement_game.html:281
+#: templates/_modals/edit_modal.html:143 templates/achievement_game.html:180
 #: templates/base.html:1197 templates/compare_games.html:76
 #: templates/game_detail.html:279
 msgid "Players"
@@ -444,7 +440,7 @@ msgstr "בחר מערכת, או את כל המערכות."
 msgid "Set up an AI provider in Settings > Scraping first."
 msgstr "הגדר תחילה ספק AI בהגדרות > גירוד."
 
-#: routes/ai_fill_bulk.py:116 services/js_i18n_strings.py:1258
+#: routes/ai_fill_bulk.py:116 services/js_i18n_strings.py:1266
 msgid "Turn on at least one field."
 msgstr "הפעל לפחות שדה אחד."
 
@@ -616,12 +612,12 @@ msgstr "דיסק בונוס מקושר למשחק ראשי, ברמה אחת בל
 #: routes/scraper.py:645 routes/scraper.py:666 routes/settings.py:326
 #: routes/settings.py:353 routes/settings.py:458 routes/settings.py:543
 #: routes/settings.py:576 routes/settings.py:619 routes/settings.py:633
-#: routes/settings.py:662 routes/steam_achievements.py:143
-#: routes/systems.py:165 routes/systems.py:366 routes/trophies.py:229
-#: routes/trophies.py:634 routes/trophies.py:832 routes/trophies.py:880
-#: routes/trophies.py:1683 routes/trophies.py:1713 routes/trophies.py:1758
-#: routes/trophies.py:1800 routes/trophies.py:1867
-#: routes/xbox_achievements.py:159 services/api_helpers.py:46
+#: routes/settings.py:662 routes/steam_achievements.py:139
+#: routes/systems.py:165 routes/systems.py:366 routes/trophies.py:240
+#: routes/trophies.py:654 routes/trophies.py:846 routes/trophies.py:876
+#: routes/trophies.py:1618 routes/trophies.py:1648 routes/trophies.py:1693
+#: routes/trophies.py:1735 routes/trophies.py:1791
+#: routes/xbox_achievements.py:155 services/api_helpers.py:46
 msgid "An internal error occurred"
 msgstr "אירעה שגיאה פנימית"
 
@@ -955,7 +951,7 @@ msgstr "אין שדות לעדכון"
 
 #: routes/games.py:1231 routes/platform_import.py:262
 #: routes/platform_import.py:571 routes/platform_import.py:940
-#: routes/trophies.py:1949 templates/game_imports.html:622
+#: routes/trophies.py:1873 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "לא נבחרו משחקים"
@@ -1101,7 +1097,7 @@ msgstr "למשחק זה כבר יש פאות של קופסה בתלת-ממד."
 msgid "The faces could not be saved. Check the disk has space."
 msgstr "לא ניתן היה לשמור את הפאות. ודא שיש מקום פנוי בדיסק."
 
-#: routes/games_media.py:229 services/js_i18n_strings.py:1224
+#: routes/games_media.py:229 services/js_i18n_strings.py:1232
 msgid "The box file could not be imported."
 msgstr "לא ניתן היה לייבא את קובץ הקופסה."
 
@@ -1367,7 +1363,7 @@ msgid "Image file not found"
 msgstr "קובץ התמונה לא נמצא"
 
 #: routes/museum.py:900 routes/museum.py:903 routes/museum.py:907
-#: services/js_i18n_strings.py:738
+#: services/js_i18n_strings.py:742
 msgid "Background removal failed"
 msgstr "הסרת הרקע נכשלה"
 
@@ -1407,7 +1403,7 @@ msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL לא קיבל את המפתח הזה. העתיקו אותו שוב מ-xbl.io."
 
 #: routes/platform_import.py:427 routes/platform_import.py:487
-#: routes/xbox_achievements.py:137
+#: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
 msgstr "הגעתם למגבלה השעתית של OpenXBL. נסו שוב בעוד %(minutes)s דקות."
@@ -1416,8 +1412,8 @@ msgstr "הגעתם למגבלה השעתית של OpenXBL. נסו שוב בעו�
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL לא ענה. נסו שוב מאוחר יותר."
 
-#: routes/platform_import.py:481 routes/xbox_achievements.py:123
-#: services/jobs/platform_sync.py:822
+#: routes/platform_import.py:481 routes/xbox_achievements.py:119
+#: services/jobs/platform_sync.py:857
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "הוסיפו תחילה את מפתח ה-OpenXBL שלכם בהגדרות > הפרופיל שלי."
 
@@ -1433,7 +1429,7 @@ msgstr "ה-NPSSO של PSN לא הוגדר. הוסף אותו תחת הגדרות
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr "אחזור רשימת המשחקים של PSN נכשל. נסה לסנכרן גביעים תחילה."
 
-#: routes/ra_sync.py:51
+#: routes/ra_sync.py:39
 #, python-format
 msgid ""
 "%(name)s will start when the current RetroAchievements job finishes. "
@@ -1442,19 +1438,19 @@ msgstr ""
 "%(name)s יתחיל כשמשימת RetroAchievements הנוכחית תסתיים. מקומך בתור: "
 "%(num)s."
 
-#: routes/ra_sync.py:77 services/js_i18n_strings.py:710
+#: routes/ra_sync.py:65 services/js_i18n_strings.py:714
 #: templates/_macros/library_controls.html:31
 #: templates/_settings_tabs/system.html:62 templates/reports.html:342
 #: templates/reports.html:423 templates/reports.html:498
 msgid "All Systems"
 msgstr "כל המערכות"
 
-#: routes/ra_sync.py:114
+#: routes/ra_sync.py:102
 #, python-format
 msgid "System %(name)s does not support RetroAchievements"
 msgstr "המערכת %(name)s אינה תומכת ב-RetroAchievements"
 
-#: routes/ra_sync.py:149 routes/ra_sync.py:154
+#: routes/ra_sync.py:137 routes/ra_sync.py:142
 msgid "That job is no longer waiting"
 msgstr "המשימה הזו כבר לא ממתינה"
 
@@ -1657,7 +1653,7 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "לא ניתן היה להעתיק את הגיבוי פנימה; דבר לא שונה."
 
 #: routes/settings.py:539 routes/settings.py:616 routes/settings.py:659
-#: routes/tools.py:349 services/js_i18n_strings.py:896
+#: routes/tools.py:349 services/js_i18n_strings.py:900
 #: templates/settings.html:973 templates/settings.html:2766
 msgid "Failed to save settings"
 msgstr "שמירת ההגדרות נכשלה"
@@ -1705,15 +1701,15 @@ msgstr "אין שם לשמירה"
 msgid "No names ticked to merge"
 msgstr "לא סומנו שמות למיזוג"
 
-#: routes/steam_achievements.py:112
+#: routes/steam_achievements.py:108
 msgid "Steam credentials not configured"
 msgstr "פרטי ההזדהות של Steam לא הוגדרו"
 
-#: routes/steam_achievements.py:116
+#: routes/steam_achievements.py:112
 msgid "Game not found or not a Steam game"
 msgstr "המשחק לא נמצא או שאינו משחק Steam"
 
-#: routes/steam_achievements.py:122
+#: routes/steam_achievements.py:118
 msgid ""
 "Could not get achievements from Steam. Try again later, and check that "
 "your game details are public."
@@ -1721,7 +1717,7 @@ msgstr ""
 "לא ניתן היה לקבל הישגים מ-Steam. נסה שוב מאוחר יותר, ובדוק שפרטי המשחקים "
 "שלך ציבוריים."
 
-#: routes/steam_achievements.py:125
+#: routes/steam_achievements.py:121
 msgid "Game has no achievements"
 msgstr "למשחק אין הישגים"
 
@@ -1861,66 +1857,66 @@ msgstr "למערכת הזו אין בדיקת צילומי מסך"
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "יש להשאיר לפחות עותק אחד מכל צילום מסך. לא נמחק דבר."
 
-#: routes/trophies.py:143 routes/trophies.py:1812
+#: routes/trophies.py:144 routes/trophies.py:1747
 msgid "PSNAWP library not installed. Run: pip install psnawp"
 msgstr "ספריית PSNAWP אינה מותקנת. הרץ: pip install psnawp"
 
-#: routes/trophies.py:146
+#: routes/trophies.py:147
 msgid "PSN NPSSO cookie not configured"
 msgstr "עוגיית PSN NPSSO לא הוגדרה"
 
-#: routes/trophies.py:169 routes/trophies.py:189
+#: routes/trophies.py:170 routes/trophies.py:190
 msgid "PSN refresh token expired"
 msgstr "תוקף אסימון הרענון של PSN פג"
 
-#: routes/trophies.py:180
+#: routes/trophies.py:181
 msgid "PSN cached-token refresh failed. Check the log for details."
 msgstr "רענון אסימון PSN השמור במטמון נכשל. בדוק ביומן לפרטים."
 
-#: routes/trophies.py:210
+#: routes/trophies.py:211
 msgid "PSN authentication failed. Your NPSSO may have expired."
 msgstr "האימות ב-PSN נכשל. ייתכן שתוקף ה-NPSSO שלך פג."
 
-#: routes/trophies.py:213
+#: routes/trophies.py:214
 msgid "PSN connection error. Check the log for details."
 msgstr "שגיאת חיבור ל-PSN. בדוק ביומן לפרטים."
 
-#: routes/trophies.py:519
+#: routes/trophies.py:539
 msgid ""
 "Please configure your RPCS3 Trophy Path in your profile settings to view "
 "trophies"
 msgstr "הגדר את נתיב הגביעים של RPCS3 בהגדרות הפרופיל שלך כדי לצפות בגביעים"
 
-#: routes/trophies.py:551
+#: routes/trophies.py:571
 msgid "Trophy set not found"
 msgstr "מערך הגביעים לא נמצא"
 
-#: routes/trophies.py:599
+#: routes/trophies.py:619
 msgid "RPCS3_TROPHY_PATH not configured"
 msgstr "RPCS3_TROPHY_PATH לא הוגדר"
 
-#: routes/trophies.py:602
+#: routes/trophies.py:622
 #, python-format
 msgid "Trophy path not found: %(path)s"
 msgstr "נתיב הגביעים לא נמצא: %(path)s"
 
-#: routes/trophies.py:906 routes/trophies.py:1701 routes/trophies.py:1783
+#: routes/trophies.py:902 routes/trophies.py:1636 routes/trophies.py:1718
 msgid "PSN game not found"
 msgstr "משחק ה-PSN לא נמצא"
 
-#: routes/trophies.py:1202
+#: routes/trophies.py:1359
 msgid "Sync already in progress"
 msgstr "סנכרון כבר מתבצע"
 
-#: routes/trophies.py:1394
+#: routes/trophies.py:1551
 msgid "Invalid npwr_id"
 msgstr "npwr_id לא חוקי"
 
-#: routes/trophies.py:1426
+#: routes/trophies.py:1583
 msgid "Game not found in your PSN trophy list"
 msgstr "המשחק לא נמצא ברשימת גביעי ה-PSN שלך"
 
-#: routes/trophies.py:1668
+#: routes/trophies.py:1603
 msgid ""
 "Trophy counts were updated, but the trophy list could not be fetched from"
 " PlayStation. Try again later."
@@ -1928,31 +1924,31 @@ msgstr ""
 "ספירות הגביעים עודכנו, אך לא ניתן היה לשלוף את רשימת הגביעים "
 "מ-PlayStation. נסה שוב מאוחר יותר."
 
-#: routes/trophies.py:1680
+#: routes/trophies.py:1615
 msgid "Game not found on PSN"
 msgstr "המשחק לא נמצא ב-PSN"
 
-#: routes/trophies.py:1695
+#: routes/trophies.py:1630
 msgid "Missing npwr_id"
 msgstr "חסר npwr_id"
 
-#: routes/trophies.py:1771
+#: routes/trophies.py:1706
 msgid "Missing npwr_id or group_id"
 msgstr "חסר npwr_id או group_id"
 
-#: routes/trophies.py:1774
+#: routes/trophies.py:1709
 msgid "Name cannot be empty"
 msgstr "השם אינו יכול להיות ריק"
 
-#: routes/trophies.py:1899 routes/trophies.py:1911
+#: routes/trophies.py:1823 routes/trophies.py:1835
 msgid "No NPSSO token provided"
 msgstr "לא סופק אסימון NPSSO"
 
-#: routes/trophies.py:1931
+#: routes/trophies.py:1855
 msgid "Could not connect to PSN"
 msgstr "לא ניתן להתחבר ל-PSN"
 
-#: routes/trophies.py:1958
+#: routes/trophies.py:1879
 msgid "PSN NPSSO not configured"
 msgstr "ה-NPSSO של PSN לא הוגדר"
 
@@ -1984,11 +1980,11 @@ msgstr "משחק זה אינו מקושר לגרסאות אחרות."
 msgid "The AI did not give a usable answer. Try again later."
 msgstr "ה-AI לא נתן תשובה שמישה. נסה שוב מאוחר יותר."
 
-#: routes/xbox_achievements.py:130
+#: routes/xbox_achievements.py:126
 msgid "Game not found or not an Xbox game"
 msgstr "המשחק לא נמצא או שאינו משחק Xbox"
 
-#: routes/xbox_achievements.py:141
+#: routes/xbox_achievements.py:137
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "לא ניתן היה לקבל הישגים מ-Xbox. נסה שוב מאוחר יותר."
 
@@ -2434,19 +2430,19 @@ msgstr "ארגז חול"
 msgid "Turn-Based"
 msgstr "תורי"
 
-#: services/js_i18n_strings.py:684 templates/dashboard.html:1333
+#: services/js_i18n_strings.py:688 templates/dashboard.html:1333
 msgid "(Paused)"
 msgstr "(מושהה)"
 
-#: services/js_i18n_strings.py:685
+#: services/js_i18n_strings.py:689
 msgid "(none)"
 msgstr "(ללא)"
 
-#: services/js_i18n_strings.py:686
+#: services/js_i18n_strings.py:690
 msgid "(not set)"
 msgstr "(לא מוגדר)"
 
-#: services/js_i18n_strings.py:687 templates/_bulk_edit_modal.html:37
+#: services/js_i18n_strings.py:691 templates/_bulk_edit_modal.html:37
 #: templates/_bulk_edit_modal.html:50 templates/_bulk_edit_modal.html:74
 #: templates/_bulk_edit_modal.html:83 templates/_bulk_edit_modal.html:104
 #: templates/_bulk_edit_modal.html:114 templates/_bulk_edit_modal.html:123
@@ -2454,174 +2450,174 @@ msgstr "(לא מוגדר)"
 msgid "-- Don't change --"
 msgstr "-- אל תשנה --"
 
-#: services/js_i18n_strings.py:688
+#: services/js_i18n_strings.py:692
 msgid "-- Select log file --"
 msgstr "-- בחר קובץ יומן --"
 
-#: services/js_i18n_strings.py:689
+#: services/js_i18n_strings.py:693
 #, python-brace-format
 msgid "... and {n} more"
 msgstr "... ו-{n} נוספים"
 
-#: services/js_i18n_strings.py:690
+#: services/js_i18n_strings.py:694
 msgid "1 day ago"
 msgstr "לפני יום אחד"
 
-#: services/js_i18n_strings.py:691
+#: services/js_i18n_strings.py:695
 msgid "1 game is listed more than once."
 msgstr "משחק אחד מופיע יותר מפעם אחת."
 
-#: services/js_i18n_strings.py:692
+#: services/js_i18n_strings.py:696
 msgid "1 game running"
 msgstr "משחק אחד פועל"
 
-#: services/js_i18n_strings.py:693
+#: services/js_i18n_strings.py:697
 msgid "1 hour ago"
 msgstr "לפני שעה אחת"
 
-#: services/js_i18n_strings.py:694
+#: services/js_i18n_strings.py:698
 msgid "1 minute ago"
 msgstr "לפני דקה אחת"
 
-#: services/js_i18n_strings.py:695 templates/_bulk_edit_modal.html:42
+#: services/js_i18n_strings.py:699 templates/_bulk_edit_modal.html:42
 #: templates/base.html:1043
 msgid "100%"
 msgstr "100%"
 
-#: services/js_i18n_strings.py:696 templates/_modals/edit_modal.html:386
+#: services/js_i18n_strings.py:700 templates/_modals/edit_modal.html:386
 msgid "3D box built from the scans:"
 msgstr "קופסת תלת-ממד שנבנתה מהסריקות:"
 
-#: services/js_i18n_strings.py:697
+#: services/js_i18n_strings.py:701
 msgid "3D box imported."
 msgstr "קופסת התלת-ממד יובאה."
 
-#: services/js_i18n_strings.py:698 templates/_modals/edit_modal.html:386
+#: services/js_i18n_strings.py:702 templates/_modals/edit_modal.html:386
 msgid "3D box imported:"
 msgstr "קופסת תלת-ממד מיובאת:"
 
-#: services/js_i18n_strings.py:699
+#: services/js_i18n_strings.py:703
 msgid "3D box removed."
 msgstr "קופסת התלת-ממד הוסרה."
 
-#: services/js_i18n_strings.py:700
+#: services/js_i18n_strings.py:704
 msgid ""
 "A cheat that is on pauses RetroAchievements hardcore mode for that "
 "session."
 msgstr "צ'יט פעיל משהה את מצב ההארדקור של RetroAchievements לאותה הפעלה."
 
-#: services/js_i18n_strings.py:701
+#: services/js_i18n_strings.py:705
 msgid "A source had reached its limit; the next bulk scrape asks again"
 msgstr "מקור הגיע למגבלה שלו; הגירוד ההמוני הבא ישאל שוב"
 
-#: services/js_i18n_strings.py:702 templates/base.html:992
+#: services/js_i18n_strings.py:706 templates/base.html:992
 #: templates/game_detail.html:146
 msgid "AI Fill"
 msgstr "מילוי AI"
 
-#: services/js_i18n_strings.py:703 templates/game_detail.html:4025
+#: services/js_i18n_strings.py:707 templates/game_detail.html:4025
 msgid "AI fill failed"
 msgstr "מילוי AI נכשל"
 
-#: services/js_i18n_strings.py:704 templates/game_detail.html:4029
+#: services/js_i18n_strings.py:708 templates/game_detail.html:4029
 #, python-brace-format
 msgid "AI fill request failed: {error}"
 msgstr "בקשת מילוי AI נכשלה: {error}"
 
-#: services/js_i18n_strings.py:705 templates/game_detail.html:4022
+#: services/js_i18n_strings.py:709 templates/game_detail.html:4022
 msgid "AI found no missing fields to fill"
 msgstr "מילוי AI לא מצא שדות חסרים להשלמה"
 
-#: services/js_i18n_strings.py:706 templates/_settings_tabs/account.html:736
+#: services/js_i18n_strings.py:710 templates/_settings_tabs/account.html:736
 #: templates/archive_scanner.html:723 templates/list_detail.html:47
 #: templates/multi_disc_organizer.html:175 templates/reports.html:385
 #: templates/reports.html:468 templates/settings.html:3621
 msgid "Actions"
 msgstr "פעולות"
 
-#: services/js_i18n_strings.py:707
+#: services/js_i18n_strings.py:711
 msgid "Added to queue - will start when current operation completes"
 msgstr "נוסף לתור - יתחיל בסיום הפעולה הנוכחית"
 
-#: services/js_i18n_strings.py:708
+#: services/js_i18n_strings.py:712
 msgid "All ROMs accounted for!"
 msgstr "כל קובצי ה-ROM נמצאים!"
 
-#: services/js_i18n_strings.py:709 templates/logs.html:774
+#: services/js_i18n_strings.py:713 templates/logs.html:774
 msgid "All Sources"
 msgstr "כל המקורות"
 
-#: services/js_i18n_strings.py:711
+#: services/js_i18n_strings.py:715
 msgid "Already Syncing"
 msgstr "כבר מסנכרן"
 
-#: services/js_i18n_strings.py:712
+#: services/js_i18n_strings.py:716
 msgid "Alternate Titles"
 msgstr "כותרות חלופיות"
 
-#: services/js_i18n_strings.py:713
+#: services/js_i18n_strings.py:717
 msgid "Always on while cheats are on"
 msgstr "תמיד פועל כשהצ'יטים פועלים"
 
-#: services/js_i18n_strings.py:714
+#: services/js_i18n_strings.py:718
 msgid "An error stopped the scrape"
 msgstr "שגיאה עצרה את הגירוד"
 
-#: services/js_i18n_strings.py:715
+#: services/js_i18n_strings.py:719
 msgid "An update is already being downloaded."
 msgstr "עדכון כבר נמצא בהורדה."
 
-#: services/js_i18n_strings.py:716
+#: services/js_i18n_strings.py:720
 #, python-brace-format
 msgid "Applied when you press Play, in the {emulator} settings for this game."
 msgstr "מוחל בעת לחיצה על שחק, בהגדרות {emulator} עבור משחק זה."
 
-#: services/js_i18n_strings.py:717
+#: services/js_i18n_strings.py:721
 #, python-brace-format
 msgid "Applied {n} update(s)."
 msgstr "הוחלו {n} עדכונים."
 
-#: services/js_i18n_strings.py:718 templates/_bulk_edit_modal.html:149
+#: services/js_i18n_strings.py:722 templates/_bulk_edit_modal.html:149
 msgid "Apply Changes"
 msgstr "החל שינויים"
 
-#: services/js_i18n_strings.py:719
+#: services/js_i18n_strings.py:723
 msgid "Apply Normalization"
 msgstr "החל נורמליזציה"
 
-#: services/js_i18n_strings.py:720
+#: services/js_i18n_strings.py:724
 #, python-brace-format
 msgid "Apply failed: {error}"
 msgstr "ההחלה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:721 templates/_settings_tabs/data.html:144
+#: services/js_i18n_strings.py:725 templates/_settings_tabs/data.html:144
 #, python-brace-format
 msgid "Apply {n} Selected"
 msgstr "החל {n} שנבחרו"
 
-#: services/js_i18n_strings.py:722
+#: services/js_i18n_strings.py:726
 #, python-brace-format
 msgid "Apply {n} normalization rule?"
 msgstr "להחיל {n} כלל נורמליזציה?"
 
-#: services/js_i18n_strings.py:723
+#: services/js_i18n_strings.py:727
 #, python-brace-format
 msgid "Apply {n} normalization rules?"
 msgstr "להחיל {n} כללי נורמליזציה?"
 
-#: services/js_i18n_strings.py:724
+#: services/js_i18n_strings.py:728
 msgid "Applying Metadata"
 msgstr "מחיל מטא-נתונים"
 
-#: services/js_i18n_strings.py:725
+#: services/js_i18n_strings.py:729
 msgid "Applying..."
 msgstr "מחיל..."
 
-#: services/js_i18n_strings.py:726
+#: services/js_i18n_strings.py:730
 msgid "Applying…"
 msgstr "מחיל…"
 
-#: services/js_i18n_strings.py:727
+#: services/js_i18n_strings.py:731
 msgid ""
 "Are you sure you want to cancel the bulk scrape?\n"
 "\n"
@@ -2634,228 +2630,225 @@ msgstr ""
 "הערה: המשחק הנוכחי יסיים להיגרד (בדרך כלל 10–60 שניות) לפני שהביטול ייכנס"
 " לתוקף — התראת ההתקדמות תמשיך להתעדכן במהלך חלון זה."
 
-#: services/js_i18n_strings.py:728
+#: services/js_i18n_strings.py:732
 msgid "Are you sure you want to cancel?"
 msgstr "האם אתה בטוח שברצונך לבטל?"
 
-#: services/js_i18n_strings.py:729 templates/settings.html:3688
+#: services/js_i18n_strings.py:733 templates/settings.html:3688
 #, python-brace-format
 msgid "Are you sure you want to delete \"{filename}\"?"
 msgstr "האם אתה בטוח שברצונך למחוק את \"{filename}\"?"
 
-#: services/js_i18n_strings.py:730
+#: services/js_i18n_strings.py:734
 msgid "Are you sure you want to restart the server?"
 msgstr "האם אתה בטוח שברצונך להפעיל מחדש את השרת?"
 
-#: services/js_i18n_strings.py:731
+#: services/js_i18n_strings.py:735
 msgid ""
 "Are you sure you want to shut down the server? You will need to start it "
 "again manually."
 msgstr "האם אתה בטוח שברצונך לכבות את השרת? יהיה עליך להפעיל אותו שוב ידנית."
 
-#: services/js_i18n_strings.py:732
+#: services/js_i18n_strings.py:736
 msgid "Are you sure?"
 msgstr "האם אתה בטוח?"
 
-#: services/js_i18n_strings.py:733
+#: services/js_i18n_strings.py:737
 msgid "As the core sets it"
 msgstr "כפי שהליבה מגדירה"
 
-#: services/js_i18n_strings.py:734
+#: services/js_i18n_strings.py:738
 msgid "Asking AI…"
 msgstr "שואל את הבינה המלאכותית…"
 
-#: services/js_i18n_strings.py:735
+#: services/js_i18n_strings.py:739
 msgid "Asking the AI. This can take up to a minute."
 msgstr "שואל את ה-AI. זה עשוי להימשך עד דקה."
 
-#: services/js_i18n_strings.py:736
+#: services/js_i18n_strings.py:740
 msgid "Aspect ratio"
 msgstr "יחס גובה-רוחב"
 
-#: services/js_i18n_strings.py:737
+#: services/js_i18n_strings.py:741
 msgid "BIOS"
 msgstr "BIOS"
 
-#: services/js_i18n_strings.py:739
+#: services/js_i18n_strings.py:743
 msgid "Background removed"
 msgstr "הרקע הוסר"
 
-#: services/js_i18n_strings.py:740
+#: services/js_i18n_strings.py:744
 msgid "Bonus/Extra Disc"
 msgstr "דיסק בונוס/תוספת"
 
-#: services/js_i18n_strings.py:741 templates/rom_tools_hub.html:309
+#: services/js_i18n_strings.py:745 templates/rom_tools_hub.html:309
 #: templates/rom_tools_hub.html:741
 msgid "Build 3D Boxes"
 msgstr "בניית קופסאות תלת-ממד"
 
-#: services/js_i18n_strings.py:742 templates/rom_tools_hub.html:445
+#: services/js_i18n_strings.py:746 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:689
 msgid "Bulk HLTB Lookup"
 msgstr "חיפוש HLTB המוני"
 
-#: services/js_i18n_strings.py:743 templates/dashboard.html:1336
+#: services/js_i18n_strings.py:747 templates/dashboard.html:1336
 msgid "Bulk Scrape"
 msgstr "גירוד המוני"
 
-#: services/js_i18n_strings.py:744
+#: services/js_i18n_strings.py:748
 msgid "Bulk fetch failed"
 msgstr "האחזור ההמוני נכשל"
 
-#: services/js_i18n_strings.py:745
+#: services/js_i18n_strings.py:749
 msgid "Bulk fetch request failed"
 msgstr "בקשת האחזור ההמוני נכשלה"
 
-#: services/js_i18n_strings.py:746
+#: services/js_i18n_strings.py:750
 #, python-brace-format
 msgid "Bulk scrape finished: {failed} failed, {skipped} skipped"
 msgstr "הגירוד ההמוני הסתיים: {failed} נכשלו, {skipped} דולגו"
 
-#: services/js_i18n_strings.py:747
+#: services/js_i18n_strings.py:751
 msgid "Bulk scraped in the last 24 hours"
 msgstr "נגרד בגירוד המוני ב-24 השעות האחרונות"
 
-#: services/js_i18n_strings.py:748
+#: services/js_i18n_strings.py:752
 msgid "Bulk scraping complete!"
 msgstr "הגירוד ההמוני הושלם!"
 
-#: services/js_i18n_strings.py:749
+#: services/js_i18n_strings.py:753
 msgid "CLZ Import (No ROM file)"
 msgstr "ייבוא CLZ (ללא קובץ ROM)"
 
-#: services/js_i18n_strings.py:750
+#: services/js_i18n_strings.py:754
 msgid "CLZ Imports"
 msgstr "ייבוא CLZ"
 
-#: services/js_i18n_strings.py:751
+#: services/js_i18n_strings.py:755
 msgid "CLZ list"
 msgstr "רשימת CLZ"
 
-#: services/js_i18n_strings.py:752
+#: services/js_i18n_strings.py:756
 msgid "CRT screen"
 msgstr "מסך CRT"
 
-#: services/js_i18n_strings.py:753 templates/_bulk_edit_modal.html:147
-#: templates/_bulk_scrape_modal.html:50 templates/_modals/edit_modal.html:13
-#: templates/_modals/rename_modal.html:19
+#: services/js_i18n_strings.py:757 templates/_bulk_edit_modal.html:147
+#: templates/_bulk_scrape_modal.html:50 templates/_macros/game_page.html:73
+#: templates/_modals/edit_modal.html:13 templates/_modals/rename_modal.html:19
 #: templates/_settings_tabs/account.html:75
-#: templates/_settings_tabs/account.html:836
-#: templates/achievement_game.html:186 templates/archive_scanner.html:658
+#: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:658
 #: templates/archive_scanner.html:795 templates/base.html:346
 #: templates/base.html:364 templates/base.html:888 templates/base.html:1084
 #: templates/chd_converter.html:168 templates/chd_verify.html:124
 #: templates/controllers.html:310 templates/game_detail.html:645
 #: templates/login.html:254 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
-#: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:298
-#: templates/psn_trophy_detail.html:185 templates/psn_trophy_detail.html:334
-#: templates/reports.html:543 templates/screenshot_dedup.html:273
-#: templates/settings_emulators.html:280
-#: templates/steam_achievement_game.html:142 templates/tags.html:68
-#: templates/wishlist.html:111 templates/xbox_achievement_game.html:135
+#: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:267
+#: templates/psn_trophy_detail.html:310 templates/reports.html:543
+#: templates/screenshot_dedup.html:273 templates/settings_emulators.html:280
+#: templates/tags.html:68 templates/wishlist.html:111
 msgid "Cancel"
 msgstr "ביטול"
 
-#: services/js_i18n_strings.py:754
+#: services/js_i18n_strings.py:758
 msgid "Cancel Bulk Scrape"
 msgstr "בטל גירוד המוני"
 
-#: services/js_i18n_strings.py:755
+#: services/js_i18n_strings.py:759
 msgid "Cancel failed"
 msgstr "הביטול נכשל"
 
-#: services/js_i18n_strings.py:756
+#: services/js_i18n_strings.py:760
 msgid "Cancel request failed"
 msgstr "בקשת הביטול נכשלה"
 
-#: services/js_i18n_strings.py:757
+#: services/js_i18n_strings.py:761
 msgid "Cancellation requested"
 msgstr "התבקש ביטול"
 
-#: services/js_i18n_strings.py:758 templates/archive_scanner.html:1558
+#: services/js_i18n_strings.py:762 templates/archive_scanner.html:1558
 #: templates/archive_scanner.html:1732
 msgid "Cancelled"
 msgstr "בוטל"
 
-#: services/js_i18n_strings.py:759
+#: services/js_i18n_strings.py:763
 msgid "Cancelled by user"
 msgstr "בוטל על ידי המשתמש"
 
-#: services/js_i18n_strings.py:760
+#: services/js_i18n_strings.py:764
 #, python-brace-format
 msgid "Change these names to \"{name}\" on every game?"
 msgstr "לשנות את השמות האלה ל-\"{name}\" בכל המשחקים?"
 
-#: services/js_i18n_strings.py:761
+#: services/js_i18n_strings.py:765
 msgid "Cheat list changed."
 msgstr "רשימת הצ'יטים הוחלפה."
 
-#: services/js_i18n_strings.py:762
+#: services/js_i18n_strings.py:766
 msgid "Cheats saved."
 msgstr "הצ'יטים נשמרו."
 
-#: services/js_i18n_strings.py:763
+#: services/js_i18n_strings.py:767
 msgid "Checking RetroAchievements…"
 msgstr "בודק את RetroAchievements…"
 
-#: services/js_i18n_strings.py:764 templates/_settings_tabs/system.html:24
+#: services/js_i18n_strings.py:768 templates/_settings_tabs/system.html:24
 msgid "Clean Missing ROMs"
 msgstr "נקה קובצי ROM חסרים"
 
-#: services/js_i18n_strings.py:765 templates/_settings_tabs/system.html:46
+#: services/js_i18n_strings.py:769 templates/_settings_tabs/system.html:46
 msgid "Clear CLZ Imports"
 msgstr "נקה ייבוא CLZ"
 
-#: services/js_i18n_strings.py:766 templates/game_detail.html:4741
+#: services/js_i18n_strings.py:770 templates/game_detail.html:4741
 msgid "Clear HLTB data for this game?"
 msgstr "לנקות את נתוני ה-HLTB של משחק זה?"
 
-#: services/js_i18n_strings.py:767 templates/achievements_system.html:170
+#: services/js_i18n_strings.py:771 templates/achievements_system.html:171
 msgid "Clear My Progress"
 msgstr "נקה את ההתקדמות שלי"
 
-#: services/js_i18n_strings.py:768 templates/achievements_system.html:182
+#: services/js_i18n_strings.py:772 templates/achievements_system.html:183
 msgid "Clear RA Data"
 msgstr "נקה נתוני RA"
 
-#: services/js_i18n_strings.py:769 templates/_macros/ra_tools.html:28
+#: services/js_i18n_strings.py:773 templates/_macros/ra_tools.html:28
 msgid "Clear RA Data for All Systems"
 msgstr "נקה נתוני RA עבור כל המערכות"
 
-#: services/js_i18n_strings.py:770
+#: services/js_i18n_strings.py:774
 msgid "Clear RetroAchievements Data"
 msgstr "נקה נתוני RetroAchievements"
 
-#: services/js_i18n_strings.py:771
+#: services/js_i18n_strings.py:775
 #, python-brace-format
 msgid "Cleared RA data for {count} games in {system}"
 msgstr "נוקו נתוני RA עבור {count} משחקים ב-{system}"
 
-#: services/js_i18n_strings.py:772
+#: services/js_i18n_strings.py:776
 #, python-brace-format
 msgid "Cleared RA data for {n} games"
 msgstr "נוקו נתוני RA עבור {n} משחקים"
 
-#: services/js_i18n_strings.py:773
+#: services/js_i18n_strings.py:777
 #, python-brace-format
 msgid "Cleared your progress for {count} games"
 msgstr "ההתקדמות שלך נוקתה עבור {count} משחקים"
 
-#: services/js_i18n_strings.py:774 templates/settings.html:3014
+#: services/js_i18n_strings.py:778 templates/settings.html:3014
 #: templates/settings.html:3278
 msgid "Clearing..."
 msgstr "מנקה..."
 
-#: services/js_i18n_strings.py:775
+#: services/js_i18n_strings.py:779
 msgid "Click again to remove"
 msgstr "לחצו שוב כדי להסיר"
 
-#: services/js_i18n_strings.py:776
+#: services/js_i18n_strings.py:780
 msgid "Click to filter, Shift+click to exclude"
 msgstr "לחץ כדי לסנן, Shift+לחיצה כדי להוציא"
 
-#: services/js_i18n_strings.py:777 templates/_bulk_edit_modal.html:20
+#: services/js_i18n_strings.py:781 templates/_bulk_edit_modal.html:20
 #: templates/_bulk_scrape_modal.html:8
 #: templates/_modals/boxart_zoom_modal.html:5
 #: templates/_modals/manual_reader_modal.html:11
@@ -2871,396 +2864,391 @@ msgstr "לחץ כדי לסנן, Shift+לחיצה כדי להוציא"
 msgid "Close"
 msgstr "סגור"
 
-#: services/js_i18n_strings.py:778
+#: services/js_i18n_strings.py:782
 msgid "Close keyboard shortcuts"
 msgstr "סגור קיצורי מקלדת"
 
-#: services/js_i18n_strings.py:779
+#: services/js_i18n_strings.py:783
 msgid "Close modal / cancel"
 msgstr "סגור חלון / ביטול"
 
-#: services/js_i18n_strings.py:780 templates/dashboard.html:188
+#: services/js_i18n_strings.py:784 templates/dashboard.html:188
 #: templates/multi_disc_organizer.html:378 templates/setup.html:20
 msgid "Complete"
 msgstr "הושלם"
 
-#: services/js_i18n_strings.py:781
+#: services/js_i18n_strings.py:785
 msgid "Complete!"
 msgstr "הושלם!"
 
-#: services/js_i18n_strings.py:782 templates/_bulk_edit_modal.html:41
+#: services/js_i18n_strings.py:786 templates/_bulk_edit_modal.html:41
 #: templates/analytics.html:1807 templates/base.html:1042
 #: templates/dashboard.html:506 templates/game_detail.html:314
 msgid "Completed"
 msgstr "הושלם"
 
-#: services/js_i18n_strings.py:783 templates/_bulk_edit_modal.html:35
+#: services/js_i18n_strings.py:787 templates/_bulk_edit_modal.html:35
 #: templates/analytics.html:138 templates/base.html:1037
 msgid "Completion Status"
 msgstr "סטטוס השלמה"
 
-#: services/js_i18n_strings.py:784 templates/game_detail.html:310
+#: services/js_i18n_strings.py:788 templates/game_detail.html:310
 msgid "Completion status"
 msgstr "סטטוס השלמה"
 
-#: services/js_i18n_strings.py:785
+#: services/js_i18n_strings.py:789
 msgid "Completion status updated"
 msgstr "סטטוס ההשלמה עודכן"
 
-#: services/js_i18n_strings.py:786 templates/achievement_game.html:180
-#: templates/achievement_game.html:205 templates/achievement_game.html:219
-#: templates/base.html:1079 templates/game_detail.html:639
-#: templates/game_detail.html:665 templates/game_detail.html:679
-#: templates/local_trophy_detail.html:176 templates/psn_trophy_detail.html:179
-#: templates/psn_trophy_detail.html:213
-#: templates/steam_achievement_game.html:138
-#: templates/steam_achievement_game.html:160
-#: templates/xbox_achievement_game.html:131
-#: templates/xbox_achievement_game.html:153
+#: services/js_i18n_strings.py:790 templates/_macros/game_page.html:67
+#: templates/_macros/game_page.html:110 templates/base.html:1079
+#: templates/game_detail.html:639 templates/game_detail.html:665
+#: templates/game_detail.html:679 templates/local_trophy_detail.html:150
+#: templates/local_trophy_detail.html:373 templates/psn_trophy_detail.html:191
 msgid "Completionist"
 msgstr "משלים הכול"
 
-#: services/js_i18n_strings.py:787
+#: services/js_i18n_strings.py:791
 msgid "Confirm Action"
 msgstr "אישור פעולה"
 
-#: services/js_i18n_strings.py:788
+#: services/js_i18n_strings.py:792
 msgid "Confirm Bulk Edit"
 msgstr "אישור עריכה המונית"
 
-#: services/js_i18n_strings.py:789
+#: services/js_i18n_strings.py:793
 msgid "Content generated successfully"
 msgstr "התוכן נוצר בהצלחה"
 
-#: services/js_i18n_strings.py:790 templates/museum/_parts/dialogs.html:36
+#: services/js_i18n_strings.py:794 templates/museum/_parts/dialogs.html:36
 msgid "Controller"
 msgstr "בקר"
 
-#: services/js_i18n_strings.py:791
+#: services/js_i18n_strings.py:795
 msgid "Controller image saved"
 msgstr "תמונת הבקר נשמרה"
 
-#: services/js_i18n_strings.py:792
+#: services/js_i18n_strings.py:796
 msgid "Controller image uploaded"
 msgstr "תמונת הבקר הועלתה"
 
-#: services/js_i18n_strings.py:793
+#: services/js_i18n_strings.py:797
 #, python-brace-format
 msgid "Copied {copied} files; {unchanged} were already there; {skipped} skipped."
 msgstr "הועתקו {copied} קבצים; {unchanged} כבר היו שם; {skipped} דולגו."
 
-#: services/js_i18n_strings.py:794
+#: services/js_i18n_strings.py:798
 msgid "Core"
 msgstr "ליבה"
 
-#: services/js_i18n_strings.py:795
+#: services/js_i18n_strings.py:799
 msgid "Could not apply metadata."
 msgstr "לא ניתן היה להחיל את המטא-נתונים."
 
-#: services/js_i18n_strings.py:796
+#: services/js_i18n_strings.py:800
 msgid "Could not cancel it"
 msgstr "לא ניתן לבטל"
 
-#: services/js_i18n_strings.py:797
+#: services/js_i18n_strings.py:801
 msgid "Could not change the cheat list."
 msgstr "לא ניתן היה להחליף את רשימת הצ'יטים."
 
-#: services/js_i18n_strings.py:798
+#: services/js_i18n_strings.py:802
 msgid "Could not check for updates."
 msgstr "לא ניתן היה לבדוק אם יש עדכונים."
 
-#: services/js_i18n_strings.py:799
+#: services/js_i18n_strings.py:803
 msgid "Could not count the games."
 msgstr "לא ניתן היה לספור את המשחקים."
 
-#: services/js_i18n_strings.py:800
+#: services/js_i18n_strings.py:804
 msgid "Could not download the update."
 msgstr "לא ניתן להוריד את העדכון."
 
-#: services/js_i18n_strings.py:801
+#: services/js_i18n_strings.py:805
 #, python-brace-format
 msgid ""
 "Could not download the {system} core. Check the internet connection and "
 "try again."
 msgstr "לא ניתן היה להוריד את הליבה של {system}. בדוק את חיבור האינטרנט ונסה שוב."
 
-#: services/js_i18n_strings.py:802
+#: services/js_i18n_strings.py:806
 msgid "Could not link these versions."
 msgstr "לא ניתן לקשר גרסאות אלה."
 
-#: services/js_i18n_strings.py:803
+#: services/js_i18n_strings.py:807
 msgid "Could not load duplicates."
 msgstr "לא ניתן היה לטעון כפילויות."
 
-#: services/js_i18n_strings.py:804
+#: services/js_i18n_strings.py:808
 msgid "Could not load suggestions."
 msgstr "לא ניתן לטעון הצעות."
 
-#: services/js_i18n_strings.py:805
+#: services/js_i18n_strings.py:809
 #, python-brace-format
 msgid "Could not load the cheats: {error}"
 msgstr "לא ניתן היה לטעון את הצ'יטים: {error}"
 
-#: services/js_i18n_strings.py:806
+#: services/js_i18n_strings.py:810
 #, python-brace-format
 msgid "Could not load the emulator settings: {error}"
 msgstr "לא ניתן היה לטעון את הגדרות האמולטור: {error}"
 
-#: services/js_i18n_strings.py:807
+#: services/js_i18n_strings.py:811
 msgid "Could not load the games. Try again."
 msgstr "לא ניתן לטעון את המשחקים. נסו שוב."
 
-#: services/js_i18n_strings.py:808
+#: services/js_i18n_strings.py:812
 msgid "Could not load the list of games."
 msgstr "לא ניתן לטעון את רשימת המשחקים."
 
-#: services/js_i18n_strings.py:809
+#: services/js_i18n_strings.py:813
 msgid "Could not load the log files"
 msgstr "לא ניתן לטעון את קובצי היומן"
 
-#: services/js_i18n_strings.py:810
+#: services/js_i18n_strings.py:814
 msgid "Could not merge these entries."
 msgstr "לא ניתן היה למזג רשומות אלה."
 
-#: services/js_i18n_strings.py:811
+#: services/js_i18n_strings.py:815
 msgid "Could not open this manual. Use \"Open PDF in a new tab\" instead."
 msgstr ""
 "לא ניתן לפתוח את המדריך הזה. השתמשו במקום זאת ב\"פתיחת PDF בכרטיסייה "
 "חדשה\"."
 
-#: services/js_i18n_strings.py:812
+#: services/js_i18n_strings.py:816
 msgid "Could not pause or resume it"
 msgstr "לא ניתן להשהות או להמשיך"
 
-#: services/js_i18n_strings.py:813
+#: services/js_i18n_strings.py:817
 msgid "Could not read the run status."
 msgstr "לא ניתן היה לקרוא את מצב ההרצה."
 
-#: services/js_i18n_strings.py:814
+#: services/js_i18n_strings.py:818
 msgid "Could not reconnect to server. Please refresh manually."
 msgstr "לא ניתן להתחבר מחדש לשרת. רענן ידנית."
 
-#: services/js_i18n_strings.py:815
+#: services/js_i18n_strings.py:819
 msgid "Could not remove it from the queue"
 msgstr "לא ניתן להסיר אותה מהתור"
 
-#: services/js_i18n_strings.py:816
+#: services/js_i18n_strings.py:820
 msgid "Could not save that setting."
 msgstr "לא ניתן לשמור הגדרה זו."
 
-#: services/js_i18n_strings.py:817
+#: services/js_i18n_strings.py:821
 msgid "Could not save that."
 msgstr "לא ניתן לשמור."
 
-#: services/js_i18n_strings.py:818
+#: services/js_i18n_strings.py:822
 msgid "Could not save the cheats."
 msgstr "לא ניתן היה לשמור את הצ'יטים."
 
-#: services/js_i18n_strings.py:819
+#: services/js_i18n_strings.py:823
 msgid "Could not save the screen lines setting."
 msgstr "לא ניתן היה לשמור את הגדרת קווי המסך."
 
-#: services/js_i18n_strings.py:820
+#: services/js_i18n_strings.py:824
 msgid "Could not save the theme; it will reset on the next page."
 msgstr "לא ניתן לשמור את ערכת הנושא; היא תתאפס בדף הבא."
 
-#: services/js_i18n_strings.py:821
+#: services/js_i18n_strings.py:825
 msgid "Could not save your answer. Try again."
 msgstr "לא ניתן היה לשמור את תשובתך. נסה שוב."
 
-#: services/js_i18n_strings.py:822
+#: services/js_i18n_strings.py:826
 #, python-brace-format
 msgid "Could not select the games: {error}"
 msgstr "לא ניתן היה לבחור את המשחקים: {error}"
 
-#: services/js_i18n_strings.py:823
+#: services/js_i18n_strings.py:827
 msgid "Could not show this page of the manual."
 msgstr "לא ניתן להציג את העמוד הזה של המדריך."
 
-#: services/js_i18n_strings.py:824
+#: services/js_i18n_strings.py:828
 msgid "Could not start the run."
 msgstr "לא ניתן היה להתחיל את ההרצה."
 
-#: services/js_i18n_strings.py:825
+#: services/js_i18n_strings.py:829
 msgid "Could not start the scrape"
 msgstr "לא ניתן להתחיל את הגרידה"
 
-#: services/js_i18n_strings.py:826
+#: services/js_i18n_strings.py:830
 msgid "Could not stop the game"
 msgstr "לא ניתן לעצור את המשחק"
 
-#: services/js_i18n_strings.py:827
+#: services/js_i18n_strings.py:831
 msgid "Could not stop the run."
 msgstr "לא ניתן היה לעצור את ההרצה."
 
-#: services/js_i18n_strings.py:828
+#: services/js_i18n_strings.py:832
 msgid "Could not stop the running instance."
 msgstr "לא ניתן לעצור את המופע הפועל."
 
-#: services/js_i18n_strings.py:829
+#: services/js_i18n_strings.py:833
 msgid "Could not unlink this version."
 msgstr "לא ניתן לבטל את קישור גרסה זו."
 
-#: services/js_i18n_strings.py:830
+#: services/js_i18n_strings.py:834
 msgid "Could not write the summary."
 msgstr "לא ניתן לכתוב את הסיכום."
 
-#: services/js_i18n_strings.py:831
+#: services/js_i18n_strings.py:835
 #, python-brace-format
 msgid "Critic Score ({count} reviews)"
 msgstr "ציון מבקרים ({count} ביקורות)"
 
-#: services/js_i18n_strings.py:832
+#: services/js_i18n_strings.py:836
 msgid "Currently set"
 msgstr "מוגדר כעת"
 
-#: services/js_i18n_strings.py:833
+#: services/js_i18n_strings.py:837
 #, python-brace-format
 msgid "Default emulator for {system}"
 msgstr "אמולטור ברירת מחדל עבור {system}"
 
-#: services/js_i18n_strings.py:834 templates/settings.html:3688
+#: services/js_i18n_strings.py:838 templates/settings.html:3688
 msgid "Delete Log File"
 msgstr "מחק קובץ יומן"
 
-#: services/js_i18n_strings.py:835
+#: services/js_i18n_strings.py:839
 #, python-brace-format
 msgid "Detect failed: {error}"
 msgstr "הזיהוי נכשל: {error}"
 
-#: services/js_i18n_strings.py:836
+#: services/js_i18n_strings.py:840
 msgid "Detected path"
 msgstr "נתיב שזוהה"
 
-#: services/js_i18n_strings.py:837
+#: services/js_i18n_strings.py:841
 msgid "Detecting…"
 msgstr "מזהה…"
 
-#: services/js_i18n_strings.py:839 templates/_bulk_scrape_modal.html:72
-#: templates/_macros/library_controls.html:174 templates/psn_trophies.html:248
-#: templates/psn_trophies.html:308 templates/reports.html:547
+#: services/js_i18n_strings.py:843 templates/_bulk_scrape_modal.html:72
+#: templates/_macros/library_controls.html:174 templates/psn_trophies.html:217
+#: templates/psn_trophies.html:277 templates/reports.html:547
 msgid "Done"
 msgstr "בוצע"
 
-#: services/js_i18n_strings.py:840
+#: services/js_i18n_strings.py:844
 msgid "Done."
 msgstr "בוצע."
 
-#: services/js_i18n_strings.py:841 templates/logs.html:743
+#: services/js_i18n_strings.py:845 templates/logs.html:743
 #: templates/settings.html:3639
 msgid "Download"
 msgstr "הורד"
 
-#: services/js_i18n_strings.py:842
+#: services/js_i18n_strings.py:846
 msgid "Download again"
 msgstr "הורד שוב"
 
-#: services/js_i18n_strings.py:843
+#: services/js_i18n_strings.py:847
 msgid "Download the update first."
 msgstr "הורד תחילה את העדכון."
 
-#: services/js_i18n_strings.py:844
+#: services/js_i18n_strings.py:848
 #, python-brace-format
 msgid "Downloaded {date}, {n} files"
 msgstr "הורד ב-{date}, {n} קבצים"
 
-#: services/js_i18n_strings.py:845
+#: services/js_i18n_strings.py:849
 msgid "Downloading 3D box art…"
 msgstr "מוריד עטיפת קופסה בתלת-ממד…"
 
-#: services/js_i18n_strings.py:846
+#: services/js_i18n_strings.py:850
 msgid "Downloading box art…"
 msgstr "מוריד עטיפת קופסה…"
 
-#: services/js_i18n_strings.py:847
+#: services/js_i18n_strings.py:851
 msgid "Downloading fan art…"
 msgstr "מוריד אמנות מעריצים…"
 
-#: services/js_i18n_strings.py:848
+#: services/js_i18n_strings.py:852
 msgid "Downloading logo…"
 msgstr "מוריד לוגו…"
 
-#: services/js_i18n_strings.py:849
+#: services/js_i18n_strings.py:853
 msgid "Downloading manual…"
 msgstr "מוריד מדריך…"
 
-#: services/js_i18n_strings.py:850
+#: services/js_i18n_strings.py:854
 msgid "Downloading media…"
 msgstr "מוריד מדיה…"
 
-#: services/js_i18n_strings.py:851
+#: services/js_i18n_strings.py:855
 msgid "Downloading screenshots…"
 msgstr "מוריד צילומי מסך…"
 
-#: services/js_i18n_strings.py:852
+#: services/js_i18n_strings.py:856
 msgid "Downloading the back of the box…"
 msgstr "מוריד את גב האריזה…"
 
-#: services/js_i18n_strings.py:853
+#: services/js_i18n_strings.py:857
 #, python-brace-format
 msgid "Downloading the {system} core…"
 msgstr "מוריד את הליבה של {system}…"
 
-#: services/js_i18n_strings.py:854
+#: services/js_i18n_strings.py:858
 msgid "Downloading video…"
 msgstr "מוריד וידאו…"
 
-#: services/js_i18n_strings.py:855
+#: services/js_i18n_strings.py:859
 #, python-brace-format
 msgid "Downloading {core} ({done} of {total})… {percent}%"
 msgstr "מוריד את {core} ({done} מתוך {total})… {percent}%"
 
-#: services/js_i18n_strings.py:856
+#: services/js_i18n_strings.py:860
 #, python-brace-format
 msgid "Downloading {item}… {percent}%"
 msgstr "מוריד את {item}… {percent}%"
 
-#: services/js_i18n_strings.py:857
+#: services/js_i18n_strings.py:861
 #, python-brace-format
 msgid "Downloading {item}… {size}"
 msgstr "מוריד את {item}… {size}"
 
-#: services/js_i18n_strings.py:858
+#: services/js_i18n_strings.py:862
 msgid "DuckStation cheats"
 msgstr "צ'יטים של DuckStation"
 
-#: services/js_i18n_strings.py:859
+#: services/js_i18n_strings.py:863
 msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation מתעלם מצ'יטים במצב הארדקור."
 
-#: services/js_i18n_strings.py:860 templates/_settings_tabs/account.html:781
+#: services/js_i18n_strings.py:864 templates/_settings_tabs/account.html:781
 #: templates/base.html:998 templates/controllers.html:333
 #: templates/game_detail.html:140 templates/wishlist.html:621
 msgid "Edit"
 msgstr "ערוך"
 
-#: services/js_i18n_strings.py:861
+#: services/js_i18n_strings.py:865
 msgid "Edit game"
 msgstr "ערוך משחק"
 
-#: services/js_i18n_strings.py:862
+#: services/js_i18n_strings.py:866
 #, python-brace-format
 msgid "Edit: {title}"
 msgstr "עריכה: {title}"
 
-#: services/js_i18n_strings.py:863
+#: services/js_i18n_strings.py:867
 msgid "Emulator"
 msgstr "אמולטור"
 
-#: services/js_i18n_strings.py:864
+#: services/js_i18n_strings.py:868
 #, python-brace-format
 msgid "Enlarge {name}"
 msgstr "הגדל את {name}"
 
-#: services/js_i18n_strings.py:865
+#: services/js_i18n_strings.py:869
 msgid "Enter one folder path."
 msgstr "הזינו נתיב תיקייה אחד."
 
-#: services/js_i18n_strings.py:866
+#: services/js_i18n_strings.py:870
 msgid "Entries merged."
 msgstr "הרשומות מוזגו."
 
-#: services/js_i18n_strings.py:867 templates/archive_scanner.html:1139
+#: services/js_i18n_strings.py:871 templates/archive_scanner.html:1139
 #: templates/archive_scanner.html:1143 templates/archive_scanner.html:1389
 #: templates/archive_scanner.html:1392 templates/archive_scanner.html:1415
 #: templates/archive_scanner.html:1418 templates/archive_scanner.html:1467
@@ -3278,10 +3266,10 @@ msgstr "הרשומות מוזגו."
 #: templates/controllers.html:1289 templates/dashboard.html:1315
 #: templates/duplicate_finder.html:602 templates/duplicate_finder.html:605
 #: templates/game_detail.html:4191 templates/game_detail.html:4195
-#: templates/local_trophy_detail.html:368
-#: templates/local_trophy_detail.html:449
-#: templates/local_trophy_detail.html:466
-#: templates/local_trophy_detail.html:479
+#: templates/local_trophy_detail.html:345
+#: templates/local_trophy_detail.html:426
+#: templates/local_trophy_detail.html:443
+#: templates/local_trophy_detail.html:456
 #: templates/multi_disc_organizer.html:261
 #: templates/multi_disc_organizer.html:264
 #: templates/multi_disc_organizer.html:337
@@ -3300,205 +3288,209 @@ msgstr "הרשומות מוזגו."
 msgid "Error"
 msgstr "שגיאה"
 
-#: services/js_i18n_strings.py:868 templates/game_detail.html:4756
+#: services/js_i18n_strings.py:872 templates/game_detail.html:4756
 msgid "Error clearing HLTB data"
 msgstr "שגיאה בניקוי נתוני HLTB"
 
-#: services/js_i18n_strings.py:869
+#: services/js_i18n_strings.py:873
 msgid "Error connecting to HowLongToBeat"
 msgstr "שגיאה בהתחברות ל-HowLongToBeat"
 
-#: services/js_i18n_strings.py:870
+#: services/js_i18n_strings.py:874
 msgid "Error deleting log file"
 msgstr "שגיאה במחיקת קובץ היומן"
 
-#: services/js_i18n_strings.py:871
+#: services/js_i18n_strings.py:875
 msgid "Error loading file"
 msgstr "שגיאה בטעינת הקובץ"
 
-#: services/js_i18n_strings.py:872
+#: services/js_i18n_strings.py:876
 msgid "Error loading log file"
 msgstr "שגיאה בטעינת קובץ היומן"
 
-#: services/js_i18n_strings.py:873 templates/game_detail.html:4676
+#: services/js_i18n_strings.py:877 templates/game_detail.html:4676
 #: templates/hltb_review.html:207
 msgid "Error looking up HLTB"
 msgstr "שגיאה בחיפוש HLTB"
 
-#: services/js_i18n_strings.py:874
+#: services/js_i18n_strings.py:878
 #, python-brace-format
 msgid "Error refreshing RetroAchievements: {error}"
 msgstr "שגיאה ברענון RetroAchievements: {error}"
 
-#: services/js_i18n_strings.py:875 templates/game_detail.html:4721
+#: services/js_i18n_strings.py:879 templates/game_detail.html:4721
 msgid "Error saving HLTB data"
 msgstr "שגיאה בשמירת נתוני HLTB"
 
-#: services/js_i18n_strings.py:876
+#: services/js_i18n_strings.py:880
 #, python-brace-format
 msgid "Error saving game: {error}"
 msgstr "שגיאה בשמירת המשחק: {error}"
 
-#: services/js_i18n_strings.py:877
+#: services/js_i18n_strings.py:881
 #, python-brace-format
 msgid "Error scanning library: {error}"
 msgstr "שגיאה בסריקת הספרייה: {error}"
 
-#: services/js_i18n_strings.py:878
+#: services/js_i18n_strings.py:882
 msgid "Error updating completion status"
 msgstr "שגיאה בעדכון סטטוס ההשלמה"
 
-#: services/js_i18n_strings.py:879
+#: services/js_i18n_strings.py:883
 msgid "Error updating status"
 msgstr "שגיאה בעדכון הסטטוס"
 
-#: services/js_i18n_strings.py:880
+#: services/js_i18n_strings.py:884
 msgid "Every field is already filled"
 msgstr "כל השדות כבר מלאים"
 
-#: services/js_i18n_strings.py:881 templates/_modals/edit_modal.html:234
+#: services/js_i18n_strings.py:885 templates/_modals/edit_modal.html:234
 #: templates/base.html:1274 templates/game_detail.html:3872
 #: templates/game_detail.html:3885
 msgid "Exclusive"
 msgstr "בלעדי"
 
-#: services/js_i18n_strings.py:882 templates/archive_scanner.html:783
+#: services/js_i18n_strings.py:886 templates/archive_scanner.html:783
 #: templates/chd_converter.html:232 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:472
 msgid "Failed"
 msgstr "נכשלו"
 
-#: services/js_i18n_strings.py:883
+#: services/js_i18n_strings.py:887
 #, python-brace-format
 msgid "Failed ({count})"
 msgstr "נכשלו: {count}"
 
-#: services/js_i18n_strings.py:884
+#: services/js_i18n_strings.py:888
 msgid "Failed to apply bulk edit. Check console for details."
 msgstr "החלת העריכה ההמונית נכשלה. בדוק את המסוף לפרטים."
 
-#: services/js_i18n_strings.py:885
+#: services/js_i18n_strings.py:889
 msgid "Failed to apply normalization"
 msgstr "החלת הנורמליזציה נכשלה"
 
-#: services/js_i18n_strings.py:886
+#: services/js_i18n_strings.py:890
 msgid "Failed to clean missing ROMs"
 msgstr "ניקוי קובצי ה-ROM החסרים נכשל"
 
-#: services/js_i18n_strings.py:887
+#: services/js_i18n_strings.py:891
 msgid "Failed to clear CLZ imports"
 msgstr "ניקוי ייבוא CLZ נכשל"
 
-#: services/js_i18n_strings.py:888
+#: services/js_i18n_strings.py:892
 #, python-brace-format
 msgid "Failed to clear HLTB: {error}"
 msgstr "ניקוי HLTB נכשל: {error}"
 
-#: services/js_i18n_strings.py:889
+#: services/js_i18n_strings.py:893
 msgid "Failed to clear RA data"
 msgstr "ניקוי נתוני RA נכשל"
 
-#: services/js_i18n_strings.py:890 templates/screenshot_dedup.html:654
+#: services/js_i18n_strings.py:894 templates/screenshot_dedup.html:654
 msgid "Failed to delete"
 msgstr "המחיקה נכשלה"
 
-#: services/js_i18n_strings.py:891
+#: services/js_i18n_strings.py:895
 msgid "Failed to fetch controller image"
 msgstr "אחזור תמונת הבקר נכשל"
 
-#: services/js_i18n_strings.py:892
+#: services/js_i18n_strings.py:896
 msgid "Failed to fetch image"
 msgstr "אחזור התמונה נכשל"
 
-#: services/js_i18n_strings.py:893
+#: services/js_i18n_strings.py:897
 msgid "Failed to load game"
 msgstr "טעינת המשחק נכשלה"
 
-#: services/js_i18n_strings.py:894
+#: services/js_i18n_strings.py:898
 msgid "Failed to load normalization data"
 msgstr "טעינת נתוני הנורמליזציה נכשלה"
 
-#: services/js_i18n_strings.py:895
+#: services/js_i18n_strings.py:899
 #, python-brace-format
 msgid "Failed to save HLTB: {error}"
 msgstr "שמירת HLTB נכשלה: {error}"
 
-#: services/js_i18n_strings.py:897 templates/settings.html:1349
+#: services/js_i18n_strings.py:901 templates/settings.html:1349
 #: templates/settings.html:1395 templates/settings.html:1604
 #: templates/settings.html:1658 templates/settings.html:2078
 #, python-brace-format
 msgid "Failed to save: {error}"
 msgstr "השמירה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:898
+#: services/js_i18n_strings.py:902
 msgid "Failed to start RetroAchievements refresh"
 msgstr "הפעלת רענון RetroAchievements נכשלה"
 
-#: services/js_i18n_strings.py:899
+#: services/js_i18n_strings.py:903
 msgid "Failed to start generation"
 msgstr "הפעלת היצירה נכשלה"
 
-#: services/js_i18n_strings.py:900
+#: services/js_i18n_strings.py:904
+msgid "Failed to start sync"
+msgstr "התחלת הסנכרון נכשלה"
+
+#: services/js_i18n_strings.py:905
 #, python-brace-format
 msgid "Failed to update completion status: {error}"
 msgstr "עדכון סטטוס ההשלמה נכשל: {error}"
 
-#: services/js_i18n_strings.py:901
+#: services/js_i18n_strings.py:906
 #, python-brace-format
 msgid "Failed to update status: {error}"
 msgstr "עדכון הסטטוס נכשל: {error}"
 
-#: services/js_i18n_strings.py:902 templates/settings.html:1827
+#: services/js_i18n_strings.py:907 templates/settings.html:1827
 #: templates/settings.html:1875 templates/settings.html:1939
 #, python-brace-format
 msgid "Failed: {error}"
 msgstr "נכשל: {error}"
 
-#: services/js_i18n_strings.py:903
+#: services/js_i18n_strings.py:908
 msgid "Fetch All Controller Images"
 msgstr "אחזר את כל תמונות הבקרים"
 
-#: services/js_i18n_strings.py:904
+#: services/js_i18n_strings.py:909
 #, python-brace-format
 msgid "Fetching from {source}…"
 msgstr "מאחזר מ-{source}…"
 
-#: services/js_i18n_strings.py:905
+#: services/js_i18n_strings.py:910
 #, python-brace-format
 msgid "Fetching images: {done} of {total}"
 msgstr "מוריד תמונות: {done} מתוך {total}"
 
-#: services/js_i18n_strings.py:906 templates/game_detail.html:4019
+#: services/js_i18n_strings.py:911 templates/game_detail.html:4019
 #, python-brace-format
 msgid "Fields the AI filled ({count}): {fields}"
 msgstr "שדות שמילוי AI השלים ({count}): {fields}"
 
-#: services/js_i18n_strings.py:907 templates/ai_fill_bulk.html:96
+#: services/js_i18n_strings.py:912 templates/ai_fill_bulk.html:96
 #: templates/ai_fill_bulk.html:101
 msgid "Fill with AI"
 msgstr "מילוי עם AI"
 
-#: services/js_i18n_strings.py:908
+#: services/js_i18n_strings.py:913
 #, python-brace-format
 msgid "Fill {count} games with AI? Your AI provider charges for each game."
 msgstr "למלא {count} משחקים עם AI? ספק ה-AI שלכם גובה תשלום על כל משחק."
 
-#: services/js_i18n_strings.py:909
+#: services/js_i18n_strings.py:914
 #, python-brace-format
 msgid "Filling game {current} of {total}: {title}. Filled so far: {filled}."
 msgstr "ממלא משחק {current} מתוך {total}: {title}. מולאו עד כה: {filled}."
 
-#: services/js_i18n_strings.py:910
+#: services/js_i18n_strings.py:915
 #, python-brace-format
 msgid "Filter by {field}: {value}"
 msgstr "סנן לפי {field}: {value}"
 
-#: services/js_i18n_strings.py:911
+#: services/js_i18n_strings.py:916
 msgid "FinalBurn Neo arcade cheats"
 msgstr "צ'יטים של FinalBurn Neo לארקייד"
 
-#: services/js_i18n_strings.py:912
+#: services/js_i18n_strings.py:917
 msgid ""
 "FinalBurn Neo turns every cheat off each time the game starts. To switch "
 "one on while you play, press F1 (or the PS or Xbox button on most "
@@ -3508,45 +3500,45 @@ msgstr ""
 "תוך כדי משחק, לחצו F1 (או על כפתור PS או Xbox ברוב הבקרים) לתפריט של "
 "RetroArch, ואז בחרו Core Options, ואז Cheat."
 
-#: services/js_i18n_strings.py:913 templates/_macros/ra_tools.html:16
+#: services/js_i18n_strings.py:918 templates/_macros/ra_tools.html:16
 msgid "Find Games with Achievements"
 msgstr "מצא משחקים עם הישגים"
 
-#: services/js_i18n_strings.py:914
+#: services/js_i18n_strings.py:919
 msgid "Focus search box"
 msgstr "מקד את תיבת החיפוש"
 
-#: services/js_i18n_strings.py:915
+#: services/js_i18n_strings.py:920
 msgid "Found, but there was nothing new to add"
 msgstr "נמצא, אבל לא היה מה להוסיף"
 
-#: services/js_i18n_strings.py:916 templates/logs.html:752
+#: services/js_i18n_strings.py:921 templates/logs.html:752
 msgid "From"
 msgstr "מ-"
 
-#: services/js_i18n_strings.py:917
+#: services/js_i18n_strings.py:922
 msgid "From the system setting"
 msgstr "מהגדרת המערכת"
 
-#: services/js_i18n_strings.py:918
+#: services/js_i18n_strings.py:923
 msgid "Fullscreen"
 msgstr "מסך מלא"
 
-#: services/js_i18n_strings.py:919
+#: services/js_i18n_strings.py:924
 msgid "Game Page"
 msgstr "דף המשחק"
 
-#: services/js_i18n_strings.py:920
+#: services/js_i18n_strings.py:925
 msgid "Game details updated successfully."
 msgstr "פרטי המשחק עודכנו בהצלחה."
 
-#: services/js_i18n_strings.py:921
+#: services/js_i18n_strings.py:926
 #, python-brace-format
 msgid "Game {id}"
 msgstr "משחק {id}"
 
-#: services/js_i18n_strings.py:922 templates/_settings_tabs/data.html:131
-#: templates/achievements_system.html:103 templates/analytics.html:626
+#: services/js_i18n_strings.py:927 templates/_settings_tabs/data.html:131
+#: templates/achievements_system.html:104 templates/analytics.html:626
 #: templates/analytics.html:1727 templates/analytics.html:1768
 #: templates/analytics.html:2090 templates/analytics.html:2265
 #: templates/analytics.html:2302 templates/analytics.html:2339
@@ -3555,229 +3547,229 @@ msgstr "משחק {id}"
 msgid "Games"
 msgstr "משחקים"
 
-#: services/js_i18n_strings.py:923
+#: services/js_i18n_strings.py:928
 msgid "Games the bulk scrape failed or skipped"
 msgstr "משחקים שהגירוד ההמוני נכשל בהם או דילג עליהם"
 
-#: services/js_i18n_strings.py:924
+#: services/js_i18n_strings.py:929
 #, python-brace-format
 msgid "Games to fill: {count}."
 msgstr "משחקים למילוי: {count}."
 
-#: services/js_i18n_strings.py:925
+#: services/js_i18n_strings.py:930
 msgid "Games with this name"
 msgstr "משחקים בשם הזה"
 
-#: services/js_i18n_strings.py:926
+#: services/js_i18n_strings.py:931
 msgid "Generate All Museum Content"
 msgstr "צור את כל תוכן המוזיאון"
 
-#: services/js_i18n_strings.py:927 templates/museum/_parts/edit_buttons.html:4
+#: services/js_i18n_strings.py:932 templates/museum/_parts/edit_buttons.html:4
 msgid "Generate Content"
 msgstr "צור תוכן"
 
-#: services/js_i18n_strings.py:928 templates/museum/_parts/browse_head.html:25
+#: services/js_i18n_strings.py:933 templates/museum/_parts/browse_head.html:25
 msgid "Generating content..."
 msgstr "יוצר תוכן..."
 
-#: services/js_i18n_strings.py:929
+#: services/js_i18n_strings.py:934
 msgid "Generating..."
 msgstr "יוצר..."
 
-#: services/js_i18n_strings.py:930
+#: services/js_i18n_strings.py:935
 msgid "Generation cancelled"
 msgstr "היצירה בוטלה"
 
-#: services/js_i18n_strings.py:931
+#: services/js_i18n_strings.py:936
 #, python-brace-format
 msgid ""
 "Generation complete: {generated} generated, {skipped} skipped, {failed} "
 "failed"
 msgstr "היצירה הושלמה: {generated} נוצרו, {skipped} דולגו, {failed} נכשלו"
 
-#: services/js_i18n_strings.py:932
+#: services/js_i18n_strings.py:937
 msgid "Generation failed"
 msgstr "היצירה נכשלה"
 
-#: services/js_i18n_strings.py:933
+#: services/js_i18n_strings.py:938
 msgid "Generation request failed"
 msgstr "בקשת היצירה נכשלה"
 
-#: services/js_i18n_strings.py:935
+#: services/js_i18n_strings.py:940
 msgid "Get cheats in Settings > Emulators"
 msgstr "קבל צ'יטים בהגדרות > אמולטורים"
 
-#: services/js_i18n_strings.py:936
+#: services/js_i18n_strings.py:941
 msgid "Go to Analytics"
 msgstr "עבור לניתוח נתונים"
 
-#: services/js_i18n_strings.py:937
+#: services/js_i18n_strings.py:942
 msgid "Go to Changelog"
 msgstr "עבור ליומן שינויים"
 
-#: services/js_i18n_strings.py:938
+#: services/js_i18n_strings.py:943
 msgid "Go to Dashboard"
 msgstr "עבור ללוח הבקרה"
 
-#: services/js_i18n_strings.py:939
+#: services/js_i18n_strings.py:944
 msgid "Go to Help"
 msgstr "עבור לעזרה"
 
-#: services/js_i18n_strings.py:940
+#: services/js_i18n_strings.py:945
 msgid "Go to Library"
 msgstr "עבור לספרייה"
 
-#: services/js_i18n_strings.py:941
+#: services/js_i18n_strings.py:946
 msgid "Go to Settings"
 msgstr "עבור להגדרות"
 
-#: services/js_i18n_strings.py:942
+#: services/js_i18n_strings.py:947
 msgid "Go to Systems"
 msgstr "עבור למערכות"
 
-#: services/js_i18n_strings.py:943 templates/game_detail.html:4751
+#: services/js_i18n_strings.py:948 templates/game_detail.html:4751
 msgid "HLTB data cleared"
 msgstr "נתוני ה-HLTB נוקו"
 
-#: services/js_i18n_strings.py:944 templates/game_detail.html:4715
+#: services/js_i18n_strings.py:949 templates/game_detail.html:4715
 msgid "HLTB data saved"
 msgstr "נתוני ה-HLTB נשמרו"
 
-#: services/js_i18n_strings.py:945 templates/game_detail.html:4737
+#: services/js_i18n_strings.py:950 templates/game_detail.html:4737
 msgid "HLTB lookup cancelled"
 msgstr "חיפוש ה-HLTB בוטל"
 
-#: services/js_i18n_strings.py:946
+#: services/js_i18n_strings.py:951
 msgid "Handheld LCD"
 msgstr "מסך LCD של מכשיר כף יד"
 
-#: services/js_i18n_strings.py:947
+#: services/js_i18n_strings.py:952
 msgid "Has 1 bonus disc"
 msgstr "כולל דיסק בונוס אחד"
 
-#: services/js_i18n_strings.py:948 templates/_macros/library_controls.html:98
+#: services/js_i18n_strings.py:953 templates/_macros/library_controls.html:98
 msgid "Has Achievements"
 msgstr "יש הישגים"
 
-#: services/js_i18n_strings.py:949
+#: services/js_i18n_strings.py:954
 msgid "Has RetroAchievements"
 msgstr "כולל RetroAchievements"
 
-#: services/js_i18n_strings.py:950
+#: services/js_i18n_strings.py:955
 #, python-brace-format
 msgid "Has {count} bonus discs"
 msgstr "כולל {count} דיסקי בונוס"
 
-#: services/js_i18n_strings.py:951 templates/logs.html:728
+#: services/js_i18n_strings.py:956 templates/logs.html:728
 msgid "Image Resize"
 msgstr "שינוי גודל תמונה"
 
-#: services/js_i18n_strings.py:952
+#: services/js_i18n_strings.py:957
 msgid "Image fetch cancelled."
 msgstr "הורדת התמונות בוטלה."
 
-#: services/js_i18n_strings.py:953
+#: services/js_i18n_strings.py:958
 msgid "Image must be under 10MB"
 msgstr "התמונה חייבת להיות מתחת ל-10MB"
 
-#: services/js_i18n_strings.py:954
+#: services/js_i18n_strings.py:959
 msgid "Importing…"
 msgstr "מייבא…"
 
-#: services/js_i18n_strings.py:955 templates/_bulk_edit_modal.html:39
-#: templates/achievements_system.html:135
-#: templates/achievements_system.html:204 templates/analytics.html:1807
+#: services/js_i18n_strings.py:960 templates/_bulk_edit_modal.html:39
+#: templates/achievements_system.html:136
+#: templates/achievements_system.html:205 templates/analytics.html:1807
 #: templates/base.html:1040 templates/dashboard.html:362
 #: templates/dashboard.html:502 templates/game_detail.html:312
-#: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
+#: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
 msgid "In Progress"
 msgstr "בתהליך"
 
-#: services/js_i18n_strings.py:956
+#: services/js_i18n_strings.py:961
 msgid "Initializing bulk scrape..."
 msgstr "מאתחל גירוד המוני..."
 
-#: services/js_i18n_strings.py:957 templates/_bulk_scrape_modal.html:24
+#: services/js_i18n_strings.py:962 templates/_bulk_scrape_modal.html:24
 #: templates/archive_scanner.html:1107 templates/duplicate_finder.html:244
 #: templates/screenshot_dedup.html:286
 msgid "Initializing..."
 msgstr "מאתחל..."
 
-#: services/js_i18n_strings.py:958
+#: services/js_i18n_strings.py:963
 msgid "Input lag reduction"
 msgstr "הפחתת השהיית קלט"
 
-#: services/js_i18n_strings.py:959
+#: services/js_i18n_strings.py:964
 msgid "Install update"
 msgstr "התקן עדכון"
 
-#: services/js_i18n_strings.py:960
+#: services/js_i18n_strings.py:965
 #, python-brace-format
 msgid "Installed {n} cores."
 msgstr "הותקנו {n} ליבות."
 
-#: services/js_i18n_strings.py:961
+#: services/js_i18n_strings.py:966
 #, python-brace-format
 msgid "Installed {n} cores. Failed: {failed}"
 msgstr "הותקנו {n} ליבות. נכשלו: {failed}"
 
-#: services/js_i18n_strings.py:962
+#: services/js_i18n_strings.py:967
 msgid "Installing the update and restarting RetroDB…"
 msgstr "מתקין את העדכון ומפעיל מחדש את RetroDB…"
 
-#: services/js_i18n_strings.py:963
+#: services/js_i18n_strings.py:968
 msgid "Integer scaling"
 msgstr "שינוי קנה מידה בכפולות שלמות"
 
-#: services/js_i18n_strings.py:964
+#: services/js_i18n_strings.py:969
 msgid "Its last scrape found nothing new; asked again after 30 days"
 msgstr "הגירוד האחרון שלו לא מצא דבר חדש; נשאל שוב אחרי 30 יום"
 
-#: services/js_i18n_strings.py:965
+#: services/js_i18n_strings.py:970
 msgid "Just now"
 msgstr "הרגע"
 
-#: services/js_i18n_strings.py:966
+#: services/js_i18n_strings.py:971
 msgid "Just synced"
 msgstr "סונכרן זה עתה"
 
-#: services/js_i18n_strings.py:967
+#: services/js_i18n_strings.py:972
 msgid "Keyboard Shortcuts"
 msgstr "קיצורי מקלדת"
 
-#: services/js_i18n_strings.py:968
+#: services/js_i18n_strings.py:973
 msgid "Kill"
 msgstr "סיים תהליך"
 
-#: services/js_i18n_strings.py:969
+#: services/js_i18n_strings.py:974
 #, python-brace-format
 msgid "Kill {game}"
 msgstr "סיים את {game}"
 
-#: services/js_i18n_strings.py:970
+#: services/js_i18n_strings.py:975
 #, python-brace-format
 msgid "Launch failed: {error}"
 msgstr "ההפעלה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:971
+#: services/js_i18n_strings.py:976
 #, python-brace-format
 msgid "Launched (pid {pid})"
 msgstr "הופעל (pid {pid})"
 
-#: services/js_i18n_strings.py:972
+#: services/js_i18n_strings.py:977
 msgid "Launched (replaced previous instance)"
 msgstr "הופעל (המופע הקודם הוחלף)"
 
-#: services/js_i18n_strings.py:973
+#: services/js_i18n_strings.py:978
 msgid "Launching…"
 msgstr "מפעיל…"
 
-#: services/js_i18n_strings.py:974
+#: services/js_i18n_strings.py:979
 #, python-brace-format
 msgid "Library scan complete! Found {n} new games."
 msgstr "סריקת הספרייה הושלמה! נמצאו {n} משחקים חדשים."
 
-#: services/js_i18n_strings.py:975
+#: services/js_i18n_strings.py:980
 #, python-brace-format
 msgid ""
 "Library scan found {n} new games, but could not finish: {folders}. See "
@@ -3786,90 +3778,80 @@ msgstr ""
 "סריקת הספרייה מצאה {n} משחקים חדשים, אך לא הצליחה להסתיים: {folders}. ראה"
 " את היומן לסיבה."
 
-#: services/js_i18n_strings.py:976 templates/settings.html:1723
+#: services/js_i18n_strings.py:981 templates/settings.html:1723
 msgid "Link"
 msgstr "קשר"
 
-#: services/js_i18n_strings.py:977
+#: services/js_i18n_strings.py:982
 msgid "Link ticked games"
 msgstr "קשר משחקים מסומנים"
 
-#: services/js_i18n_strings.py:978
+#: services/js_i18n_strings.py:983
 msgid "Loading log file..."
 msgstr "טוען קובץ יומן..."
 
-#: services/js_i18n_strings.py:979
+#: services/js_i18n_strings.py:984
 msgid "Loading the manual…"
 msgstr "טוען את המדריך…"
 
-#: services/js_i18n_strings.py:980 templates/_settings_tabs/library.html:248
+#: services/js_i18n_strings.py:985 templates/_settings_tabs/library.html:248
 #: templates/settings_emulators.html:207 templates/settings_emulators.html:225
 msgid "Loading…"
 msgstr "טוען…"
 
-#: services/js_i18n_strings.py:981
+#: services/js_i18n_strings.py:986
 msgid "Log file deleted"
 msgstr "קובץ היומן נמחק"
 
-#: services/js_i18n_strings.py:982
+#: services/js_i18n_strings.py:987
 msgid "Looking for duplicates…"
 msgstr "מחפש כפילויות…"
 
-#: services/js_i18n_strings.py:983
+#: services/js_i18n_strings.py:988
 msgid "Looking for versions…"
 msgstr "מחפש גרסאות…"
 
-#: services/js_i18n_strings.py:984
+#: services/js_i18n_strings.py:989
 msgid "Lost contact with RetroDB. Reload the page to see the generation progress."
 msgstr "הקשר עם RetroDB אבד. טען מחדש את הדף כדי לראות את התקדמות היצירה."
 
-#: services/js_i18n_strings.py:985
+#: services/js_i18n_strings.py:990
 msgid "Lost contact with the sync. Check the sync status and try again."
 msgstr "הקשר עם הסנכרון אבד. בדוק את מצב הסנכרון ונסה שוב."
 
-#: services/js_i18n_strings.py:986
+#: services/js_i18n_strings.py:991
 msgid "Lost touch with the image fetch. Reload the page to see how it went."
 msgstr "הקשר עם הורדת התמונות אבד. טען מחדש את הדף כדי לראות איך זה הסתיים."
 
-#: services/js_i18n_strings.py:987 templates/achievement_game.html:176
-#: templates/achievement_game.html:205 templates/achievement_game.html:215
-#: templates/base.html:1075 templates/game_detail.html:635
-#: templates/game_detail.html:665 templates/game_detail.html:675
-#: templates/local_trophy_detail.html:176 templates/psn_trophy_detail.html:175
-#: templates/psn_trophy_detail.html:209
-#: templates/steam_achievement_game.html:137
-#: templates/steam_achievement_game.html:160
-#: templates/xbox_achievement_game.html:130
-#: templates/xbox_achievement_game.html:153
+#: services/js_i18n_strings.py:992 templates/_macros/game_page.html:63
+#: templates/_macros/game_page.html:110 templates/base.html:1075
+#: templates/game_detail.html:635 templates/game_detail.html:665
+#: templates/game_detail.html:675 templates/local_trophy_detail.html:150
+#: templates/local_trophy_detail.html:369 templates/psn_trophy_detail.html:187
 msgid "Main + Extras"
 msgstr "עלילה ראשית + תוספות"
 
-#: services/js_i18n_strings.py:988 templates/achievement_game.html:172
-#: templates/achievement_game.html:205 templates/achievement_game.html:211
-#: templates/base.html:1071 templates/game_detail.html:631
-#: templates/game_detail.html:665 templates/game_detail.html:671
-#: templates/local_trophy_detail.html:176 templates/psn_trophy_detail.html:171
-#: templates/psn_trophy_detail.html:205
-#: templates/steam_achievement_game.html:136
-#: templates/steam_achievement_game.html:160
-#: templates/xbox_achievement_game.html:129
-#: templates/xbox_achievement_game.html:153
+#: services/js_i18n_strings.py:993 templates/_macros/game_page.html:59
+#: templates/_macros/game_page.html:110 templates/base.html:1071
+#: templates/game_detail.html:631 templates/game_detail.html:665
+#: templates/game_detail.html:671 templates/local_trophy_detail.html:150
+#: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:183
 msgid "Main Story"
 msgstr "עלילה ראשית"
 
-#: services/js_i18n_strings.py:989
+#: services/js_i18n_strings.py:994
 msgid "Marked as not duplicates."
 msgstr "סומן כלא כפילויות."
 
-#: services/js_i18n_strings.py:990
+#: services/js_i18n_strings.py:995
 msgid "Marked as not versions."
 msgstr "סומן כלא גרסאות."
 
-#: services/js_i18n_strings.py:991 templates/game_detail.html:4670
+#: services/js_i18n_strings.py:996 templates/game_detail.html:4670
 msgid "Match found - please confirm to save"
 msgstr "נמצאה התאמה - אשר כדי לשמור"
 
-#: services/js_i18n_strings.py:992 templates/game_detail.html:4603
+#: services/js_i18n_strings.py:997 templates/game_detail.html:4603
 msgid ""
 "Matched using this alternate/regional title — confirm it refers to the "
 "same game before saving."
@@ -3877,7 +3859,7 @@ msgstr ""
 "הותאם באמצעות כותרת חלופית/אזורית זו — ודא שהיא מתייחסת לאותו משחק לפני "
 "השמירה."
 
-#: services/js_i18n_strings.py:993
+#: services/js_i18n_strings.py:998
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — HLTB shows it as \"{match}\". "
@@ -3886,470 +3868,470 @@ msgstr ""
 "הותאם באמצעות כותרת חלופית \"{term}\" — HLTB מציג אותה כ-\"{match}\". אשר"
 " לפני השמירה."
 
-#: services/js_i18n_strings.py:994 templates/museum/encyclopedia_system.html:57
+#: services/js_i18n_strings.py:999 templates/museum/encyclopedia_system.html:57
 msgid "Memory"
 msgstr "זיכרון"
 
-#: services/js_i18n_strings.py:995
+#: services/js_i18n_strings.py:1000
 msgid "Merge"
 msgstr "מזג"
 
-#: services/js_i18n_strings.py:996
+#: services/js_i18n_strings.py:1001
 msgid "Merge entries"
 msgstr "מזג רשומות"
 
-#: services/js_i18n_strings.py:997
+#: services/js_i18n_strings.py:1002
 #, python-brace-format
 msgid ""
 "Merge into \"{title}\" and remove the other entries? This cannot be "
 "undone."
 msgstr "למזג אל \"{title}\" ולהסיר את שאר הרשומות? אי אפשר לבטל פעולה זו."
 
-#: services/js_i18n_strings.py:998
+#: services/js_i18n_strings.py:1003
 msgid "Merge into the ticked entry"
 msgstr "מזג לרשומה המסומנת"
 
-#: services/js_i18n_strings.py:999
+#: services/js_i18n_strings.py:1004
 msgid "Missing box art"
 msgstr "עטיפת קופסה חסרה"
 
-#: services/js_i18n_strings.py:1000
+#: services/js_i18n_strings.py:1005
 #, python-brace-format
 msgid "Missing: {files}"
 msgstr "חסר: {files}"
 
-#: services/js_i18n_strings.py:1001 templates/base.html:849
+#: services/js_i18n_strings.py:1006 templates/base.html:849
 #: templates/base.html:869
 msgid "Multi-System"
 msgstr "רב-מערכתי"
 
-#: services/js_i18n_strings.py:1002 templates/game_detail.html:3872
+#: services/js_i18n_strings.py:1007 templates/game_detail.html:3872
 #: templates/game_detail.html:3889
 msgid "Multi-platform"
 msgstr "רב-פלטפורמות"
 
-#: services/js_i18n_strings.py:1003
+#: services/js_i18n_strings.py:1008
 msgid "Museum generation started"
 msgstr "יצירת המוזיאון החלה"
 
-#: services/js_i18n_strings.py:1004
+#: services/js_i18n_strings.py:1009
 msgid "NOT"
 msgstr "לא"
 
-#: services/js_i18n_strings.py:1005
+#: services/js_i18n_strings.py:1010
 msgid "Name to keep"
 msgstr "השם שיישמר"
 
-#: services/js_i18n_strings.py:1006
+#: services/js_i18n_strings.py:1011
 #, python-brace-format
 msgid "Names merged: {games} games updated"
 msgstr "השמות מוזגו: {games} משחקים עודכנו"
 
-#: services/js_i18n_strings.py:1007
+#: services/js_i18n_strings.py:1012
 #, python-brace-format
 msgid "Naming game {current} of {total}."
 msgstr "נותנים שם למשחק {current} מתוך {total}."
 
-#: services/js_i18n_strings.py:1008
+#: services/js_i18n_strings.py:1013
 msgid "Navigation"
 msgstr "ניווט"
 
-#: services/js_i18n_strings.py:1009 templates/psn_trophy_detail.html:960
-#: templates/psn_trophy_detail.html:980 templates/settings.html:2990
+#: services/js_i18n_strings.py:1014 templates/psn_trophy_detail.html:766
+#: templates/psn_trophy_detail.html:786 templates/settings.html:2990
 #: templates/settings.html:3048 templates/settings.html:3124
 #: templates/settings.html:3181 templates/settings.html:3257
 #: templates/settings.html:3308 templates/settings.html:3352
 msgid "Network error"
 msgstr "שגיאת רשת"
 
-#: services/js_i18n_strings.py:1010
+#: services/js_i18n_strings.py:1015
 msgid "Network error starting bulk scrape"
 msgstr "שגיאת רשת בהפעלת הגירוד ההמוני"
 
-#: services/js_i18n_strings.py:1011
+#: services/js_i18n_strings.py:1016
 msgid "Next disk"
 msgstr "הדיסק הבא"
 
-#: services/js_i18n_strings.py:1012
+#: services/js_i18n_strings.py:1017
 msgid "Next disk failed"
 msgstr "החלפת הדיסק נכשלה"
 
-#: services/js_i18n_strings.py:1013
+#: services/js_i18n_strings.py:1018
 #, python-brace-format
 msgid "Next disk: {game}"
 msgstr "הדיסק הבא: {game}"
 
-#: services/js_i18n_strings.py:1014
+#: services/js_i18n_strings.py:1019
 msgid "Next game"
 msgstr "המשחק הבא"
 
-#: services/js_i18n_strings.py:1015 templates/_bulk_edit_modal.html:134
+#: services/js_i18n_strings.py:1020 templates/_bulk_edit_modal.html:134
 #: templates/_modals/edit_modal.html:154 templates/compare_games.html:113
 #: templates/compare_games.html:126 templates/game_detail.html:323
 #: templates/game_detail.html:794 templates/game_detail.html:862
 msgid "No"
 msgstr "לא"
 
-#: services/js_i18n_strings.py:1016
+#: services/js_i18n_strings.py:1021
 msgid "No (already set)"
 msgstr "לא (כבר מוגדר)"
 
-#: services/js_i18n_strings.py:1017
+#: services/js_i18n_strings.py:1022
 msgid "No CLZ Import games found"
 msgstr "לא נמצאו משחקי ייבוא CLZ"
 
-#: services/js_i18n_strings.py:1018
+#: services/js_i18n_strings.py:1023
 msgid "No Changes"
 msgstr "אין שינויים"
 
-#: services/js_i18n_strings.py:1019
+#: services/js_i18n_strings.py:1024
 msgid "No Games Selected"
 msgstr "לא נבחרו משחקים"
 
-#: services/js_i18n_strings.py:1020 templates/game_detail.html:4673
+#: services/js_i18n_strings.py:1025 templates/game_detail.html:4673
 msgid "No HLTB data found"
 msgstr "לא נמצאו נתוני HLTB"
 
-#: services/js_i18n_strings.py:1021
+#: services/js_i18n_strings.py:1026
 msgid "No achievements found"
 msgstr "לא נמצאו הישגים"
 
-#: services/js_i18n_strings.py:1022
+#: services/js_i18n_strings.py:1027
 msgid "No answer from RetroDB"
 msgstr "אין תשובה מ-RetroDB"
 
-#: services/js_i18n_strings.py:1023 templates/achievement_game.html:74
-#: templates/steam_achievement_game.html:71
-#: templates/xbox_achievement_game.html:61
+#: services/js_i18n_strings.py:1028 templates/achievement_game.html:75
+#: templates/steam_achievement_game.html:72
+#: templates/xbox_achievement_game.html:62
 msgid "No description available."
 msgstr "אין תיאור זמין."
 
-#: services/js_i18n_strings.py:1024
+#: services/js_i18n_strings.py:1029
 msgid "No duplicate entries found."
 msgstr "לא נמצאו רשומות כפולות."
 
-#: services/js_i18n_strings.py:1025
+#: services/js_i18n_strings.py:1030
 msgid "No emulator AppImages found in the scan paths."
 msgstr "לא נמצאו קובצי AppImage של אמולטורים בנתיבי הסריקה."
 
-#: services/js_i18n_strings.py:1026
+#: services/js_i18n_strings.py:1031
 msgid "No emulators registered."
 msgstr "אין אמולטורים רשומים."
 
-#: services/js_i18n_strings.py:1027
+#: services/js_i18n_strings.py:1032
 msgid "No folders yet."
 msgstr "אין עדיין תיקיות."
 
-#: services/js_i18n_strings.py:1028
+#: services/js_i18n_strings.py:1033
 msgid "No game here has those fields empty, or AI Fill has done them all."
 msgstr "באף משחק כאן השדות האלה אינם ריקים, או שמילוי AI כבר טיפל בכולם."
 
-#: services/js_i18n_strings.py:1029
+#: services/js_i18n_strings.py:1034
 msgid "No games or systems match"
 msgstr "אין משחקים או מערכות תואמים"
 
-#: services/js_i18n_strings.py:1030
+#: services/js_i18n_strings.py:1035
 msgid "No games running"
 msgstr "אין משחקים פועלים"
 
-#: services/js_i18n_strings.py:1031
+#: services/js_i18n_strings.py:1036
 msgid "No log files in this category"
 msgstr "אין קובצי יומן בקטגוריה זו"
 
-#: services/js_i18n_strings.py:1032
+#: services/js_i18n_strings.py:1037
 msgid "No log lines match current filters"
 msgstr "אין שורות יומן התואמות לסינון הנוכחי"
 
-#: services/js_i18n_strings.py:1033
+#: services/js_i18n_strings.py:1038
 msgid "No mappings yet. Add an emulator folder above."
 msgstr "אין עדיין שיוכים. הוסיפו תיקיית אמולטורים למעלה."
 
-#: services/js_i18n_strings.py:1034
+#: services/js_i18n_strings.py:1039
 msgid "No matching games on this system."
 msgstr "אין משחקים תואמים במערכת זו."
 
-#: services/js_i18n_strings.py:1035
+#: services/js_i18n_strings.py:1040
 msgid "No missing ROM files found."
 msgstr "לא נמצאו קובצי ROM חסרים."
 
-#: services/js_i18n_strings.py:1036
+#: services/js_i18n_strings.py:1041
 msgid "No newer version is available."
 msgstr "אין גרסה חדשה יותר זמינה."
 
-#: services/js_i18n_strings.py:1037
+#: services/js_i18n_strings.py:1042
 msgid "No options available"
 msgstr "אין אפשרויות זמינות"
 
-#: services/js_i18n_strings.py:1038
+#: services/js_i18n_strings.py:1043
 msgid "No ratings available"
 msgstr "אין דירוגים זמינים"
 
-#: services/js_i18n_strings.py:1039
+#: services/js_i18n_strings.py:1044
 msgid "No result was close enough to pass the match filter"
 msgstr "אף תוצאה לא הייתה קרובה מספיק כדי לעבור את סינון ההתאמות"
 
-#: services/js_i18n_strings.py:1040
+#: services/js_i18n_strings.py:1045
 msgid "No results"
 msgstr "אין תוצאות"
 
-#: services/js_i18n_strings.py:1041
+#: services/js_i18n_strings.py:1046
 msgid "No results found"
 msgstr "לא נמצאו תוצאות"
 
-#: services/js_i18n_strings.py:1042
+#: services/js_i18n_strings.py:1047
 msgid "No results found on HowLongToBeat"
 msgstr "לא נמצאו תוצאות ב-HowLongToBeat"
 
-#: services/js_i18n_strings.py:1043
+#: services/js_i18n_strings.py:1048
 msgid "No sessions match current filters"
 msgstr "אין הפעלות התואמות לסינון הנוכחי"
 
-#: services/js_i18n_strings.py:1044
+#: services/js_i18n_strings.py:1049
 msgid "No source answered; the next bulk scrape asks again"
 msgstr "אף מקור לא ענה; הגירוד ההמוני הבא ישאל שוב"
 
-#: services/js_i18n_strings.py:1045
+#: services/js_i18n_strings.py:1050
 msgid "No source found the game"
 msgstr "אף מקור לא מצא את המשחק"
 
-#: services/js_i18n_strings.py:1046
+#: services/js_i18n_strings.py:1051
 msgid "No suggestions. Run Backfill Alternate Titles in Maintenance to find more."
 msgstr "אין הצעות. הפעל את מלא כותרות חלופיות בתחזוקה כדי למצוא עוד."
 
-#: services/js_i18n_strings.py:1047 templates/game_detail.html:965
+#: services/js_i18n_strings.py:1052 templates/game_detail.html:965
 msgid "None"
 msgstr "ללא"
 
-#: services/js_i18n_strings.py:1048
+#: services/js_i18n_strings.py:1053
 msgid "None of these numbers are known for the systems you ticked."
 msgstr "אין נתונים על המספרים האלה עבור המערכות שסימנת."
 
-#: services/js_i18n_strings.py:1049
+#: services/js_i18n_strings.py:1054
 #, python-brace-format
 msgid "Normalization applied: {games} games updated, {rules} rules saved"
 msgstr "הנורמליזציה הוחלה: {games} משחקים עודכנו, {rules} כללים נשמרו"
 
-#: services/js_i18n_strings.py:1050
+#: services/js_i18n_strings.py:1055
 #, python-brace-format
 msgid "Not applied, as these are not known values: {values}"
 msgstr "לא הוחל, כי אלה אינם ערכים מוכרים: {values}"
 
-#: services/js_i18n_strings.py:1051
+#: services/js_i18n_strings.py:1056
 msgid "Not downloaded"
 msgstr "לא הורד"
 
-#: services/js_i18n_strings.py:1052
+#: services/js_i18n_strings.py:1057
 msgid "Not duplicates"
 msgstr "לא כפילויות"
 
-#: services/js_i18n_strings.py:1053
+#: services/js_i18n_strings.py:1058
 msgid "Not versions"
 msgstr "לא גרסאות"
 
-#: services/js_i18n_strings.py:1054
+#: services/js_i18n_strings.py:1059
 #, python-brace-format
 msgid "Nothing in the manual matches \"{query}\"."
 msgstr "שום דבר במדריך לא תואם את \"{query}\"."
 
-#: services/js_i18n_strings.py:1055 templates/base.html:1439
+#: services/js_i18n_strings.py:1060 templates/base.html:1439
 msgid "Now playing"
 msgstr "משוחק כעת"
 
-#: services/js_i18n_strings.py:1056 templates/base.html:347
+#: services/js_i18n_strings.py:1061 templates/base.html:347
 msgid "OK"
 msgstr "אישור"
 
-#: services/js_i18n_strings.py:1057
+#: services/js_i18n_strings.py:1062
 msgid "Off"
 msgstr "כבוי"
 
-#: services/js_i18n_strings.py:1058
+#: services/js_i18n_strings.py:1063
 msgid "On"
 msgstr "פועל"
 
-#: services/js_i18n_strings.py:1059
+#: services/js_i18n_strings.py:1064
 #, python-brace-format
 msgid "Open screenshot {n} of {total}"
 msgstr "פתח צילום מסך {n} מתוך {total}"
 
-#: services/js_i18n_strings.py:1060
+#: services/js_i18n_strings.py:1065
 msgid "Operation completed"
 msgstr "הפעולה הושלמה"
 
-#: services/js_i18n_strings.py:1061
+#: services/js_i18n_strings.py:1066
 msgid "Operation failed"
 msgstr "הפעולה נכשלה"
 
-#: services/js_i18n_strings.py:1062 templates/_modals/boxart_zoom_modal.html:20
+#: services/js_i18n_strings.py:1067 templates/_modals/boxart_zoom_modal.html:20
 msgid "Other"
 msgstr "אחר"
 
-#: services/js_i18n_strings.py:1063
+#: services/js_i18n_strings.py:1068
 msgid "PCSX2 applies these lines whenever any cheat is on."
 msgstr "PCSX2 מחיל את השורות האלה בכל פעם שצ'יט כלשהו פועל."
 
-#: services/js_i18n_strings.py:1064
+#: services/js_i18n_strings.py:1069
 msgid "PCSX2 cheats (community collection)"
 msgstr "צ'יטים של PCSX2 (אוסף הקהילה)"
 
-#: services/js_i18n_strings.py:1065
+#: services/js_i18n_strings.py:1070
 msgid "PCSX2 ignores cheats in hardcore mode."
 msgstr "PCSX2 מתעלם מצ'יטים במצב הארדקור."
 
-#: services/js_i18n_strings.py:1066 templates/game_detail.html:78
+#: services/js_i18n_strings.py:1071 templates/game_detail.html:78
 msgid "PSN Import"
 msgstr "ייבוא PSN"
 
-#: services/js_i18n_strings.py:1067
+#: services/js_i18n_strings.py:1072
 msgid "PSN Imports"
 msgstr "ייבוא PSN"
 
-#: services/js_i18n_strings.py:1068
+#: services/js_i18n_strings.py:1073
 msgid "PSN Refresh"
 msgstr "רענון PSN"
 
-#: services/js_i18n_strings.py:1069
+#: services/js_i18n_strings.py:1074
 msgid "Page:"
 msgstr "עמוד:"
 
-#: services/js_i18n_strings.py:1070 templates/game_detail.html:3912
+#: services/js_i18n_strings.py:1075 templates/game_detail.html:3912
 #: templates/game_detail.html:3927
 msgid "Part of a Series"
 msgstr "חלק מסדרה"
 
-#: services/js_i18n_strings.py:1071 templates/_bulk_scrape_modal.html:47
+#: services/js_i18n_strings.py:1076 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:655 templates/archive_scanner.html:792
 #: templates/archive_scanner.html:1590 templates/archive_scanner.html:1621
-#: templates/psn_trophies.html:295 templates/ss_region_repair.html:110
+#: templates/psn_trophies.html:264 templates/ss_region_repair.html:110
 msgid "Pause"
 msgstr "השהה"
 
-#: services/js_i18n_strings.py:1072
+#: services/js_i18n_strings.py:1077
 msgid "Paused - Click Resume to continue"
 msgstr "מושהה - לחץ על המשך כדי להמשיך"
 
-#: services/js_i18n_strings.py:1073 templates/game_detail.html:4594
+#: services/js_i18n_strings.py:1078 templates/game_detail.html:4594
 msgid "Platform not found"
 msgstr "הפלטפורמה לא נמצאה"
 
-#: services/js_i18n_strings.py:1074 templates/game_detail.html:112
+#: services/js_i18n_strings.py:1079 templates/game_detail.html:112
 #: templates/game_detail.html:115
 msgid "Play"
 msgstr "שחק"
 
-#: services/js_i18n_strings.py:1075
+#: services/js_i18n_strings.py:1080
 msgid "PlayStation"
 msgstr "PlayStation"
 
-#: services/js_i18n_strings.py:1076 templates/_bulk_edit_modal.html:40
+#: services/js_i18n_strings.py:1081 templates/_bulk_edit_modal.html:40
 #: templates/analytics.html:1807 templates/base.html:1041
 #: templates/dashboard.html:504 templates/game_detail.html:313
 msgid "Played"
 msgstr "שוחק"
 
-#: services/js_i18n_strings.py:1077
+#: services/js_i18n_strings.py:1082
 #, python-brace-format
 msgid "Players who timed it: {count}"
 msgstr "שחקנים שמדדו זמן: {count}"
 
-#: services/js_i18n_strings.py:1078
+#: services/js_i18n_strings.py:1083
 msgid "Please change at least one field before applying."
 msgstr "שנה לפחות שדה אחד לפני ההחלה."
 
-#: services/js_i18n_strings.py:1079 templates/game_detail.html:4616
+#: services/js_i18n_strings.py:1084 templates/game_detail.html:4616
 msgid "Please enter a game title"
 msgstr "הזן כותרת משחק"
 
-#: services/js_i18n_strings.py:1080
+#: services/js_i18n_strings.py:1085
 msgid "Please select at least one game to edit."
 msgstr "בחר לפחות משחק אחד לעריכה."
 
-#: services/js_i18n_strings.py:1081
+#: services/js_i18n_strings.py:1086
 msgid "Please select at least one game to scrape."
 msgstr "בחר לפחות משחק אחד לגירוד."
 
-#: services/js_i18n_strings.py:1082
+#: services/js_i18n_strings.py:1087
 msgid "Pre-session log entries"
 msgstr "רשומות יומן טרום-הפעלה"
 
-#: services/js_i18n_strings.py:1083
+#: services/js_i18n_strings.py:1088
 msgid "Previous game"
 msgstr "המשחק הקודם"
 
-#: services/js_i18n_strings.py:1084
+#: services/js_i18n_strings.py:1089
 msgid "Processing images…"
 msgstr "מעבד תמונות…"
 
-#: services/js_i18n_strings.py:1085 templates/archive_scanner.html:1164
+#: services/js_i18n_strings.py:1090 templates/archive_scanner.html:1164
 #: templates/chd_converter.html:227 templates/chd_verify.html:257
 #: templates/duplicate_finder.html:337 templates/game_imports.html:425
 #: templates/screenshot_dedup.html:361
 msgid "Processing..."
 msgstr "מעבד..."
 
-#: services/js_i18n_strings.py:1086
+#: services/js_i18n_strings.py:1091
 #, python-brace-format
 msgid "Processing: {file}"
 msgstr "מעבד: {file}"
 
-#: services/js_i18n_strings.py:1087
+#: services/js_i18n_strings.py:1092
 #: templates/museum/encyclopedia_system.html:57
 msgid "Processor speed"
 msgstr "מהירות מעבד"
 
-#: services/js_i18n_strings.py:1089
+#: services/js_i18n_strings.py:1094
 msgid "Queued"
 msgstr "בתור"
 
-#: services/js_i18n_strings.py:1090
+#: services/js_i18n_strings.py:1095
 msgid "RA Refresh"
 msgstr "רענון RA"
 
-#: services/js_i18n_strings.py:1091
+#: services/js_i18n_strings.py:1096
 msgid "RA Sync"
 msgstr "סנכרון RA"
 
-#: services/js_i18n_strings.py:1092
+#: services/js_i18n_strings.py:1097
 msgid "ROM Files"
 msgstr "קובצי ROM"
 
-#: services/js_i18n_strings.py:1093 templates/_macros/nav_tabs.html:37
+#: services/js_i18n_strings.py:1098 templates/_macros/nav_tabs.html:37
 #: templates/_macros/nav_tabs.html:43 templates/base.html:179
 #: templates/logs.html:722 templates/rom_tools_hub.html:114
 msgid "ROM Tools"
 msgstr "כלי ROM"
 
-#: services/js_i18n_strings.py:1094
+#: services/js_i18n_strings.py:1099
 msgid "ROM file"
 msgstr "קובץ ROM"
 
-#: services/js_i18n_strings.py:1095
+#: services/js_i18n_strings.py:1100
 msgid "Reading the lists. This can take a few minutes."
 msgstr "קוראים את הרשימות. זה עשוי לקחת כמה דקות."
 
-#: services/js_i18n_strings.py:1096
+#: services/js_i18n_strings.py:1101
 msgid "Ready"
 msgstr "מוכן"
 
-#: services/js_i18n_strings.py:1097
+#: services/js_i18n_strings.py:1102
 #, python-brace-format
 msgid "Refresh: {system}"
 msgstr "רענן: {system}"
 
-#: services/js_i18n_strings.py:1098
+#: services/js_i18n_strings.py:1103
 #, python-brace-format
 msgid "Refreshing RA for {system}..."
 msgstr "מרענן RA עבור {system}..."
 
-#: services/js_i18n_strings.py:1099
+#: services/js_i18n_strings.py:1104
 msgid "Regional name matches"
 msgstr "התאמות שמות אזוריים"
 
-#: services/js_i18n_strings.py:1100
+#: services/js_i18n_strings.py:1105
 msgid "Reload page"
 msgstr "טען את הדף מחדש"
 
-#: services/js_i18n_strings.py:1101 templates/_modals/edit_modal.html:382
+#: services/js_i18n_strings.py:1106 templates/_modals/edit_modal.html:382
 #: templates/_settings_tabs/account.html:224
 #: templates/_settings_tabs/library.html:174 templates/compare_games.html:24
 #: templates/compare_games.html:40 templates/rom_tools_settings.html:427
@@ -4358,118 +4340,118 @@ msgstr "טען את הדף מחדש"
 msgid "Remove"
 msgstr "הסר"
 
-#: services/js_i18n_strings.py:1102 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1107 templates/museum/_parts/controllers.html:32
 msgid "Remove BG"
 msgstr "הסר רקע"
 
-#: services/js_i18n_strings.py:1103 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1108 templates/museum/_parts/controllers.html:32
 msgid "Remove background"
 msgstr "הסר רקע"
 
-#: services/js_i18n_strings.py:1104
+#: services/js_i18n_strings.py:1109
 msgid "Remove background from the uploaded image?"
 msgstr "להסיר את הרקע מהתמונה שהועלתה?"
 
-#: services/js_i18n_strings.py:1105
+#: services/js_i18n_strings.py:1110
 msgid "Remove from queue"
 msgstr "הסר מהתור"
 
-#: services/js_i18n_strings.py:1106
+#: services/js_i18n_strings.py:1111
 msgid "Remove the 3D box?"
 msgstr "להסיר את קופסת התלת-ממד?"
 
-#: services/js_i18n_strings.py:1107 templates/controllers.html:424
+#: services/js_i18n_strings.py:1112 templates/controllers.html:424
 #: templates/controllers.html:835 templates/rom_tools_settings.html:427
 #: templates/rom_tools_settings.html:468 templates/settings.html:1451
 #, python-brace-format
 msgid "Remove {name}"
 msgstr "הסר את {name}"
 
-#: services/js_i18n_strings.py:1108
+#: services/js_i18n_strings.py:1113
 #, python-brace-format
 msgid "Removed {n} CLZ Import games"
 msgstr "הוסרו {n} משחקי ייבוא CLZ"
 
-#: services/js_i18n_strings.py:1109
+#: services/js_i18n_strings.py:1114
 #, python-brace-format
 msgid "Removed {n} CLZ Import games:"
 msgstr "הוסרו {n} משחקי ייבוא CLZ:"
 
-#: services/js_i18n_strings.py:1110
+#: services/js_i18n_strings.py:1115
 #, python-brace-format
 msgid "Removed {n} games with missing ROMs"
 msgstr "הוסרו {n} משחקים עם קובצי ROM חסרים"
 
-#: services/js_i18n_strings.py:1111
+#: services/js_i18n_strings.py:1116
 #, python-brace-format
 msgid "Removed {n} games:"
 msgstr "הוסרו {n} משחקים:"
 
-#: services/js_i18n_strings.py:1112
+#: services/js_i18n_strings.py:1117
 msgid "Removing background…"
 msgstr "מסיר רקע…"
 
-#: services/js_i18n_strings.py:1113
+#: services/js_i18n_strings.py:1118
 msgid "Removing..."
 msgstr "מסיר..."
 
-#: services/js_i18n_strings.py:1114
+#: services/js_i18n_strings.py:1119
 msgid "Reorder queue"
 msgstr "סדר מחדש את התור"
 
-#: services/js_i18n_strings.py:1115
+#: services/js_i18n_strings.py:1120
 msgid "Replace the 3D box?"
 msgstr "להחליף את קופסת התלת-ממד?"
 
-#: services/js_i18n_strings.py:1116 templates/logs.html:725
+#: services/js_i18n_strings.py:1121 templates/logs.html:725
 msgid "Reports"
 msgstr "דוחות"
 
-#: services/js_i18n_strings.py:1117
+#: services/js_i18n_strings.py:1122
 msgid "Resolution scale"
 msgstr "קנה מידה של רזולוציה"
 
-#: services/js_i18n_strings.py:1118
+#: services/js_i18n_strings.py:1123
 #, python-brace-format
 msgid "Restart refused: {error}"
 msgstr "ההפעלה מחדש נדחתה: {error}"
 
-#: services/js_i18n_strings.py:1119
+#: services/js_i18n_strings.py:1124
 msgid "Restarting server..."
 msgstr "מפעיל מחדש את השרת..."
 
-#: services/js_i18n_strings.py:1121
+#: services/js_i18n_strings.py:1126
 msgid "RetroArch cheats (libretro)"
 msgstr "צ'יטים של RetroArch (libretro)"
 
-#: services/js_i18n_strings.py:1122
+#: services/js_i18n_strings.py:1127
 msgid "RetroArch is installed."
 msgstr "RetroArch מותקן."
 
-#: services/js_i18n_strings.py:1123
+#: services/js_i18n_strings.py:1128
 msgid "RetroArch was not installed."
 msgstr "RetroArch לא הותקן."
 
-#: services/js_i18n_strings.py:1124
+#: services/js_i18n_strings.py:1129
 #, python-brace-format
 msgid "RetroArch was not installed: {error}"
 msgstr "RetroArch לא הותקן: {error}"
 
-#: services/js_i18n_strings.py:1125
+#: services/js_i18n_strings.py:1130
 msgid "RetroDB default"
 msgstr "ברירת המחדל של RetroDB"
 
-#: services/js_i18n_strings.py:1126
+#: services/js_i18n_strings.py:1131
 msgid "RetroDB has not come back yet. See logs/update.log, then reload this page."
 msgstr "RetroDB עדיין לא חזר לפעול. עיין ב-logs/update.log, ואז טען מחדש את הדף."
 
-#: services/js_i18n_strings.py:1127
+#: services/js_i18n_strings.py:1132
 msgid ""
 "RetroDB is run by a process manager here. Download the release and "
 "install it yourself."
 msgstr "כאן RetroDB מופעל על ידי מנהל תהליכים. הורד את הגרסה והתקן אותה בעצמך."
 
-#: services/js_i18n_strings.py:1128
+#: services/js_i18n_strings.py:1133
 msgid ""
 "RetroDB will back up its database, install the update and restart. Anyone"
 " using it will be disconnected for a minute or two."
@@ -4477,54 +4459,54 @@ msgstr ""
 "RetroDB יגבה את מסד הנתונים שלו, יתקין את העדכון ויופעל מחדש. כל מי "
 "שמשתמש בו ינותק לדקה או שתיים."
 
-#: services/js_i18n_strings.py:1129
+#: services/js_i18n_strings.py:1134
 #, python-brace-format
 msgid "RetroDB {version} is available."
 msgstr "RetroDB {version} זמין."
 
-#: services/js_i18n_strings.py:1130
+#: services/js_i18n_strings.py:1135
 #, python-brace-format
 msgid "RetroDB {version} is out as a desktop app."
 msgstr "RetroDB {version} זמינה כאפליקציית שולחן עבודה."
 
-#: services/js_i18n_strings.py:1131
+#: services/js_i18n_strings.py:1136
 msgid "Run-ahead, 1 frame"
 msgstr "Run-ahead (הרצה מראש), פריים אחד"
 
-#: services/js_i18n_strings.py:1132 templates/base.html:848
+#: services/js_i18n_strings.py:1137 templates/base.html:848
 msgid "Running"
 msgstr "פועל"
 
-#: services/js_i18n_strings.py:1133
+#: services/js_i18n_strings.py:1138
 msgid "Running..."
 msgstr "פועל..."
 
-#: services/js_i18n_strings.py:1134
+#: services/js_i18n_strings.py:1139
 msgid "Same IGDB game"
 msgstr "אותו משחק ב-IGDB"
 
-#: services/js_i18n_strings.py:1135
+#: services/js_i18n_strings.py:1140
 msgid "Same ScreenScraper game"
 msgstr "אותו משחק ב-ScreenScraper"
 
-#: services/js_i18n_strings.py:1136
+#: services/js_i18n_strings.py:1141
 msgid "Same title, different region"
 msgstr "אותו כותר, אזור שונה"
 
-#: services/js_i18n_strings.py:1137
+#: services/js_i18n_strings.py:1142
 msgid "Save Failed"
 msgstr "השמירה נכשלה"
 
-#: services/js_i18n_strings.py:1138
+#: services/js_i18n_strings.py:1143
 #, python-brace-format
 msgid "Save failed: {error}"
 msgstr "השמירה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:1139
+#: services/js_i18n_strings.py:1144
 msgid "Saved"
 msgstr "נשמר"
 
-#: services/js_i18n_strings.py:1140
+#: services/js_i18n_strings.py:1145
 msgid ""
 "Saved in the emulator's settings for this game. Changes made inside the "
 "emulator show here."
@@ -4532,46 +4514,46 @@ msgstr ""
 "נשמר בהגדרות האמולטור עבור משחק זה. שינויים שנעשים בתוך האמולטור מוצגים "
 "כאן."
 
-#: services/js_i18n_strings.py:1141
+#: services/js_i18n_strings.py:1146
 msgid "Saved."
 msgstr "נשמר."
 
-#: services/js_i18n_strings.py:1142
+#: services/js_i18n_strings.py:1147
 msgid "Saved. It applies the next time you press Play."
 msgstr "נשמר. יוחל בפעם הבאה שתלחץ על שחק."
 
-#: services/js_i18n_strings.py:1143
+#: services/js_i18n_strings.py:1148
 msgid "Saving to the database…"
 msgstr "שומר במסד הנתונים…"
 
-#: services/js_i18n_strings.py:1144 templates/settings.html:1585
+#: services/js_i18n_strings.py:1149 templates/settings.html:1585
 #: templates/settings.html:1625 templates/settings.html:2744
 #: templates/settings.html:2782 templates/settings.html:3557
 #: templates/setup.html:506
 msgid "Saving..."
 msgstr "שומר..."
 
-#: services/js_i18n_strings.py:1145
+#: services/js_i18n_strings.py:1150
 msgid "Saving…"
 msgstr "שומר…"
 
-#: services/js_i18n_strings.py:1146
+#: services/js_i18n_strings.py:1151
 #, python-brace-format
 msgid "Scan failed (HTTP {status})"
 msgstr "הסריקה נכשלה (HTTP {status})"
 
-#: services/js_i18n_strings.py:1147 templates/duplicate_finder.html:364
+#: services/js_i18n_strings.py:1152 templates/duplicate_finder.html:364
 #: templates/screenshot_dedup.html:388
 #, python-brace-format
 msgid "Scan failed: {error}"
 msgstr "הסריקה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:1148
+#: services/js_i18n_strings.py:1153
 #, python-brace-format
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "נסרקו {paths} נתיבים · נמצאו {found} התאמות."
 
-#: services/js_i18n_strings.py:1149 templates/chd_converter.html:216
+#: services/js_i18n_strings.py:1154 templates/chd_converter.html:216
 #: templates/duplicate_finder.html:396 templates/duplicate_finder.html:412
 #: templates/multi_disc_organizer.html:162
 #: templates/multi_disc_organizer.html:211 templates/screenshot_dedup.html:426
@@ -4580,125 +4562,125 @@ msgstr "נסרקו {paths} נתיבים · נמצאו {found} התאמות."
 msgid "Scanning..."
 msgstr "סורק..."
 
-#: services/js_i18n_strings.py:1150
+#: services/js_i18n_strings.py:1155
 msgid "Scanning…"
 msgstr "סורק…"
 
-#: services/js_i18n_strings.py:1151
+#: services/js_i18n_strings.py:1156
 msgid "Scrape game"
 msgstr "גרד משחק"
 
-#: services/js_i18n_strings.py:1152
+#: services/js_i18n_strings.py:1157
 #, python-brace-format
 msgid "Scraped 0/{total} - 0%"
 msgstr "נגרדו 0/{total} - 0%"
 
-#: services/js_i18n_strings.py:1153
+#: services/js_i18n_strings.py:1158
 #, python-brace-format
 msgid "Scraped {processed} / {total} - {percent}%"
 msgstr "נגרדו {processed} / {total} - {percent}%"
 
-#: services/js_i18n_strings.py:1154 templates/logs.html:719
+#: services/js_i18n_strings.py:1159 templates/logs.html:719
 #: templates/wishlist.html:470
 msgid "Scraping"
 msgstr "מגרד"
 
-#: services/js_i18n_strings.py:1155
+#: services/js_i18n_strings.py:1160
 msgid "Screen effect"
 msgstr "אפקט מסך"
 
-#: services/js_i18n_strings.py:1156 templates/compare_games.html:194
+#: services/js_i18n_strings.py:1161 templates/compare_games.html:194
 #: templates/list_detail.html:99 templates/logs.html:806
 #: templates/museum/_parts/controllers.html:33
 #: templates/museum/_parts/controllers.html:42
-#: templates/psn_trophy_detail.html:329
+#: templates/psn_trophy_detail.html:305
 msgid "Search"
 msgstr "חיפוש"
 
-#: services/js_i18n_strings.py:1157
+#: services/js_i18n_strings.py:1162
 msgid "Search failed."
 msgstr "החיפוש נכשל."
 
-#: services/js_i18n_strings.py:1158
+#: services/js_i18n_strings.py:1163
 msgid "Search failed. Try again."
 msgstr "החיפוש נכשל. נסה שוב."
 
-#: services/js_i18n_strings.py:1159 templates/museum/_parts/controllers.html:33
+#: services/js_i18n_strings.py:1164 templates/museum/_parts/controllers.html:33
 msgid "Search for a new image"
 msgstr "חפש תמונה חדשה"
 
-#: services/js_i18n_strings.py:1160
+#: services/js_i18n_strings.py:1165
 msgid "Searching & removing background..."
 msgstr "מחפש ומסיר רקע..."
 
-#: services/js_i18n_strings.py:1161
+#: services/js_i18n_strings.py:1166
 #, python-brace-format
 msgid "Searching {source}…"
 msgstr "מחפש ב-{source}…"
 
-#: services/js_i18n_strings.py:1162
+#: services/js_i18n_strings.py:1167
 #, python-brace-format
 msgid "Sections found: {count}"
 msgstr "נמצאו קטעים: {count}"
 
-#: services/js_i18n_strings.py:1163
+#: services/js_i18n_strings.py:1168
 #, python-brace-format
 msgid "See all {n} results"
 msgstr "הצג את כל {n} התוצאות"
 
-#: services/js_i18n_strings.py:1164
+#: services/js_i18n_strings.py:1169
 msgid "Select Category"
 msgstr "בחר קטגוריה"
 
-#: services/js_i18n_strings.py:1165
+#: services/js_i18n_strings.py:1170
 msgid "Select Developer"
 msgstr "בחר מפתח"
 
-#: services/js_i18n_strings.py:1166
+#: services/js_i18n_strings.py:1171
 msgid "Select Dimension"
 msgstr "בחר ממד"
 
-#: services/js_i18n_strings.py:1167
+#: services/js_i18n_strings.py:1172
 #: templates/_modals/select_filter_modal.html:16
 msgid "Select Filter"
 msgstr "בחר מסנן"
 
-#: services/js_i18n_strings.py:1168
+#: services/js_i18n_strings.py:1173
 msgid "Select Genre"
 msgstr "בחר ז'אנר"
 
-#: services/js_i18n_strings.py:1169
+#: services/js_i18n_strings.py:1174
 msgid "Select Perspective"
 msgstr "בחר נקודת מבט"
 
-#: services/js_i18n_strings.py:1170
+#: services/js_i18n_strings.py:1175
 msgid "Select Play Mode"
 msgstr "בחר מצב משחק"
 
-#: services/js_i18n_strings.py:1171
+#: services/js_i18n_strings.py:1176
 msgid "Select Publisher"
 msgstr "בחר מוציא לאור"
 
-#: services/js_i18n_strings.py:1172
+#: services/js_i18n_strings.py:1177
 msgid "Select Rating"
 msgstr "בחר דירוג"
 
-#: services/js_i18n_strings.py:1173
+#: services/js_i18n_strings.py:1178
 msgid "Select Series"
 msgstr "בחר סדרה"
 
-#: services/js_i18n_strings.py:1174
+#: services/js_i18n_strings.py:1179
 msgid "Select Source"
 msgstr "בחר מקור"
 
-#: services/js_i18n_strings.py:1175 templates/chd_converter.html:213
+#: services/js_i18n_strings.py:1180 templates/chd_converter.html:213
 #: templates/chd_verify.html:169 templates/game_imports.html:429
-#: templates/psn_trophies.html:866
+#: templates/psn_trophies.html:813
 #, python-brace-format
 msgid "Select {name}"
 msgstr "בחר את {name}"
 
-#: services/js_i18n_strings.py:1176
+#: services/js_i18n_strings.py:1181
 #, python-brace-format
 msgid ""
 "Selected the first {count} of {total} games. Narrow the filters to select"
@@ -4707,42 +4689,42 @@ msgstr ""
 "נבחרו {count} המשחקים הראשונים מתוך {total} משחקים. צמצמו את המסננים כדי "
 "לבחור את השאר."
 
-#: services/js_i18n_strings.py:1177
+#: services/js_i18n_strings.py:1182
 #, python-brace-format
 msgid "Selected {count} games across all pages"
 msgstr "נבחרו {count} משחקים בכל העמודים"
 
-#: services/js_i18n_strings.py:1178
+#: services/js_i18n_strings.py:1183
 #, python-brace-format
 msgid "Selected {count} unscraped games across all pages"
 msgstr "נבחרו {count} משחקים שלא נגרדו בכל העמודים"
 
-#: services/js_i18n_strings.py:1179 templates/_macros/library_controls.html:69
-#: templates/achievement_game.html:95 templates/game_detail.html:372
+#: services/js_i18n_strings.py:1184 templates/_macros/library_controls.html:69
+#: templates/achievement_game.html:80 templates/game_detail.html:372
 msgid "Series"
 msgstr "סדרה"
 
-#: services/js_i18n_strings.py:1180
+#: services/js_i18n_strings.py:1185
 msgid "Server restarted successfully!"
 msgstr "השרת הופעל מחדש בהצלחה!"
 
-#: services/js_i18n_strings.py:1181
+#: services/js_i18n_strings.py:1186
 msgid "Server stopped. You can close this tab."
 msgstr "השרת נעצר. ניתן לסגור לשונית זו."
 
-#: services/js_i18n_strings.py:1182
+#: services/js_i18n_strings.py:1187
 msgid "Set for this game"
 msgstr "מוגדר למשחק זה"
 
-#: services/js_i18n_strings.py:1183
+#: services/js_i18n_strings.py:1188
 msgid "Set inside the emulator; RetroDB leaves it alone"
 msgstr "מוגדר בתוך האמולטור; RetroDB לא נוגע בו"
 
-#: services/js_i18n_strings.py:1184
+#: services/js_i18n_strings.py:1189
 msgid "Set per system, in Settings > Emulators"
 msgstr "מוגדר לכל מערכת, בהגדרות > אמולטורים"
 
-#: services/js_i18n_strings.py:1185
+#: services/js_i18n_strings.py:1190
 msgid ""
 "Set this one in MAME while you play: press Tab, then Plugin Options, then"
 " Cheat."
@@ -4750,14 +4732,14 @@ msgstr ""
 "את זה מגדירים ב-MAME תוך כדי משחק: לחצו Tab, ואז Plugin Options, ואז "
 "Cheat."
 
-#: services/js_i18n_strings.py:1186 templates/_macros/nav_tabs.html:59
+#: services/js_i18n_strings.py:1191 templates/_macros/nav_tabs.html:59
 #: templates/base.html:191 templates/rom_tools_hub.html:119
 #: templates/settings.html:5 templates/settings.html:12
 #: templates/settings_emulators.html:4
 msgid "Settings"
 msgstr "הגדרות"
 
-#: services/js_i18n_strings.py:1187
+#: services/js_i18n_strings.py:1192
 msgid ""
 "Several games on HowLongToBeat have this name, and none is on this "
 "console. Pick the right one:"
@@ -4765,113 +4747,112 @@ msgstr ""
 "לכמה משחקים ב-HowLongToBeat יש את השם הזה, ואף אחד מהם אינו לקונסולה הזו."
 " בחר את הנכון:"
 
-#: services/js_i18n_strings.py:1188
+#: services/js_i18n_strings.py:1193
 msgid "Show keyboard shortcuts"
 msgstr "הצג קיצורי מקלדת"
 
-#: services/js_i18n_strings.py:1189
+#: services/js_i18n_strings.py:1194
 msgid "Show the games"
 msgstr "הצג את המשחקים"
 
-#: services/js_i18n_strings.py:1190
+#: services/js_i18n_strings.py:1195
 #, python-brace-format
 msgid "Show {n} older lines"
 msgstr "הצג {n} שורות ישנות יותר"
 
-#: services/js_i18n_strings.py:1191
+#: services/js_i18n_strings.py:1196
 msgid "Showing Bonus Discs"
 msgstr "מציג דיסקי בונוס"
 
-#: services/js_i18n_strings.py:1192
+#: services/js_i18n_strings.py:1197
 #, python-brace-format
 msgid "Showing newest {shown} of {total}"
 msgstr "מוצגות {shown} החדשות ביותר מתוך {total}"
 
-#: services/js_i18n_strings.py:1193
+#: services/js_i18n_strings.py:1198
 #, python-brace-format
 msgid "Shut down refused: {error}"
 msgstr "הכיבוי נדחה: {error}"
 
-#: services/js_i18n_strings.py:1194
+#: services/js_i18n_strings.py:1199
 msgid "Shutting down server..."
 msgstr "מכבה את השרת..."
 
-#: services/js_i18n_strings.py:1195
+#: services/js_i18n_strings.py:1200
 #, python-brace-format
 msgid "Signed in as {name}"
 msgstr "מחובר בתור {name}"
 
-#: services/js_i18n_strings.py:1196
+#: services/js_i18n_strings.py:1201
 msgid "Signing in…"
 msgstr "מתחבר…"
 
-#: services/js_i18n_strings.py:1197 templates/chd_converter.html:231
+#: services/js_i18n_strings.py:1202 templates/chd_converter.html:231
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "דולגו"
 
-#: services/js_i18n_strings.py:1198
+#: services/js_i18n_strings.py:1203
 #, python-brace-format
 msgid "Skipped ({count})"
 msgstr "דולגו: {count}"
 
-#: services/js_i18n_strings.py:1199
+#: services/js_i18n_strings.py:1204
 #, python-brace-format
 msgid "Spellings applied: {games} games updated"
 msgstr "הכתיב הוחל: {games} משחקים עודכנו"
 
-#: services/js_i18n_strings.py:1200 templates/_modals/edit_modal.html:51
+#: services/js_i18n_strings.py:1205 templates/_modals/edit_modal.html:51
 #: templates/base.html:1127 templates/game_detail.html:3912
 #: templates/game_detail.html:3923
 msgid "Standalone"
 msgstr "עצמאי"
 
-#: services/js_i18n_strings.py:1201
+#: services/js_i18n_strings.py:1206
 #, python-brace-format
 msgid "Starting {title}"
 msgstr "מפעיל את {title}"
 
-#: services/js_i18n_strings.py:1202 templates/archive_scanner.html:1588
-#: templates/psn_trophies.html:1736 templates/steam_achievements.html:162
-#: templates/xbox_achievements.html:162
+#: services/js_i18n_strings.py:1207 templates/archive_scanner.html:1588
+#: templates/psn_trophies.html:1626
 msgid "Starting..."
 msgstr "מתחיל..."
 
-#: services/js_i18n_strings.py:1203
+#: services/js_i18n_strings.py:1208
 msgid "Starting…"
 msgstr "מתחיל…"
 
-#: services/js_i18n_strings.py:1204 templates/_settings_tabs/account.html:229
+#: services/js_i18n_strings.py:1209 templates/_settings_tabs/account.html:229
 #: templates/game_imports.html:182
 msgid "Steam"
 msgstr "Steam"
 
-#: services/js_i18n_strings.py:1205 templates/game_detail.html:74
+#: services/js_i18n_strings.py:1210 templates/game_detail.html:74
 msgid "Steam Import"
 msgstr "ייבוא Steam"
 
-#: services/js_i18n_strings.py:1206
+#: services/js_i18n_strings.py:1211
 msgid "Steam Imports"
 msgstr "ייבוא Steam"
 
-#: services/js_i18n_strings.py:1207
+#: services/js_i18n_strings.py:1212
 msgid "Stopped."
 msgstr "נעצר."
 
-#: services/js_i18n_strings.py:1208
+#: services/js_i18n_strings.py:1213
 #, python-brace-format
 msgid "Successfully updated {count} games"
 msgstr "עודכנו בהצלחה {count} משחקים"
 
-#: services/js_i18n_strings.py:1209
+#: services/js_i18n_strings.py:1214
 msgid "Summary written."
 msgstr "הסיכום נכתב."
 
-#: services/js_i18n_strings.py:1210
+#: services/js_i18n_strings.py:1215
 msgid "Switched-on cheats apply the next time you press Play."
 msgstr "צ'יטים שהופעלו ייכנסו לתוקף בפעם הבאה שתלחץ על שחק."
 
-#: services/js_i18n_strings.py:1211
+#: services/js_i18n_strings.py:1216
 msgid ""
 "Switched-on cheats apply the next time you press Play. Changes made in "
 "MAME's menu show here after you quit."
@@ -4879,45 +4860,60 @@ msgstr ""
 "צ'יטים שהופעלו יחולו בפעם הבאה שתלחצו שחק. שינויים שנעשו בתפריט של MAME "
 "יוצגו כאן אחרי היציאה."
 
-#: services/js_i18n_strings.py:1212
+#: services/js_i18n_strings.py:1217 templates/steam_achievements.html:30
+#: templates/xbox_achievements.html:30
+msgid "Sync All"
+msgstr "סנכרן הכול"
+
+#: services/js_i18n_strings.py:1218
 msgid "Sync In Progress"
 msgstr "סנכרון מתבצע"
 
-#: services/js_i18n_strings.py:1213 templates/achievements_system.html:155
+#: services/js_i18n_strings.py:1219 templates/achievements_system.html:156
 msgid "Sync Progress"
 msgstr "התקדמות הסנכרון"
 
-#: services/js_i18n_strings.py:1214
+#: services/js_i18n_strings.py:1220
 msgid "Sync cancelled"
 msgstr "הסנכרון בוטל"
 
-#: services/js_i18n_strings.py:1215
+#: services/js_i18n_strings.py:1221
 msgid "Sync complete! Refresh page to see updated progress."
 msgstr "הסנכרון הושלם! רענן את הדף כדי לראות התקדמות מעודכנת."
 
-#: services/js_i18n_strings.py:1216 templates/psn_trophy_detail.html:761
-#: templates/steam_achievement_game.html:303
-#: templates/xbox_achievement_game.html:294
+#: services/js_i18n_strings.py:1222
+#, python-brace-format
+msgid "Sync complete: {synced} synced, {skipped} skipped"
+msgstr "הסנכרון הסתיים: {synced} סונכרנו, {skipped} דולגו"
+
+#: services/js_i18n_strings.py:1223
+#, python-brace-format
+msgid "Sync error: {error}"
+msgstr "שגיאת סנכרון: {error}"
+
+#: services/js_i18n_strings.py:1224 templates/psn_trophy_detail.html:622
+#: templates/steam_achievement_game.html:242
+#: templates/xbox_achievement_game.html:233
 msgid "Sync failed"
 msgstr "הסנכרון נכשל"
 
-#: services/js_i18n_strings.py:1217
+#: services/js_i18n_strings.py:1225
 #, python-brace-format
 msgid "Sync: {system}"
 msgstr "סנכרון: {system}"
 
-#: services/js_i18n_strings.py:1218
+#: services/js_i18n_strings.py:1226
 msgid "Syncing..."
 msgstr "מסנכרן..."
 
-#: services/js_i18n_strings.py:1219
+#: services/js_i18n_strings.py:1227
 #, python-brace-format
 msgid "Syncing: {processed} / {total}"
 msgstr "מסנכרן: {processed} / {total}"
 
-#: services/js_i18n_strings.py:1220 templates/_settings_tabs/_tab_bar.html:12
+#: services/js_i18n_strings.py:1228 templates/_settings_tabs/_tab_bar.html:12
 #: templates/_settings_tabs/customization.html:49
-#: templates/achievement_game.html:238 templates/ai_fill_bulk.html:88
+#: templates/achievement_game.html:137 templates/ai_fill_bulk.html:88
 #: templates/analytics.html:624 templates/analytics.html:658
 #: templates/compare_games.html:69 templates/dashboard.html:330
 #: templates/dashboard.html:389 templates/dashboard.html:466
@@ -4925,28 +4921,28 @@ msgstr "מסנכרן: {processed} / {total}"
 #: templates/list_detail.html:46 templates/logs.html:731
 #: templates/multi_disc_organizer.html:171 templates/reports.html:376
 #: templates/reports.html:453 templates/screenshot_review.html:68
-#: templates/steam_achievement_game.html:179 templates/versions_review.html:21
-#: templates/wishlist.html:73 templates/xbox_achievement_game.html:172
+#: templates/steam_achievement_game.html:116 templates/versions_review.html:21
+#: templates/wishlist.html:73 templates/xbox_achievement_game.html:109
 msgid "System"
 msgstr "מערכת"
 
-#: services/js_i18n_strings.py:1221 templates/achievements_system.html:50
+#: services/js_i18n_strings.py:1229 templates/achievements_system.html:51
 #: templates/base.html:135 templates/controllers.html:199
 #: templates/controllers.html:280 templates/dashboard.html:16
 #: templates/game_detail.html:24 templates/system_games.html:16
 msgid "Systems"
 msgstr "מערכות"
 
-#: services/js_i18n_strings.py:1222
+#: services/js_i18n_strings.py:1230
 #, python-brace-format
 msgid "That stopped: {error}"
 msgstr "הפעולה נעצרה: {error}"
 
-#: services/js_i18n_strings.py:1223
+#: services/js_i18n_strings.py:1231
 msgid "The 3D box could not be removed."
 msgstr "לא ניתן היה להסיר את קופסת התלת-ממד."
 
-#: services/js_i18n_strings.py:1225
+#: services/js_i18n_strings.py:1233
 msgid ""
 "The built box is deleted. The next scrape, or Build 3D Boxes in ROM "
 "Tools, builds it again."
@@ -4954,37 +4950,37 @@ msgstr ""
 "הקופסה שנבנתה נמחקת. הגרידה הבאה, או בניית קופסאות תלת-ממד בכלי ROM, תבנה"
 " אותה מחדש."
 
-#: services/js_i18n_strings.py:1226
+#: services/js_i18n_strings.py:1234
 msgid "The cheats were not downloaded."
 msgstr "הצ'יטים לא הורדו."
 
-#: services/js_i18n_strings.py:1227
+#: services/js_i18n_strings.py:1235
 #, python-brace-format
 msgid "The cheats were not downloaded: {error}"
 msgstr "הצ'יטים לא הורדו: {error}"
 
-#: services/js_i18n_strings.py:1228
+#: services/js_i18n_strings.py:1236
 msgid "The core installed but the game still cannot start."
 msgstr "הליבה הותקנה, אבל המשחק עדיין לא יכול להתחיל."
 
-#: services/js_i18n_strings.py:1229
+#: services/js_i18n_strings.py:1237
 #, python-brace-format
 msgid "The download failed: {error}"
 msgstr "ההורדה נכשלה: {error}"
 
-#: services/js_i18n_strings.py:1230
+#: services/js_i18n_strings.py:1238
 msgid "The facts could not be saved."
 msgstr "לא ניתן היה לשמור את העובדות."
 
-#: services/js_i18n_strings.py:1231
+#: services/js_i18n_strings.py:1239
 msgid "The game is no longer in the library"
 msgstr "המשחק כבר לא בספרייה"
 
-#: services/js_i18n_strings.py:1232
+#: services/js_i18n_strings.py:1240
 msgid "The imported faces are deleted. Your Slipcase files are not touched."
 msgstr "הפאות שיובאו יימחקו. קובצי ה-Slipcase שלך לא ישתנו."
 
-#: services/js_i18n_strings.py:1233
+#: services/js_i18n_strings.py:1241
 #, python-brace-format
 msgid ""
 "The run stopped: {error}. Check your AI key with Test saved AI key in "
@@ -4993,34 +4989,34 @@ msgstr ""
 "ההרצה נעצרה: {error}. בדקו את מפתח ה-AI שלכם עם בדיקת מפתח ה-AI השמור "
 "בהגדרות > גירוד. משחקים שכבר מולאו שומרים את מה שקיבלו."
 
-#: services/js_i18n_strings.py:1234
+#: services/js_i18n_strings.py:1242
 msgid "The switches go back to the new list's own settings."
 msgstr "המתגים יחזרו להגדרות של הרשימה החדשה עצמה."
 
-#: services/js_i18n_strings.py:1235
+#: services/js_i18n_strings.py:1243
 msgid "The ticked entry is kept."
 msgstr "הרשומה המסומנת נשמרת."
 
-#: services/js_i18n_strings.py:1236
+#: services/js_i18n_strings.py:1244
 msgid "The update could not be started. See logs/update.log."
 msgstr "לא ניתן היה להתחיל את העדכון. עיין ב-logs/update.log."
 
-#: services/js_i18n_strings.py:1237
+#: services/js_i18n_strings.py:1245
 msgid "The update is downloaded and checked."
 msgstr "העדכון הורד ונבדק."
 
-#: services/js_i18n_strings.py:1238
+#: services/js_i18n_strings.py:1246
 #, python-brace-format
 msgid ""
 "The update to {to} did not work, so RetroDB went back to {from}. Reason: "
 "{reason}"
 msgstr "העדכון ל-{to} לא עבד, ולכן RetroDB חזר ל-{from}. סיבה: {reason}"
 
-#: services/js_i18n_strings.py:1239
+#: services/js_i18n_strings.py:1247
 msgid "This copy of RetroDB is a git checkout. Update it with git pull."
 msgstr "עותק זה של RetroDB הוא git checkout. עדכן אותו בעזרת git pull."
 
-#: services/js_i18n_strings.py:1240
+#: services/js_i18n_strings.py:1248
 #, python-brace-format
 msgid ""
 "This forgets which achievements you have earned in your {system} games. "
@@ -5029,31 +5025,31 @@ msgstr ""
 "פעולה זו שוכחת אילו הישגים השגת במשחקי {system} שלך. התקדמות הסנכרון "
 "מורידה אותם שוב. להמשיך?"
 
-#: services/js_i18n_strings.py:1241
+#: services/js_i18n_strings.py:1249
 msgid "This game already has 3D box faces. Replace them with the ones you picked?"
 msgstr "למשחק זה כבר יש פאות של קופסה בתלת-ממד. להחליף אותן באלה שבחרת?"
 
-#: services/js_i18n_strings.py:1242
+#: services/js_i18n_strings.py:1250
 msgid "This game is already running.  Kill the existing process and relaunch?"
 msgstr "משחק זה כבר פועל.  לסיים את התהליך הקיים ולהפעיל מחדש?"
 
-#: services/js_i18n_strings.py:1243
+#: services/js_i18n_strings.py:1251
 msgid "This name holds \"=\", which the emulator's settings cannot hold."
 msgstr "השם הזה מכיל \"=\", תו שהגדרות האמולטור אינן יכולות להכיל."
 
-#: services/js_i18n_strings.py:1244
+#: services/js_i18n_strings.py:1252
 msgid "This release has no download for this computer yet."
 msgstr "לגרסה זו עדיין אין הורדה עבור מחשב זה."
 
-#: services/js_i18n_strings.py:1245
+#: services/js_i18n_strings.py:1253
 msgid "This system is already being synced."
 msgstr "מערכת זו כבר מסונכרנת."
 
-#: services/js_i18n_strings.py:1246
+#: services/js_i18n_strings.py:1254
 msgid "This update cannot be installed here."
 msgstr "לא ניתן להתקין עדכון זה כאן."
 
-#: services/js_i18n_strings.py:1247
+#: services/js_i18n_strings.py:1255
 msgid ""
 "This will clear ALL RetroAchievements game IDs and progress data from "
 "your database. You will need to run \"Find Games with Achievements\" "
@@ -5063,12 +5059,12 @@ msgstr ""
 "ממסד הנתונים שלך. לאחר מכן תצטרך להריץ שוב את \"מצא משחקים עם הישגים\" "
 "כדי לסרוק מחדש את המשחקים שלך. להמשיך?"
 
-#: services/js_i18n_strings.py:1248
+#: services/js_i18n_strings.py:1256
 #, python-brace-format
 msgid "This will remove \"{system}\" from the Achievements page. Continue?"
 msgstr "פעולה זו תסיר את \"{system}\" מדף ההישגים. להמשיך?"
 
-#: services/js_i18n_strings.py:1249
+#: services/js_i18n_strings.py:1257
 msgid ""
 "This will remove ALL games imported via CLZ Games Import from the "
 "database. This cannot be undone. Continue?"
@@ -5076,7 +5072,7 @@ msgstr ""
 "פעולה זו תסיר ממסד הנתונים את כל המשחקים שיובאו באמצעות ייבוא CLZ Games. "
 "לא ניתן לבטל זאת. להמשיך?"
 
-#: services/js_i18n_strings.py:1250
+#: services/js_i18n_strings.py:1258
 msgid ""
 "This will remove database entries for ROM files that no longer exist on "
 "disk. This cannot be undone. Continue?"
@@ -5084,7 +5080,7 @@ msgstr ""
 "פעולה זו תסיר רשומות ממסד הנתונים עבור קובצי ROM שכבר אינם קיימים בדיסק. "
 "לא ניתן לבטל זאת. להמשיך?"
 
-#: services/js_i18n_strings.py:1251
+#: services/js_i18n_strings.py:1259
 msgid ""
 "This will scan all games and update their RetroAchievements status. This "
 "may take several minutes for large collections. Continue?"
@@ -5092,13 +5088,13 @@ msgstr ""
 "פעולה זו תסרוק את כל המשחקים ותעדכן את סטטוס ה-RetroAchievements שלהם. "
 "הדבר עשוי להימשך מספר דקות באוספים גדולים. להמשיך?"
 
-#: services/js_i18n_strings.py:1252
+#: services/js_i18n_strings.py:1260
 msgid ""
 "This will search for and download images for all controllers without "
 "images. Continue?"
 msgstr "פעולה זו תחפש ותוריד תמונות עבור כל הבקרים ללא תמונות. להמשיך?"
 
-#: services/js_i18n_strings.py:1253
+#: services/js_i18n_strings.py:1261
 msgid ""
 "This will use your configured AI provider to generate history and top "
 "games for all systems. This may take several minutes and use API credits."
@@ -5108,68 +5104,68 @@ msgstr ""
 "עבור כל המערכות. הדבר עשוי להימשך מספר דקות ולצרוך נקודות זכות של API. "
 "להמשיך?"
 
-#: services/js_i18n_strings.py:1254
+#: services/js_i18n_strings.py:1262
 msgid "Tick at least two games."
 msgstr "סמן לפחות שני משחקים."
 
-#: services/js_i18n_strings.py:1255 templates/logs.html:754
+#: services/js_i18n_strings.py:1263 templates/logs.html:754
 msgid "To"
 msgstr "עד"
 
-#: services/js_i18n_strings.py:1256 templates/settings.html:3697
+#: services/js_i18n_strings.py:1264 templates/settings.html:3697
 msgid "Today's log cleared"
 msgstr "קובץ היומן של היום נוקה"
 
-#: services/js_i18n_strings.py:1257
+#: services/js_i18n_strings.py:1265
 msgid "Try adjusting your search or filters"
 msgstr "נסה להתאים את החיפוש או המסננים שלך"
 
-#: services/js_i18n_strings.py:1259
+#: services/js_i18n_strings.py:1267
 #, python-brace-format
 msgid "Unexpected error: {error}"
 msgstr "שגיאה בלתי צפויה: {error}"
 
-#: services/js_i18n_strings.py:1260
+#: services/js_i18n_strings.py:1268
 #, python-brace-format
 msgid "Unhandled rejection: {error}"
 msgstr "דחייה שלא טופלה: {error}"
 
-#: services/js_i18n_strings.py:1261 templates/museum/_parts/facts.html:6
+#: services/js_i18n_strings.py:1269 templates/museum/_parts/facts.html:6
 #: templates/museum/encyclopedia_system.html:57
 msgid "Units sold"
 msgstr "יחידות שנמכרו"
 
-#: services/js_i18n_strings.py:1263 templates/game_detail.html:4538
+#: services/js_i18n_strings.py:1271 templates/game_detail.html:4538
 #: templates/settings.html:1718
 msgid "Unknown System"
 msgstr "מערכת לא ידועה"
 
-#: services/js_i18n_strings.py:1264 templates/chd_converter.html:217
+#: services/js_i18n_strings.py:1272 templates/chd_converter.html:217
 #: templates/duplicate_finder.html:364 templates/rom_tools_settings.html:544
 #: templates/screenshot_dedup.html:388 templates/settings.html:1855
 #: templates/setup.html:387 templates/setup.html:455
 msgid "Unknown error"
 msgstr "שגיאה לא ידועה"
 
-#: services/js_i18n_strings.py:1265
+#: services/js_i18n_strings.py:1273
 msgid "Unknown error occurred."
 msgstr "אירעה שגיאה לא ידועה."
 
-#: services/js_i18n_strings.py:1266
+#: services/js_i18n_strings.py:1274
 #, python-brace-format
 msgid "Unpacking {item}…"
 msgstr "מחלץ את {item}…"
 
-#: services/js_i18n_strings.py:1267 templates/_macros/library_controls.html:101
+#: services/js_i18n_strings.py:1275 templates/_macros/library_controls.html:101
 #: templates/wishlist.html:469
 msgid "Unscraped"
 msgstr "לא נגרד"
 
-#: services/js_i18n_strings.py:1268
+#: services/js_i18n_strings.py:1276
 msgid "Update Failed"
 msgstr "העדכון נכשל"
 
-#: services/js_i18n_strings.py:1269
+#: services/js_i18n_strings.py:1277
 #, python-brace-format
 msgid ""
 "Update {count} game(s)?\n"
@@ -5180,66 +5176,66 @@ msgstr ""
 "\n"
 "שדות: {fields}"
 
-#: services/js_i18n_strings.py:1270 templates/logs.html:784
+#: services/js_i18n_strings.py:1278 templates/logs.html:784
 msgid "Updated"
 msgstr "עודכנו"
 
-#: services/js_i18n_strings.py:1271
+#: services/js_i18n_strings.py:1279
 #, python-brace-format
 msgid "Updated from {from} to {to}."
 msgstr "עודכן מ-{from} ל-{to}."
 
-#: services/js_i18n_strings.py:1272 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1280 templates/museum/_parts/controllers.html:34
 #: templates/museum/_parts/controllers.html:43
 msgid "Upload"
 msgstr "העלה"
 
-#: services/js_i18n_strings.py:1273
+#: services/js_i18n_strings.py:1281
 msgid "Upload Controller Image"
 msgstr "העלה תמונת בקר"
 
-#: services/js_i18n_strings.py:1274 templates/settings.html:3991
+#: services/js_i18n_strings.py:1282 templates/settings.html:3991
 msgid "Upload failed"
 msgstr "ההעלאה נכשלה"
 
-#: services/js_i18n_strings.py:1275 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:34
 msgid "Upload your own image"
 msgstr "העלה תמונה משלך"
 
-#: services/js_i18n_strings.py:1276
+#: services/js_i18n_strings.py:1284
 msgid "Uploading & removing background…"
 msgstr "מעלה ומסיר רקע…"
 
-#: services/js_i18n_strings.py:1277
+#: services/js_i18n_strings.py:1285
 msgid "Uploading…"
 msgstr "מעלה…"
 
-#: services/js_i18n_strings.py:1278
+#: services/js_i18n_strings.py:1286
 msgid "Use another cheat list?"
 msgstr "להשתמש ברשימת צ'יטים אחרת?"
 
-#: services/js_i18n_strings.py:1279
+#: services/js_i18n_strings.py:1287
 msgid "Use one-key shortcuts (letters and symbols such as / and ?)"
 msgstr "השתמש בקיצורי מקש בודד (אותיות וסמלים כמו / ו-?)"
 
-#: services/js_i18n_strings.py:1280
+#: services/js_i18n_strings.py:1288
 msgid "Use the system setting"
 msgstr "השתמש בהגדרת המערכת"
 
-#: services/js_i18n_strings.py:1281
+#: services/js_i18n_strings.py:1289
 #, python-brace-format
 msgid "Use these {n} spellings?"
 msgstr "להשתמש ב-{n} צורות הכתיב האלה?"
 
-#: services/js_i18n_strings.py:1282
+#: services/js_i18n_strings.py:1290
 msgid "Use this spelling?"
 msgstr "להשתמש בכתיב הזה?"
 
-#: services/js_i18n_strings.py:1283
+#: services/js_i18n_strings.py:1291
 msgid "Use whole numbers for the year and units sold."
 msgstr "יש להשתמש במספרים שלמים עבור השנה והיחידות שנמכרו."
 
-#: services/js_i18n_strings.py:1284
+#: services/js_i18n_strings.py:1292
 #, python-brace-format
 msgid ""
 "Used for every {system} game unless the game sets its own. Applied when "
@@ -5248,70 +5244,70 @@ msgstr ""
 "משמש לכל משחק {system} אלא אם המשחק מגדיר הגדרה משלו. מוחל בעת לחיצה על "
 "שחק."
 
-#: services/js_i18n_strings.py:1285
+#: services/js_i18n_strings.py:1293
 #, python-brace-format
 msgid "User Score ({count} ratings)"
 msgstr "ציון משתמשים ({count} דירוגים)"
 
-#: services/js_i18n_strings.py:1286
+#: services/js_i18n_strings.py:1294
 msgid "Version unlinked."
 msgstr "קישור הגרסה בוטל."
 
-#: services/js_i18n_strings.py:1287
+#: services/js_i18n_strings.py:1295
 #, python-brace-format
 msgid "Version {version} is available."
 msgstr "גרסה {version} זמינה."
 
-#: services/js_i18n_strings.py:1288
+#: services/js_i18n_strings.py:1296
 msgid "Versions linked."
 msgstr "הגרסאות קושרו."
 
-#: services/js_i18n_strings.py:1289
+#: services/js_i18n_strings.py:1297
 #, python-brace-format
 msgid "What is new in {version}"
 msgstr "מה חדש ב-{version}"
 
-#: services/js_i18n_strings.py:1290
+#: services/js_i18n_strings.py:1298
 #, python-brace-format
 msgid "What is new in {version} ({date})"
 msgstr "מה חדש ב-{version} ({date})"
 
-#: services/js_i18n_strings.py:1291
+#: services/js_i18n_strings.py:1299
 msgid "Will change?"
 msgstr "ישתנה?"
 
-#: services/js_i18n_strings.py:1292
+#: services/js_i18n_strings.py:1300
 msgid "Works"
 msgstr "עובד"
 
-#: services/js_i18n_strings.py:1293 templates/game_detail.html:883
+#: services/js_i18n_strings.py:1301 templates/game_detail.html:883
 msgid "Write again with AI"
 msgstr "כתוב שוב עם AI"
 
-#: services/js_i18n_strings.py:1294 templates/_settings_tabs/account.html:215
+#: services/js_i18n_strings.py:1302 templates/_settings_tabs/account.html:215
 #: templates/_settings_tabs/scraping.html:366 templates/game_imports.html:185
 msgid "Xbox"
 msgstr "Xbox"
 
-#: services/js_i18n_strings.py:1295 templates/game_detail.html:76
+#: services/js_i18n_strings.py:1303 templates/game_detail.html:76
 msgid "Xbox Import"
 msgstr "ייבוא Xbox"
 
-#: services/js_i18n_strings.py:1296
+#: services/js_i18n_strings.py:1304
 msgid "Xbox Imports"
 msgstr "ייבוא Xbox"
 
-#: services/js_i18n_strings.py:1297 templates/dashboard.html:391
+#: services/js_i18n_strings.py:1305 templates/dashboard.html:391
 #: templates/reports.html:465 templates/reports.html:1182
 #: templates/settings.html:1410
 msgid "Year"
 msgstr "שנה"
 
-#: services/js_i18n_strings.py:1298 templates/museum/hall.html:17
+#: services/js_i18n_strings.py:1306 templates/museum/hall.html:17
 msgid "Years on sale"
 msgstr "שנות מכירה"
 
-#: services/js_i18n_strings.py:1299 templates/_bulk_edit_modal.html:133
+#: services/js_i18n_strings.py:1307 templates/_bulk_edit_modal.html:133
 #: templates/_modals/edit_modal.html:154 templates/compare_games.html:113
 #: templates/compare_games.html:126 templates/game_detail.html:322
 #: templates/game_detail.html:737 templates/game_detail.html:794
@@ -5319,20 +5315,20 @@ msgstr "שנות מכירה"
 msgid "Yes"
 msgstr "כן"
 
-#: services/js_i18n_strings.py:1300
+#: services/js_i18n_strings.py:1308
 msgid "You can compare up to three systems."
 msgstr "אפשר להשוות עד שלוש מערכות."
 
-#: services/js_i18n_strings.py:1301
+#: services/js_i18n_strings.py:1309
 msgid "You have the latest version."
 msgstr "יש לך את הגרסה העדכנית ביותר."
 
-#: services/js_i18n_strings.py:1302
+#: services/js_i18n_strings.py:1310
 #, python-brace-format
 msgid "You played this for {minutes} min. Mark it In Progress?"
 msgstr "שיחקת בזה {minutes} דקות. לסמן כ\"בתהליך\"?"
 
-#: services/js_i18n_strings.py:1303
+#: services/js_i18n_strings.py:1311
 #, python-brace-format
 msgid ""
 "Your bulk scrape has been queued (position {position}). It will start "
@@ -5341,151 +5337,151 @@ msgstr ""
 "הגירוד ההמוני שלך נכנס לתור (מיקום {position}). הוא יתחיל אוטומטית "
 "כשהגירוד הנוכחי יסתיים."
 
-#: services/js_i18n_strings.py:1304
+#: services/js_i18n_strings.py:1312
 msgid "found"
 msgstr "נמצאו"
 
-#: services/js_i18n_strings.py:1305
+#: services/js_i18n_strings.py:1313
 #, python-brace-format
 msgid "game #{id} (pid {pid})"
 msgstr "משחק #{id} (pid {pid})"
 
-#: services/js_i18n_strings.py:1306
+#: services/js_i18n_strings.py:1314
 msgid "in queue"
 msgstr "בתור"
 
-#: services/js_i18n_strings.py:1307
+#: services/js_i18n_strings.py:1315
 #: templates/museum/encyclopedia_system.html:66
 msgid "not known"
 msgstr "לא ידוע"
 
-#: services/js_i18n_strings.py:1308
+#: services/js_i18n_strings.py:1316
 msgid "system"
 msgstr "מערכת"
 
-#: services/js_i18n_strings.py:1309
+#: services/js_i18n_strings.py:1317
 #, python-brace-format
 msgid "{confidence}% match"
 msgstr "{confidence}% התאמה"
 
-#: services/js_i18n_strings.py:1310
+#: services/js_i18n_strings.py:1318
 #, python-brace-format
 msgid "{count} Achievements"
 msgstr "{count} הישגים"
 
-#: services/js_i18n_strings.py:1311
+#: services/js_i18n_strings.py:1319
 #, python-brace-format
 msgid "{count} days ago"
 msgstr "לפני {count} ימים"
 
-#: services/js_i18n_strings.py:1312
+#: services/js_i18n_strings.py:1320
 #, python-brace-format
 msgid "{count} games are listed more than once."
 msgstr "{count} משחקים מופיעים יותר מפעם אחת."
 
-#: services/js_i18n_strings.py:1313
+#: services/js_i18n_strings.py:1321
 #, python-brace-format
 msgid "{count} games running"
 msgstr "{count} משחקים פועלים"
 
-#: services/js_i18n_strings.py:1314
+#: services/js_i18n_strings.py:1322
 #, python-brace-format
 msgid "{count} hours ago"
 msgstr "לפני {count} שעות"
 
-#: services/js_i18n_strings.py:1315
+#: services/js_i18n_strings.py:1323
 #, python-brace-format
 msgid "{count} minutes ago"
 msgstr "לפני {count} דקות"
 
-#: services/js_i18n_strings.py:1316
+#: services/js_i18n_strings.py:1324
 #, python-brace-format
 msgid "{count} regional versions"
 msgstr "{count} גרסאות אזוריות"
 
-#: services/js_i18n_strings.py:1317
+#: services/js_i18n_strings.py:1325
 #, python-brace-format
 msgid "{count} sold"
 msgstr "{count} נמכרו"
 
-#: services/js_i18n_strings.py:1318
+#: services/js_i18n_strings.py:1326
 #, python-brace-format
 msgid "{count} suggested groups. Untick any game that does not belong, then link."
 msgstr "{count} קבוצות מוצעות. בטל סימון של כל משחק שאינו שייך, ואז קשר."
 
-#: services/js_i18n_strings.py:1319
+#: services/js_i18n_strings.py:1327
 #, python-brace-format
 msgid "{emulator} (not found)"
 msgstr "{emulator} (לא נמצא)"
 
-#: services/js_i18n_strings.py:1320
+#: services/js_i18n_strings.py:1328
 #, python-brace-format
 msgid "{fetched} fetched, {skipped} skipped, {failed} failed"
 msgstr "{fetched} אוחזרו, {skipped} דולגו, {failed} נכשלו"
 
-#: services/js_i18n_strings.py:1321
+#: services/js_i18n_strings.py:1329
 #, python-brace-format
 msgid "{job} cancelled"
 msgstr "{job} בוטל"
 
-#: services/js_i18n_strings.py:1322
+#: services/js_i18n_strings.py:1330
 #, python-brace-format
 msgid "{job} completed ({n} processed)"
 msgstr "{job} הושלם ({n} עובדו)"
 
-#: services/js_i18n_strings.py:1323
+#: services/js_i18n_strings.py:1331
 #, python-brace-format
 msgid "{job} failed: {error}"
 msgstr "{job} נכשל: {error}"
 
-#: services/js_i18n_strings.py:1324
+#: services/js_i18n_strings.py:1332
 #, python-brace-format
 msgid "{job}: {current} of {total} ({percent}%)"
 msgstr "{job}: {current} מתוך {total} ({percent}%)"
 
-#: services/js_i18n_strings.py:1325
+#: services/js_i18n_strings.py:1333
 #, python-brace-format
 msgid "{n} Player(s)"
 msgstr "{n} שחקנים"
 
-#: services/js_i18n_strings.py:1326
+#: services/js_i18n_strings.py:1334
 #, python-brace-format
 msgid "{n} cores"
 msgstr "{n} ליבות"
 
-#: services/js_i18n_strings.py:1327
+#: services/js_i18n_strings.py:1335
 #, python-brace-format
 msgid "{n} games"
 msgstr "{n} משחקים"
 
-#: services/js_i18n_strings.py:1328
+#: services/js_i18n_strings.py:1336
 #, python-brace-format
 msgid "{n} lines"
 msgstr "{n} שורות"
 
-#: services/js_i18n_strings.py:1329
+#: services/js_i18n_strings.py:1337
 #, python-brace-format
 msgid "{n} of 3 systems ticked."
 msgstr "סומנו {n} מתוך 3 מערכות."
 
-#: services/js_i18n_strings.py:1330
+#: services/js_i18n_strings.py:1338
 #, python-brace-format
 msgid "{n} results"
 msgstr "{n} תוצאות"
 
-#: services/js_i18n_strings.py:1331
+#: services/js_i18n_strings.py:1339
 #, python-brace-format
 msgid "{points} pts"
 msgstr "{points} נק'"
 
-#: services/js_i18n_strings.py:1332
+#: services/js_i18n_strings.py:1340
 #, python-brace-format
 msgid ""
 "{state} Games filled: {filled}. Nothing new: {skipped}. No answer: "
 "{failed}."
 msgstr "{state} משחקים שמולאו: {filled}. אין חדש: {skipped}. אין תשובה: {failed}."
 
-#: services/js_i18n_strings.py:1333
+#: services/js_i18n_strings.py:1341
 #, python-brace-format
 msgid ""
 "{state} Games named: {named}. Games changed: {updated}. Not in the lists:"
@@ -5494,66 +5490,66 @@ msgstr ""
 "{state} משחקים ששמם נקבע: {named}. משחקים ששונו: {updated}. לא ברשימות: "
 "{missing}."
 
-#: services/js_i18n_strings.py:1334
+#: services/js_i18n_strings.py:1342
 #, python-brace-format
 msgid "{system}: {value} (cross-mapped)"
 msgstr "{system}: {value} (מופה בין מערכות)"
 
-#: services/js_i18n_strings.py:1335
+#: services/js_i18n_strings.py:1343
 #, python-brace-format
 msgid "{title} ({count} versions)"
 msgstr "{title} ({count} גרסאות)"
 
-#: services/js_i18n_strings.py:1336
+#: services/js_i18n_strings.py:1344
 msgid "⏳ Searching..."
 msgstr "⏳ מחפש..."
 
-#: services/js_i18n_strings.py:1337
+#: services/js_i18n_strings.py:1345
 #, python-brace-format
 msgid "⚠️ Cancel {job}"
 msgstr "⚠️ בטל {job}"
 
-#: services/js_i18n_strings.py:1338
+#: services/js_i18n_strings.py:1346
 msgid "⚠️ Confirm"
 msgstr "⚠️ אישור"
 
-#: services/js_i18n_strings.py:1339
+#: services/js_i18n_strings.py:1347
 msgid "⚡ via"
 msgstr "⚡ דרך"
 
-#: services/js_i18n_strings.py:1340
+#: services/js_i18n_strings.py:1348
 msgid "✕ Clear"
 msgstr "✕ נקה"
 
-#: services/js_i18n_strings.py:1341
+#: services/js_i18n_strings.py:1349
 msgid "📋 Clear CLZ Imports"
 msgstr "📋 נקה ייבוא CLZ"
 
-#: services/js_i18n_strings.py:1342
+#: services/js_i18n_strings.py:1350
 msgid "🔄 Restart Server"
 msgstr "🔄 הפעל מחדש את השרת"
 
-#: services/js_i18n_strings.py:1343
+#: services/js_i18n_strings.py:1351
 msgid "🔍 Find Games with Achievements"
 msgstr "🔍 מצא משחקים עם הישגים"
 
-#: services/js_i18n_strings.py:1344
+#: services/js_i18n_strings.py:1352
 msgid "🔍 Lookup HLTB"
 msgstr "🔍 חפש HLTB"
 
-#: services/js_i18n_strings.py:1345
+#: services/js_i18n_strings.py:1353
 msgid "🗑️ Clear HLTB Data"
 msgstr "🗑️ נקה נתוני HLTB"
 
-#: services/js_i18n_strings.py:1346
+#: services/js_i18n_strings.py:1354
 msgid "🗑️ Clear RetroAchievements Data"
 msgstr "🗑️ נקה נתוני RetroAchievements"
 
-#: services/js_i18n_strings.py:1347
+#: services/js_i18n_strings.py:1355
 msgid "🛑 Shut Down Server"
 msgstr "🛑 כבה את השרת"
 
-#: services/js_i18n_strings.py:1348
+#: services/js_i18n_strings.py:1356
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 נקה קובצי ROM חסרים"
 
@@ -5840,39 +5836,39 @@ msgstr "HowLongToBeat לא עונה, ולכן החיפוש הופסק. נסו ש
 msgid "Wait for the WebP migration to finish first."
 msgstr "המתן תחילה לסיום המעבר ל-WebP."
 
-#: services/jobs/platform_sync.py:397 services/jobs/platform_sync.py:730
+#: services/jobs/platform_sync.py:432 services/jobs/platform_sync.py:765
 msgid "Sync already running"
 msgstr "סנכרון כבר פועל"
 
-#: services/jobs/platform_sync.py:402
+#: services/jobs/platform_sync.py:437
 msgid "Steam sync is already running on another worker process."
 msgstr "סנכרון Steam כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:420 services/jobs/platform_sync.py:753
+#: services/jobs/platform_sync.py:455 services/jobs/platform_sync.py:788
 msgid "No running sync to cancel"
 msgstr "אין סנכרון פעיל לביטול"
 
-#: services/jobs/platform_sync.py:514
+#: services/jobs/platform_sync.py:549
 msgid "Steam API key or Steam ID not configured"
 msgstr "מפתח ה-API של Steam או מזהה Steam לא הוגדרו"
 
-#: services/jobs/platform_sync.py:533
+#: services/jobs/platform_sync.py:568
 msgid "No Steam games found to sync"
 msgstr "לא נמצאו משחקי Steam לסנכרון"
 
-#: services/jobs/platform_sync.py:635
+#: services/jobs/platform_sync.py:670
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "מפתח API של Steam או מזהה Steam לא הוגדרו: מולאו רק פרטי החנות."
 
-#: services/jobs/platform_sync.py:735
+#: services/jobs/platform_sync.py:770
 msgid "Xbox sync is already running on another worker process."
 msgstr "סנכרון Xbox כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:899
+#: services/jobs/platform_sync.py:934
 msgid "No Xbox games found to sync"
 msgstr "לא נמצאו משחקי Xbox לסנכרון"
 
-#: services/jobs/platform_sync.py:942
+#: services/jobs/platform_sync.py:977
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -5905,10 +5901,10 @@ msgstr "עורך %(count)s משחקים"
 msgid "Only fields changed from \"Don't change\" will be updated."
 msgstr "רק שדות ששונו מ-\"אל תשנה\" יעודכנו."
 
-#: templates/_bulk_edit_modal.html:38 templates/achievements_system.html:205
+#: templates/_bulk_edit_modal.html:38 templates/achievements_system.html:206
 #: templates/analytics.html:1807 templates/base.html:1039
 #: templates/dashboard.html:500 templates/game_detail.html:311
-#: templates/steam_achievements.html:81 templates/xbox_achievements.html:81
+#: templates/steam_achievements.html:82 templates/xbox_achievements.html:82
 msgid "Not Started"
 msgstr "לא התחיל"
 
@@ -5928,8 +5924,8 @@ msgstr "דירוג PEGI"
 
 #: templates/_bulk_edit_modal.html:140 templates/_bulk_edit_modal.html:142
 #: templates/_settings_tabs/data.html:100 templates/base.html:966
-#: templates/compare_games.html:74 templates/local_trophy_detail.html:106
-#: templates/psn_trophy_detail.html:102
+#: templates/compare_games.html:74 templates/local_trophy_detail.html:85
+#: templates/psn_trophy_detail.html:115
 msgid "Franchise"
 msgstr "זכיין"
 
@@ -5957,7 +5953,7 @@ msgstr "נכשלו: %(count)s"
 msgid "Skipped: %(count)s"
 msgstr "דולגו: %(count)s"
 
-#: templates/_bulk_scrape_modal.html:43 templates/psn_trophies.html:301
+#: templates/_bulk_scrape_modal.html:43 templates/psn_trophies.html:270
 msgid "Background"
 msgstr "רקע"
 
@@ -5989,48 +5985,47 @@ msgstr "%(kind)s עכשיו מ: %(region)s"
 msgid "Nothing has been swapped yet."
 msgstr "עדיין לא הוחלף דבר."
 
-#: templates/achievement_game.html:17 templates/achievement_game.html:39
+#: templates/achievement_game.html:18 templates/achievement_game.html:40
 #: templates/achievements_ra_empty.html:8
 #: templates/achievements_ra_empty.html:16
-#: templates/achievements_system.html:16 templates/game_detail.html:21
+#: templates/achievements_system.html:17 templates/game_detail.html:21
 #: templates/game_detail.html:409 templates/game_detail.html:845
 #: templates/systems.html:42
 msgid "RetroAchievements"
 msgstr "RetroAchievements"
 
-#: templates/achievement_game.html:28 templates/local_trophy_detail.html:28
-#: templates/psn_trophy_detail.html:34 templates/steam_achievement_game.html:27
-#: templates/xbox_achievement_game.html:27
+#: templates/achievement_game.html:29 templates/local_trophy_detail.html:29
+#: templates/psn_trophy_detail.html:69 templates/steam_achievement_game.html:28
+#: templates/xbox_achievement_game.html:28
 msgid "View Game"
 msgstr "צפה במשחק"
 
 #: templates/_macros/library_controls.html:48
-#: templates/achievement_game.html:33 templates/achievement_game.html:473
-#: templates/achievement_game.html:480
+#: templates/achievement_game.html:34 templates/achievement_game.html:372
+#: templates/achievement_game.html:379
 msgid "Refresh RA"
 msgstr "רענן RA"
 
-#: templates/achievement_game.html:110
-#: templates/steam_achievement_game.html:101
-#: templates/xbox_achievement_game.html:90
+#: templates/achievement_game.html:90 templates/steam_achievement_game.html:87
+#: templates/xbox_achievement_game.html:76
 msgid "Achievement Progress"
 msgstr "התקדמות הישגים"
 
-#: templates/achievement_game.html:122
+#: templates/achievement_game.html:102
 #, python-format
 msgid "%(earned)s / %(total)s Points"
 msgstr "%(earned)s / %(total)s נקודות"
 
-#: templates/achievement_game.html:127
+#: templates/achievement_game.html:107
 #, python-format
 msgid "%(count)s Hardcore"
 msgstr "%(count)s הארדקור"
 
-#: templates/achievement_game.html:138
+#: templates/achievement_game.html:118
 msgid "Could not load achievement data"
 msgstr "לא ניתן לטעון נתוני הישגים"
 
-#: templates/achievement_game.html:140
+#: templates/achievement_game.html:120
 msgid ""
 "RetroAchievements did not answer in time, or refused your key. Try again "
 "later, or check your credentials in Settings."
@@ -6038,163 +6033,126 @@ msgstr ""
 "RetroAchievements לא ענה בזמן, או שדחה את המפתח שלך. נסה שוב מאוחר יותר, "
 "או בדוק את פרטי ההתחברות שלך בהגדרות."
 
-#: templates/achievement_game.html:142
+#: templates/achievement_game.html:122
 msgid "Check your RetroAchievements credentials in Settings."
 msgstr "בדוק את פרטי ההזדהות של RetroAchievements בהגדרות."
 
-#: templates/achievement_game.html:152 templates/game_detail.html:612
-#: templates/local_trophy_detail.html:159 templates/psn_trophy_detail.html:151
-#: templates/steam_achievement_game.html:125
-#: templates/xbox_achievement_game.html:118
-msgid "How Long to Beat"
-msgstr "כמה זמן לסיים"
-
-#: templates/achievement_game.html:160 templates/base.html:1052
-#: templates/game_detail.html:619 templates/psn_trophy_detail.html:160
-#: templates/psn_trophy_detail.html:326
-#: templates/steam_achievement_game.html:129
-#: templates/xbox_achievement_game.html:122
-msgid "Search game title..."
-msgstr "חפש כותרת משחק..."
-
-#: templates/achievement_game.html:163 templates/base.html:1055
-#: templates/game_detail.html:623 templates/local_trophy_detail.html:196
-#: templates/local_trophy_detail.html:445
-#: templates/local_trophy_detail.html:452 templates/psn_trophy_detail.html:163
-#: templates/steam_achievement_game.html:130
-#: templates/xbox_achievement_game.html:123
-msgid "Lookup HLTB"
-msgstr "חפש HLTB"
-
-#: templates/_settings_tabs/account.html:76 templates/achievement_game.html:185
-#: templates/achievement_game.html:263 templates/base.html:1083
-#: templates/game_detail.html:644 templates/local_trophy_detail.html:226
-#: templates/psn_trophy_detail.html:184 templates/psn_trophy_detail.html:276
-#: templates/settings_emulators.html:60 templates/settings_emulators.html:281
-#: templates/steam_achievement_game.html:141
-#: templates/xbox_achievement_game.html:134
-msgid "Save"
-msgstr "שמור"
-
-#: templates/_macros/library_controls.html:107
-#: templates/achievement_game.html:226 templates/base.html:1096
-#: templates/duplicate_finder.html:295 templates/game_detail.html:132
-#: templates/game_detail.html:685 templates/local_trophy_detail.html:187
-#: templates/museum/encyclopedia.html:80 templates/psn_trophy_detail.html:219
-#: templates/reports.html:291 templates/screenshot_dedup.html:335
-#: templates/steam_achievement_game.html:168 templates/systems.html:52
-#: templates/xbox_achievement_game.html:161
-msgid "Clear"
-msgstr "נקה"
-
-#: templates/achievement_game.html:235 templates/game_detail.html:693
-#: templates/local_trophy_detail.html:206 templates/psn_trophy_detail.html:240
-#: templates/steam_achievement_game.html:176
-#: templates/xbox_achievement_game.html:169
+#: templates/achievement_game.html:134 templates/game_detail.html:693
+#: templates/local_trophy_detail.html:180 templates/psn_trophy_detail.html:216
+#: templates/steam_achievement_game.html:113
+#: templates/xbox_achievement_game.html:106
 msgid "More Details"
 msgstr "פרטים נוספים"
 
-#: templates/achievement_game.html:242
+#: templates/achievement_game.html:141
 msgid "First Achievement"
 msgstr "הישג ראשון"
 
 #: templates/_settings_tabs/account.html:776
-#: templates/achievement_game.html:243 templates/achievement_game.html:247
-#: templates/local_trophy_detail.html:214
-#: templates/local_trophy_detail.html:218 templates/psn_trophies.html:76
-#: templates/psn_trophy_detail.html:252 templates/psn_trophy_detail.html:256
-#: templates/psn_trophy_detail.html:260
+#: templates/achievement_game.html:142 templates/achievement_game.html:146
+#: templates/local_trophy_detail.html:188
+#: templates/local_trophy_detail.html:192 templates/psn_trophies.html:77
+#: templates/psn_trophy_detail.html:228 templates/psn_trophy_detail.html:232
+#: templates/psn_trophy_detail.html:236
 msgid "Never"
 msgstr "אף פעם"
 
-#: templates/achievement_game.html:246
+#: templates/achievement_game.html:145
 msgid "Last Achievement"
 msgstr "הישג אחרון"
 
-#: templates/_settings_tabs/data.html:99 templates/achievement_game.html:257
+#: templates/_settings_tabs/data.html:99 templates/achievement_game.html:156
 #: templates/analytics.html:546 templates/analytics.html:2582
-#: templates/compare_games.html:77 templates/local_trophy_detail.html:222
-#: templates/psn_trophy_detail.html:270
-#: templates/steam_achievement_game.html:190
+#: templates/compare_games.html:77 templates/local_trophy_detail.html:196
+#: templates/psn_trophy_detail.html:246
+#: templates/steam_achievement_game.html:127
 msgid "Modes"
 msgstr "מצבים"
 
-#: templates/achievement_game.html:269 templates/local_trophy_detail.html:230
+#: templates/_macros/game_page.html:72 templates/_settings_tabs/account.html:76
+#: templates/achievement_game.html:162 templates/base.html:1083
+#: templates/game_detail.html:644 templates/local_trophy_detail.html:200
+#: templates/psn_trophy_detail.html:252 templates/settings_emulators.html:60
+#: templates/settings_emulators.html:281
+msgid "Save"
+msgstr "שמור"
+
+#: templates/achievement_game.html:168 templates/local_trophy_detail.html:204
 msgid "Input"
 msgstr "קלט"
 
-#: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:275
-#: templates/achievements_system.html:110 templates/analytics.html:18
+#: templates/_macros/nav_tabs.html:24 templates/achievement_game.html:174
+#: templates/achievements_system.html:111 templates/analytics.html:18
 #: templates/base.html:136 templates/dashboard.html:132
-#: templates/dashboard.html:218 templates/steam_achievement_game.html:196
-#: templates/xbox_achievement_game.html:183 templates/xbox_achievements.html:49
+#: templates/dashboard.html:218 templates/steam_achievement_game.html:133
+#: templates/xbox_achievement_game.html:120 templates/xbox_achievements.html:50
 msgid "Achievements"
 msgstr "הישגים"
 
-#: templates/achievement_game.html:276 templates/psn_trophy_detail.html:283
-#: templates/steam_achievement_game.html:197
+#: templates/achievement_game.html:175 templates/psn_trophy_detail.html:259
+#: templates/steam_achievement_game.html:134
 #, python-format
 msgid "%(count)s total"
 msgstr "%(count)s בסך הכול"
 
-#: templates/achievement_game.html:297 templates/local_trophy_detail.html:244
-#: templates/psn_trophy_detail.html:349
-#: templates/steam_achievement_game.html:211
-#: templates/xbox_achievement_game.html:198
+#: templates/achievement_game.html:196 templates/local_trophy_detail.html:218
+#: templates/psn_trophy_detail.html:325
+#: templates/steam_achievement_game.html:148
+#: templates/xbox_achievement_game.html:135
 #, python-format
 msgid "Unlocked (%(count)s)"
 msgstr "נפתחו (%(count)s)"
 
-#: templates/achievement_game.html:317 templates/achievement_game.html:362
+#: templates/achievement_game.html:216 templates/achievement_game.html:261
 #, python-format
 msgid "Earned by %(pct)s%% of players"
 msgstr "הושג על ידי %(pct)s%% מהשחקנים"
 
-#: templates/achievement_game.html:320
+#: templates/achievement_game.html:219
 msgid "Hardcore"
 msgstr "הארדקור"
 
-#: templates/achievement_game.html:330
-#: templates/steam_achievement_game.html:237
-#: templates/xbox_achievement_game.html:225
+#: templates/achievement_game.html:229
+#: templates/steam_achievement_game.html:174
+#: templates/xbox_achievement_game.html:162
 msgid "No achievements unlocked yet"
 msgstr "עדיין לא נפתחו הישגים"
 
-#: templates/achievement_game.html:340 templates/local_trophy_detail.html:282
-#: templates/psn_trophy_detail.html:435
-#: templates/steam_achievement_game.html:246
-#: templates/xbox_achievement_game.html:234
+#: templates/achievement_game.html:239 templates/local_trophy_detail.html:256
+#: templates/psn_trophy_detail.html:352
+#: templates/steam_achievement_game.html:183
+#: templates/xbox_achievement_game.html:171
 #, python-format
 msgid "Locked (%(count)s)"
 msgstr "נעולים (%(count)s)"
 
-#: templates/achievement_game.html:369
-#: templates/steam_achievement_game.html:269
-#: templates/xbox_achievement_game.html:260
+#: templates/achievement_game.html:268
+#: templates/steam_achievement_game.html:206
+#: templates/xbox_achievement_game.html:197
 msgid "All achievements unlocked!"
 msgstr "כל ההישגים נפתחו!"
 
-#: templates/achievement_game.html:378
+#: templates/achievement_game.html:277
 msgid "Achievement Data Unavailable"
 msgstr "נתוני ההישגים אינם זמינים"
 
-#: templates/achievement_game.html:380
+#: templates/achievement_game.html:279
 msgid "Could not fetch achievement progress from RetroAchievements."
 msgstr "לא ניתן לאחזר את התקדמות ההישגים מ-RetroAchievements."
 
-#: templates/achievement_game.html:381
+#: templates/achievement_game.html:280
 msgid "Please check your API credentials in Settings."
 msgstr "בדוק את פרטי ההזדהות של ה-API בהגדרות."
 
-#: templates/achievement_game.html:466
+#: templates/achievement_game.html:365
 msgid "Achievement data refreshed!"
 msgstr "נתוני ההישגים רועננו!"
 
-#: templates/achievement_game.html:470
+#: templates/achievement_game.html:369
 msgid "Failed to refresh achievements"
 msgstr "רענון ההישגים נכשל"
 
-#: templates/achievement_game.html:477
+#: templates/achievement_game.html:376
 #, python-brace-format
 msgid "Error refreshing achievements: {error}"
 msgstr "שגיאה ברענון ההישגים: {error}"
@@ -6203,16 +6161,16 @@ msgstr "שגיאה ברענון ההישגים: {error}"
 msgid "No game in your library is linked to RetroAchievements yet."
 msgstr "אף משחק בספרייה שלך עדיין לא מקושר ל-RetroAchievements."
 
-#: templates/achievements_system.html:24
+#: templates/achievements_system.html:25
 #, python-format
 msgid "%(count)s games with achievements"
 msgstr "%(count)s משחקים עם הישגים"
 
-#: templates/achievements_system.html:30
+#: templates/achievements_system.html:31
 msgid "RetroAchievements Not Configured"
 msgstr "RetroAchievements לא הוגדר"
 
-#: templates/achievements_system.html:31
+#: templates/achievements_system.html:32
 msgid ""
 "To view your personal progress, configure your RetroAchievements username"
 " and API key in your"
@@ -6220,53 +6178,53 @@ msgstr ""
 "כדי לצפות בהתקדמות האישית שלך, הגדר את שם המשתמש ומפתח ה-API של "
 "RetroAchievements ב"
 
-#: templates/achievements_system.html:32
+#: templates/achievements_system.html:33
 msgid "Profile Settings"
 msgstr "הגדרות פרופיל"
 
-#: templates/achievements_system.html:43 templates/analytics.html:72
+#: templates/achievements_system.html:44 templates/analytics.html:72
 #: templates/analytics.html:2680 templates/dashboard.html:164
-#: templates/steam_achievements.html:42 templates/xbox_achievements.html:42
+#: templates/steam_achievements.html:43 templates/xbox_achievements.html:43
 msgid "Total Games"
 msgstr "סך המשחקים"
 
-#: templates/achievements_system.html:57 templates/steam_achievements.html:49
+#: templates/achievements_system.html:58 templates/steam_achievements.html:50
 msgid "Total Achievements"
 msgstr "סך ההישגים"
 
-#: templates/achievements_system.html:69
+#: templates/achievements_system.html:70
 msgid "Total Points"
 msgstr "סך הנקודות"
 
-#: templates/achievements_system.html:122
+#: templates/achievements_system.html:123
 msgid "Points"
 msgstr "נקודות"
 
-#: templates/achievements_system.html:158
+#: templates/achievements_system.html:159
 #, python-format
 msgid ""
 "Downloads which achievements you have earned in your %(system)s games. "
 "Run it after playing."
 msgstr "מוריד את ההישגים שקיבלת במשחקי %(system)s שלך. הפעל אחרי שחקנות."
 
-#: templates/achievements_system.html:162 templates/changelog.html:198
+#: templates/achievements_system.html:163 templates/changelog.html:198
 #: templates/logs.html:740 templates/setup.html:363 templates/setup.html:364
 #: templates/setup.html:442 templates/tags.html:573
 msgid "Loading..."
 msgstr "טוען..."
 
-#: templates/achievements_system.html:162
+#: templates/achievements_system.html:163
 msgid "Never synced"
 msgstr "מעולם לא סונכרן"
 
-#: templates/achievements_system.html:173
+#: templates/achievements_system.html:174
 #, python-format
 msgid ""
 "Forgets which achievements you have earned in your %(system)s games. "
 "Other users keep theirs."
 msgstr "שוכח אילו הישגים השגת במשחקי %(system)s שלך. משתמשים אחרים שומרים על שלהם."
 
-#: templates/achievements_system.html:185
+#: templates/achievements_system.html:186
 #, python-format
 msgid ""
 "Unlinks your %(system)s games from RetroAchievements and removes "
@@ -6276,57 +6234,40 @@ msgstr ""
 " הזה."
 
 #: templates/_macros/library_controls.html:22
-#: templates/achievements_system.html:198 templates/steam_achievements.html:75
-#: templates/xbox_achievements.html:75
+#: templates/achievements_system.html:199 templates/steam_achievements.html:76
+#: templates/xbox_achievements.html:76
 msgid "Search games"
 msgstr "חפש משחקים"
 
 #: templates/_macros/library_controls.html:21
-#: templates/achievements_system.html:198 templates/game_imports.html:227
+#: templates/achievements_system.html:199 templates/game_imports.html:227
 #: templates/game_imports.html:281 templates/game_imports.html:335
-#: templates/game_imports.html:397 templates/psn_trophies.html:119
-#: templates/steam_achievements.html:75 templates/xbox_achievements.html:75
+#: templates/game_imports.html:397 templates/psn_trophies.html:120
+#: templates/steam_achievements.html:76 templates/xbox_achievements.html:76
 msgid "Search games..."
 msgstr "חפש משחקים..."
 
-#: templates/achievements_system.html:202 templates/steam_achievements.html:78
-#: templates/xbox_achievements.html:78
+#: templates/achievements_system.html:203 templates/steam_achievements.html:79
+#: templates/xbox_achievements.html:79
 msgid "Filter by progress"
 msgstr "סנן לפי התקדמות"
 
-#: templates/achievements_system.html:203 templates/all_games.html:16
-#: templates/steam_achievements.html:79 templates/xbox_achievements.html:79
+#: templates/achievements_system.html:204 templates/all_games.html:16
+#: templates/steam_achievements.html:80 templates/xbox_achievements.html:80
 msgid "All Games"
 msgstr "כל המשחקים"
 
-#: templates/achievements_system.html:206 templates/steam_achievements.html:82
-#: templates/xbox_achievements.html:82
+#: templates/achievements_system.html:207 templates/steam_achievements.html:83
+#: templates/xbox_achievements.html:83
 msgid "Completed (100%)"
 msgstr "הושלמו (100%)"
 
-#: templates/_macros/library_controls.html:115
-#: templates/achievements_system.html:216 templates/controllers.html:172
-#: templates/local_trophies.html:100 templates/psn_trophies.html:179
+#: templates/achievements_system.html:216 templates/local_trophies.html:100
 #: templates/steam_achievements.html:91 templates/xbox_achievements.html:91
-msgid "Jump to:"
-msgstr "קפוץ אל:"
-
-#: templates/achievements_system.html:218 templates/local_trophies.html:102
-#: templates/steam_achievements.html:93 templates/xbox_achievements.html:93
 msgid "Back to the first game"
 msgstr "חזרה למשחק הראשון"
 
-#: templates/_macros/library_controls.html:117
-#: templates/achievements_system.html:218 templates/game_imports.html:338
-#: templates/game_imports.html:400 templates/hltb_review.html:32
-#: templates/local_trophies.html:102 templates/logs.html:716
-#: templates/psn_trophies.html:129 templates/psn_trophies.html:163
-#: templates/psn_trophies.html:181 templates/steam_achievements.html:93
-#: templates/wishlist.html:35 templates/xbox_achievements.html:93
-msgid "All"
-msgstr "הכול"
-
-#: templates/achievements_system.html:265
+#: templates/achievements_system.html:257
 #, python-format
 msgid "<span>%(count)s</span> achievements"
 msgstr "<span>%(count)s</span> הישגים"
@@ -6442,7 +6383,7 @@ msgid "Clear filters"
 msgstr "נקה מסננים"
 
 #: templates/_modals/filter_modal.html:18 templates/all_games.html:59
-#: templates/psn_trophies.html:223 templates/system_games.html:56
+#: templates/psn_trophies.html:192 templates/system_games.html:56
 msgid "Loading games..."
 msgstr "טוען משחקים..."
 
@@ -6531,14 +6472,15 @@ msgid "Data for spreadsheets"
 msgstr "נתונים לגיליונות אלקטרוניים"
 
 #: templates/_settings_tabs/data.html:112 templates/analytics.html:63
-#: templates/local_trophy_detail.html:184
-#: templates/local_trophy_detail.html:439 templates/psn_trophy_detail.html:29
-#: templates/steam_achievement_game.html:32
-#: templates/steam_achievement_game.html:305
-#: templates/steam_achievement_game.html:310
-#: templates/xbox_achievement_game.html:32
-#: templates/xbox_achievement_game.html:296
-#: templates/xbox_achievement_game.html:301
+#: templates/local_trophy_detail.html:158
+#: templates/local_trophy_detail.html:379
+#: templates/local_trophy_detail.html:416 templates/psn_trophy_detail.html:63
+#: templates/steam_achievement_game.html:33
+#: templates/steam_achievement_game.html:244
+#: templates/steam_achievement_game.html:249
+#: templates/xbox_achievement_game.html:33
+#: templates/xbox_achievement_game.html:235
+#: templates/xbox_achievement_game.html:240
 msgid "Refresh"
 msgstr "רענן"
 
@@ -7220,7 +7162,7 @@ msgstr "לבטל את הסריקה?"
 
 #: templates/archive_scanner.html:1364 templates/chd_converter.html:405
 #: templates/chd_verify.html:328 templates/duplicate_finder.html:573
-#: templates/psn_trophies.html:1691
+#: templates/psn_trophies.html:1581
 msgid "No Selection"
 msgstr "לא נבחר דבר"
 
@@ -7606,7 +7548,7 @@ msgstr "אודות"
 msgid "Version"
 msgstr "גרסה"
 
-#: templates/base.html:269 templates/psn_trophy_detail.html:259
+#: templates/base.html:269 templates/psn_trophy_detail.html:235
 msgid "Last Updated"
 msgstr "עודכן לאחרונה"
 
@@ -7831,14 +7773,38 @@ msgstr "עריכה מהירה"
 msgid "HowLongToBeat"
 msgstr "HowLongToBeat"
 
+#: templates/_macros/game_page.html:46 templates/base.html:1052
+#: templates/game_detail.html:619 templates/psn_trophy_detail.html:302
+msgid "Search game title..."
+msgstr "חפש כותרת משחק..."
+
+#: templates/_macros/game_page.html:49 templates/base.html:1055
+#: templates/game_detail.html:623 templates/local_trophy_detail.html:170
+#: templates/local_trophy_detail.html:422
+#: templates/local_trophy_detail.html:429
+#: templates/local_trophy_detail.html:452
+msgid "Lookup HLTB"
+msgstr "חפש HLTB"
+
 #: templates/base.html:1062 templates/hltb_review.html:204
 msgid "Searching HowLongToBeat..."
 msgstr "מחפש ב-HowLongToBeat..."
 
 #: templates/base.html:1093 templates/hltb_review.html:215
-#: templates/local_trophy_detail.html:192
+#: templates/local_trophy_detail.html:166
+#: templates/local_trophy_detail.html:449
 msgid "No playtime data"
 msgstr "אין נתוני זמן משחק"
+
+#: templates/_macros/game_page.html:81
+#: templates/_macros/library_controls.html:107 templates/base.html:1096
+#: templates/duplicate_finder.html:295 templates/game_detail.html:132
+#: templates/game_detail.html:685 templates/local_trophy_detail.html:161
+#: templates/local_trophy_detail.html:382 templates/museum/encyclopedia.html:80
+#: templates/reports.html:291 templates/screenshot_dedup.html:335
+#: templates/systems.html:52
+msgid "Clear"
+msgstr "נקה"
 
 #: templates/_modals/edit_modal.html:29 templates/_modals/filter_modal.html:13
 #: templates/base.html:1106 templates/dashboard.html:329
@@ -8434,16 +8400,12 @@ msgstr "הבא: <strong>%(next_name)s</strong> ב-%(next_threshold)s נק'"
 msgid "Maximum rank reached. Flawless."
 msgstr "הושג הדירוג המרבי. ללא רבב."
 
-#: templates/collector_trophies.html:66 templates/local_trophies.html:66
-#: templates/local_trophies.html:68 templates/local_trophies.html:144
-#: templates/local_trophy_detail.html:135 templates/psn_trophies.html:83
-#: templates/psn_trophies.html:85 templates/psn_trophies.html:1295
-#: templates/psn_trophy_detail.html:127 templates/psn_trophy_detail.html:372
-#: templates/psn_trophy_detail.html:380 templates/psn_trophy_detail.html:400
-#: templates/psn_trophy_detail.html:405 templates/psn_trophy_detail.html:413
-#: templates/psn_trophy_detail.html:458 templates/psn_trophy_detail.html:466
-#: templates/psn_trophy_detail.html:483 templates/psn_trophy_detail.html:488
-#: templates/psn_trophy_detail.html:496
+#: templates/collector_trophies.html:66 templates/local_trophies.html:67
+#: templates/local_trophies.html:69 templates/local_trophies.html:136
+#: templates/local_trophy_detail.html:109 templates/psn_trophies.html:84
+#: templates/psn_trophies.html:86 templates/psn_trophies.html:1245
+#: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
+#: templates/psn_trophy_detail.html:135
 msgid "Platinum"
 msgstr "פלטינה"
 
@@ -8451,16 +8413,12 @@ msgstr "פלטינה"
 msgid "Legendary milestones"
 msgstr "אבני דרך אגדיות"
 
-#: templates/collector_trophies.html:67 templates/local_trophies.html:73
-#: templates/local_trophies.html:75 templates/local_trophies.html:148
-#: templates/local_trophy_detail.html:139 templates/psn_trophies.html:90
-#: templates/psn_trophies.html:92 templates/psn_trophies.html:1299
-#: templates/psn_trophy_detail.html:131 templates/psn_trophy_detail.html:372
-#: templates/psn_trophy_detail.html:380 templates/psn_trophy_detail.html:400
-#: templates/psn_trophy_detail.html:405 templates/psn_trophy_detail.html:413
-#: templates/psn_trophy_detail.html:458 templates/psn_trophy_detail.html:466
-#: templates/psn_trophy_detail.html:483 templates/psn_trophy_detail.html:488
-#: templates/psn_trophy_detail.html:496
+#: templates/collector_trophies.html:67 templates/local_trophies.html:74
+#: templates/local_trophies.html:76 templates/local_trophies.html:140
+#: templates/local_trophy_detail.html:113 templates/psn_trophies.html:91
+#: templates/psn_trophies.html:93 templates/psn_trophies.html:1249
+#: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
+#: templates/psn_trophy_detail.html:139
 msgid "Gold"
 msgstr "זהב"
 
@@ -8468,16 +8426,12 @@ msgstr "זהב"
 msgid "Expert-level achievements"
 msgstr "הישגים ברמת מומחה"
 
-#: templates/collector_trophies.html:68 templates/local_trophies.html:80
-#: templates/local_trophies.html:82 templates/local_trophies.html:152
-#: templates/local_trophy_detail.html:143 templates/psn_trophies.html:97
-#: templates/psn_trophies.html:99 templates/psn_trophies.html:1303
-#: templates/psn_trophy_detail.html:135 templates/psn_trophy_detail.html:372
-#: templates/psn_trophy_detail.html:380 templates/psn_trophy_detail.html:400
-#: templates/psn_trophy_detail.html:405 templates/psn_trophy_detail.html:413
-#: templates/psn_trophy_detail.html:458 templates/psn_trophy_detail.html:466
-#: templates/psn_trophy_detail.html:483 templates/psn_trophy_detail.html:488
-#: templates/psn_trophy_detail.html:496
+#: templates/collector_trophies.html:68 templates/local_trophies.html:81
+#: templates/local_trophies.html:83 templates/local_trophies.html:144
+#: templates/local_trophy_detail.html:117 templates/psn_trophies.html:98
+#: templates/psn_trophies.html:100 templates/psn_trophies.html:1253
+#: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
+#: templates/psn_trophy_detail.html:143
 msgid "Silver"
 msgstr "כסף"
 
@@ -8485,16 +8439,12 @@ msgstr "כסף"
 msgid "Intermediate milestones"
 msgstr "אבני דרך ביניים"
 
-#: templates/collector_trophies.html:69 templates/local_trophies.html:87
-#: templates/local_trophies.html:89 templates/local_trophies.html:156
-#: templates/local_trophy_detail.html:147 templates/psn_trophies.html:104
-#: templates/psn_trophies.html:106 templates/psn_trophies.html:1307
-#: templates/psn_trophy_detail.html:139 templates/psn_trophy_detail.html:372
-#: templates/psn_trophy_detail.html:380 templates/psn_trophy_detail.html:400
-#: templates/psn_trophy_detail.html:405 templates/psn_trophy_detail.html:413
-#: templates/psn_trophy_detail.html:458 templates/psn_trophy_detail.html:466
-#: templates/psn_trophy_detail.html:483 templates/psn_trophy_detail.html:488
-#: templates/psn_trophy_detail.html:496
+#: templates/collector_trophies.html:69 templates/local_trophies.html:88
+#: templates/local_trophies.html:90 templates/local_trophies.html:148
+#: templates/local_trophy_detail.html:121 templates/psn_trophies.html:105
+#: templates/psn_trophies.html:107 templates/psn_trophies.html:1257
+#: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
+#: templates/psn_trophy_detail.html:147
 msgid "Bronze"
 msgstr "ארד"
 
@@ -8626,6 +8576,7 @@ msgid "Type at least 2 characters to search."
 msgstr "הקלידו לפחות 2 תווים לחיפוש."
 
 #: templates/compare_games.html:585 templates/list_detail.html:381
+#: templates/local_trophy_detail.html:393
 msgid "Searching..."
 msgstr "מחפש..."
 
@@ -8688,6 +8639,11 @@ msgid ""
 "Automatically assigns appropriate controllers to all systems based on "
 "hardware type"
 msgstr "מקצה אוטומטית בקרים מתאימים לכל המערכות בהתבסס על סוג החומרה"
+
+#: templates/_macros/letter_jump.html:8
+#: templates/_macros/library_controls.html:115 templates/controllers.html:172
+msgid "Jump to:"
+msgstr "קפוץ אל:"
 
 #: templates/controllers.html:187
 msgid "Add New Controller"
@@ -9688,24 +9644,24 @@ msgstr "צפה ב-RetroAchievements.org"
 msgid "RA Site"
 msgstr "אתר RA"
 
-#: templates/game_detail.html:434 templates/steam_achievement_game.html:17
-#: templates/steam_achievements.html:7 templates/steam_achievements.html:15
-#: templates/steam_achievements.html:21
+#: templates/game_detail.html:434 templates/steam_achievement_game.html:18
+#: templates/steam_achievements.html:8 templates/steam_achievements.html:16
+#: templates/steam_achievements.html:22
 msgid "Steam Achievements"
 msgstr "הישגי Steam"
 
-#: templates/game_detail.html:450 templates/xbox_achievement_game.html:17
-#: templates/xbox_achievements.html:7 templates/xbox_achievements.html:15
-#: templates/xbox_achievements.html:21
+#: templates/game_detail.html:450 templates/xbox_achievement_game.html:18
+#: templates/xbox_achievements.html:8 templates/xbox_achievements.html:16
+#: templates/xbox_achievements.html:22
 msgid "Xbox Achievements"
 msgstr "הישגי Xbox"
 
-#: templates/game_detail.html:465 templates/psn_trophies.html:6
-#: templates/psn_trophies.html:15 templates/psn_trophy_detail.html:19
+#: templates/game_detail.html:465 templates/psn_trophies.html:7
+#: templates/psn_trophies.html:16 templates/psn_trophy_detail.html:52
 msgid "PSN Trophies"
 msgstr "גביעי PSN"
 
-#: templates/game_detail.html:490 templates/local_trophy_detail.html:17
+#: templates/game_detail.html:490 templates/local_trophy_detail.html:18
 msgid "RPCS3 Trophies"
 msgstr "גביעי RPCS3"
 
@@ -9764,6 +9720,11 @@ msgstr "מקור: %(source)s"
 #: templates/game_detail.html:606
 msgid "Loading recommendations..."
 msgstr "טוען המלצות..."
+
+#: templates/_macros/game_page.html:89 templates/game_detail.html:612
+#: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
+msgid "How Long to Beat"
+msgstr "כמה זמן לסיים"
 
 #: templates/game_detail.html:620
 msgid "Game title to look up"
@@ -10115,7 +10076,7 @@ msgstr ""
 msgid "Failed to save HLTB data"
 msgstr "שמירת נתוני HLTB נכשלה"
 
-#: templates/game_detail.html:4741 templates/local_trophy_detail.html:459
+#: templates/game_detail.html:4741 templates/local_trophy_detail.html:436
 msgid "Clear HLTB Data"
 msgstr "נקה נתוני HLTB"
 
@@ -10209,7 +10170,7 @@ msgstr "בטל בחירת הכול"
 
 #: templates/_modals/filter_modal.html:15 templates/game_imports.html:234
 #: templates/game_imports.html:348 templates/game_imports.html:410
-#: templates/psn_trophies.html:153 templates/psn_trophy_detail.html:247
+#: templates/psn_trophies.html:154 templates/psn_trophy_detail.html:223
 msgid "Platform"
 msgstr "פלטפורמה"
 
@@ -10306,6 +10267,14 @@ msgstr "הגדרות מפתח Xbox"
 msgid "Xbox Library"
 msgstr "ספריית Xbox"
 
+#: templates/_macros/letter_jump.html:10
+#: templates/_macros/library_controls.html:117 templates/game_imports.html:338
+#: templates/game_imports.html:400 templates/hltb_review.html:32
+#: templates/logs.html:716 templates/psn_trophies.html:130
+#: templates/psn_trophies.html:164 templates/wishlist.html:35
+msgid "All"
+msgstr "הכול"
+
 #: templates/game_imports.html:339
 msgid "Xbox 360"
 msgstr "Xbox 360"
@@ -10322,7 +10291,7 @@ msgstr "Xbox Series"
 msgid "PC"
 msgstr "PC"
 
-#: templates/game_imports.html:348 templates/xbox_achievements.html:56
+#: templates/game_imports.html:348 templates/xbox_achievements.html:57
 msgid "Gamerscore"
 msgstr "Gamerscore"
 
@@ -10369,8 +10338,8 @@ msgstr "PS3"
 msgid "PS Vita"
 msgstr "PS Vita"
 
-#: templates/game_imports.html:410 templates/local_trophy_detail.html:124
-#: templates/psn_trophy_detail.html:116
+#: templates/game_imports.html:410 templates/local_trophy_detail.html:98
+#: templates/psn_trophy_detail.html:124
 msgid "Trophy Progress"
 msgstr "התקדמות גביעים"
 
@@ -10732,7 +10701,7 @@ msgid "Bulk reject failed"
 msgstr "הדחייה הקבוצתית נכשלה"
 
 #: templates/_macros/library_controls.html:127 templates/list_detail.html:26
-#: templates/psn_trophies.html:214
+#: templates/psn_trophies.html:183
 msgid "GAMES"
 msgstr "משחקים"
 
@@ -10854,28 +10823,28 @@ msgstr "מחיקת הרשימה נכשלה."
 msgid "Error deleting list."
 msgstr "שגיאה במחיקת הרשימה."
 
-#: templates/local_trophies.html:6 templates/psn_trophy_detail.html:282
+#: templates/local_trophies.html:7 templates/psn_trophy_detail.html:258
 #: templates/systems.html:89
 msgid "Trophies"
 msgstr "גביעים"
 
-#: templates/local_trophies.html:15
+#: templates/local_trophies.html:16
 msgid "PlayStation 3 Trophies"
 msgstr "גביעי PlayStation 3"
 
-#: templates/local_trophies.html:16
+#: templates/local_trophies.html:17
 msgid "RPCS3 Trophy Collection"
 msgstr "אוסף גביעי RPCS3"
 
-#: templates/local_trophies.html:22 templates/local_trophies.html:55
+#: templates/local_trophies.html:23 templates/local_trophies.html:56
 msgid "Scan Trophies"
 msgstr "סרוק גביעים"
 
-#: templates/local_trophies.html:33
+#: templates/local_trophies.html:34
 msgid "Trophy Path Not Configured"
 msgstr "נתיב הגביעים לא הוגדר"
 
-#: templates/local_trophies.html:35
+#: templates/local_trophies.html:36
 msgid ""
 "Configure your personal RPCS3 trophy folder path in your profile settings"
 " to view your trophies."
@@ -10883,88 +10852,88 @@ msgstr ""
 "הגדר את נתיב תיקיית גביעי ה-RPCS3 האישית שלך בהגדרות הפרופיל כדי לצפות "
 "בגביעים שלך."
 
-#: templates/local_trophies.html:39 templates/psn_trophies.html:39
+#: templates/local_trophies.html:40 templates/psn_trophies.html:40
 msgid "Go to My Profile"
 msgstr "עבור לפרופיל שלי"
 
-#: templates/local_trophies.html:49
+#: templates/local_trophies.html:50
 msgid "No Trophies Found"
 msgstr "לא נמצאו גביעים"
 
-#: templates/local_trophies.html:51
+#: templates/local_trophies.html:52
 msgid ""
 "Click \"Scan Trophies\" to search for trophy data in your RPCS3 "
 "installation."
 msgstr "לחץ על \"סרוק גביעים\" כדי לחפש נתוני גביעים בהתקנת ה-RPCS3 שלך."
 
-#: templates/local_trophies.html:114
+#: templates/local_trophies.html:106
 #, python-format
 msgid "Games (%(count)s)"
 msgstr "משחקים (%(count)s)"
 
-#: templates/local_trophies.html:172
+#: templates/local_trophies.html:164
 msgid "Scanning Trophies"
 msgstr "סורק גביעים"
 
-#: templates/local_trophies.html:175
+#: templates/local_trophies.html:167
 msgid "Scanning trophy folders..."
 msgstr "סורק תיקיות גביעים..."
 
-#: templates/local_trophy_detail.html:68
+#: templates/local_trophy_detail.html:69
 msgid "Sony PlayStation 3"
 msgstr "Sony PlayStation 3"
 
-#: templates/local_trophy_detail.html:70 templates/psn_trophy_detail.html:64
+#: templates/local_trophy_detail.html:71 templates/psn_trophy_detail.html:99
 #, python-format
 msgid "%(count)s Players"
 msgstr "%(count)s שחקנים"
 
-#: templates/local_trophy_detail.html:70 templates/psn_trophy_detail.html:64
+#: templates/local_trophy_detail.html:71 templates/psn_trophy_detail.html:99
 #, python-format
 msgid "%(count)s Player"
 msgstr "%(count)s שחקן"
 
-#: templates/local_trophy_detail.html:79
+#: templates/local_trophy_detail.html:80
 #, python-format
 msgid "No description available. Trophy ID: %(trophy_id)s"
 msgstr "אין תיאור זמין. מזהה גביע: %(trophy_id)s"
 
-#: templates/local_trophy_detail.html:209
+#: templates/local_trophy_detail.html:183
 msgid "Trophy ID"
 msgstr "מזהה גביע"
 
-#: templates/local_trophy_detail.html:213 templates/psn_trophy_detail.html:251
+#: templates/local_trophy_detail.html:187 templates/psn_trophy_detail.html:227
 msgid "First Trophy"
 msgstr "גביע ראשון"
 
-#: templates/local_trophy_detail.html:217 templates/psn_trophy_detail.html:255
+#: templates/local_trophy_detail.html:191 templates/psn_trophy_detail.html:231
 msgid "Last Trophy"
 msgstr "גביע אחרון"
 
-#: templates/local_trophy_detail.html:231
+#: templates/local_trophy_detail.html:205
 msgid "Standard Controller"
 msgstr "בקר סטנדרטי"
 
-#: templates/local_trophy_detail.html:273 templates/psn_trophy_detail.html:426
+#: templates/local_trophy_detail.html:247 templates/psn_trophy_detail.html:343
 msgid "No trophies unlocked yet"
 msgstr "עדיין לא נפתחו גביעים"
 
-#: templates/local_trophy_detail.html:308 templates/psn_trophy_detail.html:506
+#: templates/local_trophy_detail.html:282 templates/psn_trophy_detail.html:370
 msgid "All trophies unlocked!"
 msgstr "כל הגביעים נפתחו!"
 
-#: templates/local_trophy_detail.html:338
+#: templates/local_trophy_detail.html:315
 #, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — please verify this is the same "
 "game."
 msgstr "ההתאמה נעשתה לפי הכותרת החלופית \"{term}\" — נא לוודא שזה אותו משחק."
 
-#: templates/local_trophy_detail.html:342
+#: templates/local_trophy_detail.html:319
 msgid "HLTB Match Found"
 msgstr "נמצאה התאמה ב-HLTB"
 
-#: templates/local_trophy_detail.html:343
+#: templates/local_trophy_detail.html:320
 #, python-brace-format
 msgid ""
 "Found: \"{match}\"{platform}{confidence}{alt}\n"
@@ -10979,41 +10948,41 @@ msgstr ""
 "\n"
 "לקבל התאמה זו?"
 
-#: templates/local_trophy_detail.html:344
+#: templates/local_trophy_detail.html:321
 #, python-brace-format
 msgid " ({confidence} confidence)"
 msgstr " (רמת ביטחון {confidence})"
 
-#: templates/local_trophy_detail.html:368
+#: templates/local_trophy_detail.html:345
 msgid "Failed to save HLTB data."
 msgstr "שמירת נתוני HLTB נכשלה."
 
-#: templates/local_trophy_detail.html:442
+#: templates/local_trophy_detail.html:419
 msgid "HLTB Lookup Failed"
 msgstr "החיפוש ב-HLTB נכשל"
 
-#: templates/local_trophy_detail.html:442
+#: templates/local_trophy_detail.html:419
 msgid "No match found."
 msgstr "לא נמצאה התאמה."
 
-#: templates/local_trophy_detail.html:449 templates/settings.html:1740
+#: templates/local_trophy_detail.html:426 templates/settings.html:1740
 #: templates/settings.html:1777 templates/settings.html:1811
 #: templates/settings.html:1830 templates/settings.html:1855
 #: templates/settings.html:1858 templates/settings.html:1878
 #: templates/settings.html:1922 templates/settings.html:1944
 #: templates/settings.html:2769 templates/settings.html:2832
-#: templates/settings.html:3597 templates/steam_achievement_game.html:308
-#: templates/xbox_achievement_game.html:299
+#: templates/settings.html:3597 templates/steam_achievement_game.html:247
+#: templates/xbox_achievement_game.html:238
 #, python-brace-format
 msgid "Error: {error}"
 msgstr "שגיאה: {error}"
 
-#: templates/local_trophy_detail.html:460
+#: templates/local_trophy_detail.html:437
 msgid "Are you sure you want to remove the HLTB playtime data?"
 msgstr "בטוח שברצונך להסיר את נתוני זמן המשחק של HLTB?"
 
-#: templates/local_trophy_detail.html:466
-#: templates/local_trophy_detail.html:479
+#: templates/local_trophy_detail.html:443
+#: templates/local_trophy_detail.html:456
 msgid "Failed to clear HLTB data."
 msgstr "מחיקת נתוני HLTB נכשלה."
 
@@ -11370,19 +11339,19 @@ msgstr "משחקים שאורגנו: {count}. נכשלו: {failed}"
 msgid "Games organized: {count}"
 msgstr "משחקים שאורגנו: {count}"
 
-#: templates/_settings_tabs/account.html:136 templates/psn_trophies.html:16
+#: templates/_settings_tabs/account.html:136 templates/psn_trophies.html:17
 msgid "PlayStation Network"
 msgstr "PlayStation Network"
 
-#: templates/psn_trophies.html:22 templates/psn_trophies.html:55
+#: templates/psn_trophies.html:23 templates/psn_trophies.html:56
 msgid "Sync Trophies"
 msgstr "סנכרן גביעים"
 
-#: templates/psn_trophies.html:33
+#: templates/psn_trophies.html:34
 msgid "PSN Not Configured"
 msgstr "PSN לא הוגדר"
 
-#: templates/psn_trophies.html:35
+#: templates/psn_trophies.html:36
 msgid ""
 "Configure your PSN NPSSO token in your profile settings to sync your "
 "PlayStation Network trophies."
@@ -11390,11 +11359,11 @@ msgstr ""
 "הגדר את אסימון ה-NPSSO של PSN בהגדרות הפרופיל שלך כדי לסנכרן את גביעי "
 "ה-PlayStation Network שלך."
 
-#: templates/psn_trophies.html:49
+#: templates/psn_trophies.html:50
 msgid "No PSN Trophies Found"
 msgstr "לא נמצאו גביעי PSN"
 
-#: templates/psn_trophies.html:51
+#: templates/psn_trophies.html:52
 msgid ""
 "Click \"Sync Trophies\" to fetch your trophy data from PlayStation "
 "Network."
@@ -11402,241 +11371,236 @@ msgstr ""
 "לחץ על \"סנכרן גביעים\" כדי לאחזר את נתוני הגביעים שלך מ-PlayStation "
 "Network."
 
-#: templates/psn_trophies.html:72
+#: templates/psn_trophies.html:73
 #, python-format
 msgid "PSN Level %(level)s"
 msgstr "רמת PSN %(level)s"
 
-#: templates/psn_trophies.html:72
+#: templates/psn_trophies.html:73
 #, python-format
 msgid "%(count)s Games with Trophies"
 msgstr "%(count)s משחקים עם גביעים"
 
-#: templates/psn_trophies.html:75
+#: templates/psn_trophies.html:76
 msgid "Last synced"
 msgstr "סונכרן לאחרונה"
 
-#: templates/psn_trophies.html:81
+#: templates/psn_trophies.html:82
 msgid "Trophy statistics"
 msgstr "סטטיסטיקת גביעים"
 
-#: templates/psn_trophies.html:113
+#: templates/psn_trophies.html:114
 msgid "Trophy filters"
 msgstr "מסנני גביעים"
 
-#: templates/psn_trophies.html:120
+#: templates/psn_trophies.html:121
 msgid "Search trophy games"
 msgstr "חפש משחקי גביעים"
 
-#: templates/_macros/library_controls.html:25 templates/psn_trophies.html:123
+#: templates/_macros/library_controls.html:25 templates/psn_trophies.html:124
 msgid "Clear search"
 msgstr "נקה חיפוש"
 
-#: templates/psn_trophies.html:127
+#: templates/psn_trophies.html:128
 msgid "Filter by platform"
 msgstr "סנן לפי פלטפורמה"
 
-#: templates/psn_trophies.html:147
+#: templates/psn_trophies.html:148
 msgid "Sort trophies by"
 msgstr "מיין גביעים לפי"
 
-#: templates/psn_trophies.html:148
+#: templates/psn_trophies.html:149
 msgid "Name A-Z"
 msgstr "שם א-ת"
 
-#: templates/psn_trophies.html:149
+#: templates/psn_trophies.html:150
 msgid "Name Z-A"
 msgstr "שם ת-א"
 
-#: templates/psn_trophies.html:150 templates/psn_trophies.html:151
+#: templates/psn_trophies.html:151 templates/psn_trophies.html:152
 msgid "Progress"
 msgstr "התקדמות"
 
-#: templates/psn_trophies.html:152
+#: templates/psn_trophies.html:153
 msgid "Recently Played"
 msgstr "שוחקו לאחרונה"
 
-#: templates/_macros/library_controls.html:58 templates/psn_trophies.html:160
+#: templates/_macros/library_controls.html:58 templates/psn_trophies.html:161
 msgid "Select"
 msgstr "בחר"
 
-#: templates/psn_trophies.html:165
+#: templates/psn_trophies.html:166
 msgid "Select games without synced trophy details"
 msgstr "בחר משחקים ללא פרטי גביעים מסונכרנים"
 
-#: templates/psn_trophies.html:166
+#: templates/psn_trophies.html:167
 msgid "Not Synced"
 msgstr "לא מסונכרן"
 
-#: templates/psn_trophies.html:168
+#: templates/psn_trophies.html:169
 msgid "Select games with < 100% progress"
 msgstr "בחר משחקים עם התקדמות < 100%"
 
-#: templates/psn_trophies.html:169
+#: templates/psn_trophies.html:170
 msgid "Incomplete"
 msgstr "לא הושלם"
 
-#: templates/psn_trophies.html:172
+#: templates/psn_trophies.html:173
 msgid "Sync Selected"
 msgstr "סנכרן נבחרים"
 
-#: templates/_macros/library_controls.html:114 templates/psn_trophies.html:178
-msgid "Alphabetical jump navigation"
-msgstr "ניווט קפיצה אלפביתי"
-
-#: templates/_macros/library_controls.html:117 templates/psn_trophies.html:181
+#: templates/_macros/library_controls.html:117 templates/psn_trophies.html:179
 msgid "Show every game again"
 msgstr "הצג שוב את כל המשחקים"
 
-#: templates/_macros/library_controls.html:127 templates/psn_trophies.html:214
+#: templates/_macros/library_controls.html:114 templates/psn_trophies.html:179
+msgid "Alphabetical jump navigation"
+msgstr "ניווט קפיצה אלפביתי"
+
+#: templates/_macros/library_controls.html:127 templates/psn_trophies.html:183
 msgid "SHOWING"
 msgstr "מציג"
 
-#: templates/_macros/library_controls.html:127 templates/psn_trophies.html:214
+#: templates/_macros/library_controls.html:127 templates/psn_trophies.html:183
 msgid "OF"
 msgstr "מתוך"
 
-#: templates/psn_trophies.html:234
+#: templates/psn_trophies.html:203
 msgid "Syncing PSN Trophies"
 msgstr "מסנכרן גביעי PSN"
 
-#: templates/psn_trophies.html:237
+#: templates/psn_trophies.html:206
 msgid "Connecting to PlayStation Network..."
 msgstr "מתחבר ל-PlayStation Network..."
 
-#: templates/psn_trophies.html:243 templates/psn_trophies.html:275
+#: templates/psn_trophies.html:212 templates/psn_trophies.html:244
 msgid "synced"
 msgstr "סונכרנו"
 
-#: templates/psn_trophies.html:244
+#: templates/psn_trophies.html:213
 msgid "images"
 msgstr "תמונות"
 
-#: templates/psn_trophies.html:257
+#: templates/psn_trophies.html:226
 msgid "Bulk Trophy Refresh"
 msgstr "רענון גביעים המוני"
 
-#: templates/psn_trophies.html:260 templates/psn_trophies.html:1698
+#: templates/psn_trophies.html:229 templates/psn_trophies.html:1588
 msgid "Starting bulk refresh..."
 msgstr "מתחיל רענון המוני..."
 
-#: templates/museum/_parts/browse_head.html:38 templates/psn_trophies.html:279
+#: templates/museum/_parts/browse_head.html:38 templates/psn_trophies.html:248
 msgid "failed"
 msgstr "נכשלו"
 
-#: templates/psn_trophies.html:283
+#: templates/psn_trophies.html:252
 msgid "skipped"
 msgstr "דולגו"
 
-#: templates/psn_trophies.html:288
+#: templates/psn_trophies.html:257
 msgid "Rate limited: ~2.5 seconds between games to respect PSN API limits"
 msgstr "מוגבל בקצב: ~2.5 שניות בין משחקים כדי לכבד את מגבלות ה-API של PSN"
 
-#: templates/psn_trophies.html:1194
+#: templates/psn_trophies.html:1144
 msgid "Could not load games."
 msgstr "לא ניתן לטעון משחקים."
 
-#: templates/psn_trophies.html:1198
+#: templates/psn_trophies.html:1148
 msgid "Retry"
 msgstr "נסה שוב"
 
-#: templates/psn_trophies.html:1586
+#: templates/psn_trophies.html:1480
 msgid "Starting PSN sync..."
 msgstr "מתחיל סנכרון PSN..."
 
-#: templates/psn_trophies.html:1665
+#: templates/psn_trophies.html:1556
 msgid "The sync is no longer running. Close this window and start it again."
 msgstr "הסנכרון כבר לא פועל. סגור את החלון הזה והפעל אותו שוב."
 
-#: templates/psn_trophies.html:1691
+#: templates/psn_trophies.html:1581
 msgid "Please select at least one game to refresh."
 msgstr "בחר לפחות משחק אחד לרענון."
 
-#: templates/psn_trophies.html:1829
+#: templates/psn_trophies.html:1717
 msgid "Cancel Refresh"
 msgstr "ביטול הרענון"
 
-#: templates/psn_trophies.html:1829
+#: templates/psn_trophies.html:1717
 msgid "Are you sure you want to cancel the bulk refresh?"
 msgstr "לבטל את הרענון הקבוצתי?"
 
-#: templates/psn_trophy_detail.html:75
+#: templates/psn_trophy_detail.html:29
+msgid "No description"
+msgstr "אין תיאור"
+
+#: templates/psn_trophy_detail.html:110
 #, python-format
 msgid "No description available. NPWR ID: %(npwr_id)s"
 msgstr "אין תיאור זמין. מזהה NPWR: %(npwr_id)s"
 
-#: templates/psn_trophy_detail.html:225
+#: templates/psn_trophy_detail.html:201
 msgid "Synced with linked game"
 msgstr "מסונכרן עם משחק מקושר"
 
-#: templates/psn_trophy_detail.html:231
+#: templates/psn_trophy_detail.html:207
 msgid "Link this PSN game to a RetroDB game to add HLTB data."
 msgstr "קשר משחק PSN זה למשחק RetroDB כדי להוסיף נתוני HLTB."
 
-#: templates/psn_trophy_detail.html:232
+#: templates/psn_trophy_detail.html:208
 msgid "HLTB data is shared with the linked game."
 msgstr "נתוני ה-HLTB משותפים עם המשחק המקושר."
 
-#: templates/psn_trophy_detail.html:243
+#: templates/psn_trophy_detail.html:219
 msgid "NPWR ID"
 msgstr "מזהה NPWR"
 
-#: templates/psn_trophy_detail.html:299
+#: templates/psn_trophy_detail.html:275
 msgid "Linked RetroDB Game"
 msgstr "משחק RetroDB מקושר"
 
-#: templates/psn_trophy_detail.html:306
+#: templates/psn_trophy_detail.html:282
 msgid "Change"
 msgstr "שנה"
 
-#: templates/psn_trophy_detail.html:307
+#: templates/psn_trophy_detail.html:283
 msgid "Unlink"
 msgstr "בטל קישור"
 
-#: templates/psn_trophy_detail.html:319
+#: templates/psn_trophy_detail.html:295
 msgid "Change Linked Game"
 msgstr "שנה משחק מקושר"
 
-#: templates/psn_trophy_detail.html:319
+#: templates/psn_trophy_detail.html:295
 msgid "Link to RetroDB Game"
 msgstr "קשר למשחק RetroDB"
 
-#: templates/psn_trophy_detail.html:377 templates/psn_trophy_detail.html:410
-#: templates/psn_trophy_detail.html:463 templates/psn_trophy_detail.html:493
-msgid "No description"
-msgstr "אין תיאור"
-
-#: templates/psn_trophy_detail.html:758
+#: templates/psn_trophy_detail.html:619
 #, python-brace-format
 msgid "Trophies synced: {count}"
 msgstr "גביעים שסונכרנו: {count}"
 
-#: templates/psn_trophy_detail.html:766
+#: templates/psn_trophy_detail.html:627
 msgid "Network error during sync"
 msgstr "שגיאת רשת במהלך הסנכרון"
 
-#: templates/psn_trophy_detail.html:831
-msgid "Link this PSN game to a RetroDB game first"
-msgstr "קשר קודם את משחק ה-PSN הזה למשחק ב-RetroDB"
-
-#: templates/psn_trophy_detail.html:872
+#: templates/psn_trophy_detail.html:678
 msgid "Enter at least 2 characters to search"
 msgstr "הזן לפחות 2 תווים לחיפוש"
 
-#: templates/psn_trophy_detail.html:954
+#: templates/psn_trophy_detail.html:760
 #, python-brace-format
 msgid "Linked to \"{title}\""
 msgstr "מקושר אל \"{title}\""
 
-#: templates/psn_trophy_detail.html:957
+#: templates/psn_trophy_detail.html:763
 msgid "Failed to link game"
 msgstr "קישור המשחק נכשל"
 
-#: templates/psn_trophy_detail.html:974
+#: templates/psn_trophy_detail.html:780
 msgid "Game unlinked"
 msgstr "קישור המשחק בוטל"
 
-#: templates/psn_trophy_detail.html:977
+#: templates/psn_trophy_detail.html:783
 msgid "Failed to unlink game"
 msgstr "ביטול קישור המשחק נכשל"
 
@@ -14770,62 +14734,58 @@ msgstr "נעצר. קבצים שהוחלפו: {replaced}."
 msgid "The server did not accept that. Try again."
 msgstr "השרת לא קיבל את זה. נסה שוב."
 
-#: templates/steam_achievement_game.html:38
+#: templates/steam_achievement_game.html:39
 msgid "Steam Store"
 msgstr "חנות Steam"
 
-#: templates/steam_achievement_game.html:113
-#: templates/xbox_achievement_game.html:106
+#: templates/steam_achievement_game.html:99
+#: templates/xbox_achievement_game.html:92
 #, python-format
 msgid "Last synced: %(synced)s"
 msgstr "סונכרן לאחרונה: %(synced)s"
 
-#: templates/steam_achievement_game.html:278
-#: templates/xbox_achievement_game.html:269
+#: templates/steam_achievement_game.html:215
+#: templates/xbox_achievement_game.html:206
 msgid "No Individual Achievement Data"
 msgstr "אין נתוני הישגים בודדים"
 
-#: templates/steam_achievement_game.html:280
+#: templates/steam_achievement_game.html:218
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Steam."
 msgstr "לחץ על <strong>רענן</strong> למעלה כדי לסנכרן הישגים בודדים מ-Steam."
 
-#: templates/steam_achievement_game.html:300
-#: templates/xbox_achievement_game.html:291
+#: templates/steam_achievement_game.html:239
+#: templates/xbox_achievement_game.html:230
 msgid "Achievements synced!"
 msgstr "ההישגים סונכרנו!"
 
-#: templates/steam_achievements.html:22 templates/xbox_achievements.html:22
+#: templates/steam_achievements.html:23 templates/xbox_achievements.html:23
 #, python-format
 msgid "%(count)s games with achievement data"
 msgstr "%(count)s משחקים עם נתוני הישגים"
 
-#: templates/steam_achievements.html:29 templates/steam_achievements.html:175
-#: templates/steam_achievements.html:180 templates/steam_achievements.html:194
-#: templates/steam_achievements.html:215 templates/xbox_achievements.html:29
-#: templates/xbox_achievements.html:175 templates/xbox_achievements.html:180
-#: templates/xbox_achievements.html:194 templates/xbox_achievements.html:210
-msgid "Sync All"
-msgstr "סנכרן הכול"
+#: templates/steam_achievements.html:28
+msgid "Steam achievement sync started"
+msgstr "סנכרון ההישגים של Steam התחיל"
 
-#: templates/steam_achievements.html:56
+#: templates/steam_achievements.html:57
 msgid "Earned"
 msgstr "הושג"
 
-#: templates/steam_achievements.html:63 templates/xbox_achievements.html:63
+#: templates/steam_achievements.html:64 templates/xbox_achievements.html:64
 msgid "Avg. Completion"
 msgstr "השלמה ממוצעת"
 
-#: templates/steam_achievements.html:145
+#: templates/steam_achievements.html:137
 msgid "No Steam Achievements"
 msgstr "אין הישגי Steam"
 
-#: templates/steam_achievements.html:147
+#: templates/steam_achievements.html:139
 msgid "Import Steam games and sync achievements to see them here."
 msgstr "ייבא משחקי Steam וסנכרן הישגים כדי לראותם כאן."
 
-#: templates/steam_achievements.html:148 templates/xbox_achievements.html:148
+#: templates/steam_achievements.html:140 templates/xbox_achievements.html:140
 #, python-format
 msgid ""
 "Go to <a href=\"%(url)s\" style=\"color: var(--primary-cyan);\">Game "
@@ -14833,25 +14793,6 @@ msgid ""
 msgstr ""
 "עבור אל <a href=\"%(url)s\" style=\"color: var(--primary-cyan);\">ייבוא "
 "משחקים</a> כדי להתחיל."
-
-#: templates/steam_achievements.html:169
-msgid "Steam achievement sync started"
-msgstr "סנכרון ההישגים של Steam התחיל"
-
-#: templates/steam_achievements.html:173 templates/xbox_achievements.html:173
-msgid "Failed to start sync"
-msgstr "התחלת הסנכרון נכשלה"
-
-#: templates/steam_achievements.html:178 templates/steam_achievements.html:197
-#: templates/xbox_achievements.html:178 templates/xbox_achievements.html:197
-#, python-brace-format
-msgid "Sync error: {error}"
-msgstr "שגיאת סנכרון: {error}"
-
-#: templates/steam_achievements.html:203 templates/xbox_achievements.html:199
-#, python-brace-format
-msgid "Sync complete: {synced} synced, {skipped} skipped"
-msgstr "הסנכרון הסתיים: {synced} סונכרנו, {skipped} דולגו"
 
 #: templates/system_games.html:26
 msgid "games in your collection"
@@ -15321,33 +15262,33 @@ msgstr "ההסרה נכשלה."
 msgid "Error removing item."
 msgstr "שגיאה בהסרת הפריט."
 
-#: templates/xbox_achievement_game.html:102
+#: templates/xbox_achievement_game.html:88
 #, python-format
 msgid "%(earned)s / %(total)s Gamerscore"
 msgstr "%(earned)s / %(total)s Gamerscore"
 
-#: templates/xbox_achievement_game.html:184
+#: templates/xbox_achievement_game.html:121
 #, python-format
 msgid "%(count)s total (%(gs)s GS)"
 msgstr "%(count)s בסך הכול (%(gs)s GS)"
 
-#: templates/xbox_achievement_game.html:271
+#: templates/xbox_achievement_game.html:209
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Xbox."
 msgstr "לחץ על <strong>רענן</strong> למעלה כדי לסנכרן הישגים בודדים מ-Xbox."
 
-#: templates/xbox_achievements.html:145
+#: templates/xbox_achievements.html:28
+msgid "Xbox achievement sync started"
+msgstr "סנכרון ההישגים של Xbox התחיל"
+
+#: templates/xbox_achievements.html:137
 msgid "No Xbox Achievements"
 msgstr "אין הישגי Xbox"
 
-#: templates/xbox_achievements.html:147
+#: templates/xbox_achievements.html:139
 msgid "Import Xbox games and sync achievements to see them here."
 msgstr "ייבא משחקי Xbox וסנכרן הישגים כדי לראותם כאן."
-
-#: templates/xbox_achievements.html:169
-msgid "Xbox achievement sync started"
-msgstr "סנכרון ההישגים של Xbox התחיל"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
