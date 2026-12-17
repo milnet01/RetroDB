@@ -45,7 +45,7 @@ def load_tokens(user_id, platform):
 
 
 def save_tokens(user_id, platform, tokens):
-    """Persist a credential dict (OAuth tokens or an API key) for (user_id, platform).
+    """Persist a credential dict (OAuth tokens, an API key or a sign-in token) for (user_id, platform).
 
     Replaces any prior record.
     """

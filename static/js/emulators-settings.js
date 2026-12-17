@@ -20,7 +20,7 @@
     'use strict';
 
     const $ = (sel) => document.querySelector(sel);
-    // base.html's fetch wrapper adds the CSRF token to every non-GET request.
+    // base.html's fetch wrapper adds the CSRF token to every same-site request that changes something.
     const fetchJSON = async (url, opts = {}) => {
         opts.headers = Object.assign(
             {'Content-Type': 'application/json'},
