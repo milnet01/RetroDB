@@ -78,7 +78,7 @@ def run_psn_keepalive(threshold_days=KEEPALIVE_THRESHOLD_DAYS, now=None):
         exp = tokens.get('refresh_token_expires_at', 0) or 0
         if exp <= now:
             # Already expired — DO NOT ping. The next sync signs in again from
-            # the stored NPSSO; nothing is asked of the user.
+            # the stored NPSSO; the user is asked only if Sony refuses it.
             skipped_expired += 1
             continue
         if exp > deadline:

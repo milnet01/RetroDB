@@ -80,11 +80,11 @@ from services.platform_tokens import (
 def _current_user_id():
     """Resolve the user_id to attach PSN tokens to.
 
-    Most callers run inside a request with `g.user` populated. Background
-    syncs such as `_run_psn_full_sync` take `user_id` as an argument and pass
-    it to the token helpers, so this fallback is only hit by a caller that
-    gives neither a user_id nor a request context — in which case there is
-    nothing to authenticate as.
+    Most callers run inside a request with `g.user` populated. Code outside a
+    request, such as `run_psn_keepalive`, passes `user_id` to
+    `create_psn_client(npsso, user_id=...)`, so this fallback is only hit by a
+    caller that gives neither a user_id nor a request context — in which case
+    there is nothing to authenticate as.
     """
     if g and getattr(g, 'user', None):
         return g.user['id']
@@ -973,8 +973,8 @@ def psn_trophy_detail(npwr_id):
     locked_by_group = {}
     
     # A game whose platinum is earned but still has locked trophies must have
-    # DLC (they cannot be base-game trophies). Only has_dlc below uses this;
-    # the grouping above is by stored group_id.
+    # DLC (they cannot be base-game trophies). has_dlc and a debug log use
+    # this; both groupings use the stored group_id.
     platinum_earned = any(
         t.get('trophy_type') == 'P' and bool(t.get('earned')) 
         for t in trophies_list

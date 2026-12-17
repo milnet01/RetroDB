@@ -10,12 +10,6 @@ import logging
 from datetime import datetime
 from services.log_redactor import redact
 
-try:
-    from psnawp_api.core.psnawp_exceptions import PSNAWPError
-except ImportError:  # no library: the refresh refuses to start anyway
-    class PSNAWPError(Exception):
-        """Stands in for PSNAWP's own error when the library is missing."""
-
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
