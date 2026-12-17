@@ -260,15 +260,15 @@ def get_current_rank():
 # STATS GATHERING
 # =============================================================================
 
-def _gather_collection_stats(user_id=None):
+def _gather_collection_stats(user_id):
     """Query the database for every stat referenced by TROPHY_DEFINITIONS.
     Returns a dict of stat_name -> current_value. Each trophy looks its
     threshold stat up by key, so adding a new trophy means adding one
     entry here.
 
-    Pass 31.3 — `user_id` (required for per-user stats) scopes psn_games
-    and wishlist counts to the caller. The games/systems/scraped stats stay
-    library-wide because the `games` table is shared schema (not per-user).
+    Pass 31.3 — `user_id` scopes psn_games and wishlist counts to the caller.
+    The games/systems/scraped stats stay library-wide because the `games`
+    table is shared schema (not per-user).
     Achievement stats (RA/Steam/Xbox) are per user (Pass 31.2 added user_id
     to those tables).
     """
@@ -316,45 +316,39 @@ def _gather_collection_stats(user_id=None):
     """, one=True) else 0
 
     # --- Achievements (RA + Steam + Xbox + PSN, unified, per user via Pass 31.2) ---
-    if user_id is not None:
-        # PASS-59-118 — RA rows only: Steam and Xbox earns are counted from
-        # their own tables below, and their progress rows would count twice.
-        ra_earned = query(
-            "SELECT COALESCE(SUM(earned_achievements), 0) AS s "
-            "FROM game_achievement_progress WHERE user_id = ? "
-            "AND COALESCE(source, 'ra') = 'ra'",
-            (user_id,), one=True,
-        )['s']
-        steam_earned = query(
-            "SELECT COUNT(*) AS c FROM steam_achievements "
-            "WHERE achieved = 1 AND user_id = ?",
-            (user_id,), one=True,
-        )['c']
-        xbox_earned = query(
-            "SELECT COUNT(*) AS c FROM xbox_achievements "
-            "WHERE achieved = 1 AND user_id = ?",
-            (user_id,), one=True,
-        )['c']
-        psn_earned = query("""
-            SELECT COALESCE(SUM(earned_bronze + earned_silver + earned_gold + earned_platinum), 0) AS s
-            FROM psn_games WHERE user_id = ?
-        """, (user_id,), one=True)['s']
-    else:
-        ra_earned = steam_earned = xbox_earned = psn_earned = 0
+    # PASS-59-118 — RA rows only: Steam and Xbox earns are counted from
+    # their own tables below, and their progress rows would count twice.
+    ra_earned = query(
+        "SELECT COALESCE(SUM(earned_achievements), 0) AS s "
+        "FROM game_achievement_progress WHERE user_id = ? "
+        "AND COALESCE(source, 'ra') = 'ra'",
+        (user_id,), one=True,
+    )['s']
+    steam_earned = query(
+        "SELECT COUNT(*) AS c FROM steam_achievements "
+        "WHERE achieved = 1 AND user_id = ?",
+        (user_id,), one=True,
+    )['c']
+    xbox_earned = query(
+        "SELECT COUNT(*) AS c FROM xbox_achievements "
+        "WHERE achieved = 1 AND user_id = ?",
+        (user_id,), one=True,
+    )['c']
+    psn_earned = query("""
+        SELECT COALESCE(SUM(earned_bronze + earned_silver + earned_gold + earned_platinum), 0) AS s
+        FROM psn_games WHERE user_id = ?
+    """, (user_id,), one=True)['s']
     stats['total_achievements_earned'] = (ra_earned or 0) + (steam_earned or 0) + (xbox_earned or 0) + (psn_earned or 0)
 
-    if user_id is not None:
-        ra_full = query(
-            "SELECT COUNT(*) AS c FROM game_achievement_progress "
-            "WHERE completion_percentage >= 100 AND user_id = ?",
-            (user_id,), one=True,
-        )['c']
-        psn_full = query(
-            "SELECT COUNT(*) AS c FROM psn_games WHERE progress >= 100 AND user_id = ?",
-            (user_id,), one=True,
-        )['c']
-    else:
-        ra_full = psn_full = 0
+    ra_full = query(
+        "SELECT COUNT(*) AS c FROM game_achievement_progress "
+        "WHERE completion_percentage >= 100 AND user_id = ?",
+        (user_id,), one=True,
+    )['c']
+    psn_full = query(
+        "SELECT COUNT(*) AS c FROM psn_games WHERE progress >= 100 AND user_id = ?",
+        (user_id,), one=True,
+    )['c']
     stats['full_completion_count'] = (ra_full or 0) + (psn_full or 0)
 
     # --- Storage (GB, rounded down) ---
@@ -429,13 +423,10 @@ def _gather_collection_stats(user_id=None):
 
     # --- Discovery: wishlist, imports, critic-rated ---
     # Pass 31.3 — wishlist is owner-scoped (Pass 27.1).
-    if user_id is not None:
-        stats['wishlist_count'] = query(
-            "SELECT COUNT(*) AS c FROM wishlist WHERE owner_id = ?",
-            (user_id,), one=True,
-        )['c']
-    else:
-        stats['wishlist_count'] = query("SELECT COUNT(*) AS c FROM wishlist", one=True)['c']
+    stats['wishlist_count'] = query(
+        "SELECT COUNT(*) AS c FROM wishlist WHERE owner_id = ?",
+        (user_id,), one=True,
+    )['c']
 
     stats['has_platform_import'] = 1 if query("""
         SELECT 1 FROM games

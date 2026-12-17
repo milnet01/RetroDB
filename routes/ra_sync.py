@@ -23,25 +23,13 @@ bp = Blueprint('ra_sync', __name__)
 # HELPER FUNCTIONS
 # =============================================================================
 
-def system_log(level, message):
-    """Log a system message"""
-    if level == 'info':
-        logger.info(message)
-    elif level == 'warning':
-        logger.warning(message)
-    elif level == 'error':
-        logger.error(message)
-    else:
-        logger.debug(message)
-
-
 def queued_reply(kind, system_id, system_name, user_id=None, item=None, **extra):
     """Put an RA job in the server's queue and say so (PASS-59-268). The
     reply keeps `queued: true`; `queue_id` and `position` say where it waits.
     `item` is an entry the queue already made (`ra_queue.submit`)."""
     if item is None:
         item = ra_queue.add(kind, system_id, system_name, user_id=user_id)
-    system_log('info', f'RA {kind} for {system_name} queued at position {item["position"]}')
+    logger.info(f'RA {kind} for {system_name} queued at position {item["position"]}')
     return success(
         queued=True,
         queue_id=item['id'],

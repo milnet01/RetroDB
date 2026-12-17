@@ -15,8 +15,9 @@ import threading
 import config
 from services.database import query, execute, get_db
 from services.api_helpers import success, error, job_reply, json_body
-from services.auth import login_required, admin_required, editor_required, get_user_settings
+from services.auth import login_required, admin_required, editor_required
 from services.jobs.base import _download_psn_trophy_image as download_psn_trophy_image
+from routes.achievements import game_with_system
 from services.jobs.base import is_valid_npwr_id, _commit_with_retry
 
 # PSN API imports
@@ -213,12 +214,22 @@ def create_psn_client(npsso, user_id=None, allow_npsso_fallback=True, use_cache=
         return None, _('PSN connection error. Check the log for details.')
 
 
+def _psn_setting(key):
+    """One PSN setting of the signed-in user (`psn_npsso`, `psn_username`),
+    '' when unset. Read from g.user_settings, which load_user() fills for every
+    request, so a change to where the NPSSO is read happens here."""
+    settings = getattr(g, 'user_settings', None)
+    if not settings:
+        return ''
+    try:
+        return settings[key] or ''
+    except (KeyError, IndexError):
+        return ''
+
+
 def get_psn_client():
     """Get authenticated PSN client using NPSSO from user settings."""
-    npsso = ''
-    if hasattr(g, 'user_settings') and g.user_settings:
-        settings = dict(g.user_settings) if not isinstance(g.user_settings, dict) else g.user_settings
-        npsso = settings.get('psn_npsso', '') or ''
+    npsso = _psn_setting('psn_npsso')
 
     try:
         return create_psn_client(npsso)
@@ -231,10 +242,7 @@ def get_psn_client():
 
 def get_psn_username():
     """Get configured PSN username from settings"""
-    if hasattr(g, 'user_settings') and g.user_settings:
-        settings = dict(g.user_settings) if not isinstance(g.user_settings, dict) else g.user_settings
-        return settings.get('psn_username', '') or ''
-    return ''
+    return _psn_setting('psn_username')
 
 
 def extract_psn_platform(title):
@@ -303,6 +311,20 @@ def _title_plus_subtitle(title, rows):
     return hit['ID'] if hit else None
 
 
+def _first_title_match(search_title, exact_hits, pair_lists):
+    """The first exact hit, else the first numbered-title-plus-subtitle hit
+    over each list of (key, raw title) pairs in turn; None when nothing
+    matches. The passes the local trophy matcher and the full sync share."""
+    for hit in exact_hits:
+        if hit is not None:
+            return hit
+    for pairs in pair_lists:
+        hit = _title_plus_subtitle(search_title, pairs)
+        if hit is not None:
+            return hit
+    return None
+
+
 class _PsnLinkIndex:
     """(id, folder, raw title) rows as the full sync matches them, looked up
     by cleaned title and by system. Built once per sync, so a trophy title
@@ -332,14 +354,10 @@ def _psn_link_for(trophy_title, folder, index):
     clean = _clean_title_for_matching(trophy_title)
     if not clean:
         return None
-    hit = index.own_exact.get((folder, clean)) or index.any_exact.get(clean)
-    if hit:
-        return hit
-    for pairs in (index.own_pairs.get(folder, []), index.all_pairs):
-        hit = _title_plus_subtitle(trophy_title, pairs)
-        if hit:
-            return hit
-    return None
+    return _first_title_match(
+        trophy_title,
+        (index.own_exact.get((folder, clean)), index.any_exact.get(clean)),
+        (index.own_pairs.get(folder, []), index.all_pairs))
 
 
 _ICON_WORKERS = 4
@@ -451,11 +469,12 @@ class _PsCandidates:
     def __init__(self, rows):
         self.rows = [(row, _clean_title_for_matching(row['title'])) for row in rows]
         self.ps3_exact, self.any_exact = {}, {}
-        for game, clean in self.rows:
+        for i, (game, clean) in enumerate(self.rows):
             # The first row with a title wins, as the old linear scans did.
-            self.any_exact.setdefault(clean, game)
+            # The lookups hold a row's position in `rows`.
+            self.any_exact.setdefault(clean, i)
             if game['folder'] == 'ps3':
-                self.ps3_exact.setdefault(clean, game)
+                self.ps3_exact.setdefault(clean, i)
         self.titles = [(i, game['title']) for i, (game, _c) in enumerate(self.rows)]
 
 
@@ -494,18 +513,19 @@ def find_matching_game(trophy_title, candidates=None):
     # Check if title is an alias
     search_title = title_aliases.get(trophy_title, trophy_title)
     clean_title = _clean_title_for_matching(search_title)
+    if not clean_title:
+        return None
 
     if candidates is None:
         candidates = _ps_match_candidates(full=True)
 
-    # Pass 1: exact cleaned match on PS3; Pass 2: on any PlayStation system.
-    game = candidates.ps3_exact.get(clean_title) or candidates.any_exact.get(clean_title)
-    if game is not None:
-        return dict(game)
-
-    # Pass 3: a numbered title plus a subtitle; never a loose substring,
-    # which took "Doom" for "Doom Eternal" (PASS-59-241).
-    hit = _title_plus_subtitle(search_title, candidates.titles)
+    # Exact cleaned match on PS3, then on any PlayStation system, then a
+    # numbered title plus a subtitle; never a loose substring, which took
+    # "Doom" for "Doom Eternal" (PASS-59-241).
+    hit = _first_title_match(
+        search_title,
+        (candidates.ps3_exact.get(clean_title), candidates.any_exact.get(clean_title)),
+        (candidates.titles,))
     return dict(candidates.rows[hit][0]) if hit is not None else None
 
 
@@ -642,15 +662,8 @@ def api_scan_trophies():
 @login_required
 def psn_trophies():
     """PSN Trophy collection page — lightweight metadata only (games loaded via API)"""
-    # Use g.user_settings which is already loaded by load_user()
-    psn_username = ''
-    psn_npsso = ''
-
-    if g.user_settings:
-        # Convert to dict if needed for reliable access
-        settings = dict(g.user_settings) if not isinstance(g.user_settings, dict) else g.user_settings
-        psn_username = settings.get('psn_username', '') or ''
-        psn_npsso = settings.get('psn_npsso', '') or ''
+    psn_username = _psn_setting('psn_username')
+    psn_npsso = _psn_setting('psn_npsso')
 
     # Check if PSN is configured
     if not psn_username or not psn_npsso:
@@ -735,6 +748,28 @@ def psn_trophies():
                          available_letters=available_letters)
 
 
+def _psn_game_filters(search, platform, letter):
+    """The WHERE clauses and parameters the PSN game list and "select all"
+    share, so the two cannot disagree. Caller-scoped as the first clause so
+    every later filter narrows within the user's own library only (Pass 31.1)."""
+    where_clauses = ["pg.user_id = ?"]
+    params = [g.user['id']]
+    if search:
+        escaped = search.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+        where_clauses.append("pg.title LIKE ? ESCAPE '\\'")
+        params.append(f'%{escaped}%')
+    if platform:
+        where_clauses.append("LOWER(pg.platform) = ?")
+        params.append(platform.lower())
+    if letter:
+        if letter == '#':
+            where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) NOT BETWEEN 'A' AND 'Z'")
+        else:
+            where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) = ?")
+            params.append(letter.upper())
+    return where_clauses, params
+
+
 @bp.route('/api/psn/games')
 @login_required
 def api_psn_games():
@@ -749,30 +784,7 @@ def api_psn_games():
         sort = request.args.get('sort', 'name-asc').strip()
         platform = request.args.get('platform', '').strip()
 
-        # Pass 31.1 — caller-scoped as the first WHERE clause so every
-        # subsequent filter narrows within the user's own library only.
-        where_clauses = ["pg.user_id = ?"]
-        params = [g.user['id']]
-
-        # Search filter
-        if search:
-            escaped = search.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-            where_clauses.append("pg.title LIKE ? ESCAPE '\\'")
-            params.append(f'%{escaped}%')
-
-        # Platform filter
-        if platform:
-            where_clauses.append("LOWER(pg.platform) = ?")
-            params.append(platform.lower())
-
-        # Letter filter
-        if letter:
-            if letter == '#':
-                where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) NOT BETWEEN 'A' AND 'Z'")
-            else:
-                where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) = ?")
-                params.append(letter.upper())
-
+        where_clauses, params = _psn_game_filters(search, platform, letter)
         where_sql = ' WHERE ' + ' AND '.join(where_clauses)
 
         # Sort
@@ -842,25 +854,7 @@ def api_psn_games_ids():
         platform = request.args.get('platform', '').strip()
         filter_type = request.args.get('filter_type', '').strip()
 
-        # Pass 31.1 — caller scope as the first clause.
-        where_clauses = ["pg.user_id = ?"]
-        params = [g.user['id']]
-
-        if search:
-            escaped = search.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-            where_clauses.append("pg.title LIKE ? ESCAPE '\\'")
-            params.append(f'%{escaped}%')
-
-        if platform:
-            where_clauses.append("LOWER(pg.platform) = ?")
-            params.append(platform.lower())
-
-        if letter:
-            if letter == '#':
-                where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) NOT BETWEEN 'A' AND 'Z'")
-            else:
-                where_clauses.append("UPPER(SUBSTR(pg.title, 1, 1)) = ?")
-                params.append(letter.upper())
+        where_clauses, params = _psn_game_filters(search, platform, letter)
 
         if filter_type == 'not_synced':
             where_clauses.append("(pg.trophies_synced IS NULL OR pg.trophies_synced = 0)")
@@ -911,12 +905,7 @@ def psn_trophy_detail(npwr_id):
     # Get linked RetroDB game if exists
     game = None
     if psn_game.get('linked_game_id'):
-        game_row = query("""
-            SELECT g.*, s.name as system_name, s.folder as system_folder
-            FROM games g
-            JOIN systems s ON g.system_id = s.id
-            WHERE g.id = ?
-        """, (psn_game['linked_game_id'],), one=True)
+        game_row = game_with_system(psn_game['linked_game_id'])
         if game_row:
             game = dict(game_row)
     
@@ -1470,10 +1459,10 @@ def _run_psn_full_sync(psnawp, user_id):
             _commit_with_retry(conn)
 
             # Pre-fetch all PS games for linking
-            all_ps_games = conn.execute("""
+            all_ps_games = conn.execute(f"""
                 SELECT g.id, g.title, s.folder FROM games g
                 JOIN systems s ON g.system_id = s.id
-                WHERE s.folder IN ('ps3', 'ps4', 'ps5', 'psvita', 'psx', 'ps2')
+                WHERE s.folder IN {_PS_FOLDERS_SQL}
             """).fetchall()
 
             # Each title is cleaned and indexed once, not once per trophy title.
@@ -1671,13 +1660,13 @@ def api_psn_search_games():
         # Search across all PlayStation systems by default
         escaped = search_query.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
         search_term = f"%{escaped}%"
-        games = query("""
+        games = query(f"""
             SELECT g.id, g.title, g.boxart, s.name as system_name, s.folder as system_folder
             FROM games g
             JOIN systems s ON g.system_id = s.id
             WHERE g.title LIKE ? ESCAPE '\\'
             ORDER BY
-                CASE WHEN s.folder IN ('ps3', 'ps4', 'ps5', 'psvita', 'ps2', 'psx') THEN 0 ELSE 1 END,
+                CASE WHEN s.folder IN {_PS_FOLDERS_SQL} THEN 0 ELSE 1 END,
                 g.title COLLATE NOCASE
             LIMIT 20
         """, (search_term,))
@@ -1757,19 +1746,8 @@ def api_psn_status():
             'error': _('PSNAWP library not installed. Run: pip install psnawp')
         })
 
-    user_settings = get_user_settings(g.user['id'])
-
-    # Handle both dict and sqlite3.Row
-    if user_settings:
-        if isinstance(user_settings, dict):
-            psn_username = user_settings.get('psn_username', '')
-            psn_npsso = user_settings.get('psn_npsso', '')
-        else:
-            psn_username = user_settings['psn_username'] if 'psn_username' in user_settings.keys() else ''
-            psn_npsso = user_settings['psn_npsso'] if 'psn_npsso' in user_settings.keys() else ''
-    else:
-        psn_username = ''
-        psn_npsso = ''
+    psn_username = _psn_setting('psn_username')
+    psn_npsso = _psn_setting('psn_npsso')
 
     configured = bool(psn_username and psn_npsso)
 
@@ -1894,10 +1872,7 @@ def api_psn_bulk_refresh_start():
         return error(_('No games selected'), 400)
 
     # Get user's NPSSO token
-    npsso = ''
-    if g.user_settings:
-        settings = dict(g.user_settings) if not isinstance(g.user_settings, dict) else g.user_settings
-        npsso = settings.get('psn_npsso', '') or ''
+    npsso = _psn_setting('psn_npsso')
 
     if not npsso:
         return error(_('PSN NPSSO not configured'), 400)

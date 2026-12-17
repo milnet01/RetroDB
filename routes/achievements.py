@@ -22,14 +22,15 @@ logger = logging.getLogger('scraper')
 bp = Blueprint('achievements', __name__)
 
 
-def system_log(level, message):
-    """Convenience function for system category logging"""
-    if level == 'info':
-        logger.info(message)
-    elif level == 'warning':
-        logger.warning(message)
-    elif level == 'error':
-        logger.error(message)
+def game_with_system(game_id):
+    """A game's row with its system's name and folder, or None. The Steam,
+    Xbox, PSN and RetroAchievements game pages share it."""
+    return query("""
+        SELECT g.*, s.name as system_name, s.folder as system_folder
+        FROM games g
+        JOIN systems s ON g.system_id = s.id
+        WHERE g.id = ?
+    """, (game_id,), one=True)
 
 
 @bp.route('/achievements')
@@ -85,7 +86,7 @@ def achievements():
 @login_required
 def achievements_system(system_id):
     """RetroAchievements page for a specific system - shows games with achievements"""
-    system_log('info', f'Loading achievements page for system {system_id}')
+    logger.info(f'Loading achievements page for system {system_id}')
     
     # Check if user has RA configured
     ra_username, ra_api_key = get_user_ra_credentials()
@@ -171,12 +172,7 @@ def achievement_game(game_id):
     from scraper.retroachievements import get_user_game_progress_custom
     
     # Get game info from database
-    game = query("""
-        SELECT g.*, s.name as system_name, s.folder as system_folder
-        FROM games g
-        JOIN systems s ON g.system_id = s.id
-        WHERE g.id = ?
-    """, (game_id,), one=True)
+    game = game_with_system(game_id)
     
     if not game:
         flash(_('Game not found'), 'error')
@@ -329,12 +325,12 @@ def api_sync_game_achievements(game_id):
 @editor_required
 def api_sync_system_achievements(system_id):
     """Start background sync for all achievements in a system"""
-    system_log('info', f'Starting achievements sync for system ID {system_id}')
+    logger.info(f'Starting achievements sync for system ID {system_id}')
     
     # Get system info first (needed for queue and sync)
     system = query("SELECT id, name FROM systems WHERE id = ?", (system_id,), one=True)
     if not system:
-        system_log('error', f'System not found: {system_id}')
+        logger.error(f'System not found: {system_id}')
         return error(_('System not found'), code=404)
     
     # Get all games with RA data in this system
@@ -345,7 +341,7 @@ def api_sync_system_achievements(system_id):
     """, (system_id,))
     
     if not games:
-        system_log('warning', f'No games with RetroAchievements in system: {system["name"]}')
+        logger.warning(f'No games with RetroAchievements in system: {system["name"]}')
         return error(_('No games with RetroAchievements in this system'), code=404)
     
     game_count = len(games)
@@ -354,7 +350,7 @@ def api_sync_system_achievements(system_id):
     sync_status = ra_sync_job.get_status()
     if sync_status.get('running', False) and not sync_status.get('completed', False):
         if sync_status.get('system_id') == system_id:
-            system_log('info', f'RA Sync already running for this system: {system["name"]}')
+            logger.info(f'RA Sync already running for this system: {system["name"]}')
             return error(
                 _('Sync already in progress for %(name)s') % {'name': system["name"]},
                 code=409,
@@ -372,7 +368,7 @@ def api_sync_system_achievements(system_id):
                             item=outcome['queued'], game_count=game_count)
 
     # Started now (Pass 31.2 — per-user progress rows).
-    system_log('info', f'Syncing {len(game_ids)} games for {system["name"]}')
+    logger.info(f'Syncing {len(game_ids)} games for {system["name"]}')
     return job_reply(outcome['result'])
 
 

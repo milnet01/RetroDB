@@ -18,6 +18,7 @@ from flask_babel import gettext as _
 from services.database import query, get_db
 from services.api_helpers import success, error, job_reply
 from services.auth import login_required, editor_required
+from routes.achievements import game_with_system
 
 logger = logging.getLogger(__name__)
 
@@ -71,12 +72,7 @@ def xbox_achievements_landing():
 @login_required
 def xbox_achievement_game(game_id):
     """Per-game detail: show individual Xbox achievements."""
-    game = query("""
-        SELECT g.*, s.name as system_name, s.folder as system_folder
-        FROM games g
-        JOIN systems s ON g.system_id = s.id
-        WHERE g.id = ?
-    """, (game_id,), one=True)
+    game = game_with_system(game_id)
 
     if not game:
         return "Game not found", 404
