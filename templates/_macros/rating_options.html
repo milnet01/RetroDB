@@ -1,28 +1,28 @@
-{# The <option> lists of the age-rating dropdowns, once.
+{# The <option> lists of the age-rating dropdowns, once: the values come
+    from game_utils.RATING_VALUES (the `rating_values` global), the label
+    table below says how each is worded. A value without a label shows as itself.
 
     Usage:
-        {% from "_macros/rating_options.html" import esrb_options, pegi_options %}
-        <select>{{ esrb_options(game.esrb_rating) }}</select>
+        {% from "_macros/rating_options.html" import rating_options %}
+        <select>{{ rating_options('esrb', game.esrb_rating) }}</select>
 
-    `selected` is the stored value to mark, or none for no mark (the bulk
-    editor). The caller writes its own empty first option.
+    `system` is a RATING_VALUES key. `selected` is the stored value to mark,
+    or none for no mark (the bulk editor). The caller writes its own empty
+    first option.
 #}
-{% macro esrb_options(selected=none) %}
-{%- for value, label in [
-    ('EC', _('EC - Early Childhood')),
-    ('E', _('E - Everyone')),
-    ('E10+', _('E10+ - Everyone 10+')),
-    ('T', _('T - Teen')),
-    ('M', _('M - Mature')),
-    ('AO', _('AO - Adults Only')),
-    ('RP', _('RP - Rating Pending')),
-] %}
-<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ label }}</option>
-{%- endfor %}
-{% endmacro %}
-
-{% macro pegi_options(selected=none) %}
-{%- for value in ['PEGI 3', 'PEGI 7', 'PEGI 12', 'PEGI 16', 'PEGI 18'] %}
-<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ value }}</option>
+{% macro rating_options(system, selected=none) %}
+{%- set labels = {
+        'pegi': {},
+        'esrb': {'EC': _('EC - Early Childhood'), 'E': _('E - Everyone'), 'E10+': _('E10+ - Everyone 10+'), 'T': _('T - Teen'), 'M': _('M - Mature'), 'AO': _('AO - Adults Only'), 'RP': _('RP - Rating Pending')},
+        'cero': {'A': _('A - All Ages'), 'B': _('B - Ages 12+'), 'C': _('C - Ages 15+'), 'D': _('D - Ages 17+'), 'Z': _('Z - Ages 18+')},
+        'usk': {'0': 'USK 0', '6': 'USK 6', '12': 'USK 12', '16': 'USK 16', '18': 'USK 18'},
+        'acb': {'G': _('G - General'), 'PG': _('PG - Parental Guidance'), 'M': _('M - Mature'), 'MA15+': _('MA15+ - Restricted'), 'R18+': _('R18+ - Restricted')},
+        'fpb': {'A': _('A - All Ages'), 'PG': _('PG - Parental Guidance')},
+        'grac': {'ALL': _('ALL - All Ages'), '12': '12+', '15': '15+', '18': '18+'},
+        'classind': {'L': _('L - General')},
+        'china': {'8+': _('8+ - Ages 8 and up'), '12+': _('12+ - Ages 12 and up'), '16+': _('16+ - Ages 16 and up')},
+    }[system] -%}
+{%- for value in rating_values[system] %}
+<option value="{{ value }}"{% if selected == value %} selected{% endif %}>{{ labels.get(value, value) }}</option>
 {%- endfor %}
 {% endmacro %}

@@ -543,9 +543,7 @@ function finishSetup() {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(data)
     })
-    // A server error page is not JSON: report its status, not "Network error".
-    .then(r => r.json().catch(() => ({success: false,
-        error: {{ _('The server answered with an error.')|tojson }} + ' (' + r.status + ')'})))
+    .then(readJsonReply)
     .then(result => {
         if (result.success) {
             window.location.href = '/dashboard';

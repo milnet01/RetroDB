@@ -11,7 +11,9 @@
 
     The achievement tabs are the pages behind the one "Achievements" sidebar
     link. app.py's remember_achievements_tab hook records the last one opened,
-    so that link reopens it. Platform names are brands and stay untranslated.
+    so that link reopens it. The rows come from app.py's ACHIEVEMENT_TABS, the one
+    list of platforms (the sidebar link lights from it too). Platform names are
+    brands and stay untranslated.
 #}
 {% macro _tab(href, icon, label, is_active) -%}
     <a href="{{ href }}" class="tool-tab{% if is_active %} active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>
@@ -22,11 +24,9 @@
 
 {% macro achievement_tabs(active) %}
 <nav class="tool-tabs achievement-tabs" aria-label="{{ _('Achievements') }}" data-sticky-nav>
-    {{ _tab(url_for('achievements.achievements'), '🎖️', 'RetroAchievements', active == 'retroachievements') }}
-    {{ _tab(url_for('trophies.trophies'), '🏆', 'RPCS3', active == 'rpcs3') }}
-    {{ _tab(url_for('trophies.psn_trophies'), '🎮', 'PSN', active == 'psn') }}
-    {{ _tab(url_for('steam_achievements.steam_achievements_landing'), '🟦', 'Steam', active == 'steam') }}
-    {{ _tab(url_for('xbox_achievements.xbox_achievements_landing'), '🟢', 'Xbox', active == 'xbox') }}
+    {% for key, endpoint, _page, icon, label in achievement_tabs_rows %}
+    {{ _tab(url_for(endpoint), icon, label, active == key) }}
+    {% endfor %}
 </nav>
 {% endmacro %}
 

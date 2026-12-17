@@ -1,3 +1,4 @@
+{% from "_macros/rating_options.html" import rating_options %}
 <!DOCTYPE html>
 <html lang="{{ current_locale_tag() }}">
 <head>
@@ -133,7 +134,7 @@
                 (url_for('dashboard'), request.endpoint == 'dashboard', '🏠', _('Dashboard')),
                 (url_for('games.all_games'), request.endpoint == 'games.all_games' or (request.endpoint == 'games.game_detail' and request.args.get('from') == 'library'), '📚', _('Library')),
                 (url_for('systems.systems'), request.endpoint in ['systems.systems', 'systems.system_games', 'games.game_detail'] and request.args.get('from') != 'library' and request.args.get('from') != 'achievements' and request.args.get('from') != 'rom_reports', '🖥️', _('Systems')),
-                (session.get('last_achievements_tab') or url_for('achievements.achievements'), request.blueprint in ['achievements', 'trophies', 'steam_achievements', 'xbox_achievements'] or (request.endpoint == 'games.game_detail' and request.args.get('from') == 'achievements'), '🏆', _('Achievements')),
+                (session.get('last_achievements_tab') or url_for('achievements.achievements'), request.blueprint in achievement_blueprints or (request.endpoint == 'games.game_detail' and request.args.get('from') == 'achievements'), '🏆', _('Achievements')),
             ] %}
             {% endif %}
             <nav class="sidebar-nav">
@@ -1154,7 +1155,7 @@
                             <label for="gemRegion">{{ _('Region') }}</label>
                             <select id="gemRegion">
                                 <option value="">{{ _('— Select —') }}</option>
-                                {% for r in user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                                {% for r in user_settings.get('region_options', default_region_options) %}
                                 <option value="{{ r }}"{% if r == user_settings.get('default_region', 'USA') %} selected{% endif %}>{{ r }}</option>
                                 {% endfor %}
                             </select>
@@ -1279,102 +1280,63 @@
                             <label for="gemEsrbRating">{{ _('ESRB (North America)') }}</label>
                             <select id="gemEsrbRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="EC">{{ _('EC - Early Childhood') }}</option>
-                                <option value="E">{{ _('E - Everyone') }}</option>
-                                <option value="E10+">{{ _('E10+ - Everyone 10+') }}</option>
-                                <option value="T">{{ _('T - Teen') }}</option>
-                                <option value="M">{{ _('M - Mature') }}</option>
-                                <option value="AO">{{ _('AO - Adults Only') }}</option>
-                                <option value="RP">{{ _('RP - Rating Pending') }}</option>
+                                {{ rating_options('esrb') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemPegiRating">{{ _('PEGI (Europe)') }}</label>
                             <select id="gemPegiRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="PEGI 3">PEGI 3</option>
-                                <option value="PEGI 7">PEGI 7</option>
-                                <option value="PEGI 12">PEGI 12</option>
-                                <option value="PEGI 16">PEGI 16</option>
-                                <option value="PEGI 18">PEGI 18</option>
+                                {{ rating_options('pegi') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemCeroRating">{{ _('CERO (Japan)') }}</label>
                             <select id="gemCeroRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="A">{{ _('A - All Ages') }}</option>
-                                <option value="B">{{ _('B - Ages 12+') }}</option>
-                                <option value="C">{{ _('C - Ages 15+') }}</option>
-                                <option value="D">{{ _('D - Ages 17+') }}</option>
-                                <option value="Z">{{ _('Z - Ages 18+') }}</option>
+                                {{ rating_options('cero') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemUskRating">{{ _('USK (Germany)') }}</label>
                             <select id="gemUskRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="0">USK 0</option>
-                                <option value="6">USK 6</option>
-                                <option value="12">USK 12</option>
-                                <option value="16">USK 16</option>
-                                <option value="18">USK 18</option>
+                                {{ rating_options('usk') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemAcbRating">{{ _('ACB (Australia)') }}</label>
                             <select id="gemAcbRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="G">{{ _('G - General') }}</option>
-                                <option value="PG">{{ _('PG - Parental Guidance') }}</option>
-                                <option value="M">{{ _('M - Mature') }}</option>
-                                <option value="MA15+">{{ _('MA15+ - Restricted') }}</option>
-                                <option value="R18+">{{ _('R18+ - Restricted') }}</option>
+                                {{ rating_options('acb') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemFpbRating">{{ _('FPB (South Africa)') }}</label>
                             <select id="gemFpbRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="A">{{ _('A - All Ages') }}</option>
-                                <option value="PG">PG</option>
-                                <option value="7-9 PG">7-9 PG</option>
-                                <option value="10">10</option>
-                                <option value="10-12 PG">10-12 PG</option>
-                                <option value="13">13</option>
-                                <option value="16">16</option>
-                                <option value="18">18</option>
+                                {{ rating_options('fpb') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemGracRating">{{ _('GRAC (South Korea)') }}</label>
                             <select id="gemGracRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="ALL">{{ _('ALL - All Ages') }}</option>
-                                <option value="12">12+</option>
-                                <option value="15">15+</option>
-                                <option value="18">18+</option>
+                                {{ rating_options('grac') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemClassindRating">{{ _('ClassInd (Brazil)') }}</label>
                             <select id="gemClassindRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="L">{{ _('L - General') }}</option>
-                                <option value="10">10</option>
-                                <option value="12">12</option>
-                                <option value="14">14</option>
-                                <option value="16">16</option>
-                                <option value="18">18</option>
+                                {{ rating_options('classind') }}
                             </select>
                         </div>
                         <div class="gem-field">
                             <label for="gemChinaRating">{{ _('CADPA (China)') }}</label>
                             <select id="gemChinaRating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="8+">{{ _('8+ - Ages 8 and up') }}</option>
-                                <option value="12+">{{ _('12+ - Ages 12 and up') }}</option>
-                                <option value="16+">{{ _('16+ - Ages 16 and up') }}</option>
+                                {{ rating_options('china') }}
                             </select>
                         </div>
                     </div>

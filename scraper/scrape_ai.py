@@ -494,7 +494,8 @@ def _build_prompt(title, system_name, missing_fields, existing_values=None,
         )
         field_instructions.append(
             '"old_title_region": the region the game title above belongs to: '
-            '"USA", "Europe", "Japan" or "World", or "" if unsure.'
+            + ', '.join(f'"{r}"' for r in DEFAULT_REGION_OPTIONS[:-1])
+            + f' or "{DEFAULT_REGION_OPTIONS[-1]}", or "" if unsure.'
         )
 
     # Add validation prefix for fields with existing values

@@ -415,6 +415,13 @@ function failMessage(err, fallback) {
     return (err && err.status && err.message) ? err.message : fallback;
 }
 
+// The JSON body of a fetch reply. A server error page is not JSON: the page
+// gets a failure naming the status, not "Network error".
+function readJsonReply(response) {
+    return response.json().catch(() => ({success: false,
+        error: t('The server answered with an error.') + ' (' + response.status + ')'}));
+}
+
 // A job-status poller for a page: asks `url` every 2 s while `show(status)`
 // returns true; a miss is shown by `onMiss(err)`, the next ask comes 5 s
 // later, and after 10 misses in a row `onGiveUp()` lets the user try again.
@@ -1383,6 +1390,7 @@ RetroDB.actionArgs = actionArgs;
 RetroDB.safeParseJSON = safeParseJSON;
 RetroDB.scrollMotion = scrollMotion;
 RetroDB.failMessage = failMessage;
+RetroDB.readJsonReply = readJsonReply;
 RetroDB.createJobPoller = createJobPoller;
 RetroDB.createLatestGuard = createLatestGuard;
 RetroDB.showLoadFailure = showLoadFailure;
@@ -1413,6 +1421,7 @@ window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
 window.formatHltbPlaytime = formatHltbPlaytime;
 window.failMessage = failMessage;
+window.readJsonReply = readJsonReply;
 window.createJobPoller = createJobPoller;
 window.createLatestGuard = createLatestGuard;
 window.showLoadFailure = showLoadFailure;

@@ -168,7 +168,7 @@
                 {{ _('Configure the available region values and default. The default region is used when scraping if no region is detected.') }}
             </p>
             <div id="regionOptionsContainer" role="list" aria-labelledby="regionOptionsLabel" style="display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin-bottom: var(--spacing-sm);">
-                {% for r in user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                {% for r in user_settings.get('region_options', default_region_options) %}
                 <span class="badge badge-info" style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; font-size: 0.85rem;">
                     {{ r }}
                     <button type="button" class="btn-icon-only" data-region="{{ r }}" data-on-click="removeRegionOption" data-args='["$this", "$this.dataset.region"]' title="{{ _('Remove') }}" style="background:none; border:none; color:var(--neon-red); cursor:pointer; font-size:1rem; padding:0 2px;" aria-label="{{ _('Remove') }}">&times;</button>
@@ -182,7 +182,7 @@
             <div style="margin-top: var(--spacing-sm);">
                 <label class="form-label" style="font-size:0.85rem;" for="defaultRegionSelect">{{ _('Default Region') }}</label>
                 <select id="defaultRegionSelect" class="form-select" style="max-width: 200px;">
-                    {% for r in user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                    {% for r in user_settings.get('region_options', default_region_options) %}
                     <option value="{{ r }}"{% if r == user_settings.get('default_region', 'USA') %} selected{% endif %}>{{ r }}</option>
                     {% endfor %}
                 </select>

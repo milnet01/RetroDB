@@ -1,4 +1,4 @@
-{% from "_macros/rating_options.html" import esrb_options, pegi_options %}
+{% from "_macros/rating_options.html" import rating_options %}
 {# The Replace / Append switch under a multi-value field. #}
 {% macro append_toggle(field, label) %}
 <div class="bulk-edit-mode-toggle">
@@ -72,7 +72,7 @@
                     <label for="bulkEditEsrb">{{ _('ESRB Rating') }}</label>
                     <select id="bulkEditEsrb" class="form-select" data-field="esrb_rating">
                         <option value="">{{ _("-- Don't change --") }}</option>
-                        {{ esrb_options() }}
+                        {{ rating_options('esrb') }}
                     </select>
                 </div>
 
@@ -81,7 +81,7 @@
                     <label for="bulkEditPegi">{{ _('PEGI Rating') }}</label>
                     <select id="bulkEditPegi" class="form-select" data-field="pegi_rating">
                         <option value="">{{ _("-- Don't change --") }}</option>
-                        {{ pegi_options() }}
+                        {{ rating_options('pegi') }}
                     </select>
                 </div>
 

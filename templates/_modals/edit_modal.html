@@ -1,5 +1,5 @@
 {# Edit Metadata modal — inherits game_detail.html context (game, user_settings, csrf_token). #}
-{% from "_macros/rating_options.html" import esrb_options, pegi_options %}
+{% from "_macros/rating_options.html" import rating_options %}
 <div id="editModal" class="scrape-modal" data-focus-trap data-focus-trap-content=".scrape-modal-content" data-focus-trap-onescape="closeEditModal">
     <div class="scrape-modal-content" style="max-width: 1100px;" role="dialog" aria-modal="true" aria-labelledby="editModalHeading">
         <div class="scrape-modal-header">
@@ -86,7 +86,7 @@
                             <label for="edit_region">{{ _('Region') }}</label>
                             <select name="edit_region" id="edit_region">
                                 <option value="">{{ _('— Select —') }}</option>
-                                {% set region_list = user_settings.get('region_options', ['USA', 'Europe', 'Japan', 'World']) %}
+                                {% set region_list = user_settings.get('region_options', default_region_options) %}
                                 {% for r in region_list %}
                                 <option value="{{ r }}"{% if r == (game.region or '') %} selected{% endif %}>{{ r }}</option>
                                 {% endfor %}
@@ -247,92 +247,63 @@
                             <label for="edit_esrb_rating">{{ _('ESRB (North America)') }}</label>
                             <select name="edit_esrb_rating" id="edit_esrb_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                {{ esrb_options(game.esrb_rating) }}
+                                {{ rating_options('esrb', game.esrb_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_pegi_rating">{{ _('PEGI (Europe)') }}</label>
                             <select name="edit_pegi_rating" id="edit_pegi_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                {{ pegi_options(game.pegi_rating) }}
+                                {{ rating_options('pegi', game.pegi_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_cero_rating">{{ _('CERO (Japan)') }}</label>
                             <select name="edit_cero_rating" id="edit_cero_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="A" {% if game.cero_rating == 'A' %}selected{% endif %}>{{ _('A - All Ages') }}</option>
-                                <option value="B" {% if game.cero_rating == 'B' %}selected{% endif %}>{{ _('B - Ages 12+') }}</option>
-                                <option value="C" {% if game.cero_rating == 'C' %}selected{% endif %}>{{ _('C - Ages 15+') }}</option>
-                                <option value="D" {% if game.cero_rating == 'D' %}selected{% endif %}>{{ _('D - Ages 17+') }}</option>
-                                <option value="Z" {% if game.cero_rating == 'Z' %}selected{% endif %}>{{ _('Z - Ages 18+') }}</option>
+                                {{ rating_options('cero', game.cero_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_usk_rating">{{ _('USK (Germany)') }}</label>
                             <select name="edit_usk_rating" id="edit_usk_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="0" {% if game.usk_rating == '0' %}selected{% endif %}>USK 0</option>
-                                <option value="6" {% if game.usk_rating == '6' %}selected{% endif %}>USK 6</option>
-                                <option value="12" {% if game.usk_rating == '12' %}selected{% endif %}>USK 12</option>
-                                <option value="16" {% if game.usk_rating == '16' %}selected{% endif %}>USK 16</option>
-                                <option value="18" {% if game.usk_rating == '18' %}selected{% endif %}>USK 18</option>
+                                {{ rating_options('usk', game.usk_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_acb_rating">{{ _('ACB (Australia)') }}</label>
                             <select name="edit_acb_rating" id="edit_acb_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="G" {% if game.acb_rating == 'G' %}selected{% endif %}>{{ _('G - General') }}</option>
-                                <option value="PG" {% if game.acb_rating == 'PG' %}selected{% endif %}>{{ _('PG - Parental Guidance') }}</option>
-                                <option value="M" {% if game.acb_rating == 'M' %}selected{% endif %}>{{ _('M - Mature') }}</option>
-                                <option value="MA15+" {% if game.acb_rating == 'MA15+' %}selected{% endif %}>{{ _('MA15+ - Restricted') }}</option>
-                                <option value="R18+" {% if game.acb_rating == 'R18+' %}selected{% endif %}>{{ _('R18+ - Restricted') }}</option>
+                                {{ rating_options('acb', game.acb_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_fpb_rating">{{ _('FPB (South Africa)') }}</label>
                             <select name="edit_fpb_rating" id="edit_fpb_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="A" {% if game.fpb_rating == 'A' %}selected{% endif %}>{{ _('A - All Ages') }}</option>
-                                <option value="PG" {% if game.fpb_rating == 'PG' %}selected{% endif %}>{{ _('PG - Parental Guidance') }}</option>
-                                <option value="7-9 PG" {% if game.fpb_rating == '7-9 PG' %}selected{% endif %}>7-9 PG</option>
-                                <option value="10" {% if game.fpb_rating == '10' %}selected{% endif %}>10</option>
-                                <option value="10-12 PG" {% if game.fpb_rating == '10-12 PG' %}selected{% endif %}>10-12 PG</option>
-                                <option value="13" {% if game.fpb_rating == '13' %}selected{% endif %}>13</option>
-                                <option value="16" {% if game.fpb_rating == '16' %}selected{% endif %}>16</option>
-                                <option value="18" {% if game.fpb_rating == '18' %}selected{% endif %}>18</option>
+                                {{ rating_options('fpb', game.fpb_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_grac_rating">{{ _('GRAC (South Korea)') }}</label>
                             <select name="edit_grac_rating" id="edit_grac_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="ALL" {% if game.grac_rating == 'ALL' %}selected{% endif %}>{{ _('ALL - All Ages') }}</option>
-                                <option value="12" {% if game.grac_rating == '12' %}selected{% endif %}>12+</option>
-                                <option value="15" {% if game.grac_rating == '15' %}selected{% endif %}>15+</option>
-                                <option value="18" {% if game.grac_rating == '18' %}selected{% endif %}>18+</option>
+                                {{ rating_options('grac', game.grac_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_classind_rating">{{ _('ClassInd (Brazil)') }}</label>
                             <select name="edit_classind_rating" id="edit_classind_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="L" {% if game.classind_rating == 'L' %}selected{% endif %}>{{ _('L - General') }}</option>
-                                <option value="10" {% if game.classind_rating == '10' %}selected{% endif %}>10</option>
-                                <option value="12" {% if game.classind_rating == '12' %}selected{% endif %}>12</option>
-                                <option value="14" {% if game.classind_rating == '14' %}selected{% endif %}>14</option>
-                                <option value="16" {% if game.classind_rating == '16' %}selected{% endif %}>16</option>
-                                <option value="18" {% if game.classind_rating == '18' %}selected{% endif %}>18</option>
+                                {{ rating_options('classind', game.classind_rating) }}
                             </select>
                         </div>
                         <div class="edit-field">
                             <label for="edit_china_rating">{{ _('CADPA (China)') }}</label>
                             <select name="edit_china_rating" id="edit_china_rating">
                                 <option value="">{{ _('-- None --') }}</option>
-                                <option value="8+" {% if game.china_rating == '8+' %}selected{% endif %}>{{ _('8+ - Ages 8 and up') }}</option>
-                                <option value="12+" {% if game.china_rating == '12+' %}selected{% endif %}>{{ _('12+ - Ages 12 and up') }}</option>
-                                <option value="16+" {% if game.china_rating == '16+' %}selected{% endif %}>{{ _('16+ - Ages 16 and up') }}</option>
+                                {{ rating_options('china', game.china_rating) }}
                             </select>
                         </div>
                     </div>

@@ -86,7 +86,7 @@ from services.auth import (
 )
 from services.game_utils import (
     get_rating_image_map_js, get_rating_system_names_js,
-    get_rating_crossmap_js, RATING_SYSTEM_KEYS
+    get_rating_crossmap_js, RATING_SYSTEM_KEYS, RATING_VALUES
 )
 from services.template_filters import register_filters as _register_template_filters
 from services.database_init import init_database, ensure_user_tables
@@ -114,6 +114,10 @@ _register_template_filters(app)
 # (including partials rendered without the context processor, e.g. bare
 # `jinja_env.get_template(...).render(...)` in tests / tools).
 app.jinja_env.globals['asset_url'] = asset_url
+# The age-rating values each dropdown offers (templates/_macros/rating_options.html)
+# and the region list a fresh install offers, one copy for every template.
+app.jinja_env.globals['rating_values'] = RATING_VALUES
+app.jinja_env.globals['default_region_options'] = settings_manager.DEFAULT_REGION_OPTIONS
 
 # PASS-59-153 — the sidebar's "Improving images" note. A global, not part of
 # inject_config, so the count is read once per page rather than per render.
@@ -824,15 +828,21 @@ def load_user():
         session['_csrf_token'] = secrets.token_hex(32)
 
 
-# The pages behind the sidebar's one "Achievements" link, one per tab of
-# templates/_macros/nav_tabs.html::achievement_tabs (Pass 53.3).
-_ACHIEVEMENT_TAB_ENDPOINTS = frozenset({
-    'achievements.achievements_system',
-    'trophies.trophies',
-    'trophies.psn_trophies',
-    'steam_achievements.steam_achievements_landing',
-    'xbox_achievements.xbox_achievements_landing',
-})
+# The platforms behind the sidebar's one "Achievements" link, one tab each:
+# (tab key, tab link endpoint, page endpoint to remember, icon, label). The tab
+# strip (templates/_macros/nav_tabs.html) and the sidebar link's lit state
+# (templates/base.html) read this list; the remember hook below uses its pages.
+ACHIEVEMENT_TABS = (
+    ('retroachievements', 'achievements.achievements', 'achievements.achievements_system', '🎖️', 'RetroAchievements'),
+    ('rpcs3', 'trophies.trophies', 'trophies.trophies', '🏆', 'RPCS3'),
+    ('psn', 'trophies.psn_trophies', 'trophies.psn_trophies', '🎮', 'PSN'),
+    ('steam', 'steam_achievements.steam_achievements_landing', 'steam_achievements.steam_achievements_landing', '🟦', 'Steam'),
+    ('xbox', 'xbox_achievements.xbox_achievements_landing', 'xbox_achievements.xbox_achievements_landing', '🟢', 'Xbox'),
+)
+_ACHIEVEMENT_TAB_ENDPOINTS = frozenset(tab[2] for tab in ACHIEVEMENT_TABS)
+app.jinja_env.globals['achievement_tabs_rows'] = ACHIEVEMENT_TABS
+app.jinja_env.globals['achievement_blueprints'] = tuple(
+    dict.fromkeys(tab[1].split('.')[0] for tab in ACHIEVEMENT_TABS))
 
 
 @app.before_request

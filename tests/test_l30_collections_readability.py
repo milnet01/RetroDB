@@ -7,6 +7,8 @@ import re
 
 import jinja2
 
+from services.game_utils import RATING_VALUES
+
 from tests._util import REPO_ROOT, read_source
 
 PAGES = ('tags', 'lists', 'wishlist', 'list_detail', 'compare_games')
@@ -19,6 +21,7 @@ def _tpl(name):
 def _env():
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(f'{REPO_ROOT}/templates'))
     env.globals['_'] = lambda s, **k: s
+    env.globals['rating_values'] = RATING_VALUES
     return env
 
 
@@ -47,8 +50,8 @@ def test_rating_options_come_from_one_macro():
 
 def test_bulk_and_single_editor_offer_the_same_esrb_and_pegi_options():
     tpl = _env().from_string(
-        "{% from '_macros/rating_options.html' import esrb_options, pegi_options %}"
-        "{{ esrb_options('AO') }}|{{ pegi_options() }}")
+        "{% from '_macros/rating_options.html' import rating_options %}"
+        "{{ rating_options('esrb', 'AO') }}|{{ rating_options('pegi') }}")
     esrb, pegi = tpl.render().split('|')
     values = re.findall(r'value="([^"]*)"', esrb)
     assert values == ['EC', 'E', 'E10+', 'T', 'M', 'AO', 'RP']

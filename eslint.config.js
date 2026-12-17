@@ -46,6 +46,7 @@ const shared = {
   debounce: "readonly",
   escapeHtml: "readonly",
   failMessage: "readonly",
+  readJsonReply: "readonly",
   markChosen: "readonly",
   formatBytes: "readonly",
   formatHltbPlaytime: "readonly",
