@@ -2166,7 +2166,7 @@ const GameEditModal = {
 
         this.currentData = game;
 
-        document.getElementById('gemTitle').textContent = t('Edit: {title}', {title: game.title});
+        document.getElementById('gemHeading').textContent = t('Edit: {title}', {title: game.title});
 
         this.switchTab('quick');
 
