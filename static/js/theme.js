@@ -1,7 +1,8 @@
 /**
  * RetroDB Theme Manager
  * Handles theme switching, persistence, and canvas background effects
- * (Matrix digital rain, Ocean moon reflection, Cyberpunk smoke/mist)
+ * (Matrix digital rain, Ocean moon reflection, Cyberpunk smoke/mist, Christian
+ * dust, Blade Runner rain, Elite starfield)
  */
 
 const ThemeManager = {
@@ -370,7 +371,7 @@ void main() {
      * @returns {HTMLCanvasElement} - Offscreen canvas with pre-rendered gradient
      */
     _getGradientImage(color, size, type) {
-        // Round size to nearest 50px to limit cache entries (~30-40 entries max)
+        // Round size up to the next 50px so near sizes share one entry
         const roundedSize = Math.max(50, Math.ceil(size / 50) * 50);
         const key = `${type}_${color[0]}_${color[1]}_${color[2]}_${roundedSize}`;
 
@@ -404,8 +405,8 @@ void main() {
         offCtx.fillStyle = grad;
         offCtx.fillRect(0, 0, roundedSize, roundedSize);
 
-        // Enforce max cache size to prevent unbounded growth during long sessions
-        // (each fallback ball reset generates a random neon color = unique key).
+        // Rounding does not bound the cache: each fallback ball reset picks a
+        // random neon colour, which is a new key. So the cache is capped here.
         // Six blobs show at once; twice that is room enough (PASS-59-425).
         if (this._gradientCache.size >= 12) {
             const oldestKey = this._gradientCache.keys().next().value;

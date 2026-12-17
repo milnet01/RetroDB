@@ -109,7 +109,7 @@ const LogViewer = {
         this.currentCategory = category;
 
         // Update tab active state
-        document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.category-tab').forEach(tab => tab.classList.remove('active'));
         btn.classList.add('active');
         this.syncPressed();
 

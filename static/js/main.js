@@ -474,6 +474,11 @@ function filterSystems(query) {
     }
 }
 
+// The default search filter for a table or card grid. Pages with their own
+// filterGames (Library, achievements, Steam, Xbox, Game Imports) define it
+// before this bundle loads, and the `window.filterGames` assignment at the
+// bottom of this file leaves theirs in place: the search box then calls the
+// page's function, and editing this one changes nothing on those pages.
 function filterGames(query) {
     const rows = document.querySelectorAll('.games-table tbody tr, .game-card');
     const normalizedQuery = query.toLowerCase().trim();
@@ -666,8 +671,8 @@ function updateEmptyState(containerSelector, items) {
 // =============================================================================
 
 function initializeModals() {
-    // Note: Escape key handling is done by KeyboardShortcuts.closeAnyModal()
-    // and game-modals.js — no duplicate keydown listener needed here.
+    // Note: Escape key handling is done by KeyboardShortcuts.handleKeydown
+    // (which calls closeAnyModal()) and game-modals.js — no duplicate keydown listener needed here.
 
     // PASS-59-63: these handlers close the screenshot viewer, so bind them
     // to that modal only. Bound to every .modal / .modal-close they also
@@ -732,7 +737,7 @@ function initializeScreenshots() {
             const index = currentThumbs.indexOf(thumb);
             if (index >= 0) {
                 // Rebuild screenshots array from current DOM
-                RetroDBState.screenshots = currentThumbs.map(t => t.querySelector('img')?.src || '');
+                RetroDBState.screenshots = currentThumbs.map(thumbEl => thumbEl.querySelector('img')?.src || '');
                 openScreenshotModal(index);
             }
         });
@@ -787,8 +792,8 @@ function openScreenshotModal(index) {
     openModal('screenshotModal');
     // Pass 29.3: activate ModalFocusTrap so Tab stays inside the modal and
     // Escape routes through the trap's onEscape (closes this modal without
-    // collapsing any parent modal beneath). KeyboardShortcuts.closeAnyModal
-    // retains its global Escape semantics for pages that don't open via
+    // collapsing any parent modal beneath). The global closeAnyModal()
+    // retains its Escape semantics for pages that don't open via
     // openScreenshotModal.
     const modal = document.getElementById('screenshotModal');
     if (window.ModalFocusTrap && modal) {
@@ -1481,6 +1486,10 @@ const KeyboardShortcuts = {
         this.clearPending();
     },
     
+    // The help dialog lists every entry here, but the key lookup reads only
+    // some of them: handleKeydown takes Escape before it reaches this table,
+    // so the 'Escape' action never runs, and `g` is the only key that starts
+    // a two-key combo, so a new 'n d' entry would be listed and never fire.
     shortcuts: {
         // Navigation shortcuts (g + key)
         'g d': { action: () => window.location.href = '/dashboard', description: t('Go to Dashboard'), category: t('Navigation') },
@@ -1521,7 +1530,9 @@ const KeyboardShortcuts = {
         
         const key = e.key;
         
-        // Handle Escape specially - always works
+        // Escape closes the open modal. It is checked after the typing and
+        // enabled tests above, so it does nothing inside a field or while
+        // shortcuts are off.
         if (key === 'Escape') {
             closeAnyModal();
             return;
@@ -1970,8 +1981,11 @@ window.addEventListener('pagehide', function(e) {
 // gameEditModal, customModal, queueManagerModal, folderBrowserModal, the
 // library filter modal, bulk-edit/scrape modals, museum lightboxes and the
 // wishlist / list / tag / search / add-game / user / controller dialogs) must
-// NOT also carry `data-focus-trap`: each would push its own trap. Every other
-// modal opts in with the attribute. `data-focus-trap-onescape` names its close
+// NOT also carry `data-focus-trap`: each would push its own trap. So must the
+// dialogs that trap focus another way: the screenshot viewer, the shortcuts
+// dialog, the apply-progress overlay, the avatar picker, the PSN dialogs and
+// the museum's hardware and facts dialogs. A modal not in either list opts in
+// with the attribute. `data-focus-trap-onescape` names its close
 // function; leave it off a modal Escape must not close (a running batch).
 // =============================================================================
 

@@ -1,7 +1,8 @@
 /**
  * RetroDB Unified Toast Controller
- * Handles all toast notifications: Bulk Scrape, RA Sync, RA Refresh, PSN Refresh,
- * Image Resize, AI Fill. Their colours are the theme's (CSS variables).
+ * Handles all job toast notifications: Bulk Scrape, RA Sync, RA Refresh,
+ * PSN Refresh, Image Resize, Build 3D Boxes, AI Fill, Bulk HLTB Lookup and
+ * Alternate Titles. Their colours are the theme's (CSS variables).
  * Version: 1.21.0
  *
  * Polling strategy (v1.21.0):
@@ -644,7 +645,8 @@ const UnifiedToastController = {
                 break;
             }
             case 'job-completed': {
-                // Another tab's poll detected completion — update our toast
+                // Another tab's poll saw the job stop (it finished, or ended
+                // without finishing) — poll once more to settle our toast
                 this.activeOperations.set(jobType, false);
                 const endpoint = this.pollingEndpoints.get(jobType);
                 if (endpoint) {
@@ -729,8 +731,10 @@ const UnifiedToastController = {
         this.container.className = 'unified-toast-container';
         document.body.appendChild(this.container);
 
-        // Pass 45.4 — single delegated click handler routes every toast
-        // action (navigate / pause / cancel / cancel-ra-queued). Replaces
+        // Pass 45.4 — single delegated click handler routes the active toasts'
+        // actions (navigate / pause / cancel) and the RA queue's cancel
+        // button. A queued bulk-scrape card binds its own listeners
+        // (data-open-queue-manager, data-cancel-queued). Replaces
         // the inline `onclick` UnifiedToastController.foo('${value}')
         // pattern that interpolated values directly into a JS-string-in-
         // HTML-attribute context (XSS sink: a malicious return_url could
@@ -864,8 +868,8 @@ const UnifiedToastController = {
         this.container.style.setProperty('width', toastWidth + 'px', 'important');
         
         // Update individual toast widths to match container
-        this.container.querySelectorAll('.unified-toast').forEach(t => {
-            t.style.width = toastWidth + 'px';
+        this.container.querySelectorAll('.unified-toast').forEach(card => {
+            card.style.width = toastWidth + 'px';
         });
         
         // Store current width for new toasts
@@ -965,9 +969,8 @@ const UnifiedToastController = {
     },
 
     /**
-     * Adjust polling speed for a specific type based on whether it's active.
-     * When isActive is true, ensures active (2s) polling is running.
-     * When false, stops polling for this type.
+     * Mark a job active or not. Active starts its 2s polling; not active
+     * stops its polling.
      */
     adjustPollingSpeed(type, isActive) {
         this.activeOperations.set(type, isActive);
@@ -1096,7 +1099,9 @@ const UnifiedToastController = {
                     }, 5000));
                 }
             } else if (!isActive && wasActive) {
-                // Job stopped, no toast — just stop polling
+                // Job stopped without completing and no toast shows: stop polling.
+                // Other tabs still get 'job-completed', whose handler does one
+                // last poll of this job.
                 this._stopTypePolling(type);
                 this.broadcast('job-completed', type, data);
             } else if (!isActive && !this.pollCallbacks.has(type) && !hasToast) {
@@ -1810,7 +1815,8 @@ const UnifiedToastController = {
     },
     
     /**
-     * Restore saved toast state on page load
+     * Remove the browser-storage keys older versions left behind. Nothing is
+     * restored: a job's state comes from its status endpoint.
      */
     restoreSavedState() {
         // Clean up legacy localStorage key (replaced by BroadcastChannel)
