@@ -165,6 +165,9 @@ def walk(base: str, pages: list[str], widths: list[int], out: Path,
                     page.on(event, handler)
                 entry = {'page': path, 'width': width}
                 try:
+                    # A fresh load each time, so a hash-only change such as
+                    # /settings#logging runs the page's own tab selection.
+                    page.goto('about:blank')
                     response = page.goto(f'{base}{path}', wait_until='networkidle',
                                          timeout=PAGE_TIMEOUT_MS)
                     entry['status'] = response.status if response else None
