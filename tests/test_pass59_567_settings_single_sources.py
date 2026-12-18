@@ -22,6 +22,10 @@ def test_two_parts_of_the_page_script_are_their_own_files():
 
 def test_buttons_are_restored_by_the_shared_helper():
     assert 'function setButtonBusy' in read_source('static/js/utils.js')
+    # The page scripts call it by bare name, so the bundle must export it:
+    # without this line the minifier drops it and every busy button throws.
+    assert 'window.setButtonBusy = setButtonBusy;' in read_source('static/js/utils.js')
+    assert 'setButtonBusy' in read_source('static/js/core.bundle.js')
     for src in ('templates/settings.html', 'static/js/settings-maintenance.js'):
         assert '<span class="btn-icon">⏳</span>' not in read_source(src), src
         assert 'originalText' not in read_source(src), src

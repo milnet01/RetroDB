@@ -23,12 +23,14 @@ function extractNpsso(text) {
     try {
         const obj = JSON.parse(text);
         if (obj.npsso) return obj.npsso;
-    } catch (e) {}
+    } catch {
+        // Not JSON: try the patterns below.
+    }
     // Try extracting npsso from partial JSON-like string
-    const match = text.match(/"npsso"\s*:\s*"([A-Za-z0-9!@#$%^&*()_+=\-]{32,})"/);
+    const match = text.match(/"npsso"\s*:\s*"([A-Za-z0-9!@#$%^&*()_+=-]{32,})"/);
     if (match) return match[1];
     // If it looks like a raw 64-char token, use as-is
-    if (/^[A-Za-z0-9!@#$%^&*()_+=\-]{32,}$/.test(text)) return text;
+    if (/^[A-Za-z0-9!@#$%^&*()_+=-]{32,}$/.test(text)) return text;
     return null;
 }
 

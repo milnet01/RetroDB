@@ -1482,6 +1482,7 @@ RetroDB.ModalFocusTrap = ModalFocusTrap;
 window.t = t;
 window.tField = tField;
 window.debounce = debounce;
+window.setButtonBusy = setButtonBusy;
 window.throttle = throttle;
 window.formatBytes = formatBytes;
 window.formatNumber = formatNumber;
