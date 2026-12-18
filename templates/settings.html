@@ -495,42 +495,6 @@
     flex-wrap: wrap;
 }
 
-/* Legacy scraper toggle styles (keep for compatibility) */
-.scraper-toggle-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-}
-
-.scraper-toggle-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: var(--spacing-md);
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--card-border);
-}
-
-.scraper-status {
-    padding: 4px 12px;
-    border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: 600;
-}
-
-.scraper-status.enabled {
-    background: rgba(34, 197, 94, 0.2);
-    color: var(--neon-green);
-    border: 1px solid rgba(34, 197, 94, 0.3);
-}
-
-.scraper-status.disabled {
-    background: rgba(239, 68, 68, 0.2);
-    color: var(--neon-red);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-}
-
 /* API Keys Configuration */
 .api-key-list {
     display: flex;
@@ -720,51 +684,6 @@
     font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-}
-
-/* Confirm Modal */
-.confirm-modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.8);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-}
-
-.confirm-modal.active {
-    display: flex;
-}
-
-.confirm-modal-content {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-xl);
-    max-width: 600px;
-    width: 90%;
-    text-align: center;
-}
-
-.confirm-modal-title {
-    color: var(--text-primary);
-    font-size: 1.2rem;
-    margin-bottom: var(--spacing-md);
-}
-
-.confirm-modal-message {
-    color: var(--text-secondary);
-    margin-bottom: var(--spacing-xl);
-}
-
-.confirm-modal-buttons {
-    display: flex;
-    justify-content: center;
-    gap: var(--spacing-md);
 }
 
 /* Rate Limits Display — styles moved to components/progress.css */
@@ -1767,12 +1686,10 @@ function viewBonusStats() {
         .then(r => r.json())
         .then(data => {
             if (data.success) {
-                // v3.6.5 — opt into HTML rendering. Same class of bug as v3.6.3
-                // rename modals: showModal defaults to textContent (Pass 40.13)
-                // so without {allowHtml: true} the <div>/<p> source leaks
-                // verbatim into the modal body. All four interpolated values
-                // are server-side COUNT(*) integers (routes/bonus_discs.py:322),
-                // so no escapeHtml is needed for XSS, but the option flag is.
+                // showModal writes text, so the <div>/<p> source below needs
+                // {allowHtml: true} to render. All four interpolated values are
+                // COUNT(*) integers from api_bonus_disc_stats
+                // (routes/bonus_discs.py), so no escapeHtml is needed.
                 showModal(
                     '📊 ' + {{ _('Bonus Disc Statistics')|tojson }},
                     `
@@ -2061,10 +1978,6 @@ function saveServerPort() {
     })
     .catch(e => showNotification(t({{ _('Error saving settings: {error}')|tojson }}, {error: e}), 'error'));
 }
-
-// =============================================================================
-// CONFIRM MODAL
-// =============================================================================
 
 // =============================================================================
 // SCRAPER CONFIGURATION - DRAG & DROP + TOGGLES
@@ -2390,7 +2303,6 @@ function buildBar(remaining, max, color) {
     return `<div class="rate-limit-bar"><div class="rate-limit-bar-fill" style="width:${pct}%;background:${color}"></div></div>`;
 }
 
-// Check rate limits for scrapers
 // Tests the AI key as saved, with one tiny request to the chosen provider.
 async function testAiKey() {
     const btn = document.getElementById('testAiKeyBtn');
@@ -2415,6 +2327,7 @@ window.testAiKey = testAiKey;
 
 // The button comes back whatever happens while the cards are drawn
 // (PASS-59-571).
+// Check rate limits for scrapers
 async function checkRateLimits() {
     const btn = document.getElementById('checkRateLimitsBtn');
     const resultEl = document.getElementById('rateLimitsResult');
@@ -2566,7 +2479,8 @@ async function drawRateLimits(resultEl) {
         </div>`);
     }
 
-    // IGDB
+    // IGDB: a fixed pace, no quota to read. A failed request shows no card on
+    // purpose; there is no usage figure whose absence the reader would miss.
     if (igdbRes.status === 'fulfilled' && igdbRes.value.success) {
         const d = igdbRes.value;
         cards.push(`<div class="rate-limit-item status-green">
@@ -2606,7 +2520,8 @@ async function drawRateLimits(resultEl) {
         </div>`);
     }
 
-    // RetroAchievements
+    // RetroAchievements: no published limits, only a note. Like IGDB, a failed
+    // request shows no card.
     if (raRes.status === 'fulfilled' && raRes.value.success) {
         const d = raRes.value;
         cards.push(`<div class="rate-limit-item status-gray">
@@ -3449,34 +3364,13 @@ async function refreshSystemNames() {
 }
 
 // =============================================================================
-// EXISTING FUNCTIONS
+// PAGE LOAD
 // =============================================================================
 
-// Initialize on page load
 // The dropdown lists load when the Data tab first shows (runTabFirstLoad), and
-// the logo table when the Customization tab opens (switchSettingsTab).
-
-// Settings navigation: highlight the section in view, keep its link on screen
-// in the scrolling bar; links scroll to the section below the bar.
-document.addEventListener('DOMContentLoaded', function() {
-    initNavScrollSpy('.settings-nav-link', {
-        activeOffset: () => 100,
-        onActive: (link) => {
-            const nav = document.querySelector('.settings-nav-inner');
-            const linkRect = link.getBoundingClientRect();
-            const navRect = nav.getBoundingClientRect();
-            if (linkRect.left < navRect.left || linkRect.right > navRect.right) {
-                link.scrollIntoView({ behavior: scrollMotion(), inline: 'center', block: 'nearest' });
-            }
-        },
-        scrollTo: (sectionId) => {
-            const section = document.getElementById(sectionId);
-            if (!section) return;
-            const navHeight = document.querySelector('.settings-nav').offsetHeight;
-            window.scrollTo({ top: section.offsetTop - navHeight - 10, behavior: scrollMotion() });
-        }
-    });
-});
+// the logo table when the Customization tab opens (switchSettingsTab). The
+// section highlight in the sub-navigation is the IntersectionObserver in the
+// "DOMContentLoaded" handler near the top of this script.
 
 // =============================================================================
 // LOGGING SETTINGS FUNCTIONS

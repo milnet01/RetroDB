@@ -314,6 +314,8 @@ def api_system_logo_files():
     files = {}
     for row in query("SELECT DISTINCT folder FROM systems WHERE folder IS NOT NULL"):
         folder = row['folder']
+        # Hardware pictures are named in lower case (static/images/hardware);
+        # logos keep the folder's own case. Do not make the two match.
         files[folder] = {
             'logo': first(logos, folder, ('.png', '.webp', '.jpg', '.jpeg', '.svg')),
             'hardware': first(hardware, folder.lower(), ('.png', '.webp', '.jpg', '.jpeg')),

@@ -92,12 +92,13 @@ def test_dashboard_has_one_row_per_scraper_and_no_second_list():
 
 def test_one_scroll_highlight_script():
     for name, selector in (('dashboard.html', '.dashboard-nav-link'),
-                           ('analytics.html', '.analytics-nav-link'),
-                           ('settings.html', '.settings-nav-link')):
+                           ('analytics.html', '.analytics-nav-link')):
         html = _read(name)
         assert f"initNavScrollSpy('{selector}'" in html, name
         assert 'function updateActiveLink' not in html, name
         assert 'function updateActiveNav' not in html, name
+    # settings.html has no .settings-nav-link markup, so no spy (PASS-59-566).
+    assert 'initNavScrollSpy' not in _read('settings.html')
     js = (ROOT / 'static/js/utils.js').read_text(encoding='utf-8')
     assert js.count('function initNavScrollSpy(') == 1
     assert 'window.initNavScrollSpy = initNavScrollSpy;' in js
@@ -140,7 +141,7 @@ def test_dashboard_and_analytics_render_with_the_shared_script(library, client):
     assert "initNavScrollSpy('.analytics-nav-link'" in page.get_data(as_text=True)
 
 
-def test_settings_renders_with_the_shared_script(admin_test_client, setup_complete):
+def test_settings_renders_without_the_dead_nav_highlighter(admin_test_client, setup_complete):
     import copy
     import settings_manager
     settings = copy.deepcopy(settings_manager.DEFAULT_SETTINGS)
@@ -148,4 +149,6 @@ def test_settings_renders_with_the_shared_script(admin_test_client, setup_comple
     client, _csrf = admin_test_client(settings=settings)
     page = client.get('/settings')
     assert page.status_code == 200
-    assert "initNavScrollSpy('.settings-nav-link'" in page.get_data(as_text=True)
+    # No markup has a .settings-nav-link; the sub-navigation highlight is the
+    # IntersectionObserver in the page script (PASS-59-566).
+    assert 'settings-nav-link' not in page.get_data(as_text=True)
