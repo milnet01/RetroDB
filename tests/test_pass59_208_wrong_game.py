@@ -245,3 +245,17 @@ def test_one_default_source_order_with_rawg_last():
     settings_page = (root / 'templates/settings.html').read_text(encoding='utf-8')
     assert "'screenscraper'," not in settings_page
     assert 'scraper_defaults.priority' in settings_page
+
+
+def test_settings_reset_button_uses_the_default_order(admin_test_client):
+    import json, re
+    from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
+    import copy
+    import settings_manager
+    full = copy.deepcopy(settings_manager.DEFAULT_SETTINGS)
+    full['setup_completed'] = True
+    client, _csrf = admin_test_client(settings=full)
+    page = client.get('/settings').get_data(as_text=True)
+    reset = re.search(r'scraperSettings\.priority = (\[[^\]]*\]);', page)
+    assert reset, 'Reset to Default no longer sets the order'
+    assert json.loads(reset.group(1)) == [*DEFAULT_SCRAPER_PRIORITY, 'ai']

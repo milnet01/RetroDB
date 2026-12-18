@@ -6,10 +6,9 @@
  * _settings_tabs/account.html. The page's own values come from data
  * attributes on #profileAvatar (data-saved-avatar, data-role-icon).
  *
- * Plain script, loaded before the deferred core bundle: t() and the other
- * helpers exist only once a button is clicked or the page has loaded, so
- * nothing here may call them while the file loads
- * (tests/test_pass59_rom_tools_js.py).
+ * Deferred page script, run after core.bundle.js. It still calls t() and
+ * the other helpers only from handlers and page-load code, never while the
+ * file itself loads (tests/test_pass59_rom_tools_js.py).
  */
 
 // =============================================================================

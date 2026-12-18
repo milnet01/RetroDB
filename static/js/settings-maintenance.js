@@ -5,9 +5,9 @@
  * media references and database optimise. Loaded by templates/settings.html;
  * each function is called from a button in _settings_tabs/system.html.
  *
- * Plain script, loaded before the deferred core bundle: t() and the other
- * helpers exist only once a button is clicked, so nothing here may call them
- * while the file loads (tests/test_pass59_rom_tools_js.py).
+ * Deferred page script, run after core.bundle.js. It still calls t() and
+ * the other helpers only from button handlers, never while the file itself
+ * loads (tests/test_pass59_rom_tools_js.py).
  */
 
 // The alert box a result area shows. kind: info, success, warning or error.

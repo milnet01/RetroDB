@@ -653,7 +653,7 @@ class TestPass45_4XssSinks:
 
     def test_settings_html_callers_with_html_opt_in(self):
         """The two showConfirm callers that genuinely need formatted
-        HTML (clearScrapedData in settings.html, deleteController in
+        HTML (clearScrapedData in settings-maintenance.js, deleteController in
         controllers.html since PASS-59-311) must opt in via
         {allowHtml: true} and escape user-controlled values they
         interpolate into the template."""
@@ -669,7 +669,7 @@ class TestPass45_4XssSinks:
             "into the confirm template (Pass 45.4)"
         )
         # Both callers opt in to HTML.
-        for name, page in (('settings.html', body), ('controllers.html', controllers)):
+        for name, page in (('settings-maintenance.js', body), ('controllers.html', controllers)):
             assert page.count('{allowHtml: true}') >= 1, (
                 f"{name} must opt in to HTML on its formatted confirm (Pass 45.4)"
             )

@@ -55,7 +55,9 @@ def test_role_icon_is_one_rule_with_player_as_viewer():
 
 def test_admin_checks_in_settings_tabs_use_the_permission():
     for tab in ('system', 'scraping', 'account', '_tab_bar'):
-        assert "role == 'admin' %}" not in re.sub(r"badge[^\n]*", '', read_source(f'templates/_settings_tabs/{tab}.html')), tab
+        # Role badges (a colour per role) are not permission checks.
+        checks = re.sub(r'class="badge[^\n]*', '', read_source(f'templates/_settings_tabs/{tab}.html'))
+        assert not re.search(r"role\s*==\s*['\"]admin['\"]", checks), tab
 
 
 def test_scraper_defaults_come_from_the_scraper_module():

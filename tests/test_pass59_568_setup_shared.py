@@ -63,4 +63,7 @@ def test_sign_up_addresses_come_from_one_macro_file(monkeypatch, tmp_path):
 def test_password_checks_count_the_password_as_typed():
     # Neither server route trims a password, so no browser check may.
     for page in ('templates/setup.html', 'templates/settings.html'):
-        assert not re.search(r'(?i)password[^\n]*\.trim\(\)\.length', read_source(page)), page
+        # data.password.trim(), getElementById('admin_password').value.trim(), across lines too.
+        # ScreenScraper's own login is an outside service's key, trimmed like the others.
+        source = re.sub(r'[^\n]*screenscraper[^\n]*', '', read_source(page))
+        assert not re.search(r"(?i)password[\w'\")\]]*(?:\s*\.\s*value)?\s*\.\s*trim\(\)", source), page
