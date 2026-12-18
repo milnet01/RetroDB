@@ -1,8 +1,10 @@
 # =============================================================================
 # RETRODB - Launch settings auxiliary routes
 # =============================================================================
-# Auto-detect probe for the retroarch_binary and retroarch_cores_dir settings.
-# Spec §RetroArch path auto-detect.
+# Auto-detect probes: for the retroarch_binary and retroarch_cores_dir settings
+# (spec §RetroArch path auto-detect), and for every other emulator
+# (/api/settings/emulators/detect, which with apply=true also writes the
+# emulator rows and system mappings to the database).
 # =============================================================================
 
 import logging
@@ -115,8 +117,8 @@ def _validate_cores_dir(path: str) -> dict:
 @handle_api_errors
 def api_retroarch_detect():
     """Run the auto-detect probe.  Persistence is the admin's responsibility:
-    the response shows the suggestion; the UI then PUTs to the existing
-    settings endpoint to save."""
+    the response shows the suggestion; the UI then saves with POST
+    /api/settings."""
     binary = _probe_retroarch_binary()
     cores = _probe_cores_dir(get_setting('retroarch_binary', '') or binary)
     do_validate = request.args.get('validate') == 'true'

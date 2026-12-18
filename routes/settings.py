@@ -17,7 +17,8 @@ import config
 import settings_manager
 import log_manager
 from services.api_helpers import handle_api_errors, success, error
-from services.database import query, execute, get_db, backup_database
+from services.formatters import format_size
+from services.database import query, execute, get_db, backup_database, backups_dir
 from services.auth import login_required, admin_required, editor_required
 from services.security import safe_filename, validate_settings_path
 from services.template_filters import tz_filter
@@ -78,17 +79,6 @@ def get_api_status():
     return _entry_attr('get_api_status')()
 
 
-def format_size(bytes_size):
-    """Format bytes to human readable size"""
-    if bytes_size is None:
-        return "Unknown"
-    for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
-        if bytes_size < 1024:
-            return f"{bytes_size:.1f} {unit}"
-        bytes_size /= 1024
-    return f"{bytes_size:.1f} PB"
-
-
 # =============================================================================
 # SETTINGS PAGE
 # =============================================================================
@@ -98,7 +88,8 @@ def format_size(bytes_size):
 def settings():
     """Settings page"""
     try:
-        # Local import: routes.scraper imports back into this package.
+        # Imported here, not at the top, so the settings page's own module
+        # load does not pull in the scraper package.
         from scraper.scraper_manager import (
             DEFAULT_SCRAPER_PRIORITY, MIN_MATCH_SCORE, load_scraper_settings)
 
@@ -298,7 +289,7 @@ def api_backup():
     """Create a database backup"""
     try:
         # Create backups directory
-        backup_dir = os.path.join(os.path.dirname(config.DB_PATH), 'backups')
+        backup_dir = backups_dir()
         os.makedirs(backup_dir, exist_ok=True)
 
         # Generate backup filename with timestamp
@@ -331,7 +322,7 @@ def api_backup():
 def api_list_backups():
     """List available backups"""
     try:
-        backup_dir = os.path.join(os.path.dirname(config.DB_PATH), 'backups')
+        backup_dir = backups_dir()
         if not os.path.exists(backup_dir):
             return success(backups=[])
 
@@ -361,7 +352,7 @@ def api_restore(filename):
         if not safe_filename(filename):
             return error(_('Invalid filename'), 400)
 
-        backup_dir = os.path.join(os.path.dirname(config.DB_PATH), 'backups')
+        backup_dir = backups_dir()
         backup_path = os.path.join(backup_dir, filename)
 
         if not os.path.exists(backup_path):
@@ -387,8 +378,8 @@ def api_restore(filename):
                 409,
             )
 
-        # Pass 48.5 — integrity-gate the backup BEFORE the destructive swap. A
-        # truncated/corrupt backup os.replace'd over the live DB is unrecoverable
+        # Pass 48.5 — integrity-gate the backup BEFORE it overwrites the live
+        # database. A truncated or corrupt backup copied in is unrecoverable
         # short of the pre_restore_* copy. Open read-only so we don't spawn
         # -wal/-shm side files next to the backup.
         # as_uri() percent-encodes the path: a raw '#' or '?' in it would end
@@ -646,7 +637,7 @@ def api_save_logging_settings():
 
         # Pass 45.11 — route through validate_settings_value so a malformed
         # logging block can't crash log_manager.setup_all_logging() on next
-        # start. The validator is the same one /api/settings/<key> uses.
+        # start. The validator is the same one POST /api/settings uses.
         ok, reason, cleaned = validate_settings_value('logging', data)
         if not ok:
             return error(_('invalid logging settings: %(reason)s') % {'reason': reason}, 400)

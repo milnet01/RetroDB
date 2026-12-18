@@ -342,6 +342,11 @@ def execute_script(sql_script):
             conn.close()
 
 
+def backups_dir():
+    """The folder holding database backups, next to the database file."""
+    return os.path.join(os.path.dirname(config.DB_PATH), 'backups')
+
+
 def backup_database(src_path, dst_path):
     """
     Create a consistent snapshot of a SQLite database using the online

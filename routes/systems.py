@@ -337,8 +337,9 @@ def _rom_size(path):
 @bp.route('/api/calculate-storage', methods=['POST'])
 @admin_required
 def api_calculate_storage():
-    """Calculate and update file sizes for all games. Imported games have no
-    file, so they are counted apart rather than looked for."""
+    """Fill in file sizes for games that have none (size NULL or 0); a size
+    already stored is not refreshed. Imported games have no file, so they are
+    counted apart rather than looked for."""
     from services.game_cleanup import VIRTUAL_ROM_PREFIXES
     try:
         games = query("SELECT id, rom_path FROM games WHERE file_size IS NULL OR file_size = 0")

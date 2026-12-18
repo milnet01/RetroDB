@@ -34,6 +34,7 @@ from typing import Optional
 import requests
 
 import config
+from services.database import backups_dir
 
 logger = logging.getLogger(__name__)
 
@@ -557,7 +558,7 @@ def helper_argv(tree, kind, plan_path) -> list:
 def _backup_path(version) -> str:
     """Where the helper copies the database once this process has stopped
     (PASS-59-174): a copy taken here would miss what the job drain saves."""
-    backup_dir = os.path.join(os.path.dirname(config.DB_PATH), 'backups')
+    backup_dir = backups_dir()
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     return os.path.join(backup_dir, f'pre_update_{config.APP_VERSION}_to_{version}_{stamp}.db')
 
