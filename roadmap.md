@@ -9028,9 +9028,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-567] **Settings page repeated rules are written once (readability, LOW).**
+- ✅ [PASS-59-567] **Settings page repeated rules are written once (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L28-F04, L28-F05, L28-F06, L28-F07, L28-F08, L28-F09,
     L28-F10, L28-F11, L28-F12, L28-F13, L28-F15, L28-F16, L28-F25
   - **Files**: templates/settings.html, templates/_settings_tabs/*.html,
@@ -9038,18 +9038,35 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 58 (2026-12-18, bf19f937, 2465786a): account sign-ins
+  and data maintenance moved to static/js/settings-accounts.js and
+  settings-maintenance.js; setButtonBusy and the result-box helpers
+  replace retyped markup; rate limits, scraper names, defaults, log
+  categories and the region default each have one source, which the
+  route passes in; role_icon is one Jinja global (player keeps the
+  viewer icon); the settings tabs check has_perm('manage_settings'). A
+  headless click test caught setButtonBusy missing its window export
+  before the push. All thirteen findings fixed.
   **Layman:** Scraper lists, limits, defaults, role icons and button resets are typed many times in the page.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-568] **First-run setup shares the folder browser and its rules with the rest of the app (readability, MEDIUM).**
+- ✅ [PASS-59-568] **First-run setup shares the folder browser and its rules with the rest of the app (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L28-F01, L28-F02, L28-F17, L28-F18, L28-F19
   - **Files**: templates/setup.html, templates/base.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 58 (2026-12-18, 930a6f52): setup uses the shared
+  folder browser in base.html through an endpoint option, so it lists
+  Windows drives, traps focus, and both say "1 file" in the page
+  language; the step order lives only in setup_steps (stepBy); the IGDB
+  and ScreenScraper sign-up links live in _macros/api_links.html.
+  L28-F17: neither server route trims a password, so saveUser's browser
+  check stopped trimming; setup already matched. All five findings
+  fixed.
   **Layman:** Setup has its own copy of the folder browser, which has drifted from the shared one.
   Kind: refactor.
   Source: review 2026-12-07.
