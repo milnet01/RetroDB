@@ -6,7 +6,7 @@
         {{ subnav_link('appearance', '🎨 ' ~ _('Theme and Language')) }}
         {{ subnav_link('notifications', '🔔 ' ~ _('Notifications')) }}
         {{ subnav_link('timezone', '🕐 ' ~ _('Timezone')) }}
-        {% if current_user and current_user.role == 'admin' %}
+        {% if has_perm('manage_settings') %}
         {{ subnav_link('users', '👥 ' ~ _('Users')) }}
         {% endif %}
     {% endcall %}
@@ -21,11 +21,11 @@
         <div class="profile-header" style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--card-border);">
             <div class="profile-avatar-wrapper" role="button" tabindex="0" aria-label="{{ _('Change avatar') }}" data-on-click="openAvatarPicker" title="{{ _('Change avatar') }}">
                 {% set profile_avatar_url = get_avatar_url(current_user, current_user_settings) %}
-                <div class="profile-avatar" id="profileAvatar" style="width: 80px; height: 80px; background: var(--bg-lighter); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 2px solid var(--primary-cyan); cursor: pointer; position: relative; overflow: hidden;">
+                <div class="profile-avatar" id="profileAvatar" data-role-icon="{{ role_icon(current_user.role) }}" data-saved-avatar="{{ current_user_settings.avatar if current_user_settings and current_user_settings.avatar else '' }}" style="width: 80px; height: 80px; background: var(--bg-lighter); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 2px solid var(--primary-cyan); cursor: pointer; position: relative; overflow: hidden;">
                     {% if profile_avatar_url %}
                     <img src="{{ profile_avatar_url }}" alt="" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
                     {% else %}
-                    {% if current_user.role == 'admin' %}👑{% elif current_user.role == 'editor' %}✏️{% else %}👤{% endif %}
+                    {{ role_icon(current_user.role) }}
                     {% endif %}
                 </div>
                 <div class="avatar-edit-overlay">📷</div>
@@ -709,7 +709,7 @@
 </section>
 
 <!-- User Management Section (Admin Only) -->
-{% if current_user and current_user.role == 'admin' %}
+{% if has_perm('manage_settings') %}
 <section class="card mb-xl" id="users">
     <div class="card-header">
         <h2 class="card-title">👥 {{ _('User Management') }}</h2>
@@ -742,7 +742,7 @@
                     <td>
                         <div style="display: flex; align-items: center; gap: 0.75rem;">
                             <span style="font-size: 1.25rem;">
-                                {% if user.role == 'admin' %}👑{% elif user.role == 'editor' %}✏️{% else %}👤{% endif %}
+                                {{ role_icon(user.role) }}
                             </span>
                             <div>
                                 <div style="font-weight: 600;">{{ user.display_name or user.username }}</div>

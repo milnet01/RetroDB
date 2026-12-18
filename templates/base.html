@@ -76,7 +76,7 @@
                             {% if avatar_url %}
                             <img src="{{ avatar_url }}" alt="" class="user-avatar-img">
                             {% else %}
-                            {% if current_user.role == 'admin' %}👑{% elif current_user.role == 'editor' %}✏️{% else %}👤{% endif %}
+                            {{ role_icon(current_user.role) }}
                             {% endif %}
                         </span>
                         <div class="user-indicator-details">

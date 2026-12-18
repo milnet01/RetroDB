@@ -694,6 +694,8 @@
 <script src="{{ url_for('static', filename='js/settings-page.js') }}?v={{ config.APP_VERSION }}"></script>
 <script src="{{ asset_url('js/updates.js') }}" defer></script>
 <script src="{{ asset_url('js/ra-sign-in.js') }}" defer></script>
+<script src="{{ asset_url('js/settings-accounts.js') }}" defer></script>
+<script src="{{ asset_url('js/settings-maintenance.js') }}" defer></script>
 <script nonce="{{ csp_nonce }}">
 // =============================================================================
 // SETTINGS TAB SYSTEM
@@ -1324,6 +1326,9 @@ const NAMING_SYSTEM_TYPES = [
 ];
 
 // Current state: { console: ['region'], handheld: ['region'], computer: ['year', 'publisher'], engine: ['region'] }
+// The defaults the server uses when a setting is missing (settings_manager.DEFAULT_SETTINGS),
+// shown when the settings could not be loaded.
+const SETTINGS_DEFAULTS = {{ settings_defaults|tojson }};
 let namingConvention = {};
 
 function renderNamingBuilder() {
@@ -1380,7 +1385,7 @@ function buildNamingPreview(systemType, tags) {
         system_type: systemType.charAt(0).toUpperCase() + systemType.slice(1),
         system_name: systemType === 'computer' ? 'Atari ST' : systemType === 'handheld' ? 'Game Boy' : systemType === 'engine' ? 'ScummVM' : 'PlayStation'
     };
-    const placement = document.getElementById('articlePlacementSelect')?.value || 'beginning';
+    const placement = document.getElementById('articlePlacementSelect')?.value || SETTINGS_DEFAULTS.article_placement;
     let title = placement === 'end' ? 'Secret of Monkey Island, The' : 'The Secret of Monkey Island';
     let parts = [title];
     for (const tag of tags) {
@@ -1423,17 +1428,17 @@ function loadNamingSettings() {
                 namingConvention = data.settings.naming_convention;
             } else {
                 // Use defaults
-                namingConvention = { console: ['region'], handheld: ['region'], computer: ['year', 'publisher'], engine: ['region'] };
+                namingConvention = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS.naming_convention));
             }
             // Load article placement setting
-            const placement = (data.success && data.settings && data.settings.article_placement) || 'beginning';
+            const placement = (data.success && data.settings && data.settings.article_placement) || SETTINGS_DEFAULTS.article_placement;
             const sel = document.getElementById('articlePlacementSelect');
             if (sel) sel.value = placement;
             renderNamingBuilder();
         })
         .catch(e => {
             console.error('Failed to load naming settings:', e);
-            namingConvention = { console: ['region'], handheld: ['region'], computer: ['year', 'publisher'], engine: ['region'] };
+            namingConvention = JSON.parse(JSON.stringify(SETTINGS_DEFAULTS.naming_convention));
             renderNamingBuilder();
         });
 }
@@ -1481,24 +1486,21 @@ function removeRegionOption(btn, region) {
 function saveNamingSettings() {
     if (refuseUnloaded('naming')) return;
     const btn = document.getElementById('saveNamingBtn');
-    const originalText = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Saving...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Saving...')|tojson }});
 
     fetch('/api/settings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             naming_convention: namingConvention,
-            article_placement: document.getElementById('articlePlacementSelect')?.value || 'beginning',
+            article_placement: document.getElementById('articlePlacementSelect')?.value || SETTINGS_DEFAULTS.article_placement,
             region_options: getRegionOptions(),
-            default_region: document.getElementById('defaultRegionSelect')?.value || 'USA'
+            default_region: document.getElementById('defaultRegionSelect')?.value || SETTINGS_DEFAULTS.default_region
         })
     })
     .then(r => r.json())
     .then(result => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
         if (result.success) {
             showNotification({{ _('ROM naming settings saved!')|tojson }}, 'success');
         } else {
@@ -1506,8 +1508,7 @@ function saveNamingSettings() {
         }
     })
     .catch(e => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
         showNotification(t({{ _('Error saving settings: {error}')|tojson }}, {error: e}), 'error');
     });
 }
@@ -1521,9 +1522,7 @@ document.addEventListener('DOMContentLoaded', loadNamingSettings);
 
 function saveNotificationSettings() {
     const btn = document.getElementById('saveNotifSettingsBtn');
-    const originalText = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Saving...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Saving...')|tojson }});
 
     // Send what was typed: the server refuses anything outside 1-60 with a
     // message, rather than a 0 being saved quietly as a default.
@@ -1548,8 +1547,7 @@ function saveNotificationSettings() {
     })
     .then(r => r.json())
     .then(result => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
         if (result.success) {
             if (typeof Notifications !== 'undefined') {
                 Notifications.timeouts = data.notification_timeouts;
@@ -1560,8 +1558,7 @@ function saveNotificationSettings() {
         }
     })
     .catch(e => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
         showNotification(t({{ _('Error saving settings: {error}')|tojson }}, {error: e}), 'error');
     });
 }
@@ -1588,8 +1585,7 @@ function detectBonusDiscs() {
     const btn = document.getElementById('detectBonusBtn');
     const resultDiv = document.getElementById('detectedBonusDiscs');
     
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Scanning...')|tojson }});
     
     fetch('/api/bonus-discs/detect')
         .then(r => r.json())
@@ -1640,8 +1636,7 @@ function detectBonusDiscs() {
         })
         .catch(e => showNotification(t({{ _('Error: {error}')|tojson }}, {error: e}), 'error'))
         .finally(() => {
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Auto-Detect Bonus Discs')|tojson }});
+            restoreButton();
         });
 }
 
@@ -1649,8 +1644,7 @@ function autoLinkBonusDiscs() {
     const btn = document.getElementById('autoLinkBonusBtn');
     const resultDiv = document.getElementById('bonusDiscResult');
     
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Linking...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Linking...')|tojson }});
     
     fetch('/api/bonus-discs/auto-link', { method: 'POST' })
         .then(r => r.json())
@@ -1677,8 +1671,7 @@ function autoLinkBonusDiscs() {
         })
         .catch(e => showNotification(t({{ _('Error: {error}')|tojson }}, {error: e}), 'error'))
         .finally(() => {
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔗</span> ' + escapeHtml({{ _('Auto-Link to Parents')|tojson }});
+            restoreButton();
         });
 }
 
@@ -1852,8 +1845,7 @@ document.addEventListener('DOMContentLoaded', loadCurrentBonusDiscs);
 
 function createBackup() {
     const btn = document.getElementById('createBackupBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Creating...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Creating...')|tojson }});
     
     fetch('/api/backup', { method: 'POST' })
         .then(r => r.json())
@@ -1867,8 +1859,7 @@ function createBackup() {
         })
         .catch(e => showNotification(t({{ _('Backup error: {error}')|tojson }}, {error: e}), 'error'))
         .finally(() => {
-            btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">💾</span> ' + escapeHtml({{ _('Create Backup')|tojson }});
+            restoreButton();
         });
 }
 
@@ -1930,9 +1921,7 @@ function restoreBackup(filename) {
 async function calculateStorage() {
     const btn = document.getElementById('calculateStorageBtn');
     const resultDiv = document.getElementById('calculateStorageResult');
-    const label = btn.innerHTML;
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Calculating...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Calculating...')|tojson }});
     resultDiv.style.display = 'none';
     let lines = [], kind = 'success';
     try {
@@ -1949,8 +1938,7 @@ async function calculateStorage() {
         kind = 'danger';
         lines = [t({{ _('Calculation failed: {error}')|tojson }}, {error: e.message || e})];
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = label;
+        restoreButton();
     }
     resultDiv.innerHTML = `<div class="alert alert-${kind}">${lines.map(escapeHtml).join('<br>')}</div>`;
     resultDiv.style.display = 'block';
@@ -1986,7 +1974,7 @@ function saveServerPort() {
 
 // Strict / Normal / Loose store a minimum score; Custom puts back the
 // setting the page opened with (PASS-59-311 D).
-const MATCH_PRESET_SCORES = {strict: 300, normal: 200, loose: 100};
+const MATCH_PRESET_SCORES = {{ scraper_defaults.match_presets|tojson }};
 let customMatchSettings = null;
 
 function setMatchStrictness(level) {
@@ -1994,21 +1982,21 @@ function setMatchStrictness(level) {
         Object.assign(scraperSettings, customMatchSettings);
         return;
     }
-    scraperSettings.match_mode = 'score';
+    scraperSettings.match_mode = {{ scraper_defaults.match_mode|tojson }};
     scraperSettings.minimum_match_score = MATCH_PRESET_SCORES[level];
 }
 
+// Every source the page handles, with the name shown in messages. Adding a
+// source here adds it to the enabled switches and the status checks below.
+const SCRAPER_NAMES = {
+    esde: 'ES-DE', tgdb: 'TheGamesDB', igdb: 'IGDB', rawg: 'RAWG',
+    mobygames: 'MobyGames', screenscraper: 'ScreenScraper', ai: {{ _('AI Metadata')|tojson }},
+};
+const savedScraperEnabled = {{ scraper_settings.enabled | tojson }};
+
 let scraperSettings = {
     priority: {{ scraper_settings.priority | tojson }},
-    enabled: {
-        esde: {{ 'true' if scraper_settings.enabled.esde else 'false' }},
-        tgdb: {{ 'true' if scraper_settings.enabled.tgdb else 'false' }},
-        igdb: {{ 'true' if scraper_settings.enabled.igdb else 'false' }},
-        rawg: {{ 'true' if scraper_settings.enabled.rawg else 'false' }},
-        mobygames: {{ 'true' if scraper_settings.enabled.mobygames else 'false' }},
-        screenscraper: {{ 'true' if scraper_settings.enabled.screenscraper else 'false' }},
-        ai: {{ 'true' if scraper_settings.enabled.ai else 'false' }}
-    },
+    enabled: Object.fromEntries(Object.keys(SCRAPER_NAMES).map(name => [name, Boolean(savedScraperEnabled[name])])),
     minimum_match_score: {{ scraper_settings.minimum_match_score | tojson }},
     match_mode: {{ scraper_settings.match_mode | tojson }},
     match_criteria: {{ scraper_settings.match_criteria | tojson }}
@@ -2195,8 +2183,7 @@ function saveScraperToggle(scraper, enabled, checkbox) {
         if (data.success) {
             savedScraperSettings.enabled[scraper] = enabled;
             scraperSettings.enabled[scraper] = enabled;
-            const names = { esde: 'ES-DE', tgdb: 'TheGamesDB', igdb: 'IGDB', rawg: 'RAWG', mobygames: 'MobyGames', screenscraper: 'ScreenScraper', ai: {{ _('AI Metadata')|tojson }} };
-            showNotification(t(enabled ? {{ _('{name} enabled')|tojson }} : {{ _('{name} disabled')|tojson }}, {name: names[scraper] || scraper}), 'success');
+            showNotification(t(enabled ? {{ _('{name} enabled')|tojson }} : {{ _('{name} disabled')|tojson }}, {name: SCRAPER_NAMES[scraper] || scraper}), 'success');
         } else {
             refuse(data.error);
         }
@@ -2211,8 +2198,9 @@ function recheckScraperStatus() {
 
 async function checkScraperStatus(force) {
     if (!window.IS_ADMIN) return;  // admin-only route (PASS-59-297)
-    // Set all to checking first
-    ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper', 'ai'].forEach(scraper => {
+    // Set all to checking first. A source with no status row (ES-DE, a local
+    // file) is skipped by the element check.
+    Object.keys(SCRAPER_NAMES).forEach(scraper => {
         const statusEl = document.getElementById(`status-${scraper}`);
         if (statusEl) {
             const dot = statusEl.querySelector('.status-dot');
@@ -2224,7 +2212,7 @@ async function checkScraperStatus(force) {
 
     // Check each scraper
     const suffix = force === true ? '?force=1' : '';
-    ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper', 'ai'].forEach(scraper => {
+    Object.keys(SCRAPER_NAMES).forEach(scraper => {
         checkApiStatus(scraper, '/api/check-scraper/' + scraper + suffix);
     });
 }
@@ -2284,18 +2272,28 @@ function formatResetTime(value) {
     return escapeHtml(String(value));
 }
 
+// How much of an allowance is left sets a card's colour and the colour of
+// its number; both come from the one level here. TheGamesDB counts requests
+// left, every other source counts the share of its allowance left.
+const RATE_GRAY = { css: 'status-gray', bar: 'var(--text-muted)', text: 'text-muted' };
+const RATE_LEVELS = {
+    green: { css: 'status-green', bar: 'var(--neon-green)', text: 'text-success' },
+    yellow: { css: 'status-yellow', bar: 'var(--neon-orange)', text: 'text-warning' },
+    red: { css: 'status-red', bar: 'var(--neon-red)', text: 'text-danger' },
+};
+const USAGE_GREEN_ABOVE = 0.5;    // share of the allowance left
+const USAGE_YELLOW_ABOVE = 0.2;
+const TGDB_GREEN_ABOVE = 500;     // requests left
+const TGDB_YELLOW_ABOVE = 100;
+
 function getUsageColor(remaining, max) {
-    if (max <= 0) return { css: 'status-gray', bar: 'var(--text-muted)' };
-    const pct = remaining / max;
-    if (pct > 0.5) return { css: 'status-green', bar: 'var(--neon-green)' };
-    if (pct > 0.2) return { css: 'status-yellow', bar: 'var(--neon-orange)' };
-    return { css: 'status-red', bar: 'var(--neon-red)' };
+    return remaining > max * USAGE_GREEN_ABOVE ? RATE_LEVELS.green
+        : remaining > max * USAGE_YELLOW_ABOVE ? RATE_LEVELS.yellow : RATE_LEVELS.red;
 }
 
 function getTgdbColor(remaining) {
-    if (remaining > 500) return { css: 'status-green', bar: 'var(--neon-green)' };
-    if (remaining > 100) return { css: 'status-yellow', bar: 'var(--neon-orange)' };
-    return { css: 'status-red', bar: 'var(--neon-red)' };
+    return remaining > TGDB_GREEN_ABOVE ? RATE_LEVELS.green
+        : remaining > TGDB_YELLOW_ABOVE ? RATE_LEVELS.yellow : RATE_LEVELS.red;
 }
 
 function buildBar(remaining, max, color) {
@@ -2333,8 +2331,7 @@ async function checkRateLimits() {
     const btn = document.getElementById('checkRateLimitsBtn');
     const resultEl = document.getElementById('rateLimitsResult');
 
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Checking...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Checking...')|tojson }});
     resultEl.innerHTML = `<div class="alert alert-info">${escapeHtml({{ _('Checking rate limits...')|tojson }})}</div>`;
     try {
         await drawRateLimits(resultEl);
@@ -2342,8 +2339,7 @@ async function checkRateLimits() {
         console.error('Rate limit check failed:', e);
         resultEl.innerHTML = `<div class="alert alert-error">${escapeHtml({{ _('The rate limit check failed.')|tojson }})}</div>`;
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">📊</span> ' + escapeHtml({{ _('Check Rate Limits')|tojson }});
+        restoreButton();
     }
 }
 
@@ -2377,7 +2373,7 @@ async function drawRateLimits(resultEl) {
             if (d.public_key_configured) {
                 if (d.public_key_status === 'active' && d.public_remaining_monthly !== undefined) {
                     const pubRem = Number(d.public_remaining_monthly) || 0;
-                    const pubRemText = `<span class="${pubRem > 500 ? 'text-success' : pubRem > 100 ? 'text-warning' : 'text-danger'}">${formatNumber(pubRem)}</span> ${t({{ _('remaining (monthly)')|tojson }})}`;
+                    const pubRemText = `<span class="${getTgdbColor(pubRem).text}">${formatNumber(pubRem)}</span> ${t({{ _('remaining (monthly)')|tojson }})}`;
                     details.push(t({{ _('Public key: {status}')|tojson }}, {status: pubRemText}));
                     const pubResetText = d.public_reset_date ? t({{ _('Resets: {when}')|tojson }}, {when: escapeHtml(d.public_reset_date)}) : null;
                     const pubExtraText = d.public_extra_allowance > 0 ? t({{ _('Extra: {n}')|tojson }}, {n: formatNumber(d.public_extra_allowance)}) : '';
@@ -2399,7 +2395,7 @@ async function drawRateLimits(resultEl) {
                 const rem = Number(d.remaining_monthly) || 0;
                 const remText = d.private_key_error
                     ? `<span class="text-danger">${escapeHtml(d.private_key_error)}</span>`
-                    : `<span class="${rem > 500 ? 'text-success' : rem > 100 ? 'text-warning' : 'text-danger'}">${formatNumber(rem)}</span> ${t({{ _('remaining (monthly)')|tojson }})}`;
+                    : `<span class="${getTgdbColor(rem).text}">${formatNumber(rem)}</span> ${t({{ _('remaining (monthly)')|tojson }})}`;
                 details.push(t({{ _('Private key: {status}')|tojson }}, {status: remText}));
 
                 if (!d.private_key_error) {
@@ -2453,11 +2449,11 @@ async function drawRateLimits(resultEl) {
             const max = Number(d.max_requests_per_day) || 0;
             const used = Number(d.requests_today) || 0;
             const remaining = max - used;
-            const color = max > 0 ? getUsageColor(remaining, max) : { css: 'status-gray', bar: 'var(--text-muted)' };
+            const color = max > 0 ? getUsageColor(remaining, max) : RATE_GRAY;
             const pctText = max > 0 ? `${Math.round((remaining / max) * 100)}%` : '';
             cards.push(`<div class="rate-limit-item ${color.css}">
                 <strong>🖥️ ScreenScraper</strong>
-                <span class="rate-limit-value"><span class="${remaining > max * 0.5 ? 'text-success' : remaining > max * 0.2 ? 'text-warning' : 'text-danger'}">${formatRatio(remaining, max)}</span> ${t({{ _('requests remaining today')|tojson }})} ${pctText ? `(${pctText})` : ''}</span>
+                <span class="rate-limit-value"><span class="${getUsageColor(remaining, max).text}">${formatRatio(remaining, max)}</span> ${t({{ _('requests remaining today')|tojson }})} ${pctText ? `(${pctText})` : ''}</span>
                 ${buildBar(remaining, max, color.bar)}
                 <span class="rate-limit-detail">
                     ${t({{ _('Per-minute limit: {n}')|tojson }}, {n: escapeHtml(d.max_requests_per_min)})} &middot;
@@ -2496,9 +2492,9 @@ async function drawRateLimits(resultEl) {
         const d = rawgRes.value;
         if (d.success) {
             const hasRemaining = d.remaining !== undefined && d.remaining !== null;
-            const statusCss = hasRemaining ? getUsageColor(d.remaining, d.limit).css : 'status-gray';
+            const statusCss = hasRemaining ? (d.limit > 0 ? getUsageColor(d.remaining, d.limit).css : RATE_GRAY.css) : 'status-gray';
             const remainingText = hasRemaining
-                ? `<span class="${d.remaining > d.limit * 0.5 ? 'text-success' : d.remaining > d.limit * 0.2 ? 'text-warning' : 'text-danger'}">${formatNumber(d.remaining)}</span> / ${formatNumber(d.limit)} ${t({{ _('requests remaining')|tojson }})}`
+                ? `<span class="${getUsageColor(d.remaining, d.limit).text}">${formatNumber(d.remaining)}</span> / ${formatNumber(d.limit)} ${t({{ _('requests remaining')|tojson }})}`
                 : t({{ _('{n} requests/month (free tier)')|tojson }}, {n: formatNumber(d.limit)});
             const detailParts = [];
             if (d.reset_date) detailParts.push(t({{ _('Resets: {when}')|tojson }}, {when: escapeHtml(d.reset_date)}));
@@ -2555,7 +2551,7 @@ async function drawRateLimits(resultEl) {
                 const rem = d.requests_remaining ?? d.requests_limit;
                 const max = d.requests_limit;
                 const pct = Math.round((rem / max) * 100);
-                const cls = rem > max * 0.5 ? 'text-success' : rem > max * 0.2 ? 'text-warning' : 'text-danger';
+                const cls = getUsageColor(rem, max).text;
                 details.push(t({{ _('Requests: {used} remaining ({pct})')|tojson }}, {used: `<span class="${cls}">${formatNumber(rem)}</span> / ${formatNumber(max)}`, pct: pct + '%'}));
                 if (d.requests_reset) {
                     // Parse ISO reset time to readable format
@@ -2574,7 +2570,7 @@ async function drawRateLimits(resultEl) {
                 const rem = d.tokens_remaining ?? d.tokens_limit;
                 const max = d.tokens_limit;
                 const pct = Math.round((rem / max) * 100);
-                const cls = rem > max * 0.5 ? 'text-success' : rem > max * 0.2 ? 'text-warning' : 'text-danger';
+                const cls = getUsageColor(rem, max).text;
                 details.push(t({{ _('Tokens: {used} remaining ({pct})')|tojson }}, {used: `<span class="${cls}">${formatNumber(rem)}</span> / ${formatNumber(max)}`, pct: pct + '%'}));
             }
 
@@ -2583,7 +2579,7 @@ async function drawRateLimits(resultEl) {
                 const rem = d.input_tokens_remaining ?? d.input_tokens_limit;
                 const max = d.input_tokens_limit;
                 const pct = Math.round((rem / max) * 100);
-                const cls = rem > max * 0.5 ? 'text-success' : rem > max * 0.2 ? 'text-warning' : 'text-danger';
+                const cls = getUsageColor(rem, max).text;
                 details.push(t({{ _('Input tokens: {used} remaining ({pct})')|tojson }}, {used: `<span class="${cls}">${formatNumber(rem)}</span> / ${formatNumber(max)}`, pct: pct + '%'}));
             }
 
@@ -2602,7 +2598,7 @@ async function drawRateLimits(resultEl) {
             if (hasReqLimits) {
                 const rem = d.requests_remaining ?? d.requests_limit;
                 const max = d.requests_limit;
-                statusCss = rem > max * 0.5 ? 'status-green' : rem > max * 0.2 ? 'status-yellow' : 'status-red';
+                statusCss = getUsageColor(rem, max).css;
             }
 
             cards.push(`<div class="rate-limit-item ${statusCss}">
@@ -2637,8 +2633,7 @@ async function saveScraperSettings() {
     const btn = document.getElementById('saveScraperBtn');
     const resultEl = document.getElementById('scraperSettingsResult');
     
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Saving...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Saving...')|tojson }});
     
     try {
         const response = await fetch('/api/scraper-settings', {
@@ -2666,8 +2661,7 @@ async function saveScraperSettings() {
         resultEl.innerHTML = `<div class="alert alert-error">❌ ${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: e.message}))}</div>`;
     }
 
-    btn.disabled = false;
-    btn.innerHTML = '<span class="btn-icon">💾</span> ' + escapeHtml({{ _('Save Scraper Settings')|tojson }});
+    restoreButton();
 }
 
 // Save API keys
@@ -2675,8 +2669,7 @@ async function saveApiKeys() {
     const btn = document.getElementById('saveApiKeysBtn');
     const resultEl = document.getElementById('apiKeysResult');
     
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Saving...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Saving...')|tojson }});
     
     const apiKeys = {
         tgdb: document.getElementById('apikey-tgdb').value.trim(),
@@ -2729,19 +2722,18 @@ async function saveApiKeys() {
         resultEl.innerHTML = `<div class="alert alert-error">❌ ${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: e.message}))}</div>`;
     }
 
-    btn.disabled = false;
-    btn.innerHTML = '<span class="btn-icon">💾</span> ' + escapeHtml({{ _('Save API Keys')|tojson }});
+    restoreButton();
 }
 
 // Reset priority to default
 function resetScraperPriority() {
-    scraperSettings.priority = ['screenscraper', 'esde', 'tgdb', 'igdb', 'rawg', 'mobygames', 'ai'];
+    scraperSettings.priority = {{ scraper_defaults.priority|tojson }};
     reorderScraperList();
 
     // Reset match filter settings to defaults
     scraperSettings.minimum_match_score = {{ default_min_match_score|tojson }};
-    scraperSettings.match_mode = 'score';
-    scraperSettings.match_criteria = { title_quality: 'close', platform_required: true };
+    scraperSettings.match_mode = {{ scraper_defaults.match_mode|tojson }};
+    scraperSettings.match_criteria = {{ scraper_defaults.match_criteria|tojson }};
     const normal = document.querySelector('input[name="matchStrictness"][value="normal"]');
     if (normal) normal.checked = true;
     // Nothing is saved yet: the admin may still back out (PASS-59-311 A4).
@@ -2844,418 +2836,6 @@ async function deleteDropdownOption(optionId, category, containerId) {
 }
 
 
-// ============================================
-// CLEAR SCRAPED DATA FUNCTIONS
-// ============================================
-
-async function previewClearScrapedData() {
-    const systemSelect = document.getElementById('clearScrapedSystemSelect');
-    const systemId = systemSelect.value;
-    const resultDiv = document.getElementById('clearScrapedResult');
-    
-    try {
-        const url = systemId === 'all' 
-            ? '/api/clear-scraped-data/preview'
-            : `/api/clear-scraped-data/preview?system_id=${systemId}`;
-        
-        const response = await fetch(url);
-        const data = await response.json();
-        
-        if (data.success) {
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div class="alert alert-info" style="margin: 0;">
-                    <strong>${escapeHtml({{ _('Preview:')|tojson }})}</strong> ${systemId !== 'all'
-                        ? t({{ _('This will clear scraped data from {count} games in {system}.')|tojson }}, {count: '<strong>' + data.count + '</strong>', system: escapeHtml(systemSelect.options[systemSelect.selectedIndex].text)})
-                        : t({{ _('This will clear scraped data from {count} games (all systems).')|tojson }}, {count: '<strong>' + data.count + '</strong>'})}
-                    <br><small class="text-muted">${escapeHtml({{ _('Fields: description, genre, publisher, developer, players, modes, ratings, scores, images, etc.')|tojson }})}</small>
-                </div>
-            `;
-        } else {
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div class="alert alert-error" style="margin: 0;">
-                    ❌ ${escapeHtml(data.error || {{ _('Failed to preview')|tojson }})}
-                </div>
-            `;
-        }
-    } catch (error) {
-        console.error('Error previewing clear:', error);
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-            <div class="alert alert-error" style="margin: 0;">
-                ❌ ${escapeHtml({{ _('Network error')|tojson }})}
-            </div>
-        `;
-    }
-}
-
-async function clearScrapedData() {
-    const systemSelect = document.getElementById('clearScrapedSystemSelect');
-    const systemId = systemSelect.value;
-    const deleteImages = document.getElementById('clearImagesCheckbox').checked;
-    const resultDiv = document.getElementById('clearScrapedResult');
-    const btn = document.getElementById('clearScrapedBtn');
-    
-    // Confirm first
-    const systemName = systemId === 'all' ? {{ _('ALL SYSTEMS')|tojson }} : systemSelect.options[systemSelect.selectedIndex].text;
-    
-    // Pass 45.4 — escape system name; opt in to HTML for the formatting.
-    showConfirm(
-        '⚠️ ' + {{ _('Clear Scraped Data')|tojson }},
-        t({{ _('This will clear all scraped metadata from games in {system}.')|tojson }}, {system: '<strong>' + escapeHtml(systemName) + '</strong>'}) + '<br><br>'
-         + (deleteImages ? '<strong style="color: var(--neon-red);">⚠️ ' + {{ _('Downloaded images will also be deleted!')|tojson }} + '</strong><br><br>' : '')
-         + {{ _('This cannot be undone. Are you sure?')|tojson }},
-        async () => {
-            btn.disabled = true;
-            btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Clearing...')|tojson }});
-            
-            try {
-                const response = await fetch('/api/clear-scraped-data', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        system_id: systemId === 'all' ? null : parseInt(systemId),
-                        delete_images: deleteImages
-                    })
-                });
-                
-                const data = await response.json();
-                
-                if (data.success) {
-                    resultDiv.style.display = 'block';
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-success" style="margin: 0;">
-                            ✅ ${t({{ _('Cleared scraped data from {count} games.')|tojson }}, {count: '<strong>' + data.cleared + '</strong>'})}${data.images_deleted ? ' ' + t({{ _('Deleted {count} image files.')|tojson }}, {count: '<strong>' + data.images_deleted + '</strong>'}) : ''}
-                        </div>
-                    `;
-                } else {
-                    resultDiv.style.display = 'block';
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-error" style="margin: 0;">
-                            ❌ ${escapeHtml(data.error || {{ _('Failed to clear data')|tojson }})}
-                        </div>
-                    `;
-                }
-            } catch (error) {
-                console.error('Error clearing scraped data:', error);
-                resultDiv.style.display = 'block';
-                resultDiv.innerHTML = `
-                    <div class="alert alert-error" style="margin: 0;">
-                        ❌ ${escapeHtml({{ _('Network error')|tojson }})}
-                    </div>
-                `;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🗑️</span> ' + escapeHtml({{ _('Clear Scraped Data')|tojson }});
-            }
-        },
-        {allowHtml: true}
-    );
-}
-
-// Orphaned Media Cleanup
-let orphanedMediaList = null;
-
-async function previewOrphanedMedia() {
-    const btn = document.getElementById('previewOrphanedBtn');
-    const resultDiv = document.getElementById('orphanedMediaResult');
-    const cleanBtn = document.getElementById('cleanOrphanedBtn');
-    
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
-    resultDiv.style.display = 'none';
-    cleanBtn.style.display = 'none';
-    
-    try {
-        const response = await fetch('/api/orphaned-media/preview');
-        const data = await response.json();
-        
-        if (data.success) {
-            orphanedMediaList = data.files;
-            const totalSize = data.total_size_mb ? data.total_size_mb.toFixed(2) : '0';
-            
-            resultDiv.style.display = 'block';
-            if (data.files.length === 0) {
-                resultDiv.innerHTML = `
-                    <div class="alert alert-success" style="margin: 0;">
-                        ✅ ${escapeHtml({{ _('No orphaned media files found. All files are linked to existing games.')|tojson }})}
-                    </div>
-                `;
-            } else {
-                // Group by type for summary
-                const byType = {};
-                data.files.forEach(f => {
-                    const type = f.type || 'other';
-                    if (!byType[type]) byType[type] = [];
-                    byType[type].push(f);
-                });
-                
-                let summaryHtml = Object.entries(byType).map(([type, files]) => 
-                    `<li><strong>${escapeHtml(type)}</strong>: ${escapeHtml(t({{ _('{count} files')|tojson }}, {count: files.length}))}</li>`
-                ).join('');
-                
-                resultDiv.innerHTML = `
-                    <div class="alert alert-warning" style="margin: 0;">
-                        <strong>${escapeHtml(t({{ _('Found {count} orphaned files ({size} MB)')|tojson }}, {count: data.files.length, size: totalSize}))}</strong>
-                        <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">
-                            ${summaryHtml}
-                        </ul>
-                    </div>
-                `;
-                cleanBtn.style.display = 'inline-flex';
-            }
-        } else {
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div class="alert alert-error" style="margin: 0;">
-                    ❌ ${escapeHtml(data.error || {{ _('Failed to scan for orphaned files')|tojson }})}
-                </div>
-            `;
-        }
-    } catch (error) {
-        console.error('Error scanning orphaned media:', error);
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-            <div class="alert alert-error" style="margin: 0;">
-                ❌ ${escapeHtml({{ _('Network error')|tojson }})}
-            </div>
-        `;
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Scan for Orphaned Files')|tojson }});
-    }
-}
-
-async function cleanOrphanedMedia() {
-    if (!orphanedMediaList || orphanedMediaList.length === 0) {
-        showModal('⚠️ ' + {{ _('No Files')|tojson }}, {{ _('Please scan for orphaned files first.')|tojson }});
-        return;
-    }
-    
-    showConfirm(
-        '⚠️ ' + {{ _('Delete Orphaned Files')|tojson }},
-        t({{ _('Orphaned media files to delete permanently: {count}. This action cannot be undone.<br><br>Proceed?')|tojson }}, {count: orphanedMediaList.length}),
-        async function() {
-            const btn = document.getElementById('cleanOrphanedBtn');
-            const resultDiv = document.getElementById('orphanedMediaResult');
-            
-            btn.disabled = true;
-            btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Deleting...')|tojson }});
-            
-            try {
-                // Pass 48.4 — echo back the scan-start time from the preview
-                // so the server skips files a scraper touched during the
-                // preview→clean window (the orphan dicts all carry the same
-                // scan_started_at recorded when /preview ran).
-                const previewScanStart = orphanedMediaList[0] && orphanedMediaList[0].scan_started_at;
-                const response = await fetch('/api/orphaned-media/clean', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ scan_started_at: previewScanStart })
-                });
-                const data = await response.json();
-                
-                if (data.success) {
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-success" style="margin: 0;">
-                            ✅ ${t({{ _('Deleted {count} orphaned files.')|tojson }}, {count: '<strong>' + data.deleted + '</strong>'})}${data.freed_mb ? ' ' + t({{ _('Freed {size} MB of disk space.')|tojson }}, {size: '<strong>' + data.freed_mb.toFixed(2) + '</strong>'}) : ''}${data.errors > 0 ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t({{ _('{count} files could not be deleted.')|tojson }}, {count: data.errors}))}</span>` : ''}
-                        </div>
-                    `;
-                    orphanedMediaList = null;
-                    btn.style.display = 'none';
-                } else {
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-error" style="margin: 0;">
-                            ❌ ${escapeHtml(data.error || {{ _('Failed to delete files')|tojson }})}
-                        </div>
-                    `;
-                }
-            } catch (error) {
-                console.error('Error cleaning orphaned media:', error);
-                resultDiv.innerHTML = `
-                    <div class="alert alert-error" style="margin: 0;">
-                        ❌ ${escapeHtml({{ _('Network error')|tojson }})}
-                    </div>
-                `;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🗑️</span> ' + escapeHtml({{ _('Delete Orphaned Files')|tojson }});
-            }
-        },
-        // showConfirm shows text by default; this message embeds <br> tags
-        // (and only a numeric count — no user input), so it opts into HTML.
-        {allowHtml: true}
-    );
-}
-
-// Missing Media References (inverse of orphaned-media: DB refs with no file)
-let missingMediaRefsCount = 0;
-
-function _escMediaField(f) {
-    return escapeHtml(String(f == null ? '' : f));
-}
-
-async function previewMissingMediaRefs() {
-    const btn = document.getElementById('previewMissingRefsBtn');
-    const resultDiv = document.getElementById('missingMediaRefsResult');
-    const clearBtn = document.getElementById('clearMissingRefsBtn');
-
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
-    resultDiv.style.display = 'none';
-    clearBtn.style.display = 'none';
-
-    try {
-        const response = await fetch('/api/missing-media-refs/preview');
-        const data = await response.json();
-
-        if (data.success) {
-            missingMediaRefsCount = data.ref_count || 0;
-            const guarded = data.guarded || [];
-            resultDiv.style.display = 'block';
-
-            let guardHtml = '';
-            if (guarded.length > 0) {
-                const items = guarded.map(g =>
-                    `<li><strong>${_escMediaField(g.field)}</strong>: ${escapeHtml(t({{ _('{count} reference(s)')|tojson }}, {count: g.count}))}</li>`
-                ).join('');
-                guardHtml = `
-                    <div class="alert alert-warning" style="margin: 0 0 var(--spacing-md) 0;">
-                        ⚠️ ${ {{ _('Some media folders look missing or empty (possibly an unmounted drive or a bulk deletion). Their references were <strong>kept, not cleared</strong>, to protect against wiping your whole library by accident:')|tojson }} }
-                        <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">${items}</ul>
-                        ${escapeHtml({{ _('Re-mount the media folder (or re-scrape) and scan again.')|tojson }})}
-                    </div>`;
-            }
-
-            if (missingMediaRefsCount === 0) {
-                resultDiv.innerHTML = guardHtml + `
-                    <div class="alert alert-success" style="margin: 0;">
-                        ✅ ${escapeHtml({{ _('No clearable missing-media references found.')|tojson }})}
-                    </div>`;
-            } else {
-                resultDiv.innerHTML = guardHtml + `
-                    <div class="alert alert-warning" style="margin: 0;">
-                        ${t({{ _('Found {refs} stale reference(s) across {games} game(s) pointing to files no longer on disk.')|tojson }}, {refs: '<strong>' + missingMediaRefsCount + '</strong>', games: data.game_count})}
-                    </div>`;
-                clearBtn.style.display = 'inline-flex';
-            }
-        } else {
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <div class="alert alert-error" style="margin: 0;">
-                    ❌ ${escapeHtml(data.error || {{ _('Failed to scan for missing media references')|tojson }})}
-                </div>`;
-        }
-    } catch (error) {
-        console.error('Error scanning missing media references:', error);
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-            <div class="alert alert-error" style="margin: 0;">❌ ${escapeHtml({{ _('Network error')|tojson }})}</div>`;
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Scan for Missing Media')|tojson }});
-    }
-}
-
-async function clearMissingMediaRefs() {
-    if (!missingMediaRefsCount) {
-        showModal('⚠️ ' + {{ _('Nothing to Clear')|tojson }}, {{ _('Please scan for missing media references first.')|tojson }});
-        return;
-    }
-
-    showConfirm(
-        '⚠️ ' + {{ _('Clear Missing References')|tojson }},
-        t({{ _('Database references to clear: {count}. They point to media files that no longer exist on disk, so scrapers can download them again. Your game entries are not affected.<br><br>Proceed?')|tojson }}, {count: missingMediaRefsCount}),
-        async function() {
-            const btn = document.getElementById('clearMissingRefsBtn');
-            const resultDiv = document.getElementById('missingMediaRefsResult');
-
-            btn.disabled = true;
-            btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Clearing...')|tojson }});
-
-            try {
-                const response = await fetch('/api/missing-media-refs/clear', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: '{}'
-                });
-                const data = await response.json();
-
-                if (data.success) {
-                    const guarded = data.guarded || [];
-                    const guardNote = guarded.length > 0
-                        ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t({{ _('{count} reference(s) in missing/empty folders were preserved.')|tojson }}, {count: guarded.reduce((n, g) => n + g.count, 0)}))}</span>`
-                        : '';
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-success" style="margin: 0;">
-                            ✅ ${t({{ _('Cleared {refs} stale reference(s) across {games} game(s).')|tojson }}, {refs: '<strong>' + data.cleared + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}
-                        </div>`;
-                    missingMediaRefsCount = 0;
-                    btn.style.display = 'none';
-                } else {
-                    resultDiv.innerHTML = `
-                        <div class="alert alert-error" style="margin: 0;">
-                            ❌ ${escapeHtml(data.error || {{ _('Failed to clear references')|tojson }})}
-                        </div>`;
-                }
-            } catch (error) {
-                console.error('Error clearing missing media references:', error);
-                resultDiv.innerHTML = `
-                    <div class="alert alert-error" style="margin: 0;">❌ ${escapeHtml({{ _('Network error')|tojson }})}</div>`;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🧹</span> ' + escapeHtml({{ _('Clear Missing References')|tojson }});
-            }
-        },
-        {allowHtml: true}
-    );
-}
-
-async function optimizeDatabase() {
-    const btn = document.getElementById('optimizeDbBtn');
-    const resultDiv = document.getElementById('optimizeDbResult');
-
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Optimizing...')|tojson }});
-    resultDiv.style.display = 'none';
-
-    try {
-        const response = await fetch('/api/database/optimize', { method: 'POST' });
-        const data = await response.json();
-
-        resultDiv.style.display = 'block';
-        if (data.success) {
-            const saved = (data.size_before_mb - data.size_after_mb).toFixed(2);
-            resultDiv.innerHTML = `
-                <div class="alert alert-success" style="margin: 0;">
-                    ✅ ${t({{ _('Database optimized successfully in {seconds}s.')|tojson }}, {seconds: '<strong>' + data.duration_seconds + '</strong>'})}<br>
-                    ${t({{ _('Size: {before} MB → {after} MB')|tojson }}, {before: '<strong>' + data.size_before_mb + '</strong>', after: '<strong>' + data.size_after_mb + '</strong>'})}
-                    ${saved > 0 ? ' ' + t({{ _('(saved {size} MB)')|tojson }}, {size: '<strong>' + saved + '</strong>'}) : ''}
-                </div>
-            `;
-        } else {
-            resultDiv.innerHTML = `
-                <div class="alert alert-error" style="margin: 0;">
-                    ❌ ${escapeHtml(data.error || {{ _('Failed to optimize database')|tojson }})}
-                </div>
-            `;
-        }
-    } catch (error) {
-        console.error('Error optimizing database:', error);
-        resultDiv.style.display = 'block';
-        resultDiv.innerHTML = `
-            <div class="alert alert-error" style="margin: 0;">
-                ❌ ${escapeHtml({{ _('Network error')|tojson }})}
-            </div>
-        `;
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">⚡</span> ' + escapeHtml({{ _('Optimize Database')|tojson }});
-    }
-}
-
-
 // =============================================================================
 // LOGO REFERENCE
 // =============================================================================
@@ -3304,10 +2884,7 @@ async function loadLogoReference(systems) {
 
 async function refreshSystemLogos() {
     const btn = document.getElementById('refreshLogosBtn');
-    const originalText = btn.innerHTML;
-    
-    btn.disabled = true;
-    btn.textContent = '⏳ ' + {{ _('Refreshing...')|tojson }};
+    const restoreButton = setButtonBusy(btn, {{ _('Refreshing...')|tojson }});
     
     try {
         const response = await fetch('/api/refresh-system-logos', {
@@ -3329,17 +2906,13 @@ async function refreshSystemLogos() {
         console.error('Error refreshing logos:', error);
         showModal({{ _('Error')|tojson }}, {{ _('Failed to refresh system logos')|tojson }});
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
     }
 }
 
 async function refreshSystemNames() {
     const btn = document.getElementById('refreshNamesBtn');
-    const originalText = btn.innerHTML;
-    
-    btn.disabled = true;
-    btn.textContent = '⏳ ' + {{ _('Refreshing...')|tojson }};
+    const restoreButton = setButtonBusy(btn, {{ _('Refreshing...')|tojson }});
     
     try {
         const response = await fetch('/api/refresh-system-names', {
@@ -3359,8 +2932,7 @@ async function refreshSystemNames() {
         console.error('Error refreshing names:', error);
         showModal({{ _('Error')|tojson }}, {{ _('Failed to refresh system names')|tojson }});
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
+        restoreButton();
     }
 }
 
@@ -3381,31 +2953,15 @@ async function saveLoggingSettings() {
     const btn = document.getElementById('saveLoggingBtn');
     const result = document.getElementById('loggingSettingsResult');
     
-    btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Saving...')|tojson }});
+    const restoreButton = setButtonBusy(btn, {{ _('Saving...')|tojson }});
     
-    const settings = {
-        scraping: {
-            info: document.getElementById('log_scraping_info').checked,
-            warning: document.getElementById('log_scraping_warning').checked,
-            error: document.getElementById('log_scraping_error').checked
-        },
-        rom_tools: {
-            info: document.getElementById('log_rom_tools_info').checked,
-            warning: document.getElementById('log_rom_tools_warning').checked,
-            error: document.getElementById('log_rom_tools_error').checked
-        },
-        rom_reports: {
-            info: document.getElementById('log_rom_reports_info').checked,
-            warning: document.getElementById('log_rom_reports_warning').checked,
-            error: document.getElementById('log_rom_reports_error').checked
-        },
-        image_resize: {
-            info: document.getElementById('log_image_resize_info').checked,
-            warning: document.getElementById('log_image_resize_warning').checked,
-            error: document.getElementById('log_image_resize_error').checked
-        }
-    };
+    // Each switch names its category and level (data-log-category, data-log-level).
+    const settings = {};
+    document.querySelectorAll('#logging input[data-log-category]').forEach(box => {
+        const category = box.dataset.logCategory;
+        if (!settings[category]) settings[category] = {};
+        settings[category][box.dataset.logLevel] = box.checked;
+    });
     
     try {
         const response = await fetch('/api/settings/logging', {
@@ -3424,8 +2980,7 @@ async function saveLoggingSettings() {
     } catch (error) {
         result.innerHTML = `<span style="color: var(--neon-red);">✗ ${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: error.message}))}</span>`;
     } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span class="btn-icon">💾</span> ' + escapeHtml({{ _('Save Logging Settings')|tojson }});
+        restoreButton();
         setTimeout(() => { result.innerHTML = ''; }, 5000);
     }
 }
@@ -3550,326 +3105,6 @@ async function clearOldLogs() {
             showModal('❌ ' + {{ _('Error')|tojson }}, t({{ _('Error clearing old logs: {error}')|tojson }}, {error: error.message}));
         }
     }, {danger: true});
-}
-
-// =============================================================================
-// PSN NPSSO WIZARD
-// =============================================================================
-
-/** Extract NPSSO from JSON string or raw token */
-function extractNpsso(text) {
-    text = text.trim();
-    // Try parsing as JSON (the full ssocookie response)
-    try {
-        const obj = JSON.parse(text);
-        if (obj.npsso) return obj.npsso;
-    } catch (e) {}
-    // Try extracting npsso from partial JSON-like string
-    const match = text.match(/"npsso"\s*:\s*"([A-Za-z0-9!@#$%^&*()_+=\-]{32,})"/);
-    if (match) return match[1];
-    // If it looks like a raw 64-char token, use as-is
-    if (/^[A-Za-z0-9!@#$%^&*()_+=\-]{32,}$/.test(text)) return text;
-    return null;
-}
-
-// Pass 50.3 — wire the drag-to-bookmarks NPSSO bookmarklet. The href is set
-// here (not in the template) so we don't embed a javascript: URL in markup
-// (CSP / HTML-escaping). Clicking it inside RetroDB does nothing
-// (onclick="return false"); it is meant to be dragged to the bookmarks bar and
-// clicked while viewing the Sony ssocookie JSON page, where it extracts and
-// copies the npsso in one step.
-(function setupPsnBookmarklet() {
-    const link = document.getElementById('psnBookmarkletLink');
-    if (!link) return;
-    link.href = `javascript:(function(){var m=document.body.innerText.match(/"npsso"\\s*:\\s*"([^"]+)"/);if(!m){alert('NPSSO not found. Open https://ca.account.sony.com/api/v1/ssocookie while signed in to PlayStation, then click this bookmark.');return;}navigator.clipboard.writeText(m[1]).then(function(){alert('NPSSO copied \\u2014 paste it into RetroDB.');},function(){window.prompt('Copy your NPSSO:',m[1]);});})();`;  // i18n-skip: runs on Sony's page, no translations there
-})();
-
-/** Auto-detect on input change */
-function psnNpssoAutoDetect(input) {
-    const resultEl = document.getElementById('psnNpssoDetectResult');
-    const val = input.value.trim();
-    if (!val) { resultEl.innerHTML = ''; return; }
-    const token = extractNpsso(val);
-    if (token && token !== val) {
-        input.value = token;
-        resultEl.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml({{ _('Token extracted from the pasted page')|tojson }}) + '</span>';
-    } else if (token) {
-        resultEl.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml({{ _('Token detected')|tojson }}) + '</span>';
-    } else {
-        resultEl.innerHTML = '<span style="color: var(--neon-orange);">' + escapeHtml({{ _('Could not detect a valid NPSSO token')|tojson }}) + '</span>';
-    }
-}
-
-/** Put the cursor in the token box. Reading the clipboard from a script
- *  makes the browser ask for permission; Ctrl+V into the box does not, and
- *  psnNpssoAutoDetect pulls the token out of what is pasted (PASS-59-111). */
-function psnFocusNpssoBox() {
-    const input = document.getElementById('userPsnNpsso');
-    input.focus();
-    input.select();
-    document.getElementById('psnNpssoDetectResult').innerHTML =
-        '<span style="color: var(--text-secondary);">' + escapeHtml({{ _('Now press Ctrl+V to paste.')|tojson }}) + '</span>';
-}
-
-/** Save NPSSO + test in one step */
-// Saves a new NPSSO and signs in with it; returns whether Sony took it.
-async function psnSaveAndTest(npsso) {
-    const resultSpan = document.getElementById('psnTestResult');
-    const username = document.getElementById('userPsnUsername').value.trim();
-    resultSpan.innerHTML = '<span style="color: var(--text-secondary);">' + escapeHtml({{ _('Saving and connecting...')|tojson }}) + '</span>';
-
-    try {
-        const resp = await fetch('/api/psn/save-npsso', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ npsso, username })
-        });
-        const data = await resp.json();
-
-        if (data.success) {
-            const msg = {{ _('Connected as %(name)s', name='{name}')|tojson }}.replace('{name}', data.username || '');
-            resultSpan.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml(msg) + '</span>';
-            if (data.username && !username) {
-                document.getElementById('userPsnUsername').value = data.username;
-            }
-            loadPsnTokenStatus();
-            return true;
-        }
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || {{ _('Connection failed')|tojson }}) + '</span>';
-    } catch (e) {
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml({{ _('Error: %(msg)s', msg='{msg}')|tojson }}.replace('{msg}', e.message)) + '</span>';
-    }
-    return false;
-}
-
-/** Show whether the user must act on their PSN sign-in. Sony's own 10-day
- *  session is not shown: RetroDB signs in again from the saved NPSSO when it
- *  lapses, so only a refused NPSSO needs the user (PASS-59-111). */
-async function loadPsnTokenStatus() {
-    const statusEl = document.getElementById('psnTokenStatus');
-    try {
-        const resp = await fetch('/api/psn/token-info');
-        const data = await resp.json();
-        let color, bg, icon, msg;
-        if (data.refused) {
-            const when = new Date(data.refused_at * 1000).toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-            color = 'var(--neon-red)'; bg = 'rgba(239,68,68,0.1)'; icon = '&#10007;';
-            msg = {{ _('Sony refused your saved NPSSO token on %(date)s. Get a new one with the steps below.', date='{date}')|tojson }}.replace('{date}', when);
-        } else if (data.has_token) {
-            color = 'var(--neon-green)'; bg = 'rgba(34,197,94,0.1)'; icon = '&#10003;';
-            msg = {{ _('Connected to PSN. RetroDB keeps the sign-in going by itself. You need a new token only if Sony refuses this one.')|tojson }};
-        } else {
-            statusEl.style.display = 'none';
-            return;
-        }
-        statusEl.style.display = 'flex';
-        statusEl.style.background = bg;
-        statusEl.style.border = '1px solid ' + color;
-        statusEl.innerHTML = '<span style="color:' + color + '; font-weight: 600;">' + icon + '</span>' +
-            '<span style="color: var(--text-primary);">' + escapeHtml(msg) + '</span>';
-    } catch (e) {
-        statusEl.style.display = 'none';
-    }
-}
-
-// Load PSN token status on page load
-document.addEventListener('DOMContentLoaded', loadPsnTokenStatus);
-
-// =============================================================================
-// XBOX (OpenXBL key, PASS-59-261). The saved key is never sent back to the page.
-// =============================================================================
-
-async function loadXboxKeyStatus() {
-    const statusEl = document.getElementById('xboxKeyStatus');
-    if (!statusEl) return;
-    try {
-        const data = await (await fetch('/api/xbox/status')).json();
-        document.getElementById('xboxRemoveKeyBtn').style.display = data.connected ? '' : 'none';
-        statusEl.textContent = data.connected
-            ? {{ _('Key saved. Connected as %(name)s.', name='{name}')|tojson }}.replace('{name}', data.gamertag || '?')
-            : {{ _('No key saved.')|tojson }};
-    } catch (e) {
-        statusEl.textContent = '';
-    }
-}
-
-async function xboxSaveKey(apiKey) {
-    const input = document.getElementById('userXboxKey');
-    const result = document.getElementById('xboxKeyResult');
-    result.innerHTML = '<span style="color: var(--text-secondary);">' + escapeHtml({{ _('Saving and connecting...')|tojson }}) + '</span>';
-    try {
-        const data = await (await fetch('/api/xbox/key', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ api_key: apiKey })
-        })).json();
-        if (data.success) {
-            input.value = '';
-            const msg = {{ _('Connected as %(name)s', name='{name}')|tojson }}.replace('{name}', data.gamertag || '');
-            result.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml(msg) + '</span>';
-            loadXboxKeyStatus();
-        } else {
-            result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || {{ _('Connection failed')|tojson }}) + '</span>';
-        }
-    } catch (e) {
-        result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml({{ _('Error: %(msg)s', msg='{msg}')|tojson }}.replace('{msg}', e.message)) + '</span>';
-    }
-}
-
-function xboxRemoveKey() {
-    showConfirm({{ _('Remove Xbox key')|tojson }}, {{ _('Remove your OpenXBL key? Your imported games and achievements stay.')|tojson }}, async () => {
-        try {
-            await API.post('/api/xbox/disconnect');
-            document.getElementById('xboxKeyResult').textContent = '';
-        } catch (e) {
-            showNotification(e.message || {{ _('Could not remove the Xbox key.')|tojson }}, 'error');
-        }
-        loadXboxKeyStatus();
-    });
-}
-window.xboxRemoveKey = xboxRemoveKey;
-document.addEventListener('DOMContentLoaded', loadXboxKeyStatus);
-
-// =============================================================================
-// AVATAR PICKER
-// =============================================================================
-
-let selectedDefaultAvatar = null;
-// The saved avatar, kept current by each change below, so the picker
-// preselects the one in use rather than the one the page loaded with
-// (PASS-59-571).
-let currentAvatar = {{ (current_user_settings.avatar if current_user_settings and current_user_settings.avatar else "")|tojson }};
-
-function openAvatarPicker() {
-    const trigger = document.activeElement;
-    selectedDefaultAvatar = null;
-    document.querySelectorAll('.avatar-option').forEach(opt => {
-        opt.classList.remove('selected');
-        opt.setAttribute('aria-pressed', 'false');
-    });
-    if (currentAvatar.startsWith('default_')) {
-        const opt = document.querySelector('.avatar-option[data-avatar="' + currentAvatar + '"]');
-        if (opt) {
-            opt.classList.add('selected');
-            opt.setAttribute('aria-pressed', 'true');
-            selectedDefaultAvatar = currentAvatar;
-        }
-    }
-    const overlay = document.getElementById('avatarPickerOverlay');
-    overlay.classList.add('active');
-    if (window.ModalFocusTrap) {
-        ModalFocusTrap.activate(overlay, trigger, { onEscape: closeAvatarPicker });
-    }
-}
-
-function closeAvatarPicker() {
-    document.getElementById('avatarPickerOverlay').classList.remove('active');
-    if (window.ModalFocusTrap) ModalFocusTrap.deactivate();
-}
-
-function selectDefaultAvatar(name, el) {
-    document.querySelectorAll('.avatar-option').forEach(opt => {
-        opt.classList.remove('selected');
-        opt.setAttribute('aria-pressed', 'false');
-    });
-    el.classList.add('selected');
-    el.setAttribute('aria-pressed', 'true');
-    selectedDefaultAvatar = name;
-}
-
-function updateAllAvatars(url) {
-    // Update profile avatar
-    const profileAvatar = document.getElementById('profileAvatar');
-    if (url) {
-        profileAvatar.innerHTML = '<img src="' + escapeHtml(url) + '" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">';
-    } else {
-        const role = {{ (current_user.role if current_user else "viewer")|tojson }};
-        const emoji = role === 'admin' ? '👑' : role === 'editor' ? '✏️' : '👤';
-        profileAvatar.innerHTML = emoji;
-    }
-    // Update sidebar avatar
-    const sidebarAvatar = document.querySelector('.user-indicator-avatar');
-    if (sidebarAvatar) {
-        if (url) {
-            sidebarAvatar.innerHTML = '<img src="' + escapeHtml(url) + '" alt="" class="user-avatar-img">';
-        } else {
-            const role = {{ (current_user.role if current_user else "viewer")|tojson }};
-            const emoji = role === 'admin' ? '👑' : role === 'editor' ? '✏️' : '👤';
-            sidebarAvatar.innerHTML = emoji;
-        }
-    }
-    // Show/hide remove link
-    const removeRow = document.getElementById('avatarRemoveRow');
-    if (removeRow) removeRow.style.display = url ? '' : 'none';
-}
-
-async function uploadCustomAvatar(fileInput) {
-    if (!fileInput.files.length) return;
-    const formData = new FormData();
-    formData.append('avatar', fileInput.files[0]);
-    try {
-        const resp = await fetch('/api/users/avatar', { method: 'POST', body: formData });
-        const data = await resp.json();
-        if (data.success) {
-            currentAvatar = '';   // an upload, not one of the defaults
-            updateAllAvatars(data.avatar_url);
-            closeAvatarPicker();
-            showNotification({{ _('Avatar updated!')|tojson }}, 'success');
-        } else {
-            showNotification(data.error || {{ _('Upload failed')|tojson }}, 'error');
-        }
-    } catch (e) {
-        showNotification(t({{ _('Upload failed: {error}')|tojson }}, {error: e.message}), 'error');
-    }
-    fileInput.value = '';
-}
-
-async function removeAvatar() {
-    try {
-        const resp = await fetch('/api/users/avatar/remove', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
-        const data = await resp.json();
-        if (data.success) {
-            selectedDefaultAvatar = null;
-            currentAvatar = '';
-            document.querySelectorAll('.avatar-option').forEach(opt => {
-                opt.classList.remove('selected');
-                opt.setAttribute('aria-pressed', 'false');
-            });
-            updateAllAvatars(null);
-            closeAvatarPicker();
-            showNotification({{ _('Avatar removed')|tojson }}, 'success');
-        } else {
-            showNotification(data.error || {{ _('Failed to remove avatar')|tojson }}, 'error');
-        }
-    } catch (e) {
-        showNotification({{ _('Failed to remove avatar')|tojson }}, 'error');
-    }
-}
-
-async function saveAvatarChoice() {
-    if (!selectedDefaultAvatar) {
-        closeAvatarPicker();
-        return;
-    }
-    try {
-        const resp = await fetch('/api/users/settings', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ avatar: selectedDefaultAvatar })
-        });
-        const data = await resp.json();
-        if (data.success) {
-            currentAvatar = selectedDefaultAvatar;
-            const url = '/static/images/avatars/' + selectedDefaultAvatar + '.svg';
-            updateAllAvatars(url);
-            closeAvatarPicker();
-            showNotification({{ _('Avatar updated!')|tojson }}, 'success');
-        } else {
-            showNotification(data.error || {{ _('Failed to save avatar')|tojson }}, 'error');
-        }
-    } catch (e) {
-        showNotification({{ _('Failed to save avatar')|tojson }}, 'error');
-    }
 }
 
 </script>

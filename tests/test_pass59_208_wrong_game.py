@@ -238,7 +238,10 @@ def test_one_default_source_order_with_rawg_last():
     root = Path(__file__).resolve().parent.parent
     # The value itself: the five older sources in order, rawg last of them.
     assert DEFAULT_SCRAPER_PRIORITY[:5] == ['screenscraper', 'esde', 'tgdb', 'igdb', 'rawg']
-    # The browser-side copies in the two templates must spell the same list.
+    # The game page's browser-side fallback spells the same list.
     order = "[" + ", ".join(repr(n) for n in DEFAULT_SCRAPER_PRIORITY[:5])
     assert order in (root / 'templates/game_detail.html').read_text(encoding='utf-8')
-    assert order in (root / 'templates/settings.html').read_text(encoding='utf-8')
+    # The Settings page spells no list: the route hands it this one (PASS-59-567).
+    settings_page = (root / 'templates/settings.html').read_text(encoding='utf-8')
+    assert "'screenscraper'," not in settings_page
+    assert 'scraper_defaults.priority' in settings_page

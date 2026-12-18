@@ -41,7 +41,7 @@ _ALLOWED_BOXART_MODES = {'2d', '3d'}
 _ALLOWED_ARTICLE_PLACEMENTS = {'beginning', 'end'}
 # Built from the logging defaults, so a category added there can be saved.
 _ALLOWED_LOG_CATEGORIES = set(settings_manager.DEFAULT_SETTINGS['logging'])
-_ALLOWED_LOG_LEVELS = {'info', 'warning', 'error'}
+_ALLOWED_LOG_LEVELS = set(settings_manager.LOG_LEVELS)
 _ALLOWED_NAMING_SYSTEM_TYPES = {'console', 'handheld', 'computer', 'engine'}
 _ALLOWED_NAMING_TAGS = {
     'region', 'year', 'publisher', 'developer', 'genre', 'system_type', 'system_name',

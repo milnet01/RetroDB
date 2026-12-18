@@ -56,6 +56,10 @@ def default_scan_paths() -> str:
 # the setting is missing reads this one.
 DEFAULT_REGION_OPTIONS = ('USA', 'Europe', 'Japan', 'World')
 
+# The levels each log category can be switched on or off for. The Logging card
+# and the settings validator both read this one tuple.
+LOG_LEVELS = ('info', 'warning', 'error')
+
 # Default values for user-editable settings
 DEFAULT_SETTINGS = {
     # Setup wizard completion flag

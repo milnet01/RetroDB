@@ -38,7 +38,8 @@ def _library_disclaimer(locale):
     with app.test_request_context('/', headers={'Accept-Language': locale}):
         # The ROM path card is admin-only (PASS-59-311).
         g.user = {'id': 1, 'role': 'admin'}
-        html = render_template('_settings_tabs/library.html')
+        html = render_template('_settings_tabs/library.html',
+                                 settings_defaults={'default_region': 'USA'})
     card = BeautifulSoup(html, 'html.parser').select_one('section#library')
     node = card.select_one('.legal-disclaimer')
     assert node is not None, 'ROM path card has no disclaimer'

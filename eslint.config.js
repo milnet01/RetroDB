@@ -53,6 +53,7 @@ const shared = {
   formatNumber: "readonly",
   initNavScrollSpy: "readonly",
   safeParseJSON: "readonly",
+  setButtonBusy: "readonly",
   saveOnce: "readonly",
   scrollMotion: "readonly",
   scrollToSection: "readonly",

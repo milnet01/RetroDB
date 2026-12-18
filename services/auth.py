@@ -22,7 +22,7 @@ __all__ = (
     'get_current_user', 'get_user_settings', 'session_stamp', 'get_user_ra_credentials',
     'has_permission', 'login_required', 'permission_required',
     'admin_required', 'editor_required',
-    'ROLE_PERMISSIONS', 'VALID_ROLES',
+    'ROLE_PERMISSIONS', 'VALID_ROLES', 'ROLE_ICONS', 'role_icon',
 )
 
 
@@ -60,6 +60,17 @@ ROLE_PERMISSIONS = {
 # editor only), the settings route's admin check and several templates name
 # roles themselves, so a new role passes none of those until each is edited.
 VALID_ROLES = tuple(ROLE_PERMISSIONS.keys())
+
+# The picture a user without an avatar gets, by role. The role_icon Jinja
+# global (app.py) is the one place templates read it; a role not listed here
+# (viewer, player) gets the default.
+ROLE_ICONS = {'admin': '👑', 'editor': '✏️'}
+DEFAULT_ROLE_ICON = '👤'
+
+
+def role_icon(role):
+    """The emoji shown for a user with no avatar."""
+    return ROLE_ICONS.get(role, DEFAULT_ROLE_ICON)
 
 
 # =============================================================================

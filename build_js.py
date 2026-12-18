@@ -54,6 +54,8 @@ EXCLUDED = [
     'all-games-controller.js',  # Page-specific
     'achievements.js',          # Page-specific
     'settings-page.js',         # Page-specific
+    'settings-accounts.js',     # Page-specific (Settings > Account sign-ins and avatar)
+    'settings-maintenance.js',  # Page-specific (Settings > System data maintenance)
     'log-viewer.js',            # Page-specific
     'rom-tools.js',             # Page-specific
     'museum.js',                # Page-specific

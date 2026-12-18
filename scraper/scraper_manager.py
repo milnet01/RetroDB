@@ -76,10 +76,18 @@ SCRAPER_SETTINGS_FILE = getattr(config, 'SCRAPER_SETTINGS_FILE', None) or os.pat
 # anything below is likely the wrong game. Configurable via Settings page.
 MIN_MATCH_SCORE = 200
 
+# The minimum score each of the Settings page's Strict / Normal / Loose choices
+# stores (Normal is MIN_MATCH_SCORE). The page reads this one table for the
+# radio buttons and for what a choice saves.
+MATCH_PRESET_SCORES = {'strict': 300, 'normal': MIN_MATCH_SCORE, 'loose': 100}
+
+# The match_criteria used when none is saved.
+DEFAULT_MATCH_CRITERIA = {'title_quality': 'close', 'platform_required': True}
+
 # Source order when the user has saved none. ScreenScraper first as preferred by
 # the user; RAWG next to last, having no covers and no per-version data;
-# MobyGames last, the slowest to ask (PASS-59-183). The Reset button
-# in templates/settings.html and templates/game_detail.html's fallback repeat it.
+# MobyGames last, the slowest to ask (PASS-59-183). The Settings
+# page reads it from here; templates/game_detail.html's fallback repeats it.
 DEFAULT_SCRAPER_PRIORITY = ['screenscraper', 'esde', 'tgdb', 'igdb', 'rawg', 'mobygames']
 
 def rawg_key_from(api_keys):
@@ -201,8 +209,8 @@ def get_match_settings():
     return {
         'mode': mode if mode in ('score', 'criteria') else 'score',
         'min_score': int(min_score) if min_score else MIN_MATCH_SCORE,
-        'title_quality': criteria.get('title_quality', 'close'),
-        'platform_required': criteria.get('platform_required', True),
+        'title_quality': criteria.get('title_quality', DEFAULT_MATCH_CRITERIA['title_quality']),
+        'platform_required': criteria.get('platform_required', DEFAULT_MATCH_CRITERIA['platform_required']),
     }
 
 

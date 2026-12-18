@@ -441,6 +441,8 @@ app.register_blueprint(launch_settings_bp)
 # launch URLs to viewers.
 from services.auth import has_permission as _has_permission_for_template
 app.jinja_env.globals['has_perm'] = _has_permission_for_template
+from services.auth import role_icon as _role_icon_for_template
+app.jinja_env.globals['role_icon'] = _role_icon_for_template
 
 # =============================================================================
 # PER-ROUTE RATE LIMITS (applied after blueprint registration)

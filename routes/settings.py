@@ -91,7 +91,8 @@ def settings():
         # Imported here, not at the top, so the settings page's own module
         # load does not pull in the scraper package.
         from scraper.scraper_manager import (
-            DEFAULT_SCRAPER_PRIORITY, MIN_MATCH_SCORE, load_scraper_settings)
+            DEFAULT_MATCH_CRITERIA, DEFAULT_SCRAPER_PRIORITY, MATCH_PRESET_SCORES,
+            MIN_MATCH_SCORE, load_scraper_settings)
 
         api_status = get_api_status()
 
@@ -152,7 +153,7 @@ def settings():
         # Ensure match filtering settings have defaults
         scraper_settings.setdefault('minimum_match_score', MIN_MATCH_SCORE)
         scraper_settings.setdefault('match_mode', 'score')
-        scraper_settings.setdefault('match_criteria', {'title_quality': 'close', 'platform_required': True})
+        scraper_settings.setdefault('match_criteria', dict(DEFAULT_MATCH_CRITERIA))
 
         # Pass 26.5 — mask secret API keys before the template receives them,
         # so the HTML page never renders the raw key to the DOM.
@@ -177,6 +178,20 @@ def settings():
                              api_status=api_status,
                              scraper_settings=scraper_settings,
                              default_min_match_score=MIN_MATCH_SCORE,
+                             # What the page's Reset button and match choices
+                             # use; the page repeats none of these.
+                             scraper_defaults={
+                                 # 'ai' is not in the scrape order a fresh install uses.
+                                 'priority': [*DEFAULT_SCRAPER_PRIORITY, 'ai'],
+                                 'match_presets': MATCH_PRESET_SCORES,
+                                 'match_mode': 'score',
+                                 'match_criteria': DEFAULT_MATCH_CRITERIA,
+                             },
+                             settings_defaults={
+                                 key: settings_manager.DEFAULT_SETTINGS[key]
+                                 for key in ('naming_convention', 'article_placement', 'default_region')},
+                             log_categories=tuple(settings_manager.DEFAULT_SETTINGS['logging']),
+                             log_levels=settings_manager.LOG_LEVELS,
                              systems=systems,
                              users=users,
                              settings=user_settings)

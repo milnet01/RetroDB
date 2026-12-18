@@ -32,7 +32,7 @@
         <span class="tab-text">{{ label }}</span>
     </button>
     {% endfor %}
-    {% if current_user and current_user.role == 'admin' %}
+    {% if has_perm('manage_settings') %}
     {# Its own page, so a link rather than a tab: help and the game page send people to "Settings > Emulators". #}
     <a class="settings-tab" href="{{ url_for('emulators.page_emulators_settings') }}">
         <span class="tab-icon">🎮</span>

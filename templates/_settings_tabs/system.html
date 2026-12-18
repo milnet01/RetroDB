@@ -1,17 +1,17 @@
 {% from "_macros/sticky_subnav.html" import tab_subnav, subnav_link %}
 <div class="settings-tab-panel" id="tab-system" role="tabpanel" aria-label="{{ _('System settings') }}">
-    {% set _is_admin = current_user and current_user.role == 'admin' %}
+    {% set _is_admin = has_perm('manage_settings') %}
     {% call tab_subnav('system') %}
         {% if _is_admin %}
         {{ subnav_link('maintenance', '🛠️ ' ~ _('Maintenance'), active=True) }}
         {{ subnav_link('updates', '⬆️ ' ~ _('Updates')) }}
         {{ subnav_link('server', '⚙️ ' ~ _('Server')) }}
+        {{ subnav_link('logging', '📋 ' ~ _('Logging')) }}
         {% endif %}
-        {% if _is_admin %}{{ subnav_link('logging', '📋 ' ~ _('Logging')) }}{% endif %}
     {% endcall %}
 
     <!-- Database Maintenance (Admin Only) -->
-    {% if current_user and current_user.role == 'admin' %}
+    {% if _is_admin %}
     <section class="card" id="maintenance">
     <div class="card-header">
         <h2 class="card-title">{{ _('Database Maintenance') }}</h2>
@@ -250,137 +250,44 @@
             {% trans folder='<code>logs/</code>'|safe, example='<code>scraping_2026-01-21.log</code>'|safe %}Configure which log levels are written to log files. Logs are saved to the {{ folder }} folder with date-based filenames (e.g., {{ example }}).{% endtrans %}
         </p>
         
-        <!-- Scraping Logs -->
-        <div class="log-category-section">
+        {# One section per log category. The categories and levels come from the
+           server (settings_manager.DEFAULT_SETTINGS['logging'], LOG_LEVELS); this
+           holds only what each one is called. A category with no entry here fails
+           the page, so it cannot be left out of the form. #}
+        {% set log_category_text = {
+            'scraping': ('🔍', _('Scraping Logs'), _('Logs from metadata scraping operations (IGDB, TGDB, ScreenScraper, RAWG, ES-DE)')),
+            'rom_tools': ('🛠️', _('ROM Tools Logs'), _('Logs from ROM scanning, CHD conversion, archive extraction, and M3U creation')),
+            'rom_reports': ('📊', _('ROM Reports Logs'), _('Logs from ROM naming checks, mismatch detection, and batch rename operations')),
+            'image_resize': ('🖼️', _('Image Resize Logs'), _('Logs from image standardization (upscale/downscale) operations')),
+        } %}
+        {% set log_level_text = {
+            'info': ('ℹ️', _('Informational')),
+            'warning': ('⚠️', _('Warnings')),
+            'error': ('❌', _('Errors')),
+        } %}
+        {% for category in log_categories %}
+        {% set icon, title, blurb = log_category_text[category] %}
+        <div class="log-category-section"{% if not loop.first %} style="margin-top: var(--spacing-xl);"{% endif %}>
             <h3 class="section-title" style="margin-bottom: var(--spacing-md);">
-                <span>🔍</span> {{ _('Scraping Logs') }}
+                <span>{{ icon }}</span> {{ title }}
             </h3>
             <p class="text-muted" style="font-size: 0.85rem; margin-bottom: var(--spacing-md);">
-                {{ _('Logs from metadata scraping operations (IGDB, TGDB, ScreenScraper, RAWG, ES-DE)') }}
+                {{ blurb }}
             </p>
             <div class="log-toggles">
+                {% for level in log_levels %}
+                {% set level_icon, level_label = log_level_text[level] %}
                 <div class="toggle-item">
                     <label class="toggle-switch">
-                        <input type="checkbox" name="log_scraping_info" id="log_scraping_info" aria-label="{{ _('Scraping Logs') }}: {{ _('Informational') }}" {% if settings.logging.scraping.info %}checked{% endif %}>
+                        <input type="checkbox" name="log_{{ category }}_{{ level }}" id="log_{{ category }}_{{ level }}" data-log-category="{{ category }}" data-log-level="{{ level }}" aria-label="{{ title }}: {{ level_label }}" {% if settings.logging[category][level] %}checked{% endif %}>
                         <span class="toggle-slider"></span>
                     </label>
-                    <span class="toggle-label">ℹ️ {{ _('Informational') }}</span>
+                    <span class="toggle-label">{{ level_icon }} {{ level_label }}</span>
                 </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_scraping_warning" id="log_scraping_warning" aria-label="{{ _('Scraping Logs') }}: {{ _('Warnings') }}" {% if settings.logging.scraping.warning %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">⚠️ {{ _('Warnings') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_scraping_error" id="log_scraping_error" aria-label="{{ _('Scraping Logs') }}: {{ _('Errors') }}" {% if settings.logging.scraping.error %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">❌ {{ _('Errors') }}</span>
-                </div>
+                {% endfor %}
             </div>
         </div>
-        
-        <!-- ROM Tools Logs -->
-        <div class="log-category-section" style="margin-top: var(--spacing-xl);">
-            <h3 class="section-title" style="margin-bottom: var(--spacing-md);">
-                <span>🛠️</span> {{ _('ROM Tools Logs') }}
-            </h3>
-            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: var(--spacing-md);">
-                {{ _('Logs from ROM scanning, CHD conversion, archive extraction, and M3U creation') }}
-            </p>
-            <div class="log-toggles">
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_tools_info" id="log_rom_tools_info" aria-label="{{ _('ROM Tools Logs') }}: {{ _('Informational') }}" {% if settings.logging.rom_tools.info %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">ℹ️ {{ _('Informational') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_tools_warning" id="log_rom_tools_warning" aria-label="{{ _('ROM Tools Logs') }}: {{ _('Warnings') }}" {% if settings.logging.rom_tools.warning %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">⚠️ {{ _('Warnings') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_tools_error" id="log_rom_tools_error" aria-label="{{ _('ROM Tools Logs') }}: {{ _('Errors') }}" {% if settings.logging.rom_tools.error %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">❌ {{ _('Errors') }}</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- ROM Reports Logs -->
-        <div class="log-category-section" style="margin-top: var(--spacing-xl);">
-            <h3 class="section-title" style="margin-bottom: var(--spacing-md);">
-                <span>📊</span> {{ _('ROM Reports Logs') }}
-            </h3>
-            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: var(--spacing-md);">
-                {{ _('Logs from ROM naming checks, mismatch detection, and batch rename operations') }}
-            </p>
-            <div class="log-toggles">
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_reports_info" id="log_rom_reports_info" aria-label="{{ _('ROM Reports Logs') }}: {{ _('Informational') }}" {% if settings.logging.rom_reports.info %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">ℹ️ {{ _('Informational') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_reports_warning" id="log_rom_reports_warning" aria-label="{{ _('ROM Reports Logs') }}: {{ _('Warnings') }}" {% if settings.logging.rom_reports.warning %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">⚠️ {{ _('Warnings') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_rom_reports_error" id="log_rom_reports_error" aria-label="{{ _('ROM Reports Logs') }}: {{ _('Errors') }}" {% if settings.logging.rom_reports.error %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">❌ {{ _('Errors') }}</span>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Image Resize Logs -->
-        <div class="log-category-section" style="margin-top: var(--spacing-xl);">
-            <h3 class="section-title" style="margin-bottom: var(--spacing-md);">
-                <span>🖼️</span> {{ _('Image Resize Logs') }}
-            </h3>
-            <p class="text-muted" style="font-size: 0.85rem; margin-bottom: var(--spacing-md);">
-                {{ _('Logs from image standardization (upscale/downscale) operations') }}
-            </p>
-            <div class="log-toggles">
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_image_resize_info" id="log_image_resize_info" aria-label="{{ _('Image Resize Logs') }}: {{ _('Informational') }}" {% if settings.logging.image_resize.info %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">ℹ️ {{ _('Informational') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_image_resize_warning" id="log_image_resize_warning" aria-label="{{ _('Image Resize Logs') }}: {{ _('Warnings') }}" {% if settings.logging.image_resize.warning %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">⚠️ {{ _('Warnings') }}</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="toggle-switch">
-                        <input type="checkbox" name="log_image_resize_error" id="log_image_resize_error" aria-label="{{ _('Image Resize Logs') }}: {{ _('Errors') }}" {% if settings.logging.image_resize.error %}checked{% endif %}>
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span class="toggle-label">❌ {{ _('Errors') }}</span>
-                </div>
-            </div>
-        </div>
+        {% endfor %}
 
         <!-- Save Logging Settings Button -->
         <div style="margin-top: var(--spacing-xl); display: flex; gap: var(--spacing-md); flex-wrap: wrap; align-items: center;">

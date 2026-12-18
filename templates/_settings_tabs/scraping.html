@@ -4,7 +4,7 @@
 <div class="settings-tab-panel" id="tab-scraping" role="tabpanel" aria-label="{{ _('Scraping settings') }}">
     {% call tab_subnav('scraping') %}
         {{ subnav_link('scraper', '🔍 ' ~ _('Scraper'), active=True) }}
-        {% if current_user and current_user.role == 'admin' %}
+        {% if has_perm('manage_settings') %}
         {{ subnav_link('apikeys', '🔑 ' ~ _('API Keys')) }}
         {% endif %}
     {% endcall %}
@@ -155,8 +155,12 @@
 
             {# Each choice stores a minimum score (scraper_manager.passes_match_filter);
                a score or criteria saved before these choices shows as Custom. #}
-            {% set _presets = {300: 'strict', 200: 'normal', 100: 'loose'} %}
-            {% set _level = _presets.get(scraper_settings.minimum_match_score) if scraper_settings.match_mode == 'score' else none %}
+            {# The choice whose stored score equals the saved one; none shows Custom. #}
+            {% set _found = namespace(level=none) %}
+            {% if scraper_settings.match_mode == scraper_defaults.match_mode %}
+            {% for name, score in scraper_defaults.match_presets.items() if score == scraper_settings.minimum_match_score %}{% set _found.level = name %}{% endfor %}
+            {% endif %}
+            {% set _level = _found.level %}
             <fieldset class="match-filter-panel match-choices">
                 <legend class="form-label">{{ _('How closely must a result match the game?') }}</legend>
                 {% for value, label, tip in [
@@ -204,7 +208,7 @@
 </section>
 
 <!-- API Keys Configuration (Admin Only) -->
-{% if current_user and current_user.role == 'admin' %}
+{% if has_perm('manage_settings') %}
 <section class="card mb-xl" id="apikeys">
     <div class="card-header">
         <h2 class="card-title">🔑 {{ _('API Keys') }}</h2>

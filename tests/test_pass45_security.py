@@ -657,7 +657,7 @@ class TestPass45_4XssSinks:
         controllers.html since PASS-59-311) must opt in via
         {allowHtml: true} and escape user-controlled values they
         interpolate into the template."""
-        body = self._read('templates/settings.html')
+        body = self._read('static/js/settings-maintenance.js')
         controllers = self._read('templates/controllers.html')
         # User-controlled fields must be escaped.
         assert 'escapeHtml(controllerName)' in controllers, (

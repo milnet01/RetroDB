@@ -180,6 +180,10 @@ def jinja_env():
         systems=(),
         config=_SilentUndefined(),
         scraper_settings=_SilentUndefined(),
+        scraper_defaults=_SilentUndefined(),
+        settings_defaults=_SilentUndefined(),
+        log_categories=(),
+        log_levels=(),
         settings=_SilentUndefined(),
         g=_SilentUndefined(),  # Flask request-globals proxy
         request=_SilentUndefined(),
@@ -279,6 +283,7 @@ class TestInlineHandlersResolve:
         'Math', 'Object', 'Array', 'if', 'return', 'function',
     }
     _PAGE_SCRIPTS = ('templates/settings.html', 'static/js/settings-page.js',
+                     'static/js/settings-accounts.js', 'static/js/settings-maintenance.js',
                      'static/js/core.bundle.js', 'static/js/theme.js')
 
     def _callees(self):
