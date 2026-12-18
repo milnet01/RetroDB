@@ -24,7 +24,9 @@ Tests written alongside the implementation are regression pins, not correctness
 proofs. Never mark a task complete just because those tests pass.
 
 - **UI changes** (templates / CSS / JS / page-rendering routes): start dev
-  server, walk the golden path in browser at desktop + mobile (~375px). DevTools
+  server, walk the golden path in browser at desktop + mobile (~375px).
+  The `page-walker` agent (`scripts/walk_pages.py`) does this headless on a
+  scratch copy and reports console errors, failed requests and overflow. DevTools
   Network to confirm runtime assumptions (WebP served? srcset picked `-md`? API
   shape matches template?). DevTools Console for errors/warnings. Trigger one
   error path (empty input, missing record, cancelled action), not just happy.
