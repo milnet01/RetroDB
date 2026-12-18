@@ -159,40 +159,41 @@ def _entry_is_expired(entry, now):
     return now - entry['first_attempt'] > WINDOW_SECONDS
 
 
-def rate_limit_login(ip):
+def rate_limit_login(key):
     """
-    Check if a login attempt from this IP should be rate limited.
+    Check if a login attempt under this key should be rate limited.
 
     Returns False (blocked) once MAX_ATTEMPTS failed attempts are counted
-    for this IP within WINDOW_SECONDS. True means the attempt is allowed.
+    under the key within WINDOW_SECONDS. True means the attempt is allowed.
 
     Args:
-        ip: The client IP address
+        key: The client IP address, or a composite bucket such as
+            `<ip>:cpw:<user_id>` (change password)
 
     Returns:
         bool: True if the attempt is allowed, False if rate limited
     """
     with _lock:
-        entry = _login_attempts.get(ip)
+        entry = _login_attempts.get(key)
         if not entry:
             return True
         now = time.time()
         if _entry_is_expired(entry, now):
             # Lazy TTL expiry — the window has elapsed, drop the stale
             # record and allow this attempt.
-            _login_attempts.pop(ip, None)
+            _login_attempts.pop(key, None)
             return True
         if entry['failures'] >= MAX_ATTEMPTS:
             elapsed = now - entry['first_attempt']
             logger.warning(
-                f"Login rate limited for IP: {ip} "
+                f"Login rate limited for IP: {key} "
                 f"({entry['failures']} failures in {elapsed:.0f}s)"
             )
             return False
         return True
 
 
-def reserve_login_attempt(ip):
+def reserve_login_attempt(key):
     """Check the limit and count this attempt as a failure, in one step.
 
     Checking first and counting only after the password check let a burst of
@@ -205,34 +206,34 @@ def reserve_login_attempt(ip):
     """
     with _lock:
         now = time.time()
-        entry = _login_attempts.get(ip)
+        entry = _login_attempts.get(key)
         if entry and _entry_is_expired(entry, now):
-            _login_attempts.pop(ip, None)
+            _login_attempts.pop(key, None)
             entry = None
         if entry and entry['failures'] >= MAX_ATTEMPTS:
             logger.warning(
-                f"Login rate limited for IP: {ip} "
+                f"Login rate limited for IP: {key} "
                 f"({entry['failures']} failures in {now - entry['first_attempt']:.0f}s)"
             )
             return False
         if entry:
             entry['failures'] += 1
         else:
-            _login_attempts[ip] = {'failures': 1, 'first_attempt': now}
+            _login_attempts[key] = {'failures': 1, 'first_attempt': now}
             _evict_if_over_cap()
         return True
 
 
-def release_login_attempt(ip):
+def release_login_attempt(key):
     """Hand back the attempt reserve_login_attempt counted, for a request
     that was not a wrong guess. Earlier failures stay counted."""
     with _lock:
-        entry = _login_attempts.get(ip)
+        entry = _login_attempts.get(key)
         if entry and entry['failures'] > 0:
             entry['failures'] -= 1
 
 
-def record_login_attempt(ip, success):
+def record_login_attempt(key, success):
     """
     Record a login attempt result for rate limiting.
 
@@ -240,20 +241,21 @@ def record_login_attempt(ip, success):
     On failure, increments the counter or starts tracking.
 
     Args:
-        ip: The client IP address
+        key: The client IP address, or a composite bucket such as
+            `<ip>:cpw:<user_id>` (change password)
         success: True if login succeeded, False if failed
     """
     with _lock:
         if success:
-            _login_attempts.pop(ip, None)
+            _login_attempts.pop(key, None)
             return
-        entry = _login_attempts.get(ip)
+        entry = _login_attempts.get(key)
         now = time.time()
         if entry and not _entry_is_expired(entry, now):
             entry['failures'] += 1
             return
         # Either no entry, or an expired one — (re)seed.
         if entry:
-            _login_attempts.pop(ip, None)
-        _login_attempts[ip] = {'failures': 1, 'first_attempt': now}
+            _login_attempts.pop(key, None)
+        _login_attempts[key] = {'failures': 1, 'first_attempt': now}
         _evict_if_over_cap()

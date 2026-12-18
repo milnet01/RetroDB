@@ -83,6 +83,7 @@ from services.database import query
 from services.auth import (
     hash_password, get_current_user, get_user_settings,
     has_permission, login_required, ROLE_PERMISSIONS, VALID_ROLES,
+    MIN_PASSWORD_LENGTH,
 )
 from services.game_utils import (
     get_rating_image_map_js, get_rating_system_names_js,
@@ -1848,8 +1849,8 @@ def setup_api():
     admin_password = text_field(data, 'admin_password')
     if not admin_username or not admin_password:
         return api_error(_('Choose an admin username and password'), 400)
-    # PASS-59-121: the same 12-character floor as routes/auth.py.
-    if len(admin_password) < 12:
+    # PASS-59-121: the same floor as routes/auth.py (MIN_PASSWORD_LENGTH).
+    if len(admin_password) < MIN_PASSWORD_LENGTH:
         return api_error(_('Password must be at least 12 characters'), 422)
     # Checked before anything is saved (PASS-59-249).
     timezone_name = text_field(data, 'timezone')

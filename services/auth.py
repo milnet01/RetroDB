@@ -17,7 +17,7 @@ from services.database import query
 # The names other modules import from here. The database helpers this file
 # imports (`query`) are not part of it.
 __all__ = (
-    'hash_password', 'verify_password', 'needs_rehash',
+    'hash_password', 'verify_password', 'needs_rehash', 'MIN_PASSWORD_LENGTH',
     'count_stale_password_hashes',
     'get_current_user', 'get_user_settings', 'session_stamp', 'get_user_ra_credentials',
     'has_permission', 'login_required', 'permission_required',
@@ -71,6 +71,10 @@ VALID_ROLES = tuple(ROLE_PERMISSIONS.keys())
 # target but a no-dependency-change upgrade. Legacy 100k hashes are rehashed
 # on next successful login (see needs_rehash() + api_login).
 PBKDF2_ITERATIONS = 600_000
+
+# The shortest password any route accepts (OWASP 2026 floor for accounts
+# without MFA). Counted as typed: sign-in does not strip, so neither does this.
+MIN_PASSWORD_LENGTH = 12
 
 
 def hash_password(password, iterations=PBKDF2_ITERATIONS):

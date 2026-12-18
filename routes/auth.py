@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 from zoneinfo import available_timezones
 import json
 import os
+import secrets
 import time
 
 import config
@@ -22,6 +23,7 @@ from services.settings_validators import ALLOWED_THEMES, MUSEUM_VIEWS, validate_
 from services.auth import (
     hash_password, verify_password, needs_rehash, get_user_settings,
     admin_required, login_required, has_permission, VALID_ROLES, session_stamp,
+    MIN_PASSWORD_LENGTH,
 )
 from services.security import (record_login_attempt, release_login_attempt, reserve_login_attempt,
                                safe_filename, validate_settings_path)
@@ -44,6 +46,32 @@ def mask_user_keys(settings):
     for field in USER_SECRET_FIELDS:
         masked[field] = mask_api_key(masked.get(field))
     return masked
+
+
+def _password_too_short(password):
+    """The 422 answer for a password under MIN_PASSWORD_LENGTH, else None.
+    Every route that sets a password calls this one. The msgid names the
+    length for translators; MIN_PASSWORD_LENGTH is the number that is checked."""
+    if len(password) < MIN_PASSWORD_LENGTH:
+        return error(_('Password must be at least 12 characters'), code=422, field='password')
+    return None
+
+
+def _start_session(user_id, password_hash, session_epoch):
+    """Rotate the session on an auth boundary and return its new CSRF token.
+
+    Any pre-login state (including an attacker-planted cookie) is discarded:
+    Flask has no regenerate(), so clear-then-reset is the equivalent. The
+    auth stamp ties the cookie to the password hash and session_epoch, so a
+    password change or a sign-out elsewhere ends it. The token is minted here
+    because load_user (app.py) already ran against the session just cleared.
+    """
+    session.clear()
+    session['user_id'] = user_id
+    session['auth_stamp'] = session_stamp(password_hash, session_epoch)
+    session.permanent = True
+    session['_csrf_token'] = secrets.token_hex(32)
+    return session['_csrf_token']
 
 
 # =============================================================================
@@ -128,15 +156,8 @@ def api_login():
     # as themselves, repeat forever -- the viewer-to-admin escalation the
     # threat model puts in scope (auth.md §9).
 
-    # Pass 24.2 — rotate the session on the auth boundary so any pre-login
-    # session state (including an attacker-planted cookie) is discarded.
-    # Flask doesn't expose a built-in regenerate(); clear-then-reset is the
-    # idiomatic equivalent. The fresh cookie value is derived from the
-    # server's secret_key on next response.
-    session.clear()
-    session['user_id'] = user['id']
-    session['auth_stamp'] = session_stamp(password_hash, user['session_epoch'])
-    session.permanent = True
+    # Pass 24.2 — rotate the session on the auth boundary.
+    csrf_token = _start_session(user['id'], password_hash, user['session_epoch'])
 
     # Update last login
     execute("UPDATE users SET last_login = ? WHERE id = ?", (datetime.now(timezone.utc).isoformat(), user['id']))
@@ -151,17 +172,9 @@ def api_login():
     # under this session will be intercepted and rendered as the
     # force-change-password template regardless of next_url, so we don't
     # need a special branch here.
-    # Return a CSRF token so a client that stashed a pre-login token (e.g.
-    # from the /login GET) can refresh it without a GET round-trip. This view
-    # must mint it itself: load_user (app.py) ran before the view and seeded
-    # the old session, which session.clear() has just emptied.
-    from flask import session as _flask_session
-    _ensure_csrf = _flask_session.get('_csrf_token')
-    if not _ensure_csrf:
-        import secrets as _secrets
-        _flask_session['_csrf_token'] = _secrets.token_hex(32)
-        _ensure_csrf = _flask_session['_csrf_token']
-    return success(redirect=next_url, csrf_token=_ensure_csrf)
+    # Return the fresh CSRF token so a client that stashed a pre-login one
+    # (e.g. from the /login GET) can refresh it without a GET round-trip.
+    return success(redirect=next_url, csrf_token=csrf_token)
 
 
 @bp.route('/logout', methods=['POST'])
@@ -232,8 +245,9 @@ def api_create_user():
     # no default password: a fixed one let anyone sign in to a new account.
     # Kept as typed (PASS-59-360): sign-in does not strip.
     raw_password = text_field(data, 'password')
-    if len(raw_password) < 12:
-        return error(_('Password must be at least 12 characters'), code=422, field='password')
+    too_short = _password_too_short(raw_password)
+    if too_short:
+        return too_short
     password_hash = hash_password(raw_password)
     must_change = 1
 
@@ -262,8 +276,8 @@ def api_update_user(user_id):
         return error(_('Invalid role'), code=422, field='role')
 
     # The last active admin cannot be demoted or deactivated: nobody would be
-    # left who can manage users or settings (the delete route guards the same).
-    # Checked again with the write, below.
+    # left who can manage users or settings. The delete route applies the same
+    # rule (_is_last_active_admin). Checked again with the write, below.
     demoted = 'role' in data and data['role'] != 'admin'
     deactivated = 'is_active' in data and not data['is_active']
 
@@ -284,11 +298,9 @@ def api_update_user(user_id):
     
     raw_password = text_field(data, 'new_password')
     if raw_password:
-        # Pass 33.3: enforce the same 12-char floor that api_create_user
-        # applies. Admin was previously able to silently set a 3-char
-        # password via this endpoint, violating the Pass 24.4 contract.
-        if len(raw_password) < 12:
-            return error(_('Password must be at least 12 characters'), code=422, field='password')
+        too_short = _password_too_short(raw_password)
+        if too_short:
+            return too_short
         updates.append('password_hash = ?')
         params.append(hash_password(raw_password))
         # Pass 33.4: admin-reset passwords must trigger a force-change on
@@ -331,10 +343,12 @@ def api_delete_user(user_id):
     if g.user['id'] == user_id:
         return error(_('Cannot delete your own account'), code=403)
 
-    # Can't delete the last admin
-    admin_count = query("SELECT COUNT(*) as count FROM users WHERE role = 'admin' AND is_active = 1", one=True)
-    if user['role'] == 'admin' and user['is_active'] and admin_count['count'] <= 1:
-        return error(_('Cannot delete the last admin user'), code=403)
+    # Can't delete the last admin. Checked here before anything is signed out
+    # or looked up, and again with the delete itself, by the same rule the
+    # update route uses.
+    with get_db_with_context() as conn:
+        if _is_last_active_admin(conn, user_id):
+            return error(_('Cannot delete the last admin user'), code=403)
 
     # Custom avatar file, removed only once the rows are gone.
     avatar_path = None
@@ -354,6 +368,8 @@ def api_delete_user(user_id):
         return error(_('Cannot delete the last admin user'), code=403)
     if avatar_path and os.path.isfile(avatar_path):
         os.remove(avatar_path)
+    # Any leftover upload under the avatar naming scheme (another extension).
+    _delete_custom_avatar(user_id)
     return success(message='User deleted successfully')
 
 
@@ -573,11 +589,10 @@ def api_change_password():
         release_login_attempt(rl_bucket)
         return error(_('New password is required'), code=400)
 
-    # Pass 24.4 — 8 → 12 char floor. OWASP 2026 Password Storage Cheat
-    # Sheet minimum for accounts without MFA; 8 chars let `password` pass.
-    if len(new_password) < 12:
+    too_short = _password_too_short(new_password)
+    if too_short:
         release_login_attempt(rl_bucket)
-        return error(_('Password must be at least 12 characters'), code=422, field='password')
+        return too_short
 
     # Verify current password (a wrong one stays counted)
     user = query("SELECT password_hash, session_epoch FROM users WHERE id = ?", (user_id,), one=True)
@@ -593,16 +608,10 @@ def api_change_password():
     # Pass 33.5 — OWASP ASVS V3.7. A credentials-change is a
     # session-rotation boundary: a hijacked cookie that reaches this path
     # must not keep its authenticated state, and concurrent sessions of
-    # the same account must be invalidated. Clear + re-set mirrors
-    # api_login's regenerate flow. We also mint a fresh CSRF token so the
-    # client can keep POSTing without a GET round-trip.
-    session.clear()
-    session['user_id'] = user_id
-    session['auth_stamp'] = session_stamp(new_hash, user['session_epoch'])
-    session.permanent = True
-    import secrets as _secrets
-    session['_csrf_token'] = _secrets.token_hex(32)
-    return success(message='Password changed successfully', csrf_token=session['_csrf_token'])
+    # the same account must be invalidated. The fresh CSRF token lets the
+    # client keep POSTing without a GET round-trip.
+    csrf_token = _start_session(user_id, new_hash, user['session_epoch'])
+    return success(message='Password changed successfully', csrf_token=csrf_token)
 
 
 @bp.route('/api/profile/force-change-password', methods=['POST'])
@@ -620,9 +629,9 @@ def api_force_change_password():
     if not new_password:
         return error(_('New password is required'), code=400)
 
-    # Pass 24.4 — 8 → 12 char floor, matching api_change_password.
-    if len(new_password) < 12:
-        return error(_('Password must be at least 12 characters'), code=422, field='password')
+    too_short = _password_too_short(new_password)
+    if too_short:
+        return too_short
 
     # Update password and clear force flag
     new_hash = hash_password(new_password)
@@ -634,13 +643,8 @@ def api_force_change_password():
     # force-change-password is the first place a user touches after a
     # first sign-in or an admin-reset one; rotating here means the original
     # bootstrap cookie cannot be replayed after the password is set.
-    session.clear()
-    session['user_id'] = user_id
-    session['auth_stamp'] = session_stamp(new_hash, g.user.get('session_epoch'))
-    session.permanent = True
-    import secrets as _secrets
-    session['_csrf_token'] = _secrets.token_hex(32)
-    return success(message='Password changed successfully', csrf_token=session['_csrf_token'])
+    csrf_token = _start_session(user_id, new_hash, g.user.get('session_epoch'))
+    return success(message='Password changed successfully', csrf_token=csrf_token)
 
 
 # =============================================================================

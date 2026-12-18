@@ -125,12 +125,17 @@ class TestSessionRotationOnLogin:
         from routes import auth as auth_mod
         src = read_module_source(auth_mod)
         tree = ast.parse(src)
+        # The reset lives in _start_session (PASS-59-561); api_login must call it.
+        assert '_start_session(' in ast.get_source_segment(src, next(
+            n for n in ast.walk(tree)
+            if isinstance(n, ast.FunctionDef) and n.name == 'api_login')), \
+            "api_login does not rotate the session through _start_session"
         login_fn = next(
             (n for n in ast.walk(tree)
-             if isinstance(n, ast.FunctionDef) and n.name == 'api_login'),
+             if isinstance(n, ast.FunctionDef) and n.name == '_start_session'),
             None,
         )
-        assert login_fn is not None, "api_login() not found in routes/auth.py"
+        assert login_fn is not None, "_start_session() not found in routes/auth.py"
 
         clear_line = assign_line = None
         for sub in ast.walk(login_fn):

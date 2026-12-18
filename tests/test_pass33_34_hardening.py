@@ -118,7 +118,7 @@ def test_33_3_update_user_enforces_length():
     # (test-audit ERROR-HANDLING fix).
     body = slice_function(src, 'api_update_user')
     assert body, "api_update_user not found in routes/auth.py"
-    assert "len(raw_password) < 12" in body
+    assert "_password_too_short(raw_password)" in body
 
 
 # -----------------------------------------------------------------------------
@@ -142,8 +142,11 @@ def test_33_5_session_rotation_on_change_password(fn):
     src = read_source(os.path.join('routes', 'auth.py'))
     body = slice_function(src, fn)
     assert body, f"{fn} not found in routes/auth.py"
-    assert "session.clear()" in body, f"{fn} missing session.clear()"
-    assert "session['_csrf_token']" in body, f"{fn} missing CSRF rotation"
+    # The reset and the fresh CSRF token live in _start_session (PASS-59-561).
+    assert "_start_session(" in body, f"{fn} does not rotate the session"
+    helper = slice_function(src, '_start_session')
+    assert "session.clear()" in helper, "_start_session missing session.clear()"
+    assert "session['_csrf_token']" in helper, "_start_session missing CSRF rotation"
 
 
 # -----------------------------------------------------------------------------
@@ -177,7 +180,7 @@ def test_33_6_logout_clears_session(monkeypatch):
 # 33.8 — api_login returns csrf_token in success body
 # -----------------------------------------------------------------------------
 def test_33_8_login_returns_csrf_token():
-    """Anchor to the exact return-construction (`csrf_token=_ensure_csrf`)
+    """Anchor to the exact return-construction (`csrf_token=csrf_token`)
     so the assertion can't pass from a `csrf_token=None` assignment, a
     comment, or an unrelated variable name (test-audit ASSERT-4)."""
     # Use AST-based slice_function so the assertion can't be fooled by
@@ -190,9 +193,9 @@ def test_33_8_login_returns_csrf_token():
     assert body, "api_login function not found in routes/auth.py"
     # The success() call hands back the freshly-minted token explicitly —
     # this is the line that wires the value into the JSON envelope.
-    assert "csrf_token=_ensure_csrf" in body, (
+    assert "csrf_token=csrf_token" in body, (
         "api_login must return the minted token via "
-        "`return success(..., csrf_token=_ensure_csrf)` so clients can "
+        "`return success(..., csrf_token=csrf_token)` so clients can "
         "refresh a pre-login token without an extra GET round-trip"
     )
 
