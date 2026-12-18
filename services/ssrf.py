@@ -3,7 +3,13 @@
 # =============================================================================
 # Shared helpers for validating outbound URLs against private-IP / metadata
 # endpoints. Used by base_scraper.download_image, scrape_screenscraper media
-# downloads, museum proxy, and metadata_merger image/video downloads.
+# downloads, museum proxy, metadata_merger image/video downloads and
+# services/image_utils.py.
+#
+# A safe fetch needs more than validate_outbound_url alone: walk redirects
+# yourself (allow_redirects=False) through validate_and_pin_url, then make the
+# request inside pin_host_ip(host, pinned_ip), so a second DNS lookup cannot
+# point the connection somewhere else (DNS rebinding).
 #
 # Why a shared module: every ad-hoc check so far has shipped a slightly
 # different allowlist of schemes and private ranges. This module defines the
@@ -24,14 +30,13 @@ logger = logging.getLogger(__name__)
 # `ftp://`, `gopher://`, etc. are how SSRF usually becomes RCE or LFI.
 _ALLOWED_SCHEMES = frozenset({'http', 'https'})
 
-# Resolve-time IP check: refuse private, loopback, link-local, reserved,
-# multicast, and unspecified. `ipaddress` already covers RFC 1918 and
-# 127/8 via is_private, but we enumerate them for clarity and to include
-# 169.254.169.254 (AWS IMDS) via is_link_local.
+# Resolve-time IP check: only a public address passes.
 def _ip_is_public(ip_obj):
-    # is_global follows IANA's special-purpose registries, so it also refuses
-    # ranges the list above misses, such as 100.64.0.0/10 (PASS-59-247).
-    # Multicast is refused on its own: some multicast ranges count as global.
+    # is_global follows IANA's special-purpose registries, so it refuses
+    # private, loopback, link-local (169.254.169.254, the cloud metadata
+    # address), reserved and unspecified ranges, and shared space such as
+    # 100.64.0.0/10 (PASS-59-247). Multicast is refused on its own: some
+    # multicast ranges count as global.
     return ip_obj.is_global and not ip_obj.is_multicast
 
 
@@ -118,20 +123,10 @@ def _pinned_getaddrinfo(host, *args, **kwargs):
     if pinned and pinned[0] == _host_key(host):
         ip = pinned[1]
         family = socket.AF_INET6 if ':' in ip else socket.AF_INET
-        # Echo the port the caller asked for. getaddrinfo's signature is
-        # getaddrinfo(host, port, family, type, proto, flags); urllib3 passes
-        # the real port (e.g. 443) as the second positional. Earlier this
-        # hard-coded port 0 into the sockaddr, so a *fresh* pinned connection
-        # tried to connect to port 0 and hung — the pin only "worked" when an
-        # earlier unpinned HEAD on the same session had warmed the connection
-        # pool (so getaddrinfo was never called for the GET, defeating the
-        # whole rebinding guard). Preserve the port so the pin is real.
-        # getaddrinfo's port arg is an int (connect), a service-name str, or
-        # None (resolve-only). urllib3 passes the real int port for a connect;
-        # echo it so the pinned socket targets e.g. 443 instead of 0 (the old
-        # bug). For the resolve-only (None) and service-name cases the sockaddr
-        # port is inconsequential, so fall back to 0 — exactly the prior
-        # always-pin behaviour, which the resolve-only path still relies on.
+        # The sockaddr must carry the port the caller connects to: getaddrinfo's
+        # port argument is an int for a connect (urllib3 passes e.g. 443), or a
+        # service-name str or None for a resolve-only lookup. An int is echoed;
+        # anything else falls back to 0, which a resolve-only caller ignores.
         port = args[0] if args else kwargs.get('port', 0)
         if not isinstance(port, int):
             port = 0

@@ -78,8 +78,9 @@ def validate_settings_path(user_path, *, allow_empty=True):
         canonical = os.path.realpath(stripped)
     except OSError as e:
         return False, f'could not resolve path: {e}'
-    # Symlink-escape check: accept canonical (follow-through) but reject
-    # the input itself being a distinct symlink target outside the tree.
+    # Refuse a path whose last part is itself a symlink that resolves
+    # elsewhere. There is no containment base here; a symlinked parent folder
+    # is fine, and the resolved path is what is returned.
     if os.path.normpath(stripped.rstrip('/')) != canonical.rstrip('/') and os.path.islink(stripped.rstrip('/') or '/'):
         return False, 'path is a symlink that resolves elsewhere'
     if canonical in _FORBIDDEN_ROOTS or canonical.rstrip('/') in _FORBIDDEN_ROOTS:
@@ -146,9 +147,9 @@ _MAX_ENTRIES = 10000
 
 def _evict_if_over_cap():
     """If we're above the cap, evict the oldest entries until we're back
-    under. OrderedDict insertion order === first_attempt order because we
-    only insert with `move_to_end(..., last=True)` on create, and don't
-    reorder existing entries.
+    under. OrderedDict insertion order is first_attempt order: a key is only
+    ever added at the end (an expired one is popped before it is re-added) and
+    existing entries are never moved.
     """
     while len(_login_attempts) > _MAX_ENTRIES:
         _login_attempts.popitem(last=False)
@@ -162,8 +163,8 @@ def rate_limit_login(ip):
     """
     Check if a login attempt from this IP should be rate limited.
 
-    Returns False (blocked) if there have been more than MAX_ATTEMPTS
-    failed login attempts from this IP within WINDOW_SECONDS.
+    Returns False (blocked) once MAX_ATTEMPTS failed attempts are counted
+    for this IP within WINDOW_SECONDS. True means the attempt is allowed.
 
     Args:
         ip: The client IP address
