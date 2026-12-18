@@ -10,9 +10,12 @@ uncaught script errors, failed requests and sideways overflow. It prints
 one JSON summary and stops the server with SIGKILL (a plain kill makes
 ROCm's exit handler abort and dump core).
 
-Nothing it does reaches the live install: the database, images, logs,
-settings, videos and controller images all live under the scratch copy,
-and PSN tokens are removed from the copy before the server starts.
+The database, images, logs, settings, videos and controller images all
+live under the scratch copy, and PSN tokens are removed from the copy
+before the server starts. The copied settings still name the real ROM
+and emulator folders, so the walker only opens pages: it presses nothing.
+The server listens on 127.0.0.1 only, and is stopped even when the
+walker itself is stopped with SIGTERM.
 
     python3 scripts/walk_pages.py /settings /login
     python3 scripts/walk_pages.py --src <worktree> --widths 1440,375 /
@@ -231,7 +234,7 @@ def main() -> int:
     prepare_db(db, args.fresh)
 
     env = {k: v for k, v in os.environ.items() if not k.startswith('RETRODB_')}
-    env.update(PORT=str(args.port), RETRODB_DB_PATH=str(db),
+    env.update(PORT=str(args.port), RETRODB_HOST='127.0.0.1', RETRODB_DB_PATH=str(db),
                RETRODB_IMAGE_PATH=str(args.scratch / 'images'),
                HSA_OVERRIDE_GFX_VERSION='10.3.0')
     password = secrets.token_urlsafe(18)
@@ -241,7 +244,15 @@ def main() -> int:
     log_path = args.scratch / 'server.log'
     with open(log_path, 'w') as log_file:
         server = subprocess.Popen([sys.executable, 'app.py'], cwd=srv, env=env,
-                                  stdout=log_file, stderr=subprocess.STDOUT)
+                                  stdout=log_file, stderr=subprocess.STDOUT,
+                                  start_new_session=True)
+
+    def stop_on_signal(signum, _frame):
+        raise SystemExit(f'walker stopped by signal {signum}')
+
+    # SIGTERM (a tool's timeout, say) would skip the finally below and
+    # leave the copy serving; turn it into an exit that runs the finally.
+    signal.signal(signal.SIGTERM, stop_on_signal)
     try:
         base = f'http://127.0.0.1:{args.port}'
         wait_healthy(base, server)
@@ -249,7 +260,7 @@ def main() -> int:
         results = walk(base, args.pages, widths, out,
                        None if args.anon else args.user, password, args.full_page)
     finally:
-        os.kill(server.pid, signal.SIGKILL)
+        os.killpg(server.pid, signal.SIGKILL)
         server.wait()
     summary = {
         'pages': results,

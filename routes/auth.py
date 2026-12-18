@@ -50,7 +50,8 @@ def mask_user_keys(settings):
 
 def _password_too_short(password):
     """The 422 answer for a password under MIN_PASSWORD_LENGTH, else None.
-    Every route that sets a password calls this one. The msgid names the
+    Every route in this file that sets a password calls this one; app.py's
+    first-run setup checks MIN_PASSWORD_LENGTH itself. The msgid names the
     length for translators; MIN_PASSWORD_LENGTH is the number that is checked."""
     if len(password) < MIN_PASSWORD_LENGTH:
         return error(_('Password must be at least 12 characters'), code=422, field='password')
@@ -343,9 +344,9 @@ def api_delete_user(user_id):
     if g.user['id'] == user_id:
         return error(_('Cannot delete your own account'), code=403)
 
-    # Can't delete the last admin. Checked here before anything is signed out
-    # or looked up, and again with the delete itself, by the same rule the
-    # update route uses.
+    # Can't delete the last admin. Checked here before the avatar is looked up
+    # or anyone is signed out, and again with the delete itself, by the same
+    # rule the update route uses.
     with get_db_with_context() as conn:
         if _is_last_active_admin(conn, user_id):
             return error(_('Cannot delete the last admin user'), code=403)

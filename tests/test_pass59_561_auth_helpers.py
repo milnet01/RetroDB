@@ -96,7 +96,9 @@ def test_password_rule_is_one_helper(auth_env):
 
 
 def test_every_password_route_applies_the_rule(auth_env):
-    app_module, _db, admin_id = auth_env
+    """The four routes in routes/auth.py that set a password; app.py's
+    first-run setup checks MIN_PASSWORD_LENGTH itself."""
+    app_module, db, admin_id = auth_env
     client, _ = _signed_in_client(app_module, admin_id)
     hdr = {'X-CSRF-Token': 'tok'}
     with client.session_transaction() as sess:
@@ -110,6 +112,13 @@ def test_every_password_route_applies_the_rule(auth_env):
         resp = client.post(url, json=body, headers=hdr)
         assert resp.status_code == 422, url
         assert resp.get_json()['field'] == 'password', url
+    # The forced change only answers an account flagged for one.
+    with sqlite3.connect(db) as conn:
+        conn.execute("UPDATE users SET force_password_change = 1 WHERE id = ?", (admin_id,))
+    resp = client.post('/api/profile/force-change-password',
+                       json={'new_password': short}, headers=hdr)
+    assert resp.status_code == 422
+    assert resp.get_json()['field'] == 'password'
 
 
 def test_last_active_admin_rule(auth_env):
