@@ -14,8 +14,8 @@ from flask import current_app, g, session, redirect, url_for, flash, request
 
 from services.database import query
 
-# Re-exported under the module so monkeypatch tests + the startup sweep can
-# stub the DB layer without reaching into services.database.
+# The names other modules import from here. The database helpers this file
+# imports (`query`) are not part of it.
 __all__ = (
     'hash_password', 'verify_password', 'needs_rehash',
     'count_stale_password_hashes',
@@ -54,9 +54,11 @@ ROLE_PERMISSIONS = {
     },
 }
 
-# Pass 44 — single source of truth for "what role values are accepted on
-# user create/update".  Hoisted so routes/auth.py and any future role UI
-# never re-list the keys; adding a role only touches ROLE_PERMISSIONS.
+# The role values user create/update accept, so routes/auth.py does not
+# re-list the keys. It says nothing about who may do what: a new role needs a
+# ROLE_PERMISSIONS entry, and admin_required, editor_required (admin or
+# editor only), the settings route's admin check and several templates name
+# roles themselves, so a new role passes none of those until each is edited.
 VALID_ROLES = tuple(ROLE_PERMISSIONS.keys())
 
 

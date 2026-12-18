@@ -151,11 +151,10 @@ def api_login():
     # under this session will be intercepted and rendered as the
     # force-change-password template regardless of next_url, so we don't
     # need a special branch here.
-    # Pass 33.8: return the freshly-minted CSRF token so a client that
-    # stashed a pre-login token (e.g. from the /login GET) can refresh it
-    # without relying on a subsequent GET round-trip. The token is set by
-    # app.py's load_user before_request hook once session.clear()
-    # has emptied the session.
+    # Return a CSRF token so a client that stashed a pre-login token (e.g.
+    # from the /login GET) can refresh it without a GET round-trip. This view
+    # must mint it itself: load_user (app.py) ran before the view and seeded
+    # the old session, which session.clear() has just emptied.
     from flask import session as _flask_session
     _ensure_csrf = _flask_session.get('_csrf_token')
     if not _ensure_csrf:
@@ -608,7 +607,7 @@ def api_change_password():
 
 @bp.route('/api/profile/force-change-password', methods=['POST'])
 def api_force_change_password():
-    """Change password when forced (first login with default password)"""
+    """Change password when forced (a new account, or after an admin reset)"""
     if not g.user:
         return error(_('Not logged in'), 401)
 
@@ -633,7 +632,7 @@ def api_force_change_password():
 
     # Pass 33.5 — same session-rotation contract as api_change_password.
     # force-change-password is the first place a user touches after a
-    # `changeme` or admin-reset login; rotating here means the original
+    # first sign-in or an admin-reset one; rotating here means the original
     # bootstrap cookie cannot be replayed after the password is set.
     session.clear()
     session['user_id'] = user_id

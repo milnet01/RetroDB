@@ -2,7 +2,9 @@
 # RETRODB - Emulators Blueprint
 # =============================================================================
 # CRUD on the `emulators` table and the `system_emulators` mapping.
-# Mirrors routes/controllers.py.  Admin-only mutations.
+# Mirrors routes/controllers.py.  Guards differ by route: the emulator and
+# system-mapping mutations are admin-only, a game's own emulator settings need
+# `edit`, and a system's emulator settings need `manage_settings`.
 # =============================================================================
 
 import logging
