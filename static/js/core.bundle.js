@@ -169,6 +169,24 @@ function t(msgid, params) {
 }
 
 /**
+ * Disable a button and show "⏳ label" while its action runs. Returns the
+ * function that enables it again and puts back the markup it had, so no
+ * handler retypes the button's icon and label.
+ * @param {HTMLElement} btn
+ * @param {string} busyLabel - Already translated, e.g. t('Saving...').
+ * @returns {function(): void}
+ */
+function setButtonBusy(btn, busyLabel) {
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml(busyLabel);
+    return () => {
+        btn.disabled = false;
+        btn.innerHTML = original;
+    };
+}
+
+/**
  * Translate a canonical multi-value field label for display. The stored /
  * submitted value stays canonical English — this only changes the visible label.
  * @param {string} value - Comma-separated canonical value (e.g. "Action, RPG").
