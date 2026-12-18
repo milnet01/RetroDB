@@ -585,12 +585,15 @@
     let folderBrowserInputId = null;
     let folderBrowserCurrentPath = null;
     let folderBrowserScope = null;
+    let folderBrowserEndpoint = null;
 
-    // POST to the listing for this opening of the browser. With no scope it
-    // stays inside the ROM folder. 'folder' or 'file' (admin pages) can go
-    // anywhere on the computer, and 'file' also lists files to pick.
+    // POST to the listing for this opening of the browser. An endpoint given
+    // to openFolderBrowser wins (first-run setup passes its own route, which
+    // needs no sign-in). Otherwise, with no scope it stays inside the ROM
+    // folder. 'folder' or 'file' (admin pages) can go anywhere on the
+    // computer, and 'file' also lists files to pick.
     function folderBrowserFetch(path) {
-        const url = folderBrowserScope ? '/api/settings/browse-paths' : '/api/rom-tools/browse-folders';
+        const url = folderBrowserEndpoint || (folderBrowserScope ? '/api/settings/browse-paths' : '/api/rom-tools/browse-folders');
         return fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -598,9 +601,10 @@
         });
     }
 
-    async function openFolderBrowser(inputId, basePath = null, scope = null) {
+    async function openFolderBrowser(inputId, basePath = null, scope = null, endpoint = null) {
         folderBrowserInputId = inputId;
         folderBrowserScope = scope;
+        folderBrowserEndpoint = endpoint;
         document.getElementById('folderBrowserTitle').textContent = scope === 'file'
             ? '📄 ' + {{ _('Choose a File')|tojson }}
             : '📁 ' + {{ _('Browse Folders')|tojson }};
@@ -615,8 +619,8 @@
         let startPath = inputEl ? inputEl.value : null;
         
         // Show loading
-        list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">Loading...</div>';
-        pathEl.textContent = 'Loading...';
+        list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' + {{ _('Loading...')|tojson }} + '</div>';
+        pathEl.textContent = {{ _('Loading...')|tojson }};
         modal.classList.add('active');
         if (window.ModalFocusTrap) {
             ModalFocusTrap.activate(modal.querySelector('.custom-modal-content') || modal,
@@ -632,10 +636,10 @@
                 folderBrowserCurrentPath = data.current_path;
                 renderFolderBrowser(data);
             } else {
-                list.innerHTML = `<div class="alert alert-error">❌ Error: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+                list.innerHTML = `<div class="alert alert-error">❌ ${ {{ _('Error:')|tojson }} } ${escapeHtml(data.error || {{ _('Unknown error')|tojson }})}</div>`;
             }
         } catch (e) {
-            list.innerHTML = `<div class="alert alert-error">❌ Error: ${escapeHtml(e.message || 'An error occurred')}</div>`;
+            list.innerHTML = `<div class="alert alert-error">❌ ${ {{ _('Error:')|tojson }} } ${escapeHtml(e.message || {{ _('An error occurred')|tojson }})}</div>`;
         }
     }
 
@@ -664,28 +668,28 @@
                 <button type="button" class="folder-item folder-parent" data-path="${escapeHtml(data.parent_path)}" data-on-click="navigateFolder" data-args="${actionArgs('$this.dataset.path')}">
                     <span class="folder-icon">📁</span>
                     <span class="folder-name">..</span>
-                    <span class="folder-info">Parent folder</span>
+                    <span class="folder-info">${ {{ _('Parent folder')|tojson }} }</span>
                 </button>
             `;
         }
         
         // Folders
         if (data.folders.length === 0 && !data.parent_path) {
-            html += '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">No subfolders found</div>';
+            html += '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">' + {{ _('No subfolders found')|tojson }} + '</div>';
         } else if (data.folders.length === 0) {
-            html += '<div style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">No subfolders</div>';
+            html += '<div style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">' + {{ _('No subfolders')|tojson }} + '</div>';
         }
         
         for (const folder of data.folders) {
             const info = [];
-            if (folder.file_count > 0) info.push(`${folder.file_count} files`);
-            if (folder.subfolder_count > 0) info.push(`${folder.subfolder_count} folders`);
+            if (folder.file_count > 0) info.push(folder.file_count === 1 ? {{ _('1 file')|tojson }} : {{ _('{count} files')|tojson }}.replace('{count}', folder.file_count));
+            if (folder.subfolder_count > 0) info.push(folder.subfolder_count === 1 ? {{ _('1 folder')|tojson }} : {{ _('{count} folders')|tojson }}.replace('{count}', folder.subfolder_count));
             
             html += `
                 <button type="button" class="folder-item" data-path="${escapeHtml(folder.path)}" data-on-click="navigateFolder" data-args="${actionArgs('$this.dataset.path')}">
                     <span class="folder-icon">📁</span>
                     <span class="folder-name">${escapeHtml(folder.name)}</span>
-                    <span class="folder-info">${info.join(', ') || 'Empty'}</span>
+                    <span class="folder-info">${info.join(', ') || {{ _('Empty')|tojson }}}</span>
                 </button>
             `;
         }
@@ -704,7 +708,7 @@
     
     async function navigateFolder(path) {
         const list = document.getElementById('folderBrowserList');
-        list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">Loading...</div>';
+        list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' + {{ _('Loading...')|tojson }} + '</div>';
         
         try {
             const response = await folderBrowserFetch(path);
@@ -713,10 +717,10 @@
             if (data.success) {
                 renderFolderBrowser(data);
             } else {
-                list.innerHTML = `<div class="alert alert-error">❌ Error: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+                list.innerHTML = `<div class="alert alert-error">❌ ${ {{ _('Error:')|tojson }} } ${escapeHtml(data.error || {{ _('Unknown error')|tojson }})}</div>`;
             }
         } catch (e) {
-            list.innerHTML = `<div class="alert alert-error">❌ Error: ${escapeHtml(e.message || 'An error occurred')}</div>`;
+            list.innerHTML = `<div class="alert alert-error">❌ ${ {{ _('Error:')|tojson }} } ${escapeHtml(e.message || {{ _('An error occurred')|tojson }})}</div>`;
         }
     }
 

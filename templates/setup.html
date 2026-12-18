@@ -4,6 +4,7 @@
 {% block title %}{{ _('Setup Wizard') }} - RetroDB{% endblock %}
 
 {% block content %}
+{% from "_macros/api_links.html" import IGDB_CREDENTIALS_URL, SCREENSCRAPER_DEV_ACCESS_URL %}
 <div class="page-box">
 <div style="max-width: 680px; margin: 40px auto; padding: 0 var(--spacing-lg);">
 
@@ -93,7 +94,7 @@ SOFTWARE.</pre>
                 </div>
 
                 <div style="margin-top: var(--spacing-xl); text-align: right;">
-                    <button type="button" class="btn btn-primary" id="getStartedBtn" data-on-click="showTab" data-args='["admin"]' disabled>{{ _('Get Started') }} &rarr;</button>
+                    <button type="button" class="btn btn-primary" id="getStartedBtn" data-on-click="stepBy" data-args='[1]' disabled>{{ _('Get Started') }} &rarr;</button>
                 </div>
             </div>
         </div>
@@ -127,8 +128,8 @@ SOFTWARE.</pre>
                     </small>
                 </div>
                 <div class="setup-nav">
-                    <button type="button" class="btn btn-secondary" data-on-click="showTab" data-args='["welcome"]'>&larr; {{ _('Back') }}</button>
-                    <button type="button" class="btn btn-primary" data-on-click="showTab" data-args='["library"]'>{{ _('Next') }} &rarr;</button>
+                    <button type="button" class="btn btn-secondary" data-on-click="stepBy" data-args='[-1]'>&larr; {{ _('Back') }}</button>
+                    <button type="button" class="btn btn-primary" data-on-click="stepBy" data-args='[1]'>{{ _('Next') }} &rarr;</button>
                 </div>
             </div>
         </div>
@@ -144,7 +145,7 @@ SOFTWARE.</pre>
                     <label for="rom_path">{{ _('ROM Library Path') }}</label>
                     <div class="setup-path-row">
                         <input type="text" id="rom_path" class="form-input" placeholder="{% if platform_name == 'Windows' %}C:\Games\ROMS{% elif platform_name == 'macOS' %}/Users/user/ROMS{% else %}/home/user/ROMS{% endif %}">
-                        <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="setupBrowseFolder" data-args='["rom_path"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
+                        <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="openFolderBrowser" data-args='["rom_path", null, null, "/api/setup/browse-folders"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
                     </div>
                     <small style="color: var(--text-muted); display: block; margin-top: 4px;">
                         {% if config.ROM_PATH %}{{ _('Current: %(path)s', path=config.ROM_PATH) }}{% else %}
@@ -152,8 +153,8 @@ SOFTWARE.</pre>
                     </small>
                 </div>
                 <div class="setup-nav">
-                    <button type="button" class="btn btn-secondary" data-on-click="showTab" data-args='["admin"]'>&larr; {{ _('Back') }}</button>
-                    <button type="button" class="btn btn-primary" data-on-click="showTab" data-args='["esde"]'>{{ _('Next') }} &rarr;</button>
+                    <button type="button" class="btn btn-secondary" data-on-click="stepBy" data-args='[-1]'>&larr; {{ _('Back') }}</button>
+                    <button type="button" class="btn btn-primary" data-on-click="stepBy" data-args='[1]'>{{ _('Next') }} &rarr;</button>
                 </div>
             </div>
         </div>
@@ -182,14 +183,14 @@ SOFTWARE.</pre>
                         <label for="esde_gamelists">{{ _('ES-DE Gamelists Path') }}</label>
                         <div class="setup-path-row">
                             <input type="text" id="esde_gamelists" class="form-input" placeholder="{% if platform_name == 'Windows' %}C:\Users\&lt;user&gt;\ES-DE\gamelists{% elif platform_name == 'macOS' %}/Users/user/.emulationstation/gamelists{% else %}/home/user/.emulationstation/gamelists{% endif %}">
-                            <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="setupBrowseFolder" data-args='["esde_gamelists"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
+                            <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="openFolderBrowser" data-args='["esde_gamelists", null, null, "/api/setup/browse-folders"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="esde_media">{{ _('ES-DE Downloaded Media Path') }}</label>
                         <div class="setup-path-row">
                             <input type="text" id="esde_media" class="form-input" placeholder="{% if platform_name == 'Windows' %}C:\Users\&lt;user&gt;\ES-DE\downloaded_media{% elif platform_name == 'macOS' %}/Users/user/.emulationstation/downloaded_media{% else %}/home/user/.emulationstation/downloaded_media{% endif %}">
-                            <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="setupBrowseFolder" data-args='["esde_media"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
+                            <button type="button" class="btn btn-secondary setup-browse-btn" data-on-click="openFolderBrowser" data-args='["esde_media", null, null, "/api/setup/browse-folders"]' title="{{ _('Browse folders') }}">{{ _('Browse') }}</button>
                         </div>
                     </div>
                 </div>
@@ -198,8 +199,8 @@ SOFTWARE.</pre>
                 </div>
 
                 <div class="setup-nav">
-                    <button type="button" class="btn btn-secondary" data-on-click="showTab" data-args='["library"]'>&larr; {{ _('Back') }}</button>
-                    <button type="button" class="btn btn-primary" data-on-click="showTab" data-args='["apikeys"]'>{{ _('Next') }} &rarr;</button>
+                    <button type="button" class="btn btn-secondary" data-on-click="stepBy" data-args='[-1]'>&larr; {{ _('Back') }}</button>
+                    <button type="button" class="btn btn-primary" data-on-click="stepBy" data-args='[1]'>{{ _('Next') }} &rarr;</button>
                 </div>
             </div>
         </div>
@@ -227,7 +228,7 @@ SOFTWARE.</pre>
                 <details class="api-section">
                     <summary>IGDB (Twitch)</summary>
                     <div class="form-group">
-                        <label for="igdb_client_id">{{ _('Client ID') }} <a href="https://dev.twitch.tv/console" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem;">(Twitch Dev Console)</a></label>
+                        <label for="igdb_client_id">{{ _('Client ID') }} <a href="{{ IGDB_CREDENTIALS_URL }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem;">({{ _('Get keys') }})</a></label>
                         <input type="text" id="igdb_client_id" class="form-input" placeholder="{{ _('Twitch Client ID') }}">
                     </div>
                     <div class="form-group">
@@ -264,7 +265,7 @@ SOFTWARE.</pre>
                         <input type="password" id="ss_password" class="form-input" placeholder="{{ _('ScreenScraper password') }}">
                     </div>
                     <div class="form-group">
-                        <label for="ss_devid">{{ _('Developer ID') }} <a href="https://www.screenscraper.fr/forumsujets.php?fression=0&numpage=0&num_dossier=60" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem;">({{ _('Request dev access') }})</a></label>
+                        <label for="ss_devid">{{ _('Developer ID') }} <a href="{{ SCREENSCRAPER_DEV_ACCESS_URL }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem;">({{ _('Request dev access') }})</a></label>
                         <input type="text" id="ss_devid" class="form-input" placeholder="{{ _('Dev username from developer area') }}">
                     </div>
                     <div class="form-group">
@@ -286,8 +287,8 @@ SOFTWARE.</pre>
                 </details>
 
                 <div class="setup-nav">
-                    <button type="button" class="btn btn-secondary" data-on-click="showTab" data-args='["esde"]'>&larr; {{ _('Back') }}</button>
-                    <button type="button" class="btn btn-primary" data-on-click="showTab" data-args='["complete"]'>{{ _('Next') }} &rarr;</button>
+                    <button type="button" class="btn btn-secondary" data-on-click="stepBy" data-args='[-1]'>&larr; {{ _('Back') }}</button>
+                    <button type="button" class="btn btn-primary" data-on-click="stepBy" data-args='[1]'>{{ _('Next') }} &rarr;</button>
                 </div>
             </div>
         </div>
@@ -302,7 +303,7 @@ SOFTWARE.</pre>
                 <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: var(--spacing-xl);">{{ _('You can change any of these settings later via the Settings page.') }}</p>
                 <button type="button" class="btn btn-primary" id="finishBtn" data-on-click="finishSetup" style="font-size: 1.1rem; padding: var(--spacing-md) var(--spacing-xl);">{{ _('Complete Setup') }}</button>
                 <div style="margin-top: var(--spacing-lg);">
-                    <button type="button" class="btn btn-secondary" data-on-click="showTab" data-args='["apikeys"]'>&larr; {{ _('Back') }}</button>
+                    <button type="button" class="btn btn-secondary" data-on-click="stepBy" data-args='[-1]'>&larr; {{ _('Back') }}</button>
                 </div>
             </div>
         </div>
@@ -314,7 +315,14 @@ SOFTWARE.</pre>
 
 {% block scripts %}
 <script nonce="{{ csp_nonce }}">
-const tabs = ['welcome', 'admin', 'library', 'esde', 'apikeys', 'complete'];
+// The step order is the setup_steps list at the top of the page; Back and
+// Next buttons move by one step (stepBy), so no other list holds the order.
+const tabs = Array.from(document.querySelectorAll('.setup-tab')).map(t => t.dataset.tab);
+let currentStep = 0;
+
+function stepBy(delta) {
+    showTab(tabs[currentStep + delta]);
+}
 
 function updateGetStartedBtn() {
     const btn = document.getElementById('getStartedBtn');
@@ -326,6 +334,7 @@ function showTab(name) {
     // Steps before this one show a tick; the current one is marked for
     // screen readers (PASS-53-8).
     const current = tabs.indexOf(name);
+    currentStep = current;
     document.querySelectorAll('.setup-tab').forEach(t => {
         const i = tabs.indexOf(t.dataset.tab);
         t.classList.toggle('active', i === current);
@@ -344,123 +353,6 @@ function toggleEsdeFields() {
     document.getElementById('esdeFields').style.display = skip ? 'none' : '';
     document.getElementById('esdeSkipNote').style.display = skip ? 'block' : 'none';
 }
-
-// ==========================================================================
-// Setup Folder Browser
-// ==========================================================================
-let setupBrowserInputId = null;
-
-async function setupBrowseFolder(inputId) {
-    setupBrowserInputId = inputId;
-
-    const modal = document.getElementById('folderBrowserModal');
-    const list = document.getElementById('folderBrowserList');
-    const pathEl = document.getElementById('folderBrowserPath');
-
-    const inputEl = document.getElementById(inputId);
-    let startPath = inputEl ? inputEl.value : '';
-
-    list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' + {{ _('Loading...')|tojson }} + '</div>';
-    pathEl.textContent = {{ _('Loading...')|tojson }};
-    modal.classList.add('active');
-    // Tab stays inside the picker and Escape closes it, as base.html's
-    // openFolderBrowser does (PASS-59-384).
-    if (window.ModalFocusTrap) {
-        ModalFocusTrap.activate(modal.querySelector('.custom-modal-content') || modal,
-                                document.activeElement,
-                                { onEscape: () => closeFolderBrowser() });
-    }
-
-    try {
-        const response = await fetch('/api/setup/browse-folders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ path: startPath || null })
-        });
-        const data = await response.json();
-
-        if (data.success) {
-            folderBrowserCurrentPath = data.current_path;
-            folderBrowserInputId = inputId;
-            renderSetupFolderBrowser(data);
-        } else {
-            list.innerHTML = '<div style="padding: 1rem; color: var(--neon-red);">' + {{ _('Error:')|tojson }} + ' ' + escapeHtml(data.error || {{ _('Unknown error')|tojson }}) + '</div>';
-        }
-    } catch (e) {
-        list.innerHTML = '<div style="padding: 1rem; color: var(--neon-red);">' + {{ _('Error:')|tojson }} + ' ' + escapeHtml(e.message || {{ _('An error occurred')|tojson }}) + '</div>';
-    }
-}
-
-function renderSetupFolderBrowser(data) {
-    const list = document.getElementById('folderBrowserList');
-    const pathEl = document.getElementById('folderBrowserPath');
-
-    pathEl.textContent = data.current_path;
-    folderBrowserCurrentPath = data.current_path;
-
-    let html = '';
-
-    // Windows' other drives, as the shared browser in base.html lists them.
-    for (const drive of data.drives || []) {
-        html += '<button type="button" class="folder-item folder-parent" data-path="' + escapeHtml(drive) + '" data-on-click="navigateSetupFolder" data-args="' + actionArgs('$this.dataset.path') + '">' +
-                '<span class="folder-icon">\u{1F4BD}</span>' +
-                '<span class="folder-name">' + escapeHtml(drive) + '</span>' +
-                '</button>';
-    }
-
-    if (data.parent_path) {
-        html += '<button type="button" class="folder-item folder-parent" data-path="' + escapeHtml(data.parent_path) + '" data-on-click="navigateSetupFolder" data-args="' + actionArgs('$this.dataset.path') + '">' +
-                '<span class="folder-icon">\u{1F4C1}</span>' +
-                '<span class="folder-name">..</span>' +
-                '<span class="folder-info">' + {{ _('Parent folder')|tojson }} + '</span>' +
-                '</button>';
-    }
-
-    if (data.folders.length === 0 && !data.parent_path) {
-        html += '<div style="padding: 1.5rem; text-align: center; color: var(--text-muted);">' + {{ _('No subfolders found')|tojson }} + '</div>';
-    } else if (data.folders.length === 0) {
-        html += '<div style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">' + {{ _('No subfolders')|tojson }} + '</div>';
-    }
-
-    for (const folder of data.folders) {
-        const info = [];
-        if (folder.file_count > 0) info.push(folder.file_count === 1 ? {{ _('1 file')|tojson }} : {{ _('{count} files')|tojson }}.replace('{count}', folder.file_count));
-        if (folder.subfolder_count > 0) info.push(folder.subfolder_count === 1 ? {{ _('1 folder')|tojson }} : {{ _('{count} folders')|tojson }}.replace('{count}', folder.subfolder_count));
-
-        html += '<button type="button" class="folder-item" data-path="' + escapeHtml(folder.path) + '" data-on-click="navigateSetupFolder" data-args="' + actionArgs('$this.dataset.path') + '">' +
-                '<span class="folder-icon">\u{1F4C1}</span>' +
-                '<span class="folder-name">' + escapeHtml(folder.name) + '</span>' +
-                '<span class="folder-info">' + (info.join(', ') || {{ _('Empty')|tojson }}) + '</span>' +
-                '</button>';
-    }
-
-    list.innerHTML = html;
-}
-
-async function navigateSetupFolder(path) {
-    const list = document.getElementById('folderBrowserList');
-    list.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-muted);">' + {{ _('Loading...')|tojson }} + '</div>';
-
-    try {
-        const response = await fetch('/api/setup/browse-folders', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ path: path })
-        });
-        const data = await response.json();
-
-        if (data.success) {
-            renderSetupFolderBrowser(data);
-        } else {
-            list.innerHTML = '<div style="padding: 1rem; color: var(--neon-red);">' + {{ _('Error:')|tojson }} + ' ' + escapeHtml(data.error || {{ _('Unknown error')|tojson }}) + '</div>';
-        }
-    } catch (e) {
-        list.innerHTML = '<div style="padding: 1rem; color: var(--neon-red);">' + {{ _('Error:')|tojson }} + ' ' + escapeHtml(e.message || {{ _('An error occurred')|tojson }}) + '</div>';
-    }
-}
-
-// Override navigateFolder during setup so the modal's ".." clicks use the setup endpoint
-window.navigateFolder = navigateSetupFolder;
 
 function finishSetup() {
     const errorBanner = document.getElementById('error-banner');

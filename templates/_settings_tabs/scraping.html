@@ -1,3 +1,4 @@
+{% from "_macros/api_links.html" import IGDB_CREDENTIALS_URL, SCREENSCRAPER_DEV_ACCESS_URL %}
 {% from "_macros/browse_button.html" import browse_button with context %}
 {% from "_macros/sticky_subnav.html" import tab_subnav, subnav_link %}
 <div class="settings-tab-panel" id="tab-scraping" role="tabpanel" aria-label="{{ _('Scraping settings') }}">
@@ -238,7 +239,7 @@
             <div class="api-key-item">
                 <div class="api-key-header">
                     <span class="api-key-name">🌐 {{ _('IGDB / Twitch Client ID') }}</span>
-                    <a href="https://api-docs.igdb.com/#getting-started" target="_blank" rel="noopener noreferrer" class="api-key-link">{{ _('Get Credentials →') }}</a>
+                    <a href="{{ IGDB_CREDENTIALS_URL }}" target="_blank" rel="noopener noreferrer" class="api-key-link">{{ _('Get Credentials →') }}</a>
                 </div>
                 <input type="text" id="apikey-igdb-client-id" class="api-key-input" 
                        value="{{ scraper_settings.api_keys.igdb_client_id }}" 
@@ -301,7 +302,7 @@
             <div class="api-key-item">
                 <div class="api-key-header">
                     <span class="api-key-name">🖥️ {{ _('ScreenScraper Developer ID') }}</span>
-                    <a href="https://www.screenscraper.fr/forumsujets.php?frub=12" target="_blank" rel="noopener noreferrer" class="api-key-link">{{ _('Request Dev Access →') }}</a>
+                    <a href="{{ SCREENSCRAPER_DEV_ACCESS_URL }}" target="_blank" rel="noopener noreferrer" class="api-key-link">{{ _('Request Dev Access →') }}</a>
                 </div>
                 <input type="text" id="apikey-screenscraper-devid" class="api-key-input" 
                        value="{{ scraper_settings.api_keys.screenscraper_devid }}" 

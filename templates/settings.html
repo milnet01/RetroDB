@@ -1123,7 +1123,8 @@ function saveUser() {
         }
     } else {
         data.password = document.getElementById('userFirstPassword').value;
-        if (data.password.trim().length < 12) {
+        // Not trimmed: the server counts the password as typed.
+        if (data.password.length < 12) {
             showNotification({{ _('Password must be at least 12 characters')|tojson }}, 'error');
             return;
         }
