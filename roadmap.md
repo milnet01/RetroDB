@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=757 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=759 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11371,6 +11371,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The Afrikaans screens may call a game controller a "manager".
   Kind: fix.
   Source: translator lane, Batch 56 changelog, 2026-12-17.
+
+- 📋 [PASS-59-758] **Security header names two features Chrome no longer knows (fix, LOW)**
+  Headless Chrome logs on every page: Permissions-Policy header: Unrecognized feature 'browsing-topics' and 'interest-cohort'. Drop the two or keep only what current browsers read. scripts/walk_pages.py hides this line (IGNORED_CONSOLE); remove that entry once fixed.
+  **Layman:** The browser console shows two warnings on every page; harmless but noisy.
+  Kind: fix.
+  Source: Batch 57 session, 2026-12-18.
+
+- 📋 [PASS-59-759] **Lock rebuild depends on which Python uv finds (fix, LOW)**
+  On this machine uv picks its own Python 3.15 by default, so the documented uv pip compile command drops every python < 3.15 package (onnxruntime) from requirements.lock. Rebuilt with UV_PYTHON=/usr/bin/python3.13 on 2026-12-18. Pin the Python in the documented command (CLAUDE.md, DEPENDENCY_POLICY.md, ci_local.sh) so every run resolves the same way.
+  **Layman:** Rebuilding the install list on a different computer could quietly leave out the image upscaler.
+  Kind: fix.
+  Source: Batch 57 session, 2026-12-18.
 
 ## 4.0.x — Fixes and new features for the web version
 
