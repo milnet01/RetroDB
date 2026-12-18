@@ -448,7 +448,7 @@ the colours are not darkened later.
 
 ## 10. Adding a new theme
 
-Seven mechanical steps. Most live in well-known files; the icon step (6) is
+Eight mechanical steps. Most live in well-known files; the icon step (6) is
 the one most easily missed.
 
 1. **Add CSS variable overrides.** New block in
@@ -495,7 +495,11 @@ the one most easily missed.
    membership matters:** `toast-controller.js` *is* in `core.bundle.js`, so
    you must run `python3 build_js.py` after editing.
 
-7. **Add the picker UI.** New `.theme-option` card in
+7. **Allow the token on the server.** Add `'newtheme'` to `_ALLOWED_THEMES`
+   in `services/settings_validators.py`; without it the theme cannot be saved
+   as a setting or as a person's own choice.
+
+8. **Add the picker UI.** New `.theme-option` card in
    `templates/_settings_tabs/account.html`, in the Theme and Language card
    (the `themeSelector` `<div>`; insert the new card alongside the existing
    ones):

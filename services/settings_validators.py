@@ -16,11 +16,14 @@
 
 import os
 
+from services.game_utils import RATING_SYSTEM_KEYS
 from services.security import validate_settings_path
 
 import settings_manager
 
 # Enum sets derived from existing UI / settings_manager defaults.
+# A new theme must be added here too (docs/specs/themes.md §10), or the server
+# refuses to save it as the chosen theme.
 _ALLOWED_THEMES = {
     'cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite',
     'arcade', 'pocketlcd', 'sunset', 'vector', 'pacman', 'castlevania',
@@ -33,14 +36,11 @@ _ALLOWED_THEMES = {
 ALLOWED_THEMES = frozenset(_ALLOWED_THEMES)
 # PASS-59-181 — the museum views a person can pick; the first is the default.
 MUSEUM_VIEWS = ('hall', 'gallery', 'encyclopedia')
-_ALLOWED_RATING_SYSTEMS = {
-    'esrb', 'pegi', 'cero', 'usk', 'acb', 'fpb', 'grac', 'classind', 'china',
-}
+_ALLOWED_RATING_SYSTEMS = set(RATING_SYSTEM_KEYS)
 _ALLOWED_BOXART_MODES = {'2d', '3d'}
 _ALLOWED_ARTICLE_PLACEMENTS = {'beginning', 'end'}
-# 'system' is retired (log_manager.py) and Settings no longer sends it; it
-# stays allowed so a settings.json that still holds it saves and loads.
-_ALLOWED_LOG_CATEGORIES = {'scraping', 'rom_tools', 'rom_reports', 'image_resize', 'system'}
+# Built from the logging defaults, so a category added there can be saved.
+_ALLOWED_LOG_CATEGORIES = set(settings_manager.DEFAULT_SETTINGS['logging'])
 _ALLOWED_LOG_LEVELS = {'info', 'warning', 'error'}
 _ALLOWED_NAMING_SYSTEM_TYPES = {'console', 'handheld', 'computer', 'engine'}
 _ALLOWED_NAMING_TAGS = {
@@ -162,6 +162,8 @@ def _logging_validator(value):
         return False, 'must be an object of categories', None
     cleaned = {}
     for category, levels in value.items():
+        if category in settings_manager.RETIRED_LOG_CATEGORIES:
+            continue  # an old settings.json may still send it; nothing logs to it
         if category not in _ALLOWED_LOG_CATEGORIES:
             return False, f'unknown log category: {category}', None
         if not isinstance(levels, dict):
@@ -234,7 +236,8 @@ def _launch_required_permission_validator(value):
     return False, f'must be a known permission ({sorted(all_perms)})', None
 
 
-# Mapping from settings-key → (key, value) -> (ok, reason, cleaned).
+# Mapping from settings-key → validator. Each validator takes only the value
+# and returns (ok, reason, cleaned).
 # Every persisted key must appear here; unknown keys are rejected by callers.
 _VALIDATORS = {
     'setup_completed': _bool_validator,
@@ -276,10 +279,11 @@ _VALIDATORS = {
 
 
 def known_keys():
-    """Return the set of valid settings keys."""
-    # Cross-check at import time: every DEFAULT_SETTINGS key must have a
-    # validator, so we don't silently persist a value that downstream code
-    # depends on having a particular shape.
+    """Return the set of valid settings keys.
+
+    It only returns the keys. The check that every DEFAULT_SETTINGS key has a
+    validator is at the bottom of this file, and runs on import.
+    """
     return set(_VALIDATORS.keys())
 
 

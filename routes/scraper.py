@@ -37,6 +37,7 @@ from services.scraper_settings_validators import (
 from scraper.scraper_manager import (
     invalidate_scraper_settings_cache,
     load_scraper_settings,
+    rawg_key_from,
 )
 
 # Create blueprint
@@ -474,7 +475,7 @@ def _check_igdb(api_keys, timeout):
 def _check_rawg(api_keys, timeout):
     """RAWG.io: one games request; a good reply has a "results" array."""
     scraper = 'rawg'
-    rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '')
+    rawg_key = rawg_key_from(api_keys)
     if not rawg_key:
         return jsonify({'online': False, 'scraper': scraper, 'reason': 'No API key'})
     try:
@@ -810,7 +811,7 @@ def _allowance_igdb(api_keys):
 
 
 def _allowance_rawg(api_keys):
-    rawg_key = api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '') or getattr(config, 'RAWG_API_KEY', '')
+    rawg_key = rawg_key_from(api_keys) or getattr(config, 'RAWG_API_KEY', '')
     if not rawg_key:
         return error(_('No RAWG API key configured'), 400)
 

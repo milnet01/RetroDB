@@ -263,6 +263,7 @@ from services.i18n import locale_display_name
 app.jinja_env.globals['available_locales'] = available_locales
 app.jinja_env.globals['selectable_locales'] = selectable_locales
 app.jinja_env.globals['locale_display_name'] = locale_display_name
+from scraper.scraper_manager import rawg_key_from
 # Account > "Languages I can read" lists these (scraper/ss_regions.py).
 from scraper.ss_regions import LANGUAGE_REGIONS
 app.jinja_env.globals['reading_language_codes'] = tuple(LANGUAGE_REGIONS)
@@ -1330,7 +1331,7 @@ def get_api_status():
     ss_pass = api_keys.get('screenscraper_password') or getattr(config, 'SCREENSCRAPER_PASSWORD', '')
     status['screenscraper'] = bool(ss_user and ss_pass and enabled.get('screenscraper', True))
 
-    rawg_key = api_keys.get('rawg') or api_keys.get('rawg_api_key') or getattr(config, 'RAWG_API_KEY', '')
+    rawg_key = rawg_key_from(api_keys) or getattr(config, 'RAWG_API_KEY', '')
     status['rawg'] = bool(rawg_key and enabled.get('rawg', True))
 
     moby_key = api_keys.get('mobygames_apikey', '')

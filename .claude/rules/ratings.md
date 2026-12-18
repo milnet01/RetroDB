@@ -21,7 +21,8 @@ so Western boards win as the source. No Western scraper supplies a China rating
 `_macros/rating_options.html`, which also holds the label table) + a migration +
 both edit modals (`_modals/edit_modal.html` `edit_*`,
 `_modals/game_edit_modal.html` `gem*`) + settings dropdown + compare table + the scraper /
-AI-fill / save paths + JS rating maps + `settings_validators._ALLOWED_RATING_SYSTEMS`.
+AI-fill / save paths + JS rating maps. `settings_validators._ALLOWED_RATING_SYSTEMS` is built
+from `RATING_SYSTEM_KEYS`, so it needs no edit.
 
 Rating images live in `static/images/ratings/{SYSTEM}/`. `RATING_IMAGE_MAP` in
 `game_utils.py` maps `(system, value)` → path. JS helpers expose

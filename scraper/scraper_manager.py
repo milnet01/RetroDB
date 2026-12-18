@@ -82,6 +82,13 @@ MIN_MATCH_SCORE = 200
 # in templates/settings.html and templates/game_detail.html's fallback repeat it.
 DEFAULT_SCRAPER_PRIORITY = ['screenscraper', 'esde', 'tgdb', 'igdb', 'rawg', 'mobygames']
 
+def rawg_key_from(api_keys):
+    """The RAWG key from saved API keys: `rawg` first, then `rawg_api_key`,
+    the name an older settings file or config used. Callers add the
+    config.RAWG_API_KEY fallback themselves where they want it."""
+    return api_keys.get('rawg', '') or api_keys.get('rawg_api_key', '')
+
+
 _settings_cache = None
 _settings_cache_time = 0
 _SETTINGS_CACHE_TTL = 30  # seconds

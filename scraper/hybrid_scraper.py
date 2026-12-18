@@ -63,7 +63,7 @@ from scraper.metadata_normalizer import (
     normalize_esrb_rating,
 )
 from scraper.match_scorer import MIN_TITLE_SCORE, calculate_title_match_score, canonical_title, result_names
-from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
+from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY, rawg_key_from
 from scraper.ss_regions import own_region as game_own_region
 from scraper.scrape_rawg import platform_id as rawg_platform_id
 from scraper.scrape_mobygames import platform_id as moby_platform_id
@@ -1099,7 +1099,7 @@ def _fetch_igdb(lookup):
 
 def _fetch_rawg(lookup):
     keys = lookup['api_keys']
-    if not (keys.get('rawg_api_key', '') or keys.get('rawg', '')):
+    if not rawg_key_from(keys):
         logger.info("RAWG fallback skipped: missing API key")
         return None
     from scraper.scrape_rawg import search_games as search_rawg, get_game_details as fetch_rawg

@@ -25,6 +25,8 @@ _ALLOWED_TITLE_QUALITIES = {'exact', 'close', 'partial', 'any'}
 # fields are rejected. Values are validated as either string secrets or short
 # identifier strings. The masked-sentinel pass-through happens upstream of this
 # validator (routes/scraper.py:_apply_masked_sentinels).
+# A field that holds a secret must also go in routes/scraper.py
+# SECRET_API_KEY_FIELDS, or GET sends it back to the browser unmasked.
 _ALLOWED_API_KEY_FIELDS = {
     'tgdb', 'tgdb_public',
     'igdb_client_id', 'igdb_client_secret',

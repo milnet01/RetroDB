@@ -143,14 +143,15 @@ DEFAULT_SETTINGS = {
             'info': True,
             'warning': True,
             'error': True
-        },
-        'system': {
-            'info': False,
-            'warning': True,
-            'error': True
         }
     }
 }
+
+# Log categories that were once persisted under "logging" and have no logger
+# now (log_manager.LOGGER_CATEGORIES). load_settings() drops them, and the
+# validator accepts and discards them, so an old settings.json still loads
+# and saves.
+RETIRED_LOG_CATEGORIES = frozenset({'system'})
 
 # Keys that were once persisted here and are no longer part of the settings
 # surface.  An existing settings.json still holds them, so load_settings()
@@ -233,6 +234,10 @@ def load_settings():
                     # degrades quietly instead of carrying dead keys forward.
                     saved = {k: v for k, v in saved.items()
                              if k not in _RETIRED_SETTINGS}
+                    if isinstance(saved.get('logging'), dict):
+                        saved['logging'] = {
+                            k: v for k, v in saved['logging'].items()
+                            if k not in RETIRED_LOG_CATEGORIES}
                     # Deep merge saved settings with defaults (saved takes precedence)
                     settings = _deep_merge(settings, saved)
                     logger.debug("Loaded user settings from settings.json")
