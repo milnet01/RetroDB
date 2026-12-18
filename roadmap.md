@@ -8300,9 +8300,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-523] **Hand-kept settings lists name each other or share one source (readability, MEDIUM).**
+- ✅ [PASS-59-523] **Hand-kept settings lists name each other or share one source (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L01-F06, L01-F16, L04-F01, L04-F02, L04-F04, L04-F11,
     L04-F12, L04-F13
   - **Files**: services/settings_validators.py,
@@ -8312,6 +8312,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): the retired 'system' log
+  category is removed (user's decision 2026-12-18; a saved file holding
+  it still loads and drops it); one rawg_key_from helper; allowed
+  themes, rating boards and log categories point at or are built from
+  one source; true comments. All eight findings fixed.
   **Layman:** Adding a theme, secret key field, rating board or log category no longer fails to save or leaks to the browser.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8906,34 +8911,43 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-560] **Comments on roles, sign-in tokens and launch permissions match the code (readability, MEDIUM).**
+- ✅ [PASS-59-560] **Comments on roles, sign-in tokens and launch permissions match the code (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-F05, L08-F06, L08-F19, L08-F23, L08-F24, L08-F27
   - **Files**: routes/auth.py, services/auth.py, routes/launch.py,
     routes/emulators.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): comments on roles, CSRF at
+  login, launch and emulator guards match the code. L08-F24 was already
+  fixed (both launch routes call _launch_denied).
   **Layman:** Fixes comments that claim things the code does not do, so nobody deletes needed lines.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-561] **Sign-in session, password rule and last-admin rule each live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-561] **Sign-in session, password rule and last-admin rule each live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-F07, L08-F08, L08-F09, L08-F16, L08-F30
   - **Files**: routes/auth.py, services/security.py, app.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): one _start_session for
+  login and both password changes; MIN_PASSWORD_LENGTH and
+  _password_too_short for every password route in routes/auth.py (setup
+  uses the constant); one last-admin rule for delete; user delete also
+  clears leftover avatar files; rate-limit keys named key. All five
+  findings fixed.
   **Layman:** Three copies of the session reset and several of the password rule have drifted apart.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-562] **Settings and launch routes have true comments and one backup-folder helper (readability, MEDIUM).**
+- ✅ [PASS-59-562] **Settings and launch routes have true comments and one backup-folder helper (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-F11, L08-F12, L08-F17, L08-F18, L08-F21, L08-F22,
     L08-F25, L08-F26
   - **Files**: routes/settings.py, routes/systems.py,
@@ -8941,18 +8955,25 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): one backups_dir() in
+  services/database.py for settings and the updater; format_size
+  imported, not copied; restore, route and import comments true. All
+  eight findings fixed.
   **Layman:** Comments about restore, routes and imports describe code that is gone.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-563] **Security helper comments name what the code really checks (readability, MEDIUM).**
+- ✅ [PASS-59-563] **Security helper comments name what the code really checks (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L08-F13, L08-F14, L08-F15, L08-F28, L08-F29, L08-F31
   - **Files**: services/security.py, services/ssrf.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): path-check, login-limiter
+  and outbound-URL comments name what the code checks. All six findings
+  fixed.
   **Layman:** Comments in the path check, login limiter and outbound-URL check describe lists and calls that do not exist.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8992,14 +9013,17 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-566] **Settings page has no dead code and no misleading banners (readability, MEDIUM).**
+- ✅ [PASS-59-566] **Settings page has no dead code and no misleading banners (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L28-F03, L28-F20, L28-F21, L28-F22, L28-F23, L28-F24
   - **Files**: templates/settings.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 57 (2026-12-18, 1d384b00): the dead settings
+  scroll-highlight and unused scraper-toggle, status and confirm-modal
+  CSS removed; banners and comments true. All six findings fixed.
   **Layman:** Removes an unused scroll-highlight block, unused CSS and wrong comments.
   Kind: refactor.
   Source: review 2026-12-07.
