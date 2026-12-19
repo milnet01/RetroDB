@@ -256,8 +256,9 @@ class TestPass40_2ChdConvertVerifyPathValidation:
         end = src.index('def api_chd_verify_scan', idx)
         body = src[idx:end]
         assert 'def run_conversion' in body
-        assert 'safe_path(file_path' in body, \
+        assert '_rejected_outside_library(task, i, file_path' in body, \
             'api_chd_converter_convert worker must validate each file_path (Pass 40.2)'
+        assert 'safe_path(file_path, rom_root)' in src[src.index('def _rejected_outside_library'):]
 
     def test_verify_worker_validates_each_path(self):
         from routes import tools as tools_mod
@@ -268,8 +269,9 @@ class TestPass40_2ChdConvertVerifyPathValidation:
         end = src.index('def api_duplicate_finder', idx)
         body = src[idx:end]
         assert 'def run_verification' in body
-        assert 'safe_path(file_path' in body, \
+        assert '_rejected_outside_library(task, i, file_path' in body, \
             'api_chd_verify_verify worker must validate each file_path (Pass 40.2)'
+        assert 'safe_path(file_path, rom_root)' in src[src.index('def _rejected_outside_library'):]
 
     def test_convert_e2e_rejects_traversal(self, tmp_path, monkeypatch, admin_test_client):
         """End-to-end smoke: POST with /etc/passwd in files[] never invokes

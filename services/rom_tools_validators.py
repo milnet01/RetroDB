@@ -15,7 +15,7 @@
 import os
 
 
-# PASS-59-63 — the three methods DuplicateFinder and /api/rom-tools implement.
+# PASS-59-63 — the three methods the /api/rom-tools duplicate-finder scan implements.
 _ALLOWED_DUPLICATE_METHODS = {'hash', 'name', 'both'}
 
 # Linux + macOS system binary directories considered safe to invoke from.
