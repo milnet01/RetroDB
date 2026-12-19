@@ -1174,19 +1174,19 @@ class TestPass41_14CRglobSymlinkGuard:
 
     def test_helper_used_at_every_recursive_walk(self):
         body = read_source('scraper/rom_tools.py')
+        route_body = read_source('routes/tools.py')
         # Each rglob result must be filtered through _safe_under_root, OR
         # be a tempdir-extract case that's outside the audit scope. Count
         # both rglob uses and helper uses; the helper count must be > 0.
         rglob_count = body.count('.rglob(')
         # The helper is used as `_safe_under_root(...)` in filter expressions.
-        helper_uses = body.count('_safe_under_root(')
+        helper_uses = body.count('_safe_under_root(') + route_body.count('_safe_under_root(')
         # The helper definition itself counts as 1 (it's referenced inside
-        # _safe_under_root's docstring/return). We expect at least 4
-        # call sites covering the audit-scope rglob walks (archive scanner
-        # filtered + recursive, CHD converter, duplicate finder).
+        # _safe_under_root's docstring/return). The uses are the file walk in
+        # rom_tools plus the live duplicate finder in routes/tools.py.
         assert helper_uses >= 5, (
             f"Expected _safe_under_root to be used at >= 5 sites (definition "
-            f"+ 4 audit-scope rglob walks); found {helper_uses}. Total "
+            f"+ the audit-scope walks); found {helper_uses}. Total "
             f"rglob call sites = {rglob_count}."
         )
 

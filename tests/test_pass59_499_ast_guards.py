@@ -105,7 +105,7 @@ def test_every_rglob_walk_is_guarded_by_safe_under_root():
                 checked += 1
                 assert _calls_name(fn, '_safe_under_root'), (f"scraper/rom_tools.py:{n.lineno} rglob in {fn.name}() "
                     "has no _safe_under_root filter (Pass 41.14.C)")
-    assert checked >= 3, "expected to find the rglob walks"
+    assert checked >= 2, "expected to find the rglob walks"
 
 
 # ---- L28#6: persist_job_progress is never called under self._lock ----------

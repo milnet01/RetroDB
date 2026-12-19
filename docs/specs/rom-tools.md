@@ -152,15 +152,14 @@ Two separate guards apply.
 2. **Walk results.** Recursive walks drop any match that resolves outside the
    root. [`image-pipeline.md`](image-pipeline.md) §11 owns the guard. It is
    applied in `ArchiveScanner._find_archives_filtered`, `_find_archives`, the
-   extracted-folder walk in `create_m3u_playlist`,
-   `CHDConverter.find_convertible_files`, `CHDVerifier.find_chd_files`,
-   `DuplicateFinder._find_rom_files` (recursive or not), and the CHD scan
+   extracted-folder walk in `create_m3u_playlist`, and the CHD scan
    routes through `_glob_under_rom_root`. The duplicate-scan route's
    `os.walk` and `os.listdir` branches drop a symlinked file that resolves
    outside the root. `browse-folders` offers a parent link only inside the
    root.
-   `CHDConverter`, `CHDVerifier` and `DuplicateFinder` are not called by any
-   route; the routes carry their own loops.
+   The CHD verify and duplicate-finder loops live in `routes/tools.py`;
+   `scraper/rom_tools.py` holds the archive engine and the per-file CHD
+   helper `convert_one_to_chd`.
 
 ### 4.7 External programs
 

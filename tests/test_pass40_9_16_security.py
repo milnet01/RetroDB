@@ -197,10 +197,10 @@ class TestPass40_11ChdAtomicConversion:
     as good on the next pass.
 
     Pass 42.5 — the per-file atomic-write contract moved into the shared
-    ``scraper.rom_tools.convert_one_to_chd`` helper; both call sites
-    (``CHDConverter._convert_file`` and ``api_chd_converter_convert``)
-    delegate to it. The pins below assert (a) the helper itself carries
-    the contract and (b) both call sites delegate, instead of grepping
+    ``scraper.rom_tools.convert_one_to_chd`` helper; its one call site,
+    ``api_chd_converter_convert``, delegates to it. The pins below assert
+    (a) the helper itself carries the contract and (b) the call site
+    delegates, instead of grepping
     `_convert_file` / `api_chd_converter_convert` for the literal
     `.chd.part` string."""
 
@@ -224,17 +224,6 @@ class TestPass40_11ChdAtomicConversion:
             'convert_one_to_chd must accept a do_verify flag (Pass 40.11)'
         assert "'verify'" in body or '"verify"' in body, \
             'convert_one_to_chd must call chdman verify when configured (Pass 40.11)'
-
-    def test_rom_tools_converter_delegates(self):
-        from scraper import rom_tools as mod
-        src = read_module_source(mod)
-        idx = src.index('def _convert_file')
-        end = src.index('def _timestamp', idx)
-        body = src[idx:end]
-        assert 'convert_one_to_chd(' in body, \
-            'CHDConverter._convert_file must delegate to convert_one_to_chd (Pass 42.5)'
-        assert 'chd_verify_after_convert' in body, \
-            'CHDConverter must read chd_verify_after_convert (Pass 40.11 / 42.5)'
 
     def test_routes_inline_worker_delegates(self):
         from routes import tools as mod

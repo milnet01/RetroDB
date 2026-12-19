@@ -299,21 +299,18 @@ def test_duplicate_scan_skips_files_linked_from_outside(rom_client, monkeypatch,
     assert names == {'Game (USA).sfc', 'Game (Europe).sfc'}
 
 
-@pytest.mark.parametrize('finder', ['archives', 'roms'])
-def test_non_recursive_finders_skip_links_out_of_the_root(tmp_path, finder):
+def test_non_recursive_archive_scan_skips_links_out_of_the_root(tmp_path):
     from pathlib import Path
-    from scraper.rom_tools import ArchiveScanner, DuplicateFinder, ROMToolsConfig
+    from scraper.rom_tools import ArchiveScanner, ROMToolsConfig
     roms, outside = tmp_path / 'roms', tmp_path / 'outside'
     roms.mkdir()
     outside.mkdir()
-    ext = '.zip' if finder == 'archives' else '.sfc'
-    (roms / f'Inside{ext}').write_bytes(b'x')
-    (outside / f'Secret{ext}').write_bytes(b'x')
-    (roms / f'Linked{ext}').symlink_to(outside / f'Secret{ext}')
+    (roms / 'Inside.zip').write_bytes(b'x')
+    (outside / 'Secret.zip').write_bytes(b'x')
+    (roms / 'Linked.zip').symlink_to(outside / 'Secret.zip')
     cfg = ROMToolsConfig(recursive_scan=False, archive_types=['.zip'])
-    found = (ArchiveScanner(cfg)._find_archives(Path(roms)) if finder == 'archives'
-             else DuplicateFinder(cfg)._find_rom_files(Path(roms)))
-    assert [p.name for p in found] == [f'Inside{ext}']
+    found = ArchiveScanner(cfg)._find_archives(Path(roms))
+    assert [p.name for p in found] == ['Inside.zip']
 
 
 # --- Browse folders: the parent link stays inside the root ------------------

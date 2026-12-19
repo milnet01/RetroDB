@@ -1,12 +1,12 @@
 """
-ROM Tools Backend Module
-Provides functionality for archive scanning, CHD conversion/verification, and duplicate finding.
+ROM Tools engine: archive scanning, cleaning and M3U creation, plus the
+per-file CHD conversion helper. The routes in routes/tools.py run the CHD
+verify and duplicate-finder work themselves.
 """
 
 import os
 import shutil
 import subprocess
-import hashlib
 import threading
 import time
 import re
@@ -101,9 +101,9 @@ def convert_one_to_chd(
 ) -> Dict[str, Any]:
     """Convert a single disc image to CHD atomically.
 
-    Pass 42.5 — pure per-file helper shared by ``CHDConverter._convert_file``
-    and ``routes/tools.py:api_chd_converter_convert``. No task-state
-    bookkeeping; the caller owns logs, progress, and registry updates.
+    Pure per-file helper used by ``routes/tools.py:api_chd_converter_convert``.
+    No task-state bookkeeping; the caller owns logs, progress, and registry
+    updates.
 
     Pass 40.11 atomic-write contract: chdman writes to a sibling
     ``.chd.part`` tempfile, optional ``chdman verify`` runs against the
@@ -119,7 +119,11 @@ def convert_one_to_chd(
             'original_size':   int,
             'compressed_size': int (0 if not success),
             'status':          'success' | 'failed' | 'skipped',
-            'error':           str (empty on success/skipped),
+            'error':           str (empty on skipped. On success it is empty
+                               too, except "original kept: ..." or
+                               "original-delete failed: ..." when
+                               delete_original did not delete; the .chd is
+                               good either way),
         }
     """
     src = Path(src_path)
@@ -322,12 +326,41 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
             if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
 
 
+# Archive members the cleaner removes when the user has saved no patterns of
+# their own. routes/tools.py and templates/archive_scanner.html keep copies.
+DEFAULT_UNWANTED_PATTERNS = (
+    "*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.htm",
+    "*.sfv", "readme", "readme.*", "release", "release.*", "*.md5", "*.sha1",
+    "*.png", "*.jpg", "*.jpeg", "*.gif", "*.scr",
+)
+
+# The file types an emulator loads from an archive: more than one of them
+# makes an archive "multi-file", and they are what an M3U lists.
+ARCHIVE_ROM_EXTENSIONS = (
+    '.bin', '.iso', '.cue', '.gdi', '.chd', '.cso', '.mds', '.mdf',
+    '.nes', '.sfc', '.smc', '.gb', '.gbc', '.gba',
+    '.n64', '.z64', '.v64', '.nds', '.3ds', '.cia',
+    '.md', '.gen', '.smd', '.32x', '.gg', '.sms',
+    '.pce', '.tg16', '.cdi', '.d64', '.t64', '.tap',
+    '.prg', '.crt', '.tzx', '.z80', '.sna', '.dsk', '.adf',
+)
+
+
+def _is_rom_member(name: str) -> bool:
+    """True when an archive member's name ends in an ARCHIVE_ROM_EXTENSIONS type."""
+    return name.lower().endswith(ARCHIVE_ROM_EXTENSIONS)
+
+
 @dataclass
 class ROMToolsConfig:
     """Configuration for ROM Tools"""
     # Paths
+    # Only temp_path, archive_types, recursive_scan and verify_integrity are
+    # read in this module. The other fields are saved settings that
+    # routes/tools.py reads from the settings file, so changing a default
+    # here does not change what runs.
     roms_path: str = ""
-    output_path: str = ""  # Empty means same as source
+    output_path: str = ""  # Saved setting; nothing reads it yet
     temp_path: str = ""  # Empty means RetroDB's own data folder (PASS-59-119)
     
     # Archive Scanner settings
@@ -336,7 +369,7 @@ class ROMToolsConfig:
     verify_integrity: bool = False
     generate_m3u: bool = False
     remove_unwanted: bool = False
-    unwanted_patterns: List[str] = field(default_factory=lambda: ["*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.scr"])
+    unwanted_patterns: List[str] = field(default_factory=lambda: list(DEFAULT_UNWANTED_PATTERNS))
     
     # CHD settings
     chdman_path: str = "chdman"  # Assumes in PATH
@@ -454,40 +487,23 @@ def cancel_task(task_id: str) -> bool:
 class ArchiveScanner:
     """Scans directories for ROM archives and can extract/process them"""
     
-    ARCHIVE_COMMANDS = {
-        ".zip": {
-            "test": ["unzip", "-tqq"],
-            "list": ["unzip", "-Z1"],
-            "list_verbose": ["unzip", "-Zl"],
-            "extract": ["unzip", "-o", "-d"],
-            "delete": ["zip", "-d"]
-        },
-        ".7z": {
-            "test": ["7z", "t"],
-            "list": ["7z", "l", "-ba"],
-            "list_verbose": ["7z", "l"],
-            "extract": ["7z", "x", "-o"],
-            "delete": ["7z", "d"]
-        },
-        ".rar": {
-            "test": ["unrar", "t"],
-            "list": ["unrar", "lb"],
-            "list_verbose": ["unrar", "l"],
-            "extract": ["unrar", "x", "-o+"],
-            "delete": None  # RAR doesn't support deletion
-        }
+    # The archive types handled here, each with the command that tests it.
+    # Listing, extracting and deleting spell their commands out where they run.
+    ARCHIVE_TEST_COMMANDS = {
+        ".zip": ["unzip", "-tqq"],
+        ".7z": ["7z", "t"],
+        ".rar": ["unrar", "t"],
     }
-    
-    # Unwanted file patterns
-    UNWANTED_PATTERNS = [
-        "*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.htm",
-        "*.sfv", "readme", "readme.*", "release", "release.*", "*.md5", "*.sha1",
-        "*.png", "*.jpg", "*.jpeg", "*.gif", "*.scr"
-    ]
+    # RAR has no command to delete a member.
+    DELETABLE_TYPES = (".zip", ".7z")
+
+    UNWANTED_PATTERNS = DEFAULT_UNWANTED_PATTERNS
     
     def __init__(self, config: ROMToolsConfig):
         self.config = config
         self.task: Optional[TaskStatus] = None
+        # The patterns of the running scan; None means UNWANTED_PATTERNS.
+        self._custom_unwanted_patterns: Optional[List[str]] = None
     
     def _staging_folder(self) -> str:
         """Where Create M3U moves original archives: under the saved
@@ -527,11 +543,9 @@ class ArchiveScanner:
         
         # Use custom unwanted patterns if provided, otherwise use class default
         # PASS-59-63 — an empty list means "delete nothing", not "use defaults".
+        self._custom_unwanted_patterns = unwanted_patterns
         if unwanted_patterns is not None:
-            self._custom_unwanted_patterns = unwanted_patterns
             logger.info(f"Using custom unwanted patterns: {unwanted_patterns}")
-        else:
-            self._custom_unwanted_patterns = None
         
         try:
             root = Path(path)
@@ -541,11 +555,11 @@ class ArchiveScanner:
             # Find all archives, excluding specified paths
             archives = self._find_archives_filtered(root, excluded_paths, types)
             task.total = len(archives)
-            task.logs.append(f"[{self._timestamp()}] Found {len(archives)} archives to scan")
+            task.logs.append(f"[{_timestamp()}] Found {len(archives)} archives to scan")
             
             for i, archive_path in enumerate(archives):
                 if task.status == "cancelled":
-                    task.logs.append(f"[{self._timestamp()}] Scan cancelled by user")
+                    task.logs.append(f"[{_timestamp()}] Scan cancelled by user")
                     break
                 
                 while task.status == "paused":
@@ -563,24 +577,20 @@ class ArchiveScanner:
                 issues = self._check_archive_issues(archive_path, root, modes)
                 for issue in issues:
                     task.results["issues"].append(issue)
-                    # Update task with issues for frontend polling
-                    task_dict = task.to_dict()
-                    task_dict['issues'] = task.results["issues"]
-                    with _task_lock:
-                        _tasks[task.task_id] = task
+                    update_task(task)  # the polled status carries results["issues"]
                 
                 task.results["archives_scanned"] += 1
             
             task.status = "completed" if task.status != "cancelled" else "cancelled"
             task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] Scan completed. Found {len(task.results['issues'])} issues in {task.results['archives_scanned']} archives")
+            task.logs.append(f"[{_timestamp()}] Scan completed. Found {len(task.results['issues'])} issues in {task.results['archives_scanned']} archives")
             
         except Exception as e:
             task.status = "error"
             task.error = str(e)
             # PASS-59-405 — create_task reaps only a task with an end time.
             task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
+            task.logs.append(f"[{_timestamp()}] ERROR: {e!s}")
             logger.error(f"Archive scan error: {e}")
         
         update_task(task)
@@ -623,15 +633,7 @@ class ArchiveScanner:
             
             # Check for multi-file (more than 1 ROM file)
             if modes.get("multiFile", True):
-                rom_extensions = {'.bin', '.iso', '.cue', '.gdi', '.chd', '.cso', 
-                                 '.nes', '.sfc', '.smc', '.gb', '.gbc', '.gba', 
-                                 '.n64', '.z64', '.v64', '.nds', '.3ds', '.cia',
-                                 '.md', '.gen', '.smd', '.32x', '.gg', '.sms',
-                                 '.pce', '.tg16', '.cdi', '.mds', '.mdf',
-                                 '.d64', '.t64', '.tap', '.prg', '.crt',
-                                 '.tzx', '.z80', '.sna', '.dsk', '.adf'}
-                
-                rom_files = [f for f in contents if any(f.lower().endswith(ext) for ext in rom_extensions)]
+                rom_files = [f for f in contents if _is_rom_member(f)]
                 rom_files = _drop_sheet_tracks(
                     rom_files, lambda name: self._read_member_text(archive_path, name))
 
@@ -663,6 +665,11 @@ class ArchiveScanner:
         
         return issues
     
+    @staticmethod
+    def _as_globs(patterns: List[str]) -> List[str]:
+        """Saved patterns may be bare extensions: ".png" becomes "*.png"."""
+        return [f"*{p}" if p.startswith('.') and '*' not in p else p for p in patterns]
+
     def _find_unwanted_files(self, contents: List[str], custom_patterns: List[str] = None) -> List[str]:
         """Find unwanted files in archive contents
         
@@ -675,22 +682,10 @@ class ArchiveScanner:
         # Priority: 1. Method parameter, 2. Instance custom patterns, 3. Class default
         # PASS-59-63 — `is not None`: an empty list means "delete nothing".
         if custom_patterns is not None:
-            # Convert extension patterns like ".png" to glob patterns like "*.png"
-            patterns = []
-            for pattern in custom_patterns:
-                if pattern.startswith('.') and '*' not in pattern:
-                    patterns.append(f"*{pattern}")  # Convert ".png" to "*.png"
-                else:
-                    patterns.append(pattern)
+            patterns = self._as_globs(custom_patterns)
             logger.debug(f"Using provided custom patterns: {patterns}")
-        elif getattr(self, '_custom_unwanted_patterns', None) is not None:
-            # Convert extension patterns like ".png" to glob patterns like "*.png"
-            patterns = []
-            for pattern in self._custom_unwanted_patterns:
-                if pattern.startswith('.') and '*' not in pattern:
-                    patterns.append(f"*{pattern}")  # Convert ".png" to "*.png"
-                else:
-                    patterns.append(pattern)
+        elif self._custom_unwanted_patterns is not None:
+            patterns = self._as_globs(self._custom_unwanted_patterns)
             logger.debug(f"Using instance custom patterns: {patterns}")
         else:
             patterns = self.UNWANTED_PATTERNS
@@ -715,7 +710,7 @@ class ArchiveScanner:
         path = Path(archive_path)
         ext = self._get_extension(path)
         
-        if ext not in self.ARCHIVE_COMMANDS:
+        if ext not in self.ARCHIVE_TEST_COMMANDS:
             return {"success": False, "error": f"Unsupported archive type: {ext}"}
         
         files = []
@@ -768,7 +763,7 @@ class ArchiveScanner:
                     if current_file.get("name"):
                         files.append(current_file)
             elif ext == ".rar":
-                # Parse unrar list output - use vb for verbose bare listing
+                # 'unrar lt' prints one 'Name:' / 'Size:' block per member.
                 cmd = ["unrar", "lt", str(path)]
                 result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
                 if result.returncode == 0:
@@ -807,11 +802,10 @@ class ArchiveScanner:
         for f in files_to_remove:
             logger.info(f"  File to remove: '{f}'")
         
-        if ext not in self.ARCHIVE_COMMANDS:
+        if ext not in self.ARCHIVE_TEST_COMMANDS:
             return {"success": False, "error": f"Unsupported archive type: {ext}"}
         
-        cmd_info = self.ARCHIVE_COMMANDS[ext]
-        if not cmd_info.get("delete"):
+        if ext not in self.DELETABLE_TYPES:
             return {"success": False, "error": f"Archive type {ext} doesn't support file deletion"}
         
         # PASS-59-237 — 7z reads * and ? as wildcards even after -i!.
@@ -832,15 +826,11 @@ class ArchiveScanner:
                 # -nw: names are literal, so "Game [!].sfc" is not a pattern.
                 cmd = ["zip", "-d", "-nw", str(path), "--"] + files_to_remove
             elif ext == ".7z":
-                # For 7z, we need to use a different approach for files starting with "-"
-                # Using @ syntax with a list file, or wrap filenames
-                # Build command with explicit file list
-                # Note: 7z doesn't support "--" the same way, so we use a different approach
-                # We can use -i! to specify file patterns explicitly
+                # 7z has no "--" for these names, so each goes in as an exact
+                # include (-i!). It still reads * and ? as wildcards, which
+                # is why such names are refused above.
                 cmd = ["7z", "d", str(path)]
                 for f in files_to_remove:
-                    # Use -i! (include) pattern for each file to avoid option parsing issues
-                    # The ! means exact match
                     cmd.extend(["-i!" + f])
             else:
                 return {"success": False, "error": "File deletion not supported for this archive type"}
@@ -884,7 +874,7 @@ class ArchiveScanner:
                 logger.warning(f"Files in archive: {list(contents_before)[:10]}...")
                 return {"success": False, "error": "No files were removed. The filenames may not match exactly."}
             else:
-                # Check if it's a "file not found" type error which might mean partial success
+                # Every non-zero exit is a failure; no partial success is handled.
                 error_msg = result.stderr or result.stdout or "Failed to remove files"
                 logger.error(f"Failed to remove files: {error_msg}")
                 return {"success": False, "error": f"Command Line Error:\n{error_msg}"}
@@ -954,28 +944,20 @@ class ArchiveScanner:
             return {"success": False, "error": f"Archive not found: {archive_path}"}
 
         ext = self._get_extension(path)
-        if ext not in self.ARCHIVE_COMMANDS:
+        if ext not in self.ARCHIVE_TEST_COMMANDS:
             return {"success": False, "error": f"Unsupported archive type: {ext}"}
 
         # Default staging folder
         if not staging_folder:
             staging_folder = self._staging_folder()
         
-        # Get archive contents to verify it's a multi-file archive
+        # List the members; one ROM file is enough, more than one makes a playlist of discs
         contents = self._list_archive_contents(path)
         if contents is None:
             return {"success": False, "error": "The archive could not be read"}
         
-        # Define ROM file extensions for the M3U (these are the files emulators load)
-        rom_extensions = {'.bin', '.iso', '.cue', '.gdi', '.chd', '.cso', '.mds', '.mdf',
-                         '.nes', '.sfc', '.smc', '.gb', '.gbc', '.gba', 
-                         '.n64', '.z64', '.v64', '.nds', '.3ds', '.cia',
-                         '.md', '.gen', '.smd', '.32x', '.gg', '.sms',
-                         '.pce', '.tg16', '.cdi', '.d64', '.t64', '.tap', 
-                         '.prg', '.crt', '.tzx', '.z80', '.sna', '.dsk', '.adf'}
-        
         # Find ROM files in the archive
-        rom_files = sorted([f for f in contents if any(f.lower().endswith(ext) for ext in rom_extensions)])
+        rom_files = sorted([f for f in contents if _is_rom_member(f)])
         
         rom_files = _drop_sheet_tracks(rom_files, lambda name: self._read_member_text(path, name))
         if len(rom_files) < 1:
@@ -1055,7 +1037,7 @@ class ArchiveScanner:
                 # Try to find them
                 # PASS-59-51 — the archive may carry symlink members.
                 found = [str(f.relative_to(extract_folder))
-                         for f in find_files_by_suffix(extract_folder, rom_extensions)]
+                         for f in find_files_by_suffix(extract_folder, ARCHIVE_ROM_EXTENSIONS)]
 
                 def read_extracted(name):
                     try:
@@ -1140,7 +1122,7 @@ class ArchiveScanner:
         Args:
             archive_paths: List of archive file paths to process
             delete_archives: If True, move original archives to staging folder after successful extraction
-            staging_folder: Folder to move archives to instead of deleting (default: system temp dir)
+            staging_folder: Folder to move archives to instead of deleting (default: _staging_folder())
 
         Returns:
             Dictionary with success/failure counts and details
@@ -1190,14 +1172,8 @@ class ArchiveScanner:
                 if result.get("success"):
                     results["succeeded"] += 1
                     
-                    # create_m3u_playlist performs the move itself when asked,
-                    # and reports it back. This used to re-do the move here
-                    # with its own copy of the logic, which meant two things:
-                    # the originals moved even when delete_archives was False
-                    # (the default, and the UI's "leave my archives alone"
-                    # choice), and when it was True the second move ran against
-                    # a file the first had already taken, raised, and reported
-                    # move_error for a move that had in fact succeeded.
+                    # create_m3u_playlist moves the archive itself when asked
+                    # and reports it back; move nothing again here.
                     if result.get("archive_moved"):
                         results["moved_archives"] += 1
                         detail["moved"] = True
@@ -1248,11 +1224,11 @@ class ArchiveScanner:
             # Find all archives
             archives = self._find_archives(root)
             task.total = len(archives)
-            task.logs.append(f"[{self._timestamp()}] Found {len(archives)} archives to process")
+            task.logs.append(f"[{_timestamp()}] Found {len(archives)} archives to process")
             
             for i, archive_path in enumerate(archives):
                 if task.status == "cancelled":
-                    task.logs.append(f"[{self._timestamp()}] Scan cancelled by user")
+                    task.logs.append(f"[{_timestamp()}] Scan cancelled by user")
                     break
                 
                 while task.status == "paused":
@@ -1268,14 +1244,14 @@ class ArchiveScanner:
             
             task.status = "completed" if task.status != "cancelled" else "cancelled"
             task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] Scan completed. Found {task.results['archives_found']} archives ({self._format_size(task.results['total_size'])})")
+            task.logs.append(f"[{_timestamp()}] Scan completed. Found {task.results['archives_found']} archives ({format_size(task.results['total_size'])})")
             
         except Exception as e:
             task.status = "error"
             task.error = str(e)
             # PASS-59-405 — create_task reaps only a task with an end time.
             task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
+            task.logs.append(f"[{_timestamp()}] ERROR: {e!s}")
             logger.error(f"Archive scan error: {e}")
         
         update_task(task)
@@ -1328,7 +1304,7 @@ class ArchiveScanner:
                 archive_info["valid"] = is_valid
                 if not is_valid:
                     task.results["corrupt"].append(str(archive_path))
-                    task.logs.append(f"[{self._timestamp()}] ⚠️ CORRUPT: {archive_path.name}")
+                    task.logs.append(f"[{_timestamp()}] ⚠️ CORRUPT: {archive_path.name}")
             
             # List contents
             contents = self._list_archive_contents(archive_path) or []
@@ -1341,7 +1317,7 @@ class ArchiveScanner:
             task.results["files"].append(archive_info)
             
         except Exception as e:
-            task.logs.append(f"[{self._timestamp()}] Error processing {archive_path.name}: {e}")
+            task.logs.append(f"[{_timestamp()}] Error processing {archive_path.name}: {e}")
     
     def _get_extension(self, path: Path) -> str:
         """Get archive extension"""
@@ -1354,15 +1330,11 @@ class ArchiveScanner:
     def _verify_archive(self, archive_path: Path) -> bool:
         """Verify archive integrity"""
         ext = self._get_extension(archive_path)
-        if ext not in self.ARCHIVE_COMMANDS:
-            return True
-        
-        cmd_info = self.ARCHIVE_COMMANDS[ext]
-        if not cmd_info.get("test"):
+        if ext not in self.ARCHIVE_TEST_COMMANDS:
             return True
         
         try:
-            cmd = cmd_info["test"] + [str(archive_path)]
+            cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
             result = subprocess.run(cmd, capture_output=True, timeout=300)
             return result.returncode == 0
         except Exception:
@@ -1372,7 +1344,7 @@ class ArchiveScanner:
         """The member names of an archive, or None when it could not be
         listed (PASS-59-405: an unreadable archive is not an empty one)."""
         ext = self._get_extension(archive_path)
-        if ext not in self.ARCHIVE_COMMANDS:
+        if ext not in self.ARCHIVE_TEST_COMMANDS:
             return []
         
         archive_name = archive_path.name  # Get the archive filename to filter it out
@@ -1447,574 +1419,15 @@ class ArchiveScanner:
                     return True
         return False
     
-    def _timestamp(self) -> str:
-        return datetime.now().strftime("%H:%M:%S")
-    
-    def _format_size(self, size: int) -> str:
-        for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
-            if size < 1024:
-                return f"{size:.2f} {unit}"
-            size /= 1024
-        return f"{size:.2f} PB"
-
-
-# =============================================================================
-# CHD CONVERTER
-# =============================================================================
-
-class CHDConverter:
-    """Convert disc images to CHD format"""
-    
-    SUPPORTED_FORMATS = {".iso", ".cue", ".gdi", ".mds", ".bin"}
-    
-    def __init__(self, config: ROMToolsConfig):
-        self.config = config
-        self.task: Optional[TaskStatus] = None
-    
-    def find_convertible_files(self, path: str) -> List[Dict[str, Any]]:
-        """Find files that can be converted to CHD"""
-        root = Path(path)
-        files = []
-        
-        # Pass 41.14.C — symlink-escape guard for the recursive walk.
-        root_resolved = root.resolve()
-        for ext in self.SUPPORTED_FORMATS:
-            for f in root.rglob(f"*{ext}"):
-                if not _safe_under_root(f, root_resolved):
-                    continue
-                # Skip if CHD already exists
-                chd_path = f.with_suffix(".chd")
-                if self.config.chd_skip_existing and chd_path.exists():
-                    continue
-
-                files.append({
-                    "path": str(f),
-                    "name": f.name,
-                    "size": f.stat().st_size,
-                    "type": ext.upper()[1:],
-                    "chd_exists": chd_path.exists()
-                })
-
-        return sorted(files, key=lambda x: x["name"])
-    
-    def convert(self, files: List[str], task: TaskStatus) -> Dict[str, Any]:
-        """Convert files to CHD format"""
-        self.task = task
-        task.status = "running"
-        task.start_time = time.time()
-        task.total = len(files)
-        task.results = {
-            "converted": 0,
-            "failed": 0,
-            "skipped": 0,
-            "original_size": 0,
-            "compressed_size": 0,
-            "files": []
-        }
-        
-        # Check if chdman is available
-        if not self._check_chdman():
-            task.status = "error"
-            task.error = "chdman not found. Please install MAME tools."
-            task.logs.append(f"[{self._timestamp()}] ERROR: chdman not found in PATH")
-            update_task(task)
-            return task.results
-        
-        try:
-            for i, file_path in enumerate(files):
-                if task.status == "cancelled":
-                    task.logs.append(f"[{self._timestamp()}] Conversion cancelled by user")
-                    break
-                
-                while task.status == "paused":
-                    time.sleep(0.5)
-                if task.status == "cancelled":  # PASS-59-119 — cancelled while paused
-                    break
-                
-                task.progress = i + 1
-                task.current_file = Path(file_path).name
-                update_task(task)
-                
-                self._convert_file(file_path, task)
-            
-            task.status = "completed" if task.status != "cancelled" else "cancelled"
-            task.end_time = time.time()
-            
-            # Calculate space saved
-            if task.results["original_size"] > 0:
-                saved = task.results["original_size"] - task.results["compressed_size"]
-                percent = (saved / task.results["original_size"]) * 100
-                task.results["space_saved"] = saved
-                task.results["percent_saved"] = round(percent, 1)
-            
-            task.logs.append(f"[{self._timestamp()}] Conversion completed. {task.results['converted']} files converted.")
-            
-        except Exception as e:
-            task.status = "error"
-            task.error = str(e)
-            task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
-            logger.error(f"CHD conversion error: {e}")
-        
-        update_task(task)
-        return task.results
-    
-    def _check_chdman(self) -> bool:
-        """Check if chdman is available"""
-        return shutil.which(self.config.chdman_path) is not None
-    
-    def _convert_file(self, file_path: str, task: TaskStatus):
-        """Convert a single file to CHD via :func:`convert_one_to_chd`.
-
-        The shared helper carries the Pass 40.11 atomic-write contract;
-        this method handles the task-state bookkeeping (logs, counters)
-        that the helper deliberately stays out of.
-        """
-        src_name = Path(file_path).name
-        # Pass 42.5 — log the "Converting" line up-front to match prior
-        # behaviour. The helper only logs to its return dict.
-        task.logs.append(f"[{self._timestamp()}] Converting: {src_name}")
-
-        file_result = convert_one_to_chd(
-            file_path,
-            self.config.chdman_path,
-            do_verify=self.config.chd_verify_after_convert,
-            delete_original=self.config.chd_delete_originals,
-            skip_existing=self.config.chd_skip_existing,
-        )
-        status = file_result["status"]
-
-        if status == "skipped":
-            task.results["skipped"] += 1
-            task.logs.append(f"[{self._timestamp()}] Skipped (CHD exists): {src_name}")
-        elif status == "success":
-            task.results["converted"] += 1
-            task.results["original_size"] += file_result["original_size"]
-            task.results["compressed_size"] += file_result["compressed_size"]
-            task.logs.append(
-                f"[{self._timestamp()}] ✓ Converted: {src_name} "
-                f"({self._format_size(file_result['compressed_size'])})"
-            )
-            if self.config.chd_delete_originals and not file_result["error"]:
-                task.logs.append(f"[{self._timestamp()}] Deleted original: {src_name}")
-        else:
-            task.results["failed"] += 1
-            err = file_result.get("error", "")
-            if err == "Conversion timed out":
-                task.logs.append(f"[{self._timestamp()}] ✗ Timeout: {src_name}")
-            elif file_result.get("verify_failed"):
-                task.logs.append(f"[{self._timestamp()}] ✗ Verify failed: {src_name}")
-            elif err:
-                task.logs.append(f"[{self._timestamp()}] ✗ Error: {src_name} - {err}")
-            else:
-                task.logs.append(f"[{self._timestamp()}] ✗ Failed: {src_name}")
-
-        task.results["files"].append(file_result)
-    
-    def _timestamp(self) -> str:
-        return datetime.now().strftime("%H:%M:%S")
-    
-    def _format_size(self, size: int) -> str:
-        for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
-            if size < 1024:
-                return f"{size:.2f} {unit}"
-            size /= 1024
-        return f"{size:.2f} PB"
-
-
-# =============================================================================
-# CHD VERIFIER
-# =============================================================================
-
-class CHDVerifier:
-    """Verify integrity of CHD files"""
-    
-    def __init__(self, config: ROMToolsConfig):
-        self.config = config
-        self.task: Optional[TaskStatus] = None
-    
-    def find_chd_files(self, path: str) -> List[Dict[str, Any]]:
-        """Find all CHD files in path"""
-        root = Path(path)
-        files = []
-        
-        root_resolved = root.resolve()
-        pattern = "**/*.chd" if self.config.recursive_scan else "*.chd"
-        for f in root.glob(pattern):
-            if not _safe_under_root(f, root_resolved):
-                continue
-            files.append({
-                "path": str(f),
-                "name": f.name,
-                "size": f.stat().st_size
-            })
-        
-        return sorted(files, key=lambda x: x["name"])
-    
-    def verify(self, files: List[str], task: TaskStatus) -> Dict[str, Any]:
-        """Verify CHD files"""
-        self.task = task
-        task.status = "running"
-        task.start_time = time.time()
-        task.total = len(files)
-        task.results = {
-            "total": len(files),
-            "valid": 0,
-            "invalid": 0,
-            "total_size": 0,
-            "files": []
-        }
-        
-        # Check if chdman is available
-        if not shutil.which(self.config.chdman_path):
-            task.status = "error"
-            task.error = "chdman not found. Please install MAME tools."
-            task.logs.append(f"[{self._timestamp()}] ERROR: chdman not found in PATH")
-            update_task(task)
-            return task.results
-        
-        try:
-            for i, file_path in enumerate(files):
-                if task.status == "cancelled":
-                    task.logs.append(f"[{self._timestamp()}] Verification cancelled by user")
-                    break
-                
-                while task.status == "paused":
-                    time.sleep(0.5)
-                if task.status == "cancelled":  # PASS-59-119 — cancelled while paused
-                    break
-                
-                task.progress = i + 1
-                task.current_file = Path(file_path).name
-                update_task(task)
-                
-                self._verify_file(file_path, task)
-            
-            task.status = "completed" if task.status != "cancelled" else "cancelled"
-            task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] Verification completed. {task.results['valid']} valid, {task.results['invalid']} invalid.")
-            
-        except Exception as e:
-            task.status = "error"
-            task.error = str(e)
-            task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
-            logger.error(f"CHD verify error: {e}")
-        
-        update_task(task)
-        return task.results
-    
-    def _verify_file(self, file_path: str, task: TaskStatus):
-        """Verify a single CHD file"""
-        src = Path(file_path)
-        
-        file_result = {
-            "path": str(src),
-            "name": src.name,
-            "size": src.stat().st_size,
-            "status": "checking",
-            "error": ""
-        }
-        
-        task.results["total_size"] += file_result["size"]
-        
-        try:
-            task.logs.append(f"[{self._timestamp()}] Verifying: {src.name}")
-            
-            cmd = [self.config.chdman_path, "verify", "-i", str(src)]
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-            
-            if result.returncode == 0:
-                file_result["status"] = "valid"
-                task.results["valid"] += 1
-                task.logs.append(f"[{self._timestamp()}] ✓ Valid: {src.name}")
-            else:
-                file_result["status"] = "invalid"
-                file_result["error"] = result.stderr[:200] if result.stderr else "Verification failed"
-                task.results["invalid"] += 1
-                task.logs.append(f"[{self._timestamp()}] ✗ Invalid: {src.name}")
-                
-        except subprocess.TimeoutExpired:
-            file_result["status"] = "invalid"
-            file_result["error"] = "Verification timed out"
-            task.results["invalid"] += 1
-            task.logs.append(f"[{self._timestamp()}] ✗ Timeout: {src.name}")
-        except Exception as e:
-            file_result["status"] = "invalid"
-            file_result["error"] = str(e)
-            task.results["invalid"] += 1
-            task.logs.append(f"[{self._timestamp()}] ✗ Error: {src.name}")
-        
-        task.results["files"].append(file_result)
-    
-    def _timestamp(self) -> str:
-        return datetime.now().strftime("%H:%M:%S")
-
-
-# =============================================================================
-# DUPLICATE FINDER
-# =============================================================================
-
-class DuplicateFinder:
-    """Find duplicate ROM files"""
-    
-    ROM_EXTENSIONS = {
-        ".zip", ".7z", ".rar", ".iso", ".cue", ".chd", ".gdi",
-        ".nes", ".snes", ".sfc", ".smc", ".gba", ".gbc", ".gb",
-        ".nds", ".3ds", ".n64", ".z64", ".v64", ".gcm", ".gcz",
-        ".wbfs", ".rvz", ".bin", ".cso", ".pbp", ".vpk"
-    }
-    
-    # Region tags to normalize
-    REGION_TAGS = [
-        r'\(USA\)', r'\(Europe\)', r'\(Japan\)', r'\(World\)',
-        r'\(U\)', r'\(E\)', r'\(J\)', r'\(W\)',
-        r'\(En\)', r'\(Fr\)', r'\(De\)', r'\(Es\)', r'\(It\)',
-        r'\[!\]', r'\[h\]', r'\[b\]', r'\[a\]', r'\[o\]', r'\[T\]',
-        r'\(Rev \d+\)', r'\(V\d+\.\d+\)', r'\(Alt\s*\d*\)'
-    ]
-    
-    def __init__(self, config: ROMToolsConfig):
-        self.config = config
-        self.task: Optional[TaskStatus] = None
-    
-    def scan(self, path: str, task: TaskStatus) -> Dict[str, Any]:
-        """Scan for duplicate files"""
-        self.task = task
-        task.status = "running"
-        task.start_time = time.time()
-        task.results = {
-            "files_scanned": 0,
-            "duplicate_groups": 0,
-            "duplicate_files": 0,
-            "wasted_space": 0,
-            "groups": []
-        }
-        
-        try:
-            root = Path(path)
-            if not root.exists():
-                raise ValueError(f"Path does not exist: {path}")
-            
-            # Find all ROM files
-            files = self._find_rom_files(root)
-            task.total = len(files)
-            task.logs.append(f"[{self._timestamp()}] Found {len(files)} ROM files to analyze")
-            
-            # Group by chosen method
-            if self.config.duplicate_method == "hash":
-                groups = self._find_by_hash(files, task)
-            elif self.config.duplicate_method == "name":
-                groups = self._find_by_name(files, task)
-            else:  # both
-                groups = self._find_by_both(files, task)
-            
-            # Filter to only groups with duplicates
-            duplicate_groups = [g for g in groups if len(g["files"]) > 1]
-            
-            task.results["groups"] = duplicate_groups
-            task.results["duplicate_groups"] = len(duplicate_groups)
-            
-            for group in duplicate_groups:
-                # Count all but the first (kept) file as duplicates
-                task.results["duplicate_files"] += len(group["files"]) - 1
-                # Sum sizes of duplicate files
-                for f in group["files"][1:]:
-                    task.results["wasted_space"] += f["size"]
-            
-            task.status = "completed" if task.status != "cancelled" else "cancelled"
-            task.end_time = time.time()
-            task.logs.append(f"[{self._timestamp()}] Scan completed. Found {task.results['duplicate_groups']} duplicate groups.")
-            
-        except Exception as e:
-            task.status = "error"
-            task.error = str(e)
-            task.logs.append(f"[{self._timestamp()}] ERROR: {e!s}")
-            logger.error(f"Duplicate scan error: {e}")
-        
-        update_task(task)
-        return task.results
-    
-    def _find_rom_files(self, root: Path) -> List[Path]:
-        """Find all ROM files"""
-        files = []
-        extensions = self.ROM_EXTENSIONS.copy()
-        
-        if not self.config.include_archives:
-            extensions -= {".zip", ".7z", ".rar"}
-
-        # Pass 41.14.C — symlink-escape guard for the recursive walk.
-        root_resolved = root.resolve()
-        if self.config.recursive_scan:
-            for ext in extensions:
-                files.extend(
-                    p for p in root.rglob(f"*{ext}")
-                    if _safe_under_root(p, root_resolved)
-                )
-        else:
-            for ext in extensions:
-                # PASS-59-119 — a symlinked file can leave the root too.
-                files.extend(p for p in root.glob(f"*{ext}")
-                             if _safe_under_root(p, root_resolved))
-
-        return sorted(files)
-    
-    def _find_by_hash(self, files: List[Path], task: TaskStatus) -> List[Dict]:
-        """Find duplicates by file hash"""
-        hash_groups: Dict[str, List[Dict]] = {}
-        
-        for i, f in enumerate(files):
-            if task.status == "cancelled":
-                break
-            
-            task.progress = i + 1
-            task.current_file = f.name
-            task.results["files_scanned"] = i + 1
-            update_task(task)
-            
-            try:
-                file_hash = self._hash_file(f)
-                file_info = {
-                    "path": str(f),
-                    "name": f.name,
-                    "size": f.stat().st_size,
-                    "modified": datetime.fromtimestamp(f.stat().st_mtime).isoformat(),
-                    "hash": file_hash
-                }
-                
-                if file_hash not in hash_groups:
-                    hash_groups[file_hash] = []
-                hash_groups[file_hash].append(file_info)
-                
-            except Exception as e:
-                task.logs.append(f"[{self._timestamp()}] Error hashing {f.name}: {e}")
-        
-        # Convert to list format
-        groups = []
-        for hash_val, group_files in hash_groups.items():
-            if len(group_files) > 1:
-                # Sort by modified date, newest first
-                group_files.sort(key=lambda x: x["modified"], reverse=True)
-                groups.append({
-                    "key": hash_val[:16],
-                    "name": self._get_common_name(group_files),
-                    "count": len(group_files),
-                    "wasted": sum(f["size"] for f in group_files[1:]),
-                    "files": group_files
-                })
-        
-        return groups
-    
-    def _find_by_name(self, files: List[Path], task: TaskStatus) -> List[Dict]:
-        """Find duplicates by normalized filename"""
-        name_groups: Dict[str, List[Dict]] = {}
-        
-        for i, f in enumerate(files):
-            if task.status == "cancelled":
-                break
-            
-            task.progress = i + 1
-            task.current_file = f.name
-            task.results["files_scanned"] = i + 1
-            update_task(task)
-            
-            try:
-                normalized = self._normalize_name(f.stem)
-                file_info = {
-                    "path": str(f),
-                    "name": f.name,
-                    "size": f.stat().st_size,
-                    "modified": datetime.fromtimestamp(f.stat().st_mtime).isoformat(),
-                    "normalized": normalized
-                }
-                
-                if normalized not in name_groups:
-                    name_groups[normalized] = []
-                name_groups[normalized].append(file_info)
-                
-            except Exception as e:
-                task.logs.append(f"[{self._timestamp()}] Error processing {f.name}: {e}")
-        
-        # Convert to list format
-        groups = []
-        for norm_name, group_files in name_groups.items():
-            if len(group_files) > 1:
-                group_files.sort(key=lambda x: x["modified"], reverse=True)
-                groups.append({
-                    "key": norm_name[:32],
-                    "name": self._get_common_name(group_files),
-                    "count": len(group_files),
-                    "wasted": sum(f["size"] for f in group_files[1:]),
-                    "files": group_files
-                })
-        
-        return groups
-    
-    def _find_by_both(self, files: List[Path], task: TaskStatus) -> List[Dict]:
-        """Find duplicates by both hash and name"""
-        # First find by name, then verify with hash
-        name_groups = self._find_by_name(files, task)
-        
-        verified_groups = []
-        for group in name_groups:
-            # Sub-group by hash
-            hash_subgroups: Dict[str, List[Dict]] = {}
-            for f in group["files"]:
-                try:
-                    file_hash = self._hash_file(Path(f["path"]))
-                    f["hash"] = file_hash
-                    if file_hash not in hash_subgroups:
-                        hash_subgroups[file_hash] = []
-                    hash_subgroups[file_hash].append(f)
-                except Exception:
-                    pass
-            
-            # Add groups where both name and hash match
-            for hash_val, subgroup in hash_subgroups.items():
-                if len(subgroup) > 1:
-                    verified_groups.append({
-                        "key": hash_val[:16],
-                        "name": self._get_common_name(subgroup),
-                        "count": len(subgroup),
-                        "wasted": sum(f["size"] for f in subgroup[1:]),
-                        "files": subgroup
-                    })
-        
-        return verified_groups
-    
-    def _hash_file(self, path: Path, chunk_size: int = 65536) -> str:
-        """Calculate SHA-256 hash of file"""
-        hasher = hashlib.sha256()
-        with open(path, 'rb') as f:
-            for chunk in iter(lambda: f.read(chunk_size), b''):
-                hasher.update(chunk)
-        return hasher.hexdigest()
-    
-    def _normalize_name(self, name: str) -> str:
-        """Normalize filename for comparison"""
-        normalized = name
-        
-        if self.config.ignore_region_tags:
-            for pattern in self.REGION_TAGS:
-                normalized = re.sub(pattern, '', normalized, flags=re.IGNORECASE)
-        
-        # Remove extra whitespace and lowercase
-        normalized = re.sub(r'\s+', ' ', normalized).strip().lower()
-        return normalized
-    
-    def _get_common_name(self, files: List[Dict]) -> str:
-        """Get a common display name for a group"""
-        if files:
-            # Use the shortest filename as the group name
-            names = [f["name"] for f in files]
-            return min(names, key=len)
-        return "Unknown"
-    
-    def _timestamp(self) -> str:
-        return datetime.now().strftime("%H:%M:%S")
-
 
 # =============================================================================
 # HELPER FUNCTIONS
 # =============================================================================
+
+def _timestamp() -> str:
+    """Clock time that prefixes each task log line."""
+    return datetime.now().strftime("%H:%M:%S")
+
 
 def format_size(size: int) -> str:
     """Format bytes to human readable size"""
