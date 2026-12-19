@@ -2,9 +2,8 @@
 # RETRODB - ROM scanning helpers
 # =============================================================================
 # The scanner itself is scraper/scan_roms.py. This holds what other code
-# shares with it: the unset-path error and the ROM-type check. The inline
-# fallback scanner that lived here was removed (PASS-59-249): it skipped the
-# main scanner's hidden-file, PS3 and special-folder handling.
+# shares with it: the unset-path error, the systeminfo.txt reader and the
+# ROM-type check.
 # =============================================================================
 
 import logging
@@ -15,15 +14,12 @@ logger = logging.getLogger(__name__)
 
 
 class RomPathNotConfigured(RuntimeError):
-    """Raised when /api/scan (the scanner) is invoked without a
-    rom_path in settings.json.  The HTTP layer converts this to a 4xx with
-    a remediation message instead of letting it surface as success-with-0,
-    which the old code did by silently returning 0 from scan_roms().
+    """Raised when the scanner runs without a usable ROM folder. The HTTP
+    layer turns it into a 4xx with a message saying how to fix it, instead
+    of a scan that reports 0 games.
 
-    v3.6.5 — previously the scanner read config.ROM_PATH directly, which is
-    the hardcoded `""` default (never mutated at runtime).  Effective path
-    resolution lives in settings_manager.get_effective_path; the scanner
-    must call it at runtime, not snapshot ROM_PATH at import time."""
+    The folder comes from settings_manager.get_effective_path at call time;
+    config.ROM_PATH is only the empty default and never changes."""
 
 
 def parse_systeminfo(system_path):
@@ -60,7 +56,8 @@ def rom_type_problem(rom_path, rom_root, extensions_by_folder=None):
     """Why `rom_path` is not a ROM type its system lists, or None if it is.
 
     The system folder is the first folder under `rom_root`, as the scanners
-    walk it; its systeminfo.txt holds the allowed extensions. A missing or
+    walk it; its systeminfo.txt holds the allowed extensions (a PS3 folder
+    also admits `.iso` and `.ps3`, as its scan does). A missing or
     empty list is a problem too, since the scan admits nothing there
     (PASS-59-95). `rom_path` may be a name not yet on disk, for a rename.
     `extensions_by_folder`, a dict, keeps each folder's list for a caller

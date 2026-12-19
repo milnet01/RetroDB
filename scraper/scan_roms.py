@@ -135,7 +135,8 @@ def scan_roms(failed=None):
         if not os.path.isdir(system_path):
             continue
         
-        # Skip hidden folders and special directories
+        # Skip hidden folders and these three names: a system folder called
+        # "downloads", "themes" or "roms" is never scanned.
         if folder.startswith('.') or folder in ['downloads', 'themes', 'roms']:
             continue
         
