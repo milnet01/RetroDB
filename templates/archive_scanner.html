@@ -30,46 +30,6 @@
     flex: 1;
 }
 
-.form-input.locked-prefix {
-    padding-left: 0;
-}
-
-/* Locked Input Wrapper */
-.locked-input-wrapper {
-    display: flex;
-    align-items: center;
-    background: var(--bg-darker);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    overflow: hidden;
-    flex: 1;
-}
-
-.locked-input-wrapper:focus-within {
-    border-color: var(--accent-cyan);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-cyan) 15%, transparent);
-}
-
-.locked-prefix {
-    padding: 0.75rem 0 0.75rem 1rem;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    background: transparent;
-    white-space: nowrap;
-}
-
-.locked-input-wrapper input {
-    flex: 1;
-    padding: 0.75rem 1rem 0.75rem 0;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    outline: none;
-}
-
 /* Excluded Paths Badges */
 .excluded-badges {
     display: flex;
@@ -571,8 +531,8 @@
         <div class="form-group">
             <label for="romsPathSuffix">{{ _('ROMs Folder Path') }}</label>
             <div class="input-with-button">
-                <div class="locked-input-wrapper">
-                    <span class="locked-prefix" id="basePath">{{ rom_path }}/</span>
+                <div class="locked-path-wrapper">
+                    <span class="locked-path-prefix" id="basePath">{{ rom_path }}/</span>
                     <input type="text" id="romsPathSuffix" value="" placeholder="{{ _('subfolder (optional)') }}">
                 </div>
                 <button type="button" class="btn btn-secondary" data-on-click="browseFolder">{{ _('Browse') }}</button>
@@ -951,8 +911,7 @@ function loadSessionState() {
                 updateResultsTable();
                 updateStats();
                 document.getElementById('statsSummary').style.display = 'flex';
-                document.getElementById('batchRemoveBtn').disabled = scanResults.filter(r => r.type === 'unwanted').length === 0;
-                document.getElementById('batchM3uBtn').disabled = scanResults.filter(r => r.type === 'multi-file').length === 0;
+                updateBatchButtons();
             }
         }
     } catch (error) {
@@ -988,17 +947,20 @@ async function loadSettings() {
 function renderExcludedBadges() {
     const container = document.getElementById('excludedBadges');
     if (excludedPaths.length === 0) {
-        container.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.85rem;">No excluded paths</span>';
+        container.innerHTML = '<span style="color: var(--text-secondary); font-size: 0.85rem;">' + {{ _('No paths excluded')|tojson }} + '</span>';
         return;
     }
     // Sort alphabetically
     const sorted = [...excludedPaths].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
-    container.innerHTML = sorted.map(path => `
-        <span class="excluded-badge">
-            ${escapeHtml(path)}
-            <button type="button" class="remove-badge" data-path="${escapeHtml(path)}" data-on-click="removeExcludedPath" data-args="${actionArgs('$this.dataset.path')}" title="Remove" aria-label="Remove">×</button>
-        </span>
-    `).join('');
+    // keepFocus: removing a chip would otherwise drop keyboard focus to the page top.
+    DOM.keepFocus(container, () => {
+        container.innerHTML = sorted.map(path => `
+            <span class="excluded-badge">
+                ${escapeHtml(path)}
+                <button type="button" class="remove-badge" data-path="${escapeHtml(path)}" data-on-click="removeExcludedPath" data-args="${actionArgs('$this.dataset.path')}" title="${escapeHtml({{ _('Remove')|tojson }})}" aria-label="${escapeHtml({{ _('Remove {name}')|tojson }}.replace('{name}', () => path))}">×</button>
+            </span>
+        `).join('');
+    }, document.getElementById('newExcludedPath'));
 }
 
 function addExcludedPath() {
@@ -1068,7 +1030,7 @@ function browseExcluded() {
 }
 
 function getFullPath() {
-    const suffix = document.getElementById('romsPathSuffix').value.trim();
+    const suffix = document.getElementById('romsPathSuffix').value.trim().replace(/^[\\/]+/, '');
     return basePath + suffix;
 }
 
@@ -1191,8 +1153,7 @@ function handleScanDone() {
     currentTaskId = null;
     resetUI();
     saveSessionState();
-    document.getElementById('batchRemoveBtn').disabled = scanResults.filter(r => r.type === 'unwanted').length === 0;
-    document.getElementById('batchM3uBtn').disabled = scanResults.filter(r => r.type === 'multi-file').length === 0;
+    updateBatchButtons();
 }
 
 function handleScanNotFound() {
@@ -1411,6 +1372,7 @@ async function removeUnwanted(path) {
                 saveSessionState();  // PASS-59-370 — a reload must not bring it back
                 updateResultsTable();
                 updateStats();
+                updateBatchButtons();
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to clean archive.')|tojson }});
             }
@@ -1418,6 +1380,15 @@ async function removeUnwanted(path) {
             showModal('❌ ' + {{ _('Error')|tojson }}, error.message);
         }
     });
+}
+
+// Warning for a create-M3U reply whose archive held more than one release:
+// the playlist uses the first, the other disks stay in the folder. Empty when
+// nothing was left out.
+function skippedFilesNote(skippedFiles) {
+    if (!skippedFiles || !skippedFiles.length) return '';
+    return '\n• ' + {{ _('The archive holds more than one release. The playlist uses the first; these disks stay in the folder:')|tojson }}
+        + ' ' + skippedFiles.join(', ');
 }
 
 async function createM3U(path) {
@@ -1446,10 +1417,7 @@ async function createM3U(path) {
                     if (data.archive_moved) {
                         movedInfo = '\n📦 ' + t({{ _('Archive moved to: {path}')|tojson }}, {path: data.moved_to});
                     }
-                    if (data.skipped_files && data.skipped_files.length) {
-                        movedInfo += '\n• ' + {{ _('The archive holds more than one release. The playlist uses the first; these disks stay in the folder:')|tojson }}
-                            + ' ' + data.skipped_files.join(', ');
-                    }
+                    movedInfo += skippedFilesNote(data.skipped_files);
 
                     showModal('✅ ' + {{ _('M3U Created')|tojson }}, 
                         {{ _('Successfully created:')|tojson }} + '\n'
@@ -1463,6 +1431,7 @@ async function createM3U(path) {
                     saveSessionState();
                     updateResultsTable();
                     updateStats();
+                    updateBatchButtons();
                 } else {
                     showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to create M3U.')|tojson }});
                 }
@@ -1572,7 +1541,7 @@ async function processBatchRemove() {
     saveSessionState();
     updateResultsTable();
     updateStats();
-    document.getElementById('batchRemoveBtn').disabled = scanResults.filter(r => r.type === 'unwanted').length === 0;
+    updateBatchButtons();
     
     // Reset batch state
     batchState.running = false;
@@ -1672,6 +1641,7 @@ async function processBatchM3U() {
     const successfulPaths = [];
     let movedCount = 0;
     let movedFolder = '';  // PASS-59-119 — from the server, never a fixed path
+    let skippedNotes = '';
     
     while (batchState.current < batchState.total && !batchState.cancelled) {
         // Check if paused
@@ -1706,6 +1676,9 @@ async function processBatchM3U() {
             if (data.success) {
                 batchState.success++;
                 successfulPaths.push(result.path);
+                if (data.skipped_files && data.skipped_files.length) {
+                    skippedNotes += '\n\n' + filename + skippedFilesNote(data.skipped_files);
+                }
                 if (data.archive_moved) {
                     movedCount++;
                     if (data.moved_to) {
@@ -1734,14 +1707,15 @@ async function processBatchM3U() {
             + '✅ ' + t({{ _('Processed: {done} / {total}')|tojson }}, {done: formatNumber(batchState.current), total: formatNumber(batchState.total)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}) + '\n'
-            + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)}));
+            + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)}) + skippedNotes);
     } else {
         showModal('✅ ' + {{ _('Batch Complete')|tojson }},
             t({{ _('Archives given M3U playlists: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}) + '\n'
             + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)})
-            + (movedFolder ? '\n\n' + {{ _('Original archives moved to:')|tojson }} + '\n' + movedFolder : ''));
+            + (movedFolder ? '\n\n' + {{ _('Original archives moved to:')|tojson }} + '\n' + movedFolder : '')
+            + skippedNotes);
     }
     
     // Update scan results - remove successful ones
@@ -1749,10 +1723,16 @@ async function processBatchM3U() {
     saveSessionState();
     updateResultsTable();
     updateStats();
-    document.getElementById('batchM3uBtn').disabled = scanResults.filter(r => r.type === 'multi-file').length === 0;
+    updateBatchButtons();
     
     // Reset batch state
     batchState.running = false;
+}
+
+// Batch buttons are live only while the results hold something for them to do.
+function updateBatchButtons() {
+    document.getElementById('batchRemoveBtn').disabled = !scanResults.some(r => r.type === 'unwanted');
+    document.getElementById('batchM3uBtn').disabled = !scanResults.some(r => r.type === 'multi-file');
 }
 
 function resetUI() {
@@ -1764,9 +1744,6 @@ function resetUI() {
     document.getElementById('progressCount').textContent = '';
     isPaused = false;
 }
-
-// Escape closes archiveModal through its focus trap; batchProgressModal's
-// trap has no onescape, so a running batch needs an explicit cancel.
 
 // Enter to add excluded path
 document.getElementById('newExcludedPath').addEventListener('keydown', function(e) {
