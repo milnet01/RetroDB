@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=759 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=762 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8618,15 +8618,21 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-543] **ROM Tools has one duplicate finder, one image-hash copy and one task start-up (readability, MEDIUM).**
+- ✅ [PASS-59-543] **ROM Tools has one duplicate finder, one image-hash copy and one task start-up (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L07-F03, L07-F12, L07-F13, L07-F14, L07-F15, L07-F16,
     L07-F17, L07-F18, L07-F19, L07-F20, L07-F21, L07-F22, L07-F23
   - **Files**: routes/tools.py
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-19 (Batch 59, e1b31f02): the duplicate scan is
+  module-level (_run_duplicate_scan and helpers); _start_task/_run_task
+  replace five hand-built task records; _requested_root, _inside_root,
+  _rejected_outside_library and _enter_file replace repeated guards;
+  _dhash deleted for image_dedup.compute_dhash; one _timestamp.
+  Behaviour kept.
   **Layman:** The route and the class stop being two diverging copies of the same finder, and repeated guards collapse to one.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9701,9 +9707,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-606] **Archive and ROM-type rules live in one place in the ROM Tools engine (readability, MEDIUM).**
+- ✅ [PASS-59-606] **Archive and ROM-type rules live in one place in the ROM Tools engine (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L13-F02, L13-F03, L13-F04, L13-F07, L13-F27, L13-F28,
     L13-F01
   - **Files**: scraper/rom_tools.py, routes/tools.py,
@@ -9711,6 +9717,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-19 (Batch 59, f3684c49): DuplicateFinder, CHDConverter
+  and CHDVerifier deleted (user decision 2026-12-19: delete, not wire);
+  ARCHIVE_TEST_COMMANDS + DELETABLE_TYPES, one ARCHIVE_ROM_EXTENSIONS,
+  DEFAULT_UNWANTED_PATTERNS, format_size, _timestamp, _as_globs. L13-F03
+  merge and the route/page default lists left open as PASS-59-761.
   **Layman:** The same command tables, file-type lists and junk-file lists are typed in several places and have drifted. Fixing one copy leaves the others.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9738,9 +9749,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-608] **Comments in the ROM Tools engine and scanner say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-608] **Comments in the ROM Tools engine and scanner say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L13-F11, L13-F12, L13-F13, L13-F14, L13-F15, L13-F16,
     L13-F17, L13-F18, L13-F19, L13-F20, L13-F24, L13-F25, L13-F26, L13-F29
   - **Files**: scraper/rom_tools.py, scraper/scan_roms.py,
@@ -9748,6 +9759,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-19 (Batch 59, f3684c49, 789c1c80, f7de51ff): comments
+  and docstrings in rom_tools, rom_scanner, path_browser and scan_roms
+  match the code. L13-F24 was already gone.
   **Layman:** Several comments and unused settings promise things the code does not do.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9794,15 +9808,20 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-612] **The Archive Scanner page shares its copies of folder, batch and junk-file logic (readability, MEDIUM).**
+- ✅ [PASS-59-612] **The Archive Scanner page shares its copies of folder, batch and junk-file logic (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
-  - **Status**: planned. Verified against the code on 2026-12-07.
+  - **Status**: shipped. Verified against the code on 2026-12-07.
   - **Findings**: L33-F01, L33-F02, L33-F04, L33-F07, L33-F08, L33-F14,
     L33-F15, L33-F18
   - **Files**: templates/archive_scanner.html
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-19 (Batch 59, 4d7e1e08): one updateBatchButtons, the
+  batch Create M3U shows the skipped-disc warning, getFullPath strips
+  leading slashes, chips keep focus and use shared labels, the folder
+  field uses the shared locked-path style. L33-F01 was already fixed;
+  L33-F04 rest is PASS-59-761.
   **Layman:** The page keeps its own copies of rules that exist elsewhere, and the batch path lacks a warning the single path has.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11424,6 +11443,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Rebuilding the install list on a different computer could quietly leave out the image upscaler.
   Kind: fix.
   Source: Batch 57 session, 2026-12-18.
+
+- 📋 [PASS-59-760] **CHD Verify says why a file failed and when it timed out (bug, LOW).**
+  routes/tools.py chd-verify worker: subprocess.run(capture_output=True, timeout=600) never reads stderr, and TimeoutExpired falls into the broad except as "✗ Error: …". The deleted CHDVerifier class reported both.
+  **Layman:** A failed check now shows chdman’s reason, and a check that runs too long says it timed out.
+  Kind: fix.
+  Source: Batch 59 2026-12-19.
+
+- 📋 [PASS-59-761] **ROM Tools keeps one unwanted-file default, one archive listing and no unread settings (readability, LOW).**
+  Left open by Batch 59: routes/tools.py rom_tools_defaults() unwanted list differs from scraper/rom_tools.py DEFAULT_UNWANTED_PATTERNS (decide which a new user gets); get_archive_contents_detailed and _list_archive_contents still separate (L13-F03); archive_scanner.html excludedPaths fallback [mame, ps3, xbox360] vs empty server default (L33-F04); output_path, generate_m3u, remove_unwanted, multi_disc_systems are saved but never read.
+  **Layman:** Leftovers from PASS-59-606: two different junk-file lists, two archive listers, and settings that are saved but never used.
+  Kind: refactor.
+  Source: Batch 59 2026-12-19.
+
+- 📋 [PASS-59-762] **Duplicate Finder and Screenshot Dedup tabs show their own page titles (LOW).**
+  Page walk 2026-12-19: both show the generic "ROM Tools - RetroDB" title.
+  **Layman:** The browser tab says which ROM tool is open, as the other tool pages already do.
+  Kind: fix.
+  Source: Batch 59 2026-12-19.
 
 ## 4.0.x — Fixes and new features for the web version
 
