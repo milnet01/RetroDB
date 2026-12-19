@@ -18,7 +18,7 @@ names the test that pins it, or says none does.
 Cross-references:
 
 - [`image-pipeline.md`](image-pipeline.md) §11 owns the ROM-root symlink guard
-  (`_safe_under_root`, `_glob_under_rom_root`). This spec says where it is
+  (`_safe_under_root`, used by `find_files_by_suffix`). This spec says where it is
   applied, not how it works.
 - [`settings.md`](settings.md) owns the general settings file. ROM Tools keep
   their own file, `data/rom_tools_config.json` (§4.5 here).
@@ -153,7 +153,7 @@ Two separate guards apply.
    root. [`image-pipeline.md`](image-pipeline.md) §11 owns the guard. It is
    applied in `ArchiveScanner._find_archives_filtered`, `_find_archives`, the
    extracted-folder walk in `create_m3u_playlist`, and the CHD scan
-   routes through `_glob_under_rom_root`. The duplicate-scan route's
+   routes through `find_files_by_suffix`. The duplicate-scan route's
    `os.walk` and `os.listdir` branches drop a symlinked file that resolves
    outside the root. `browse-folders` offers a parent link only inside the
    root.

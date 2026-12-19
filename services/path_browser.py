@@ -77,8 +77,7 @@ def list_path(path, include_files=False, include_hidden=True) -> dict:
                 files.append({'name': entry.name, 'path': entry.path})
     parent = os.path.dirname(path)
     return {
-        # The home folder, where the browser's "Home" shortcut goes; it does
-        # not limit what can be browsed.
+        # The user's home folder. It does not limit what can be browsed.
         'base_path': os.path.expanduser('~'),
         'current_path': path,
         'parent_path': parent if parent != path else None,

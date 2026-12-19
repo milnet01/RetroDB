@@ -805,8 +805,8 @@ def api_archive_scanner_batch_create_m3u():
 
     data = request.get_json() or {}
     paths = data.get('paths', [])
-    # Despite the name, the scanner deletes nothing: it moves each converted
-    # archive into its staging folder.
+    # Despite the name, the scanner deletes nothing: when true, it moves each
+    # converted archive into its staging folder; when false, it moves none.
     delete_archives = data.get('delete_archives', False)
     if not isinstance(delete_archives, bool):
         return error(_('delete_archives must be true or false'), 400)

@@ -1182,8 +1182,8 @@ class TestPass41_14CRglobSymlinkGuard:
         # The helper is used as `_safe_under_root(...)` in filter expressions.
         helper_uses = body.count('_safe_under_root(') + route_body.count('_safe_under_root(')
         # The helper definition itself counts as 1 (it's referenced inside
-        # _safe_under_root's docstring/return). The uses are the file walk in
-        # rom_tools plus the live duplicate finder in routes/tools.py.
+        # _safe_under_root's docstring/return). The uses are the guarded
+        # walks in rom_tools plus the live duplicate finder in routes/tools.py.
         assert helper_uses >= 5, (
             f"Expected _safe_under_root to be used at >= 5 sites (definition "
             f"+ the audit-scope walks); found {helper_uses}. Total "

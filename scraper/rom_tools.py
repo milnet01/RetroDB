@@ -326,8 +326,9 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
             if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
 
 
-# Archive members the cleaner removes when the user has saved no patterns of
-# their own. routes/tools.py and templates/archive_scanner.html keep copies.
+# The scanner's own unwanted-file list, used when a scan passes no patterns.
+# The default a user gets on the ROM Tools pages is the different, shorter list
+# in routes/tools.py rom_tools_defaults().
 DEFAULT_UNWANTED_PATTERNS = (
     "*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.htm",
     "*.sfv", "readme", "readme.*", "release", "release.*", "*.md5", "*.sha1",
