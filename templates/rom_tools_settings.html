@@ -513,13 +513,7 @@ document.getElementById('settingsForm').addEventListener('submit', async functio
     const settings = {
         temp_path: document.getElementById('tempPath').value,
         chdman_path: document.getElementById('chdmanPath').value,
-        // Archive settings - keep defaults, these are controlled on Archive Scanner page
-        archive_types: ['.zip', '.7z', '.rar'],
-        recursive_scan: true,
-        verify_integrity: false,
-        generate_m3u: false,
-        remove_unwanted: false,
-        // User-configurable settings
+        // Only the keys this page shows; the server keeps every other saved key.
         unwanted_patterns: unwantedPatterns,
         excluded_paths: excludedPaths,
         chd_verify_after_convert: document.getElementById('chdVerifyAfter').checked,
