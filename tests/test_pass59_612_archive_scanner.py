@@ -16,7 +16,8 @@ def test_single_and_batch_share_one_skipped_note():
 
 
 def test_batch_buttons_enabled_by_one_helper():
-    assert PAGE.count("getElementById('batchRemoveBtn').disabled =") == 2  # helper + initial reset
+    assert PAGE.count("removeButton.disabled =") == 1  # one setter, used by the helper and the reset
+    assert PAGE.count("setBatchButtonsDisabled(") == 3  # definition, reset, updateBatchButtons
     assert "function updateBatchButtons()" in PAGE
 
 

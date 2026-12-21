@@ -621,12 +621,15 @@
             <span class="btn-icon">🗑️</span> {{ _('Clear Results') }}
         </button>
         <div style="flex: 1;"></div>
+        {# Remove and M3U routes are admin_required, so only an admin sees these. #}
+        {% if has_perm('manage_settings') %}
         <button type="button" class="btn btn-danger" id="batchRemoveBtn" data-on-click="batchRemoveUnwanted" disabled>
             <span class="btn-icon">🧹</span> {{ _('Batch Remove') }}
         </button>
         <button type="button" class="btn btn-secondary" id="batchM3uBtn" data-on-click="batchCreateM3U" disabled>
             <span class="btn-icon">💿</span> {{ _('Batch M3U') }}
         </button>
+        {% endif %}
     </div>
 
     <div class="progress-section" id="progressSection">
@@ -788,6 +791,17 @@ let batchState = {
 
 // Only an admin may save settings (POST /api/rom-tools/settings).
 const CAN_SAVE_PREFS = {{ (current_user and current_user.role == 'admin')|tojson }};
+
+// Removing files and creating playlists are admin-only routes.
+const IS_ADMIN_USER = {{ has_perm('manage_settings')|tojson }};
+
+// The batch buttons are not rendered for a non-admin.
+function setBatchButtonsDisabled(removeDisabled, m3uDisabled) {
+    const removeButton = document.getElementById('batchRemoveBtn');
+    const m3uButton = document.getElementById('batchM3uBtn');
+    if (removeButton) removeButton.disabled = removeDisabled;
+    if (m3uButton) m3uButton.disabled = m3uDisabled;
+}
 
 // Update all toggle labels based on current state
 function updateAllToggleLabels() {
@@ -1181,8 +1195,7 @@ function clearResults() {
     updateResultsTable();
     updateStats();
     document.getElementById('statsSummary').style.display = 'none';
-    document.getElementById('batchRemoveBtn').disabled = true;
-    document.getElementById('batchM3uBtn').disabled = true;
+    setBatchButtonsDisabled(true, true);
     clearSessionState();  // Clear saved results
 }
 
@@ -1222,8 +1235,8 @@ function updateResultsTable() {
             <td class="path-cell" title="${escapeHtml(result.path)}" data-path="${escapeHtml(result.path)}" data-on-click="viewArchive" data-args="${actionArgs('$this.dataset.path', String(result.type))}">${escapeHtml(result.relative_path || result.path)}</td>
             <td class="action-cell">
                 <button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="viewArchive" data-args="${actionArgs('$this.dataset.path', String(result.type))}">👁️ View</button>
-                ${result.type === 'unwanted' ? `<button type="button" class="action-btn danger" data-path="${escapeHtml(result.path)}" data-on-click="removeUnwanted" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(DELETE_LABEL)}" title="${escapeHtml(DELETE_LABEL)}">🗑️</button>` : ''}
-                ${result.type === 'multi-file' ? `<button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="createM3U" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(CREATE_M3U_LABEL)}" title="${escapeHtml(CREATE_M3U_LABEL)}">💿</button>` : ''}
+                ${IS_ADMIN_USER && result.type === 'unwanted' ? `<button type="button" class="action-btn danger" data-path="${escapeHtml(result.path)}" data-on-click="removeUnwanted" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(DELETE_LABEL)}" title="${escapeHtml(DELETE_LABEL)}">🗑️</button>` : ''}
+                ${IS_ADMIN_USER && result.type === 'multi-file' ? `<button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="createM3U" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(CREATE_M3U_LABEL)}" title="${escapeHtml(CREATE_M3U_LABEL)}">💿</button>` : ''}
             </td>
         </tr>
     `}).join('');
@@ -1766,8 +1779,7 @@ async function processBatchM3U() {
 
 // Batch buttons are live only while the results hold something for them to do.
 function updateBatchButtons() {
-    document.getElementById('batchRemoveBtn').disabled = !scanResults.some(r => r.type === 'unwanted');
-    document.getElementById('batchM3uBtn').disabled = !scanResults.some(r => r.type === 'multi-file');
+    setBatchButtonsDisabled(!scanResults.some(r => r.type === 'unwanted'), !scanResults.some(r => r.type === 'multi-file'));
 }
 
 function resetUI() {

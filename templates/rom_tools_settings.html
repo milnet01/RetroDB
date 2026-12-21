@@ -367,8 +367,11 @@
     </div>
 
     <div class="btn-group">
+        {# Saving is admin-only (POST /api/rom-tools/settings). #}
+        {% if has_perm('manage_settings') %}
         <button type="submit" class="btn btn-primary">💾 {{ _('Save Settings') }}</button>
         <button type="button" class="btn btn-danger" data-on-click="resetDefaults">🔄 {{ _('Reset to Defaults') }}</button>
+        {% endif %}
     </div>
 </form>
 

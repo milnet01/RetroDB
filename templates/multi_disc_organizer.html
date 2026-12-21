@@ -149,12 +149,14 @@
         <button type="button" class="btn btn-primary" data-on-click="scanMultiDisc">
             <span class="btn-icon">🔍</span> {{ _('Scan for Loose Discs') }}
         </button>
+        {% if has_perm('edit') %}
         <button type="button" class="btn btn-success" data-on-click="organizeAllMultiDisc" id="organizeAllBtn" disabled>
             <span class="btn-icon">📁</span> {{ _('Organize All') }}
         </button>
         <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleOrganizePause" disabled>
             <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
         </button>
+        {% endif %}
     </div>
 
     <div id="multidisc-progress" style="display: none; margin-bottom: 1rem;">
@@ -211,6 +213,14 @@
 <script nonce="{{ csp_nonce }}">
 let multiDiscGames = [];
 let organizePaused = false;  // PASS-59-778 — Organize All waits between games while true
+// Organizing needs an editor (POST /api/reports/organize-multidisc).
+const CAN_ORGANIZE = {{ has_perm('edit')|tojson }};
+
+// The Organize All button is not rendered for a viewer.
+function setOrganizeAllDisabled(disabled) {
+    const button = document.getElementById('organizeAllBtn');
+    if (button) button.disabled = disabled;
+}
 const MDO_TEXT = {
     scanning: {{ _('Scanning...')|tojson }},
     scanningLoose: {{ _('Scanning for loose disc files...')|tojson }},
@@ -248,7 +258,7 @@ async function scanMultiDisc() {
         
         if (data.success) {
             multiDiscGames = data.games;
-            document.getElementById('organizeAllBtn').disabled = multiDiscGames.length === 0;
+            setOrganizeAllDisabled(multiDiscGames.length === 0);
             renderMultiDiscTable(multiDiscGames);
             
             progressBar.style.width = '100%';
@@ -302,7 +312,7 @@ function renderMultiDiscTable(games) {
             <td>${escapeHtml(String(game.disc_count))}</td>
             <td class="filename-cell" title="${escapeHtml(game.files.join('\n'))}">${game.files.map(f => escapeHtml(f)).join('<br>')}</td>
             <td class="action-cell">
-                <button type="button" class="action-btn" data-on-click="organizeMultiDisc" data-args="${actionArgs(idx)}">${game.in_folder ? '📝 ' + escapeHtml(MDO_TEXT.createM3u) : '📁 ' + escapeHtml(MDO_TEXT.organize)}</button>
+                ${CAN_ORGANIZE ? `<button type="button" class="action-btn" data-on-click="organizeMultiDisc" data-args="${actionArgs(idx)}">${game.in_folder ? '📝 ' + escapeHtml(MDO_TEXT.createM3u) : '📁 ' + escapeHtml(MDO_TEXT.organize)}</button>` : ''}
             </td>
         </tr>
     `).join('');
@@ -335,7 +345,7 @@ async function organizeMultiDisc(index) {
                     showModal('✅ ' + {{ _('Organized')|tojson }}, t({{ _('Created {path}')|tojson }}, {path: data.m3u_path}));
                     multiDiscGames.splice(index, 1);
                     document.getElementById('stat-games').textContent = formatNumber(multiDiscGames.length);
-                    document.getElementById('organizeAllBtn').disabled = multiDiscGames.length === 0;
+                    setOrganizeAllDisabled(multiDiscGames.length === 0);
                     renderMultiDiscTable(multiDiscGames);
                 } else {
                     showModal('❌ ' + {{ _('Error')|tojson }}, data.error);
@@ -396,7 +406,7 @@ async function organizeAllMultiDisc() {
             // Keep the games that failed on the list so they can be retried.
             multiDiscGames = failedGames;
             document.getElementById('stat-games').textContent = formatNumber(multiDiscGames.length);
-            document.getElementById('organizeAllBtn').disabled = multiDiscGames.length === 0;
+            setOrganizeAllDisabled(multiDiscGames.length === 0);
             renderMultiDiscTable(multiDiscGames);
         });
 }
