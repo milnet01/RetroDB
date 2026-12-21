@@ -312,8 +312,10 @@ def check_rom_tools_availability():
 @login_required
 def rom_tools_hub():
     """ROM Tools hub page listing all available tools"""
+    from services.jobs.ss_region_repair import has_account
     tool_status = check_rom_tools_availability()
-    return render_template('rom_tools_hub.html', tool_status=tool_status)
+    return render_template('rom_tools_hub.html', tool_status=tool_status,
+                           has_screenscraper_account=has_account())
 
 
 @tools_bp.route('/tools/archive-scanner')

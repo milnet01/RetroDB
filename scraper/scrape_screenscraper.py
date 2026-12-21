@@ -389,7 +389,8 @@ def _search_once(sanitized_title, system_id, username, password, dev_id, dev_pas
     return None
 
 
-def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, system_id=None):
+def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, system_id=None,
+                   raise_on_outage=False):
     """
     Get game information by ScreenScraper game ID
     
@@ -400,6 +401,8 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
         dev_id: Optional developer ID
         dev_password: Optional developer password
         system_id: Optional ScreenScraper system ID
+        raise_on_outage: Raise SourceDown when no reply came or the server
+            answered with an error, so a caller can tell "down" from "not found".
     
     Returns:
         Dictionary with game data or None if not found
@@ -414,6 +417,8 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
 
         if response is None:
             logger.warning(f"ScreenScraper request failed for game ID: {game_id}")
+            if raise_on_outage:
+                raise SourceDown("ScreenScraper did not answer")
             return None
 
         if response.status_code == 404:
@@ -422,6 +427,8 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
 
         if response.status_code != 200:
             logger.warning(f"ScreenScraper API error: {response.status_code}")
+            if raise_on_outage and response.status_code >= 500:
+                raise SourceDown(f"ScreenScraper server error {response.status_code}")
             return None
 
         if _classify_reply(response) == REPLY_QUOTA:
@@ -434,6 +441,8 @@ def get_game_by_id(game_id, username, password, dev_id=None, dev_password=None, 
 
         return data["response"]["jeu"]
 
+    except SourceDown:
+        raise
     except Exception as e:
         logger.error(f"Error fetching game by ID: {e}")
         return None

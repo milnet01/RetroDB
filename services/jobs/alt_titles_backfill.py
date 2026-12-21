@@ -21,6 +21,7 @@ import threading
 import time
 from datetime import datetime, timezone
 
+from scraper import service_limits
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -29,6 +30,35 @@ from services.jobs.base import (
 )
 
 logger = logging.getLogger(__name__)
+
+
+def N_(message):
+    """Mark a message for the catalog; it is translated when shown."""
+    return message
+
+
+# This many games in a row with no answer from either source, before any game
+# has had one, means no source is answering; the run stops.
+_SILENT_LIMIT = 20
+_NO_ANSWER_MESSAGE = N_('No source answered for the first games, so the backfill was stopped. '
+                        'Check the IGDB and ScreenScraper keys in Settings > Scraping.')
+_STOPPED_MESSAGE = N_('IGDB and ScreenScraper are both stopped (limit reached, key refused or '
+                      'not answering), so the backfill was stopped. Check Settings > Scraping.')
+
+
+def configured_sources():
+    """The services this job can ask that have keys saved and are switched on."""
+    from scraper.scraper_manager import get_api_key, load_scraper_enabled
+    from scraper import service_limits
+    enabled = load_scraper_enabled()
+    sources = []
+    if enabled.get('igdb', True) and get_api_key('igdb_client_id', 'IGDB_CLIENT_ID') \
+            and get_api_key('igdb_client_secret', 'IGDB_CLIENT_SECRET'):
+        sources.append(service_limits.IGDB)
+    if enabled.get('screenscraper', True) and get_api_key('screenscraper_username') \
+            and get_api_key('screenscraper_password'):
+        sources.append(service_limits.SCREENSCRAPER)
+    return sources
 
 
 class AltTitlesBackfillJob:
@@ -57,6 +87,17 @@ class AltTitlesBackfillJob:
         self.start_time = None
         self.error_message = None
 
+    def shown_error(self):
+        """The error text, in the reader's language where it is a marked message."""
+        message = self.error_message
+        if message not in (_NO_ANSWER_MESSAGE, _STOPPED_MESSAGE):
+            return message
+        from flask import has_request_context
+        if not has_request_context():
+            return message
+        from flask_babel import gettext
+        return gettext(message)
+
     def start(self, only_empty=True):
         """Start the backfill.
 
@@ -65,6 +106,8 @@ class AltTitlesBackfillJob:
                 have no alternate_titles. If False, process every scraped game
                 and merge new alts into existing lists.
         """
+        if not configured_sources():
+            return {'success': False, 'error': 'no_source'}
         with self._lock:
             if self.running:
                 return {'success': False, 'error': 'Alt-titles backfill already running'}
@@ -111,7 +154,7 @@ class AltTitlesBackfillJob:
                 'failed': self.failed_count,
                 'current_game': self.current_game,
                 'current_system': self.current_system,
-                'error': self.error_message,
+                'error': self.shown_error(),
             }
 
     def _worker(self, only_empty):
@@ -157,11 +200,19 @@ class AltTitlesBackfillJob:
 
             write_conn = _get_conn()
             last_persist = time.time()
+            asked_sources = configured_sources()
+            silent_run = 0
+            any_answer = False
 
             try:
                 for i, game in enumerate(games):
                     with self._lock:
                         if self.cancelled:
+                            break
+                        # Every source this run asks is stopped: more games would
+                        # only come back empty.
+                        if asked_sources and all(service_limits.stopped(s) for s in asked_sources):
+                            self.error_message = _STOPPED_MESSAGE
                             break
                         self.current_index = i + 1
                         self.current_game = game['title']
@@ -215,9 +266,15 @@ class AltTitlesBackfillJob:
                         )
 
                         if not results:
+                            silent_run += 1
                             with self._lock:
                                 self.no_match_count += 1
+                                if not any_answer and silent_run >= _SILENT_LIMIT:
+                                    self.error_message = _NO_ANSWER_MESSAGE
+                                    break
                             continue
+                        any_answer = True
+                        silent_run = 0
 
                         # Best-scored id per source, same score floor as the
                         # alt titles below; written only where empty.
@@ -296,6 +353,9 @@ class AltTitlesBackfillJob:
                 self.completed = True
                 self.running = False
                 final_status = resolve_terminal_status(self.cancelled)
+                stop_error = self.error_message
+                if stop_error:
+                    final_status = 'failed'
                 logger.info(
                     f"Alt-titles backfill done: {self.updated_count} games updated "
                     f"({self.alts_added} alt titles added), "
@@ -305,7 +365,7 @@ class AltTitlesBackfillJob:
             release_singleton_fd(self)
 
             if persist_id:
-                persist_job_complete(persist_id, status=final_status)
+                persist_job_complete(persist_id, status=final_status, error=stop_error)
 
         except Exception as e:
             logger.error(f"Alt-titles backfill error: {e}", exc_info=True)

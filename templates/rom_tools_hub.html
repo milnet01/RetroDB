@@ -342,7 +342,7 @@
             {{ _('Older ScreenScraper scrapes could give a game another region\'s box or manual, such as a European box on a USA game. This looks each one up again and swaps it for the right region. Pictures from anywhere else are left alone.') }}
         </div>
         <div class="tool-card-status">
-            <span class="status-dot no-deps"></span> {{ _('Needs a ScreenScraper account') }}
+            {% if has_screenscraper_account %}<span class="status-dot available"></span> {{ _('ScreenScraper account found') }}{% else %}<span class="status-dot no-deps"></span> {{ _('Needs a ScreenScraper account') }}{% endif %}
         </div>
     </a>
     {% endif %}

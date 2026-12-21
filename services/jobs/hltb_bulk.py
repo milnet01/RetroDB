@@ -280,6 +280,8 @@ class HLTBBulkLookupJob:
                             # Down is not "no match": the game is not counted
                             # as unmatched, and a run of them ends the job.
                             if service_limits.stopped(service_limits.HOWLONGTOBEAT):
+                                with self._lock:
+                                    self.error_message = _UNREACHABLE_MESSAGE
                                 break
                             unreachable_run += 1
                             with self._lock:
@@ -293,6 +295,8 @@ class HLTBBulkLookupJob:
 
                         # Every game after this would come back empty unasked.
                         if service_limits.stopped(service_limits.HOWLONGTOBEAT):
+                            with self._lock:
+                                self.error_message = _UNREACHABLE_MESSAGE
                             break
 
                         decision = classify_match(result, game['title'],

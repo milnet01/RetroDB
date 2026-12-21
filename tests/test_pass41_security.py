@@ -744,6 +744,10 @@ class TestPass41_6AExtendSingletonLockOtherJobs:
             lambda: {'api_keys': {'screenscraper_username': 'u', 'screenscraper_password': 'p'}},
         )
 
+        monkeypatch.setattr(
+            'services.jobs.alt_titles_backfill.configured_sources', lambda: ['igdb'],
+        )
+
         for modname, clsname, expected_name in self.JOB_MODULES:
             mod = importlib.import_module(modname)
             cls = getattr(mod, clsname)

@@ -103,7 +103,7 @@
 
 <div class="card">
     <div class="card-body">
-        <p id="regionFixStatus" role="status" aria-live="polite">{{ _('Needs a ScreenScraper account') }}</p>
+        <p id="regionFixStatus" role="status" aria-live="polite">{% if has_screenscraper_account %}{{ _('ScreenScraper account found. Ready to start.') }}{% else %}{{ _('Needs a ScreenScraper account') }}{% endif %}</p>
         {% if has_perm('edit') %}
         <div class="region-fix-actions">
             <button type="button" class="btn btn-primary" id="regionFixStart" data-on-click="regionFix.start">{{ _('Start') }}</button>
@@ -155,10 +155,11 @@ const regionFix = (function() {
         const box = document.getElementById('regionFixStatus');
         const stops = status.service_stops || [];
         const template = status.running ? (status.paused ? TEXT.paused : TEXT.running)
+            : status.service_down ? TEXT.stopped
             : status.error ? TEXT.failed
             : (stops.length || status.cancelled) ? TEXT.stopped : TEXT.done;
         const said = template.replace(/\{(\w+)\}/g, (_m, key) => formatNumber(status[key] || 0));
-        box.textContent = [said, ...stops].join(' ');
+        box.textContent = [said, ...(status.service_down ? [status.error] : []), ...stops].join(' ');
         const total = status.total || 0;
         const percent = total ? Math.min(100, Math.floor((status.current || 0) * 100 / total)) : 0;
         const bar = document.getElementById('regionFixProgressBar');

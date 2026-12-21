@@ -404,6 +404,8 @@ def api_alt_titles_backfill_start():
     data = request.get_json(silent=True) or {}
     only_empty = bool(data.get('only_empty', True))
     result = alt_titles_backfill_job.start(only_empty=only_empty)
+    if result.get('error') == 'no_source':
+        return error(_('Add an IGDB key or a ScreenScraper account in Settings > Scraping first.'), 400)
     return job_reply(result)
 
 
@@ -524,6 +526,17 @@ def api_release_dates_fix():
 # SCREENSCRAPER REGION REPAIR JOB (PASS-59-202)
 # =============================================================================
 
+def _region_job_reply(result):
+    """The region fix's reply to Pause, Resume or Stop, its refusal code in words."""
+    words = {
+        'not_running': _('The fix is not running.'),
+        'not_paused': _('The fix is not paused.'),
+    }
+    if not result.get('success'):
+        result = {**result, 'error': words.get(result.get('error'), result.get('error'))}
+    return job_reply(result)
+
+
 @bp.route('/api/maintenance/ss-region-repair/start', methods=['POST'])
 @editor_required
 @handle_api_errors
@@ -556,7 +569,7 @@ def api_ss_region_repair_status():
 def api_ss_region_repair_cancel():
     """Stop the region repair job after the game it is on."""
     from services.jobs import ss_region_repair_job
-    return job_reply(ss_region_repair_job.cancel())
+    return _region_job_reply(ss_region_repair_job.cancel())
 
 
 @bp.route('/api/maintenance/ss-region-repair/pause', methods=['POST'])
@@ -565,7 +578,7 @@ def api_ss_region_repair_cancel():
 def api_ss_region_repair_pause():
     """Hold the region repair job after the game it is on."""
     from services.jobs import ss_region_repair_job
-    return job_reply(ss_region_repair_job.pause())
+    return _region_job_reply(ss_region_repair_job.pause())
 
 
 @bp.route('/api/maintenance/ss-region-repair/resume', methods=['POST'])
@@ -574,7 +587,7 @@ def api_ss_region_repair_pause():
 def api_ss_region_repair_resume():
     """Carry on a paused region repair job."""
     from services.jobs import ss_region_repair_job
-    return job_reply(ss_region_repair_job.resume())
+    return _region_job_reply(ss_region_repair_job.resume())
 
 
 def _ss_region_name(code):
@@ -606,9 +619,11 @@ def _swapped_by_system():
 def ss_region_repair_page():
     """Fix Box and Manual Regions: its controls and every game it changed."""
     from services.jobs import ss_region_repair_job
+    from services.jobs.ss_region_repair import has_account
     _ids, run, count = ss_region_repair_job.changes_since(None, None)
     return render_template('ss_region_repair.html', by_system=_swapped_by_system(),
-                           only_ids=None, run=run, upto=count)
+                           only_ids=None, run=run, upto=count,
+                           has_screenscraper_account=has_account())
 
 
 @bp.route('/tools/box-regions/changes')

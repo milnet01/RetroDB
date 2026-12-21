@@ -111,3 +111,18 @@ console.log(JSON.stringify(out));
     assert 'data-stat' not in got['hltb-bulk']
     assert 'data-toast-action="pause"' in got['bulk-scrape']
     assert 'data-toast-action="pause"' not in got['ai-fill']
+
+
+@needs_node
+def test_a_job_that_ended_with_an_error_shows_stopped_not_complete():
+    """PASS-59-782: the live card reads the error a finished job carries, so a
+    run that stopped (service down) or failed is not titled Complete."""
+    got = _run("""
+const cfg = C.getTypeConfig('hltb-bulk');
+const title = (d) => { const toast = mkEl(); C.updateActiveToastContent(toast, 'hltb-bulk', cfg, d);
+  return [toast.querySelector('.toast-title').textContent, toast.querySelector('[data-subtitle]').textContent]; };
+const done = {running: false, completed: true, percent: 100, total: 5, current: 3};
+console.log(JSON.stringify([title(done), title({...done, error: 'Service is down'})]));
+""")
+    assert got[0][0].endswith('Complete')
+    assert got[1] == [got[1][0], 'Service is down'] and got[1][0].endswith('Stopped')

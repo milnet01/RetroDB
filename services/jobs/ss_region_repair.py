@@ -32,6 +32,7 @@ from datetime import datetime, timezone
 
 import config
 from scraper import service_limits
+from scraper.base_scraper import SourceDown
 from scraper.metadata_merger import (
     _download_and_finalize, _MEDIA_EXTS, download_ss_media, load_scraper_settings,
 )
@@ -55,6 +56,16 @@ _KINDS = (
     ('boxart_3d', ('box-3D',), 'boxart_3d', 'ss_boxart3d', 'png'),
     ('manual', ('manuel',), 'manuals', 'ss_manual', 'pdf'),
 )
+
+def N_(message):
+    """Mark a message for the catalog; it is translated when shown."""
+    return message
+
+
+# ScreenScraper not answering for this many games in a row ends the run.
+_UNREACHABLE_LIMIT = 3
+_UNREACHABLE_MESSAGE = N_('ScreenScraper is not answering, so the fix was stopped. '
+                          'Try again later.')
 
 # Marks a run made since boxes are chosen in a readable language. Only such a
 # run proves later scrapes chose that way (`_region_aware_since`).
@@ -155,6 +166,12 @@ def _fetch(chosen, path, column):
         return f.read(4).startswith(_MANUAL_MAGIC)
 
 
+def has_account():
+    """True when a ScreenScraper user name and password are saved."""
+    keys = load_scraper_settings().get('api_keys', {})
+    return bool(keys.get('screenscraper_username') and keys.get('screenscraper_password'))
+
+
 class SsRegionRepairJob:
     """Swap ScreenScraper boxes and manuals that came from the wrong region."""
 
@@ -182,9 +199,9 @@ class SsRegionRepairJob:
 
     def start(self):
         """Start the repair. On refusal `error` is a code the route words."""
-        keys = load_scraper_settings().get('api_keys', {})
-        if not (keys.get('screenscraper_username') and keys.get('screenscraper_password')):
+        if not has_account():
             return {'success': False, 'error': 'no_account'}
+        keys = load_scraper_settings().get('api_keys', {})
         with self._lock:
             if self.running:
                 return {'success': False, 'error': 'already_running'}
@@ -249,8 +266,20 @@ class SsRegionRepairJob:
                 'no_match': self.no_match_count,
                 'failed': self.failed_count,
                 'current_game': self.current_game,
-                'error': self.error_message,
+                'error': self._shown_error(),
+                'service_down': self.error_message == _UNREACHABLE_MESSAGE,
             }
+
+    def _shown_error(self):
+        """The error text, in the reader's language where it is a marked message."""
+        message = self.error_message
+        if message != _UNREACHABLE_MESSAGE:
+            return message
+        from flask import has_request_context
+        if not has_request_context():
+            return message
+        from flask_babel import gettext
+        return gettext(message)
 
     def changes_since(self, run, after):
         """(ids, run, count): the games run `run` changed after its first
@@ -342,6 +371,7 @@ class SsRegionRepairJob:
             keys['screenscraper_username'], keys['screenscraper_password'],
             keys.get('screenscraper_devid', ''), keys.get('screenscraper_devpassword', ''),
             system_id=get_system_id(game['system_folder']),
+            raise_on_outage=True,
         )
         if not record or str(record.get('id')) != str(game['screenscraper_id']):
             # A lookup cut short by the day's limit says nothing about the game.
@@ -381,6 +411,7 @@ class SsRegionRepairJob:
 
             conn = _get_conn()
             last_persist = time.time()
+            unreachable_run = 0
             try:
                 for i, game in enumerate(games):
                     self._wait_while_paused()
@@ -406,6 +437,19 @@ class SsRegionRepairJob:
 
                     try:
                         self._repair_game(conn, game, keys)
+                        unreachable_run = 0
+                    except SourceDown:
+                        # Down is not "no match": it is counted as a failure,
+                        # and a run of them ends the job.
+                        if service_limits.stopped(service_limits.SCREENSCRAPER):
+                            break
+                        unreachable_run += 1
+                        with self._lock:
+                            self.failed_count += 1
+                        if unreachable_run >= _UNREACHABLE_LIMIT:
+                            with self._lock:
+                                self.error_message = _UNREACHABLE_MESSAGE
+                            break
                     except Exception as e:
                         # One game's error, such as the network dropping,
                         # is that game's failure, not the run's (PASS-59-243).
