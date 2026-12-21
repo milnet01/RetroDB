@@ -104,15 +104,10 @@
                 </label>
                 <label class="toggle-label active" for="typeGdi">{{ _('GDI (.gdi)') }}</label>
             </div>
-            <div class="toggle-item">
-                <label class="toggle-switch">
-                    <input type="checkbox" id="typeMds" aria-label="{{ _('Convert MDF/MDS files') }}" data-on-change="updateToggleLabel" data-args='["$this"]'>
-                    <span class="toggle-slider"></span>
-                </label>
-                <label class="toggle-label" for="typeMds">{{ _('MDF/MDS (.mds)') }}</label>
-            </div>
         </div>
     </div>
+
+    <div class="text-muted" id="skippedList" aria-live="polite"></div>
 
     <div class="file-list" id="fileList">
         <div class="empty-state">{{ _('Click "Scan for Files" to find disc images') }}</div>
@@ -217,6 +212,7 @@ const CHD_TEXT = {
     converting: {{ _('Converting: {file}')|tojson }},
     processing: {{ _('Processing...')|tojson }},
     rowConverting: {{ _('Converting')|tojson }},
+    notOffered: {{ _('Not offered ({count}):')|tojson }},
     rowStatus: {
         success: {{ _('Converted')|tojson }},
         skipped: {{ _('Skipped')|tojson }},
@@ -265,12 +261,29 @@ async function scanFiles() {
         if (data.success) {
             foundFiles = data.files;
             renderFileList();
+            renderSkipped(data.skipped || []);
         } else {
             document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(CHD_TEXT.errorLine.replace('{message}', () => data.error || CHD_TEXT.unknownError))}</div>`;
         }
     } catch (error) {
         document.getElementById('fileList').innerHTML = `<div class="empty-state">${escapeHtml(CHD_TEXT.errorLine.replace('{message}', () => error.message || CHD_TEXT.anError))}</div>`;
     }
+}
+
+// PASS-59-763 — discs found but not offered, each with its reason.
+function renderSkipped(skipped) {
+    const box = document.getElementById('skippedList');
+    box.textContent = '';
+    if (!skipped.length) return;
+    const title = document.createElement('div');
+    title.textContent = CHD_TEXT.notOffered.replace('{count}', () => formatNumber(skipped.length));
+    box.appendChild(title);
+    skipped.forEach(s => {
+        const line = document.createElement('div');
+        line.textContent = s.name + ' — ' + s.reason;
+        line.title = s.path;
+        box.appendChild(line);
+    });
 }
 
 function renderFileList() {
@@ -326,20 +339,40 @@ function markFileRows(task) {
     });
 }
 
+function showResults(task) {
+    if (task.results) {
+        document.getElementById('statConverted').textContent = formatNumber(task.results.converted || 0);
+        document.getElementById('statOriginal').textContent = formatBytes(task.results.original_size || 0);
+        document.getElementById('statCompressed').textContent = formatBytes(task.results.compressed_size || 0);
+        document.getElementById('statSaved').textContent = (task.results.percent_saved || 0) + '%';
+    }
+    markFileRows(task);
+}
+
+// PASS-59-779 — Cancel ends the poll at once, but the file being converted
+// finishes in the background. Keep reading the task until it ends, so that
+// file shows its real status instead of Pending.
+async function settleAfterCancel(taskId) {
+    while (convertTaskId === taskId) {
+        let task;
+        try {
+            task = await API.get('/api/rom-tools/task/' + taskId);
+        } catch (e) {
+            return;
+        }
+        showResults(task);
+        if (task.end_time) return;
+        await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+}
+
 const taskCallbacks = {
     onProgress(task) {
         document.getElementById('progressBar').style.width = task.percent + '%';
         document.getElementById('progressBar').textContent = task.percent + '%';
         document.getElementById('progressStatus').textContent = task.current_file ? CHD_TEXT.converting.replace('{file}', () => task.current_file) : CHD_TEXT.processing;
 
-        if (task.results) {
-            document.getElementById('statConverted').textContent = formatNumber(task.results.converted || 0);
-            document.getElementById('statOriginal').textContent = formatBytes(task.results.original_size || 0);
-            document.getElementById('statCompressed').textContent = formatBytes(task.results.compressed_size || 0);
-            document.getElementById('statSaved').textContent = (task.results.percent_saved || 0) + '%';
-        }
-
-        markFileRows(task);
+        showResults(task);
 
         if (task.logs) {
             document.getElementById('conversionLog').innerHTML = task.logs.map(l => `<div>${escapeHtml(l)}</div>`).join('');
@@ -348,7 +381,7 @@ const taskCallbacks = {
     },
     onComplete() { resetUI(); },
     onError(task) { showModal('❌ ' + {{ _('Error')|tojson }}, task.error || {{ _('Conversion failed')|tojson }}); resetUI(); },
-    onCancel() { resetUI(); },
+    onCancel(task) { resetUI(); showResults(task); settleAfterCancel(convertTaskId); },
     onNotFound: handleTaskNotFound
 };
 

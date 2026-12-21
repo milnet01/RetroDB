@@ -89,10 +89,82 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     return types.SimpleNamespace(returncode=proc.returncode, stdout=out or '', stderr=err or '')
 
 
+# PASS-59-763 — the one home of which systems' discs CHD suits. A folder under
+# the ROM root names the system (the ids of services/system_catalog.py).
+# PS2 and PSP images are DVD-sized: chdman needs createdvd for their .iso.
+CHD_DVD_SYSTEMS = frozenset({'ps2', 'psp'})
+# Systems whose emulators cannot read a CHD (Dolphin, Cemu, xemu, Xenia,
+# RPCS3, shadPS4 and the like): converting, then deleting the source, would
+# lose the game, so these discs are not offered.
+CHD_UNREADABLE_SYSTEMS = frozenset({
+    'gc', 'wii', 'wiiu', 'xbox', 'xbox360', 'xboxone', 'xboxseriesx',
+    'ps3', 'ps4', 'ps5'})
+# Source types chdman 0.289 createcd/createdvd reads. It does not read .mds
+# (it never finishes on one), so a .mds is reported, not converted.
+CHD_SOURCE_SUFFIXES = ('.iso', '.cue', '.gdi')
+CHD_SCAN_SUFFIXES = CHD_SOURCE_SUFFIXES + ('.mds',)
+
+
+def chd_system_of(path: str, rom_root: str) -> str:
+    """The system a disc image belongs to: the first folder under the ROM
+    root, lower case. '' when the file sits in the root or outside it."""
+    try:
+        rel = os.path.relpath(os.path.realpath(path), os.path.realpath(rom_root))
+    except ValueError:
+        return ''
+    parts = rel.split(os.sep)
+    return parts[0].lower() if len(parts) > 1 and parts[0] != '..' else ''
+
+
+def chd_skip_reason(path: str, system: str) -> Optional[str]:
+    """Why a disc image is not converted: 'no_chd_support' (its emulator
+    cannot read CHD), 'mds_unsupported' (chdman cannot read .mds), or None."""
+    if system in CHD_UNREADABLE_SYSTEMS:
+        return 'no_chd_support'
+    if os.path.splitext(path)[1].lower() == '.mds':
+        return 'mds_unsupported'
+    return None
+
+
+def chd_command(path: str, system: str) -> str:
+    """The chdman command for a source: createdvd for a DVD system's .iso,
+    createcd for everything else."""
+    if system in CHD_DVD_SYSTEMS and os.path.splitext(path)[1].lower() == '.iso':
+        return 'createdvd'
+    return 'createcd'
+
+
+def _disc_size(src: Path) -> int:
+    """Bytes of a disc: the file, plus every track file a .cue or .gdi names
+    (each counted once, the sheet itself never twice)."""
+    try:
+        total = src.stat().st_size
+    except OSError:
+        return 0
+    seen = {os.path.realpath(src)}
+    for track in sheet_tracks(str(src)):
+        real = os.path.realpath(track)
+        if real in seen or not os.path.isfile(real):
+            continue
+        seen.add(real)
+        total += os.path.getsize(real)
+    return total
+
+
+def _failure_reason(text: str, src: Path, limit: int = 200) -> str:
+    """The last line of a tool's message, trimmed, with the source's folder
+    removed so only the file's own name shows."""
+    lines = [ln.strip() for ln in (text or '').splitlines() if ln.strip()]
+    line = lines[-1] if lines else ''
+    line = line.replace(str(src.parent) + os.sep, '').replace(str(src.parent), '')
+    return line[:limit]
+
+
 def convert_one_to_chd(
     src_path: str,
     chdman_path: str,
     *,
+    system: str = '',
     do_verify: bool = True,
     delete_original: bool = False,
     skip_existing: bool = True,
@@ -137,12 +209,17 @@ def convert_one_to_chd(
     result: Dict[str, Any] = {
         "source": str(src),
         "destination": str(dst),
-        "original_size": src.stat().st_size if src.exists() else 0,
+        "original_size": _disc_size(src),
         "compressed_size": 0,
         "status": "pending",
         "error": "",
     }
 
+    skip_reason = chd_skip_reason(src_path, system)
+    if skip_reason:
+        result["status"] = "skipped"
+        result["skip_reason"] = skip_reason
+        return result
     if dst.exists() and skip_existing:
         result["status"] = "skipped"
         return result
@@ -162,12 +239,12 @@ def convert_one_to_chd(
             except OSError:
                 pass
 
-        cmd = [chdman_path, "createcd", "-i", str(src), "-o", str(tmp)]
+        cmd = [chdman_path, chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout)
 
         if proc.returncode != 0 or not tmp.exists():
             result["status"] = "failed"
-            result["error"] = (proc.stderr[:500] if proc.stderr else "Unknown error")
+            result["error"] = _failure_reason(proc.stderr, src) or "Unknown error"
             return result
 
         if do_verify:
@@ -178,7 +255,7 @@ def convert_one_to_chd(
             if verify.returncode != 0:
                 result["status"] = "failed"
                 result["verify_failed"] = True  # PASS-59-616: callers read this, not the text
-                result["error"] = (verify.stderr[:500] or "Verify failed")
+                result["error"] = _failure_reason(verify.stderr, src) or "Verify failed"
                 return result
 
         os.replace(str(tmp), str(dst))
@@ -189,13 +266,14 @@ def convert_one_to_chd(
         # PASS-59-119 — an unverified .chd never costs the source.
         if delete_original and not do_verify:
             result["error"] = "original kept: conversion was not verified"
+            result["original_kept"] = True
         elif delete_original:
             try:
                 _delete_converted_source(src, dst)
             except OSError as e:
                 # Conversion succeeded; surface the delete failure but
                 # don't flip status — the .chd is good.
-                result["error"] = f"original-delete failed: {e}"
+                result["error"] = f"original-delete failed: {_failure_reason(str(e), src)}"
         return result
 
     except subprocess.TimeoutExpired:
@@ -204,7 +282,7 @@ def convert_one_to_chd(
         return result
     except Exception as e:
         result["status"] = "failed"
-        result["error"] = str(e)
+        result["error"] = _failure_reason(str(e), src) or "Unknown error"
         return result
     finally:
         if result["status"] != "success" and tmp.exists():

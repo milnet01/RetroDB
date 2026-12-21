@@ -857,19 +857,29 @@ def api_chd_converter_scan():
     settings = load_rom_tools_config()
     skip_existing = _run_option(data, 'skip_existing', settings, 'chd_skip_existing', True)
 
-    from scraper.rom_tools import find_files_by_suffix
+    from scraper.rom_tools import (
+        CHD_SCAN_SUFFIXES, chd_skip_reason, chd_system_of, find_files_by_suffix)
     # PASS-59-380/405 — one walk, and no glob pattern built from the path.
     # Always walks subfolders; the saved "recursive" setting is not read here.
-    files = [str(p) for p in find_files_by_suffix(path, ['.iso', '.cue', '.gdi', '.mds'])]
+    files = [str(p) for p in find_files_by_suffix(path, list(CHD_SCAN_SUFFIXES))]
 
+    rom_root = _get_rom_path()
     result = []
+    skipped = []
     for f in files:
+        # PASS-59-763 — a disc its system cannot use as CHD is listed with
+        # the reason, not offered.
+        reason = chd_skip_reason(f, chd_system_of(f, rom_root))
+        if reason:
+            skipped.append({'path': f, 'name': os.path.basename(f),
+                            'reason': _chd_skip_text(reason)})
+            continue
         chd_path = os.path.splitext(f)[0] + '.chd'
         chd_exists = os.path.exists(chd_path)
-        
+
         if chd_exists and skip_existing:
             continue
-        
+
         result.append({
             'path': f,
             'name': os.path.basename(f),
@@ -878,8 +888,16 @@ def api_chd_converter_scan():
             'chd_exists': chd_exists
         })
     
-    return success(files=result)
+    return success(files=result, skipped=skipped)
 
+
+def _chd_skip_text(code):
+    """The plain reason a disc image is not converted (a code from
+    scraper.rom_tools.chd_skip_reason). Outside a request (the conversion
+    worker) gettext returns the English text."""
+    if code == 'no_chd_support':
+        return _('This system\'s emulator cannot read CHD files')
+    return _('chdman cannot read .mds files; convert it to .cue or .iso first')
 
 
 @tools_bp.route('/api/rom-tools/chd-converter/convert', methods=['POST'])
@@ -922,8 +940,10 @@ def api_chd_converter_convert():
         # ``convert_one_to_chd`` helper in scraper.rom_tools. This route
         # owns the dict-based task registry; the helper owns the .chd.part
         # → verify → os.replace contract from Pass 40.11.
-        from scraper.rom_tools import convert_one_to_chd
+        from scraper.rom_tools import chd_system_of, convert_one_to_chd
 
+        # Files finished before a Cancel stay in the results, so the page can
+        # show each one's real status (PASS-59-779).
         for i, file_path in enumerate(files):
             _wait_if_paused(task)
             if task['status'] == 'cancelled':
@@ -941,6 +961,7 @@ def api_chd_converter_convert():
             file_result = convert_one_to_chd(
                 file_path,
                 chdman_path,
+                system=chd_system_of(file_path, rom_root),
                 do_verify=do_verify,
                 delete_original=delete_originals,
                 skip_existing=skip_existing,
@@ -962,33 +983,46 @@ def api_chd_converter_convert():
                 task['results']['original_size'] += file_result['original_size']
                 task['results']['compressed_size'] += file_result['compressed_size']
                 task['results']['files'].append(file_result)
-                task['logs'].append(f"[{_timestamp()}] ✓ Converted")
+                if file_result.get('original_kept'):
+                    task['logs'].append(
+                        f"[{_timestamp()}] ✓ Converted. The original was kept: "
+                        "the new CHD was not verified, so it was not deleted")
+                elif file_result.get('error'):
+                    task['logs'].append(
+                        f"[{_timestamp()}] ✓ Converted, but the {file_result['error']}")
+                else:
+                    task['logs'].append(f"[{_timestamp()}] ✓ Converted")
             elif status == 'skipped':
                 task['results']['skipped'] += 1
                 task['results']['files'].append(file_result)  # PASS-59-618: the page marks each row
-                task['logs'].append(f"[{_timestamp()}] ↷ Skipped: a CHD already exists")
+                if file_result.get('skip_reason'):
+                    why = _chd_skip_text(file_result['skip_reason'])
+                else:
+                    why = 'a CHD already exists'
+                task['logs'].append(f"[{_timestamp()}] ↷ Skipped: {why}")
             else:
                 task['results']['failed'] += 1
                 task['results']['files'].append(file_result)
                 err = file_result.get('error', '')
                 if file_result.get('verify_failed'):
-                    task['logs'].append(f"[{_timestamp()}] ✗ Verify failed")
+                    task['logs'].append(f"[{_timestamp()}] ✗ Verify failed: {err}")
                 elif err == 'Conversion timed out':
                     task['logs'].append(f"[{_timestamp()}] ✗ Timeout")
                 elif err:
                     logger.error(f"CHD conversion error for {file_path}: {err}")
-                    task['logs'].append(f"[{_timestamp()}] ✗ Error processing file")
+                    task['logs'].append(f"[{_timestamp()}] ✗ Failed: {err}")
                 else:
                     task['logs'].append(f"[{_timestamp()}] ✗ Failed")
 
-        task['status'] = 'completed' if task['status'] != 'cancelled' else 'cancelled'
-        task['end_time'] = datetime.now()
         if task['results']['original_size'] > 0:
             saved = task['results']['original_size'] - task['results']['compressed_size']
             task['results']['space_saved'] = saved
             task['results']['percent_saved'] = round((saved / task['results']['original_size']) * 100, 1)
         task['logs'].append(f"[{_timestamp()}] Conversion completed")
-    
+        # The totals are in place before the task reads as finished.
+        task['status'] = 'completed' if task['status'] != 'cancelled' else 'cancelled'
+        task['end_time'] = datetime.now()
+
     _run_task(task, run_conversion)
 
     return success(task_id=task['task_id'])
