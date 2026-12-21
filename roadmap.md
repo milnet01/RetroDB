@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=774 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=784 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11525,6 +11525,66 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The ROM Tools page puts your file tools first, grouped apart from game-information and picture tools.
   Kind: feature.
   Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-775] **Duplicate Finder keeps the scan's folder and method after a restore and re-scan (bug, HIGH).**
+  duplicate_finder.html restoreScan restores results but not path/method; Method box hard-wired to By Filename (saved duplicate_method unread); after a delete startScan re-runs with the form defaults. In the check a whole-root filename re-scan offered different-byte files and the next delete removed files that were not byte copies.
+  **Layman:** After you come back to Duplicate Finder or delete some copies, the next scan uses the same folder and method as before, so it never offers files that are not real copies.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-776] **Screenshot Dedup keeps a screenshot's record when its file could not be deleted (bug, MEDIUM).**
+  routes/tools.py api_screenshot_dedup_delete builds new_list without every requested file and updates games.screenshots even when os.remove failed; the message gives a count only, no names or reasons.
+  **Layman:** A screenshot that could not be deleted stays listed on its game, and the message names it and says why.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-777] **ROM Tools shows each role only the buttons and tabs it can use (bug, MEDIUM).**
+  _macros/nav_tabs.html tab row offers viewers Archive Scanner, CHD Converter/Verify, Duplicate Finder, Screenshot Dedup, Fix Box and Manual Regions (Scan then 403); multi_disc_organizer.html shows viewers Organize buttons; editors see admin-only Create M3U, Batch Remove, Batch M3U and Tool Settings Save.
+  **Layman:** People no longer see ROM Tools buttons that only fail with 'not allowed'.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-778] **Pause and Resume buttons on CHD Converter, CHD Verify, Duplicate Finder, Screenshot Dedup and Multi-Disc Organizer (MEDIUM).**
+  The server supports pause (_wait_if_paused) but none of the five pages has a control; help promises pause/resume for all ROM tools.
+  **Layman:** You can pause and resume every long ROM tool, as the help says, not only the Archive Scanner.
+  Kind: feature.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-779] **CHD Converter says when it kept the original, why a file failed, and the true space saved (bug, LOW).**
+  routes/tools.py: verify off + delete on logs Converted without saying the source was kept; failure shows 'Error processing file' without reason; size tiles count only the .cue (Space saved -119540%); after Cancel a finished file stays Pending.
+  **Layman:** CHD Converter tells you exactly what happened to each file and how much space you saved.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-780] **Archive Scanner messages and counts match what happened (bug, LOW).**
+  Emptying a .zip says 'could not be read again' (rom_tools.py remove_files_from_archive, unzip cannot list an empty zip); Batch Remove counts archives with nothing to clean (archive_scanner.html); row stays with stale count after Remove Selected; Clear Log clears the results table; failed zip removal shows raw zip text; Batch M3U 'Failed: 1' does not name the archive.
+  **Layman:** The Archive Scanner's messages and counts say exactly what it did.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-781] **ROM Reports rename and naming checks are honest (bug, LOW).**
+  reports.html: underscore issue whose suggestion is unchanged says Renamed and changes nothing; ', The (USA)' not flagged as moved article (routes/reports.py); empty search or last filtered row shows 'No naming issues found' while issues remain.
+  **Layman:** ROM Reports no longer says it renamed a file it did not touch, or that there are no issues when some remain.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-782] **Background tool jobs say when a service is missing or down (bug, MEDIUM).**
+  Backfill Alternate Titles ends 'completed' with no key and no answers; Fix Box and Manual Regions shows raw not_running/not_paused and keeps going through every game when ScreenScraper is down, idle line says 'Needs a ScreenScraper account' when one is set; Bulk HLTB live toast says Complete and hides the 'HowLongToBeat is down' stop; a failed AI Fill toast says Complete.
+  **Layman:** Long ROM Tools jobs tell you when a needed account or service is missing or down, instead of saying they finished.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-783] **ROM Tools help and cards promise only what the tools do (docs, LOW).**
+  help.html: Archive Scanner 'extract with options' (no such action), 'logged and viewable in the Log Viewer' (task.logs is memory only), Duplicate Finder 'prioritize by region tags', ROM Reports developer column and issue-type sort; Tool Settings card promises archive types. Decide per line: build or reword.
+  **Layman:** The help page and tool cards describe what each ROM tool really does.
+  Kind: doc.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-784] **Duplicate Entries keeps keyboard focus on the next card after a merge (bug, LOW).**
+  static/js/duplicate-entries.js disables the buttons before DOM.keepFocus runs, so focus lands on the page body.
+  **Layman:** After merging or dismissing a pair, keyboard focus moves to the next pair instead of the top of the page.
+  Kind: fix.
+  Source: ROM Tools verify-delivery 2026-12-21.
 
 ## 4.0.x — Fixes and new features for the web version
 
