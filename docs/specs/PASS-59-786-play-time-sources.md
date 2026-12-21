@@ -83,15 +83,17 @@ Order, stopping at the first answer with at least one figure:
    `scraper/scrape_igdb.py::search_games` (platform-filtered), scored with
    the existing title scorer and alternate-title retry, then one
    `game_time_to_beats` request for the candidates' ids.
-3. **RAWG by title**: `scraper/scrape_rawg.py::search_games`, scored the same
+3. **RAWG by title**, only when IGDB answered with no time or was skipped
+   for missing credentials; an IGDB failure or stop is "not answering": `scraper/scrape_rawg.py::search_games`, scored the same
    way; `playtime` (hours, an integer) from the chosen result. A `playtime`
    of 0 is no answer.
 
 Seconds become hours through `_seconds_to_hours` (one decimal), then
 `scraper/hltb_lookup.py::format_playtime` writes the text, so the stored
 format is unchanged. `format_playtime` and `_seconds_to_hours` move into the new module;
-`hltb_lookup.py` stays in the tree, imported by nothing, for the recheck
-(§9).
+`hltb_lookup.py` stays in the tree for the recheck (§9); the app imports
+from it only the platform table that `stored_match_problem` uses to check an
+old HowLongToBeat time.
 
 "Not answering" keeps its meaning: an IGDB or RAWG request that fails, or a
 `service_limits` stop, with no answer found, raises the same unavailable
@@ -123,8 +125,13 @@ Both edit windows get three boxes, Main, Main+Extras and 100%, in hours
 changed box writes `playtime_estimate` through `playtime_text`, sets
 `playtime_source = 'manual'`, clears `playtime_source_id` and
 `playtime_reports`, sets `hltb_match_reviewed = 1`, and is noted by
-`routes/games.py::_note_hand_edits`. Emptying all three clears the time.
-A save that changes no box writes nothing about play time.
+`routes/games.py::_note_hand_edits` (which needs `playtime_estimate` in
+`HAND_EDITED_FIELDS`, and runs before the write). Emptying all three clears
+the time. "Changed" is judged against the text the window showed when it
+opened, sent back with the boxes, so a stale window cannot undo a lookup
+saved meanwhile. A save that changes no box writes nothing about play time,
+and a stored RAWG average, which no box shows, survives a save with empty
+boxes.
 
 A typed time is never replaced by the bulk job, `only_missing` or not. A
 person choosing a lookup result on that game's page replaces it, because
