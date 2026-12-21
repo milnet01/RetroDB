@@ -1372,20 +1372,32 @@ def index():
 
 
 # What each persisted job type does on the dashboard's interrupted-jobs banner.
-# `resumable`: a `resume_from_params` handler is wired in `resume_job`, so the
-# banner offers Resume or Start; the rest only offer Dismiss.
-# `always_interrupted`: the job saves no progress count, so the banner says
-# "was interrupted" even when progress is zero. A job type missing here shows
-# its raw code word, so add one entry per new job.
+# Adding a persisted job means one entry here plus one line in
+# `_job_display_names()` below. That one stays a function because the names go
+# through gettext, which needs the reader's request language. A type missing
+# here gets no Resume and is admin-only to dismiss.
+#   `handler`: the `services.jobs` attribute whose `resume_from_params` the
+#     `resume_job` route calls; the banner then offers Resume or Start. Without
+#     it the banner only offers Dismiss. The route looks it up at call time
+#     because `services.jobs` is not imported at the top of this file.
+#   `roles`: the roles the job's start route accepts, and so may resume or
+#     dismiss it; missing means admin only.
+#   `always_interrupted`: the job starts running the moment it is requested
+#     and is never queued, so a row without a progress count means it was cut
+#     off, not that it was waiting. (ai_fill_bulk and mame_names save no
+#     progress count; ss_region_repair saves one only every 15 seconds.)
+_EDITORS = ('admin', 'editor')
 _JOB_TYPES = {
-    'bulk_scrape': {'resumable': True},
-    'ra_refresh': {'resumable': True},
-    'ra_sync': {'resumable': True},
-    'psn_refresh': {'resumable': True},
-    'steam_sync': {'resumable': True},
-    'xbox_sync': {'resumable': True},
-    'museum_generate': {'resumable': True},
-    'ai_fill_bulk': {'resumable': True, 'always_interrupted': True},
+    'bulk_scrape': {'handler': 'bulk_scrape_job', 'roles': _EDITORS},
+    'ra_refresh': {'handler': 'ra_refresh_job', 'roles': ('admin',)},
+    'ra_sync': {'handler': 'ra_sync_job', 'roles': _EDITORS},
+    # login_required: any signed-in role
+    'psn_refresh': {'handler': 'psn_refresh_job', 'roles': VALID_ROLES},
+    'steam_sync': {'handler': 'steam_sync_job', 'roles': _EDITORS},
+    'xbox_sync': {'handler': 'xbox_sync_job', 'roles': _EDITORS},
+    'museum_generate': {'handler': 'museum_generate_job', 'roles': _EDITORS},
+    'ai_fill_bulk': {'handler': 'ai_fill_bulk_job', 'roles': _EDITORS,
+                     'always_interrupted': True},
     'mame_names': {'always_interrupted': True},
     'ss_region_repair': {'always_interrupted': True},
     'hltb_bulk': {},
@@ -1394,9 +1406,10 @@ _JOB_TYPES = {
     'image_resize': {},
     'box_build': {},
 }
-_RESUMABLE_JOB_TYPES = {t for t, flags in _JOB_TYPES.items() if flags.get('resumable')}
+_RESUMABLE_JOB_TYPES = {t for t, flags in _JOB_TYPES.items() if flags.get('handler')}
 _ALWAYS_INTERRUPTED_JOB_TYPES = {
     t for t, flags in _JOB_TYPES.items() if flags.get('always_interrupted')}
+_RESUME_ROLES = {t: flags['roles'] for t, flags in _JOB_TYPES.items() if 'roles' in flags}
 
 
 def _job_display_names():
@@ -1572,18 +1585,6 @@ def dashboard():
         return "An error occurred loading the dashboard. Check logs for details.", 500
 
 
-# The roles each job's start route accepts; a job type missing here is
-# admin-only to resume.
-_EDITORS = ('admin', 'editor')
-_RESUME_ROLES = {
-    'bulk_scrape': _EDITORS, 'ra_sync': _EDITORS, 'steam_sync': _EDITORS,
-    'xbox_sync': _EDITORS, 'museum_generate': _EDITORS,
-    'ai_fill_bulk': _EDITORS,
-    'ra_refresh': ('admin',),
-    'psn_refresh': VALID_ROLES,  # login_required: any signed-in role
-}
-
-
 def _may_manage_job(job_type, params):
     """PASS-59-118 — resuming or dismissing a recoverable job needs the
     rights starting it needed: the start route's role, and a per-user job
@@ -1609,9 +1610,7 @@ def resume_job(job_id):
         claim_recoverable_job, get_recoverable_jobs, persist_job_complete,
         release_recoverable_job,
     )
-    from services.jobs import bulk_scrape_job, ra_sync_job, ra_refresh_job, psn_refresh_job
-    from services.jobs import steam_sync_job, xbox_sync_job, museum_generate_job
-    from services.jobs import ai_fill_bulk_job
+    import services.jobs as jobs_package
 
     # Find the job
     recoverable = get_recoverable_jobs()
@@ -1624,17 +1623,8 @@ def resume_job(job_id):
     if not job:
         return api_error(_('Job not found or already handled'), 404)
 
-    handler_map = {
-        'bulk_scrape': bulk_scrape_job,
-        'ra_refresh': ra_refresh_job,
-        'ra_sync': ra_sync_job,
-        'psn_refresh': psn_refresh_job,
-        'steam_sync': steam_sync_job,
-        'xbox_sync': xbox_sync_job,
-        'museum_generate': museum_generate_job,
-        'ai_fill_bulk': ai_fill_bulk_job,
-    }
-    handler = handler_map.get(job['job_type'])
+    handler_name = _JOB_TYPES.get(job['job_type'], {}).get('handler')
+    handler = getattr(jobs_package, handler_name, None) if handler_name else None
     if not handler or not hasattr(handler, 'resume_from_params'):
         return api_error(_("No handler for job type '%(type)s'", type=job['job_type']), 400)
 
