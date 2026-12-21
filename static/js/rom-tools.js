@@ -17,6 +17,7 @@ const TaskPoller = {
     pollInterval: null,
     pollRate: 1000,  // Default 1 second
     isPaused: false,
+    toggleCount: 0,  // bumped by each Pause or Resume click; see poll()
 
     callbacks: {
         onProgress: null,
@@ -79,6 +80,7 @@ const TaskPoller = {
         const taskId = this.taskId;
 
         let task;
+        const sentAtToggle = this.toggleCount;
         this.polling = true;  // two polls in flight would both add the same lines
         try {
             task = await API.get(`/api/rom-tools/task/${taskId}?log_from=${this.logs.length}`);
@@ -107,8 +109,11 @@ const TaskPoller = {
         this.failedPolls = 0;
         // PASS-59-618 — the server knows whether the task is paused; a page
         // that comes back to a paused task must Resume it, not pause again.
-        if (task.status === 'paused') this.isPaused = true;
-        else if (task.status === 'running') this.isPaused = false;
+        // An answer sent before the latest Pause or Resume click is out of date.
+        if (sentAtToggle === this.toggleCount) {
+            if (task.status === 'paused') this.isPaused = true;
+            else if (task.status === 'running') this.isPaused = false;
+        }
         PauseButton.set(this.isPaused);  // a page with a pause button shows it
         if (Array.isArray(task.logs)) {
             this.logs = this.logs.concat(task.logs);
@@ -170,10 +175,15 @@ const TaskPoller = {
      * @returns {boolean} New pause state
      */
     async togglePause() {
-        if (this.isPaused) {
-            await this.resume();
-        } else {
-            await this.pause();
+        this.toggleCount++;
+        try {
+            if (this.isPaused) {
+                await this.resume();
+            } else {
+                await this.pause();
+            }
+        } finally {
+            this.toggleCount++;
         }
         return this.isPaused;
     },

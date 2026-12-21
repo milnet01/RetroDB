@@ -5,12 +5,15 @@ Server side: each of the four task types holds its worker while paused (the
 task's own loop, not just the pause endpoint) and goes on when resumed.
 Page side: each page carries the button and wires it to start, restore and end.
 """
+import json
+import shutil
+import subprocess
 import threading
 import time
 
 import pytest
 
-from tests._util import read_source
+from tests._util import REPO_ROOT, read_source
 from tests.test_pass59_rom_tools import rom_client  # noqa: F401
 
 
@@ -138,3 +141,40 @@ def test_multi_disc_organize_all_waits_between_games_while_paused():
     assert 'id="pauseBtn" data-on-click="toggleOrganizePause"' in src
     loop = src[src.index('for (const game of [...multiDiscGames])'):]
     assert 'while (organizePaused)' in loop.split('try {')[0]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not available')
+def test_a_status_poll_sent_before_a_pause_click_does_not_undo_it():
+    """A poll already in flight when Pause is clicked answers 'running'; that
+    old answer must not flip the button back to Pause."""
+    script = r"""
+const vm = require('vm'); const fs = require('fs');
+let release;
+const ctx = {console, Promise, setInterval: () => 1, clearInterval() {}, t: s => s,
+  document: {getElementById() { return null; }}, showNotification() {},
+  API: {get: () => new Promise(res => { release = () => res({status: 'running', logs: []}); }),
+        post: async () => ({})}};
+ctx.window = ctx; ctx.addEventListener = () => {}; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('static/js/rom-tools.js', 'utf8'), ctx);
+const poller = ctx.window.TaskPoller;
+(async () => {
+  poller.taskId = 'x'; poller.logs = []; poller.isPaused = false;
+  const inFlight = poller.poll();
+  await poller.togglePause();
+  release();
+  await inFlight;
+  console.log(JSON.stringify(poller.isPaused));
+})();
+"""
+    res = subprocess.run([shutil.which('node'), '-e', script], cwd=REPO_ROOT,
+                         capture_output=True, text=True, timeout=60)
+    assert res.returncode == 0, res.stderr[-1500:]
+    assert json.loads(res.stdout.strip().splitlines()[-1]) is True
+
+
+def test_multi_disc_organize_all_turns_scan_and_row_buttons_off_while_it_runs():
+    src = read_source('templates/multi_disc_organizer.html')
+    assert 'id="scanBtn"' in src
+    run = src[src.index('async function organizeAllMultiDisc'):]
+    assert run.index('setOrganizeBusy(true)') < run.index('for (const game of [...multiDiscGames])')
+    assert run.index('setOrganizeBusy(false)') > run.index('PauseButton.set(false)')

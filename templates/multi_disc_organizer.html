@@ -146,7 +146,7 @@
                 {% endfor %}
             </select>
         </div>
-        <button type="button" class="btn btn-primary" data-on-click="scanMultiDisc">
+        <button type="button" class="btn btn-primary" id="scanBtn" data-on-click="scanMultiDisc">
             <span class="btn-icon">🔍</span> {{ _('Scan for Loose Discs') }}
         </button>
         {% if has_perm('edit') %}
@@ -362,6 +362,15 @@ function toggleOrganizePause() {
     organizePaused = PauseButton.toggle();
 }
 
+// While Organize All runs (paused or not), Scan and the row buttons stay off:
+// a scan would replace the list under the run.
+function setOrganizeBusy(busy) {
+    document.getElementById('scanBtn').disabled = busy;
+    document.querySelectorAll('[data-on-click="organizeMultiDisc"]').forEach(button => {
+        button.disabled = busy;
+    });
+}
+
 // Organize all games
 async function organizeAllMultiDisc() {
     if (multiDiscGames.length === 0) return;
@@ -373,6 +382,8 @@ async function organizeAllMultiDisc() {
             let failed = 0;
             const failedGames = [];
             document.getElementById('pauseBtn').disabled = false;
+            setOrganizeAllDisabled(true);
+            setOrganizeBusy(true);
 
             for (const game of [...multiDiscGames]) {
                 while (organizePaused) await new Promise(resolve => setTimeout(resolve, 200));
@@ -400,6 +411,7 @@ async function organizeAllMultiDisc() {
             document.getElementById('pauseBtn').disabled = true;
             organizePaused = false;
             PauseButton.set(false);
+            setOrganizeBusy(false);
             showModal('✅ ' + {{ _('Complete')|tojson }}, failed > 0
                 ? t({{ _('Games organized: {count}. Failed: {failed}')|tojson }}, {count: success, failed: failed})
                 : t({{ _('Games organized: {count}')|tojson }}, {count: success}));
