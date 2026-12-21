@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=788 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=789 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11647,6 +11647,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Someone who may only view games is not shown ROM tool pages they cannot use.
   Kind: fix.
   Source: Batch 62 cold review 2026-12-21.
+
+- 📋 [PASS-59-789] **Media cleanup: 13 reported defects, two medium, need checking and fixing (bug, MEDIUM).**
+  claude-config's review test (2026-12-21) on services/media_cleanup.py reported 13 defects, each confirmed by a blind checker on copies. Medium: D-01 values starting "images/" or "/" are checked only against IMAGE_PATH's parent, so "images/../x" could delete a file elsewhere under static/ (latent; no writer found); D-04 media_dir_is_healthy counts subfolders and leftovers like Thumbs.db as files, defeating the empty-folder guard. Low: D-02 symlinked value deletes its target; D-03 comma split of single-value fields; D-05 orphan sweep deletes -sm/-md of a shared original; D-06 freed-space counts failed deletes; D-07 one unreadable folder stops the scan; D-08 docstrings say mtime, code uses scan start; D-09 ms race on a new game; D-10 shown_screenshots hides images/... values; D-11 unreadable subfolder makes refs read missing; D-12 games read twice; D-13 isfinite TypeError on non-number override. Verify each (finding-checker or a test) before fixing; full list in the inbox message 3283.
+  **Layman:** The tool that deletes unused pictures gets safer: it cannot remove the wrong file or clear everything when a folder looks empty.
+  Kind: fix.
+  Source: claude-config review test 2026-12-21.
 
 ## 4.0.x — Fixes and new features for the web version
 
