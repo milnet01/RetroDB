@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 18:49+0200\n"
+"POT-Creation-Date: 2026-12-21 19:18+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -52,142 +52,158 @@ msgstr "需要初始设置"
 msgid "Password change required"
 msgstr "需要更改密码"
 
-#: app.py:1493
+#: app.py:1406
 msgid "RetroAchievements refresh"
 msgstr "RetroAchievements 刷新"
 
-#: app.py:1494
+#: app.py:1407
 msgid "RetroAchievements sync"
 msgstr "RetroAchievements 同步"
 
-#: app.py:1495
+#: app.py:1408
 msgid "PSN trophy refresh"
 msgstr "PSN 奖杯刷新"
 
-#: app.py:1496
+#: app.py:1409
 msgid "Steam achievement sync"
 msgstr "Steam 成就同步"
 
-#: app.py:1497
+#: app.py:1410
 msgid "Xbox achievement sync"
 msgstr "Xbox 成就同步"
 
-#: app.py:1498
+#: app.py:1411
 msgid "Play time lookup"
 msgstr "游玩时长查询"
 
-#: app.py:1499
+#: app.py:1412
 msgid "Alternate titles backfill"
 msgstr "别名标题补全"
 
-#: app.py:1500 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
+#: app.py:1413 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
 #: templates/mame_names.html:27 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME 命名"
 
-#: app.py:1501
+#: app.py:1414
 msgid "Box and manual region fix"
 msgstr "包装盒和说明书地区修复"
 
-#: app.py:1502
+#: app.py:1415
 msgid "AI fill run"
 msgstr "AI 填充运行"
 
-#: app.py:1505 services/js_i18n_strings.py:1405
+#: app.py:1416
+msgid "Museum generation"
+msgstr "博物馆生成"
+
+#: app.py:1417
+msgid "WebP conversion"
+msgstr "WebP 转换"
+
+#: app.py:1418
+msgid "Image resize"
+msgstr "图片缩放"
+
+#: app.py:1419
+msgid "Box build"
+msgstr "盒子构建"
+
+#: app.py:1440 services/js_i18n_strings.py:1405
 #: templates/_modals/game_edit_modal.html:237 templates/analytics.html:639
 #: templates/local_trophy_detail.html:191
 #: templates/local_trophy_detail.html:195
 msgid "Unknown"
 msgstr "未知"
 
-#: app.py:1507
+#: app.py:1442
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "%(system)s 批量抓取已中断(已完成 %(current)s/%(total)s)"
 
-#: app.py:1512
+#: app.py:1447
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "已将%(system)s批量抓取加入队列(%(num)s个游戏)"
 
-#: app.py:1516
+#: app.py:1451
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s 已中断"
 
-#: app.py:1518
+#: app.py:1453
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s 已加入队列"
 
-#: app.py:1530 services/js_i18n_strings.py:1243
+#: app.py:1462 services/js_i18n_strings.py:1243
 #: templates/archive_scanner.html:1636 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "继续"
 
-#: app.py:1530 templates/ss_region_repair.html:109
+#: app.py:1462 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "开始"
 
-#: app.py:1598 app.py:1618
+#: app.py:1625 app.py:1645
 msgid "Job not found or already handled"
 msgstr "未找到任务或任务已处理"
 
-#: app.py:1612
+#: app.py:1639
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "没有处理任务类型“%(type)s”的程序"
 
-#: app.py:1615 app.py:1649 services/auth.py:346
+#: app.py:1642 app.py:1676 services/auth.py:346
 msgid "You do not have permission to perform this action"
 msgstr "你没有执行此操作的权限"
 
-#: app.py:1626
+#: app.py:1653
 msgid "Could not resume job — handler returned false"
 msgstr "无法恢复任务:处理程序返回 false"
 
-#: app.py:1662
+#: app.py:1689
 msgid "No games in library"
 msgstr "游戏库中没有游戏"
 
-#: app.py:1802 app.py:1837
+#: app.py:1829 app.py:1864
 msgid "Setup has already been completed"
 msgstr "设置已经完成"
 
-#: app.py:1824 routes/settings.py:564 routes/tools.py:492
+#: app.py:1851 routes/settings.py:564 routes/tools.py:492
 msgid "Permission denied"
 msgstr "权限被拒绝"
 
-#: app.py:1841 routes/collections.py:234 routes/collections.py:318
+#: app.py:1868 routes/collections.py:234 routes/collections.py:318
 #: routes/collections.py:490 routes/collections.py:757
 msgid "No data provided"
 msgstr "未提供数据"
 
-#: app.py:1845
+#: app.py:1872
 msgid "You must accept the license and terms before completing setup"
 msgstr "完成设置前,你必须接受许可和条款"
 
-#: app.py:1853
+#: app.py:1880
 msgid "Choose an admin username and password"
 msgstr "请设置管理员用户名和密码"
 
-#: app.py:1856 routes/auth.py:57 templates/force_change_password.html:49
+#: app.py:1883 routes/auth.py:57 templates/force_change_password.html:49
 #: templates/settings.html:1020 templates/settings.html:1130
 #: templates/setup.html:384
 msgid "Password must be at least 12 characters"
 msgstr "密码长度至少为 12 个字符"
 
-#: app.py:1860 routes/auth.py:501
+#: app.py:1887 routes/auth.py:501
 msgid "Unknown time zone"
 msgstr "未知时区"
 
-#: app.py:1869 routes/settings.py:530
+#: app.py:1896 routes/settings.py:530
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "无效的 %(field)s：%(result)s"
 
-#: app.py:1954
+#: app.py:1982
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 18:49+0200\n"
+"POT-Creation-Date: 2026-12-21 19:18+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -53,143 +53,159 @@ msgstr "Penyiapan diperlukan"
 msgid "Password change required"
 msgstr "Penggantian kata sandi diperlukan"
 
-#: app.py:1493
+#: app.py:1406
 msgid "RetroAchievements refresh"
 msgstr "Penyegaran RetroAchievements"
 
-#: app.py:1494
+#: app.py:1407
 msgid "RetroAchievements sync"
 msgstr "Sinkronisasi RetroAchievements"
 
-#: app.py:1495
+#: app.py:1408
 msgid "PSN trophy refresh"
 msgstr "Penyegaran trofi PSN"
 
-#: app.py:1496
+#: app.py:1409
 msgid "Steam achievement sync"
 msgstr "Sinkronisasi achievement Steam"
 
-#: app.py:1497
+#: app.py:1410
 msgid "Xbox achievement sync"
 msgstr "Sinkronisasi achievement Xbox"
 
-#: app.py:1498
+#: app.py:1411
 msgid "Play time lookup"
 msgstr "Pencarian waktu bermain"
 
-#: app.py:1499
+#: app.py:1412
 msgid "Alternate titles backfill"
 msgstr "Pengisian ulang judul alternatif"
 
-#: app.py:1500 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
+#: app.py:1413 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
 #: templates/mame_names.html:27 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME Names"
 
-#: app.py:1501
+#: app.py:1414
 msgid "Box and manual region fix"
 msgstr "Perbaikan wilayah boks dan manual"
 
-#: app.py:1502
+#: app.py:1415
 msgid "AI fill run"
 msgstr "Proses Isi dengan AI"
 
-#: app.py:1505 services/js_i18n_strings.py:1405
+#: app.py:1416
+msgid "Museum generation"
+msgstr "Pembuatan museum"
+
+#: app.py:1417
+msgid "WebP conversion"
+msgstr "Konversi WebP"
+
+#: app.py:1418
+msgid "Image resize"
+msgstr "Ubah ukuran gambar"
+
+#: app.py:1419
+msgid "Box build"
+msgstr "Pembuatan boks"
+
+#: app.py:1440 services/js_i18n_strings.py:1405
 #: templates/_modals/game_edit_modal.html:237 templates/analytics.html:639
 #: templates/local_trophy_detail.html:191
 #: templates/local_trophy_detail.html:195
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
-#: app.py:1507
+#: app.py:1442
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "Scrape massal %(system)s terhenti (%(current)s/%(total)s selesai)"
 
-#: app.py:1512
+#: app.py:1447
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "Scrape massal %(system)s telah diantrekan (%(num)s game)"
 msgstr[1] "Scrape massal %(system)s telah diantrekan (%(num)s game)"
 
-#: app.py:1516
+#: app.py:1451
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s terhenti"
 
-#: app.py:1518
+#: app.py:1453
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s telah diantrekan"
 
-#: app.py:1530 services/js_i18n_strings.py:1243
+#: app.py:1462 services/js_i18n_strings.py:1243
 #: templates/archive_scanner.html:1636 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "Lanjutkan"
 
-#: app.py:1530 templates/ss_region_repair.html:109
+#: app.py:1462 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "Mulai"
 
-#: app.py:1598 app.py:1618
+#: app.py:1625 app.py:1645
 msgid "Job not found or already handled"
 msgstr "Tugas tidak ditemukan atau sudah ditangani"
 
-#: app.py:1612
+#: app.py:1639
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "Tidak ada penangan untuk jenis tugas '%(type)s'"
 
-#: app.py:1615 app.py:1649 services/auth.py:346
+#: app.py:1642 app.py:1676 services/auth.py:346
 msgid "You do not have permission to perform this action"
 msgstr "Anda tidak memiliki izin untuk melakukan tindakan ini"
 
-#: app.py:1626
+#: app.py:1653
 msgid "Could not resume job — handler returned false"
 msgstr "Tidak dapat melanjutkan tugas — penangan mengembalikan false"
 
-#: app.py:1662
+#: app.py:1689
 msgid "No games in library"
 msgstr "Tidak ada game di Pustaka"
 
-#: app.py:1802 app.py:1837
+#: app.py:1829 app.py:1864
 msgid "Setup has already been completed"
 msgstr "Penyiapan sudah selesai"
 
-#: app.py:1824 routes/settings.py:564 routes/tools.py:492
+#: app.py:1851 routes/settings.py:564 routes/tools.py:492
 msgid "Permission denied"
 msgstr "Izin ditolak"
 
-#: app.py:1841 routes/collections.py:234 routes/collections.py:318
+#: app.py:1868 routes/collections.py:234 routes/collections.py:318
 #: routes/collections.py:490 routes/collections.py:757
 msgid "No data provided"
 msgstr "Tidak ada data yang diberikan"
 
-#: app.py:1845
+#: app.py:1872
 msgid "You must accept the license and terms before completing setup"
 msgstr "Anda harus menerima lisensi dan ketentuan sebelum menyelesaikan penyiapan"
 
-#: app.py:1853
+#: app.py:1880
 msgid "Choose an admin username and password"
 msgstr "Pilih nama pengguna dan kata sandi admin"
 
-#: app.py:1856 routes/auth.py:57 templates/force_change_password.html:49
+#: app.py:1883 routes/auth.py:57 templates/force_change_password.html:49
 #: templates/settings.html:1020 templates/settings.html:1130
 #: templates/setup.html:384
 msgid "Password must be at least 12 characters"
 msgstr "Kata sandi harus terdiri dari minimal 12 karakter"
 
-#: app.py:1860 routes/auth.py:501
+#: app.py:1887 routes/auth.py:501
 msgid "Unknown time zone"
 msgstr "Zona waktu tidak dikenal"
 
-#: app.py:1869 routes/settings.py:530
+#: app.py:1896 routes/settings.py:530
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "%(field)s tidak valid: %(result)s"
 
-#: app.py:1954
+#: app.py:1982
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
