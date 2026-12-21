@@ -42,6 +42,7 @@ class El {
   appendChild(n) { this.children.push(n); return n; }
   addEventListener(ev, fn) { this.listeners[ev] = fn; }
   remove() {}
+  focus() {}
   get parentElement() { return any; }
   set innerHTML(_v) { this.children = []; }
   querySelector(sel) {
