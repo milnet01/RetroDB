@@ -427,3 +427,27 @@ def test_an_unquoted_cue_name_may_hold_spaces():
     text = 'FILE Game Name.bin BINARY\r\n  TRACK 01 MODE1/2352\r\nFILE "Quoted Two.wav" WAVE\nFILE plain.bin\n'
     assert track_names(text, '.cue') == ['Game Name.bin', 'Quoted Two.wav', 'plain.bin']
     assert cue_files(text) == [('Game Name.bin', 'BINARY'), ('Quoted Two.wav', 'WAVE'), ('plain.bin', '')]
+
+
+def test_dedup_keeps_the_record_of_a_file_it_could_not_delete(shots, vdb, monkeypatch):
+    """PASS-59-776: a failed delete stays listed on the game and is named."""
+    import os as _os
+    delete, folder = shots
+    real_remove = _os.remove
+
+    def remove(path, *a, **kw):
+        if str(path).endswith('a.webp'):
+            raise PermissionError('read-only folder')
+        return real_remove(path, *a, **kw)
+    monkeypatch.setattr('routes.tools.os.remove', remove)
+    gid = vdb.conn.execute('SELECT id FROM games').fetchone()[0]
+    vdb.conn.execute("UPDATE games SET screenshots = 'a.webp, b.webp, c.webp' WHERE id = ?", (gid,))
+    vdb.conn.commit()
+    resp = delete('a.webp')
+    results = resp.get_json()['results']
+    assert results['failed'] == 1 and results['deleted'] == 0
+    assert results['failed_files'][0]['filename'] == 'a.webp'
+    assert 'read-only folder' in results['failed_files'][0]['reason']
+    kept = vdb.conn.execute('SELECT screenshots FROM games WHERE id = ?', (gid,)).fetchone()[0]
+    assert 'a.webp' in kept
+    assert (folder / 'a.webp').exists()

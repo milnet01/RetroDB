@@ -654,8 +654,13 @@ async function deleteUnselected() {
                         message += ' ' + t({{ _('{count} files could not be deleted.')|tojson }}, {count: formatNumber(failed)});
                     }
                     showNotification(message, failed > 0 ? 'warning' : 'success');
-                    // Re-scan to refresh results
+                    // Re-scan to refresh results (it clears the log first)
                     startScan();
+                    // PASS-59-776 — name each file that stayed and why.
+                    (data.results.failed_files || []).forEach(function(item) {
+                        addLogEntry(t({{ _('Could not delete {name}: {reason}')|tojson }},
+                            {name: item.filename || '?', reason: item.reason}), 'error');
+                    });
                 } else {
                     showNotification(data.error || {{ _('Failed to delete')|tojson }}, 'error');
                 }

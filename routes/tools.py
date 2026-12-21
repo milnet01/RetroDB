@@ -1719,7 +1719,8 @@ def api_screenshot_dedup_delete():
     # Scraped media lives under IMAGE_PATH (the writable data root), not the
     # read-only bundle STATIC_PATH — they differ in a frozen build.
     screenshots_dir = os.path.join(config.IMAGE_PATH, 'screenshots')
-    results = {'deleted': 0, 'failed': 0, 'freed_space': 0, 'db_updated': 0}
+    results = {'deleted': 0, 'failed': 0, 'freed_space': 0, 'db_updated': 0,
+               'failed_files': []}
 
     # PASS-59-237 — delete only files the scan put in one of that game's
     # duplicate sets, and never every file of a set.
@@ -1746,6 +1747,8 @@ def api_screenshot_dedup_delete():
         if (not fn or os.sep in fn or '/' in fn or '..' in fn
                 or not any(fn in s for s in sets.get(gid, []))):
             results['failed'] += 1
+            results['failed_files'].append(
+                {'filename': fn, 'reason': _('Not one of the duplicates the scan found')})
             continue
         if gid not in by_game:
             by_game[gid] = []
@@ -1760,15 +1763,21 @@ def api_screenshot_dedup_delete():
         ).fetchone()
         if not game:
             results['failed'] += len(filenames)
+            results['failed_files'].extend(
+                {'filename': fn, 'reason': _('The game no longer exists')} for fn in filenames)
             continue
 
         current = [s.strip() for s in (game['screenshots'] or '').split(',') if s.strip()]
-        new_list = [s for s in current if s not in filenames]
+        # Only names whose file is really gone leave the list; a file that
+        # could not be removed keeps its record.
+        removed = set()
 
         # Delete files from disk
         for fn in filenames:
             if fn not in current:
                 results['failed'] += 1
+                results['failed_files'].append(
+                    {'filename': fn, 'reason': _('Not listed on this game')})
                 continue
             filepath = os.path.join(screenshots_dir, fn)
             try:
@@ -1779,9 +1788,13 @@ def api_screenshot_dedup_delete():
                     results['freed_space'] += size
                 else:
                     results['deleted'] += 1  # File already gone
+                removed.add(fn)
             except Exception as e:
                 results['failed'] += 1
+                results['failed_files'].append({'filename': fn, 'reason': str(e)})
                 logger.error(f"Error deleting screenshot {fn}: {e}")
+
+        new_list = [s for s in current if s not in removed]
 
         # Update DB
         db.execute(
