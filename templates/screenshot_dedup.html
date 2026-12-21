@@ -320,7 +320,7 @@
         <h2 class="card-title"><span>📸</span> {{ _('Duplicate Groups') }}</h2>
         <div class="card-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectLargest">{{ _('Keep Largest') }}</button>
-            <button type="button" class="btn btn-danger btn-sm" data-on-click="deleteSelected">{{ _('Delete Unselected') }}</button>
+            <button type="button" class="btn btn-danger btn-sm" data-on-click="deleteUnselected">{{ _('Delete Unselected') }}</button>
         </div>
     </div>
     <div class="card-body">
@@ -404,17 +404,17 @@ function saveSessionState() {
 }
 
 function handleScanNotFound() {
-    SessionState.clear();
-    scanTaskId = null;
-    dedupGroups = [];
-    document.getElementById('resultsCard').style.display = 'none';
-    resetUI();
-    showNotification({{ _("The last scan's results have expired. Start a new scan.")|tojson }}, 'warning');
+    SessionState.expire(() => {
+        scanTaskId = null;
+        dedupGroups = [];
+        document.getElementById('resultsCard').style.display = 'none';
+        resetUI();
+    });
 }
 
 function restoreScan() {
-    const state = SessionState.load();
-    if (!state || !state.taskId) return;
+    const state = SessionState.loadTask();
+    if (!state) return;
     currentTaskId = state.taskId;
     scanTaskId = state.taskId;
     showScanningUI();
@@ -607,7 +607,7 @@ function selectLargest() {
     showNotification({{ _('Selected largest file in each group')|tojson }}, 'info');
 }
 
-async function deleteSelected() {
+async function deleteUnselected() {
     var deletions = [];
 
     dedupGroups.forEach(function(game, gi) {

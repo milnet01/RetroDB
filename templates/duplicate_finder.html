@@ -283,7 +283,7 @@
     <div class="action-bar">
         <button type="button" class="btn btn-secondary" data-on-click="selectNewest">📅 {{ _('Keep Newest') }}</button>
         <button type="button" class="btn btn-secondary" data-on-click="selectSmallest">📦 {{ _('Keep Smallest') }}</button>
-        <button type="button" class="btn btn-danger" data-on-click="deleteSelected">🗑️ {{ _('Delete Unselected') }}</button>
+        <button type="button" class="btn btn-danger" data-on-click="deleteUnselected">🗑️ {{ _('Delete Unselected') }}</button>
     </div>
     </div>
 </div>
@@ -380,17 +380,17 @@ function saveSessionState() {
 }
 
 function handleScanNotFound() {
-    SessionState.clear();
-    scanTaskId = null;
-    duplicateGroups = [];
-    document.getElementById('resultsCard').style.display = 'none';
-    resetUI();
-    showNotification({{ _("The last scan's results have expired. Start a new scan.")|tojson }}, 'warning');
+    SessionState.expire(() => {
+        scanTaskId = null;
+        duplicateGroups = [];
+        document.getElementById('resultsCard').style.display = 'none';
+        resetUI();
+    });
 }
 
 function restoreScan() {
-    const state = SessionState.load();
-    if (!state || !state.taskId) return;
+    const state = SessionState.loadTask();
+    if (!state) return;
     scanTaskId = state.taskId;
     document.getElementById('scanBtn').disabled = true;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
@@ -529,6 +529,8 @@ function updateSelection(gi, fi) {
     document.getElementById(`file-${gi}-${fi}`).classList.add('keep');
 }
 
+// Keep Newest keeps file 0 of each group: the server sorts every group newest
+// first (routes/tools.py), so changing either order changes what gets deleted.
 function selectNewest() {
     duplicateGroups.forEach((group, gi) => {
         const radio = document.querySelector(`input[name="group-${gi}"][data-file="0"]`);
@@ -557,7 +559,7 @@ function selectSmallest() {
     });
 }
 
-async function deleteSelected() {
+async function deleteUnselected() {
     const filesToDelete = [];
     
     duplicateGroups.forEach((group, gi) => {
@@ -609,7 +611,7 @@ async function deleteSelected() {
 
 function resetUI() {
     document.getElementById('scanBtn').disabled = false;
-    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">🔍</span> Start Scan';
+    document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Start Scan')|tojson }});
 }
 
 

@@ -155,17 +155,17 @@ function saveSessionState() {
 }
 
 function handleReviewNotFound() {
-    SessionState.clear();
-    reviewTaskId = null;
-    reviewRemoved = [];
-    endReviewScan();
-    document.getElementById('resultsCard').hidden = true;
-    showNotification({{ _("The last scan's results have expired. Start a new scan.")|tojson }}, 'warning');
+    SessionState.expire(() => {
+        reviewTaskId = null;
+        reviewRemoved = [];
+        endReviewScan();
+        document.getElementById('resultsCard').hidden = true;
+    });
 }
 
 function restoreReviewScan() {
-    const state = SessionState.load();
-    if (!state || !state.taskId) return;
+    const state = SessionState.loadTask();
+    if (!state) return;
     reviewTaskId = state.taskId;
     reviewRemoved = state.removed || [];
     document.getElementById('scanBtn').disabled = true;

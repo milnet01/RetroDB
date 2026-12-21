@@ -497,12 +497,7 @@ function startAltTitlesBackfill() {
             .then(data => {
                 if (data.success) {
                     showNotification({{ _('Alt-titles backfill started')|tojson }}, 'success');
-                    if (typeof UnifiedToastController !== 'undefined') {
-                        UnifiedToastController.adjustPollingSpeed('alt-titles-backfill', true);
-                        UnifiedToastController.broadcast('job-started', 'alt-titles-backfill', {
-                            running: true, completed: false, total: 0, current: 0, percent: 0
-                        });
-                    }
+                    announceJobStarted('alt-titles-backfill');
                 } else {
                     showNotification(data.error || {{ _('Failed to start')|tojson }}, 'error');
                 }
@@ -511,6 +506,44 @@ function startAltTitlesBackfill() {
         }
     );
 }
+// The shared flow of the tidy-up cards: ask the server how many items the fix
+// would change, confirm, run it, and show the result on the card. `text` holds
+// title, confirm, none, done and failed; `countKey` names the count the fix returns.
+function previewConfirmFix(boxId, text, previewUrl, fixUrl, countKey) {
+    const box = document.getElementById(boxId);
+    const fill = (template, count) => template.replace('{count}', formatNumber(count));
+    fetch(previewUrl)
+        .then(r => r.json())
+        .then(preview => {
+            if (!preview.success) throw new Error();
+            if (!preview.count) {
+                box.textContent = text.none;
+                return;
+            }
+            showConfirm(text.title, fill(text.confirm, preview.count), function() {
+                fetch(fixUrl, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (!data.success) throw new Error();
+                        box.textContent = fill(text.done, data[countKey]);
+                    })
+                    .catch(() => showNotification(text.failed, 'error'));
+            });
+        })
+        .catch(() => showNotification(text.failed, 'error'));
+}
+
+// Tell the toast bar a background job began, so it polls quickly.
+function announceJobStarted(jobName) {
+    if (typeof UnifiedToastController === 'undefined') return;
+    UnifiedToastController.adjustPollingSpeed(jobName, true);
+    UnifiedToastController.broadcast('job-started', jobName, {
+        running: true, completed: false, total: 0, current: 0, percent: 0
+    });
+}
+
 const FILE_REGIONS_TEXT = {
     title: {{ _('Fix Regions from File Names')|tojson }},
     confirm: {{ _('{count} games have a region from the AI that their file name contradicts. Each will get the region in its file name.\n\nOnly regions the AI filled are changed. If you corrected one of those by hand to differ from the file name, it changes too.')|tojson }},
@@ -520,29 +553,7 @@ const FILE_REGIONS_TEXT = {
 };
 
 function fixFileRegions() {
-    const box = document.getElementById('fileRegionsStatus');
-    const fill = (template, count) => template.replace('{count}', formatNumber(count));
-    fetch('/api/maintenance/file-regions/preview')
-        .then(r => r.json())
-        .then(preview => {
-            if (!preview.success) throw new Error();
-            if (!preview.count) {
-                box.textContent = FILE_REGIONS_TEXT.none;
-                return;
-            }
-            showConfirm(FILE_REGIONS_TEXT.title, fill(FILE_REGIONS_TEXT.confirm, preview.count), function() {
-                fetch('/api/maintenance/file-regions/fix', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-                })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.success) throw new Error();
-                        box.textContent = fill(FILE_REGIONS_TEXT.done, data.fixed);
-                    })
-                    .catch(() => showNotification(FILE_REGIONS_TEXT.failed, 'error'));
-            });
-        })
-        .catch(() => showNotification(FILE_REGIONS_TEXT.failed, 'error'));
+    previewConfirmFix('fileRegionsStatus', FILE_REGIONS_TEXT, '/api/maintenance/file-regions/preview', '/api/maintenance/file-regions/fix', 'fixed');
 }
 
 const LABELS_TEXT = {
@@ -554,29 +565,7 @@ const LABELS_TEXT = {
 };
 
 function fixLabels() {
-    const box = document.getElementById('labelsStatus');
-    const fill = (template, count) => template.replace('{count}', formatNumber(count));
-    fetch('/api/maintenance/labels/preview')
-        .then(r => r.json())
-        .then(preview => {
-            if (!preview.success) throw new Error();
-            if (!preview.count) {
-                box.textContent = LABELS_TEXT.none;
-                return;
-            }
-            showConfirm(LABELS_TEXT.title, fill(LABELS_TEXT.confirm, preview.count), function() {
-                fetch('/api/maintenance/labels/fix', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-                })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.success) throw new Error();
-                        box.textContent = fill(LABELS_TEXT.done, data.fixed);
-                    })
-                    .catch(() => showNotification(LABELS_TEXT.failed, 'error'));
-            });
-        })
-        .catch(() => showNotification(LABELS_TEXT.failed, 'error'));
+    previewConfirmFix('labelsStatus', LABELS_TEXT, '/api/maintenance/labels/preview', '/api/maintenance/labels/fix', 'fixed');
 }
 
 const RELEASE_DATES_TEXT = {
@@ -588,29 +577,7 @@ const RELEASE_DATES_TEXT = {
 };
 
 function fixReleaseDates() {
-    const box = document.getElementById('releaseDatesStatus');
-    const fill = (template, count) => template.replace('{count}', formatNumber(count));
-    fetch('/api/maintenance/release-dates/preview')
-        .then(r => r.json())
-        .then(preview => {
-            if (!preview.success) throw new Error();
-            if (!preview.count) {
-                box.textContent = RELEASE_DATES_TEXT.none;
-                return;
-            }
-            showConfirm(RELEASE_DATES_TEXT.title, fill(RELEASE_DATES_TEXT.confirm, preview.count), function() {
-                fetch('/api/maintenance/release-dates/fix', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-                })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.success) throw new Error();
-                        box.textContent = fill(RELEASE_DATES_TEXT.done, data.fixed);
-                    })
-                    .catch(() => showNotification(RELEASE_DATES_TEXT.failed, 'error'));
-            });
-        })
-        .catch(() => showNotification(RELEASE_DATES_TEXT.failed, 'error'));
+    previewConfirmFix('releaseDatesStatus', RELEASE_DATES_TEXT, '/api/maintenance/release-dates/preview', '/api/maintenance/release-dates/fix', 'fixed');
 }
 
 const PLAY_TIMES_TEXT = {
@@ -622,29 +589,7 @@ const PLAY_TIMES_TEXT = {
 };
 
 function checkSavedPlayTimes() {
-    const box = document.getElementById('playTimesStatus');
-    const fill = (template, count) => template.replace('{count}', formatNumber(count));
-    fetch('/api/hltb/stored-check/preview')
-        .then(r => r.json())
-        .then(preview => {
-            if (!preview.success) throw new Error();
-            if (!preview.count) {
-                box.textContent = PLAY_TIMES_TEXT.none;
-                return;
-            }
-            showConfirm(PLAY_TIMES_TEXT.title, fill(PLAY_TIMES_TEXT.confirm, preview.count), function() {
-                fetch('/api/hltb/stored-check/queue', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-                })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.success) throw new Error();
-                        box.textContent = fill(PLAY_TIMES_TEXT.done, data.queued);
-                    })
-                    .catch(() => showNotification(PLAY_TIMES_TEXT.failed, 'error'));
-            });
-        })
-        .catch(() => showNotification(PLAY_TIMES_TEXT.failed, 'error'));
+    previewConfirmFix('playTimesStatus', PLAY_TIMES_TEXT, '/api/hltb/stored-check/preview', '/api/hltb/stored-check/queue', 'queued');
 }
 
 const RAWG_COVERS_TEXT = {
@@ -655,33 +600,8 @@ const RAWG_COVERS_TEXT = {
     failed: {{ _('Could not clear the pictures')|tojson }},
 };
 
-function _rawgCoversText(template, count) {
-    return template.replace('{count}', formatNumber(count));
-}
-
 function clearRawgCovers() {
-    const box = document.getElementById('rawgCoversStatus');
-    fetch('/api/maintenance/rawg-covers/preview')
-        .then(r => r.json())
-        .then(preview => {
-            if (!preview.success) throw new Error();
-            if (!preview.count) {
-                box.textContent = RAWG_COVERS_TEXT.none;
-                return;
-            }
-            showConfirm(RAWG_COVERS_TEXT.title, _rawgCoversText(RAWG_COVERS_TEXT.confirm, preview.count), function() {
-                fetch('/api/maintenance/rawg-covers/clear', {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
-                })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (!data.success) throw new Error();
-                        box.textContent = _rawgCoversText(RAWG_COVERS_TEXT.done, data.cleared);
-                    })
-                    .catch(() => showNotification(RAWG_COVERS_TEXT.failed, 'error'));
-            });
-        })
-        .catch(() => showNotification(RAWG_COVERS_TEXT.failed, 'error'));
+    previewConfirmFix('rawgCoversStatus', RAWG_COVERS_TEXT, '/api/maintenance/rawg-covers/preview', '/api/maintenance/rawg-covers/clear', 'cleared');
 }
 
 function startHltbBulk() {
@@ -698,12 +618,7 @@ function startHltbBulk() {
             .then(data => {
                 if (data.success) {
                     showNotification({{ _('Bulk HLTB lookup started — queued matches will appear on the review page')|tojson }}, 'success');
-                    if (typeof UnifiedToastController !== 'undefined') {
-                        UnifiedToastController.adjustPollingSpeed('hltb-bulk', true);
-                        UnifiedToastController.broadcast('job-started', 'hltb-bulk', {
-                            running: true, completed: false, total: 0, current: 0, percent: 0
-                        });
-                    }
+                    announceJobStarted('hltb-bulk');
                 } else {
                     showNotification(data.error || {{ _('Failed to start')|tojson }}, 'error');
                 }
@@ -751,12 +666,7 @@ function startBoxBuild() {
                     return;
                 }
                 showNotification({{ _('Building 3D boxes started')|tojson }}, 'success');
-                if (typeof UnifiedToastController !== 'undefined') {
-                    UnifiedToastController.adjustPollingSpeed('box-build', true);
-                    UnifiedToastController.broadcast('job-started', 'box-build', {
-                        running: true, completed: false, total: 0, current: 0, percent: 0
-                    });
-                }
+                announceJobStarted('box-build');
             })
             .catch(() => showNotification({{ _('Failed to start')|tojson }}, 'error'));
         }
@@ -777,12 +687,7 @@ function startImageResize() {
             .then(data => {
                 if (data.success) {
                     showNotification({{ _('Image standardization started')|tojson }}, 'success');
-                    if (typeof UnifiedToastController !== 'undefined') {
-                        UnifiedToastController.adjustPollingSpeed('image-resize', true);
-                        UnifiedToastController.broadcast('job-started', 'image-resize', {
-                            running: true, completed: false, total: 0, current: 0, percent: 0
-                        });
-                    }
+                    announceJobStarted('image-resize');
                 } else {
                     showNotification(data.error || {{ _('Failed to start')|tojson }}, 'error');
                 }

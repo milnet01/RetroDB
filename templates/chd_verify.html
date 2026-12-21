@@ -290,24 +290,24 @@ const taskCallbacks = {
 // Session persistence: the task id outlives a page change, so a running or
 // finished task's progress, stats and log come back.
 SessionState.setKey('chdVerifyState');
-let scanTaskId = null;
+let verifyTaskId = null;  // the verification job, not the file scan
 
 function saveSessionState() {
-    SessionState.save({ taskId: scanTaskId, files: foundFiles });
+    SessionState.save({ taskId: verifyTaskId, files: foundFiles });
 }
 
 function handleTaskNotFound() {
-    SessionState.clear();
-    scanTaskId = null;
-    resetUI();
-    document.getElementById('progressSection').style.display = 'none';
-    showNotification({{ _("The last scan's results have expired. Start a new scan.")|tojson }}, 'warning');
+    SessionState.expire(() => {
+        verifyTaskId = null;
+        resetUI();
+        document.getElementById('progressSection').style.display = 'none';
+    });
 }
 
 function restoreTask() {
-    const state = SessionState.load();
-    if (!state || !state.taskId) return;
-    scanTaskId = state.taskId;
+    const state = SessionState.loadTask();
+    if (!state) return;
+    verifyTaskId = state.taskId;
     foundFiles = state.files || [];
     renderFileList();
     document.getElementById('verifyBtn').disabled = true;
@@ -332,7 +332,7 @@ async function startVerification() {
     document.getElementById('verifyBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
     SessionState.clear();
-    scanTaskId = null;
+    verifyTaskId = null;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('verifyLog').style.display = 'block';
     document.getElementById('verifyLog').innerHTML = '';
@@ -351,7 +351,7 @@ async function startVerification() {
         const data = await response.json();
         
         if (data.success) {
-            scanTaskId = data.task_id;
+            verifyTaskId = data.task_id;
             saveSessionState();
             TaskPoller.start(data.task_id, taskCallbacks, 500);
         } else {

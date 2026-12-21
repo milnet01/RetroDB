@@ -364,25 +364,25 @@ const taskCallbacks = {
 // Session persistence: the task id outlives a page change, so a running or
 // finished task's progress, stats and log come back.
 SessionState.setKey('chdConverterState');
-let scanTaskId = null;
+let convertTaskId = null;  // the conversion job, not the file scan
 
 function saveSessionState() {
     // PASS-59-618 — the file list comes back with the task after a page change.
-    SessionState.save({ taskId: scanTaskId, files: foundFiles });
+    SessionState.save({ taskId: convertTaskId, files: foundFiles });
 }
 
 function handleTaskNotFound() {
-    SessionState.clear();
-    scanTaskId = null;
-    resetUI();
-    document.getElementById('progressSection').style.display = 'none';
-    showNotification({{ _("The last scan's results have expired. Start a new scan.")|tojson }}, 'warning');
+    SessionState.expire(() => {
+        convertTaskId = null;
+        resetUI();
+        document.getElementById('progressSection').style.display = 'none';
+    });
 }
 
 function restoreTask() {
-    const state = SessionState.load();
-    if (!state || !state.taskId) return;
-    scanTaskId = state.taskId;
+    const state = SessionState.loadTask();
+    if (!state) return;
+    convertTaskId = state.taskId;
     if (Array.isArray(state.files)) {
         foundFiles = state.files;
         renderFileList();
@@ -409,7 +409,7 @@ async function startConversion() {
     document.getElementById('convertBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
     SessionState.clear();
-    scanTaskId = null;
+    convertTaskId = null;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('conversionLog').style.display = 'block';
     document.getElementById('conversionLog').innerHTML = '';
@@ -427,7 +427,7 @@ async function startConversion() {
         const data = await response.json();
 
         if (data.success) {
-            scanTaskId = data.task_id;
+            convertTaskId = data.task_id;
             saveSessionState();
             TaskPoller.start(data.task_id, taskCallbacks, 500);
         } else {

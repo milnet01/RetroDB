@@ -243,6 +243,26 @@ const SessionState = {
     },
 
     /**
+     * Saved state that names a task, or null: a page restores only then.
+     * @returns {Object|null}
+     */
+    loadTask() {
+        const state = this.load();
+        return state && state.taskId ? state : null;
+    },
+
+    /**
+     * The server no longer has the saved task's results: forget it, let the
+     * page reset itself, and say so.
+     * @param {Function} resetPage - clears the page's own task state and view
+     */
+    expire(resetPage) {
+        this.clear();
+        resetPage();
+        showNotification(t("The last scan's results have expired. Start a new scan."), 'warning');
+    },
+
+    /**
      * Update specific fields in saved state
      * @param {Object} updates - Fields to update
      */
