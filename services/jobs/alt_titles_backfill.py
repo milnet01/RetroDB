@@ -37,11 +37,6 @@ def N_(message):
     return message
 
 
-# This many games in a row with no answer from either source, before any game
-# has had one, means no source is answering; the run stops.
-_SILENT_LIMIT = 20
-_NO_ANSWER_MESSAGE = N_('No source answered for the first games, so the backfill was stopped. '
-                        'Check the IGDB and ScreenScraper keys in Settings > Scraping.')
 _STOPPED_MESSAGE = N_('IGDB and ScreenScraper are both stopped (limit reached, key refused or '
                       'not answering), so the backfill was stopped. Check Settings > Scraping.')
 
@@ -90,7 +85,7 @@ class AltTitlesBackfillJob:
     def shown_error(self):
         """The error text, in the reader's language where it is a marked message."""
         message = self.error_message
-        if message not in (_NO_ANSWER_MESSAGE, _STOPPED_MESSAGE):
+        if message != _STOPPED_MESSAGE:
             return message
         from flask import has_request_context
         if not has_request_context():
@@ -201,8 +196,6 @@ class AltTitlesBackfillJob:
             write_conn = _get_conn()
             last_persist = time.time()
             asked_sources = configured_sources()
-            silent_run = 0
-            any_answer = False
 
             try:
                 for i, game in enumerate(games):
@@ -266,15 +259,9 @@ class AltTitlesBackfillJob:
                         )
 
                         if not results:
-                            silent_run += 1
                             with self._lock:
                                 self.no_match_count += 1
-                                if not any_answer and silent_run >= _SILENT_LIMIT:
-                                    self.error_message = _NO_ANSWER_MESSAGE
-                                    break
                             continue
-                        any_answer = True
-                        silent_run = 0
 
                         # Best-scored id per source, same score floor as the
                         # alt titles below; written only where empty.

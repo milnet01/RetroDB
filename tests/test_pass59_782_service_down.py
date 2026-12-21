@@ -65,14 +65,25 @@ def test_backfill_route_says_which_key_is_missing(admin_test_client, monkeypatch
     assert 'IGDB' in resp.get_json()['error']
 
 
-def test_backfill_stops_when_no_source_ever_answers(tmp_path):
+def test_backfill_stops_only_when_every_asked_source_is_stopped(tmp_path):
+    from services.jobs import alt_titles_backfill as backfill
     asked = []
-    job, results = _run_backfill(tmp_path, 40, lambda *a, **k: asked.append(a) or [])
-    assert len(asked) == 20
+    with patch.object(backfill.service_limits, 'stopped', side_effect=lambda _s: len(asked) >= 3):
+        job, results = _run_backfill(tmp_path, 40, lambda *a, **k: asked.append(a) or [])
+    assert len(asked) == 3
     status = job.get_status()
-    assert status['completed'] and 'No source answered' in status['error']
+    assert status['completed'] and 'both stopped' in status['error']
     (_args, kwargs), = results
     assert kwargs['status'] == 'failed' and kwargs['error']
+
+
+def test_backfill_does_not_stop_on_empty_results(tmp_path):
+    asked = []
+    with patch('scraper.service_limits.stopped', return_value=False):
+        job, results = _run_backfill(tmp_path, 40, lambda *a, **k: asked.append(a) or [])
+    assert len(asked) == 40
+    assert job.get_status()['error'] is None
+    assert results[0][1]['status'] == 'completed'
 
 
 def test_backfill_keeps_going_once_a_source_has_answered(tmp_path):
