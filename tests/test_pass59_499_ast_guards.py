@@ -105,7 +105,8 @@ def test_every_rglob_walk_is_guarded_by_safe_under_root():
                 checked += 1
                 assert _calls_name(fn, '_safe_under_root'), (f"scraper/rom_tools.py:{n.lineno} rglob in {fn.name}() "
                     "has no _safe_under_root filter (Pass 41.14.C)")
-    assert checked >= 2, "expected to find the rglob walks"
+    # 1 since PASS-59-615: find_files_by_suffix holds the only rglob walk.
+    assert checked >= 1, "expected to find the rglob walk"
 
 
 # ---- L28#6: persist_job_progress is never called under self._lock ----------

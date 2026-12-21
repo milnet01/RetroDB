@@ -308,7 +308,7 @@ def test_archive_scan_skips_links_out_of_the_root(tmp_path):
     (roms / 'Inside.zip').write_bytes(b'x')
     (outside / 'Secret.zip').write_bytes(b'x')
     (roms / 'Linked.zip').symlink_to(outside / 'Secret.zip')
-    cfg = ROMToolsConfig(recursive_scan=False, archive_types=['.zip'])
+    cfg = ROMToolsConfig()
     found = ArchiveScanner(cfg)._find_archives_filtered(Path(roms), [], ['.zip'])
     assert [p.name for p in found] == ['Inside.zip']
 

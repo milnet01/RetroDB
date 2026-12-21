@@ -11451,7 +11451,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Source: Batch 59 2026-12-19.
 
 - 📋 [PASS-59-761] **ROM Tools keeps one unwanted-file default, one archive listing and no unread settings (readability, LOW).**
-  Left open by Batch 59: routes/tools.py rom_tools_defaults() unwanted list differs from scraper/rom_tools.py DEFAULT_UNWANTED_PATTERNS (decide which a new user gets); get_archive_contents_detailed and _list_archive_contents still separate (L13-F03); archive_scanner.html excludedPaths fallback [mame, ps3, xbox360] vs empty server default (L33-F04); output_path, generate_m3u, remove_unwanted, multi_disc_systems are saved but never read.
+  Left open by Batch 59: routes/tools.py rom_tools_defaults() unwanted list differs from scraper/rom_tools.py DEFAULT_UNWANTED_PATTERNS (decide which a new user gets); get_archive_contents_detailed and _list_archive_contents still separate (L13-F03); archive_scanner.html excludedPaths fallback [mame, ps3, xbox360] vs empty server default (L33-F04); output_path, generate_m3u, remove_unwanted, multi_disc_systems, and (since PASS-59-615) archive_types and verify_integrity are saved but never read.
   **Layman:** Leftovers from PASS-59-606: two different junk-file lists, two archive listers, and settings that are saved but never used.
   Kind: refactor.
   Source: Batch 59 2026-12-19.

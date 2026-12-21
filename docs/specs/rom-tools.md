@@ -151,7 +151,7 @@ Two separate guards apply.
    refusing.
 2. **Walk results.** Recursive walks drop any match that resolves outside the
    root. [`image-pipeline.md`](image-pipeline.md) §11 owns the guard. It is
-   applied in `ArchiveScanner._find_archives_filtered`, `_find_archives`, the
+   applied in `ArchiveScanner._find_archives_filtered`, the
    extracted-folder walk in `create_m3u_playlist`, and the CHD scan
    routes through `find_files_by_suffix`. The duplicate-scan route's
    `os.walk` and `os.listdir` branches drop a symlinked file that resolves

@@ -1184,8 +1184,10 @@ class TestPass41_14CRglobSymlinkGuard:
         # The helper definition itself counts as 1 (it's referenced inside
         # _safe_under_root's docstring/return). The uses are the guarded
         # walks in rom_tools plus the live duplicate finder in routes/tools.py.
-        assert helper_uses >= 5, (
-            f"Expected _safe_under_root to be used at >= 5 sites (definition "
+        # 3 since PASS-59-615 removed _find_archives: every walk now goes
+        # through find_files_by_suffix.
+        assert helper_uses >= 3, (
+            f"Expected _safe_under_root to be used at >= 3 sites (definition "
             f"+ the audit-scope walks); found {helper_uses}. Total "
             f"rglob call sites = {rglob_count}."
         )

@@ -356,8 +356,7 @@ def _is_rom_member(name: str) -> bool:
 class ROMToolsConfig:
     """Configuration for ROM Tools"""
     # Paths
-    # Only temp_path, archive_types, recursive_scan and verify_integrity are
-    # read in this module. The other fields are saved settings that
+    # Only temp_path is read in this module. The other fields are saved settings that
     # routes/tools.py reads from the settings file, so changing a default
     # here does not change what runs.
     roms_path: str = ""

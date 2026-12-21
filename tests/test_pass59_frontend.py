@@ -108,8 +108,9 @@ def test_every_browser_api_call_hits_a_registered_route():
                 missing.append(f'{path.relative_to(ROOT)}:{line} {m.group(2)}')
     assert not missing, 'browser calls with no matching route:\n  ' + '\n  '.join(missing)
     # A floor, so a renamed wrapper cannot quietly shrink the check to nothing.
-    assert sum(checked.values()) >= 295, checked
-    assert checked.get('fetch', 0) >= 200 and checked.get('API.get', 0) >= 30, checked
+    # 285 since PASS-59-613: the hub's five preview/fix pairs share one fetch.
+    assert sum(checked.values()) >= 285, checked
+    assert checked.get('fetch', 0) >= 190 and checked.get('API.get', 0) >= 30, checked
     assert checked.get('API.post', 0) >= 50, checked
 
 
