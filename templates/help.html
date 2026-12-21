@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Play Times</a>
     <a href="#trophies" class="help-nav-item">Trophies</a>
     <a href="#collector-trophies" class="help-nav-item">Collector Trophies</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -882,7 +882,7 @@
             <li>Age rating image (from your preferred system, with cross-mapping fallback)</li>
             <li>Screenshots gallery with keyboard navigation (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Trailer video (if available)</li>
-            <li>HLTB playtime estimates (Main Story, Main + Extras, Completionist)</li>
+            <li>Play time estimates (Main Story, Main + Extras, Completionist)</li>
             <li>RetroAchievements status and progress</li>
             <li>Similar games (clickable links)</li>
             <li>Controller support details</li>
@@ -925,7 +925,7 @@
             <li><strong>Scrape</strong> &mdash; Fetch metadata from scraper sources (<kbd>s</kbd>)</li>
             <li><strong>AI Fill</strong> &mdash; Fill missing fields with AI (requires AI API key)</li>
             <li><strong>Check for RA</strong> &mdash; Search for a RetroAchievements achievement set</li>
-            <li><strong>HLTB Lookup</strong> &mdash; Find playtime estimates from HowLongToBeat</li>
+            <li><strong>Look Up Play Times</strong> &mdash; Find playtime estimates from IGDB or RAWG</li>
         </ul>
 
         <h3>Completion Status</h3>
@@ -1245,25 +1245,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Play Times</h2>
     <div class="card-body">
         <h3>Usage</h3>
         <ol>
-            <li>Open a game's page and find <strong>How Long to Beat</strong>, or open its <strong>Edit</strong> window</li>
-            <li>The search box holds the game's title. Change it if HowLongToBeat knows the game by another name</li>
-            <li>Click <strong>"Lookup HLTB"</strong></li>
+            <li>Open a game's page and find <strong>Play Time</strong>, or open its <strong>Edit</strong> window</li>
+            <li>The search box holds the game's title. Change it if IGDB or RAWG know the game by another name</li>
+            <li>Click <strong>"Look Up Play Times"</strong>. RetroDB asks IGDB first, and RAWG only when IGDB has no time</li>
             <li>Check the one match shown, with its platform and how close it is, then click <strong>Save</strong>. <strong>Cancel</strong> keeps nothing</li>
         </ol>
         <p>If the box still holds the game's own title, the search also tries the game's other known titles. Text you typed yourself is searched as typed.</p>
+
+        <h3>Typing Times In</h3>
+        <p>Both Edit windows have boxes for <strong>Main</strong>, <strong>Main + Extras</strong> and <strong>100%</strong>, in hours (decimals allowed, 0 to 10000). Save with a box changed to keep your own times; empty all three to clear them. A time you typed is never replaced by the bulk lookup.</p>
 
         <h3>Time Categories</h3>
         <ul>
             <li><strong>Main Story</strong> &mdash; Core completion time</li>
             <li><strong>Main + Extras</strong> &mdash; With side content</li>
             <li><strong>Completionist</strong> &mdash; 100% everything</li>
+            <li><strong>Average</strong> &mdash; RAWG's one figure, an average over its users and not a story time</li>
         </ul>
+        <p>Each time shows where it came from: IGDB (with how many reports it rests on), RAWG (with a link to RAWG), typed in by hand, or HowLongToBeat for a time saved before RetroDB stopped asking it. HowLongToBeat now blocks programs, so RetroDB does not ask it.</p>
 
-        <h3>Where HLTB Data Appears</h3>
+        <h3>Where Play Times Appear</h3>
         <ul>
             <li><strong>Game detail modal</strong> &mdash; Playtime estimates shown in the game info</li>
             <li><strong>Full game detail page</strong> &mdash; Same playtime info</li>
@@ -1272,7 +1277,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Tip:</strong> HLTB data is also shown in Analytics under the Playtime tab, giving you estimates for your entire collection.
+            <strong>Tip:</strong> Play times are also shown in Analytics under the Playtime tab, giving you estimates for your entire collection.
         </div>
     </div>
 </section>
@@ -1415,12 +1420,12 @@
                 <tr><td><strong>Charts</strong></td><td>Games by platform/manufacturer, by genre, year-by-year timeline</td></tr>
                 <tr><td><strong>Developers</strong></td><td>Top 15 developers and publishers bar charts</td></tr>
                 <tr><td><strong>Gameplay</strong></td><td>Genre breakdown, play modes analysis, game structure distribution</td></tr>
-                <tr><td><strong>Playtime</strong></td><td>HLTB playtime data analysis across your collection &mdash; total estimated playtime, averages, distribution</td></tr>
+                <tr><td><strong>Playtime</strong></td><td>Play-time data analysis across your collection &mdash; total estimated playtime, averages, distribution</td></tr>
                 <tr><td><strong>Review Scores</strong></td><td>Critic and user score distributions and averages</td></tr>
                 <tr><td><strong>Sales</strong></td><td>Best-selling games, and games sold across several platforms with only a combined total. Sales figures come from the AI.</td></tr>
                 <tr><td><strong>Age Ratings</strong></td><td>Age rating distribution across all rating systems</td></tr>
                 <tr><td><strong>Achievements</strong></td><td>RetroAchievements coverage and completion by system</td></tr>
-                <tr><td><strong>Data Quality</strong></td><td>Metadata completeness radar chart (description, boxart, genre, developer, publisher, release date, screenshots, fanart, video, manual, HLTB, ratings, modes, region)</td></tr>
+                <tr><td><strong>Data Quality</strong></td><td>Metadata completeness radar chart (description, boxart, genre, developer, publisher, release date, screenshots, fanart, video, manual, play time, ratings, modes, region)</td></tr>
                 <tr><td><strong>Growth</strong></td><td>Collection growth timeline showing when games were added over time</td></tr>
                 <tr><td><strong>Storage</strong></td><td>Storage usage breakdown by system (with formatted file sizes)</td></tr>
                 <tr><td><strong>Leaderboards</strong></td><td>Top systems by game count, largest individual games by file size</td></tr>
@@ -1539,7 +1544,7 @@
         <p><em>No dependencies required</em></p>
 
         <h3>Check Saved Play Times</h3>
-        <p>Older lookups could save the play time of a sequel, or of another game with the same name on another system. This sends those matches to the HowLongToBeat review page, and no game changes until you decide. There, Approve keeps a time and Reject clears it. Some matches are fine: HowLongToBeat does not list every system a game came out on.</p>
+        <p>Older lookups could save the play time of a sequel, or of another game with the same name on another system. This sends those matches to the Play Time Review page, and no game changes until you decide. There, Approve keeps a time and Reject clears it. Some matches are fine: a source does not list every system a game came out on.</p>
         <p><em>No dependencies required</em></p>
 
         <h3>Tidy Genres, Perspectives and Modes</h3>
@@ -1550,12 +1555,12 @@
         <p>RAWG has no box art. Older scrapes saved its background picture, often a screenshot, as the cover, and because scrapes only fill empty covers, that picture blocked a real one. This tool deletes those pictures and leaves the covers empty. Covers from other sources and all fanart stay. Those games show no cover until a scrape finds one, so run a bulk scrape with <strong>Fill Missing</strong> afterwards.</p>
         <p><em>No dependencies required</em></p>
 
-        <h3>Bulk HLTB Lookup</h3>
-        <p>Run a HowLongToBeat lookup for every game missing a playtime estimate. Each match is scored by title + platform + release year; high-confidence matches are saved automatically. Anything below the confidence threshold (or with conflicting platforms) is parked for human review.</p>
-        <p><em>Looks each game up on the HowLongToBeat website, so it needs internet access</em></p>
+        <h3>Bulk Play Time Lookup</h3>
+        <p>Run a play-time lookup (IGDB, then RAWG) for every game missing a playtime estimate. Each match is scored by title + platform + release year; high-confidence matches are saved automatically. Anything below the confidence threshold (or with conflicting platforms) is parked for human review.</p>
+        <p><em>Asks IGDB and RAWG, so it needs internet access and their keys</em></p>
 
-        <h3>HLTB Pending Review</h3>
-        <p>Review queue for ambiguous matches surfaced by Bulk HLTB Lookup. Each pending row shows the source game alongside the HLTB candidate with the reason it needs a look (such as Came out years after this game), the platform, the match confidence and the play time. Approve, reject, or pick a different match per row. The review tool card only appears in the ROM Tools hub when there is at least one pending match.</p>
+        <h3>Play Time Review</h3>
+        <p>Review queue for ambiguous matches surfaced by the bulk lookup. Each pending row shows the source game alongside the candidate with the reason it needs a look (such as Came out years after this game), the platform, the match confidence and the play time. Approve, reject, or pick a different match per row. The review tool card only appears in the ROM Tools hub when there is at least one pending match.</p>
         <ul>
             <li><strong>Filter tabs</strong> for low-confidence, alt-title, and platform-mismatch matches.</li>
             <li><strong>Approve</strong> writes the playtime estimate; <strong>Reject</strong> drops the candidate and keeps the lookup queue clean.</li>
@@ -1982,8 +1987,8 @@
         <h4>Collector Trophies all show as not earned</h4>
         <p>Press <strong>Refresh Progress</strong> on the Collector Trophies page. Opening the page does not count them.</p>
 
-        <h4>'No HLTB match found for &hellip;'</h4>
-        <p>Type the title HowLongToBeat uses into the search box and look it up again. If HowLongToBeat said it had too many requests, RetroDB waits 15 minutes before asking again, and a lookup finds nothing until then.</p>
+        <h4>'No play time found for &hellip;'</h4>
+        <p>Type the title IGDB or RAWG uses into the search box and look it up again, or type the times in yourself. If a source is stopped for too many requests, a lookup says so rather than finding nothing.</p>
 
         <h3 id="ts-tools">Museum and ROM Tools</h3>
 
