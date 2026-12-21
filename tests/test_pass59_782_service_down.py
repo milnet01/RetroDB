@@ -115,7 +115,9 @@ def _run_repair(monkeypatch, lookup):
     monkeypatch.setattr(mod, 'get_system_id', lambda _f: 5)
     monkeypatch.setattr(job, '_candidates', lambda: _ss_games(10))
     monkeypatch.setattr(mod, 'persist_job_start', lambda *a, **k: None)
-    monkeypatch.setattr(mod, 'persist_job_complete', lambda *a, **k: None)
+    job.recorded = []
+    monkeypatch.setattr(mod, 'persist_job_complete',
+                        lambda *a, **k: job.recorded.append(k))
     monkeypatch.setattr(mod, 'release_singleton_fd', lambda *_: None)
     job.running = True
     job._worker({'screenscraper_username': 'u', 'screenscraper_password': 'p'})
@@ -131,6 +133,7 @@ def test_region_fix_stops_after_three_games_in_a_row_get_no_answer(monkeypatch):
     assert status['service_down'] is True
     assert 'not answering' in status['error']
     assert status['failed'] == 3 and status['no_match'] == 0
+    assert job.recorded[0]['status'] == 'failed' and 'not answering' in job.recorded[0]['error']
 
 
 def test_region_fix_asks_for_the_outage_error_and_keeps_going_when_one_game_is_missing(monkeypatch):
@@ -142,6 +145,7 @@ def test_region_fix_asks_for_the_outage_error_and_keeps_going_when_one_game_is_m
     job, asked = _run_repair(monkeypatch, lookup)
     assert seen['raise_on_outage'] is True
     assert len(asked) == 10 and job.get_status()['error'] is None
+    assert job.recorded[0]['status'] == 'completed'
 
 
 @pytest.mark.parametrize('action,words', [('pause', 'not running'), ('resume', 'not paused'),

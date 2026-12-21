@@ -465,12 +465,19 @@ class SsRegionRepairJob:
                 self.completed = True
                 self.running = False
                 final_status = resolve_terminal_status(self.cancelled)
+                # An outage stop is a failed run, as the other jobs record it.
+                outage = self.error_message if self.error_message == _UNREACHABLE_MESSAGE else None
+                if outage and final_status == 'completed':
+                    final_status = 'failed'
                 logger.info(
                     f"Region repair done: {self.replaced_count} files swapped, "
                     f"{self.no_match_count} games not found, {self.failed_count} failed"
                 )
             release_singleton_fd(self)
-            persist_job_complete(persist_id, status=final_status)
+            if final_status == 'failed':
+                persist_job_complete(persist_id, status=final_status, error=outage)
+            else:
+                persist_job_complete(persist_id, status=final_status)
 
         except Exception as e:
             logger.error(f"Region repair error: {e}", exc_info=True)
