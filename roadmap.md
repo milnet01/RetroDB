@@ -9826,7 +9826,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-613] **The ROM Tools pages share their save-restore, preview and heading code (readability, MEDIUM).**
+- ✅ [PASS-59-613] **The ROM Tools pages share their save-restore, preview and heading code (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L33-F05, L33-F06, L33-F09, L33-F10, L33-F11, L33-F12,
@@ -9838,11 +9838,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-21 (Batch 60, 66666011): SessionState.loadTask/expire
+  in rom-tools.js on five pages, one previewConfirmFix on the hub,
+  renames, translated Start Scan. F10 and F17 were already done.
+  Settings page keeps its own .page-header CSS (not in F17).
   **Layman:** The same flows are copied across five or more pages and have already drifted.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-614] **ROM Tools settings Save stops overwriting keys it does not control (readability, MEDIUM).**
+- ✅ [PASS-59-614] **ROM Tools settings Save stops overwriting keys it does not control (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L33-F03
@@ -9850,11 +9854,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-21 (Batch 60, 21d6e196): Save sends only the keys the
+  page shows; the server already merged, test pins stored archive keys
+  surviving.
   **Layman:** Each Save resets five archive settings to fixed values.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-615] **Unused ROM Tools and launch code is removed (dead-code, LOW).**
+- ✅ [PASS-59-615] **Unused ROM Tools and launch code is removed (dead-code, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L13-F21, L13-F22, L33-F19, L33-F20, L18-C08
@@ -9863,6 +9870,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-21 (Batch 60, d6fdd9d6): ArchiveScanner.scan and its
+  helpers, batchState fields and CSS removed. L18-C08 refuted:
+  emulator_adapters.py calls firmware(optional=False).
   **Layman:** A few methods, fields and CSS rules are never used.
   Kind: chore.
   Source: review 2026-12-07.
