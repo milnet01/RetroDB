@@ -28,7 +28,8 @@ def _db(**row):
     conn.row_factory = sqlite3.Row
     conn.execute("""CREATE TABLE games (id INTEGER PRIMARY KEY, playtime_estimate TEXT,
         hltb_match_name TEXT, hltb_match_platform TEXT, hltb_match_confidence REAL,
-        hltb_match_reviewed INTEGER NOT NULL DEFAULT 0, hltb_id INTEGER, hltb_players INTEGER)""")
+        hltb_match_reviewed INTEGER NOT NULL DEFAULT 0, hltb_id INTEGER, hltb_players INTEGER,
+        playtime_source TEXT, playtime_source_id INTEGER, playtime_reports INTEGER)""")
     cols = ', '.join(['id', *row])
     conn.execute(f"INSERT INTO games ({cols}) VALUES ({', '.join('?' * (len(row) + 1))})", (1, *row.values()))
     return conn
@@ -68,7 +69,8 @@ def test_write_match_sets_every_column_and_joins_the_platform():
     assert _row(conn) == {
         'id': 1, 'playtime_estimate': 'Main: 5 hrs', 'hltb_match_name': 'Game',
         'hltb_match_platform': 'NES, SNES', 'hltb_match_confidence': 0.9,
-        'hltb_match_reviewed': 0, 'hltb_id': 7, 'hltb_players': 12}
+        'hltb_match_reviewed': 0, 'hltb_id': 7, 'hltb_players': 12,
+        'playtime_source': None, 'playtime_source_id': None, 'playtime_reports': None}
 
 
 def test_an_empty_platform_is_stored_as_null_whatever_its_shape():

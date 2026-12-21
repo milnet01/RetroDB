@@ -73,9 +73,9 @@ def test_clearing_a_match_drops_its_queued_row(db):  # noqa: F811
 
 
 def _run_bulk(monkeypatch, result):
-    from scraper import hltb_lookup
+    from scraper import playtime_sources
     from services.jobs import hltb_bulk
-    monkeypatch.setattr(hltb_lookup, 'lookup_playtime', lambda *a, **k: dict(result))
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', lambda *a, **k: dict(result))
     monkeypatch.setattr(hltb_bulk, 'classify_match', lambda *a, **k: 'auto_apply')
     job = hltb_bulk.HLTBBulkLookupJob()
     job.running = True
@@ -325,7 +325,7 @@ def test_a_failed_avatar_download_keeps_the_old_avatar_whole(monkeypatch):
 
 
 def test_a_match_approved_during_the_run_is_not_overwritten(db, monkeypatch):  # noqa: F811
-    from scraper import hltb_lookup
+    from scraper import playtime_sources
     from services.jobs import hltb_bulk
     game_id = _game(db, 'Spider-Man 2', platform='PC')
 
@@ -335,7 +335,7 @@ def test_a_match_approved_during_the_run_is_not_overwritten(db, monkeypatch):  #
         db.commit()
         return {'match_name': 'Spider-Man 3', 'main_story': 20, 'match_confidence': 100}
 
-    monkeypatch.setattr(hltb_lookup, 'lookup_playtime', approve_then_answer)
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', approve_then_answer)
     monkeypatch.setattr(hltb_bulk, 'classify_match', lambda *a, **k: 'auto_apply')
     job = hltb_bulk.HLTBBulkLookupJob()
     job.running = True

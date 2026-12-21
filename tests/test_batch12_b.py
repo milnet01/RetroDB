@@ -40,7 +40,7 @@ def test_stored_match_check_stops_at_the_first_fitting_title(monkeypatch):
         seen.append(title)
         return 1.0
 
-    monkeypatch.setattr('scraper.hltb_lookup.title_score', score)
+    monkeypatch.setattr('scraper.playtime_sources.title_score', score)
     game = {'system_folder': '', 'hltb_match_platform': '', 'title': 'A',
             'alternate_titles': '[{"title": "B"}, {"title": "C"}]', 'hltb_match_name': 'A'}
     assert hltb_service.stored_match_problem(game) is None

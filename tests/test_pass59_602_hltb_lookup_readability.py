@@ -27,9 +27,12 @@ def test_lookup_playtime_defines_no_nested_functions():
 
 
 def test_good_match_bar_is_one_module_constant():
-    src = _source()
+    # The bar moved to the play-time module with the scorer (PASS-59-786).
+    with open(f'{REPO_ROOT}/scraper/playtime_sources.py', encoding='utf-8') as fh:
+        src = fh.read()
     assert re.search(r'^GOOD_MATCH = 0\.95$', src, re.M)
     assert src.count('GOOD_MATCH = ') == 1
+    assert 'GOOD_MATCH = ' not in _source()
 
 
 def test_no_comment_claims_init_returns_hp_fingerprint_fields():

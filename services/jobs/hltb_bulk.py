@@ -21,7 +21,6 @@ import threading
 import time
 from datetime import datetime, timezone
 
-from scraper import service_limits
 from services.hltb_service import match_platform_text, playtime_text, write_match
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
@@ -193,19 +192,23 @@ class HLTBBulkLookupJob:
     def _worker(self):
         persist_id = None
         try:
-            from scraper.hltb_lookup import HLTBUnavailable, lookup_playtime, release_year
+            from scraper.playtime_sources import (
+                HLTBUnavailable, lookup_playtime, release_year, sources_stopped,
+            )
 
             conn = _get_conn()
             c = conn.cursor()
             where_missing = "AND (g.playtime_estimate IS NULL OR g.playtime_estimate = '')" if self.only_missing else ""
-            # A match a person approved or picked is theirs: a re-run leaves it.
+            # A match a person approved or picked, and a time typed by hand, is
+            # theirs: a re-run leaves it.
             c.execute(f"""
-                SELECT g.id, g.title, g.alternate_titles, g.release_date,
+                SELECT g.id, g.title, g.alternate_titles, g.release_date, g.igdb_id,
                        s.name AS system_name, s.folder AS system_folder
                 FROM games g
                 JOIN systems s ON g.system_id = s.id
                 WHERE g.rom_path NOT LIKE 'clz_import/%'
                   AND COALESCE(g.hltb_match_reviewed, 0) = 0
+                  AND COALESCE(g.playtime_source, '') != 'manual'
                   {where_missing}
                 ORDER BY g.id
             """)
@@ -275,11 +278,12 @@ class HLTBBulkLookupJob:
                                 year=release_year(game.get('release_date')),
                                 alternate_titles=alt_titles or None,
                                 raise_unavailable=True,
+                                igdb_id=game.get('igdb_id'),
                             )
                         except HLTBUnavailable:
                             # Down is not "no match": the game is not counted
                             # as unmatched, and a run of them ends the job.
-                            if service_limits.stopped(service_limits.HOWLONGTOBEAT):
+                            if sources_stopped():
                                 with self._lock:
                                     self.error_message = _UNREACHABLE_MESSAGE
                                 break
@@ -294,7 +298,7 @@ class HLTBBulkLookupJob:
                         unreachable_run = 0
 
                         # Every game after this would come back empty unasked.
-                        if service_limits.stopped(service_limits.HOWLONGTOBEAT):
+                        if sources_stopped():
                             with self._lock:
                                 self.error_message = _UNREACHABLE_MESSAGE
                             break
@@ -311,6 +315,7 @@ class HLTBBulkLookupJob:
                             result.get('main_story'),
                             result.get('main_plus_sides'),
                             result.get('completionist'),
+                            average=result.get('average'),
                         )
 
                         if decision == 'auto_apply':
@@ -325,7 +330,8 @@ class HLTBBulkLookupJob:
                                         players=result.get('players'),
                                         reviewed=False,
                                         keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'),
-                                        only_unreviewed=True)
+                                        only_unreviewed=True,
+                                        source=result.get('source'))
                             with self._lock:
                                 self.auto_applied_count += 1
                         else:
@@ -337,8 +343,8 @@ class HLTBBulkLookupJob:
                                     game_id, hltb_id, match_name, match_platform,
                                     confidence, playtime, main_story, main_plus_sides,
                                     completionist, search_term_used,
-                                    matched_via_alternate, reason, players
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                    matched_via_alternate, reason, players, source
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                                 ON CONFLICT(game_id) DO UPDATE SET
                                     hltb_id = excluded.hltb_id,
                                     match_name = excluded.match_name,
@@ -352,6 +358,7 @@ class HLTBBulkLookupJob:
                                     matched_via_alternate = excluded.matched_via_alternate,
                                     reason = excluded.reason,
                                     players = excluded.players,
+                                    source = excluded.source,
                                     created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
                             """, (
                                 game['id'],
@@ -367,6 +374,7 @@ class HLTBBulkLookupJob:
                                 1 if result.get('matched_via_alternate') else 0,
                                 reason,
                                 result.get('players'),
+                                result.get('source'),
                             ))
                             with self._lock:
                                 self.queued_count += 1

@@ -7,14 +7,14 @@ keeps renaming it; see _get_auth_token for the full history).
 
 import logging
 import time
-from difflib import SequenceMatcher
 
 from . import service_limits
 from .base_scraper import http_get, http_post
-from .match_scorer import canonical_title, sequel_numbers_agree
-
-# Alternate titles asked after the primary one (PASS-59-413 PF03b#1).
-MAX_ALTERNATES = 3
+from .match_scorer import canonical_title
+from .playtime_sources import (  # noqa: F401 - re-exported for the old tests
+    GOOD_MATCH, MAX_ALTERNATES, SEQUEL_SCORE_CAP, YEAR_MISMATCH_GAP, HLTBUnavailable,
+    _seconds_to_hours, format_playtime, release_year, title_score,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -112,32 +112,9 @@ _AUTH_TOKEN_TTL = 300  # 5 minutes
 # for this long.
 TOO_MANY_REQUESTS_WAIT_SECONDS = 900
 
-# A title with a different sequel number scores at most this, under every bar
-# that accepts a match.
-SEQUEL_SCORE_CAP = 0.5
-
-# A site's game released more than this many years after ours is another game.
-# Later than the game's own date, not earlier: a port comes after its original.
-YEAR_MISMATCH_GAP = 1
-
-
-class HLTBUnavailable(Exception):
-    """HowLongToBeat could not be asked (no token, no reply, an error status),
-    which is not the same as it having no match."""
-
-
 def _stop_if_told(response):
     if response is not None and response.status_code == 429:
         service_limits.stop(service_limits.HOWLONGTOBEAT, TOO_MANY_REQUESTS_WAIT_SECONDS)
-
-
-def title_score(search_title, result_name):
-    """How alike two titles are, 0 to 1, and low for another game of a series."""
-    score = SequenceMatcher(None, canonical_title(search_title),
-                            canonical_title(result_name)).ratio()
-    if not sequel_numbers_agree(result_name, search_title):
-        return min(score, SEQUEL_SCORE_CAP)
-    return score
 
 
 def result_score(search_title, result):
@@ -161,12 +138,6 @@ def _platform_text(result):
     if isinstance(listed, (list, tuple)):
         return ', '.join(str(p) for p in listed)
     return listed
-
-
-def release_year(release_date):
-    """The year of a stored date as text, or None."""
-    year = str(release_date or '')[:4]
-    return year if len(year) == 4 and year.isdigit() else None
 
 
 def _get_auth_token():
@@ -314,36 +285,6 @@ def _search_hltb(game_title, platform='', year=None):
         logger.error(f"HLTB: Search request failed: {e}")
 
     return None
-
-
-def format_playtime(hours):
-    """Format hours into readable string"""
-    if hours is None:
-        return None
-
-    try:
-        hours = float(hours)
-        if hours < 1:
-            return f"{int(hours * 60)} mins"
-        elif hours == int(hours):
-            return f"{int(hours)} hrs"
-        else:
-            return f"{hours:.1f} hrs"
-    except (ValueError, TypeError):
-        return str(hours)
-
-
-def _seconds_to_hours(seconds):
-    """Convert HLTB API seconds to hours (or None if 0)"""
-    if not seconds or seconds == 0:
-        return None
-    return round(seconds / 3600, 1)
-
-
-# A title scoring at least this is a near-exact match. The wider search steps
-# stop at one on the game's own platform: a year filter alone could return only
-# "Art of Fighting 2" for a search of "Art of Fighting" (1992).
-GOOD_MATCH = 0.95
 
 
 class _Ladder:

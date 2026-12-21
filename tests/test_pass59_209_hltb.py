@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pytest
 
 import config
-from scraper import hltb_lookup
+from scraper import hltb_lookup, playtime_sources
 from services import migrations
 from services.jobs.hltb_bulk import classify_match
 from services.playtime import main_story_hours
@@ -273,8 +273,10 @@ class TestLookupWritesTheMatch:
     def test_a_saved_lookup_records_what_it_matched(self, db):
         from services.hltb_service import lookup_service
         game_id = _game(db, 'Tetris', estimate=None, match='Old', platform='PC')
-        with patch.object(hltb_lookup, '_search_hltb',
-                          return_value=[_hit('Tetris', 'Game Boy', 1989)]):
+        found = {'source': 'igdb', 'game_id': 7, 'players': 3, 'match_name': 'Tetris',
+                 'match_platform': 'Game Boy', 'match_confidence': 100, 'main_story': 10.0,
+                 'main_plus_sides': None, 'completionist': None, 'release_world': 1989}
+        with patch.object(playtime_sources, 'lookup_playtime', lambda *a, **k: found):
             lookup_service.lookup(game_id)
         row = db.execute("SELECT * FROM games WHERE id = ?", (game_id,)).fetchone()
         assert row['playtime_estimate'] == 'Main: 10 hrs'
@@ -306,11 +308,11 @@ class TestBulkJob:
         calls = []
 
         def lookup(title, system_folder=None, year=None, alternate_titles=None,
-                   raise_unavailable=False):
+                   raise_unavailable=False, igdb_id=None):
             calls.append((title, year))
             return results.get(title)
 
-        monkeypatch.setattr(hltb_lookup, 'lookup_playtime', lookup)
+        monkeypatch.setattr(playtime_sources, 'lookup_playtime', lookup)
         job = HLTBBulkLookupJob()
         job.only_missing = True
         job.confidence_threshold = 95
@@ -382,7 +384,7 @@ class TestSearchAlternates:
             seen['alts'] = alternate_titles
             return {'game_id': 1, 'match_name': title, 'match_confidence': 100}
 
-        with patch.object(hltb_lookup, 'lookup_playtime', lookup):
+        with patch.object(playtime_sources, 'lookup_playtime', lookup):
             lookup_service.search(typed, 'megadrive', game_id=game_id)
         return seen['alts']
 

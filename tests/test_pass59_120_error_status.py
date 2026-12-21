@@ -121,8 +121,8 @@ def test_deleting_another_admin_works_when_two_exist(admin_row, second_admin, ad
 
 
 def test_hltb_no_match_is_a_404(admin_test_client, monkeypatch):
-    import scraper.hltb_lookup as hltb_lookup
-    monkeypatch.setattr(hltb_lookup, 'lookup_playtime', lambda *a, **k: None)
+    import scraper.playtime_sources as playtime_sources
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', lambda *a, **k: None)
     client, csrf = admin_test_client()
     resp = client.post('/api/hltb/search', json={'query': 'Nothing Like This'},
                        headers={'X-CSRF-Token': csrf})

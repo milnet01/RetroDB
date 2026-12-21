@@ -262,6 +262,7 @@ def search_games(title, system_folder=None, limit=10):
             'image': game.get('background_image'),
             'platform_match': platform_match,
             'matched_platform': matched_platform_name,  # Specific matched platform
+            'playtime': game.get('playtime'),  # average hours its users play (0 = none)
             'rating': game.get('rating'),  # RAWG user rating (0-5)
             'metacritic': game.get('metacritic'),  # Metacritic score
             # Same key as get_game_details, different format: search results carry the ESRB slug

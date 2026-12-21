@@ -7,7 +7,7 @@ fields HLTB's /api/search/site returned on 2026-12-05.
 """
 from unittest.mock import patch
 
-from scraper import hltb_lookup
+from scraper import hltb_lookup, playtime_sources
 from services import hltb_service
 
 
@@ -97,6 +97,8 @@ def test_one_same_named_game_off_platform_is_no_choice():
 def test_search_passes_the_choices_to_the_page():
     rows = [_row(1, 'Foo', 1988, 'Arcade'), _row(2, 'Foo', 2003, 'PC')]
     with patch.object(hltb_lookup, '_search_hltb', side_effect=_fake_site(rows)):
+        found = hltb_lookup.lookup_playtime('Foo', 'ps2', year='2005')
+    with patch.object(playtime_sources, 'lookup_playtime', lambda *a, **k: found):
         result = hltb_service.HLTBLookup().search('Foo', 'ps2', year='2005')
     assert [c['hltb_id'] for c in result['choices']] == [2, 1]
     first = result['choices'][0]

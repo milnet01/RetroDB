@@ -54,14 +54,14 @@ def test_viewer_cannot_fan_out_scraper_searches(admin_test_client, monkeypatch):
 
 def test_hltb_search_caps_the_alternate_titles(monkeypatch):
     """A16#15: an uncapped list let one request burn the HLTB budget."""
-    from scraper import hltb_lookup
+    from scraper import playtime_sources
     from services.hltb_service import lookup_service
     seen = {}
 
     def fake_lookup(q, folder, year=None, alternate_titles=None, raise_unavailable=False):
         seen['alts'] = alternate_titles
         return None
-    monkeypatch.setattr(hltb_lookup, 'lookup_playtime', fake_lookup)
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', fake_lookup)
     try:
         lookup_service.search('Zelda', 'snes',
                               alternate_titles=[f'title {i}' * 50 for i in range(500)])

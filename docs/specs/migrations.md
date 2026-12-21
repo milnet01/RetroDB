@@ -583,6 +583,7 @@ your migration — not in the runner.
 | 055 | `055_screenshot_sources.py` | Create `screenshot_sources`: each screenshot address a scrape downloaded or judged, as kept, duplicate or refused. | PASS-59-412. Rows go with their game (foreign key). |
 | 056 | `056_games_ra_index.py` | Create the partial index `idx_games_ra_linked` on RetroAchievements-linked games. | PASS-59-392. Speeds the achievements pages' per-console totals. |
 | 057 | `057_games_last_scraped.py` | Add `games.last_scraped`, kept in step with `scrape_history` by triggers. | PASS-59-377. Feeds the dashboard's "Recently scraped" list. |
+| 058 | `058_playtime_source.py` | Add `games.playtime_source`, `playtime_source_id`, `playtime_reports` and `hltb_pending_matches.source`; credit every stored time to `hltb`. | PASS-59-786. IGDB and RAWG replace HowLongToBeat; a typed time is `manual`. |
 
 ---
 

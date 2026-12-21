@@ -2,7 +2,7 @@
 
 import pytest
 
-from scraper import hltb_lookup
+from scraper import hltb_lookup, playtime_sources
 from tests.test_pass59_209_hltb import _game, db  # noqa: F401 — fixture
 
 
@@ -35,7 +35,7 @@ def test_a_run_of_silent_answers_ends_the_bulk_job_with_a_message(db, monkeypatc
         asked.append(title)
         raise hltb_lookup.HLTBUnavailable('down')
 
-    monkeypatch.setattr(hltb_lookup, 'lookup_playtime', silent)
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', silent)
     job = hltb_bulk.HLTBBulkLookupJob()
     job.only_missing = True
     job._worker()

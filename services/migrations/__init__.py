@@ -82,6 +82,7 @@ MIGRATIONS = [
     '055_screenshot_sources',
     '056_games_ra_index',
     '057_games_last_scraped',
+    '058_playtime_source',
 ]
 
 

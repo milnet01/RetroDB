@@ -43,7 +43,7 @@ _SCRAPED_FIELDS = (
     'game_logo', 'boxart_back', 'video', 'manual', 'moby_score', 'mobygames_id', 'box_scans',
     'rating', 'campaign', 'edition', 'other_platforms', 'alternate_titles',
     'hltb_match_name', 'hltb_match_platform', 'hltb_match_confidence', 'hltb_id',
-    'hltb_players',
+    'hltb_players', 'playtime_source', 'playtime_source_id', 'playtime_reports',
 )
 
 
