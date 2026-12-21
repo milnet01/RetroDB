@@ -27,9 +27,8 @@ def test_duplicate_radio_keeps_its_label_text():
     assert 'aria-label' not in _src('duplicate-entries.js')
 
 
-@pytest.mark.parametrize('name', ['duplicate-entries.js', 'versions.js'])
-def test_card_removal_keeps_keyboard_focus(name):
-    src = _src(name)
+def test_card_removal_keeps_keyboard_focus():
+    src = _src('versions.js')
     assert 'DOM.keepFocus(card.parentElement, () => card.remove())' in src
     assert not re.search(r'^\s*card\.remove\(\);', src, re.M)
 

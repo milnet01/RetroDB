@@ -104,9 +104,16 @@
                 try {
                     await API.post(url, body);
                     showNotification(done, 'success');
-                    DOM.keepFocus(card.parentElement, () => card.remove());
+                    // The buttons were disabled above, so keepFocus has no focused
+                    // control to follow: move focus by hand to the next pair's
+                    // first button, or to the status line when none is left.
+                    const neighbour = card.nextElementSibling || card.previousElementSibling;
+                    card.remove();
                     shown -= 1;
                     setCount();
+                    const target = neighbour ? neighbour.querySelector('button') : status;
+                    if (target === status) status.tabIndex = -1;
+                    target.focus();
                 } catch (err) {
                     showNotification(failMessage(err, fail), 'error');
                     mergeBtn.disabled = rejectBtn.disabled = false;
