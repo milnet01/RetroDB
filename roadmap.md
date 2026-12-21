@@ -8233,7 +8233,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-518] **Setup finished-check and the scraper settings path each live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-518] **Setup finished-check and the scraper settings path each live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F03, L01-F04, L01-F07
@@ -8241,11 +8241,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 61, 2026-12-21 (review fixes in the same batch). Full
+  suite and pre-push gate passed; interrupted-jobs banner click-tested
+  on a scratch server.
   **Layman:** Changing how setup is detected or where scraper settings live now means one edit, not four.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-519] **The job banner and job-type tables are kept in one place (readability, MEDIUM).**
+- ✅ [PASS-59-519] **The job banner and job-type tables are kept in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F05, L01-F10, L01-F11
@@ -8253,6 +8256,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 61, 2026-12-21 (review fixes in the same batch). Full
+  suite and pre-push gate passed; interrupted-jobs banner click-tested
+  on a scratch server.
   **Layman:** Adding a new background job means one entry, and its banner shows a proper name.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8275,7 +8281,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-521] **Logging and redaction code and comments say what is true (readability, LOW).**
+- ✅ [PASS-59-521] **Logging and redaction code and comments say what is true (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F15, L01-F19, L01-F21, L01-F22, L01-F28, L01-C06
@@ -8283,11 +8289,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 61, 2026-12-21 (review fixes in the same batch). Full
+  suite and pre-push gate passed; interrupted-jobs banner click-tested
+  on a scratch server.
   **Layman:** Log redaction and log reading are easier to change without leaking secrets or losing output.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-522] **Database connection and backup copies point at each other (readability, MEDIUM).**
+- ✅ [PASS-59-522] **Database connection and backup copies point at each other (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L01-F08, L01-F13, L01-F14, L01-F20
@@ -8296,6 +8305,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 61, 2026-12-21 (review fixes in the same batch). Full
+  suite and pre-push gate passed; interrupted-jobs banner click-tested
+  on a scratch server.
   **Layman:** A fix to database setup or backup is not missed in a second copy.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -8340,7 +8352,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: doc-fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-525] **Migration comments and shared helpers are true and warn about traps (readability, MEDIUM).**
+- ✅ [PASS-59-525] **Migration comments and shared helpers are true and warn about traps (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L04-F05, L04-F06, L04-F07, L04-F08, L04-F09, L04-F10,
@@ -8350,6 +8362,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped in Batch 61, 2026-12-21 (review fixes in the same batch). Full
+  suite and pre-push gate passed; interrupted-jobs banner click-tested
+  on a scratch server.
   **Layman:** Someone writing the next migration copies a safe pattern, not a trap.
   Kind: refactor.
   Source: review 2026-12-07.
