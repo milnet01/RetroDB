@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=762 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=774 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11462,6 +11462,60 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 59 2026-12-19.
 
+- 📋 [PASS-59-763] **CHD Converter uses the right chdman command per system and skips systems that cannot use CHD (bug, MEDIUM).**
+  scraper/rom_tools.py convert_one_to_chd always runs `chdman createcd`; routes/tools.py api_chd_converter_scan offers every .iso/.cue/.gdi/.mds under the chosen folder whatever its system. DVD-based systems (PS2, PSP) want createdvd; GameCube, Wii, Xbox and PS3 emulators cannot read CHD at all, yet the source can be deleted after conversion. Also test whether chdman 0.289 createcd accepts .mds at all.
+  **Layman:** A disc image is converted the way its system needs, and games whose emulator cannot open CHD files are not offered for conversion.
+  Kind: fix.
+  Source: ROM Tools feature review 2026-12-21.
+
+- 📋 [PASS-59-764] **Multi-Disc Organizer covers every disc-based system, from one list (bug, LOW).**
+  routes/reports.py api multidisc-scan hard-codes 13 system folders (psx, ps2, ps3, saturn, segacd, dreamcast, 3do, pcenginecd, pcfx, neogeocd, gc, wii, wiiu); routes/tools.py repeats a list. megacd, amigacd32, cdimono1, psp and other disc systems are skipped. The saved multi_disc_systems setting is never read (PASS-59-761).
+  **Layman:** Multi-disc games on every CD or DVD system are found, not only on 13 named ones.
+  Kind: fix.
+  Source: ROM Tools feature review 2026-12-21.
+
+- 📋 [PASS-59-765] **ROM Tools deletes go to a recycle bin with Restore (feature, MEDIUM).**
+  Duplicate delete, CHD source delete and archive member removal move files to a holding folder kept N days (setting), with a Restore list; today each is os.remove/zip -d with no undo (rom-tools.md §4.2, §13).
+  **Layman:** Files ROM Tools deletes can be brought back for a while, instead of being gone at once.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-766] **CHD Converter can turn a CHD back into its original files (feature, LOW).**
+  chdman extractcd / extractdvd (installed, 0.289) from the CHD Converter page; writes beside the CHD, refuses to overwrite.
+  **Layman:** You can undo a CHD conversion and get the original disc files back.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-767] **Wrong-folder finder lists ROM files in the wrong system folder or of a type the system does not use (feature, MEDIUM).**
+  Report only. Reuse rom_type_problem; list files the library scan skipped. Later step: header sniffing (NES, Mega Drive, Game Boy, N64) to name the right system.
+  **Layman:** Shows ROM files RetroDB cannot see because they are in the wrong folder or are the wrong type.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-768] **Broken disc files report: lone .bin, missing tracks, playlists naming missing discs (feature, LOW).**
+  Report only, reusing the cue/gdi track helpers in scraper/rom_tools.py; also empty game folders.
+  **Layman:** Finds disc files that would quietly stop a game starting.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-769] **Storage report per system with CHD savings estimate (feature, LOW).**
+  Files, size, share already compressed, estimated CHD saving for convertible images, free disk space per drive.
+  **Layman:** Shows where your disk space goes and whether converting to CHD is worth it.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-770] **ROM Reports lists bad dumps, hacks, betas and prototypes from file names (feature, LOW).**
+  Tab for [b] [h] [o] [t] (Beta) (Proto) and similar marks; relates to PASS-59-746.
+  **Layman:** Lists files marked as bad copies, hacks, betas or prototypes so you can replace them.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-771] **ROM Tools hub groups its cards under Your ROM files, Game information and Pictures (feature, LOW).**
+  templates/rom_tools_hub.html: three headed groups; mark cards that change files. Fits PASS-59-762 and 716.
+  **Layman:** The ROM Tools page puts your file tools first, grouped apart from game-information and picture tools.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
 ## 4.0.x — Fixes and new features for the web version
 
 After 4.0.0 the web version still gets bug fixes and, now and then, a good new feature (user, 2026-11-21), always as 4.0.x: the 4.0 updater treats 4.1.0 and up as the desktop app. Most work after 4.0.0 goes to the desktop app.
@@ -11888,6 +11942,24 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Let people drag games in a List into the order they want.
   Kind: feature.
   Source: user-decision-2026-12-14.
+
+- 📋 [PASS-59-772] **Rename ROM files to official DAT names (feature, LOW).**
+  After PASS-59-233 (DAT check): rename matched files through the existing safe rename path in services/rom_rename.py.
+  **Layman:** Once files are checked against official lists, they can be renamed to the exact official names.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-773] **Repack archives: 7z/rar to zip, loose cartridge ROMs into zips (feature, MEDIUM).**
+  zip and 7z installed. Originals go to the recycle bin. TorrentZip skipped.
+  **Layman:** Turns archives into the zip format every emulator reads, or zips loose ROMs to save space.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
+
+- 📋 [PASS-59-774] **One copy per game (1G1R) set by preferred region (feature, MEDIUM).**
+  Acts on Regional Versions groups (PASS-59-106), better with DATs; moves the others to a set-aside folder, never deletes. After the recycle bin and PASS-59-233.
+  **Layman:** Keeps your preferred region's copy of each game and sets the others aside.
+  Kind: feature.
+  Source: ROM Tools feature review 2026-12-21 (user approved).
 
 ## Desktop milestone 1 — browse and play
 
