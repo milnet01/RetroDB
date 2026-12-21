@@ -66,7 +66,7 @@ signature of `scraper/hltb_lookup.py::lookup_playtime` plus `igdb_id`, and
 returns the same dict (`match_name`, `match_platform`, `confidence`,
 `main_story`, `main_plus_sides`, `completionist` in hours,
 `platform_mismatch`, `choices`, `search_term_used`,
-`matched_via_alternate`, `release_world`), with `hltb_id` and `players`
+`matched_via_alternate`, `release_world`), with `game_id` and `players`
 carrying the source's game id and report count, plus a new `source`
 (`igdb` or `rawg`). Every caller in `services/hltb_service.py` and
 `services/jobs/hltb_bulk.py` imports this one instead, so the review queue,
@@ -104,7 +104,7 @@ answered with no time, is "not answering", not "no match".
 and `playtime_source_id INTEGER` (IGDB or RAWG game id) and
 `playtime_reports INTEGER` (IGDB `count`). `hltb_pending_matches` gains
 `source TEXT`; its `hltb_id` and `players` hold the source's id and count.
-The migration sets `playtime_source = 'hltb'`, `playtime_source_id =
+The migration sets `source = 'hltb'` on queued rows, and `playtime_source = 'hltb'`, `playtime_source_id =
 hltb_id` and `playtime_reports = hltb_players` on every row with a stored
 time. It drops nothing.
 
