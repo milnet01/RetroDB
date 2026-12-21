@@ -33,7 +33,7 @@ def test_a_run_of_silent_answers_ends_the_bulk_job_with_a_message(db, monkeypatc
 
     def silent(title, **kw):
         asked.append(title)
-        raise hltb_lookup.HLTBUnavailable('down')
+        raise hltb_lookup.HLTBUnavailable('down', igdb_failed=True)
 
     monkeypatch.setattr(playtime_sources, 'lookup_playtime', silent)
     job = hltb_bulk.HLTBBulkLookupJob()

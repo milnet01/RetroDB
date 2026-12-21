@@ -338,14 +338,16 @@ def app_context_for_i18n():
 class TestRoutes:
     def test_status_routes_carry_the_words(self, admin_test_client):
         limits.stop(limits.SCREENSCRAPER, 3600)
-        limits.stop(limits.HOWLONGTOBEAT, 3600)
         client, _csrf = admin_test_client()
         # Each status page names only the services it uses.
         for url, named in (('/api/bulk-scrape-job/status', 'ScreenScraper'),
-                           ('/api/maintenance/ss-region-repair/status', 'ScreenScraper'),
-                           ('/api/hltb/bulk/status', limits.NAMES[limits.HOWLONGTOBEAT])):
+                           ('/api/maintenance/ss-region-repair/status', 'ScreenScraper')):
             stops = client.get(url).get_json()['service_stops']
             assert len(stops) == 1 and named in stops[0], url
+        # The play-time status names the two play-time sources, not ScreenScraper.
+        limits.stop(limits.IGDB, 3600)
+        stops = client.get('/api/hltb/bulk/status').get_json()['service_stops']
+        assert len(stops) == 1 and limits.NAMES[limits.IGDB] in stops[0]
 
     def test_saving_keys_lets_a_stopped_service_be_tried_again(self, admin_test_client, monkeypatch, tmp_path):
         import routes.scraper as mod

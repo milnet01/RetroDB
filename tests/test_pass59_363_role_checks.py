@@ -58,7 +58,8 @@ def test_hltb_search_caps_the_alternate_titles(monkeypatch):
     from services.hltb_service import lookup_service
     seen = {}
 
-    def fake_lookup(q, folder, year=None, alternate_titles=None, raise_unavailable=False):
+    def fake_lookup(q, folder, year=None, alternate_titles=None, raise_unavailable=False,
+                    igdb_id=None, platform_name=None):
         seen['alts'] = alternate_titles
         return None
     monkeypatch.setattr(playtime_sources, 'lookup_playtime', fake_lookup)

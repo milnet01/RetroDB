@@ -308,7 +308,7 @@ class TestBulkJob:
         calls = []
 
         def lookup(title, system_folder=None, year=None, alternate_titles=None,
-                   raise_unavailable=False, igdb_id=None):
+                   raise_unavailable=False, igdb_id=None, platform_name=None):
             calls.append((title, year))
             return results.get(title)
 
@@ -380,7 +380,7 @@ class TestSearchAlternates:
         seen = {}
 
         def lookup(title, system_folder=None, year=None, alternate_titles=None,
-                   raise_unavailable=False):
+                   raise_unavailable=False, igdb_id=None, platform_name=None):
             seen['alts'] = alternate_titles
             return {'game_id': 1, 'match_name': title, 'match_confidence': 100}
 
