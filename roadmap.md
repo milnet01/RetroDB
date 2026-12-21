@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=784 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=786 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11585,6 +11585,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** After merging or dismissing a pair, keyboard focus moves to the next pair instead of the top of the page.
   Kind: fix.
   Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-785] **Run ROM Tools' two long checks: 30-minute session expiry and the archive unpack limit (test, LOW).**
+  verify-delivery skipped both for time: a tool session left 30 minutes, and an archive whose contents exceed the unpack limit. Run overnight on a scratch copy.
+  **Layman:** Two slow safety checks on ROM Tools get run, so we know they behave.
+  Kind: chore.
+  Source: ROM Tools verify-delivery 2026-12-21.
+
+- 📋 [PASS-59-786] **Play times: replace HowLongToBeat, which now blocks programs (bug, HIGH).**
+  howlongtobeat.com now serves a JavaScript 'Client Challenge' page for every request, /api/search/site/init included, so scraper/hltb_lookup.py gets no token and every lookup fails. Do not bypass the challenge. Choose a replacement source (IGDB game_time_to_beats and others, research 2026-12-21) plus hand-entered times; turn the HLTB lookup off and recheck it later.
+  **Layman:** Games get play times again from a service that allows it, and you can type in times yourself.
+  Kind: fix.
+  Source: Live check 2026-12-21.
 
 ## 4.0.x — Fixes and new features for the web version
 
