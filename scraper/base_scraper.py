@@ -35,6 +35,9 @@ def get_scraper_conn():
     All scrapers should use this instead of raw sqlite3.connect() to ensure
     consistent WAL journal mode and a generous busy timeout that prevents
     'database is locked' errors during concurrent bulk scrape operations.
+
+    Sibling of services.database.get_db() and services.jobs.base._get_conn();
+    see get_db() for what the three share.
     """
     from services.database import configure_connection
     conn = sqlite3.connect(DB_PATH)

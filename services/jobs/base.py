@@ -98,7 +98,11 @@ def request_shutdown(timeout=5.0):
 
 
 def _get_conn():
-    """Get a SQLite connection with WAL mode and busy timeout for background threads."""
+    """Get a SQLite connection with WAL mode and busy timeout for background threads.
+
+    Sibling of services.database.get_db() and scraper.base_scraper.get_scraper_conn();
+    see get_db() for what the three share.
+    """
     from services.database import configure_connection
     conn = sqlite3.connect(config.DB_PATH)
     conn.row_factory = sqlite3.Row

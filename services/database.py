@@ -113,7 +113,13 @@ def get_db():
     
     Returns a sqlite3 connection with Row factory enabled for dict-like access.
     The caller is responsible for closing the connection.
-    
+
+    Two more connection openers set up the same way: services/jobs/base.py
+    _get_conn() (background jobs) and scraper/base_scraper.py
+    get_scraper_conn() (scrapers). All three share configure_connection();
+    they differ only in busy timeout, WAL and cache size. A change to how a
+    connection is opened goes in all three.
+
     Returns:
         sqlite3.Connection: Database connection object
     """
@@ -145,6 +151,16 @@ def get_request_db():
     if 'db' not in g:
         g.db = get_db()
     return g.db
+
+
+def _rollback_quietly(conn):
+    """Roll back `conn`, ignoring a failure of the rollback itself so it can't
+    mask the exception the caller is about to re-raise (callers catch e.g.
+    sqlite3.IntegrityError on the bare `raise`)."""
+    try:
+        conn.rollback()
+    except Exception:
+        pass
 
 
 def _borrow_db():
@@ -238,13 +254,8 @@ def execute(sql, args=()):
         # The connection is request-scoped (shared on flask.g) and reused for
         # every query in the request. Roll back the failed statement's implicit
         # transaction so a later same-request execute() can't commit half-open
-        # state left behind by this failure. Guard the rollback so its own
-        # failure can't mask the original exception (callers catch e.g.
-        # sqlite3.IntegrityError on the bare `raise`).
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        # state left behind by this failure.
+        _rollback_quietly(conn)
         raise
     finally:
         if owned:
@@ -286,12 +297,8 @@ def execute_many(sql, args_list):
         conn.commit()
     except Exception:
         # See execute(): roll back so a failed batch can't leave the shared
-        # request connection in a half-open transaction (rollback guarded so it
-        # can't mask the original exception).
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        # request connection in a half-open transaction.
+        _rollback_quietly(conn)
         raise
     finally:
         if owned:
@@ -330,12 +337,8 @@ def execute_script(sql_script):
         # statements; on a mid-script failure roll back so the shared request
         # connection isn't left in a half-open transaction (matches execute()).
         # Note: this can't undo statements executescript already auto-committed
-        # before the failure — see roadmap Pass 48.5. Rollback guarded so it
-        # can't mask the original exception.
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        # before the failure — see roadmap Pass 48.5.
+        _rollback_quietly(conn)
         raise
     finally:
         if owned:
@@ -353,6 +356,11 @@ def backup_database(src_path, dst_path):
     backup API. Coordinates with WAL mode and concurrent writers, unlike
     `shutil.copy2` which can produce a torn file. Verifies the result with
     `PRAGMA integrity_check`, so callers never receive a corrupt backup.
+
+    updater_apply.backup_database() holds a second copy of this snapshot
+    sequence: that file must stay standard-library only (see
+    .claude/rules/updater.md), so it cannot import this one. A hardening
+    change here goes there too.
 
     The snapshot is written to a hidden `.partial` file beside `dst_path`,
     created owner-only (0o600) before a byte is written, and renamed into
@@ -428,6 +436,10 @@ def backup_database(src_path, dst_path):
 def get_db_with_context():
     """
     Get a database connection as a context manager.
+
+    Despite the name this has nothing to do with a Flask app context: it opens
+    a new connection with get_db() on entry, commits on a clean exit, rolls
+    back on an error, and closes either way.
     
     Use this when you need to perform multiple operations in a single
     transaction or need more control over the connection lifecycle.

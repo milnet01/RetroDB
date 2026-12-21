@@ -411,7 +411,11 @@ def install_dependencies(plan, log):
 def backup_database(plan, log):
     """Copy the database once the old RetroDB has stopped, so the copy holds
     everything it saved while its jobs drained (PASS-59-174). Written
-    owner-only and renamed into place only once complete."""
+    owner-only and renamed into place only once complete.
+
+    A second copy of services.database.backup_database(): this file stays
+    standard-library only (.claude/rules/updater.md), so it cannot import it.
+    A hardening change to either goes in both."""
     import sqlite3
     import tempfile
     backup, db = plan.get('db_backup'), plan.get('db_path')
