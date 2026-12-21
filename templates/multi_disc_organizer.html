@@ -152,6 +152,9 @@
         <button type="button" class="btn btn-success" data-on-click="organizeAllMultiDisc" id="organizeAllBtn" disabled>
             <span class="btn-icon">📁</span> {{ _('Organize All') }}
         </button>
+        <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleOrganizePause" disabled>
+            <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
+        </button>
     </div>
 
     <div id="multidisc-progress" style="display: none; margin-bottom: 1rem;">
@@ -207,6 +210,7 @@
 <script src="{{ url_for('static', filename='js/rom-tools.js') }}?v={{ config.APP_VERSION }}"></script>
 <script nonce="{{ csp_nonce }}">
 let multiDiscGames = [];
+let organizePaused = false;  // PASS-59-778 — Organize All waits between games while true
 const MDO_TEXT = {
     scanning: {{ _('Scanning...')|tojson }},
     scanningLoose: {{ _('Scanning for loose disc files...')|tojson }},
@@ -342,6 +346,12 @@ async function organizeMultiDisc(index) {
         });
 }
 
+// Organize All is a run of one request per game, so Pause holds the next
+// game back; the one already sent finishes.
+function toggleOrganizePause() {
+    organizePaused = PauseButton.toggle();
+}
+
 // Organize all games
 async function organizeAllMultiDisc() {
     if (multiDiscGames.length === 0) return;
@@ -352,8 +362,10 @@ async function organizeAllMultiDisc() {
             let success = 0;
             let failed = 0;
             const failedGames = [];
+            document.getElementById('pauseBtn').disabled = false;
 
             for (const game of [...multiDiscGames]) {
+                while (organizePaused) await new Promise(resolve => setTimeout(resolve, 200));
                 try {
                     const response = await fetch('/api/reports/organize-multidisc', {
                         method: 'POST',
@@ -375,6 +387,9 @@ async function organizeAllMultiDisc() {
                 }
             }
             
+            document.getElementById('pauseBtn').disabled = true;
+            organizePaused = false;
+            PauseButton.set(false);
             showModal('✅ ' + {{ _('Complete')|tojson }}, failed > 0
                 ? t({{ _('Games organized: {count}. Failed: {failed}')|tojson }}, {count: success, failed: failed})
                 : t({{ _('Games organized: {count}')|tojson }}, {count: success}));
@@ -385,5 +400,6 @@ async function organizeAllMultiDisc() {
             renderMultiDiscTable(multiDiscGames);
         });
 }
+PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 </script>
 {% endblock %}

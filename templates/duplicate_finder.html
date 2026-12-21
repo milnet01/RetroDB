@@ -204,6 +204,9 @@
             <button type="button" class="btn btn-primary" id="scanBtn" data-on-click="startScan">
                 <span class="btn-icon">🔍</span> {{ _('Start Scan') }}
             </button>
+            <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
+                <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
+            </button>
         </div>
     </div>
 
@@ -422,6 +425,7 @@ function restoreScan() {
         fillScanForm(lastScan);
     }
     document.getElementById('scanBtn').disabled = true;
+    document.getElementById('pauseBtn').disabled = false;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
@@ -438,6 +442,7 @@ async function runScan(scan) {
     SessionState.clear();
     scanTaskId = null;
     document.getElementById('scanBtn').disabled = true;
+    document.getElementById('pauseBtn').disabled = false;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
@@ -644,11 +649,14 @@ async function deleteUnselected() {
 }
 
 function resetUI() {
+    document.getElementById('pauseBtn').disabled = true;
+    PauseButton.set(false);
     document.getElementById('scanBtn').disabled = false;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Start Scan')|tojson }});
 }
 
 
+PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 // After core.bundle.js (deferred), which defines safeParseJSON and API.
 document.addEventListener('DOMContentLoaded', restoreScan);
 </script>

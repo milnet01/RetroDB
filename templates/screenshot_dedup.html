@@ -269,6 +269,9 @@
                 <button type="button" class="btn btn-primary" id="scanBtn" data-on-click="startScan">
                     <span class="btn-icon" data-themed-icon="running"></span> {{ _('Start Scan') }}
                 </button>
+                <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" style="display: none;">
+                    <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
+                </button>
                 <button type="button" class="btn btn-danger" id="cancelBtn" data-on-click="cancelScan" style="display: none;">
                     {{ _('Cancel') }}
                 </button>
@@ -425,6 +428,7 @@ function showScanningUI() {
     document.getElementById('scanBtn').disabled = true;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">' + getThemedIcon('loading') + '</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('cancelBtn').style.display = '';
+    document.getElementById('pauseBtn').style.display = '';
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('logContainer').style.display = 'block';
 }
@@ -495,6 +499,8 @@ function resetUI() {
     // Scanning state does.
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">' + getThemedIcon('running') + '</span> ' + escapeHtml({{ _('Start Scan')|tojson }});
     document.getElementById('cancelBtn').style.display = 'none';
+    document.getElementById('pauseBtn').style.display = 'none';
+    PauseButton.set(false);
     currentTaskId = null;
 }
 
@@ -660,6 +666,7 @@ async function deleteUnselected() {
     );
 }
 
+PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 // After core.bundle.js (deferred), which defines safeParseJSON and API.
 document.addEventListener('DOMContentLoaded', restoreScan);
 </script>

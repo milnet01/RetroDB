@@ -121,6 +121,9 @@
     <div class="card-body">
     <div class="btn-group">
         <button type="button" class="btn btn-primary" id="verifyBtn" data-on-click="startVerification" disabled>🔬 {{ _('Start Verification') }}</button>
+        <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
+            <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
+        </button>
         <button type="button" class="btn btn-danger" id="cancelBtn" data-on-click="cancelVerification" disabled>❌ {{ _('Cancel') }}</button>
     </div>
 
@@ -312,6 +315,7 @@ function restoreTask() {
     renderFileList();
     document.getElementById('verifyBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
+    document.getElementById('pauseBtn').disabled = false;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('verifyLog').style.display = 'block';
     TaskPoller.start(state.taskId, taskCallbacks, 500);
@@ -331,6 +335,7 @@ async function startVerification() {
     
     document.getElementById('verifyBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
+    document.getElementById('pauseBtn').disabled = false;
     SessionState.clear();
     verifyTaskId = null;
     document.getElementById('progressSection').style.display = 'block';
@@ -371,8 +376,11 @@ async function cancelVerification() {
 function resetUI() {
     document.getElementById('verifyBtn').disabled = false;
     document.getElementById('cancelBtn').disabled = true;
+    document.getElementById('pauseBtn').disabled = true;
+    PauseButton.set(false);
 }
 
+PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 // After core.bundle.js (deferred), which defines safeParseJSON and API.
 document.addEventListener('DOMContentLoaded', restoreTask);
 </script>

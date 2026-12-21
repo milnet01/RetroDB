@@ -153,6 +153,9 @@
 
     <div class="btn-group">
         <button type="button" class="btn btn-primary" id="convertBtn" data-on-click="startConversion" disabled>🔄 {{ _('Start Conversion') }}</button>
+        <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
+            <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
+        </button>
         <button type="button" class="btn btn-danger" id="cancelBtn" data-on-click="cancelConversion" disabled>❌ {{ _('Cancel') }}</button>
     </div>
 
@@ -377,6 +380,7 @@ function restoreTask() {
     }
     document.getElementById('convertBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
+    document.getElementById('pauseBtn').disabled = false;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('conversionLog').style.display = 'block';
     TaskPoller.start(state.taskId, taskCallbacks, 500);
@@ -396,6 +400,7 @@ async function startConversion() {
     
     document.getElementById('convertBtn').disabled = true;
     document.getElementById('cancelBtn').disabled = false;
+    document.getElementById('pauseBtn').disabled = false;
     SessionState.clear();
     convertTaskId = null;
     document.getElementById('progressSection').style.display = 'block';
@@ -435,8 +440,11 @@ async function cancelConversion() {
 function resetUI() {
     document.getElementById('convertBtn').disabled = foundFiles.length === 0;
     document.getElementById('cancelBtn').disabled = true;
+    document.getElementById('pauseBtn').disabled = true;
+    PauseButton.set(false);
 }
 
+PauseButton.init({ button: 'pauseBtn', icon: 'pauseIcon', text: 'pauseText' });
 // After core.bundle.js (deferred), which defines safeParseJSON and API.
 document.addEventListener('DOMContentLoaded', restoreTask);
 </script>

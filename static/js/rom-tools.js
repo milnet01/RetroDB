@@ -109,6 +109,7 @@ const TaskPoller = {
         // that comes back to a paused task must Resume it, not pause again.
         if (task.status === 'paused') this.isPaused = true;
         else if (task.status === 'running') this.isPaused = false;
+        PauseButton.set(this.isPaused);  // a page with a pause button shows it
         if (Array.isArray(task.logs)) {
             this.logs = this.logs.concat(task.logs);
             task.logs = this.logs;  // pages read the whole log, as before
@@ -508,6 +509,14 @@ const PauseButton = {
     }
 };
 
+/**
+ * PASS-59-778 — the Pause / Resume button of the pages that run one server
+ * task: asks the server, then shows the state it now has.
+ */
+async function toggleTaskPause() {
+    PauseButton.set(await TaskPoller.togglePause());
+}
+
 // =============================================================================
 // ROM FOLDER PATHS
 // =============================================================================
@@ -541,6 +550,7 @@ window.SessionState = SessionState;
 window.BatchOperations = BatchOperations;
 window.ResultsTable = ResultsTable;
 window.PauseButton = PauseButton;
+window.toggleTaskPause = toggleTaskPause;
 window.updateToggleLabel = updateToggleLabel;
 window.toggleAll = toggleAll;
 window.formatFileSize = formatFileSize;
