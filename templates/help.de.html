@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Spielzeiten</a>
     <a href="#trophies" class="help-nav-item">Trophäen</a>
     <a href="#collector-trophies" class="help-nav-item">Sammler-Trophäen</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -882,7 +882,7 @@
             <li>Altersfreigabebild (aus Ihrem bevorzugten System, mit übergreifender Zuordnung als Rückfall)</li>
             <li>Screenshot-Galerie mit Tastaturnavigation (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Trailer-Video (falls verfügbar)</li>
-            <li>HLTB-Spielzeitschätzungen (Hauptstory, Haupt + Extras, Komplettierung)</li>
+            <li>Spielzeitschätzungen (Hauptstory, Haupt + Extras, Komplettierung)</li>
             <li>RetroAchievements-Status und -Fortschritt</li>
             <li>Ähnliche Spiele (anklickbare Links)</li>
             <li>Details zur Controller-Unterstützung</li>
@@ -923,7 +923,7 @@
             <li><strong>Scrapen</strong> &mdash; Ruft Metadaten aus Scraper-Quellen ab (<kbd>s</kbd>)</li>
             <li><strong>AI-Auffüllen</strong> &mdash; Füllt fehlende Felder mit KI aus (erfordert einen KI-API-Schlüssel)</li>
             <li><strong>Auf RA prüfen</strong> &mdash; Sucht nach einem RetroAchievements-Achievement-Set</li>
-            <li><strong>HLTB-Suche</strong> &mdash; Findet Spielzeitschätzungen von HowLongToBeat</li>
+            <li><strong>Spielzeiten nachschlagen</strong> &mdash; Findet Spielzeitschätzungen von IGDB oder RAWG</li>
         </ul>
 
         <h3>Abschlussstatus</h3>
@@ -1242,25 +1242,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Spielzeiten</h2>
     <div class="card-body">
         <h3>Verwendung</h3>
         <ol>
-            <li>Öffnen Sie die Seite eines Spiels und suchen Sie <strong>How Long to Beat</strong>, oder öffnen Sie sein <strong>Bearbeiten</strong>-Fenster</li>
-            <li>Das Suchfeld enthält den Titel des Spiels. Ändern Sie ihn, wenn HowLongToBeat das Spiel unter einem anderen Namen kennt</li>
-            <li>Klicken Sie auf <strong>„HLTB nachschlagen“</strong></li>
+            <li>Öffnen Sie die Seite eines Spiels und suchen Sie <strong>Spielzeit</strong>, oder öffnen Sie sein <strong>Bearbeiten</strong>-Fenster</li>
+            <li>Das Suchfeld enthält den Titel des Spiels. Ändern Sie ihn, wenn IGDB oder RAWG das Spiel unter einem anderen Namen kennen</li>
+            <li>Klicken Sie auf <strong>„Spielzeit nachschlagen“</strong>. RetroDB fragt zuerst IGDB und RAWG nur, wenn IGDB keine Zeit hat</li>
             <li>Prüfen Sie den einen angezeigten Treffer mit seiner Plattform und wie genau er passt, und klicken Sie dann auf <strong>Speichern</strong>. <strong>Abbrechen</strong> übernimmt nichts</li>
         </ol>
         <p>Enthält das Feld noch den eigenen Titel des Spiels, versucht die Suche auch die anderen bekannten Titel des Spiels. Selbst eingegebener Text wird so gesucht, wie er eingegeben wurde.</p>
+
+        <h3>Zeiten selbst eintragen</h3>
+        <p>Beide Bearbeiten-Fenster haben Felder für <strong>Hauptstory</strong>, <strong>Haupt + Extras</strong> und <strong>Komplettierung</strong>, in Stunden (Dezimalzahlen erlaubt, 0 bis 10000). Speichern Sie mit einem geänderten Feld, um Ihre eigenen Zeiten zu behalten; leeren Sie alle drei, um sie zu löschen. Eine selbst eingetragene Zeit wird nie von der Massensuche ersetzt.</p>
 
         <h3>Zeitkategorien</h3>
         <ul>
             <li><strong>Hauptstory</strong> &mdash; Kernabschlusszeit</li>
             <li><strong>Haupt + Extras</strong> &mdash; Mit Nebeninhalten</li>
             <li><strong>Komplettierung</strong> &mdash; 100 % von allem</li>
+            <li><strong>Durchschnitt</strong> &mdash; Der einzelne Wert von RAWG, ein Durchschnitt über dessen Nutzer und keine Story-Zeit</li>
         </ul>
+        <p>Jede Zeit zeigt, woher sie stammt: IGDB (mit der Zahl der Berichte, auf denen sie beruht), RAWG (mit einem Link zu RAWG), von Hand eingetragen oder HowLongToBeat für eine Zeit, die gespeichert wurde, bevor RetroDB aufhörte, dort anzufragen. HowLongToBeat sperrt jetzt Programme, daher fragt RetroDB dort nicht an.</p>
 
-        <h3>Wo HLTB-Daten erscheinen</h3>
+        <h3>Wo Spielzeiten erscheinen</h3>
         <ul>
             <li><strong>Spieldetail-Dialog</strong> &mdash; Spielzeitschätzungen werden in den Spielinfos angezeigt</li>
             <li><strong>Vollständige Spieldetailseite</strong> &mdash; Dieselben Spielzeitinfos</li>
@@ -1269,7 +1274,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Tipp:</strong> HLTB-Daten werden auch unter Analyse auf der Registerkarte Spielzeit angezeigt und liefern Ihnen Schätzungen für Ihre gesamte Sammlung.
+            <strong>Tipp:</strong> Spielzeiten werden auch unter Analyse auf der Registerkarte Spielzeit angezeigt und liefern Ihnen Schätzungen für Ihre gesamte Sammlung.
         </div>
     </div>
 </section>
@@ -1412,12 +1417,12 @@
                 <tr><td><strong>Diagramme</strong></td><td>Spiele nach Plattform/Hersteller, nach Genre, Zeitleiste Jahr für Jahr</td></tr>
                 <tr><td><strong>Entwickler</strong></td><td>Balkendiagramme der Top-15-Entwickler und -Publisher</td></tr>
                 <tr><td><strong>Gameplay</strong></td><td>Genre-Aufschlüsselung, Analyse der Spielmodi, Verteilung der Spielstruktur</td></tr>
-                <tr><td><strong>Spielzeit</strong></td><td>Analyse der HLTB-Spielzeitdaten über Ihre Sammlung hinweg &mdash; geschätzte Gesamtspielzeit, Durchschnittswerte, Verteilung</td></tr>
+                <tr><td><strong>Spielzeit</strong></td><td>Analyse der Spielzeitdaten über Ihre Sammlung hinweg &mdash; geschätzte Gesamtspielzeit, Durchschnittswerte, Verteilung</td></tr>
                 <tr><td><strong>Bewertungspunkte</strong></td><td>Verteilungen und Durchschnittswerte der Kritiker- und Nutzerbewertungen</td></tr>
                 <tr><td><strong>Verkäufe</strong></td><td>Meistverkaufte Spiele sowie Spiele, die auf mehreren Plattformen verkauft wurden und nur eine Gesamtzahl haben. Die Verkaufszahlen stammen von der KI.</td></tr>
                 <tr><td><strong>Altersfreigaben</strong></td><td>Verteilung der Altersfreigaben über alle Bewertungssysteme</td></tr>
                 <tr><td><strong>Achievements</strong></td><td>RetroAchievements-Abdeckung und -Abschluss nach System</td></tr>
-                <tr><td><strong>Datenqualität</strong></td><td>Radardiagramm zur Metadatenvollständigkeit (Beschreibung, Boxart, Genre, Entwickler, Publisher, Veröffentlichungsdatum, Screenshots, Fanart, Video, Handbuch, HLTB, Bewertungen, Modi, Region)</td></tr>
+                <tr><td><strong>Datenqualität</strong></td><td>Radardiagramm zur Metadatenvollständigkeit (Beschreibung, Boxart, Genre, Entwickler, Publisher, Veröffentlichungsdatum, Screenshots, Fanart, Video, Handbuch, Spielzeit, Bewertungen, Modi, Region)</td></tr>
                 <tr><td><strong>Wachstum</strong></td><td>Zeitleiste des Sammlungswachstums, die zeigt, wann Spiele im Laufe der Zeit hinzugefügt wurden</td></tr>
                 <tr><td><strong>Speicher</strong></td><td>Aufschlüsselung des Speicherverbrauchs nach System (mit formatierten Dateigrößen)</td></tr>
                 <tr><td><strong>Bestenlisten</strong></td><td>Top-Systeme nach Spielanzahl, größte einzelne Spiele nach Dateigröße</td></tr>
@@ -1536,7 +1541,7 @@
         <p><em>Keine Abhängigkeiten erforderlich</em></p>
 
         <h3>Gespeicherte Spielzeiten prüfen</h3>
-        <p>Ältere Abfragen konnten die Spielzeit einer Fortsetzung speichern oder die eines anderen Spiels mit demselben Namen auf einem anderen System. Dieses Werkzeug schickt diese Treffer auf die HowLongToBeat-Prüfseite, und kein Spiel ändert sich, bevor Sie entscheiden. Dort behält Bestätigen eine Zeit, und Ablehnen löscht sie. Manche Treffer sind in Ordnung: HowLongToBeat führt nicht jedes System, auf dem ein Spiel erschien.</p>
+        <p>Ältere Abfragen konnten die Spielzeit einer Fortsetzung speichern oder die eines anderen Spiels mit demselben Namen auf einem anderen System. Dieses Werkzeug schickt diese Treffer auf die Seite Spielzeit-Prüfung, und kein Spiel ändert sich, bevor Sie entscheiden. Dort behält Bestätigen eine Zeit, und Ablehnen löscht sie. Manche Treffer sind in Ordnung: Eine Quelle führt nicht jedes System, auf dem ein Spiel erschien.</p>
         <p><em>Keine Abhängigkeiten erforderlich</em></p>
 
         <h3>Genres, Perspektiven und Modi bereinigen</h3>
@@ -1547,12 +1552,12 @@
         <p>RAWG hat keine Boxart. Ältere Scrapes speicherten sein Hintergrundbild, oft einen Screenshot, als Cover, und weil Scrapes nur leere Cover füllen, blockierte dieses Bild ein echtes. Dieses Werkzeug löscht diese Bilder und lässt die Cover leer. Cover aus anderen Quellen und alle Fanarts bleiben. Diese Spiele zeigen kein Cover, bis ein Scrape eines findet, starten Sie also danach ein Massen-Scraping mit <strong>Fehlende auffüllen</strong>.</p>
         <p><em>Keine Abhängigkeiten erforderlich</em></p>
 
-        <h3>Massen-HLTB-Nachschlagen</h3>
-        <p>Führen Sie für jedes Spiel ohne Spielzeitschätzung eine HowLongToBeat-Suche durch. Jeder Treffer wird nach Titel + Plattform + Veröffentlichungsjahr bewertet; Treffer mit hoher Zuversicht werden automatisch gespeichert. Alles unterhalb des Zuversichtsschwellenwerts (oder mit widersprüchlichen Plattformen) wird zur menschlichen Überprüfung beiseitegelegt.</p>
-        <p><em>Sucht jedes Spiel auf der Website von HowLongToBeat und braucht daher Internetzugang</em></p>
+        <h3>Massensuche nach Spielzeiten</h3>
+        <p>Führen Sie für jedes Spiel ohne Spielzeitschätzung eine Spielzeitsuche (IGDB, dann RAWG) durch. Jeder Treffer wird nach Titel + Plattform + Veröffentlichungsjahr bewertet; Treffer mit hoher Zuversicht werden automatisch gespeichert. Alles unterhalb des Zuversichtsschwellenwerts (oder mit widersprüchlichen Plattformen) wird zur menschlichen Überprüfung beiseitegelegt.</p>
+        <p><em>Fragt IGDB und RAWG ab und braucht daher Internetzugang und deren Schlüssel</em></p>
 
-        <h3>HLTB-Überprüfung ausstehend</h3>
-        <p>Überprüfungswarteschlange für mehrdeutige Treffer, die von der Massen-HLTB-Suche aufgedeckt wurden. Jede ausstehende Zeile zeigt das Quellspiel neben dem HLTB-Kandidaten, mit dem Grund, warum er einen Blick braucht (etwa Erschien Jahre nach diesem Spiel), der Plattform, der Treffersicherheit und der Spielzeit. Genehmigen, ablehnen oder wählen Sie pro Zeile einen anderen Treffer. Die Karte des Überprüfungswerkzeugs erscheint im ROM-Werkzeuge-Zentrum nur, wenn es mindestens einen ausstehenden Treffer gibt.</p>
+        <h3>Spielzeit-Prüfung</h3>
+        <p>Überprüfungswarteschlange für mehrdeutige Treffer, die von der Massensuche aufgedeckt wurden. Jede ausstehende Zeile zeigt das Quellspiel neben dem Kandidaten, mit dem Grund, warum er einen Blick braucht (etwa Erschien Jahre nach diesem Spiel), der Plattform, der Treffersicherheit und der Spielzeit. Genehmigen, ablehnen oder wählen Sie pro Zeile einen anderen Treffer. Die Karte des Überprüfungswerkzeugs erscheint im ROM-Werkzeuge-Zentrum nur, wenn es mindestens einen ausstehenden Treffer gibt.</p>
         <ul>
             <li><strong>Filter-Registerkarten</strong> für Treffer mit geringer Zuversicht, Alt-Titel und Plattformabweichung.</li>
             <li><strong>Genehmigen</strong> schreibt die Spielzeitschätzung; <strong>Ablehnen</strong> verwirft den Kandidaten und hält die Suchwarteschlange sauber.</li>
@@ -1978,8 +1983,8 @@
         <h4>Sammler-Trophäen werden alle als nicht erreicht angezeigt</h4>
         <p>Drücken Sie auf der Seite „Sammler-Trophäen“ <strong>Fortschritt aktualisieren</strong>. Das Öffnen der Seite zählt sie nicht.</p>
 
-        <h4>„Kein HLTB-Treffer für … gefunden“</h4>
-        <p>Geben Sie den Titel, den HowLongToBeat verwendet, in das Suchfeld ein und suchen Sie erneut. Hat HowLongToBeat gemeldet, es habe zu viele Anfragen erhalten, wartet RetroDB 15 Minuten, bevor es erneut fragt, und eine Suche findet bis dahin nichts.</p>
+        <h4>„Keine Spielzeit für … gefunden“</h4>
+        <p>Geben Sie den Titel, den IGDB oder RAWG verwenden, in das Suchfeld ein und suchen Sie erneut, oder tragen Sie die Zeiten selbst ein. Wird eine Quelle wegen zu vieler Anfragen gestoppt, sagt die Suche das, statt nichts zu finden.</p>
 
         <h3 id="ts-tools">Museum und ROM-Werkzeuge</h3>
 

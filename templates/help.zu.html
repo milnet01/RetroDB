@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Izikhathi Zokudlala</a>
     <a href="#trophies" class="help-nav-item">Amatrophy</a>
     <a href="#collector-trophies" class="help-nav-item">Amatrophy Omqoqi</a>
     <a href="#museum" class="help-nav-item">Umnyuziyamu</a>
@@ -882,7 +882,7 @@
             <li>Isithombe se-age rating (esivela ohlelweni olukhethayo, nge-cross-mapping fallback)</li>
             <li>Igalari yama-screenshot enokuzulazula ngekhibhodi (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Ividiyo ye-trailer (uma itholakala)</li>
-            <li>Izilinganiso zesikhathi sokudlala ze-HLTB (Main Story, Main + Extras, Completionist)</li>
+            <li>Izilinganiso zesikhathi sokudlala (Main Story, Main + Extras, Completionist)</li>
             <li>Isimo nenqubekelaphambili ye-RetroAchievements</li>
             <li>Amageyimu afanayo (izixhumanisi ezingachofozwa)</li>
             <li>Imininingwane yokusekelwa kwe-controller</li>
@@ -923,7 +923,7 @@
             <li><strong>Scrape</strong> &mdash; Landa i-metadata emithonjeni ye-scraper (<kbd>s</kbd>)</li>
             <li><strong>Ukugcwalisa nge-AI</strong> &mdash; Gcwalisa izinkambu ezingekho nge-AI (idinga i-AI API key)</li>
             <li><strong>Check for RA</strong> &mdash; Sesha isethi ye-achievement ye-RetroAchievements</li>
-            <li><strong>HLTB Lookup</strong> &mdash; Thola izilinganiso zesikhathi sokudlala ku-HowLongToBeat</li>
+            <li><strong>Bheka izikhathi zokudlala</strong> &mdash; Thola izilinganiso zesikhathi sokudlala ku-IGDB noma ku-RAWG</li>
         </ul>
 
         <h3>Isimo Sokuqeda</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Izikhathi Zokudlala</h2>
     <div class="card-body">
         <h3>Ukusetshenziswa</h3>
         <ol>
-            <li>Vula ikhasi lomdlalo bese uthola <strong>How Long to Beat</strong>, noma uvule iwindi lawo elithi <strong>Hlela</strong></li>
-            <li>Ibhokisi yokusesha iqukethe isihloko somdlalo. Sishintshe uma i-HowLongToBeat yazi umdlalo ngelinye igama</li>
-            <li>Chofoza <strong>"Bheka i-HLTB"</strong></li>
+            <li>Vula ikhasi lomdlalo bese uthola <strong>Isikhathi Sokudlala</strong>, noma uvule iwindi lawo elithi <strong>Hlela</strong></li>
+            <li>Ibhokisi yokusesha iqukethe isihloko somdlalo. Sishintshe uma i-IGDB noma i-RAWG ziwazi umdlalo ngelinye igama</li>
+            <li>Chofoza <strong>"Bheka isikhathi sokudlala"</strong>. I-RetroDB iqala ibuze i-IGDB, ibuze i-RAWG kuphela uma i-IGDB ingenaso isikhathi</li>
             <li>Hlola okuqondene okukodwa okuboniswayo, kanye ne-platform nokuthi kufana kangakanani, bese uchofoza <strong>Londoloza</strong>. <strong>Khansela</strong> ayigcini lutho</li>
         </ol>
         <p>Uma ibhokisi isaqukethe isihloko somdlalo uqobo, ukusesha kuzama nezinye izihloko ezaziwayo zomdlalo. Umbhalo owuthayiphe ngokwakho useshwa njengoba uthayiphiwe.</p>
+
+        <h3>Ukuthayipha Izikhathi</h3>
+        <p>Wonke amawindi okuhlela anamabhokisi e-<strong>Main Story</strong>, <strong>Main + Extras</strong> kanye ne-<strong>Completionist</strong>, ngamahora (amadesimali avunyelwe, 0 kuye ku-10000). Londoloza ibhokisi eshintshiwe ukuze ugcine izikhathi zakho; khipha zontathu ukuze uzisule. Isikhathi owusithayiphile asishintshwa ukubheka okuyisixuku.</p>
 
         <h3>Izigaba Zesikhathi</h3>
         <ul>
             <li><strong>Main Story</strong> &mdash; Isikhathi esiyisisekelo sokuqedela</li>
             <li><strong>Main + Extras</strong> &mdash; Kanye nokuqukethwe okuseceleni</li>
             <li><strong>Completionist</strong> &mdash; 100% konke</li>
+            <li><strong>Average</strong> &mdash; Inombolo eyodwa ye-RAWG, isilinganiso phakathi kwabasebenzisi bayo, hhayi isikhathi sendaba</li>
         </ul>
+        <p>Isikhathi ngasinye sibonisa lapho sivela khona: i-IGDB (kanye nenani lemibiko esisekelwe kuyo), i-RAWG (kanye nesixhumanisi esiya ku-RAWG), sithayiphwe ngesandla, noma i-HowLongToBeat ngesikhathi esalondolozwa ngaphambi kokuba i-RetroDB iyeke ukuyibuza. I-HowLongToBeat manje iyavimbela izinhlelo, ngakho i-RetroDB ayiyibuzi.</p>
 
-        <h3>Lapho Idatha ye-HLTB Ivela Khona</h3>
+        <h3>Lapho Izikhathi Zokudlala Zivela Khona</h3>
         <ul>
             <li><strong>I-modal yemininingwane yomdlalo</strong> &mdash; Izilinganiso zesikhathi sokudlala ziboniswa emininingwaneni yomdlalo</li>
             <li><strong>Ikhasi eligcwele lemininingwane yomdlalo</strong> &mdash; Umniningwane ofanayo wesikhathi sokudlala</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Ithiphu:</strong> Idatha ye-HLTB nayo iboniswa ku-Analytics ngaphansi kwethebhu ye-Playtime, ikunika izilinganiso zeqoqo lakho lonke.
+            <strong>Ithiphu:</strong> Izikhathi zokudlala nazo ziboniswa ku-Analytics ngaphansi kwethebhu ye-Playtime, ikunika izilinganiso zeqoqo lakho lonke.
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>Amashadi</strong></td><td>Imidlalo ngesikhulumisi/umkhiqizi, ngohlobo, umugqa wesikhathi unyaka nonyaka</td></tr>
                 <tr><td><strong>Abaqambi</strong></td><td>Amashadi ebha abathuthukisi nabashicileli abangama-Top 15</td></tr>
                 <tr><td><strong>Indlela yokudlala</strong></td><td>Ukuhlukaniswa ngohlobo, ukuhlaziywa kwezindlela zokudlala, ukusatshalaliswa kwesakhiwo somdlalo</td></tr>
-                <tr><td><strong>Isikhathi sokudlala</strong></td><td>Ukuhlaziywa kwedatha yesikhathi sokudlala ye-HLTB kuqoqo lakho &mdash; isikhathi sonke esilinganiselwe sokudlala, iziliganiso, ukusatshalaliswa</td></tr>
+                <tr><td><strong>Isikhathi sokudlala</strong></td><td>Ukuhlaziywa kwedatha yesikhathi sokudlala kuqoqo lakho &mdash; isikhathi sonke esilinganiselwe sokudlala, iziliganiso, ukusatshalaliswa</td></tr>
                 <tr><td><strong>Amaphuzu Wokubuyekeza</strong></td><td>Ukusatshalaliswa nezilinganiso zamaphuzu abagxeki nabasebenzisi</td></tr>
                 <tr><td><strong>Ukuthengisa</strong></td><td>Amageyimu athengiswa kakhulu, namageyimu athengiswe ezinkundleni eziningi anesamba esihlanganisiwe kuphela. Izibalo zokuthengisa zivela ku-AI.</td></tr>
                 <tr><td><strong>Izilinganiso Zeminyaka</strong></td><td>Ukusatshalaliswa kokukalwa kweminyaka kuzo zonke izinhlelo zokukala</td></tr>
                 <tr><td><strong>Izimpumelelo</strong></td><td>Ukumbozwa kwe-RetroAchievements nokuqedela ngesistimu</td></tr>
-                <tr><td><strong>Ikhwalithi Yedatha</strong></td><td>Ishadi le-radar lokuphelela kwemininingwane (incazelo, boxart, uhlobo, umthuthukisi, umshicileli, idethi yokukhishwa, screenshots, fanart, ividiyo, incwadi, HLTB, ukukalwa, izindlela, isifunda)</td></tr>
+                <tr><td><strong>Ikhwalithi Yedatha</strong></td><td>Ishadi le-radar lokuphelela kwemininingwane (incazelo, boxart, uhlobo, umthuthukisi, umshicileli, idethi yokukhishwa, screenshots, fanart, ividiyo, incwadi, isikhathi sokudlala, ukukalwa, izindlela, isifunda)</td></tr>
                 <tr><td><strong>Ukukhula</strong></td><td>Umugqa wesikhathi wokukhula kweqoqo obonisa lapho imidlalo yengezwa ngokuhamba kwesikhathi</td></tr>
                 <tr><td><strong>Isitoreji</strong></td><td>Ukuhlukaniswa kokusetshenziswa kwesitoreji ngesistimu (nosayizi wamafayela ohlelekile)</td></tr>
                 <tr><td><strong>Amabhodi Abaholayo</strong></td><td>Izinhlelo eziphezulu ngenani lemidlalo, imidlalo emikhulu kunazo zonke ngosayizi wefayela</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>Akudingeki okuncikayo kukho</em></p>
 
         <h3>Hlola Izikhathi Zokudlala Ezilondoloziwe</h3>
-        <p>Ukusesha okudala kwakungagcina isikhathi sokudlala se-sequel, noma esenye igeyimu enegama elifanayo kwenye isistimu. Lokhu kuthumela lokho kufana ekhasini lokubuyekeza le-HowLongToBeat, futhi ayikho igeyimu eshintshayo uze unqume. Lapho, i-Approve igcina isikhathi kanti i-Reject iyasisula. Okunye ukufana kulungile: i-HowLongToBeat ayibali yonke isistimu igeyimu eyaphuma kuyo.</p>
+        <p>Ukusesha okudala kwakungagcina isikhathi sokudlala se-sequel, noma esenye igeyimu enegama elifanayo kwenye isistimu. Lokhu kuthumela lokho kufana ekhasini loKubuyekeza Isikhathi Sokudlala, futhi ayikho igeyimu eshintshayo uze unqume. Lapho, i-Approve igcina isikhathi kanti i-Reject iyasisula. Okunye ukufana kulungile: umthombo awubali yonke isistimu igeyimu eyaphuma kuyo.</p>
         <p><em>Akudingeki okuncikayo kukho</em></p>
 
         <h3>Hlela Izinhlobo, Amaphuzu Okubukwa Ngawo Namamodi</h3>
@@ -1548,12 +1553,12 @@
         <p>I-RAWG ayinayo i-box art. Ama-scrape amadala ayegcina isithombe sayo sangemuva, esivame ukuba yisithombe-skrini, njengekhava, futhi ngenxa yokuthi ama-scrape agcwalisa amakhava angenalutho kuphela, leso sithombe sasivimba ikhava yangempela. Leli thuluzi lisula lezo zithombe futhi lishiye amakhava engenalutho. Amakhava avela kweminye imithombo nayo yonke i-fanart kuyahlala. Leyo midlalo ayibonisi ikhava kuze kube yilapho i-scrape ithola eyodwa, ngakho sebenzisa i-bulk scrape ene-<strong>Fill Missing</strong> ngemva kwalokho.</p>
         <p><em>Akudingeki okuncikayo kukho</em></p>
 
-        <h3>Ukubheka i-HLTB Okuyisixuku</h3>
-        <p>Sebenzisa i-HowLongToBeat lookup kuwo wonke umdlalo ontula isilinganiso sesikhathi sokudlala. Okuqondene ngakunye kunikwa amaphuzu ngesihloko + isikhulumisi + unyaka wokukhishwa; okuqondene okunethemba eliphezulu kulondolozwa ngokuzenzakalelayo. Noma yikuphi okungaphansi kombandela wethemba (noma okunezikhulumisi ezingqubuzanayo) kubekelwa ukubuyekezwa ngumuntu.</p>
-        <p><em>Isesha umdlalo ngamunye kuwebhusayithi ye-HowLongToBeat, ngakho idinga uxhumano lwe-inthanethi</em></p>
+        <h3>Ukubheka Isikhathi Sokudlala Okuyisixuku</h3>
+        <p>Sebenzisa ukubheka isikhathi sokudlala (i-IGDB, bese i-RAWG) kuwo wonke umdlalo ontula isilinganiso sesikhathi sokudlala. Okuqondene ngakunye kunikwa amaphuzu ngesihloko + isikhulumisi + unyaka wokukhishwa; okuqondene okunethemba eliphezulu kulondolozwa ngokuzenzakalelayo. Noma yikuphi okungaphansi kombandela wethemba (noma okunezikhulumisi ezingqubuzanayo) kubekelwa ukubuyekezwa ngumuntu.</p>
+        <p><em>Ibuza i-IGDB kanye ne-RAWG, ngakho idinga uxhumano lwe-inthanethi namakhiye azo</em></p>
 
-        <h3>Ukubuyekeza kwe-HLTB Okulindile</h3>
-        <p>Ulayini wokubuyekeza wokuqondene okungacacile okuvezwe yi-Bulk HLTB Lookup. Umugqa ngamunye osalindile ubonisa umdlalo womthombo eceleni komdlalo we-HLTB, kanye nesizathu sokuthi udinga ukubukwa (njengokuthi Waphuma eminyakeni emva kwalo mdlalo), i-platform, ithemba lokufana kanye nesikhathi sokudlala. Vuma, yala, noma khetha okunye okuqondene ngomugqa ngamunye. Ikhadi lethuluzi lokubuyekeza livela kuphela esikhungweni Samathuluzi e-ROM uma kunokuqondene okukodwa okusalindile.</p>
+        <h3>Ukubuyekeza Isikhathi Sokudlala</h3>
+        <p>Ulayini wokubuyekeza wokuqondene okungacacile okuvezwe ukubheka okuyisixuku. Umugqa ngamunye osalindile ubonisa umdlalo womthombo eceleni komdlalo ohlongozwayo, kanye nesizathu sokuthi udinga ukubukwa (njengokuthi Waphuma eminyakeni emva kwalo mdlalo), i-platform, ithemba lokufana kanye nesikhathi sokudlala. Vuma, yala, noma khetha okunye okuqondene ngomugqa ngamunye. Ikhadi lethuluzi lokubuyekeza livela kuphela esikhungweni Samathuluzi e-ROM uma kunokuqondene okukodwa okusalindile.</p>
         <ul>
             <li><strong>Amathebhu okuhlunga</strong> okuqondene okunethemba eliphansi, isihloko esingabadala, nokungafani kwesikhulumisi.</li>
             <li><strong>Vuma</strong> kubhala isilinganiso sesikhathi sokudlala; <strong>Yala</strong> kulahla okuqondene bese kugcina ulayini we-lookup uhlanzekile.</li>
@@ -1980,8 +1985,8 @@
         <h4>Zonke Izindondo Zomqoqi zibonisa njengezingatholakalanga</h4>
         <p>Cindezela <strong>Vuselela Inqubekela Phambili</strong> ekhasini le-Izindondo Zomqoqi. Ukuvula ikhasi akuzibali.</p>
 
-        <h4>"Akukho okufanayo kwe-HLTB okutholakele kwa-&hellip;"</h4>
-        <p>Thayipha isihloko esisebenzisa i-HowLongToBeat ebhokisini lokusesha bese usesha futhi. Uma i-HowLongToBeat ithe izicelo zimaningi kakhulu, i-RetroDB ilinda imizuzu engu-15 ngaphambi kokubuza futhi, futhi ukusesha akutholi lutho kuze kube yileso sikhathi.</p>
+        <h4>"Akukho sikhathi sokudlala esitholakele kwa-&hellip;"</h4>
+        <p>Thayipha isihloko esisetshenziswa yi-IGDB noma i-RAWG ebhokisini lokusesha bese usesha futhi, noma uthayiphe izikhathi ngokwakho. Uma umthombo uvinjelwe ngenxa yezicelo eziningi kakhulu, ukusesha kuyakusho lokho kunokuthola lutho.</p>
 
         <h3 id="ts-tools">Imnyuziyamu Namathuluzi e-ROM</h3>
 

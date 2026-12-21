@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Speeltijden</a>
     <a href="#trophies" class="help-nav-item">Trofeeën</a>
     <a href="#collector-trophies" class="help-nav-item">Verzamelaarstrofeeën</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -882,7 +882,7 @@
             <li>Leeftijdsclassificatie-afbeelding (van uw voorkeurssysteem, met kruiskoppeling als terugvaloptie)</li>
             <li>Screenshotgalerij met toetsenbordnavigatie (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Trailervideo (indien beschikbaar)</li>
-            <li>HLTB-speeltijdschattingen (hoofdverhaal, hoofdverhaal + extra's, volledig voltooid)</li>
+            <li>Speeltijdschattingen (hoofdverhaal, hoofdverhaal + extra's, volledig voltooid)</li>
             <li>Status en voortgang van RetroAchievements</li>
             <li>Vergelijkbare spellen (klikbare links)</li>
             <li>Details over controllerondersteuning</li>
@@ -923,7 +923,7 @@
             <li><strong>Scrape</strong> &mdash; Haal metadata op uit scraperbronnen (<kbd>s</kbd>)</li>
             <li><strong>AI Fill</strong> &mdash; Vul ontbrekende velden in met AI (vereist een AI-API-sleutel)</li>
             <li><strong>Controleren op RA</strong> &mdash; Zoek naar een RetroAchievements-prestatieset</li>
-            <li><strong>HLTB-opzoeken</strong> &mdash; Vind speeltijdschattingen van HowLongToBeat</li>
+            <li><strong>Speeltijden opzoeken</strong> &mdash; Vind speeltijdschattingen bij IGDB of RAWG</li>
         </ul>
 
         <h3>Voltooiingsstatus</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Speeltijden</h2>
     <div class="card-body">
         <h3>Gebruik</h3>
         <ol>
-            <li>Open de pagina van een spel en zoek <strong>How Long to Beat</strong>, of open het venster <strong>Bewerken</strong></li>
-            <li>Het zoekvak bevat de titel van het spel. Pas deze aan als HowLongToBeat het spel onder een andere naam kent</li>
-            <li>Klik op <strong>"HLTB opzoeken"</strong></li>
+            <li>Open de pagina van een spel en zoek <strong>Speeltijd</strong>, of open het venster <strong>Bewerken</strong></li>
+            <li>Het zoekvak bevat de titel van het spel. Pas deze aan als IGDB of RAWG het spel onder een andere naam kennen</li>
+            <li>Klik op <strong>"Speeltijd opzoeken"</strong>. RetroDB vraagt eerst IGDB en RAWG alleen als IGDB geen tijd heeft</li>
             <li>Controleer de ene getoonde overeenkomst, met het platform en hoe goed deze overeenkomt, en klik dan op <strong>Opslaan</strong>. <strong>Annuleren</strong> bewaart niets</li>
         </ol>
         <p>Als het vak nog de eigen titel van het spel bevat, probeert de zoekopdracht ook de andere bekende titels van het spel. Tekst die u zelf hebt getypt, wordt gezocht zoals getypt.</p>
+
+        <h3>Tijden zelf invullen</h3>
+        <p>Beide Bewerken-vensters hebben vakken voor <strong>Hoofdverhaal</strong>, <strong>Hoofdgame + extra's</strong> en <strong>Volledig voltooid</strong>, in uren (decimalen toegestaan, 0 tot 10000). Sla op met een gewijzigd vak om uw eigen tijden te bewaren; maak alle drie leeg om ze te wissen. Een tijd die u zelf hebt getypt, wordt nooit vervangen door de bulkopzoeking.</p>
 
         <h3>Tijdcategorieën</h3>
         <ul>
             <li><strong>Hoofdverhaal</strong> &mdash; Tijd om het hoofdverhaal te voltooien</li>
             <li><strong>Hoofdgame + extra's</strong> &mdash; Met nevencontent</li>
             <li><strong>Volledig voltooid</strong> &mdash; 100% van alles</li>
+            <li><strong>Gemiddelde</strong> &mdash; Het ene cijfer van RAWG, een gemiddelde over zijn gebruikers en geen verhaaltijd</li>
         </ul>
+        <p>Elke tijd toont waar hij vandaan komt: IGDB (met op hoeveel meldingen hij berust), RAWG (met een link naar RAWG), met de hand ingevoerd, of HowLongToBeat voor een tijd die is opgeslagen voordat RetroDB ophield het te vragen. HowLongToBeat blokkeert nu programma's, dus RetroDB vraagt het niet meer.</p>
 
-        <h3>Waar HLTB-gegevens verschijnen</h3>
+        <h3>Waar speeltijden verschijnen</h3>
         <ul>
             <li><strong>Spel-detailvenster</strong> &mdash; Speeltijdschattingen getoond in de spelinfo</li>
             <li><strong>Volledige spel-detailpagina</strong> &mdash; Dezelfde speeltijdinfo</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Tip:</strong> HLTB-gegevens worden ook getoond in Analyse onder het tabblad Speeltijd, wat u schattingen geeft voor uw hele collectie.
+            <strong>Tip:</strong> Speeltijden worden ook getoond in Analyse onder het tabblad Speeltijd, wat u schattingen geeft voor uw hele collectie.
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>Grafieken</strong></td><td>Spellen per platform/fabrikant, per genre, tijdlijn per jaar</td></tr>
                 <tr><td><strong>Ontwikkelaars</strong></td><td>Staafdiagrammen van de top 15 ontwikkelaars en uitgevers</td></tr>
                 <tr><td><strong>Gameplay</strong></td><td>Genreverdeling, analyse van spelmodi, verdeling van spelstructuur</td></tr>
-                <tr><td><strong>Speeltijd</strong></td><td>Analyse van HLTB-speeltijdgegevens voor uw hele collectie &mdash; totale geschatte speeltijd, gemiddelden, verdeling</td></tr>
+                <tr><td><strong>Speeltijd</strong></td><td>Analyse van speeltijdgegevens voor uw hele collectie &mdash; totale geschatte speeltijd, gemiddelden, verdeling</td></tr>
                 <tr><td><strong>Reviewscores</strong></td><td>Verdelingen en gemiddelden van criticus- en gebruikersscores</td></tr>
                 <tr><td><strong>Verkoop</strong></td><td>Bestverkochte spellen, en spellen die op meerdere platforms zijn verkocht met alleen een gezamenlijk totaal. De verkoopcijfers komen van de AI.</td></tr>
                 <tr><td><strong>Leeftijdsclassificaties</strong></td><td>Verdeling van leeftijdsclassificaties over alle classificatiesystemen</td></tr>
                 <tr><td><strong>Prestaties</strong></td><td>Dekking en voltooiing van RetroAchievements per systeem</td></tr>
-                <tr><td><strong>Datakwaliteit</strong></td><td>Radardiagram van metadatavolledigheid (beschrijving, boxart, genre, ontwikkelaar, uitgever, releasedatum, screenshots, fanart, video, handleiding, HLTB, classificaties, modi, regio)</td></tr>
+                <tr><td><strong>Datakwaliteit</strong></td><td>Radardiagram van metadatavolledigheid (beschrijving, boxart, genre, ontwikkelaar, uitgever, releasedatum, screenshots, fanart, video, handleiding, speeltijd, classificaties, modi, regio)</td></tr>
                 <tr><td><strong>Groei</strong></td><td>Tijdlijn van collectiegroei die toont wanneer spellen in de loop van de tijd zijn toegevoegd</td></tr>
                 <tr><td><strong>Opslag</strong></td><td>Verdeling van opslaggebruik per systeem (met opgemaakte bestandsgroottes)</td></tr>
                 <tr><td><strong>Topranglijsten</strong></td><td>Top systemen op aantal spellen, grootste individuele spellen op bestandsgrootte</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>Geen afhankelijkheden vereist</em></p>
 
         <h3>Opgeslagen speeltijden controleren</h3>
-        <p>Oudere opzoekingen konden de speeltijd van een vervolg opslaan, of van een ander spel met dezelfde naam op een ander systeem. Dit stuurt die overeenkomsten naar de beoordelingspagina van HowLongToBeat, en er verandert geen spel totdat u beslist. Daar houdt Goedkeuren een tijd en wist Afwijzen hem. Sommige overeenkomsten kloppen wel: HowLongToBeat vermeldt niet elk systeem waarop een spel is uitgekomen.</p>
+        <p>Oudere opzoekingen konden de speeltijd van een vervolg opslaan, of van een ander spel met dezelfde naam op een ander systeem. Dit stuurt die overeenkomsten naar de pagina Speeltijdcontrole, en er verandert geen spel totdat u beslist. Daar houdt Goedkeuren een tijd en wist Afwijzen hem. Sommige overeenkomsten kloppen wel: een bron vermeldt niet elk systeem waarop een spel is uitgekomen.</p>
         <p><em>Geen afhankelijkheden vereist</em></p>
 
         <h3>Genres, perspectieven en modi opschonen</h3>
@@ -1548,12 +1553,12 @@
         <p>RAWG heeft geen boxart. Oudere scrapes sloegen de achtergrondafbeelding ervan, vaak een screenshot, op als cover, en omdat scrapes alleen lege covers aanvullen, blokkeerde die afbeelding een echte cover. Dit hulpmiddel verwijdert die afbeeldingen en laat de covers leeg. Covers uit andere bronnen en alle fanart blijven staan. Die spellen tonen geen cover totdat een scrape er een vindt, dus voer daarna bulk scrapen uit met <strong>Ontbrekende aanvullen</strong>.</p>
         <p><em>Geen afhankelijkheden vereist</em></p>
 
-        <h3>Bulk-HLTB-opzoeking</h3>
-        <p>Voer een HowLongToBeat-opzoeking uit voor elk spel zonder speeltijdschatting. Elke overeenkomst wordt beoordeeld op titel + platform + releasejaar; overeenkomsten met een hoge betrouwbaarheid worden automatisch opgeslagen. Alles onder de betrouwbaarheidsdrempel (of met tegenstrijdige platforms) wordt geparkeerd voor menselijke beoordeling.</p>
-        <p><em>Zoekt elke game op de HowLongToBeat-website op en heeft dus internettoegang nodig</em></p>
+        <h3>Bulk-speeltijdopzoeking</h3>
+        <p>Voer een speeltijdopzoeking (IGDB, daarna RAWG) uit voor elk spel zonder speeltijdschatting. Elke overeenkomst wordt beoordeeld op titel + platform + releasejaar; overeenkomsten met een hoge betrouwbaarheid worden automatisch opgeslagen. Alles onder de betrouwbaarheidsdrempel (of met tegenstrijdige platforms) wordt geparkeerd voor menselijke beoordeling.</p>
+        <p><em>Vraagt IGDB en RAWG en heeft dus internettoegang en hun sleutels nodig</em></p>
 
-        <h3>HLTB in afwachting van controle</h3>
-        <p>Beoordelingswachtrij voor dubbelzinnige overeenkomsten die door Bulk-HLTB-opzoeking naar boven zijn gehaald. Elke wachtende rij toont het bronspel naast de HLTB-kandidaat, met de reden waarom het bekeken moet worden (zoals Verscheen jaren na deze game), het platform, de betrouwbaarheid van de overeenkomst en de speeltijd. Keur per rij goed, wijs af, of kies een andere overeenkomst. De beoordelingskaart verschijnt alleen in het ROM-tools-overzicht wanneer er minstens één wachtende overeenkomst is.</p>
+        <h3>Speeltijdcontrole</h3>
+        <p>Beoordelingswachtrij voor dubbelzinnige overeenkomsten die door de bulkopzoeking naar boven zijn gehaald. Elke wachtende rij toont het bronspel naast de kandidaat, met de reden waarom het bekeken moet worden (zoals Verscheen jaren na deze game), het platform, de betrouwbaarheid van de overeenkomst en de speeltijd. Keur per rij goed, wijs af, of kies een andere overeenkomst. De beoordelingskaart verschijnt alleen in het ROM-tools-overzicht wanneer er minstens één wachtende overeenkomst is.</p>
         <ul>
             <li><strong>Filtertabbladen</strong> voor overeenkomsten met lage betrouwbaarheid, alternatieve titel en platformafwijking.</li>
             <li><strong>Goedkeuren</strong> schrijft de speeltijdschatting weg; <strong>Afwijzen</strong> laat de kandidaat vallen en houdt de opzoekwachtrij schoon.</li>
@@ -1980,8 +1985,8 @@
         <h4>Verzamelaarstrofeeën staan allemaal als niet behaald</h4>
         <p>Druk op de pagina Verzamelaarstrofeeën op <strong>Voortgang vernieuwen</strong>. Het openen van de pagina telt ze niet mee.</p>
 
-        <h4>'Geen HLTB-overeenkomst gevonden voor &hellip;'</h4>
-        <p>Typ de titel die HowLongToBeat gebruikt in het zoekvak en zoek opnieuw. Als HowLongToBeat meldde dat er te veel verzoeken waren, wacht RetroDB 15 minuten voordat het weer vraagt, en een opzoeking vindt tot dan niets.</p>
+        <h4>'Geen speeltijd gevonden voor &hellip;'</h4>
+        <p>Typ de titel die IGDB of RAWG gebruikt in het zoekvak en zoek opnieuw, of typ de tijden zelf in. Als een bron is gestopt wegens te veel verzoeken, meldt een opzoeking dat in plaats van niets te vinden.</p>
 
         <h3 id="ts-tools">Museum en ROM-tools</h3>
 

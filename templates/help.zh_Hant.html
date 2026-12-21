@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">遊玩時長</a>
     <a href="#trophies" class="help-nav-item">獎盃</a>
     <a href="#collector-trophies" class="help-nav-item">收藏家獎盃</a>
     <a href="#museum" class="help-nav-item">博物館</a>
@@ -882,7 +882,7 @@
             <li>年齡分級圖片（來自你偏好的系統，帶交叉映射回退）</li>
             <li>帶鍵盤導航的螢幕截圖畫廊（<kbd>&larr;</kbd> <kbd>&rarr;</kbd>）</li>
             <li>預告影片（若有）</li>
-            <li>HLTB 遊玩時長估算（主線、主線 + 額外內容、完美通關）</li>
+            <li>遊玩時長估算（主線、主線 + 額外內容、完美通關）</li>
             <li>RetroAchievements 狀態和進度</li>
             <li>相似遊戲（可點擊的連結）</li>
             <li>手把支援詳情</li>
@@ -923,7 +923,7 @@
             <li><strong>抓取</strong> &mdash; 從抓取來源獲取中繼資料（<kbd>s</kbd>）</li>
             <li><strong>AI 填充</strong> &mdash; 用 AI 填充缺失的欄位（需要 AI API 金鑰）</li>
             <li><strong>檢查 RA</strong> &mdash; 搜尋 RetroAchievements 成就集</li>
-            <li><strong>HLTB 查詢</strong> &mdash; 從 HowLongToBeat 查找遊玩時長估算</li>
+            <li><strong>查詢遊玩時長</strong> &mdash; 從 IGDB 或 RAWG 查找遊玩時長估算</li>
         </ul>
 
         <h3>完成狀態</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">通關時長</h2>
+    <h2 class="card-title">遊玩時長</h2>
     <div class="card-body">
         <h3>用法</h3>
         <ol>
-            <li>打開遊戲頁面並找到<strong>通關時長</strong>，或打開其<strong>編輯</strong>視窗</li>
-            <li>搜尋框中已填入遊戲標題。如果 HowLongToBeat 以另一個名稱收錄該遊戲，請修改它</li>
-            <li>點擊<strong>「查詢 HLTB」</strong></li>
+            <li>打開遊戲頁面並找到<strong>遊玩時長</strong>，或打開其<strong>編輯</strong>視窗</li>
+            <li>搜尋框中已填入遊戲標題。如果 IGDB 或 RAWG 以另一個名稱收錄該遊戲，請修改它</li>
+            <li>點擊<strong>「查詢遊玩時長」</strong>。RetroDB 先詢問 IGDB，僅當 IGDB 沒有時長時才詢問 RAWG</li>
             <li>檢查顯示的唯一匹配項及其平台和相似程度，然後點擊<strong>儲存</strong>。<strong>取消</strong>則不儲存任何內容</li>
         </ol>
         <p>如果搜尋框中仍是遊戲本身的標題，搜尋還會嘗試該遊戲的其他已知標題。你自己輸入的文字會按原樣搜尋。</p>
+
+        <h3>手動輸入時長</h3>
+        <p>兩個編輯視窗都有<strong>主線劇情</strong>、<strong>主線 + 額外內容</strong>和<strong>全成就達成者</strong>三個輸入框，單位為小時（可填小數，範圍 0 到 10000）。修改任一輸入框後儲存即可保留你自己輸入的時長；清空三個輸入框則清除時長。你手動輸入的時長不會被批次查詢取代。</p>
 
         <h3>時長類別</h3>
         <ul>
             <li><strong>主線劇情</strong> &mdash; 核心通關時長</li>
             <li><strong>主線 + 額外內容</strong> &mdash; 包含支線內容</li>
             <li><strong>全成就達成者</strong> &mdash; 100% 完成所有內容</li>
+            <li><strong>平均值</strong> &mdash; RAWG 給出的單一數字，是其使用者的平均值，而不是主線時長</li>
         </ul>
+        <p>每個時長都會標明來源：IGDB（並註明其所依據的報告數量）、RAWG（附 RAWG 連結）、手動輸入，或 HowLongToBeat（用於 RetroDB 停止向其查詢之前儲存的時長）。HowLongToBeat 現在會封鎖程式，因此 RetroDB 不再向其查詢。</p>
 
-        <h3>HLTB 資料顯示位置</h3>
+        <h3>遊玩時長顯示位置</h3>
         <ul>
             <li><strong>遊戲詳情彈窗</strong> &mdash; 遊戲資訊中顯示遊玩時長估算</li>
             <li><strong>完整遊戲詳情頁面</strong> &mdash; 相同的遊玩時長資訊</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>提示：</strong>HLTB 資料也會顯示在分析的遊玩時長標籤頁下，為你的整個合集提供估算。
+            <strong>提示：</strong>遊玩時長也會顯示在分析的遊玩時長標籤頁下，為你的整個合集提供估算。
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>圖表</strong></td><td>按平台/製造商、按類型、逐年時間軸統計遊戲</td></tr>
                 <tr><td><strong>開發商</strong></td><td>前 15 名開發商和發行商的條形圖</td></tr>
                 <tr><td><strong>玩法</strong></td><td>類型細分、遊戲模式分析、遊戲結構分布</td></tr>
-                <tr><td><strong>遊玩時長</strong></td><td>整個合集的 HLTB 遊玩時長資料分析 &mdash; 總估算遊玩時長、平均值、分布</td></tr>
+                <tr><td><strong>遊玩時長</strong></td><td>整個合集的遊玩時長資料分析 &mdash; 總估算遊玩時長、平均值、分布</td></tr>
                 <tr><td><strong>評測分數</strong></td><td>媒體和使用者評分的分布與平均值</td></tr>
                 <tr><td><strong>銷售</strong></td><td>暢銷遊戲，以及在多個平台發售、只有合計銷量的遊戲。銷售數字由 AI 提供。</td></tr>
                 <tr><td><strong>年齡分級</strong></td><td>全部分級系統的年齡分級分布</td></tr>
                 <tr><td><strong>成就</strong></td><td>按系統統計的 RetroAchievements 覆蓋率和完成度</td></tr>
-                <tr><td><strong>資料品質</strong></td><td>中繼資料完整度雷達圖（簡介、封面、類型、開發商、發行商、發行日期、螢幕截圖、同人圖、影片、說明書、HLTB、分級、模式、地區）</td></tr>
+                <tr><td><strong>資料品質</strong></td><td>中繼資料完整度雷達圖（簡介、封面、類型、開發商、發行商、發行日期、螢幕截圖、同人圖、影片、說明書、遊玩時長、分級、模式、地區）</td></tr>
                 <tr><td><strong>增長</strong></td><td>合集增長時間軸，顯示遊戲隨時間的加入情況</td></tr>
                 <tr><td><strong>儲存空間</strong></td><td>按系統統計的儲存用量細分（附格式化的檔案大小）</td></tr>
                 <tr><td><strong>排行榜</strong></td><td>按遊戲數量排名的頂級系統、按檔案大小排名的最大單款遊戲</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>無需相依項</em></p>
 
         <h3>檢查已儲存的遊玩時間</h3>
-        <p>舊版查詢可能儲存了續作的遊玩時間，或另一個系統上同名遊戲的遊玩時間。此工具會把這些比對結果送到 HowLongToBeat 審核頁面，在你做出決定之前，不會更改任何遊戲。在那裡，批准會保留時間，拒絕會清除它。有些比對結果是正確的：HowLongToBeat 並未列出遊戲發行過的每個系統。</p>
+        <p>舊版查詢可能儲存了續作的遊玩時間，或另一個系統上同名遊戲的遊玩時間。此工具會把這些比對結果送到遊玩時長審核頁面，在你做出決定之前，不會更改任何遊戲。在那裡，批准會保留時間，拒絕會清除它。有些比對結果是正確的：資料來源並未列出遊戲發行過的每個系統。</p>
         <p><em>無需相依項</em></p>
 
         <h3>整理類型、視角與模式</h3>
@@ -1548,12 +1553,12 @@
         <p>RAWG 沒有包裝盒封面。舊版抓取會把它的背景圖片（通常是螢幕截圖）儲存為封面，而抓取只填充空封面，所以這張圖片擋住了真正的封面。此工具會刪除這些圖片並讓封面留空。來自其他來源的封面和所有同人圖都會保留。在抓取找到封面之前，這些遊戲不會顯示封面，因此之後請使用<strong>填充缺失項</strong>執行一次批次抓取。</p>
         <p><em>無需相依項</em></p>
 
-        <h3>批次 HLTB 查詢</h3>
-        <p>為每個缺少遊玩時長估算的遊戲執行 HowLongToBeat 查詢。每次匹配都按標題 + 平台 + 發行年份評分；高置信度的匹配會自動儲存。低於置信度閾值（或平台存在衝突）的結果會被擱置，等待人工審核。</p>
-        <p><em>在 HowLongToBeat 網站上查詢每個遊戲，因此需要連上網路</em></p>
+        <h3>批次遊玩時長查詢</h3>
+        <p>為每個缺少遊玩時長估算的遊戲執行遊玩時長查詢（先 IGDB，後 RAWG）。每次匹配都按標題 + 平台 + 發行年份評分；高置信度的匹配會自動儲存。低於置信度閾值（或平台存在衝突）的結果會被擱置，等待人工審核。</p>
+        <p><em>向 IGDB 和 RAWG 查詢，因此需要連上網路並設定它們的金鑰</em></p>
 
-        <h3>HLTB 待審核</h3>
-        <p>用於審核批次 HLTB 查詢產生的模糊匹配的隊列。每一行待處理項都會顯示源遊戲及其對應的 HLTB 候選項，並說明為什麼需要看一眼（例如「比這款遊戲晚了數年才推出」）、平台、匹配置信度和遊玩時間。可逐行批准、拒絕或選擇其他匹配。僅當至少存在一個待處理匹配時，該審核工具卡片才會出現在 ROM 工具中心。</p>
+        <h3>遊玩時長審核</h3>
+        <p>用於審核批次查詢產生的模糊匹配的隊列。每一行待處理項都會顯示源遊戲及其對應的候選項，並說明為什麼需要看一眼（例如「比這款遊戲晚了數年才推出」）、平台、匹配置信度和遊玩時間。可逐行批准、拒絕或選擇其他匹配。僅當至少存在一個待處理匹配時，該審核工具卡片才會出現在 ROM 工具中心。</p>
         <ul>
             <li>針對低置信度、備用標題和平台不匹配等匹配的 <strong>篩選標籤頁</strong>。</li>
             <li><strong>批准</strong> 會寫入遊玩時長估算；<strong>拒絕</strong> 會丟棄該候選項並保持查詢隊列整潔。</li>
@@ -1980,8 +1985,8 @@
         <h4>收藏家獎盃全部顯示為未獲得</h4>
         <p>在「收藏家獎盃」頁面按下<strong>重新整理進度</strong>。開啟頁面本身不會進行統計。</p>
 
-        <h4>「未找到 &hellip; 的 HLTB 匹配結果」</h4>
-        <p>在搜尋框中輸入 HowLongToBeat 使用的標題，再查詢一次。如果 HowLongToBeat 提示請求過多，RetroDB 會等 15 分鐘再詢問，在此之前查詢不會找到任何結果。</p>
+        <h4>「未找到 &hellip; 的遊玩時長」</h4>
+        <p>在搜尋框中輸入 IGDB 或 RAWG 使用的標題，再查詢一次，或者自己輸入時長。如果某個來源因請求過多而被暫停，查詢會明確告知，而不是什麼都找不到。</p>
 
         <h3 id="ts-tools">博物館與 ROM 工具</h3>
 

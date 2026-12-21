@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Waktu Bermain</a>
     <a href="#trophies" class="help-nav-item">Trofi</a>
     <a href="#collector-trophies" class="help-nav-item">Trofi Kolektor</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -882,7 +882,7 @@
             <li>Gambar rating usia (dari sistem pilihan Anda, dengan fallback pemetaan silang)</li>
             <li>Galeri screenshot dengan navigasi keyboard (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Video trailer (jika tersedia)</li>
-            <li>Estimasi waktu bermain HLTB (Main Story, Main + Extras, Completionist)</li>
+            <li>Estimasi waktu bermain (Main Story, Main + Extras, Completionist)</li>
             <li>Status dan progres RetroAchievements</li>
             <li>Game serupa (tautan yang bisa diklik)</li>
             <li>Detail dukungan kontroler</li>
@@ -923,7 +923,7 @@
             <li><strong>Scrape</strong> &mdash; Ambil metadata dari sumber scraper (<kbd>s</kbd>)</li>
             <li><strong>AI Fill</strong> &mdash; Isi kolom yang hilang dengan AI (memerlukan kunci API AI)</li>
             <li><strong>Check for RA</strong> &mdash; Cari set achievement RetroAchievements</li>
-            <li><strong>HLTB Lookup</strong> &mdash; Temukan estimasi waktu bermain dari HowLongToBeat</li>
+            <li><strong>Cari Waktu Bermain</strong> &mdash; Temukan estimasi waktu bermain dari IGDB atau RAWG</li>
         </ul>
 
         <h3>Status Penyelesaian</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Waktu Bermain</h2>
     <div class="card-body">
         <h3>Penggunaan</h3>
         <ol>
-            <li>Buka halaman game dan cari <strong>How Long to Beat</strong>, atau buka jendela <strong>Edit</strong>-nya</li>
-            <li>Kotak pencarian berisi judul game. Ubah jika HowLongToBeat mengenal game tersebut dengan nama lain</li>
-            <li>Klik <strong>"Cari HLTB"</strong></li>
+            <li>Buka halaman game dan cari <strong>Waktu Bermain</strong>, atau buka jendela <strong>Edit</strong>-nya</li>
+            <li>Kotak pencarian berisi judul game. Ubah jika IGDB atau RAWG mengenal game tersebut dengan nama lain</li>
+            <li>Klik <strong>"Cari Waktu Bermain"</strong>. RetroDB bertanya ke IGDB lebih dulu, dan ke RAWG hanya jika IGDB tidak punya waktunya</li>
             <li>Periksa satu kecocokan yang ditampilkan, beserta platformnya dan seberapa dekat kecocokannya, lalu klik <strong>Simpan</strong>. <strong>Batal</strong> tidak menyimpan apa pun</li>
         </ol>
         <p>Jika kotak masih berisi judul asli game, pencarian juga mencoba judul lain dari game tersebut yang diketahui. Teks yang Anda ketik sendiri dicari persis seperti yang diketik.</p>
+
+        <h3>Mengetik Waktu Sendiri</h3>
+        <p>Kedua jendela Edit memiliki kotak untuk <strong>Main Story</strong>, <strong>Main + Extras</strong> dan <strong>Completionist</strong>, dalam jam (desimal boleh, 0 sampai 10000). Simpan dengan salah satu kotak yang diubah untuk menyimpan waktu Anda sendiri; kosongkan ketiganya untuk menghapusnya. Waktu yang Anda ketik tidak pernah diganti oleh pencarian massal.</p>
 
         <h3>Kategori Waktu</h3>
         <ul>
             <li><strong>Main Story</strong> &mdash; Waktu penyelesaian inti</li>
             <li><strong>Main + Extras</strong> &mdash; Dengan konten sampingan</li>
             <li><strong>Completionist</strong> &mdash; Menyelesaikan 100% semuanya</li>
+            <li><strong>Rata-rata</strong> &mdash; Satu angka dari RAWG, rata-rata dari para penggunanya dan bukan waktu cerita</li>
         </ul>
+        <p>Setiap waktu menunjukkan asalnya: IGDB (beserta jumlah laporan yang mendasarinya), RAWG (dengan tautan ke RAWG), diketik sendiri, atau HowLongToBeat untuk waktu yang disimpan sebelum RetroDB berhenti menanyakannya. HowLongToBeat kini memblokir program, jadi RetroDB tidak menanyakannya.</p>
 
-        <h3>Di Mana Data HLTB Muncul</h3>
+        <h3>Di Mana Waktu Bermain Muncul</h3>
         <ul>
             <li><strong>Modal detail game</strong> &mdash; Estimasi waktu bermain ditampilkan di info game</li>
             <li><strong>Halaman detail game penuh</strong> &mdash; Info waktu bermain yang sama</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Tip:</strong> Data HLTB juga ditampilkan di Analytics pada tab Playtime, memberi Anda estimasi untuk seluruh koleksi Anda.
+            <strong>Tip:</strong> Waktu bermain juga ditampilkan di Analytics pada tab Playtime, memberi Anda estimasi untuk seluruh koleksi Anda.
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>Grafik</strong></td><td>Game berdasarkan platform/produsen, berdasarkan genre, garis waktu per tahun</td></tr>
                 <tr><td><strong>Pengembang</strong></td><td>Grafik batang 15 developer dan publisher teratas</td></tr>
                 <tr><td><strong>Gameplay</strong></td><td>Rincian genre, analisis mode permainan, distribusi struktur game</td></tr>
-                <tr><td><strong>Waktu Bermain</strong></td><td>Analisis data waktu bermain HLTB di seluruh koleksi Anda &mdash; total estimasi waktu bermain, rata-rata, distribusi</td></tr>
+                <tr><td><strong>Waktu Bermain</strong></td><td>Analisis data waktu bermain di seluruh koleksi Anda &mdash; total estimasi waktu bermain, rata-rata, distribusi</td></tr>
                 <tr><td><strong>Skor Ulasan</strong></td><td>Distribusi dan rata-rata skor kritikus dan pengguna</td></tr>
                 <tr><td><strong>Penjualan</strong></td><td>Game terlaris, dan game yang dijual di beberapa platform dengan total gabungan saja. Angka penjualan berasal dari AI.</td></tr>
                 <tr><td><strong>Rating Usia</strong></td><td>Distribusi rating usia di semua sistem rating</td></tr>
                 <tr><td><strong>Achievements</strong></td><td>Cakupan dan penyelesaian RetroAchievements berdasarkan sistem</td></tr>
-                <tr><td><strong>Kualitas Data</strong></td><td>Grafik radar kelengkapan metadata (deskripsi, boxart, genre, developer, publisher, tanggal rilis, screenshot, fanart, video, manual, HLTB, rating, mode, region)</td></tr>
+                <tr><td><strong>Kualitas Data</strong></td><td>Grafik radar kelengkapan metadata (deskripsi, boxart, genre, developer, publisher, tanggal rilis, screenshot, fanart, video, manual, waktu bermain, rating, mode, region)</td></tr>
                 <tr><td><strong>Pertumbuhan</strong></td><td>Garis waktu pertumbuhan koleksi menunjukkan kapan game ditambahkan seiring waktu</td></tr>
                 <tr><td><strong>Penyimpanan</strong></td><td>Rincian penggunaan penyimpanan berdasarkan sistem (dengan ukuran berkas yang sudah diformat)</td></tr>
                 <tr><td><strong>Papan Peringkat</strong></td><td>Sistem teratas berdasarkan jumlah game, game individual terbesar berdasarkan ukuran berkas</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>Tidak memerlukan dependensi</em></p>
 
         <h3>Periksa Waktu Bermain Tersimpan</h3>
-        <p>Pencarian lama bisa menyimpan waktu bermain sebuah sekuel, atau game lain bernama sama di sistem lain. Alat ini mengirim kecocokan tersebut ke halaman tinjauan HowLongToBeat, dan tidak ada game yang berubah sampai Anda memutuskan. Di sana, Setujui mempertahankan sebuah waktu dan Tolak menghapusnya. Sebagian kecocokan memang benar: HowLongToBeat tidak mencantumkan setiap sistem tempat sebuah game dirilis.</p>
+        <p>Pencarian lama bisa menyimpan waktu bermain sebuah sekuel, atau game lain bernama sama di sistem lain. Alat ini mengirim kecocokan tersebut ke halaman Tinjauan Waktu Bermain, dan tidak ada game yang berubah sampai Anda memutuskan. Di sana, Setujui mempertahankan sebuah waktu dan Tolak menghapusnya. Sebagian kecocokan memang benar: sebuah sumber tidak mencantumkan setiap sistem tempat sebuah game dirilis.</p>
         <p><em>Tidak memerlukan dependensi</em></p>
 
         <h3>Rapikan Genre, Perspektif, dan Mode</h3>
@@ -1548,12 +1553,12 @@
         <p>RAWG tidak memiliki boxart. Pengambilan data lama menyimpan gambar latarnya, yang sering kali berupa screenshot, sebagai sampul, dan karena pengambilan data hanya mengisi sampul yang kosong, gambar itu menghalangi sampul yang asli. Alat ini menghapus gambar-gambar tersebut dan membiarkan sampulnya kosong. Sampul dari sumber lain dan semua fanart tetap ada. Game tersebut tidak menampilkan sampul sampai pengambilan data menemukannya, jadi jalankan pengambilan data massal dengan <strong>Isi yang Hilang</strong> sesudahnya.</p>
         <p><em>Tidak memerlukan dependensi</em></p>
 
-        <h3>Pencarian HLTB Massal</h3>
-        <p>Jalankan pencarian HowLongToBeat untuk setiap game yang belum memiliki estimasi waktu bermain. Setiap kecocokan dinilai berdasarkan judul + platform + tahun rilis; kecocokan dengan keyakinan tinggi disimpan otomatis. Apa pun yang di bawah ambang keyakinan (atau dengan platform yang bertentangan) diparkir untuk ditinjau manusia.</p>
-        <p><em>Mencari setiap game di situs HowLongToBeat, jadi memerlukan akses internet</em></p>
+        <h3>Pencarian Waktu Bermain Massal</h3>
+        <p>Jalankan pencarian waktu bermain (IGDB, lalu RAWG) untuk setiap game yang belum memiliki estimasi waktu bermain. Setiap kecocokan dinilai berdasarkan judul + platform + tahun rilis; kecocokan dengan keyakinan tinggi disimpan otomatis. Apa pun yang di bawah ambang keyakinan (atau dengan platform yang bertentangan) diparkir untuk ditinjau manusia.</p>
+        <p><em>Bertanya ke IGDB dan RAWG, jadi memerlukan akses internet dan kunci keduanya</em></p>
 
-        <h3>HLTB Menunggu Tinjauan</h3>
-        <p>Antrean tinjauan untuk kecocokan ambigu yang ditemukan oleh Bulk HLTB Lookup. Setiap baris tertunda menampilkan game sumber berdampingan dengan kandidat HLTB, beserta alasan mengapa perlu dilihat (misalnya Rilis bertahun-tahun setelah Game ini), platform, tingkat keyakinan kecocokan, dan waktu bermain. Setujui, tolak, atau pilih kecocokan lain per baris. Kartu perkakas tinjauan hanya muncul di hub ROM Tools saat ada setidaknya satu kecocokan yang tertunda.</p>
+        <h3>Tinjauan Waktu Bermain</h3>
+        <p>Antrean tinjauan untuk kecocokan ambigu yang ditemukan oleh pencarian massal. Setiap baris tertunda menampilkan game sumber berdampingan dengan kandidat, beserta alasan mengapa perlu dilihat (misalnya Rilis bertahun-tahun setelah Game ini), platform, tingkat keyakinan kecocokan, dan waktu bermain. Setujui, tolak, atau pilih kecocokan lain per baris. Kartu perkakas tinjauan hanya muncul di hub ROM Tools saat ada setidaknya satu kecocokan yang tertunda.</p>
         <ul>
             <li><strong>Tab filter</strong> untuk kecocokan keyakinan rendah, judul alternatif, dan ketidakcocokan platform.</li>
             <li><strong>Approve</strong> menuliskan estimasi waktu bermain; <strong>Reject</strong> membuang kandidat tersebut dan menjaga antrean pencarian tetap bersih.</li>
@@ -1980,8 +1985,8 @@
         <h4>Semua Trofi Kolektor tampil belum diperoleh</h4>
         <p>Tekan <strong>Segarkan Progres</strong> di halaman Trofi Kolektor. Membuka halaman itu tidak menghitungnya.</p>
 
-        <h4>'Tidak ada kecocokan HLTB yang ditemukan untuk &hellip;'</h4>
-        <p>Ketik judul yang dipakai HowLongToBeat di kotak pencarian dan cari lagi. Jika HowLongToBeat menyatakan terlalu banyak permintaan, RetroDB menunggu 15 menit sebelum bertanya lagi, dan pencarian tidak menemukan apa pun sampai saat itu.</p>
+        <h4>'Waktu bermain tidak ditemukan untuk &hellip;'</h4>
+        <p>Ketik judul yang dipakai IGDB atau RAWG di kotak pencarian dan cari lagi, atau ketik sendiri waktunya. Jika sebuah sumber dihentikan karena terlalu banyak permintaan, pencarian akan menyatakannya, bukan tidak menemukan apa pun.</p>
 
         <h3 id="ts-tools">Museum dan Alat ROM</h3>
 

@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Spilletid</a>
     <a href="#trophies" class="help-nav-item">Trofeer</a>
     <a href="#collector-trophies" class="help-nav-item">Samlertrofeer</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -880,7 +880,7 @@
             <li>Aldersgrensebilde (fra ditt foretrukne system, med kryssmapping som reserveløsning)</li>
             <li>Skjermbildegalleri med tastaturnavigasjon (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Trailer-video (hvis tilgjengelig)</li>
-            <li>HLTB-spilletidsestimater (hovedhistorie, hovedhistorie + ekstrainnhold, komplettering)</li>
+            <li>Spilletidsestimater (hovedhistorie, hovedhistorie + ekstrainnhold, komplettering)</li>
             <li>RetroAchievements-status og fremgang</li>
             <li>Lignende spill (klikkbare lenker)</li>
             <li>Detaljer om kontrollerstøtte</li>
@@ -921,7 +921,7 @@
             <li><strong>Scrape</strong> &mdash; Hent metadata fra skraper-kilder (<kbd>s</kbd>)</li>
             <li><strong>AI Fill</strong> &mdash; Fyll ut manglende felt med KI (krever KI-API-nøkkel)</li>
             <li><strong>Check for RA</strong> &mdash; Søk etter et RetroAchievements-prestasjonssett</li>
-            <li><strong>HLTB Lookup</strong> &mdash; Finn spilletidsestimater fra HowLongToBeat</li>
+            <li><strong>Slå opp spilletider</strong> &mdash; Finn spilletidsestimater fra IGDB eller RAWG</li>
         </ul>
 
         <h3>Fullføringsstatus</h3>
@@ -1241,25 +1241,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Spilletid</h2>
     <div class="card-body">
         <h3>Bruk</h3>
         <ol>
-            <li>Åpne siden til et spill og finn <strong>How Long to Beat</strong>, eller åpne <strong>Rediger</strong>-vinduet for spillet</li>
-            <li>Søkefeltet inneholder spillets tittel. Endre den hvis HowLongToBeat kjenner spillet under et annet navn</li>
-            <li>Klikk <strong>"Slå opp HLTB"</strong></li>
+            <li>Åpne siden til et spill og finn <strong>Spilletid</strong>, eller åpne <strong>Rediger</strong>-vinduet for spillet</li>
+            <li>Søkefeltet inneholder spillets tittel. Endre den hvis IGDB eller RAWG kjenner spillet under et annet navn</li>
+            <li>Klikk <strong>"Slå opp spilletid"</strong>. RetroDB spør IGDB først, og RAWG bare hvis IGDB ikke har noen tid</li>
             <li>Kontroller det ene treffet som vises, med plattform og hvor godt det stemmer, og klikk deretter <strong>Lagre</strong>. <strong>Avbryt</strong> lagrer ingenting</li>
         </ol>
         <p>Hvis feltet fortsatt inneholder spillets egen tittel, prøver søket også spillets andre kjente titler. Tekst du har skrevet selv, søkes slik den er skrevet.</p>
+
+        <h3>Skrive inn tider selv</h3>
+        <p>Begge Rediger-vinduene har felt for <strong>Main Story</strong>, <strong>Main + Extras</strong> og <strong>Completionist</strong>, i timer (desimaler er tillatt, 0 til 10000). Lagre med et endret felt for å beholde dine egne tider; tøm alle tre for å fjerne dem. En tid du har skrevet inn, blir aldri erstattet av masseoppslaget.</p>
 
         <h3>Tidskategorier</h3>
         <ul>
             <li><strong>Main Story</strong> &mdash; Tid for kjernefullføring</li>
             <li><strong>Main + Extras</strong> &mdash; Med sideinnhold</li>
             <li><strong>Completionist</strong> &mdash; 100% av alt</li>
+            <li><strong>Gjennomsnitt</strong> &mdash; RAWGs ene tall, et gjennomsnitt over brukerne og ikke en historietid</li>
         </ul>
+        <p>Hver tid viser hvor den kom fra: IGDB (med hvor mange rapporter den bygger på), RAWG (med en lenke til RAWG), skrevet inn for hånd, eller HowLongToBeat for en tid som ble lagret før RetroDB sluttet å spørre dem. HowLongToBeat blokkerer nå programmer, så RetroDB spør dem ikke.</p>
 
-        <h3>Hvor HLTB-data vises</h3>
+        <h3>Hvor spilletider vises</h3>
         <ul>
             <li><strong>Spilldetaljmodal</strong> &mdash; Spilletidsestimater vises i spillinfoen</li>
             <li><strong>Full spilldetaljside</strong> &mdash; Samme spilletidsinfo</li>
@@ -1268,7 +1273,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Tips:</strong> HLTB-data vises også i Analyse under Spilletid-fanen, og gir deg estimater for hele samlingen din.
+            <strong>Tips:</strong> Spilletider vises også i Analyse under Spilletid-fanen, og gir deg estimater for hele samlingen din.
         </div>
     </div>
 </section>
@@ -1411,12 +1416,12 @@
                 <tr><td><strong>Diagrammer</strong></td><td>Spill etter plattform/produsent, etter sjanger, år-for-år-tidslinje</td></tr>
                 <tr><td><strong>Utviklere</strong></td><td>Topp 15 utviklere og utgivere som stolpediagrammer</td></tr>
                 <tr><td><strong>Spillmekanikk</strong></td><td>Sjangerfordeling, analyse av spillmodus, fordeling av spillstruktur</td></tr>
-                <tr><td><strong>Spilletid</strong></td><td>Analyse av HLTB-spilletidsdata på tvers av samlingen din &mdash; total estimert spilletid, gjennomsnitt, fordeling</td></tr>
+                <tr><td><strong>Spilletid</strong></td><td>Analyse av spilletidsdata på tvers av samlingen din &mdash; total estimert spilletid, gjennomsnitt, fordeling</td></tr>
                 <tr><td><strong>Anmeldelsespoeng</strong></td><td>Fordeling og gjennomsnitt for kritiker- og brukerscore</td></tr>
                 <tr><td><strong>Salg</strong></td><td>Bestselgende spill, og spill solgt på tvers av flere plattformer med bare en samlet sum. Salgstallene kommer fra KI.</td></tr>
                 <tr><td><strong>Aldersgrenser</strong></td><td>Fordeling av aldersgrenser på tvers av alle vurderingssystemer</td></tr>
                 <tr><td><strong>Prestasjoner</strong></td><td>RetroAchievements-dekning og -fullføring per system</td></tr>
-                <tr><td><strong>Datakvalitet</strong></td><td>Radardiagram for metadatafullstendighet (beskrivelse, boksbilde, sjanger, utvikler, utgiver, utgivelsesdato, skjermbilder, fanart, video, manual, HLTB, aldersgrenser, spillmodus, region)</td></tr>
+                <tr><td><strong>Datakvalitet</strong></td><td>Radardiagram for metadatafullstendighet (beskrivelse, boksbilde, sjanger, utvikler, utgiver, utgivelsesdato, skjermbilder, fanart, video, manual, spilletid, aldersgrenser, spillmodus, region)</td></tr>
                 <tr><td><strong>Vekst</strong></td><td>Tidslinje for samlingsvekst som viser når spill ble lagt til over tid</td></tr>
                 <tr><td><strong>Lagringsplass</strong></td><td>Fordeling av lagringsbruk per system (med formaterte filstørrelser)</td></tr>
                 <tr><td><strong>Ledertavler</strong></td><td>Topp systemer etter spillantall, største individuelle spill etter filstørrelse</td></tr>
@@ -1533,7 +1538,7 @@
         <p>Eldre scraping lagret en dato der bare året var kjent som 1. januar eller 31. desember, som om dagen var kjent. Dette kutter slike datoer ned til året eller måneden, så en senere scraping kan fylle inn den riktige. En dato ingen scraping fylte ut, forblir som den er.</p>
         <p><em>Ingen avhengigheter kreves</em></p>
         <h3>Sjekk lagrede spilletider</h3>
-        <p>Eldre oppslag kunne lagre spilletiden til en oppfølger, eller til et annet spill med samme navn på et annet system. Dette sender slike treff til HowLongToBeat-gjennomgangssiden, og ingen spill endres før du bestemmer deg. Der beholder Godkjenn en tid og Avvis fjerner den. Noen treff er i orden: HowLongToBeat lister ikke alle systemene et spill kom ut på.</p>
+        <p>Eldre oppslag kunne lagre spilletiden til en oppfølger, eller til et annet spill med samme navn på et annet system. Dette sender slike treff til gjennomgangssiden for spilletid, og ingen spill endres før du bestemmer deg. Der beholder Godkjenn en tid og Avvis fjerner den. Noen treff er i orden: en kilde lister ikke alle systemene et spill kom ut på.</p>
         <p><em>Ingen avhengigheter kreves</em></p>
         <h3>Rydd opp i sjangere, perspektiver og moduser</h3>
         <p>Kildene kaller det samme ulike ting, så én sjanger kunne vises både som RPG og Role Playing Game, og et filter gikk glipp av spill. Scraping bruker nå ett sett med navn, de i filterlistene. Dette verktøyet gjør om det eldre scraping lagret. Ord uten plass i disse listene, som Arcade eller Indie, fjernes. Ord som hører hjemme i et annet felt, som FPV, flyttes dit hvis det feltet er tomt. Et spillerantall som strider mot et spills moduser, rettes, og gamle antall på 1 fra RAWG fjernes så et riktig antall kan fylle dem. En verdi du selv har lagt til i en nedtrekksliste, blir værende. Kjør en masse-scraping med <strong>Fyll manglende</strong> etterpå for å fylle det som står tomt.</p>
@@ -1542,12 +1547,12 @@
         <p>RAWG har ingen boksbilder. Eldre scraping lagret bakgrunnsbildet derfra, ofte et skjermbilde, som omslag, og siden scraping bare fyller tomme omslag, blokkerte det bildet et ekte omslag. Dette verktøyet sletter disse bildene og lar omslagene stå tomme. Omslag fra andre kilder og all fanart blir værende. Disse spillene viser ikke noe omslag før en scraping finner ett, så kjør en masse-scraping med <strong>Fyll manglende</strong> etterpå.</p>
         <p><em>Ingen avhengigheter kreves</em></p>
 
-        <h3>Masseoppslag for HLTB</h3>
-        <p>Kjør et HowLongToBeat-oppslag for hvert spill som mangler et spilletidsestimat. Hvert treff scores etter tittel + plattform + utgivelsesår; treff med høy tillit lagres automatisk. Alt under tillitsterskelen (eller med motstridende plattformer) parkeres for manuell gjennomgang.</p>
-        <p><em>Slår opp hvert spill på nettstedet HowLongToBeat, så det trenger internettilgang</em></p>
+        <h3>Masseoppslag for spilletid</h3>
+        <p>Kjør et spilletidsoppslag (IGDB, deretter RAWG) for hvert spill som mangler et spilletidsestimat. Hvert treff scores etter tittel + plattform + utgivelsesår; treff med høy tillit lagres automatisk. Alt under tillitsterskelen (eller med motstridende plattformer) parkeres for manuell gjennomgang.</p>
+        <p><em>Spør IGDB og RAWG, så det trenger internettilgang og nøklene deres</em></p>
 
-        <h3>HLTB venter på gjennomgang</h3>
-        <p>Gjennomgangskø for tvetydige treff funnet av Masseoppslag for HLTB. Hver ventende rad viser kildespillet sammen med HLTB-kandidaten, med årsaken til at den trenger en titt (for eksempel Kom ut år etter dette spillet), plattformen, treffsikkerheten og spilletiden. Godkjenn, avvis, eller velg et annet treff per rad. Gjennomgangsverktøykortet vises kun i ROM-verktøy-navet når det finnes minst ett ventende treff.</p>
+        <h3>Gjennomgang av spilletid</h3>
+        <p>Gjennomgangskø for tvetydige treff funnet av masseoppslaget. Hver ventende rad viser kildespillet sammen med kandidaten, med årsaken til at den trenger en titt (for eksempel Kom ut år etter dette spillet), plattformen, treffsikkerheten og spilletiden. Godkjenn, avvis, eller velg et annet treff per rad. Gjennomgangsverktøykortet vises kun i ROM-verktøy-navet når det finnes minst ett ventende treff.</p>
         <ul>
             <li><strong>Filterfaner</strong> for lav tillit, alternativ tittel og plattform-mismatch-treff.</li>
             <li><strong>Approve</strong> skriver spilletidsestimatet; <strong>Reject</strong> fjerner kandidaten og holder oppslagskøen ren.</li>
@@ -1974,8 +1979,8 @@
         <h4>Alle samlertrofeer vises som ikke oppnådd</h4>
         <p>Trykk <strong>Oppdater fremdrift</strong> på siden Samlertrofeer. Å åpne siden teller dem ikke.</p>
 
-        <h4>'Ingen HLTB-treff funnet for «&hellip;»'</h4>
-        <p>Skriv tittelen HowLongToBeat bruker, i søkefeltet og slå opp på nytt. Hvis HowLongToBeat sa at det hadde for mange forespørsler, venter RetroDB 15 minutter før det spør igjen, og et oppslag finner ingenting før da.</p>
+        <h4>'Ingen spilletid funnet for «&hellip;»'</h4>
+        <p>Skriv tittelen IGDB eller RAWG bruker, i søkefeltet og slå opp på nytt, eller skriv inn tidene selv. Hvis en kilde er stoppet fordi det har vært for mange forespørsler, sier oppslaget fra om det i stedet for å finne ingenting.</p>
 
         <h3 id="ts-tools">Museum og ROM-verktøy</h3>
 

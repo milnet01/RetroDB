@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Oynama Süreleri</a>
     <a href="#trophies" class="help-nav-item">Kupalar</a>
     <a href="#collector-trophies" class="help-nav-item">Koleksiyoncu Kupaları</a>
     <a href="#museum" class="help-nav-item">Müze</a>
@@ -882,7 +882,7 @@
             <li>Yaş derecelendirme görseli (tercih ettiğiniz sistemden, çapraz eşleme yedeğiyle)</li>
             <li>Klavye gezinmeli ekran görüntüsü galerisi (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Fragman videosu (varsa)</li>
-            <li>HLTB oynanış süresi tahminleri (Ana Hikaye, Ana + Ekstralar, Tamamlayıcı)</li>
+            <li>Oynanış süresi tahminleri (Ana Hikaye, Ana + Ekstralar, Tamamlayıcı)</li>
             <li>RetroAchievements durumu ve ilerlemesi</li>
             <li>Benzer oyunlar (tıklanabilir bağlantılar)</li>
             <li>Kontrolcü desteği ayrıntıları</li>
@@ -923,7 +923,7 @@
             <li><strong>Kazı</strong> &mdash; Veri çekici kaynaklarından metadata alır (<kbd>s</kbd>)</li>
             <li><strong>Yapay Zeka Doldur</strong> &mdash; Eksik alanları AI ile doldurur (AI API anahtarı gerektirir)</li>
             <li><strong>RA İçin Kontrol Et</strong> &mdash; Bir RetroAchievements başarım seti arar</li>
-            <li><strong>HLTB Arama</strong> &mdash; HowLongToBeat'ten oynanış süresi tahminlerini bulur</li>
+            <li><strong>Oynama Sürelerini Ara</strong> &mdash; IGDB veya RAWG'den oynanış süresi tahminlerini bulur</li>
         </ul>
 
         <h3>Tamamlanma Durumu</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Oynama Süreleri</h2>
     <div class="card-body">
         <h3>Kullanım</h3>
         <ol>
-            <li>Bir oyunun sayfasını açıp <strong>How Long to Beat</strong> bölümünü bulun ya da oyunun <strong>Düzenle</strong> penceresini açın</li>
-            <li>Arama kutusunda oyunun adı yazılıdır. HowLongToBeat oyunu başka bir adla biliyorsa bunu değiştirin</li>
-            <li><strong>"HLTB Ara"</strong> düğmesine tıklayın</li>
+            <li>Bir oyunun sayfasını açıp <strong>Oynama Süresi</strong> bölümünü bulun ya da oyunun <strong>Düzenle</strong> penceresini açın</li>
+            <li>Arama kutusunda oyunun adı yazılıdır. IGDB veya RAWG oyunu başka bir adla biliyorsa bunu değiştirin</li>
+            <li><strong>"Oynama Süresini Ara"</strong> düğmesine tıklayın. RetroDB önce IGDB'ye sorar, RAWG'ye yalnızca IGDB'de süre yoksa sorar</li>
             <li>Gösterilen tek eşleşmeyi platformu ve ne kadar yakın olduğuyla birlikte kontrol edin, ardından <strong>Kaydet</strong> düğmesine tıklayın. <strong>İptal</strong> hiçbir şey kaydetmez</li>
         </ol>
         <p>Kutuda hâlâ oyunun kendi adı varsa, arama oyunun bilinen diğer adlarını da dener. Kendiniz yazdığınız metin, yazdığınız gibi aranır.</p>
+
+        <h3>Süreleri Elle Girme</h3>
+        <p>Her iki Düzenle penceresinde <strong>Ana Hikaye</strong>, <strong>Ana Oyun + Ekstralar</strong> ve <strong>Tamamlayıcı</strong> için saat cinsinden kutular vardır (ondalık sayılara izin verilir, 0 ile 10000 arası). Kendi sürelerinizi korumak için bir kutuyu değiştirerek kaydedin; temizlemek için üçünü de boşaltın. Kendiniz girdiğiniz süre toplu arama tarafından asla değiştirilmez.</p>
 
         <h3>Süre Kategorileri</h3>
         <ul>
             <li><strong>Ana Hikaye</strong> &mdash; Temel tamamlama süresi</li>
             <li><strong>Ana Oyun + Ekstralar</strong> &mdash; Yan içerikle birlikte</li>
             <li><strong>Tamamlayıcı</strong> &mdash; %100 her şey</li>
+            <li><strong>Ortalama</strong> &mdash; RAWG'nin tek rakamı; kullanıcıları üzerinden bir ortalamadır, hikaye süresi değildir</li>
         </ul>
+        <p>Her süre nereden geldiğini gösterir: IGDB (dayandığı rapor sayısıyla), RAWG (RAWG'ye bir bağlantıyla), elle girilmiş ya da RetroDB sormayı bırakmadan önce kaydedilmiş bir süre için HowLongToBeat. HowLongToBeat artık programları engellediği için RetroDB ona sormaz.</p>
 
-        <h3>HLTB Verisinin Göründüğü Yerler</h3>
+        <h3>Oynama Sürelerinin Göründüğü Yerler</h3>
         <ul>
             <li><strong>Oyun detay penceresi</strong> &mdash; Oyun bilgisinde gösterilen oynanış süresi tahminleri</li>
             <li><strong>Tam oyun detay sayfası</strong> &mdash; Aynı oynanış süresi bilgisi</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>İpucu:</strong> HLTB verisi, Analitik'de Oynama Süresi sekmesi altında da gösterilir ve tüm koleksiyonunuz için tahminler sunar.
+            <strong>İpucu:</strong> Oynama süreleri, Analitik'de Oynama Süresi sekmesi altında da gösterilir ve tüm koleksiyonunuz için tahminler sunar.
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>Grafikler</strong></td><td>Platforma/üreticiye göre oyunlar, türe göre oyunlar, yıl bazlı zaman çizelgesi</td></tr>
                 <tr><td><strong>Geliştiriciler</strong></td><td>En iyi 15 geliştirici ve yayıncı çubuk grafikleri</td></tr>
                 <tr><td><strong>Oynanış</strong></td><td>Tür dağılımı, oynanış modu analizi, oyun yapısı dağılımı</td></tr>
-                <tr><td><strong>Oynama Süresi</strong></td><td>Koleksiyonunuz genelinde HLTB oynanış süresi verisi analizi &mdash; toplam tahmini oynanış süresi, ortalamalar, dağılım</td></tr>
+                <tr><td><strong>Oynama Süresi</strong></td><td>Koleksiyonunuz genelinde Oynanış süresi verisi analizi &mdash; toplam tahmini oynanış süresi, ortalamalar, dağılım</td></tr>
                 <tr><td><strong>İnceleme Puanları</strong></td><td>Eleştirmen ve kullanıcı puan dağılımları ve ortalamaları</td></tr>
                 <tr><td><strong>Satışlar</strong></td><td>En çok satan oyunlar ve yalnızca toplam rakamı bilinen, birkaç platformda satılan oyunlar. Satış rakamları yapay zekadan gelir.</td></tr>
                 <tr><td><strong>Yaş Derecelendirmeleri</strong></td><td>Tüm derecelendirme sistemlerinde yaş derecelendirmesi dağılımı</td></tr>
                 <tr><td><strong>Başarımlar</strong></td><td>Sisteme göre RetroAchievements kapsamı ve tamamlanması</td></tr>
-                <tr><td><strong>Veri Kalitesi</strong></td><td>Metadata tamlığı radar grafiği (açıklama, kutu resmi, tür, geliştirici, yayıncı, piyasaya çıkış tarihi, ekran görüntüleri, fanart, video, kılavuz, HLTB, derecelendirmeler, modlar, bölge)</td></tr>
+                <tr><td><strong>Veri Kalitesi</strong></td><td>Metadata tamlığı radar grafiği (açıklama, kutu resmi, tür, geliştirici, yayıncı, piyasaya çıkış tarihi, ekran görüntüleri, fanart, video, kılavuz, oynama süresi, derecelendirmeler, modlar, bölge)</td></tr>
                 <tr><td><strong>Büyüme</strong></td><td>Oyunların zaman içinde ne zaman eklendiğini gösteren koleksiyon büyüme zaman çizelgesi</td></tr>
                 <tr><td><strong>Depolama</strong></td><td>Sisteme göre depolama kullanım dağılımı (biçimlendirilmiş dosya boyutlarıyla)</td></tr>
                 <tr><td><strong>Liderlik Tabloları</strong></td><td>Oyun sayısına göre en iyi sistemler, dosya boyutuna göre en büyük bireysel oyunlar</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>Bağımlılık gerektirmez</em></p>
 
         <h3>Kayıtlı Oynama Sürelerini Denetle</h3>
-        <p>Eski aramalar bir devam oyununun ya da başka bir sistemdeki aynı adlı başka bir oyunun oynama süresini kaydedebiliyordu. Bu araç bu eşleşmeleri HowLongToBeat inceleme sayfasına gönderir ve siz karar verene kadar hiçbir oyun değişmez. Orada Onayla bir süreyi korur, Reddet onu temizler. Bazı eşleşmeler doğrudur: HowLongToBeat bir oyunun çıktığı her sistemi listelemez.</p>
+        <p>Eski aramalar bir devam oyununun ya da başka bir sistemdeki aynı adlı başka bir oyunun oynama süresini kaydedebiliyordu. Bu araç bu eşleşmeleri Oynama Süresi İncelemesi sayfasına gönderir ve siz karar verene kadar hiçbir oyun değişmez. Orada Onayla bir süreyi korur, Reddet onu temizler. Bazı eşleşmeler doğrudur: bir kaynak, bir oyunun çıktığı her sistemi listelemez.</p>
         <p><em>Bağımlılık gerektirmez</em></p>
 
         <h3>Türleri, Bakış Açılarını ve Modları Düzenle</h3>
@@ -1548,12 +1553,12 @@
         <p>RAWG'de kutu resmi yoktur. Eski veri çekmeler onun arka plan resmini, çoğu zaman bir ekran görüntüsünü, kapak olarak kaydediyordu ve veri çekme yalnızca boş kapakları doldurduğu için bu resim gerçek kapağın önünü tıkıyordu. Bu araç bu resimleri siler ve kapakları boş bırakır. Diğer kaynaklardan gelen kapaklar ve tüm fanartlar kalır. Bu oyunlar, bir veri çekme kapak bulana kadar kapak göstermez; bu yüzden ardından <strong>Eksikleri Doldur</strong> ile toplu veri çekme çalıştırın.</p>
         <p><em>Bağımlılık gerektirmez</em></p>
 
-        <h3>Toplu HLTB Araması</h3>
-        <p>Oynanış süresi tahmini eksik olan her oyun için bir HowLongToBeat araması çalıştırın. Her eşleşme başlık + platform + piyasaya çıkış yılına göre puanlanır; yüksek güvenilirlikli eşleşmeler otomatik olarak kaydedilir. Güven eşiğinin altında kalan (veya çelişen platformlara sahip) her şey insan incelemesi için beklemeye alınır.</p>
-        <p><em>Her oyunu HowLongToBeat sitesinde arar, bu yüzden internet erişimi gerekir</em></p>
+        <h3>Toplu Oynama Süresi Araması</h3>
+        <p>Oynanış süresi tahmini eksik olan her oyun için bir oynama süresi araması (önce IGDB, sonra RAWG) çalıştırın. Her eşleşme başlık + platform + piyasaya çıkış yılına göre puanlanır; yüksek güvenilirlikli eşleşmeler otomatik olarak kaydedilir. Güven eşiğinin altında kalan (veya çelişen platformlara sahip) her şey insan incelemesi için beklemeye alınır.</p>
+        <p><em>IGDB ve RAWG'ye sorar, bu yüzden internet erişimi ve anahtarları gerekir</em></p>
 
-        <h3>HLTB İncelemesi Bekleyen</h3>
-        <p>Toplu HLTB Araması tarafından ortaya çıkarılan belirsiz eşleşmeler için inceleme kuyruğu. Her bekleyen satır, kaynak oyunu HLTB adayının yanında; bakılması gerekme nedeni (örneğin Bu oyundan yıllar sonra çıkmış), platform, eşleşme güveni ve oynama süresiyle birlikte gösterir. Her satır için farklı bir eşleşmeyi onaylayın, reddedin veya seçin. İnceleme araç kartı, ROM Araçları merkezinde yalnızca en az bir bekleyen eşleşme olduğunda görünür.</p>
+        <h3>Oynama Süresi İncelemesi</h3>
+        <p>toplu arama tarafından ortaya çıkarılan belirsiz eşleşmeler için inceleme kuyruğu. Her bekleyen satır, kaynak oyunu adayın yanında; bakılması gerekme nedeni (örneğin Bu oyundan yıllar sonra çıkmış), platform, eşleşme güveni ve oynama süresiyle birlikte gösterir. Her satır için farklı bir eşleşmeyi onaylayın, reddedin veya seçin. İnceleme araç kartı, ROM Araçları merkezinde yalnızca en az bir bekleyen eşleşme olduğunda görünür.</p>
         <ul>
             <li>Düşük güvenilirlik, alternatif başlık ve platform uyuşmazlığı eşleşmeleri için <strong>filtre sekmeleri</strong>.</li>
             <li><strong>Onayla</strong> oynanış süresi tahminini yazar; <strong>Reddet</strong> adayı düşürür ve arama kuyruğunu temiz tutar.</li>
@@ -1980,8 +1985,8 @@
         <h4>Tüm Koleksiyoncu Kupaları kazanılmamış görünüyor</h4>
         <p>Koleksiyoncu Kupaları sayfasında <strong>İlerlemeyi Yenile</strong>'ye basın. Sayfayı açmak onları saymaz.</p>
 
-        <h4>'&hellip; için HLTB eşleşmesi bulunamadı'</h4>
-        <p>HowLongToBeat'in kullandığı başlığı arama kutusuna yazın ve yeniden arayın. HowLongToBeat çok fazla istek geldiğini söylediyse RetroDB yeniden sormadan önce 15 dakika bekler ve o zamana kadar arama hiçbir şey bulmaz.</p>
+        <h4>'&hellip; için oynama süresi bulunamadı'</h4>
+        <p>IGDB veya RAWG'nin kullandığı başlığı arama kutusuna yazın ve yeniden arayın ya da süreleri kendiniz girin. Bir kaynak çok fazla istek yüzünden durdurulmuşsa arama hiçbir şey bulmak yerine bunu bildirir.</p>
 
         <h3 id="ts-tools">Müze ve ROM Araçları</h3>
 

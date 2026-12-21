@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Speeltye</a>
     <a href="#trophies" class="help-nav-item">Trofeë</a>
     <a href="#collector-trophies" class="help-nav-item">Versamelaartrofeë</a>
     <a href="#museum" class="help-nav-item">Museum</a>
@@ -882,7 +882,7 @@
             <li>Ouderdomsgraderingbeeld (vanaf jou voorkeurstelsel, met kruisafbeelding-terugval)</li>
             <li>Skermkiekie-galery met sleutelbordnavigasie (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Voorskou-video (indien beskikbaar)</li>
-            <li>HLTB-speeltyd-beramings (Hoofverhaal, Hoofverhaal + Ekstras, Volledigheidsoeker)</li>
+            <li>Speeltyd-beramings (Hoofverhaal, Hoofverhaal + Ekstras, Volledigheidsoeker)</li>
             <li>RetroAchievements-status en -vordering</li>
             <li>Soortgelyke speletjies (klikbare skakels)</li>
             <li>Beheerder-ondersteuning-besonderhede</li>
@@ -923,7 +923,7 @@
             <li><strong>Skraap</strong> &mdash; Haal metadata van ontginner-bronne af (<kbd>s</kbd>)</li>
             <li><strong>AI-vul</strong> &mdash; Vul ontbrekende velde met KI in (vereis 'n KI-API-sleutel)</li>
             <li><strong>Kontroleer vir RA</strong> &mdash; Soek na 'n RetroAchievements-prestasiestel</li>
-            <li><strong>HLTB-opsoek</strong> &mdash; Vind speeltyd-beramings vanaf HowLongToBeat</li>
+            <li><strong>Soek speeltye op</strong> &mdash; Vind speeltyd-beramings vanaf IGDB of RAWG</li>
         </ul>
 
         <h3>Voltooiingstatus</h3>
@@ -1242,25 +1242,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Speeltye</h2>
     <div class="card-body">
         <h3>Gebruik</h3>
         <ol>
-            <li>Maak 'n speletjie se bladsy oop en vind <strong>How Long to Beat</strong>, of maak sy <strong>Wysig</strong>-venster oop</li>
-            <li>Die soekkassie bevat die speletjie se titel. Verander dit as HowLongToBeat die speletjie onder 'n ander naam ken</li>
-            <li>Klik <strong>"Soek HLTB op"</strong></li>
+            <li>Maak 'n speletjie se bladsy oop en vind <strong>Speeltyd</strong>, of maak sy <strong>Wysig</strong>-venster oop</li>
+            <li>Die soekkassie bevat die speletjie se titel. Verander dit as IGDB of RAWG die speletjie onder 'n ander naam ken</li>
+            <li>Klik <strong>"Soek speeltyd op"</strong>. RetroDB vra eers IGDB, en RAWG net as IGDB geen tyd het nie</li>
             <li>Kyk na die een passing wat gewys word, met sy platform en hoe naby dit is, en klik dan <strong>Stoor</strong>. <strong>Kanselleer</strong> hou niks</li>
         </ol>
         <p>As die kassie nog die speletjie se eie titel bevat, probeer die soektog ook die speletjie se ander bekende titels. Teks wat jy self getik het, word gesoek soos getik.</p>
+
+        <h3>Tye self intik</h3>
+        <p>Albei Wysig-vensters het kassies vir <strong>Hoofverhaal</strong>, <strong>Hoofverhaal + Ekstras</strong> en <strong>Volledigheidsoeker</strong>, in ure (desimale getalle toegelaat, 0 tot 10000). Stoor met 'n kassie verander om jou eie tye te hou; maak al drie leeg om hulle uit te vee. 'n Tyd wat jy self getik het, word nooit deur die massa-opsoek vervang nie.</p>
 
         <h3>Tydkategorieë</h3>
         <ul>
             <li><strong>Hoofverhaal</strong> &mdash; Kerntyd om te voltooi</li>
             <li><strong>Hoofverhaal + Ekstras</strong> &mdash; Met sy-inhoud</li>
             <li><strong>Volledigheidsoeker</strong> &mdash; 100% van alles</li>
+            <li><strong>Gemiddeld</strong> &mdash; RAWG se enkele syfer, 'n gemiddelde oor sy gebruikers en nie 'n verhaaltyd nie</li>
         </ul>
+        <p>Elke tyd wys waar dit vandaan kom: IGDB (met op hoeveel verslae dit berus), RAWG (met 'n skakel na RAWG), met die hand ingetik, of HowLongToBeat vir 'n tyd wat gestoor is voordat RetroDB opgehou het om dit te vra. HowLongToBeat blokkeer nou programme, so RetroDB vra dit nie.</p>
 
-        <h3>Waar HLTB-data Verskyn</h3>
+        <h3>Waar Speeltye Verskyn</h3>
         <ul>
             <li><strong>Speletjie-detail-modaalvenster</strong> &mdash; Speeltyd-beramings in die speletjie-inligting gewys</li>
             <li><strong>Volle speletjie-detailbladsy</strong> &mdash; Dieselfde speeltyd-inligting</li>
@@ -1269,7 +1274,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Wenk:</strong> HLTB-data word ook in Analise onder die Speeltyd-oortjie gewys, wat jou beramings vir jou hele versameling gee.
+            <strong>Wenk:</strong> Speeltye word ook in Analise onder die Speeltyd-oortjie gewys, wat jou beramings vir jou hele versameling gee.
         </div>
     </div>
 </section>
@@ -1412,12 +1417,12 @@
                 <tr><td><strong>Grafieke</strong></td><td>Speletjies volgens platform/vervaardiger, volgens genre, jaar-vir-jaar-tydlyn</td></tr>
                 <tr><td><strong>Ontwikkelaars</strong></td><td>Top-15 ontwikkelaars- en uitgewers-staafgrafieke</td></tr>
                 <tr><td><strong>Speelverloop</strong></td><td>Genre-uiteensetting, speelmodus-ontleding, speletjiestruktuurverspreiding</td></tr>
-                <tr><td><strong>Speeltyd</strong></td><td>HLTB-speeltyd-data-ontleding oor jou versameling &mdash; totale beraamde speeltyd, gemiddeldes, verspreiding</td></tr>
+                <tr><td><strong>Speeltyd</strong></td><td>Speeltyddata-ontleding oor jou versameling &mdash; totale beraamde speeltyd, gemiddeldes, verspreiding</td></tr>
                 <tr><td><strong>Resensiepunte</strong></td><td>Kritikus- en gebruikertelling-verspreidings en gemiddeldes</td></tr>
                 <tr><td><strong>Verkope</strong></td><td>Topverkopende speletjies, en speletjies wat oor verskeie platforms verkoop is met net 'n gesamentlike totaal. Verkoopsyfers kom van die KI.</td></tr>
                 <tr><td><strong>Ouderdomsgraderings</strong></td><td>Ouderdomsgradering-verspreiding oor alle graderingstelsels</td></tr>
                 <tr><td><strong>Prestasies</strong></td><td>RetroAchievements-dekking en -voltooiing per stelsel</td></tr>
-                <tr><td><strong>Datagehalte</strong></td><td>Metadata-volledigheid-radargrafiek (beskrywing, boekskyf, genre, ontwikkelaar, uitgewer, vrystellingsdatum, skermkiekies, agtergrondkuns, video, handleiding, HLTB, graderings, modusse, streek)</td></tr>
+                <tr><td><strong>Datagehalte</strong></td><td>Metadata-volledigheid-radargrafiek (beskrywing, boekskyf, genre, ontwikkelaar, uitgewer, vrystellingsdatum, skermkiekies, agtergrondkuns, video, handleiding, speeltyd, graderings, modusse, streek)</td></tr>
                 <tr><td><strong>Groei</strong></td><td>Versamelinggroei-tydlyn wat wys wanneer speletjies oor tyd bygevoeg is</td></tr>
                 <tr><td><strong>Berging</strong></td><td>Bergingsgebruik-uiteensetting per stelsel (met geformateerde lêergroottes)</td></tr>
                 <tr><td><strong>Ranglyste</strong></td><td>Top-stelsels volgens speletjietelling, grootste individuele speletjies volgens lêergrootte</td></tr>
@@ -1536,7 +1541,7 @@
         <p><em>Geen afhanklikhede vereis nie</em></p>
 
         <h3>Gaan gestoorde speeltye na</h3>
-        <p>Ouer opsoeke kon die speeltyd van 'n opvolger stoor, of van 'n ander speletjie met dieselfde naam op 'n ander stelsel. Dit stuur daardie passings na die HowLongToBeat-hersieningsbladsy, en geen speletjie verander voordat jy besluit nie. Daar behou Keur goed 'n tyd en Verwerp maak dit skoon. Sommige passings is reg: HowLongToBeat lys nie elke stelsel waarop 'n speletjie uitgekom het nie.</p>
+        <p>Ouer opsoeke kon die speeltyd van 'n opvolger stoor, of van 'n ander speletjie met dieselfde naam op 'n ander stelsel. Dit stuur daardie passings na die Speeltydnasien-bladsy, en geen speletjie verander voordat jy besluit nie. Daar behou Keur goed 'n tyd en Verwerp maak dit skoon. Sommige passings is reg: 'n Bron lys nie elke stelsel waarop 'n speletjie uitgekom het nie.</p>
         <p><em>Geen afhanklikhede vereis nie</em></p>
 
         <h3>Maak Genres, Perspektiewe en Modusse netjies</h3>
@@ -1547,12 +1552,12 @@
         <p>RAWG het geen bokskuns nie. Ouer ontginnings het sy agtergrondprent, dikwels 'n skermkiekie, as die omslag gestoor, en omdat ontginnings net leë omslae invul, het daardie prent 'n regte een geblokkeer. Hierdie nutsprogram skrap daardie prente en laat die omslae leeg. Omslae van ander bronne en alle agtergrondkuns bly. Daardie speletjies wys geen omslag totdat 'n ontginning een vind nie, so doen daarna 'n grootmaat-ontginning met <strong>Vul ontbrekende</strong>.</p>
         <p><em>Geen afhanklikhede vereis nie</em></p>
 
-        <h3>Massa HLTB-opsoek</h3>
-        <p>Voer 'n HowLongToBeat-opsoek uit vir elke speletjie sonder 'n speeltyd-beraming. Elke passing word gepunt volgens titel + platform + vrystellingsjaar; hoë-vertroue-passings word outomaties gestoor. Enigiets onder die vertroue-drempel (of met botsende platforms) word geparkeer vir menslike hersiening.</p>
-        <p><em>Soek elke speletjie op die HowLongToBeat-webwerf op, so dit het internettoegang nodig</em></p>
+        <h3>Massa-speeltyd-opsoek</h3>
+        <p>Voer 'n speeltyd-opsoek (IGDB, dan RAWG) uit vir elke speletjie sonder 'n speeltyd-beraming. Elke passing word gepunt volgens titel + platform + vrystellingsjaar; hoë-vertroue-passings word outomaties gestoor. Enigiets onder die vertroue-drempel (of met botsende platforms) word geparkeer vir menslike hersiening.</p>
+        <p><em>Vra IGDB en RAWG, so dit het internettoegang en hul sleutels nodig</em></p>
 
-        <h3>HLTB Hangende Hersiening</h3>
-        <p>Hersieningstou vir dubbelsinnige passings wat deur Massa HLTB-opsoek na vore gebring word. Elke hangende ry wys die bronspeletjie langs die HLTB-kandidaat met die rede waarom dit 'n kyk nodig het (soos Het jare ná hierdie speletjie uitgekom), die platform, die passingsvertroue en die speeltyd. Keur goed, verwerp, of kies 'n ander passing per ry. Die hersienings-nutsprogramkaart verskyn slegs in die ROM-gereedskap-middelpunt wanneer daar ten minste een hangende passing is.</p>
+        <h3>Speeltydnasien</h3>
+        <p>Hersieningstou vir dubbelsinnige passings wat deur die massa-opsoek na vore gebring word. Elke hangende ry wys die bronspeletjie langs die kandidaat met die rede waarom dit 'n kyk nodig het (soos Het jare ná hierdie speletjie uitgekom), die platform, die passingsvertroue en die speeltyd. Keur goed, verwerp, of kies 'n ander passing per ry. Die hersienings-nutsprogramkaart verskyn slegs in die ROM-gereedskap-middelpunt wanneer daar ten minste een hangende passing is.</p>
         <ul>
             <li><strong>Filteroortjies</strong> vir lae-vertroue-, alt-titel-, en platform-teenstrydigheid-passings.</li>
             <li><strong>Keur Goed</strong> skryf die speeltyd-beraming; <strong>Maak toe</strong> laat vaar die kandidaat en hou die opsoektou skoon.</li>
@@ -1978,8 +1983,8 @@
         <h4>Versamelaartrofeë wys almal as nie verdien nie</h4>
         <p>Druk <strong>Verfris vordering</strong> op die Versamelaartrofeë-bladsy. Om die bladsy oop te maak, tel hulle nie.</p>
 
-        <h4>"Geen HLTB-passing vir &hellip; gevind nie"</h4>
-        <p>Tik die titel wat HowLongToBeat gebruik in die soekkassie en soek weer. As HowLongToBeat gesê het dit het te veel versoeke gekry, wag RetroDB 15 minute voordat dit weer vra, en 'n soektog vind tot dan niks.</p>
+        <h4>"Geen speeltyd vir &hellip; gevind nie"</h4>
+        <p>Tik die titel wat IGDB of RAWG gebruik in die soekkassie en soek weer, of tik die tye self in. As 'n bron weens te veel versoeke gestop is, sê 'n opsoek dit eerder as om niks te vind nie.</p>
 
         <h3 id="ts-tools">Museum en ROM-gereedskap</h3>
 

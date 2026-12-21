@@ -49,7 +49,7 @@
     <a href="#retroachievements" class="help-nav-item">RetroAchievements</a>
     <a href="#steam-achievements" class="help-nav-item">Steam</a>
     <a href="#xbox-achievements" class="help-nav-item">Xbox</a>
-    <a href="#hltb" class="help-nav-item">HLTB</a>
+    <a href="#hltb" class="help-nav-item">Tempo di gioco</a>
     <a href="#trophies" class="help-nav-item">Trofei</a>
     <a href="#collector-trophies" class="help-nav-item">Trofei del collezionista</a>
     <a href="#museum" class="help-nav-item">Museo</a>
@@ -882,7 +882,7 @@
             <li>Immagine della classificazione per età (dal tuo sistema preferito, con fallback tramite mappatura incrociata)</li>
             <li>Galleria di screenshot con navigazione da tastiera (<kbd>&larr;</kbd> <kbd>&rarr;</kbd>)</li>
             <li>Video trailer (se disponibile)</li>
-            <li>Stime di tempo di gioco HLTB (Storia principale, Principale + Extra, Completista)</li>
+            <li>Stime del tempo di gioco (Storia principale, Principale + Extra, Completista)</li>
             <li>Stato e progressi RetroAchievements</li>
             <li>Giochi simili (collegamenti cliccabili)</li>
             <li>Dettagli sul supporto dei controller</li>
@@ -923,7 +923,7 @@
             <li><strong>Scansiona</strong> &mdash; Recupera i metadati dalle fonti degli scraper (<kbd>s</kbd>)</li>
             <li><strong>Riempimento AI</strong> &mdash; Riempi i campi mancanti con l'AI (richiede una chiave API AI)</li>
             <li><strong>Controlla RA</strong> &mdash; Cerca un set di obiettivi RetroAchievements</li>
-            <li><strong>Ricerca HLTB</strong> &mdash; Trova le stime del tempo di gioco da HowLongToBeat</li>
+            <li><strong>Cerca i tempi di gioco</strong> &mdash; Trova le stime del tempo di gioco da IGDB o RAWG</li>
         </ul>
 
         <h3>Stato di completamento</h3>
@@ -1243,25 +1243,30 @@
 
 <!-- HLTB -->
 <section id="hltb" class="help-section card">
-    <h2 class="card-title">How Long to Beat</h2>
+    <h2 class="card-title">Tempo di gioco</h2>
     <div class="card-body">
         <h3>Utilizzo</h3>
         <ol>
-            <li>Apri la pagina di un gioco e trova <strong>How Long to Beat</strong>, oppure apri la sua finestra <strong>Modifica</strong></li>
-            <li>La casella di ricerca contiene il titolo del gioco. Cambialo se HowLongToBeat conosce il gioco con un altro nome</li>
-            <li>Fai clic su <strong>"Cerca HLTB"</strong></li>
+            <li>Apri la pagina di un gioco e trova <strong>Tempo di gioco</strong>, oppure apri la sua finestra <strong>Modifica</strong></li>
+            <li>La casella di ricerca contiene il titolo del gioco. Cambialo se IGDB o RAWG conoscono il gioco con un altro nome</li>
+            <li>Fai clic su <strong>"Cerca il tempo di gioco"</strong>. RetroDB chiede prima a IGDB, e a RAWG solo se IGDB non ha un tempo</li>
             <li>Controlla l'unica corrispondenza mostrata, con la sua piattaforma e quanto è vicina, poi fai clic su <strong>Salva</strong>. <strong>Annulla</strong> non conserva nulla</li>
         </ol>
         <p>Se la casella contiene ancora il titolo del gioco, la ricerca prova anche gli altri titoli noti del gioco. Il testo che scrivi tu viene cercato così come lo scrivi.</p>
+
+        <h3>Inserire i tempi a mano</h3>
+        <p>Entrambe le finestre Modifica hanno caselle per <strong>Storia principale</strong>, <strong>Principale + Extra</strong> e <strong>Completista</strong>, in ore (decimali ammessi, da 0 a 10000). Salva con una casella modificata per conservare i tuoi tempi; svuota tutte e tre per cancellarli. Un tempo scritto da te non viene mai sostituito dalla ricerca in blocco.</p>
 
         <h3>Categorie di tempo</h3>
         <ul>
             <li><strong>Storia principale</strong> &mdash; Tempo di completamento di base</li>
             <li><strong>Principale + Extra</strong> &mdash; Con i contenuti secondari</li>
             <li><strong>Completista</strong> &mdash; Tutto al 100%</li>
+            <li><strong>Media</strong> &mdash; Il valore unico di RAWG, una media tra i suoi utenti e non un tempo della storia</li>
         </ul>
+        <p>Ogni tempo indica da dove viene: IGDB (con il numero di segnalazioni su cui si basa), RAWG (con un link a RAWG), inserito a mano, oppure HowLongToBeat per un tempo salvato prima che RetroDB smettesse di interrogarlo. HowLongToBeat ora blocca i programmi, quindi RetroDB non lo interroga.</p>
 
-        <h3>Dove appaiono i dati HLTB</h3>
+        <h3>Dove appaiono i tempi di gioco</h3>
         <ul>
             <li><strong>Finestra modale dei dettagli del gioco</strong> &mdash; Stime del tempo di gioco mostrate nelle info del gioco</li>
             <li><strong>Pagina completa dei dettagli del gioco</strong> &mdash; Stesse info sul tempo di gioco</li>
@@ -1270,7 +1275,7 @@
         </ul>
 
         <div class="help-tip">
-            <strong>Suggerimento:</strong> I dati HLTB sono mostrati anche in Analisi sotto la scheda Tempo di gioco, fornendoti stime per l'intera collezione.
+            <strong>Suggerimento:</strong> I tempi di gioco sono mostrati anche in Analisi sotto la scheda Tempo di gioco, fornendoti stime per l'intera collezione.
         </div>
     </div>
 </section>
@@ -1413,12 +1418,12 @@
                 <tr><td><strong>Grafici</strong></td><td>Giochi per piattaforma/produttore, per genere, cronologia anno per anno</td></tr>
                 <tr><td><strong>Sviluppatori</strong></td><td>Grafici a barre dei primi 15 sviluppatori ed editori</td></tr>
                 <tr><td><strong>Gameplay</strong></td><td>Suddivisione per genere, analisi delle modalità di gioco, distribuzione della struttura del gioco</td></tr>
-                <tr><td><strong>Tempo di gioco</strong></td><td>Analisi dei dati HLTB sul tempo di gioco nella tua collezione &mdash; tempo di gioco totale stimato, medie, distribuzione</td></tr>
+                <tr><td><strong>Tempo di gioco</strong></td><td>Analisi dei dati sul tempo di gioco nella tua collezione &mdash; tempo di gioco totale stimato, medie, distribuzione</td></tr>
                 <tr><td><strong>Punteggi delle recensioni</strong></td><td>Distribuzioni e medie dei punteggi della critica e degli utenti</td></tr>
                 <tr><td><strong>Vendite</strong></td><td>I giochi più venduti e i giochi venduti su più piattaforme con solo un totale combinato. I dati di vendita provengono dall'IA.</td></tr>
                 <tr><td><strong>Classificazioni per età</strong></td><td>Distribuzione delle classificazioni per età su tutti i sistemi di classificazione</td></tr>
                 <tr><td><strong>Obiettivi</strong></td><td>Copertura e completamento RetroAchievements per sistema</td></tr>
-                <tr><td><strong>Qualità dei dati</strong></td><td>Grafico radar della completezza dei metadati (descrizione, boxart, genere, sviluppatore, editore, data di uscita, screenshot, fanart, video, manuale, HLTB, classificazioni, modalità, regione)</td></tr>
+                <tr><td><strong>Qualità dei dati</strong></td><td>Grafico radar della completezza dei metadati (descrizione, boxart, genere, sviluppatore, editore, data di uscita, screenshot, fanart, video, manuale, tempo di gioco, classificazioni, modalità, regione)</td></tr>
                 <tr><td><strong>Crescita</strong></td><td>Cronologia di crescita della collezione che mostra quando i giochi sono stati aggiunti nel tempo</td></tr>
                 <tr><td><strong>Spazio di archiviazione</strong></td><td>Suddivisione dell'utilizzo dello spazio per sistema (con dimensioni dei file formattate)</td></tr>
                 <tr><td><strong>Classifiche</strong></td><td>Sistemi principali per conteggio giochi, giochi individuali più grandi per dimensione del file</td></tr>
@@ -1537,7 +1542,7 @@
         <p><em>Nessuna dipendenza richiesta</em></p>
 
         <h3>Controlla i tempi di gioco salvati</h3>
-        <p>Le ricerche più vecchie potevano salvare il tempo di gioco di un seguito, o di un altro gioco con lo stesso nome su un altro sistema. Questo strumento invia quelle corrispondenze alla pagina di revisione di HowLongToBeat, e nessun gioco cambia finché non decidi. Lì, Approva mantiene un tempo e Rifiuta lo cancella. Alcune corrispondenze sono corrette: HowLongToBeat non elenca tutti i sistemi su cui è uscito un gioco.</p>
+        <p>Le ricerche più vecchie potevano salvare il tempo di gioco di un seguito, o di un altro gioco con lo stesso nome su un altro sistema. Questo strumento invia quelle corrispondenze alla pagina Revisione dei tempi di gioco, e nessun gioco cambia finché non decidi. Lì, Approva mantiene un tempo e Rifiuta lo cancella. Alcune corrispondenze sono corrette: una fonte non elenca tutti i sistemi su cui è uscito un gioco.</p>
         <p><em>Nessuna dipendenza richiesta</em></p>
 
         <h3>Riordina generi, prospettive e modalità</h3>
@@ -1548,12 +1553,12 @@
         <p>RAWG non ha boxart. I vecchi scraping salvavano come copertina la sua immagine di sfondo, spesso uno screenshot, e poiché gli scraping riempiono solo le copertine vuote, quell'immagine ne bloccava una vera. Questo strumento elimina quelle immagini e lascia le copertine vuote. Le copertine di altre fonti e tutte le fanart restano. Quei giochi non mostrano alcuna copertina finché uno scraping non ne trova una, quindi esegui poi uno scraping in blocco con <strong>Riempi mancanti</strong>.</p>
         <p><em>Nessuna dipendenza richiesta</em></p>
 
-        <h3>Ricerca HLTB in blocco</h3>
-        <p>Esegui una ricerca HowLongToBeat per ogni gioco privo di una stima del tempo di gioco. Ogni corrispondenza viene valutata per titolo + piattaforma + anno di uscita; le corrispondenze ad alta confidenza vengono salvate automaticamente. Tutto ciò che è al di sotto della soglia di confidenza (o con piattaforme in conflitto) viene messo da parte per la revisione umana.</p>
-        <p><em>Cerca ogni gioco sul sito di HowLongToBeat, quindi serve l'accesso a Internet</em></p>
+        <h3>Ricerca del tempo di gioco in blocco</h3>
+        <p>Esegui una ricerca del tempo di gioco (IGDB, poi RAWG) per ogni gioco privo di una stima del tempo di gioco. Ogni corrispondenza viene valutata per titolo + piattaforma + anno di uscita; le corrispondenze ad alta confidenza vengono salvate automaticamente. Tutto ciò che è al di sotto della soglia di confidenza (o con piattaforme in conflitto) viene messo da parte per la revisione umana.</p>
+        <p><em>Interroga IGDB e RAWG, quindi servono l'accesso a Internet e le loro chiavi</em></p>
 
-        <h3>Revisione HLTB in attesa</h3>
-        <p>Coda di revisione per le corrispondenze ambigue emerse dalla Ricerca HLTB in blocco. Ogni riga in sospeso mostra il gioco di origine insieme al candidato HLTB, con il motivo per cui richiede un controllo (come Uscito anni dopo questo gioco), la piattaforma, la confidenza della corrispondenza e il tempo di gioco. Approva, rifiuta o scegli una corrispondenza diversa per ogni riga. La scheda dello strumento di revisione appare nell'hub degli Strumenti ROM solo quando c'è almeno una corrispondenza in sospeso.</p>
+        <h3>Revisione dei tempi di gioco</h3>
+        <p>Coda di revisione per le corrispondenze ambigue emerse dalla ricerca in blocco. Ogni riga in sospeso mostra il gioco di origine insieme al candidato, con il motivo per cui richiede un controllo (come Uscito anni dopo questo gioco), la piattaforma, la confidenza della corrispondenza e il tempo di gioco. Approva, rifiuta o scegli una corrispondenza diversa per ogni riga. La scheda dello strumento di revisione appare nell'hub degli Strumenti ROM solo quando c'è almeno una corrispondenza in sospeso.</p>
         <ul>
             <li><strong>Schede di filtro</strong> per corrispondenze a bassa confidenza, con titolo alternativo e con discrepanza di piattaforma.</li>
             <li><strong>Approva</strong> scrive la stima del tempo di gioco; <strong>Rifiuta</strong> scarta il candidato e mantiene pulita la coda di ricerca.</li>
@@ -1980,8 +1985,8 @@
         <h4>I Trofei del collezionista risultano tutti non ottenuti</h4>
         <p>Premi <strong>Aggiorna avanzamento</strong> nella pagina Trofei del collezionista. Aprire la pagina non li conta.</p>
 
-        <h4>'Nessuna corrispondenza HLTB trovata per &hellip;'</h4>
-        <p>Scrivi nella casella di ricerca il titolo usato da HowLongToBeat e cerca di nuovo. Se HowLongToBeat ha detto di aver ricevuto troppe richieste, RetroDB aspetta 15 minuti prima di chiedere ancora, e fino ad allora una ricerca non trova nulla.</p>
+        <h4>'Nessun tempo di gioco trovato per &hellip;'</h4>
+        <p>Scrivi nella casella di ricerca il titolo usato da IGDB o RAWG e cerca di nuovo, oppure scrivi tu i tempi. Se una fonte è bloccata per troppe richieste, la ricerca lo dice invece di non trovare nulla.</p>
 
         <h3 id="ts-tools">Museo e strumenti ROM</h3>
 
