@@ -612,6 +612,8 @@
   - type: enhancement
     label: "CHD Converter, CHD Verify, Duplicate Finder, Screenshot Dedup and Multi-Disc Organizer now have Pause and Resume buttons, as Archive Scanner already had"
   - type: fix
+    label: "Play times work again. HowLongToBeat now blocks programs, so RetroDB no longer asks it. Times now come from IGDB (rushed, normal and complete) or, when IGDB has none, as an average from RAWG, with a link to RAWG beside it. You can also type the three times yourself in either Edit window, and a bulk lookup never replaces times you typed. Every page says where a game's times came from, and times already saved from HowLongToBeat stay"
+  - type: fix
     label: "Background jobs cope with odd data. Fix Box and Manual Regions no longer stops at once when a game's history holds only AI Fill entries. Starting Resize Images and the WebP migration at the same moment can no longer let both run. When the AI gives no facts for a console in the museum job, it counts as failed and the job waits before its next request, so a busy AI service is not flooded"
   - type: fix
     label: "ROM tool pages keep in step with the job. Duplicate Finder and Screenshot Dedup no longer skip the first lines of the scan log. The CHD Converter marks each file Converted, Skipped or Failed instead of Pending forever, and keeps its file list when you leave the page and come back. Resume works on a paused Archive Scanner scan you come back to, instead of pausing again. Fix Box and Manual Regions keeps updating after one failed check and says when Pause, Resume or Stop fails. Screenshot Review's Show more button goes away after the last picture, and the Controllers page says when its library could not load instead of showing it as empty"
