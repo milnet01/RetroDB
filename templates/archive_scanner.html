@@ -775,15 +775,13 @@ let excludedPaths = ['mame', 'ps3', 'xbox360'];
 
 // Batch operation state
 let batchState = {
-    running: false,
     paused: false,
     cancelled: false,
     current: 0,
     total: 0,
     success: 0,
     failed: 0,
-    items: [],
-    type: null  // 'remove' or 'm3u'
+    items: []
 };
 
 // Only an admin may save settings (POST /api/rom-tools/settings).
@@ -1452,15 +1450,13 @@ async function batchRemoveUnwanted() {
     showConfirm('🧹 ' + {{ _('Batch Remove')|tojson }}, t({{ _('Archives to remove unwanted files from: {count}. Continue?')|tojson }}, {count: formatNumber(unwantedResults.length)}), async function() {
         // Initialize batch state
         batchState = {
-            running: true,
             paused: false,
             cancelled: false,
             current: 0,
             total: unwantedResults.length,
             success: 0,
             failed: 0,
-            items: unwantedResults,
-            type: 'remove'
+            items: unwantedResults
         };
         
         // Show the progress modal
@@ -1542,9 +1538,6 @@ async function processBatchRemove() {
     updateResultsTable();
     updateStats();
     updateBatchButtons();
-    
-    // Reset batch state
-    batchState.running = false;
 }
 
 function showBatchProgressModal(title) {
@@ -1618,15 +1611,13 @@ async function batchCreateM3U() {
         async function() {
             // Initialize batch state
             batchState = {
-                running: true,
                 paused: false,
                 cancelled: false,
                 current: 0,
                 total: multiFileResults.length,
                 success: 0,
                 failed: 0,
-                items: multiFileResults,
-                type: 'm3u'
+                items: multiFileResults
             };
             
             // Show the progress modal
@@ -1724,9 +1715,6 @@ async function processBatchM3U() {
     updateResultsTable();
     updateStats();
     updateBatchButtons();
-    
-    // Reset batch state
-    batchState.running = false;
 }
 
 // Batch buttons are live only while the results hold something for them to do.

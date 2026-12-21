@@ -299,7 +299,7 @@ def test_duplicate_scan_skips_files_linked_from_outside(rom_client, monkeypatch,
     assert names == {'Game (USA).sfc', 'Game (Europe).sfc'}
 
 
-def test_non_recursive_archive_scan_skips_links_out_of_the_root(tmp_path):
+def test_archive_scan_skips_links_out_of_the_root(tmp_path):
     from pathlib import Path
     from scraper.rom_tools import ArchiveScanner, ROMToolsConfig
     roms, outside = tmp_path / 'roms', tmp_path / 'outside'
@@ -309,7 +309,7 @@ def test_non_recursive_archive_scan_skips_links_out_of_the_root(tmp_path):
     (outside / 'Secret.zip').write_bytes(b'x')
     (roms / 'Linked.zip').symlink_to(outside / 'Secret.zip')
     cfg = ROMToolsConfig(recursive_scan=False, archive_types=['.zip'])
-    found = ArchiveScanner(cfg)._find_archives(Path(roms))
+    found = ArchiveScanner(cfg)._find_archives_filtered(Path(roms), [], ['.zip'])
     assert [p.name for p in found] == ['Inside.zip']
 
 

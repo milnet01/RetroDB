@@ -1202,124 +1202,6 @@ class ArchiveScanner:
         logger.info(f"Batch M3U complete: {results['succeeded']}/{results['processed']} succeeded, {results['moved_archives']} moved to staging")
         return results
     
-    # Legacy scan method for backward compatibility
-    def scan(self, path: str, task: TaskStatus) -> Dict[str, Any]:
-        """Scan directory for archives (legacy method)"""
-        self.task = task
-        task.status = "running"
-        task.start_time = time.time()
-        task.results = {
-            "archives_found": 0,
-            "total_size": 0,
-            "by_type": {},
-            "multi_disc": [],
-            "corrupt": [],
-            "files": []
-        }
-        
-        try:
-            root = Path(path)
-            if not root.exists():
-                raise ValueError(f"Path does not exist: {path}")
-            
-            # Find all archives
-            archives = self._find_archives(root)
-            task.total = len(archives)
-            task.logs.append(f"[{_timestamp()}] Found {len(archives)} archives to process")
-            
-            for i, archive_path in enumerate(archives):
-                if task.status == "cancelled":
-                    task.logs.append(f"[{_timestamp()}] Scan cancelled by user")
-                    break
-                
-                while task.status == "paused":
-                    time.sleep(0.5)
-                if task.status == "cancelled":  # PASS-59-119 — cancelled while paused
-                    break
-                
-                task.progress = i + 1
-                task.current_file = archive_path.name
-                update_task(task)
-                
-                self._process_archive(archive_path, task)
-            
-            task.status = "completed" if task.status != "cancelled" else "cancelled"
-            task.end_time = time.time()
-            task.logs.append(f"[{_timestamp()}] Scan completed. Found {task.results['archives_found']} archives ({format_size(task.results['total_size'])})")
-            
-        except Exception as e:
-            task.status = "error"
-            task.error = str(e)
-            # PASS-59-405 — create_task reaps only a task with an end time.
-            task.end_time = time.time()
-            task.logs.append(f"[{_timestamp()}] ERROR: {e!s}")
-            logger.error(f"Archive scan error: {e}")
-        
-        update_task(task)
-        return task.results
-    
-    def _find_archives(self, root: Path) -> List[Path]:
-        """Find all archive files in directory"""
-        archives = []
-        extensions = set(self.config.archive_types)
-        # Pass 41.14.C — resolve once; symlink-escape filter applied below
-        # for every recursive sweep.
-        root_resolved = root.resolve()
-
-        if self.config.recursive_scan:
-            for ext in extensions:
-                archives.extend(
-                    p for p in root.rglob(f"*{ext}")
-                    if _safe_under_root(p, root_resolved)
-                )
-        else:
-            for ext in extensions:
-                # PASS-59-119 — a symlinked file can leave the root too.
-                archives.extend(p for p in root.glob(f"*{ext}")
-                                if _safe_under_root(p, root_resolved))
-        
-        return sorted(archives)
-    
-    def _process_archive(self, archive_path: Path, task: TaskStatus):
-        """Process a single archive file"""
-        try:
-            ext = self._get_extension(archive_path)
-            size = archive_path.stat().st_size
-            
-            task.results["archives_found"] += 1
-            task.results["total_size"] += size
-            task.results["by_type"][ext] = task.results["by_type"].get(ext, 0) + 1
-            
-            archive_info = {
-                "path": str(archive_path),
-                "name": archive_path.name,
-                "size": size,
-                "type": ext,
-                "valid": True,
-                "contents": []
-            }
-            
-            # Verify integrity if requested
-            if self.config.verify_integrity:
-                is_valid = self._verify_archive(archive_path)
-                archive_info["valid"] = is_valid
-                if not is_valid:
-                    task.results["corrupt"].append(str(archive_path))
-                    task.logs.append(f"[{_timestamp()}] ⚠️ CORRUPT: {archive_path.name}")
-            
-            # List contents
-            contents = self._list_archive_contents(archive_path) or []
-            archive_info["contents"] = contents
-            
-            # Check for multi-disc
-            if self._is_multi_disc(contents, archive_path):
-                task.results["multi_disc"].append(str(archive_path))
-            
-            task.results["files"].append(archive_info)
-            
-        except Exception as e:
-            task.logs.append(f"[{_timestamp()}] Error processing {archive_path.name}: {e}")
-    
     def _get_extension(self, path: Path) -> str:
         """Get archive extension"""
         name = path.name.lower()
@@ -1406,20 +1288,7 @@ class ArchiveScanner:
             logger.debug(f"Could not read {member} in {archive_path}: {e}")
             return None
         return data.decode('utf-8', errors='surrogateescape')
-    
-    def _is_multi_disc(self, contents: List[str], archive_path: Path) -> bool:
-        """Check if archive contains multi-disc game"""
-        disc_patterns = [
-            r'disc\s*[0-9]', r'disk\s*[0-9]', r'cd\s*[0-9]',
-            r'\(disc\s*[0-9]\)', r'\(disk\s*[0-9]\)', r'\(cd\s*[0-9]\)'
-        ]
-        
-        for content in contents:
-            for pattern in disc_patterns:
-                if re.search(pattern, content.lower()):
-                    return True
-        return False
-    
+
 
 # =============================================================================
 # HELPER FUNCTIONS
