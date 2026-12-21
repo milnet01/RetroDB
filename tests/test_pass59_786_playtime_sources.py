@@ -712,3 +712,62 @@ def test_the_loaded_play_time_must_be_short_text(page_game):
                 'playtime_complete': '', 'playtime_loaded': loaded}
         assert client.post(f'/api/game/{gid}/edit', json=body, headers=headers).status_code == 400
     assert (row()['playtime_estimate'], row()['playtime_source']) == ('Main: 9 hrs', 'igdb')
+
+
+def test_the_help_names_what_the_screen_shows():
+    help_text = _read('templates/help.html')
+    section = help_text[help_text.index('<section id="hltb"'):help_text.index('<!-- Trophies -->')]
+    assert 'Look Up Play Time"' in section and 'Look Up Play Times' not in section
+    assert 'Main Story</strong>, <strong>Main + Extras</strong> and <strong>Completionist' in section
+    for rel in ('templates/_modals/game_edit_modal.html', 'templates/_modals/edit_modal.html'):
+        for label in ("_('Main Story')", "_('Main + Extras')", "_('Completionist')"):
+            assert label in _read(rel), (rel, label)
+    assert "_('Look Up Play Time')" in _read('templates/_modals/game_edit_modal.html')
+
+
+def test_the_igdb_report_count_has_a_singular_and_a_plural_form(page_game):
+    client, _, gid, set_time, _row = page_game
+    set_time('Main: 3 hrs', 'igdb', 1)
+    assert 'Times from IGDB (1 report)' in client.get(f'/game/{gid}').get_data(as_text=True)
+    set_time('Main: 3 hrs', 'igdb', 1500)
+    assert 'Times from IGDB (1 500 reports)' in client.get(f'/game/{gid}').get_data(as_text=True)
+    assert "reports === 1" in _read('static/js/utils.js')
+
+
+def _psn_page(client, conn_path, gid):
+    conn = sqlite3.connect(conn_path)
+    conn.execute("INSERT INTO psn_games (npwr_id, user_id, title, linked_game_id) "
+                 "VALUES ('NPWRB786', 1, 'OutRun', ?)", (gid,))
+    conn.commit()
+    conn.close()
+    try:
+        return client.get('/psn-trophies/NPWRB786').get_data(as_text=True)
+    finally:
+        conn = sqlite3.connect(conn_path)
+        conn.execute("DELETE FROM psn_games WHERE npwr_id = 'NPWRB786'")
+        conn.commit()
+        conn.close()
+
+
+def _local_page(client, monkeypatch, gid):
+    from routes import trophies
+    from scraper.trophy_parser import TrophySet
+    game = dict(trophies.game_with_system(gid))
+    monkeypatch.setattr(trophies, 'get_trophy_data', lambda path=None: (
+        {'NPWRB786': TrophySet(npcomm_id='NPWRB786', title='OutRun', description='')}, {}))
+    monkeypatch.setattr(trophies, 'find_matching_game', lambda *a, **k: game)
+    return client.get('/trophies/NPWRB786').get_data(as_text=True)
+
+
+def test_rawg_credit_on_the_trophy_pages_only_for_a_rawg_time(page_game, monkeypatch):
+    import os
+    client, _, gid, set_time, _row = page_game
+    path = os.environ['RETRODB_DB_PATH']
+    for stored, source, reports, expect_rawg in (
+            ('Average: 25 hrs', 'rawg', None, True),
+            ('Main: 3.5 hrs', 'igdb', 8, False)):
+        set_time(stored, source, reports)
+        for name, html in (('psn', _psn_page(client, path, gid)),
+                           ('local', _local_page(client, monkeypatch, gid))):
+            assert 'play-time-source' in html, name
+            assert (RAWG_LINK in html) is expect_rawg, (name, source)

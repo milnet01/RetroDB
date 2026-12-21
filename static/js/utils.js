@@ -167,7 +167,9 @@ function formatHltbPlaytime(pending) {
 function playTimeSourceText(source, reports) {
     if (source === 'igdb') {
         return reports
-            ? t('Times from IGDB ({count} reports)', {count: formatNumber(reports)})
+            ? (reports === 1
+                ? t('Times from IGDB ({count} report)', {count: formatNumber(reports)})
+                : t('Times from IGDB ({count} reports)', {count: formatNumber(reports)}))
             : t('Times from IGDB');
     }
     if (source === 'rawg') return t('Average play time from RAWG');

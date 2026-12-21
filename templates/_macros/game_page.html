@@ -53,7 +53,7 @@
    playTimeSourceHtml (static/js/utils.js). #}
 {% macro play_time_source(source, reports) %}
 {% if source == 'igdb' %}
-<div class="play-time-source">{% if reports %}{{ _('Times from IGDB (%(count)s reports)', count=reports|format_number) }}{% else %}{{ _('Times from IGDB') }}{% endif %}</div>
+<div class="play-time-source">{% if reports %}{{ ngettext('Times from IGDB (%(num)s report)', 'Times from IGDB (%(num)s reports)', reports, num=reports|format_number) }}{% else %}{{ _('Times from IGDB') }}{% endif %}</div>
 {% elif source == 'rawg' %}
 <div class="play-time-source"><a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">{{ _('Average play time from RAWG') }}</a></div>
 {% elif source == 'manual' %}

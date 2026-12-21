@@ -1336,6 +1336,8 @@ const GameEditModal = {
                 GameEditModal.currentData.playtime_source = pending.source;
                 GameEditModal.currentData.playtime_source_id = pending.source_id;
                 GameEditModal.currentData.playtime_reports = pending.reports;
+                // The boxes are fetched again; a failed fetch must not leave old ones cached.
+                delete GameEditModal.currentData.playtime_boxes;
                 GameDetailModal.cache.set(GameEditModal.currentData.id, GameEditModal.currentData);
                 GameEditModal.loadPlayTimeBoxes(GameEditModal.currentData.id);
             }
@@ -1351,6 +1353,7 @@ const GameEditModal = {
                 GameEditModal.currentData.playtime_source = null;
                 GameEditModal.currentData.playtime_source_id = null;
                 GameEditModal.currentData.playtime_reports = null;
+                delete GameEditModal.currentData.playtime_boxes;
                 GameDetailModal.cache.set(GameEditModal.currentData.id, GameEditModal.currentData);
                 GameEditModal.loadPlayTimeBoxes(GameEditModal.currentData.id);
             }
