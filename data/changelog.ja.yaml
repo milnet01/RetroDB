@@ -917,6 +917,9 @@
     label: "CHDコンバーター、CHD検証、重複ファインダー、スクリーンショット重複除去、マルチディスクオーガナイザーに、アーカイブスキャナーにすでにあった一時停止と再開のボタンが付きました"
     en: "CHD Converter, CHD Verify, Duplicate Finder, Screenshot Dedup and Multi-Disc Organizer now have Pause and Resume buttons, as Archive Scanner already had"
   - type: fix
+    label: "プレイ時間が再び使えるようになりました。HowLongToBeatがプログラムからのアクセスをブロックするようになったため、RetroDBはもう問い合わせません。時間はIGDB（急ぎ・通常・完全）から取得し、IGDBにない場合はRAWGの平均を使い、その横にRAWGへのリンクを表示します。どちらの編集ウィンドウでも3つの時間を自分で入力でき、一括検索で入力した時間が置き換えられることはありません。各ページにはゲームの時間の取得元が表示され、HowLongToBeatから保存済みの時間はそのまま残ります"
+    en: "Play times work again. HowLongToBeat now blocks programs, so RetroDB no longer asks it. Times now come from IGDB (rushed, normal and complete) or, when IGDB has none, as an average from RAWG, with a link to RAWG beside it. You can also type the three times yourself in either Edit window, and a bulk lookup never replaces times you typed. Every page says where a game's times came from, and times already saved from HowLongToBeat stay"
+  - type: fix
     label: "バックグラウンドジョブが変わったデータに対応しました。ボックスとマニュアルの地域を修正は、ゲームの履歴にAI補完の項目しかないときにすぐ止まらなくなりました。画像のサイズ変更とWebP移行を同時に開始しても、両方が動くことはなくなりました。ミュージアムのジョブでAIがコンソールの情報を返さなかった場合は失敗として数え、ジョブは次のリクエストの前に待つので、混み合ったAIサービスに負荷をかけすぎません"
     en: "Background jobs cope with odd data. Fix Box and Manual Regions no longer stops at once when a game's history holds only AI Fill entries. Starting Resize Images and the WebP migration at the same moment can no longer let both run. When the AI gives no facts for a console in the museum job, it counts as failed and the job waits before its next request, so a busy AI service is not flooded"
   - type: fix

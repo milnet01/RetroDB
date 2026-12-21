@@ -75,9 +75,8 @@ msgid "Xbox achievement sync"
 msgstr "Xbox-prestasiesinkronisering"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Speeltyd"
+msgstr "Soek speeltyd"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -973,9 +972,8 @@ msgid "Failed to apply metadata."
 msgstr "Kon nie metadata toepas nie."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "HLTB-data word met die gekoppelde speletjie gedeel."
+msgstr "Die speeltyd waarmee die venster oopgemaak is, is nie geldig nie"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2185,26 +2183,25 @@ msgstr "Onbekende hersieningsfilter"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "'n Speeltyd moet 'n getal ure van 0 tot %(max)s wees"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat antwoord nie. Probeer later weer."
+msgstr "Die speeltydbronne antwoord nie. Probeer later weer."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "Geen HLTB-passing vir \"%(title)s\" gevind nie"
+msgstr "Geen speeltyd gevind vir \"%(title)s\" nie"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Geen soeknavraag verskaf nie"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "Geen HLTB-passing vir \"%(query)s\" gevind nie"
+msgstr "Geen speeltyd gevind vir \"%(query)s\" nie"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2803,13 +2800,12 @@ msgstr "Avatar opgedateer!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Voeg saam"
+msgstr "Gemiddeld"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "Gemiddelde speeltyd van RAWG"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2964,9 +2960,8 @@ msgid "Clear Scraped Data"
 msgstr "Maak geskraapte data skoon"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Vee HLTB-data vir hierdie speletjie uit?"
+msgstr "Maak die speeltyd vir hierdie speletjie skoon?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3515,9 +3510,8 @@ msgid "Error"
 msgstr "Fout"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "Fout tydens uitvee van HLTB-data"
+msgstr "Fout met skoonmaak van speeltyd"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3533,9 +3527,8 @@ msgstr "Fout tydens laai van loglêer"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "Fout tydens opsoek van HLTB"
+msgstr "Fout met soek van speeltyd"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3548,9 +3541,8 @@ msgid "Error saving game: {error}"
 msgstr "Fout met stoor van speletjie: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Fout met stoor van lys."
+msgstr "Fout met stoor van speeltyd"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3617,9 +3609,9 @@ msgid "Failed to clear data"
 msgstr "Kon nie data uitvee nie"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "Kon nie HLTB uitvee nie: {error}"
+msgstr "Kon nie speeltyd skoonmaak nie: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3666,9 +3658,9 @@ msgid "Failed to save avatar"
 msgstr "Kon nie avatar stoor nie"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "Kon nie HLTB stoor nie: {error}"
+msgstr "Kon nie speeltyd stoor nie: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3813,9 +3805,8 @@ msgid "From"
 msgstr "Vanaf"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "Van HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4102,9 +4093,8 @@ msgstr "Loglêer verwyder"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Gaan gestoorde speeltye na"
+msgstr "Soek speeltye"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4171,13 +4161,13 @@ msgstr ""
 "dieselfde speletjie verwys voordat jy stoor."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"Gepas via alternatiewe titel \"{term}\" — HLTB wys dit as \"{match}\". "
-"Bevestig voordat jy stoor."
+"Gevind deur die alternatiewe titel \"{term}\" – die bron lys dit as "
+"\"{match}\". Bevestig voor jy stoor."
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4390,9 +4380,8 @@ msgstr ""
 "gekoppel."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Geen speeltyddata nie"
+msgstr "Geen speeltyd gevind nie"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4576,19 +4565,16 @@ msgid "Play"
 msgstr "Speel"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Beraamde speeltyd"
+msgstr "Speeltyd skoongemaak"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "HLTB-opsoek gekanselleer"
+msgstr "Speeltydsoektog gekanselleer"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Speeltyd"
+msgstr "Speeltyd gestoor"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5135,13 +5121,12 @@ msgid "Settings"
 msgstr "Instellings"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
 msgstr ""
-"Verskeie speletjies op HowLongToBeat het hierdie naam, en nie een is op "
-"hierdie konsole nie. Kies asseblief die regte een:"
+"Verskeie speletjies het hierdie naam, en nie een is op hierdie konsole "
+"nie. Kies die regte een:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5577,17 +5562,17 @@ msgstr "Merk ten minste twee speletjies."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "Tye van IGDB"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "Tye van IGDB ({count} verslag)"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "Tye van IGDB ({count} verslae)"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5611,7 +5596,7 @@ msgstr "Probeer om u soektog of filters aan te pas"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Met die hand ingetik"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6057,14 +6042,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Vind speletjies met prestasies"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 Soek HLTB op"
+msgstr "🔍 Soek speeltyd"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Gaan gestoorde speeltye na"
+msgstr "🗑️ Maak speeltyd skoon"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6377,26 +6360,24 @@ msgstr ""
 " Skraap."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
-msgstr "HowLongToBeat antwoord nie, so die soektog is gestaak. Probeer later weer."
+msgstr ""
+"Die speeltydbronne antwoord nie, so die soektog is gestop. Probeer later "
+"weer."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Hierdie speletjie loop reeds"
+msgstr "Die speeltydsoektog loop reeds"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Steam-sinkronisering loop reeds op 'n ander werkerproses."
+msgstr "Die speeltydsoektog loop reeds in 'n ander werkerproses."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "HLTB-opsoek gekanselleer"
+msgstr "Geen speeltydsoektog loop wat gekanselleer kan word nie"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7149,9 +7130,8 @@ msgid "Average Game Length"
 msgstr "Gemiddelde speletjielengte"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Speletjies met hierdie naam"
+msgstr "Speletjies met speeltyd"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7325,7 +7305,6 @@ msgstr "Video"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "Speeltyd"
 
@@ -9206,9 +9185,8 @@ msgid "RetroAchievements earned"
 msgstr "RetroAchievements verdien"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Beraamde totaal (HLTB)"
+msgstr "Beraamde totale speeltyd"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -9965,9 +9943,8 @@ msgstr "Speletjietitel om na te soek"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "Soek HLTB op"
+msgstr "Soek speeltyd"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10311,28 +10288,25 @@ msgid "via “{term}”"
 msgstr "via “{term}”"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"Gepas deur alternatiewe titel \"{term}\" — HLTB wys dit as \"{name}\". "
-"Bevestig voordat jy stoor."
+"Gevind deur die alternatiewe titel \"{term}\" – die bron lys dit as "
+"\"{name}\". Bevestig voor jy stoor."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Kon nie tydsone stoor nie"
+msgstr "Kon nie speeltyd stoor nie"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Gaan gestoorde speeltye na"
+msgstr "Maak speeltyd skoon"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Kon nie data uitvee nie"
+msgstr "Kon nie speeltyd skoonmaak nie"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10747,16 +10721,14 @@ msgstr "Soek in die handleiding"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Beraamde speeltyd"
+msgstr "Speeltydnasien"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"Gaan na en keur grootmaat-HowLongToBeat-opsoekpassings goed wat 'n "
-"menslike oogopslag benodig."
+"Hersien en keur massa-speeltydsoektog-treffers goed wat 'n mens se "
+"oogopslag nodig het."
 
 #: templates/hltb_review.html:17
 msgid "Approve All"
@@ -10787,18 +10759,16 @@ msgid "Already saved"
 msgstr "Reeds gestoor"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Geen hangende HLTB-passings nie"
+msgstr "Geen hangende speeltydtreffers nie"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Voer 'n grootmaat-HLTB-opsoek vanaf die ROM-nutsmiddel-sentrum uit om "
-"passings hier vir nasien te wag."
+"Voer die massa-speeltydsoektog vanuit die ROM-nutsgoedcentrum uit om "
+"treffers hier vir hersiening in die ry te plaas."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10849,21 +10819,16 @@ msgid "Other matches"
 msgstr "Ander passings"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Soek tans in alle bronne..."
+msgstr "Soek tans speeltye..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr ""
-"HowLongToBeat vind nou ’n ander speletjie hiervoor. Kies asseblief die "
-"regte een:"
+msgstr "Die soektog vind nou 'n ander speletjie hiervoor. Kies die regte een:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat het geen ander speletjie met hierdie naam nie."
+msgstr "Geen ander speletjie met hierdie naam is gevind nie."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10889,11 +10854,11 @@ msgid "{count} low-confidence"
 msgstr "{count} lae sekerheid"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
 msgstr ""
-"HLTB het nie '{title}' gevind nie, maar dit via 'n alternatiewe titel "
-"gepas"
+"'{title}' is nie gevind nie, maar dit het deur 'n alternatiewe titel "
+"ooreengestem"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10942,14 +10907,14 @@ msgid "Approve all visible matches?"
 msgstr "Keur alle sigbare passings goed?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"HLTB-passings wat wag om op jou speletjies toegepas te word: {count}. Kan"
-" nie ongedaan gemaak word sonder om elke speletjie met die hand te klaar "
-"nie."
+"Speeltydtreffers wat op jou speletjies toegepas word: {count}. Kan nie "
+"ongedaan gemaak word sonder om dit by elke speletjie met die hand skoon "
+"te maak nie."
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -10965,13 +10930,13 @@ msgid "Reject all visible matches?"
 msgstr "Wys alle sigbare passings van die hand?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"HLTB-passings in die tou wat laat val sal word: {count}. Niks word na jou"
-" speletjies geskryf nie; hulle behou wat hulle het."
+"Speeltydtreffers in die ry wat verwerp word: {count}. Niks word in jou "
+"speletjies geskryf nie; hulle behou wat hulle het."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11214,9 +11179,8 @@ msgstr ""
 "dieselfde speletjie."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Speeltyd"
+msgstr "Speeltyd gevind"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11239,14 +11203,12 @@ msgid " ({confidence} confidence)"
 msgstr " ({confidence} sekerheid)"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Kon nie lys stoor nie."
+msgstr "Kon nie speeltyd stoor nie."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "HLTB-soektog het misluk"
+msgstr "Speeltydsoektog het misluk"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11265,15 +11227,13 @@ msgid "Error: {error}"
 msgstr "Fout: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "Is jy seker jy wil die HLTB-speeltyddata verwyder?"
+msgstr "Is jy seker jy wil die speeltyd verwyder?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Kon nie data uitvee nie"
+msgstr "Kon nie speeltyd skoonmaak nie."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11847,16 +11807,14 @@ msgid "Synced with linked game"
 msgstr "Gesinkroniseer met gekoppelde speletjie"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
 msgstr ""
-"Koppel hierdie PSN-speletjie aan 'n RetroDB-speletjie om HLTB-data by te "
-"voeg."
+"Koppel hierdie PSN-speletjie aan 'n RetroDB-speletjie om 'n speeltyd by "
+"te voeg."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "HLTB-data word met die gekoppelde speletjie gedeel."
+msgstr "Die speeltyd word met die gekoppelde speletjie gedeel."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12489,32 +12447,30 @@ msgstr ""
 "daardie prente uit sodat 'n skraap regte omslae kan vind."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Haal HowLongToBeat-speeltyd vir elke speletjie. Hoë-selfvertroue primêre-"
-"titel-passings pas outomaties toe; alternatiewe-titel-passings en lae-"
-"selfvertroue treffers word in wagry vir hersiening geplaas sodat jy in "
-"massa kan goedkeur of afkeur."
+"Haal speeltye (eers IGDB, dan RAWG) vir elke speletjie. Treffers met hoë "
+"vertroue op die hooftitel word outomaties toegepas; treffers op "
+"alternatiewe titels en lae-vertroue-treffers word vir hersiening in die "
+"ry geplaas sodat jy hulle in massa kan goedkeur of verwerp."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Gebruik gestoorde alternatiewe titels"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Hersien en keur HLTB-passings goed wat tydens 'n massa-opsoek gemerk is "
-"&mdash; alternatiewe-titel-passings en enigiets onder die selfvertroue-"
-"drempel."
+"Hersien en keur speeltydtreffers goed wat tydens 'n massasoektog gemerk "
+"is &mdash; treffers op alternatiewe titels en alles onder die "
+"vertrouensdrempel."
 
 #: templates/rom_tools_hub.html:466
 msgid "Requires review"
@@ -12683,9 +12639,9 @@ msgid "No saved play time looks wrong."
 msgstr "Geen gestoorde speeltyd lyk verkeerd nie."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "{count} speeltye na die HowLongToBeat-nasienbladsy gestuur."
+msgstr "{count} speeltye is na die speeltydnasienbladsy gestuur."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12726,7 +12682,6 @@ msgid "Could not clear the pictures"
 msgstr "Kon nie die prente uitvee nie"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12738,27 +12693,23 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Haal HowLongToBeat-speeltyd vir elke speletjie.\n"
+"Haal speeltye (eers IGDB, dan RAWG) vir elke speletjie.\n"
 "\n"
-"Primêre-titel-passings met hoë sekerheid word outomaties toegepas.\n"
-"Alternatiewe-titel-passings en passings met lae sekerheid word vir "
-"hersiening in tou geplaas op die HLTB-hersieningsbladsy.\n"
+"Treffers met hoë vertroue op die hooftitel word outomaties toegepas.\n"
+"Treffers op alternatiewe titels en lae-vertroue-treffers word vir "
+"hersiening op die Speeltydnasien-bladsy in die ry geplaas.\n"
 "\n"
-"Die standaard is dat slegs speletjies sonder 'n bestaande HLTB-passing "
-"verwerk word. HLTB beperk die aantal versoeke, so dit loop stadig in die "
-"agtergrond — jy kan die bladsy verlaat."
+"Standaard word slegs speletjies sonder speeltyd verwerk. Die bronne "
+"beperk hoe vinnig hulle antwoord, so dit loop stadig op die agtergrond – "
+"jy kan die bladsy verlaat."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
-msgstr ""
-"Grootmaat-HLTB-opsoek het begin — passings in die tou sal op die "
-"hersieningsbladsy verskyn"
+msgstr "Speeltydsoektog begin – treffers in die ry sal op die nasienbladsy verskyn"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Kon nie generering begin nie"
+msgstr "Kon nie die speeltydsoektog begin nie"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15321,8 +15272,8 @@ msgstr "Voer Xbox-speletjies in en sinkroniseer prestasies om hulle hier te sien
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tye van IGDB (%(num)s verslag)"
+msgstr[1] "Tye van IGDB (%(num)s verslae)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15791,7 +15742,7 @@ msgstr "Klik × om te verwyder, gebruik aftreklys om speelmodusse by te voeg"
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Tik die tye self in (ure)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15799,6 +15750,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"As jy 'n veranderde tyd stoor, vervang dit die opgesoekte een. Maak al "
+"drie blokkies leeg om dit skoon te maak."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

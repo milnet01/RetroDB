@@ -75,9 +75,8 @@ msgid "Xbox achievement sync"
 msgstr "Synkronisering av Xbox-prestasjoner"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Spilletid"
+msgstr "Oppslag av spilletid"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -973,9 +972,8 @@ msgid "Failed to apply metadata."
 msgstr "Kunne ikke bruke metadata."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "HLTB-data deles med det koblede spillet."
+msgstr "Spilletiden vinduet ble åpnet med, er ugyldig"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2180,26 +2178,25 @@ msgstr "Ukjent gjennomgangsfilter"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "En spilletid må være et antall timer fra 0 til %(max)s"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat svarer ikke. Prøv igjen senere."
+msgstr "Kildene til spilletid svarer ikke. Prøv igjen senere."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "Ingen HLTB-treff funnet for «%(title)s»"
+msgstr "Fant ingen spilletid for \"%(title)s\""
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Ingen søkeord angitt"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "Ingen HLTB-treff funnet for «%(query)s»"
+msgstr "Fant ingen spilletid for \"%(query)s\""
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2798,13 +2795,12 @@ msgstr "Avatar oppdatert!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Slå sammen"
+msgstr "Gjennomsnitt"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "Gjennomsnittlig spilletid fra RAWG"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2959,9 +2955,8 @@ msgid "Clear Scraped Data"
 msgstr "Fjern skrapede data"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Fjerne HLTB-data for dette spillet?"
+msgstr "Slette spilletiden for dette spillet?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3508,9 +3503,8 @@ msgid "Error"
 msgstr "Feil"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "Feil ved fjerning av HLTB-data"
+msgstr "Feil ved sletting av spilletid"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3526,9 +3520,8 @@ msgstr "Feil ved lasting av loggfil"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "Feil ved oppslag i HLTB"
+msgstr "Feil ved oppslag av spilletid"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3541,9 +3534,8 @@ msgid "Error saving game: {error}"
 msgstr "Feil ved lagring av spill: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Feil ved lagring av listen."
+msgstr "Feil ved lagring av spilletid"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3610,9 +3602,9 @@ msgid "Failed to clear data"
 msgstr "Kunne ikke fjerne data"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "Kunne ikke tømme HLTB: {error}"
+msgstr "Kunne ikke slette spilletid: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3659,9 +3651,9 @@ msgid "Failed to save avatar"
 msgstr "Kunne ikke lagre avataren"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "Kunne ikke lagre HLTB: {error}"
+msgstr "Kunne ikke lagre spilletid: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3806,9 +3798,8 @@ msgid "From"
 msgstr "Fra"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "Fra HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4095,9 +4086,8 @@ msgstr "Loggfil slettet"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Sjekk lagrede spilletider"
+msgstr "Slå opp spilletider"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4164,13 +4154,13 @@ msgstr ""
 "til samme spill før du lagrer."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"Matchet via alternativ tittel «{term}» — HLTB viser den som «{match}». "
-"Bekreft før du lagrer."
+"Treff via alternativ tittel \"{term}\" – kilden oppgir den som "
+"\"{match}\". Bekreft før lagring."
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4383,9 +4373,8 @@ msgstr ""
 "eksisterende spill."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Ingen spilletidsdata"
+msgstr "Fant ingen spilletid"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4567,19 +4556,16 @@ msgid "Play"
 msgstr "Spill"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Estimert spilletid"
+msgstr "Spilletid slettet"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "HLTB-oppslag avbrutt"
+msgstr "Oppslag av spilletid avbrutt"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Spilletid"
+msgstr "Spilletid lagret"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5129,13 +5115,10 @@ msgid "Settings"
 msgstr "Innstillinger"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
-msgstr ""
-"Flere spill på HowLongToBeat har dette navnet, og ingen er for denne "
-"konsollen. Velg det riktige:"
+msgstr "Flere spill har dette navnet, og ingen er på denne konsollen. Velg riktig:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5567,17 +5550,17 @@ msgstr "Kryss av minst to spill."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "Tider fra IGDB"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "Tider fra IGDB ({count} rapport)"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "Tider fra IGDB ({count} rapporter)"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5601,7 +5584,7 @@ msgstr "Prøv å justere søket eller filtrene"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Skrevet inn for hånd"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6047,14 +6030,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Finn spill med prestasjoner"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 Slå opp HLTB"
+msgstr "🔍 Slå opp spilletid"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Sjekk lagrede spilletider"
+msgstr "🗑️ Slett spilletid"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6363,26 +6344,24 @@ msgstr ""
 "Skraping."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
-msgstr "HowLongToBeat svarer ikke, så oppslaget ble stoppet. Prøv igjen senere."
+msgstr ""
+"Kildene til spilletid svarer ikke, så oppslaget ble stoppet. Prøv igjen "
+"senere."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Dette spillet kjører allerede"
+msgstr "Oppslag av spilletid pågår allerede"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Steam-synkronisering kjører allerede i en annen arbeidsprosess."
+msgstr "Oppslag av spilletid pågår allerede i en annen arbeidsprosess."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "HLTB-oppslag avbrutt"
+msgstr "Ingen oppslag av spilletid pågår, så det er ingenting å avbryte"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7129,9 +7108,8 @@ msgid "Average Game Length"
 msgstr "Gjennomsnittlig spillengde"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Spill med dette navnet"
+msgstr "Spill med spilletid"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7305,7 +7283,6 @@ msgstr "Video"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "Spilletid"
 
@@ -9181,9 +9158,8 @@ msgid "RetroAchievements earned"
 msgstr "RetroAchievements opptjent"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Estimert total (HLTB)"
+msgstr "Estimert total spilletid"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -9940,9 +9916,8 @@ msgstr "Spilltittel å slå opp"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "Slå opp HLTB"
+msgstr "Slå opp spilletid"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10284,28 +10259,25 @@ msgid "via “{term}”"
 msgstr "via «{term}»"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"Funnet via alternativ tittel «{term}» – HLTB viser det som «{name}». "
-"Bekreft før du lagrer."
+"Treff via alternativ tittel \"{term}\" – kilden oppgir den som "
+"\"{name}\". Bekreft før lagring."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Kunne ikke lagre tidssone"
+msgstr "Kunne ikke lagre spilletid"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Sjekk lagrede spilletider"
+msgstr "Slett spilletid"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Kunne ikke fjerne data"
+msgstr "Kunne ikke slette spilletid"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10720,16 +10692,14 @@ msgstr "Søk i håndboken"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Estimert spilletid"
+msgstr "Gjennomgang av spilletid"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"Gjennomgå og godkjenn masseoppslag-treff fra HowLongToBeat som trenger et"
-" menneskelig blikk."
+"Gå gjennom og godkjenn treff fra masseoppslag av spilletid som trenger et"
+" menneskeblikk."
 
 #: templates/hltb_review.html:17
 msgid "Approve All"
@@ -10760,18 +10730,16 @@ msgid "Already saved"
 msgstr "Allerede lagret"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Ingen ventende HLTB-treff"
+msgstr "Ingen ventende treff på spilletid"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Kjør et masseoppslag for HLTB fra ROM-verktøynavet for å sette treff i kø"
-" for gjennomgang her."
+"Kjør masseoppslag av spilletid fra ROM-verktøyhuben for å legge treff i "
+"kø for gjennomgang her."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10822,19 +10790,16 @@ msgid "Other matches"
 msgstr "Andre treff"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Søker i alle kilder ..."
+msgstr "Søker etter spilletider..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr "HowLongToBeat finner nå et annet spill for dette. Velg det riktige:"
+msgstr "Oppslaget finner nå et annet spill for dette. Velg riktig:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat har ikke noe annet spill med dette navnet."
+msgstr "Fant ikke noe annet spill med dette navnet."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10860,9 +10825,9 @@ msgid "{count} low-confidence"
 msgstr "{count} med lav sikkerhet"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "HLTB fant ikke '{title}', men fant treff via en alternativ tittel"
+msgstr "'{title}' ble ikke funnet, men ga treff via en alternativ tittel"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10911,13 +10876,13 @@ msgid "Approve all visible matches?"
 msgstr "Godkjenne alle synlige treff?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"Ventende HLTB-treff som skal brukes på spillene dine: {count}. Kan ikke "
-"angres uten å bruke Tøm manuelt på hvert spill."
+"Treff på spilletid som skal brukes på spillene dine: {count}. Kan ikke "
+"angres uten en manuell Tøm på hvert spill."
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -10933,13 +10898,13 @@ msgid "Reject all visible matches?"
 msgstr "Avvise alle synlige treff?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"HLTB-treff i køen som fjernes: {count}. Ingenting skrives til spillene "
-"dine; de beholder det de har."
+"Treff på spilletid i kø som skal forkastes: {count}. Ingenting skrives "
+"til spillene dine; de beholder det de har."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11184,9 +11149,8 @@ msgstr ""
 "spillet."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Spilletid"
+msgstr "Spilletid funnet"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11209,14 +11173,12 @@ msgid " ({confidence} confidence)"
 msgstr " ({confidence} sikkerhet)"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Kunne ikke lagre listen."
+msgstr "Kunne ikke lagre spilletid."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "HLTB-oppslag mislyktes"
+msgstr "Oppslag av spilletid mislyktes"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11235,15 +11197,13 @@ msgid "Error: {error}"
 msgstr "Feil: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "Er du sikker på at du vil fjerne HLTB-spilletidsdataene?"
+msgstr "Er du sikker på at du vil fjerne spilletiden?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Kunne ikke fjerne data"
+msgstr "Kunne ikke slette spilletid."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11814,14 +11774,12 @@ msgid "Synced with linked game"
 msgstr "Synkronisert med koblet spill"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "Koble dette PSN-spillet til et RetroDB-spill for å legge til HLTB-data."
+msgstr "Koble dette PSN-spillet til et RetroDB-spill for å legge til spilletid."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "HLTB-data deles med det koblede spillet."
+msgstr "Spilletiden deles med det tilkoblede spillet."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12450,31 +12408,30 @@ msgstr ""
 "disse bildene slik at en skrapinger kan finne ekte cover."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Hent HowLongToBeat-spilletid for hvert spill. Treff på primærtittel med "
-"høy sikkerhet brukes automatisk; treff på alternativ tittel og treff med "
-"lav sikkerhet settes i kø for gjennomgang slik at du kan godkjenne eller "
-"avvise i bulk."
+"Hent spilletider (først IGDB, deretter RAWG) for hvert spill. Treff på "
+"hovedtittel med høy sikkerhet brukes automatisk; treff på alternativ "
+"tittel og treff med lav sikkerhet legges i kø for gjennomgang, så du kan "
+"godkjenne eller avvise dem samlet."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Bruker lagrede alternative titler"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Gjennomgå og godkjenn HLTB-treff som ble flagget under et masseoppslag "
-"&mdash; treff på alternativ tittel og alt under sikkerhetsterskelen."
+"Gå gjennom og godkjenn treff på spilletid som ble markert under et "
+"masseoppslag &mdash; treff på alternativ tittel og alt under "
+"sikkerhetsgrensen."
 
 #: templates/rom_tools_hub.html:466
 msgid "Requires review"
@@ -12642,9 +12599,9 @@ msgid "No saved play time looks wrong."
 msgstr "Ingen lagrede spilletider ser feil ut."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "Sendte {count} spilletider til gjennomgangssiden for HowLongToBeat."
+msgstr "Sendte {count} spilletider til siden for gjennomgang av spilletid."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12686,7 +12643,6 @@ msgid "Could not clear the pictures"
 msgstr "Kunne ikke fjerne bildene"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12698,25 +12654,22 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Hent spilletid fra HowLongToBeat for hvert spill.\n"
+"Hent spilletider (først IGDB, deretter RAWG) for hvert spill.\n"
 "\n"
 "Treff på hovedtittel med høy sikkerhet brukes automatisk.\n"
-"Treff på alternative titler og treff med lav sikkerhet settes i kø for "
-"gjennomgang på siden HLTB venter på gjennomgang.\n"
+"Treff på alternativ tittel og treff med lav sikkerhet legges i kø for "
+"gjennomgang på siden Gjennomgang av spilletid.\n"
 "\n"
-"Som standard behandles bare spill som ikke allerede har en HLTB-match. "
-"HLTB har begrensninger på antall forespørsler, så dette går sakte i "
-"bakgrunnen – du kan forlate siden."
+"Som standard behandles bare spill uten spilletid. Kildene begrenser hvor "
+"fort de svarer, så dette går sakte i bakgrunnen – du kan forlate siden."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
-msgstr "Masseoppslag fra HLTB er startet – treff i køen vises på gjennomgangssiden"
+msgstr "Oppslag av spilletid startet – treff i kø vises på gjennomgangssiden"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Kunne ikke starte generering"
+msgstr "Kunne ikke starte oppslaget av spilletid"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15264,8 +15217,8 @@ msgstr "Importer Xbox-spill og synkroniser prestasjoner for å se dem her."
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tider fra IGDB (%(num)s rapport)"
+msgstr[1] "Tider fra IGDB (%(num)s rapporter)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15729,7 +15682,7 @@ msgstr "Klikk × for å fjerne, bruk nedtrekksmenyen for å legge til spillmodus
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Skriv inn tidene selv (timer)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15737,6 +15690,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"Lagring av en endret tid erstatter den oppslåtte. Tøm alle tre feltene "
+"for å fjerne den."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

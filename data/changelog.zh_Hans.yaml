@@ -917,6 +917,9 @@
     label: "CHD 转换器、CHD 校验、重复查找器、截图去重和多光盘整理器现在有了暂停和继续按钮，和压缩包扫描器一样"
     en: "CHD Converter, CHD Verify, Duplicate Finder, Screenshot Dedup and Multi-Disc Organizer now have Pause and Resume buttons, as Archive Scanner already had"
   - type: fix
+    label: "游玩时长功能恢复正常。HowLongToBeat 现在会拦截程序访问，因此 RetroDB 不再向它查询。时长现在来自 IGDB（快速、正常和完整三种），IGDB 没有时则采用 RAWG 的平均值，并在旁边附上指向 RAWG 的链接。你也可以在任一编辑窗口中自行输入这三个时长，批量查询绝不会替换你输入的时长。每个页面都会注明游戏时长的来源，之前已从 HowLongToBeat 保存的时长会保留"
+    en: "Play times work again. HowLongToBeat now blocks programs, so RetroDB no longer asks it. Times now come from IGDB (rushed, normal and complete) or, when IGDB has none, as an average from RAWG, with a link to RAWG beside it. You can also type the three times yourself in either Edit window, and a bulk lookup never replaces times you typed. Every page says where a game's times came from, and times already saved from HowLongToBeat stay"
+  - type: fix
     label: "后台任务能应对异常数据。当游戏的历史记录里只有 AI 填充条目时，修复包装盒和说明书地区不再立即停止。同时启动调整图片大小和 WebP 迁移，不再会让两者都运行。博物馆任务中 AI 没有给出某个主机的信息时，会算作失败，任务会在下一次请求前等待，避免繁忙的 AI 服务被大量请求淹没"
     en: "Background jobs cope with odd data. Fix Box and Manual Regions no longer stops at once when a game's history holds only AI Fill entries. Starting Resize Images and the WebP migration at the same moment can no longer let both run. When the AI gives no facts for a console in the museum job, it counts as failed and the job waits before its next request, so a busy AI service is not flooded"
   - type: fix

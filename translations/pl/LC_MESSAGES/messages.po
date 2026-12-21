@@ -75,9 +75,8 @@ msgid "Xbox achievement sync"
 msgstr "Synchronizacja osiągnięć Xbox"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Czas gry"
+msgstr "Wyszukiwanie czasu gry"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -980,9 +979,8 @@ msgid "Failed to apply metadata."
 msgstr "Nie udało się zastosować metadanych."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "Dane HLTB są współdzielone z powiązaną grą."
+msgstr "Czas gry, z którym otwarto okno, jest nieprawidłowy"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2202,26 +2200,25 @@ msgstr "Nieznany filtr przeglądu"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "Czas gry musi być liczbą godzin od 0 do %(max)s"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat nie odpowiada. Spróbuj ponownie później."
+msgstr "Źródła czasu gry nie odpowiadają. Spróbuj ponownie później."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "Nie znaleziono dopasowania HLTB dla „%(title)s”"
+msgstr "Nie znaleziono czasu gry dla „%(title)s”"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Nie podano zapytania wyszukiwania"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "Nie znaleziono dopasowania HLTB dla „%(query)s”"
+msgstr "Nie znaleziono czasu gry dla „%(query)s”"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2820,13 +2817,12 @@ msgstr "Awatar zaktualizowany!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Scal"
+msgstr "Średnia"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "Średni czas gry z RAWG"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2983,9 +2979,8 @@ msgid "Clear Scraped Data"
 msgstr "Wyczyść pobrane dane"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Wyczyścić dane HLTB dla tej gry?"
+msgstr "Wyczyścić czas gry tej gry?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3534,9 +3529,8 @@ msgid "Error"
 msgstr "Błąd"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "Błąd podczas czyszczenia danych HLTB"
+msgstr "Błąd podczas czyszczenia czasu gry"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3552,9 +3546,8 @@ msgstr "Błąd podczas wczytywania pliku dziennika"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "Błąd podczas wyszukiwania w HLTB"
+msgstr "Błąd podczas wyszukiwania czasu gry"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3567,9 +3560,8 @@ msgid "Error saving game: {error}"
 msgstr "Błąd zapisywania gry: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Błąd podczas zapisywania listy."
+msgstr "Błąd podczas zapisywania czasu gry"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3638,9 +3630,9 @@ msgid "Failed to clear data"
 msgstr "Nie udało się wyczyścić danych"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "Nie udało się wyczyścić HLTB: {error}"
+msgstr "Nie udało się wyczyścić czasu gry: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3687,9 +3679,9 @@ msgid "Failed to save avatar"
 msgstr "Nie udało się zapisać awatara"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "Nie udało się zapisać HLTB: {error}"
+msgstr "Nie udało się zapisać czasu gry: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3838,9 +3830,8 @@ msgid "From"
 msgstr "Od"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "Z HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4129,9 +4120,8 @@ msgstr "Plik dziennika usunięty"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Sprawdź zapisane czasy gry"
+msgstr "Wyszukaj czasy gry"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4198,12 +4188,12 @@ msgstr ""
 "zapisaniem potwierdź, że dotyczy tej samej gry."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"Dopasowano poprzez alternatywny tytuł „{term}” — HLTB wyświetla go jako "
+"Dopasowano przez alternatywny tytuł „{term}” — źródło podaje go jako "
 "„{match}”. Potwierdź przed zapisaniem."
 
 #: services/js_i18n_strings.py:1103
@@ -4415,9 +4405,8 @@ msgstr ""
 "powiązane z istniejącymi grami."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Brak danych o czasie gry"
+msgstr "Nie znaleziono czasu gry"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4603,19 +4592,16 @@ msgid "Play"
 msgstr "Graj"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Szacowany czas gry"
+msgstr "Czas gry wyczyszczony"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "Wyszukiwanie HLTB anulowane"
+msgstr "Wyszukiwanie czasu gry anulowane"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Czas gry"
+msgstr "Czas gry zapisany"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5165,13 +5151,10 @@ msgid "Settings"
 msgstr "Ustawienia"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
-msgstr ""
-"Kilka gier w HowLongToBeat ma tę nazwę i żadna nie jest na tę konsolę. "
-"Wybierz właściwą:"
+msgstr "Kilka gier ma tę nazwę i żadna nie jest na tę konsolę. Wybierz właściwą:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5612,17 +5595,17 @@ msgstr "Zaznacz co najmniej dwie gry."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "Czasy z IGDB"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "Czasy z IGDB ({count} raport)"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "Czasy z IGDB (raportów: {count})"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5646,7 +5629,7 @@ msgstr "Spróbuj dostosować wyszukiwanie lub filtry"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Wpisano ręcznie"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6091,14 +6074,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Znajdź gry z osiągnięciami"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 Wyszukaj HLTB"
+msgstr "🔍 Wyszukaj czas gry"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Sprawdź zapisane czasy gry"
+msgstr "🗑️ Wyczyść czas gry"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6413,28 +6394,24 @@ msgstr ""
 "Ustawienia > Pobieranie danych."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
 msgstr ""
-"HowLongToBeat nie odpowiada, więc wyszukiwanie zostało zatrzymane. "
-"Spróbuj ponownie później."
+"Źródła czasu gry nie odpowiadają, więc wyszukiwanie zatrzymano. Spróbuj "
+"ponownie później."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Ta gra jest już uruchomiona"
+msgstr "Wyszukiwanie czasów gry już trwa"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Synchronizacja Steam jest już uruchomiona w innym procesie roboczym."
+msgstr "Wyszukiwanie czasów gry już trwa w innym procesie roboczym."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "Wyszukiwanie HLTB anulowane"
+msgstr "Nie trwa żadne wyszukiwanie czasów gry, które można anulować"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7188,9 +7165,8 @@ msgid "Average Game Length"
 msgstr "Średnia długość gry"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Gry o tej nazwie"
+msgstr "Gry z czasem gry"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7364,7 +7340,6 @@ msgstr "Wideo"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "Czas gry"
 
@@ -9248,9 +9223,8 @@ msgid "RetroAchievements earned"
 msgstr "Zdobyte RetroAchievements"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Szacowany łączny czas (HLTB)"
+msgstr "Szacowany łączny czas gry"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -10006,9 +9980,8 @@ msgstr "Tytuł gry do wyszukania"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "Wyszukaj HLTB"
+msgstr "Wyszukaj czas gry"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10352,28 +10325,25 @@ msgid "via “{term}”"
 msgstr "przez „{term}”"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"Dopasowano przez alternatywny tytuł \"{term}\" — w HLTB występuje jako "
-"\"{name}\". Potwierdź przed zapisaniem."
+"Dopasowano przez alternatywny tytuł „{term}” — źródło podaje go jako "
+"„{name}”. Potwierdź przed zapisaniem."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Nie udało się zapisać strefy czasowej"
+msgstr "Nie udało się zapisać czasu gry"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Sprawdź zapisane czasy gry"
+msgstr "Wyczyść czas gry"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Nie udało się wyczyścić danych"
+msgstr "Nie udało się wyczyścić czasu gry"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10783,15 +10753,13 @@ msgstr "Szukaj w podręczniku"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Szacowany czas gry"
+msgstr "Przegląd czasu gry"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"Przejrzyj i zatwierdź dopasowania z masowego wyszukiwania HowLongToBeat, "
+"Przejrzyj i zatwierdź dopasowania z zbiorczego wyszukiwania czasów gry, "
 "które wymagają ludzkiego spojrzenia."
 
 #: templates/hltb_review.html:17
@@ -10823,18 +10791,16 @@ msgid "Already saved"
 msgstr "Już zapisano"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Brak oczekujących dopasowań HLTB"
+msgstr "Brak oczekujących dopasowań czasu gry"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Uruchom masowe wyszukiwanie HLTB z Centrum narzędzi ROM, aby dopasowania "
-"trafiły tutaj do przeglądu."
+"Uruchom zbiorcze wyszukiwanie czasów gry z ROM Tools Hub, aby umieścić "
+"dopasowania w kolejce do przeglądu tutaj."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10885,19 +10851,16 @@ msgid "Other matches"
 msgstr "Inne dopasowania"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Przeszukiwanie wszystkich źródeł..."
+msgstr "Wyszukiwanie czasów gry..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr "HowLongToBeat znajduje teraz inną grę dla tej. Wybierz właściwą:"
+msgstr "Wyszukiwanie znajduje teraz inną grę dla tej pozycji. Wybierz właściwą:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat nie ma innej gry o tej nazwie."
+msgstr "Nie znaleziono innej gry o tej nazwie."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10923,9 +10886,9 @@ msgid "{count} low-confidence"
 msgstr "Niska pewność: {count}"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "HLTB nie znalazło „{title}”, ale dopasowało przez tytuł alternatywny"
+msgstr "Nie znaleziono „{title}”, ale dopasowano go przez alternatywny tytuł"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10974,13 +10937,13 @@ msgid "Approve all visible matches?"
 msgstr "Zatwierdzić wszystkie widoczne dopasowania?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"Oczekujące dopasowania HLTB do zastosowania w Twoich grach: {count}. Nie "
-"można tego cofnąć bez ręcznego wyczyszczenia w każdej grze."
+"Dopasowania czasu gry do zastosowania w Twoich grach: {count}. Nie da się"
+" tego cofnąć bez ręcznego czyszczenia w każdej grze."
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -10996,13 +10959,13 @@ msgid "Reject all visible matches?"
 msgstr "Odrzucić wszystkie widoczne dopasowania?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"Dopasowania HLTB w kolejce do odrzucenia: {count}. Nic nie zostanie "
-"zapisane w Twoich grach, zachowają obecne dane."
+"Dopasowania czasu gry w kolejce do odrzucenia: {count}. Nic nie jest "
+"zapisywane w Twoich grach; zachowują to, co mają."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11245,9 +11208,8 @@ msgstr ""
 "gra."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Czas gry"
+msgstr "Znaleziono czas gry"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11270,14 +11232,12 @@ msgid " ({confidence} confidence)"
 msgstr " (pewność: {confidence})"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Nie udało się zapisać listy."
+msgstr "Nie udało się zapisać czasu gry."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "Wyszukiwanie HLTB nie powiodło się"
+msgstr "Wyszukiwanie czasu gry nie powiodło się"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11296,15 +11256,13 @@ msgid "Error: {error}"
 msgstr "Błąd: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "Na pewno chcesz usunąć dane o czasie gry z HLTB?"
+msgstr "Czy na pewno chcesz usunąć czas gry?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Nie udało się wyczyścić danych"
+msgstr "Nie udało się wyczyścić czasu gry."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11875,14 +11833,12 @@ msgid "Synced with linked game"
 msgstr "Zsynchronizowano z powiązaną grą"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "Powiąż tę grę PSN z grą RetroDB, aby dodać dane HLTB."
+msgstr "Połącz tę grę PSN z grą RetroDB, aby dodać czas gry."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "Dane HLTB są współdzielone z powiązaną grą."
+msgstr "Czas gry jest współdzielony z połączoną grą."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12516,31 +12472,30 @@ msgstr ""
 "obrazy, aby pobranie danych mogło znaleźć prawdziwe okładki."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Pobierz czas gry HowLongToBeat dla każdej gry. Dopasowania podstawowego "
-"tytułu o wysokiej pewności są stosowane automatycznie; dopasowania "
-"tytułów alternatywnych i wyniki o niskiej pewności trafiają do kolejki "
-"przeglądu, dzięki czemu możesz je masowo zatwierdzić lub odrzucić."
+"Pobierz czasy gry (najpierw z IGDB, potem z RAWG) dla każdej gry. "
+"Dopasowania o wysokiej pewności po tytule głównym są stosowane "
+"automatycznie; dopasowania po alternatywnym tytule i trafienia o niskiej "
+"pewności trafiają do kolejki przeglądu, abyś mógł je zatwierdzić lub "
+"odrzucić zbiorczo."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Wykorzystuje zapisane tytuły alternatywne"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Przejrzyj i zatwierdź dopasowania HLTB oznaczone podczas masowego "
-"wyszukiwania &mdash; dopasowania tytułów alternatywnych i wszystko "
+"Przejrzyj i zatwierdź dopasowania czasu gry oznaczone podczas zbiorczego "
+"wyszukiwania &mdash; dopasowania po alternatywnym tytule i wszystko "
 "poniżej progu pewności."
 
 #: templates/rom_tools_hub.html:466
@@ -12711,9 +12666,9 @@ msgid "No saved play time looks wrong."
 msgstr "Żaden zapisany czas gry nie wygląda na błędny."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "Wysłano {count} czasów gry na stronę weryfikacji HowLongToBeat."
+msgstr "Wysłano czasów gry na stronę przeglądu czasu gry: {count}."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12755,7 +12710,6 @@ msgid "Could not clear the pictures"
 msgstr "Nie udało się wyczyścić obrazów"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12767,28 +12721,25 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Pobierz czas gry z HowLongToBeat dla każdej gry.\n"
+"Pobierz czasy gry (najpierw z IGDB, potem z RAWG) dla każdej gry.\n"
 "\n"
-"Dopasowania głównego tytułu o wysokiej pewności są stosowane "
+"Dopasowania o wysokiej pewności po tytule głównym są stosowane "
 "automatycznie.\n"
-"Dopasowania alternatywnych tytułów i te o niskiej pewności trafiają do "
-"kolejki na stronie HLTB Pending Review.\n"
+"Dopasowania po alternatywnym tytule i o niskiej pewności trafiają do "
+"kolejki przeglądu na stronie Przegląd czasu gry.\n"
 "\n"
-"Domyślnie przetwarzane są tylko gry bez istniejącego dopasowania HLTB. "
-"HLTB ogranicza liczbę zapytań, więc działa to wolno w tle — możesz "
-"opuścić stronę."
+"Domyślnie przetwarzane są tylko gry bez czasu gry. Źródła ograniczają "
+"szybkość odpowiedzi, więc działa to powoli w tle — możesz opuścić stronę."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr ""
-"Rozpoczęto zbiorcze wyszukiwanie HLTB — dopasowania w kolejce pojawią się"
-" na stronie przeglądu"
+"Wyszukiwanie czasów gry rozpoczęte — dopasowania z kolejki pojawią się na"
+" stronie przeglądu"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Nie udało się rozpocząć generowania"
+msgstr "Nie udało się rozpocząć wyszukiwania czasów gry"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15349,9 +15300,9 @@ msgstr "Zaimportuj gry Xbox i zsynchronizuj osiągnięcia, aby zobaczyć je tuta
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Czasy z IGDB (%(num)s raport)"
+msgstr[1] "Czasy z IGDB (raportów: %(num)s)"
+msgstr[2] "Czasy z IGDB (raportów: %(num)s)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15816,7 +15767,7 @@ msgstr "Kliknij ×, aby usunąć, użyj listy rozwijanej, aby dodać tryby gry"
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Wpisz czasy samodzielnie (w godzinach)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15824,6 +15775,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"Zapisanie zmienionego czasu zastępuje wyszukany. Opróżnij wszystkie trzy "
+"pola, aby go wyczyścić."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

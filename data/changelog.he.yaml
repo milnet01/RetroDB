@@ -917,6 +917,9 @@
     label: "לממיר CHD, לאימות CHD, למאתר כפילויות, להסרת כפילויות צילומי מסך ולמארגן רב-דיסקים יש עכשיו כפתורי השהה והמשך, כמו שכבר היו לסורק ארכיונים"
     en: "CHD Converter, CHD Verify, Duplicate Finder, Screenshot Dedup and Multi-Disc Organizer now have Pause and Resume buttons, as Archive Scanner already had"
   - type: fix
+    label: "זמני המשחק עובדים שוב. HowLongToBeat חוסם כעת תוכנות, ולכן RetroDB כבר לא פונה אליו. הזמנים מגיעים כעת מ-IGDB (מהיר, רגיל ומלא) או, כש-IGDB אין זמנים, כממוצע מ-RAWG, עם קישור ל-RAWG לצדו. אפשר גם להקליד את שלושת הזמנים בעצמך בכל אחד משני חלונות העריכה, וחיפוש גורף לעולם לא מחליף זמנים שהקלדת. כל דף מציין מהיכן הגיעו זמני המשחק, וזמנים ששמורים כבר מ-HowLongToBeat נשארים"
+    en: "Play times work again. HowLongToBeat now blocks programs, so RetroDB no longer asks it. Times now come from IGDB (rushed, normal and complete) or, when IGDB has none, as an average from RAWG, with a link to RAWG beside it. You can also type the three times yourself in either Edit window, and a bulk lookup never replaces times you typed. Every page says where a game's times came from, and times already saved from HowLongToBeat stay"
+  - type: fix
     label: "משימות רקע מתמודדות עם נתונים חריגים. תיקון אזורים של קופסאות ומדריכים כבר לא נעצר מיד כשההיסטוריה של משחק כוללת רק רשומות של מילוי AI. הפעלה של שינוי גודל תמונות ושל העברת WebP באותו רגע כבר לא מאפשרת לשתיהן לרוץ. כשה-AI לא נותן עובדות על קונסולה במשימת המוזיאון, זה נחשב כישלון והמשימה ממתינה לפני הבקשה הבאה, כדי שלא להציף שירות AI עמוס"
     en: "Background jobs cope with odd data. Fix Box and Manual Regions no longer stops at once when a game's history holds only AI Fill entries. Starting Resize Images and the WebP migration at the same moment can no longer let both run. When the AI gives no facts for a console in the museum job, it counts as failed and the job waits before its next request, so a busy AI service is not flooded"
   - type: fix

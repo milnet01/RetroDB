@@ -73,9 +73,8 @@ msgid "Xbox achievement sync"
 msgstr "Xbox 成就同步"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "遊玩時長"
+msgstr "遊玩時長查詢"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -950,9 +949,8 @@ msgid "Failed to apply metadata."
 msgstr "套用中繼資料失敗。"
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "HowLongToBeat 資料與關聯的遊戲共享。"
+msgstr "視窗開啟時的遊玩時長無效"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2116,26 +2114,25 @@ msgstr "未知的審核篩選條件"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "遊玩時長必須是 0 到 %(max)s 之間的小時數"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat 沒有回應。請稍後再試。"
+msgstr "遊玩時長來源沒有回應。請稍後再試。"
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "未找到「%(title)s」的 HLTB 匹配結果"
+msgstr "未找到「%(title)s」的遊玩時長"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "未提供搜尋關鍵詞"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "未找到與「%(query)s」匹配的 HLTB 結果"
+msgstr "未找到「%(query)s」的遊玩時長"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2728,13 +2725,12 @@ msgstr "大頭貼已更新!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "合併"
+msgstr "平均"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "來自 RAWG 的平均遊玩時長"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2889,9 +2885,8 @@ msgid "Clear Scraped Data"
 msgstr "清除抓取的資料"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "清除該遊戲的 HLTB 資料？"
+msgstr "清除這款遊戲的遊玩時長？"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3429,9 +3424,8 @@ msgid "Error"
 msgstr "錯誤"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "清除 HLTB 資料時出錯"
+msgstr "清除遊玩時長出錯"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3447,9 +3441,8 @@ msgstr "載入日誌檔案出錯"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "查詢 HowLongToBeat 出錯"
+msgstr "查詢遊玩時長出錯"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3462,9 +3455,8 @@ msgid "Error saving game: {error}"
 msgstr "儲存遊戲時發生錯誤:{error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "儲存清單時發生錯誤。"
+msgstr "儲存遊玩時長出錯"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3531,9 +3523,9 @@ msgid "Failed to clear data"
 msgstr "清除資料失敗"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "清除 HLTB 失敗:{error}"
+msgstr "清除遊玩時長失敗：{error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3580,9 +3572,9 @@ msgid "Failed to save avatar"
 msgstr "無法儲存大頭貼"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "儲存 HLTB 失敗:{error}"
+msgstr "儲存遊玩時長失敗：{error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3719,9 +3711,8 @@ msgid "From"
 msgstr "從"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "來自 HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4004,9 +3995,8 @@ msgstr "日誌檔案已刪除"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "檢查已儲存的遊玩時間"
+msgstr "查詢遊玩時長"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4065,11 +4055,11 @@ msgid ""
 msgstr "使用此別名/地區標題匹配 — 儲存前請確認它指向同一遊戲。"
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
-msgstr "透過別名標題「{term}」比對 — HLTB 將其顯示為「{match}」。儲存前請確認。"
+msgstr "透過備用標題「{term}」比對——來源將其列為「{match}」。請在儲存前確認。"
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4276,9 +4266,8 @@ msgid "No orphaned media files found. All files are linked to existing games."
 msgstr "未找到孤立的媒體檔案。所有檔案都已連結到現有遊戲。"
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "無遊玩時長資料"
+msgstr "未找到遊玩時長"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4456,19 +4445,16 @@ msgid "Play"
 msgstr "遊玩"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "遊玩時長估算"
+msgstr "遊玩時長已清除"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "已取消 HLTB 查詢"
+msgstr "遊玩時長查詢已取消"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "遊玩時長"
+msgstr "遊玩時長已儲存"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5003,11 +4989,10 @@ msgid "Settings"
 msgstr "設定"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
-msgstr "HowLongToBeat 上有多款同名遊戲，但沒有一款屬於此主機。請選擇正確的一款："
+msgstr "有多款遊戲同名，且沒有一款屬於此主機。請選擇正確的一款："
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5405,17 +5390,17 @@ msgstr "請至少勾選兩個遊戲。"
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "來自 IGDB 的時長"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "來自 IGDB 的時長（{count} 份報告）"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "來自 IGDB 的時長（{count} 份報告）"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5439,7 +5424,7 @@ msgstr "嘗試調整你的搜尋或篩選條件"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "手動輸入"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -5875,14 +5860,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 尋找有成就的遊戲"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 查詢 HLTB"
+msgstr "🔍 查詢遊玩時長"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "檢查已儲存的遊玩時間"
+msgstr "🗑️ 清除遊玩時長"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6167,26 +6150,22 @@ msgid ""
 msgstr "IGDB 與 ScreenScraper 都已停止(已達上限、金鑰被拒絕或沒有回應),因此已停止補齊。請檢查「設定」>「抓取」。"
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
-msgstr "HowLongToBeat 沒有回應，因此已停止查詢。請稍後再試。"
+msgstr "遊玩時長來源沒有回應，查詢已停止。請稍後再試。"
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "該遊戲已在執行中"
+msgstr "遊玩時長查詢已在執行"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Steam 同步已在另一個工作程序中執行。"
+msgstr "遊玩時長查詢已在另一個工作行程中執行。"
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "已取消 HLTB 查詢"
+msgstr "沒有可取消的遊玩時長查詢"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -6905,9 +6884,8 @@ msgid "Average Game Length"
 msgstr "平均遊戲時長"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "同名遊戲"
+msgstr "有遊玩時長的遊戲"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7079,7 +7057,6 @@ msgstr "影片"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "遊玩時長"
 
@@ -8924,9 +8901,8 @@ msgid "RetroAchievements earned"
 msgstr "已獲得的 RetroAchievements"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "預計總時長（HLTB）"
+msgstr "預計總遊玩時長"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -9665,9 +9641,8 @@ msgstr "要查詢的遊戲標題"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "查詢 HLTB"
+msgstr "查詢遊玩時長"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10003,26 +9978,23 @@ msgid "via “{term}”"
 msgstr "透過「{term}」"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
-msgstr "已透過替代標題「{term}」配對,HLTB 顯示為「{name}」。儲存前請先確認。"
+msgstr "透過備用標題「{term}」比對——來源將其列為「{name}」。請在儲存前確認。"
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "時區儲存失敗"
+msgstr "儲存遊玩時長失敗"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "檢查已儲存的遊玩時間"
+msgstr "清除遊玩時長"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "清除資料失敗"
+msgstr "清除遊玩時長失敗"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10426,14 +10398,12 @@ msgstr "搜尋手冊"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "遊玩時長估算"
+msgstr "遊玩時長審核"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
-msgstr "審核並批准需要人工確認的批次 HowLongToBeat 查詢匹配。"
+msgstr "審核並核准需要人工確認的批次遊玩時長查詢比對。"
 
 #: templates/hltb_review.html:17
 msgid "Approve All"
@@ -10464,16 +10434,14 @@ msgid "Already saved"
 msgstr "已儲存"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "無待處理的 HLTB 比對"
+msgstr "沒有待處理的遊玩時長比對"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
-msgstr "從 ROM 工具中心執行批次 HLTB 查詢，即可將匹配結果加入佇列在此審核。"
+msgstr "請在 ROM 工具中心執行批次遊玩時長查詢，將比對結果排入此處等待審核。"
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10520,19 +10488,16 @@ msgid "Other matches"
 msgstr "其他比對"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "正在搜尋所有來源..."
+msgstr "正在搜尋遊玩時長..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr "HowLongToBeat 現在為此遊戲找到了另一款遊戲。請選擇正確的一款："
+msgstr "現在查詢到了與此遊戲對應的另一款遊戲。請選擇正確的一款："
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat 上沒有其他同名遊戲。"
+msgstr "未找到其他同名遊戲。"
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10558,9 +10523,9 @@ msgid "{count} low-confidence"
 msgstr "{count} 個低信心度"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "HLTB 找不到「{title}」，但已透過別名標題符合"
+msgstr "未找到「{title}」，但已透過備用標題比對"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10609,11 +10574,11 @@ msgid "Approve all visible matches?"
 msgstr "要核准所有顯示的配對嗎?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
-msgstr "待套用到你遊戲的 HLTB 配對:{count}。除非對每個遊戲手動清除,否則無法復原。"
+msgstr "待套用到你的遊戲的遊玩時長比對：{count}。不逐款手動清除就無法復原。"
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -10629,11 +10594,11 @@ msgid "Reject all visible matches?"
 msgstr "要拒絕所有顯示的配對嗎?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
-msgstr "待捨棄的 HLTB 配對:{count}。不會寫入你的遊戲,遊戲會保留原有資料。"
+msgstr "排隊待捨棄的遊玩時長比對：{count}。不會向你的遊戲寫入任何內容；它們保持原樣。"
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -10872,9 +10837,8 @@ msgid ""
 msgstr "透過別名「{term}」配對,請確認這是同一款遊戲。"
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "遊玩時長"
+msgstr "已找到遊玩時長"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -10897,14 +10861,12 @@ msgid " ({confidence} confidence)"
 msgstr " (信心度 {confidence})"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "儲存清單失敗。"
+msgstr "儲存遊玩時長失敗。"
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "HLTB 查詢失敗"
+msgstr "遊玩時長查詢失敗"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -10923,15 +10885,13 @@ msgid "Error: {error}"
 msgstr "錯誤:{error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "確定要移除 HLTB 遊玩時間資料嗎?"
+msgstr "確定要刪除遊玩時長嗎？"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "清除資料失敗"
+msgstr "清除遊玩時長失敗。"
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11478,14 +11438,12 @@ msgid "Synced with linked game"
 msgstr "已與關聯遊戲同步"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "將此 PSN 遊戲關聯到 RetroDB 遊戲以新增 HLTB 資料。"
+msgstr "請將此 PSN 遊戲連結到 RetroDB 遊戲，以新增遊玩時長。"
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "HowLongToBeat 資料與關聯的遊戲共享。"
+msgstr "遊玩時長與已連結的遊戲共用。"
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12060,27 +12018,25 @@ msgid ""
 msgstr "RAWG 沒有包裝盒封面,所以較舊的抓取會把背景圖或螢幕截圖存成封面,導致真正的封面無法使用。此功能會清除這些圖片,讓抓取能找到真正的封面。"
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"為每個遊戲取得 HowLongToBeat "
-"的遊玩時長。高信賴度的主標題匹配將自動套用；別名標題匹配和低信賴度結果將加入待審核佇列，以便您批次批准或拒絕。"
+"為每款遊戲取得遊玩時長（先 IGDB，再 "
+"RAWG）。高信賴度的主標題比對會自動套用；備用標題比對和低信賴度結果會排入審核佇列，方便你批次核准或拒絕。"
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "使用已儲存的別名標題"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
-msgstr "審核並批准批次查詢中被標記的 HLTB 匹配結果 &mdash; 包括別名標題匹配以及信賴度低於閾值的項。"
+msgstr "審核並核准批次查詢中被標記的遊玩時長比對 &mdash; 備用標題比對以及低於信賴度門檻的所有結果。"
 
 #: templates/rom_tools_hub.html:466
 msgid "Requires review"
@@ -12232,9 +12188,9 @@ msgid "No saved play time looks wrong."
 msgstr "沒有看起來有誤的已儲存遊玩時間。"
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "已將 {count} 筆遊玩時間送到 HowLongToBeat 審核頁面。"
+msgstr "已向遊玩時長審核頁面傳送 {count} 筆遊玩時長。"
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12270,7 +12226,6 @@ msgid "Could not clear the pictures"
 msgstr "無法清除圖片"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12282,22 +12237,20 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"為每個遊戲擷取 HowLongToBeat 的遊玩時數。\n"
+"為每款遊戲取得遊玩時長（先 IGDB，再 RAWG）。\n"
 "\n"
-"高可信度的主標題比對結果會自動套用。\n"
-"替代標題比對與低可信度比對會排入「HLTB 待審核」頁面等候審核。\n"
+"高信賴度的主標題比對會自動套用。\n"
+"備用標題比對和低信賴度比對會排入佇列，在「遊玩時長審核」頁面審核。\n"
 "\n"
-"預設只處理尚無 HLTB 比對的遊戲。HLTB 有速率限制,因此會在背景緩慢執行,你可以離開此頁面。"
+"預設只處理沒有遊玩時長的遊戲。各來源會限制回應速度，因此這會在背景緩慢執行——你可以離開此頁面。"
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
-msgstr "已開始批次 HLTB 查詢,排入的比對結果會顯示在審核頁面"
+msgstr "遊玩時長查詢已開始——排隊的比對結果將顯示在審核頁面"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "啟動生成失敗"
+msgstr "無法開始遊玩時長查詢"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -14733,7 +14686,7 @@ msgstr "匯入 Xbox 遊戲並同步成就後即可在此檢視。"
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
+msgstr[0] "來自 IGDB 的時長（%(num)s 份報告）"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15178,14 +15131,14 @@ msgstr "點擊 × 移除，使用下拉選單新增遊戲模式"
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "自行輸入時長（小時）"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
 msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
-msgstr ""
+msgstr "儲存變更後的時長會取代查詢到的時長。清空全部三個框即可清除。"
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

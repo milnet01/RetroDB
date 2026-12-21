@@ -75,9 +75,8 @@ msgid "Xbox achievement sync"
 msgstr "Xbox başarım eşitleme"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Oynama Süresi"
+msgstr "Oynama süresi arama"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -974,9 +973,8 @@ msgid "Failed to apply metadata."
 msgstr "Meta veriler uygulanamadı."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "HLTB verisi bağlantılı oyunla paylaşılır."
+msgstr "Pencerenin açıldığı oynama süresi geçerli değil"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2187,26 +2185,25 @@ msgstr "Bilinmeyen inceleme filtresi"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "Oynama süresi 0 ile %(max)s arasında bir saat sayısı olmalıdır"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat yanıt vermiyor. Daha sonra yeniden deneyin."
+msgstr "Oynama süresi kaynakları yanıt vermiyor. Daha sonra tekrar deneyin."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "\"%(title)s\" için HLTB eşleşmesi bulunamadı"
+msgstr "\"%(title)s\" için oynama süresi bulunamadı"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Arama sorgusu sağlanmadı"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "\"%(query)s\" için HLTB eşleşmesi bulunamadı"
+msgstr "\"%(query)s\" için oynama süresi bulunamadı"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2803,13 +2800,12 @@ msgstr "Avatar güncellendi!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Birleştir"
+msgstr "Ortalama"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "RAWG'den ortalama oynama süresi"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2964,9 +2960,8 @@ msgid "Clear Scraped Data"
 msgstr "Kazınan Verileri Temizle"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Bu oyun için HLTB verisi temizlensin mi?"
+msgstr "Bu oyunun oynama süresi temizlensin mi?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3514,9 +3509,8 @@ msgid "Error"
 msgstr "Hata"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "HLTB verisi temizlenirken hata"
+msgstr "Oynama süresi temizlenirken hata oluştu"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3532,9 +3526,8 @@ msgstr "Günlük dosyası yüklenirken hata"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "HLTB aranırken hata"
+msgstr "Oynama süresi aranırken hata oluştu"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3547,9 +3540,8 @@ msgid "Error saving game: {error}"
 msgstr "Oyun kaydedilirken hata oluştu: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Liste kaydedilirken hata oluştu."
+msgstr "Oynama süresi kaydedilirken hata oluştu"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3616,9 +3608,9 @@ msgid "Failed to clear data"
 msgstr "Veriler temizlenemedi"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "HLTB temizlenemedi: {error}"
+msgstr "Oynama süresi temizlenemedi: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3665,9 +3657,9 @@ msgid "Failed to save avatar"
 msgstr "Avatar kaydedilemedi"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "HLTB kaydedilemedi: {error}"
+msgstr "Oynama süresi kaydedilemedi: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3814,9 +3806,8 @@ msgid "From"
 msgstr "Başlangıç"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "HowLongToBeat'ten"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4103,9 +4094,8 @@ msgstr "Günlük dosyası silindi"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Kayıtlı Oynama Sürelerini Denetle"
+msgstr "Oynama Sürelerini Ara"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4170,13 +4160,13 @@ msgstr ""
 "önce aynı oyuna atıfta bulunduğunu onaylayın."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"\"{term}\" alternatif başlığı üzerinden eşleştirildi — HLTB bunu "
-"\"{match}\" olarak gösteriyor. Kaydetmeden önce onaylayın."
+"\"{term}\" alternatif başlığıyla eşleşti — kaynak bunu \"{match}\" olarak"
+" listeliyor. Kaydetmeden önce onaylayın."
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4387,9 +4377,8 @@ msgid "No orphaned media files found. All files are linked to existing games."
 msgstr "Artık medya dosyası bulunamadı. Tüm dosyalar mevcut oyunlara bağlı."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Oynama süresi verisi yok"
+msgstr "Oynama süresi bulunamadı"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4573,19 +4562,16 @@ msgid "Play"
 msgstr "Oyna"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Oynama Süresi Tahmini"
+msgstr "Oynama süresi temizlendi"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "HLTB araması iptal edildi"
+msgstr "Oynama süresi araması iptal edildi"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Oynama Süresi"
+msgstr "Oynama süresi kaydedildi"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5136,13 +5122,12 @@ msgid "Settings"
 msgstr "Ayarlar"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
 msgstr ""
-"HowLongToBeat'te bu adı taşıyan birkaç oyun var ve hiçbiri bu konsol için"
-" değil. Lütfen doğru olanı seçin:"
+"Bu ada sahip birden fazla oyun var ve hiçbiri bu konsol için değil. Doğru"
+" olanı seçin:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5582,17 +5567,17 @@ msgstr "En az iki oyunu işaretleyin."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "IGDB'den süreler"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "IGDB'den süreler ({count} rapor)"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "IGDB'den süreler ({count} rapor)"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5616,7 +5601,7 @@ msgstr "Aramanızı veya filtrelerinizi ayarlamayı deneyin"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Elle girildi"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6062,14 +6047,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Başarımı Olan Oyunları Bul"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 HLTB Ara"
+msgstr "🔍 Oynama Süresini Ara"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Kayıtlı Oynama Sürelerini Denetle"
+msgstr "🗑️ Oynama Süresini Temizle"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6383,28 +6366,24 @@ msgstr ""
 "Kazıma bölümünü kontrol edin."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
 msgstr ""
-"HowLongToBeat yanıt vermiyor, bu yüzden arama durduruldu. Daha sonra "
-"yeniden deneyin."
+"Oynama süresi kaynakları yanıt vermiyor, bu yüzden arama durduruldu. Daha"
+" sonra tekrar deneyin."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Bu oyun zaten çalışıyor"
+msgstr "Oynama süresi araması zaten çalışıyor"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Steam eşitleme başka bir çalışan işlemde zaten çalışıyor."
+msgstr "Oynama süresi araması zaten başka bir çalışan işlemde çalışıyor."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "HLTB araması iptal edildi"
+msgstr "İptal edilecek çalışan bir oynama süresi araması yok"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7156,9 +7135,8 @@ msgid "Average Game Length"
 msgstr "Ortalama Oyun Süresi"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Bu adı taşıyan oyunlar"
+msgstr "Oynama Süresi Olan Oyunlar"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7332,7 +7310,6 @@ msgstr "Video"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "Oynama Süresi"
 
@@ -9205,9 +9182,8 @@ msgid "RetroAchievements earned"
 msgstr "Kazanılan RetroAchievements"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Tahmini toplam (HLTB)"
+msgstr "Tahmini toplam oynama süresi"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -9966,9 +9942,8 @@ msgstr "Aranacak oyun adı"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "HLTB Ara"
+msgstr "Oynama Süresini Ara"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10312,28 +10287,25 @@ msgid "via “{term}”"
 msgstr "“{term}” ile"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"\"{term}\" alternatif başlığıyla eşleşti — HLTB bunu \"{name}\" olarak "
-"gösteriyor. Kaydetmeden önce onaylayın."
+"\"{term}\" alternatif başlığıyla eşleşti — kaynak bunu \"{name}\" olarak "
+"listeliyor. Kaydetmeden önce onaylayın."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Saat dilimi kaydedilemedi"
+msgstr "Oynama süresi kaydedilemedi"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Kayıtlı Oynama Sürelerini Denetle"
+msgstr "Oynama Süresini Temizle"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Veriler temizlenemedi"
+msgstr "Oynama süresi temizlenemedi"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10748,16 +10720,14 @@ msgstr "Kılavuzda ara"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Oynama Süresi Tahmini"
+msgstr "Oynama Süresi İncelemesi"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"İnsan gözüyle kontrol gerektiren toplu HowLongToBeat arama eşleşmelerini "
-"gözden geçirin ve onaylayın."
+"Toplu oynama süresi aramasında insan gözü gerektiren eşleşmeleri "
+"inceleyin ve onaylayın."
 
 #: templates/hltb_review.html:17
 msgid "Approve All"
@@ -10788,18 +10758,16 @@ msgid "Already saved"
 msgstr "Zaten kayıtlı"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Bekleyen HLTB eşleşmesi yok"
+msgstr "Bekleyen oynama süresi eşleşmesi yok"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Burada incelenmek üzere eşleşmeleri kuyruğa almak için ROM Araçları "
-"Merkezi'nden toplu HLTB araması çalıştırın."
+"Eşleşmeleri burada incelenmek üzere sıraya koymak için ROM Tools Hub'dan "
+"toplu oynama süresi aramasını çalıştırın."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10850,21 +10818,16 @@ msgid "Other matches"
 msgstr "Diğer eşleşmeler"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Tüm kaynaklar aranıyor..."
+msgstr "Oynama süreleri aranıyor..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr ""
-"HowLongToBeat artık bu oyun için başka bir oyun buluyor. Lütfen doğru "
-"olanı seçin:"
+msgstr "Arama şimdi bu oyun için başka bir oyun buluyor. Doğru olanı seçin:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat’te bu adı taşıyan başka oyun yok."
+msgstr "Bu ada sahip başka bir oyun bulunamadı."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10890,9 +10853,9 @@ msgid "{count} low-confidence"
 msgstr "{count} düşük güvenli"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "HLTB '{title}' başlığını bulamadı ama alternatif başlıkla eşleştirdi"
+msgstr "'{title}' bulunamadı, ancak alternatif bir başlıkla eşleşti"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10941,12 +10904,12 @@ msgid "Approve all visible matches?"
 msgstr "Görünen tüm eşleşmeler onaylansın mı?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"Oyunlarınıza uygulanacak bekleyen HLTB eşleşmeleri: {count}. Her oyunda "
+"Oyunlarınıza uygulanacak oynama süresi eşleşmeleri: {count}. Her oyunda "
 "elle Temizle yapmadan geri alınamaz."
 
 #: templates/hltb_review.html:420
@@ -10963,13 +10926,13 @@ msgid "Reject all visible matches?"
 msgstr "Görünen tüm eşleşmeler reddedilsin mi?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"Bırakılacak sıradaki HLTB eşleşmeleri: {count}. Oyunlarınıza hiçbir şey "
-"yazılmaz; mevcut bilgileri kalır."
+"Bırakılacak sıradaki oynama süresi eşleşmeleri: {count}. Oyunlarınıza "
+"hiçbir şey yazılmaz; mevcut bilgilerini korurlar."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11212,9 +11175,8 @@ msgstr ""
 "doğrulayın."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Oynama Süresi"
+msgstr "Oynama Süresi Bulundu"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11237,14 +11199,12 @@ msgid " ({confidence} confidence)"
 msgstr " ({confidence} güven)"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Liste kaydedilemedi."
+msgstr "Oynama süresi kaydedilemedi."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "HLTB Araması Başarısız"
+msgstr "Oynama Süresi Araması Başarısız"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11263,15 +11223,13 @@ msgid "Error: {error}"
 msgstr "Hata: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "HLTB oynama süresi verilerini kaldırmak istediğinize emin misiniz?"
+msgstr "Oynama süresini kaldırmak istediğinizden emin misiniz?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Veriler temizlenemedi"
+msgstr "Oynama süresi temizlenemedi."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11841,14 +11799,12 @@ msgid "Synced with linked game"
 msgstr "Bağlantılı oyunla senkronize edildi"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "HLTB verisi eklemek için bu PSN oyununu bir RetroDB oyununa bağlayın."
+msgstr "Oynama süresi eklemek için bu PSN oyununu bir RetroDB oyununa bağlayın."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "HLTB verisi bağlantılı oyunla paylaşılır."
+msgstr "Oynama süresi bağlı oyunla paylaşılır."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12483,30 +12439,28 @@ msgstr ""
 "kapakları bulabilir."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Her oyun için HowLongToBeat oynama süresini alın. Yüksek güvenilirlikli "
-"birincil başlık eşleşmeleri otomatik olarak uygulanır; alternatif başlık "
-"eşleşmeleri ve düşük güvenilirlikli sonuçlar, toplu olarak "
-"onaylayabilmeniz veya reddedebilmeniz için incelemeye kuyruğa alınır."
+"Her oyun için oynama sürelerini getirin (önce IGDB, sonra RAWG). Ana "
+"başlıkla yüksek güvenli eşleşmeler otomatik uygulanır; alternatif başlık "
+"eşleşmeleri ve düşük güvenli sonuçlar, toplu olarak onaylayıp "
+"reddedebilmeniz için inceleme sırasına alınır."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Kayıtlı alternatif başlıkları kullanır"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Toplu arama sırasında işaretlenen HLTB eşleşmelerini gözden geçirin ve "
+"Toplu aramada işaretlenen oynama süresi eşleşmelerini inceleyin ve "
 "onaylayın &mdash; alternatif başlık eşleşmeleri ve güven eşiğinin "
 "altındaki her şey."
 
@@ -12676,9 +12630,9 @@ msgid "No saved play time looks wrong."
 msgstr "Kayıtlı hiçbir oynama süresi yanlış görünmüyor."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "{count} oynama süresi HowLongToBeat inceleme sayfasına gönderildi."
+msgstr "{count} oynama süresi, oynama süresi inceleme sayfasına gönderildi."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12720,7 +12674,6 @@ msgid "Could not clear the pictures"
 msgstr "Görseller temizlenemedi"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12732,27 +12685,25 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Her oyun için HowLongToBeat oynama süresini getir.\n"
+"Her oyun için oynama sürelerini getirin (önce IGDB, sonra RAWG).\n"
 "\n"
-"Birinci başlık eşleşmelerinden güveni yüksek olanlar otomatik uygulanır.\n"
-"Alternatif başlık eşleşmeleri ve güveni düşük eşleşmeler, HLTB Bekleyen "
-"İnceleme sayfasında incelenmek üzere sıraya alınır.\n"
+"Ana başlıkla yüksek güvenli eşleşmeler otomatik uygulanır.\n"
+"Alternatif başlık eşleşmeleri ve düşük güvenli eşleşmeler, Oynama Süresi "
+"İncelemesi sayfasında inceleme sırasına alınır.\n"
 "\n"
-"Varsayılan olarak yalnızca mevcut HLTB eşleşmesi olmayan oyunlar işlenir."
-" HLTB istek sınırı uyguladığı için bu işlem arka planda yavaş çalışır; "
-"sayfadan ayrılabilirsiniz."
+"Varsayılan olarak yalnızca oynama süresi olmayan oyunlar işlenir. "
+"Kaynaklar yanıt hızını sınırlar, bu yüzden bu arka planda yavaş çalışır —"
+" sayfadan ayrılabilirsiniz."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr ""
-"Toplu HLTB araması başlatıldı — sıradaki eşleşmeler inceleme sayfasında "
+"Oynama süresi araması başladı — sıradaki eşleşmeler inceleme sayfasında "
 "görünecek"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Oluşturma başlatılamadı"
+msgstr "Oynama süresi araması başlatılamadı"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15320,7 +15271,7 @@ msgstr ""
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
+msgstr[0] "IGDB'den süreler (%(num)s rapor)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15790,7 +15741,7 @@ msgstr ""
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Süreleri kendiniz girin (saat)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15798,6 +15749,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"Değiştirilmiş bir süreyi kaydetmek, aranan süreyi değiştirir. Temizlemek "
+"için üç kutuyu da boşaltın."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

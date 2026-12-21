@@ -75,9 +75,8 @@ msgid "Xbox achievement sync"
 msgstr "Ukuvumelanisa izimpumelelo ze-Xbox"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Isikhathi sokudlala"
+msgstr "Ukubheka isikhathi sokudlala"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -979,9 +978,8 @@ msgid "Failed to apply metadata."
 msgstr "Ukufakwa kwemethadatha kwehlulekile."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "Idatha ye-HLTB yabelwana nomdlalo oxhunyiwe."
+msgstr "Isikhathi sokudlala iwindi elivulwe naso asivumelekile"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2210,25 +2208,28 @@ msgstr "Isihlungi sokubuyekeza esingaziwa"
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
 msgstr ""
+"Isikhathi sokudlala kumele sibe yinombolo yamahora kusuka ku-0 kuya "
+"ku-%(max)s"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "I-HowLongToBeat ayiphenduli. Zama futhi emva kwesikhashana."
+msgstr ""
+"Imithombo yesikhathi sokudlala ayiphenduli. Zama futhi ngemuva "
+"kwesikhathi."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "Akukho okufanayo kwe-HLTB okutholakele kwa-\"%(title)s\""
+msgstr "Asikho isikhathi sokudlala esitholakele se-“%(title)s”"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Awukho umbuzo wosesho onikeziwe"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "Akukho okufanayo kwe-HLTB okutholakele kwa-\"%(query)s\""
+msgstr "Asikho isikhathi sokudlala esitholakele se-“%(query)s”"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2831,13 +2832,12 @@ msgstr "I-avatar ivuselelwe!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Hlanganisa"
+msgstr "Isilinganiso"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "Isikhathi sokudlala esilinganiselwe esivela ku-RAWG"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2992,9 +2992,8 @@ msgid "Clear Scraped Data"
 msgstr "Cisha Idatha Escraphiwe"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Sula idatha ye-HLTB yalo mdlalo?"
+msgstr "Sula isikhathi sokudlala salo mdlalo?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3545,9 +3544,8 @@ msgid "Error"
 msgstr "Iphutha"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "Iphutha ekususeni idatha ye-HLTB"
+msgstr "Iphutha ekusuleni isikhathi sokudlala"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3563,9 +3561,8 @@ msgstr "Iphutha ekulayisheni ifayela lelogi"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "Iphutha ekubhekeni i-HLTB"
+msgstr "Iphutha ekubhekeni isikhathi sokudlala"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3578,9 +3575,8 @@ msgid "Error saving game: {error}"
 msgstr "Iphutha ekulondolozeni umdlalo: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Iphutha lokulondoloza uhlu."
+msgstr "Iphutha ekugcineni isikhathi sokudlala"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3649,9 +3645,9 @@ msgid "Failed to clear data"
 msgstr "Yehlulekile ukusula idatha"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "Ukusula i-HLTB kwehlulekile: {error}"
+msgstr "Kuhlulekile ukusula isikhathi sokudlala: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3698,9 +3694,9 @@ msgid "Failed to save avatar"
 msgstr "Ukulondoloza i-avatar kuhlulekile"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "Ukulondoloza i-HLTB kwehlulekile: {error}"
+msgstr "Kuhlulekile ukugcina isikhathi sokudlala: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3847,9 +3843,8 @@ msgid "From"
 msgstr "Kusuka"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "Kusuka ku-HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4138,9 +4133,8 @@ msgstr "Ifayela lelogi lisusiwe"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Hlola Izikhathi Zokudlala Ezilondoloziwe"
+msgstr "Bheka izikhathi zokudlala"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4207,13 +4201,13 @@ msgstr ""
 "ukuthi sibhekise emdlalweni ofanayo ngaphambi kokulondoloza."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"Kufaniswe ngesihloko esinye \"{term}\" — i-HLTB isibonisa "
-"njenge-\"{match}\". Qinisekisa ngaphambi kokulondoloza."
+"Kufanisiwe ngegama elinye “{term}” — umthombo uliveza njenge-“{match}”. "
+"Qinisekisa ngaphambi kokugcina."
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4426,9 +4420,8 @@ msgstr ""
 "emidlalweni ekhona."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Ayikho idatha yesikhathi sokudlala"
+msgstr "Asikho isikhathi sokudlala esitholakele"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4612,19 +4605,16 @@ msgid "Play"
 msgstr "Dlala"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Isilinganiso Sesikhathi Sokudlala"
+msgstr "Isikhathi sokudlala sisusiwe"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "Ukubheka i-HLTB kukhanseliwe"
+msgstr "Ukubheka isikhathi sokudlala kukhanselwe"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Isikhathi sokudlala"
+msgstr "Isikhathi sokudlala sigcinwe"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5174,13 +5164,12 @@ msgid "Settings"
 msgstr "Izilungiselelo"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
 msgstr ""
-"Imidlalo eminingana ku-HowLongToBeat inaleli gama, futhi awukho nowodwa "
-"kule khonsoli. Khetha ofanele:"
+"Imidlalo eminingana inaleli gama, futhi awukho nowodwa kule khonsoli. "
+"Khetha ofanele:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5618,17 +5607,17 @@ msgstr "Maka okungenani imidlalo emibili."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "Izikhathi ezivela ku-IGDB"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "Izikhathi ezivela ku-IGDB (imibiko: {count})"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "Izikhathi ezivela ku-IGDB (imibiko: {count})"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5652,7 +5641,7 @@ msgstr "Zama ukushintsha usesho lwakho noma izihlungi"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Kufakwe ngesandla"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6100,14 +6089,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Thola Imidlalo Enezimpumelelo"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 Bheka i-HLTB"
+msgstr "🔍 Bheka isikhathi sokudlala"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Hlola Izikhathi Zokudlala Ezilondoloziwe"
+msgstr "🗑️ Sula isikhathi sokudlala"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6423,28 +6410,24 @@ msgstr ""
 "Izilungiselelo > Iyascrapha."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
 msgstr ""
-"I-HowLongToBeat ayiphenduli, ngakho ukusesha kumisiwe. Zama futhi emva "
-"kwesikhashana."
+"Imithombo yesikhathi sokudlala ayiphenduli, ngakho ukubheka kumisiwe. "
+"Zama futhi ngemuva kwesikhathi."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Lo mdlalo usuvele uyasebenza"
+msgstr "Ukubheka isikhathi sokudlala sekuvele kuyaqhubeka"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Ukuvumelanisa kwe-Steam sekusebenza kakade kwelinye inqubo yabasebenzi."
+msgstr "Ukubheka isikhathi sokudlala sekuvele kuyaqhubeka komunye umsebenzi."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "Ukubheka i-HLTB kukhanseliwe"
+msgstr "Alukho ukubheka isikhathi sokudlala okuqhubekayo okungakhanselwa"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7198,9 +7181,8 @@ msgid "Average Game Length"
 msgstr "Ubude Bomdlalo Obumaphakathi"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Imidlalo enaleli gama"
+msgstr "Imidlalo enesikhathi sokudlala"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7374,9 +7356,8 @@ msgstr "Ividiyo"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
-msgstr "Isikhathi sokudlala"
+msgstr "Isikhathi Sokudlala"
 
 #: templates/analytics.html:546 templates/analytics.html:2224
 msgid "Ratings"
@@ -9263,9 +9244,8 @@ msgid "RetroAchievements earned"
 msgstr "I-RetroAchievements ezuziwe"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Isamba esilinganiselwe (HLTB)"
+msgstr "Isamba sesikhathi sokudlala esilinganiselwe"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -10030,9 +10010,8 @@ msgstr "Isihloko somdlalo okufanele sidingidwe"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "Bheka i-HLTB"
+msgstr "Bheka isikhathi sokudlala"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10376,28 +10355,25 @@ msgid "via “{term}”"
 msgstr "nge-“{term}”"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"Kufanisiwe ngesihloko esinye \"{term}\" — i-HLTB iyibonisa ngokuthi "
-"\"{name}\". Qinisekisa ngaphambi kokulondoloza."
+"Kufanisiwe ngegama elinye “{term}” — umthombo uliveza njenge-“{name}”. "
+"Qinisekisa ngaphambi kokugcina."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Ukulondoloza indawo yesikhathi kuhlulekile"
+msgstr "Kuhlulekile ukugcina isikhathi sokudlala"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Hlola Izikhathi Zokudlala Ezilondoloziwe"
+msgstr "Sula isikhathi sokudlala"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Yehlulekile ukusula idatha"
+msgstr "Kuhlulekile ukusula isikhathi sokudlala"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10816,15 +10792,13 @@ msgstr "Sesha encwadini yesiqondiso"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Isilinganiso Sesikhathi Sokudlala"
+msgstr "Ukubuyekeza Isikhathi Sokudlala"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"Buyekeza futhi uvume okufanayo kokubheka kwe-HowLongToBeat okuyisixuku "
+"Buyekeza futhi uvume ukufana kokubheka isikhathi sokudlala ngobuningi "
 "okudinga ukubukwa ngumuntu."
 
 #: templates/hltb_review.html:17
@@ -10856,18 +10830,16 @@ msgid "Already saved"
 msgstr "Selokhiwe kakade"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Akukho okufanayo kwe-HLTB okulindile"
+msgstr "Akukho ukufana kwesikhathi sokudlala okulindile"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Sebenzisa ukubheka kwe-HLTB okuyisixuku kusuka ku-ROM Tools Hub ukuze "
-"ufake okufanayo kulayini ukuze kubuyekezwe lapha."
+"Qalisa ukubheka isikhathi sokudlala ngobuningi ku-ROM Tools Hub ukuze "
+"ukufana kufakwe emgqeni wokubuyekezwa lapha."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10918,19 +10890,16 @@ msgid "Other matches"
 msgstr "Okunye okufanayo"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Iseshela yonke imithombo..."
+msgstr "Kufunwa izikhathi zokudlala..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr "I-HowLongToBeat manje ithola omunye umdlalo walo. Khetha ofanele:"
+msgstr "Ukubheka manje kuthola omunye umdlalo walo. Khetha ofanele:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "I-HowLongToBeat ayinawo omunye umdlalo onaleli gama."
+msgstr "Akukho omunye umdlalo onaleli gama otholakele."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10956,9 +10925,9 @@ msgid "{count} low-confidence"
 msgstr "{count} ukuzethemba okuphansi"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "I-HLTB ayitholanga '{title}' kodwa ifanisiwe ngesihloko esinye"
+msgstr "'{title}' ayitholakalanga, kodwa ifanisiwe ngegama elinye"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -11007,14 +10976,13 @@ msgid "Approve all visible matches?"
 msgstr "Vuma konke okufanisiwe okubonakalayo?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"Okufanisiwe kwe-HLTB okulindele ukusetshenziswa kuyimidlalo yakho: "
-"{count}. Akunakuhlehliswa ngaphandle kokwenza Clear ngesandla emdlalweni "
-"ngamunye."
+"Ukufana kwesikhathi sokudlala okuzosebenza emidlalweni yakho: {count}. "
+"Akukwazi ukuhlehliswa ngaphandle kokusula ngesandla emdlalweni ngamunye."
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -11030,13 +10998,13 @@ msgid "Reject all visible matches?"
 msgstr "Yenqaba konke okufanisiwe okubonakalayo?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"Okufanisiwe kwe-HLTB okulindele ukulahlwa: {count}. Akukho okubhalwa "
-"emidlalweni yakho; igcina esinakho."
+"Ukufana kwesikhathi sokudlala emgqeni okuzosuswa: {count}. Akukho "
+"okubhalwa emidlalweni yakho; igcina lokho esenakho."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11283,9 +11251,8 @@ msgstr ""
 "ngumdlaloofanayo."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Isikhathi sokudlala"
+msgstr "Isikhathi sokudlala sitholakele"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11308,14 +11275,12 @@ msgid " ({confidence} confidence)"
 msgstr " (ukuzethemba {confidence})"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Ukulondoloza uhlu kwehlulekile."
+msgstr "Kuhlulekile ukugcina isikhathi sokudlala."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "Ukucinga kwe-HLTB Kwehlulekile"
+msgstr "Ukubheka isikhathi sokudlala kuhlulekile"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11334,15 +11299,13 @@ msgid "Error: {error}"
 msgstr "Iphutha: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "Uqinisekile ukuthi ufuna ukukhipha idatha yesikhathi sokudlala ye-HLTB?"
+msgstr "Uqinisekile ukuthi ufuna ukususa isikhathi sokudlala?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Yehlulekile ukusula idatha"
+msgstr "Kuhlulekile ukusula isikhathi sokudlala."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11915,14 +11878,14 @@ msgid "Synced with linked game"
 msgstr "Kuvumelaniswe nomdlalo oxhunyiwe"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "Xhuma lo mdlalo we-PSN emdlalweni we-RetroDB ukuze wengeze idatha ye-HLTB."
+msgstr ""
+"Xhumanisa lo mdlalo we-PSN nomdlalo we-RetroDB ukuze wengeze isikhathi "
+"sokudlala."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "Idatha ye-HLTB yabelwana nomdlalo oxhunyiwe."
+msgstr "Isikhathi sokudlala sabelwana nomdlalo oxhunyiwe."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12561,33 +12524,30 @@ msgstr ""
 "amakhava angempela."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Landa isikhathi sokudlala se-HowLongToBeat somdlalo ngamunye. Okufanayo "
-"kwesihloko esiyinhloko okunokuzethemba okuphezulu kuyasebenza "
-"ngokuzenzakalela; okufanayo kwesihloko esinye nokutholakala "
-"okunokuzethemba okuphansi kufakwa kulayini ukuze kubuyekezwe ukuze ukwazi"
-" ukuvuma noma ukwala ngokuqoqene."
+"Thola izikhathi zokudlala (kuqala i-IGDB, bese i-RAWG) kuwo wonke "
+"umdlalo. Ukufana okuthembekile kwegama eliyinhloko kusebenza "
+"ngokuzenzakalelayo; ukufana kwegama elinye nokungathembeki kangako "
+"kufakwa emgqeni wokubuyekezwa ukuze uvume noma uphike ngobuningi."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Kusebenzisa izihloko ezinye ezilondoloziwe"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Buyekeza futhi uvume okufanayo kwe-HLTB okwaphawulwa ngesikhathi "
-"sokubheka okuyisixuku &mdash; okufanayo kwesihloko esinye nanoma yini "
-"engaphansi komkhawulo wokuzethemba."
+"Buyekeza futhi uvume ukufana kwesikhathi sokudlala okuphawulwe "
+"ngesikhathi sokubheka ngobuningi &mdash; ukufana kwegama elinye nanoma "
+"yini engaphansi komkhawulo wokuthembeka."
 
 #: templates/rom_tools_hub.html:466
 msgid "Requires review"
@@ -12756,11 +12716,11 @@ msgid "No saved play time looks wrong."
 msgstr "Akukho sikhathi sokudlala esilondoloziwe esibukeka singalungile."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
 msgstr ""
-"Kuthunyelwe izikhathi zokudlala ezingu-{count} ekhasini lokubuyekeza le-"
-"HowLongToBeat."
+"Izikhathi zokudlala ezithunyelwe ekhasini lokubuyekeza isikhathi "
+"sokudlala: {count}."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12802,7 +12762,6 @@ msgid "Could not clear the pictures"
 msgstr "Ayikwazanga ukusula izithombe"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12814,27 +12773,26 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Letha isikhathi sokudlala se-HowLongToBeat kumdlalo ngamunye.\n"
+"Thola izikhathi zokudlala (kuqala i-IGDB, bese i-RAWG) kuwo wonke "
+"umdlalo.\n"
 "\n"
-"Okufana okuthembekile kwesihloko esiyinhloko kufakwa ngokuzenzakalela.\n"
-"Okufana kwezihloko ezihlukile nokufana okungathembekile kuyalayinwa ukuze"
-" kubuyekezweekhasini le-HLTB Pending Review.\n"
+"Ukufana okuthembekile kwegama eliyinhloko kusebenza ngokuzenzakalelayo.\n"
+"Ukufana kwegama elinye nokungathembeki kangako kuhlala emgqeni "
+"wokubuyekezwa ekhasini Lokubuyekeza Isikhathi Sokudlala.\n"
 "\n"
-"Ngokuzenzakalelayo kucutshungulwa kuphela imidlalo engenakho ukufana kwe-"
-"HLTB okukhona. I-HLTB inomkhawulo wezicelo, ngakho lokhu kuhamba kancane "
-"ngasemuva — ungashiya ikhasi."
+"Ngokuvamile kucutshungulwa kuphela imidlalo engenasikhathi sokudlala. "
+"Imithombo inciphisa isivinini sokuphendula, ngakho lokhu kusebenza "
+"kancane ngemuva — ungalishiya ikhasi."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr ""
-"Ukusesha kwe-HLTB ngobuningi kuqalile — okufanayo okulayinwe kuzovela "
+"Ukubheka isikhathi sokudlala kuqalile — ukufana okusemgqeni kuzovela "
 "ekhasini lokubuyekeza"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Yehlulekile ukuqala ukukhiqiza"
+msgstr "Kuhlulekile ukuqala ukubheka isikhathi sokudlala"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15415,8 +15373,8 @@ msgstr ""
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Izikhathi ezivela ku-IGDB (imibiko: %(num)s)"
+msgstr[1] "Izikhathi ezivela ku-IGDB (imibiko: %(num)s)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15891,7 +15849,7 @@ msgstr ""
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Faka izikhathi ngokwakho (amahora)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15899,6 +15857,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"Ukugcina isikhathi esishintshiwe kuthatha indawo yesibhekiwe. Khipha "
+"okuqukethwe kuwo wonke amabhokisi amathathu ukuze usule."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231

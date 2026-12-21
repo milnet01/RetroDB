@@ -74,9 +74,8 @@ msgid "Xbox achievement sync"
 msgstr "Sinkronisasi achievement Xbox"
 
 #: app.py:1498
-#, fuzzy
 msgid "Play time lookup"
-msgstr "Waktu Bermain"
+msgstr "Pencarian waktu bermain"
 
 #: app.py:1499
 msgid "Alternate titles backfill"
@@ -968,9 +967,8 @@ msgid "Failed to apply metadata."
 msgstr "Gagal menerapkan metadata."
 
 #: routes/games.py:1163
-#, fuzzy
 msgid "The play time the window opened with is not valid"
-msgstr "Data HLTB dibagikan dengan game yang tertaut."
+msgstr "Waktu bermain saat jendela dibuka tidak valid"
 
 #: routes/games.py:1239 routes/games.py:1291
 msgid "No fields to update"
@@ -2180,26 +2178,25 @@ msgstr "Filter tinjauan tidak dikenal"
 #: services/hltb_service.py:259
 #, python-format
 msgid "A play time must be a number of hours from 0 to %(max)s"
-msgstr ""
+msgstr "Waktu bermain harus berupa angka jam dari 0 sampai %(max)s"
 
 #: services/hltb_service.py:434 services/hltb_service.py:509
-#, fuzzy
 msgid "The play time sources are not answering. Try again later."
-msgstr "HowLongToBeat tidak menjawab. Coba lagi nanti."
+msgstr "Sumber waktu bermain tidak merespons. Coba lagi nanti."
 
 #: services/hltb_service.py:437
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(title)s\""
-msgstr "Tidak ada kecocokan HLTB yang ditemukan untuk \"%(title)s\""
+msgstr "Waktu bermain untuk \"%(title)s\" tidak ditemukan"
 
 #: services/hltb_service.py:473
 msgid "No search query provided"
 msgstr "Tidak ada kueri pencarian yang diberikan"
 
 #: services/hltb_service.py:512
-#, fuzzy, python-format
+#, python-format
 msgid "No play time found for \"%(query)s\""
-msgstr "Tidak ada kecocokan HLTB yang ditemukan untuk \"%(query)s\""
+msgstr "Waktu bermain untuk \"%(query)s\" tidak ditemukan"
 
 #: services/hltb_service.py:528
 msgid "No playtime provided"
@@ -2802,13 +2799,12 @@ msgstr "Avatar diperbarui!"
 #: templates/_macros/game_page.html:97
 #: templates/_modals/game_edit_modal.html:69 templates/game_detail.html:645
 #: templates/local_trophy_detail.html:365 templates/psn_trophy_detail.html:184
-#, fuzzy
 msgid "Average"
-msgstr "Gabungkan"
+msgstr "Rata-rata"
 
 #: services/js_i18n_strings.py:816 templates/_macros/game_page.html:58
 msgid "Average play time from RAWG"
-msgstr ""
+msgstr "Rata-rata waktu bermain dari RAWG"
 
 #: services/js_i18n_strings.py:817
 msgid "BIOS"
@@ -2963,9 +2959,8 @@ msgid "Clear Scraped Data"
 msgstr "Hapus Data Scrape"
 
 #: services/js_i18n_strings.py:851 templates/game_detail.html:4764
-#, fuzzy
 msgid "Clear the play time for this game?"
-msgstr "Hapus data HLTB untuk game ini?"
+msgstr "Hapus waktu bermain untuk game ini?"
 
 #: services/js_i18n_strings.py:852
 #, python-brace-format
@@ -3514,9 +3509,8 @@ msgid "Error"
 msgstr "Kesalahan"
 
 #: services/js_i18n_strings.py:963 templates/game_detail.html:4780
-#, fuzzy
 msgid "Error clearing play time"
-msgstr "Kesalahan saat menghapus data HLTB"
+msgstr "Kesalahan saat menghapus waktu bermain"
 
 #: services/js_i18n_strings.py:964
 msgid "Error deleting log file"
@@ -3532,9 +3526,8 @@ msgstr "Kesalahan saat memuat berkas log"
 
 #: services/js_i18n_strings.py:967 templates/game_detail.html:4695
 #: templates/hltb_review.html:207
-#, fuzzy
 msgid "Error looking up play time"
-msgstr "Kesalahan saat mencari HLTB"
+msgstr "Kesalahan saat mencari waktu bermain"
 
 #: services/js_i18n_strings.py:968
 #, python-brace-format
@@ -3547,9 +3540,8 @@ msgid "Error saving game: {error}"
 msgstr "Gagal menyimpan game: {error}"
 
 #: services/js_i18n_strings.py:970 templates/game_detail.html:4744
-#, fuzzy
 msgid "Error saving play time"
-msgstr "Terjadi kesalahan saat menyimpan daftar."
+msgstr "Kesalahan saat menyimpan waktu bermain"
 
 #: services/js_i18n_strings.py:971
 #, python-brace-format
@@ -3616,9 +3608,9 @@ msgid "Failed to clear data"
 msgstr "Gagal menghapus data"
 
 #: services/js_i18n_strings.py:985
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to clear play time: {error}"
-msgstr "Gagal menghapus HLTB: {error}"
+msgstr "Gagal menghapus waktu bermain: {error}"
 
 #: services/js_i18n_strings.py:986
 msgid "Failed to clear references"
@@ -3665,9 +3657,9 @@ msgid "Failed to save avatar"
 msgstr "Gagal menyimpan avatar"
 
 #: services/js_i18n_strings.py:997
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Failed to save play time: {error}"
-msgstr "Gagal menyimpan HLTB: {error}"
+msgstr "Gagal menyimpan waktu bermain: {error}"
 
 #: services/js_i18n_strings.py:999 templates/settings.html:1252
 #: templates/settings.html:1298 templates/settings.html:1507
@@ -3812,9 +3804,8 @@ msgid "From"
 msgstr "Dari"
 
 #: services/js_i18n_strings.py:1026 templates/_macros/game_page.html:62
-#, fuzzy
 msgid "From HowLongToBeat"
-msgstr "HowLongToBeat"
+msgstr "Dari HowLongToBeat"
 
 #: services/js_i18n_strings.py:1027
 msgid "From the system setting"
@@ -4101,9 +4092,8 @@ msgstr "Berkas log dihapus"
 
 #: services/js_i18n_strings.py:1090 templates/rom_tools_hub.html:445
 #: templates/rom_tools_hub.html:609
-#, fuzzy
 msgid "Look Up Play Times"
-msgstr "Periksa Waktu Bermain Tersimpan"
+msgstr "Cari Waktu Bermain"
 
 #: services/js_i18n_strings.py:1091
 msgid "Looking for duplicates…"
@@ -4170,13 +4160,13 @@ msgstr ""
 "ini merujuk ke game yang sama sebelum menyimpan."
 
 #: services/js_i18n_strings.py:1102
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{match}\". Confirm before saving."
 msgstr ""
-"Dicocokkan melalui judul alternatif \"{term}\" — HLTB menampilkannya "
-"sebagai \"{match}\". Konfirmasi sebelum menyimpan."
+"Cocok lewat judul alternatif \"{term}\" — sumber mencantumkannya sebagai "
+"\"{match}\". Konfirmasi sebelum menyimpan."
 
 #: services/js_i18n_strings.py:1103
 #: templates/museum/encyclopedia_system.html:57
@@ -4389,9 +4379,8 @@ msgstr ""
 "yang ada."
 
 #: services/js_i18n_strings.py:1150 templates/game_detail.html:4692
-#, fuzzy
 msgid "No play time found"
-msgstr "Tidak ada data waktu bermain"
+msgstr "Waktu bermain tidak ditemukan"
 
 #: services/js_i18n_strings.py:1151
 msgid "No ratings available"
@@ -4573,19 +4562,16 @@ msgid "Play"
 msgstr "Mainkan"
 
 #: services/js_i18n_strings.py:1191 templates/game_detail.html:4774
-#, fuzzy
 msgid "Play time cleared"
-msgstr "Estimasi Waktu Bermain"
+msgstr "Waktu bermain dihapus"
 
 #: services/js_i18n_strings.py:1192 templates/game_detail.html:4760
-#, fuzzy
 msgid "Play time lookup cancelled"
-msgstr "Pencarian HLTB dibatalkan"
+msgstr "Pencarian waktu bermain dibatalkan"
 
 #: services/js_i18n_strings.py:1193 templates/game_detail.html:4737
-#, fuzzy
 msgid "Play time saved"
-msgstr "Waktu Bermain"
+msgstr "Waktu bermain disimpan"
 
 #: services/js_i18n_strings.py:1194
 msgid "PlayStation"
@@ -5133,13 +5119,12 @@ msgid "Settings"
 msgstr "Pengaturan"
 
 #: services/js_i18n_strings.py:1311
-#, fuzzy
 msgid ""
 "Several games have this name, and none is on this console. Pick the right"
 " one:"
 msgstr ""
-"Beberapa game di HowLongToBeat memiliki nama ini, dan tidak ada yang "
-"untuk konsol ini. Pilih yang benar:"
+"Beberapa game memiliki nama ini, dan tidak ada yang untuk konsol ini. "
+"Pilih yang benar:"
 
 #: services/js_i18n_strings.py:1312
 msgid "Show keyboard shortcuts"
@@ -5572,17 +5557,17 @@ msgstr "Centang setidaknya dua game."
 
 #: services/js_i18n_strings.py:1392 templates/_macros/game_page.html:56
 msgid "Times from IGDB"
-msgstr ""
+msgstr "Waktu dari IGDB"
 
 #: services/js_i18n_strings.py:1393
 #, python-brace-format
 msgid "Times from IGDB ({count} report)"
-msgstr ""
+msgstr "Waktu dari IGDB ({count} laporan)"
 
 #: services/js_i18n_strings.py:1394
 #, python-brace-format
 msgid "Times from IGDB ({count} reports)"
-msgstr ""
+msgstr "Waktu dari IGDB ({count} laporan)"
 
 #: services/js_i18n_strings.py:1395 templates/logs.html:754
 msgid "To"
@@ -5606,7 +5591,7 @@ msgstr "Coba sesuaikan pencarian atau filter Anda"
 
 #: services/js_i18n_strings.py:1401 templates/_macros/game_page.html:60
 msgid "Typed in by hand"
-msgstr ""
+msgstr "Diketik sendiri"
 
 #: services/js_i18n_strings.py:1402
 #, python-brace-format
@@ -6054,14 +6039,12 @@ msgid "🔍 Find Games with Achievements"
 msgstr "🔍 Cari Game dengan Achievement"
 
 #: services/js_i18n_strings.py:1492
-#, fuzzy
 msgid "🔍 Look Up Play Time"
-msgstr "🔍 Cari HLTB"
+msgstr "🔍 Cari Waktu Bermain"
 
 #: services/js_i18n_strings.py:1493
-#, fuzzy
 msgid "🗑️ Clear Play Time"
-msgstr "Periksa Waktu Bermain Tersimpan"
+msgstr "🗑️ Hapus Waktu Bermain"
 
 #: services/js_i18n_strings.py:1494
 msgid "🗑️ Clear RetroAchievements Data"
@@ -6372,28 +6355,24 @@ msgstr ""
 "Periksa Pengaturan > Scraping."
 
 #: services/jobs/hltb_bulk.py:43
-#, fuzzy
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
 msgstr ""
-"HowLongToBeat tidak menjawab, sehingga pencarian dihentikan. Coba lagi "
-"nanti."
+"Sumber waktu bermain tidak merespons, sehingga pencarian dihentikan. Coba"
+" lagi nanti."
 
 #: services/jobs/hltb_bulk.py:135
-#, fuzzy
 msgid "The play time lookup is already running"
-msgstr "Game ini sudah berjalan"
+msgstr "Pencarian waktu bermain sudah berjalan"
 
 #: services/jobs/hltb_bulk.py:140
-#, fuzzy
 msgid "The play time lookup is already running on another worker process."
-msgstr "Sinkronisasi Steam sedang berjalan di proses worker lain."
+msgstr "Pencarian waktu bermain sudah berjalan di proses worker lain."
 
 #: services/jobs/hltb_bulk.py:159
-#, fuzzy
 msgid "No play time lookup is running to cancel"
-msgstr "Pencarian HLTB dibatalkan"
+msgstr "Tidak ada pencarian waktu bermain yang berjalan untuk dibatalkan"
 
 #: services/jobs/image_resize.py:118
 msgid "Wait for the WebP migration to finish first."
@@ -7140,9 +7119,8 @@ msgid "Average Game Length"
 msgstr "Rata-rata Durasi Game"
 
 #: templates/analytics.html:254
-#, fuzzy
 msgid "Games with Play Time"
-msgstr "Game dengan nama ini"
+msgstr "Game dengan Waktu Bermain"
 
 #: templates/analytics.html:259
 msgid "Game Length Distribution"
@@ -7316,7 +7294,6 @@ msgstr "Video"
 #: templates/_modals/game_edit_modal.html:34 templates/analytics.html:545
 #: templates/analytics.html:2223 templates/game_detail.html:614
 #: templates/local_trophy_detail.html:133 templates/psn_trophy_detail.html:159
-#, fuzzy
 msgid "Play Time"
 msgstr "Waktu Bermain"
 
@@ -9194,9 +9171,8 @@ msgid "RetroAchievements earned"
 msgstr "RetroAchievements didapatkan"
 
 #: templates/dashboard.html:240
-#, fuzzy
 msgid "Estimated total play time"
-msgstr "Total estimasi (HLTB)"
+msgstr "Perkiraan total waktu bermain"
 
 #: templates/dashboard.html:248
 msgid "Quick Fixes"
@@ -9958,9 +9934,8 @@ msgstr "Judul game yang dicari"
 #: templates/local_trophy_detail.html:419
 #: templates/local_trophy_detail.html:426
 #: templates/local_trophy_detail.html:449
-#, fuzzy
 msgid "Look Up Play Time"
-msgstr "Cari HLTB"
+msgstr "Cari Waktu Bermain"
 
 #: templates/game_detail.html:662
 #, python-format
@@ -10304,28 +10279,25 @@ msgid "via “{term}”"
 msgstr "melalui “{term}”"
 
 #: templates/game_detail.html:4684
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Matched via alternate title \"{term}\" — the source lists it as "
 "\"{name}\". Confirm before saving."
 msgstr ""
-"Cocok melalui judul alternatif \"{term}\" — HLTB menampilkannya sebagai "
+"Cocok lewat judul alternatif \"{term}\" — sumber mencantumkannya sebagai "
 "\"{name}\". Konfirmasi sebelum menyimpan."
 
 #: templates/game_detail.html:4741
-#, fuzzy
 msgid "Failed to save play time"
-msgstr "Gagal menyimpan zona waktu"
+msgstr "Gagal menyimpan waktu bermain"
 
 #: templates/game_detail.html:4764 templates/local_trophy_detail.html:433
-#, fuzzy
 msgid "Clear Play Time"
-msgstr "Periksa Waktu Bermain Tersimpan"
+msgstr "Hapus Waktu Bermain"
 
 #: templates/game_detail.html:4777
-#, fuzzy
 msgid "Failed to clear play time"
-msgstr "Gagal menghapus data"
+msgstr "Gagal menghapus waktu bermain"
 
 #: templates/game_detail.html:4926
 msgid "Delete Screenshot"
@@ -10740,16 +10712,14 @@ msgstr "Cari di panduan"
 
 #: templates/_macros/nav_tabs.html:64 templates/hltb_review.html:6
 #: templates/hltb_review.html:12 templates/rom_tools_hub.html:460
-#, fuzzy
 msgid "Play Time Review"
-msgstr "Estimasi Waktu Bermain"
+msgstr "Tinjauan Waktu Bermain"
 
 #: templates/hltb_review.html:13
-#, fuzzy
 msgid "Review and approve bulk play time lookup matches that need a human glance."
 msgstr ""
-"Tinjau dan setujui kecocokan pencarian HowLongToBeat massal yang perlu "
-"ditinjau manusia."
+"Tinjau dan setujui kecocokan pencarian waktu bermain massal yang perlu "
+"dilihat manusia."
 
 #: templates/hltb_review.html:17
 msgid "Approve All"
@@ -10780,18 +10750,16 @@ msgid "Already saved"
 msgstr "Sudah disimpan"
 
 #: templates/hltb_review.html:45
-#, fuzzy
 msgid "No pending play time matches"
-msgstr "Tidak ada kecocokan HLTB tertunda"
+msgstr "Tidak ada kecocokan waktu bermain yang menunggu"
 
 #: templates/hltb_review.html:46
-#, fuzzy
 msgid ""
 "Run the bulk play time lookup from the ROM Tools Hub to queue matches for"
 " review here."
 msgstr ""
-"Jalankan pencarian HLTB massal dari ROM Tools Hub untuk mengantrekan "
-"kecocokan agar ditinjau di sini."
+"Jalankan pencarian waktu bermain massal dari Hub Alat ROM untuk "
+"mengantrekan kecocokan agar ditinjau di sini."
 
 #: templates/hltb_review.html:195
 msgid "Not listed for this system"
@@ -10842,21 +10810,16 @@ msgid "Other matches"
 msgstr "Kecocokan lain"
 
 #: templates/_modals/game_edit_modal.html:48 templates/hltb_review.html:204
-#, fuzzy
 msgid "Searching for play times..."
-msgstr "Mencari di semua sumber..."
+msgstr "Mencari waktu bermain..."
 
 #: templates/hltb_review.html:205
-#, fuzzy
 msgid "The lookup now finds another game for this one. Pick the right one:"
-msgstr ""
-"HowLongToBeat sekarang menemukan game lain untuk game ini. Pilih yang "
-"benar:"
+msgstr "Pencarian kini menemukan game lain untuk yang ini. Pilih yang benar:"
 
 #: templates/hltb_review.html:206
-#, fuzzy
 msgid "No other game with this name was found."
-msgstr "HowLongToBeat tidak memiliki game lain dengan nama ini."
+msgstr "Tidak ditemukan game lain dengan nama ini."
 
 #: templates/hltb_review.html:208
 msgid "Failed to load"
@@ -10882,9 +10845,9 @@ msgid "{count} low-confidence"
 msgstr "{count} berkeyakinan rendah"
 
 #: templates/hltb_review.html:213
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "'{title}' was not found, but it matched via an alternate title"
-msgstr "HLTB tidak menemukan '{title}' tetapi cocok lewat judul alternatif"
+msgstr "'{title}' tidak ditemukan, tetapi cocok lewat judul alternatif"
 
 #: templates/_modals/game_edit_modal.html:99 templates/hltb_review.html:215
 #: templates/local_trophy_detail.html:160
@@ -10933,13 +10896,13 @@ msgid "Approve all visible matches?"
 msgstr "Setujui semua kecocokan yang terlihat?"
 
 #: templates/hltb_review.html:410
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Play time matches to apply to your games: {count}. Cannot be undone "
 "without a manual Clear on each game."
 msgstr ""
-"Kecocokan HLTB yang menunggu untuk diterapkan ke game Anda: {count}. "
-"Tidak dapat dibatalkan tanpa Hapus manual pada setiap game."
+"Kecocokan waktu bermain yang akan diterapkan ke game Anda: {count}. Tidak"
+" dapat dibatalkan tanpa Hapus manual pada tiap game."
 
 #: templates/hltb_review.html:420
 #, python-brace-format
@@ -10955,13 +10918,13 @@ msgid "Reject all visible matches?"
 msgstr "Tolak semua kecocokan yang terlihat?"
 
 #: templates/hltb_review.html:442
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Queued play time matches to drop: {count}. Nothing is written to your "
 "games; they keep what they have."
 msgstr ""
-"Kecocokan HLTB dalam antrean yang akan dibuang: {count}. Tidak ada yang "
-"ditulis ke game Anda; data game tetap seperti semula."
+"Kecocokan waktu bermain dalam antrean yang akan dibuang: {count}. Tidak "
+"ada yang ditulis ke game Anda; data yang ada tetap dipertahankan."
 
 #: templates/hltb_review.html:452
 #, python-brace-format
@@ -11204,9 +11167,8 @@ msgstr ""
 "sama."
 
 #: templates/local_trophy_detail.html:313
-#, fuzzy
 msgid "Play Time Found"
-msgstr "Waktu Bermain"
+msgstr "Waktu Bermain Ditemukan"
 
 #: templates/local_trophy_detail.html:314
 #, python-brace-format
@@ -11229,14 +11191,12 @@ msgid " ({confidence} confidence)"
 msgstr " (keyakinan {confidence})"
 
 #: templates/local_trophy_detail.html:342
-#, fuzzy
 msgid "Failed to save play time."
-msgstr "Gagal menyimpan daftar."
+msgstr "Gagal menyimpan waktu bermain."
 
 #: templates/local_trophy_detail.html:416
-#, fuzzy
 msgid "Play Time Lookup Failed"
-msgstr "Pencarian HLTB Gagal"
+msgstr "Pencarian Waktu Bermain Gagal"
 
 #: templates/local_trophy_detail.html:416
 msgid "No match found."
@@ -11255,15 +11215,13 @@ msgid "Error: {error}"
 msgstr "Kesalahan: {error}"
 
 #: templates/local_trophy_detail.html:434
-#, fuzzy
 msgid "Are you sure you want to remove the play time?"
-msgstr "Yakin ingin menghapus data waktu bermain HLTB?"
+msgstr "Yakin ingin menghapus waktu bermain?"
 
 #: templates/local_trophy_detail.html:440
 #: templates/local_trophy_detail.html:453
-#, fuzzy
 msgid "Failed to clear play time."
-msgstr "Gagal menghapus data"
+msgstr "Gagal menghapus waktu bermain."
 
 #: templates/login.html:205 templates/setup.html:13
 msgid "Welcome to RetroDB"
@@ -11833,14 +11791,12 @@ msgid "Synced with linked game"
 msgstr "Disinkronkan dengan game tertaut"
 
 #: templates/psn_trophy_detail.html:215
-#, fuzzy
 msgid "Link this PSN game to a RetroDB game to add a play time."
-msgstr "Tautkan game PSN ini ke game RetroDB untuk menambahkan data HLTB."
+msgstr "Tautkan game PSN ini ke game RetroDB untuk menambahkan waktu bermain."
 
 #: templates/psn_trophy_detail.html:216
-#, fuzzy
 msgid "The play time is shared with the linked game."
-msgstr "Data HLTB dibagikan dengan game yang tertaut."
+msgstr "Waktu bermain dibagikan dengan game yang ditautkan."
 
 #: templates/psn_trophy_detail.html:227
 msgid "NPWR ID"
@@ -12471,31 +12427,29 @@ msgstr ""
 "menghapus gambar tersebut agar scrape bisa menemukan sampul asli."
 
 #: templates/rom_tools_hub.html:448
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game. High-confidence "
 "primary-title matches apply automatically; alt-title matches and low-"
 "confidence hits are queued for review so you can approve or reject in "
 "bulk."
 msgstr ""
-"Ambil waktu bermain HowLongToBeat untuk setiap game. Kecocokan judul "
-"utama dengan keyakinan tinggi diterapkan otomatis; kecocokan judul "
-"alternatif dan hasil dengan keyakinan rendah diantrekan untuk ditinjau "
-"agar Anda dapat menyetujui atau menolak secara massal."
+"Ambil waktu bermain (IGDB dahulu, lalu RAWG) untuk setiap game. Kecocokan"
+" judul utama dengan keyakinan tinggi diterapkan otomatis; kecocokan judul"
+" alternatif dan hasil berkeyakinan rendah diantrekan untuk ditinjau agar "
+"Anda dapat menyetujui atau menolaknya secara massal."
 
 #: templates/rom_tools_hub.html:451
 msgid "Uses stored alternate titles"
 msgstr "Menggunakan judul alternatif yang tersimpan"
 
 #: templates/rom_tools_hub.html:463
-#, fuzzy
 msgid ""
 "Review and approve play time matches that were flagged during a bulk "
 "lookup &mdash; alt-title matches and anything below the confidence "
 "threshold."
 msgstr ""
-"Tinjau dan setujui kecocokan HLTB yang ditandai selama pencarian massal "
-"&mdash; kecocokan judul alternatif dan apa pun di bawah ambang batas "
+"Tinjau dan setujui kecocokan waktu bermain yang ditandai saat pencarian "
+"massal &mdash; kecocokan judul alternatif dan apa pun di bawah ambang "
 "keyakinan."
 
 #: templates/rom_tools_hub.html:466
@@ -12665,9 +12619,9 @@ msgid "No saved play time looks wrong."
 msgstr "Tidak ada waktu bermain tersimpan yang tampak salah."
 
 #: templates/rom_tools_hub.html:587
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Sent {count} play times to the play time review page."
-msgstr "{count} waktu bermain dikirim ke halaman tinjauan HowLongToBeat."
+msgstr "{count} waktu bermain dikirim ke halaman tinjauan waktu bermain."
 
 #: templates/rom_tools_hub.html:588
 msgid "Could not check the saved play times"
@@ -12708,7 +12662,6 @@ msgid "Could not clear the pictures"
 msgstr "Tidak dapat menghapus gambar"
 
 #: templates/rom_tools_hub.html:610
-#, fuzzy
 msgid ""
 "Fetch play times (IGDB first, then RAWG) for every game.\n"
 "\n"
@@ -12720,28 +12673,25 @@ msgid ""
 "limit how fast they answer, so this runs slowly in the background — you "
 "can leave the page."
 msgstr ""
-"Ambil durasi bermain HowLongToBeat untuk setiap game.\n"
+"Ambil waktu bermain (IGDB dahulu, lalu RAWG) untuk setiap game.\n"
 "\n"
-"Kecocokan judul utama dengan tingkat keyakinan tinggi diterapkan secara "
-"otomatis.\n"
-"Kecocokan judul alternatif dan kecocokan dengan tingkat keyakinan rendah "
-"masuk antrean untuk ditinjau di halaman HLTB Pending Review.\n"
+"Kecocokan judul utama dengan keyakinan tinggi diterapkan otomatis.\n"
+"Kecocokan judul alternatif dan kecocokan berkeyakinan rendah diantrekan "
+"untuk ditinjau di halaman Tinjauan Waktu Bermain.\n"
 "\n"
-"Secara default hanya game tanpa kecocokan HLTB yang diproses. HLTB "
-"membatasi permintaan, jadi proses ini berjalan lambat di latar belakang —"
-" Anda boleh meninggalkan halaman ini."
+"Secara default hanya game tanpa waktu bermain yang diproses. Sumber "
+"membatasi kecepatan jawabannya, jadi proses ini berjalan lambat di latar "
+"belakang — Anda boleh meninggalkan halaman."
 
 #: templates/rom_tools_hub.html:620
-#, fuzzy
 msgid "Play time lookup started — queued matches will appear on the review page"
 msgstr ""
-"Pencarian HLTB massal dimulai — kecocokan yang diantrekan akan muncul di "
+"Pencarian waktu bermain dimulai — kecocokan dalam antrean akan muncul di "
 "halaman tinjauan"
 
 #: templates/rom_tools_hub.html:626
-#, fuzzy
 msgid "Failed to start the play time lookup"
-msgstr "Gagal memulai pembuatan"
+msgstr "Gagal memulai pencarian waktu bermain"
 
 #: templates/rom_tools_hub.html:657
 msgid ""
@@ -15293,8 +15243,8 @@ msgstr "Impor game Xbox dan sinkronkan achievement untuk melihatnya di sini."
 #, python-format
 msgid "Times from IGDB (%(num)s report)"
 msgid_plural "Times from IGDB (%(num)s reports)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Waktu dari IGDB (%(num)s laporan)"
+msgstr[1] "Waktu dari IGDB (%(num)s laporan)"
 
 #: templates/_macros/legal_disclaimer.html:15
 msgid ""
@@ -15764,7 +15714,7 @@ msgstr "Klik × untuk menghapus, gunakan dropdown untuk menambah mode permainan"
 #: templates/_modals/edit_modal.html:147
 #: templates/_modals/game_edit_modal.html:83
 msgid "Type the times in yourself (hours)"
-msgstr ""
+msgstr "Ketik sendiri waktunya (jam)"
 
 #: templates/_modals/edit_modal.html:160
 #: templates/_modals/game_edit_modal.html:93
@@ -15772,6 +15722,8 @@ msgid ""
 "Saving a changed time replaces the looked-up one. Empty all three boxes "
 "to clear it."
 msgstr ""
+"Menyimpan waktu yang diubah akan menggantikan waktu hasil pencarian. "
+"Kosongkan ketiga kotak untuk menghapusnya."
 
 #: templates/_modals/edit_modal.html:163
 #: templates/_modals/game_edit_modal.html:231
