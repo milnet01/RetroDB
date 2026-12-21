@@ -944,7 +944,11 @@ class ArchiveScanner:
                         "error": "Also removed: " + ", ".join(sorted(extra))}
             if result.returncode == 0 and actually_removed:
                 logger.info(f"Successfully removed {len(actually_removed)} files from {archive_path}")
-                return {"success": True, "removed_count": len(actually_removed)}
+                reply = {"success": True, "removed_count": len(actually_removed)}
+                if not contents_after:
+                    # The archive file is kept, empty; deleting it is the user's call.
+                    reply["archive_emptied"] = True
+                return reply
             elif result.returncode == 0 and not actually_removed:
                 # Command succeeded but no files were removed - likely filename mismatch
                 logger.warning("Command succeeded but no files were actually removed. Possible filename mismatch.")
@@ -955,7 +959,9 @@ class ArchiveScanner:
                 # Every non-zero exit is a failure; no partial success is handled.
                 error_msg = result.stderr or result.stdout or "Failed to remove files"
                 logger.error(f"Failed to remove files: {error_msg}")
-                return {"success": False, "error": f"Command Line Error:\n{error_msg}"}
+                return {"success": False,
+                        "error": f"The {cmd[0]} tool could not remove the files from the archive "
+                                 f"(exit code {result.returncode}). Nothing was confirmed removed."}
                 
         except subprocess.TimeoutExpired:
             logger.error(f"Timeout removing files from {archive_path}")
@@ -1330,6 +1336,10 @@ class ArchiveScanner:
                 result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
                 if result.returncode == 0:
                     return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+                # unzip cannot list a zip with no members, but it is readable.
+                import zipfile
+                with zipfile.ZipFile(archive_path) as zf:
+                    return [n for n in zf.namelist() if not n.endswith("/")]
             elif ext == ".rar":
                 # unrar lb gives bare listing (just filenames)
                 cmd = ["unrar", "lb", str(archive_path)]

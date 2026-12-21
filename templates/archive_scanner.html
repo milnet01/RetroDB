@@ -618,7 +618,7 @@
             <span class="btn-icon">❌</span> {{ _('Cancel') }}
         </button>
         <button type="button" class="btn btn-danger" id="clearBtn" data-on-click="clearResults">
-            <span class="btn-icon">🗑️</span> {{ _('Clear Log') }}
+            <span class="btn-icon">🗑️</span> {{ _('Clear Results') }}
         </button>
         <div style="flex: 1;"></div>
         <button type="button" class="btn btn-danger" id="batchRemoveBtn" data-on-click="batchRemoveUnwanted" disabled>
@@ -781,6 +781,8 @@ let batchState = {
     total: 0,
     success: 0,
     failed: 0,
+    unchanged: 0,
+    failedItems: [],
     items: []
 };
 
@@ -1338,7 +1340,26 @@ async function removeSelectedFiles() {
             const data = await response.json();
             
             if (data.success) {
-                showModal('✅ ' + {{ _('Files Removed')|tojson }}, t({{ _('Files removed: {count}')|tojson }}, {count: formatNumber(data.removed_count ?? filesToRemove.length)}));
+                let doneText = t({{ _('Files removed: {count}')|tojson }}, {count: formatNumber(data.removed_count ?? filesToRemove.length)});
+                if (data.archive_emptied) {
+                    doneText += '\n' + {{ _('The archive is now empty. The empty archive file was kept; delete it yourself if you do not need it.')|tojson }};
+                }
+                showModal('✅ ' + {{ _('Files Removed')|tojson }}, doneText);
+                // PASS-59-780 — unwanted files still ticked-off in the list remain; the row's count must match.
+                const stillUnwanted = Array.from(document.querySelectorAll('#archiveFileList input[type="checkbox"]:not(:checked)'))
+                    .filter(cb => cb.nextElementSibling && cb.nextElementSibling.classList.contains('file-unwanted')).length;
+                const row = scanResults.find(r => r.path === currentArchivePath && r.type === 'unwanted');
+                if (row) {
+                    if (stillUnwanted === 0 || data.archive_emptied) {
+                        scanResults = scanResults.filter(r => r !== row);
+                    } else {
+                        row.file_count = stillUnwanted;
+                    }
+                    saveSessionState();
+                    updateResultsTable();
+                    updateStats();
+                    updateBatchButtons();
+                }
                 // closeArchiveModal() clears the current path and type; keep them to reopen.
                 const reopenPath = currentArchivePath;
                 const reopenType = currentArchiveType;
@@ -1456,6 +1477,8 @@ async function batchRemoveUnwanted() {
             total: unwantedResults.length,
             success: 0,
             failed: 0,
+            unchanged: 0,
+            failedItems: [],
             items: unwantedResults
         };
         
@@ -1500,15 +1523,21 @@ async function processBatchRemove() {
             
             const data = await response.json();
             
-            if (data.success) {
+            if (data.success && data.removed_count > 0) {
                 batchState.success++;
+                successfulPaths.push(result.path);
+            } else if (data.success) {
+                // PASS-59-780 — nothing to clean is not a cleaned archive.
+                batchState.unchanged++;
                 successfulPaths.push(result.path);
             } else {
                 batchState.failed++;
+                batchState.failedItems.push(filename + ': ' + (data.error || ''));
             }
         } catch (error) {
             console.error('Error cleaning:', result.path, error);
             batchState.failed++;
+            batchState.failedItems.push(filename + ': ' + error.message);
         }
         
         batchState.current++;
@@ -1524,12 +1553,14 @@ async function processBatchRemove() {
             {{ _('Batch operation cancelled.')|tojson }} + '\n'
             + '✅ ' + t({{ _('Processed: {done} / {total}')|tojson }}, {done: formatNumber(batchState.current), total: formatNumber(batchState.total)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
-            + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}));
+            + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)})
+            + batchOutcomeNotes());
     } else {
         showModal('✅ ' + {{ _('Batch Complete')|tojson }},
             t({{ _('Archives cleaned of unwanted files: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
-            + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}));
+            + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)})
+            + batchOutcomeNotes());
     }
     
     // Update scan results - remove successful ones
@@ -1538,6 +1569,19 @@ async function processBatchRemove() {
     updateResultsTable();
     updateStats();
     updateBatchButtons();
+}
+
+// PASS-59-780 — the lines under a batch result: archives with nothing to
+// clean, and each failed archive by name with its reason.
+function batchOutcomeNotes() {
+    let notes = '';
+    if (batchState.unchanged) {
+        notes += '\n' + t({{ _('Already clean, nothing changed: {count}')|tojson }}, {count: formatNumber(batchState.unchanged)});
+    }
+    if (batchState.failedItems && batchState.failedItems.length) {
+        notes += '\n\n' + {{ _('Failed archives:')|tojson }} + '\n' + batchState.failedItems.join('\n');
+    }
+    return notes;
 }
 
 function showBatchProgressModal(title) {
@@ -1617,6 +1661,7 @@ async function batchCreateM3U() {
                 total: multiFileResults.length,
                 success: 0,
                 failed: 0,
+                failedItems: [],
                 items: multiFileResults
             };
             
@@ -1678,10 +1723,12 @@ async function processBatchM3U() {
                 }
             } else {
                 batchState.failed++;
+                batchState.failedItems.push(filename + ': ' + (data.error || ''));
             }
         } catch (error) {
             console.error('Error creating M3U:', result.path, error);
             batchState.failed++;
+            batchState.failedItems.push(filename + ': ' + error.message);
         }
         
         batchState.current++;
@@ -1698,7 +1745,7 @@ async function processBatchM3U() {
             + '✅ ' + t({{ _('Processed: {done} / {total}')|tojson }}, {done: formatNumber(batchState.current), total: formatNumber(batchState.total)}) + '\n'
             + '✅ ' + t({{ _('Success: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}) + '\n'
-            + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)}) + skippedNotes);
+            + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)}) + batchOutcomeNotes() + skippedNotes);
     } else {
         showModal('✅ ' + {{ _('Batch Complete')|tojson }},
             t({{ _('Archives given M3U playlists: {count}')|tojson }}, {count: formatNumber(batchState.success)}) + '\n'
@@ -1706,7 +1753,7 @@ async function processBatchM3U() {
             + '❌ ' + t({{ _('Failed: {count}')|tojson }}, {count: formatNumber(batchState.failed)}) + '\n'
             + '📦 ' + t({{ _('Archives moved to staging: {count}')|tojson }}, {count: formatNumber(movedCount)})
             + (movedFolder ? '\n\n' + {{ _('Original archives moved to:')|tojson }} + '\n' + movedFolder : '')
-            + skippedNotes);
+            + batchOutcomeNotes() + skippedNotes);
     }
     
     // Update scan results - remove successful ones
