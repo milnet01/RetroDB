@@ -1451,7 +1451,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Non-Standard Names</strong></td><td>ROMs with filenames that don't match naming conventions. Shows current filename, detected issues, and suggested corrected name.</td></tr>
-                <tr><td><strong>Name Mismatches</strong></td><td>ROMs where the filename doesn't match the scraped metadata title. Shows current filename vs scraped title, region, year, and developer.</td></tr>
+                <tr><td><strong>Name Mismatches</strong></td><td>ROMs where the filename doesn't match the scraped metadata title. Shows current filename vs scraped title, region, year, and which of them differ.</td></tr>
             </tbody>
         </table>
 
@@ -1463,7 +1463,7 @@
             <li>Filename vs database title mismatches</li>
         </ul>
 
-        <p>Reports are sortable by system, filename, and issue type. Use them to keep your ROM library organized and consistently named.</p>
+        <p>Columns sort by system, filename and suggested name, and you can filter by system, issue type and search text. Use them to keep your ROM library organized and consistently named.</p>
     </div>
 </section>
 
@@ -1471,27 +1471,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM Tools</h2>
     <div class="card-body">
-        <p>Access the ROM Tools hub from the sidebar. Each tool runs as a background job with real-time progress updates, pause/resume support, and logging.</p>
+        <p>Access the ROM Tools hub from the sidebar. Each tool runs as a background job that shows its progress on its page.</p>
 
         <h3>Archive Scanner</h3>
-        <p>Extract ROM archives (ZIP, 7Z, RAR) with options for:</p>
-        <ul>
-            <li>Recursive scanning of subdirectories</li>
-            <li>Removal of unwanted files after extraction</li>
-            <li>Automatic M3U playlist generation for multi-disc games</li>
-        </ul>
+        <p>Scans ZIP, 7-Zip and RAR archives for corrupted ones, ones holding several files, and ones holding unwanted files (extensions set in Tool Settings). Pick which archive types and checks to run, and which folders to skip. Each result opens to show the archive's contents, where you can remove chosen files, clean out the unwanted ones, or <strong>Create M3U</strong> to unpack a multi-disc archive into its own folder with a playlist. <strong>Batch Remove</strong> and <strong>Batch M3U</strong> do the same for every result. A scan and a batch can be paused and resumed. An archive that would unpack to more than 64 GiB, or to more than the free disk space, is refused.</p>
         <p><em>Requires: 7z or unzip</em></p>
 
         <h3>CHD Converter</h3>
-        <p>Convert disc images (ISO, BIN/CUE, GDI) to compressed CHD format. Saves significant storage while maintaining full compatibility with emulators.</p>
+        <p>Convert disc images (ISO, BIN/CUE, GDI) to compressed CHD format. Systems whose emulators cannot read CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 and later, PS3 and later) and .mds images are skipped, and the result says why. PS2 and PSP images use the DVD format. The conversion can be paused and resumed.</p>
         <p><em>Requires: chdman (from mame-tools)</em></p>
 
         <h3>CHD Verify</h3>
-        <p>Verify integrity of CHD files with hash validation. Identifies corrupted or incomplete conversions.</p>
+        <p>Verify integrity of CHD files with hash validation. Identifies corrupted or incomplete conversions. The check can be paused and resumed.</p>
         <p><em>Requires: chdman</em></p>
 
         <h3>Duplicate Finder</h3>
-        <p>Find duplicate ROMs by hash or filename, with options to prioritize by region tags. In filename mode, linked regional versions of one game are not reported as duplicates; in hash mode, identical files always are.</p>
+        <p>Find duplicate ROMs <strong>By File Hash</strong> (the default), <strong>By Filename</strong> or <strong>Combined</strong>, recursively or not, with or without archives and region tags in the comparison. You pick which file in each group to keep, and a scan can be paused and resumed. Deleting after a By Filename scan warns that files with one name can differ. In filename mode, linked regional versions of one game are not reported as duplicates; in hash mode, identical files always are.</p>
         <p><em>No external dependencies</em></p>
 
         <h3>Regional Versions</h3>
@@ -1511,7 +1506,7 @@
         <p><em>Requires: an AI provider in <strong>Settings &rarr; Scraping</strong></em></p>
 
         <h3>Multi-Disc Organizer</h3>
-        <p>Organize multi-disc games into subdirectories and generate M3U playlists for emulators that support them. Useful for systems like PlayStation and Saturn.</p>
+        <p>Organize multi-disc games into subdirectories and generate M3U playlists for emulators that support them. Useful for systems like PlayStation and Saturn. <strong>Organize All</strong> can be paused between games and resumed.</p>
         <p><em>No external dependencies</em></p>
 
         <h3>Screenshot Dedup</h3>
@@ -1567,10 +1562,10 @@
         </ul>
 
         <h3>Tool Settings</h3>
-        <p>Configure paths, tool locations, archive types, and preferences shared across all ROM tools.</p>
+        <p>Configure paths, tool locations, unwanted file extensions, excluded folders, and defaults for the CHD Converter and Duplicate Finder.</p>
 
         <div class="help-tip">
-            <strong>Tip:</strong> All ROM tools support pause/resume and run in the background. Progress and results are logged and viewable in the Log Viewer. Tool status (available vs requires install) is shown on each tool card.
+            <strong>Tip:</strong> Tools that work through many files have a Pause button. Progress shows on each tool's page and is kept in memory only, so a restart clears it. Tool status (available vs requires install) is shown on each tool card. Each person sees only the tools and buttons their role allows.
         </div>
     </div>
 </section>
