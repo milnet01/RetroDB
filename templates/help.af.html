@@ -1448,7 +1448,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nie-standaard Name</strong></td><td>ROM's met lêername wat nie by naamgewingskonvensies pas nie. Wys huidige lêernaam, bespeurde probleme, en 'n voorgestelde regstelling.</td></tr>
-                <tr><td><strong>Naam-teenstrydighede</strong></td><td>ROM's waar die lêernaam nie by die ontginde metadata-titel pas nie. Wys huidige lêernaam vs ontginde titel, streek, jaar, en ontwikkelaar.</td></tr>
+                <tr><td><strong>Naam-teenstrydighede</strong></td><td>ROM's waar die lêernaam nie by die ontginde metadata-titel pas nie. Wys huidige lêernaam vs ontginde titel, streek, jaar, en watter van hulle verskil.</td></tr>
             </tbody>
         </table>
 
@@ -1460,7 +1460,7 @@
             <li>Teenstrydighede tussen lêernaam en databasistitel</li>
         </ul>
 
-        <p>Verslae kan gesorteer word volgens stelsel, lêernaam, en probleemtipe. Gebruik hulle om jou ROM-biblioteek georganiseerd en konsekwent benoem te hou.</p>
+        <p>Kolomme sorteer volgens stelsel, lêernaam en voorgestelde naam, en jy kan filtreer volgens stelsel, probleemtipe en soekteks. Gebruik hulle om jou ROM-biblioteek georganiseerd en konsekwent benoem te hou.</p>
     </div>
 </section>
 
@@ -1468,27 +1468,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM-gereedskap</h2>
     <div class="card-body">
-        <p>Kry toegang tot die ROM-gereedskap-middelpunt vanaf die kantbalk. Elke nutsprogram loop as 'n agtergrondtaak met intydse vorderingsopdaterings, onderbreek/hervat-ondersteuning, en logboekhouding.</p>
+        <p>Kry toegang tot die ROM-gereedskap-middelpunt vanaf die kantbalk. Elke nutsprogram loop as 'n agtergrondtaak wat sy vordering op sy eie bladsy wys.</p>
 
         <h3>Argiefskandeerder</h3>
-        <p>Pak ROM-argiewe (ZIP, 7Z, RAR) uit met opsies vir:</p>
-        <ul>
-            <li>Rekursiewe skandering van subgidse</li>
-            <li>Verwydering van ongewenste lêers na uitpak</li>
-            <li>Outomatiese M3U-speellys-generering vir multi-skyf-speletjies</li>
-        </ul>
+        <p>Skandeer ZIP-, 7-Zip- en RAR-argiewe vir korrupte argiewe, argiewe met verskeie lêers, en argiewe met ongewenste lêers (uitbreidings word in Nutsprograminstellings gestel). Kies watter argieftipes en kontroles om uit te voer, en watter gidse oor te slaan. Elke resultaat maak oop om die argief se inhoud te wys, waar jy gekose lêers kan verwyder, die ongewenste lêers kan uitvee, of <strong>Skep M3U</strong> kan gebruik om 'n multi-skyf-argief in sy eie gids met 'n speellys uit te pak. <strong>Groepverwydering</strong> en <strong>Groep-M3U</strong> doen dieselfde vir elke resultaat. 'n Skandering en 'n groep kan gepouseer en hervat word. 'n Argief wat na meer as 64 GiB sou uitpak, of na meer as die vrye skyfspasie, word geweier.</p>
         <p><em>Vereis: 7z of unzip</em></p>
 
         <h3>CHD-omskakelaar</h3>
-        <p>Skakel skyfbeelde (ISO, BIN/CUE, GDI) om na saamgeperste CHD-formaat. Bespaar aansienlike berging terwyl volle versoenbaarheid met emulators behou word.</p>
+        <p>Skakel skyfbeelde (ISO, BIN/CUE, GDI) om na saamgeperste CHD-formaat. Stelsels waarvan die emulators nie CHD kan lees nie (GameCube, Wii, Wii U, Xbox, Xbox 360 en later, PS3 en later) en .mds-beelde word oorgeslaan, en die resultaat sê hoekom. PS2- en PSP-beelde gebruik die DVD-formaat. Die omskakeling kan gepouseer en hervat word.</p>
         <p><em>Vereis: chdman (vanaf mame-tools)</em></p>
 
         <h3>CHD-verifieerder</h3>
-        <p>Verifieer die integriteit van CHD-lêers met hutswaarde-validasie. Identifiseer korrupte of onvolledige omskakelings.</p>
+        <p>Verifieer die integriteit van CHD-lêers met hutswaarde-validasie. Identifiseer korrupte of onvolledige omskakelings. Die kontrole kan gepouseer en hervat word.</p>
         <p><em>Vereis: chdman</em></p>
 
         <h3>Duplikaatvinder</h3>
-        <p>Vind duplikaat-ROM's volgens hutswaarde of lêernaam, met opsies om volgens streek-etikette te prioritiseer. In lêernaammodus word gekoppelde streeksweergawes van een speletjie nie as duplikate gerapporteer nie; in hutswaardemodus word identiese lêers altyd gerapporteer.</p>
+        <p>Vind duplikaat-ROM's <strong>Volgens lêer-hutswaarde</strong> (die verstek), <strong>Volgens lêernaam</strong> of <strong>Gekombineer</strong>, rekursief of nie, met of sonder argiewe en streek-etikette in die vergelyking. Jy kies watter lêer in elke groep behou word, en 'n skandering kan gepouseer en hervat word. Om ná 'n Volgens lêernaam-skandering te vee, waarsku dat lêers met een naam kan verskil. In lêernaammodus word gekoppelde streeksweergawes van een speletjie nie as duplikate gerapporteer nie; in hutswaardemodus word identiese lêers altyd gerapporteer.</p>
         <p><em>Geen eksterne afhanklikhede</em></p>
 
         <h3>Streeksweergawes</h3>
@@ -1508,7 +1503,7 @@
         <p><em>Vereis: 'n KI-verskaffer in <strong>Instellings &rarr; Skraap</strong></em></p>
 
         <h3>Multi-skyf-organiseerder</h3>
-        <p>Organiseer multi-skyf-speletjies in subgidse en genereer M3U-speellyste vir emulators wat dit ondersteun. Nuttig vir stelsels soos PlayStation en Saturn.</p>
+        <p>Organiseer multi-skyf-speletjies in subgidse en genereer M3U-speellyste vir emulators wat dit ondersteun. Nuttig vir stelsels soos PlayStation en Saturn. <strong>Organiseer almal</strong> kan tussen speletjies gepouseer en hervat word.</p>
         <p><em>Geen eksterne afhanklikhede</em></p>
 
         <h3>Skermkiekie-deduplisering</h3>
@@ -1564,10 +1559,10 @@
         </ul>
 
         <h3>Nutsprograminstellings</h3>
-        <p>Stel paaie, nutsprogramliggings, argieftipes, en voorkeure op wat oor alle ROM-gereedskap gedeel word.</p>
+        <p>Stel paaie, nutsprogramliggings, ongewenste lêeruitbreidings, uitgesluit gidse, en verstekke vir die CHD-omskakelaar en Duplikaatvinder op.</p>
 
         <div class="help-tip">
-            <strong>Wenk:</strong> Alle ROM-gereedskap ondersteun onderbreek/hervat en loop in die agtergrond. Vordering en resultate word gelog en is sigbaar in die Logbekyker. Nutsprogramstatus (beskikbaar vs vereis installasie) word op elke nutsprogramkaart gewys.
+            <strong>Wenk:</strong> Nutsprogramme wat deur baie lêers werk, het 'n Pouseer-knoppie. Vordering wys op elke nutsprogram se bladsy en word net in geheue gehou, so 'n herbegin maak dit skoon. Nutsprogramstatus (beskikbaar vs vereis installasie) word op elke nutsprogramkaart gewys. Elke persoon sien net die nutsprogramme en knoppies wat sy rol toelaat.
         </div>
     </div>
 </section>

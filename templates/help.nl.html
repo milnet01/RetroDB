@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Niet-standaard namen</strong></td><td>ROMs met bestandsnamen die niet overeenkomen met de naamgevingsconventies. Toont de huidige bestandsnaam, gedetecteerde problemen en een voorgestelde gecorrigeerde naam.</td></tr>
-                <tr><td><strong>Naamafwijkingen</strong></td><td>ROMs waarbij de bestandsnaam niet overeenkomt met de gescrapete metadatatitel. Toont de huidige bestandsnaam tegenover de gescrapete titel, regio, jaar en ontwikkelaar.</td></tr>
+                <tr><td><strong>Naamafwijkingen</strong></td><td>ROMs waarbij de bestandsnaam niet overeenkomt met de gescrapete metadatatitel. Toont de huidige bestandsnaam tegenover de gescrapete titel, regio, jaar en welke daarvan verschillen.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Verschillen tussen bestandsnaam en databasetitel</li>
         </ul>
 
-        <p>Rapporten zijn sorteerbaar op systeem, bestandsnaam en probleemtype. Gebruik ze om uw ROM-bibliotheek georganiseerd en consistent benoemd te houden.</p>
+        <p>Kolommen sorteren op systeem, bestandsnaam en voorgestelde naam, en u kunt filteren op systeem, probleemtype en zoektekst. Gebruik ze om uw ROM-bibliotheek georganiseerd en consistent benoemd te houden.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM-tools</h2>
     <div class="card-body">
-        <p>Open het ROM-tools-overzicht vanuit de zijbalk. Elk hulpmiddel loopt als achtergrondtaak met realtime voortgangsupdates, ondersteuning voor pauzeren/hervatten en logboekregistratie.</p>
+        <p>Open het ROM-tools-overzicht vanuit de zijbalk. Elk hulpmiddel loopt als achtergrondtaak die zijn voortgang op de eigen pagina toont.</p>
 
         <h3>Archiefscanner</h3>
-        <p>Pak ROM-archieven (ZIP, 7Z, RAR) uit met opties voor:</p>
-        <ul>
-            <li>Recursief scannen van submappen</li>
-            <li>Verwijderen van ongewenste bestanden na het uitpakken</li>
-            <li>Automatisch genereren van M3U-afspeellijsten voor spellen met meerdere schijven</li>
-        </ul>
+        <p>Scant ZIP-, 7-Zip- en RAR-archieven op beschadigde archieven, archieven met meerdere bestanden en archieven met ongewenste bestanden (extensies instellen in Tool-instellingen). Kies welke archieftypen en controles worden uitgevoerd en welke mappen worden overgeslagen. Elk resultaat opent om de inhoud van het archief te tonen, waar u gekozen bestanden kunt verwijderen, de ongewenste bestanden kunt opruimen of <strong>M3U maken</strong> kunt gebruiken om een archief met meerdere schijven in een eigen map uit te pakken met een afspeellijst. <strong>Batchgewijs verwijderen</strong> en <strong>Batch-M3U</strong> doen hetzelfde voor elk resultaat. Een scan en een batch kunnen worden gepauzeerd en hervat. Een archief dat zou uitpakken tot meer dan 64 GiB, of tot meer dan de vrije schijfruimte, wordt geweigerd.</p>
         <p><em>Vereist: 7z of unzip</em></p>
 
         <h3>CHD-converter</h3>
-        <p>Converteer schijfkopieën (ISO, BIN/CUE, GDI) naar het gecomprimeerde CHD-formaat. Bespaart aanzienlijk veel opslagruimte met behoud van volledige compatibiliteit met emulators.</p>
+        <p>Converteer schijfkopieën (ISO, BIN/CUE, GDI) naar het gecomprimeerde CHD-formaat. Systemen waarvan de emulators geen CHD kunnen lezen (GameCube, Wii, Wii U, Xbox, Xbox 360 en nieuwer, PS3 en nieuwer) en .mds-kopieën worden overgeslagen, en het resultaat zegt waarom. PS2- en PSP-kopieën gebruiken het dvd-formaat. De conversie kan worden gepauzeerd en hervat.</p>
         <p><em>Vereist: chdman (uit mame-tools)</em></p>
 
         <h3>CHD verifiëren</h3>
-        <p>Verifieer de integriteit van CHD-bestanden met hashvalidatie. Identificeert beschadigde of onvolledige conversies.</p>
+        <p>Verifieer de integriteit van CHD-bestanden met hashvalidatie. Identificeert beschadigde of onvolledige conversies. De controle kan worden gepauzeerd en hervat.</p>
         <p><em>Vereist: chdman</em></p>
 
         <h3>Duplicaten zoeken</h3>
-        <p>Vind dubbele ROMs op basis van hash of bestandsnaam, met opties om te prioriteren op regiotags. In de bestandsnaammodus worden gekoppelde regionale versies van één spel niet als duplicaten gemeld; in de hashmodus worden identieke bestanden altijd gemeld.</p>
+        <p>Vind dubbele ROMs <strong>Op bestandshash</strong> (de standaard), <strong>Op bestandsnaam</strong> of <strong>Gecombineerd</strong>, recursief of niet, met of zonder archieven en regiotags in de vergelijking. U kiest welk bestand in elke groep wordt behouden, en een scan kan worden gepauzeerd en hervat. Verwijderen na een scan Op bestandsnaam waarschuwt dat bestanden met één naam kunnen verschillen. In de bestandsnaammodus worden gekoppelde regionale versies van één spel niet als duplicaten gemeld; in de hashmodus worden identieke bestanden altijd gemeld.</p>
         <p><em>Geen afhankelijkheden vereist</em></p>
 
         <h3>Regionale versies</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Vereist: een AI-aanbieder in <strong>Instellingen &rarr; Scrapen</strong></em></p>
 
         <h3>Multi-disc organizer</h3>
-        <p>Organiseer spellen met meerdere schijven in submappen en genereer M3U-afspeellijsten voor emulators die dit ondersteunen. Handig voor systemen zoals PlayStation en Saturn.</p>
+        <p>Organiseer spellen met meerdere schijven in submappen en genereer M3U-afspeellijsten voor emulators die dit ondersteunen. Handig voor systemen zoals PlayStation en Saturn. <strong>Alles organiseren</strong> kan tussen spellen worden gepauzeerd en hervat.</p>
         <p><em>Geen afhankelijkheden vereist</em></p>
 
         <h3>Screenshot-deduplicatie</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Tool-instellingen</h3>
-        <p>Configureer paden, locaties van hulpmiddelen, archieftypen en voorkeuren die worden gedeeld door alle ROM-tools.</p>
+        <p>Configureer paden, locaties van hulpmiddelen, extensies van ongewenste bestanden, uitgesloten mappen en standaardwaarden voor de CHD-converter en Duplicaten zoeken.</p>
 
         <div class="help-tip">
-            <strong>Tip:</strong> Alle ROM-tools ondersteunen pauzeren/hervatten en lopen op de achtergrond. Voortgang en resultaten worden vastgelegd en zijn te bekijken in de logboekviewer. De status van een hulpmiddel (beschikbaar versus installatie vereist) wordt getoond op elke hulpmiddelkaart.
+            <strong>Tip:</strong> Tools die veel bestanden verwerken hebben een knop Pauzeren. De voortgang staat op de pagina van elke tool en wordt alleen in het geheugen bewaard, dus een herstart wist die. De status van een hulpmiddel (beschikbaar versus installatie vereist) wordt getoond op elke hulpmiddelkaart. Ieder ziet alleen de tools en knoppen die zijn of haar rol toestaat.
         </div>
     </div>
 </section>

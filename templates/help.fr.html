@@ -1448,7 +1448,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Noms non standard</strong></td><td>ROM dont les noms de fichiers ne respectent pas les conventions de nommage. Affiche le nom de fichier actuel, les problèmes détectés et le nom corrigé suggéré.</td></tr>
-                <tr><td><strong>Incohérences de noms</strong></td><td>ROM dont le nom de fichier ne correspond pas au titre des métadonnées récupérées. Affiche le nom de fichier actuel par rapport au titre récupéré, à la région, à l'année et au développeur.</td></tr>
+                <tr><td><strong>Incohérences de noms</strong></td><td>ROM dont le nom de fichier ne correspond pas au titre des métadonnées récupérées. Affiche le nom de fichier actuel par rapport au titre récupéré, à la région et à l'année, et indique lesquels diffèrent.</td></tr>
             </tbody>
         </table>
 
@@ -1460,7 +1460,7 @@
             <li>Incohérences entre le nom de fichier et le titre en base de données</li>
         </ul>
 
-        <p>Les rapports sont triables par système, nom de fichier et type de problème. Utilisez-les pour garder votre bibliothèque de ROM organisée et nommée de façon cohérente.</p>
+        <p>Les colonnes se trient par système, nom de fichier et nom suggéré, et vous pouvez filtrer par système, type de problème et texte de recherche. Utilisez-les pour garder votre bibliothèque de ROM organisée et nommée de façon cohérente.</p>
     </div>
 </section>
 
@@ -1468,27 +1468,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Outils ROM</h2>
     <div class="card-body">
-        <p>Accédez au pôle Outils ROM depuis la barre latérale. Chaque outil s'exécute comme une tâche en arrière-plan avec mises à jour de progression en temps réel, prise en charge de la pause/reprise et journalisation.</p>
+        <p>Accédez au pôle Outils ROM depuis la barre latérale. Chaque outil s'exécute comme une tâche en arrière-plan qui affiche sa progression sur sa page.</p>
 
         <h3>Analyseur d'archives</h3>
-        <p>Extrayez les archives de ROM (ZIP, 7Z, RAR) avec des options pour :</p>
-        <ul>
-            <li>Analyse récursive des sous-répertoires</li>
-            <li>Suppression des fichiers indésirables après l'extraction</li>
-            <li>Génération automatique de playlists M3U pour les jeux multi-disques</li>
-        </ul>
+        <p>Analyse les archives ZIP, 7-Zip et RAR à la recherche de celles qui sont corrompues, de celles qui contiennent plusieurs fichiers et de celles qui contiennent des fichiers indésirables (extensions définies dans Paramètres des outils). Choisissez les types d'archives et les vérifications à lancer, ainsi que les dossiers à ignorer. Chaque résultat s'ouvre pour montrer le contenu de l'archive, où vous pouvez supprimer des fichiers choisis, nettoyer les indésirables ou utiliser <strong>Créer un M3U</strong> pour décompresser une archive multi-disques dans son propre dossier avec une playlist. <strong>Suppression par lot</strong> et <strong>M3U par lot</strong> font la même chose pour chaque résultat. Une analyse et un traitement par lot peuvent être mis en pause puis repris. Une archive qui occuperait plus de 64 GiB une fois décompressée, ou plus que l'espace disque libre, est refusée.</p>
         <p><em>Requiert : 7z ou unzip</em></p>
 
         <h3>Convertisseur CHD</h3>
-        <p>Convertissez les images de disque (ISO, BIN/CUE, GDI) au format compressé CHD. Permet d'économiser un espace de stockage significatif tout en conservant une compatibilité complète avec les émulateurs.</p>
+        <p>Convertissez les images de disque (ISO, BIN/CUE, GDI) au format compressé CHD. Les systèmes dont les émulateurs ne lisent pas le CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 et suivantes, PS3 et suivantes) et les images .mds sont ignorés, et le résultat en donne la raison. Les images PS2 et PSP utilisent le format DVD. La conversion peut être mise en pause puis reprise.</p>
         <p><em>Requiert : chdman (de mame-tools)</em></p>
 
         <h3>Vérification CHD</h3>
-        <p>Vérifiez l'intégrité des fichiers CHD avec validation par hachage. Identifie les conversions corrompues ou incomplètes.</p>
+        <p>Vérifiez l'intégrité des fichiers CHD avec validation par hachage. Identifie les conversions corrompues ou incomplètes. La vérification peut être mise en pause puis reprise.</p>
         <p><em>Requiert : chdman</em></p>
 
         <h3>Détecteur de doublons</h3>
-        <p>Trouvez les ROM en double par hachage ou par nom de fichier, avec des options pour prioriser selon les étiquettes de région. En mode nom de fichier, les versions régionales liées d'un même jeu ne sont pas signalées comme doublons ; en mode hachage, les fichiers identiques le sont toujours.</p>
+        <p>Trouvez les ROM en double <strong>Par empreinte de fichier</strong> (par défaut), <strong>Par nom de fichier</strong> ou <strong>Combiné</strong>, de façon récursive ou non, avec ou sans les archives et les étiquettes de région dans la comparaison. Vous choisissez quel fichier garder dans chaque groupe, et une analyse peut être mise en pause puis reprise. La suppression après une analyse Par nom de fichier avertit que des fichiers portant un même nom peuvent différer. En mode nom de fichier, les versions régionales liées d'un même jeu ne sont pas signalées comme doublons ; en mode hachage, les fichiers identiques le sont toujours.</p>
         <p><em>Aucune dépendance externe</em></p>
 
         <h3>Versions régionales</h3>
@@ -1508,7 +1503,7 @@
         <p><em>Requiert : un fournisseur d'IA dans <strong>Paramètres &rarr; Récupération</strong></em></p>
 
         <h3>Organiseur multi-disques</h3>
-        <p>Organisez les jeux multi-disques en sous-répertoires et générez des playlists M3U pour les émulateurs qui les prennent en charge. Utile pour des systèmes comme la PlayStation et la Saturn.</p>
+        <p>Organisez les jeux multi-disques en sous-répertoires et générez des playlists M3U pour les émulateurs qui les prennent en charge. Utile pour des systèmes comme la PlayStation et la Saturn. <strong>Tout organiser</strong> peut être mis en pause entre deux jeux, puis repris.</p>
         <p><em>Aucune dépendance externe</em></p>
 
         <h3>Déduplication de captures d'écran</h3>
@@ -1564,10 +1559,10 @@
         </ul>
 
         <h3>Paramètres des outils</h3>
-        <p>Configurez les chemins, les emplacements des outils, les types d'archives et les préférences partagées par tous les outils ROM.</p>
+        <p>Configurez les chemins, les emplacements des outils, les extensions de fichiers indésirables, les dossiers exclus et les valeurs par défaut du Convertisseur CHD et du Détecteur de doublons.</p>
 
         <div class="help-tip">
-            <strong>Astuce :</strong> Tous les outils ROM prennent en charge la pause/reprise et s'exécutent en arrière-plan. La progression et les résultats sont journalisés et consultables dans la Visionneuse de journaux. L'état de l'outil (disponible vs installation requise) est affiché sur chaque carte d'outil.
+            <strong>Astuce :</strong> Les outils qui traitent de nombreux fichiers ont un bouton Pause. La progression s'affiche sur la page de chaque outil et n'est gardée qu'en mémoire, donc un redémarrage l'efface. L'état de l'outil (disponible vs installation requise) est affiché sur chaque carte d'outil. Chaque personne ne voit que les outils et boutons que son rôle permet.
         </div>
     </div>
 </section>

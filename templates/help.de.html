@@ -1448,7 +1448,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nicht-Standard-Namen</strong></td><td>ROMs mit Dateinamen, die nicht den Benennungskonventionen entsprechen. Zeigt den aktuellen Dateinamen, erkannte Probleme und einen Korrekturvorschlag.</td></tr>
-                <tr><td><strong>Namensabweichungen</strong></td><td>ROMs, bei denen der Dateiname nicht zum gescrapten Metadatentitel passt. Zeigt aktuellen Dateinamen vs. gescrapten Titel, Region, Jahr und Entwickler.</td></tr>
+                <tr><td><strong>Namensabweichungen</strong></td><td>ROMs, bei denen der Dateiname nicht zum gescrapten Metadatentitel passt. Zeigt aktuellen Dateinamen vs. gescrapten Titel, Region, Jahr und was davon abweicht.</td></tr>
             </tbody>
         </table>
 
@@ -1460,7 +1460,7 @@
             <li>Abweichungen zwischen Dateiname und Datenbanktitel</li>
         </ul>
 
-        <p>Berichte sind nach System, Dateiname und Problemtyp sortierbar. Nutzen Sie sie, um Ihre ROM-Bibliothek organisiert und einheitlich benannt zu halten.</p>
+        <p>Spalten lassen sich nach System, Dateiname und vorgeschlagenem Namen sortieren, und Sie können nach System, Problemtyp und Suchtext filtern. Nutzen Sie sie, um Ihre ROM-Bibliothek organisiert und einheitlich benannt zu halten.</p>
     </div>
 </section>
 
@@ -1468,27 +1468,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM-Werkzeuge</h2>
     <div class="card-body">
-        <p>Greifen Sie auf das ROM-Werkzeuge-Zentrum über die Seitenleiste zu. Jedes Werkzeug läuft als Hintergrundauftrag mit Echtzeit-Fortschrittsaktualisierungen, Pause-/Fortsetzen-Unterstützung und Protokollierung.</p>
+        <p>Greifen Sie auf das ROM-Werkzeuge-Zentrum über die Seitenleiste zu. Jedes Werkzeug läuft als Hintergrundauftrag, der seinen Fortschritt auf seiner Seite anzeigt.</p>
 
         <h3>Archiv-Scanner</h3>
-        <p>Entpacken Sie ROM-Archive (ZIP, 7Z, RAR) mit Optionen für:</p>
-        <ul>
-            <li>Rekursives Scannen von Unterverzeichnissen</li>
-            <li>Entfernen unerwünschter Dateien nach dem Entpacken</li>
-            <li>Automatische M3U-Playlist-Generierung für Multi-Disc-Spiele</li>
-        </ul>
+        <p>Durchsucht ZIP-, 7-Zip- und RAR-Archive nach beschädigten Archiven, nach Archiven mit mehreren Dateien und nach Archiven mit unerwünschten Dateien (Endungen werden in den Werkzeug-Einstellungen festgelegt). Wählen Sie, welche Archivtypen und Prüfungen laufen und welche Ordner übersprungen werden. Jedes Ergebnis lässt sich aufklappen und zeigt den Inhalt des Archivs; dort können Sie ausgewählte Dateien entfernen, die unerwünschten Dateien bereinigen oder mit <strong>M3U erstellen</strong> ein Multi-Disc-Archiv in einen eigenen Ordner mit Playlist entpacken. <strong>Stapelweise entfernen</strong> und <strong>Stapel-M3U</strong> tun dasselbe für alle Ergebnisse. Ein Scan und ein Stapel lassen sich pausieren und fortsetzen. Ein Archiv, das auf mehr als 64 GiB oder auf mehr als den freien Speicherplatz entpackt würde, wird abgelehnt.</p>
         <p><em>Benötigt: 7z oder unzip</em></p>
 
         <h3>CHD-Konverter</h3>
-        <p>Konvertieren Sie Disc-Images (ISO, BIN/CUE, GDI) in das komprimierte CHD-Format. Spart erheblichen Speicherplatz bei voller Kompatibilität mit Emulatoren.</p>
+        <p>Konvertieren Sie Disc-Images (ISO, BIN/CUE, GDI) in das komprimierte CHD-Format. Systeme, deren Emulatoren CHD nicht lesen können (GameCube, Wii, Wii U, Xbox, Xbox 360 und neuer, PS3 und neuer), sowie .mds-Images werden übersprungen, und das Ergebnis nennt den Grund. PS2- und PSP-Images verwenden das DVD-Format. Die Konvertierung lässt sich pausieren und fortsetzen.</p>
         <p><em>Benötigt: chdman (aus mame-tools)</em></p>
 
         <h3>CHD prüfen</h3>
-        <p>Überprüfen Sie die Integrität von CHD-Dateien mit Hash-Validierung. Identifiziert beschädigte oder unvollständige Konvertierungen.</p>
+        <p>Überprüfen Sie die Integrität von CHD-Dateien mit Hash-Validierung. Identifiziert beschädigte oder unvollständige Konvertierungen. Die Prüfung lässt sich pausieren und fortsetzen.</p>
         <p><em>Benötigt: chdman</em></p>
 
         <h3>Duplikat-Finder</h3>
-        <p>Finden Sie doppelte ROMs nach Hash oder Dateiname, mit Optionen zur Priorisierung nach Region-Tags. Im Dateinamen-Modus werden verknüpfte regionale Versionen eines Spiels nicht als Duplikate gemeldet; im Hash-Modus werden identische Dateien immer gemeldet.</p>
+        <p>Finden Sie doppelte ROMs <strong>Nach Datei-Hash</strong> (Standard), <strong>Nach Dateiname</strong> oder <strong>Kombiniert</strong>, rekursiv oder nicht, mit oder ohne Archive und Region-Tags im Vergleich. Sie wählen, welche Datei jeder Gruppe behalten wird, und ein Scan lässt sich pausieren und fortsetzen. Beim Löschen nach einem Scan „Nach Dateiname“ erscheint eine Warnung, dass Dateien mit gleichem Namen sich unterscheiden können. Im Dateinamen-Modus werden verknüpfte regionale Versionen eines Spiels nicht als Duplikate gemeldet; im Hash-Modus werden identische Dateien immer gemeldet.</p>
         <p><em>Keine externen Abhängigkeiten</em></p>
 
         <h3>Regionale Versionen</h3>
@@ -1508,7 +1503,7 @@
         <p><em>Benötigt: einen KI-Anbieter unter <strong>Einstellungen &rarr; Scraping</strong></em></p>
 
         <h3>Multi-Disc-Organizer</h3>
-        <p>Organisieren Sie Multi-Disc-Spiele in Unterverzeichnisse und generieren Sie M3U-Playlists für Emulatoren, die sie unterstützen. Nützlich für Systeme wie PlayStation und Saturn.</p>
+        <p>Organisieren Sie Multi-Disc-Spiele in Unterverzeichnisse und generieren Sie M3U-Playlists für Emulatoren, die sie unterstützen. Nützlich für Systeme wie PlayStation und Saturn. <strong>Alle organisieren</strong> lässt sich zwischen Spielen pausieren und fortsetzen.</p>
         <p><em>Keine externen Abhängigkeiten</em></p>
 
         <h3>Screenshot-Deduplizierung</h3>
@@ -1564,10 +1559,10 @@
         </ul>
 
         <h3>Werkzeug-Einstellungen</h3>
-        <p>Konfigurieren Sie Pfade, Werkzeugorte, Archivtypen und Einstellungen, die von allen ROM-Werkzeugen gemeinsam genutzt werden.</p>
+        <p>Konfigurieren Sie Pfade, Werkzeugorte, unerwünschte Dateiendungen, ausgeschlossene Ordner und Standardwerte für den CHD-Konverter und den Duplikat-Finder.</p>
 
         <div class="help-tip">
-            <strong>Tipp:</strong> Alle ROM-Werkzeuge unterstützen Pause/Fortsetzen und laufen im Hintergrund. Fortschritt und Ergebnisse werden protokolliert und sind in der Protokoll-Anzeige einsehbar. Der Werkzeugstatus (verfügbar vs. erfordert Installation) wird auf jeder Werkzeugkarte angezeigt.
+            <strong>Tipp:</strong> Werkzeuge, die viele Dateien durcharbeiten, haben eine Schaltfläche „Pause“. Der Fortschritt wird auf der Seite des jeweiligen Werkzeugs angezeigt und nur im Arbeitsspeicher gehalten, ein Neustart löscht ihn. Der Werkzeugstatus (verfügbar vs. erfordert Installation) wird auf jeder Werkzeugkarte angezeigt. Jeder sieht nur die Werkzeuge und Schaltflächen, die seine Rolle erlaubt.
         </div>
     </div>
 </section>

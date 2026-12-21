@@ -1448,7 +1448,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nombres no estándar</strong></td><td>ROMs con nombres de archivo que no cumplen las convenciones de nomenclatura. Muestra el nombre de archivo actual, los problemas detectados y el nombre corregido sugerido.</td></tr>
-                <tr><td><strong>Discrepancias de nombre</strong></td><td>ROMs cuyo nombre de archivo no coincide con el título de los metadatos scrapeados. Muestra el nombre de archivo actual frente al título scrapeado, la región, el año y el desarrollador.</td></tr>
+                <tr><td><strong>Discrepancias de nombre</strong></td><td>ROMs cuyo nombre de archivo no coincide con el título de los metadatos scrapeados. Muestra el nombre de archivo actual frente al título scrapeado, la región, el año y cuáles de ellos difieren.</td></tr>
             </tbody>
         </table>
 
@@ -1460,7 +1460,7 @@
             <li>Discrepancias entre el nombre de archivo y el título de la base de datos</li>
         </ul>
 
-        <p>Los informes se pueden ordenar por sistema, nombre de archivo y tipo de problema. Úsalos para mantener tu biblioteca de ROMs organizada y con nombres coherentes.</p>
+        <p>Las columnas se ordenan por sistema, nombre de archivo y nombre sugerido, y puedes filtrar por sistema, tipo de problema y texto de búsqueda. Úsalos para mantener tu biblioteca de ROMs organizada y con nombres coherentes.</p>
     </div>
 </section>
 
@@ -1468,27 +1468,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Herramientas ROM</h2>
     <div class="card-body">
-        <p>Accede al centro de Herramientas ROM desde la barra lateral. Cada herramienta se ejecuta como tarea en segundo plano con actualizaciones de progreso en tiempo real, compatibilidad con pausa/reanudación y registro.</p>
+        <p>Accede al centro de Herramientas ROM desde la barra lateral. Cada herramienta se ejecuta como tarea en segundo plano que muestra su progreso en su página.</p>
 
         <h3>Escáner de archivos comprimidos</h3>
-        <p>Extrae archivos comprimidos de ROM (ZIP, 7Z, RAR) con opciones para:</p>
-        <ul>
-            <li>Escaneo recursivo de subdirectorios</li>
-            <li>Eliminación de archivos no deseados tras la extracción</li>
-            <li>Generación automática de listas de reproducción M3U para juegos de varios discos</li>
-        </ul>
+        <p>Escanea archivos comprimidos ZIP, 7-Zip y RAR en busca de los dañados, los que contienen varios archivos y los que contienen archivos no deseados (extensiones definidas en Ajustes de herramientas). Elige qué tipos de archivo comprimido y qué comprobaciones ejecutar, y qué carpetas omitir. Cada resultado se abre para mostrar el contenido del archivo comprimido, donde puedes eliminar archivos elegidos, limpiar los no deseados o usar <strong>Crear M3U</strong> para descomprimir un archivo de varios discos en su propia carpeta con una lista de reproducción. <strong>Eliminar por lotes</strong> y <strong>M3U por lotes</strong> hacen lo mismo con todos los resultados. Un escaneo y un lote se pueden pausar y reanudar. Se rechaza un archivo comprimido que se descomprimiría a más de 64 GiB o a más del espacio libre en disco.</p>
         <p><em>Requiere: 7z o unzip</em></p>
 
         <h3>Conversor CHD</h3>
-        <p>Convierte imágenes de disco (ISO, BIN/CUE, GDI) al formato CHD comprimido. Ahorra mucho almacenamiento manteniendo la compatibilidad total con los emuladores.</p>
+        <p>Convierte imágenes de disco (ISO, BIN/CUE, GDI) al formato CHD comprimido. Se omiten los sistemas cuyos emuladores no pueden leer CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 y posteriores, PS3 y posteriores) y las imágenes .mds, y el resultado indica el motivo. Las imágenes de PS2 y PSP usan el formato DVD. La conversión se puede pausar y reanudar.</p>
         <p><em>Requiere: chdman (de mame-tools)</em></p>
 
         <h3>Verificar CHD</h3>
-        <p>Verifica la integridad de los archivos CHD con validación por hash. Identifica conversiones corruptas o incompletas.</p>
+        <p>Verifica la integridad de los archivos CHD con validación por hash. Identifica conversiones corruptas o incompletas. La comprobación se puede pausar y reanudar.</p>
         <p><em>Requiere: chdman</em></p>
 
         <h3>Buscador de duplicados</h3>
-        <p>Encuentra ROMs duplicadas por hash o nombre de archivo, con opciones para priorizar por etiquetas de región. En el modo por nombre de archivo, las versiones regionales vinculadas de un juego no se señalan como duplicados; en el modo por hash, los archivos idénticos siempre se señalan.</p>
+        <p>Encuentra ROMs duplicadas <strong>Por hash de archivo</strong> (el valor predeterminado), <strong>Por nombre de archivo</strong> o <strong>Combinado</strong>, de forma recursiva o no, con o sin archivos comprimidos y etiquetas de región en la comparación. Tú eliges qué archivo conservar en cada grupo, y un escaneo se puede pausar y reanudar. Al eliminar tras un escaneo Por nombre de archivo se avisa de que archivos con un mismo nombre pueden ser distintos. En el modo por nombre de archivo, las versiones regionales vinculadas de un juego no se señalan como duplicados; en el modo por hash, los archivos idénticos siempre se señalan.</p>
         <p><em>Sin dependencias externas</em></p>
 
         <h3>Versiones regionales</h3>
@@ -1508,7 +1503,7 @@
         <p><em>Requiere: un proveedor de IA en <strong>Ajustes &rarr; Scrapeo</strong></em></p>
 
         <h3>Organizador multidisco</h3>
-        <p>Organiza los juegos de varios discos en subdirectorios y genera listas de reproducción M3U para los emuladores que las admiten. Útil para sistemas como PlayStation y Saturn.</p>
+        <p>Organiza los juegos de varios discos en subdirectorios y genera listas de reproducción M3U para los emuladores que las admiten. Útil para sistemas como PlayStation y Saturn. <strong>Organizar todo</strong> se puede pausar entre juegos y reanudar.</p>
         <p><em>Sin dependencias externas</em></p>
 
         <h3>Deduplicar capturas</h3>
@@ -1564,10 +1559,10 @@
         </ul>
 
         <h3>Ajustes de herramientas</h3>
-        <p>Configura rutas, ubicaciones de herramientas, tipos de archivo comprimido y preferencias compartidas entre todas las herramientas de ROM.</p>
+        <p>Configura rutas, ubicaciones de herramientas, extensiones de archivos no deseados, carpetas excluidas y valores predeterminados del Conversor CHD y del Buscador de duplicados.</p>
 
         <div class="help-tip">
-            <strong>Consejo:</strong> Todas las herramientas de ROM admiten pausa/reanudación y se ejecutan en segundo plano. El progreso y los resultados se registran y se pueden ver en el Visor de registros. El estado de la herramienta (disponible frente a requiere instalación) se muestra en cada tarjeta de herramienta.
+            <strong>Consejo:</strong> Las herramientas que procesan muchos archivos tienen un botón Pausar. El progreso se muestra en la página de cada herramienta y solo se guarda en memoria, así que un reinicio lo borra. El estado de la herramienta (disponible frente a requiere instalación) se muestra en cada tarjeta de herramienta. Cada persona ve solo las herramientas y los botones que permite su rol.
         </div>
     </div>
 </section>

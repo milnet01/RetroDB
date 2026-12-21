@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Niestandardowe nazwy</strong></td><td>ROM-y z nazwami plików, które nie pasują do konwencji nazewnictwa. Pokazuje bieżącą nazwę pliku, wykryte problemy i sugerowaną poprawioną nazwę.</td></tr>
-                <tr><td><strong>Niezgodności nazw</strong></td><td>ROM-y, w których nazwa pliku nie pasuje do pobranego tytułu metadanych. Pokazuje bieżącą nazwę pliku vs pobrany tytuł, region, rok i producenta.</td></tr>
+                <tr><td><strong>Niezgodności nazw</strong></td><td>ROM-y, w których nazwa pliku nie pasuje do pobranego tytułu metadanych. Pokazuje bieżącą nazwę pliku vs pobrany tytuł, region i rok oraz to, co się różni.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Niezgodności nazwy pliku z tytułem w bazie danych</li>
         </ul>
 
-        <p>Raporty można sortować według systemu, nazwy pliku i typu problemu. Używaj ich, aby utrzymać bibliotekę ROM-ów zorganizowaną i spójnie nazwaną.</p>
+        <p>Kolumny można sortować według systemu, nazwy pliku i sugerowanej nazwy, a filtrować według systemu, typu problemu i wyszukiwanego tekstu. Używaj ich, aby utrzymać bibliotekę ROM-ów zorganizowaną i spójnie nazwaną.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Narzędzia ROM</h2>
     <div class="card-body">
-        <p>Uzyskaj dostęp do centrum Narzędzi ROM z paska bocznego. Każde narzędzie działa jako zadanie w tle z aktualizacjami postępu w czasie rzeczywistym, obsługą wstrzymania/wznowienia i rejestrowaniem.</p>
+        <p>Uzyskaj dostęp do centrum Narzędzi ROM z paska bocznego. Każde narzędzie działa jako zadanie w tle, które pokazuje swój postęp na własnej stronie.</p>
 
         <h3>Skaner archiwów</h3>
-        <p>Rozpakuj archiwa ROM (ZIP, 7Z, RAR) z opcjami:</p>
-        <ul>
-            <li>Rekurencyjnego skanowania podkatalogów</li>
-            <li>Usuwania niechcianych plików po rozpakowaniu</li>
-            <li>Automatycznego generowania list odtwarzania M3U dla gier wielopłytowych</li>
-        </ul>
+        <p>Skanuje archiwa ZIP, 7-Zip i RAR w poszukiwaniu uszkodzonych, zawierających wiele plików oraz zawierających niechciane pliki (rozszerzenia ustawia się w Ustawieniach narzędzi). Wybierz, które typy archiwów i testy uruchomić oraz które foldery pominąć. Każdy wynik można otworzyć, aby zobaczyć zawartość archiwum, gdzie można usunąć wybrane pliki, wyczyścić niechciane lub użyć <strong>Utwórz M3U</strong>, aby rozpakować archiwum wielopłytowe do osobnego folderu z listą odtwarzania. <strong>Usuń wsadowo</strong> i <strong>Wsadowe M3U</strong> robią to samo dla każdego wyniku. Skan i operację wsadową można wstrzymać i wznowić. Archiwum, które po rozpakowaniu zajęłoby ponad 64 GiB lub więcej niż wolne miejsce na dysku, jest odrzucane.</p>
         <p><em>Wymaga: 7z lub unzip</em></p>
 
         <h3>Konwerter CHD</h3>
-        <p>Konwertuj obrazy płyt (ISO, BIN/CUE, GDI) do skompresowanego formatu CHD. Oszczędza znaczną ilość miejsca, zachowując pełną kompatybilność z emulatorami.</p>
+        <p>Konwertuj obrazy płyt (ISO, BIN/CUE, GDI) do skompresowanego formatu CHD. Systemy, których emulatory nie czytają CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 i nowsze, PS3 i nowsze), oraz obrazy .mds są pomijane, a wynik podaje powód. Obrazy PS2 i PSP używają formatu DVD. Konwersję można wstrzymać i wznowić.</p>
         <p><em>Wymaga: chdman (z mame-tools)</em></p>
 
         <h3>Weryfikacja CHD</h3>
-        <p>Weryfikuj integralność plików CHD za pomocą walidacji hasza. Identyfikuje uszkodzone lub niekompletne konwersje.</p>
+        <p>Weryfikuj integralność plików CHD za pomocą walidacji hasza. Identyfikuje uszkodzone lub niekompletne konwersje. Sprawdzanie można wstrzymać i wznowić.</p>
         <p><em>Wymaga: chdman</em></p>
 
         <h3>Wyszukiwarka duplikatów</h3>
-        <p>Znajdź zduplikowane ROM-y według hasza lub nazwy pliku, z opcjami priorytetyzacji według tagów regionu. W trybie nazw plików połączone wersje regionalne jednej gry nie są zgłaszane jako duplikaty; w trybie hash identyczne pliki są zgłaszane zawsze.</p>
+        <p>Znajdź zduplikowane ROM-y <strong>Według skrótu pliku</strong> (domyślnie), <strong>Według nazwy pliku</strong> lub <strong>Połączone</strong>, rekurencyjnie lub nie, z archiwami i tagami regionu w porównaniu lub bez nich. Wybierasz, który plik w każdej grupie zachować, a skan można wstrzymać i wznowić. Usuwanie po skanie Według nazwy pliku ostrzega, że pliki o tej samej nazwie mogą się różnić. W trybie nazw plików połączone wersje regionalne jednej gry nie są zgłaszane jako duplikaty; w trybie hash identyczne pliki są zgłaszane zawsze.</p>
         <p><em>Nie wymaga żadnych zależności</em></p>
 
         <h3>Wersje regionalne</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Wymaga: dostawcy AI w <strong>Ustawienia &rarr; Pobieranie danych</strong></em></p>
 
         <h3>Organizator wielopłytowy</h3>
-        <p>Organizuj gry wielopłytowe w podkatalogi i generuj listy odtwarzania M3U dla emulatorów, które je obsługują. Przydatne dla systemów takich jak PlayStation i Saturn.</p>
+        <p>Organizuj gry wielopłytowe w podkatalogi i generuj listy odtwarzania M3U dla emulatorów, które je obsługują. Przydatne dla systemów takich jak PlayStation i Saturn. <strong>Zorganizuj wszystkie</strong> można wstrzymać między grami i wznowić.</p>
         <p><em>Nie wymaga żadnych zależności</em></p>
 
         <h3>Deduplikacja zrzutów ekranu</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Ustawienia narzędzi</h3>
-        <p>Skonfiguruj ścieżki, lokalizacje narzędzi, typy archiwów i preferencje współdzielone przez wszystkie narzędzia ROM.</p>
+        <p>Skonfiguruj ścieżki, lokalizacje narzędzi, niechciane rozszerzenia plików, wykluczone foldery oraz ustawienia domyślne Konwertera CHD i Wyszukiwarki duplikatów.</p>
 
         <div class="help-tip">
-            <strong>Wskazówka:</strong> Wszystkie narzędzia ROM obsługują wstrzymanie/wznowienie i działają w tle. Postęp i wyniki są rejestrowane i widoczne w Przeglądarce dzienników. Status narzędzia (dostępne vs wymaga instalacji) jest pokazany na każdej karcie narzędzia.
+            <strong>Wskazówka:</strong> Narzędzia, które przetwarzają wiele plików, mają przycisk Wstrzymaj. Postęp jest pokazywany na stronie każdego narzędzia i przechowywany tylko w pamięci, więc restart go czyści. Status narzędzia (dostępne vs wymaga instalacji) jest pokazany na każdej karcie narzędzia. Każda osoba widzi tylko narzędzia i przyciski dozwolone dla jej roli.
         </div>
     </div>
 </section>

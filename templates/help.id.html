@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nama Non-Standar</strong></td><td>ROM dengan nama berkas yang tidak sesuai konvensi penamaan. Menampilkan nama berkas saat ini, masalah yang terdeteksi, dan saran nama yang sudah dikoreksi.</td></tr>
-                <tr><td><strong>Ketidakcocokan Nama</strong></td><td>ROM di mana nama berkasnya tidak cocok dengan judul metadata hasil scraping. Menampilkan nama berkas saat ini dibandingkan judul hasil scraping, region, tahun, dan developer.</td></tr>
+                <tr><td><strong>Ketidakcocokan Nama</strong></td><td>ROM yang nama berkasnya tidak cocok dengan judul metadata hasil scraping. Menampilkan nama berkas saat ini dibandingkan judul hasil scraping, region, tahun, dan mana saja yang berbeda.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Ketidakcocokan antara nama berkas dan judul di database</li>
         </ul>
 
-        <p>Laporan dapat diurutkan berdasarkan sistem, nama berkas, dan jenis masalah. Gunakan untuk menjaga perpustakaan ROM Anda tetap teratur dan konsisten penamaannya.</p>
+        <p>Kolom dapat diurutkan menurut sistem, nama berkas, dan nama yang disarankan, dan Anda dapat memfilter menurut sistem, jenis masalah, dan teks pencarian. Gunakan laporan untuk menjaga perpustakaan ROM Anda tetap teratur dan konsisten penamaannya.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Alat ROM</h2>
     <div class="card-body">
-        <p>Akses hub ROM Tools dari sidebar. Setiap perkakas berjalan sebagai job latar belakang dengan pembaruan kemajuan real-time, dukungan jeda/lanjutkan, dan pencatatan log.</p>
+        <p>Akses hub Perkakas ROM dari bilah sisi. Setiap perkakas berjalan sebagai tugas latar belakang yang menampilkan kemajuannya di halamannya sendiri.</p>
 
         <h3>Pemindai Arsip</h3>
-        <p>Ekstrak arsip ROM (ZIP, 7Z, RAR) dengan opsi untuk:</p>
-        <ul>
-            <li>Pemindaian rekursif subdirektori</li>
-            <li>Penghapusan berkas yang tidak diinginkan setelah ekstraksi</li>
-            <li>Pembuatan playlist M3U otomatis untuk game multi-disc</li>
-        </ul>
+        <p>Memindai arsip ZIP, 7-Zip, dan RAR untuk menemukan arsip yang rusak, yang berisi beberapa berkas, dan yang berisi berkas yang tidak diinginkan (ekstensi diatur di Pengaturan Alat). Pilih jenis arsip dan pemeriksaan yang dijalankan, serta folder yang dilewati. Setiap hasil dapat dibuka untuk menampilkan isi arsip, tempat Anda dapat menghapus berkas pilihan, membersihkan berkas yang tidak diinginkan, atau memakai <strong>Buat M3U</strong> untuk mengekstrak arsip multi-disc ke folder tersendiri beserta playlist. <strong>Hapus Massal</strong> dan <strong>M3U Massal</strong> melakukan hal yang sama untuk semua hasil. Pemindaian dan proses massal dapat dijeda dan dilanjutkan. Arsip yang akan diekstrak menjadi lebih dari 64 GiB, atau lebih besar dari ruang disk yang tersisa, ditolak.</p>
         <p><em>Memerlukan: 7z atau unzip</em></p>
 
         <h3>Konverter CHD</h3>
-        <p>Konversi gambar disc (ISO, BIN/CUE, GDI) ke format CHD terkompresi. Menghemat penyimpanan secara signifikan sambil mempertahankan kompatibilitas penuh dengan emulator.</p>
+        <p>Ubah citra disk (ISO, BIN/CUE, GDI) ke format CHD terkompresi. Sistem yang emulatornya tidak bisa membaca CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 dan yang lebih baru, PS3 dan yang lebih baru) serta citra .mds dilewati, dan hasilnya menyebutkan alasannya. Citra PS2 dan PSP memakai format DVD. Konversi dapat dijeda dan dilanjutkan.</p>
         <p><em>Memerlukan: chdman (dari mame-tools)</em></p>
 
         <h3>Verifikasi CHD</h3>
-        <p>Verifikasi integritas berkas CHD dengan validasi hash. Mengenali konversi yang rusak atau tidak lengkap.</p>
+        <p>Verifikasi integritas berkas CHD dengan validasi hash. Mengenali konversi yang rusak atau tidak lengkap. Pemeriksaan dapat dijeda dan dilanjutkan.</p>
         <p><em>Memerlukan: chdman</em></p>
 
         <h3>Pencari Duplikat</h3>
-        <p>Temukan ROM duplikat berdasarkan hash atau nama berkas, dengan opsi memprioritaskan berdasarkan tag region. Dalam mode nama berkas, versi regional yang ditautkan dari satu game tidak dilaporkan sebagai duplikat; dalam mode hash, berkas yang identik selalu dilaporkan.</p>
+        <p>Temukan ROM duplikat <strong>Berdasarkan Hash Berkas</strong> (bawaan), <strong>Berdasarkan Nama Berkas</strong>, atau <strong>Gabungan</strong>, secara rekursif atau tidak, dengan atau tanpa arsip dan tag region dalam perbandingan. Anda memilih berkas mana di setiap grup yang dipertahankan, dan pemindaian dapat dijeda dan dilanjutkan. Menghapus setelah pemindaian Berdasarkan Nama Berkas menampilkan peringatan bahwa berkas dengan nama yang sama bisa berbeda. Dalam mode nama berkas, versi regional yang ditautkan dari satu game tidak dilaporkan sebagai duplikat; dalam mode hash, berkas yang identik selalu dilaporkan.</p>
         <p><em>Tanpa dependensi eksternal</em></p>
 
         <h3>Versi Regional</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Memerlukan: penyedia AI di <strong>Pengaturan &rarr; Scraping</strong></em></p>
 
         <h3>Pengatur Multi-Disc</h3>
-        <p>Atur game multi-disc ke dalam subdirektori dan buat playlist M3U untuk emulator yang mendukungnya. Berguna untuk sistem seperti PlayStation dan Saturn.</p>
+        <p>Atur game multi-disc ke dalam subdirektori dan buat playlist M3U untuk emulator yang mendukungnya. Berguna untuk sistem seperti PlayStation dan Saturn. <strong>Atur Semua</strong> dapat dijeda di antara game dan dilanjutkan.</p>
         <p><em>Tanpa dependensi eksternal</em></p>
 
         <h3>Dedup Screenshot</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Pengaturan Alat</h3>
-        <p>Konfigurasikan jalur, lokasi perkakas, jenis arsip, dan preferensi yang digunakan bersama di semua perkakas ROM.</p>
+        <p>Atur path, lokasi perkakas, ekstensi berkas yang tidak diinginkan, folder yang dikecualikan, serta nilai bawaan untuk Konverter CHD dan Pencari Duplikat.</p>
 
         <div class="help-tip">
-            <strong>Tip:</strong> Semua perkakas ROM mendukung jeda/lanjutkan dan berjalan di latar belakang. Kemajuan dan hasil dicatat dalam log dan dapat dilihat di Log Viewer. Status perkakas (tersedia vs perlu dipasang) ditampilkan pada setiap kartu perkakas.
+            <strong>Tip:</strong> Perkakas yang memproses banyak berkas memiliki tombol Jeda. Kemajuan tampil di halaman setiap perkakas dan hanya disimpan di memori, jadi restart menghapusnya. Status perkakas (tersedia vs perlu dipasang) ditampilkan pada setiap kartu perkakas. Setiap orang hanya melihat perkakas dan tombol yang diizinkan oleh perannya.
         </div>
     </div>
 </section>

@@ -1447,7 +1447,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Ikke-standard navn</strong></td><td>ROM-er med filnavn som ikke samsvarer med navngivingskonvensjoner. Viser gjeldende filnavn, oppdagede problemer og foreslått korrigert navn.</td></tr>
-                <tr><td><strong>Navneavvik</strong></td><td>ROM-er der filnavnet ikke samsvarer med den scrapede metadatatittelen. Viser gjeldende filnavn vs. scrapet tittel, region, år og utvikler.</td></tr>
+                <tr><td><strong>Navneavvik</strong></td><td>ROM-er der filnavnet ikke samsvarer med den scrapede metadatatittelen. Viser gjeldende filnavn vs. scrapet tittel, region, år og hvilke av dem som avviker.</td></tr>
             </tbody>
         </table>
 
@@ -1459,7 +1459,7 @@
             <li>Mismatch mellom filnavn og databasetittel</li>
         </ul>
 
-        <p>Rapporter kan sorteres etter system, filnavn og problemtype. Bruk dem til å holde ROM-biblioteket ditt organisert og konsekvent navngitt.</p>
+        <p>Kolonnene kan sorteres etter system, filnavn og foreslått navn, og du kan filtrere etter system, problemtype og søketekst. Bruk dem til å holde ROM-biblioteket ditt organisert og konsekvent navngitt.</p>
     </div>
 </section>
 
@@ -1467,27 +1467,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM-verktøy</h2>
     <div class="card-body">
-        <p>Åpne ROM-verktøy-navet fra sidefeltet. Hvert verktøy kjører som en bakgrunnsjobb med fremdriftsoppdateringer i sanntid, pause/gjenoppta-støtte og logging.</p>
+        <p>Du finner ROM-verktøy-hubben i sidefeltet. Hvert verktøy kjører som en bakgrunnsjobb som viser fremdriften på sin egen side.</p>
 
         <h3>Arkivskanner</h3>
-        <p>Pakk ut ROM-arkiver (ZIP, 7Z, RAR) med alternativer for:</p>
-        <ul>
-            <li>Rekursiv skanning av undermapper</li>
-            <li>Fjerning av uønskede filer etter utpakking</li>
-            <li>Automatisk generering av M3U-spillelister for flerdisk-spill</li>
-        </ul>
+        <p>Skanner ZIP-, 7-Zip- og RAR-arkiver etter ødelagte arkiver, arkiver med flere filer og arkiver med uønskede filer (filendelser angis i Verktøyinnstillinger). Velg hvilke arkivtyper og kontroller som skal kjøres, og hvilke mapper som skal hoppes over. Hvert resultat kan åpnes for å vise innholdet i arkivet, der du kan fjerne valgte filer, rydde ut de uønskede eller bruke <strong>Lag M3U</strong> for å pakke ut et flerdisk-arkiv i en egen mappe med spilleliste. <strong>Massefjerning</strong> og <strong>Masse-M3U</strong> gjør det samme for alle resultater. En skanning og en masseoperasjon kan settes på pause og gjenopptas. Et arkiv som ville pakkes ut til mer enn 64 GiB, eller til mer enn ledig diskplass, avvises.</p>
         <p><em>Krever: 7z eller unzip</em></p>
 
         <h3>CHD-konverterer</h3>
-        <p>Konverter platebilder (ISO, BIN/CUE, GDI) til komprimert CHD-format. Sparer betydelig lagringsplass samtidig som full kompatibilitet med emulatorer opprettholdes.</p>
+        <p>Konverter diskbilder (ISO, BIN/CUE, GDI) til komprimert CHD-format. Systemer der emulatorene ikke kan lese CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 og nyere, PS3 og nyere) og .mds-bilder hoppes over, og resultatet sier hvorfor. PS2- og PSP-bilder bruker DVD-formatet. Konverteringen kan settes på pause og gjenopptas.</p>
         <p><em>Krever: chdman (fra mame-tools)</em></p>
 
         <h3>CHD-verifisering</h3>
-        <p>Verifiser integriteten til CHD-filer med hash-validering. Identifiserer skadede eller ufullstendige konverteringer.</p>
+        <p>Verifiser integriteten til CHD-filer med hash-validering. Identifiserer skadede eller ufullstendige konverteringer. Kontrollen kan settes på pause og gjenopptas.</p>
         <p><em>Krever: chdman</em></p>
 
         <h3>Duplikatsøker</h3>
-        <p>Finn duplikate ROM-er etter hash eller filnavn, med alternativer for å prioritere etter regiontagger. I filnavnmodus rapporteres ikke koblede regionale versjoner av ett spill som duplikater; i hash-modus blir identiske filer alltid det.</p>
+        <p>Finn duplikate ROM-er <strong>Etter filhash</strong> (standard), <strong>Etter filnavn</strong> eller <strong>Kombinert</strong>, rekursivt eller ikke, med eller uten arkiver og regiontagger i sammenligningen. Du velger hvilken fil i hver gruppe som skal beholdes, og en skanning kan settes på pause og gjenopptas. Sletting etter en skanning «Etter filnavn» advarer om at filer med samme navn kan være forskjellige. I filnavnmodus rapporteres ikke koblede regionale versjoner av ett spill som duplikater; i hash-modus blir identiske filer alltid det.</p>
         <p><em>Ingen eksterne avhengigheter</em></p>
 
         <h3>Regionale versjoner</h3>
@@ -1506,7 +1501,7 @@
         <p><em>Krever: en KI-leverandør i <strong>Innstillinger &rarr; Skraper</strong></em></p>
 
         <h3>Flerplateorganisator</h3>
-        <p>Organiser flerdisk-spill i undermapper og generer M3U-spillelister for emulatorer som støtter dem. Nyttig for systemer som PlayStation og Saturn.</p>
+        <p>Organiser flerdisk-spill i undermapper og generer M3U-spillelister for emulatorer som støtter dem. Nyttig for systemer som PlayStation og Saturn. <strong>Organiser alle</strong> kan settes på pause mellom spill og gjenopptas.</p>
         <p><em>Ingen eksterne avhengigheter</em></p>
 
         <h3>Skjermbildeduplikatfjerning</h3>
@@ -1559,10 +1554,10 @@
         </ul>
 
         <h3>Verktøyinnstillinger</h3>
-        <p>Konfigurer stier, verktøyplasseringer, arkivtyper og preferanser som deles på tvers av alle ROM-verktøy.</p>
+        <p>Konfigurer stier, verktøyplasseringer, uønskede filendelser, ekskluderte mapper og standardverdier for CHD-konvertereren og Duplikatsøkeren.</p>
 
         <div class="help-tip">
-            <strong>Tips:</strong> Alle ROM-verktøy støtter pause/gjenoppta og kjører i bakgrunnen. Fremgang og resultater logges og kan vises i Loggvisning. Verktøystatus (tilgjengelig vs. krever installasjon) vises på hvert verktøykort.
+            <strong>Tips:</strong> Verktøy som går gjennom mange filer har en Pause-knapp. Fremdriften vises på hvert verktøys side og lagres bare i minnet, så en omstart sletter den. Verktøystatus (tilgjengelig vs. krever installasjon) vises på hvert verktøykort. Hver person ser bare verktøyene og knappene rollen deres tillater.
         </div>
     </div>
 </section>

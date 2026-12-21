@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nomi non standard</strong></td><td>ROM con nomi di file che non corrispondono alle convenzioni di nomenclatura. Mostra il nome file corrente, i problemi rilevati e il nome corretto suggerito.</td></tr>
-                <tr><td><strong>Discordanze di nome</strong></td><td>ROM in cui il nome del file non corrisponde al titolo dei metadati scrapati. Mostra il nome file corrente rispetto al titolo scrapato, regione, anno e sviluppatore.</td></tr>
+                <tr><td><strong>Discordanze di nome</strong></td><td>ROM in cui il nome del file non corrisponde al titolo dei metadati scrapati. Mostra il nome file corrente rispetto al titolo scrapato, regione, anno e quali di essi differiscono.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Discrepanze tra il nome del file e il titolo nel database</li>
         </ul>
 
-        <p>I report sono ordinabili per sistema, nome file e tipo di problema. Usali per mantenere la tua libreria ROM organizzata e con nomi coerenti.</p>
+        <p>Le colonne si ordinano per sistema, nome file e nome suggerito, e puoi filtrare per sistema, tipo di problema e testo di ricerca. Usali per mantenere la tua libreria ROM organizzata e con nomi coerenti.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Strumenti ROM</h2>
     <div class="card-body">
-        <p>Accedi all'hub degli Strumenti ROM dalla barra laterale. Ogni strumento viene eseguito come processo in background con aggiornamenti di avanzamento in tempo reale, supporto pausa/ripresa e logging.</p>
+        <p>Accedi all'hub degli Strumenti ROM dalla barra laterale. Ogni strumento viene eseguito come processo in background che mostra l'avanzamento nella propria pagina.</p>
 
         <h3>Scanner di archivi</h3>
-        <p>Estrai archivi di ROM (ZIP, 7Z, RAR) con opzioni per:</p>
-        <ul>
-            <li>Scansione ricorsiva delle sottocartelle</li>
-            <li>Rimozione dei file indesiderati dopo l'estrazione</li>
-            <li>Generazione automatica di playlist M3U per giochi multi-disco</li>
-        </ul>
+        <p>Esegue la scansione di archivi ZIP, 7-Zip e RAR alla ricerca di quelli danneggiati, di quelli che contengono più file e di quelli che contengono file indesiderati (estensioni impostate in Impostazioni degli strumenti). Scegli quali tipi di archivio e quali controlli eseguire e quali cartelle saltare. Ogni risultato si apre per mostrare il contenuto dell'archivio, dove puoi rimuovere i file scelti, ripulire quelli indesiderati oppure usare <strong>Crea M3U</strong> per estrarre un archivio multi-disco nella sua cartella con una playlist. <strong>Rimozione in blocco</strong> e <strong>M3U in blocco</strong> fanno lo stesso per tutti i risultati. Una scansione e un blocco possono essere messi in pausa e ripresi. Un archivio che una volta estratto supererebbe 64 GiB, o lo spazio libero su disco, viene rifiutato.</p>
         <p><em>Richiede: 7z o unzip</em></p>
 
         <h3>Convertitore CHD</h3>
-        <p>Converti immagini disco (ISO, BIN/CUE, GDI) nel formato compresso CHD. Risparmia spazio significativo mantenendo la piena compatibilità con gli emulatori.</p>
+        <p>Converti immagini disco (ISO, BIN/CUE, GDI) nel formato compresso CHD. I sistemi i cui emulatori non possono leggere CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 e successive, PS3 e successive) e le immagini .mds vengono saltati, e il risultato ne indica il motivo. Le immagini PS2 e PSP usano il formato DVD. La conversione può essere messa in pausa e ripresa.</p>
         <p><em>Richiede: chdman (da mame-tools)</em></p>
 
         <h3>Verifica CHD</h3>
-        <p>Verifica l'integrità dei file CHD con validazione dell'hash. Identifica conversioni corrotte o incomplete.</p>
+        <p>Verifica l'integrità dei file CHD con validazione dell'hash. Identifica conversioni corrotte o incomplete. Il controllo può essere messo in pausa e ripreso.</p>
         <p><em>Richiede: chdman</em></p>
 
         <h3>Ricerca duplicati</h3>
-        <p>Trova ROM duplicate per hash o nome file, con opzioni per dare priorità in base ai tag di regione. In modalità nome file, le versioni regionali collegate di un gioco non vengono segnalate come duplicati; in modalità hash, i file identici lo sono sempre.</p>
+        <p>Trova ROM duplicate <strong>Per hash del file</strong> (predefinito), <strong>Per nome del file</strong> o <strong>Combinato</strong>, in modo ricorsivo o no, con o senza archivi e tag di regione nel confronto. Scegli tu quale file mantenere in ogni gruppo, e una scansione può essere messa in pausa e ripresa. L'eliminazione dopo una scansione Per nome del file avverte che file con lo stesso nome possono essere diversi. In modalità nome file, le versioni regionali collegate di un gioco non vengono segnalate come duplicati; in modalità hash, i file identici lo sono sempre.</p>
         <p><em>Nessuna dipendenza esterna</em></p>
 
         <h3>Versioni regionali</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Richiede: un fornitore di IA in <strong>Impostazioni &rarr; Scansione</strong></em></p>
 
         <h3>Organizzatore multi-disco</h3>
-        <p>Organizza i giochi multi-disco in sottocartelle e genera playlist M3U per gli emulatori che le supportano. Utile per sistemi come PlayStation e Saturn.</p>
+        <p>Organizza i giochi multi-disco in sottocartelle e genera playlist M3U per gli emulatori che le supportano. Utile per sistemi come PlayStation e Saturn. <strong>Organizza tutto</strong> può essere messo in pausa tra un gioco e l'altro e ripreso.</p>
         <p><em>Nessuna dipendenza esterna</em></p>
 
         <h3>Deduplicazione screenshot</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Impostazioni degli strumenti</h3>
-        <p>Configura percorsi, posizioni degli strumenti, tipi di archivio e preferenze condivise tra tutti gli strumenti ROM.</p>
+        <p>Configura percorsi, posizioni degli strumenti, estensioni dei file indesiderati, cartelle escluse e valori predefiniti per il Convertitore CHD e la Ricerca duplicati.</p>
 
         <div class="help-tip">
-            <strong>Suggerimento:</strong> Tutti gli strumenti ROM supportano pausa/ripresa e vengono eseguiti in background. L'avanzamento e i risultati vengono registrati e visualizzabili nel Visualizzatore di log. Lo stato dello strumento (disponibile vs richiede installazione) è mostrato su ogni scheda dello strumento.
+            <strong>Suggerimento:</strong> Gli strumenti che elaborano molti file hanno un pulsante Pausa. L'avanzamento è mostrato nella pagina di ogni strumento ed è conservato solo in memoria, quindi un riavvio lo cancella. Lo stato dello strumento (disponibile vs richiede installazione) è mostrato su ogni scheda dello strumento. Ognuno vede solo gli strumenti e i pulsanti che il proprio ruolo consente.
         </div>
     </div>
 </section>

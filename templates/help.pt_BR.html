@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Nomes Fora do Padrão</strong></td><td>ROMs com nomes de arquivo que não correspondem às convenções de nomenclatura. Mostra o nome atual, os problemas detectados e o nome corrigido sugerido.</td></tr>
-                <tr><td><strong>Divergências de Nome</strong></td><td>ROMs em que o nome do arquivo não corresponde ao título dos metadados coletados. Mostra o nome atual do arquivo vs o título coletado, região, ano e desenvolvedora.</td></tr>
+                <tr><td><strong>Divergências de Nome</strong></td><td>ROMs em que o nome do arquivo não corresponde ao título dos metadados coletados. Mostra o nome atual do arquivo vs o título coletado, região, ano e quais deles diferem.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Divergências entre o nome do arquivo e o título do banco de dados</li>
         </ul>
 
-        <p>Os relatórios podem ser ordenados por sistema, nome de arquivo e tipo de problema. Use-os para manter sua biblioteca de ROMs organizada e com nomes consistentes.</p>
+        <p>As colunas ordenam por sistema, nome de arquivo e nome sugerido, e você pode filtrar por sistema, tipo de problema e texto de busca. Use os relatórios para manter sua biblioteca de ROMs organizada e com nomes consistentes.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">Ferramentas de ROM</h2>
     <div class="card-body">
-        <p>Acesse o painel de Ferramentas de ROM pela barra lateral. Cada ferramenta é executada como uma tarefa em segundo plano com atualizações de progresso em tempo real, suporte a pausar/retomar e registro.</p>
+        <p>Acesse o painel de Ferramentas de ROM pela barra lateral. Cada ferramenta é executada como uma tarefa em segundo plano que mostra o progresso na própria página.</p>
 
         <h3>Verificador de Arquivos Compactados</h3>
-        <p>Extraia arquivos compactados de ROM (ZIP, 7Z, RAR) com opções para:</p>
-        <ul>
-            <li>Escaneamento recursivo de subdiretórios</li>
-            <li>Remoção de arquivos indesejados após a extração</li>
-            <li>Geração automática de playlist M3U para jogos multidisco</li>
-        </ul>
+        <p>Verifica arquivos compactados ZIP, 7-Zip e RAR em busca dos corrompidos, dos que contêm vários arquivos e dos que contêm arquivos indesejados (extensões definidas em Configurações da Ferramenta). Escolha quais tipos de arquivo compactado e verificações executar e quais pastas ignorar. Cada resultado abre para mostrar o conteúdo do arquivo compactado, onde você pode remover arquivos escolhidos, limpar os indesejados ou usar <strong>Criar M3U</strong> para extrair um arquivo compactado multidisco em sua própria pasta com uma playlist. <strong>Remover em Lote</strong> e <strong>M3U em Lote</strong> fazem o mesmo para todos os resultados. Uma verificação e um lote podem ser pausados e retomados. Um arquivo compactado que seria extraído para mais de 64 GiB, ou para mais do que o espaço livre em disco, é recusado.</p>
         <p><em>Requer: 7z ou unzip</em></p>
 
         <h3>Conversor de CHD</h3>
-        <p>Converta imagens de disco (ISO, BIN/CUE, GDI) para o formato comprimido CHD. Economiza armazenamento significativo mantendo a compatibilidade total com os emuladores.</p>
+        <p>Converta imagens de disco (ISO, BIN/CUE, GDI) para o formato comprimido CHD. Sistemas cujos emuladores não leem CHD (GameCube, Wii, Wii U, Xbox, Xbox 360 e posteriores, PS3 e posteriores) e imagens .mds são ignorados, e o resultado diz o motivo. Imagens de PS2 e PSP usam o formato DVD. A conversão pode ser pausada e retomada.</p>
         <p><em>Requer: chdman (do mame-tools)</em></p>
 
         <h3>Verificar CHD</h3>
-        <p>Verifique a integridade de arquivos CHD com validação por hash. Identifica conversões corrompidas ou incompletas.</p>
+        <p>Verifique a integridade de arquivos CHD com validação por hash. Identifica conversões corrompidas ou incompletas. A verificação pode ser pausada e retomada.</p>
         <p><em>Requer: chdman</em></p>
 
         <h3>Localizador de Duplicatas</h3>
-        <p>Encontre ROMs duplicados por hash ou nome de arquivo, com opções para priorizar por etiquetas de região. No modo por nome de arquivo, versões regionais vinculadas de um mesmo jogo não são relatadas como duplicatas; no modo por hash, arquivos idênticos sempre são.</p>
+        <p>Encontre ROMs duplicados <strong>Por Hash do Arquivo</strong> (o padrão), <strong>Por Nome do Arquivo</strong> ou <strong>Combinado</strong>, de forma recursiva ou não, com ou sem arquivos compactados e etiquetas de região na comparação. Você escolhe qual arquivo manter em cada grupo, e uma verificação pode ser pausada e retomada. Excluir depois de uma verificação Por Nome do Arquivo avisa que arquivos com o mesmo nome podem ser diferentes. No modo por nome de arquivo, versões regionais vinculadas de um mesmo jogo não são relatadas como duplicatas; no modo por hash, arquivos idênticos sempre são.</p>
         <p><em>Nenhuma dependência necessária</em></p>
 
         <h3>Versões Regionais</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Requer: um provedor de IA em <strong>Configurações &rarr; Busca de metadados</strong></em></p>
 
         <h3>Organizador de Múltiplos Discos</h3>
-        <p>Organize jogos multidisco em subdiretórios e gere playlists M3U para emuladores que as suportam. Útil para sistemas como PlayStation e Saturn.</p>
+        <p>Organize jogos multidisco em subdiretórios e gere playlists M3U para emuladores que as suportam. Útil para sistemas como PlayStation e Saturn. <strong>Organizar Todos</strong> pode ser pausado entre jogos e retomado.</p>
         <p><em>Nenhuma dependência necessária</em></p>
 
         <h3>Remoção de Capturas Duplicadas</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Configurações da Ferramenta</h3>
-        <p>Configure caminhos, localizações de ferramentas, tipos de arquivos compactados e preferências compartilhadas entre todas as ferramentas de ROM.</p>
+        <p>Configure caminhos, localizações de ferramentas, extensões de arquivos indesejados, pastas excluídas e padrões para o Conversor de CHD e o Localizador de Duplicatas.</p>
 
         <div class="help-tip">
-            <strong>Dica:</strong> Todas as ferramentas de ROM suportam pausar/retomar e são executadas em segundo plano. O progresso e os resultados são registrados e podem ser vistos no Visualizador de Log. O status da ferramenta (disponível vs requer instalação) é mostrado em cada cartão de ferramenta.
+            <strong>Dica:</strong> As ferramentas que percorrem muitos arquivos têm um botão Pausar. O progresso aparece na página de cada ferramenta e fica apenas na memória, então reiniciar o app o apaga. O status da ferramenta (disponível vs requer instalação) é mostrado em cada cartão de ferramenta. Cada pessoa vê apenas as ferramentas e os botões que sua função permite.
         </div>
     </div>
 </section>

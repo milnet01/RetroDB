@@ -1449,7 +1449,7 @@
             </thead>
             <tbody>
                 <tr><td><strong>Standart Dışı Adlar</strong></td><td>Adlandırma kurallarıyla eşleşmeyen dosya adlarına sahip ROM'lar. Geçerli dosya adını, tespit edilen sorunları ve önerilen düzeltilmiş adı gösterir.</td></tr>
-                <tr><td><strong>Ad Uyuşmazlıkları</strong></td><td>Dosya adı, veri çekilen metadata başlığıyla eşleşmeyen ROM'lar. Geçerli dosya adını, veri çekilen başlıkla, bölgeyle, yılla ve geliştiriciyle karşılaştırmalı olarak gösterir.</td></tr>
+                <tr><td><strong>Ad Uyuşmazlıkları</strong></td><td>Dosya adı, veri çekilen metadata başlığıyla eşleşmeyen ROM'lar. Geçerli dosya adını, veri çekilen başlıkla, bölgeyle, yılla karşılaştırmalı olarak ve hangilerinin farklı olduğunu gösterir.</td></tr>
             </tbody>
         </table>
 
@@ -1461,7 +1461,7 @@
             <li>Dosya adı ile veritabanı başlığı uyuşmazlıkları</li>
         </ul>
 
-        <p>Raporlar sisteme, dosya adına ve sorun türüne göre sıralanabilir. ROM kütüphanenizi düzenli ve tutarlı adlandırılmış tutmak için bunları kullanın.</p>
+        <p>Sütunlar sisteme, dosya adına ve önerilen ada göre sıralanır; sisteme, sorun türüne ve arama metnine göre süzebilirsiniz. ROM kütüphanenizi düzenli ve tutarlı adlandırılmış tutmak için bunları kullanın.</p>
     </div>
 </section>
 
@@ -1469,27 +1469,22 @@
 <section id="rom-tools" class="help-section card">
     <h2 class="card-title">ROM Araçları</h2>
     <div class="card-body">
-        <p>Kenar çubuğundan ROM Araçları merkezine erişin. Her araç, gerçek zamanlı ilerleme güncellemeleri, duraklat/devam ettirme desteği ve günlükleme ile bir arka plan işi olarak çalışır.</p>
+        <p>Kenar çubuğundan ROM Araçları merkezine erişin. Her araç, ilerlemesini kendi sayfasında gösteren bir arka plan işi olarak çalışır.</p>
 
         <h3>Arşiv Tarayıcı</h3>
-        <p>ROM arşivlerini (ZIP, 7Z, RAR) şu seçeneklerle çıkarın:</p>
-        <ul>
-            <li>Alt dizinlerin özyinelemeli taranması</li>
-            <li>Çıkarma sonrası istenmeyen dosyaların kaldırılması</li>
-            <li>Çoklu disk oyunları için otomatik M3U çalma listesi oluşturma</li>
-        </ul>
+        <p>ZIP, 7-Zip ve RAR arşivlerini bozuk olanlar, birden çok dosya içerenler ve istenmeyen dosya içerenler (uzantılar Araç Ayarları'nda belirlenir) için tarar. Hangi arşiv türlerinin ve denetimlerin çalışacağını ve hangi klasörlerin atlanacağını seçin. Her sonuç, arşivin içeriğini göstermek için açılır; burada seçili dosyaları kaldırabilir, istenmeyenleri temizleyebilir veya çok diskli bir arşivi kendi klasörüne bir çalma listesiyle açmak için <strong>M3U Oluştur</strong> düğmesini kullanabilirsiniz. <strong>Toplu Kaldırma</strong> ve <strong>Toplu M3U</strong> aynı işi tüm sonuçlar için yapar. Bir tarama ve bir toplu işlem duraklatılıp sürdürülebilir. 64 GiB'tan fazlasına veya boş disk alanından fazlasına açılacak bir arşiv reddedilir.</p>
         <p><em>Gerektirir: 7z veya unzip</em></p>
 
         <h3>CHD Dönüştürücü</h3>
-        <p>Disk görüntülerini (ISO, BIN/CUE, GDI) sıkıştırılmış CHD biçimine dönüştürün. Emülatörlerle tam uyumluluğu korurken önemli ölçüde depolama alanı tasarrufu sağlar.</p>
+        <p>Disk görüntülerini (ISO, BIN/CUE, GDI) sıkıştırılmış CHD biçimine dönüştürün. Emülatörleri CHD okuyamayan sistemler (GameCube, Wii, Wii U, Xbox, Xbox 360 ve sonrası, PS3 ve sonrası) ile .mds görüntüleri atlanır ve sonuç nedenini söyler. PS2 ve PSP görüntüleri DVD biçimini kullanır. Dönüştürme duraklatılıp sürdürülebilir.</p>
         <p><em>Gerektirir: chdman (mame-tools'tan)</em></p>
 
         <h3>CHD Doğrulama</h3>
-        <p>Hash doğrulamasıyla CHD dosyalarının bütünlüğünü doğrulayın. Bozuk veya eksik dönüştürmeleri belirler.</p>
+        <p>Hash doğrulamasıyla CHD dosyalarının bütünlüğünü doğrulayın. Bozuk veya eksik dönüştürmeleri belirler. Denetim duraklatılıp sürdürülebilir.</p>
         <p><em>Gerektirir: chdman</em></p>
 
         <h3>Kopya Bulucu</h3>
-        <p>Bölge etiketlerine göre önceliklendirme seçenekleriyle hash veya dosya adına göre yinelenen ROM'ları bulun. Dosya adı modunda, bir oyunun bağlı bölgesel sürümleri yinelenen olarak bildirilmez; hash modunda özdeş dosyalar her zaman bildirilir.</p>
+        <p>Yinelenen ROM'ları <strong>Dosya Karma Değeriyle</strong> (varsayılan), <strong>Dosya Adına Göre</strong> veya <strong>Birleşik</strong> olarak, özyinelemeli ya da değil, karşılaştırmaya arşivleri ve bölge etiketlerini katarak ya da katmadan bulun. Her grupta hangi dosyanın saklanacağını siz seçersiniz ve bir tarama duraklatılıp sürdürülebilir. Dosya Adına Göre taramasından sonra silerken, aynı ada sahip dosyaların farklı olabileceği uyarısı verilir. Dosya adı modunda, bir oyunun bağlı bölgesel sürümleri yinelenen olarak bildirilmez; hash modunda özdeş dosyalar her zaman bildirilir.</p>
         <p><em>Bağımlılık gerektirmez</em></p>
 
         <h3>Bölgesel Sürümler</h3>
@@ -1509,7 +1504,7 @@
         <p><em>Gerektirir: <strong>Ayarlar &rarr; Kazıma</strong> içinde bir yapay zekâ sağlayıcısı</em></p>
 
         <h3>Çoklu Disk Düzenleyici</h3>
-        <p>Çoklu disk oyunlarını alt dizinlere düzenleyin ve bunu destekleyen emülatörler için M3U çalma listeleri oluşturun. PlayStation ve Saturn gibi sistemler için kullanışlıdır.</p>
+        <p>Çoklu disk oyunlarını alt dizinlere düzenleyin ve bunu destekleyen emülatörler için M3U çalma listeleri oluşturun. PlayStation ve Saturn gibi sistemler için kullanışlıdır. <strong>Tümünü Düzenle</strong> oyunlar arasında duraklatılıp sürdürülebilir.</p>
         <p><em>Bağımlılık gerektirmez</em></p>
 
         <h3>Ekran Görüntüsü Kopya Temizleyici</h3>
@@ -1565,10 +1560,10 @@
         </ul>
 
         <h3>Araç Ayarları</h3>
-        <p>Tüm ROM araçları arasında paylaşılan yolları, araç konumlarını, arşiv türlerini ve tercihleri yapılandırın.</p>
+        <p>Yolları, araç konumlarını, istenmeyen dosya uzantılarını, hariç tutulan klasörleri ve CHD Dönüştürücü ile Kopya Bulucu için varsayılanları yapılandırın.</p>
 
         <div class="help-tip">
-            <strong>İpucu:</strong> Tüm ROM araçları duraklatmayı/devam ettirmeyi destekler ve arka planda çalışır. İlerleme ve sonuçlar günlüğe kaydedilir ve Günlük Görüntüleyici'de görüntülenebilir. Araç durumu (mevcut ile kuruluma ihtiyaç duyulan) her araç kartında gösterilir.
+            <strong>İpucu:</strong> Çok sayıda dosyayı işleyen araçlarda Duraklat düğmesi bulunur. İlerleme her aracın sayfasında gösterilir ve yalnızca bellekte tutulur, bu yüzden yeniden başlatma onu siler. Araç durumu (mevcut ile kuruluma ihtiyaç duyulan) her araç kartında gösterilir. Her kişi yalnızca rolünün izin verdiği araçları ve düğmeleri görür.
         </div>
     </div>
 </section>

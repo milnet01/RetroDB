@@ -2543,10 +2543,11 @@ const UnifiedToastController = {
         return {
             isPaused: !!data.paused,  // classList.toggle flips on undefined
             isComplete: !!data.completed,
+            failedText: data.completed && data.error ? String(data.error) : '',
             percent: data.percent || 0,
             total: data.total || 0,
             current: config.countsProcessing ? (data.processing || 1) : (data.current || 0),
-            currentItem: currentItem || t('Processing...'),
+            currentItem: (data.completed && data.error ? String(data.error) : currentItem) || t('Processing...'),
             systemName: config.systemName(data),
             extraLine: config.extraLine(data),
             stats,
@@ -2648,9 +2649,9 @@ const UnifiedToastController = {
      */
     updateActiveToastContent(toast, type, config, data) {
         const view = this._cardView(config, data);
-        const { isPaused, isComplete, percent, total, current, currentItem } = view;
+        const { isPaused, isComplete, percent, total, current, currentItem, failedText } = view;
 
-        const stateSignature = JSON.stringify([type, view.isPaused, view.isComplete, view.percent,
+        const stateSignature = JSON.stringify([type, view.isPaused, view.isComplete, view.failedText, view.percent,
             view.total, view.current, view.currentItem, view.systemName, view.extraLine,
             view.stats.map((stat) => stat.value)]);
         if (toast.dataset.lastState === stateSignature) {
@@ -2658,7 +2659,7 @@ const UnifiedToastController = {
         }
         toast.dataset.lastState = stateSignature;
 
-        const borderColor = isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
+        const borderColor = failedText ? 'var(--neon-red)' : isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
         toast.style.setProperty('--toast-color', borderColor);
 
         const icon = toast.querySelector('.toast-icon');
@@ -2669,7 +2670,7 @@ const UnifiedToastController = {
 
         const title = toast.querySelector('.toast-title');
         if (title) {
-            const statusText = isComplete ? t('Complete') : (isPaused ? t('(Paused)') : t('Running'));
+            const statusText = failedText ? t('Stopped') : isComplete ? t('Complete') : (isPaused ? t('(Paused)') : t('Running'));
             title.textContent = `${config.name} ${statusText}`;
             title.classList.toggle('paused', isPaused);
         }
@@ -2737,7 +2738,9 @@ const UnifiedToastController = {
             pauseBtn.classList.toggle('is-paused', isPaused);
         }
 
-        if (isComplete) {
+        if (failedText) {
+            Notifications.announce(`${config.name} ${t('Stopped')}: ${failedText}`, { force: true });
+        } else if (isComplete) {
             Notifications.announce(`${config.name} ${t('Complete')}`, { force: true });
         } else if (!isPaused && total > 0) {
             Notifications.announce(t('{job}: {current} of {total} ({percent}%)', {
@@ -2781,7 +2784,7 @@ const UnifiedToastController = {
             if ((type === 'ra-sync' || type === 'ra-refresh') && this._raQueueWaiting) {
                 setTimeout(() => this.pollAllNow(), 1000);
             }
-        }, 2000);
+        }, data.error ? 10000 : 2000);
     },
 
     /**
