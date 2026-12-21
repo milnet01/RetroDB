@@ -193,9 +193,10 @@
         <div class="form-group">
             <label for="scanMethod">{{ _('Detection Method') }}</label>
             <select class="styled-select" id="scanMethod">
-                <option value="hash">🔐 {{ _('By File Hash (Accurate but slow)') }}</option>
-                <option value="name" selected>📝 {{ _('By Filename (Fast)') }}</option>
-                <option value="both">🔄 {{ _('Combined (Hash + Name)') }}</option>
+                {% set saved_method = settings.duplicate_method|default('hash') %}
+                <option value="hash" {% if saved_method == 'hash' %}selected{% endif %}>🔐 {{ _('By File Hash (Accurate but slow)') }}</option>
+                <option value="name" {% if saved_method == 'name' %}selected{% endif %}>📝 {{ _('By Filename (Fast)') }}</option>
+                <option value="both" {% if saved_method == 'both' %}selected{% endif %}>🔄 {{ _('Combined (Hash + Name)') }}</option>
             </select>
         </div>
 
@@ -305,6 +306,9 @@
 const ROM_PATH = {{ rom_path|tojson }};
 let duplicateGroups = [];
 let scanTaskId = null;  // PASS-59-119 — the server checks deletes against this scan
+// PASS-59-775 — the folder, method and options the shown groups came from.
+// A re-scan after a delete reuses these, never whatever the form shows now.
+let lastScan = null;
 
 // Update full path when subpath changes
 document.getElementById('subPath').addEventListener('input', function() {
@@ -321,6 +325,27 @@ document.getElementById('hiddenFullPath').addEventListener('change', function() 
         document.getElementById('subPath').value = sub;
     }
 });
+
+function readScanForm() {
+    return {
+        path: getFullPath(),
+        method: document.getElementById('scanMethod').value,
+        recursive: document.getElementById('optRecursive').checked,
+        ignoreRegion: document.getElementById('optIgnoreRegion').checked,
+        includeArchives: document.getElementById('optArchives').checked
+    };
+}
+
+// Puts a saved scan's folder, method and options back into the form.
+function fillScanForm(scan) {
+    const sub = romSubPath(scan.path, ROM_PATH);
+    document.getElementById('subPath').value = sub || '';
+    document.getElementById('hiddenFullPath').value = scan.path;
+    document.getElementById('scanMethod').value = scan.method;
+    document.getElementById('optRecursive').checked = scan.recursive;
+    document.getElementById('optIgnoreRegion').checked = scan.ignoreRegion;
+    document.getElementById('optArchives').checked = scan.includeArchives;
+}
 
 function getFullPath() {
     const subPath = document.getElementById('subPath').value.replace(/^[\\/]+/, '');
@@ -376,7 +401,7 @@ const scanCallbacks = {
 SessionState.setKey('duplicateFinderState');
 
 function saveSessionState() {
-    SessionState.save({ taskId: scanTaskId });
+    SessionState.save({ taskId: scanTaskId, scan: lastScan });
 }
 
 function handleScanNotFound() {
@@ -392,6 +417,10 @@ function restoreScan() {
     const state = SessionState.loadTask();
     if (!state) return;
     scanTaskId = state.taskId;
+    if (state.scan && typeof state.scan.path === 'string' && state.scan.method) {
+        lastScan = state.scan;
+        fillScanForm(lastScan);
+    }
     document.getElementById('scanBtn').disabled = true;
     document.getElementById('scanBtn').innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Scanning...')|tojson }});
     document.getElementById('progressSection').style.display = 'block';
@@ -399,13 +428,13 @@ function restoreScan() {
     TaskPoller.start(state.taskId, scanCallbacks, 500);
 }
 
-async function startScan() {
-    const path = getFullPath();
-    const method = document.getElementById('scanMethod').value;
-    const recursive = document.getElementById('optRecursive').checked;
-    const ignoreRegion = document.getElementById('optIgnoreRegion').checked;
-    const includeArchives = document.getElementById('optArchives').checked;
-    
+function startScan() {
+    return runScan(readScanForm());
+}
+
+async function runScan(scan) {
+    const {path, method, recursive, ignoreRegion, includeArchives} = scan;
+    lastScan = scan;
     SessionState.clear();
     scanTaskId = null;
     document.getElementById('scanBtn').disabled = true;
@@ -576,7 +605,12 @@ async function deleteUnselected() {
         return;
     }
     
-    showConfirm('🗑️ ' + {{ _('Delete Files')|tojson }}, t({{ _('Are you sure you want to delete these files ({count})?\n\nThis action cannot be undone!')|tojson }}, {count: filesToDelete.length}), async function() {
+    // PASS-59-775 — a filename match is not a byte match: say so before the delete.
+    let confirmText = t({{ _('Are you sure you want to delete these files ({count})?\n\nThis action cannot be undone!')|tojson }}, {count: filesToDelete.length});
+    if (lastScan && lastScan.method === 'name') {
+        confirmText += '\n\n' + {{ _('This scan matched files by name only. Files with the same name can have different contents, so they may not be exact copies.')|tojson }};
+    }
+    showConfirm('🗑️ ' + {{ _('Delete Files')|tojson }}, confirmText, async function() {
         try {
             const response = await fetch('/api/rom-tools/duplicate-finder/delete', {
                 method: 'POST',
@@ -599,7 +633,7 @@ async function deleteUnselected() {
                 // A run where every file failed does not say "Files Deleted".
                 const title = results.deleted > 0 ? {{ _('Files Deleted')|tojson }} : {{ _('No Files Deleted')|tojson }};
                 showModal((results.failed > 0 ? '⚠️ ' : '✅ ') + title, message);
-                startScan();
+                runScan(lastScan || readScanForm());
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error);
             }
