@@ -21,13 +21,17 @@ import logging
 import re
 
 
+# Key names redacted in the JSON and repr() dict patterns below. One list, so
+# a name added here is covered in both forms.
+_DICT_FIELD_NAMES = "access_token|refresh_token|id_token|api_key|apiKey|authorization|authKey|authz_c|session_token|secret|password|devpassword|npsso|token"
+
 # Ordered: most specific first so they win over the generic fallbacks.
 _PATTERNS = [
     # JSON token fields: "access_token": "..." / "refresh_token": "..." / "api_key": "..." / etc.
-    (re.compile(r'("(?:access_token|refresh_token|id_token|api_key|apiKey|authorization|authKey|authz_c|session_token|secret|password|devpassword|npsso|token)"\s*:\s*")([^"]+)(")', re.IGNORECASE), r'\1<redacted>\3'),
+    (re.compile(r'("(?:' + _DICT_FIELD_NAMES + r')"\s*:\s*")([^"]+)(")', re.IGNORECASE), r'\1<redacted>\3'),
     # Pass 33.10 — Python repr() form of the same dict keys, e.g.
     # "{'access_token': 'abc'}" coming out of `logger.info('%r', dct)`.
-    (re.compile(r"('(?:access_token|refresh_token|id_token|api_key|apiKey|authorization|authKey|authz_c|session_token|secret|password|devpassword|npsso|token)'\s*:\s*')([^']+)(')", re.IGNORECASE), r'\1<redacted>\3'),
+    (re.compile(r"('(?:" + _DICT_FIELD_NAMES + r")'\s*:\s*')([^']+)(')", re.IGNORECASE), r'\1<redacted>\3'),
     # PASS-59-240 — RetroArch cfg lines: cheevos_token = "..." and
     # cheevos_password = "..." (the RetroAchievements sign-in). The JSON key
     # lists above carry a bare `token` for RA's login reply ("Token": "...").
@@ -65,8 +69,9 @@ _PATTERNS = [
     # Hex secrets ≥32 chars in a named-secret context. Pass 33.10 narrows
     # this from "any 40-char hex string" to "a hex run that appears after
     # a known-secret label" so git commit SHAs in log output stop getting
-    # clobbered. Labels are tokenized broadly: token/secret/auth/sha256
-    # style names before `:` or `=`.
+    # clobbered. Labels are the names in the first group below (token, secret,
+    # auth, key, bearer, hash, digest, ...) before `:` or `=`. `sha256=...` is
+    # not a label, so that value is left as written.
     (re.compile(
         r'\b(token|secret|auth|key|bearer|hash|digest|npsso|sig|signature|session)\b'
         r'(\s*[:=]\s*|\s+is\s+|\s+=>\s+)'

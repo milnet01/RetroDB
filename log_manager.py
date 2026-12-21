@@ -272,7 +272,8 @@ def setup_category_logging(category):
         
         # Prevent propagation to parent loggers to avoid duplicate entries
         # Only set propagate=False for child loggers (those with '.' in name)
-        # if parent is also in our logger list
+        # if parent is also in our logger list. Such a child's records reach
+        # only the category file, not the root logger's console handler.
         if '.' in logger_name:
             parent_name = logger_name.rsplit('.', 1)[0]
             if parent_name in logger_names:
@@ -345,6 +346,10 @@ def get_log_files():
 
 def get_log_content(filename, lines=100):
     """Get the last N lines of a log file, secrets redacted.
+
+    Does not check ``filename`` for path separators or ``..``: the caller
+    must validate it first (routes/scrape_logs.py does, with
+    _bad_log_name). get_full_log_content() refuses such names itself.
 
     Redaction at write time misses files written before a pattern existed
     (PASS-59-267), so every reader redacts again.
@@ -423,6 +428,6 @@ def get_full_log_content(filename, max_bytes=None):
 
 # Pass 34.3 — removed get_scraping_log_files / log_scraping / log_rom_tools /
 # log_rom_reports. The convenience helpers had zero callers across the repo;
-# routes query logs via get_log_files() + read_log_file() directly, and
+# routes query logs via get_log_files() + get_log_content() directly, and
 # scraper modules call getLogger() themselves. Grepping for the names at
 # removal time yielded only this module's own definitions.
