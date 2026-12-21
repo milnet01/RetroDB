@@ -134,6 +134,19 @@ def invalidate_scraper_settings_cache():
         _settings_cache_time = 0
 
 
+def default_enabled_scrapers():
+    """Which scrapers are on when the settings file does not say."""
+    return {
+        'esde': getattr(config, 'SCRAPER_ESDE_ENABLED', True) if config else True,
+        'tgdb': getattr(config, 'SCRAPER_TGDB_ENABLED', True) if config else True,
+        'igdb': getattr(config, 'SCRAPER_IGDB_ENABLED', True) if config else True,
+        'rawg': getattr(config, 'SCRAPER_RAWG_ENABLED', True) if config else True,
+        # Asked only once a key is saved.
+        'mobygames': True,
+        'screenscraper': getattr(config, 'SCRAPER_SCREENSCRAPER_ENABLED', True) if config else True
+    }
+
+
 def _load_scraper_settings_locked():
     global _settings_cache, _settings_cache_time
     now = time.time()
@@ -142,15 +155,7 @@ def _load_scraper_settings_locked():
 
     defaults = {
         'priority': list(DEFAULT_SCRAPER_PRIORITY),
-        'enabled': {
-            'esde': getattr(config, 'SCRAPER_ESDE_ENABLED', True) if config else True,
-            'tgdb': getattr(config, 'SCRAPER_TGDB_ENABLED', True) if config else True,
-            'igdb': getattr(config, 'SCRAPER_IGDB_ENABLED', True) if config else True,
-            'rawg': getattr(config, 'SCRAPER_RAWG_ENABLED', True) if config else True,
-            # Asked only once a key is saved.
-            'mobygames': True,
-            'screenscraper': getattr(config, 'SCRAPER_SCREENSCRAPER_ENABLED', True) if config else True
-        },
+        'enabled': default_enabled_scrapers(),
         'api_keys': {}
     }
 

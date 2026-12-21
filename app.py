@@ -1931,7 +1931,8 @@ def setup_api():
         from scraper.scraper_manager import DEFAULT_SCRAPER_PRIORITY
         scraper_settings['priority'] = list(DEFAULT_SCRAPER_PRIORITY)
     if 'enabled' not in scraper_settings:
-        scraper_settings['enabled'] = {'esde': True, 'tgdb': True, 'igdb': True, 'rawg': True, 'mobygames': True, 'screenscraper': True}
+        from scraper.scraper_manager import default_enabled_scrapers
+        scraper_settings['enabled'] = default_enabled_scrapers()
 
     try:
         atomic_write_json(scraper_path, scraper_settings)
