@@ -213,3 +213,29 @@ def test_a_folder_named_import_is_still_checked(db, reports, endpoint):  # noqa:
     gid = _game(db, 'Imported Game', rom_path='/mnt/my_import/Totally_Other.zip')
     body = reports(endpoint, 'region')
     assert (_issues(body, gid) if 'naming' in endpoint else _mismatch(body, gid)) is not None
+
+
+def test_unchanged_suggestion_is_not_offered(db, reports):  # noqa: F811
+    """PASS-59-781: an underscore name the builder keeps as is has no rename."""
+    gid = _game(db, 'Under_Score', rom_path=f'/roms/{FOLDER}/Under_Score (USA).zip')
+    found = _issues(reports('/api/reports/naming-check', 'region'), gid)
+    assert found and 'underscore' in found['issues']
+    assert found['suggested'] is None
+
+
+@pytest.mark.parametrize('name', ['Legend, The (USA).zip', 'Legend, The.zip', 'Legend, A [!].zip'])
+def test_article_before_the_tags_is_flagged(db, reports, name):  # noqa: F811
+    gid = _game(db, 'Legend', rom_path=f'/roms/{FOLDER}/{name}')
+    found = _issues(reports('/api/reports/naming-check', 'region'), gid)
+    assert found and 'moved-article' in found['issues']
+
+
+def test_rename_to_the_same_name_says_nothing_to_rename(psx, vdb):  # noqa: F811
+    """PASS-59-781: a rename to the current name is refused, not reported done."""
+    post, psx_dir = psx
+    (psx_dir / 'Same_Name.bin').write_bytes(b'x')
+    gid = vdb.game('Same_Name', rom_path=str(psx_dir / 'Same_Name.bin'))
+    resp = post('/api/reports/rename-rom', {'game_id': gid, 'new_name': 'Same_Name.bin'})
+    assert resp.status_code == 400
+    assert 'nothing to rename' in resp.get_json()['error']
+    assert (psx_dir / 'Same_Name.bin').exists()

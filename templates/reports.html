@@ -967,9 +967,15 @@ function updateSortIndicators(tab) {
 }
 
 // Update batch rename button state
+// A suggestion that equals the current name has nothing to rename (older
+// cached scans can still hold one).
+function hasRenameSuggestion(item) {
+    return !!(item && item.suggested && item.suggested !== item.filename);
+}
+
 function updateBatchRenameButton(filteredItems) {
     if (!Array.isArray(filteredItems)) filteredItems = [];
-    const itemsWithSuggestions = filteredItems.filter(item => item.suggested);
+    const itemsWithSuggestions = filteredItems.filter(hasRenameSuggestion);
     const count = itemsWithSuggestions.length;
     const btn = document.getElementById('batchRenameBtn');
     const countSpan = document.getElementById('batchCount');
@@ -985,12 +991,17 @@ function renderNamingTable(items) {
     if (!Array.isArray(items)) items = [];
 
     if (items.length === 0) {
+        // PASS-59-781 — issues that the filter hides are not "no issues".
+        const hidden = (namingIssues || []).length > 0;
+        const message = hidden
+            ? {{ _('No naming issues match the current filter.')|tojson }}
+            : {{ _('No naming issues found! All ROMs follow the naming standard.')|tojson }};
         tbody.innerHTML = `
             <tr>
                 <td colspan="5">
                     <div class="empty-state">
-                        <div class="icon">✅</div>
-                        <p>No naming issues found! All ROMs follow the naming standard.</p>
+                        <div class="icon">${hidden ? '🔍' : '✅'}</div>
+                        <p>${escapeHtml(message)}</p>
                     </div>
                 </td>
             </tr>
@@ -1006,7 +1017,7 @@ function renderNamingTable(items) {
             <td class="suggested-name" title="${escapeHtml(item.suggested || '')}">${escapeHtml(item.suggested || '-')}</td>
             <td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
-                ${CAN_RENAME && item.suggested ? `<button type="button" class="action-btn rename" data-game-id="${item.game_id}" data-filename="${escapeHtml(item.filename)}" data-suggested="${escapeHtml(item.suggested)}" title="${escapeHtml(RENAME_LABEL)}" aria-label="${escapeHtml(RENAME_LABEL)}">✏️</button>` : ''}
+                ${CAN_RENAME && hasRenameSuggestion(item) ? `<button type="button" class="action-btn rename" data-game-id="${item.game_id}" data-filename="${escapeHtml(item.filename)}" data-suggested="${escapeHtml(item.suggested)}" title="${escapeHtml(RENAME_LABEL)}" aria-label="${escapeHtml(RENAME_LABEL)}">✏️</button>` : ''}
             </td>
         </tr>
     `).join('');
@@ -1267,7 +1278,7 @@ function getFilteredItemsWithSuggestions() {
     const search = document.getElementById('filter-search').value.toLowerCase();
     
     return (namingIssues || []).filter(item => {
-        if (!item || !item.suggested) return false;  // Must have a suggestion
+        if (!hasRenameSuggestion(item)) return false;  // Must have a changed suggestion
         if (system && item.system !== system) return false;
         if (issue && !(item.issues || []).includes(issue)) return false;
         if (search && !(item.filename || '').toLowerCase().includes(search)) return false;

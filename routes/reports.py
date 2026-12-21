@@ -163,7 +163,8 @@ def api_reports_naming_check():
         # Check for moved article based on article_placement setting
         if article_placement == 'beginning':
             # Articles at end are wrong when placement is 'beginning'
-            if re.search(r',\s*(The|A|An)$', name_without_ext, re.IGNORECASE):
+            # The article may sit before the tags: "Name, The (USA)".
+            if re.search(r',\s*(The|A|An)(?=\s*[(\[]|$)', name_without_ext, re.IGNORECASE):
                 found_issues.append('moved-article')
         else:
             # Articles at beginning are wrong when placement is 'end'
@@ -216,6 +217,8 @@ def api_reports_naming_check():
                     'system_name': system_name,
                 }
                 suggested = build_filename(clean_title, ext, tags, game_data)
+                if suggested == filename:
+                    suggested = None  # nothing to rename
         
         if found_issues:
             issues.append({
@@ -737,6 +740,8 @@ def api_reports_rename_rom():
     old_name = data.get('old_name')
     if old_name is not None and old_name != os.path.basename(old_path):
         return error(_('This file was renamed after the last scan. Scan again, then rename.'), 409)
+    if new_name == os.path.basename(old_path):
+        return error(_('The file already has this name; nothing to rename.'), 400)
 
     # CLZ imports have virtual paths — just update the database
     is_virtual = _is_virtual(old_path)
