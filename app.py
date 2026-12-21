@@ -1470,7 +1470,7 @@ def _recoverable_job_banner(rj, job_names):
         'job_type': jtype,
         'status': rj['status'],
         'description': desc,
-        # Mirrors resume_job's handler_map: no Resume on a type that would 400.
+        # Only a type with a `handler` in _JOB_TYPES: no Resume on one that would 400.
         'can_resume': jtype in _RESUMABLE_JOB_TYPES,
         'action_label': _('Resume') if has_progress else _('Start'),
     }
