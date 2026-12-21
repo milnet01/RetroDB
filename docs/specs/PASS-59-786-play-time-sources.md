@@ -1,7 +1,7 @@
 <!-- ants-spec-format: 1 -->
 # PASS-59-786 — Play times from IGDB and RAWG, and typed in by hand
 
-**Status:** spec draft (2026-12-21).
+**Status:** built (2026-12-21).
 **Kind:** fix.
 **Source:** ROADMAP PASS-59-786 (live check and user decision 2026-12-21).
 
