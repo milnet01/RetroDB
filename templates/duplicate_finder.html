@@ -287,7 +287,9 @@
     <div class="action-bar">
         <button type="button" class="btn btn-secondary" data-on-click="selectNewest">📅 {{ _('Keep Newest') }}</button>
         <button type="button" class="btn btn-secondary" data-on-click="selectSmallest">📦 {{ _('Keep Smallest') }}</button>
+        {% if has_perm('manage_settings') %}
         <button type="button" class="btn btn-danger" data-on-click="deleteUnselected">🗑️ {{ _('Delete Unselected') }}</button>
+        {% endif %}
     </div>
     </div>
 </div>

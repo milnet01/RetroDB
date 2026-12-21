@@ -120,7 +120,9 @@
     </div>
     <div class="card-body">
     <div class="btn-group">
+        {% if has_perm('manage_settings') %}
         <button type="button" class="btn btn-primary" id="verifyBtn" data-on-click="startVerification" disabled>🔬 {{ _('Start Verification') }}</button>
+        {% endif %}
         <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
             <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
         </button>
@@ -222,7 +224,7 @@ async function scanFiles() {
 function renderFileList() {
     if (foundFiles.length === 0) {
         document.getElementById('fileList').innerHTML = '<div class="empty-state">No CHD files found</div>';
-        document.getElementById('verifyBtn').disabled = true;
+        setVerifyDisabled(true);
         return;
     }
     
@@ -247,7 +249,7 @@ function renderFileList() {
     });
     
     document.getElementById('fileList').innerHTML = html;
-    document.getElementById('verifyBtn').disabled = false;
+    setVerifyDisabled(false);
     document.getElementById('statTotal').textContent = foundFiles.length;
 }
 
@@ -313,12 +315,18 @@ function restoreTask() {
     verifyTaskId = state.taskId;
     foundFiles = state.files || [];
     renderFileList();
-    document.getElementById('verifyBtn').disabled = true;
+    setVerifyDisabled(true);
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('pauseBtn').disabled = false;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('verifyLog').style.display = 'block';
     TaskPoller.start(state.taskId, taskCallbacks, 500);
+}
+
+// Start Verification is shown to administrators only; the page works without it.
+function setVerifyDisabled(disabled) {
+    const button = document.getElementById('verifyBtn');
+    if (button) button.disabled = disabled;
 }
 
 async function startVerification() {
@@ -333,7 +341,7 @@ async function startVerification() {
         return;
     }
     
-    document.getElementById('verifyBtn').disabled = true;
+    setVerifyDisabled(true);
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('pauseBtn').disabled = false;
     SessionState.clear();
@@ -374,7 +382,7 @@ async function cancelVerification() {
 }
 
 function resetUI() {
-    document.getElementById('verifyBtn').disabled = false;
+    setVerifyDisabled(false);
     document.getElementById('cancelBtn').disabled = true;
     document.getElementById('pauseBtn').disabled = true;
     PauseButton.set(false);

@@ -147,7 +147,9 @@
     </div>
 
     <div class="btn-group">
+        {% if has_perm('manage_settings') %}
         <button type="button" class="btn btn-primary" id="convertBtn" data-on-click="startConversion" disabled>🔄 {{ _('Start Conversion') }}</button>
+        {% endif %}
         <button type="button" class="btn btn-warning" id="pauseBtn" data-on-click="toggleTaskPause" disabled>
             <span class="btn-icon" id="pauseIcon">⏸️</span> <span id="pauseText">{{ _('Pause') }}</span>
         </button>
@@ -289,7 +291,7 @@ function renderSkipped(skipped) {
 function renderFileList() {
     if (foundFiles.length === 0) {
         document.getElementById('fileList').innerHTML = '<div class="empty-state">' + escapeHtml(CHD_TEXT.none) + '</div>';
-        document.getElementById('convertBtn').disabled = true;
+        setConvertDisabled(true);
         return;
     }
     
@@ -316,7 +318,7 @@ function renderFileList() {
     });
     
     document.getElementById('fileList').innerHTML = html;
-    document.getElementById('convertBtn').disabled = false;
+    setConvertDisabled(false);
 }
 
 // PASS-59-618 — each row says what became of its file.
@@ -411,12 +413,18 @@ function restoreTask() {
         foundFiles = state.files;
         renderFileList();
     }
-    document.getElementById('convertBtn').disabled = true;
+    setConvertDisabled(true);
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('pauseBtn').disabled = false;
     document.getElementById('progressSection').style.display = 'block';
     document.getElementById('conversionLog').style.display = 'block';
     TaskPoller.start(state.taskId, taskCallbacks, 500);
+}
+
+// Start Conversion is shown to administrators only; the page works without it.
+function setConvertDisabled(disabled) {
+    const button = document.getElementById('convertBtn');
+    if (button) button.disabled = disabled;
 }
 
 async function startConversion() {
@@ -431,7 +439,7 @@ async function startConversion() {
         return;
     }
     
-    document.getElementById('convertBtn').disabled = true;
+    setConvertDisabled(true);
     document.getElementById('cancelBtn').disabled = false;
     document.getElementById('pauseBtn').disabled = false;
     SessionState.clear();
@@ -471,7 +479,7 @@ async function cancelConversion() {
 }
 
 function resetUI() {
-    document.getElementById('convertBtn').disabled = foundFiles.length === 0;
+    setConvertDisabled(foundFiles.length === 0);
     document.getElementById('cancelBtn').disabled = true;
     document.getElementById('pauseBtn').disabled = true;
     PauseButton.set(false);

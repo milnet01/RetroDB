@@ -323,7 +323,9 @@
         <h2 class="card-title"><span>📸</span> {{ _('Duplicate Groups') }}</h2>
         <div class="card-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-on-click="selectLargest">{{ _('Keep Largest') }}</button>
+            {% if has_perm('manage_settings') %}
             <button type="button" class="btn btn-danger btn-sm" data-on-click="deleteUnselected">{{ _('Delete Unselected') }}</button>
+            {% endif %}
         </div>
     </div>
     <div class="card-body">

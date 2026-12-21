@@ -107,3 +107,16 @@ def test_settings_save_only_for_admins(admin_test_client):
     assert 'Save Settings' not in editor
     assert 'data-on-click="resetDefaults"' not in editor
     assert 'Save Settings' in admin
+
+
+@pytest.mark.parametrize('path,marker', [
+    ('/tools/chd-converter', 'id="convertBtn"'),
+    ('/tools/chd-verify', 'id="verifyBtn"'),
+    ('/tools/duplicate-finder', 'data-on-click="deleteUnselected"'),
+    ('/tools/screenshot-dedup', 'data-on-click="deleteUnselected"'),
+])
+def test_admin_only_action_buttons_hidden_from_editors(admin_test_client, path, marker):
+    editor = _page(admin_test_client, path, EDITOR)
+    admin = _page(admin_test_client, path, None)
+    assert marker not in editor
+    assert marker in admin
