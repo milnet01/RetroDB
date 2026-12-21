@@ -84,8 +84,8 @@ Order, stopping at the first answer with at least one figure:
    the existing title scorer and alternate-title retry, then one
    `game_time_to_beats` request for the candidates' ids.
 3. **RAWG by title**, only when IGDB answered with no time or was skipped
-   for missing credentials; an IGDB failure or stop is "not answering": `scraper/scrape_rawg.py::search_games`, scored the same
-   way; `playtime` (hours, an integer) from the chosen result. A `playtime`
+   for missing credentials: `scraper/scrape_rawg.py::search_games`, scored
+   the same way; `playtime` (hours, an integer) from the chosen result. A `playtime`
    of 0 is no answer.
 
 Seconds become hours through `_seconds_to_hours` (one decimal), then
