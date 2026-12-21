@@ -117,7 +117,8 @@ def get_db():
     Two more connection openers set up the same way: services/jobs/base.py
     _get_conn() (background jobs) and scraper/base_scraper.py
     get_scraper_conn() (scrapers). All three share configure_connection();
-    they differ only in busy timeout, WAL and cache size. A change to how a
+    they differ in busy timeout, WAL and cache size, and
+    the jobs one also runs PRAGMA optimize=0x10002. A change to how a
     connection is opened goes in all three.
 
     Returns:
