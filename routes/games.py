@@ -1143,6 +1143,10 @@ def _log_game_edit(game_id, title, fields):
                 game_id, title, user.get('id') if user else None, sorted(fields))
 
 
+# The stored play-time text is short; a longer "loaded" value is not one.
+MAX_LOADED_PLAYTIME_LEN = 2000
+
+
 def _save_typed_play_times(game_id, boxes):
     """Store the play times typed into an edit window's three boxes.
 
@@ -1154,6 +1158,9 @@ def _save_typed_play_times(game_id, boxes):
     """
     if not any(key in boxes for key in ('main', 'extra', 'complete')):
         return None
+    loaded = boxes.get('loaded')
+    if loaded is not None and (not isinstance(loaded, str) or len(loaded) > MAX_LOADED_PLAYTIME_LEN):
+        return _('The play time the window opened with is not valid')
     try:
         changed, text = hand_typed_times(boxes.get('main'), boxes.get('extra'),
                                          boxes.get('complete'), boxes.get('loaded'))

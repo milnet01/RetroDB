@@ -98,7 +98,10 @@ old HowLongToBeat time.
 "Not answering" keeps its meaning: an IGDB or RAWG request that fails, or a
 `service_limits` stop, with no answer found, raises the same unavailable
 error `HLTBNotAnswering` is built from. A RAWG stop alone, after IGDB
-answered with no time, is "not answering", not "no match".
+answered with no time, is "not answering", not "no match". An IGDB failure or
+stop is "not answering" too, and RAWG is not asked, so its average never
+stands in for times IGDB may hold. RAWG is asked after IGDB only when IGDB
+answered with no time, or had no credentials.
 
 ### 4.2 Storage (migration 058)
 

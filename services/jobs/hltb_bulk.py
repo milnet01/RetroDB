@@ -21,6 +21,8 @@ import threading
 import time
 from datetime import datetime, timezone
 
+from flask_babel import gettext as _
+
 from services.hltb_service import match_platform_text, playtime_text, write_match
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
@@ -130,12 +132,12 @@ class HLTBBulkLookupJob:
         """
         with self._lock:
             if self.running:
-                return {'success': False, 'error': 'The play time lookup is already running'}
+                return {'success': False, 'error': _('The play time lookup is already running')}
             singleton_fd = acquire_job_singleton_lock('hltb_bulk')
             if singleton_fd is None:
                 return {
                     'success': False,
-                    'error': 'The play time lookup is already running on another worker process.',
+                    'error': _('The play time lookup is already running on another worker process.'),
                 }
             self.reset()
             self._singleton_fd = singleton_fd
@@ -154,7 +156,7 @@ class HLTBBulkLookupJob:
             if self.running and not self.completed:
                 self.cancelled = True
                 return {'success': True}
-            return {'success': False, 'error': 'No play time lookup is running to cancel'}
+            return {'success': False, 'error': _('No play time lookup is running to cancel')}
 
     def get_status(self):
         with self._lock:
@@ -234,7 +236,7 @@ class HLTBBulkLookupJob:
 
             write_conn = _get_conn()
             last_persist = time.time()
-            unreachable_run = 0  # games in a row HLTB did not answer for
+            unreachable_run = 0  # games in a row IGDB failed on
 
             try:
                 for i, game in enumerate(games):
@@ -279,17 +281,22 @@ class HLTBBulkLookupJob:
                                 alternate_titles=alt_titles or None,
                                 raise_unavailable=True,
                                 igdb_id=game.get('igdb_id'),
+                                platform_name=game.get('system_name'),
                             )
-                        except HLTBUnavailable:
+                        except HLTBUnavailable as unavailable:
                             # Down is not "no match": the game is not counted
-                            # as unmatched, and a run of them ends the job.
+                            # as unmatched. A run of games IGDB itself failed
+                            # on ends the job; a game only RAWG could not be
+                            # asked about is skipped and tried on the next run.
                             if sources_stopped():
                                 with self._lock:
                                     self.error_message = _UNREACHABLE_MESSAGE
                                 break
-                            unreachable_run += 1
                             with self._lock:
                                 self.failed_count += 1
+                            if not unavailable.igdb_failed:
+                                continue
+                            unreachable_run += 1
                             if unreachable_run >= _UNREACHABLE_LIMIT:
                                 with self._lock:
                                     self.error_message = _UNREACHABLE_MESSAGE

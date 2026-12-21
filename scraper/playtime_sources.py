@@ -38,7 +38,12 @@ _MAX_CANDIDATES = 10
 
 class HLTBUnavailable(Exception):
     """No source could be asked (no key, no reply, an error status, a stop),
-    which is not the same as there being no match."""
+    which is not the same as there being no match. igdb_failed tells a lookup
+    where IGDB itself failed from one where only RAWG could not be asked."""
+
+    def __init__(self, message, igdb_failed=False):
+        super().__init__(message)
+        self.igdb_failed = igdb_failed
 
 
 def title_score(search_title, result_name):
@@ -125,8 +130,10 @@ def _has_a_time(figures):
 class _Lookup:
     """One lookup_playtime call: its inputs and what each source reported."""
 
-    def __init__(self, game_title, system_folder, year, alternate_titles, igdb_id):
+    def __init__(self, game_title, system_folder, year, alternate_titles, igdb_id,
+                 platform_name=None):
         self.game_title = game_title
+        self.platform_name = platform_name
         self.system_folder = system_folder
         self.wanted_year = int(release_year(year) or 0)
         self.alternate_titles = alternate_titles
@@ -265,7 +272,7 @@ class _Lookup:
                 if not figures:
                     return None
                 own = {'id': int(self.igdb_id), 'name': self.game_title,
-                       'on_platform': True, 'platform': None, 'year': None}
+                       'on_platform': True, 'platform': self.platform_name, 'year': None}
                 found = self._describe('igdb', (own, 1.0, self.game_title), figures)
                 return found
             candidates = self._gather(lambda term: [
@@ -321,10 +328,14 @@ def sources_stopped():
 
 
 def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=None,
-                    raise_unavailable=False, igdb_id=None):
+                    raise_unavailable=False, igdb_id=None, platform_name=None):
     """
     Look up play times: IGDB (by the game's IGDB id when it has one, else by
-    title), then RAWG by title when IGDB has no time.
+    title), then RAWG by title when IGDB answered with no time or was not asked
+    for want of credentials. An IGDB failure or stop ends the lookup unanswered:
+    RAWG's average must not stand in for times IGDB may hold.
+    platform_name is the game's own platform, shown as the match platform of an
+    IGDB id match.
 
     Returns a dict (see _Lookup._describe) or None. With `raise_unavailable`, no
     answer from a source that failed, or from no source at all (no key for
@@ -333,14 +344,18 @@ def lookup_playtime(game_title, system_folder=None, year=None, alternate_titles=
     an alternate, `matched_via_alternate` is True so a person confirms it.
     """
     try:
-        lookup = _Lookup(game_title, system_folder, year, alternate_titles, igdb_id)
-        found = lookup.from_igdb() or lookup.from_rawg()
+        lookup = _Lookup(game_title, system_folder, year, alternate_titles, igdb_id,
+                         platform_name)
+        found = lookup.from_igdb()
+        if not found and not lookup.failed:
+            found = lookup.from_rawg()
         if found:
             logger.info(f"Play time: '{found['match_name']}' for '{game_title}' from "
                         f"{found['source']} (confidence={found['match_confidence']}%)")
             return found
         if raise_unavailable and (lookup.failed or len(lookup.skipped) == 2):
-            raise HLTBUnavailable(f"No play-time source answered for '{game_title}'")
+            raise HLTBUnavailable(f"No play-time source answered for '{game_title}'",
+                                  igdb_failed='igdb' in lookup.failed)
         logger.info(f"Play time: no result for '{game_title}'")
         return None
     except HLTBUnavailable:

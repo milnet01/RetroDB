@@ -181,7 +181,8 @@ def _playtime_text(found):
 
 
 # Columns write_match may keep when the new value is NULL (see keep_old).
-_KEEPABLE_COLUMNS = ('playtime_estimate', 'hltb_id', 'hltb_players')
+_KEEPABLE_COLUMNS = ('playtime_estimate', 'hltb_id', 'hltb_players', 'playtime_source',
+                     'playtime_source_id', 'playtime_reports')
 
 # Where a looked-up time came from (games.playtime_source). 'manual' is a time
 # typed in by hand (save_manual_times).
@@ -197,8 +198,10 @@ def write_match(run, game_id, *, playtime, match_name, match_platform, confidenc
     match_platform is a list or text; confidence a 0-100 percent (see
     _normalize_confidence). reviewed is True once a person confirmed the match.
     keep_old names columns (from _KEEPABLE_COLUMNS) that keep their stored value
-    when the new one is NULL; keeping playtime_estimate keeps its source columns
-    too. only_unreviewed leaves a confirmed match and a typed time alone.
+    when the new one is NULL. With no source given, keeping playtime_estimate
+    keeps the three source columns too; a given source always writes them
+    outright, so an IGDB or RAWG result never shows an older source's count.
+    only_unreviewed leaves a confirmed match and a typed time alone.
 
     source is where the time came from (LOOKUP_SOURCES). hltb_id and players are
     that source's game id and count of reports: for 'hltb' (or no source, an old
@@ -213,10 +216,12 @@ def write_match(run, game_id, *, playtime, match_name, match_platform, confidenc
         raise ValueError(f'unknown play-time source {source!r}')
 
     hltb_owned = source in (None, 'hltb')
-    keep_source = 'playtime_estimate' in keep_old
-
     def slot(column, kept):
         return f"COALESCE(?, {column})" if kept else "?"
+
+    def source_slot(column):
+        return slot(column, column in keep_old
+                    or (source is None and 'playtime_estimate' in keep_old))
 
     guard = (" AND COALESCE(hltb_match_reviewed, 0) = 0"
              " AND COALESCE(playtime_source, '') != 'manual'") if only_unreviewed else ""
@@ -229,9 +234,9 @@ def write_match(run, game_id, *, playtime, match_name, match_platform, confidenc
             hltb_match_reviewed = {1 if reviewed else 0},
             hltb_id = {slot('hltb_id', hltb_owned and 'hltb_id' in keep_old)},
             hltb_players = {slot('hltb_players', hltb_owned and 'hltb_players' in keep_old)},
-            playtime_source = {slot('playtime_source', keep_source)},
-            playtime_source_id = {slot('playtime_source_id', keep_source)},
-            playtime_reports = {slot('playtime_reports', keep_source)}
+            playtime_source = {source_slot('playtime_source')},
+            playtime_source_id = {source_slot('playtime_source_id')},
+            playtime_reports = {source_slot('playtime_reports')}
         WHERE id = ?{guard}
     """, (playtime, match_name, match_platform_text(match_platform),
           _normalize_confidence(confidence),
@@ -407,7 +412,7 @@ class HLTBLookup:
         from scraper.playtime_sources import HLTBUnavailable, lookup_playtime, release_year
 
         game = query("""
-            SELECT g.*, s.folder AS system_folder
+            SELECT g.*, s.folder AS system_folder, s.name AS system_name
             FROM games g
             JOIN systems s ON g.system_id = s.id
             WHERE g.id = ?
@@ -423,7 +428,8 @@ class HLTBLookup:
             result = lookup_playtime(title, game['system_folder'],
                                      year=release_year(game.get('release_date')),
                                      alternate_titles=alt_titles, raise_unavailable=True,
-                                     igdb_id=game.get('igdb_id'))
+                                     igdb_id=game.get('igdb_id'),
+                                     platform_name=game.get('system_name'))
         except HLTBUnavailable:
             raise HLTBNotAnswering(_('The play time sources are not answering. Try again later.')) from None
 
@@ -472,14 +478,21 @@ class HLTBLookup:
                 for t in alternate_titles if str(t).strip()][:_MAX_ALT_TITLES] \
             if isinstance(alternate_titles, list) else []
 
-        if not alts and game_id is not None:
+        # The query is the game's own title: look it up by its IGDB id, and
+        # fall back to its stored alternate titles. Typed text is searched as typed.
+        igdb_id = platform_name = None
+        if game_id is not None:
             try:
                 row = query(
-                    "SELECT title, alternate_titles FROM games WHERE id = ?",
+                    "SELECT g.title, g.alternate_titles, g.igdb_id, s.name AS system_name "
+                    "FROM games g JOIN systems s ON g.system_id = s.id WHERE g.id = ?",
                     (int(game_id),), one=True,
                 )
                 if row and (row.get('title') or '').strip().casefold() == q.casefold():
-                    alts = extract_alt_titles(row.get('alternate_titles'))
+                    igdb_id = row.get('igdb_id')
+                    platform_name = row.get('system_name')
+                    if not alts:
+                        alts = extract_alt_titles(row.get('alternate_titles'))
             except (ValueError, TypeError):
                 pass
 
@@ -490,7 +503,8 @@ class HLTBLookup:
 
         try:
             result = lookup_playtime(q, folder, year=year_str,
-                                     alternate_titles=alts or None, raise_unavailable=True)
+                                     alternate_titles=alts or None, raise_unavailable=True,
+                                     igdb_id=igdb_id, platform_name=platform_name)
         except HLTBUnavailable:
             raise HLTBNotAnswering(_('The play time sources are not answering. Try again later.')) from None
 
@@ -568,7 +582,7 @@ class HLTBPendingQueue:
 
     def _apply(self, pending_row):
         # keep_old: queue_stored_suspects queues a saved match without its
-        # HLTB ID or player count, so applying that row must not erase them.
+        # source ID or report count, so applying that row must not erase them.
         write_match(execute, pending_row['game_id'],
                     playtime=pending_row.get('playtime'),
                     match_name=pending_row.get('match_name'),
@@ -576,7 +590,9 @@ class HLTBPendingQueue:
                     confidence=pending_row.get('confidence'),
                     hltb_id=pending_row.get('hltb_id'),
                     players=pending_row.get('players'),
-                    reviewed=True, keep_old=('hltb_id', 'hltb_players'),
+                    reviewed=True,
+                    keep_old=('hltb_id', 'hltb_players', 'playtime_source_id',
+                              'playtime_reports'),
                     source=_lookup_source(pending_row.get('source')))
         _drop_listing_caches()
         execute("DELETE FROM hltb_pending_matches WHERE id = ?", (pending_row['id'],))

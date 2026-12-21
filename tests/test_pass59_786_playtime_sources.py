@@ -570,3 +570,145 @@ def test_hand_entry_save_through_the_game_page_form(page_game):
     assert row()['playtime_estimate'] == 'Main: 9 hrs | Main+Extras: 2.5 hrs'
     assert row()['playtime_source'] == 'manual'
     assert 'playtime_estimate (manual)' in row()['scrape_history']
+
+
+# --- cold-review fixes (Batch 63, lane D) -----------------------------------
+
+
+def _unavailable_stub(igdb_failed):
+    from scraper import playtime_sources
+    asked = []
+
+    def lookup(title, **kw):
+        asked.append(title)
+        raise playtime_sources.HLTBUnavailable('down', igdb_failed=igdb_failed)
+
+    return asked, lookup
+
+
+def _run_bulk(db, monkeypatch, titles, lookup):
+    from scraper import playtime_sources
+    from services.jobs import hltb_bulk
+    for title in titles:
+        _game(db, title, folder='snes', estimate=None, reviewed=0)
+    monkeypatch.setattr(playtime_sources, 'lookup_playtime', lookup)
+    job = hltb_bulk.HLTBBulkLookupJob()
+    job.only_missing = True
+    job._worker()
+    return job
+
+
+def test_bulk_a_rawg_only_failure_does_not_end_the_run(db, monkeypatch):
+    asked, lookup = _unavailable_stub(igdb_failed=False)
+    job = _run_bulk(db, monkeypatch, ['A', 'B', 'C', 'D', 'E'], lookup)
+    assert asked == ['A', 'B', 'C', 'D', 'E']
+    assert job.error_message is None and job.failed_count == 5
+
+
+def test_bulk_igdb_failures_in_a_row_end_the_run(db, monkeypatch):
+    asked, lookup = _unavailable_stub(igdb_failed=True)
+    job = _run_bulk(db, monkeypatch, ['A', 'B', 'C', 'D', 'E'], lookup)
+    assert asked == ['A', 'B', 'C']
+    assert job.error_message is not None
+
+
+def test_an_igdb_failure_does_not_go_on_to_rawg(db, monkeypatch):
+    from scraper import playtime_sources
+    _igdb(monkeypatch, fail=ConnectionError('down'))
+    rawg_calls = _rawg(monkeypatch, [_rawg_hit()])
+    assert playtime_sources.lookup_playtime('Super Metroid', 'snes', igdb_id=1103) is None
+    with pytest.raises(playtime_sources.HLTBUnavailable) as caught:
+        playtime_sources.lookup_playtime('Super Metroid', 'snes', igdb_id=1103,
+                                         raise_unavailable=True)
+    assert caught.value.igdb_failed is True
+    assert rawg_calls == []
+
+
+def test_an_igdb_stop_does_not_go_on_to_rawg(monkeypatch):
+    from scraper import playtime_sources, service_limits
+    _igdb(monkeypatch, times=SUPER_METROID_TIMES)
+    rawg_calls = _rawg(monkeypatch, [_rawg_hit()])
+    service_limits.stop(service_limits.IGDB, 3600)
+    assert playtime_sources.lookup_playtime('Super Metroid', 'snes', igdb_id=1103) is None
+    assert rawg_calls == []
+
+
+def test_the_search_route_uses_the_games_igdb_id_for_its_own_title(page_game, monkeypatch):
+    import os
+    client, csrf, gid, _set_time, _row = page_game
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute('UPDATE games SET igdb_id = 4242 WHERE id = ?', (gid,))
+    conn.commit()
+    conn.close()
+    calls = _igdb(monkeypatch, times=[{'game_id': 4242, 'hastily': 3600, 'count': 3}])
+    _rawg(monkeypatch)
+    headers = {'X-CSRF-Token': csrf}
+    for query_text in ('OutRun', '  outrun '):
+        calls.clear()
+        reply = client.post('/api/hltb/search', headers=headers, json={
+            'query': query_text, 'system_folder': 'b786_zx', 'game_id': gid})
+        assert reply.status_code == 200, reply.get_json()
+        assert calls == [('game_time_to_beats',
+                          'fields game_id,hastily,normally,completely,count; where game_id = 4242;')]
+        assert reply.get_json()['result']['match_platform'] == 'Sinclair ZX Spectrum'
+    # Typed text that is not the game's title is searched as typed.
+    calls.clear()
+    client.post('/api/hltb/search', headers=headers, json={
+        'query': 'Something else', 'system_folder': 'b786_zx', 'game_id': gid})
+    assert calls[0] == ('search', 'Something else')
+
+
+def test_an_igdb_id_match_carries_the_games_own_platform(monkeypatch):
+    from scraper import playtime_sources
+    _igdb(monkeypatch, times=SUPER_METROID_TIMES)
+    found = playtime_sources.lookup_playtime('Super Metroid', 'snes', igdb_id=1103,
+                                             platform_name='Super Nintendo')
+    assert found['match_platform'] == 'Super Nintendo'
+
+
+def test_applying_a_queued_row_keeps_the_stored_source_id_and_reports(db):
+    from services.hltb_service import pending_queue
+    game_id = _game(db, 'Kept', folder='snes', estimate='Main: 9 hrs', reviewed=0)
+    db.execute("UPDATE games SET playtime_source = 'igdb', playtime_source_id = 1103, "
+               "playtime_reports = 8 WHERE id = ?", (game_id,))
+    db.execute("INSERT INTO hltb_pending_matches (game_id, match_name, confidence, playtime, "
+               "reason, source) VALUES (?, 'Kept', 99, 'Main: 9 hrs', 'stored_title', 'igdb')",
+               (game_id,))
+    db.commit()
+    pending_queue.approve(db.execute('SELECT id FROM hltb_pending_matches').fetchone()['id'])
+    row = _game_row(db, game_id)
+    assert (row['playtime_source'], row['playtime_source_id'], row['playtime_reports']) == \
+        ('igdb', 1103, 8)
+
+
+def test_a_new_source_never_shows_the_old_count(db):
+    from services.hltb_service import write_match
+    game_id = _game(db, 'Old', folder='snes', estimate='Main: 9 hrs', reviewed=0)
+    db.execute("UPDATE games SET playtime_source = 'hltb', playtime_source_id = 5, "
+               "playtime_reports = 30, hltb_id = 5, hltb_players = 30 WHERE id = ?", (game_id,))
+    db.commit()
+    write_match(db.execute, game_id, playtime='Main: 3 hrs', match_name='Old', match_platform=None,
+                confidence=100, hltb_id=77, players=None, reviewed=False,
+                keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'), source='igdb')
+    row = _game_row(db, game_id)
+    assert (row['playtime_source'], row['playtime_source_id'], row['playtime_reports']) == \
+        ('igdb', 77, None)
+    assert row['hltb_id'] is None and row['hltb_players'] is None
+
+
+def test_a_time_that_rounds_to_zero_fills_no_box():
+    from services.hltb_service import hand_typed_times
+    from services.playtime import playtime_boxes
+    assert playtime_boxes('Main: 2 mins') == {'main': None, 'extra': None, 'complete': None}
+    assert hand_typed_times('', '', '', 'Main: 2 mins')[0] is False
+
+
+def test_the_loaded_play_time_must_be_short_text(page_game):
+    client, csrf, gid, set_time, row = page_game
+    headers = {'X-CSRF-Token': csrf}
+    set_time('Main: 9 hrs', 'igdb', 8)
+    for loaded in (['Main: 9 hrs'], 5, 'x' * 2001):
+        body = {'title': 'OutRun', 'playtime_main': '3', 'playtime_extra': '',
+                'playtime_complete': '', 'playtime_loaded': loaded}
+        assert client.post(f'/api/game/{gid}/edit', json=body, headers=headers).status_code == 400
+    assert (row()['playtime_estimate'], row()['playtime_source']) == ('Main: 9 hrs', 'igdb')

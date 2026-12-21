@@ -39,11 +39,11 @@ _BOX_LABELS = {
 def playtime_boxes(estimate):
     """The three hand-entry boxes, {'main', 'extra', 'complete'}: each the
     stored time in hours to one decimal (the boxes step by 0.1), or None. RAWG's
-    average and a time of 0 fill no box."""
+    average, a time of 0 and a time under 0.05 hours (it rounds to 0) fill no box."""
     boxes = {}
     for key, label in _BOX_LABELS.items():
         hours = _hours_in(_time_after(label), estimate)
-        boxes[key] = round(hours, 1) if hours else None
+        boxes[key] = (round(hours, 1) or None) if hours is not None else None
     return boxes
 
 
