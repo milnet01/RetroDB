@@ -11594,6 +11594,11 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
 
 - 📋 [PASS-59-786] **Play times: replace HowLongToBeat, which now blocks programs (bug, HIGH).**
   howlongtobeat.com now serves a JavaScript 'Client Challenge' page for every request, /api/search/site/init included, so scraper/hltb_lookup.py gets no token and every lookup fails. Do not bypass the challenge. Choose a replacement source (IGDB game_time_to_beats and others, research 2026-12-21) plus hand-entered times; turn the HLTB lookup off and recheck it later.
+  Decided by the user 2026-12-21: IGDB game_time_to_beats
+  (hastily/normally/completely, seconds) first; RAWG playtime (one
+  Steam-based average, hours) when IGDB has none, with RAWG's required
+  credit link wherever it shows; hand-entered times in the edit window.
+  Runs as its own batch after Batch 62, before Batch 61.
   **Layman:** Games get play times again from a service that allows it, and you can type in times yourself.
   Kind: fix.
   Source: Live check 2026-12-21.
