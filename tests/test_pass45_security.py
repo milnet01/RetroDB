@@ -608,18 +608,13 @@ class TestPass45_4XssSinks:
         # The one shared saved-panel builder (HLTBManager.updateSavedDisplay,
         # used by the edit window and the game page) must escape main_story
         # / main_extra / completionist.
-        assert 'escapeHtml(String(data.main_story' in body, (
-            "game-modals.js must escape data.main_story before innerHTML "
-            "(Pass 45.4)"
+        # timeRowsHtml draws the rows and escapes each value it is given.
+        rows = body[body.index('timeRowsHtml(data) {'):body.index('updateSavedDisplay(ctx, data) {')]
+        assert 'escapeHtml(String(value))' in rows, (
+            "game-modals.js must escape each time before innerHTML (Pass 45.4)"
         )
-        assert 'escapeHtml(String(data.main_extra' in body, (
-            "game-modals.js must escape data.main_extra before innerHTML "
-            "(Pass 45.4)"
-        )
-        assert 'escapeHtml(String(data.completionist' in body, (
-            "game-modals.js must escape data.completionist before innerHTML "
-            "(Pass 45.4)"
-        )
+        for field in ('main_story', 'main_extra', 'completionist'):
+            assert f'data.{field}' in rows
 
     def test_hltb_clear_button_no_inline_onclick(self):
         """The HLTB clear button used to embed ${ctx.clearFnName} into an

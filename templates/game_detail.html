@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
 {% from "_macros/score_bands.html" import rating_class %}
+{% from "_macros/game_page.html" import play_time_rows, play_time_source with context %}
 {% set needs_games_bundle = true %}
 {% set adaptive_layout = true %}
 
@@ -610,7 +611,7 @@
         
         <!-- Playtime Estimate -->
         <div class="bottom-section">
-            <h2 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h2>
+            <h2 class="section-title-sm">⏱️ {{ _('Play Time') }}</h2>
             <div class="hltb-section" id="hltbSection">
                 <!-- Search Input -->
                 <input type="text"
@@ -621,7 +622,7 @@
                        aria-label="{{ _('Game title to look up') }}">
 
                 <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="lookupHLTB">
-                    🔍 {{ _('Lookup HLTB') }}
+                    🔍 {{ _('Look Up Play Time') }}
                 </button>
 
                 <!-- Pending results (shown before confirmation) -->
@@ -640,6 +641,11 @@
                             <span class="hltb-label">{{ _('Completionist') }}</span>
                             <span class="hltb-value" id="hltbPendingComplete">--</span>
                         </div>
+                        <div class="hltb-time-row" id="hltbPendingAverageRow" hidden>
+                            <span class="hltb-label">{{ _('Average') }}</span>
+                            <span class="hltb-value" id="hltbPendingAverage">--</span>
+                        </div>
+                        <div class="play-time-source" id="hltbPendingSource"></div>
                     </div>
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
                         <button type="button" class="btn btn-sm btn-primary" data-on-click="confirmHLTB">✓ {{ _('Save') }}</button>
@@ -651,7 +657,7 @@
                 <div id="hltbSaved" style="{% if game.playtime_estimate %}display: block;{% else %}display: none;{% endif %}">
                     {% if game.hltb_match_name %}
                     <div class="hltb-match-header">
-                        <span class="hltb-match-title">{% if game.hltb_id %}<a href="https://howlongtobeat.com/game/{{ game.hltb_id }}" target="_blank" rel="noopener noreferrer">{{ game.hltb_match_name }}</a>{% else %}{{ game.hltb_match_name }}{% endif %}</span>
+                        <span class="hltb-match-title">{% if game.hltb_id and game.playtime_source == 'hltb' %}<a href="https://howlongtobeat.com/game/{{ game.hltb_id }}" target="_blank" rel="noopener noreferrer">{{ game.hltb_match_name }}</a>{% else %}{{ game.hltb_match_name }}{% endif %}</span>
                         {% if game.hltb_match_platform %}<span class="hltb-match-platform">{{ game.hltb_match_platform }}</span>{% endif %}
                         {% if game.hltb_match_confidence %}<span class="hltb-match-confidence">{% trans pct=[(game.hltb_match_confidence * 100) | round | int, 100] | min %}{{ pct }}% match{% endtrans %}</span>{% endif %}
                         {% if game.hltb_players %}<span class="hltb-match-platform">{{ _('Players who timed it: %(count)s', count=game.hltb_players|format_number) }}</span>{% endif %}
@@ -659,14 +665,7 @@
                     {% endif %}
                     <div class="hltb-results">
                         {% if game.playtime_estimate %}
-                        {% set playtime_parts = game.playtime_estimate.split(' | ') %}
-                        {% for part in playtime_parts %}
-                        {% set kv = part.split(': ') %}
-                        <div class="hltb-time-row">
-                            <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% else %}{{ kv[0] }}{% endif %}</span>
-                            <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
-                        </div>
-                        {% endfor %}
+                        {{ play_time_rows(game.playtime_estimate) }}
                         {% else %}
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Main Story') }}</span>
@@ -682,6 +681,7 @@
                         </div>
                         {% endif %}
                     </div>
+                    {{ play_time_source(game.playtime_source, game.playtime_reports) }}
                     <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                         <button type="button" class="btn btn-sm btn-danger" data-on-click="clearHLTB">✕ {{ _('Clear') }}</button>
                     </div>
@@ -4604,6 +4604,29 @@ function showPendingHltb() {
     document.getElementById('hltbPendingMain').textContent = pendingHltbData.main_story;
     document.getElementById('hltbPendingExtra').textContent = pendingHltbData.main_extra;
     document.getElementById('hltbPendingComplete').textContent = pendingHltbData.completionist;
+
+    // RAWG gives one average instead of the three times.
+    document.getElementById('hltbPendingAverage').textContent = pendingHltbData.average || '--';
+    document.getElementById('hltbPendingAverageRow').hidden = !pendingHltbData.average;
+    for (const id of ['hltbPendingMain', 'hltbPendingExtra', 'hltbPendingComplete']) {
+        document.getElementById(id).parentElement.hidden = !!pendingHltbData.average;
+    }
+    document.getElementById('hltbPendingSource').innerHTML = playTimeSourceHtml(pendingHltbData.source, pendingHltbData.reports);
+}
+
+// The edit window's three boxes follow a time saved or cleared from this section.
+async function syncPlayTimeBoxes() {
+    try {
+        const reply = await fetch('/api/game/{{ game.id }}/detail');
+        const game = (await reply.json()).game || {};
+        const boxes = game.playtime_boxes || {};
+        for (const [id, key] of [['edit_playtime_main', 'main'], ['edit_playtime_extra', 'extra'], ['edit_playtime_complete', 'complete']]) {
+            document.getElementById(id).value = boxes[key] ? String(boxes[key]) : '';
+        }
+        document.getElementById('edit_playtime_loaded').value = game.playtime_estimate || '';
+    } catch (error) {
+        // The boxes keep what they showed; the next save then writes only a box typed in.
+    }
 }
 
 async function lookupHLTB() {
@@ -4658,7 +4681,7 @@ async function lookupHLTB() {
 
             if (pendingHltbData.matched_via_alternate && pendingHltbData.search_term_used) {
                 showNotification(
-                    t({{ _('Matched via alternate title "{term}" — HLTB shows it as "{name}". Confirm before saving.')|tojson }}, {term: pendingHltbData.search_term_used, name: pendingHltbData.match_name}),
+                    t({{ _('Matched via alternate title "{term}" — the source lists it as "{name}". Confirm before saving.')|tojson }}, {term: pendingHltbData.search_term_used, name: pendingHltbData.match_name}),
                     'warning',
                     9000
                 );
@@ -4666,13 +4689,13 @@ async function lookupHLTB() {
                 showNotification({{ _('Match found - please confirm to save')|tojson }}, 'info');
             }
         } else {
-            showNotification(data.error || {{ _('No HLTB data found')|tojson }}, 'warning');
+            showNotification(data.error || {{ _('No play time found')|tojson }}, 'warning');
         }
     } catch (error) {
-        showNotification({{ _('Error looking up HLTB')|tojson }}, 'error');
+        showNotification({{ _('Error looking up play time')|tojson }}, 'error');
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '🔍 Lookup HLTB';
+        btn.innerHTML = '🔍 ' + {{ _('Look Up Play Time')|tojson }};
     }
 }
 
@@ -4694,7 +4717,10 @@ async function confirmHLTB() {
                 confidence: pendingHltbData.confidence,
                 // The save writes both; left out, they were wiped (PASS-59-283).
                 hltb_id: pendingHltbData.hltb_id,
-                players: pendingHltbData.players
+                players: pendingHltbData.players,
+                source: pendingHltbData.source,
+                source_id: pendingHltbData.source_id,
+                reports: pendingHltbData.reports
             })
         });
 
@@ -4708,13 +4734,14 @@ async function confirmHLTB() {
             document.getElementById('hltbPending').style.display = 'none';
             savedSection.style.display = 'block';
 
-            showNotification({{ _('HLTB data saved')|tojson }}, 'success');
+            showNotification({{ _('Play time saved')|tojson }}, 'success');
             pendingHltbData = null;
+            syncPlayTimeBoxes();
         } else {
-            showNotification(data.error || {{ _('Failed to save HLTB data')|tojson }}, 'error');
+            showNotification(data.error || {{ _('Failed to save play time')|tojson }}, 'error');
         }
     } catch (error) {
-        showNotification({{ _('Error saving HLTB data')|tojson }}, 'error');
+        showNotification({{ _('Error saving play time')|tojson }}, 'error');
     }
     // A failed save keeps the match, so Save can be pressed again.
 }
@@ -4730,11 +4757,11 @@ function cancelHLTB() {
     if (hasData) {
         savedSection.style.display = 'block';
     }
-    showNotification({{ _('HLTB lookup cancelled')|tojson }}, 'info');
+    showNotification({{ _('Play time lookup cancelled')|tojson }}, 'info');
 }
 
 async function clearHLTB() {
-    showConfirm('🗑️ ' + {{ _('Clear HLTB Data')|tojson }}, {{ _('Clear HLTB data for this game?')|tojson }}, async () => {
+    showConfirm('🗑️ ' + {{ _('Clear Play Time')|tojson }}, {{ _('Clear the play time for this game?')|tojson }}, async () => {
         try {
             const response = await fetch('/api/hltb-clear/{{ game.id }}', { method: 'POST' });
             const data = await response.json();
@@ -4744,12 +4771,13 @@ async function clearHLTB() {
                 const saved = document.getElementById('hltbSaved');
                 saved.style.display = 'none';
                 saved.innerHTML = '';
-                showNotification({{ _('HLTB data cleared')|tojson }}, 'success');
+                showNotification({{ _('Play time cleared')|tojson }}, 'success');
+                syncPlayTimeBoxes();
             } else {
-                showNotification(data.error || {{ _('Failed to clear HLTB data')|tojson }}, 'error');
+                showNotification(data.error || {{ _('Failed to clear play time')|tojson }}, 'error');
             }
         } catch (error) {
-            showNotification({{ _('Error clearing HLTB data')|tojson }}, 'error');
+            showNotification({{ _('Error clearing play time')|tojson }}, 'error');
         }
     });
 }

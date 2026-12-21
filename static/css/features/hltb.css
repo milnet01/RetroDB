@@ -82,6 +82,49 @@
     margin-top: var(--spacing-md);
 }
 
+/* The line saying where a play time came from (IGDB, RAWG, typed by hand) */
+.play-time-source {
+    margin-top: var(--spacing-xs);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.play-time-source a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+}
+
+/* The three hand-entry boxes of the edit windows */
+.play-time-box-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-xs) var(--spacing-sm);
+    align-items: end;
+}
+
+.play-time-box-row label {
+    grid-row: 1;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.play-time-box-row input {
+    grid-row: 2;
+    min-width: 0;
+}
+
+.play-time-box-row label:nth-of-type(1),
+.play-time-box-row input:nth-of-type(1) { grid-column: 1; }
+.play-time-box-row label:nth-of-type(2),
+.play-time-box-row input:nth-of-type(2) { grid-column: 2; }
+.play-time-box-row label:nth-of-type(3),
+.play-time-box-row input:nth-of-type(3) { grid-column: 3; }
+
+@media (max-width: 600px) {
+    .play-time-box-row { grid-template-columns: 1fr; }
+    .play-time-box-row label, .play-time-box-row input { grid-row: auto; grid-column: 1 !important; }
+}
+
 /* -----------------------------------------------------------------------------
    Match Info Header
    ----------------------------------------------------------------------------- */

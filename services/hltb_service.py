@@ -256,6 +256,23 @@ def _typed_hours(value):
     return hours
 
 
+def hand_typed_times(main, extra, complete, loaded_text):
+    """(changed, text) for the three typed boxes of an edit window.
+
+    text is the stored play-time text those boxes give, or None for all three
+    empty. changed is False when the boxes hold what the window showed when it
+    opened (loaded_text, the time stored then), so a save that touched no box
+    writes nothing, even when the time was replaced meanwhile or is a RAWG
+    average the boxes cannot show. Raises HLTBError(400) for a bad box.
+    """
+    from services.playtime import playtime_boxes
+    hours = [_typed_hours(v) for v in (main, extra, complete)]
+    shown = playtime_boxes(loaded_text)
+    unchanged = all((round(typed, 2) if typed else None) == shown[key]
+                    for typed, key in zip(hours, ('main', 'extra', 'complete')))
+    return (not unchanged), playtime_text(*hours)
+
+
 def save_manual_times(game_id, main, extra, complete):
     """Store hand-typed play times; the server half of the edit windows' boxes.
 
@@ -408,10 +425,10 @@ class HLTBLookup:
                                      alternate_titles=alt_titles, raise_unavailable=True,
                                      igdb_id=game.get('igdb_id'))
         except HLTBUnavailable:
-            raise HLTBNotAnswering(_('HowLongToBeat is not answering. Try again later.')) from None
+            raise HLTBNotAnswering(_('The play time sources are not answering. Try again later.')) from None
 
         if not result:
-            raise NoHLTBMatch(_('No HLTB match found for "%(title)s"') % {'title': title})
+            raise NoHLTBMatch(_('No play time found for "%(title)s"') % {'title': title})
 
         reply = _lookup_reply(result)
         playtime_str = reply['playtime']
@@ -475,10 +492,10 @@ class HLTBLookup:
             result = lookup_playtime(q, folder, year=year_str,
                                      alternate_titles=alts or None, raise_unavailable=True)
         except HLTBUnavailable:
-            raise HLTBNotAnswering(_('HowLongToBeat is not answering. Try again later.')) from None
+            raise HLTBNotAnswering(_('The play time sources are not answering. Try again later.')) from None
 
         if not result:
-            raise NoHLTBMatch(_('No HLTB match found for "%(query)s"') % {'query': q})
+            raise NoHLTBMatch(_('No play time found for "%(query)s"') % {'query': q})
 
         return {
             **_search_reply(result),

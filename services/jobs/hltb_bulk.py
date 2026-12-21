@@ -36,9 +36,9 @@ def N_(message):
     return message
 
 
-# HowLongToBeat not answering for this many games in a row ends the run.
+# The play time sources not answering for this many games in a row ends the run.
 _UNREACHABLE_LIMIT = 3
-_UNREACHABLE_MESSAGE = N_('HowLongToBeat is not answering, so the lookup was stopped. '
+_UNREACHABLE_MESSAGE = N_('The play time sources are not answering, so the lookup was stopped. '
                           'Try again later.')
 
 # classify_match's verdict -> hltb_pending_matches.reason
@@ -130,12 +130,12 @@ class HLTBBulkLookupJob:
         """
         with self._lock:
             if self.running:
-                return {'success': False, 'error': 'HLTB bulk lookup already running'}
+                return {'success': False, 'error': 'The play time lookup is already running'}
             singleton_fd = acquire_job_singleton_lock('hltb_bulk')
             if singleton_fd is None:
                 return {
                     'success': False,
-                    'error': 'HLTB bulk lookup is already running on another worker process.',
+                    'error': 'The play time lookup is already running on another worker process.',
                 }
             self.reset()
             self._singleton_fd = singleton_fd
@@ -154,7 +154,7 @@ class HLTBBulkLookupJob:
             if self.running and not self.completed:
                 self.cancelled = True
                 return {'success': True}
-            return {'success': False, 'error': 'No running HLTB bulk lookup to cancel'}
+            return {'success': False, 'error': 'No play time lookup is running to cancel'}
 
     def get_status(self):
         with self._lock:

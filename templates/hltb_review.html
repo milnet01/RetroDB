@@ -3,14 +3,14 @@
 {% set needs_games_bundle = true %}
 {% from "_macros/nav_tabs.html" import rom_tool_tabs %}
 
-{% block title %}HLTB Review - RetroDB{% endblock %}
+{% block title %}Play Time Review - RetroDB{% endblock %}
 
 {% block content %}
 <div class="page-box data-page">
 <div class="page-header">
     <div>
-        <h1 class="page-title">{{ _('HLTB Pending Matches') }}</h1>
-        <p class="page-subtitle">{{ _('Review and approve bulk HowLongToBeat lookup matches that need a human glance.') }}</p>
+        <h1 class="page-title">{{ _('Play Time Review') }}</h1>
+        <p class="page-subtitle">{{ _('Review and approve bulk play time lookup matches that need a human glance.') }}</p>
     </div>
     <div class="page-actions">
         <button type="button" class="btn btn-success" id="approveAllBtn" data-on-click="hltbApproveAll">
@@ -42,8 +42,8 @@
 
 <div class="empty-state" id="hltbReviewEmpty" style="display: none;">
     <div class="empty-state-icon">&check;</div>
-    <div class="empty-state-title">{{ _('No pending HLTB matches') }}</div>
-    <div class="empty-state-text">{{ _('Run a bulk HLTB lookup from the ROM Tools Hub to queue matches for review here.') }}</div>
+    <div class="empty-state-title">{{ _('No pending play time matches') }}</div>
+    <div class="empty-state-text">{{ _('Run the bulk play time lookup from the ROM Tools Hub to queue matches for review here.') }}</div>
 </div>
 
 <style>
@@ -201,16 +201,16 @@ const REVIEW_TEXT = {
     reject_stored: {{ _('This will clear the play time from {count} games that already have one. A bulk lookup can fetch the times again.')|tojson }},
     reject_others: {{ _('The other {count} queued matches are dropped, and those games keep what they have.')|tojson }},
     other_matches: {{ _('Other matches')|tojson }},
-    searching: {{ _('Searching HowLongToBeat...')|tojson }},
-    newer_match: {{ _('HowLongToBeat now finds another game for this one. Pick the right one:')|tojson }},
-    no_other_match: {{ _('HowLongToBeat has no other game with this name.')|tojson }},
-    lookup_failed: {{ _('Error looking up HLTB')|tojson }},
+    searching: {{ _('Searching for play times...')|tojson }},
+    newer_match: {{ _('The lookup now finds another game for this one. Pick the right one:')|tojson }},
+    no_other_match: {{ _('No other game with this name was found.')|tojson }},
+    lookup_failed: {{ _('Error looking up play time')|tojson }},
     load_failed: {{ _('Failed to load')|tojson }},
     load_pending_failed: {{ _('Failed to load pending matches')|tojson }},
     summary_pending: {{ _('{count} pending')|tojson }},
     summary_alt: {{ _('{count} alt-title matches')|tojson }},
     summary_low: {{ _('{count} low-confidence')|tojson }},
-    alt_chip_title: {{ _("HLTB didn't find '{title}' but matched via alternate title")|tojson }},
+    alt_chip_title: {{ _("'{title}' was not found, but it matched via an alternate title")|tojson }},
     alt_chip: {{ _('via “{term}”')|tojson }},
     no_playtime: {{ _('No playtime data')|tojson }},
     match_word: {{ _('match')|tojson }},
@@ -276,6 +276,12 @@ function hltbRenderPending() {
             ? `<span class="meta-chip">${escapeHtml(item.match_platform)}</span>`
             : '';
         const playtime = item.playtime || REVIEW_TEXT.no_playtime;
+        // Where the time came from; RAWG's chip is the credit link its terms ask for.
+        const sourceText = playTimeSourceText(item.source, item.players);
+        const sourceChip = !sourceText ? ''
+            : item.source === 'rawg'
+                ? `<a class="meta-chip" href="https://rawg.io/" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceText)}</a>`
+                : `<span class="meta-chip">${escapeHtml(sourceText)}</span>`;
         const reasonChip = REVIEW_CHIP_REASONS.includes(item.reason)
             ? `<span class="meta-chip alt">${escapeHtml(REVIEW_TEXT[item.reason])}</span>`
             : '';
@@ -294,6 +300,7 @@ function hltbRenderPending() {
                         <span class="meta-chip ${confClass}">${conf}% ${escapeHtml(REVIEW_TEXT.match_word)}</span>
                         ${altChip}
                         <span class="meta-chip">${escapeHtml(playtime)}</span>
+                        ${sourceChip}
                     </div>
                 </div>
                 <div class="hltb-review-actions">
@@ -400,7 +407,7 @@ function hltbApproveAll() {
     if (!visible.length) return;
     showConfirm(
         {{ _('Approve all visible matches?')|tojson }},
-        t({{ _('HLTB pending matches to apply to your games: {count}. Cannot be undone without a manual Clear on each game.')|tojson }}, {count: visible.length}),
+        t({{ _('Play time matches to apply to your games: {count}. Cannot be undone without a manual Clear on each game.')|tojson }}, {count: visible.length}),
         async () => {
             try {
                 const resp = await fetch('/api/hltb/pending/approve-all', {
@@ -432,7 +439,7 @@ function hltbRejectAll() {
             ? [REVIEW_TEXT.reject_stored.replace('{count}', stored),
                visible.length > stored ? REVIEW_TEXT.reject_others.replace('{count}', visible.length - stored) : '',
               ].join(' ').trim()
-            : t({{ _('Queued HLTB matches to drop: {count}. Nothing is written to your games; they keep what they have.')|tojson }}, {count: visible.length}),
+            : t({{ _('Queued play time matches to drop: {count}. Nothing is written to your games; they keep what they have.')|tojson }}, {count: visible.length}),
         async () => {
             try {
                 const resp = await fetch('/api/hltb/pending/reject-all', {

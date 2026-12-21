@@ -1038,9 +1038,10 @@ def psn_trophy_detail(npwr_id):
     # Get HLTB data from linked game (shared data source)
     hltb_data = None
     if game and game.get('playtime_estimate'):
-        # Parse playtime_estimate string: "Main: Xh | Main+Extras: Yh | 100%: Zh"
+        # Parse playtime_estimate string: "Main: Xh | Main+Extras: Yh | 100%: Zh",
+        # or RAWG's "Average: Xh"
         playtime_str = game['playtime_estimate']
-        times = {'main_story': '--', 'main_extra': '--', 'completionist': '--'}
+        times = {'main_story': '--', 'main_extra': '--', 'completionist': '--', 'average': None}
         for part in playtime_str.split(' | '):
             if part.startswith('Main:'):
                 times['main_story'] = part.replace('Main:', '').strip()
@@ -1048,6 +1049,8 @@ def psn_trophy_detail(npwr_id):
                 times['main_extra'] = part.replace('Main+Extras:', '').strip()
             elif part.startswith('100%:'):
                 times['completionist'] = part.replace('100%:', '').strip()
+            elif part.startswith('Average:'):
+                times['average'] = part.replace('Average:', '').strip()
 
         hltb_data = {
             'title': game.get('hltb_match_name'),
@@ -1055,7 +1058,10 @@ def psn_trophy_detail(npwr_id):
             'confidence': game.get('hltb_match_confidence'),
             'main_story': times['main_story'],
             'main_extra': times['main_extra'],
-            'completionist': times['completionist']
+            'completionist': times['completionist'],
+            'average': times['average'],
+            'source': game.get('playtime_source'),
+            'reports': game.get('playtime_reports'),
         }
 
     return render_template('psn_trophy_detail.html',

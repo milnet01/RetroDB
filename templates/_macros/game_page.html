@@ -37,6 +37,32 @@
 {% endif %}
 {% endmacro %}
 
+{# A saved play time's rows, one per stored time. 'Average' is RAWG's one figure. #}
+{% macro play_time_rows(estimate) %}
+{% for part in estimate.split(' | ') %}
+{% set kv = part.split(': ') %}
+<div class="hltb-time-row">
+    <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% elif kv[0] == 'Average' %}{{ _('Average') }}{% else %}{{ kv[0] }}{% endif %}</span>
+    <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
+</div>
+{% endfor %}
+{% endmacro %}
+
+{# Where a saved play time came from (games.playtime_source). RAWG's line is the
+   credit link RAWG's terms ask for; the same words are built in JS by
+   playTimeSourceHtml (static/js/utils.js). #}
+{% macro play_time_source(source, reports) %}
+{% if source == 'igdb' %}
+<div class="play-time-source">{% if reports %}{{ _('Times from IGDB (%(count)s reports)', count=reports|format_number) }}{% else %}{{ _('Times from IGDB') }}{% endif %}</div>
+{% elif source == 'rawg' %}
+<div class="play-time-source"><a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">{{ _('Average play time from RAWG') }}</a></div>
+{% elif source == 'manual' %}
+<div class="play-time-source">{{ _('Typed in by hand') }}</div>
+{% elif source == 'hltb' %}
+<div class="play-time-source">{{ _('From HowLongToBeat') }}</div>
+{% endif %}
+{% endmacro %}
+
 {# The search box and Lookup button (editors only; the caller checks). #}
 {% macro hltb_search(prefix, query) %}
 <input type="text"
@@ -46,7 +72,7 @@
        placeholder="{{ _('Search game title...') }}">
 
 <button type="button" class="btn-hltb" id="hltbLookupBtn" data-on-click="{{ prefix }}LookupHLTB">
-    🔍 {{ _('Lookup HLTB') }}
+    🔍 {{ _('Look Up Play Time') }}
 </button>
 {% endmacro %}
 
@@ -67,7 +93,12 @@
             <span class="hltb-label">{{ _('Completionist') }}</span>
             <span class="hltb-value" id="hltbPendingComplete">--</span>
         </div>
+        <div class="hltb-time-row" id="hltbPendingAverageRow" hidden>
+            <span class="hltb-label">{{ _('Average') }}</span>
+            <span class="hltb-value" id="hltbPendingAverage">--</span>
+        </div>
     </div>
+    <div class="play-time-source" id="hltbPendingSource"></div>
     <div class="hltb-actions" style="margin-top: var(--spacing-sm); display: flex; gap: var(--spacing-xs);">
         <button type="button" class="btn btn-sm btn-primary" data-on-click="{{ prefix }}ConfirmHLTB">✓ {{ _('Save') }}</button>
         <button type="button" class="btn btn-sm btn-secondary" data-on-click="{{ prefix }}CancelHLTB">✕ {{ _('Cancel') }}</button>
@@ -82,11 +113,11 @@
 </div>
 {% endmacro %}
 
-{# The whole "How Long to Beat" box of a game page whose playtime is stored
+{# The whole "Play Time" box of a game page whose playtime is stored
    on the game itself (RetroAchievements, Steam, Xbox). #}
 {% macro hltb_panel(prefix, game) %}
 <div class="bottom-section">
-    <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
+    <h3 class="section-title-sm">⏱️ {{ _('Play Time') }}</h3>
     <div class="hltb-section" id="hltbSection">
         {% if has_permission('edit') %}
         {{ hltb_search(prefix, game.title) }}
@@ -104,15 +135,10 @@
             {% endif %}
             <div class="hltb-results">
                 {% if game.playtime_estimate %}
-                {% for part in game.playtime_estimate.split(' | ') %}
-                {% set kv = part.split(': ') %}
-                <div class="hltb-time-row">
-                    <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% else %}{{ kv[0] }}{% endif %}</span>
-                    <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
-                </div>
-                {% endfor %}
+                {{ play_time_rows(game.playtime_estimate) }}
                 {% endif %}
             </div>
+            {{ play_time_source(game.playtime_source, game.playtime_reports) }}
             {% if has_permission('edit') %}
             {{ hltb_clear(prefix) }}
             {% endif %}

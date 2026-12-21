@@ -51,6 +51,8 @@ from services.game_metadata_service import (
     import_source_for_rom_path,
 )
 from services.game_query import load_game
+from services.hltb_service import HLTBError, hand_typed_times, save_manual_times
+from services.playtime import playtime_boxes
 from services import apply_progress, game_status, rpcs3_compat, upscale_queue
 
 # The completion-status whitelist, shared by the single-edit endpoint
@@ -672,6 +674,13 @@ def game_detail(game_id):
                     if upscale_after_save:
                         upscale_queue.enqueue(game_id)
 
+                    bad_time = _save_typed_play_times(game_id, {
+                        key: request.form[f'edit_playtime_{key}']
+                        for key in ('main', 'extra', 'complete', 'loaded')
+                        if f'edit_playtime_{key}' in request.form})
+                    if bad_time:
+                        flash(bad_time, 'error')
+
                     # The form sends every field; log the ones it changed.
                     _log_game_edit(game_id, game['title'],
                                    [k for k, v in _normalized.items()
@@ -876,6 +885,7 @@ def game_detail(game_id):
 
         return render_template('game_detail.html',
                              game=game,
+                             playtime_boxes=playtime_boxes(game['playtime_estimate']),
                              system=system,
                              search_results=search_results,
                              message=message,
@@ -1039,6 +1049,10 @@ def api_game_detail(game_id):
             'rom_path': None if import_source_for_rom_path(game['rom_path']) else game['rom_path'],
             'scraped': game['scraped'],
             'playtime_estimate': game['playtime_estimate'],
+            'playtime_boxes': playtime_boxes(game['playtime_estimate']),
+            'playtime_source': game['playtime_source'],
+            'playtime_source_id': game['playtime_source_id'],
+            'playtime_reports': game['playtime_reports'],
             'hltb_match_name': game['hltb_match_name'],
             'hltb_match_platform': game['hltb_match_platform'],
             'hltb_match_confidence': game['hltb_match_confidence']
@@ -1129,6 +1143,28 @@ def _log_game_edit(game_id, title, fields):
                 game_id, title, user.get('id') if user else None, sorted(fields))
 
 
+def _save_typed_play_times(game_id, boxes):
+    """Store the play times typed into an edit window's three boxes.
+
+    boxes holds main, extra, complete (the box texts) and loaded (the stored
+    time as the window first showed it), or none of them: an older window sends
+    no boxes and play time is left alone. A save that touched no box writes
+    nothing. A changed one is stored by hand and credited to the person
+    (_note_hand_edits). Returns None, or the text of a rejected box.
+    """
+    if not any(key in boxes for key in ('main', 'extra', 'complete')):
+        return None
+    try:
+        changed, text = hand_typed_times(boxes.get('main'), boxes.get('extra'),
+                                         boxes.get('complete'), boxes.get('loaded'))
+        if changed:
+            _note_hand_edits(game_id, {'playtime_estimate': text})
+            save_manual_times(game_id, boxes.get('main'), boxes.get('extra'), boxes.get('complete'))
+    except HLTBError as problem:
+        return problem.message
+    return None
+
+
 def _note_hand_edits(game_id, new_values, conn=None):
     """Credit a person for the marked fields this edit changes, so a corrected
     AI rating stops showing as a guess (PASS-59-211). Pass `conn` to write
@@ -1190,8 +1226,16 @@ def api_game_edit(game_id):
                                       normalized.get('title'),
                                       None if keep is None else bool(keep)))
 
-    if not updates:
+    times = {key: data[f'playtime_{key}']
+             for key in ('main', 'extra', 'complete', 'loaded') if f'playtime_{key}' in data}
+    if not updates and not times:
         return error(_('No fields to update'), 400)
+
+    bad_time = _save_typed_play_times(game_id, times)
+    if bad_time:
+        return error(bad_time, 400)
+    if not updates:
+        return success()
 
     _log_game_edit(game_id, game['title'], [u.split(' = ')[0] for u in updates])
 

@@ -143,6 +143,22 @@
                             <label for="edit_players">{{ _('Players') }}</label>
                             <input type="number" name="edit_players" id="edit_players" value="{{ game.players or '' }}" min="1" />
                         </div>
+                        <div class="edit-field play-time-boxes" role="group" aria-labelledby="editPlaytimeLabel">
+                            <div class="form-label" id="editPlaytimeLabel">{{ _('Type the times in yourself (hours)') }}</div>
+                            <div class="play-time-box-row">
+                                <label for="edit_playtime_main">{{ _('Main Story') }}</label>
+                                <input type="number" name="edit_playtime_main" id="edit_playtime_main" min="0" max="10000" step="0.1"
+                                       value="{% if playtime_boxes.main %}{{ '%g' % playtime_boxes.main }}{% endif %}" />
+                                <label for="edit_playtime_extra">{{ _('Main + Extras') }}</label>
+                                <input type="number" name="edit_playtime_extra" id="edit_playtime_extra" min="0" max="10000" step="0.1"
+                                       value="{% if playtime_boxes.extra %}{{ '%g' % playtime_boxes.extra }}{% endif %}" />
+                                <label for="edit_playtime_complete">{{ _('Completionist') }}</label>
+                                <input type="number" name="edit_playtime_complete" id="edit_playtime_complete" min="0" max="10000" step="0.1"
+                                       value="{% if playtime_boxes.complete %}{{ '%g' % playtime_boxes.complete }}{% endif %}" />
+                            </div>
+                            <input type="hidden" name="edit_playtime_loaded" id="edit_playtime_loaded" value="{{ game.playtime_estimate or '' }}" />
+                            <span class="field-tip">{{ _('Saving a changed time replaces the looked-up one. Empty all three boxes to clear it.') }}</span>
+                        </div>
                         <div class="edit-field">
                             <label for="edit_campaign_toggle">{{ _('Campaign Mode') }}</label>
                             <div class="toggle-field">

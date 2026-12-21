@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
-{% from "_macros/game_page.html" import key_details, hltb_search, hltb_pending, hltb_clear with context %}
+{% from "_macros/game_page.html" import key_details, hltb_search, hltb_pending, hltb_clear, play_time_source with context %}
 {% set needs_games_bundle = true %}
 {# Link, unlink and HLTB need the edit permission (PASS-59-286) #}
 {% set _can_edit = has_permission('edit') %}
@@ -152,14 +152,14 @@
         </div>
     </section>
 
-    <!-- Bottom Row: How Long to Beat + More Details -->
+    <!-- Bottom Row: Play Time + More Details -->
     <div class="bottom-row">
         <!-- Playtime Estimate -->
         <div class="bottom-section">
-            <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
+            <h3 class="section-title-sm">⏱️ {{ _('Play Time') }}</h3>
             <div class="hltb-section" id="hltbSection">
                 {% if game %}
-                <!-- Linked game exists - HLTB is synced with RetroDB game -->
+                <!-- Linked game exists - play time is synced with RetroDB game -->
                 {% if _can_edit %}
                 {{ hltb_search('psn', psn_game.title) }}
                 {{ hltb_pending('psn') }}
@@ -179,6 +179,12 @@
                     </div>
                     {% endif %}
                     <div class="hltb-results">
+                        {% if hltb_data and hltb_data.average %}
+                        <div class="hltb-time-row">
+                            <span class="hltb-label">{{ _('Average') }}</span>
+                            <span class="hltb-value">{{ hltb_data.average }}</span>
+                        </div>
+                        {% else %}
                         <div class="hltb-time-row">
                             <span class="hltb-label">{{ _('Main Story') }}</span>
                             <span class="hltb-value" id="hltbMain">{{ hltb_data.main_story if hltb_data else '--' }}</span>
@@ -191,7 +197,9 @@
                             <span class="hltb-label">{{ _('Completionist') }}</span>
                             <span class="hltb-value" id="hltbComplete">{{ hltb_data.completionist if hltb_data else '--' }}</span>
                         </div>
+                        {% endif %}
                     </div>
+                    {% if hltb_data %}{{ play_time_source(hltb_data.source, hltb_data.reports) }}{% endif %}
                     {% if _can_edit %}
                     {{ hltb_clear('psn') }}
                     {% endif %}
@@ -204,8 +212,8 @@
                 <!-- No linked game - show message -->
                 <div style="padding: var(--spacing-md); text-align: center; color: var(--text-muted);">
                     <div style="font-size: 1.5rem; margin-bottom: var(--spacing-sm);">🔗</div>
-                    <div style="font-size: 0.85rem;">{{ _('Link this PSN game to a RetroDB game to add HLTB data.') }}</div>
-                    <div style="font-size: 0.75rem; margin-top: var(--spacing-xs);">{{ _('HLTB data is shared with the linked game.') }}</div>
+                    <div style="font-size: 0.85rem;">{{ _('Link this PSN game to a RetroDB game to add a play time.') }}</div>
+                    <div style="font-size: 0.75rem; margin-top: var(--spacing-xs);">{{ _('The play time is shared with the linked game.') }}</div>
                 </div>
                 {% endif %}
             </div>

@@ -17,7 +17,7 @@
             </div>
 
             <div class="gem-body">
-                <!-- TAB: Quick (Completion + HLTB) -->
+                <!-- TAB: Quick (Completion + play time) -->
                 <div class="gem-tab-content active" id="gemTabQuick" role="tabpanel" aria-label="{{ _('Quick edit') }}">
                     <div class="gem-section">
                         <label class="gem-label" for="gemCompletionStatus">{{ _('Completion Status') }}</label>
@@ -31,21 +31,21 @@
                     </div>
 
                     <div class="gem-section">
-                        <label class="gem-label" for="gemHltbSearchQuery">{{ _('HowLongToBeat') }}</label>
+                        <label class="gem-label" for="gemHltbSearchQuery">{{ _('Play Time') }}</label>
                         <input type="text"
                                id="gemHltbSearchQuery"
                                class="gem-input hltb-search-input"
                                placeholder="{{ _('Search game title...') }}"
                                style="margin-bottom: var(--spacing-sm);">
                         <button type="button" class="btn-hltb" id="gemHltbLookupBtn" data-on-click="lookupHltbFromModal">
-                            🔍 {{ _('Lookup HLTB') }}
+                            🔍 {{ _('Look Up Play Time') }}
                         </button>
 
                         <!-- Pending results (shown before confirmation) -->
                         <div id="gemHltbPending" style="display: none; margin-top: var(--spacing-md); padding: var(--spacing-md); background: rgba(0,0,0,0.2); border-radius: var(--radius-md);">
                             <div class="hltb-loading" id="gemHltbSearching" style="display: none;">
                                 <div class="loading-spinner-small"></div>
-                                <span>{{ _('Searching HowLongToBeat...') }}</span>
+                                <span>{{ _('Searching for play times...') }}</span>
                             </div>
                             <div id="gemHltbResult">
                                 <div class="hltb-match-header" id="gemHltbMatchHeader">
@@ -65,12 +65,32 @@
                                     <span class="hltb-label">{{ _('Completionist') }}</span>
                                     <span class="hltb-value" id="gemHltbComplete">-</span>
                                 </div>
+                                <div class="hltb-time-row" id="gemHltbAverageRow" hidden>
+                                    <span class="hltb-label">{{ _('Average') }}</span>
+                                    <span class="hltb-value" id="gemHltbAverage">-</span>
+                                </div>
+                                <div class="play-time-source" id="gemHltbSource"></div>
                                 <div class="hltb-actions" style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-xs);">
                                     <button type="button" class="btn btn-primary btn-sm" data-on-click="saveHltbFromModal">✓ {{ _('Save') }}</button>
                                     <button type="button" class="btn btn-secondary btn-sm" data-on-click="cancelHltbFromModal">✕ {{ _('Cancel') }}</button>
                                 </div>
                             </div>
                             <div class="hltb-empty" id="gemHltbError" style="display: none; color: var(--neon-red);"></div>
+                        </div>
+
+                        <!-- Hand-typed times -->
+                        <div class="play-time-boxes" role="group" aria-labelledby="gemPlaytimeLabel">
+                            <div class="gem-label" id="gemPlaytimeLabel">{{ _('Type the times in yourself (hours)') }}</div>
+                            <div class="play-time-box-row">
+                                <label for="gemPlaytimeMain">{{ _('Main Story') }}</label>
+                                <input type="number" id="gemPlaytimeMain" class="gem-input" min="0" max="10000" step="0.1">
+                                <label for="gemPlaytimeExtra">{{ _('Main + Extras') }}</label>
+                                <input type="number" id="gemPlaytimeExtra" class="gem-input" min="0" max="10000" step="0.1">
+                                <label for="gemPlaytimeComplete">{{ _('Completionist') }}</label>
+                                <input type="number" id="gemPlaytimeComplete" class="gem-input" min="0" max="10000" step="0.1">
+                            </div>
+                            <input type="hidden" id="gemPlaytimeLoaded" value="">
+                            <span class="field-tip">{{ _('Saving a changed time replaces the looked-up one. Empty all three boxes to clear it.') }}</span>
                         </div>
 
                         <!-- Saved results -->

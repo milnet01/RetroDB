@@ -50,6 +50,8 @@ const shared = {
   markChosen: "readonly",
   formatBytes: "readonly",
   formatHltbPlaytime: "readonly",
+  playTimeSourceHtml: "readonly",
+  playTimeSourceText: "readonly",
   formatNumber: "readonly",
   initNavScrollSpy: "readonly",
   safeParseJSON: "readonly",

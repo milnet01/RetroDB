@@ -2,7 +2,7 @@
 {% set adaptive_layout = true %}
 {% set needs_games_bundle = true %}
 {% from "_macros/breadcrumb.html" import breadcrumb %}
-{% from "_macros/game_page.html" import key_details with context %}
+{% from "_macros/game_page.html" import key_details, play_time_rows, play_time_source with context %}
 
 {% block title %}{{ trophy_set.title }} Trophies - RetroDB{% endblock %}
 
@@ -126,11 +126,11 @@
         </div>
     </section>
 
-    <!-- Bottom Row: How Long to Beat + More Details -->
+    <!-- Bottom Row: Play Time + More Details -->
     <div class="bottom-row">
         <!-- Playtime Estimate -->
         <div class="bottom-section">
-            <h3 class="section-title-sm">⏱️ {{ _('How Long to Beat') }}</h3>
+            <h3 class="section-title-sm">⏱️ {{ _('Play Time') }}</h3>
             <div class="hltb-section" id="hltbSection">
                 {% if game and game.playtime_estimate %}
                 <!-- Match Header -->
@@ -143,15 +143,9 @@
                 {% endif %}
                 <!-- Time Rows -->
                 <div class="hltb-results">
-                    {% set playtime_parts = game.playtime_estimate.split(' | ') %}
-                    {% for part in playtime_parts %}
-                    {% set kv = part.split(': ') %}
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">{% if kv[0] == 'Main' %}{{ _('Main Story') }}{% elif kv[0] == 'Main+Extras' %}{{ _('Main + Extras') }}{% elif kv[0] == '100%' %}{{ _('Completionist') }}{% else %}{{ kv[0] }}{% endif %}</span>
-                        <span class="hltb-value">{{ kv[1] if kv|length > 1 else '--' }}</span>
-                    </div>
-                    {% endfor %}
+                    {{ play_time_rows(game.playtime_estimate) }}
                 </div>
+                {{ play_time_source(game.playtime_source, game.playtime_reports) }}
                 {% if has_permission('edit') %}
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
@@ -167,7 +161,7 @@
                 {% if game and has_permission('edit') %}
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
-                        <span class="btn-icon">🔍</span> {{ _('Lookup HLTB') }}
+                        <span class="btn-icon">🔍</span> {{ _('Look Up Play Time') }}
                     </button>
                 </div>
                 {% endif %}
@@ -316,9 +310,9 @@ function confirmHltbMatch(data, match) {
         : '';
 
     showConfirm(
-        '✅ ' + {{ _('HLTB Match Found')|tojson }},
+        '✅ ' + {{ _('Play Time Found')|tojson }},
         t({{ _('Found: "{match}"{platform}{confidence}{alt}\n\nPlaytime: {playtime}\n\nAccept this match?')|tojson }},
-          {match: match.match_name, platform: platformInfo, confidence: confidence ? t({{ _(' ({confidence} confidence)')|tojson }}, {confidence: confidence + '%'}) : '', alt: altNotice, playtime: match.playtime}),
+          {match: match.match_name, platform: platformInfo, confidence: confidence ? t({{ _(' ({confidence} confidence)')|tojson }}, {confidence: confidence + '%'}) : '', alt: altNotice, playtime: match.playtime + (playTimeSourceText(match.source, match.reports) ? ' (' + playTimeSourceText(match.source, match.reports) + ')' : '')}),
         async function() {
             // Save the result; show the page as saved only if it was
             let saved;
@@ -333,7 +327,10 @@ function confirmHltbMatch(data, match) {
                         confidence: match.confidence,
                         // Left out, the save wiped them (PASS-59-283).
                         hltb_id: match.hltb_id,
-                        players: match.players
+                        players: match.players,
+                        source: match.source,
+                        source_id: match.source_id,
+                        reports: match.reports
                     })
                 });
                 saved = await saveResp.json().catch(() => ({}));
@@ -342,7 +339,7 @@ function confirmHltbMatch(data, match) {
                 saved = { success: false, error: e.message };
             }
             if (!saved.success) {
-                showModal('❌ ' + {{ _('Error')|tojson }}, saved.error || {{ _('Failed to save HLTB data.')|tojson }});
+                showModal('❌ ' + {{ _('Error')|tojson }}, saved.error || {{ _('Failed to save play time.')|tojson }});
                 return;
             }
 
@@ -358,22 +355,22 @@ function confirmHltbMatch(data, match) {
                     </div>`;
             }
 
+            // RAWG gives one average instead of the three times.
+            const timeRow = (label, hours) => `
+                    <div class="hltb-time-row">
+                        <span class="hltb-label">${escapeHtml(label)}</span>
+                        <span class="hltb-value">${formatTime(hours)}</span>
+                    </div>`;
+            const timeRows = match.average
+                ? timeRow({{ _('Average')|tojson }}, match.average)
+                : timeRow({{ _('Main Story')|tojson }}, match.main_story)
+                    + timeRow({{ _('Main + Extras')|tojson }}, match.main_plus_sides)
+                    + timeRow({{ _('Completionist')|tojson }}, match.completionist);
+
             section.innerHTML = `
                 ${matchHeader}
-                <div class="hltb-results">
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Main Story')|tojson }})}</span>
-                        <span class="hltb-value">${formatTime(match.main_story)}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Main + Extras')|tojson }})}</span>
-                        <span class="hltb-value">${formatTime(match.main_plus_sides)}</span>
-                    </div>
-                    <div class="hltb-time-row">
-                        <span class="hltb-label">${escapeHtml({{ _('Completionist')|tojson }})}</span>
-                        <span class="hltb-value">${formatTime(match.completionist)}</span>
-                    </div>
-                </div>
+                <div class="hltb-results">${timeRows}</div>
+                ${playTimeSourceHtml(match.source, match.reports)}
                 <div class="hltb-actions">
                     <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
                         <span class="btn-icon">🔄</span> ${escapeHtml({{ _('Refresh')|tojson }})}
@@ -416,31 +413,31 @@ async function lookupHLTB() {
                 btn.innerHTML = '<span class="btn-icon">🔄</span> ' + escapeHtml({{ _('Refresh')|tojson }});
             }
         } else {
-            showModal('❌ ' + {{ _('HLTB Lookup Failed')|tojson }}, data.error || {{ _('No match found.')|tojson }});
+            showModal('❌ ' + {{ _('Play Time Lookup Failed')|tojson }}, data.error || {{ _('No match found.')|tojson }});
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Lookup HLTB')|tojson }});
+                btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Look Up Play Time')|tojson }});
             }
         }
     } catch (error) {
         showModal('❌ ' + {{ _('Error')|tojson }}, t({{ _('Error: {error}')|tojson }}, {error: error.message}));
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Lookup HLTB')|tojson }});
+            btn.innerHTML = '<span class="btn-icon">🔍</span> ' + escapeHtml({{ _('Look Up Play Time')|tojson }});
         }
     }
 }
 
 async function clearHLTB() {
     showConfirm(
-        '🗑️ ' + {{ _('Clear HLTB Data')|tojson }},
-        {{ _('Are you sure you want to remove the HLTB playtime data?')|tojson }},
+        '🗑️ ' + {{ _('Clear Play Time')|tojson }},
+        {{ _('Are you sure you want to remove the play time?')|tojson }},
         async function() {
             try {
                 const clearResp = await fetch('/api/hltb-clear/{{ game.id }}', { method: 'POST' });
                 const cleared = await clearResp.json().catch(() => ({}));
                 if (!clearResp.ok || !cleared.success) {
-                    showModal('❌ ' + {{ _('Error')|tojson }}, cleared.error || {{ _('Failed to clear HLTB data.')|tojson }});
+                    showModal('❌ ' + {{ _('Error')|tojson }}, cleared.error || {{ _('Failed to clear play time.')|tojson }});
                     return;
                 }
 
@@ -449,11 +446,11 @@ async function clearHLTB() {
                     <div class="hltb-empty">${escapeHtml({{ _('No playtime data')|tojson }})}</div>
                     <div class="hltb-actions">
                         <button type="button" class="btn btn-sm btn-secondary" data-on-click="lookupHLTB" id="hltbBtn">
-                            <span class="btn-icon">🔍</span> ${escapeHtml({{ _('Lookup HLTB')|tojson }})}
+                            <span class="btn-icon">🔍</span> ${escapeHtml({{ _('Look Up Play Time')|tojson }})}
                         </button>
                     </div>`;
             } catch (error) {
-                showModal('❌ ' + {{ _('Error')|tojson }}, {{ _('Failed to clear HLTB data.')|tojson }});
+                showModal('❌ ' + {{ _('Error')|tojson }}, {{ _('Failed to clear play time.')|tojson }});
             }
         }
     );

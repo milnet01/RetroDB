@@ -27,8 +27,12 @@ def test_game_page_saved_panel_uses_the_shared_builder():
 def test_shared_panel_escapes_and_formats_players():
     start = MODALS.index('updateSavedDisplay(ctx, data) {')
     shared = MODALS[start:MODALS.index('cancel(ctx) {', start)]
-    for field in ('main_story', 'main_extra', 'completionist'):
-        assert f'escapeHtml(String(data.{field}' in shared
+    # The times are drawn by timeRowsHtml, which escapes every value.
+    assert 'HLTBManager.timeRowsHtml(data)' in shared
+    rows = MODALS[MODALS.index('timeRowsHtml(data) {'):start]
+    assert 'escapeHtml(String(value))' in rows
+    for field in ('main_story', 'main_extra', 'completionist', 'average'):
+        assert f'data.{field}' in rows
     assert 'formatNumber(data.players)' in shared
     assert 'type="button" class="btn btn-sm btn-danger" data-hltb-clear' in shared
 

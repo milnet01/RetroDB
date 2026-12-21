@@ -251,7 +251,7 @@
         </div>
         <div class="playtime-stat-box">
             <div class="playtime-stat-value">{{ games_with_hltb|format_number }}</div>
-            <div class="playtime-stat-label">{{ _('Games with HLTB Data') }}</div>
+            <div class="playtime-stat-label">{{ _('Games with Play Time') }}</div>
         </div>
     </div>
 
@@ -542,7 +542,7 @@
                     (_('Fanart'), mq.get('fanart', 0)),
                     (_('Video'), mq.get('video', 0)),
                     (_('Manual'), mq.get('manual', 0)),
-                    ('HLTB', mq.get('hltb', 0)),
+                    (_('Play Time'), mq.get('hltb', 0)),
                     (_('Ratings'), mq.get('ratings', 0)),
                     (_('Modes'), mq.get('modes', 0)),
                     (_('Region'), mq.get('region', 0))
@@ -2220,7 +2220,7 @@ whenChartVisible(metadataRadarCtx, () => {
         ['fanart', {{ _('Fanart')|tojson }}],
         ['video', {{ _('Video')|tojson }}],
         ['manual', {{ _('Manual')|tojson }}],
-        ['hltb', {{ _('HLTB')|tojson }}],
+        ['hltb', {{ _('Play Time')|tojson }}],
         ['ratings', {{ _('Ratings')|tojson }}],
         ['modes', {{ _('Modes')|tojson }}],
         ['region', {{ _('Region')|tojson }}],

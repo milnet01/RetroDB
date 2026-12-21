@@ -147,7 +147,45 @@ function formatRatio(numerator, denominator) {
  * @returns {string}
  */
 function formatHltbPlaytime(pending) {
+    if (pending.average) return `Average: ${pending.average}`;
     return `Main: ${pending.main_story} | Main+Extras: ${pending.main_extra} | 100%: ${pending.completionist}`;
+}
+
+/**
+ * The words that say where a saved or looked-up play time came from, as plain
+ * text ('' for no known source). The server twin is play_time_source in
+ * templates/_macros/game_page.html.
+ * @param {string|null} source - 'igdb', 'rawg', 'manual', 'hltb' or empty
+ * @param {number|null} reports - IGDB's count of reports behind the times
+ * @returns {string}
+ */
+function playTimeSourceText(source, reports) {
+    if (source === 'igdb') {
+        return reports
+            ? t('Times from IGDB ({count} reports)', {count: formatNumber(reports)})
+            : t('Times from IGDB');
+    }
+    if (source === 'rawg') return t('Average play time from RAWG');
+    if (source === 'manual') return t('Typed in by hand');
+    if (source === 'hltb') return t('From HowLongToBeat');
+    return '';
+}
+
+/**
+ * playTimeSourceText as a line of HTML. RAWG's line is the credit link RAWG's
+ * terms ask for. '' for no known source.
+ * @param {string|null} source
+ * @param {number|null} reports
+ * @returns {string}
+ */
+function playTimeSourceHtml(source, reports) {
+    const text = playTimeSourceText(source, reports);
+    if (!text) return '';
+    const words = escapeHtml(text);
+    const line = source === 'rawg'
+        ? `<a href="https://rawg.io/" target="_blank" rel="noopener noreferrer">${words}</a>`
+        : words;
+    return `<div class="play-time-source">${line}</div>`;
 }
 
 /**
@@ -1305,6 +1343,8 @@ RetroDB.formatBytes = formatBytes;
 RetroDB.formatNumber = formatNumber;
 RetroDB.formatRatio = formatRatio;
 RetroDB.formatHltbPlaytime = formatHltbPlaytime;
+RetroDB.playTimeSourceText = playTimeSourceText;
+RetroDB.playTimeSourceHtml = playTimeSourceHtml;
 RetroDB.t = t;
 RetroDB.tField = tField;
 RetroDB.escapeHtml = escapeHtml;
@@ -1339,6 +1379,8 @@ window.formatNumber = formatNumber;
 window.formatRatio = formatRatio;
 window.escapeHtml = escapeHtml;
 window.formatHltbPlaytime = formatHltbPlaytime;
+window.playTimeSourceText = playTimeSourceText;
+window.playTimeSourceHtml = playTimeSourceHtml;
 window.failMessage = failMessage;
 window.readJsonReply = readJsonReply;
 window.createJobPoller = createJobPoller;
@@ -1521,7 +1563,7 @@ const ToastTypes = {
     },
     HLTB_BULK: {
         id: 'hltb-bulk',
-        get name() { return t('Bulk HLTB Lookup'); },
+        get name() { return t('Look Up Play Times'); },
         endpoint: '/api/hltb/bulk/status',
         cancelUrl: '/api/hltb/bulk/cancel',
         priority: 107,

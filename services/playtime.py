@@ -29,6 +29,24 @@ def _hours_in(pattern, estimate):
     return hours / 60 if match.group(3) else hours
 
 
+_BOX_LABELS = {
+    'main': r'Main(?: Story)?',
+    'extra': r'Main\s*\+\s*Extras?',
+    'complete': r'(?:100%|Completionist)',
+}
+
+
+def playtime_boxes(estimate):
+    """The three hand-entry boxes, {'main', 'extra', 'complete'}: each the
+    stored time in hours to one decimal (the boxes step by 0.1), or None. RAWG's
+    average and a time of 0 fill no box."""
+    boxes = {}
+    for key, label in _BOX_LABELS.items():
+        hours = _hours_in(_time_after(label), estimate)
+        boxes[key] = round(hours, 1) if hours else None
+    return boxes
+
+
 def main_story_hours(estimate):
     """The main-story time in hours, or None when the text holds none. RAWG's
     average stands in when there is no main-story time."""

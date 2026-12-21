@@ -1,7 +1,7 @@
 """PASS-59-786 lane A: play times come from IGDB, then RAWG, or are typed in.
 
-INV-1 2 3 5 7 8 9 10 of docs/specs/PASS-59-786-play-time-sources.md; the page
-half (INV-4, the screen half of INV-6) is lane B's.
+INV-1 2 3 5 7 8 9 10 of docs/specs/PASS-59-786-play-time-sources.md (lane A);
+INV-4 and the screen half of INV-6 (lane B) are at the end of this file.
 """
 import sqlite3
 
@@ -405,3 +405,168 @@ def test_a_non_hltb_match_is_not_judged_by_hltb_platform_names(db):
     db.execute("UPDATE games SET playtime_source = 'igdb' WHERE id = ?", (game_id,))
     db.commit()
     assert pending_queue.count_stored_suspects() == 0
+
+
+# --- Lane B: the pages and the edit windows (INV-4, INV-6) --------------------
+
+def _read(rel):
+    from pathlib import Path
+    return (Path(__file__).resolve().parent.parent / rel).read_text(encoding='utf-8')
+
+
+RAWG_LINE = 'Average play time from RAWG'
+# The line as a page draws it; the JS strings list on every page also holds the words.
+RAWG_LINK = '<div class="play-time-source"><a href="https://rawg.io/"'
+
+
+@pytest.fixture
+def page_game(admin_test_client):
+    """A game in the app's own throwaway database, and a signed-in client."""
+    import os
+    import app  # noqa: F401 - builds the throwaway schema
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute("INSERT INTO systems (name, folder) VALUES ('Sinclair ZX Spectrum', 'b786_zx')")
+    sid = conn.execute("SELECT id FROM systems WHERE folder = 'b786_zx'").fetchone()[0]
+    gid = conn.execute(
+        "INSERT INTO games (system_id, title, rom_path) VALUES (?, 'OutRun', '/roms/b786.z80')",
+        (sid,)).lastrowid
+    conn.commit()
+    client, csrf = admin_test_client()
+
+    def set_time(text, source, reports=None):
+        conn.execute("UPDATE games SET playtime_estimate = ?, playtime_source = ?, "
+                     "playtime_reports = ?, hltb_match_reviewed = 0 WHERE id = ?",
+                     (text, source, reports, gid))
+        conn.commit()
+
+    def row():
+        return dict(conn.execute("SELECT * FROM games WHERE id = ?", (gid,)).fetchone())
+
+    conn.row_factory = sqlite3.Row
+    yield client, csrf, gid, set_time, row
+    conn.execute("DELETE FROM games WHERE system_id = ?", (sid,))
+    conn.execute("DELETE FROM systems WHERE id = ?", (sid,))
+    conn.commit()
+    conn.close()
+
+
+def test_rawg_credit_on_every_page(page_game):
+    client, _, gid, set_time, _row = page_game
+
+    # The game page: a RAWG time carries RAWG's credit, an IGDB one does not.
+    set_time('Average: 25 hrs', 'rawg')
+    html = client.get(f'/game/{gid}').get_data(as_text=True)
+    assert RAWG_LINK in html and 'Average' in html
+    set_time('Main: 3.5 hrs | Main+Extras: 10 hrs | 100%: 12.2 hrs', 'igdb', 8)
+    html = client.get(f'/game/{gid}').get_data(as_text=True)
+    assert RAWG_LINK not in html
+    assert 'Times from IGDB (8 reports)' in html
+
+    # The achievement pages' play-time box.
+    import app as app_module
+    env = app_module.app.jinja_env
+    source = ('{% from "_macros/game_page.html" import hltb_panel with context %}'
+              "{{ hltb_panel('ach', game) }}")
+    for stored, source_name, reports, expect_rawg in (
+            ('Average: 25 hrs', 'rawg', None, True),
+            ('Main: 3.5 hrs', 'igdb', 8, False)):
+        game = {'title': 'OutRun', 'playtime_estimate': stored, 'playtime_source': source_name,
+                'playtime_reports': reports, 'hltb_match_name': None}
+        with app_module.app.test_request_context('/'):
+            panel = env.from_string(source).render(game=game, has_permission=lambda _p: True)
+        assert (RAWG_LINE in panel) is expect_rawg
+        if expect_rawg:
+            assert 'href="https://rawg.io/"' in panel and 'rel="noopener noreferrer"' in panel
+
+    # The pages whose time is built in the browser or by their own markup draw
+    # the line from the same two pieces.
+    for rel in ('templates/game_detail.html', 'templates/psn_trophy_detail.html',
+                'templates/local_trophy_detail.html'):
+        text = _read(rel)
+        assert 'play_time_source(' in text or 'playTimeSourceHtml(' in text, rel
+    assert 'playTimeSourceHtml(' in _read('templates/local_trophy_detail.html')
+    assert 'playTimeSourceHtml(' in _read('static/js/game-modals.js')
+    assert 'playTimeSourceText(' in _read('templates/hltb_review.html')
+    assert 'https://rawg.io/' in _read('static/js/utils.js')
+    assert "'source': game.get('playtime_source')" in _read('routes/trophies.py')
+
+
+def test_the_howlongtobeat_link_shows_only_for_a_howlongtobeat_time(page_game):
+    client, _, gid, set_time, row = page_game
+    set_time('Main: 9 hrs', 'igdb', 8)
+    import os
+    conn = sqlite3.connect(os.environ['RETRODB_DB_PATH'])
+    conn.execute("UPDATE games SET hltb_id = 77, hltb_match_name = 'OutRun' WHERE id = ?", (gid,))
+    conn.commit()
+    assert 'howlongtobeat.com/game/77' not in client.get(f'/game/{gid}').get_data(as_text=True)
+    set_time('Main: 9 hrs', 'hltb')
+    assert 'howlongtobeat.com/game/77' in client.get(f'/game/{gid}').get_data(as_text=True)
+    conn.close()
+
+
+def test_hand_entry_save_from_the_edit_window_api(page_game):
+    client, csrf, gid, set_time, row = page_game
+    headers = {'X-CSRF-Token': csrf}
+    stored = 'Main: 9 hrs | Main+Extras: 12 hrs'
+    set_time(stored, 'igdb', 8)
+
+    # The window shows the stored time in its boxes (the detail API feeds it).
+    detail = client.get(f'/api/game/{gid}/detail').get_json()['game']
+    assert detail['playtime_boxes'] == {'main': 9.0, 'extra': 12.0, 'complete': None}
+    assert detail['playtime_source'] == 'igdb' and detail['playtime_reports'] == 8
+
+    # An unchanged save writes nothing about play time.
+    same = {'title': 'OutRun', 'playtime_main': '9', 'playtime_extra': '12',
+            'playtime_complete': '', 'playtime_loaded': stored}
+    assert client.post(f'/api/game/{gid}/edit', json=same, headers=headers).status_code == 200
+    assert (row()['playtime_estimate'], row()['playtime_source']) == (stored, 'igdb')
+
+    # A changed box is stored by hand and noted as a hand edit.
+    typed = dict(same, playtime_main='3.5', playtime_complete='12.2')
+    assert client.post(f'/api/game/{gid}/edit', json=typed, headers=headers).status_code == 200
+    now = row()
+    assert now['playtime_estimate'] == 'Main: 3.5 hrs | Main+Extras: 12 hrs | 100%: 12.2 hrs'
+    assert (now['playtime_source'], now['playtime_source_id'], now['playtime_reports']) == \
+        ('manual', None, None)
+    assert 'playtime_estimate (manual)' in now['scrape_history']
+
+    # Emptying all three boxes clears the time.
+    loaded = now['playtime_estimate']
+    empty = {'title': 'OutRun', 'playtime_main': '', 'playtime_extra': '',
+             'playtime_complete': '', 'playtime_loaded': loaded}
+    assert client.post(f'/api/game/{gid}/edit', json=empty, headers=headers).status_code == 200
+    assert (row()['playtime_estimate'], row()['playtime_source']) == (None, None)
+
+    # A bad box is refused and writes nothing.
+    set_time(stored, 'igdb', 8)
+    bad = dict(same, playtime_main='20000')
+    reply = client.post(f'/api/game/{gid}/edit', json=bad, headers=headers)
+    assert reply.status_code == 400
+    assert (row()['playtime_estimate'], row()['playtime_source']) == (stored, 'igdb')
+
+    # A RAWG average has no box: saving with the boxes empty keeps it.
+    set_time('Average: 25 hrs', 'rawg')
+    keep = {'title': 'OutRun', 'playtime_main': '', 'playtime_extra': '',
+            'playtime_complete': '', 'playtime_loaded': 'Average: 25 hrs'}
+    assert client.post(f'/api/game/{gid}/edit', json=keep, headers=headers).status_code == 200
+    assert (row()['playtime_estimate'], row()['playtime_source']) == ('Average: 25 hrs', 'rawg')
+
+
+def test_hand_entry_save_through_the_game_page_form(page_game):
+    client, csrf, gid, set_time, row = page_game
+    stored = 'Main: 9 hrs'
+    set_time(stored, 'igdb', 8)
+    page = client.get(f'/game/{gid}').get_data(as_text=True)
+    assert 'name="edit_playtime_main"' in page and 'value="9"' in page
+
+    def submit(**boxes):
+        form = {'action': 'edit_metadata', 'edit_title': 'OutRun', 'csrf_token': csrf,
+                'edit_playtime_loaded': stored, **{f'edit_playtime_{k}': v for k, v in boxes.items()}}
+        return client.post(f'/game/{gid}', data=form, headers={'X-CSRF-Token': csrf})
+
+    submit(main='9', extra='', complete='')
+    assert (row()['playtime_estimate'], row()['playtime_source']) == (stored, 'igdb')
+    submit(main='9', extra='2.5', complete='')
+    assert row()['playtime_estimate'] == 'Main: 9 hrs | Main+Extras: 2.5 hrs'
+    assert row()['playtime_source'] == 'manual'
+    assert 'playtime_estimate (manual)' in row()['scrape_history']

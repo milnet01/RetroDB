@@ -648,7 +648,7 @@ const HLTBManager = {
             if (searchingDiv) searchingDiv.style.display = 'none';
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = t('🔍 Lookup HLTB');
+                btn.innerHTML = t('🔍 Look Up Play Time');
             }
 
             if (data.success && data.result) {
@@ -672,7 +672,7 @@ const HLTBManager = {
                 if (resultDiv) resultDiv.style.display = 'block';
                 if (pending.matched_via_alternate && pending.search_term_used) {
                     showNotification(
-                        t('Matched via alternate title "{term}" — HLTB shows it as "{match}". Confirm before saving.', {term: pending.search_term_used, match: pending.match_name}),
+                        t('Matched via alternate title "{term}" — the source lists it as "{match}". Confirm before saving.', {term: pending.search_term_used, match: pending.match_name}),
                         'warning',
                         9000
                     );
@@ -683,10 +683,10 @@ const HLTBManager = {
                 // No results — hide pending section so Save button isn't exposed
                 if (pendingDiv && !resultDiv) pendingDiv.style.display = 'none';
                 if (errorDiv) {
-                    errorDiv.textContent = data.error || t('No results found on HowLongToBeat');
+                    errorDiv.textContent = data.error || t('No play time found');
                     errorDiv.style.display = 'block';
                 } else {
-                    showNotification(data.error || t('No HLTB data found'), 'warning');
+                    showNotification(data.error || t('No play time found'), 'warning');
                 }
             }
         })
@@ -696,15 +696,15 @@ const HLTBManager = {
             if (pendingDiv && !resultDiv) pendingDiv.style.display = 'none';
             if (btn) {
                 btn.disabled = false;
-                btn.innerHTML = t('🔍 Lookup HLTB');
+                btn.innerHTML = t('🔍 Look Up Play Time');
             }
             // The server answered (no match is a 404, PASS-59-120): show its message.
             const answered = Boolean(err && err.status);
             if (errorDiv) {
-                errorDiv.textContent = answered ? err.message : t('Error connecting to HowLongToBeat');
+                errorDiv.textContent = answered ? err.message : t('Error looking up play time');
                 errorDiv.style.display = 'block';
             } else {
-                showNotification(answered ? err.message : t('Error looking up HLTB'),
+                showNotification(answered ? err.message : t('Error looking up play time'),
                                  answered ? 'warning' : 'error');
             }
         });
@@ -716,6 +716,11 @@ const HLTBManager = {
     pendingFrom(result, query) {
         return {
             hltb_id: result.hltb_id || null,
+            // Where the time came from (IGDB, RAWG) and how many reports stand behind it.
+            source: result.source || null,
+            source_id: result.source_id || result.hltb_id || null,
+            reports: result.reports || result.players || null,
+            average: result.average || null,
             players: result.players || null,
             match_name: result.match_name || query,
             match_platform: result.match_platform || '',
@@ -776,6 +781,17 @@ const HLTBManager = {
         if (mainEl) mainEl.textContent = pending.main_story;
         if (extrasEl) extrasEl.textContent = pending.main_extra;
         if (completeEl) completeEl.textContent = pending.completionist;
+
+        // RAWG gives one average instead of the three times.
+        const averageEl = document.getElementById(ctx.averageTimeId);
+        const averageRow = document.getElementById(ctx.averageRowId);
+        if (averageEl) averageEl.textContent = pending.average || '--';
+        if (averageRow) averageRow.hidden = !pending.average;
+        for (const el of [mainEl, extrasEl, completeEl]) {
+            if (el && el.parentElement) el.parentElement.hidden = !!pending.average;
+        }
+        const sourceEl = document.getElementById(ctx.sourceId);
+        if (sourceEl) sourceEl.innerHTML = playTimeSourceHtml(pending.source, pending.reports);
     },
 
     /**
@@ -807,7 +823,7 @@ const HLTBManager = {
         box.style.display = '';
         const noteEl = document.createElement('p');
         noteEl.className = 'hltb-choices-note';
-        noteEl.textContent = note || t('Several games on HowLongToBeat have this name, and none is on this console. Pick the right one:');
+        noteEl.textContent = note || t('Several games have this name, and none is on this console. Pick the right one:');
         const list = document.createElement('div');
         list.className = 'hltb-choices';
         list.setAttribute('role', 'group');
@@ -856,7 +872,10 @@ const HLTBManager = {
                 match_platform: pending.match_platform,
                 confidence: pending.confidence,
                 hltb_id: pending.hltb_id,
-                players: pending.players
+                players: pending.players,
+                source: pending.source,
+                source_id: pending.source_id,
+                reports: pending.reports
             });
 
         savePromise
@@ -875,12 +894,28 @@ const HLTBManager = {
                 if (ctx.onSave) ctx.onSave(pending, playtime);
 
                 HLTBManager.pendingData[ctx.name] = null;
-                showNotification(t('HLTB data saved'), 'success');
+                showNotification(t('Play time saved'), 'success');
             } else {
-                showNotification(t('Failed to save HLTB: {error}', {error: data.error || t('Unknown error')}), 'error');
+                showNotification(t('Failed to save play time: {error}', {error: data.error || t('Unknown error')}), 'error');
             }
         })
-        .catch(() => showNotification(t('Error saving HLTB data'), 'error'));
+        .catch(() => showNotification(t('Error saving play time'), 'error'));
+    },
+
+    /**
+     * The saved times as rows: the three times, or RAWG's one average.
+     * @param {Object} data - Pending data (see pendingFrom)
+     * @returns {string} HTML, every value escaped
+     */
+    timeRowsHtml(data) {
+        const row = (label, value) => `<div class="hltb-time-row">
+                    <span class="hltb-label">${escapeHtml(label)}</span>
+                    <span class="hltb-value">${value ? escapeHtml(String(value)) : '--'}</span>
+                </div>`;
+        if (data.average) return row(t('Average'), data.average);
+        return row(t('Main Story'), data.main_story)
+            + row(t('Main + Extras'), data.main_extra)
+            + row(t('Completionist'), data.completionist);
     },
 
     /**
@@ -913,20 +948,8 @@ const HLTBManager = {
         // context. Mirrors the existing escapeHtml on data.match_name etc.
         savedDiv.innerHTML = `
             ${headerHtml}
-            <div class="hltb-results">
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Main Story'))}</span>
-                    <span class="hltb-value">${data.main_story ? escapeHtml(String(data.main_story)) : '--'}</span>
-                </div>
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Main + Extras'))}</span>
-                    <span class="hltb-value">${data.main_extra ? escapeHtml(String(data.main_extra)) : '--'}</span>
-                </div>
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Completionist'))}</span>
-                    <span class="hltb-value">${data.completionist ? escapeHtml(String(data.completionist)) : '--'}</span>
-                </div>
-            </div>
+            <div class="hltb-results">${HLTBManager.timeRowsHtml(data)}</div>
+            ${playTimeSourceHtml(data.source, data.reports)}
             <div class="hltb-actions" style="margin-top: var(--spacing-sm);">
                 <button type="button" class="btn btn-sm btn-danger" data-hltb-clear>${escapeHtml(t('✕ Clear'))}</button>
             </div>
@@ -960,7 +983,7 @@ const HLTBManager = {
         const savedDiv = document.getElementById(ctx.savedDivId);
         if (pendingDiv) pendingDiv.style.display = 'none';
         if (ctx.hasSavedData && savedDiv) savedDiv.style.display = 'block';
-        showNotification(t('HLTB lookup cancelled'), 'info');
+        showNotification(t('Play time lookup cancelled'), 'info');
     },
 
     /**
@@ -968,7 +991,7 @@ const HLTBManager = {
      * @param {Object} ctx - Context configuration object
      */
     clear(ctx) {
-        showConfirm(t('🗑️ Clear HLTB Data'), t('Clear HLTB data for this game?'), () => {
+        showConfirm(t('🗑️ Clear Play Time'), t('Clear the play time for this game?'), () => {
             // Use custom clear if provided, otherwise default API
             const clearPromise = ctx.customClear
                 ? ctx.customClear()
@@ -980,12 +1003,12 @@ const HLTBManager = {
                     const savedDiv = document.getElementById(ctx.savedDivId);
                     if (savedDiv) savedDiv.style.display = 'none';
                     if (ctx.onClear) ctx.onClear();
-                    showNotification(t('HLTB data cleared'), 'success');
+                    showNotification(t('Play time cleared'), 'success');
                 } else {
-                    showNotification(t('Failed to clear HLTB: {error}', {error: data.error || t('Unknown error')}), 'error');
+                    showNotification(t('Failed to clear play time: {error}', {error: data.error || t('Unknown error')}), 'error');
                 }
             })
-            .catch(() => showNotification(t('Error clearing HLTB data'), 'error'));
+            .catch(() => showNotification(t('Error clearing play time'), 'error'));
         });
     },
 
@@ -1012,6 +1035,9 @@ const HLTBManager = {
             mainTimeId: 'hltbPendingMain',
             extrasTimeId: 'hltbPendingExtra',
             completeTimeId: 'hltbPendingComplete',
+            averageRowId: 'hltbPendingAverageRow',
+            averageTimeId: 'hltbPendingAverage',
+            sourceId: 'hltbPendingSource',
             clearFnName: prefix + 'ClearHLTB',
             get hasSavedData() {
                 const savedDiv = document.getElementById('hltbSaved');
@@ -1290,6 +1316,9 @@ const GameEditModal = {
         mainTimeId: 'gemHltbMain',
         extrasTimeId: 'gemHltbExtras',
         completeTimeId: 'gemHltbComplete',
+        averageRowId: 'gemHltbAverageRow',
+        averageTimeId: 'gemHltbAverage',
+        sourceId: 'gemHltbSource',
         clearFnName: 'clearHltbFromModal',
         get gameId() { return GameEditModal.currentData?.id; },
         get systemFolder() { return GameEditModal.currentData?.system_folder || ''; },
@@ -1302,9 +1331,13 @@ const GameEditModal = {
                 GameEditModal.currentData.hltb_match_platform = pending.match_platform;
                 // The row keeps a 0-1 fraction; the lookup gives a percent.
                 GameEditModal.currentData.hltb_match_confidence = pending.confidence ? pending.confidence / 100 : null;
-                GameEditModal.currentData.hltb_id = pending.hltb_id;
-                GameEditModal.currentData.hltb_players = pending.players;
+                GameEditModal.currentData.hltb_id = pending.source && pending.source !== 'hltb' ? null : pending.hltb_id;
+                GameEditModal.currentData.hltb_players = pending.source && pending.source !== 'hltb' ? null : pending.players;
+                GameEditModal.currentData.playtime_source = pending.source;
+                GameEditModal.currentData.playtime_source_id = pending.source_id;
+                GameEditModal.currentData.playtime_reports = pending.reports;
                 GameDetailModal.cache.set(GameEditModal.currentData.id, GameEditModal.currentData);
+                GameEditModal.loadPlayTimeBoxes(GameEditModal.currentData.id);
             }
         },
         onClear: function() {
@@ -1315,7 +1348,11 @@ const GameEditModal = {
                 GameEditModal.currentData.hltb_match_confidence = null;
                 GameEditModal.currentData.hltb_id = null;
                 GameEditModal.currentData.hltb_players = null;
+                GameEditModal.currentData.playtime_source = null;
+                GameEditModal.currentData.playtime_source_id = null;
+                GameEditModal.currentData.playtime_reports = null;
                 GameDetailModal.cache.set(GameEditModal.currentData.id, GameEditModal.currentData);
+                GameEditModal.loadPlayTimeBoxes(GameEditModal.currentData.id);
             }
         }
     },
@@ -1428,11 +1465,13 @@ const GameEditModal = {
         // Set full edit link
         document.getElementById('gemFullEdit').href = gameDetailUrl(game.id);
 
+        this.fillPlayTimeBoxes(game);
+
         // Initialize HLTB section
         document.getElementById('gemHltbSearchQuery').value = game.title || '';
         document.getElementById('gemHltbPending').style.display = 'none';
         document.getElementById('gemHltbLookupBtn').disabled = false;
-        document.getElementById('gemHltbLookupBtn').innerHTML = t('🔍 Lookup HLTB');
+        document.getElementById('gemHltbLookupBtn').innerHTML = t('🔍 Look Up Play Time');
 
         // Show modal (PASS-59-63: push the focus trap on the first open only)
         const wasOpen = editModal.classList.contains('active');
@@ -1523,7 +1562,13 @@ const GameEditModal = {
             grac_rating: document.getElementById('gemGracRating').value,
             classind_rating: document.getElementById('gemClassindRating').value,
             china_rating: document.getElementById('gemChinaRating').value,
-            description: document.getElementById('gemDescription').value.trim()
+            description: document.getElementById('gemDescription').value.trim(),
+            // The typed play times; the server writes them only when a box
+            // differs from what the window showed (playtime_loaded).
+            playtime_main: document.getElementById('gemPlaytimeMain').value.trim(),
+            playtime_extra: document.getElementById('gemPlaytimeExtra').value.trim(),
+            playtime_complete: document.getElementById('gemPlaytimeComplete').value.trim(),
+            playtime_loaded: document.getElementById('gemPlaytimeLoaded').value
         };
 
         // Show saving state
@@ -1599,6 +1644,35 @@ const GameEditModal = {
     },
 
     /**
+     * Put a game's stored play times in the three hand-entry boxes. playtime_loaded
+     * remembers the stored text, so a save can tell which boxes were typed in.
+     * @param {Object} game - The game data (playtime_boxes, playtime_estimate)
+     */
+    fillPlayTimeBoxes(game) {
+        const boxes = game.playtime_boxes || {};
+        const show = value => (value ? String(value) : '');
+        document.getElementById('gemPlaytimeMain').value = show(boxes.main);
+        document.getElementById('gemPlaytimeExtra').value = show(boxes.extra);
+        document.getElementById('gemPlaytimeComplete').value = show(boxes.complete);
+        document.getElementById('gemPlaytimeLoaded').value = game.playtime_estimate || '';
+    },
+
+    /**
+     * Fill the boxes again from the server, after a lookup in this window saved
+     * or cleared the time. A window closed or moved on meanwhile is left alone.
+     * @param {number} gameId
+     */
+    loadPlayTimeBoxes(gameId) {
+        API.get(`/api/game/${gameId}/detail`).then(data => {
+            const game = data && (data.game || data);
+            if (game && this.currentData && this.currentData.id === gameId) {
+                this.currentData.playtime_boxes = game.playtime_boxes;
+                this.fillPlayTimeBoxes(game);
+            }
+        }).catch(() => {});
+    },
+
+    /**
      * Update HLTB display in the edit modal
      * @param {Object} game - The game data
      */
@@ -1625,7 +1699,8 @@ const GameEditModal = {
 
             parts.forEach(part => {
                 const [key, val] = part.split(': ');
-                if (key === 'Main') times.main = val;
+                if (key === 'Average') times.average = val;
+                else if (key === 'Main') times.main = val;
                 else if (key === 'Main+Extras') times.extras = val;
                 else if (key === '100%') times.complete = val;
             });
@@ -1644,18 +1719,9 @@ const GameEditModal = {
 
             display.innerHTML = `
                 ${matchHeader}
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Main Story'))}</span>
-                    <span class="hltb-value">${escapeHtml(times.main)}</span>
-                </div>
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Main + Extras'))}</span>
-                    <span class="hltb-value">${escapeHtml(times.extras)}</span>
-                </div>
-                <div class="hltb-time-row">
-                    <span class="hltb-label">${escapeHtml(t('Completionist'))}</span>
-                    <span class="hltb-value">${escapeHtml(times.complete)}</span>
-                </div>`;
+                ${HLTBManager.timeRowsHtml({average: times.average, main_story: times.main,
+                    main_extra: times.extras, completionist: times.complete})}
+                ${playTimeSourceHtml(game.playtime_source, game.playtime_reports)}`;
             savedDiv.style.display = 'block';
         } else {
             display.innerHTML = '<div class="hltb-empty">No playtime data</div>';

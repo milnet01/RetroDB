@@ -442,10 +442,10 @@
     <button type="button" class="tool-card" data-on-click="startHltbBulk">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#9201;</div>
-            <div class="tool-card-title">{{ _('Bulk HLTB Lookup') }}</div>
+            <div class="tool-card-title">{{ _('Look Up Play Times') }}</div>
         </div>
         <div class="tool-card-desc">
-            {{ _('Fetch HowLongToBeat playtime for every game. High-confidence primary-title matches apply automatically; alt-title matches and low-confidence hits are queued for review so you can approve or reject in bulk.') }}
+            {{ _('Fetch play times (IGDB first, then RAWG) for every game. High-confidence primary-title matches apply automatically; alt-title matches and low-confidence hits are queued for review so you can approve or reject in bulk.') }}
         </div>
         <div class="tool-card-status">
             <span class="status-dot no-deps"></span> {{ _('Uses stored alternate titles') }}
@@ -457,10 +457,10 @@
     <a href="{{ url_for('games_hltb.hltb_review_page') }}" class="tool-card" id="hltbReviewCard" style="display:none;">
         <div class="tool-card-header">
             <div class="tool-card-icon">&#128214;</div>
-            <div class="tool-card-title">{{ _('HLTB Pending Review') }} <span id="hltbPendingCount" class="badge badge-warning" style="margin-left: 0.5rem;">0</span></div>
+            <div class="tool-card-title">{{ _('Play Time Review') }} <span id="hltbPendingCount" class="badge badge-warning" style="margin-left: 0.5rem;">0</span></div>
         </div>
         <div class="tool-card-desc">
-            {{ _('Review and approve HLTB matches that were flagged during a bulk lookup &mdash; alt-title matches and anything below the confidence threshold.') }}
+            {{ _('Review and approve play time matches that were flagged during a bulk lookup &mdash; alt-title matches and anything below the confidence threshold.') }}
         </div>
         <div class="tool-card-status">
             <span class="status-dot no-deps"></span> {{ _('Requires review') }}
@@ -584,7 +584,7 @@ const PLAY_TIMES_TEXT = {
     title: {{ _('Check Saved Play Times')|tojson }},
     confirm: {{ _('{count} saved play times look like another game. They will go to the review page, and no game changes until you decide.\n\nThere, Approve keeps a time and Reject clears it.')|tojson }},
     none: {{ _('No saved play time looks wrong.')|tojson }},
-    done: {{ _('Sent {count} play times to the HowLongToBeat review page.')|tojson }},
+    done: {{ _('Sent {count} play times to the play time review page.')|tojson }},
     failed: {{ _('Could not check the saved play times')|tojson }},
 };
 
@@ -606,8 +606,8 @@ function clearRawgCovers() {
 
 function startHltbBulk() {
     showConfirm(
-        '⏱ ' + {{ _('Bulk HLTB Lookup')|tojson }},
-        {{ _('Fetch HowLongToBeat playtime for every game.\n\nHigh-confidence primary-title matches apply automatically.\nAlt-title matches and low-confidence matches queue for review on the HLTB Pending Review page.\n\nBy default only games without an existing HLTB match are processed. HLTB rate-limits, so this runs slowly in the background — you can leave the page.')|tojson }},
+        '⏱ ' + {{ _('Look Up Play Times')|tojson }},
+        {{ _('Fetch play times (IGDB first, then RAWG) for every game.\n\nHigh-confidence primary-title matches apply automatically.\nAlt-title matches and low-confidence matches queue for review on the Play Time Review page.\n\nBy default only games without a play time are processed. The sources limit how fast they answer, so this runs slowly in the background — you can leave the page.')|tojson }},
         function() {
             fetch('/api/hltb/bulk/start', {
                 method: 'POST',
@@ -617,18 +617,18 @@ function startHltbBulk() {
             .then(r => r.json())
             .then(data => {
                 if (data.success) {
-                    showNotification({{ _('Bulk HLTB lookup started — queued matches will appear on the review page')|tojson }}, 'success');
+                    showNotification({{ _('Play time lookup started — queued matches will appear on the review page')|tojson }}, 'success');
                     announceJobStarted('hltb-bulk');
                 } else {
                     showNotification(data.error || {{ _('Failed to start')|tojson }}, 'error');
                 }
             })
-            .catch(() => showNotification({{ _('Failed to start bulk HLTB')|tojson }}, 'error'));
+            .catch(() => showNotification({{ _('Failed to start the play time lookup')|tojson }}, 'error'));
         }
     );
 }
 
-// Show the "HLTB Pending Review" card when the queue is non-empty so users
+// Show the "Play Time Review" card when the queue is non-empty so users
 // notice items needing attention after a bulk lookup finishes.
 async function refreshHltbPendingCount() {
     try {

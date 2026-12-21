@@ -178,7 +178,7 @@ const ToastTypes = {
     },
     HLTB_BULK: {
         id: 'hltb-bulk',
-        get name() { return t('Bulk HLTB Lookup'); },
+        get name() { return t('Look Up Play Times'); },
         endpoint: '/api/hltb/bulk/status',
         cancelUrl: '/api/hltb/bulk/cancel',
         priority: 107,

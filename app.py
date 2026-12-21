@@ -1495,7 +1495,7 @@ def dashboard():
                 'psn_refresh': _('PSN trophy refresh'),
                 'steam_sync': _('Steam achievement sync'),
                 'xbox_sync': _('Xbox achievement sync'),
-                'hltb_bulk': _('HLTB bulk lookup'),
+                'hltb_bulk': _('Play time lookup'),
                 'alt_titles_backfill': _('Alternate titles backfill'),
                 'mame_names': _('MAME Names'),
                 'ss_region_repair': _('Box and manual region fix'),

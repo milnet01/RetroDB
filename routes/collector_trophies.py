@@ -121,9 +121,9 @@ TROPHY_DEFINITIONS = [
     # -------------------------------------------------------------------------
     # PLAYTIME - summed HLTB main-story estimates across the library
     # -------------------------------------------------------------------------
-    _t('weekend_gamer',       'Weekend Gamer',        '1,000 h of HLTB main-story in library',  '\U0001F3AE',           'silver',   'playtime',        1000,  'total_hltb_hours'),
-    _t('life_savings',        'Life Savings',         '10,000 h of HLTB main-story in library', '⏱️',         'gold',     'playtime',        10000, 'total_hltb_hours'),
-    _t('immortal_gamer',      'Immortal Gamer',       '100,000 h of HLTB main-story',           '\U0001F9DF',           'platinum', 'playtime',        100000,'total_hltb_hours'),
+    _t('weekend_gamer',       'Weekend Gamer',        '1,000 h of main-story play time in library',  '\U0001F3AE',           'silver',   'playtime',        1000,  'total_hltb_hours'),
+    _t('life_savings',        'Life Savings',         '10,000 h of main-story play time in library', '⏱️',         'gold',     'playtime',        10000, 'total_hltb_hours'),
+    _t('immortal_gamer',      'Immortal Gamer',       '100,000 h of main-story play time',           '\U0001F9DF',           'platinum', 'playtime',        100000,'total_hltb_hours'),
 
     # -------------------------------------------------------------------------
     # MANUFACTURER LOYALISTS - per-manufacturer game counts
