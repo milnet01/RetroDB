@@ -245,9 +245,10 @@ def apply(conn):
         try:
             c.execute(f"CREATE INDEX IF NOT EXISTS {idx_name} ON games({idx_col})")
         except sqlite3.OperationalError:
-            # Some indexes target columns this migration does not create (e.g.
-            # has_retroachievements / critic_score / user_score are added by
-            # migration 013); skip silently if the column isn't there yet.
+            # Some indexes target columns this migration does not create on
+            # `games` (has_retroachievements / critic_score / user_score are
+            # added to games by migration 013; 001 adds the last two to
+            # wishlist only); skip silently if the column isn't there yet.
             pass
 
     composite_indexes = [

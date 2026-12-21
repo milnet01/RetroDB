@@ -77,6 +77,16 @@ def test_column_helpers_hide_only_a_duplicate_column(name):
         helper(conn.cursor(), 'missing_table', 'a', 'TEXT')
 
 
+def test_shared_column_helper_ignores_name_case():
+    from services.migrations._helpers import _add_column_if_missing, _has_column
+    conn = sqlite3.connect(':memory:')
+    conn.execute("CREATE TABLE t (Title TEXT)")
+    cur = conn.cursor()
+    assert _has_column(cur, 't', 'title')
+    _add_column_if_missing(cur, 't', 'TITLE', 'TEXT')  # would raise on a duplicate
+    assert [r[1] for r in cur.execute("PRAGMA table_info(t)")] == ['Title']
+
+
 def test_baseline_defaults_use_single_quotes():
     source = open(migrations._load('001_baseline').__file__, encoding='utf-8').read()
     assert 'DEFAULT "' not in source

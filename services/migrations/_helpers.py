@@ -4,10 +4,11 @@
 # Functions previously copy-pasted across migrations 005/006/007/008/009.
 # Consolidated here so a fix or hardening lands in one place.
 #
-# Scope: every migration after 001, and `services/database_init.py`, imports
-# these. Migration 001 keeps its own `_add_column_if_missing` (it tries the
-# ALTER and hides only the duplicate-column error); it is frozen, so a change
-# to the helper below does not reach it.
+# Scope: `services/database_init.py` and the migrations that need one of these
+# import them. A few keep their own check: 001 has its own
+# `_add_column_if_missing` (it tries the ALTER and hides only the
+# duplicate-column error; it is frozen, so a change below does not reach it),
+# and 004 and 014 look at `PRAGMA table_info` inline.
 #
 # Underscore-prefixed names match the original local helpers so call sites
 # in each migration keep reading as `_table_exists(...)` after the import
@@ -23,8 +24,9 @@ def _table_exists(cursor, name):
 
 
 def _has_column(cursor, table, column):
-    cols = {row[1] for row in cursor.execute(f"PRAGMA table_info({table})")}
-    return column in cols
+    # SQLite column names are case-insensitive, so compare lowercased.
+    cols = {row[1].lower() for row in cursor.execute(f"PRAGMA table_info({table})")}
+    return column.lower() in cols
 
 
 def _admin_user_id(cursor):

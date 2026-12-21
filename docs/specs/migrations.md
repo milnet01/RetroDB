@@ -411,10 +411,10 @@ Things to copy when authoring a similar migration:
   not (re-running raises `duplicate column name`). **New migrations must
   import the strict helper from `services.migrations._helpers`** —
   `_add_column_if_missing` there checks `_has_column()` first and only ALTERs
-  when missing. Migrations 001 and 012 carry an older inline helper that
+  when missing. Migration 001 carries an older inline helper that
   tries the ALTER and hides only a `duplicate column name` error (PASS-59-249,
-  under §4's carve-out: a database past version 12 never runs either again,
-  and a fresh one ends with the same schema). It is **not** the model to copy.
+  under §4's carve-out: a database past version 1 never runs it again, and a
+  fresh one ends with the same schema). It is **not** the model to copy.
 - **FK clauses on brand-new tables are free.** You only need the table-rebuild
   procedure (§9) when adding FKs to a table that already exists in production.
 
@@ -474,8 +474,9 @@ Reference: roadmap Pass 44.
     reads sibling files (e.g. migration 015 ingests `data/psn_tokens.json`),
     use `os.path.join` and tolerate `OSError` on Windows.
 11. **Cascade or delete trigger?** `get_db()` turns on `PRAGMA foreign_keys`,
-    but `ensure_user_tables()` (`services/database_init.py`), two connections
-    in `app.py` and `services/museum_seed.py` open one without it, and a
+    but `ensure_user_tables()` (`services/database_init.py`), the plain
+    `sqlite3.connect` calls in `app.py`, the restore connection in
+    `routes/settings.py` and `services/museum_seed.py` open one without it, and a
     delete there skips `ON DELETE CASCADE`. Add a delete trigger for a table
     tied to `games` whose rows must not outlive the game on any connection
     (021, 040, 046 and 048 do); rely on the cascade alone only where an
