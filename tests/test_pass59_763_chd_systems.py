@@ -152,3 +152,23 @@ def test_files_finished_before_cancel_keep_their_status(rom_client, monkeypatch)
     assert task['status'] == 'cancelled' and task['end_time']
     assert [(f['source'], f['status']) for f in task['results']['files']] == [
         (str(roms / 'a.cue'), 'success')]
+
+
+@pytest.mark.parametrize('folder,system', [
+    ('GameCube', 'gc'), ('Wii U', 'wiiu'), ('gc', 'gc'), ('PS2', 'ps2'),
+    ('Playstation 3', 'ps3'), ('snes', 'snes'), ('Unknown Box', 'unknown box'),
+])
+def test_alias_folders_map_to_the_catalog_id(tmp_path, folder, system):
+    from scraper.rom_tools import chd_system_of
+    disc = tmp_path / folder / 'Game.iso'
+    disc.parent.mkdir()
+    disc.write_bytes(b'x')
+    assert chd_system_of(str(disc), str(tmp_path)) == system
+
+
+def test_gamecube_alias_folder_is_not_offered(tmp_path):
+    from scraper.rom_tools import chd_skip_reason, chd_system_of
+    disc = tmp_path / 'GameCube' / 'Game.iso'
+    disc.parent.mkdir()
+    disc.write_bytes(b'x')
+    assert chd_skip_reason(str(disc), chd_system_of(str(disc), str(tmp_path))) == 'no_chd_support'

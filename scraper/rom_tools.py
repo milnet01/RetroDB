@@ -105,15 +105,32 @@ CHD_SOURCE_SUFFIXES = ('.iso', '.cue', '.gdi')
 CHD_SCAN_SUFFIXES = CHD_SOURCE_SUFFIXES + ('.mds',)
 
 
+def _canonical_system_id(folder: str) -> str:
+    """The catalog id for a folder name, through the platform names the
+    library scan uses ('GameCube' and 'Wii U' folders -> 'gc' and 'wiiu').
+    A folder that is already an id, or that no table knows, comes back as is."""
+    from services.game_utils import PLATFORM_NAME_MAP
+    from services.system_catalog import SYSTEM_NAME_MAP
+    if folder in SYSTEM_NAME_MAP:
+        return folder
+    platform = PLATFORM_NAME_MAP.get(folder)
+    for system_id in SYSTEM_NAME_MAP:
+        if platform and PLATFORM_NAME_MAP.get(system_id) == platform:
+            return system_id
+    return folder
+
+
 def chd_system_of(path: str, rom_root: str) -> str:
-    """The system a disc image belongs to: the first folder under the ROM
-    root, lower case. '' when the file sits in the root or outside it."""
+    """The system a disc image belongs to: the catalog id of the first folder
+    under the ROM root. '' when the file sits in the root or outside it."""
     try:
         rel = os.path.relpath(os.path.realpath(path), os.path.realpath(rom_root))
     except ValueError:
         return ''
     parts = rel.split(os.sep)
-    return parts[0].lower() if len(parts) > 1 and parts[0] != '..' else ''
+    if len(parts) > 1 and parts[0] != '..':
+        return _canonical_system_id(parts[0].lower())
+    return ''
 
 
 def chd_skip_reason(path: str, system: str) -> Optional[str]:
@@ -959,9 +976,11 @@ class ArchiveScanner:
                 # Every non-zero exit is a failure; no partial success is handled.
                 error_msg = result.stderr or result.stdout or "Failed to remove files"
                 logger.error(f"Failed to remove files: {error_msg}")
+                from flask_babel import gettext as _
                 return {"success": False,
-                        "error": f"The {cmd[0]} tool could not remove the files from the archive "
-                                 f"(exit code {result.returncode}). Nothing was confirmed removed."}
+                        "error": _("The %(tool)s tool could not remove the files from the archive "
+                                   "(exit code %(code)s). Nothing was confirmed removed.")
+                        % {"tool": cmd[0], "code": result.returncode}}
                 
         except subprocess.TimeoutExpired:
             logger.error(f"Timeout removing files from {archive_path}")
