@@ -14,23 +14,9 @@ import sqlite3
 import config
 from services.auth import hash_password
 from services.migrations import apply_pending, current_version, latest_version
+from services.migrations._helpers import _add_column_if_missing
 
 logger = logging.getLogger(__name__)
-
-
-def _add_column_if_missing(cursor, table, column, coldef):
-    """Additive ALTER that no-ops if the column already exists.
-
-    Replaces the `try: ALTER ... except sqlite3.OperationalError: pass`
-    idiom — the prior form also swallowed real schema errors (syntax
-    typos in `coldef`, missing parent table, locked DB). The explicit
-    PRAGMA probe keeps the idempotency while letting surprising errors
-    bubble up.
-    """
-    cols = {row[1] for row in cursor.execute(f"PRAGMA table_info({table})")}
-    if column in cols:
-        return
-    cursor.execute(f"ALTER TABLE {table} ADD COLUMN {column} {coldef}")
 
 
 def init_database():

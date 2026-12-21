@@ -3,7 +3,7 @@
 # =============================================================================
 # Adds the emulator registry (`emulators`) and per-system mapping
 # (`system_emulators`) tables, plus two override columns on `games`. Mirrors
-# the `controllers` / `system_controllers` shape established in baseline.
+# the `controllers` / `system_controllers` shape that migration 013 creates.
 #
 # Idempotent: re-applying produces no diff. Existing rows are not touched.
 # Seed data is loaded from data/emulator_seeds.json on Flask startup (see
@@ -11,19 +11,10 @@
 # =============================================================================
 
 import logging
-import sqlite3
+
+from services.migrations._helpers import _add_column_if_missing
 
 logger = logging.getLogger(__name__)
-
-
-def _add_column_if_missing(c, table, col_name, col_type):
-    """ALTER TABLE ADD COLUMN, hiding only the duplicate-column error. Any
-    other failure (a missing table, a bad default) is raised, not lost."""
-    try:
-        c.execute(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_type}")
-    except sqlite3.OperationalError as e:
-        if 'duplicate column name' not in str(e).lower():
-            raise
 
 
 def apply(conn):
@@ -64,5 +55,8 @@ def apply(conn):
     c.execute("CREATE INDEX IF NOT EXISTS idx_system_emulators_system  ON system_emulators(system_id)")
     c.execute("CREATE INDEX IF NOT EXISTS idx_system_emulators_default ON system_emulators(system_id, is_default)")
 
+    # DO NOT COPY this commit into a new migration. The runner owns the
+    # transaction (docs/specs/migrations.md §6, §11 item 4); a commit inside
+    # apply() ends it early. Kept here only because 012 has already shipped.
     conn.commit()
     logger.info("migration 012 applied: emulators + system_emulators + games override columns")

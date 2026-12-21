@@ -9,6 +9,10 @@
 # logo or type is filled, so nothing set by hand changes.
 # =============================================================================
 
+# This frozen migration calls today's `system_defaults`, not a copy (027 keeps
+# its own copy; 030 guards its imports). Renaming or removing it breaks
+# start-up for any database below version 45, and changing what it returns
+# changes what 045 does.
 from services.game_utils import system_defaults
 
 

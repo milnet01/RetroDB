@@ -18,7 +18,11 @@
 
 import logging
 
-from services.migrations._helpers import _add_column_if_missing
+from services.migrations._helpers import (
+    _add_column_if_missing,
+    _admin_user_id,
+    _table_exists,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -29,11 +33,7 @@ def apply(conn):
     target_tables = ('tags', 'lists', 'wishlist')
 
     for table in target_tables:
-        exists = cursor.execute(
-            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
-            (table,),
-        ).fetchone() is not None
-        if not exists:
+        if not _table_exists(cursor, table):
             # Migration 001 creates all three; this branch only fires if the
             # baseline migration did not run (impossible in practice — the
             # ordered MIGRATIONS list runs 001 before 005). Stay defensive.
@@ -51,10 +51,7 @@ def apply(conn):
     # Pass 24 — collapse cleanly to "admin owns everything", matching the
     # pre-migration behavior where any logged-in user could see/mutate any
     # row.
-    users_exists = cursor.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='users'"
-    ).fetchone() is not None
-    if not users_exists:
+    if not _table_exists(cursor, 'users'):
         # Nothing to do — collection tables are either empty (fresh install)
         # or the caller hasn't bootstrapped the users table yet, so there's
         # no admin id to backfill against. Pass 30.1 made this unreachable
@@ -63,12 +60,9 @@ def apply(conn):
         # any future caller that runs migrations against an incomplete DB.
         return
 
-    admin = cursor.execute(
-        "SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1"
-    ).fetchone()
-    if not admin:
+    admin_id = _admin_user_id(cursor)
+    if admin_id is None:
         return
-    admin_id = admin[0]
 
     for table in target_tables:
         cursor.execute(

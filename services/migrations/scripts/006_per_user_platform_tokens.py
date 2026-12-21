@@ -13,9 +13,10 @@
 # the table.
 #
 # `psn_sync_status` historically used `WHERE id = 1` as the singleton key. We
-# add `user_id` (NOT NULL after backfill), a UNIQUE constraint on it so the
-# existing INSERT-OR-REPLACE pattern can pivot from id to user_id, and an
-# index. Routes scope status reads by `g.user['id']`; the sync writer now
+# add `user_id` (nullable: it is never made NOT NULL, and a row stays NULL
+# when no admin exists to own it), a partial UNIQUE index on it so the
+# existing INSERT-OR-REPLACE pattern can pivot from id to user_id.
+# Queries must not assume `psn_sync_status.user_id` is set. Routes scope status reads by `g.user['id']`; the sync writer now
 # upserts under that key.
 # =============================================================================
 
@@ -23,17 +24,22 @@ import json
 import logging
 import os
 
-from services.migrations._helpers import _add_column_if_missing, _table_exists
+from services.migrations._helpers import (
+    _add_column_if_missing,
+    _admin_user_id,
+    _table_exists,
+)
 
 logger = logging.getLogger(__name__)
 
 
 def _data_dir(cursor):
-    """Best-effort path to the data/ directory for ingesting legacy token files.
+    """The directory that holds the database file (from `PRAGMA database_list`).
 
-    The migration runs against an open sqlite3 connection — the file's path is
-    accessible via `PRAGMA database_list`, and the legacy token files have
-    always lived as siblings of the DB file (they share the data/ folder).
+    This is NOT the data/ directory on the shipped layout: the database is in
+    `database/` and the token files are in `data/`, so this never finds them.
+    Migration 015 repeats the ingest with the right directories. Do not reuse
+    this helper to find the data/ folder.
     """
     row = cursor.execute("PRAGMA database_list").fetchone()
     if not row:
@@ -67,10 +73,7 @@ def apply(conn):
     if not _table_exists(cursor, 'users'):
         return
 
-    admin = cursor.execute(
-        "SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1"
-    ).fetchone()
-    admin_id = admin[0] if admin else None
+    admin_id = _admin_user_id(cursor)
 
     # Ingest legacy token JSON files into the table for the first admin.
     # Best-effort: any file-system or JSON error leaves the file in place so

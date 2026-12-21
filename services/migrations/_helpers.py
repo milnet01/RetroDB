@@ -4,10 +4,10 @@
 # Functions previously copy-pasted across migrations 005/006/007/008/009.
 # Consolidated here so a fix or hardening lands in one place.
 #
-# Scope: post-baseline migrations only. Migration 001 keeps its own
-# `_add_column_if_missing` because the baseline's lenient try/except predates
-# this strict-check pattern and runs against legacy pre-versioned schemas
-# whose error surface differs from the cleanly-versioned post-baseline path.
+# Scope: every migration after 001, and `services/database_init.py`, imports
+# these. Migration 001 keeps its own `_add_column_if_missing` (it tries the
+# ALTER and hides only the duplicate-column error); it is frozen, so a change
+# to the helper below does not reach it.
 #
 # Underscore-prefixed names match the original local helpers so call sites
 # in each migration keep reading as `_table_exists(...)` after the import

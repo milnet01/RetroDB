@@ -18,7 +18,7 @@
 # 12-step rebuild + scoped foreign_key_check (Pass 45.10 pattern).
 #
 # Backfill: rows referencing now-deleted games/users are dropped during
-# the INSERT (LEFT JOIN games/users ON ... WHERE games.id IS NULL → skip).
+# the INSERT (INNER JOIN games and users, so a row with no parent is skipped).
 # This is the equivalent of running ON DELETE CASCADE retroactively.
 #
 # Why a rebuild even on installs with no orphans: the absence of the FK
@@ -29,14 +29,9 @@
 
 import logging
 
+from services.migrations._helpers import _table_exists
+
 logger = logging.getLogger(__name__)
-
-
-def _table_exists(cursor, name):
-    return cursor.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
-        (name,),
-    ).fetchone() is not None
 
 
 def _foreign_key_count(cursor, table):
@@ -78,8 +73,10 @@ def apply(conn):
     # Only attempt the orphan-pruning INSERT if both parent tables exist.
     # Minimal-schema test fixtures may run migrations against a DB that
     # doesn't have games/users; on those, an empty source table means
-    # nothing to migrate. Production always has both tables (baseline +
-    # migration 005), so this guard is purely a test-fixture courtesy.
+    # nothing to migrate. Production always has both tables (games from
+    # migration 001, users from ensure_user_tables() in
+    # services/database_init.py), so this guard is purely a test-fixture
+    # courtesy.
     # PASS-59-60 — rows with no parent tables to join against cannot be
     # copied, and the DROP below would discard them; raise instead.
     parents_exist = _table_exists(cursor, 'games') and _table_exists(cursor, 'users')

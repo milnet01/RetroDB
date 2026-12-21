@@ -10,8 +10,8 @@
 #
 # SQLite's default is `recursive_triggers = OFF`, so the UPDATE trigger's
 # inner UPDATE does not re-fire itself. If a future PRAGMA change flips
-# recursion on, the WHEN clause still short-circuits on the second pass
-# (the column is already the same value).
+# recursion on, the WHEN clause still stops it on the second pass: the inner
+# UPDATE has changed updated_at, so NEW.updated_at no longer IS OLD.updated_at.
 # =============================================================================
 
 import logging

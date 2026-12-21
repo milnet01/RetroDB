@@ -10,9 +10,11 @@
 #   * `games.igdb_id` / `games.screenscraper_id` — suggestion signals, filled by
 #     scrapes and the Backfill Alternate Titles job.
 #
-# RetroDB turns on `PRAGMA foreign_keys` on every connection (get_db() in
-# services/database.py), so the REFERENCES clauses below are enforced. The
-# triggers add what a foreign key cannot: a group never keeps fewer than two
+# get_db() in services/database.py turns on `PRAGMA foreign_keys`, so the
+# REFERENCES clauses below are enforced for deletes made through it. Some
+# connections open without it (docs/specs/migrations.md §11 item 11), so a
+# delete made there skips the cascade. The triggers add what a foreign key
+# cannot, and run on every connection: a group never keeps fewer than two
 # members when a row is deleted, becomes a bonus disc, or moves to another
 # system. A deleted game's rejections go with it twice over: by the cascade
 # and by a trigger. Links themselves are written only by

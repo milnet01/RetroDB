@@ -19,14 +19,9 @@
 
 import logging
 
+from services.migrations._helpers import _table_exists
+
 logger = logging.getLogger(__name__)
-
-
-def _table_exists(cursor, name):
-    return cursor.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
-        (name,),
-    ).fetchone() is not None
 
 
 def apply(conn):

@@ -245,9 +245,9 @@ def apply(conn):
         try:
             c.execute(f"CREATE INDEX IF NOT EXISTS {idx_name} ON games({idx_col})")
         except sqlite3.OperationalError:
-            # Some indexes target columns added by other modules (e.g.
-            # has_retroachievements / critic_score / user_score live in
-            # ra_sync.py); skip silently if the column isn't there yet.
+            # Some indexes target columns this migration does not create (e.g.
+            # has_retroachievements / critic_score / user_score are added by
+            # migration 013); skip silently if the column isn't there yet.
             pass
 
     composite_indexes = [
@@ -259,15 +259,14 @@ def apply(conn):
         try:
             c.execute(f"CREATE INDEX IF NOT EXISTS {idx_name} ON games({idx_cols})")
         except sqlite3.OperationalError:
-            # Legacy install whose `games` table pre-dates one of the indexed
-            # columns — the column will be re-added by the baseline's
-            # games_columns ALTER block, but some composite indexes target
-            # columns in the original CREATE TABLE (e.g. `scraped`). If a
-            # minimal seeded DB is missing that column the index just gets
-            # skipped; the normal startup path always has it.
+            # A `games` table that lacks one of the indexed columns (`system_id`,
+            # `scraped`, `is_bonus_disc`) — the ALTER block above has already
+            # run, and it does not add those three, so a minimal seeded DB
+            # missing one just skips the index; the normal startup path always
+            # has them.
             pass
 
-    # PSN tables are created on first PSN sync (services/psn_sync.py); guard
+    # PSN tables are created by migration 007 or on first PSN sync; guard
     # ALTERs so a fresh install with no PSN data doesn't blow up.
     psn_games_exists = c.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='psn_games'"

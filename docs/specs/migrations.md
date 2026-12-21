@@ -473,7 +473,13 @@ Reference: roadmap Pass 44.
     is path separators and file permissions in helper code. If your migration
     reads sibling files (e.g. migration 015 ingests `data/psn_tokens.json`),
     use `os.path.join` and tolerate `OSError` on Windows.
-
+11. **Cascade or delete trigger?** `get_db()` turns on `PRAGMA foreign_keys`,
+    but `ensure_user_tables()` (`services/database_init.py`), two connections
+    in `app.py` and `services/museum_seed.py` open one without it, and a
+    delete there skips `ON DELETE CASCADE`. Add a delete trigger for a table
+    tied to `games` whose rows must not outlive the game on any connection
+    (021, 040, 046 and 048 do); rely on the cascade alone only where an
+    orphan row is harmless (033, 035 and 053 do).
 ---
 
 ## 12. Testing

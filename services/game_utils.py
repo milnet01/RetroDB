@@ -1608,6 +1608,9 @@ def system_defaults(folder):
 
     A logo imported from ES-DE (under IMAGE_PATH) wins over the bundled one
     (under STATIC_PATH), as on Settings' Refresh Logos.
+
+    Migration 045 imports this by name and runs it live: renaming it breaks
+    start-up for databases below version 45.
     """
     logo = None
     for root in (config.IMAGE_PATH, os.path.join(config.STATIC_PATH, 'images')):
