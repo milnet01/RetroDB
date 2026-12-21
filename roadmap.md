@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=790 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=792 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11680,6 +11680,18 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** We look again later at whether HowLongToBeat lets programs ask for play times.
   Kind: chore.
   Source: PASS-59-786 spec §9, 2026-12-21.
+
+- 📋 [PASS-59-791] **Play time: RAWG fallback offers a different game as the match (bug, MEDIUM).**
+  scraper/playtime_sources.py from_rawg/_pick take RAWG's best candidate whatever its title score. Live checks 2026-12-21: 'NBA Live 10' (PSP) → 'NBA 2K13' at 50%, 'Cabela's North American Adventures' → 'Zwei: The Arges Adventure' at 60%, 'Dragon Defender' → 'Double Dragon' at 43%. The bulk job queues them (below 95), so the review list fills with wrong games, and Other matches offers them as 'The lookup now finds another game'. Add a title-score floor for RAWG (and check IGDB's path), with a test.
+  **Layman:** When IGDB has no play time, RetroDB no longer suggests a different game's time from RAWG.
+  Kind: fix.
+  Source: Real-key ROM Tools checks 2026-12-21.
+
+- 📋 [PASS-59-792] **Bulk AI Fill counts a game with no such value as failed (bug, LOW).**
+  Live run 2026-12-21, Franchise on 3 Xbox One games: Halo MCC filled 'Halo'; Quantum Break and Ryse (no series) logged 'no valid fields parsed from response' and the status said failed: 2. Check what the AI answered; if it said there is none, count it as unchanged, not failed.
+  **Layman:** Bulk AI Fill stops calling a game 'failed' when it simply has no series or value to fill.
+  Kind: fix.
+  Source: Real-key ROM Tools checks 2026-12-21.
 
 ## 4.0.x — Fixes and new features for the web version
 
