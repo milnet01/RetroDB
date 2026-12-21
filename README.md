@@ -45,7 +45,7 @@
 - **Themes** - Cyberpunk, Matrix, Amber, Ocean, Cathedral (`christian` internal key), Blade Runner, and Elite (vector starfield) with animated canvas effects, plus still themes in the colours of eras and games: Arcade Cabinet, Pocket LCD, 16-bit Sunset, Vector Display, Pac-Man, Castlevania, Metroid, The Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout, Crash Bandicoot, Spyro the Dragon, Final Fantasy VII, Halo, Gears of War, Forza Horizon and Fable
 - **Languages** - The interface, help manual and changelog are translated; pick your language in Settings
 - **Multi-User Support** - Role-based access control (admin, editor, player, viewer); a player can view and launch games
-- **How Long to Beat** - Playtime estimates for your games, beside your own Steam play time
+- **Play Times** - Playtime estimates from IGDB and RAWG, or typed in by hand, beside your own Steam play time
 - **Search Anywhere** - Find any game or console from every page
 - **Self-Updater** - An admin installs a new version from Settings; RetroDB backs up the database first and rolls back if the update fails
 - **Phone and Tablet Layout** - The pages fit a small screen
@@ -263,5 +263,5 @@ RetroDB does not distribute or host ROM files.
 - Achievement data from [RetroAchievements](https://retroachievements.org/), [Steam](https://store.steampowered.com/), [Xbox](https://www.xbox.com/)
 - Trophy data from [PlayStation Network](https://www.playstation.com/) and [RPCS3](https://rpcs3.net/)
 - AI metadata via [Google Gemini](https://ai.google.dev/), [OpenAI](https://openai.com/), [Anthropic Claude](https://www.anthropic.com/)
-- Playtime data from [HowLongToBeat](https://howlongtobeat.com/)
+- Playtime data from [IGDB](https://www.igdb.com/) and [RAWG](https://rawg.io/)
 - Image upscaling via [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (ONNX Runtime)
