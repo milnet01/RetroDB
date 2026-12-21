@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 14:24+0200\n"
+"POT-Creation-Date: 2026-12-21 14:39+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -2115,6 +2115,15 @@ msgstr ""
 "Erfolge konnten nicht von Xbox abgerufen werden. Versuche es später "
 "erneut."
 
+#: scraper/rom_tools.py:981
+#, python-format
+msgid ""
+"The %(tool)s tool could not remove the files from the archive (exit code "
+"%(code)s). Nothing was confirmed removed."
+msgstr ""
+"Das Werkzeug %(tool)s konnte die Dateien nicht aus dem Archiv entfernen "
+"(Exit-Code %(code)s). Es ist nicht bestätigt, dass etwas entfernt wurde."
+
 #: services/auth.py:325
 msgid "Authentication required"
 msgstr "Anmeldung erforderlich"
@@ -2898,7 +2907,7 @@ msgstr "Röhrenbildschirm (CRT)"
 #: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:618
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:886
-#: templates/chd_converter.html:154 templates/chd_verify.html:127
+#: templates/chd_converter.html:156 templates/chd_verify.html:129
 #: templates/controllers.html:310 templates/game_detail.html:646
 #: templates/login.html:252 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
@@ -3050,7 +3059,7 @@ msgid "Close modal / cancel"
 msgstr "Modal schließen / abbrechen"
 
 #: services/js_i18n_strings.py:857 templates/dashboard.html:191
-#: templates/multi_disc_organizer.html:403 templates/setup.html:21
+#: templates/multi_disc_organizer.html:415 templates/setup.html:21
 msgid "Complete"
 msgstr "Abgeschlossen"
 
@@ -3502,10 +3511,10 @@ msgstr "Einträge zusammengeführt."
 #: templates/archive_scanner.html:1119 templates/archive_scanner.html:1382
 #: templates/archive_scanner.html:1385 templates/archive_scanner.html:1409
 #: templates/archive_scanner.html:1412 templates/archive_scanner.html:1468
-#: templates/archive_scanner.html:1471 templates/chd_converter.html:383
-#: templates/chd_converter.html:460 templates/chd_converter.html:464
-#: templates/chd_verify.html:288 templates/chd_verify.html:363
-#: templates/chd_verify.html:367 templates/controllers.html:936
+#: templates/archive_scanner.html:1471 templates/chd_converter.html:385
+#: templates/chd_converter.html:468 templates/chd_converter.html:472
+#: templates/chd_verify.html:290 templates/chd_verify.html:371
+#: templates/chd_verify.html:375 templates/controllers.html:936
 #: templates/controllers.html:940 templates/controllers.html:1008
 #: templates/controllers.html:1012 templates/controllers.html:1026
 #: templates/controllers.html:1046 templates/controllers.html:1050
@@ -3514,7 +3523,7 @@ msgstr "Einträge zusammengeführt."
 #: templates/controllers.html:1167 templates/controllers.html:1185
 #: templates/controllers.html:1216 templates/controllers.html:1276
 #: templates/controllers.html:1280 templates/dashboard.html:1233
-#: templates/duplicate_finder.html:643 templates/duplicate_finder.html:646
+#: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:345
 #: templates/local_trophy_detail.html:426
@@ -3606,7 +3615,7 @@ msgid "Exclusive"
 msgstr "Exklusiv"
 
 #: services/js_i18n_strings.py:972 templates/archive_scanner.html:746
-#: templates/chd_converter.html:219 templates/game_imports.html:698
+#: templates/chd_converter.html:221 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:472
 msgid "Failed"
@@ -3652,7 +3661,7 @@ msgstr "Daten konnten nicht gelöscht werden"
 msgid "Failed to clear references"
 msgstr "Verweise konnten nicht gelöscht werden"
 
-#: services/js_i18n_strings.py:982 templates/screenshot_dedup.html:665
+#: services/js_i18n_strings.py:982 templates/screenshot_dedup.html:667
 msgid "Failed to delete"
 msgstr "Löschen fehlgeschlagen"
 
@@ -4588,7 +4597,7 @@ msgstr "Teil einer Reihe"
 #: services/js_i18n_strings.py:1184 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:615 templates/archive_scanner.html:755
 #: templates/archive_scanner.html:1609 templates/archive_scanner.html:1640
-#: templates/chd_converter.html:152 templates/chd_verify.html:125
+#: templates/chd_converter.html:154 templates/chd_verify.html:127
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:264 templates/screenshot_dedup.html:273
 #: templates/ss_region_repair.html:110
@@ -4664,9 +4673,9 @@ msgid "Processing images…"
 msgstr "Bilder werden verarbeitet…"
 
 #: services/js_i18n_strings.py:1201 templates/archive_scanner.html:1140
-#: templates/chd_converter.html:213 templates/chd_verify.html:260
-#: templates/duplicate_finder.html:365 templates/game_imports.html:425
-#: templates/screenshot_dedup.html:364
+#: templates/chd_converter.html:215 templates/chd_verify.html:262
+#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "Wird verarbeitet..."
 
@@ -4960,8 +4969,8 @@ msgstr "Wird gespeichert…"
 msgid "Scan failed (HTTP {status})"
 msgstr "Scan fehlgeschlagen (HTTP {status})"
 
-#: services/js_i18n_strings.py:1265 templates/duplicate_finder.html:392
-#: templates/screenshot_dedup.html:391
+#: services/js_i18n_strings.py:1265 templates/duplicate_finder.html:394
+#: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
 msgstr "Scan fehlgeschlagen: {error}"
@@ -4971,10 +4980,10 @@ msgstr "Scan fehlgeschlagen: {error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "{paths} Pfade durchsucht · {found} Treffer gefunden."
 
-#: services/js_i18n_strings.py:1267 templates/chd_converter.html:202
-#: templates/duplicate_finder.html:429 templates/duplicate_finder.html:446
+#: services/js_i18n_strings.py:1267 templates/chd_converter.html:204
+#: templates/duplicate_finder.html:431 templates/duplicate_finder.html:448
 #: templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:429
+#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
 #: templates/settings.html:1588
 msgid "Scanning..."
 msgstr "Wird gescannt..."
@@ -5090,8 +5099,8 @@ msgstr "Reihe auswählen"
 msgid "Select Source"
 msgstr "Quelle auswählen"
 
-#: services/js_i18n_strings.py:1293 templates/chd_converter.html:199
-#: templates/chd_verify.html:172 templates/game_imports.html:429
+#: services/js_i18n_strings.py:1293 templates/chd_converter.html:201
+#: templates/chd_verify.html:174 templates/game_imports.html:429
 #: templates/psn_trophies.html:824
 #, python-brace-format
 msgid "Select {name}"
@@ -5209,7 +5218,7 @@ msgstr "Anmeldung läuft…"
 msgid "Size: {before} MB → {after} MB"
 msgstr "Größe: {before} MB → {after} MB"
 
-#: services/js_i18n_strings.py:1316 templates/chd_converter.html:218
+#: services/js_i18n_strings.py:1316 templates/chd_converter.html:220
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "Übersprungen"
@@ -5649,9 +5658,9 @@ msgid "Unknown System"
 msgstr "Unbekanntes System"
 
 #: services/js_i18n_strings.py:1397 templates/base.html:639
-#: templates/base.html:720 templates/chd_converter.html:203
-#: templates/duplicate_finder.html:392 templates/rom_tools_settings.html:511
-#: templates/screenshot_dedup.html:391 templates/settings.html:1747
+#: templates/base.html:720 templates/chd_converter.html:205
+#: templates/duplicate_finder.html:394 templates/rom_tools_settings.html:511
+#: templates/screenshot_dedup.html:393 templates/settings.html:1747
 msgid "Unknown error"
 msgstr "Unbekannter Fehler"
 
@@ -5893,8 +5902,8 @@ msgstr "vor {count} Tagen"
 msgid "{count} files"
 msgstr "{count} Dateien"
 
-#: services/js_i18n_strings.py:1447 templates/duplicate_finder.html:635
-#: templates/screenshot_dedup.html:654
+#: services/js_i18n_strings.py:1447 templates/duplicate_finder.html:637
+#: templates/screenshot_dedup.html:656
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "{count} Dateien konnten nicht gelöscht werden."
@@ -6384,16 +6393,7 @@ msgstr ""
 msgid "The player has no core for this system."
 msgstr "Der Player hat keinen Core für dieses System."
 
-#: services/jobs/alt_titles_backfill.py:43
-msgid ""
-"No source answered for the first games, so the backfill was stopped. "
-"Check the IGDB and ScreenScraper keys in Settings > Scraping."
-msgstr ""
-"Bei den ersten Spielen hat keine Quelle geantwortet, daher wurde das "
-"Nachfüllen angehalten. Prüfe die IGDB- und ScreenScraper-Schlüssel unter "
-"Einstellungen > Scraping."
-
-#: services/jobs/alt_titles_backfill.py:45
+#: services/jobs/alt_titles_backfill.py:40
 msgid ""
 "IGDB and ScreenScraper are both stopped (limit reached, key refused or "
 "not answering), so the backfill was stopped. Check Settings > Scraping."
@@ -6520,8 +6520,8 @@ msgstr "Franchise"
 msgid "Bulk Scraping"
 msgstr "Massen-Scraping"
 
-#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:161
-#: templates/chd_verify.html:134 templates/reports.html:527
+#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
+#: templates/chd_verify.html:136 templates/reports.html:527
 msgid "Preparing..."
 msgstr "Wird vorbereitet..."
 
@@ -7385,7 +7385,7 @@ msgstr "Größte Spiele"
 msgid "Game"
 msgstr "Spiel"
 
-#: templates/analytics.html:660 templates/chd_converter.html:208
+#: templates/analytics.html:660 templates/chd_converter.html:210
 #: templates/settings.html:3003
 msgid "Size"
 msgstr "Größe"
@@ -7601,8 +7601,8 @@ msgid "Unwanted"
 msgstr "Unerwünscht"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:655 templates/screenshot_dedup.html:270
-#: templates/screenshot_dedup.html:500 templates/screenshot_review.html:77
+#: templates/duplicate_finder.html:657 templates/screenshot_dedup.html:270
+#: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "Scan starten"
 
@@ -7622,8 +7622,8 @@ msgstr "Stapel-M3U"
 msgid "Ready to scan"
 msgstr "Bereit zum Scannen"
 
-#: templates/archive_scanner.html:649 templates/duplicate_finder.html:298
-#: templates/screenshot_dedup.html:337
+#: templates/archive_scanner.html:649 templates/duplicate_finder.html:300
+#: templates/screenshot_dedup.html:339
 msgid "Scan Log"
 msgstr "Scan-Protokoll"
 
@@ -7637,7 +7637,7 @@ msgid "Date & Time"
 msgstr "Datum & Uhrzeit"
 
 #: templates/_settings_tabs/customization.html:50
-#: templates/archive_scanner.html:683 templates/chd_converter.html:209
+#: templates/archive_scanner.html:683 templates/chd_converter.html:211
 #: templates/settings_emulators.html:201
 msgid "Type"
 msgstr "Typ"
@@ -7689,7 +7689,7 @@ msgstr "Warten auf Start..."
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:769
 #: templates/controllers.html:334 templates/game_detail.html:159
-#: templates/logs.html:744 templates/screenshot_dedup.html:552
+#: templates/logs.html:744 templates/screenshot_dedup.html:554
 #: templates/settings.html:3024 templates/wishlist.html:622
 msgid "Delete"
 msgstr "Löschen"
@@ -7708,8 +7708,8 @@ msgstr "Ihre Scanner-Auswahl konnte nicht gespeichert werden."
 msgid "No paths excluded"
 msgstr "Keine Pfade ausgeschlossen"
 
-#: templates/archive_scanner.html:1009 templates/chd_converter.html:239
-#: templates/chd_verify.html:190 templates/duplicate_finder.html:326
+#: templates/archive_scanner.html:1009 templates/chd_converter.html:241
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr ""
 "Dieser Ordner liegt außerhalb des ROM-Ordners und kann daher nicht "
@@ -7770,8 +7770,8 @@ msgstr "Scan abbrechen"
 msgid "Are you sure you want to cancel the scan?"
 msgstr "Möchtest du den Scan wirklich abbrechen?"
 
-#: templates/archive_scanner.html:1338 templates/chd_converter.html:430
-#: templates/chd_verify.html:332 templates/duplicate_finder.html:609
+#: templates/archive_scanner.html:1338 templates/chd_converter.html:438
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:611
 #: templates/psn_trophies.html:1592
 msgid "No Selection"
 msgstr "Keine Auswahl"
@@ -8227,7 +8227,7 @@ msgid "Error:"
 msgstr "Fehler:"
 
 #: templates/base.html:642 templates/base.html:723
-#: templates/chd_converter.html:204
+#: templates/chd_converter.html:206
 msgid "An error occurred"
 msgstr "Ein Fehler ist aufgetreten"
 
@@ -8439,85 +8439,85 @@ msgstr "Originaldateien nach Erfolg löschen"
 msgid "Skip existing CHD files"
 msgstr "Vorhandene CHD-Dateien überspringen"
 
-#: templates/chd_converter.html:150
+#: templates/chd_converter.html:151
 msgid "Start Conversion"
 msgstr "Konvertierung starten"
 
-#: templates/chd_converter.html:170
+#: templates/chd_converter.html:172
 msgid "Conversion Statistics"
 msgstr "Konvertierungsstatistik"
 
-#: templates/chd_converter.html:176
+#: templates/chd_converter.html:178
 msgid "Files Converted"
 msgstr "Konvertierte Dateien"
 
-#: templates/chd_converter.html:180
+#: templates/chd_converter.html:182
 msgid "Original Size"
 msgstr "Originalgröße"
 
-#: templates/chd_converter.html:184
+#: templates/chd_converter.html:186
 msgid "Compressed Size"
 msgstr "Komprimierte Größe"
 
-#: templates/chd_converter.html:188
+#: templates/chd_converter.html:190
 msgid "Space Saved"
 msgstr "Eingesparter Speicher"
 
-#: templates/chd_converter.html:200 templates/chd_verify.html:173
+#: templates/chd_converter.html:202 templates/chd_verify.html:175
 #: templates/game_imports.html:232 templates/game_imports.html:286
 #: templates/game_imports.html:347 templates/game_imports.html:409
 msgid "Select all"
 msgstr "Alle auswählen"
 
-#: templates/chd_converter.html:205 templates/duplicate_finder.html:478
-#: templates/duplicate_finder.html:482 templates/screenshot_dedup.html:466
-#: templates/screenshot_dedup.html:470
+#: templates/chd_converter.html:207 templates/duplicate_finder.html:480
+#: templates/duplicate_finder.html:484 templates/screenshot_dedup.html:468
+#: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
 msgstr "Fehler: {message}"
 
-#: templates/chd_converter.html:206
+#: templates/chd_converter.html:208
 msgid "No convertible files found"
 msgstr "Keine konvertierbaren Dateien gefunden"
 
-#: templates/chd_converter.html:207
+#: templates/chd_converter.html:209
 msgid "Filename"
 msgstr "Dateiname"
 
-#: templates/chd_converter.html:210 templates/dashboard.html:24
+#: templates/chd_converter.html:212 templates/dashboard.html:24
 #: templates/dashboard.html:384 templates/dashboard.html:503
 #: templates/game_imports.html:235 templates/game_imports.html:287
 #: templates/game_imports.html:348 templates/game_imports.html:410
 msgid "Status"
 msgstr "Status"
 
-#: templates/chd_converter.html:211
+#: templates/chd_converter.html:213
 msgid "Pending"
 msgstr "Ausstehend"
 
-#: templates/chd_converter.html:212
+#: templates/chd_converter.html:214
 #, python-brace-format
 msgid "Converting: {file}"
 msgstr "Konvertiere: {file}"
 
-#: templates/chd_converter.html:214
+#: templates/chd_converter.html:216
 msgid "Converting"
 msgstr "Konvertiere"
 
-#: templates/chd_converter.html:215
+#: templates/chd_converter.html:217
 #, python-brace-format
 msgid "Not offered ({count}):"
 msgstr "Nicht angeboten ({count}):"
 
-#: templates/chd_converter.html:217
+#: templates/chd_converter.html:219
 msgid "Converted"
 msgstr "Konvertiert"
 
-#: templates/chd_converter.html:383
+#: templates/chd_converter.html:385
 msgid "Conversion failed"
 msgstr "Konvertierung fehlgeschlagen"
 
-#: templates/chd_converter.html:430 templates/chd_verify.html:332
+#: templates/chd_converter.html:438 templates/chd_verify.html:340
 msgid "No files selected"
 msgstr "Keine Dateien ausgewählt"
 
@@ -8548,36 +8548,36 @@ msgstr "Klicken Sie auf \"Nach CHD-Dateien scannen\", um Dateien zu finden"
 msgid "Verification"
 msgstr "Prüfung"
 
-#: templates/chd_verify.html:123
+#: templates/chd_verify.html:124
 msgid "Start Verification"
 msgstr "Prüfung starten"
 
-#: templates/chd_verify.html:143
+#: templates/chd_verify.html:145
 msgid "Verification Results"
 msgstr "Prüfergebnisse"
 
-#: templates/chd_verify.html:149
+#: templates/chd_verify.html:151
 msgid "Total Files"
 msgstr "Dateien insgesamt"
 
-#: templates/chd_verify.html:153
+#: templates/chd_verify.html:155
 msgid "Valid"
 msgstr "Gültig"
 
-#: templates/chd_verify.html:157
+#: templates/chd_verify.html:159
 msgid "Invalid"
 msgstr "Ungültig"
 
-#: templates/chd_verify.html:161
+#: templates/chd_verify.html:163
 msgid "Total Size"
 msgstr "Gesamtgröße"
 
-#: templates/chd_verify.html:259
+#: templates/chd_verify.html:261
 #, python-brace-format
 msgid "Verifying: {file}"
 msgstr "Prüfe: {file}"
 
-#: templates/chd_verify.html:288
+#: templates/chd_verify.html:290
 msgid "Verification failed"
 msgstr "Überprüfung fehlgeschlagen"
 
@@ -9539,53 +9539,53 @@ msgstr "Neueste behalten"
 msgid "Keep Smallest"
 msgstr "Kleinste behalten"
 
-#: templates/duplicate_finder.html:290 templates/screenshot_dedup.html:326
+#: templates/duplicate_finder.html:291 templates/screenshot_dedup.html:327
 msgid "Delete Unselected"
 msgstr "Nicht ausgewählte löschen"
 
 #: templates/_macros/game_page.html:81
 #: templates/_macros/library_controls.html:107
 #: templates/_modals/game_edit_modal.html:82
-#: templates/duplicate_finder.html:299 templates/game_detail.html:133
+#: templates/duplicate_finder.html:301 templates/game_detail.html:133
 #: templates/game_detail.html:686 templates/local_trophy_detail.html:161
 #: templates/local_trophy_detail.html:382 templates/museum/encyclopedia.html:80
-#: templates/reports.html:291 templates/screenshot_dedup.html:338
+#: templates/reports.html:291 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Löschen"
 
-#: templates/duplicate_finder.html:384 templates/screenshot_dedup.html:383
+#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "Scan abgeschlossen!"
 
-#: templates/duplicate_finder.html:396 templates/screenshot_dedup.html:395
+#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "Scan abgebrochen"
 
-#: templates/duplicate_finder.html:454
+#: templates/duplicate_finder.html:456
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "Scan wird gestartet in: {path}"
 
-#: templates/duplicate_finder.html:455
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "Methode: {method}, Rekursiv: {recursive}, Region ignorieren: {region}"
 
-#: templates/duplicate_finder.html:504
+#: templates/duplicate_finder.html:506
 msgid "No duplicates found!"
 msgstr "Keine Duplikate gefunden!"
 
-#: templates/duplicate_finder.html:530 templates/screenshot_dedup.html:547
+#: templates/duplicate_finder.html:532 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "{name} behalten"
 
-#: templates/duplicate_finder.html:609 templates/screenshot_dedup.html:631
+#: templates/duplicate_finder.html:611 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "Keine Dateien zum Löschen ausgewählt"
 
-#: templates/duplicate_finder.html:614
+#: templates/duplicate_finder.html:616
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -9596,7 +9596,7 @@ msgstr ""
 "\n"
 "Diese Aktion kann nicht rückgängig gemacht werden!"
 
-#: templates/duplicate_finder.html:616
+#: templates/duplicate_finder.html:618
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
@@ -9605,24 +9605,24 @@ msgstr ""
 "gleichem Namen können unterschiedliche Inhalte haben und daher keine "
 "exakten Kopien sein."
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
 msgid "Delete Files"
 msgstr "Dateien löschen"
 
-#: templates/duplicate_finder.html:630
+#: templates/duplicate_finder.html:632
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "Gelöschte Dateien: {deleted}. Freigegebener Speicherplatz: {size}"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:636
 msgid "One file could not be deleted."
 msgstr "Eine Datei konnte nicht gelöscht werden."
 
-#: templates/duplicate_finder.html:639
+#: templates/duplicate_finder.html:641
 msgid "Files Deleted"
 msgstr "Dateien gelöscht"
 
-#: templates/duplicate_finder.html:639
+#: templates/duplicate_finder.html:641
 msgid "No Files Deleted"
 msgstr "Keine Dateien gelöscht"
 
@@ -11532,7 +11532,7 @@ msgid "Scan for Loose Discs"
 msgstr "Nach losen Discs scannen"
 
 #: templates/multi_disc_organizer.html:154
-#: templates/multi_disc_organizer.html:369
+#: templates/multi_disc_organizer.html:378
 msgid "Organize All"
 msgstr "Alle organisieren"
 
@@ -11642,7 +11642,7 @@ msgstr "Organisiert"
 msgid "Created {path}"
 msgstr "{path} erstellt"
 
-#: templates/multi_disc_organizer.html:370
+#: templates/multi_disc_organizer.html:379
 #, python-brace-format
 msgid ""
 "Organize every multi-disc game ({count})?\n"
@@ -11653,12 +11653,12 @@ msgstr ""
 "\n"
 "Jedes Spiel erhält einen eigenen Ordner mit einer M3U-Playlist."
 
-#: templates/multi_disc_organizer.html:404
+#: templates/multi_disc_organizer.html:416
 #, python-brace-format
 msgid "Games organized: {count}. Failed: {failed}"
 msgstr "Organisierte Spiele: {count}. Fehlgeschlagen: {failed}"
 
-#: templates/multi_disc_organizer.html:405
+#: templates/multi_disc_organizer.html:417
 #, python-brace-format
 msgid "Games organized: {count}"
 msgstr "Organisierte Spiele: {count}"
@@ -13075,32 +13075,32 @@ msgstr "Wiedergewinnbarer Speicher"
 msgid "Keep Largest"
 msgstr "Größte behalten"
 
-#: templates/screenshot_dedup.html:449
+#: templates/screenshot_dedup.html:451
 #, python-brace-format
 msgid "Starting screenshot dedup scan ({method})"
 msgstr "Screenshot-Deduplizierungs-Scan wird gestartet ({method})"
 
-#: templates/screenshot_dedup.html:492
+#: templates/screenshot_dedup.html:494
 msgid "Cancelling scan..."
 msgstr "Scan wird abgebrochen..."
 
-#: templates/screenshot_dedup.html:510
+#: templates/screenshot_dedup.html:512
 msgid "No duplicate screenshots found!"
 msgstr "Keine doppelten Screenshots gefunden!"
 
-#: templates/screenshot_dedup.html:551
+#: templates/screenshot_dedup.html:553
 msgid "Keep"
 msgstr "Behalten"
 
-#: templates/screenshot_dedup.html:613
+#: templates/screenshot_dedup.html:615
 msgid "Selected largest file in each group"
 msgstr "Größte Datei in jeder Gruppe ausgewählt"
 
-#: templates/screenshot_dedup.html:636
+#: templates/screenshot_dedup.html:638
 msgid "Delete Duplicate Screenshots"
 msgstr "Doppelte Screenshots löschen"
 
-#: templates/screenshot_dedup.html:637
+#: templates/screenshot_dedup.html:639
 #, python-brace-format
 msgid ""
 "Duplicate screenshots to delete: {count}\n"
@@ -13113,19 +13113,19 @@ msgstr ""
 "Die Dateien werden von der Festplatte entfernt und die Verweise in der "
 "Datenbank aktualisiert. Das kann nicht rückgängig gemacht werden."
 
-#: templates/screenshot_dedup.html:649
+#: templates/screenshot_dedup.html:651
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}. Games updated: {updated}"
 msgstr ""
 "Gelöschte Dateien: {deleted}. Freigegebener Speicher: {size}. "
 "Aktualisierte Spiele: {updated}"
 
-#: templates/screenshot_dedup.html:661
+#: templates/screenshot_dedup.html:663
 #, python-brace-format
 msgid "Could not delete {name}: {reason}"
 msgstr "{name} konnte nicht gelöscht werden: {reason}"
 
-#: templates/screenshot_dedup.html:668
+#: templates/screenshot_dedup.html:670
 #, python-brace-format
 msgid "Failed to delete: {error}"
 msgstr "Löschen fehlgeschlagen: {error}"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-21 14:24+0200\n"
+"POT-Creation-Date: 2026-12-21 14:39+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hant\n"
@@ -2008,6 +2008,13 @@ msgstr "未找到該遊戲，或它不是 Xbox 遊戲"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "無法從 Xbox 取得成就。請稍後再試。"
 
+#: scraper/rom_tools.py:981
+#, python-format
+msgid ""
+"The %(tool)s tool could not remove the files from the archive (exit code "
+"%(code)s). Nothing was confirmed removed."
+msgstr "%(tool)s 工具無法從壓縮檔中移除檔案（結束代碼 %(code)s）。沒有任何項目被確認已移除。"
+
 #: services/auth.py:325
 msgid "Authentication required"
 msgstr "需要登入"
@@ -2777,7 +2784,7 @@ msgstr "CRT 螢幕"
 #: templates/_settings_tabs/account.html:836 templates/archive_scanner.html:618
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:886
-#: templates/chd_converter.html:154 templates/chd_verify.html:127
+#: templates/chd_converter.html:156 templates/chd_verify.html:129
 #: templates/controllers.html:310 templates/game_detail.html:646
 #: templates/login.html:252 templates/museum/_parts/browse_head.html:27
 #: templates/museum/_parts/controllers.html:17
@@ -2929,7 +2936,7 @@ msgid "Close modal / cancel"
 msgstr "關閉對話框 / 取消"
 
 #: services/js_i18n_strings.py:857 templates/dashboard.html:191
-#: templates/multi_disc_organizer.html:403 templates/setup.html:21
+#: templates/multi_disc_organizer.html:415 templates/setup.html:21
 msgid "Complete"
 msgstr "完成"
 
@@ -3365,10 +3372,10 @@ msgstr "項目已合併。"
 #: templates/archive_scanner.html:1119 templates/archive_scanner.html:1382
 #: templates/archive_scanner.html:1385 templates/archive_scanner.html:1409
 #: templates/archive_scanner.html:1412 templates/archive_scanner.html:1468
-#: templates/archive_scanner.html:1471 templates/chd_converter.html:383
-#: templates/chd_converter.html:460 templates/chd_converter.html:464
-#: templates/chd_verify.html:288 templates/chd_verify.html:363
-#: templates/chd_verify.html:367 templates/controllers.html:936
+#: templates/archive_scanner.html:1471 templates/chd_converter.html:385
+#: templates/chd_converter.html:468 templates/chd_converter.html:472
+#: templates/chd_verify.html:290 templates/chd_verify.html:371
+#: templates/chd_verify.html:375 templates/controllers.html:936
 #: templates/controllers.html:940 templates/controllers.html:1008
 #: templates/controllers.html:1012 templates/controllers.html:1026
 #: templates/controllers.html:1046 templates/controllers.html:1050
@@ -3377,7 +3384,7 @@ msgstr "項目已合併。"
 #: templates/controllers.html:1167 templates/controllers.html:1185
 #: templates/controllers.html:1216 templates/controllers.html:1276
 #: templates/controllers.html:1280 templates/dashboard.html:1233
-#: templates/duplicate_finder.html:643 templates/duplicate_finder.html:646
+#: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:345
 #: templates/local_trophy_detail.html:426
@@ -3469,7 +3476,7 @@ msgid "Exclusive"
 msgstr "獨佔"
 
 #: services/js_i18n_strings.py:972 templates/archive_scanner.html:746
-#: templates/chd_converter.html:219 templates/game_imports.html:698
+#: templates/chd_converter.html:221 templates/game_imports.html:698
 #: templates/logs.html:786 templates/reports.html:514
 #: templates/wishlist.html:472
 msgid "Failed"
@@ -3513,7 +3520,7 @@ msgstr "清除資料失敗"
 msgid "Failed to clear references"
 msgstr "清除參照失敗"
 
-#: services/js_i18n_strings.py:982 templates/screenshot_dedup.html:665
+#: services/js_i18n_strings.py:982 templates/screenshot_dedup.html:667
 msgid "Failed to delete"
 msgstr "刪除失敗"
 
@@ -4413,7 +4420,7 @@ msgstr "系列作品之一"
 #: services/js_i18n_strings.py:1184 templates/_bulk_scrape_modal.html:47
 #: templates/archive_scanner.html:615 templates/archive_scanner.html:755
 #: templates/archive_scanner.html:1609 templates/archive_scanner.html:1640
-#: templates/chd_converter.html:152 templates/chd_verify.html:125
+#: templates/chd_converter.html:154 templates/chd_verify.html:127
 #: templates/duplicate_finder.html:208 templates/multi_disc_organizer.html:157
 #: templates/psn_trophies.html:264 templates/screenshot_dedup.html:273
 #: templates/ss_region_repair.html:110
@@ -4489,9 +4496,9 @@ msgid "Processing images…"
 msgstr "正在處理圖片…"
 
 #: services/js_i18n_strings.py:1201 templates/archive_scanner.html:1140
-#: templates/chd_converter.html:213 templates/chd_verify.html:260
-#: templates/duplicate_finder.html:365 templates/game_imports.html:425
-#: templates/screenshot_dedup.html:364
+#: templates/chd_converter.html:215 templates/chd_verify.html:262
+#: templates/duplicate_finder.html:367 templates/game_imports.html:425
+#: templates/screenshot_dedup.html:366
 msgid "Processing..."
 msgstr "正在處理…"
 
@@ -4773,8 +4780,8 @@ msgstr "正在儲存…"
 msgid "Scan failed (HTTP {status})"
 msgstr "掃描失敗（HTTP {status}）"
 
-#: services/js_i18n_strings.py:1265 templates/duplicate_finder.html:392
-#: templates/screenshot_dedup.html:391
+#: services/js_i18n_strings.py:1265 templates/duplicate_finder.html:394
+#: templates/screenshot_dedup.html:393
 #, python-brace-format
 msgid "Scan failed: {error}"
 msgstr "掃描失敗：{error}"
@@ -4784,10 +4791,10 @@ msgstr "掃描失敗：{error}"
 msgid "Scanned {paths} paths · found {found} matches."
 msgstr "已掃描 {paths} 個路徑 · 找到 {found} 個相符項目。"
 
-#: services/js_i18n_strings.py:1267 templates/chd_converter.html:202
-#: templates/duplicate_finder.html:429 templates/duplicate_finder.html:446
+#: services/js_i18n_strings.py:1267 templates/chd_converter.html:204
+#: templates/duplicate_finder.html:431 templates/duplicate_finder.html:448
 #: templates/multi_disc_organizer.html:167
-#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:429
+#: templates/multi_disc_organizer.html:225 templates/screenshot_dedup.html:431
 #: templates/settings.html:1588
 msgid "Scanning..."
 msgstr "正在掃描..."
@@ -4903,8 +4910,8 @@ msgstr "選擇系列"
 msgid "Select Source"
 msgstr "選擇來源"
 
-#: services/js_i18n_strings.py:1293 templates/chd_converter.html:199
-#: templates/chd_verify.html:172 templates/game_imports.html:429
+#: services/js_i18n_strings.py:1293 templates/chd_converter.html:201
+#: templates/chd_verify.html:174 templates/game_imports.html:429
 #: templates/psn_trophies.html:824
 #, python-brace-format
 msgid "Select {name}"
@@ -5016,7 +5023,7 @@ msgstr "正在登入…"
 msgid "Size: {before} MB → {after} MB"
 msgstr "大小：{before} MB → {after} MB"
 
-#: services/js_i18n_strings.py:1316 templates/chd_converter.html:218
+#: services/js_i18n_strings.py:1316 templates/chd_converter.html:220
 #: templates/logs.html:785
 msgid "Skipped"
 msgstr "已略過"
@@ -5406,9 +5413,9 @@ msgid "Unknown System"
 msgstr "未知系統"
 
 #: services/js_i18n_strings.py:1397 templates/base.html:639
-#: templates/base.html:720 templates/chd_converter.html:203
-#: templates/duplicate_finder.html:392 templates/rom_tools_settings.html:511
-#: templates/screenshot_dedup.html:391 templates/settings.html:1747
+#: templates/base.html:720 templates/chd_converter.html:205
+#: templates/duplicate_finder.html:394 templates/rom_tools_settings.html:511
+#: templates/screenshot_dedup.html:393 templates/settings.html:1747
 msgid "Unknown error"
 msgstr "未知錯誤"
 
@@ -5645,8 +5652,8 @@ msgstr "{count} 天前"
 msgid "{count} files"
 msgstr "{count} 個檔案"
 
-#: services/js_i18n_strings.py:1447 templates/duplicate_finder.html:635
-#: templates/screenshot_dedup.html:654
+#: services/js_i18n_strings.py:1447 templates/duplicate_finder.html:637
+#: templates/screenshot_dedup.html:656
 #, python-brace-format
 msgid "{count} files could not be deleted."
 msgstr "有 {count} 個檔案無法刪除。"
@@ -6102,13 +6109,7 @@ msgstr "請先執行一次 %(name)s 以產生其設定，然後再次遊玩。"
 msgid "The player has no core for this system."
 msgstr "播放器沒有此系統的核心。"
 
-#: services/jobs/alt_titles_backfill.py:43
-msgid ""
-"No source answered for the first games, so the backfill was stopped. "
-"Check the IGDB and ScreenScraper keys in Settings > Scraping."
-msgstr "前幾款遊戲沒有任何來源回應,因此已停止補齊。請檢查「設定」>「抓取」中的 IGDB 與 ScreenScraper 金鑰。"
-
-#: services/jobs/alt_titles_backfill.py:45
+#: services/jobs/alt_titles_backfill.py:40
 msgid ""
 "IGDB and ScreenScraper are both stopped (limit reached, key refused or "
 "not answering), so the backfill was stopped. Check Settings > Scraping."
@@ -6223,8 +6224,8 @@ msgstr "系列"
 msgid "Bulk Scraping"
 msgstr "批次抓取"
 
-#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:161
-#: templates/chd_verify.html:134 templates/reports.html:527
+#: templates/_bulk_scrape_modal.html:13 templates/chd_converter.html:163
+#: templates/chd_verify.html:136 templates/reports.html:527
 msgid "Preparing..."
 msgstr "準備中……"
 
@@ -7058,7 +7059,7 @@ msgstr "最大的遊戲"
 msgid "Game"
 msgstr "遊戲"
 
-#: templates/analytics.html:660 templates/chd_converter.html:208
+#: templates/analytics.html:660 templates/chd_converter.html:210
 #: templates/settings.html:3003
 msgid "Size"
 msgstr "大小"
@@ -7274,8 +7275,8 @@ msgid "Unwanted"
 msgstr "不需要"
 
 #: templates/archive_scanner.html:612 templates/duplicate_finder.html:205
-#: templates/duplicate_finder.html:655 templates/screenshot_dedup.html:270
-#: templates/screenshot_dedup.html:500 templates/screenshot_review.html:77
+#: templates/duplicate_finder.html:657 templates/screenshot_dedup.html:270
+#: templates/screenshot_dedup.html:502 templates/screenshot_review.html:77
 msgid "Start Scan"
 msgstr "開始掃描"
 
@@ -7295,8 +7296,8 @@ msgstr "批量 M3U"
 msgid "Ready to scan"
 msgstr "準備掃描"
 
-#: templates/archive_scanner.html:649 templates/duplicate_finder.html:298
-#: templates/screenshot_dedup.html:337
+#: templates/archive_scanner.html:649 templates/duplicate_finder.html:300
+#: templates/screenshot_dedup.html:339
 msgid "Scan Log"
 msgstr "掃描日誌"
 
@@ -7310,7 +7311,7 @@ msgid "Date & Time"
 msgstr "日期與時間"
 
 #: templates/_settings_tabs/customization.html:50
-#: templates/archive_scanner.html:683 templates/chd_converter.html:209
+#: templates/archive_scanner.html:683 templates/chd_converter.html:211
 #: templates/settings_emulators.html:201
 msgid "Type"
 msgstr "類型"
@@ -7360,7 +7361,7 @@ msgstr "等待開始……"
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:769
 #: templates/controllers.html:334 templates/game_detail.html:159
-#: templates/logs.html:744 templates/screenshot_dedup.html:552
+#: templates/logs.html:744 templates/screenshot_dedup.html:554
 #: templates/settings.html:3024 templates/wishlist.html:622
 msgid "Delete"
 msgstr "刪除"
@@ -7379,8 +7380,8 @@ msgstr "無法儲存你的掃描器選擇。"
 msgid "No paths excluded"
 msgstr "尚未排除任何路徑"
 
-#: templates/archive_scanner.html:1009 templates/chd_converter.html:239
-#: templates/chd_verify.html:190 templates/duplicate_finder.html:326
+#: templates/archive_scanner.html:1009 templates/chd_converter.html:241
+#: templates/chd_verify.html:192 templates/duplicate_finder.html:328
 msgid "That folder is outside the ROM folder, so it cannot be scanned."
 msgstr "該資料夾不在 ROM 資料夾內，因此無法掃描。"
 
@@ -7437,8 +7438,8 @@ msgstr "取消掃描"
 msgid "Are you sure you want to cancel the scan?"
 msgstr "確定要取消掃描嗎?"
 
-#: templates/archive_scanner.html:1338 templates/chd_converter.html:430
-#: templates/chd_verify.html:332 templates/duplicate_finder.html:609
+#: templates/archive_scanner.html:1338 templates/chd_converter.html:438
+#: templates/chd_verify.html:340 templates/duplicate_finder.html:611
 #: templates/psn_trophies.html:1592
 msgid "No Selection"
 msgstr "未選擇"
@@ -7888,7 +7889,7 @@ msgid "Error:"
 msgstr "錯誤:"
 
 #: templates/base.html:642 templates/base.html:723
-#: templates/chd_converter.html:204
+#: templates/chd_converter.html:206
 msgid "An error occurred"
 msgstr "發生錯誤"
 
@@ -8096,85 +8097,85 @@ msgstr "成功後刪除原始檔案"
 msgid "Skip existing CHD files"
 msgstr "跳過已有的 CHD 檔案"
 
-#: templates/chd_converter.html:150
+#: templates/chd_converter.html:151
 msgid "Start Conversion"
 msgstr "開始轉換"
 
-#: templates/chd_converter.html:170
+#: templates/chd_converter.html:172
 msgid "Conversion Statistics"
 msgstr "轉換統計"
 
-#: templates/chd_converter.html:176
+#: templates/chd_converter.html:178
 msgid "Files Converted"
 msgstr "已轉換檔案"
 
-#: templates/chd_converter.html:180
+#: templates/chd_converter.html:182
 msgid "Original Size"
 msgstr "原始大小"
 
-#: templates/chd_converter.html:184
+#: templates/chd_converter.html:186
 msgid "Compressed Size"
 msgstr "壓縮後大小"
 
-#: templates/chd_converter.html:188
+#: templates/chd_converter.html:190
 msgid "Space Saved"
 msgstr "已節省空間"
 
-#: templates/chd_converter.html:200 templates/chd_verify.html:173
+#: templates/chd_converter.html:202 templates/chd_verify.html:175
 #: templates/game_imports.html:232 templates/game_imports.html:286
 #: templates/game_imports.html:347 templates/game_imports.html:409
 msgid "Select all"
 msgstr "全選"
 
-#: templates/chd_converter.html:205 templates/duplicate_finder.html:478
-#: templates/duplicate_finder.html:482 templates/screenshot_dedup.html:466
-#: templates/screenshot_dedup.html:470
+#: templates/chd_converter.html:207 templates/duplicate_finder.html:480
+#: templates/duplicate_finder.html:484 templates/screenshot_dedup.html:468
+#: templates/screenshot_dedup.html:472
 #, python-brace-format
 msgid "Error: {message}"
 msgstr "錯誤：{message}"
 
-#: templates/chd_converter.html:206
+#: templates/chd_converter.html:208
 msgid "No convertible files found"
 msgstr "未找到可轉換的檔案"
 
-#: templates/chd_converter.html:207
+#: templates/chd_converter.html:209
 msgid "Filename"
 msgstr "檔案名稱"
 
-#: templates/chd_converter.html:210 templates/dashboard.html:24
+#: templates/chd_converter.html:212 templates/dashboard.html:24
 #: templates/dashboard.html:384 templates/dashboard.html:503
 #: templates/game_imports.html:235 templates/game_imports.html:287
 #: templates/game_imports.html:348 templates/game_imports.html:410
 msgid "Status"
 msgstr "狀態"
 
-#: templates/chd_converter.html:211
+#: templates/chd_converter.html:213
 msgid "Pending"
 msgstr "待處理"
 
-#: templates/chd_converter.html:212
+#: templates/chd_converter.html:214
 #, python-brace-format
 msgid "Converting: {file}"
 msgstr "正在轉換：{file}"
 
-#: templates/chd_converter.html:214
+#: templates/chd_converter.html:216
 msgid "Converting"
 msgstr "正在轉換"
 
-#: templates/chd_converter.html:215
+#: templates/chd_converter.html:217
 #, python-brace-format
 msgid "Not offered ({count}):"
 msgstr "未提供({count}):"
 
-#: templates/chd_converter.html:217
+#: templates/chd_converter.html:219
 msgid "Converted"
 msgstr "已轉換"
 
-#: templates/chd_converter.html:383
+#: templates/chd_converter.html:385
 msgid "Conversion failed"
 msgstr "轉換失敗"
 
-#: templates/chd_converter.html:430 templates/chd_verify.html:332
+#: templates/chd_converter.html:438 templates/chd_verify.html:340
 msgid "No files selected"
 msgstr "未選擇任何檔案"
 
@@ -8201,36 +8202,36 @@ msgstr "點擊「掃描 CHD 檔案」以查找檔案"
 msgid "Verification"
 msgstr "驗證"
 
-#: templates/chd_verify.html:123
+#: templates/chd_verify.html:124
 msgid "Start Verification"
 msgstr "開始驗證"
 
-#: templates/chd_verify.html:143
+#: templates/chd_verify.html:145
 msgid "Verification Results"
 msgstr "校驗結果"
 
-#: templates/chd_verify.html:149
+#: templates/chd_verify.html:151
 msgid "Total Files"
 msgstr "檔案總數"
 
-#: templates/chd_verify.html:153
+#: templates/chd_verify.html:155
 msgid "Valid"
 msgstr "有效"
 
-#: templates/chd_verify.html:157
+#: templates/chd_verify.html:159
 msgid "Invalid"
 msgstr "無效"
 
-#: templates/chd_verify.html:161
+#: templates/chd_verify.html:163
 msgid "Total Size"
 msgstr "總大小"
 
-#: templates/chd_verify.html:259
+#: templates/chd_verify.html:261
 #, python-brace-format
 msgid "Verifying: {file}"
 msgstr "正在校驗：{file}"
 
-#: templates/chd_verify.html:288
+#: templates/chd_verify.html:290
 msgid "Verification failed"
 msgstr "驗證失敗"
 
@@ -9151,53 +9152,53 @@ msgstr "保留最新"
 msgid "Keep Smallest"
 msgstr "保留最小的"
 
-#: templates/duplicate_finder.html:290 templates/screenshot_dedup.html:326
+#: templates/duplicate_finder.html:291 templates/screenshot_dedup.html:327
 msgid "Delete Unselected"
 msgstr "刪除未選項"
 
 #: templates/_macros/game_page.html:81
 #: templates/_macros/library_controls.html:107
 #: templates/_modals/game_edit_modal.html:82
-#: templates/duplicate_finder.html:299 templates/game_detail.html:133
+#: templates/duplicate_finder.html:301 templates/game_detail.html:133
 #: templates/game_detail.html:686 templates/local_trophy_detail.html:161
 #: templates/local_trophy_detail.html:382 templates/museum/encyclopedia.html:80
-#: templates/reports.html:291 templates/screenshot_dedup.html:338
+#: templates/reports.html:291 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "清除"
 
-#: templates/duplicate_finder.html:384 templates/screenshot_dedup.html:383
+#: templates/duplicate_finder.html:386 templates/screenshot_dedup.html:385
 msgid "Scan completed!"
 msgstr "掃描完成！"
 
-#: templates/duplicate_finder.html:396 templates/screenshot_dedup.html:395
+#: templates/duplicate_finder.html:398 templates/screenshot_dedup.html:397
 msgid "Scan cancelled"
 msgstr "掃描已取消"
 
-#: templates/duplicate_finder.html:454
+#: templates/duplicate_finder.html:456
 #, python-brace-format
 msgid "Starting scan on: {path}"
 msgstr "開始掃描：{path}"
 
-#: templates/duplicate_finder.html:455
+#: templates/duplicate_finder.html:457
 #, python-brace-format
 msgid "Method: {method}, Recursive: {recursive}, Ignore Region: {region}"
 msgstr "方法：{method}，遞迴：{recursive}，忽略地區：{region}"
 
-#: templates/duplicate_finder.html:504
+#: templates/duplicate_finder.html:506
 msgid "No duplicates found!"
 msgstr "未發現重複項目！"
 
-#: templates/duplicate_finder.html:530 templates/screenshot_dedup.html:547
+#: templates/duplicate_finder.html:532 templates/screenshot_dedup.html:549
 #, python-brace-format
 msgid "Keep {name}"
 msgstr "保留 {name}"
 
-#: templates/duplicate_finder.html:609 templates/screenshot_dedup.html:631
+#: templates/duplicate_finder.html:611 templates/screenshot_dedup.html:633
 msgid "No files selected for deletion"
 msgstr "未選擇要刪除的檔案"
 
-#: templates/duplicate_finder.html:614
+#: templates/duplicate_finder.html:616
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete these files ({count})?\n"
@@ -9208,30 +9209,30 @@ msgstr ""
 "\n"
 "此操作無法復原!"
 
-#: templates/duplicate_finder.html:616
+#: templates/duplicate_finder.html:618
 msgid ""
 "This scan matched files by name only. Files with the same name can have "
 "different contents, so they may not be exact copies."
 msgstr "此次掃描只依檔名比對檔案。同名檔案的內容可能不同,因此不一定是完全相同的副本。"
 
-#: templates/duplicate_finder.html:618
+#: templates/duplicate_finder.html:620
 msgid "Delete Files"
 msgstr "刪除檔案"
 
-#: templates/duplicate_finder.html:630
+#: templates/duplicate_finder.html:632
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}"
 msgstr "已刪除檔案:{deleted}。釋出空間:{size}"
 
-#: templates/duplicate_finder.html:634
+#: templates/duplicate_finder.html:636
 msgid "One file could not be deleted."
 msgstr "有一個檔案無法刪除。"
 
-#: templates/duplicate_finder.html:639
+#: templates/duplicate_finder.html:641
 msgid "Files Deleted"
 msgstr "檔案已刪除"
 
-#: templates/duplicate_finder.html:639
+#: templates/duplicate_finder.html:641
 msgid "No Files Deleted"
 msgstr "未刪除任何檔案"
 
@@ -11067,7 +11068,7 @@ msgid "Scan for Loose Discs"
 msgstr "掃描散裝光碟"
 
 #: templates/multi_disc_organizer.html:154
-#: templates/multi_disc_organizer.html:369
+#: templates/multi_disc_organizer.html:378
 msgid "Organize All"
 msgstr "全部整理"
 
@@ -11173,7 +11174,7 @@ msgstr "已整理"
 msgid "Created {path}"
 msgstr "已建立 {path}"
 
-#: templates/multi_disc_organizer.html:370
+#: templates/multi_disc_organizer.html:379
 #, python-brace-format
 msgid ""
 "Organize every multi-disc game ({count})?\n"
@@ -11184,12 +11185,12 @@ msgstr ""
 "\n"
 "每個遊戲都會有自己的資料夾和 M3U 播放清單。"
 
-#: templates/multi_disc_organizer.html:404
+#: templates/multi_disc_organizer.html:416
 #, python-brace-format
 msgid "Games organized: {count}. Failed: {failed}"
 msgstr "已整理遊戲:{count}。失敗:{failed}"
 
-#: templates/multi_disc_organizer.html:405
+#: templates/multi_disc_organizer.html:417
 #, python-brace-format
 msgid "Games organized: {count}"
 msgstr "已整理遊戲:{count}"
@@ -12469,32 +12470,32 @@ msgstr "可回收空間"
 msgid "Keep Largest"
 msgstr "保留最大的"
 
-#: templates/screenshot_dedup.html:449
+#: templates/screenshot_dedup.html:451
 #, python-brace-format
 msgid "Starting screenshot dedup scan ({method})"
 msgstr "開始螢幕截圖去重掃描（{method}）"
 
-#: templates/screenshot_dedup.html:492
+#: templates/screenshot_dedup.html:494
 msgid "Cancelling scan..."
 msgstr "正在取消掃描..."
 
-#: templates/screenshot_dedup.html:510
+#: templates/screenshot_dedup.html:512
 msgid "No duplicate screenshots found!"
 msgstr "未發現重複的螢幕截圖！"
 
-#: templates/screenshot_dedup.html:551
+#: templates/screenshot_dedup.html:553
 msgid "Keep"
 msgstr "保留"
 
-#: templates/screenshot_dedup.html:613
+#: templates/screenshot_dedup.html:615
 msgid "Selected largest file in each group"
 msgstr "已選取每組中最大的檔案"
 
-#: templates/screenshot_dedup.html:636
+#: templates/screenshot_dedup.html:638
 msgid "Delete Duplicate Screenshots"
 msgstr "刪除重複的螢幕截圖"
 
-#: templates/screenshot_dedup.html:637
+#: templates/screenshot_dedup.html:639
 #, python-brace-format
 msgid ""
 "Duplicate screenshots to delete: {count}\n"
@@ -12506,17 +12507,17 @@ msgstr ""
 "\n"
 "檔案將從磁碟移除,資料庫中的參照也會更新。此操作無法復原。"
 
-#: templates/screenshot_dedup.html:649
+#: templates/screenshot_dedup.html:651
 #, python-brace-format
 msgid "Files deleted: {deleted}. Space freed: {size}. Games updated: {updated}"
 msgstr "已刪除檔案:{deleted}。釋出空間:{size}。已更新遊戲:{updated}"
 
-#: templates/screenshot_dedup.html:661
+#: templates/screenshot_dedup.html:663
 #, python-brace-format
 msgid "Could not delete {name}: {reason}"
 msgstr "無法刪除 {name}:{reason}"
 
-#: templates/screenshot_dedup.html:668
+#: templates/screenshot_dedup.html:670
 #, python-brace-format
 msgid "Failed to delete: {error}"
 msgstr "刪除失敗:{error}"
