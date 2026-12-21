@@ -13,6 +13,7 @@ paths:
 - `region` is single-value, dropdown-driven (`region_options` setting; default `default_region`).
 - Genre canonical forms are hyphenated and must match `FIELD_SCHEMAS` in `scraper/field_vocabulary.py` (e.g. `First-Person-Shooter`, `Shoot-em-up`, `Beat-em-up`, `Hack-n-Slash`, `Board-Card`).
 - `players` is INTEGER. Scraper/AI ranges like `"1-4"` are normalized to the max (4) before saving.
+- `games.playtime_source` (`igdb`, `rawg`, `manual`, `hltb`) says where `playtime_estimate` came from. A time typed by hand (`manual`) is never replaced by the bulk job. `docs/specs/scrapers.md` § Play-time sources.
 - Sort title is auto-generated during scraping and AI Fill via `generate_sort_title()` in `services/game_utils.py`.
 - When a system has curated default controllers in the DB, they always override scraped/AI controller values, never a typed one (credited `manual`).
 - `units_sold` (INTEGER, migration 023) is filled only by the AI — scrape gap-fill and AI Fill; `scrape_ai.parse_units_sold()` turns "2.4 million" etc. into an int. The AI is asked for it in a call of its own; a total published only across several consoles goes to `sales_all_platforms` (TEXT JSON, migration 049), shown on the analytics page only (PASS-59-343).
