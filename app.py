@@ -1371,14 +1371,96 @@ def index():
     return redirect(url_for('dashboard'))
 
 
-# Job types that have a `resume_from_params` handler wired in `resume_job`.
-# Kept alongside the dashboard loop so we never offer a Resume button that
-# would 400 at the endpoint — jobs here skip Resume and only offer Dismiss.
-_RESUMABLE_JOB_TYPES = {
-    'bulk_scrape', 'ra_refresh', 'ra_sync', 'psn_refresh',
-    'steam_sync', 'xbox_sync', 'museum_generate',
-    'ai_fill_bulk',
+# What each persisted job type does on the dashboard's interrupted-jobs banner.
+# `resumable`: a `resume_from_params` handler is wired in `resume_job`, so the
+# banner offers Resume or Start; the rest only offer Dismiss.
+# `always_interrupted`: the job saves no progress count, so the banner says
+# "was interrupted" even when progress is zero. A job type missing here shows
+# its raw code word, so add one entry per new job.
+_JOB_TYPES = {
+    'bulk_scrape': {'resumable': True},
+    'ra_refresh': {'resumable': True},
+    'ra_sync': {'resumable': True},
+    'psn_refresh': {'resumable': True},
+    'steam_sync': {'resumable': True},
+    'xbox_sync': {'resumable': True},
+    'museum_generate': {'resumable': True},
+    'ai_fill_bulk': {'resumable': True, 'always_interrupted': True},
+    'mame_names': {'always_interrupted': True},
+    'ss_region_repair': {'always_interrupted': True},
+    'hltb_bulk': {},
+    'alt_titles_backfill': {},
+    'webp_migrate': {},
+    'image_resize': {},
+    'box_build': {},
 }
+_RESUMABLE_JOB_TYPES = {t for t, flags in _JOB_TYPES.items() if flags.get('resumable')}
+_ALWAYS_INTERRUPTED_JOB_TYPES = {
+    t for t, flags in _JOB_TYPES.items() if flags.get('always_interrupted')}
+
+
+def _job_display_names():
+    """Banner name per job type, in the reader's language (PASS-59-246).
+    bulk_scrape is absent: its banner text names the system instead."""
+    return {
+        'ra_refresh': _('RetroAchievements refresh'),
+        'ra_sync': _('RetroAchievements sync'),
+        'psn_refresh': _('PSN trophy refresh'),
+        'steam_sync': _('Steam achievement sync'),
+        'xbox_sync': _('Xbox achievement sync'),
+        'hltb_bulk': _('Play time lookup'),
+        'alt_titles_backfill': _('Alternate titles backfill'),
+        'mame_names': _('MAME Names'),
+        'ss_region_repair': _('Box and manual region fix'),
+        'ai_fill_bulk': _('AI fill run'),
+        'museum_generate': _('Museum generation'),
+        'webp_migrate': _('WebP conversion'),
+        'image_resize': _('Image resize'),
+        'box_build': _('Box build'),
+    }
+
+
+def _recoverable_job_banner(rj, job_names):
+    """The dashboard banner entry for one interrupted job, or None when the
+    signed-in user may neither resume nor dismiss it."""
+    from flask_babel import ngettext
+    params = rj.get('params', {})
+    progress = rj.get('progress', {})
+    jtype = rj['job_type']
+
+    # A job the user may neither resume nor dismiss is not offered:
+    # the banner would show buttons that only answer 403.
+    if not _may_manage_job(jtype, params):
+        return None
+
+    # Real progress means interrupted mid-run; none means it was only queued.
+    has_progress = progress.get('current', 0) > 0
+
+    if jtype == 'bulk_scrape':
+        sys_name = params.get('system_name') or _('Unknown')
+        if has_progress:
+            desc = _('%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)',
+                     system=sys_name, current=progress.get('current', 0),
+                     total=progress.get('total', params.get('game_count', 0)))
+        else:
+            count = params.get('game_count', len(params.get('game_ids', [])))
+            desc = ngettext('%(system)s bulk scrape was queued (%(num)s game)',
+                            '%(system)s bulk scrape was queued (%(num)s games)',
+                            count, system=sys_name)
+    elif has_progress or jtype in _ALWAYS_INTERRUPTED_JOB_TYPES:
+        desc = _('%(job)s was interrupted', job=job_names.get(jtype, jtype))
+    else:
+        desc = _('%(job)s was queued', job=job_names.get(jtype, jtype))
+
+    return {
+        'id': rj['id'],
+        'job_type': jtype,
+        'status': rj['status'],
+        'description': desc,
+        # Mirrors resume_job's handler_map: no Resume on a type that would 400.
+        'can_resume': jtype in _RESUMABLE_JOB_TYPES,
+        'action_label': _('Resume') if has_progress else _('Start'),
+    }
 
 
 @app.route('/dashboard')
@@ -1469,66 +1551,11 @@ def dashboard():
 
         # Check for recoverable (interrupted/queued) jobs
         from services.jobs.base import get_recoverable_jobs
-        raw_recoverable = get_recoverable_jobs()
-        recoverable_jobs = []
-        for rj in raw_recoverable:
-            params = rj.get('params', {})
-            progress = rj.get('progress', {})
-            jtype = rj['job_type']
-            status = rj['status']
-
-            # A job the user may neither resume nor dismiss is not offered:
-            # the banner would show buttons that only answer 403.
-            if not _may_manage_job(jtype, params):
-                continue
-
-            # Determine if this job had real progress (interrupted mid-run)
-            # vs was just queued (no work done yet)
-            has_progress = progress.get('current', 0) > 0
-
-            # Build human-readable description, in the reader's language
-            # (PASS-59-246).
-            from flask_babel import gettext as _, ngettext
-            job_names = {
-                'ra_refresh': _('RetroAchievements refresh'),
-                'ra_sync': _('RetroAchievements sync'),
-                'psn_refresh': _('PSN trophy refresh'),
-                'steam_sync': _('Steam achievement sync'),
-                'xbox_sync': _('Xbox achievement sync'),
-                'hltb_bulk': _('Play time lookup'),
-                'alt_titles_backfill': _('Alternate titles backfill'),
-                'mame_names': _('MAME Names'),
-                'ss_region_repair': _('Box and manual region fix'),
-                'ai_fill_bulk': _('AI fill run'),
-            }
-            if jtype == 'bulk_scrape':
-                sys_name = params.get('system_name') or _('Unknown')
-                if has_progress:
-                    desc = _('%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)',
-                             system=sys_name, current=progress.get('current', 0),
-                             total=progress.get('total', params.get('game_count', 0)))
-                else:
-                    count = params.get('game_count', len(params.get('game_ids', [])))
-                    desc = ngettext('%(system)s bulk scrape was queued (%(num)s game)',
-                                    '%(system)s bulk scrape was queued (%(num)s games)',
-                                    count, system=sys_name)
-            elif has_progress or jtype in ('mame_names', 'ss_region_repair', 'ai_fill_bulk'):
-                desc = _('%(job)s was interrupted', job=job_names.get(jtype, jtype))
-            else:
-                desc = _('%(job)s was queued', job=job_names.get(jtype, jtype))
-
-            # Mirror resume_job's handler_map so the UI never offers "Resume"
-            # on a job type that would 400 at the endpoint.
-            can_resume = jtype in _RESUMABLE_JOB_TYPES
-
-            recoverable_jobs.append({
-                'id': rj['id'],
-                'job_type': jtype,
-                'status': status,
-                'description': desc,
-                'can_resume': can_resume,
-                'action_label': _('Resume') if has_progress else _('Start')
-            })
+        job_names = _job_display_names()
+        recoverable_jobs = [
+            banner for banner in (_recoverable_job_banner(rj, job_names)
+                                  for rj in get_recoverable_jobs())
+            if banner]
 
         return render_template('dashboard.html',
                              stats=stats,
