@@ -36,12 +36,13 @@ Users are solely responsible for ensuring they have the legal right to possess a
 RetroDB integrates with the following third-party services. Users must comply with each service's terms of use:
 
 - **TheGamesDB** - [https://thegamesdb.net](https://thegamesdb.net) - Free game database API
-- **IGDB** (via Twitch) - [https://api-docs.igdb.com](https://api-docs.igdb.com) - Requires Twitch developer account
-- **RAWG.io** - [https://rawg.io/apidocs](https://rawg.io/apidocs) - Game database API (free tier available)
+- **IGDB** (via Twitch) - [https://api-docs.igdb.com](https://api-docs.igdb.com) - Requires Twitch developer account; also the first source of play times
+- **RAWG.io** - [https://rawg.io/apidocs](https://rawg.io/apidocs) - Game database API (free tier available); also the second source of play times, shown with a link to RAWG
 - **ScreenScraper** - [https://www.screenscraper.fr](https://www.screenscraper.fr) - Retro gaming database
 - **RetroAchievements** - [https://retroachievements.org](https://retroachievements.org) - Achievement tracking for retro games
-- **HowLongToBeat** - [https://howlongtobeat.com](https://howlongtobeat.com) - Game completion time estimates
 - **PlayStation Network** - [https://www.playstation.com](https://www.playstation.com) - Trophy data access requires a valid PSN account
+
+RetroDB does not ask [HowLongToBeat](https://howlongtobeat.com) for play times. Times already stored from it stay credited to it.
 
 API keys and credentials are the user's responsibility. RetroDB does not provide API keys.
 
