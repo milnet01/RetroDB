@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=789 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=790 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11653,6 +11653,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The tool that deletes unused pictures gets safer: it cannot remove the wrong file or clear everything when a folder looks empty.
   Kind: fix.
   Source: claude-config review test 2026-12-21.
+
+- 📋 [PASS-59-790] **Recheck HowLongToBeat later and turn it back on if it opens to programs (chore, LOW).**
+  PASS-59-786 turned the HLTB lookup off because howlongtobeat.com serves a JavaScript Client Challenge to every request (2026-12-21). scraper/hltb_lookup.py stays in the tree. Recheck with one plain request; if it answers JSON again without a challenge, decide with the user whether HLTB becomes a third source. Never bypass the challenge.
+  **Layman:** We look again later at whether HowLongToBeat lets programs ask for play times.
+  Kind: chore.
+  Source: PASS-59-786 spec §9, 2026-12-21.
 
 ## 4.0.x — Fixes and new features for the web version
 
