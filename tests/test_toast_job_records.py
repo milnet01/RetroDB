@@ -126,3 +126,20 @@ console.log(JSON.stringify([title(done), title({...done, error: 'Service is down
 """)
     assert got[0][0].endswith('Complete')
     assert got[1] == [got[1][0], 'Service is down'] and got[1][0].endswith('Stopped')
+
+
+@needs_node
+def test_a_finished_job_with_only_a_notice_stays_complete_and_a_stopped_card_has_the_error_icon():
+    """PASS-59-782 review: an RA sync with nothing to do carries a notice, not an
+    error, so its card is Complete; a card that is Stopped shows the error icon."""
+    got = _run("""
+const cfg = C.getTypeConfig('ra-refresh');
+const card = (d) => { const toast = mkEl(); C.updateActiveToastContent(toast, 'ra-refresh', cfg, d);
+  return [toast.querySelector('.toast-title').textContent, toast.querySelector('[data-subtitle]').textContent,
+          toast.querySelector('.toast-icon') ? toast.querySelector('.toast-icon').textContent : null]; };
+const done = {running: false, completed: true, percent: 100, total: 0, current: 0};
+console.log(JSON.stringify([card({...done, notice: 'Nothing to sync'}), card({...done, error: 'Down'}), card(done)]));
+""")
+    assert got[0][0].endswith('Complete') and got[0][1] == 'Nothing to sync'
+    assert got[1][0].endswith('Stopped')
+    assert got[1][2] != got[2][2]

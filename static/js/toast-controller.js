@@ -1161,6 +1161,8 @@ const UnifiedToastController = {
             if (this.claimCompletion(type, data)) {
                 if (data.error) {
                     showNotification(t('{job} failed: {error}', {job: typeConfig.name, error: data.error}), 'error');
+                } else if (data.notice) {
+                    showNotification(`${typeConfig.name}: ${data.notice}`, 'info');
                 } else if (data.cancelled) {
                     showNotification(t('{job} cancelled', {job: typeConfig.name}), 'warning');
                 } else {
@@ -1307,10 +1309,12 @@ const UnifiedToastController = {
             isComplete: !!data.completed,
             // A job that ended with an error text stopped or failed; it did not complete.
             failedText: data.completed && data.error ? String(data.error) : '',
+            // currentItem below also carries a plain note from a run that finished
+            // without failing (nothing to do): the card stays Complete.
             percent: data.percent || 0,
             total: data.total || 0,
             current: config.countsProcessing ? (data.processing || 1) : (data.current || 0),
-            currentItem: (data.completed && data.error ? String(data.error) : currentItem) || t('Processing...'),
+            currentItem: (data.completed && (data.error || data.notice) ? String(data.error || data.notice) : currentItem) || t('Processing...'),
             systemName: config.systemName(data),
             extraLine: config.extraLine(data),
             stats,
@@ -1434,7 +1438,7 @@ const UnifiedToastController = {
         // Update icon (theme-aware)
         const icon = toast.querySelector('.toast-icon');
         if (icon) {
-            icon.textContent = isComplete ? getThemedIcon('complete') : (isPaused ? getThemedIcon('paused') : getThemedIcon(type));
+            icon.textContent = failedText ? getThemedIcon('error') : isComplete ? getThemedIcon('complete') : (isPaused ? getThemedIcon('paused') : getThemedIcon(type));
             icon.classList.toggle('paused', isPaused);
         }
 

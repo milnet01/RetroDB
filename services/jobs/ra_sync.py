@@ -46,6 +46,8 @@ class RASyncJob:
         self.skipped_count = 0
         self.current_game_title = ""
         self.error_message = None
+        # A finished run's plain note (not a failure), such as "no games to sync".
+        self.notice_message = None
         self._resume_game_ids = None  # Set by resume_from_params for proper resume
         self._preset_game_ids = None  # Set by start() when caller provides game IDs
         self._user_id = None  # Pass 31.2 — caller for per-user progress rows
@@ -70,7 +72,8 @@ class RASyncJob:
                 'current_game': self.current_game_title,
                 'system_id': self.system_id,
                 'system_name': self.system_name,
-                'error': self.error_message
+                'error': self.error_message,
+                'notice': self.notice_message
             }
 
     def start(self, system_id, game_ids=None, system_name=None, user_id=None):
@@ -273,9 +276,9 @@ class RASyncJob:
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = "No games with RA IDs in this system"
+                    self.notice_message = "No games with RA IDs in this system"
                 release_singleton_fd(self)
-                persist_job_complete(persist_id, status='completed', error="No games with RA IDs in this system")
+                persist_job_complete(persist_id, status='completed', error=self.notice_message)
                 return
 
             # Reuse a single connection for all DB writes; each game commits
