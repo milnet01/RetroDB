@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=798 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=799 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11744,6 +11744,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The bulk resize job should treat a picture the same way as adding it one at a time: a rotated photo stays upright.
   Kind: fix.
   Source: Batch 64 lane B 2026-12-22.
+
+- 📋 [PASS-59-799] **Three 3D cases open as the wrong kind of box (bug, LOW).**
+  static/js/box-viewer.js caseKind goes by name: Universal Cart Case is
+  cardboard on the server but opens as a plastic keep case; PS1 Multiway
+  and PS1 Maxibox have jewel paper but open as keep. Check photos of each
+  real case first, then let the server state the kind, as CaseType.holds does.
+  **Layman:** The Universal Cart Case, PS1 Multiway case and PS1 Maxibox should open the way the real ones do.
+  Kind: fix.
+  Source: Batch 64 lane D 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
