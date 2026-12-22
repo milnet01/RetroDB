@@ -358,3 +358,24 @@ def test_play_signs_pcsx2_in_as_whoever_pressed_it(seed, launch, monkeypatch):
     text = (row['data'] / 'inis' / 'PCSX2.ini').read_text()
     assert 'Username = Ants' in text and 'Token = tok-1' in text and 'Enabled = true' in text
     launch.launcher.launch.assert_called_once()
+
+
+def test_a_stale_game_choice_leaves_the_system_choice_in_force(seed, tmp_path, monkeypatch):
+    """PASS-59-611: each scope is checked before it overrides the one below,
+    so the panel does not call the system's core the default."""
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path))
+    row = seed()
+    for scope, sid, value in (('system', row['sid'], 'mesen'), ('game', row['gid'], 'gone')):
+        execute("INSERT INTO emulator_setting_choices (emulator_id, scope, scope_id, "
+                "setting, value) VALUES (?, ?, ?, 'core', ?)", (row['eid'], scope, sid, value))
+    table = {'core': {'values': {'nestopia': 'nestopia', 'mesen': 'mesen'},
+                      'default': 'nestopia'}}
+    game = {'system_id': row['sid'], 'system_folder': 'nes'}
+    [core] = ss._player_view(game, {'id': row['eid']}, table, row['gid'])
+    assert (core['value'], core['source']) == ('mesen', 'system')
+
+
+def test_an_emulator_without_a_file_rule_is_not_given_rpcs3s(tmp_path):
+    """PASS-59-611: only RPCS3 gets RPCS3's per-game file name."""
+    got = ss._target('yuzu', tmp_path, 'BLUS-31024', '')
+    assert got['file'] is None and got['reason']

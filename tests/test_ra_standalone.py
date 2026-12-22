@@ -185,3 +185,20 @@ def test_the_vector_decrypts_to_the_token():
     dec = Cipher(algorithms.AES(digest[:16]), modes.CBC(digest[16:])).decryptor()
     plain = dec.update(base64.b64decode(DUCKSTATION_VECTOR)) + dec.finalize()
     assert plain.rstrip(b'\0').decode() == TOKEN
+
+
+def test_sign_out_uses_each_emulators_own_section(tmp_path, monkeypatch, setup_complete):
+    """PASS-59-611: a third emulator's section comes from the table, not from
+    the choice between the first two."""
+    monkeypatch.setitem(ra_standalone._FILES, 'third-qt', ('third.ini', 'Third'))
+    path = tmp_path / 'third.ini'
+    path.write_text('[Third]\nUsername = Player\nToken = t\n')
+    eid = execute("INSERT INTO emulators (name, binary_name, args_template, is_retroarch, "
+                  "enabled) VALUES ('Probe 611', 'third-qt', '\"{rom}\"', 0, 1)")
+    ra_standalone._record_written(eid, path, {'ra_username': 'Player'})
+    try:
+        ra_standalone.sign_out('Player')
+        assert 'Username' not in path.read_text()
+    finally:
+        execute("DELETE FROM emulator_written_settings WHERE file_path = ?", (str(path),))
+        execute("DELETE FROM emulators WHERE id = ?", (eid,))

@@ -63,8 +63,8 @@ _CHUNK = 1024 * 1024
 
 # DuckStation's emulator id, main settings file, and the section holding
 # EnableCheats; PCSX2's the same (§4.5).
-_STANDALONE = {'duckstation-qt': ('duckstation', 'settings.ini', 'Cheats'),
-               'pcsx2-qt': ('pcsx2', 'inis/PCSX2.ini', 'EmuCore')}
+_STANDALONE = {'duckstation-qt': ('duckstation', 'Cheats'),
+               'pcsx2-qt': ('pcsx2', 'EmuCore')}
 
 # Wider than disc_serial.SERIAL_RE: the DuckStation pack also names discs
 # such as SLP-86051, and an import keeps those files.
@@ -974,7 +974,9 @@ def _standalone_state(ctx, kind) -> dict:
     """What the panel shows and a save writes, read from the emulator's
     files every time (INV-6)."""
     from services import standalone_settings as ss
-    name, main_ini, flag_section = kind
+    from services.emulator_adapters import adapter_for
+    name, flag_section = kind
+    main_ini = adapter_for(ctx['emulator']).data_marker
     emu_dir = _emulator_cheats_dir(ctx['data_dir'], main_ini)
     store = {n: p for n, p in _store_files(name).items()
              if _standalone_match(name, n, ctx['serial'], ctx.get('crc'))}
@@ -1012,7 +1014,7 @@ def _standalone_save(ctx, kind, enabled) -> None:
     # A name RetroDB does not list (DuckStation's built-in cheats) stays on.
     names = listed + [n for n in st['enabled'] if n not in st['names']]
     lines = ss.write_values(st['lines'], 'Cheats', 'Enable', names)
-    lines = ss.write_value(lines, {'section': kind[2], 'key': 'EnableCheats'},
+    lines = ss.write_value(lines, {'section': kind[1], 'key': 'EnableCheats'},
                            'true' if names else 'false')
     ss.write_lines(ctx['file'], lines)
 

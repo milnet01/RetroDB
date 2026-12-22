@@ -64,8 +64,9 @@ def flag_args(spec: Optional[dict], choice: Optional[str]) -> list:
 # Choices
 # -----------------------------------------------------------------------------
 
-def _choices(emulator_id, system_id, game_id) -> dict:
-    """{setting: (value, source)} for the game and system scopes."""
+def _choices(emulator_id, system_id, game_id, table) -> dict:
+    """{setting: (value, source)} from the game and system scopes. A value
+    `table` no longer offers is skipped, so it cannot hide the other scope's."""
     rows = query("""
         SELECT scope, setting, value FROM emulator_setting_choices
         WHERE emulator_id = ? AND ((scope = 'system' AND scope_id = ?)
@@ -74,7 +75,8 @@ def _choices(emulator_id, system_id, game_id) -> dict:
     out = {}
     for scope in ('system', 'game'):          # game wins (INV-13)
         for r in rows:
-            if r['scope'] == scope:
+            spec = table.get(r['setting'])
+            if r['scope'] == scope and spec and r['value'] in choice_keys(spec):
                 out[r['setting']] = (r['value'], scope)
     return out
 
@@ -308,6 +310,10 @@ def disc_ids(game) -> tuple:
     return serial, crc
 
 
+def _unmanaged():
+    return _('RetroDB manages per-game settings for DuckStation, PCSX2 and RPCS3 only.')
+
+
 def _target(binary_name, data_dir: Path, serial, crc) -> dict:
     """{'file': Path or None, 'reason': str or None, 'candidates': [str]}."""
     if not SERIAL_RE.match(serial or ''):
@@ -333,8 +339,10 @@ def _target(binary_name, data_dir: Path, serial, crc) -> dict:
                     'reason': _("RetroDB could not read this disc's boot file, so it "
                                  "cannot name PCSX2's per-game settings file.")}
         candidates = []
-    else:
+    elif binary_name == 'rpcs3':
         path = data_dir / 'custom_configs' / f"config_{serial.replace('-', '')}.yml"
+    else:
+        return {'file': None, 'candidates': [], 'reason': _unmanaged()}
     try:
         path.resolve().relative_to(data_dir.resolve())
     except ValueError:
@@ -367,8 +375,7 @@ def _context(game_id) -> dict:
         return ctx
     ctx['table'] = settings_for(emu['binary_name'] if emu else '')
     if not ctx['table']:
-        ctx['reason'] = _('RetroDB manages per-game settings for DuckStation, '
-                           'PCSX2 and RPCS3 only.')
+        ctx['reason'] = _unmanaged()
         return ctx
     adapter = adapter_for(emu)
     try:
@@ -417,7 +424,7 @@ def apply_for_launch(game_id) -> Optional[str]:
         lines = _read_lines(path)
         before = list(lines)
         written = _written(path)
-        chosen = _choices(emu['id'], ctx['game']['system_id'], game_id)
+        chosen = _choices(emu['id'], ctx['game']['system_id'], game_id, ctx['table'])
         records = []
         for setting, spec in ctx['table'].items():
             if 'flag' in spec:
@@ -455,14 +462,12 @@ def _player_view(game, emu, table, game_id) -> list:
     table default; a key set in the player's menu shows as `emulator`."""
     from services import player, player_cores
     folder, sid = game['system_folder'], game['system_id']
-    chosen = _choices(emu['id'], sid, game_id)
+    chosen = _choices(emu['id'], sid, game_id, table)
     user = player._record(game_id)['user']['cfg'] if game_id else {}
     rows = []
     for setting, spec in table.items():
         value, source = effective(spec, chosen.get(setting))
-        if setting == 'core' and source == 'default':
-            value = player_cores.chosen_core(folder, sid, game_id, emu['id']) or value
-        elif setting != 'core':
+        if setting != 'core':
             mine = player_cores.value_of(setting, user)
             if mine:
                 value, source = mine, 'emulator'
@@ -490,7 +495,7 @@ def game_view(game_id) -> Optional[dict]:
         }
     settings = []
     if emu and ctx['table']:
-        chosen = _choices(emu['id'], ctx['game']['system_id'], game_id)
+        chosen = _choices(emu['id'], ctx['game']['system_id'], game_id, ctx['table'])
         path = ctx.get('file')
         lines = _read_lines(path) if path else []
         written = _written(path) if path else {}
@@ -524,7 +529,7 @@ def system_view(system_id, emulator_id) -> Optional[dict]:
         return {'supported': bool(table), 'emulator': {'id': emu['id'], 'name': emu['name']},
                 'settings': [{k: r[k] for k in ('setting', 'value', 'source', 'values')}
                              for r in _player_view(game, emu, table, None)]}
-    chosen = _choices(emulator_id, system_id, None)
+    chosen = _choices(emulator_id, system_id, None, table)
     return {
         'supported': bool(table),
         'emulator': {'id': emu['id'], 'name': emu['name']},
