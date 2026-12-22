@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=804 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=807 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9249,7 +9249,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-578] **System catalog facts and makers are kept in one place (readability, MEDIUM).**
+- ✅ [PASS-59-578] **System catalog facts and makers are kept in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15-F01, L15-F02, L15-F03, L15-F11, L15-C02
@@ -9295,7 +9295,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-581] **The Controllers page keeps each list and sequence in one place (readability, MEDIUM).**
+- ✅ [PASS-59-581] **The Controllers page keeps each list and sequence in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L34-F01, L34-F02, L34-F04, L34-F05, L34-F15, L34-F16,
@@ -9309,7 +9309,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-582] **The museum console pages share their repeated blocks (readability, MEDIUM).**
+- ✅ [PASS-59-582] **The museum console pages share their repeated blocks (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L34-F07, L34-F08, L34-F09, L34-F10, L34-F13, L34-F11,
@@ -11834,6 +11834,32 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The museum treats these two as not arcade, but the rest of RetroDB sets their system type to Arcade.
   Kind: investigate.
   Source: Batch 66 fix lanes 2026-12-22.
+
+- 📋 [PASS-59-805] **A maker with a partner gets its own colour in the museum (bug, LOW).**
+  - **Where**: `add_maker_tones` and the lifespan chart in
+    services/museum_views.py use the whole `manufacturer` text; the family
+    lines use `lead_maker`.
+  - **Fix**: colour by `lead_maker` too.
+  **Layman:** In the museum, NEC and NEC / Hudson Soft consoles can have different colours, though they are one maker line.
+  Kind: fix.
+  Source: Batch 67 fix lanes 2026-12-23.
+
+- 📋 [PASS-59-806] **One error on the Controllers page is always in English (i18n, LOW).**
+  - **Where**: "Error loading system controllers" in
+    templates/controllers.html. The library list beside it has a
+    translated message to copy.
+  **Layman:** If the console list on the Controllers page cannot load, the message shows in English in every language.
+  Kind: fix.
+  Source: Batch 67 fix lanes 2026-12-23.
+
+- 📋 [PASS-59-807] **An old default-controller address has no page using it (LOW).**
+  - **Where**: `POST /api/systems/<id>/default-controller` in
+    routes/controllers.py. Its last caller, a function nothing ran, went in
+    PASS-59-581. Two tests still use it.
+  - **Fix needs a decision first**: remove it, or keep it for outside scripts.
+  **Layman:** A server address that sets a single default controller is no longer used by any page; decide whether to remove it.
+  Kind: investigate.
+  Source: Batch 67 fix lanes 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
