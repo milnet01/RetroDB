@@ -1,19 +1,23 @@
 # RetroDB
 
-**Retro Gaming ROM Library Manager** - A web-based application for organizing, scraping metadata, and managing your retro game ROM collection.
+**RetroDB turns a folder of retro game files into a proper library.** It finds each game's cover, description, release date and ratings, tracks your achievements, and starts the game when you press Play.
 
-> **4.0 is the last big web version of RetroDB.** New versions will be a desktop app for Windows, Linux and macOS, and an Android app, and will open your existing library. The web version stays available and still gets bug fixes, and now and then a new feature.
+It is for anyone who keeps copies of their old console and computer games (often called ROMs) on a computer. RetroDB runs on your own computer, on Windows, Linux or macOS, and you use it in your web browser. It is free and open source, and it comes without any games.
 
-> **Status:** Solo-developed; releases on a best-effort cadence. See [`SECURITY.md`](SECURITY.md) for the security disclosure policy and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the developer setup. Bug reports, ideas and pull requests are welcome: [open an issue](https://github.com/milnet01/RetroDB/issues/new/choose) or send a pull request from your fork.
+**[Download RetroDB](https://github.com/milnet01/RetroDB/releases/latest)**, then follow the [Quick Start](#quick-start). There are pictures of it on [its web page](https://antsprojectshub.co.za/p/retrodb.html).
+
+> **This page describes the next release, 4.0.** Items marked *(coming in 4.0)* are not in the download yet.
+
+> **4.0 will be the last big web version of RetroDB.** Later versions will be a desktop app for Windows, Linux and macOS, and an Android app, and will open your existing library. The web version stays available and still gets bug fixes, and now and then a new feature.
 
 ## Features
 
 ### Library & Metadata
 - **Multi-System Library** - Consoles and computers from the Atari 2600 to the PS5, with one card per game across regional versions
-- **Hybrid Metadata Scraping** - Combines data from TheGamesDB, IGDB, RAWG, ScreenScraper, and ES-DE gamelists; Steam imports also fill from the Steam store *(requires your own login/API key per source — see [API Keys](#api-keys))*
-- **AI Fill** - Intelligent metadata gap-filling using Gemini, OpenAI, or Claude *(requires your own AI provider API key, which is paid/usage-billed — see [API Keys](#api-keys))*
-- **Multi-Rating System** - 9 international age rating systems (ESRB, PEGI, CERO, USK, ACB, FPB, GRAC, ClassInd, CADPA) with cross-mapping
-- **Bulk Operations** - Bulk scraping, bulk editing, bulk AI Fill, compare games, and queue management with job recovery
+- **Automatic Game Details** - Finds covers, descriptions, dates and more (this is called scraping), combining TheGamesDB, IGDB, RAWG, ScreenScraper, and game lists from ES-DE; Steam imports also fill from the Steam store *(requires your own login/API key per source — see [API Keys](#api-keys))*
+- **AI Fill** - Asks Gemini, OpenAI, or Claude for the details the other sources did not have *(requires your own AI provider API key, which is paid/usage-billed — see [API Keys](#api-keys))*
+- **Age Ratings** - 9 rating systems from around the world (ESRB, PEGI, CERO, USK, ACB, FPB, GRAC, ClassInd, CADPA), matched to each other
+- **Many Games at Once** - Find details, edit or run AI Fill for many games together, and compare games side by side; a queue shows the long jobs
 - **Rich Game Pages** - Game logos, a turnable 3D box (with import of a box saved by Slipcase, a separate box-building tool), manuals that turn like a book, release dates per region, and RPCS3 compatibility for PS3 games
 
 ### Achievements & Trophies
@@ -29,30 +33,30 @@
 - **Cheats** - Download cheat packs or import your own for RetroArch, DuckStation and PCSX2
 
 ### Organization
-- **Collections** - Tags, named lists with drag-and-drop ordering, and a wishlist that scrapes itself
+- **Collections** - Tags, named lists with drag-and-drop ordering, and a wishlist that looks up its own game details
 - **Bonus Discs and Multi-Disc Games** - Link bonus discs to their game; build `.m3u` playlists for multi-disc games
-- **Collector Trophies** - Gamification system with milestone-based trophy unlocks
+- **Collector Trophies** - Trophies you unlock as your collection reaches milestones
 - **Game Imports** - Import from CLZ Games (PDF), Steam, Xbox, and PlayStation Network
 
 ### Tools & Analytics
-- **ROM Tools** - Archive scanner, CHD converter/verifier, duplicate finder, multi-disc organizer, MAME Names
-- **ROM Reports** - Naming validation and standards compliance checking
+- **ROM Tools** - Look inside zip files, convert disc games to CHD (a smaller disc format) and check them, find duplicates, organize multi-disc games, and give MAME arcade games their real names
+- **ROM Reports** - Lists files whose names break the usual naming rules
 - **Analytics Dashboard** - Charts, export (PNG/CSV), and leaderboards
-- **Image Standardization** - AI upscaling (Real-ESRGAN) and Lanczos downscaling; Screenshot Review and duplicate screenshot finder
-- **Museum** - Interactive gaming system encyclopedia with AI-generated content
+- **Picture Tools** - Sharpen and enlarge small covers with AI, bring pictures to one size, and find duplicate or doubtful screenshots
+- **Museum** - An encyclopedia of consoles and their controllers, with text written by AI, and 3D models you can turn *(coming in 4.0)*
 
 ### UI & System
-- **Themes** - Cyberpunk, Matrix, Amber, Ocean, Cathedral (`christian` internal key), Blade Runner, and Elite (vector starfield) with animated canvas effects, plus still themes in the colours of eras and games: Arcade Cabinet, Pocket LCD, 16-bit Sunset, Vector Display, Pac-Man, Castlevania, Metroid, The Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout, Crash Bandicoot, Spyro the Dragon, Final Fantasy VII, Halo, Gears of War, Forza Horizon and Fable
+- **Themes** - Cyberpunk, Matrix, Amber, Ocean, Cathedral, Blade Runner, and Elite, most with animated backgrounds, plus still themes in the colours of eras and games *(coming in 4.0)*: Arcade Cabinet, Pocket LCD, 16-bit Sunset, Vector Display, Pac-Man, Castlevania, Metroid, The Legend of Zelda, Super Mario Bros., Sonic the Hedgehog, Doom, Wipeout, Crash Bandicoot, Spyro the Dragon, Final Fantasy VII, Halo, Gears of War, Forza Horizon and Fable
 - **Languages** - The interface, help manual and changelog are translated; pick your language in Settings
-- **Multi-User Support** - Role-based access control (admin, editor, player, viewer); a player can view and launch games
-- **Play Times** - Playtime estimates from IGDB and RAWG, or typed in by hand, beside your own Steam play time
+- **Several Users** - Each person signs in as an admin, editor, player or viewer, which decides what they can change; a player can view and launch games
+- **Play Times** - How long a game takes to finish, from IGDB and RAWG or typed in by hand *(coming in 4.0)*, beside your own Steam play time
 - **Search Anywhere** - Find any game or console from every page
 - **Self-Updater** - An admin installs a new version from Settings; RetroDB backs up the database first and rolls back if the update fails
 - **Phone and Tablet Layout** - The pages fit a small screen
-- **Log Viewer** - Unified log browser across all categories
-- **Genre Normalization** - Automatic normalization with custom rules
+- **Log Viewer** - Read all of RetroDB's log files in one place
+- **Tidy Genres** - Different names for one genre become one, and you can add your own rules
 
-> **Heads up:** The metadata scrapers, AI Fill, Museum AI content, and the
+> **Heads up:** The online game sources, AI Fill, Museum AI content, and the
 > achievement/trophy integrations (RetroAchievements, Steam, Xbox, PSN) each
 > need the relevant account login or API key before they'll work. RetroDB runs
 > fine without them, but those specific features stay inactive until you supply
@@ -61,13 +65,22 @@
 
 ## Quick Start
 
-> **End users:** each [release on GitHub](https://github.com/milnet01/RetroDB/releases) offers two downloads per platform (Linux, macOS, Windows). A **Standalone** zip needs no Python: unzip it and run `start.sh`, `start.command` or `start.bat`. The plain zip runs from source and needs the steps below. **Developers:** `git clone` the repo and see [CONTRIBUTING.md](CONTRIBUTING.md) for the dev setup instead.
+### The easy way
 
-### 1. Extract
+1. Open the [latest release](https://github.com/milnet01/RetroDB/releases/latest) and download the zip for your system whose name ends in **Standalone**. It needs nothing else installed.
+2. Unzip it into a folder of your choice.
+3. Run `start.bat` on Windows, `start.command` on macOS or `start.sh` on Linux. Your browser opens RetroDB; if not, go to `http://localhost:5000`.
+4. Follow the setup wizard. It asks for the folder that holds your games: keep them in one folder per system, as the in-app **Help** (Getting Started) describes. If RetroDB asks you to sign in, see [Signing in the first time](#signing-in-the-first-time).
+
+### The other way: with Python
+
+The plain zip on the same page is smaller, but you install Python yourself and follow the steps below. Developers: `git clone` the repo and see [CONTRIBUTING.md](CONTRIBUTING.md) instead.
+
+#### 1. Extract
 
 Extract the RetroDB ZIP to a directory of your choice.
 
-### 2. Install
+#### 2. Install
 
 Open a terminal in the extracted folder (Command Prompt on Windows) and run:
 
@@ -77,7 +90,7 @@ python install.py
 
 If `python` is not found on Linux or macOS, use `python3 install.py`. This installs Python dependencies, creates config files from templates, and sets up required directories. On Linux, `./setup.sh` runs the same install in a graphical installer.
 
-### 3. Launch
+#### 3. Launch
 
 ```bash
 # Linux/macOS
@@ -90,13 +103,15 @@ start.bat
 python app.py
 ```
 
-Open your browser to `http://localhost:5000` and follow the setup wizard. Sign in with the first account described in [Signing in the first time](#signing-in-the-first-time). The wizard asks for your ROM folder: keep your ROMs in one folder per system, as the in-app **Help** (Getting Started) describes.
+Open your browser to `http://localhost:5000` and follow the setup wizard, as in step 4 above.
 
 ## Requirements
 
+The **Standalone** download needs only a web browser. The plain zip also needs:
+
 - **Python** 3.12 or higher (CI tests on 3.12 and 3.13)
 - **pip** (Python package manager)
-- **Web Browser** (Chrome, Firefox, Safari, Edge)
+- **Web browser** (Chrome, Firefox, Safari or Edge)
 
 ### Optional Tools (for ROM Tools features)
 
@@ -150,7 +165,7 @@ RetroDB runs on **Linux**, **Windows**, and **macOS**. Platform-specific launche
 
 | Platform | Launcher | Notes |
 |---|---|---|
-| Linux | `start.sh` | Tested on Ubuntu, Fedora, Arch |
+| Linux | `start.sh` | The automatic tests run on Ubuntu |
 | Windows | `start.bat` | Windows 10/11 |
 | macOS | `start.command` | Double-clickable from Finder |
 
@@ -231,6 +246,10 @@ The **Standalone** folder is incomplete. Extract the zip again and keep the fold
 ### Where to find the logs
 
 The `logs/` folder in the RetroDB folder holds the log files. In the app, admins can read them in **Log Viewer**. Old scrape logs can hold your scraper user name and password, so check a log before you share it.
+
+## Getting help and taking part
+
+RetroDB is made by one person, and releases come when they are ready. Bug reports, ideas and pull requests are welcome: [open an issue](https://github.com/milnet01/RetroDB/issues/new/choose) or send a pull request from your fork. [`CONTRIBUTING.md`](CONTRIBUTING.md) has the developer setup, and [`SECURITY.md`](SECURITY.md) says how to report a security problem.
 
 ## Support development
 
