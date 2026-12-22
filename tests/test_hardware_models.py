@@ -131,7 +131,10 @@ ALLOWED_LICENCES = {'CC BY 4.0', 'CC BY-SA 4.0'}
 
 @pytest.mark.parametrize('key', sorted(LISTED))
 def test_model_has_an_allowed_licence(key):
-    assert LISTED[key].get('licence', 'CC BY 4.0') in ALLOWED_LICENCES
+    licence = LISTED[key].get('licence', 'CC BY 4.0')
+    assert licence in ALLOWED_LICENCES
+    if LISTED[key].get('ours'):  # the credit has no sentence for ours under another
+        assert licence == 'CC BY 4.0'
 
 
 @pytest.mark.parametrize('ours', [False, True])

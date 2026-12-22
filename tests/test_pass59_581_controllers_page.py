@@ -29,7 +29,7 @@ _STUBS = r"""
 const vm = require('vm');
 const els = {};
 const el = () => ({value: '', innerHTML: '', style: {}, offsetWidth: 0, offsetHeight: 0,
-  classList: {add() {}, remove() {}}, addEventListener() {}, appendChild() {},
+  classList: {add() {}, remove() { ctx.scrollY = 7; }}, addEventListener() {}, appendChild() {},
   querySelectorAll: () => []});
 const calls = [], scrolls = [], confirms = [];
 const ctx = {console, setTimeout, clearTimeout,
@@ -40,6 +40,7 @@ const ctx = {console, setTimeout, clearTimeout,
   t: s => s, showModal() {}, showConfirm: (_t, _m, cb) => confirms.push(cb),
   fetch: async (url, opts) => {
     calls.push(((opts && opts.method) || 'GET') + ' ' + url);
+    if (!opts) ctx.scrollY = 0;  // rebuilding a list moves the page, as closing a dialog does
     return {ok: true, json: async () => ({success: true, systems: [], default_controllers: [],
       controllers: [{id: 1, name: 'Pad', manufacturer: 'Acme', system_names: []}]})};
   }};

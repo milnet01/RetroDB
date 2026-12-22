@@ -74,6 +74,14 @@ class TestGetManufacturer:
             assert alias not in SYSTEM_SPECS
             assert folder in SYSTEM_SPECS
 
+    @pytest.mark.parametrize('alias,maker', [
+        ('gamecube', 'Nintendo'), ('3ds', 'Nintendo'), ('superfamicom', 'Nintendo'),
+        ('vita', 'Sony'), ('sms', 'Sega'), ('32x', 'Sega'), ('gg', 'Sega'),
+        ('sg1000', 'Sega'), ('lynx', 'Atari'), ('jaguar', 'Atari'), ('coleco', 'Coleco'),
+    ])
+    def test_a_folder_alias_has_its_maker(self, alias, maker):
+        assert get_manufacturer(alias) == maker
+
     def test_3do_maker_is_the_one_the_museum_shows(self):
         assert get_manufacturer('3do') == SYSTEM_SPECS['3do']['manufacturer']
 
