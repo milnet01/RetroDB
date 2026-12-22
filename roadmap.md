@@ -8417,7 +8417,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-529] **build_dist reads the version and the exclusion rules from one place (readability, MEDIUM).**
+- ✅ [PASS-59-529] **build_dist reads the version and the exclusion rules from one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02-F04, L02-F05, L02-F06
@@ -8429,7 +8429,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-530] **Updater comments say what is a contract between releases (readability, MEDIUM).**
+- ✅ [PASS-59-530] **Updater comments say what is a contract between releases (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02-F03, L02-F11, L02-F12, L02-F13, L02-F14, L02-F15
@@ -8455,7 +8455,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-532] **The CI gate, workflows and configs name one source for each setting (readability, MEDIUM).**
+- ✅ [PASS-59-532] **The CI gate, workflows and configs name one source for each setting (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L03-F01, L03-F02, L03-F09, L03-F10, L03-F12, L03-F13,
@@ -8471,7 +8471,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-533] **Asset build scripts have true comments and one file list (readability, MEDIUM).**
+- ✅ [PASS-59-533] **Asset build scripts have true comments and one file list (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L03-F03, L03-F07, L03-F18, L03-F19, L03-F20, L03-F04
@@ -8484,7 +8484,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-534] **Helper scripts have one rule per idea and honest comments (readability, MEDIUM).**
+- ✅ [PASS-59-534] **Helper scripts have one rule per idea and honest comments (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L03-F05, L03-F08, L03-F14, L03-F15, L03-F16, L03-F27,
@@ -8501,7 +8501,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-535] **The two onnxruntime repair scripts point at each other (readability, LOW).**
+- ✅ [PASS-59-535] **The two onnxruntime repair scripts point at each other (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L03-F11
@@ -8619,7 +8619,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-542] **Reports and filename suggestions share one region vocabulary and one suggestion builder (readability, MEDIUM).**
+- ✅ [PASS-59-542] **Reports and filename suggestions share one region vocabulary and one suggestion builder (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L07-F02, L07-F04, L07-F05, L07-F06, L07-F07, L07-F08,
@@ -8831,7 +8831,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-554] **Background jobs keep shared rules in one place (readability, MEDIUM).**
+- ✅ [PASS-59-554] **Background jobs keep shared rules in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L20-F04, L20-F09, L20-F10, L20-F11, L20-F14, L20-F15,
@@ -8848,7 +8848,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-555] **The long museum and PSN job functions are split into readable steps (readability, MEDIUM).**
+- ✅ [PASS-59-555] **The long museum and PSN job functions are split into readable steps (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L20-F12, L20-F13
@@ -9473,7 +9473,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-591] **Job code comments and docs match the code (readability, MEDIUM).**
+- ✅ [PASS-59-591] **Job code comments and docs match the code (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L19-F03, L19-F06, L19-F09, L19-F17, L19-F18, L19-F19,
@@ -9487,7 +9487,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-592] **Job code shares one copy of repeated logic (readability, MEDIUM).**
+- ✅ [PASS-59-592] **Job code shares one copy of repeated logic (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L19-F02, L19-F07, L19-F10, L19-F11, L19-F13, L19-F14,
@@ -10575,7 +10575,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-657] **Reports page has one batch-rename path and one issue-type list (readability, MEDIUM).**
+- ✅ [PASS-59-657] **Reports page has one batch-rename path and one issue-type list (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L32-F01, L32-F02, L32-F03, L32-F04, L32-F15, L32-F16
@@ -11835,7 +11835,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: investigate.
   Source: Batch 66 fix lanes 2026-12-22.
 
-- 📋 [PASS-59-805] **A maker with a partner gets its own colour in the museum (bug, LOW).**
+- ✅ [PASS-59-805] **A maker with a partner gets its own colour in the museum (bug, LOW).**
   - **Where**: `add_maker_tones` and the lifespan chart in
     services/museum_views.py use the whole `manufacturer` text; the family
     lines use `lead_maker`.
@@ -11844,7 +11844,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 67 fix lanes 2026-12-23.
 
-- 📋 [PASS-59-806] **One error on the Controllers page is always in English (i18n, LOW).**
+- ✅ [PASS-59-806] **One error on the Controllers page is always in English (i18n, LOW).**
   - **Where**: "Error loading system controllers" in
     templates/controllers.html. The library list beside it has a
     translated message to copy.
