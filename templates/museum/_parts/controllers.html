@@ -46,7 +46,7 @@
                 </div>
                 {% endif %}
                 {% if can_edit %}
-                <input type="file" id="ctrlUpload{{ ctrl.id }}" accept="image/*" style="display:none" data-on-change="handleControllerUpload" data-args='[{{ ctrl.id|tojson }}, "$this"]'>
+                <input type="file" id="ctrlUpload{{ ctrl.id }}" accept="image/*" style="display:none" data-max-bytes="{{ config.MUSEUM_UPLOAD_MAX_BYTES|default(10 * 1024 * 1024) }}" data-on-change="handleControllerUpload" data-args='[{{ ctrl.id|tojson }}, "$this"]'>
                 {% endif %}
             </div>
             <div class="museum-controller-info">

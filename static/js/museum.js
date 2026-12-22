@@ -214,15 +214,22 @@ function generateContent(systemId) {
 // CONTROLLER IMAGES
 // =============================================================================
 
+// The controller's card, or null. Only a whole-number ID is put into the
+// selector.
+function _controllerCard(controllerId) {
+    var id = parseInt(controllerId, 10);
+    if (!Number.isFinite(id)) return null;
+    return document.querySelector('[data-controller-id="' + id + '"]');
+}
+
 // Pass 36.3 — rebuilt via DOM API + addEventListener so an attacker-
 // controlled controller ID or filename can't close the attribute or
 // smuggle a JS payload. Event listeners close over the coerced integer,
 // which means no stringification and no opportunity for injection.
 function _updateControllerImage(controllerId, imageFilename) {
-    var safeControllerId = parseInt(controllerId, 10);
-    if (!Number.isFinite(safeControllerId)) return;
-    var card = document.querySelector('[data-controller-id="' + safeControllerId + '"]');
+    var card = _controllerCard(controllerId);
     if (!card) return;
+    var safeControllerId = parseInt(controllerId, 10);
     var imgContainer = card.querySelector('.museum-controller-image');
     if (!imgContainer) return;
 
@@ -230,12 +237,14 @@ function _updateControllerImage(controllerId, imageFilename) {
 
     var img = document.createElement('img');
     img.setAttribute('src', '/static/images/controllers/' + encodeURIComponent(imageFilename) + '?t=' + Date.now());
-    img.setAttribute('alt', t('Controller'));
-    img.setAttribute('loading', 'lazy');
     var nameEl = card.querySelector('.museum-controller-name');
+    var name = nameEl ? nameEl.textContent : t('Controller');
+    img.setAttribute('alt', name);
+    img.setAttribute('title', imageFilename);
+    img.setAttribute('loading', 'lazy');
     img.setAttribute('role', 'button');
     img.setAttribute('tabindex', '0');
-    img.setAttribute('aria-label', t('Enlarge {name}', {name: nameEl ? nameEl.textContent : t('Controller')}));
+    img.setAttribute('aria-label', t('Enlarge {name}', {name: name}));
     img.addEventListener('click', function () { openControllerLightbox(img); });
 
     // The same three buttons the page draws for a card with a picture
@@ -264,10 +273,9 @@ function _updateControllerImage(controllerId, imageFilename) {
 }
 
 function _resetPlaceholder(controllerId) {
-    var safeControllerId = parseInt(controllerId, 10);
-    if (!Number.isFinite(safeControllerId)) return;
-    var card = document.querySelector('[data-controller-id="' + safeControllerId + '"]');
+    var card = _controllerCard(controllerId);
     if (!card) return;
+    var safeControllerId = parseInt(controllerId, 10);
     var imgContainer = card.querySelector('.museum-controller-image');
     if (!imgContainer) return;
 
@@ -291,10 +299,12 @@ function _resetPlaceholder(controllerId) {
     var actions = document.createElement('div');
     actions.className = 'museum-controller-image-actions';
     var searchBtn = document.createElement('button');
+    searchBtn.type = 'button';
     searchBtn.className = 'btn btn-sm btn-ghost';
     searchBtn.textContent = t('Search');
     searchBtn.addEventListener('click', function () { fetchControllerImage(safeControllerId); });
     var uploadBtn = document.createElement('button');
+    uploadBtn.type = 'button';
     uploadBtn.className = 'btn btn-sm btn-ghost';
     uploadBtn.textContent = t('Upload');
     uploadBtn.addEventListener('click', function () { uploadControllerImage(safeControllerId); });
@@ -304,7 +314,7 @@ function _resetPlaceholder(controllerId) {
 }
 
 function _showControllerOverlay(controllerId, message) {
-    var card = document.querySelector('[data-controller-id="' + controllerId + '"]');
+    var card = _controllerCard(controllerId);
     var imgContainer = card ? card.querySelector('.museum-controller-image') : null;
     if (!imgContainer) return;
     // Remove any existing overlay
@@ -317,7 +327,7 @@ function _showControllerOverlay(controllerId, message) {
 }
 
 function _removeControllerOverlay(controllerId) {
-    var card = document.querySelector('[data-controller-id="' + controllerId + '"]');
+    var card = _controllerCard(controllerId);
     if (!card) return;
     var overlay = card.querySelector('.museum-controller-upload-overlay');
     if (overlay) overlay.remove();
@@ -344,7 +354,7 @@ function removeControllerBg(controllerId) {
 }
 
 function fetchControllerImage(controllerId) {
-    var card = document.querySelector('[data-controller-id="' + controllerId + '"]');
+    var card = _controllerCard(controllerId);
     var placeholder = card ? card.querySelector('.museum-controller-placeholder') : null;
     if (placeholder) {
         placeholder.innerHTML = `<span class="spinner"></span><span class="text-muted" style="font-size:0.75rem">${escapeHtml(t('Searching & removing background...'))}</span>`;
@@ -378,8 +388,9 @@ function handleControllerUpload(controllerId, input) {
     if (!input.files || !input.files[0]) return;
 
     var file = input.files[0];
-    if (file.size > 10 * 1024 * 1024) {
-        showNotification(t('Image must be under 10MB'), 'error');
+    var maxBytes = Number(input.dataset.maxBytes);
+    if (file.size > maxBytes) {
+        showNotification(t('Image must be under {size}', {size: formatBytes(maxBytes)}), 'error');
         input.value = '';
         return;
     }
@@ -866,7 +877,7 @@ function _comparedBoxes() {
 function toggleMuseumCompare(box) {
     if (box.checked && _comparedBoxes().filter(function (b) { return b.value !== box.value; }).length >= MUSEUM_COMPARE_MAX) {
         box.checked = false;
-        showNotification(t('You can compare up to three systems.'), 'info');
+        showNotification(t('You can compare up to {max} systems.', {max: MUSEUM_COMPARE_MAX}), 'info');
         return;
     }
     document.querySelectorAll('.museum-compare-tick input[value="' + box.value + '"]').forEach(function (twin) {
@@ -876,7 +887,7 @@ function toggleMuseumCompare(box) {
     var tray = document.getElementById('museumCompareTray');
     if (tray) tray.hidden = count === 0;
     var text = document.getElementById('museumCompareText');
-    if (text) text.textContent = t('{n} of 3 systems ticked.', { n: count });
+    if (text) text.textContent = t('{n} of {max} systems ticked.', { n: count, max: MUSEUM_COMPARE_MAX });
 }
 
 function clearMuseumCompare() {
