@@ -526,8 +526,8 @@ def _check_mobygames(api_keys, timeout):
         )
     except (requests.RequestException, OSError):
         return jsonify({'online': False, 'scraper': scraper, 'reason': 'Connection error'})
-    # A check does not wait its turn (scrapers.md §10), but what the reply
-    # says of the key and the hour applies to scrapes too.
+    # A check skips the stop, not the turn (scrapers.md §10), but what the
+    # reply says of the key and the hour applies to scrapes too.
     from scraper.scrape_mobygames import read_limits
     read_limits(r)
     if r.status_code == 200:

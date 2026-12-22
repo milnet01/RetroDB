@@ -576,7 +576,7 @@ def api_clz_import():
         # api_clz_parse) instead of scanning the whole games table; an import
         # only ever collides with games in the systems it targets.
         target_system_ids = sorted({
-            g.get('system_id') for g in games if g.get('system_id') is not None
+            game.get('system_id') for game in games if game.get('system_id') is not None
         })
         existing_norm = set()
         if target_system_ids:

@@ -171,14 +171,7 @@ def api_steam_fetch_library():
     """Fetch the user's Steam library with duplicate detection."""
     from scraper.scrape_steam import get_owned_games, get_player_summary, resolve_vanity_url
 
-    # Per-user, not install-wide. This read get_saved_api_keys(), which
-    # resolves the SHARED scraper_settings.json -- so whichever household
-    # member's Steam credentials were in that blob were used for every
-    # caller's library fetch, and a user whose credentials live only in
-    # user_settings got "not configured" here while their sync job worked.
-    # auth.md calls the RA fallback the only install-wide read permitted.
-    # services/jobs/platform_sync.py::_get_steam_credentials is the correct
-    # helper and two other call sites already use it.
+    # The caller's own key and ID; only an admin falls back to the install-wide pair.
     from services.jobs.platform_sync import _get_steam_credentials
     steam_api_key, steam_id = _get_steam_credentials(user_id=g.user['id'])
 
@@ -839,13 +832,13 @@ def _build_psn_library_response(games_data, from_api=False):
         from_api: True if data came from live API (dict), False if from DB (Row).
     """
     # Ensure all PSN systems exist
-    psn_systems = {}
+    psn_systems_by_code = {}
     for platform_str, folder in PSN_PLATFORM_MAP.items():
         system = _ensure_system_exists(folder)
         if system:
-            psn_systems[platform_str] = system
+            psn_systems_by_code[platform_str] = system
 
-    dupes = _DuplicateIndex('psn_npwr_id', {sys['id'] for sys in psn_systems.values()})
+    dupes = _DuplicateIndex('psn_npwr_id', {sys['id'] for sys in psn_systems_by_code.values()})
     result_games = []
     for game in games_data:
         if from_api:
@@ -868,7 +861,7 @@ def _build_psn_library_response(games_data, from_api=False):
 
         folder = PSN_PLATFORM_MAP.get(platform_str, 'ps4')
         # An unknown console is filed under PS4, so its duplicates are PS4's.
-        system = psn_systems.get(platform_str if platform_str in PSN_PLATFORM_MAP else 'PS4')
+        system = psn_systems_by_code.get(platform_str if platform_str in PSN_PLATFORM_MAP else 'PS4')
         system_id = system['id'] if system else None
 
         # Check duplicates
@@ -940,11 +933,11 @@ def api_psn_import():
         return error(_('No games selected'), 400)
 
     # Ensure all needed PSN systems exist
-    psn_systems = {}
+    psn_systems_by_folder = {}
     for platform_str, folder in PSN_PLATFORM_MAP.items():
         system = _ensure_system_exists(folder)
         if system:
-            psn_systems[folder] = system
+            psn_systems_by_folder[folder] = system
 
     imported = 0
     linked = 0
@@ -957,7 +950,9 @@ def api_psn_import():
         c = conn.cursor()
 
         def link_trophies(npwr_id, game_id):
-            # This user's trophy row, unless they linked it by hand.
+            # link_set_by_hand fixes a trophy row's link against the trophy sync's
+            # title matching. It is set by a person, and here too, because the
+            # link rests on the NPWR id. A row already fixed is left alone.
             c.execute("UPDATE psn_games SET linked_game_id = ?, link_set_by_hand = 1 "
                       "WHERE npwr_id = ? AND user_id = ? AND link_set_by_hand = 0",
                       (game_id, npwr_id, g.user['id']))
@@ -987,7 +982,7 @@ def api_psn_import():
                     failed += 1
                     continue
 
-                system = psn_systems.get(platform)
+                system = psn_systems_by_folder.get(platform)
                 if not system:
                     failed += 1
                     continue
