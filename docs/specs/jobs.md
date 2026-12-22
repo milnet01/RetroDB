@@ -265,9 +265,9 @@ under the lock and `time.sleep(0.2)` between polls. `cancel()` clears
 
 PSNRefreshJob has an extra inner thread (`_fetch_titles`) with its own
 `threading.Event` cancel signal — that pattern is the exception, not the
-rule, and exists because the outer `fetch_thread.join(timeout=FETCH_TIMEOUT)`
-(`FETCH_TIMEOUT = 300` seconds, defined inside the relevant method in
-`services/jobs/psn_refresh.py`) can time out — see Pass 41.6 in
+rule, and exists because the join in `_fetch_trophy_titles`
+(`services/jobs/psn_refresh.py`; `_run_refresh` passes `FETCH_TIMEOUT = 300`
+seconds) can time out — see Pass 41.6 in
 `roadmap.md`, sub-item (3) of the original plan ("`_fetch_titles` inner
 thread cancel event").
 

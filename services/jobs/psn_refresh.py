@@ -23,6 +23,14 @@ from services.jobs.base import (
 logger = logging.getLogger(__name__)
 
 
+class TrophyListTimeout(Exception):
+    """The trophy list did not arrive in time; `fetched` titles had."""
+
+    def __init__(self, fetched):
+        super().__init__(fetched)
+        self.fetched = fetched
+
+
 class PSNRefreshJob:
     """Background job for syncing individual PSN trophy data with rate limiting"""
 
@@ -338,64 +346,16 @@ class PSNRefreshJob:
                     self.current_game_title = 'Fetching PSN trophy list...'
                 logger.info("PSN refresh: fetching all trophy titles from PSN API...")
 
-                # Use a timeout thread to abort if PSN API hangs
-                trophy_titles = {}
-                fetch_error = [None]  # mutable for closure
-                fetch_count = [0]  # mutable counter for progress
-                # Pass 41.6.C — explicit cancel event for the inner thread.
-                # Previously the inner thread read `self.cancelled` directly
-                # (without the lock) and the outer 300s join was the only
-                # way to stop it. If the join timed out, the abandoned
-                # thread kept iterating `client.trophy_titles()` and
-                # mutating shared state (trophy_titles dict, fetch_count,
-                # self.current_game_title). The event below is set on timeout,
-                # so the abandoned thread sees the signal on its next
-                # iteration and exits without writing further. The thread
-                # also reads self.cancelled itself, for a user cancel.
-                fetch_cancelled = threading.Event()
-
-                def _fetch_titles():
-                    try:
-                        for t in client.trophy_titles():
-                            if fetch_cancelled.is_set() or self.cancelled:
-                                logger.info("PSN refresh: trophy title fetch cancelled")
-                                break
-                            trophy_titles[t.np_communication_id] = t
-                            fetch_count[0] += 1
-                            if fetch_count[0] % 25 == 0:
-                                logger.info(f"PSN refresh: fetched {fetch_count[0]} trophy titles so far...")
-                            # Drop the broadcast progress write on the floor
-                            # if we've already been told to stop — saves a
-                            # last gratuitous lock acquire after cancel.
-                            if fetch_cancelled.is_set():
-                                break
-                            with self._lock:
-                                self.current_game_title = f'Fetching PSN trophy list... ({fetch_count[0]} found)'
-                    except Exception as e:
-                        logger.error(f"PSN refresh: error during trophy title fetch after {fetch_count[0]} titles: {e}")
-                        fetch_error[0] = e
-
-                fetch_thread = threading.Thread(target=_fetch_titles, daemon=True)
-                fetch_thread.start()
-                fetch_thread.join(timeout=FETCH_TIMEOUT)
-
-                if fetch_thread.is_alive():
-                    # Pass 41.6.C — tell the abandoned inner thread to stop
-                    # writing to shared state on its next iteration. We
-                    # don't wait on it (daemon thread; process exit will
-                    # reap if it's truly stuck on a network read).
-                    fetch_cancelled.set()
-                    logger.error(f"PSN refresh: trophy list fetch timed out after {FETCH_TIMEOUT}s (fetched {fetch_count[0]} so far); abandoned thread told to exit")
+                try:
+                    trophy_titles = self._fetch_trophy_titles(client, FETCH_TIMEOUT)
+                except TrophyListTimeout as e:
                     with self._lock:
                         self.completed = True
                         self.running = False
                         self.error_message = f"PSN trophy list fetch timed out after {FETCH_TIMEOUT}s — Sony API may be slow or unresponsive"
                     release_singleton_fd(self)
-                    persist_job_complete(persist_id, status='failed', error=f"Trophy list fetch timed out ({fetch_count[0]} fetched)")
+                    persist_job_complete(persist_id, status='failed', error=f"Trophy list fetch timed out ({e.fetched} fetched)")
                     return
-
-                if fetch_error[0]:
-                    raise fetch_error[0]
 
                 # A cancel or shutdown during the fetch is not a failure, and
                 # a shutdown stays offered for resume (PASS-59-390).
@@ -550,6 +510,55 @@ class PSNRefreshJob:
                 self.error_message = redact(str(e))
             release_singleton_fd(self)
             persist_job_complete(persist_id, status='failed', error=redact(str(e)))
+
+    def _fetch_trophy_titles(self, client, timeout):
+        """{NPWR id: trophy title} for the account, fetched on its own thread
+        so that a hung PSN API cannot hang the job.
+
+        A cancel returns what had arrived. Raises TrophyListTimeout after
+        `timeout` seconds, or the error the fetch itself raised.
+        """
+        titles = {}
+        fetch_error = [None]  # mutable for closure
+        fetch_count = [0]  # mutable counter for progress
+        # Set on timeout. The abandoned thread then stops at its next title
+        # and writes no more shared state.
+        fetch_cancelled = threading.Event()
+
+        def _fetch_titles():
+            try:
+                for t in client.trophy_titles():
+                    if fetch_cancelled.is_set() or self.cancelled:
+                        logger.info("PSN refresh: trophy title fetch cancelled")
+                        break
+                    titles[t.np_communication_id] = t
+                    fetch_count[0] += 1
+                    if fetch_count[0] % 25 == 0:
+                        logger.info(f"PSN refresh: fetched {fetch_count[0]} trophy titles so far...")
+                    # The timeout may have fired during this title: leave the
+                    # status line to the job.
+                    if fetch_cancelled.is_set():
+                        break
+                    with self._lock:
+                        self.current_game_title = f'Fetching PSN trophy list... ({fetch_count[0]} found)'
+            except Exception as e:
+                logger.error(f"PSN refresh: error during trophy title fetch after {fetch_count[0]} titles: {e}")
+                fetch_error[0] = e
+
+        fetch_thread = threading.Thread(target=_fetch_titles, daemon=True)
+        fetch_thread.start()
+        fetch_thread.join(timeout=timeout)
+
+        if fetch_thread.is_alive():
+            # Not joined again: it is a daemon thread, and may be stuck on a
+            # network read.
+            fetch_cancelled.set()
+            logger.error(f"PSN refresh: trophy list fetch timed out after {timeout}s (fetched {fetch_count[0]} so far); abandoned thread told to exit")
+            raise TrophyListTimeout(fetch_count[0])
+
+        if fetch_error[0]:
+            raise fetch_error[0]
+        return titles
 
     def _sync_game_trophies(self, client, npwr_id, psn_game, target_title, conn):
         """Sync one game's counts and trophies on the caller's persistent

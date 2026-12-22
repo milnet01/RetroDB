@@ -165,6 +165,7 @@ class MuseumGenerateJob:
 
         conn = None
         persist_id = None
+        failure = None  # why the whole run stopped, if it did
         last_persist_time = time.time()
         try:
             conn = _get_conn()
@@ -193,31 +194,12 @@ class MuseumGenerateJob:
                 self.persist_id = persist_id
 
             if self.total_systems == 0:
-                with self._lock:
-                    self.running = False
-                    self.completed = True
-                    self.end_time = datetime.now(timezone.utc).isoformat()
-                release_singleton_fd(self)
-                if persist_id:
-                    persist_job_complete(persist_id, status='completed')
-                conn.close()
                 return
 
             # Check AI provider availability
             provider_config = get_active_provider()
             if not provider_config:
-                with self._lock:
-                    self.running = False
-                    self.error_message = 'No AI provider configured. Set up an AI provider in Settings.'
-                    self.end_time = datetime.now(timezone.utc).isoformat()
-                release_singleton_fd(self)
-                if persist_id:
-                    persist_job_complete(persist_id, status='failed', error=self.error_message)
-                    # Pass 40.8 — clear so the finally block doesn't run a
-                    # second persist_job_complete that overwrites 'failed'
-                    # with 'completed'.  Same pattern as the except branch.
-                    persist_id = None
-                conn.close()
+                failure = 'No AI provider configured. Set up an AI provider in Settings.'
                 return
 
             provider = provider_config['provider']
@@ -227,17 +209,7 @@ class MuseumGenerateJob:
             call_fn, call_kwargs = provider_call(provider_config)
 
             if not call_fn:
-                with self._lock:
-                    self.running = False
-                    self.error_message = f'Unknown AI provider: {provider}'
-                    self.end_time = datetime.now(timezone.utc).isoformat()
-                release_singleton_fd(self)
-                if persist_id:
-                    persist_job_complete(persist_id, status='failed', error=self.error_message)
-                    # Pass 40.8 — clear so the finally block doesn't
-                    # double-persist and overwrite 'failed' with 'completed'.
-                    persist_id = None
-                conn.close()
+                failure = f'Unknown AI provider: {provider}'
                 return
 
             for i, system in enumerate(systems):
@@ -353,20 +325,20 @@ class MuseumGenerateJob:
 
         except Exception as e:
             logger.error(f"Museum generation worker error: {e}")
-            with self._lock:
-                self.error_message = str(e)
-            if persist_id:
-                persist_job_complete(persist_id, status='failed', error=str(e))
-                persist_id = None
+            failure = str(e)
         finally:
+            # Every way out of the run ends here.
             with self._lock:
+                if failure is not None:
+                    self.error_message = failure
                 self.running = False
                 self.completed = True
                 self.end_time = datetime.now(timezone.utc).isoformat()
-                final_status = resolve_terminal_status(self.cancelled)
+                final_status = ('failed' if failure is not None
+                                else resolve_terminal_status(self.cancelled))
             release_singleton_fd(self)
             if persist_id:
-                persist_job_complete(persist_id, status=final_status)
+                persist_job_complete(persist_id, status=final_status, error=failure)
             if conn:
                 try:
                     conn.close()
