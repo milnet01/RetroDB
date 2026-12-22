@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 import config
 from services.database import get_request_db
 from services.auth import login_required, editor_required
+from services.jobs.base import _commit_with_retry
 from services.system_catalog import SYSTEM_SPECS
 from services import hardware_models, museum_views
 
@@ -637,11 +638,9 @@ def cleanup_controller_images():
 def _persist_controller_image(controller_id, image_data, filename=None, cut_out=False):
     """Save image_data as ``controllers/<controller_id>.webp`` (RGBA, cropped, standardized).
 
-    Pass 42.5 — extracted from three near-identical 30-line blocks
-    (upload / removebg / fetch_and_process). Caller is responsible for
-    the DB UPDATE and ``_propagate_controller_image`` call (the upload
-    and removebg routes do them; ``_fetch_and_process_image`` returns
-    the filename to its caller, which decides).
+    The caller writes the row with ``_store_controller_photo``
+    (``_fetch_and_process_image`` returns the filename to its caller, which
+    does so).
 
     ``filename`` saves under another name (the bulk fetch's own, moved into
     place only when it fills the row).
@@ -689,6 +688,33 @@ def _persist_controller_image(controller_id, image_data, filename=None, cut_out=
     except Exception as e:
         logger.error(f"Museum: Failed to persist controller image for {controller_id}: {e}")
         return None
+
+
+def _store_controller_photo(db, controller_id, filename, keep_credit=False,
+                            only_empty=False, place=None):
+    """Write a controller's new photo and share it with its same-named siblings.
+
+    The row is marked edited, so a release never replaces the photo.
+    keep_credit: it is the same photo (a cut-out), so the credit stays;
+    otherwise the old photo's credit goes. only_empty: a row or sibling that
+    has a photo keeps it. place() moves the file into place, once the row is
+    known to take it and before the commit. Returns whether the row took it.
+    """
+    credit = '' if keep_credit else ', photo_credit = NULL'
+    empty = " AND COALESCE(image, '') = ''" if only_empty else ''
+    try:
+        filled = db.execute(
+            f"UPDATE controllers SET image = ?, edited = 1{credit} WHERE id = ?{empty}",
+            (filename, controller_id)).rowcount
+        if filled and place:
+            place()
+        _commit_with_retry(db)
+    except Exception:
+        db.rollback()
+        raise
+    if filled:
+        _propagate_controller_image(db, controller_id, filename, only_empty)
+    return bool(filled)
 
 
 def _propagate_controller_image(db, controller_id, image_filename, only_empty=False):
@@ -742,9 +768,7 @@ def fetch_controller_image(controller_id):
     )
 
     if result:
-        db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?", (result, controller_id))
-        db.commit()
-        _propagate_controller_image(db, controller_id, result)
+        _store_controller_photo(db, controller_id, result)
         return jsonify({'success': True, 'image': result})
 
     return jsonify({'success': False, 'error': _('Could not find a suitable image for this controller')}), 404
@@ -858,9 +882,7 @@ def upload_controller_image(controller_id):
     if not filename:
         return jsonify({'success': False, 'error': _('Failed to process image')}), 500
 
-    db.execute("UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 WHERE id = ?", (filename, controller_id))
-    db.commit()
-    _propagate_controller_image(db, controller_id, filename)
+    _store_controller_photo(db, controller_id, filename)
 
     logger.info(f"Museum: Uploaded image for {controller['name']}")
     reply = {'success': True, 'image': filename}
@@ -905,11 +927,8 @@ def remove_controller_bg(controller_id):
     if not filename:
         return jsonify({'success': False, 'error': _('Background removal failed')}), 500
 
-    # The same photo with its background cut out: its credit still applies,
-    # and a release no longer replaces it.
-    db.execute("UPDATE controllers SET image = ?, edited = 1 WHERE id = ?", (filename, controller_id))
-    db.commit()
-    _propagate_controller_image(db, controller_id, filename)
+    # The same photo with its background cut out, so its credit still applies.
+    _store_controller_photo(db, controller_id, filename, keep_credit=True)
 
     logger.info(f"Museum: Removed background for {controller['name']}")
     return jsonify({'success': True, 'image': filename})

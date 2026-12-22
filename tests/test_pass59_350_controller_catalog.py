@@ -158,14 +158,12 @@ def test_the_delete_route_keeps_a_shipped_item_deleted_across_a_release(editor_o
     assert conn.execute("SELECT COUNT(*) FROM controllers").fetchone()[0] == 0
 
 
-def test_the_museum_routes_mark_photo_edits():
+def test_the_museum_stores_photos_through_one_helper():
     from tests._util import read_source
-    museum = read_source('routes/museum.py')
-    # A new photo (fetched or uploaded) drops the old credit; the same photo
-    # with its background removed keeps it, and sharing to a same-named item
-    # copies the source's credit (PASS-59-372).
-    assert museum.count('photo_credit = NULL, edited = 1') == 2
-    assert museum.count('SET image = ?, edited = 1') == 2
+    # _store_controller_photo marks the row edited and settles its credit
+    # (test_pass59_372_museum.py); the other write shares it with siblings.
+    assert read_source('routes/museum.py').count('UPDATE controllers SET image = ?') == 2
+    assert 'UPDATE controllers SET image' not in read_source('services/jobs/museum_images.py')
 
 
 def test_the_shipped_catalogue_is_consistent():

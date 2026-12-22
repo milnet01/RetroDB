@@ -15,9 +15,10 @@ import os
 import secrets
 import threading
 import time
+from functools import partial
 
 from services.jobs.base import (
-    _get_conn, _commit_with_retry, shutdown_requested,
+    _get_conn, shutdown_requested,
     acquire_job_singleton_lock, release_singleton_fd,
 )
 
@@ -103,7 +104,7 @@ class MuseumImageFetchJob:
             # Lazy import: the fetch helpers live with the Museum routes.
             from routes.museum import (
                 _controller_dirs, _fetch_and_process_image, _get_removebg_key,
-                _propagate_controller_image,
+                _store_controller_photo,
             )
             conn = _get_conn()
             controllers = conn.execute(
@@ -141,24 +142,13 @@ class MuseumImageFetchJob:
                         try:
                             # Fill-only: a photo the user set while this one
                             # was fetched is kept, and the file moves into
-                            # place only with the row. Marked edited, as the
-                            # single fetch is, so a release never replaces it
-                            # (PASS-59-372).
-                            filled = conn.execute(
-                                "UPDATE controllers SET image = ?, photo_credit = NULL, edited = 1 "
-                                "WHERE id = ? AND COALESCE(image, '') = ''",
-                                (final, ctrl['id'])).rowcount
-                            if filled:
-                                os.replace(fetched, os.path.join(folder, final))
-                            _commit_with_retry(conn)
-                        except Exception:
-                            conn.rollback()
-                            raise
+                            # place only with the row.
+                            _store_controller_photo(
+                                conn, ctrl['id'], final, only_empty=True,
+                                place=partial(os.replace, fetched, os.path.join(folder, final)))
                         finally:
                             if os.path.exists(fetched):
                                 os.remove(fetched)
-                        if filled:
-                            _propagate_controller_image(conn, ctrl['id'], final, only_empty=True)
                     with self._lock:
                         if result:
                             self.success_count += 1

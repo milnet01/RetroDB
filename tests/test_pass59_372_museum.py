@@ -177,6 +177,22 @@ def test_a15_4_a_good_save_replaces_the_photo(tmp_path, monkeypatch):
 
 # --- A15#6: sharing a photo with same-named controllers ---------------------
 
+@pytest.mark.parametrize('keep_credit', [False, True])
+def test_a_stored_photo_keeps_its_credit_only_when_it_is_the_same_photo(keep_credit):
+    import routes.museum as museum
+    conn = sqlite3.connect(':memory:')
+    conn.row_factory = sqlite3.Row
+    conn.execute("CREATE TABLE controllers (id INTEGER PRIMARY KEY, name TEXT, image TEXT, "
+                 "photo_credit TEXT, edited INTEGER DEFAULT 0)")
+    credit = json.dumps({'author': 'Evan-Amos'})
+    conn.execute("INSERT INTO controllers VALUES (1, 'Pad', 'old.webp', ?, 0)", (credit,))
+    conn.execute("INSERT INTO controllers VALUES (2, 'Pad', 'old.webp', ?, 0)", (credit,))
+    assert museum._store_controller_photo(conn, 1, '1.webp', keep_credit=keep_credit)
+    rows = [tuple(r) for r in conn.execute(
+        "SELECT image, photo_credit, edited FROM controllers ORDER BY id")]
+    assert rows == [('1.webp', credit if keep_credit else None, 1)] * 2
+
+
 def test_a15_6_siblings_get_the_photos_credit():
     import routes.museum as museum
     conn = sqlite3.connect(':memory:')
