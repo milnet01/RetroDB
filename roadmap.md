@@ -8921,7 +8921,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-559] **Default-controller code in controllers.py says what it does and has no dead table or twin endpoint (readability, MEDIUM).**
+- ✅ [PASS-59-559] **Default-controller code in controllers.py says what it does and has no dead table or twin endpoint (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L08-F01, L08-F03, L08-F10, L08-F20
@@ -8930,6 +8930,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). Unused table gone; both endpoints set
+  defaults through one helper; storage unchanged.
   **Layman:** Removes an unused table and a misleading "legacy" comment so an edit to the default controllers has an effect.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9001,7 +9003,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-564] **The Museum controller card is built from one source (readability, MEDIUM).**
+- ✅ [PASS-59-564] **The Museum controller card is built from one source (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L24-F01, L24-F02, L24-F09, L24-F10, L24-F11
@@ -9011,6 +9013,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). A rebuilt card carries the name; the
+  upload and compare limits each come from one place.
   **Layman:** The JavaScript copy of the card has drifted from the template; limits are typed several times.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9148,7 +9152,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-572] **Names, comments and guards in the museum, scraper and import routes say what the code does (readability, MEDIUM).**
+- ✅ [PASS-59-572] **Names, comments and guards in the museum, scraper and import routes say what the code does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09-F01, L09-F11, L09-F12, L09-F13, L09-F14, L09-F21,
@@ -9160,11 +9164,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). Names and comments true; the seed
+  builds its placeholders from its column list.
   **Layman:** Several names and comments say the opposite of what the code does. They are corrected so the next person is not misled.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-573] **Storing a museum controller photo and its credit goes through one helper (readability, MEDIUM).**
+- ✅ [PASS-59-573] **Storing a museum controller photo and its credit goes through one helper (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09-F02, L09-F03
@@ -9173,11 +9179,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). _store_controller_photo; the credit
+  rules were already right and are now tested through the routes.
   **Layman:** Today three places write the controller photo and decide about its credit differently. After this, one helper does it and the caller says whether the credit travels.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-574] **The list of arcade and system types lives in one place (readability, MEDIUM).**
+- ✅ [PASS-59-574] **The list of arcade and system types lives in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09-F04, L34-F06
@@ -9186,6 +9194,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). The museum reads SYSTEM_TYPE_MAP, with
+  three exceptions (PASS-59-804).
   **Layman:** The museum keeps its own lists of arcade systems and system types, so some arcade boards show as consoles. After this, the shared system map decides.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9208,7 +9218,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-576] **Steam, Xbox and PSN imports share one routine and one permission rule (readability, MEDIUM).**
+- ✅ [PASS-59-576] **Steam, Xbox and PSN imports share one routine and one permission rule (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L09-F07, L09-F08
@@ -9217,6 +9227,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 66). One import loop; the two permission
+  rules are kept, each naming the other.
   **Layman:** Three copies of the import steps have drifted apart. One routine means a fix lands everywhere.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -13335,7 +13347,7 @@ boundaries.
 7. **Image pipeline** — `services/{image_utils,game_media_service,media_cleanup,screenshot_fit,box_faces,upscale_queue}.py`, `services/jobs/{image_resize,webp_migrate}.py`
 8. **Background jobs** — every other `services/jobs/*.py`, `services/apply_progress.py`
 9. **Game routes** — `routes/games*.py`, `routes/{versions,ai_fill_bulk}.py`, `services/{game_query,hltb_service,rpcs3_compat}.py`
-10. **Maintenance, settings, systems, reports routes** — `routes/{systems,maintenance,settings,scraper,bulk_scrape,controllers,reports,mame_names}.py`, including the `SYSTEM_DEFAULT_CONTROLLER` table
+10. **Maintenance, settings, systems, reports routes** — `routes/{systems,maintenance,settings,scraper,bulk_scrape,controllers,reports,mame_names}.py`
 11. **ROM scanning & validators** — `services/{rom_scanner,game_cleanup,rom_identity,rom_tools_validators,settings_validators,scraper_settings_validators,mame_names,disc_serial}.py`, `scraper/{scan_roms,rom_tools}.py`
 12. **Collections, museum, imports** — `routes/{collections,museum,bonus_discs,clz_import}.py`, `services/wishlist_scraper.py`
 13. **Achievements, trophies, tools** — `routes/{achievements,trophies,collector_trophies,ra_sync,scrape_logs,tools}.py`, `services/achievement_linking.py`
