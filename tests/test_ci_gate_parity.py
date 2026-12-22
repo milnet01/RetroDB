@@ -8,6 +8,7 @@ push, and GitHub goes red.
 import os
 import re
 import stat
+import subprocess
 
 import pytest
 
@@ -49,6 +50,33 @@ def test_workflow_jobs_hold_no_copy_of_a_check(job):
 @pytest.mark.parametrize('job', JOBS)
 def test_gate_has_a_body_for_each_workflow_job(job):
     assert re.search(rf'^\s*{re.escape(job)}\)', _gate_source(), re.M), job
+
+
+def test_a_full_run_lists_every_workflow_job():
+    """A run with no arguments names its jobs itself, apart from the matrix job."""
+    source = _gate_source()
+    assert 'run_job lint-and-smoke "$py"' in source
+    listed = re.search(r'for job in ([^;]+); do run_job "\$job"', source).group(1).split()
+    assert sorted(listed + ['lint-and-smoke']) == JOBS
+
+
+@pytest.mark.parametrize('function', ['packages_for', 'install_job'])
+def test_environment_key_follows_how_a_job_is_installed(tmp_path, function):
+    """A reused environment must be one the current install steps would build."""
+    source = _gate_source()
+    functions = [re.search(rf'^{name}\(\) \{{.*?^\}}', source, re.M | re.S).group(0)
+                 for name in ('packages_for', 'install_job')]
+    key_line = re.search(r'^\s*key="\$\(.*$', source, re.M).group(0).strip()
+    for name in ('requirements.lock', 'requirements-ci.txt'):
+        (tmp_path / name).write_text('pinned\n', encoding='utf-8')
+
+    def key(extra=''):
+        script = '\n'.join([*functions, extra, key_line, 'echo "$key"'])
+        return subprocess.run(['bash', '-c', script], cwd=tmp_path, check=True,
+                              capture_output=True, text=True).stdout.strip()
+
+    assert key()
+    assert key(f'{function}() {{ echo changed; }}') != key()
 
 
 def test_gate_reads_python_versions_from_the_workflow():

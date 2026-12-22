@@ -23,9 +23,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-# MUST stay byte-identical to the --ignore-dirs in the docs/specs/i18n.md §4
-# extract command (and babel.cfg's comment), or this gate diffs against a
-# differently-scoped messages.pot and red-lights spuriously. Babel's default
+# MUST stay byte-identical to the --ignore-dirs in its copies: the extract
+# commands in docs/specs/i18n.md §4, .claude/rules/i18n.md and
+# scripts/gen_pseudolocale.py, and babel.cfg's comment. Otherwise this gate
+# diffs against a differently-scoped messages.pot and red-lights spuriously. Babel's default
 # directory filter skips '.'/'_'-prefixed dirs — without this override the
 # templates/_modals, _settings_tabs, _macros partials are silently never
 # extracted (the 43.5 bug this list fixes). The list REPLACES that default, so

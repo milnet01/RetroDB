@@ -72,8 +72,8 @@ jobs:
           # Match exactly the recipe baked into each lockfile header so the
           # CI drift check stays comparable. Pass 39.4 added --generate-hashes;
           # without it the resulting lockfile won't satisfy `pip install
-          # --require-hashes` in the installers. Pass 57.3 moved the compiler
-          # from pip-tools to uv — see the note in ci.yml's drift job.
+          # --require-hashes` in the installers. The drift check that compares
+          # them is job_lockfile_drift in scripts/ci_local.sh.
           uv pip compile requirements.txt --strip-extras --generate-hashes --universal \
             --quiet -o requirements.lock
           uv pip compile requirements-build.in -c requirements.lock --strip-extras \

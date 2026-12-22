@@ -13,8 +13,8 @@
 # The Python versions are read from ci.yml's matrix. Tool versions come from
 # requirements.lock and requirements-ci.txt. Locally, each job runs in its own
 # throwaway environment built the way GitHub builds it, kept under
-# ~/.cache/retrodb-ci (RETRODB_CI_ENVS moves it) and rebuilt when a version
-# changes. It never touches the Python packages the app itself runs on.
+# ~/.cache/retrodb-ci (RETRODB_CI_ENVS moves it) and rebuilt when a version or
+# an install step changes. It never touches the Python packages the app itself runs on.
 #
 # What stays different from GitHub, because one computer cannot reproduce it:
 # the operating system (Ubuntu there) and the Python and Node patch versions.
@@ -95,8 +95,8 @@ install_job() {
 BASE_PATH="$PATH"
 ENV_ROOT="${RETRODB_CI_ENVS:-${XDG_CACHE_HOME:-$HOME/.cache}/retrodb-ci}"
 
-# Build the job's environment, or reuse it while no version has changed, and
-# put it first on PATH. On GitHub the runner is the environment.
+# Build the job's environment, or reuse it while no version or install step has
+# changed, and put it first on PATH. On GitHub the runner is the environment.
 enter_env() {
   local job="$1" python="$2" key dir
   if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
@@ -105,7 +105,7 @@ enter_env() {
   fi
   PATH="$BASE_PATH"; unset VIRTUAL_ENV
   if ! have uv; then missing "uv" "pip install uv"; return 1; fi
-  key="$(cat requirements.lock requirements-ci.txt <(declare -f packages_for) | sha256sum | cut -c1-12)"
+  key="$(cat requirements.lock requirements-ci.txt <(declare -f packages_for install_job) | sha256sum | cut -c1-12)"
   dir="$ENV_ROOT/$job-py$python-$key"
   mkdir -p "$ENV_ROOT"
   (
@@ -114,7 +114,7 @@ enter_env() {
     # Touch under the lock, so a cleanup in another run never sees it as unused.
     [ -f "$dir/.ready" ] && { touch "$dir"; exit 0; }
     step "Building the $job environment (Python $python)"
-    # Older environments for this job and Python are stale: a version changed.
+    # Older environments for this job and Python are stale: their key changed.
     # Only one unused for a day goes, since a run on another commit may still
     # be in one (each run touches its own, below).
     find "$ENV_ROOT" -mindepth 1 -maxdepth 1 -name "$job-py$python-*" ! -name "${dir##*/}" \

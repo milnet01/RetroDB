@@ -1,8 +1,9 @@
 # Dependabot config — Pass 22.1.
 #
-# Weekly scan opens grouped PRs for pip + GitHub Actions bumps. The 4-day
-# cooldown avoids landing day-of-release breakages; grouping keeps the PR
-# volume manageable (one bundle per ecosystem per week, not one per package).
+# Weekly scan opens grouped PRs for pip, npm and GitHub Actions bumps. The
+# 4-day cooldown, set on pip and npm, avoids landing day-of-release breakages;
+# the github-actions entry has none. Grouping keeps the PR volume manageable
+# (one bundle per ecosystem per week, not one per package).
 #
 # Docs:
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file

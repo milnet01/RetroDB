@@ -5,9 +5,9 @@
 #   pre-commit run --all-files
 #
 # Ruff config is read from pyproject.toml; gitleaks from .gitleaks.toml.
-# Pytest / mypy are intentionally NOT wired into the per-COMMIT stage — too
-# slow for an interactive loop. They run in the pre-push gate instead
-# (scripts/ci_local.sh, which mirrors .github/workflows/ci.yml).
+# Pytest is intentionally NOT wired into the per-COMMIT stage — too slow for an
+# interactive loop. It runs in the pre-push gate instead (scripts/ci_local.sh,
+# which .github/workflows/ci.yml calls too).
 # ruff-format is intentionally omitted — the repo is not currently
 # format-clean and adopting it needs its own reviewable pass.
 

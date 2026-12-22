@@ -1,7 +1,7 @@
 # RetroDB Semgrep audit config
 # ============================================================================
 #
-# This file is the canonical reference for how /audit runs Semgrep on RetroDB.
+# This file holds RetroDB's Semgrep calibration.
 # It serves three purposes:
 #
 #   1. Document which upstream rule IDs are known noise on this codebase
@@ -18,26 +18,15 @@
 #
 # Usage
 # -----
-# Invoke Semgrep with upstream packs AND this file. The `--exclude-rule` IDs
-# live in the structured file `.semgrep-excludes.txt` (Pass 48.4 — one ID per
-# line; CI reads it directly so a reformat of the comment block below can't
-# silently empty the set). Synthesise the flags with:
+# Run the scan the way the gate does, with the one command that holds the
+# upstream packs, the exclusions and the flags:
 #
-#   EXCLUDES=$(grep -vE '^\s*(#|$)' .semgrep-excludes.txt \
-#              | awk '{print "--exclude-rule " $1}' | tr '\n' ' ')
-#   semgrep \
-#     --config p/security-audit --config p/python --config p/flask \
-#     --config .semgrep.yml \
-#     --exclude logs --exclude data --exclude database --exclude static \
-#     --exclude __pycache__ --exclude node_modules --exclude .venv \
-#     $EXCLUDES \
-#     --json --timeout 120 --metrics=off .
+#   ./scripts/ci_local.sh --job semgrep
 #
-# Verified 2026-11-15: with every exclude applied, the raw findings drop to 0.
-#
-# The `--exclude-rule` loop is optional; leave them out the first time you
-# audit a feature branch so you see every finding, then add them back once
-# you've verified each site.
+# The excluded rule IDs live in `.semgrep-excludes.txt`, one per line, so
+# reformatting the comments here cannot silently empty the set. To see every
+# finding on a feature branch, run semgrep by hand without them and check each
+# site.
 #
 # Threat model
 # ------------
@@ -154,15 +143,6 @@
 #     whose url variables are url_for(...) results bound in the trans tag
 #     (verified 2026-09-25). No href here is user-controllable.
 #
-# Re-enabled (Pass 59.32): var-in-script-tag and template-unescaped-with-safe.
-#   Their waivers cited anchors that did not say what the waiver claimed. Each
-#   reviewed site now carries an inline `nosemgrep` naming the rule: the
-#   script globals in base.html, all_games.html and system_games.html, each
-#   `|tojson`-encoded, a server-computed integer or a literal boolean; and
-#   templates/_changelog_entries.html's `entry.body | safe` (HTML authored in
-#   data/changelog.yaml). A new interpolation in those places fails CI until
-#   it is reviewed and annotated.
-#
 #   python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure
 #     Anchor: services/platform_tokens.py `load_tokens()` and `save_tokens()`,
 #     and migrations 006_per_user_platform_tokens.py and
@@ -172,6 +152,14 @@
 #     bytes themselves are never passed to the logger. Rule fires on any
 #     `logger.*` call inside a function/module that has the word "token" in
 #     scope — it's a lexical match, not a taint trace.
+#
+# Not excluded: var-in-script-tag and template-unescaped-with-safe. Each
+# reviewed site carries an inline `nosemgrep` naming the rule: the script
+# globals in base.html, all_games.html and system_games.html, each
+# `|tojson`-encoded, a server-computed integer or a literal boolean; and
+# templates/_changelog_entries.html's `entry.body | safe` (HTML authored in
+# data/changelog.yaml). A new interpolation in those places fails CI until it is
+# reviewed and annotated.
 #
 # RetroDB-specific custom rules
 # -----------------------------

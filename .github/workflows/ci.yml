@@ -7,15 +7,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Force Node 24 for all JavaScript actions — checkout@v4, setup-python@v5, etc.
-# ship with Node 20 which GitHub deprecates on 2026-09-16. Opting in early keeps
-# CI green through the transition without pinning action versions we don't control.
+# Run every JavaScript action on Node 24, including any whose pinned release
+# still targets Node 20, which GitHub deprecates.
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
   # The single interpreter the run-once / interpreter-independent checks use
   # (semgrep, pip-audit, lockfile-drift, coverage). The lint-and-smoke matrix
   # runs ruff + import-smoke + pytest on every listed interpreter; the dedicated
   # `semgrep` / `pip-audit` / `lockfile-drift` jobs always run on this one.
+  # release.yml and dependabot-lockfile.yml type this version themselves
+  # (setup-python, and in release.yml the uv cache key and `--python`), so a
+  # bump here goes into those two files as well.
   PRIMARY_PYTHON: "3.13"
 
 # local-gate.md § 9: the event is in the key, and only a non-default branch
@@ -70,9 +72,9 @@ jobs:
 
       # uv cache, keyed on the exact versions. Same versions → instant warm
       # cache, near-zero install time. A version change → cold install (still
-      # uv-fast). The `lint-and-smoke-v2` suffix isolates this cache from the
-      # dedicated audit-job caches that install a different (much smaller)
-      # tool set under the same lockfile hash.
+      # uv-fast). The `uv-lint-` prefix keeps this cache apart from the other
+      # jobs' caches (uv-semgrep-, uv-audit-, uv-drift-, uv-i18n-), which install
+      # different tool sets.
       - name: Restore uv wheels
         id: uv-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
