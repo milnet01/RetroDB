@@ -35,8 +35,7 @@
         </div>
     </div>
     <ul class="museum-makers">
-        {% for maker in chart.makers %}
-        {% set tone = (entries|selectattr('manufacturer', 'equalto', maker)|first).tone %}
+        {% for maker, tone in chart.makers %}
         <li><i class="museum-tone-{{ tone }}" aria-hidden="true"></i>{{ maker }}</li>
         {% endfor %}
     </ul>

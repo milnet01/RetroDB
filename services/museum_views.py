@@ -121,7 +121,9 @@ def lifespan_chart(entries):
         else:
             rows.append([bar])
             row_ends.append(e['discontinued'])
-    makers = sorted({e['manufacturer'] for e in dated if e.get('manufacturer')})
+    tones = {lead_maker(e['manufacturer']): e.get('tone')
+             for e in dated if e.get('manufacturer')}
+    makers = sorted(tones.items())
     return {'rows': rows, 'start': start, 'end': end,
             'undated': len(entries) - len(dated), 'makers': makers}
 
@@ -131,12 +133,12 @@ TONES = 8   # museum-views.css has a .museum-tone-N colour for each
 
 def add_maker_tones(entries):
     """Give each maker a colour number, the same on every view and page:
-    makers in name order, the colours repeating after TONES. Systems with no
-    maker get the last colour, which every TONES-th maker has too."""
-    makers = sorted({e['manufacturer'] for e in entries if e.get('manufacturer')})
+    lead makers in name order, the colours repeating after TONES. Systems with
+    no maker get the last colour, which every TONES-th maker has too."""
+    makers = sorted({lead_maker(e['manufacturer']) for e in entries if e.get('manufacturer')})
     tone = {m: i % TONES for i, m in enumerate(makers)}
     for e in entries:
-        e['tone'] = tone.get(e.get('manufacturer'), TONES - 1)
+        e['tone'] = tone.get(lead_maker(e.get('manufacturer')), TONES - 1)
     return entries
 
 
