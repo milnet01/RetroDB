@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=792 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=795 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11692,6 +11692,32 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Bulk AI Fill stops calling a game 'failed' when it simply has no series or value to fill.
   Kind: fix.
   Source: Real-key ROM Tools checks 2026-12-21.
+
+- 📋 [PASS-59-793] **Merging duplicates fails when the removed game is half of a two-version pair (bug, MEDIUM).**
+  services/duplicate_entries.py merge: the kept game is in no version group
+  and the removed game is in a group of exactly two. Deleting the removed
+  row dissolves the group (016 trigger), then the group id is written to the
+  kept row: FOREIGN KEY constraint failed, and nothing is merged. Fix: give
+  the kept game the group before the delete. INV-9 of the PASS-59-106 spec
+  also says only the link route links games; name this write there.
+  **Layman:** Merging two copies of a game no longer fails when the copy being removed was linked to one other regional version.
+  Kind: fix.
+  Source: Batch 64 lane A 2026-12-22.
+
+- 📋 [PASS-59-794] **Settings label clean-up shows a single word as fine that a scrape would drop or move (investigate, LOW).**
+  services/normalization.py get_unique_values sends only values with / or |
+  through split_labels; a single word skips the allowed values and
+  _LABEL_MOVES. Decide whether that is wanted, then share the rule or keep it.
+  **Layman:** The genre and modes clean-up screen should agree with what a scrape would store.
+  Kind: investigate.
+  Source: Batch 64 lane A 2026-12-22.
+
+- 📋 [PASS-59-795] **A typed release date with a space in it is saved as typed (bug, LOW).**
+  services/game_metadata_service.py normalize_game_edit: strptime accepts
+  "2024-12- 1" and the text is stored unchanged. Store the parsed date.
+  **Layman:** A date typed as "2024-12- 1" is tidied or refused instead of being saved with the space.
+  Kind: fix.
+  Source: Batch 64 lane A 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
