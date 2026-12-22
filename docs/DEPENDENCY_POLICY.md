@@ -178,6 +178,13 @@ A CVE against a pinned dependency is not subject to the normal weekly cadence:
   known-exploitable pin.
 - If a patched version genuinely does not exist yet, that is a §6 hold with the
   CVE as the evidence, plus the mitigation we applied in the meantime.
+- When there is no patched version and RetroDB never reaches the flaw, the user
+  may agree to skip that one CVE: `--ignore-vuln` in `scripts/ci_local.sh`, a
+  row below, and a test that fails when the reason stops being true.
+
+| CVE | Package | Why RetroDB is not exposed | Agreed | Remove when |
+|---|---|---|---|---|
+| CVE-2026-137940 | Pillow 13.0.0 | The crash is in `ImageMath` divide and modulo, which RetroDB does not use (`tests/test_cve_exceptions.py`) | user, 2026-12-22 | a fixed Pillow is released (PASS-59-801) |
 
 ---
 

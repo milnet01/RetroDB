@@ -222,10 +222,11 @@ job_semgrep() {
   else fail "semgrep"; fi
 }
 
-# CVEs in the pinned lockfile. Hard-fail since Pass 39.3.
+# CVEs in the pinned lockfile. Hard-fail since Pass 39.3. Each --ignore-vuln
+# needs the user's agreement and a row in docs/DEPENDENCY_POLICY.md §9.
 job_pip_audit() {
   step "pip-audit  ·  requirements.lock --strict"
-  if pip-audit --requirement requirements.lock --strict; then ok "pip-audit"; else fail "pip-audit"; fi
+  if pip-audit --requirement requirements.lock --strict --ignore-vuln CVE-2026-137940; then ok "pip-audit"; else fail "pip-audit"; fi
 }
 
 # Catches "added a dep to requirements.txt but forgot to recompile the lock", not
