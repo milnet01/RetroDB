@@ -150,13 +150,12 @@ def test_mame_names_commits_while_few_rows_change(monkeypatch):
     conn = sqlite3.connect(':memory:')
     conn.execute("CREATE TABLE t (n INTEGER)")
     commits = []
-    monkeypatch.setattr(mame_names, 'set_name', lambda row: row['n'])
     monkeypatch.setattr(mame_names, 'changes_for',
                         lambda row, *_a: {'year': '1990'} if row['n'] == 0 else {})
     monkeypatch.setattr(mame_names, 'apply_changes',
                         lambda c, _gid, _ch: c.execute("INSERT INTO t VALUES (1)"))
     monkeypatch.setattr(job_module, '_commit_with_retry',
                         lambda c: commits.append(True) or c.commit())
-    rows = [{'id': n, 'n': n} for n in range(job_module._COMMIT_EVERY * 2 + 5)]
+    rows = [{'id': n, 'n': n, 'rom_path': ''} for n in range(job_module._COMMIT_EVERY * 2 + 5)]
     job_module.MameNamesJob()._apply(conn, rows, {}, {})
     assert commits and not conn.in_transaction

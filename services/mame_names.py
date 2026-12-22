@@ -11,6 +11,7 @@ import os
 import re
 import zipfile
 from datetime import datetime
+from pathlib import Path
 
 import defusedxml.ElementTree as ET
 
@@ -18,6 +19,7 @@ from scraper.metadata_normalizer import alt_title_entry, merge_alt_titles
 from services.game_utils import (ARCADE_SET_FOLDERS, derive_title_from_filename,
                                  generate_sort_title)
 
+# The arcade category of a BIOS or device set; the game lists leave these out.
 BIOS = 'BIOS'
 SOURCE = 'mame_list'
 _MACHINE_TAGS = ('machine', 'game')
@@ -34,6 +36,12 @@ def _open_list(path):
         archive.close()
         raise ValueError(f'{os.path.basename(path)} holds no XML list')
     return archive.open(name)
+
+
+def rom_set_name(rom_path) -> str:
+    """The arcade set a ROM path names: its file name, without folder or
+    extension, so it is never a path."""
+    return Path(str(rom_path or '')).stem
 
 
 def read_machines(path, wanted, machines=None, should_stop=lambda: False):
@@ -87,6 +95,8 @@ def read_categories(path, wanted):
                 if name in wanted:
                     top = value.replace('* Mature *', '').split('/')[0].strip()
                     if top:
+                        # The filters split arcade_category on commas, so a
+                        # comma left in would make two categories.
                         categories[name] = top.replace(',', '')
     return categories
 
@@ -121,7 +131,7 @@ def changes_for(row, machine, category):
     """
     changes = {}
     filename = os.path.basename(row['rom_path'] or '')
-    stem = os.path.splitext(filename)[0]
+    stem = rom_set_name(row['rom_path'])
     title = row['title'] or ''
     description = machine.get('description')
     if (description and not row['title_locked'] and description != title
@@ -156,10 +166,6 @@ def arcade_rows(conn):
         FROM games g JOIN systems s ON s.id = g.system_id
         WHERE s.folder IN ({marks}) AND g.rom_path IS NOT NULL
     """, ARCADE_SET_FOLDERS).fetchall()
-
-
-def set_name(row):
-    return os.path.splitext(os.path.basename(row['rom_path'] or ''))[0]
 
 
 # The fixed columns changes_for can return, so none is taken from outside.

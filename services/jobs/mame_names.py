@@ -94,7 +94,7 @@ class MameNamesJob:
         for i, row in enumerate(rows):
             if self._stopping():
                 return
-            name = mame_names.set_name(row)
+            name = mame_names.rom_set_name(row['rom_path'])
             machine = machines.get(name)
             category = categories.get(name)
             changes = mame_names.changes_for(row, machine or {}, category)
@@ -119,7 +119,7 @@ class MameNamesJob:
                 rows = mame_names.arcade_rows(conn)
                 with self._lock:
                     self.total_games = len(rows)
-                wanted = {mame_names.set_name(r) for r in rows}
+                wanted = {mame_names.rom_set_name(r['rom_path']) for r in rows}
                 machines = {}
                 for path in list_paths:
                     if not self._stopping():

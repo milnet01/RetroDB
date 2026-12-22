@@ -46,6 +46,7 @@ from flask_babel import lazy_gettext as _
 import config
 from services import folder_swap
 from services.disc_serial import SERIAL_RE
+from services.mame_names import rom_set_name
 
 logger = logging.getLogger(__name__)
 
@@ -557,16 +558,10 @@ def _cheat_list(xml, label) -> tuple:
     return names, switches
 
 
-def _set_name(rom_path) -> str:
-    """The arcade set a ROM path names: its file name, without folder or
-    extension, so it is never a path."""
-    return Path(str(rom_path or '')).stem
-
-
 def _mame_set(rom_path) -> tuple:
     """(names, switches) in the collection for the set at `rom_path`. A
     collection imported before PASS-59-314 holds no switches."""
-    stem = _set_name(rom_path)
+    stem = rom_set_name(rom_path)
     f = mame_dir() / _MAME_NAMES
     if not stem or not f.is_file():
         return [], []
@@ -591,7 +586,7 @@ def mame_names(rom_path) -> list:
 
 
 def _mame_on_file(rom_path) -> Path:
-    return mame_dir() / _MAME_ON / f'{_set_name(rom_path)}.txt'
+    return mame_dir() / _MAME_ON / f'{rom_set_name(rom_path)}.txt'
 
 
 def mame_view(rom_path) -> list:
@@ -662,7 +657,7 @@ def mame_launch_args() -> list:
 
 def _fbneo_file(rom_path) -> Optional[Path]:
     """The set's .ini in the store, own/ winning over the pack; None if neither."""
-    stem = _set_name(rom_path)
+    stem = rom_set_name(rom_path)
     if not stem:
         return None
     for layer in ('own', 'packs'):
@@ -709,7 +704,7 @@ def _place_fbneo(game_id, rom_path: Path) -> None:
     # The folder this launch's RetroArch reads: with a BIOS folder set it is
     # the player's own, which links to the user's (PASS-59-352).
     system = Path(player.system_dir_in_use())
-    dest = system / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
+    dest = system / 'fbneo' / 'cheats' / f'{rom_set_name(rom_path)}.ini'
     rec = player._record(game_id)
     if dest.exists() and rec.get('fbneo_cheats') != str(dest):
         return

@@ -44,6 +44,7 @@ from services.release_dates import display_release_dates
 from services.launch_resolver import (has_achievements, keyboard_core, launch_checker,
                                      launch_emulator_name, rom_launch_problem,
                                      rom_problem_checker)
+from services.mame_names import BIOS
 from services.game_metadata_service import (
     build_game_card,
     apply_hybrid_metadata_to_game,
@@ -107,7 +108,7 @@ except ImportError:
 # The Library and console page headers. PASS-59-106: a version group is one
 # game (in total_games and total_missing), and total_roms counts rows. A BIOS
 # set is not counted (PASS-59-227).
-_LIST_COUNTS_SQL = """
+_LIST_COUNTS_SQL = f"""
     SELECT
         COUNT(DISTINCT CASE WHEN COALESCE(is_bonus_disc, 0) = 0
                             THEN COALESCE(version_group_id, -id) END) AS total_games,
@@ -116,7 +117,7 @@ _LIST_COUNTS_SQL = """
                             THEN COALESCE(version_group_id, -id) END) AS total_missing,
         COUNT(CASE WHEN is_bonus_disc = 1 THEN 1 END) AS bonus_count
     FROM games
-    WHERE COALESCE(arcade_category, '') != 'BIOS'
+    WHERE COALESCE(arcade_category, '') != '{BIOS}'
 """
 
 
@@ -130,11 +131,11 @@ def _select_all_cap():
 def all_games():
     """All games listing page — lightweight shell, data loaded via /api/games"""
     try:
-        systems = query("""
+        systems = query(f"""
             SELECT s.*, COUNT(g.id) AS rom_count
             FROM systems s
             LEFT JOIN games g ON s.id = g.system_id
-                AND COALESCE(g.arcade_category, '') != 'BIOS'
+                AND COALESCE(g.arcade_category, '') != '{BIOS}'
             GROUP BY s.id
             HAVING rom_count > 0
             ORDER BY s.name COLLATE NOCASE

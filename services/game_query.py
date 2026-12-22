@@ -14,6 +14,7 @@ import time
 from services.database import query
 from services.game_status import STATUS_COLUMN, STATUS_JOIN
 from services.game_utils import IMPORT_SOURCES, RATING_SYSTEM_KEYS, RATING_SYSTEMS, strip_trademarks
+from services.mame_names import BIOS
 from services.normalization import split_names
 
 logger = logging.getLogger(__name__)
@@ -240,7 +241,7 @@ VERSION_COLUMNS = """g.version_group_id,
 def _listed_rules(alias):
     """What the game lists leave out, one SQL condition each, by name."""
     return {'bonus_disc': f"COALESCE({alias}.is_bonus_disc, 0) = 0",
-            'bios': f"COALESCE({alias}.arcade_category, '') != 'BIOS'"}
+            'bios': f"COALESCE({alias}.arcade_category, '') != '{BIOS}'"}
 
 
 def listed_sql(alias='g'):
@@ -360,7 +361,7 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     if params.get('show_bonus', '0') == '1':
         lifted.add('bonus_disc')
     # A value may be one string or a list of them (PASS-53-11).
-    if 'BIOS' in _as_list(params.get('arcade_category')):
+    if BIOS in _as_list(params.get('arcade_category')):
         lifted.add('bios')
     conditions.extend(sql for name, sql in _listed_rules('g').items()
                       if name not in lifted)
