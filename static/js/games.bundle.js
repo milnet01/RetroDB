@@ -950,12 +950,17 @@ window.addEventListener('pagehide', (e) => {
 
 window.RetroDB = window.RetroDB || {};
 
-/** Rating system column mapping (shared: the library cards read it as window.RATING_COLUMNS) */
+/** Rating system column mapping (shared: the library reads it as window.RATING_COLUMNS) */
 const RATING_COLUMNS = {
     esrb: 'esrb_rating', pegi: 'pegi_rating', cero: 'cero_rating',
     usk: 'usk_rating', acb: 'acb_rating', fpb: 'fpb_rating',
     grac: 'grac_rating', classind: 'classind_rating', china: 'china_rating'
 };
+
+/** The id of the edit window's dropdown for a rating system. */
+function _ratingFieldId(sysKey) {
+    return `gem${sysKey[0].toUpperCase()}${sysKey.slice(1)}Rating`;
+}
 
 /**
  * Get ALL ratings present on a game (for admin view).
@@ -1041,31 +1046,64 @@ function achievementPctClass(pct) {
     return pct >= 100 ? 'ach-complete' : pct >= 50 ? 'ach-good' : 'ach-low';
 }
 
+/** One progress badge: an earned/total count with its bar. */
+function progressBadgeHtml(cssSource, titleLabel, icon, iconAlt, earned, total) {
+    const pct = Math.round((earned / total) * 100);
+    return `<span class="game-badge achievement-progress ${cssSource} ${achievementPctClass(pct)}" title="${titleLabel}: ${earned}/${total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/${icon}" alt="${iconAlt}"> ${earned}/${total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+}
+
 /** RA / Steam / Xbox progress badge, or '' when the game has no synced progress. */
 function achievementBadgeHtml(game) {
     if (!(game.achievement_total > 0 && game.achievement_earned != null)) return '';
-    const earned = game.achievement_earned;
-    const pct = Math.round((earned / game.achievement_total) * 100);
-    const srcImages = { ra: '/static/images/trophies/ra.webp', steam: '/static/images/trophies/steam.png', xbox: '/static/images/trophies/xbox.png' };
+    const icons = { ra: 'ra.webp', steam: 'steam.png', xbox: 'xbox.png' };
     const srcLabels = { ra: 'RetroAchievements', steam: 'Steam', xbox: 'Xbox' };
     const src = game.achievement_source || 'ra';
     const label = srcLabels[src] || 'Achievements';
-    const iconImg = `<img class="ach-icon" src="${srcImages[src] || srcImages.ra}" alt="${label}">`;
-    return `<span class="game-badge achievement-progress ${src} ${achievementPctClass(pct)}" title="${label}: ${earned}/${game.achievement_total} (${pct}%)">${iconImg} ${earned}/${game.achievement_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+    return progressBadgeHtml(src, label, icons[src] || icons.ra, label,
+        game.achievement_earned, game.achievement_total);
 }
 
 /** PSN and RPCS3 trophy progress badges ('' for a source with no trophies). */
 function trophyBadgesHtml(game) {
     let html = '';
     if (game.psn_total > 0 && game.psn_earned != null) {
-        const pct = Math.round((game.psn_earned / game.psn_total) * 100);
-        html += `<span class="game-badge achievement-progress psn ${achievementPctClass(pct)}" title="PSN Trophies: ${game.psn_earned}/${game.psn_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/platinum.png" alt="PSN"> ${game.psn_earned}/${game.psn_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+        html += progressBadgeHtml('psn', 'PSN Trophies', 'platinum.png', 'PSN',
+            game.psn_earned, game.psn_total);
     }
     if (game.rpcs3_total > 0 && game.rpcs3_earned != null) {
-        const pct = Math.round((game.rpcs3_earned / game.rpcs3_total) * 100);
-        html += `<span class="game-badge achievement-progress rpcs3 ${achievementPctClass(pct)}" title="RPCS3 Trophies: ${game.rpcs3_earned}/${game.rpcs3_total} (${pct}%)"><img class="ach-icon" src="/static/images/trophies/rpcs3.png" alt="RPCS3"> ${game.rpcs3_earned}/${game.rpcs3_total}<span class="ach-bar"><span class="ach-fill" style="width:${pct}%"></span></span></span>`;
+        html += progressBadgeHtml('rpcs3', 'RPCS3 Trophies', 'rpcs3.png', 'RPCS3',
+            game.rpcs3_earned, game.rpcs3_total);
     }
     return html;
+}
+
+/** Completion statuses that get a badge ('not_started' has none). The keys
+ *  must match STATUSES in services/game_status.py. */
+const COMPLETION_STATES = {
+    in_progress: { icon: '🎮', label: () => t('In Progress') },
+    played: { icon: '🕹️', label: () => t('Played') },
+    completed: { icon: '✅', label: () => t('Completed') },
+    '100_percent': { icon: '🏆', label: () => t('100%') }
+};
+
+/** Library card badge for a status: {className, title, text}, or null for no badge. */
+function completionCardBadge(status) {
+    if (!status || status === 'not_started') return null;
+    const state = COMPLETION_STATES[status];
+    const css = status === '100_percent' ? 'hundred-percent' : status.replace(/_/g, '-');
+    return {
+        className: `game-badge completion ${css}`,
+        title: t('Completion status'),
+        text: state ? `${state.icon} ${state.label()}` : ''
+    };
+}
+
+/** Quick view badge for a status, or '' for no badge. */
+function completionBadgeHtml(status) {
+    if (!status || status === 'not_started') return '';
+    const state = COMPLETION_STATES[status];
+    const label = state ? state.label() : status;
+    return `<span class="completion-badge status-${escapeHtml(status)}">${escapeHtml(label)}</span>`;
 }
 
 /** Score, sales and RPCS3 badges shown after the age ratings in the quick view. */
@@ -1083,8 +1121,9 @@ function _buildScoreBadgesHtml(game) {
     return html + rpcs3CompatBadgeHtml(game.rpcs3_compat);
 }
 
-/** Build age-rating badge HTML (admin sees all, users see preferred only) */
-function _buildAgeRatingBadgesHtml(game) {
+/** Age-rating badges, for the quick view and the library cards (admin sees
+ *  all, users see the preferred system only). */
+function ageRatingBadgesHtml(game) {
     let html = '';
     if (window.IS_ADMIN) {
         const allRatings = _getAllRatingsFromGame(game);
@@ -1099,7 +1138,9 @@ function _buildAgeRatingBadgesHtml(game) {
     } else {
         const ageRating = _getPreferredRatingFromGame(game);
         if (ageRating) {
-            const tooltip = ageRating.crossmapped ? `${ageRating.label}: ${ageRating.value} (cross-mapped)` : `${ageRating.label}: ${ageRating.value}`;
+            const tooltip = ageRating.crossmapped
+                ? t('{system}: {value} (cross-mapped)', { system: ageRating.label, value: ageRating.value })
+                : `${ageRating.label}: ${ageRating.value}`;
             if (ageRating.image) {
                 html += `<span class="game-badge age-rating-badge${ageRating.crossmapped ? ' crossmapped' : ''}" title="${escapeHtml(tooltip)}"><img src="/static/images/ratings/${ageRating.image}" alt="${escapeHtml(ageRating.value)}" class="age-rating-img"></span>`;
             } else {
@@ -1279,22 +1320,12 @@ const GameDetailModal = {
         this._showTags(game.id);
 
         const ratingsEl = document.getElementById('gdmRatings');
-        ratingsEl.innerHTML = _buildAgeRatingBadgesHtml(game) + _buildScoreBadgesHtml(game);
+        ratingsEl.innerHTML = ageRatingBadgesHtml(game) + _buildScoreBadgesHtml(game);
 
         const completionEl = document.getElementById('gdmCompletion');
-        if (game.completion_status && game.completion_status !== 'not_started') {
-            const completionLabels = {
-                'in_progress': t('In Progress'),
-                'played': t('Played'),
-                'completed': t('Completed'),
-                '100_percent': t('100%')
-            };
-            const label = completionLabels[game.completion_status] || game.completion_status;
-            completionEl.innerHTML = `<span class="completion-badge status-${game.completion_status}">${label}</span>`;
-            completionEl.style.display = 'block';
-        } else {
-            completionEl.style.display = 'none';
-        }
+        const completionHtml = completionBadgeHtml(game.completion_status);
+        if (completionHtml) completionEl.innerHTML = completionHtml;
+        completionEl.style.display = completionHtml ? 'block' : 'none';
 
         const raEl = document.getElementById('gdmAchievements');
         let achHtml = '';
@@ -2251,15 +2282,9 @@ const GameEditModal = {
         this.initControllerTags(game.controller_support || '');
         this.initSaveTypeTags(game.save_type || '');
         this.initExclusiveToggle(game.other_platforms || '');
-        document.getElementById('gemEsrbRating').value = game.esrb_rating || '';
-        document.getElementById('gemPegiRating').value = game.pegi_rating || '';
-        document.getElementById('gemCeroRating').value = game.cero_rating || '';
-        document.getElementById('gemUskRating').value = game.usk_rating || '';
-        document.getElementById('gemAcbRating').value = game.acb_rating || '';
-        document.getElementById('gemFpbRating').value = game.fpb_rating || '';
-        document.getElementById('gemGracRating').value = game.grac_rating || '';
-        document.getElementById('gemClassindRating').value = game.classind_rating || '';
-        document.getElementById('gemChinaRating').value = game.china_rating || '';
+        for (const [sysKey, col] of Object.entries(RATING_COLUMNS)) {
+            document.getElementById(_ratingFieldId(sysKey)).value = game[col] || '';
+        }
 
         document.getElementById('gemDescription').value = game.description || '';
 
@@ -2345,15 +2370,8 @@ const GameEditModal = {
             controller_support: document.getElementById('gemControllerHidden').value.trim(),
             save_type: document.getElementById('gemSaveTypeHidden').value.trim(),
             other_platforms: this.getOtherPlatformsValue(),
-            esrb_rating: document.getElementById('gemEsrbRating').value,
-            pegi_rating: document.getElementById('gemPegiRating').value,
-            cero_rating: document.getElementById('gemCeroRating').value,
-            usk_rating: document.getElementById('gemUskRating').value,
-            acb_rating: document.getElementById('gemAcbRating').value,
-            fpb_rating: document.getElementById('gemFpbRating').value,
-            grac_rating: document.getElementById('gemGracRating').value,
-            classind_rating: document.getElementById('gemClassindRating').value,
-            china_rating: document.getElementById('gemChinaRating').value,
+            ...Object.fromEntries(Object.entries(RATING_COLUMNS).map(
+                ([sysKey, col]) => [col, document.getElementById(_ratingFieldId(sysKey)).value])),
             description: document.getElementById('gemDescription').value.trim(),
             playtime_main: document.getElementById('gemPlaytimeMain').value.trim(),
             playtime_extra: document.getElementById('gemPlaytimeExtra').value.trim(),
@@ -2385,7 +2403,7 @@ const GameEditModal = {
                     desc.length > 300 ? desc.substring(0, 300) + '...' : desc;
 
                 const ratingsEl = document.getElementById('gdmRatings');
-                ratingsEl.innerHTML = _buildAgeRatingBadgesHtml(formData)
+                ratingsEl.innerHTML = ageRatingBadgesHtml(formData)
                     + _buildScoreBadgesHtml(game);
 
                 if (typeof AllGamesController !== 'undefined' && AllGamesController.refreshCards) {
@@ -2523,42 +2541,25 @@ const GameEditModal = {
                 GameDetailModal.cache.set(this.currentData.id, this.currentData);
 
                 const completionEl = document.getElementById('gdmCompletion');
-                const labels = {
-                    'in_progress': t('In Progress'),
-                    'played': t('Played'),
-                    'completed': t('Completed'),
-                    '100_percent': t('100%')
-                };
-                const emojis = {
-                    'in_progress': '🎮',
-                    'played': '🕹️',
-                    'completed': '✅',
-                    '100_percent': '🏆'
-                };
-                if (status && status !== 'not_started') {
-                    completionEl.innerHTML = `<span class="completion-badge status-${status}">${labels[status] || status}</span>`;
-                    completionEl.style.display = 'block';
-                } else {
-                    completionEl.style.display = 'none';
-                }
+                const html = completionBadgeHtml(status);
+                if (html) completionEl.innerHTML = html;
+                completionEl.style.display = html ? 'block' : 'none';
 
                 const card = document.querySelector(`.game-card-new[data-game-id="${this.currentData.id}"]`);
                 if (card) {
                     const badgeContainer = card.querySelector('.rating-badges');
                     let completionBadge = card.querySelector('.game-badge.completion');
+                    const badge = completionCardBadge(status);
 
-                    if (status && status !== 'not_started') {
-                        const statusClass = status === '100_percent' ? 'hundred-percent' : status.replace('_', '-');
-                        const badgeContent = `${emojis[status]} ${labels[status]}`;
-
+                    if (badge) {
                         if (completionBadge) {
-                            completionBadge.className = `game-badge completion ${statusClass}`;
-                            completionBadge.textContent = badgeContent;
+                            completionBadge.className = badge.className;
+                            completionBadge.textContent = badge.text;
                         } else if (badgeContainer) {
                             completionBadge = document.createElement('span');
-                            completionBadge.className = `game-badge completion ${statusClass}`;
-                            completionBadge.title = t('Completion Status');
-                            completionBadge.textContent = badgeContent;
+                            completionBadge.className = badge.className;
+                            completionBadge.title = badge.title;
+                            completionBadge.textContent = badge.text;
                             badgeContainer.insertBefore(completionBadge, badgeContainer.firstChild);
                         }
                     } else if (completionBadge) {
@@ -2722,6 +2723,8 @@ window.RATING_COLUMNS = RATING_COLUMNS;
 window.scoreBadgeClass = scoreBadgeClass;
 window.achievementBadgeHtml = achievementBadgeHtml;
 window.trophyBadgesHtml = trophyBadgesHtml;
+window.ageRatingBadgesHtml = ageRatingBadgesHtml;
+window.completionCardBadge = completionCardBadge;
 window.openGameDetailModal = (gameId) => GameDetailModal.open(gameId);
 window.closeGameDetailModal = () => GameDetailModal.close();
 
