@@ -26,6 +26,10 @@ import time
 import urllib.request
 from datetime import datetime, timezone
 
+# A contract between releases: the installed release writes plan_version into
+# the plan (services/updater.py build_plan) and the new release's helper reads
+# it. A higher number here makes the helper refuse the plan from every older
+# install, so it must go on accepting the numbers they write.
 PLAN_VERSION = 1
 EXIT_WAIT = 120
 HEALTH_WAIT = 180
@@ -351,6 +355,9 @@ def swap_source(plan, swap):
 
 def swap_standalone(plan, swap):
     staging = plan['staging_dir']
+    # data/ and static/ are skipped whole, more than PROTECTED names: beside a
+    # standalone program they hold the user's writable data, and the shipped
+    # copies are inside _internal/.
     for name in sorted(os.listdir(staging)):
         if is_protected(name) or name in ('database', 'logs', 'data', 'static'):
             continue

@@ -117,9 +117,9 @@ gh run watch "$rid" --exit-status \
   || die "Release run failed. Inspect with: gh run view $rid --log-failed"
 
 # ── Tidy the draft's release notes ───────────────────────────────────────────
-# On a manual workflow_dispatch the workflow's changelog-extraction step reads
-# the branch ref, not the tag, so it leaves a placeholder body. Set the notes
-# from data/changelog.yaml ourselves. Best-effort — skipped if python/yaml absent.
+# The workflow runs on the tag, so it has already filled the draft's notes from
+# the tag's data/changelog.yaml. This sets them again from the local copy of
+# that file. Best-effort — skipped if python/yaml absent.
 if command -v python3 >/dev/null; then
   notes="$(python3 - "$VERSION" <<'PY' 2>/dev/null || true
 import sys

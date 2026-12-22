@@ -216,7 +216,9 @@ def checksum_for(text, name) -> Optional[str]:
 # -----------------------------------------------------------------------------
 
 _check_lock = threading.Lock()
-_check_cache = None   # {'checked_at': ts, 'release': {...} | None, 'error': str | None}
+# {'checked_at': ts, 'release': {...} | None, 'desktop': {'version', 'url'} | None,
+#  'error': str | None}
+_check_cache = None
 
 
 def _http_get(url, **kwargs):
@@ -532,10 +534,12 @@ def _install_dir(kind) -> str:
 
 
 def build_plan(tree, kind, version, port, db_backup) -> dict:
+    import updater_apply
     p = _paths()
     argv, cwd = _restart_argv()
     return {
-        'plan_version': 1, 'kind': kind,
+        # Read by the new release's helper: see updater_apply.PLAN_VERSION.
+        'plan_version': updater_apply.PLAN_VERSION, 'kind': kind,
         'from_version': config.APP_VERSION, 'to_version': version,
         'install_dir': _install_dir(kind),
         'staging_root': p['staging'], 'staging_dir': tree,
