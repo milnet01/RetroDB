@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=795 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=797 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11717,6 +11717,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   "2024-12- 1" and the text is stored unchanged. Store the parsed date.
   **Layman:** A date typed as "2024-12- 1" is tidied or refused instead of being saved with the space.
   Kind: fix.
+  Source: Batch 64 lane A 2026-12-22.
+
+- 📋 [PASS-59-796] **Merging a bonus disc with its own main game may hide the kept entry (investigate, MEDIUM).**
+  From reading, not reproduced: services/duplicate_entries.py merge clears
+  parent_game_id when the parent is the removed game but leaves
+  is_bonus_disc = 1, so the lists hide the row and no parent shows it.
+  Reproduce first; then clear the flag too, or refuse the merge.
+  **Layman:** If you merge a bonus disc with the game it belongs to and keep the disc, the game may vanish from the lists.
+  Kind: investigate.
+  Source: Batch 64 lane A 2026-12-22.
+
+- 📋 [PASS-59-797] **A merge can link two games the user marked as not versions of each other (investigate, LOW).**
+  From reading, not reproduced: when the kept game takes the removed game's
+  version group, its own rejections against the other members are not checked.
+  **Layman:** Merging duplicates should respect an earlier "these are not versions" answer.
+  Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
