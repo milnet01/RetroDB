@@ -15,21 +15,21 @@ from services.security import safe_path
 logger = logging.getLogger(__name__)
 
 
-# Per-field layout: (db_field, root_dir, container_prefix, is_list).
+# The one list of a game's media, for the deletes, the scans and the SELECT
+# column lists. Per field: (db_field, root_dir, container_prefix, is_list).
 # `root_dir` is where files live on disk when the DB value is a bare filename.
 # `container_prefix` is the top-level segment that indicates a stored value is
 # already a container-relative path (e.g. "images/boxart/foo.png"), in which
 # case we join against the tree that holds that container (_container_base).
-# Built at call time (not module import) so it tracks the live config paths —
-# matches how find_orphaned_media derives its media_dirs.
+# Built at call time (not module import) so it tracks the live config paths.
 def _media_layout():
     return (
         ('boxart',      os.path.join(config.IMAGE_PATH, 'boxart'),      'images/', False),
         ('boxart_3d',   os.path.join(config.IMAGE_PATH, 'boxart_3d'),   'images/', False),
+        ('screenshots', os.path.join(config.IMAGE_PATH, 'screenshots'), 'images/', True),
         ('fanart',      os.path.join(config.IMAGE_PATH, 'fanart'),      'images/', False),
         ('game_logo',   os.path.join(config.IMAGE_PATH, 'game_logos'),  'images/', False),
         ('boxart_back', os.path.join(config.IMAGE_PATH, 'boxart_back'), 'images/', False),
-        ('screenshots', os.path.join(config.IMAGE_PATH, 'screenshots'), 'images/', True),
         ('video',       os.path.join(config.STATIC_PATH, 'videos'),     'videos/', False),
         ('manual',      os.path.join(config.IMAGE_PATH, 'manuals'),     'images/', False),
     )
@@ -206,11 +206,12 @@ def delete_unshared_media(row, box_faces=True):
     return delete_game_images([own])
 
 
-_GAMES_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logo',
-                        'boxart_back', 'video', 'manual')
-_WISHLIST_MEDIA_COLUMNS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'video', 'manual')
+_GAMES_MEDIA_COLUMNS = tuple(field for field, _root, _prefix, _is_list in _media_layout())
+# The wishlist table has no column for these.
+_NOT_ON_WISHLIST = ('game_logo', 'boxart_back')
+_WISHLIST_MEDIA_COLUMNS = tuple(c for c in _GAMES_MEDIA_COLUMNS if c not in _NOT_ON_WISHLIST)
 # The one SELECT list of media columns, for every query that reads a game's or
-# wishlist item's files; a new media type is added to the tuples above only.
+# wishlist item's files; a new media type is added to _media_layout only.
 GAMES_MEDIA_SQL = ', '.join(_GAMES_MEDIA_COLUMNS)
 WISHLIST_MEDIA_SQL = ', '.join(_WISHLIST_MEDIA_COLUMNS)
 
@@ -241,17 +242,17 @@ def names_still_used(values):
 def _collect_referenced_files(rows):
     """Every media value the rows name. Wishlist rows lack some columns."""
     referenced = set()
+    layout = _media_layout()
     for row in rows:
         keys = row.keys()
-        for field in ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'video', 'manual'):
+        for field, _root, _prefix, is_list in layout:
             value = row[field] if field in keys else None
-            if value:
+            if not value:
+                continue
+            if is_list:
+                referenced.update(e.strip() for e in value.split(',') if e.strip())
+            else:
                 referenced.add(value)
-        if 'screenshots' in keys and row['screenshots']:
-            for ss in row['screenshots'].split(','):
-                ss = ss.strip()
-                if ss:
-                    referenced.add(ss)
     return referenced
 
 
@@ -290,17 +291,10 @@ def find_orphaned_media(games, wishlist=()):
     # In standalone (PyInstaller) builds STATIC_PATH and IMAGE_PATH diverge,
     # so the old substring inference produced a wrong, ``../``-laden relpath.
     image_base = os.path.dirname(config.IMAGE_PATH)
-    media_dirs = (
-        (os.path.join(config.IMAGE_PATH, 'boxart'),      'boxart',      image_base),
-        (os.path.join(config.IMAGE_PATH, 'boxart_3d'),   'boxart_3d',   image_base),
-        (os.path.join(config.IMAGE_PATH, 'screenshots'), 'screenshots', image_base),
-        (os.path.join(config.IMAGE_PATH, 'fanart'),      'fanart',      image_base),
-        (os.path.join(config.IMAGE_PATH, 'game_logos'),  'game_logo',   image_base),
-        (os.path.join(config.IMAGE_PATH, 'boxart_back'), 'boxart_back', image_base),
-        (os.path.join(config.STATIC_PATH, 'videos'),     'video',       config.STATIC_PATH),
-        # Manuals live under IMAGE_PATH/manuals (matches every scraper output
-        # and _media_layout). Was STATIC_PATH/manuals, which never existed.
-        (os.path.join(config.IMAGE_PATH, 'manuals'),     'manual',      image_base),
+    media_dirs = [(root_dir, field, _container_base(prefix))
+                  for field, root_dir, prefix, _is_list in _media_layout()]
+    # Folders no column above names, swept by the same rules.
+    media_dirs += [
         # PASS-59-142 — Slipcase box faces, named <game_id>_<face>_<token>.
         # The prefix rule below sweeps a deleted game's; an import deletes
         # the files it replaces, so none is referenced only by the column.
@@ -310,7 +304,7 @@ def find_orphaned_media(games, wishlist=()):
         (os.path.join(config.IMAGE_PATH, 'box_scans'),   'box_scans',   image_base),
         # PASS-59-399 — the strip's small copies, under their scan's name.
         (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
-    )
+    ]
 
     orphaned = []
     total_size = 0

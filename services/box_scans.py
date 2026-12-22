@@ -12,12 +12,14 @@
 # Spec: docs/specs/PASS-59-183-mobygames-source.md §4.5.
 # =============================================================================
 
+import io
 import json
 import logging
 import os
 
 import config
-from services.security import safe_path
+from services.atomic_io import atomic_write_bytes
+from services.security import safe_file_path
 
 logger = logging.getLogger(__name__)
 
@@ -96,13 +98,7 @@ def ranked_groups(covers, platform_id, own_region):
 def _scan_path(name):
     """Absolute path of a stored scan, or None when the name would leave the
     folder or is a symlink."""
-    if not isinstance(name, str) or not name:
-        return None
-    base = scans_dir()
-    joined = os.path.join(base, name)
-    if os.path.islink(joined):
-        return None
-    return safe_path(joined, base)
+    return safe_file_path(scans_dir(), name)
 
 
 # Sources in the order the open box takes their pictures: MobyGames' scans are
@@ -291,14 +287,12 @@ def cut_out(path):
     crop[..., 3] = np.where(keep, crop[..., 3], 0)
     if crop.shape == rgba.shape and np.array_equal(crop[..., 3], rgba[..., 3]):
         return False
-    tmp = f'{path}.tmp'
+    encoded = io.BytesIO()
     try:
-        Image.fromarray(crop, 'RGBA').save(tmp, 'WEBP', quality=90)
-        os.replace(tmp, path)
+        Image.fromarray(crop, 'RGBA').save(encoded, 'WEBP', quality=90)
+        atomic_write_bytes(path, encoded.getvalue())
     except OSError as e:
         logger.warning(f'Could not cut out box scan {path!r}: {e}')
-        if os.path.exists(tmp):
-            os.remove(tmp)
         return False
     return True
 

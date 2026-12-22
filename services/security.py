@@ -127,6 +127,19 @@ def safe_path(user_path, allowed_base):
         return None
 
 
+def safe_file_path(folder, name):
+    """Absolute path of `name` in `folder`, or None when the name is empty or
+    not a string, would leave the folder, or is a symlink."""
+    if not isinstance(name, str) or not name:
+        return None
+    joined = os.path.join(folder, name)
+    # Before safe_path: it resolves a symlink to its target, so a link to
+    # another file inside the folder would pass it.
+    if os.path.islink(joined):
+        return None
+    return safe_path(joined, folder)
+
+
 # =============================================================================
 # LOGIN RATE LIMITING
 # =============================================================================

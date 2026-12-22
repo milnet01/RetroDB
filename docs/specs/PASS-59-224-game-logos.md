@@ -133,10 +133,10 @@ picked.
 
 ### 4.6 Media upkeep
 
-- `services/media_cleanup.py`: `_media_layout`, `_collect_referenced_files`
-  and `find_orphaned_media` all gain `game_logo` / `game_logos`, in one
-  change. The SELECTs in `routes/maintenance.py` and
-  `media_cleanup.clear_missing_media_refs` add the column.
+- `services/media_cleanup.py`: `_media_layout` gains `game_logo` /
+  `game_logos`. `_collect_referenced_files`, `find_orphaned_media` and the
+  media column lists (`GAMES_MEDIA_SQL`, read by `routes/maintenance.py`
+  and `clear_missing_media_refs`) are built from it.
 - `services/game_cleanup.py`: `_SCRAPED_FIELDS` and the `delete_images`
   SELECTs gain it.
 - Not added: `webp_migrate`, `image_resize`, `upscale_queue`,

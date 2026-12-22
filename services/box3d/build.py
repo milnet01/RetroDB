@@ -15,7 +15,7 @@ import os
 import config
 from services import box_faces
 from services.database import query
-from services.security import safe_path
+from services.security import safe_file_path
 
 logger = logging.getLogger(__name__)
 
@@ -216,11 +216,8 @@ def _file(folder, name):
     outside its folder."""
     if not isinstance(name, str) or not name.strip():
         return None
-    base = os.path.join(config.IMAGE_PATH, folder)
-    joined = os.path.join(base, os.path.basename(name.strip()))
-    if os.path.islink(joined):  # before safe_path, which resolves links
-        return None
-    path = safe_path(joined, base)
+    path = safe_file_path(os.path.join(config.IMAGE_PATH, folder),
+                          os.path.basename(name.strip()))
     return path if path and os.path.isfile(path) else None
 
 

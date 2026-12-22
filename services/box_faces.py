@@ -25,7 +25,7 @@ import config
 from services.box3d import FACE_HEIGHT
 from services.database import execute, query
 from services.game_media_service import MAX_IMAGE_SIZE, _validate_image_bytes
-from services.security import safe_path
+from services.security import safe_file_path
 
 logger = logging.getLogger(__name__)
 
@@ -95,15 +95,7 @@ def stored_record(value):
 def _face_path(name):
     """Absolute path of a stored face, or None when the name would leave the
     faces folder or is a symlink (INV-5)."""
-    if not isinstance(name, str) or not name:
-        return None
-    base = faces_dir()
-    joined = os.path.join(base, name)
-    # Before safe_path: it resolves a symlink to its target, so a link to
-    # another file inside the folder would pass it.
-    if os.path.islink(joined):
-        return None
-    return safe_path(joined, base)
+    return safe_file_path(faces_dir(), name)
 
 
 def faces_for(game_row):
