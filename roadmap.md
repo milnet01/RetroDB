@@ -8697,7 +8697,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-546] **Game services have true header comments and no duplicate checkers (readability, MEDIUM).**
+- ✅ [PASS-59-546] **Game services have true header comments and no duplicate checkers (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L14-F02, L14-F11, L14-F12, L14-F13, L14-F16, L14-F17,
@@ -8709,6 +8709,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). List rules shared by _listed_rules;
+  comments true.
   **Layman:** Comments such as "only module that writes" are corrected and small duplicate rules are merged.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9941,7 +9943,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-619] **Picture resize and GPU provider rules each live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-619] **Picture resize and GPU provider rules each live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16-F01, L16-F05, L16-F09, L16-F10
@@ -9951,11 +9953,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). resize_to_standard, gpu_providers.py
+  and image_srcset.py; the rest of image_utils.py is not split.
   **Layman:** The same rules are copied in several spots in the picture code, so a fix in one spot misses the other.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-620] **The list of media folders, the safe-write and the safe-path rules live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-620] **The list of media folders, the safe-write and the safe-path rules live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16-F02, L16-F04, L16-F06
@@ -9964,6 +9968,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). One list in _media_layout,
+  security.safe_file_path, atomic cut-out writes.
   **Layman:** Media types and file-safety rules are typed out in many places; missing one could make cleanup skip or wrongly delete files.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -9982,7 +9988,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-622] **The 3D box builder keeps each repeated rule in one place (readability, MEDIUM).**
+- ✅ [PASS-59-622] **The 3D box builder keeps each repeated rule in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L17-F02, L17-F03, L17-F04, L17-F05, L17-F06, L17-F07,
@@ -9993,11 +9999,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). All 77 cases compared before and after:
+  no difference.
   **Layman:** Booklet position, raised lettering, paper sizes and similar values are copied around the 3D box code.
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-623] **Comments in the 3D box code are true for RetroDB (readability, MEDIUM).**
+- ✅ [PASS-59-623] **Comments in the 3D box code are true for RetroDB (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L17-F01, L17-F08, L17-F09, L17-F10, L17-F11, L17-F12,
@@ -10009,6 +10017,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). Slipcase names kept; a damaged or
+  missing case_colors.json is logged.
   **Layman:** Comments describe Slipcase windows, wrong offset directions and tests that do not exist here.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10287,7 +10297,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-641] **The 3D box viewer code and comments match what it does (readability, MEDIUM).**
+- ✅ [PASS-59-641] **The 3D box viewer code and comments match what it does (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L22-F03, L22-F08, L22-F10, L22-F11, L22-F12, L22-F16
@@ -10296,6 +10306,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 64). The record says what a case holds
+  (CaseType.holds); insideParts split into named functions.
   **Layman:** Name patterns and a false comment mislead whoever adds a case.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -11693,13 +11705,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Real-key ROM Tools checks 2026-12-21.
 
-- 📋 [PASS-59-793] **Merging duplicates fails when the removed game is half of a two-version pair (bug, MEDIUM).**
+- ✅ [PASS-59-793] **Merging duplicates fails when the removed game is half of a two-version pair (bug, MEDIUM).**
   services/duplicate_entries.py merge: the kept game is in no version group
   and the removed game is in a group of exactly two. Deleting the removed
   row dissolves the group (016 trigger), then the group id is written to the
   kept row: FOREIGN KEY constraint failed, and nothing is merged. Fix: give
   the kept game the group before the delete. INV-9 of the PASS-59-106 spec
   also says only the link route links games; name this write there.
+  Shipped 2026-12-22 (Batch 64). The kept game takes the group before
+  the delete.
   **Layman:** Merging two copies of a game no longer fails when the copy being removed was linked to one other regional version.
   Kind: fix.
   Source: Batch 64 lane A 2026-12-22.
