@@ -34,128 +34,6 @@ logger = logging.getLogger(__name__)
 bp = Blueprint('controllers', __name__)
 
 # =============================================================================
-# SYSTEM DEFAULT CONTROLLER MAPPING
-# =============================================================================
-
-# System folder to default controller mapping
-SYSTEM_DEFAULT_CONTROLLER = {
-    # Nintendo Consoles
-    'nes': 'NES Controller',
-    'famicom': 'NES Controller',
-    'fds': 'NES Controller',
-    'snes': 'SNES Controller',
-    'superfamicom': 'SNES Controller',
-    'n64': 'Nintendo 64 Controller',
-    'gamecube': 'GameCube Controller',
-    'wii': 'Wii Remote',
-    'wiiu': 'Wii U GamePad',
-    'virtualboy': 'Virtual Boy Controller',
-
-    # Nintendo Handhelds
-    'gb': 'Game Boy',
-    'gbc': 'Game Boy',
-    'gba': 'Game Boy Advance',
-    'nds': 'Nintendo DS',
-    '3ds': 'Nintendo 3DS',
-    'pokemini': 'Game Boy',
-
-    # Sega Consoles
-    'mastersystem': 'Sega Master System Controller',
-    'sms': 'Sega Master System Controller',
-    'sg-1000': 'Sega Master System Controller',
-    'genesis': 'Sega Genesis 6-Button Controller',
-    'megadrive': 'Sega Genesis 6-Button Controller',
-    'segacd': 'Sega Genesis 6-Button Controller',
-    '32x': 'Sega Genesis 6-Button Controller',
-    'saturn': 'Sega Saturn Controller',
-    'dreamcast': 'Sega Dreamcast Controller',
-
-    # Sega Handhelds
-    'gamegear': 'Sega Game Gear',
-    'gg': 'Sega Game Gear',
-
-    # Sony Consoles
-    'psx': 'PlayStation DualShock',
-    'ps2': 'PlayStation 2 DualShock 2',
-    'ps3': 'PlayStation 3 Sixaxis/DualShock 3',
-
-    # Sony Handhelds
-    'psp': 'PlayStation Portable',
-    'vita': 'PlayStation Vita',
-    'psvita': 'PlayStation Vita',
-
-    # Atari Consoles
-    'atari2600': 'Atari 2600 Joystick',
-    'atari5200': 'Atari 5200 Controller',
-    'atari7800': 'Atari 7800 Joystick',
-    'jaguar': 'Atari Jaguar Controller',
-    'jaguarcd': 'Atari Jaguar Controller',
-
-    # Atari Handhelds
-    'lynx': 'Atari Lynx',
-    'atarilynx': 'Atari Lynx',
-
-    # NEC
-    'tg16': 'TurboGrafx-16 Controller',
-    'pcengine': 'TurboGrafx-16 Controller',
-    'pcenginecd': 'TurboGrafx-16 Controller',
-    'supergrafx': 'TurboGrafx-16 Controller',
-
-    # SNK
-    'neogeo': 'Neo Geo Controller',
-    'neogeocd': 'Neo Geo Controller',
-    'neogeocdjp': 'Neo Geo Controller',
-    'ngp': 'Neo Geo Pocket',
-    'ngpc': 'Neo Geo Pocket',
-
-    # Other Consoles
-    '3do': '3DO Controller',
-    'colecovision': 'ColecoVision Controller',
-    'coleco': 'ColecoVision Controller',
-    'intellivision': 'Intellivision Controller',
-    'vectrex': 'Vectrex Controller',
-
-    # Bandai
-    'wonderswan': 'WonderSwan',
-    'wonderswancolor': 'WonderSwan',
-    'wswan': 'WonderSwan',
-    'wswanc': 'WonderSwan',
-
-    # Computers - Default to Keyboard & Mouse
-    'amiga': 'Keyboard & Mouse',
-    'amiga600': 'Keyboard & Mouse',
-    'amiga1200': 'Keyboard & Mouse',
-    'amigacd32': 'Keyboard & Mouse',
-    'amstradcpc': 'Keyboard & Mouse',
-    'apple2': 'Keyboard & Mouse',
-    'apple2gs': 'Keyboard & Mouse',
-    'atari800': 'Keyboard & Mouse',
-    'atarist': 'Keyboard & Mouse',
-    'c64': 'Keyboard & Mouse',
-    'c128': 'Keyboard & Mouse',
-    'dos': 'Keyboard & Mouse',
-    'pc': 'Keyboard & Mouse',
-    'pc88': 'Keyboard & Mouse',
-    'pc98': 'Keyboard & Mouse',
-    'msx': 'Keyboard & Mouse',
-    'msx2': 'Keyboard & Mouse',
-    'scummvm': 'Keyboard & Mouse',
-    'x68000': 'Keyboard & Mouse',
-    'zxspectrum': 'Keyboard & Mouse',
-
-    # Arcade
-    'arcade': 'Arcade Stick (Generic)',
-    'mame': 'Arcade Stick (Generic)',
-    'fbneo': 'Arcade Stick (Generic)',
-    'fba': 'Arcade Stick (Generic)',
-    'naomi': 'Arcade Stick (Generic)',
-    'atomiswave': 'Arcade Stick (Generic)',
-    'cps1': 'Arcade Stick (Generic)',
-    'cps2': 'Arcade Stick (Generic)',
-    'cps3': 'Arcade Stick (Generic)',
-}
-
-# =============================================================================
 # CONTROLLERS PAGE
 # =============================================================================
 
@@ -422,12 +300,12 @@ def api_get_system_controllers(system_id):
         ORDER BY c.name COLLATE NOCASE
     """, (system_id,))
 
-    # For backwards compatibility, also include legacy default_controller_id
+    # Auto-assign writes and reads systems.default_controller_id, not
+    # is_default, so it is the default when no link is marked.
     legacy_default = query("SELECT default_controller_id FROM systems WHERE id = ?", (system_id,), one=True)
 
     default_list = [{'id': c['id'], 'name': c['name'], 'manufacturer': c['manufacturer']} for c in default_controllers]
 
-    # If no defaults in junction table but legacy default exists, include it
     if not default_list and legacy_default and legacy_default['default_controller_id']:
         ctrl = query("SELECT id, name, manufacturer FROM controllers WHERE id = ?",
                     (legacy_default['default_controller_id'],), one=True)
@@ -442,85 +320,26 @@ def api_get_system_controllers(system_id):
     )
 
 
-@bp.route('/api/systems/<int:system_id>/default-controllers', methods=['POST'])
-@editor_required
-@handle_api_errors
-def api_set_system_default_controllers(system_id):
-    """Set multiple default controllers for a system"""
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return error(_('Request body must be a JSON object'), 400)
-    controller_ids = data.get('controller_ids') or []
+def _set_default_controllers(system_id, controller_ids):
+    """Replace a system's default controllers with `controller_ids`.
 
-    # Verify system exists
-    system = query("SELECT id, name FROM systems WHERE id = ?", (system_id,), one=True)
-    if not system:
+    Blank ids are skipped, so none at all clears the defaults. Returns an
+    error response when the system or a controller is unknown, having
+    changed nothing, else None.
+    """
+    if not query("SELECT id FROM systems WHERE id = ?", (system_id,), one=True):
         return error(_('System not found'), 404)
 
-    # Verify every controller exists before clearing anything, as the
-    # singular sibling does.
+    controller_ids = [cid for cid in controller_ids if cid]
     for controller_id in controller_ids:
-        if controller_id and not query("SELECT id FROM controllers WHERE id = ?",
-                                       (controller_id,), one=True):
+        if not query("SELECT id FROM controllers WHERE id = ?", (controller_id,), one=True):
             return error(_('Controller not found'), 404)
 
-    # Clear existing defaults for this system
     execute("UPDATE system_controllers SET is_default = 0 WHERE system_id = ?", (system_id,))
-
-    # Also clear legacy default_controller_id
+    # Auto-assign writes this column, so clear it too.
     execute("UPDATE systems SET default_controller_id = NULL WHERE id = ?", (system_id,))
 
-    # Set new defaults
     for controller_id in controller_ids:
-        if controller_id:
-            # First ensure the controller-system association exists
-            existing = query("""
-                SELECT id FROM system_controllers
-                WHERE system_id = ? AND controller_id = ?
-            """, (system_id, controller_id), one=True)
-
-            if existing:
-                execute("""
-                    UPDATE system_controllers SET is_default = 1
-                    WHERE system_id = ? AND controller_id = ?
-                """, (system_id, controller_id))
-            else:
-                # Create the association with is_default = 1
-                execute("""
-                    INSERT INTO system_controllers (system_id, controller_id, is_default)
-                    VALUES (?, ?, 1)
-                """, (system_id, controller_id))
-
-    return success(message=f'Set {len(controller_ids)} default controller(s)')
-
-
-@bp.route('/api/systems/<int:system_id>/default-controller', methods=['POST'])
-@editor_required
-@handle_api_errors
-def api_set_system_default_controller(system_id):
-    """Set the default controller for a system (legacy single-controller endpoint)"""
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return error(_('Request body must be a JSON object'), 400)
-    controller_id = data.get('controller_id')
-
-    # Verify system exists
-    system = query("SELECT id, name FROM systems WHERE id = ?", (system_id,), one=True)
-    if not system:
-        return error(_('System not found'), 404)
-
-    # Verify controller exists (if provided)
-    if controller_id:
-        controller = query("SELECT id, name FROM controllers WHERE id = ?", (controller_id,), one=True)
-        if not controller:
-            return error(_('Controller not found'), 404)
-
-    # Clear existing defaults
-    execute("UPDATE system_controllers SET is_default = 0 WHERE system_id = ?", (system_id,))
-    execute("UPDATE systems SET default_controller_id = NULL WHERE id = ?", (system_id,))
-
-    if controller_id:
-        # Ensure association exists and set as default
         existing = query("""
             SELECT id FROM system_controllers
             WHERE system_id = ? AND controller_id = ?
@@ -536,6 +355,38 @@ def api_set_system_default_controller(system_id):
                 INSERT INTO system_controllers (system_id, controller_id, is_default)
                 VALUES (?, ?, 1)
             """, (system_id, controller_id))
+    return None
+
+
+@bp.route('/api/systems/<int:system_id>/default-controllers', methods=['POST'])
+@editor_required
+@handle_api_errors
+def api_set_system_default_controllers(system_id):
+    """Set multiple default controllers for a system"""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error(_('Request body must be a JSON object'), 400)
+    controller_ids = data.get('controller_ids') or []
+
+    refused = _set_default_controllers(system_id, controller_ids)
+    if refused:
+        return refused
+
+    return success(message=f'Set {len(controller_ids)} default controller(s)')
+
+
+@bp.route('/api/systems/<int:system_id>/default-controller', methods=['POST'])
+@editor_required
+@handle_api_errors
+def api_set_system_default_controller(system_id):
+    """Set one default controller for a system, or clear it"""
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return error(_('Request body must be a JSON object'), 400)
+
+    refused = _set_default_controllers(system_id, [data.get('controller_id')])
+    if refused:
+        return refused
 
     return success(message='Default controller updated')
 
@@ -544,7 +395,11 @@ def api_set_system_default_controller(system_id):
 @editor_required
 @handle_api_errors
 def api_assign_default_controllers():
-    """Auto-assign default controllers to systems based on manufacturer matching"""
+    """Give each system with no default controller one, matched by name.
+
+    Pieces of the folder name pick controller names; the result is stored in
+    systems.default_controller_id.
+    """
     assigned = 0
 
     # Systems with no default controller in either place: one set by hand
@@ -620,9 +475,8 @@ def api_assign_default_controllers():
         folder_lower = system['folder'].lower().replace('-', '').replace('_', '').replace(' ', '')
 
         # Try to find a matching controller. Longest pattern first: a bare
-        # substring scan in dict order typed 'snes' as 'nes', 'gba' as 'gb',
-        # 'wiiu' as 'wii' and 'xbox360' as 'xbox' (same bug Pass 48.5 fixed in
-        # systems.update_system_types).
+        # substring scan in dict order would read 'snes' as 'nes', 'gba' as
+        # 'gb', 'wiiu' as 'wii' and 'xbox360' as 'xbox'.
         matched_controller = None
         for folder_pattern in patterns_longest_first:
             controller_names = controller_mappings[folder_pattern]
