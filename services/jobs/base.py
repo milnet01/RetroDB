@@ -490,6 +490,111 @@ def try_acquire_singleton_or_warn(lock_name, kind='resume'):
 
 
 # =============================================================================
+# GAME-LIST JOB LOOP
+# =============================================================================
+
+def run_game_list_job(job, job_type, label, prepare, progress_counts, summary, log):
+    """Run a job that handles a list of games one at a time, to its end.
+
+    Call on the worker thread. `job` has `_lock`, `_singleton_fd`, `running`,
+    `completed`, `cancelled`, `error_message`, `failed_count`, `total_games`,
+    `current_index`, `current_game` and `current_system`.
+
+    `prepare()` returns (games, params, handle_game, stop_reason). Each game is
+    a dict with `id`, `title` and `system_name`; `params` is saved with the job.
+    `handle_game(write_conn, game)` does one game and returns true to end the
+    run. `stop_reason` is None, or is asked under the lock before each game for
+    a message that ends the run. `progress_counts()` (under the lock) gives the
+    job's own progress fields and `summary()` (under the lock) the closing log
+    line. A run that ends with `job.error_message` set is saved as failed.
+    """
+    persist_id = None
+    try:
+        games, params, handle_game, stop_reason = prepare()
+
+        with job._lock:
+            job.total_games = len(games)
+
+        persist_id = persist_job_start(job_type, {**params, 'total': len(games)})
+
+        if not games:
+            with job._lock:
+                job.completed = True
+                job.running = False
+            release_singleton_fd(job)
+            persist_job_complete(persist_id, status='completed')
+            return
+
+        write_conn = _get_conn()
+        last_persist = time.time()
+
+        try:
+            for i, game in enumerate(games):
+                with job._lock:
+                    if job.cancelled:
+                        break
+                    message = stop_reason() if stop_reason else None
+                    if message:
+                        job.error_message = message
+                        break
+                    job.current_index = i + 1
+                    job.current_game = game['title']
+                    job.current_system = game.get('system_name') or ''
+
+                # Pass 41.6.B — snapshot under the lock, persist outside:
+                # the write can wait up to 30s on a busy database, and every
+                # status poll takes the same lock.
+                if time.time() - last_persist >= 15:
+                    _commit_with_retry(write_conn)
+                    with job._lock:
+                        progress_payload = {
+                            'current': i + 1, 'total': len(games),
+                            **progress_counts(),
+                            'current_item': job.current_game,
+                        }
+                    persist_job_progress(persist_id, progress_payload)
+                    last_persist = time.time()
+
+                try:
+                    # Commit the previous game's write before this game's
+                    # network lookup: an open write transaction holds SQLite's
+                    # one writer lock and stalls every other writer.
+                    if write_conn.in_transaction:
+                        _commit_with_retry(write_conn)
+                    if handle_game(write_conn, game):
+                        break
+                except Exception as e:
+                    log.warning(f"{label}: failed for game {game['id']} ({game['title']}): {e}")
+                    with job._lock:
+                        job.failed_count += 1
+
+            _commit_with_retry(write_conn)
+        finally:
+            write_conn.close()
+
+        with job._lock:
+            job.completed = True
+            job.running = False
+            stop_error = job.error_message
+            final_status = 'failed' if stop_error else resolve_terminal_status(job.cancelled)
+            log.info(summary())
+        release_singleton_fd(job)
+
+        if persist_id:
+            persist_job_complete(persist_id, status=final_status, error=stop_error)
+
+    except Exception as e:
+        log.error(f"{label} error: {e}", exc_info=True)
+        with job._lock:
+            job.completed = True
+            job.running = False
+            job.error_message = str(e)
+        release_singleton_fd(job)
+        if persist_id:
+            persist_job_complete(persist_id, status='failed', error=str(e))
+
+
+# =============================================================================
 # JOB PERSISTENCE HELPERS (crash recovery)
 # =============================================================================
 

@@ -158,7 +158,7 @@ def test_a_search_asks_only_the_sources_named(stub_sources):
 
 
 def test_the_alt_titles_backfill_asks_only_igdb_and_screenscraper(tmp_path):
-    from services.jobs import alt_titles_backfill as backfill
+    from services.jobs import alt_titles_backfill as backfill, base
     path = tmp_path / 'roms.db'
     conn = sqlite3.connect(path)
     conn.executescript("""
@@ -179,10 +179,11 @@ def test_the_alt_titles_backfill_asks_only_igdb_and_screenscraper(tmp_path):
         return c
     job = backfill.AltTitlesBackfillJob()
     with patch.object(backfill, '_get_conn', side_effect=connect), \
-         patch.object(backfill, 'persist_job_start', return_value=None), \
-         patch.object(backfill, 'persist_job_progress', return_value=None), \
-         patch.object(backfill, 'persist_job_complete', return_value=None), \
-         patch.object(backfill, 'release_singleton_fd'), \
+         patch.object(base, '_get_conn', side_effect=connect), \
+         patch.object(base, 'persist_job_start', return_value=None), \
+         patch.object(base, 'persist_job_progress', return_value=None), \
+         patch.object(base, 'persist_job_complete', return_value=None), \
+         patch.object(base, 'release_singleton_fd'), \
          patch('scraper.scraper_manager.scraper_manager.search_games',
                side_effect=lambda *a, **k: calls.append(k) or []):
         job._worker(True)

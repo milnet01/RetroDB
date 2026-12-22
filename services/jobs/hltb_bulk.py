@@ -15,7 +15,6 @@
 # so might a perfect score for a game of the same name on another platform.
 # =============================================================================
 
-import json
 import logging
 import threading
 import time
@@ -23,12 +22,11 @@ from datetime import datetime, timezone
 
 from flask_babel import gettext as _
 
-from services.hltb_service import match_platform_text, playtime_text, write_match
+from services.hltb_service import (
+    extract_alt_titles, match_platform_text, playtime_text, write_match,
+)
 from services.jobs.base import (
-    _get_conn, _commit_with_retry,
-    persist_job_start, persist_job_progress, persist_job_complete,
-    resolve_terminal_status,
-    acquire_job_singleton_lock, release_singleton_fd,
+    _get_conn, run_game_list_job, acquire_job_singleton_lock,
 )
 
 logger = logging.getLogger(__name__)
@@ -71,25 +69,6 @@ def classify_match(result, primary_title, confidence_threshold):
     if confidence < confidence_threshold:
         return 'queue_low_conf'
     return 'auto_apply'
-
-
-def _extract_alt_titles_list(alternate_titles_json):
-    """Decode alt-titles JSON column into a flat list of title strings."""
-    if not alternate_titles_json:
-        return []
-    try:
-        parsed = json.loads(alternate_titles_json)
-    except (ValueError, TypeError):
-        return []
-    if not isinstance(parsed, list):
-        return []
-    out = []
-    for entry in parsed:
-        if isinstance(entry, dict) and isinstance(entry.get('title'), str):
-            t = entry['title'].strip()
-            if t:
-                out.append(t)
-    return out
 
 
 class HLTBBulkLookupJob:
@@ -192,233 +171,169 @@ class HLTBBulkLookupJob:
         return gettext(message)
 
     def _worker(self):
-        persist_id = None
-        try:
-            from scraper.playtime_sources import (
-                HLTBUnavailable, lookup_playtime, release_year, sources_stopped,
-            )
+        run_game_list_job(
+            self, 'hltb_bulk', 'HLTB bulk', self._prepare,
+            progress_counts=lambda: {'auto_applied': self.auto_applied_count,
+                                     'queued': self.queued_count},
+            summary=lambda: (
+                f"HLTB bulk done: {self.auto_applied_count} auto-applied, "
+                f"{self.queued_count} queued for review, "
+                f"{self.no_match_count} no match, {self.failed_count} failed"),
+            log=logger,
+        )
 
-            conn = _get_conn()
-            c = conn.cursor()
-            where_missing = "AND (g.playtime_estimate IS NULL OR g.playtime_estimate = '')" if self.only_missing else ""
-            # A match a person approved or picked, and a time typed by hand, is
-            # theirs: a re-run leaves it.
-            c.execute(f"""
-                SELECT g.id, g.title, g.alternate_titles, g.release_date, g.igdb_id,
-                       s.name AS system_name, s.folder AS system_folder
-                FROM games g
-                JOIN systems s ON g.system_id = s.id
-                WHERE g.rom_path NOT LIKE 'clz_import/%'
-                  AND COALESCE(g.hltb_match_reviewed, 0) = 0
-                  AND COALESCE(g.playtime_source, '') != 'manual'
-                  {where_missing}
-                ORDER BY g.id
-            """)
-            games = [dict(r) for r in c.fetchall()]
-            conn.close()
+    def _prepare(self):
+        """The games to look up, and how to handle one (run_game_list_job)."""
+        from scraper.playtime_sources import (
+            HLTBUnavailable, lookup_playtime, release_year, sources_stopped,
+        )
 
+        conn = _get_conn()
+        c = conn.cursor()
+        where_missing = "AND (g.playtime_estimate IS NULL OR g.playtime_estimate = '')" if self.only_missing else ""
+        # A match a person approved or picked, and a time typed by hand, is
+        # theirs: a re-run leaves it.
+        c.execute(f"""
+            SELECT g.id, g.title, g.alternate_titles, g.release_date, g.igdb_id,
+                   s.name AS system_name, s.folder AS system_folder
+            FROM games g
+            JOIN systems s ON g.system_id = s.id
+            WHERE g.rom_path NOT LIKE 'clz_import/%'
+              AND COALESCE(g.hltb_match_reviewed, 0) = 0
+              AND COALESCE(g.playtime_source, '') != 'manual'
+              {where_missing}
+            ORDER BY g.id
+        """)
+        games = [dict(r) for r in c.fetchall()]
+        conn.close()
+
+        unreachable_run = 0  # games in a row IGDB failed on
+
+        def stop_unreachable():
             with self._lock:
-                self.total_games = len(games)
+                self.error_message = _UNREACHABLE_MESSAGE
+            return True
 
-            persist_id = persist_job_start('hltb_bulk', {
-                'only_missing': self.only_missing,
-                'confidence_threshold': self.confidence_threshold,
-                'total': len(games),
-            })
-
-            if not games:
-                with self._lock:
-                    self.completed = True
-                    self.running = False
-                release_singleton_fd(self)
-                persist_job_complete(persist_id, status='completed')
-                return
-
-            write_conn = _get_conn()
-            last_persist = time.time()
-            unreachable_run = 0  # games in a row IGDB failed on
+        def handle_game(write_conn, game):
+            nonlocal unreachable_run
+            alt_titles = extract_alt_titles(game.get('alternate_titles'))
 
             try:
-                for i, game in enumerate(games):
-                    with self._lock:
-                        if self.cancelled:
-                            break
-                        self.current_index = i + 1
-                        self.current_game = game['title']
-                        self.current_system = game.get('system_name') or ''
-
-                    # Pass 41.6.B — snapshot under the lock, persist outside.
-                    # persist_job_progress is a SQLite write (10–50ms typical,
-                    # up to 30s under WAL contention) that previously blocked
-                    # every status-poll request taking the same lock.
-                    if time.time() - last_persist >= 15:
-                        _commit_with_retry(write_conn)
-                        with self._lock:
-                            progress_payload = {
-                                'current': i + 1, 'total': len(games),
-                                'auto_applied': self.auto_applied_count,
-                                'queued': self.queued_count,
-                                'current_item': self.current_game,
-                            }
-                        persist_job_progress(persist_id, progress_payload)
-                        last_persist = time.time()
-
-                    try:
-                        # Commit the previous game's write before the network
-                        # lookup: an open write transaction holds SQLite's one
-                        # writer lock, and batching 25 games kept it across 25
-                        # HLTB round trips, stalling every other writer.
-                        if write_conn.in_transaction:
-                            _commit_with_retry(write_conn)
-
-                        alt_titles = _extract_alt_titles_list(game.get('alternate_titles'))
-
-                        try:
-                            result = lookup_playtime(
-                                game['title'],
-                                system_folder=game.get('system_folder'),
-                                year=release_year(game.get('release_date')),
-                                alternate_titles=alt_titles or None,
-                                raise_unavailable=True,
-                                igdb_id=game.get('igdb_id'),
-                                platform_name=game.get('system_name'),
-                            )
-                        except HLTBUnavailable as unavailable:
-                            # Down is not "no match": the game is not counted
-                            # as unmatched. A run of games IGDB itself failed
-                            # on ends the job; a game only RAWG could not be
-                            # asked about is skipped and tried on the next run.
-                            if sources_stopped():
-                                with self._lock:
-                                    self.error_message = _UNREACHABLE_MESSAGE
-                                break
-                            with self._lock:
-                                self.failed_count += 1
-                            if not unavailable.igdb_failed:
-                                continue
-                            unreachable_run += 1
-                            if unreachable_run >= _UNREACHABLE_LIMIT:
-                                with self._lock:
-                                    self.error_message = _UNREACHABLE_MESSAGE
-                                break
-                            continue
-                        unreachable_run = 0
-
-                        # Every game after this would come back empty unasked.
-                        if sources_stopped():
-                            with self._lock:
-                                self.error_message = _UNREACHABLE_MESSAGE
-                            break
-
-                        decision = classify_match(result, game['title'],
-                                                  self.confidence_threshold)
-
-                        if decision == 'skip_no_result':
-                            with self._lock:
-                                self.no_match_count += 1
-                            continue
-
-                        playtime_str = playtime_text(
-                            result.get('main_story'),
-                            result.get('main_plus_sides'),
-                            result.get('completionist'),
-                            average=result.get('average'),
-                        )
-
-                        if decision == 'auto_apply':
-                            # A re-lookup keeps what is stored where HLTB sent
-                            # nothing, and never overwrites a confirmed match.
-                            write_match(write_conn.execute, game['id'],
-                                        playtime=playtime_str,
-                                        match_name=result.get('match_name'),
-                                        match_platform=result.get('match_platform'),
-                                        confidence=result.get('match_confidence', 0) or 0,
-                                        hltb_id=result.get('game_id'),
-                                        players=result.get('players'),
-                                        reviewed=False,
-                                        keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'),
-                                        only_unreviewed=True,
-                                        source=result.get('source'))
-                            with self._lock:
-                                self.auto_applied_count += 1
-                        else:
-                            reason = _QUEUE_REASONS[decision]
-                            match_platform = match_platform_text(result.get('match_platform'))
-                            # Upsert: replace prior pending for this game if any.
-                            write_conn.execute("""
-                                INSERT INTO hltb_pending_matches (
-                                    game_id, hltb_id, match_name, match_platform,
-                                    confidence, playtime, main_story, main_plus_sides,
-                                    completionist, search_term_used,
-                                    matched_via_alternate, reason, players, source
-                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                ON CONFLICT(game_id) DO UPDATE SET
-                                    hltb_id = excluded.hltb_id,
-                                    match_name = excluded.match_name,
-                                    match_platform = excluded.match_platform,
-                                    confidence = excluded.confidence,
-                                    playtime = excluded.playtime,
-                                    main_story = excluded.main_story,
-                                    main_plus_sides = excluded.main_plus_sides,
-                                    completionist = excluded.completionist,
-                                    search_term_used = excluded.search_term_used,
-                                    matched_via_alternate = excluded.matched_via_alternate,
-                                    reason = excluded.reason,
-                                    players = excluded.players,
-                                    source = excluded.source,
-                                    created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
-                            """, (
-                                game['id'],
-                                result.get('game_id'),
-                                result.get('match_name'),
-                                match_platform,
-                                result.get('match_confidence'),
-                                playtime_str,
-                                result.get('main_story'),
-                                result.get('main_plus_sides'),
-                                result.get('completionist'),
-                                result.get('search_term_used'),
-                                1 if result.get('matched_via_alternate') else 0,
-                                reason,
-                                result.get('players'),
-                                result.get('source'),
-                            ))
-                            with self._lock:
-                                self.queued_count += 1
-
-                    except Exception as e:
-                        logger.warning(f"HLTB bulk: failed for game {game['id']} ({game['title']}): {e}")
-                        with self._lock:
-                            self.failed_count += 1
-
-                _commit_with_retry(write_conn)
-            finally:
-                write_conn.close()
-
-            with self._lock:
-                self.completed = True
-                self.running = False
-                final_status = resolve_terminal_status(self.cancelled)
-                if self.error_message == _UNREACHABLE_MESSAGE:
-                    final_status = 'failed'
-                logger.info(
-                    f"HLTB bulk done: {self.auto_applied_count} auto-applied, "
-                    f"{self.queued_count} queued for review, "
-                    f"{self.no_match_count} no match, {self.failed_count} failed"
+                result = lookup_playtime(
+                    game['title'],
+                    system_folder=game.get('system_folder'),
+                    year=release_year(game.get('release_date')),
+                    alternate_titles=alt_titles or None,
+                    raise_unavailable=True,
+                    igdb_id=game.get('igdb_id'),
+                    platform_name=game.get('system_name'),
                 )
-            release_singleton_fd(self)
+            except HLTBUnavailable as unavailable:
+                # Down is not "no match": the game is not counted as
+                # unmatched. A run of games IGDB itself failed on ends the
+                # job; a game only RAWG could not be asked about is skipped
+                # and tried on the next run.
+                if sources_stopped():
+                    return stop_unreachable()
+                with self._lock:
+                    self.failed_count += 1
+                if not unavailable.igdb_failed:
+                    return False
+                unreachable_run += 1
+                if unreachable_run >= _UNREACHABLE_LIMIT:
+                    return stop_unreachable()
+                return False
+            unreachable_run = 0
 
-            if persist_id:
-                persist_job_complete(
-                    persist_id, status=final_status,
-                    error=(_UNREACHABLE_MESSAGE if final_status == 'failed' else None))
+            # Every game after this would come back empty unasked.
+            if sources_stopped():
+                return stop_unreachable()
 
-        except Exception as e:
-            logger.error(f"HLTB bulk error: {e}", exc_info=True)
-            with self._lock:
-                self.completed = True
-                self.running = False
-                self.error_message = str(e)
-            release_singleton_fd(self)
-            if persist_id:
-                persist_job_complete(persist_id, status='failed', error=str(e))
+            decision = classify_match(result, game['title'],
+                                      self.confidence_threshold)
+
+            if decision == 'skip_no_result':
+                with self._lock:
+                    self.no_match_count += 1
+                return False
+
+            playtime_str = playtime_text(
+                result.get('main_story'),
+                result.get('main_plus_sides'),
+                result.get('completionist'),
+                average=result.get('average'),
+            )
+
+            if decision == 'auto_apply':
+                self._apply_match(write_conn, game, result, playtime_str)
+            else:
+                self._queue_match(write_conn, game, result, playtime_str,
+                                  _QUEUE_REASONS[decision])
+            return False
+
+        params = {'only_missing': self.only_missing,
+                  'confidence_threshold': self.confidence_threshold}
+        return games, params, handle_game, None
+
+    def _apply_match(self, write_conn, game, result, playtime_str):
+        """Write a sure match to the game."""
+        # A re-lookup keeps what is stored where HLTB sent
+        # nothing, and never overwrites a confirmed match.
+        write_match(write_conn.execute, game['id'],
+                    playtime=playtime_str,
+                    match_name=result.get('match_name'),
+                    match_platform=result.get('match_platform'),
+                    confidence=result.get('match_confidence', 0) or 0,
+                    hltb_id=result.get('game_id'),
+                    players=result.get('players'),
+                    reviewed=False,
+                    keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'),
+                    only_unreviewed=True,
+                    source=result.get('source'))
+        with self._lock:
+            self.auto_applied_count += 1
+
+    def _queue_match(self, write_conn, game, result, playtime_str, reason):
+        """Put a match on the review page, replacing the game's earlier one."""
+        match_platform = match_platform_text(result.get('match_platform'))
+        # Upsert: replace prior pending for this game if any.
+        write_conn.execute("""
+            INSERT INTO hltb_pending_matches (
+                game_id, hltb_id, match_name, match_platform,
+                confidence, playtime, main_story, main_plus_sides,
+                completionist, search_term_used,
+                matched_via_alternate, reason, players, source
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(game_id) DO UPDATE SET
+                hltb_id = excluded.hltb_id,
+                match_name = excluded.match_name,
+                match_platform = excluded.match_platform,
+                confidence = excluded.confidence,
+                playtime = excluded.playtime,
+                main_story = excluded.main_story,
+                main_plus_sides = excluded.main_plus_sides,
+                completionist = excluded.completionist,
+                search_term_used = excluded.search_term_used,
+                matched_via_alternate = excluded.matched_via_alternate,
+                reason = excluded.reason,
+                players = excluded.players,
+                source = excluded.source,
+                created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+        """, (
+            game['id'],
+            result.get('game_id'),
+            result.get('match_name'),
+            match_platform,
+            result.get('match_confidence'),
+            playtime_str,
+            result.get('main_story'),
+            result.get('main_plus_sides'),
+            result.get('completionist'),
+            result.get('search_term_used'),
+            1 if result.get('matched_via_alternate') else 0,
+            reason,
+            result.get('players'),
+            result.get('source'),
+        ))
+        with self._lock:
+            self.queued_count += 1

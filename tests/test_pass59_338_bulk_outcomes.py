@@ -52,7 +52,7 @@ def test_every_reason_the_scrape_records_is_listed_and_worded():
     from tests._util import REPO_ROOT
     src = open(os.path.join(REPO_ROOT, 'services', 'jobs', 'bulk_scrape.py'), encoding='utf-8').read()
     used = set()
-    for m in re.finditer(r'\b(?:_count|_no_match)\(', src):
+    for m in re.finditer(r'\b(?:_?count|_?no_match)\(', src):
         depth, i = 1, m.end()
         while depth:
             depth += {'(': 1, ')': -1}.get(src[i], 0)

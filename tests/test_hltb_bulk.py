@@ -4,11 +4,8 @@ import json
 
 import pytest
 
-from services.hltb_service import playtime_text
-from services.jobs.hltb_bulk import (
-    classify_match,
-    _extract_alt_titles_list,
-)
+from services.hltb_service import extract_alt_titles, playtime_text
+from services.jobs.hltb_bulk import classify_match
 
 
 class TestClassifyMatch:
@@ -71,25 +68,25 @@ class TestFormatPlaytimeStr:
         assert playtime_text(0, 0, 0) is None
 
 
-class TestExtractAltTitlesList:
+class TestExtractAltTitles:
     def test_none(self):
-        assert _extract_alt_titles_list(None) == []
+        assert extract_alt_titles(None) == []
 
     def test_empty_string(self):
-        assert _extract_alt_titles_list('') == []
+        assert extract_alt_titles('') == []
 
     def test_malformed_json(self):
-        assert _extract_alt_titles_list('not json') == []
+        assert extract_alt_titles('not json') == []
 
     def test_not_a_list(self):
-        assert _extract_alt_titles_list('{"title": "x"}') == []
+        assert extract_alt_titles('{"title": "x"}') == []
 
     def test_valid(self):
         payload = json.dumps([
             {'title': 'S.C.A.T.', 'region': 'US'},
             {'title': 'Final Mission', 'region': 'JP'},
         ])
-        assert _extract_alt_titles_list(payload) == ['S.C.A.T.', 'Final Mission']
+        assert extract_alt_titles(payload) == ['S.C.A.T.', 'Final Mission']
 
     def test_skips_entries_without_title(self):
         payload = json.dumps([
@@ -98,8 +95,8 @@ class TestExtractAltTitlesList:
             {'title': 'Valid'},
             'not a dict',
         ])
-        assert _extract_alt_titles_list(payload) == ['Valid']
+        assert extract_alt_titles(payload) == ['Valid']
 
     def test_strips_whitespace(self):
         payload = json.dumps([{'title': '  Padded  '}])
-        assert _extract_alt_titles_list(payload) == ['Padded']
+        assert extract_alt_titles(payload) == ['Padded']

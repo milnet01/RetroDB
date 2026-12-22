@@ -23,10 +23,7 @@ from datetime import datetime, timezone
 
 from scraper import service_limits
 from services.jobs.base import (
-    _get_conn, _commit_with_retry,
-    persist_job_start, persist_job_progress, persist_job_complete,
-    resolve_terminal_status,
-    acquire_job_singleton_lock, release_singleton_fd,
+    _get_conn, run_game_list_job, acquire_job_singleton_lock,
 )
 
 logger = logging.getLogger(__name__)
@@ -153,213 +150,147 @@ class AltTitlesBackfillJob:
             }
 
     def _worker(self, only_empty):
-        persist_id = None
-        try:
-            from scraper.scraper_manager import scraper_manager
-            from scraper.metadata_normalizer import merge_alt_titles
-            from scraper.hybrid_scraper import source_game_id
+        run_game_list_job(
+            self, 'alt_titles_backfill', 'Alt-titles backfill',
+            lambda: self._prepare(only_empty),
+            progress_counts=lambda: {'updated': self.updated_count,
+                                     'failed': self.failed_count},
+            summary=lambda: (
+                f"Alt-titles backfill done: {self.updated_count} games updated "
+                f"({self.alts_added} alt titles added), "
+                f"{self.no_new_alts_count} no new, {self.no_match_count} no match, "
+                f"{self.failed_count} failed"),
+            log=logger,
+        )
 
-            conn = _get_conn()
-            c = conn.cursor()
-            where_empty = ("AND (g.alternate_titles IS NULL OR g.alternate_titles = '' "
-                           "OR g.alternate_titles = '[]' "
-                           "OR g.igdb_id IS NULL OR g.screenscraper_id IS NULL)") if only_empty else ""
-            c.execute(f"""
-                SELECT g.id, g.title, g.alternate_titles,
-                       s.name AS system_name, s.folder AS system_folder
-                FROM games g
-                JOIN systems s ON g.system_id = s.id
-                WHERE g.scraped = 1
-                  AND g.rom_path NOT LIKE 'clz_import/%'
-                  {where_empty}
-                ORDER BY g.id
-            """)
-            games = [dict(r) for r in c.fetchall()]
-            conn.close()
+    def _prepare(self, only_empty):
+        """The games to ask about, and how to handle one (run_game_list_job)."""
+        from scraper.scraper_manager import scraper_manager
+        from scraper.metadata_normalizer import merge_alt_titles
+        from scraper.hybrid_scraper import source_game_id
 
-            with self._lock:
-                self.total_games = len(games)
+        conn = _get_conn()
+        c = conn.cursor()
+        where_empty = ("AND (g.alternate_titles IS NULL OR g.alternate_titles = '' "
+                       "OR g.alternate_titles = '[]' "
+                       "OR g.igdb_id IS NULL OR g.screenscraper_id IS NULL)") if only_empty else ""
+        c.execute(f"""
+            SELECT g.id, g.title, g.alternate_titles,
+                   s.name AS system_name, s.folder AS system_folder
+            FROM games g
+            JOIN systems s ON g.system_id = s.id
+            WHERE g.scraped = 1
+              AND g.rom_path NOT LIKE 'clz_import/%'
+              {where_empty}
+            ORDER BY g.id
+        """)
+        games = [dict(r) for r in c.fetchall()]
+        conn.close()
 
-            persist_id = persist_job_start('alt_titles_backfill', {
-                'only_empty': only_empty,
-                'total': len(games),
-            })
+        asked_sources = configured_sources()
 
-            if not games:
-                with self._lock:
-                    self.completed = True
-                    self.running = False
-                release_singleton_fd(self)
-                persist_job_complete(persist_id, status='completed')
-                return
+        def stop_reason():
+            # Every source this run asks is stopped: more games would only
+            # come back empty.
+            if asked_sources and all(service_limits.stopped(s) for s in asked_sources):
+                return _STOPPED_MESSAGE
+            return None
 
-            write_conn = _get_conn()
-            last_persist = time.time()
-            asked_sources = configured_sources()
+        def handle_game(write_conn, game):
+            self._backfill_game(write_conn, game, scraper_manager, merge_alt_titles,
+                                source_game_id)
 
+        return games, {'only_empty': only_empty}, handle_game, stop_reason
+
+    def _backfill_game(self, write_conn, game, scraper_manager, merge_alt_titles,
+                       source_game_id):
+        """Search for one game and store the alternate titles and source ids."""
+        existing = []
+        if game.get('alternate_titles'):
             try:
-                for i, game in enumerate(games):
-                    with self._lock:
-                        if self.cancelled:
-                            break
-                        # Every source this run asks is stopped: more games would
-                        # only come back empty.
-                        if asked_sources and all(service_limits.stopped(s) for s in asked_sources):
-                            self.error_message = _STOPPED_MESSAGE
-                            break
-                        self.current_index = i + 1
-                        self.current_game = game['title']
-                        self.current_system = game.get('system_name') or ''
+                parsed = json.loads(game['alternate_titles'])
+                if isinstance(parsed, list):
+                    existing = parsed
+            except (ValueError, TypeError):
+                existing = []
 
-                    # Periodic progress persistence — Pass 41.6.B: snapshot
-                    # job state under the lock, then release the lock before
-                    # the persist call. persist_job_progress writes to SQLite
-                    # (10–50ms typical, up to 30s under WAL contention) and
-                    # blocked every status-poll request that took the same
-                    # lock during the write window.
-                    if time.time() - last_persist >= 15:
-                        _commit_with_retry(write_conn)
-                        with self._lock:
-                            progress_payload = {
-                                'current': i + 1, 'total': len(games),
-                                'updated': self.updated_count,
-                                'failed': self.failed_count,
-                                'current_item': self.current_game,
-                            }
-                        persist_job_progress(persist_id, progress_payload)
-                        last_persist = time.time()
+        # Unified search over IGDB and ScreenScraper, the two
+        # sources whose results carry alt titles, already
+        # sorted by score.
+        results = scraper_manager.search_games(
+            game['title'],
+            system_name=game.get('system_name'),
+            system_folder=game.get('system_folder'),
+            limit=5,
+            # Only these two carry alternate titles (PF02#3).
+            sources=('igdb', 'screenscraper'),
+        )
 
-                    try:
-                        # Commit the previous game's writes before the network
-                        # search: an open write transaction holds SQLite's one
-                        # writer lock, and batching 25 games kept it across 25
-                        # scraper round trips, stalling every other writer.
-                        if write_conn.in_transaction:
-                            _commit_with_retry(write_conn)
-
-                        existing = []
-                        if game.get('alternate_titles'):
-                            try:
-                                parsed = json.loads(game['alternate_titles'])
-                                if isinstance(parsed, list):
-                                    existing = parsed
-                            except (ValueError, TypeError):
-                                existing = []
-
-                        # Unified search over IGDB and ScreenScraper, the two
-                        # sources whose results carry alt titles, already
-                        # sorted by score.
-                        results = scraper_manager.search_games(
-                            game['title'],
-                            system_name=game.get('system_name'),
-                            system_folder=game.get('system_folder'),
-                            limit=5,
-                            # Only these two carry alternate titles (PF02#3).
-                            sources=('igdb', 'screenscraper'),
-                        )
-
-                        if not results:
-                            with self._lock:
-                                self.no_match_count += 1
-                            continue
-
-                        # Best-scored id per source, same score floor as the
-                        # alt titles below; written only where empty.
-                        found_ids = {}
-                        for r in results:
-                            src = r.get('source')
-                            if src in ('igdb', 'screenscraper') and src not in found_ids \
-                                    and r.get('score', 0) >= 100:
-                                found_ids[src] = source_game_id(r)
-                        if any(found_ids.values()):
-                            write_conn.execute(
-                                "UPDATE games SET igdb_id = COALESCE(igdb_id, ?), "
-                                "screenscraper_id = COALESCE(screenscraper_id, ?) WHERE id = ?",
-                                (found_ids.get('igdb'), found_ids.get('screenscraper'), game['id']),
-                            )
-
-                        # Take the best-scored result per source that also
-                        # carries alt titles. Skip very-low-score matches that
-                        # are likely wrong-game hits.
-                        seen_sources = set()
-                        new_alts = []
-                        for r in results:
-                            src = r.get('source') or ''
-                            if not src or src in seen_sources:
-                                continue
-                            if r.get('score', 0) < 100:
-                                # Below baseline — likely not the same game.
-                                continue
-                            alts = r.get('alternate_titles') or []
-                            if not alts:
-                                continue
-                            seen_sources.add(src)
-                            for a in alts:
-                                if not isinstance(a, dict) or not a.get('title'):
-                                    continue
-                                new_alts.append({
-                                    'title': a['title'],
-                                    'region': a.get('region'),
-                                    'source': src if src != 'thegamesdb' else 'tgdb',
-                                })
-
-                        if not new_alts:
-                            with self._lock:
-                                self.no_new_alts_count += 1
-                            continue
-
-                        merged = merge_alt_titles(existing, new_alts,
-                                                  primary_title=game['title'])
-                        added = len(merged) - len(existing)
-                        # PASS-59-105: a run can also add regions to names
-                        # already stored, so compare content, not length.
-                        if merged == existing:
-                            with self._lock:
-                                self.no_new_alts_count += 1
-                            continue
-
-                        write_conn.execute(
-                            "UPDATE games SET alternate_titles = ? WHERE id = ?",
-                            (json.dumps(merged), game['id']),
-                        )
-
-                        with self._lock:
-                            self.updated_count += 1
-                            self.alts_added += added
-
-                    except Exception as e:
-                        logger.warning(f"Alt-titles backfill: failed for game {game['id']} ({game['title']}): {e}")
-                        with self._lock:
-                            self.failed_count += 1
-
-                _commit_with_retry(write_conn)
-            finally:
-                write_conn.close()
-
+        if not results:
             with self._lock:
-                self.completed = True
-                self.running = False
-                final_status = resolve_terminal_status(self.cancelled)
-                stop_error = self.error_message
-                if stop_error:
-                    final_status = 'failed'
-                logger.info(
-                    f"Alt-titles backfill done: {self.updated_count} games updated "
-                    f"({self.alts_added} alt titles added), "
-                    f"{self.no_new_alts_count} no new, {self.no_match_count} no match, "
-                    f"{self.failed_count} failed"
-                )
-            release_singleton_fd(self)
+                self.no_match_count += 1
+            return
 
-            if persist_id:
-                persist_job_complete(persist_id, status=final_status, error=stop_error)
+        # Best-scored id per source, same score floor as the
+        # alt titles below; written only where empty.
+        found_ids = {}
+        for r in results:
+            src = r.get('source')
+            if src in ('igdb', 'screenscraper') and src not in found_ids \
+                    and r.get('score', 0) >= 100:
+                found_ids[src] = source_game_id(r)
+        if any(found_ids.values()):
+            write_conn.execute(
+                "UPDATE games SET igdb_id = COALESCE(igdb_id, ?), "
+                "screenscraper_id = COALESCE(screenscraper_id, ?) WHERE id = ?",
+                (found_ids.get('igdb'), found_ids.get('screenscraper'), game['id']),
+            )
 
-        except Exception as e:
-            logger.error(f"Alt-titles backfill error: {e}", exc_info=True)
+        # Take the best-scored result per source that also
+        # carries alt titles. Skip very-low-score matches that
+        # are likely wrong-game hits.
+        seen_sources = set()
+        new_alts = []
+        for r in results:
+            src = r.get('source') or ''
+            if not src or src in seen_sources:
+                continue
+            if r.get('score', 0) < 100:
+                # Below baseline — likely not the same game.
+                continue
+            alts = r.get('alternate_titles') or []
+            if not alts:
+                continue
+            seen_sources.add(src)
+            for a in alts:
+                if not isinstance(a, dict) or not a.get('title'):
+                    continue
+                new_alts.append({
+                    'title': a['title'],
+                    'region': a.get('region'),
+                    'source': src if src != 'thegamesdb' else 'tgdb',
+                })
+
+        if not new_alts:
             with self._lock:
-                self.completed = True
-                self.running = False
-                self.error_message = str(e)
-            release_singleton_fd(self)
-            if persist_id:
-                persist_job_complete(persist_id, status='failed', error=str(e))
+                self.no_new_alts_count += 1
+            return
+
+        merged = merge_alt_titles(existing, new_alts,
+                                  primary_title=game['title'])
+        added = len(merged) - len(existing)
+        # PASS-59-105: a run can also add regions to names
+        # already stored, so compare content, not length.
+        if merged == existing:
+            with self._lock:
+                self.no_new_alts_count += 1
+            return
+
+        write_conn.execute(
+            "UPDATE games SET alternate_titles = ? WHERE id = ?",
+            (json.dumps(merged), game['id']),
+        )
+
+        with self._lock:
+            self.updated_count += 1
+            self.alts_added += added

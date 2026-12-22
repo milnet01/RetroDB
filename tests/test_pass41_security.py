@@ -676,9 +676,8 @@ class TestPass41_6AExtendSingletonLockOtherJobs:
             )
 
     def test_each_job_module_imports_helpers(self):
-        """Each module must `from services.jobs.base import
-        acquire_job_singleton_lock, release_singleton_fd` (both helpers
-        used together in the start/cleanup pattern)."""
+        """Each module takes its lock from base, and releases it with base's
+        helper or through base's game-list loop."""
         import importlib
         from services.jobs import base as job_base
         for modname, _, _ in self.JOB_MODULES:
@@ -686,12 +685,12 @@ class TestPass41_6AExtendSingletonLockOtherJobs:
             assert hasattr(mod, 'acquire_job_singleton_lock'), (
                 f"{modname} must import acquire_job_singleton_lock"
             )
-            assert hasattr(mod, 'release_singleton_fd'), (
-                f"{modname} must import release_singleton_fd"
-            )
+            release = ('run_game_list_job' if hasattr(mod, 'run_game_list_job')
+                       else 'release_singleton_fd')
+            assert hasattr(mod, release), f"{modname} must import {release}"
             # Same binding, not a re-implementation.
             assert mod.acquire_job_singleton_lock is job_base.acquire_job_singleton_lock
-            assert mod.release_singleton_fd is job_base.release_singleton_fd
+            assert getattr(mod, release) is getattr(job_base, release)
 
     def test_each_start_acquires_lock_with_correct_name(self, monkeypatch):
         """Hook acquire_job_singleton_lock; call each job's start() with
@@ -1778,39 +1777,15 @@ class TestPass41_6BPersistOutsideLock:
     write window. Pass 41.6.B snapshots the progress payload under the
     lock, then releases the lock before the persist call."""
 
-    def test_alt_titles_backfill_persists_outside_lock(self):
-        body = read_source('services/jobs/alt_titles_backfill.py')
-        # The Pass 41.6.B marker comment is the contract.
-        assert 'Pass 41.6.B' in body, (
-            "alt_titles_backfill.py must carry the Pass 41.6.B marker"
-        )
-        # Functional pin — the snapshot pattern: a `progress_payload = {`
-        # local is built under the lock, then `persist_job_progress` is
-        # called with that local OUTSIDE the lock. Source-level grep is
-        # sufficient: these two literals must both appear.
-        assert 'progress_payload = {' in body, (
-            "Pass 41.6.B — alt_titles_backfill.py must snapshot progress "
-            "into a local under the lock"
-        )
-        assert 'persist_job_progress(persist_id, progress_payload)' in body, (
-            "Pass 41.6.B — alt_titles_backfill.py must call "
-            "persist_job_progress(persist_id, progress_payload) outside "
-            "the lock"
-        )
-
-    def test_hltb_bulk_persists_outside_lock(self):
-        body = read_source('services/jobs/hltb_bulk.py')
-        assert 'Pass 41.6.B' in body, (
-            "hltb_bulk.py must carry the Pass 41.6.B marker"
-        )
-        assert 'progress_payload = {' in body, (
-            "Pass 41.6.B — hltb_bulk.py must snapshot progress into a "
-            "local under the lock"
-        )
-        assert 'persist_job_progress(persist_id, progress_payload)' in body, (
-            "Pass 41.6.B — hltb_bulk.py must call persist_job_progress "
-            "(persist_id, progress_payload) outside the lock"
-        )
+    def test_game_list_jobs_persist_outside_lock(self):
+        body = read_source('services/jobs/base.py')
+        assert 'Pass 41.6.B' in body
+        # The snapshot is built under the lock and persisted outside it.
+        assert 'progress_payload = {' in body
+        assert 'persist_job_progress(persist_id, progress_payload)' in body
+        # Both game-list jobs run through that loop.
+        for name in ('alt_titles_backfill', 'hltb_bulk'):
+            assert 'run_game_list_job(' in read_source(f'services/jobs/{name}.py')
 
 
 # -----------------------------------------------------------------------------

@@ -851,6 +851,27 @@ class BulkScrapeJob:
         # Started or dropped while it was being saved.
         remove_queued_job(row_id)
 
+    @staticmethod
+    def _close_progress_conn(conn, optimize=False):
+        """Close a worker's long-lived connection; None is allowed."""
+        if conn is None:
+            return
+        if optimize:
+            try:
+                conn.execute("PRAGMA optimize")
+            except sqlite3.Error:
+                pass
+        try:
+            conn.close()
+        except sqlite3.Error:
+            pass
+
+    def _forget_hand_off_thread(self):
+        """Under the lock: a replaced worker on its way out drops the mark
+        that swap or demote left on it."""
+        if self._handoff_thread is threading.current_thread():
+            self._handoff_thread = None
+
     def _finish_worker(self):
         """Run the queue hand-off as a worker exits — unless swap/demote is
         replacing this worker, in which case the handler starts the promoted
@@ -881,6 +902,207 @@ class BulkScrapeJob:
                              self.system_name, self.return_url)
         self._thread = thread
         return thread
+
+    @staticmethod
+    def _fetch_game(game_id):
+        """One game's row with its system, or None when it is gone."""
+        conn = _get_conn()
+        c = conn.cursor()
+        c.execute("""
+            SELECT g.*, s.name as system_name, s.folder as system_folder
+            FROM games g
+            JOIN systems s ON g.system_id = s.id
+            WHERE g.id = ?
+        """, (game_id,))
+        game = c.fetchone()
+        conn.close()
+        return dict(game) if game else None
+
+    @staticmethod
+    def _skip_game(game_id, game_dict, title, scrape_mode, count, stamp):
+        """Skip a game this run has no reason to scrape; True when skipped."""
+        # Check 24-hour bulk scrape cooldown (skip in full_rescrape mode).
+        # All new timestamps are UTC-aware; treat pre-Pass-30 naive
+        # strings as UTC so legacy rows don't trip the aware-vs-naive
+        # TypeError on subtraction.
+        if scrape_mode not in FULL_RESCRAPE_MODES:
+            last_bulk = game_dict.get('last_bulk_scraped')
+            if last_bulk:
+                try:
+                    last_dt = datetime.fromisoformat(last_bulk)
+                    if last_dt.tzinfo is None:
+                        last_dt = last_dt.replace(tzinfo=timezone.utc)
+                    hours_ago = (datetime.now(timezone.utc) - last_dt).total_seconds() / 3600
+                    if hours_ago < 24:
+                        logger.info(f"Skipping {title} - bulk scraped {hours_ago:.1f}h ago (cooldown 24h)")
+                        count('skipped_count', game_id, 'cooldown', title)
+                        return True
+                except (ValueError, TypeError):
+                    pass  # Invalid timestamp, proceed with scrape
+
+        # Check if should skip (fill_missing mode)
+        if scrape_mode == 'fill_missing':
+            missing = missing_fields(game_dict)
+            if not missing:
+                logger.info(f"Skipping {title} - all metadata fields populated")
+                stamp(game_id)
+                count('skipped_count', game_id, 'all_filled', title)
+                return True
+            days = nothing_new_days(game_dict)
+            if days is not None and days < NOTHING_NEW_COOLDOWN_DAYS:
+                logger.info(f"Skipping {title} - its last scrape {days:.0f} days ago "
+                            f"found nothing new (cooldown {NOTHING_NEW_COOLDOWN_DAYS} days)")
+                count('skipped_count', game_id, 'nothing_new', title)
+                return True
+            logger.info(f"Fill-missing for {title} - missing: {', '.join(missing)}")
+        return False
+
+    @staticmethod
+    def _search_game(game_id, game_dict, title, match_settings):
+        """Ask the sources about one game. Returns (results, search_title,
+        searched_empty); the results carry the filename year bonus."""
+        from scraper.scraper_manager import scraper_manager, passes_match_filter
+        from services.game_utils import (
+            arcade_search_title, is_arcade_set, derive_title_from_filename, get_system_type,
+        )
+
+        system_folder = game_dict.get('system_folder', '').lower()
+
+        # Search for metadata
+        system_name = game_dict.get('system_name', 'Unknown')
+        # Search by the ROM filename, not the stored title: a wrong stored
+        # title would otherwise be re-confirmed on every re-scrape.
+        rom_path = game_dict.get('rom_path', '')
+        search_title = title
+        if is_arcade_set(system_folder):
+            # An arcade file name says nothing; its title is MAME's own.
+            search_title = arcade_search_title(title)
+        elif rom_path:
+            search_title = derive_title_from_filename(
+                rom_path, get_system_type(system_folder) == 'computer')
+        logger.info(f"Scraping: {search_title} for {system_name}")
+
+        apply_progress.timing_start(f"{search_title} (game {game_id})")
+        searched_empty = []
+        with apply_progress.timed('search'):
+            results = scraper_manager.search_games(
+                search_title, system_name, system_folder,
+                searched_empty=searched_empty,
+                # MobyGames only when no other source matched well
+                # (user, 2026-12-08, PF02#5).
+                mobygames_when=lambda found: not any(
+                    passes_match_filter(r, match_settings) for r in found))
+
+        # --- Filename-hint disambiguation ---
+        # When identical titles compete (e.g. two "Cabal" games on C64),
+        # use the year from the ROM filename to pick the correct edition.
+        if rom_path and results:
+            from services.game_utils import extract_filename_hints
+            hints = extract_filename_hints(rom_path)
+            hint_year = hints.get('year')
+            if hint_year:
+                for r in results:
+                    result_year = _extract_year_from_result(r)
+                    if result_year and result_year == hint_year:
+                        r['score'] = r.get('score', 0) + 50
+                        logger.info(f"  Year-match bonus +50: '{r.get('name', '')}' ({r.get('source', '')}) year={result_year}")
+        return results, search_title, searched_empty
+
+    @staticmethod
+    def _choose_match(sorted_results, enabled_scrapers):
+        """The first result from a switched-on source, else the first result."""
+        from services.game_metadata_service import _normalize_source
+        for result in sorted_results:
+            src = result.get('source', result.get('scraper', 'unknown'))
+            if enabled_scrapers.get(_normalize_source(src), True):
+                return result
+        return sorted_results[0]
+
+    @staticmethod
+    def _secondary_sources(sorted_results, source, searched_empty, search_title):
+        """The best result of each other source, so gap-filling reuses the
+        matched ids instead of searching again, and a note of each source
+        that found nothing, so it is not asked the same again (PF02#6)."""
+        from services.game_metadata_service import _normalize_source
+        secondary_sources = []
+        seen_sources = {_normalize_source(source)}
+        for r in sorted_results:
+            r_src = _normalize_source(r.get('source', ''))
+            if r_src not in seen_sources:
+                seen_sources.add(r_src)
+                # 'name' lets _pick_best_secondary match titles;
+                # 'title_score' lets poor matches be filtered out.
+                secondary_sources.append({
+                    'source': r_src,
+                    'id': r.get('id'),
+                    'name': r.get('name', ''),
+                    'title_score': r.get('title_score', 0),
+                })
+        secondary_sources += [{'source': src, 'id': None, 'searched_empty': search_title}
+                              for src in searched_empty]
+        return secondary_sources
+
+    def _scrape_game(self, game_id, game_dict, title, scrape_mode, enabled_scrapers,
+                     match_settings, count, stamp, no_match):
+        """Search for one game, pick the best match and apply it, counting
+        the outcome."""
+        from scraper.scraper_manager import passes_match_filter
+        from services.game_metadata_service import apply_hybrid_metadata_to_game
+
+        system_folder = game_dict.get('system_folder', '').lower()
+        results, search_title, searched_empty = self._search_game(
+            game_id, game_dict, title, match_settings)
+
+        if results:
+            # Sort by score only — priority boost is already baked in
+            sorted_results = sorted(results, key=lambda r: -r.get('score', 0))
+
+            # Filter out results that don't pass the configured match filter
+            sorted_results = [r for r in sorted_results if passes_match_filter(r, match_settings)]
+
+            if not sorted_results:
+                logger.warning(f"No results passed match filter ({match_settings['mode']} mode) for {title}")
+                no_match(game_id, title, 'no_match')
+                return
+
+            best_match = self._choose_match(sorted_results, enabled_scrapers)
+
+            source = best_match.get('source', best_match.get('scraper', 'tgdb'))
+            source_id = best_match.get('id')
+
+            logger.info(f"Selected {source} match: {best_match.get('name', 'Unknown')} (ID: {source_id})")
+
+            secondary_sources = self._secondary_sources(
+                sorted_results, source, searched_empty, search_title)
+
+            # Apply hybrid metadata via the shared orchestrator.
+            result = apply_hybrid_metadata_to_game(
+                db_game_id=game_id,
+                primary_source=source,
+                primary_id=source_id,
+                system_folder=system_folder,
+                fill_gaps=True,
+                force_overwrite=(scrape_mode in FULL_RESCRAPE_MODES),
+                keep_media=(scrape_mode == 'full_rescrape_keep_media'),
+                primary_data=best_match,
+                automatic_pick=True,
+                secondary_sources=secondary_sources,
+            )
+
+            if result.get('success') and not result.get('no_source'):
+                filled = len(result.get('filled_fields', []))
+                sources_used = ', '.join(result.get('sources_used', []))
+                logger.info(f"Updated {title} with {filled} fields from {sources_used}")
+                stamp(game_id)
+                count('success_count', game_id)
+            else:
+                logger.info(f"No updates for {title}")
+                stamp(game_id)
+                count('skipped_count', game_id,
+                       'no_source' if result.get('no_source') else 'no_updates', title)
+        else:
+            logger.info(f"No results for {title}")
+            no_match(game_id, title, 'no_results')
 
     def _run_scrape(self):
         """Background thread that runs the actual scraping"""
@@ -924,13 +1146,6 @@ class BulkScrapeJob:
             _count(field, game_id, 'source_limit' if field == 'skipped_count' else reason, title)
 
         logger.info(f"Starting bulk scrape job {_job_id} with {len(_game_ids)} games")
-
-        SOURCE_NAME_MAP = {
-            'thegamesdb': 'tgdb',
-            'screenscraper': 'screenscraper',
-            'esde': 'esde',
-            'igdb': 'igdb'
-        }
 
         # Persist job start for crash recovery
         persist_id = persist_job_start('bulk_scrape', {
@@ -981,9 +1196,7 @@ class BulkScrapeJob:
             # thread with `running` still True, the job_queue row 'running'
             # and the singleton lock held (A03#10). Match settings are read
             # once, before the loop.
-            from scraper.scraper_manager import scraper_manager, load_scraper_settings, get_match_settings, passes_match_filter
-            from services.game_metadata_service import apply_hybrid_metadata_to_game
-            from services.game_utils import arcade_search_title, is_arcade_set, derive_title_from_filename, get_system_type
+            from scraper.scraper_manager import load_scraper_settings, get_match_settings
             match_settings = get_match_settings()
 
             for i, game_id in enumerate(_game_ids):
@@ -1042,25 +1255,7 @@ class BulkScrapeJob:
                 # Fetch game info (use pre-fetched data, fall back to individual query)
                 title = None  # an error before the lookup lists the game by id
                 try:
-                    game_dict = _prefetched_games.get(game_id)
-
-                    if game_dict is None:
-                        conn = _get_conn()
-                        c = conn.cursor()
-                        c.execute("""
-                            SELECT g.*, s.name as system_name, s.folder as system_folder
-                            FROM games g
-                            JOIN systems s ON g.system_id = s.id
-                            WHERE g.id = ?
-                        """, (game_id,))
-                        game = c.fetchone()
-                        conn.close()
-                        if not game:
-                            logger.warning(f"Game {game_id} not found, skipping")
-                            _count('skipped_count', game_id, 'not_found')
-                            continue
-                        game_dict = dict(game)
-
+                    game_dict = _prefetched_games.get(game_id) or self._fetch_game(game_id)
                     if not game_dict:
                         logger.warning(f"Game {game_id} not found, skipping")
                         _count('skipped_count', game_id, 'not_found')
@@ -1071,160 +1266,12 @@ class BulkScrapeJob:
                         if not _replaced():
                             self.current_game_title = title
 
-                    # Check 24-hour bulk scrape cooldown (skip in full_rescrape mode).
-                    # All new timestamps are UTC-aware; treat pre-Pass-30 naive
-                    # strings as UTC so legacy rows don't trip the aware-vs-naive
-                    # TypeError on subtraction.
-                    if _scrape_mode not in FULL_RESCRAPE_MODES:
-                        last_bulk = game_dict.get('last_bulk_scraped')
-                        if last_bulk:
-                            try:
-                                last_dt = datetime.fromisoformat(last_bulk)
-                                if last_dt.tzinfo is None:
-                                    last_dt = last_dt.replace(tzinfo=timezone.utc)
-                                hours_ago = (datetime.now(timezone.utc) - last_dt).total_seconds() / 3600
-                                if hours_ago < 24:
-                                    logger.info(f"Skipping {title} - bulk scraped {hours_ago:.1f}h ago (cooldown 24h)")
-                                    _count('skipped_count', game_id, 'cooldown', title)
-                                    continue
-                            except (ValueError, TypeError):
-                                pass  # Invalid timestamp, proceed with scrape
-
-                    # Check if should skip (fill_missing mode)
-                    if _scrape_mode == 'fill_missing':
-                        missing = missing_fields(game_dict)
-                        if not missing:
-                            logger.info(f"Skipping {title} - all metadata fields populated")
-                            _stamp(game_id)
-                            _count('skipped_count', game_id, 'all_filled', title)
-                            continue
-                        days = nothing_new_days(game_dict)
-                        if days is not None and days < NOTHING_NEW_COOLDOWN_DAYS:
-                            logger.info(f"Skipping {title} - its last scrape {days:.0f} days ago "
-                                        f"found nothing new (cooldown {NOTHING_NEW_COOLDOWN_DAYS} days)")
-                            _count('skipped_count', game_id, 'nothing_new', title)
-                            continue
-                        logger.info(f"Fill-missing for {title} - missing: {', '.join(missing)}")
-
-                    system_folder = game_dict.get('system_folder', '').lower()
-
-                    # Search for metadata
-                    system_name = game_dict.get('system_name', 'Unknown')
-                    # Search by the ROM filename, not the stored title: a wrong stored
-                    # title would otherwise be re-confirmed on every re-scrape.
-                    rom_path = game_dict.get('rom_path', '')
-                    search_title = title
-                    if is_arcade_set(system_folder):
-                        # An arcade file name says nothing; its title is MAME's own.
-                        search_title = arcade_search_title(title)
-                    elif rom_path:
-                        search_title = derive_title_from_filename(
-                            rom_path, get_system_type(system_folder) == 'computer')
-                    logger.info(f"Scraping: {search_title} for {system_name}")
-
-                    apply_progress.timing_start(f"{search_title} (game {game_id})")
-                    searched_empty = []
-                    with apply_progress.timed('search'):
-                        results = scraper_manager.search_games(
-                            search_title, system_name, system_folder,
-                            searched_empty=searched_empty,
-                            # MobyGames only when no other source matched well
-                            # (user, 2026-12-08, PF02#5).
-                            mobygames_when=lambda found: not any(
-                                passes_match_filter(r, match_settings) for r in found))
-
-                    # --- Filename-hint disambiguation ---
-                    # When identical titles compete (e.g. two "Cabal" games on C64),
-                    # use the year from the ROM filename to pick the correct edition.
-                    if rom_path and results:
-                        from services.game_utils import extract_filename_hints
-                        hints = extract_filename_hints(rom_path)
-                        hint_year = hints.get('year')
-                        if hint_year:
-                            for r in results:
-                                result_year = _extract_year_from_result(r)
-                                if result_year and result_year == hint_year:
-                                    r['score'] = r.get('score', 0) + 50
-                                    logger.info(f"  Year-match bonus +50: '{r.get('name', '')}' ({r.get('source', '')}) year={result_year}")
-
-                    if results:
-                        # Sort by score only — priority boost is already baked in
-                        sorted_results = sorted(results, key=lambda r: -r.get('score', 0))
-
-                        # Filter out results that don't pass the configured match filter
-                        sorted_results = [r for r in sorted_results if passes_match_filter(r, match_settings)]
-
-                        if not sorted_results:
-                            logger.warning(f"No results passed match filter ({match_settings['mode']} mode) for {title}")
-                            _no_match(game_id, title, 'no_match')
-                            continue
-
-                        # Find best match from enabled scraper
-                        best_match = None
-                        for result in sorted_results:
-                            src = result.get('source', result.get('scraper', 'unknown'))
-                            normalized = SOURCE_NAME_MAP.get(src, src)
-                            if enabled_scrapers.get(normalized, True):
-                                best_match = result
-                                break
-
-                        if not best_match:
-                            best_match = sorted_results[0]
-
-                        source = best_match.get('source', best_match.get('scraper', 'tgdb'))
-                        source_id = best_match.get('id')
-
-                        logger.info(f"Selected {source} match: {best_match.get('name', 'Unknown')} (ID: {source_id})")
-
-                        # Build secondary_sources from other top results (best per scraper)
-                        # so gap-filling can reuse already-matched IDs instead of re-searching.
-                        # Include 'name' so _pick_best_secondary can do title matching,
-                        # and 'title_score' so poor matches can be filtered out.
-                        secondary_sources = []
-                        seen_sources = {SOURCE_NAME_MAP.get(source, source)}
-                        for r in sorted_results:
-                            r_src = SOURCE_NAME_MAP.get(r.get('source', ''), r.get('source', ''))
-                            if r_src not in seen_sources:
-                                seen_sources.add(r_src)
-                                secondary_sources.append({
-                                    'source': r_src,
-                                    'id': r.get('id'),
-                                    'name': r.get('name', ''),
-                                    'title_score': r.get('title_score', 0),
-                                })
-                        # Each source that found nothing for this title, so the
-                        # gap-fill does not ask it the same again (PF02#6).
-                        secondary_sources += [{'source': src, 'id': None, 'searched_empty': search_title}
-                                              for src in searched_empty]
-
-                        # Apply hybrid metadata via the shared orchestrator.
-                        result = apply_hybrid_metadata_to_game(
-                            db_game_id=game_id,
-                            primary_source=source,
-                            primary_id=source_id,
-                            system_folder=system_folder,
-                            fill_gaps=True,
-                            force_overwrite=(_scrape_mode in FULL_RESCRAPE_MODES),
-                            keep_media=(_scrape_mode == 'full_rescrape_keep_media'),
-                            primary_data=best_match,
-                            automatic_pick=True,
-                            secondary_sources=secondary_sources,
-                        )
-
-                        if result.get('success') and not result.get('no_source'):
-                            filled = len(result.get('filled_fields', []))
-                            sources_used = ', '.join(result.get('sources_used', []))
-                            logger.info(f"Updated {title} with {filled} fields from {sources_used}")
-                            _stamp(game_id)
-                            _count('success_count', game_id)
-                        else:
-                            logger.info(f"No updates for {title}")
-                            _stamp(game_id)
-                            _count('skipped_count', game_id,
-                                   'no_source' if result.get('no_source') else 'no_updates', title)
-                    else:
-                        logger.info(f"No results for {title}")
-                        _no_match(game_id, title, 'no_results')
+                    if self._skip_game(game_id, game_dict, title, _scrape_mode,
+                                       _count, _stamp):
+                        continue
+                    self._scrape_game(game_id, game_dict, title, _scrape_mode,
+                                      enabled_scrapers, match_settings,
+                                      _count, _stamp, _no_match)
 
                 except Exception as e:
                     logger.error(f"Error scraping game {game_id}: {e}")
@@ -1249,28 +1296,15 @@ class BulkScrapeJob:
             if replaced:
                 # The job running now is another's: leave its state, the
                 # queue and the hand-off alone (PASS-59-243).
-                if _progress_conn is not None:
-                    try:
-                        _progress_conn.close()
-                    except sqlite3.Error:
-                        pass
+                self._close_progress_conn(_progress_conn)
                 persist_job_complete(persist_id, status='cancelled')
                 with self._lock:
-                    if self._handoff_thread is threading.current_thread():
-                        self._handoff_thread = None
+                    self._forget_hand_off_thread()
                 logger.info(f"Replaced bulk scrape worker for {_job_id} stopped")
                 return
 
-            if _progress_conn is not None:
-                try:
-                    _progress_conn.execute("PRAGMA optimize")
-                except sqlite3.Error:
-                    pass
-                try:
-                    _progress_conn.close()
-                except sqlite3.Error:
-                    pass
-                _progress_conn = None
+            self._close_progress_conn(_progress_conn, optimize=True)
+            _progress_conn = None
 
             persist_job_complete(persist_id, status=_final_status)
 
@@ -1292,20 +1326,15 @@ class BulkScrapeJob:
         except Exception as e:
             logger.error(f"Bulk scrape error: {e}")
             _prefetched_games.clear()
-            if _progress_conn is not None:
-                try:
-                    _progress_conn.close()
-                except sqlite3.Error:
-                    pass
-                _progress_conn = None
+            self._close_progress_conn(_progress_conn)
+            _progress_conn = None
             persist_job_complete(persist_id, status='failed', error=str(e))
             from services.log_redactor import redact
             with self._lock:   # one hold, as on the normal end
                 replaced = _replaced()
                 if replaced:
                     # Another job's state; leave it (PASS-59-243).
-                    if self._handoff_thread is threading.current_thread():
-                        self._handoff_thread = None
+                    self._forget_hand_off_thread()
                 else:
                     self.completed = True
                     self.running = False

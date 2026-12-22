@@ -411,6 +411,10 @@ detail-line table.
 
 ## 11. Authoring a new job
 
+A job that handles a list of games one at a time, as `hltb_bulk` and
+`alt_titles_backfill` do, runs through
+[`base.run_game_list_job`](../../services/jobs/base.py) instead of its own loop.
+
 Skeleton — assumes the new job is called `WidgetFooJob` with singleton name
 `widget_foo` (lock file `database/job_locks/widget_foo.lock`):
 

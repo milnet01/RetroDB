@@ -59,7 +59,7 @@ def test_bulk_outcomes_name_the_new_skip_reasons():
     from services.jobs import bulk_scrape
     assert {'nothing_new', 'no_source'} <= set(bulk_scrape.OUTCOME_REASONS)
     src = inspect.getsource(bulk_scrape)
-    assert "_count('skipped_count', game_id, 'nothing_new', title)" in src
+    assert "count('skipped_count', game_id, 'nothing_new', title)" in src
     assert "'no_source' if result.get('no_source') else 'no_updates'" in src
 
 
