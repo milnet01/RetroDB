@@ -32,10 +32,10 @@ FACTS = ('discontinued', 'units_sold', 'launch_price', 'rival')
 _FILL_FACTS = ',\n'.join(
     f"{k} = CASE WHEN facts_manual = 1 THEN {k} ELSE COALESCE({k}, excluded.{k}) END"
     for k in FACTS)
+_COLUMNS = ('system_id', 'history', 'summary', 'top_games', 'generated_by', *FACTS)
 _UPSERT = f"""
-    INSERT INTO system_museum (system_id, history, summary, top_games,
-                               generated_by, {', '.join(FACTS)})
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO system_museum ({', '.join(_COLUMNS)})
+    VALUES ({', '.join('?' * len(_COLUMNS))})
     ON CONFLICT(system_id) DO UPDATE SET
         history = COALESCE(NULLIF(history, ''), excluded.history),
         summary = COALESCE(NULLIF(summary, ''), excluded.summary),

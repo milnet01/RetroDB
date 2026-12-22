@@ -37,16 +37,16 @@ class TestMuseumSSRFGuard:
         `services.ssrf.validate_outbound_url`. Pinning the exact prefix
         means a refactor that drops or reshapes the message will fail
         loudly instead of silently degrading the assertion."""
-        from routes.museum import _is_public_https_url
-        safe_url, pinned_ip, err = _is_public_https_url(url)
+        from routes.museum import _validate_and_pin_image_url
+        safe_url, pinned_ip, err = _validate_and_pin_image_url(url)
         assert safe_url is None
         assert pinned_ip is None
         assert err.startswith('disallowed IP range:'), \
             f"[{label}] expected 'disallowed IP range:' prefix, got: {err!r}"
 
     def test_non_http_scheme_rejected(self):
-        from routes.museum import _is_public_https_url
-        safe_url, pinned_ip, err = _is_public_https_url('file:///etc/passwd')
+        from routes.museum import _validate_and_pin_image_url
+        safe_url, pinned_ip, err = _validate_and_pin_image_url('file:///etc/passwd')
         assert safe_url is None
         assert pinned_ip is None
         assert 'scheme' in err.lower()

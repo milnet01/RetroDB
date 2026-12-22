@@ -25,10 +25,9 @@ from services import hardware_models, museum_views
 logger = logging.getLogger(__name__)
 
 
-def _is_public_https_url(url, max_redirects=3):
-    """Pass 25.3 / 32.6 / 45.2 — SSRF guard. Thin wrapper over
-    services.ssrf.validate_and_pin_url so this module's existing call sites
-    keep working.
+def _validate_and_pin_image_url(url, max_redirects=3):
+    """SSRF guard: services.ssrf.validate_and_pin_url with this module's
+    `requests` and timeout. Returns (safe_url, pinned_ip, err): check err.
     """
     from services.ssrf import validate_and_pin_url
     return validate_and_pin_url(requests, url, max_redirects=max_redirects, timeout=5)
@@ -918,9 +917,8 @@ def remove_controller_bg(controller_id):
 
 def _get_removebg_key():
     """Get remove.bg API key from scraper settings."""
-    # Pass 57.5 — via the manager helper, not a fresh open(). The helper passes
-    # the whole `api_keys` block through untouched, so `removebg_api_key` (which
-    # is hand-added — it is not in the /api/scraper-api-keys allowlist) survives.
+    # `removebg_api_key` is added to scraper_settings.json by hand: the Settings
+    # save does not take it, and merges into `api_keys` so it is kept.
     from scraper.scraper_manager import load_scraper_settings
     try:
         return load_scraper_settings().get('api_keys', {}).get('removebg_api_key', '')
@@ -1108,7 +1106,7 @@ def _build_controller_search_queries(controller_name, manufacturer, system_name)
 
 
 def _download_image_bytes(safe_url, pinned_ip, max_bytes):
-    """The body of an image URL already vetted by _is_public_https_url, or None.
+    """The body of an image URL already vetted by _validate_and_pin_image_url, or None.
 
     Pass 32.7: the resolved IP is pinned for the duration of the GET so a
     hostile DNS server can't flip the record between validation and fetch
@@ -1157,7 +1155,7 @@ def _download_first_usable_image(image_urls, controller_name):
 
     max_bytes = getattr(config, 'MAX_MEDIA_DOWNLOAD_BYTES', 50 * 1024 * 1024)
     for image_url in image_urls:
-        safe_url, pinned_ip, err = _is_public_https_url(image_url)
+        safe_url, pinned_ip, err = _validate_and_pin_image_url(image_url)
         if err:
             logger.warning(f"Museum: rejected SSRF candidate {image_url}: {err}")
             continue

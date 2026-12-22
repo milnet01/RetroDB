@@ -131,7 +131,8 @@ TONES = 8   # museum-views.css has a .museum-tone-N colour for each
 
 def add_maker_tones(entries):
     """Give each maker a colour number, the same on every view and page:
-    makers in name order, the colours repeating after TONES."""
+    makers in name order, the colours repeating after TONES. Systems with no
+    maker get the last colour, which every TONES-th maker has too."""
     makers = sorted({e['manufacturer'] for e in entries if e.get('manufacturer')})
     tone = {m: i % TONES for i, m in enumerate(makers)}
     for e in entries:

@@ -48,7 +48,7 @@ def _setup(monkeypatch, replies, urls=None, cut=b'CUT'):
         return urls if query == 'q2' else []
 
     monkeypatch.setattr(museum, '_bing_image_search', search)
-    monkeypatch.setattr(museum, '_is_public_https_url',
+    monkeypatch.setattr(museum, '_validate_and_pin_image_url',
                         lambda u: (None, None, 'private') if 'private' in u else (u, '93.184.216.34', None))
     monkeypatch.setattr(museum.requests, 'get', lambda url, **kw: replies[url])
     monkeypatch.setattr(museum, '_remove_background', lambda data, key=None: cut)
