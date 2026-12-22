@@ -308,7 +308,7 @@ class TestActionAllowlist:
         written = set(TestDelegatedActionsResolve._ACTION.findall(text))
         assert written <= names, sorted(written - names)
         # Set from a script, not written as an attribute.
-        assert 'executeBatchRename' in names
+        assert 'moveScraper' in names
         assert 'API.post' not in names and 'location.assign' not in names
 
     def test_main_js_checks_the_list_before_looking_up(self):

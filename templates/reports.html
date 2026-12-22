@@ -4,6 +4,20 @@
 {% set needs_games_bundle = true %}
 {% set _can_rename = current_user is not none and current_user.role in ('admin', 'editor') %}
 
+{# The naming issues routes/reports.py sends, in filter order: key, filter
+   label, table badge, and the colour of the issue's own stat box. An issue
+   with no box is counted under "Other Issues". Each key also has an
+   .issue-badge colour below. #}
+{% set issue_types = [
+    ('missing-region', _('Missing Region'), 'No Region', 'warning'),
+    ('missing-year', _('Missing Year'), 'No Year', 'warning'),
+    ('missing-publisher', _('Missing Publisher'), 'No Publisher', 'warning'),
+    ('invalid-chars', _('Invalid Characters'), 'Bad Chars', 'error'),
+    ('underscore', _('Contains Underscores'), 'Underscore', ''),
+    ('bracket', _('Wrong Brackets'), 'Brackets', ''),
+    ('moved-article', _('Moved Article'), 'Article', '')
+] %}
+
 {% block title %}ROM Reports - RetroDB{% endblock %}
 
 {% block styles %}
@@ -313,22 +327,12 @@
 <!-- Non-Standard Names Panel -->
 <div class="report-panel active" id="panel-naming">
     <div class="stats-summary">
-        <div class="stat-box warning">
-            <div class="stat-value" id="stat-missing-region">-</div>
-            <div class="stat-label">{{ _('Missing Region') }}</div>
+        {% for key, label, badge, box in issue_types if box %}
+        <div class="stat-box {{ box }}">
+            <div class="stat-value" id="stat-{{ key }}">-</div>
+            <div class="stat-label">{{ label }}</div>
         </div>
-        <div class="stat-box warning">
-            <div class="stat-value" id="stat-missing-year">-</div>
-            <div class="stat-label">{{ _('Missing Year') }}</div>
-        </div>
-        <div class="stat-box warning">
-            <div class="stat-value" id="stat-missing-publisher">-</div>
-            <div class="stat-label">{{ _('Missing Publisher') }}</div>
-        </div>
-        <div class="stat-box error">
-            <div class="stat-value" id="stat-invalid-chars">-</div>
-            <div class="stat-label">{{ _('Invalid Characters') }}</div>
-        </div>
+        {% endfor %}
         <div class="stat-box">
             <div class="stat-value" id="stat-other-issues">-</div>
             <div class="stat-label">{{ _('Other Issues') }}</div>
@@ -346,13 +350,9 @@
             <label for="filter-issue">{{ _('Issue Type:') }}</label>
             <select id="filter-issue" data-on-change="applyFilters">
                 <option value="">{{ _('All Issues') }}</option>
-                <option value="missing-region">{{ _('Missing Region') }}</option>
-                <option value="missing-year">{{ _('Missing Year') }}</option>
-                <option value="missing-publisher">{{ _('Missing Publisher') }}</option>
-                <option value="invalid-chars">{{ _('Invalid Characters') }}</option>
-                <option value="underscore">{{ _('Contains Underscores') }}</option>
-                <option value="bracket">{{ _('Wrong Brackets') }}</option>
-                <option value="moved-article">{{ _('Moved Article') }}</option>
+                {% for key, label, badge, box in issue_types %}
+                <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
             </select>
         </div>
         <div class="filter-group">
@@ -375,8 +375,8 @@
                     <th class="sortable" style="width: 100px;" data-sort="system" data-tab="naming" aria-sort="none">
                         <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["naming", "system", "$event"]'>{{ _('System') }} <span class="sort-indicator" aria-hidden="true"></span></button>
                     </th>
-                    <th class="sortable active" data-sort="filename" data-tab="naming" aria-sort="ascending">
-                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["naming", "filename", "$event"]'>{{ _('Current Filename') }} <span class="sort-indicator" aria-hidden="true">▲</span></button>
+                    <th class="sortable" data-sort="filename" data-tab="naming" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["naming", "filename", "$event"]'>{{ _('Current Filename') }} <span class="sort-indicator" aria-hidden="true"></span></button>
                     </th>
                     <th style="width: 150px;">{{ _('Issues') }}</th>
                     <th class="sortable" data-sort="suggested" data-tab="naming" aria-sort="none">
@@ -452,8 +452,8 @@
                     <th class="sortable" style="width: 100px;" data-sort="system" data-tab="mismatch" aria-sort="none">
                         <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["mismatch", "system", "$event"]'>{{ _('System') }} <span class="sort-indicator" aria-hidden="true"></span></button>
                     </th>
-                    <th class="sortable active" data-sort="filename" data-tab="mismatch" aria-sort="ascending">
-                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["mismatch", "filename", "$event"]'>{{ _('Current Filename') }} <span class="sort-indicator" aria-hidden="true">▲</span></button>
+                    <th class="sortable" data-sort="filename" data-tab="mismatch" aria-sort="none">
+                        <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["mismatch", "filename", "$event"]'>{{ _('Current Filename') }} <span class="sort-indicator" aria-hidden="true"></span></button>
                     </th>
                     <th class="sortable" data-sort="scraped_title" data-tab="mismatch" aria-sort="none">
                         <button type="button" class="sort-btn" data-on-click="sortColumn" data-args='["mismatch", "scraped_title", "$event"]'>{{ _('Scraped Title') }} <span class="sort-indicator" aria-hidden="true"></span></button>
@@ -561,16 +561,25 @@ let allSystems = [];
 
 // Sort state per tab — array of {column, direction} for multi-column sort
 // First entry = primary sort, second = secondary (Ctrl+Click)
-let sortState = {
-    naming:   [{ column: 'filename', direction: 'asc' }],
-    mismatch: [{ column: 'filename', direction: 'asc' }]
-};
+// The sort both tables start with, and go back to on Clear.
+function defaultSort() {
+    return [{ column: 'filename', direction: 'asc' }];
+}
+let sortState = { naming: defaultSort(), mismatch: defaultSort() };
 
 const STORAGE_KEY = 'retrodb_rom_reports';
 const FILTERS_KEY = 'retrodb_reports_filters';
 // Rename endpoints are editor-only; viewers get no rename controls.
 const CAN_RENAME = {{ _can_rename|tojson }};
 const CACHE_VERSION = 3;  // Bump when data shape changes (3: mismatch_types array)
+const ISSUE_TYPES = {{ issue_types|tojson }};  // [key, label, badge, box]
+const ISSUE_BADGES = Object.fromEntries(ISSUE_TYPES.map(([key, , badge]) => [key, badge]));
+const STAT_ISSUES = ISSUE_TYPES.filter(([, , , box]) => box).map(([key]) => key);
+// The empty rows as the server rendered them, for Clear to put back.
+const EMPTY_ROWS = {
+    'naming-results': document.getElementById('naming-results').innerHTML,
+    'mismatch-results': document.getElementById('mismatch-results').innerHTML
+};
 
 // Save current filter values to localStorage
 function saveFilterState() {
@@ -660,48 +669,24 @@ function clearScanResults() {
         console.warn('Failed to clear localStorage:', e);
     }
     // Reset sort state
-    sortState.naming = [{ column: 'filename', direction: 'asc' }];
-    sortState.mismatch = [{ column: 'filename', direction: 'asc' }];
+    sortState.naming = defaultSort();
+    sortState.mismatch = defaultSort();
     updateSortIndicators('naming');
     updateSortIndicators('mismatch');
     // Reset UI
     document.getElementById('count-naming').textContent = '-';
     document.getElementById('count-mismatch').textContent = '-';
-    document.getElementById('stat-missing-region').textContent = '-';
-    document.getElementById('stat-missing-year').textContent = '-';
-    document.getElementById('stat-missing-publisher').textContent = '-';
-    document.getElementById('stat-invalid-chars').textContent = '-';
+    STAT_ISSUES.forEach(key => { document.getElementById('stat-' + key).textContent = '-'; });
     document.getElementById('stat-other-issues').textContent = '-';
     document.getElementById('stat-title-mismatch').textContent = '-';
     document.getElementById('stat-region-mismatch').textContent = '-';
     document.getElementById('stat-year-mismatch').textContent = '-';
-    document.getElementById('naming-results').innerHTML = `
-        <tr>
-            <td colspan="5">
-                <div class="empty-state">
-                    <div class="icon">🔍</div>
-                    <p>Click "Scan All ROMs" to analyze your ROM collection.</p>
-                </div>
-            </td>
-        </tr>
-    `;
-    document.getElementById('mismatch-results').innerHTML = `
-        <tr>
-            <td colspan="7">
-                <div class="empty-state">
-                    <div class="icon">🔍</div>
-                    <p>Click "Scan All ROMs" to check for name mismatches.</p>
-                </div>
-            </td>
-        </tr>
-    `;
-    // Reset system filter dropdowns
-    const selects = ['filter-system', 'filter-mismatch-system'];
-    selects.forEach(id => {
-        const select = document.getElementById(id);
-        if (select) {
-            select.innerHTML = '<option value="">All Systems</option>';
-        }
+    Object.entries(EMPTY_ROWS).forEach(([id, rows]) => {
+        document.getElementById(id).innerHTML = rows;
+    });
+    // Keep only each system filter's first option, "All Systems"
+    ['filter-system', 'filter-mismatch-system'].forEach(id => {
+        document.getElementById(id).options.length = 1;
     });
     updateLastScanIndicator(null);
     showModal('✅ ' + {{ _('Cleared')|tojson }}, {{ _('Scan results have been cleared.')|tojson }});
@@ -822,7 +807,7 @@ function populateSystemFilters() {
     selects.forEach(id => {
         const select = document.getElementById(id);
         const current = select.value;
-        select.innerHTML = '<option value="">All Systems</option>';
+        select.options.length = 1;  // keep "All Systems"
         allSystems.sort().forEach(sys => {
             select.add(new Option(sys, sys));
         });
@@ -832,26 +817,18 @@ function populateSystemFilters() {
 
 // Update naming results
 function updateNamingResults() {
-    const stats = {
-        'missing-region': 0,
-        'missing-year': 0,
-        'missing-publisher': 0,
-        'invalid-chars': 0,
-        'other': 0
-    };
+    const stats = Object.fromEntries(STAT_ISSUES.map(key => [key, 0]));
+    let other = 0;
     
     namingIssues.forEach(issue => {
         (issue.issues || []).forEach(i => {
             if (stats[i] !== undefined) stats[i]++;
-            else stats['other']++;
+            else other++;
         });
     });
     
-    document.getElementById('stat-missing-region').textContent = stats['missing-region'];
-    document.getElementById('stat-missing-year').textContent = stats['missing-year'];
-    document.getElementById('stat-missing-publisher').textContent = stats['missing-publisher'];
-    document.getElementById('stat-invalid-chars').textContent = stats['invalid-chars'];
-    document.getElementById('stat-other-issues').textContent = stats['other'];
+    STAT_ISSUES.forEach(key => { document.getElementById('stat-' + key).textContent = stats[key]; });
+    document.getElementById('stat-other-issues').textContent = other;
     
     applyFilters();
 }
@@ -893,7 +870,7 @@ function getSortValue(item, column) {
 
 // Sort items using the multi-column sort state for a tab
 function reportSortItems(items, tab) {
-    const sorts = sortState[tab] || [{ column: 'filename', direction: 'asc' }];
+    const sorts = sortState[tab];
     return [...items].sort((a, b) => {
         for (const { column, direction } of sorts) {
             const valA = getSortValue(a, column);
@@ -1034,16 +1011,7 @@ function renderNamingTable(items) {
 
 // Format issue type for display
 function formatIssue(issue) {
-    const labels = {
-        'missing-region': 'No Region',
-        'missing-year': 'No Year',
-        'missing-publisher': 'No Publisher',
-        'invalid-chars': 'Bad Chars',
-        'underscore': 'Underscore',
-        'bracket': 'Brackets',
-        'moved-article': 'Article'
-    };
-    return labels[issue] || issue;
+    return ISSUE_BADGES[issue] || issue;
 }
 
 // Update mismatch results
@@ -1056,9 +1024,7 @@ function updateMismatchResults() {
 
     (mismatchIssues || []).forEach(item => {
         if (!item) return;
-        // Support both old cached 'mismatch_type' (string) and new 'mismatch_types' (array)
-        const types = item.mismatch_types || (item.mismatch_type ? [item.mismatch_type] : []);
-        types.forEach(t => {
+        (item.mismatch_types || []).forEach(t => {
             if (t === 'title') stats.title++;
             else if (t === 'region') stats.region++;
             else if (t === 'year') stats.year++;
@@ -1082,8 +1048,7 @@ function applyMismatchFilters() {
         if (!item) return false;
         if (system && item.system !== system) return false;
         if (mismatchType) {
-            const types = item.mismatch_types || (item.mismatch_type ? [item.mismatch_type] : []);
-            if (!types.includes(mismatchType)) return false;
+            if (!(item.mismatch_types || []).includes(mismatchType)) return false;
         }
         if (search && !(item.filename || '').toLowerCase().includes(search) && !(item.scraped_title || '').toLowerCase().includes(search)) return false;
         return true;
@@ -1134,7 +1099,7 @@ function renderMismatchTable(items) {
             <td title="${escapeHtml(item.scraped_title)}">${escapeHtml(item.scraped_title)}</td>
             <td>${escapeHtml(item.region || '')}</td>
             <td>${escapeHtml(year)}</td>
-            <td>${(item.mismatch_types || (item.mismatch_type ? [item.mismatch_type] : [])).map(t => `<span class="issue-badge name-mismatch">${escapeHtml(t)}</span>`).join(' ')}</td>
+            <td>${(item.mismatch_types || []).map(t => `<span class="issue-badge name-mismatch">${escapeHtml(t)}</span>`).join(' ')}</td>
             <td class="action-cell">
                 <button type="button" class="action-btn" data-on-click="viewGame" data-args="${actionArgs(item.game_id)}" title="${escapeHtml(VIEW_LABEL)}" aria-label="${escapeHtml(VIEW_LABEL)}">👁️</button>
                 ${CAN_RENAME ? `<button type="button" class="action-btn rename" data-game-id="${item.game_id}" title="${escapeHtml(RENAME_LABEL)}" aria-label="${escapeHtml(RENAME_LABEL)}">✏️</button>` : ''}
@@ -1286,26 +1251,81 @@ function getFilteredItemsWithSuggestions() {
     });
 }
 
-// Start batch rename - show confirmation modal
+// Get currently filtered mismatch items with suggestions
+function getFilteredMismatchItemsWithSuggestions() {
+    const system = document.getElementById('filter-mismatch-system').value;
+    const mismatchType = document.getElementById('filter-mismatch-type').value;
+    const search = document.getElementById('filter-mismatch-search').value.toLowerCase();
+
+    return (mismatchIssues || []).filter(item => {
+        if (!item || !item.suggested_name) return false;
+        if (system && item.system !== system) return false;
+        if (mismatchType) {
+            if (!(item.mismatch_types || []).includes(mismatchType)) return false;
+        }
+        if (search && !(item.filename || '').toLowerCase().includes(search)
+                    && !(item.scraped_title || '').toLowerCase().includes(search)) return false;
+        return true;
+    });
+}
+
+// One dialog and one runner serve both tabs; this is what differs between them.
+const BATCH_KINDS = {
+    naming: {
+        title: '✏️ Batch Rename',
+        systemFilter: 'filter-system',
+        typeFilter: 'filter-issue',
+        candidates: getFilteredItemsWithSuggestions,
+        url: '/api/reports/rename-rom',
+        requestBody: item => ({ game_id: item.game_id, old_name: item.filename, new_name: item.suggested }),
+        rows: () => namingIssues,
+        countId: 'count-naming',
+        refresh: applyFilters
+    },
+    mismatch: {
+        title: '✏️ Batch Rename Mismatches',
+        systemFilter: 'filter-mismatch-system',
+        typeFilter: 'filter-mismatch-type',
+        candidates: getFilteredMismatchItemsWithSuggestions,
+        // The server works out the new name from the game's scraped data.
+        url: '/api/reports/rename-to-scraped',
+        requestBody: item => ({ game_id: item.game_id }),
+        rows: () => mismatchIssues,
+        countId: 'count-mismatch',
+        refresh: applyMismatchFilters
+    }
+};
+// The tab the open dialog belongs to; a run reads it once, when it starts.
+let batchKind = 'naming';
+
 function startBatchRename() {
-    batchRenameItems = getFilteredItemsWithSuggestions();
-    
-    if (batchRenameItems.length === 0) {
+    openBatchModal('naming');
+}
+
+function startMismatchBatchRename() {
+    openBatchModal('mismatch');
+}
+
+// Show the confirmation view for one tab's filtered items
+function openBatchModal(kindName) {
+    const kind = BATCH_KINDS[kindName];
+    const items = kind.candidates();
+
+    if (items.length === 0) {
         showModal('ℹ️ ' + {{ _('No Items')|tojson }}, {{ _('No items with suggested names match your current filters.')|tojson }});
         return;
     }
-    
-    // Get filter labels for display
-    const systemSelect = document.getElementById('filter-system');
-    const issueSelect = document.getElementById('filter-issue');
-    const systemLabel = systemSelect.value ? systemSelect.options[systemSelect.selectedIndex].text : 'All Systems';
-    const issueLabel = issueSelect.value ? issueSelect.options[issueSelect.selectedIndex].text : 'All Issues';
-    
-    // Update modal with info
-    document.getElementById('batchTotalCount').textContent = batchRenameItems.length;
-    document.getElementById('batchFilterSystem').textContent = systemLabel;
-    document.getElementById('batchFilterIssue').textContent = issueLabel;
-    
+    batchKind = kindName;
+    batchRenameItems = items;
+
+    const selectedText = id => {
+        const select = document.getElementById(id);
+        return select.options[select.selectedIndex].text;
+    };
+    document.getElementById('batchTotalCount').textContent = items.length;
+    document.getElementById('batchFilterSystem').textContent = selectedText(kind.systemFilter);
+    document.getElementById('batchFilterIssue').textContent = selectedText(kind.typeFilter);
+
     // Reset modal state
     document.getElementById('batchConfirmView').style.display = 'block';
     document.getElementById('batchProgressView').style.display = 'none';
@@ -1314,9 +1334,8 @@ function startBatchRename() {
     document.getElementById('batchStartBtn').style.display = 'inline-flex';
     document.getElementById('batchDoneBtn').style.display = 'none';
     document.getElementById('batchCloseBtn').style.display = 'block';
-    document.getElementById('batchModalTitle').textContent = '✏️ Batch Rename';
-    
-    // Show modal
+    document.getElementById('batchModalTitle').textContent = kind.title;
+
     document.getElementById('batchRenameModal').classList.add('active');
 }
 
@@ -1331,19 +1350,18 @@ function closeBatchModal() {
                 // alone, so opening a new batch at once is safe.
                 batchRunToken++;
                 batchRenameRunning = false;
-                document.getElementById('batchStartBtn').setAttribute('data-on-click', 'executeBatchRename');
                 document.getElementById('batchRenameModal').classList.remove('active');
             });
     } else {
-        document.getElementById('batchStartBtn').setAttribute('data-on-click', 'executeBatchRename');
         document.getElementById('batchRenameModal').classList.remove('active');
     }
 }
 
-// Execute batch rename
+// Rename the dialog's items one at a time (the Start button)
 async function executeBatchRename() {
     if (batchRenameItems.length === 0) return;
 
+    const kind = BATCH_KINDS[batchKind];
     const items = batchRenameItems.slice();
     const runToken = ++batchRunToken;
     const failures = [];
@@ -1353,7 +1371,6 @@ async function executeBatchRename() {
     // Switch to progress view
     document.getElementById('batchConfirmView').style.display = 'none';
     document.getElementById('batchProgressView').style.display = 'block';
-    document.getElementById('batchCancelBtn').textContent = 'Cancel';
     document.getElementById('batchStartBtn').style.display = 'none';
     document.getElementById('batchCloseBtn').style.display = 'none';
     
@@ -1378,21 +1395,20 @@ async function executeBatchRename() {
         document.getElementById('batchProgressBar').textContent = progress + '%';
         
         try {
-            const response = await fetch('/api/reports/rename-rom', {
+            const response = await fetch(kind.url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ game_id: item.game_id, old_name: item.filename, new_name: item.suggested })
+                body: JSON.stringify(kind.requestBody(item))
             });
             
             const data = await response.json();
             
             if (data.success) {
                 success++;
-                // Remove from namingIssues array
-                const idx = namingIssues.findIndex(ni => ni.game_id === item.game_id);
-                if (idx !== -1) {
-                    namingIssues.splice(idx, 1);
-                }
+                // Drop the renamed game from the tab's list
+                const rows = kind.rows();
+                const idx = rows.findIndex(row => row.game_id === item.game_id);
+                if (idx !== -1) rows.splice(idx, 1);
             } else {
                 failed++;
                 failures.push({ name: item.filename, error: data.error });
@@ -1412,9 +1428,9 @@ async function executeBatchRename() {
     }
     
     // The table shows the renames done, even by a cancelled run.
-    document.getElementById('count-naming').textContent = namingIssues.length;
+    document.getElementById(kind.countId).textContent = kind.rows().length;
     saveScanResults();
-    applyFilters();
+    kind.refresh();
 
     if (runToken !== batchRunToken) return;  // a newer run owns the modal
     batchRenameRunning = false;
@@ -1434,155 +1450,11 @@ async function executeBatchRename() {
     document.getElementById('batchModalTitle').textContent = '✅ Batch Complete';
 }
 
-// ==================== MISMATCH BATCH RENAME FUNCTIONS ====================
-
-// Get currently filtered mismatch items with suggestions
-function getFilteredMismatchItemsWithSuggestions() {
-    const system = document.getElementById('filter-mismatch-system').value;
-    const mismatchType = document.getElementById('filter-mismatch-type').value;
-    const search = document.getElementById('filter-mismatch-search').value.toLowerCase();
-
-    return (mismatchIssues || []).filter(item => {
-        if (!item || !item.suggested_name) return false;
-        if (system && item.system !== system) return false;
-        if (mismatchType) {
-            const types = item.mismatch_types || (item.mismatch_type ? [item.mismatch_type] : []);
-            if (!types.includes(mismatchType)) return false;
-        }
-        if (search && !(item.filename || '').toLowerCase().includes(search)
-                    && !(item.scraped_title || '').toLowerCase().includes(search)) return false;
-        return true;
-    });
-}
-
-// Start mismatch batch rename - reuses the shared batchRenameModal
-function startMismatchBatchRename() {
-    batchRenameItems = getFilteredMismatchItemsWithSuggestions();
-
-    if (batchRenameItems.length === 0) {
-        showModal('ℹ️ ' + {{ _('No Items')|tojson }}, {{ _('No items with suggested names match your current filters.')|tojson }});
-        return;
-    }
-
-    // Get filter labels
-    const systemSelect = document.getElementById('filter-mismatch-system');
-    const typeSelect = document.getElementById('filter-mismatch-type');
-    const systemLabel = systemSelect.value
-        ? systemSelect.options[systemSelect.selectedIndex].text
-        : 'All Systems';
-    const typeLabel = typeSelect.value
-        ? typeSelect.options[typeSelect.selectedIndex].text
-        : 'All Types';
-
-    // Update modal
-    document.getElementById('batchTotalCount').textContent = batchRenameItems.length;
-    document.getElementById('batchFilterSystem').textContent = systemLabel;
-    document.getElementById('batchFilterIssue').textContent = typeLabel;
-
-    // Reset modal state
-    document.getElementById('batchConfirmView').style.display = 'block';
-    document.getElementById('batchProgressView').style.display = 'none';
-    document.getElementById('batchCompleteView').style.display = 'none';
-    document.getElementById('batchCancelBtn').style.display = 'inline-flex';
-    document.getElementById('batchCancelBtn').textContent = 'Cancel';
-    document.getElementById('batchStartBtn').style.display = 'inline-flex';
-    document.getElementById('batchStartBtn').setAttribute('data-on-click', 'executeMismatchBatchRename');
-    document.getElementById('batchDoneBtn').style.display = 'none';
-    document.getElementById('batchCloseBtn').style.display = 'block';
-    document.getElementById('batchModalTitle').textContent = '✏️ Batch Rename Mismatches';
-
-    document.getElementById('batchRenameModal').classList.add('active');
-}
-
-// Execute mismatch batch rename (calls /api/reports/rename-to-scraped per item)
-async function executeMismatchBatchRename() {
-    if (batchRenameItems.length === 0) return;
-
-    const items = batchRenameItems.slice();
-    const runToken = ++batchRunToken;
-    const failures = [];
-    batchRenameRunning = true;
-    batchRenameCancelled = false;
-
-    // Switch to progress view
-    document.getElementById('batchConfirmView').style.display = 'none';
-    document.getElementById('batchProgressView').style.display = 'block';
-    document.getElementById('batchCancelBtn').textContent = 'Cancel';
-    document.getElementById('batchStartBtn').style.display = 'none';
-    document.getElementById('batchCloseBtn').style.display = 'none';
-
-    const total = items.length;
-    let success = 0;
-    let failed = 0;
-
-    document.getElementById('batchSuccessCount').textContent = '0';
-    document.getElementById('batchFailedCount').textContent = '0';
-    document.getElementById('batchRemainingCount').textContent = total;
-
-    for (let i = 0; i < items.length; i++) {
-        if (batchRenameCancelled || runToken !== batchRunToken) break;
-
-        const item = items[i];
-        const progress = Math.round(((i + 1) / total) * 100);
-
-        document.getElementById('batchCurrentFile').textContent = `Renaming: ${item.filename}`;
-        document.getElementById('batchProgressBar').style.width = progress + '%';
-        document.getElementById('batchProgressBar').textContent = progress + '%';
-
-        try {
-            const response = await fetch('/api/reports/rename-to-scraped', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ game_id: item.game_id })
-            });
-            const data = await response.json();
-
-            if (data.success) {
-                success++;
-                const idx = mismatchIssues.findIndex(m => m.game_id === item.game_id);
-                if (idx !== -1) mismatchIssues.splice(idx, 1);
-            } else {
-                failed++;
-                failures.push({ name: item.filename, error: data.error });
-            }
-        } catch (error) {
-            failed++;
-            failures.push({ name: item.filename, error: error.message });
-        }
-
-        if (runToken !== batchRunToken) break;  // cancelled: leave the dialog alone
-        document.getElementById('batchSuccessCount').textContent = success;
-        document.getElementById('batchFailedCount').textContent = failed;
-        document.getElementById('batchRemainingCount').textContent = total - (i + 1);
-    }
-
-    // The table shows the renames done, even by a cancelled run.
-    document.getElementById('count-mismatch').textContent = mismatchIssues.length;
-    saveScanResults();
-    applyMismatchFilters();
-
-    if (runToken !== batchRunToken) return;  // a newer run owns the modal
-    batchRenameRunning = false;
-
-    // Show completion
-    document.getElementById('batchProgressView').style.display = 'none';
-    document.getElementById('batchCompleteView').style.display = 'block';
-    document.getElementById('batchCancelBtn').style.display = 'none';
-    document.getElementById('batchDoneBtn').style.display = 'inline-flex';
-    document.getElementById('batchCloseBtn').style.display = 'block';
-    // Restore the Non-Standard tab's onclick handler
-    document.getElementById('batchStartBtn').setAttribute('data-on-click', 'executeBatchRename');
-
-    let message = `Successfully renamed ${success} files.`;
-    if (failed > 0) message += ` Failed: ${failed}.`;
-    if (batchRenameCancelled) message += ' (Cancelled by user)';
-    document.getElementById('batchCompleteMessage').textContent = message;
-    showBatchFailures(failures);
-    document.getElementById('batchModalTitle').textContent = '✅ Batch Complete';
-}
-
 // On page load
 document.addEventListener('DOMContentLoaded', function() {
+    updateSortIndicators('naming');
+    updateSortIndicators('mismatch');
+
     // Restore last-used tab (hash takes priority over localStorage)
     const hashTab = window.location.hash ? window.location.hash.substring(1) : null;
     let savedTab;

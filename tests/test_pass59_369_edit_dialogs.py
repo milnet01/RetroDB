@@ -104,12 +104,12 @@ def test_filter_replies_are_numbered():
 
 
 def test_cancelled_batch_rename_writes_no_counts():
-    # Both batch kinds stop writing counts once cancelled (PASS-59-650);
+    # The batch run stops writing counts once cancelled (PASS-59-650);
     # break, not return, so the table still shows the renames done.
     src = read_source('templates/reports.html')
     line = "document.getElementById('batchSuccessCount').textContent = success;"
     starts = [i for i in range(len(src)) if src.startswith(line, i)]
-    assert len(starts) == 2
+    assert len(starts) == 1
     for i in starts:
         assert 'if (runToken !== batchRunToken) break;' in src[i - 200:i]
 
