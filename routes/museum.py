@@ -210,8 +210,8 @@ def _map_type(folder):
 
 
 def _get_system_type(folder):
-    """The museum's kind for a folder: the shared map's, else a guess from
-    the folder name and the catalogue generation."""
+    """The museum's kind for a folder: the shared map's, unless that is Console
+    or missing; then a guess from the folder name and catalogue generation."""
     mapped = _map_type(folder)
     if mapped in ('Computer', 'Engine', 'Handheld', 'Arcade'):
         return mapped

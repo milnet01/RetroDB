@@ -16,6 +16,7 @@ from PIL import Image
 
 import config
 from tests.test_pass59_181_museum_seed import _db
+from tests.test_pass59_63_routes import db  # noqa: F401
 
 PAD = {'catalog_id': 'snes/super-scope', 'key': 6, 'name': 'Super Scope', 'kind': 'light_gun',
        'manufacturer': 'Nintendo', 'release_year': 1992, 'description': 'A bazooka-shaped gun.',
@@ -191,6 +192,29 @@ def test_a_stored_photo_keeps_its_credit_only_when_it_is_the_same_photo(keep_cre
     rows = [tuple(r) for r in conn.execute(
         "SELECT image, photo_credit, edited FROM controllers ORDER BY id")]
     assert rows == [('1.webp', credit if keep_credit else None, 1)] * 2
+
+
+@pytest.mark.parametrize('route, keeps', [
+    ('controller-image-removebg', True), ('controller-image-upload', False)])
+def test_only_the_cut_out_route_keeps_the_credit(
+        db, admin_test_client, monkeypatch, tmp_path, route, keeps):  # noqa: F811
+    import routes.museum as museum
+    photo = tmp_path / 'old.webp'
+    photo.write_bytes(_png())
+    monkeypatch.setattr(museum, '_controller_image_file', lambda name: str(photo))
+    monkeypatch.setattr(museum, '_remove_background', lambda data, key: data)
+    monkeypatch.setattr(museum, '_persist_controller_image', lambda *a, **k: 'new.webp')
+    credit = json.dumps({'author': 'Evan-Amos'})
+    cid = db.conn.execute("INSERT INTO controllers (name, image, photo_credit) "
+                          "VALUES ('P5963 credit', 'old.webp', ?)", (credit,)).lastrowid
+    db.conn.commit()
+    client, csrf = admin_test_client()
+    resp = client.post(f'/api/museum/{route}/{cid}', headers={'X-CSRF-Token': csrf},
+                       data={'image': (io.BytesIO(_png()), 'mine.png')})
+    assert resp.status_code == 200, resp.get_json()
+    row = db.conn.execute("SELECT image, photo_credit FROM controllers WHERE id = ?",
+                          (cid,)).fetchone()
+    assert tuple(row) == ('new.webp', credit if keeps else None)
 
 
 def test_a15_6_siblings_get_the_photos_credit():

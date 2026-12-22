@@ -300,8 +300,8 @@ def api_get_system_controllers(system_id):
         ORDER BY c.name COLLATE NOCASE
     """, (system_id,))
 
-    # Auto-assign writes and reads systems.default_controller_id, not
-    # is_default, so it is the default when no link is marked.
+    # Auto-assign stores its choice only in systems.default_controller_id, so
+    # that is the default when no link is marked is_default.
     legacy_default = query("SELECT default_controller_id FROM systems WHERE id = ?", (system_id,), one=True)
 
     default_list = [{'id': c['id'], 'name': c['name'], 'manufacturer': c['manufacturer']} for c in default_controllers]

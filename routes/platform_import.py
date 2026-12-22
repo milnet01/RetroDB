@@ -108,9 +108,10 @@ class _DuplicateIndex:
     """Duplicate lookup for a whole library, built with one query, so that a
     large library is not re-read and re-normalised once per title.
 
-    `find()` is what the previews and the import both ask: the platform-ID
-    match anywhere in the library first, then a normalised-title match among
-    the games of the given system. The first row in rowid order wins. Only the
+    `find()` tries the platform-ID match anywhere in the library first, then a
+    normalised-title match among the games of the given system. The previews
+    ask it for both; the import asks `holder_of()` for the ID, then `find()`
+    for the title. The first row in rowid order wins. Only the
     titles of `system_ids`, the systems the import fills, are read and
     normalised.
     """

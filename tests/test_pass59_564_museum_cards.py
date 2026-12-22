@@ -78,6 +78,7 @@ out.over = upload(21 * 1048576);
 notes.length = 0;
 ctx.toggleMuseumCompare(ticks[3]);
 out.refusal = notes[0];
+ticks[1].checked = false;
 ctx.toggleMuseumCompare({value: '9', checked: false});
 out.count = text.textContent;
 console.log(JSON.stringify(out));
@@ -117,7 +118,7 @@ def test_upload_limit_is_the_one_the_page_gives(page):
 
 def test_compare_messages_name_the_limit(page):
     assert page['refusal'] == 'You can compare up to 3 systems.'
-    assert page['count'] == '3 of 3 systems ticked.'
+    assert page['count'] == '2 of 3 systems ticked.'
     src = read_source('static/js/museum.js')
     assert 'up to three' not in src and 'of 3 systems' not in src
 

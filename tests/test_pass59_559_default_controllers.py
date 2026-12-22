@@ -16,7 +16,7 @@ def _state(db, cid):
 ])
 def test_setting_and_clearing_defaults(db, admin_test_client, url, body):  # noqa: F811
     old, new = (db.conn.execute("INSERT INTO controllers (name) VALUES (?)",
-                                (f'P59559 {url} {n}',)).lastrowid for n in ('old', 'new'))
+                                (f'P5963 {url} {n}',)).lastrowid for n in ('old', 'new'))
     db.conn.execute("INSERT INTO system_controllers (system_id, controller_id, is_default) "
                     "VALUES (?, ?, 1)", (db.sid, old))
     db.conn.execute("UPDATE systems SET default_controller_id = ? WHERE id = ?", (old, db.sid))
@@ -36,3 +36,15 @@ def test_setting_and_clearing_defaults(db, admin_test_client, url, body):  # noq
 
     assert post({}).status_code == 200
     assert _state(db, new) == 0
+
+
+def test_several_defaults_are_set_and_blanks_skipped(db, admin_test_client):  # noqa: F811
+    first, second = (db.conn.execute("INSERT INTO controllers (name) VALUES (?)",
+                                     (f'P5963 several {n}',)).lastrowid for n in (1, 2))
+    db.conn.commit()
+    client, csrf = admin_test_client()
+    resp = client.post(f'/api/systems/{db.sid}/default-controllers',
+                       json={'controller_ids': [first, None, second]},
+                       headers={'X-CSRF-Token': csrf})
+    assert resp.status_code == 200
+    assert (_state(db, first), _state(db, second)) == (1, 1)
