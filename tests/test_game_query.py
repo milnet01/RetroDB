@@ -2,6 +2,7 @@
 
 import pytest
 
+from services import game_query
 from services.game_query import escape_like, _build_games_query
 
 
@@ -34,18 +35,26 @@ class TestBuildGamesQuery:
         # group_versions=False: these tests pin the filters; the PASS-59-106
         # grouping wrapper is pinned by tests/test_version_groups_query.py.
         sql, vals = _build_games_query({'show_bonus': '1'}, count_only=True, group_versions=False)
-        assert "is_bonus_disc = 0" not in sql
+        assert "COALESCE(g.is_bonus_disc, 0) = 0" not in sql
         assert vals == []
 
     def test_empty_params_hides_bonus_discs_by_default(self):
         # Default behaviour: hide bonus discs (show_bonus defaults to '0').
         sql, vals = _build_games_query({}, user_id=1)
-        assert "is_bonus_disc = 0" in sql
+        assert "COALESCE(g.is_bonus_disc, 0) = 0" in sql
 
     def test_show_bonus_removes_filter(self):
         sql, vals = _build_games_query({'show_bonus': '1'}, user_id=1)
         # With show_bonus=1 no bonus-disc condition is added
-        assert "is_bonus_disc = 0" not in sql
+        assert "COALESCE(g.is_bonus_disc, 0) = 0" not in sql
+
+    def test_list_query_takes_every_listed_rule(self, monkeypatch):
+        # A rule added to the shared set hides rows from the lists too.
+        monkeypatch.setattr(game_query, '_listed_rules',
+                            lambda alias: {'new': f"{alias}.new_rule = 0"})
+        assert game_query.listed_sql('g') == "(g.new_rule = 0)"
+        sql, _ = _build_games_query({'show_bonus': '1'}, count_only=True)
+        assert "g.new_rule = 0" in sql
 
     def test_system_filter(self):
         sql, vals = _build_games_query({'system': '42'}, count_only=True, group_versions=False)

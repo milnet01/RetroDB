@@ -237,11 +237,17 @@ VERSION_COLUMNS = """g.version_group_id,
                    END AS version_count"""
 
 
+def _listed_rules(alias):
+    """What the game lists leave out, one SQL condition each, by name."""
+    return {'bonus_disc': f"COALESCE({alias}.is_bonus_disc, 0) = 0",
+            'bios': f"COALESCE({alias}.arcade_category, '') != 'BIOS'"}
+
+
 def listed_sql(alias='g'):
     """SQL that holds for a row the game lists show: not a bonus disc, and not
-    a BIOS set (PASS-59-227). Counts, letter bars and side lists use it."""
-    return (f"(COALESCE({alias}.is_bonus_disc, 0) = 0"
-            f" AND COALESCE({alias}.arcade_category, '') != 'BIOS')")
+    a BIOS set (PASS-59-227). Counts, letter bars and side lists use it;
+    _build_games_query applies the same rules, less any its filters lift."""
+    return f"({' AND '.join(_listed_rules(alias).values())})"
 
 
 def one_row_per_group(where, values):
@@ -348,9 +354,16 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     conditions = []
     values = []
 
-    show_bonus = params.get('show_bonus', '0') == '1'
-    if not show_bonus:
-        conditions.append("(g.is_bonus_disc = 0 OR g.is_bonus_disc IS NULL)")
+    # listed_sql()'s rules, less two the filters lift: show_bonus=1 shows bonus
+    # discs, and a BIOS set shows when asked for by name (PASS-59-227).
+    lifted = set()
+    if params.get('show_bonus', '0') == '1':
+        lifted.add('bonus_disc')
+    # A value may be one string or a list of them (PASS-53-11).
+    if 'BIOS' in _as_list(params.get('arcade_category')):
+        lifted.add('bios')
+    conditions.extend(sql for name, sql in _listed_rules('g').items()
+                      if name not in lifted)
 
     if params.get('system'):
         conditions.append("g.system_id = ?")
@@ -359,11 +372,6 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
     if params.get('system_type'):
         conditions.append("s.system_type = ?")
         values.append(params['system_type'])
-
-    # A value may be one string or a list of them (PASS-53-11).
-    # A BIOS set is not a game: it shows only when asked for by name (PASS-59-227).
-    if 'BIOS' not in _as_list(params.get('arcade_category')):
-        conditions.append("(g.arcade_category IS NULL OR g.arcade_category != 'BIOS')")
 
     for field in MULTI_FILTER_FIELDS:
         wanted = _as_list(params.get(field))

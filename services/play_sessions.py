@@ -22,8 +22,9 @@ _RA_LATE_S = 120
 
 
 def session_ended(entry, ended_at: float) -> None:
-    """Record the session a registry entry ran. Raises nothing it can
-    catch: a failure is logged and the session skipped (INV-8)."""
+    """Record the session a registry entry ran. A failed save check or
+    database write raises: the caller catches it, logs it and skips the
+    session (INV-8), as LocalLauncher._drain_stderr does."""
     h = entry.handle
     seconds = max(0, int(ended_at - h.started_at))
     save_changed = bool(entry.save_check and entry.save_check())

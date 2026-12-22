@@ -688,7 +688,10 @@ def get_unique_values(field):
     # Build result with suggestions
     results = []
     for key, info in sorted(value_counts.items(), key=lambda x: x[1]['display'].lower()):
-        # Check for compound values containing / or | separators
+        # Only a value with / or | goes through split_labels. A single word is
+        # looked up in the combined map alone: the field's allowed values and
+        # _LABEL_MOVES are not applied to it, so this screen can show a word as
+        # fine that a scrape would drop or move to another field.
         if re.search(r'[/|]', info['display']):
             # Canonical names only, as a scrape would store them; a word that
             # belongs to another field is left out, and nothing left means no change.
@@ -723,6 +726,9 @@ def apply_normalization(field, mappings):
         dict with games_updated and rules_saved counts, and `skipped`: the
         new values that are not one of the field's names, which are not
         applied, because _get_combined_map drops such a rule, so scrapes ignore it.
+
+    This does not go through split_labels: the old value is replaced by the
+    new one within `field`. Unlike a scrape, no word is moved to another field.
     """
     _validate_field(field)
 

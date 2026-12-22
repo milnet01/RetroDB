@@ -189,8 +189,6 @@ def merge(keep_id, remove_ids, copies=False):
                     if c not in _NOT_FILLED and _empty(keep.get(c)) and not _empty(gone[c])}
             if (gone['title'] or '').lower() != (keep['title'] or '').lower() or gone['alternate_titles']:
                 sets['alternate_titles'] = _alternate_titles(keep, gone)
-            if keep.get('version_group_id') == gone['version_group_id']:
-                sets.pop('version_group_id', None)
 
             for table, column in refs:
                 if table in _PAIR_TABLES:

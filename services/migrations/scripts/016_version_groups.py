@@ -17,8 +17,9 @@
 # cannot, and run on every connection: a group never keeps fewer than two
 # members when a row is deleted, becomes a bonus disc, or moves to another
 # system. A deleted game's rejections go with it twice over: by the cascade
-# and by a trigger. Links themselves are written only by
-# services/version_groups.py.
+# and by a trigger. Links themselves are made by
+# services/version_groups.py; services/duplicate_entries.py::merge can hand a
+# removed row's group to the kept row.
 # =============================================================================
 
 import logging

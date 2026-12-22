@@ -122,6 +122,8 @@ def normalize_game_edit(payload):
         out['release_date'] = None
     if out.get('release_date'):
         rd = out['release_date'].replace('/', '-')
+        # release_dates._clean_date screens what sources send; a typed date
+        # gets neither its year range nor its digit-shape check.
         fmt = {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}.get(len(rd))
         try:
             datetime.strptime(rd, fmt)

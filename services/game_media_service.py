@@ -274,8 +274,9 @@ def _atomic_write_bytes(path, raw):
     """Write `raw` bytes to `path` atomically.
 
     Pass 45.5 — delegates to :func:`services.atomic_io.atomic_write_bytes`
-    so the fsync + chmod-before-replace + parent-directory fsync sequence
-    is shared across every atomic-write site in the codebase.
+    for its fsync, chmod-before-replace and parent-directory fsync. The video
+    branch of save_upload does not use it: it streams to its own temp file and
+    replaces without the fsyncs.
     """
     from services.atomic_io import atomic_write_bytes
     atomic_write_bytes(path, raw)

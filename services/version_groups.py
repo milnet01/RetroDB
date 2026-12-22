@@ -5,10 +5,12 @@
 # the preferred version a Library card shows, and suggests groups for the user
 # to confirm. The contract is docs/specs/PASS-59-106-regional-versions.md.
 #
-# This is the only module that writes `games.version_group_id` (INV-9). The
-# migration's triggers (016_version_groups) keep the group rules when a row is
-# deleted, becomes a bonus disc, or changes system; this module keeps them on
-# link and unlink. Nothing is ever linked without the user.
+# This module links and unlinks games (INV-9). One other module writes
+# `games.version_group_id`: `duplicate_entries.merge` gives a kept game in no
+# group the removed game's. The migration's triggers (016_version_groups) keep
+# the group rules when a row is deleted, becomes a bonus disc, or changes
+# system; this module keeps them on link and unlink. Nothing is ever linked
+# without the user.
 # =============================================================================
 
 import json
@@ -452,10 +454,10 @@ def suggest_groups(system_id=None):
     # Two clusters join only when every game in one may pair with every game
     # in the other: through a shared game a rejected pair, or two discs, came
     # back together in one suggestion (PASS-59-247).
-    members = {}
+    cluster_members = {}
 
     def group(x):
-        return members.setdefault(find(x), {x})
+        return cluster_members.setdefault(find(x), {x})
 
     joined = {}
     for a, b in kept:
@@ -466,7 +468,7 @@ def suggest_groups(system_id=None):
         # Pairs are kept smallest id first, as rejections are stored.
         if all(allowed(*sorted((x, y))) for x in group(a) for y in group(b)):
             parent[ra] = rb
-            members[rb] = group(b) | members.pop(ra, {a})
+            cluster_members[rb] = group(b) | cluster_members.pop(ra, {a})
             joined[(a, b)] = True
     clusters = {}
     for (a, b), sigs in kept.items():
