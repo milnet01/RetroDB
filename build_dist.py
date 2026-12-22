@@ -193,55 +193,15 @@ def collect_files(base_dir, platform_exclude_files):
         if rel_root == '.':
             rel_root = ''
 
-        # Skip excluded directories (inside the project: a checkout may
-        # itself sit in a folder named dist or demo)
-        dir_name = os.path.basename(root)
-        if rel_root and dir_name in EXCLUDE_DIRS:
-            dirs.clear()
-            continue
-
-        # Skip hidden directories (except root)
-        if rel_root and dir_name.startswith('.'):
-            dirs.clear()
-            continue
-
-        # Skip excluded top-level dirs under static/ (e.g. static/videos/)
-        rel_normalized = rel_root.replace('\\', '/')
-        if rel_normalized.startswith('static/'):
-            parts = rel_normalized.split('/')
-            if len(parts) >= 2 and parts[1] in EXCLUDE_STATIC_DIRS:
-                dirs.clear()
-                continue
-
-        # Whitelist for static/images/ — only include hardware, ratings, systems
-        # Files directly in static/images/ (e.g. placeholder.png) are always included
-        if rel_normalized.startswith('static/images/'):
-            parts = rel_normalized.split('/')
-            if len(parts) >= 3 and parts[2] not in INCLUDE_IMAGE_DIRS:
-                dirs.clear()
-                for filename in files:
-                    rel_path = os.path.join(rel_root, filename)
-                    if rel_path.replace('\\', '/') in INCLUDE_IMAGE_FILES:
-                        yield rel_path, os.path.join(root, filename)
-                continue
-
-        # Filter subdirs so os.walk doesn't recurse into them
+        # Not walked at all, to save time: _is_excluded drops everything in
+        # them anyway. Only folders inside the project are matched by name (a
+        # checkout may itself sit in a folder named dist or demo).
         dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS and not d.startswith('.')]
 
         for filename in files:
-            _, ext = os.path.splitext(filename)
-            if ext in EXCLUDE_EXTENSIONS:
+            rel_path = os.path.join(rel_root, filename)
+            if _is_excluded(rel_path.replace('\\', '/'), all_exclude_files):
                 continue
-
-            if filename.startswith('.') and filename not in ('.gitkeep', '.gitignore'):
-                continue
-
-            rel_path = os.path.join(rel_root, filename) if rel_root else filename
-            rel_normalized = rel_path.replace('\\', '/')
-
-            if rel_normalized in all_exclude_files:
-                continue
-
             yield rel_path, os.path.join(root, filename)
 
 

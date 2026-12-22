@@ -173,6 +173,19 @@ def test_a_checkout_in_a_folder_named_dist_is_still_packed(tmp_path, monkeypatch
     assert 'app.py' in rels
 
 
+def test_the_walk_without_git_applies_the_shared_exclusion_rule(tmp_path, monkeypatch):
+    """L02-F05: a rule added to _is_excluded holds for a build without git."""
+    import build_dist
+    (tmp_path / 'app.py').write_text('#')
+    (tmp_path / 'extra.txt').write_text('#')
+    monkeypatch.setattr(build_dist, '_tracked_files', lambda d: None)
+    shared = build_dist._is_excluded
+    monkeypatch.setattr(build_dist, '_is_excluded',
+                        lambda rel, files: rel == 'extra.txt' or shared(rel, files))
+    rels = [rel for rel, _full in build_dist.collect_files(str(tmp_path), set())]
+    assert rels == ['app.py']
+
+
 class _FakeText:
     def __init__(self):
         self.lines = []
