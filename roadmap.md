@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=797 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=798 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11734,6 +11734,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Merging duplicates should respect an earlier "these are not versions" answer.
   Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
+
+- 📋 [PASS-59-798] **Bulk image resize ignores a photo's rotation and drops a margin crop (bug, MEDIUM).**
+  services/jobs/image_resize.py calls image_utils.resize_to_standard with
+  its old behaviour kept by parameter. Unlike the single-image call it
+  ignores EXIF orientation, does not save a margin crop on a picture already
+  the right size, opens any format Pillow knows, and ignores defer_upscale.
+  Reproduce the rotation first; then drop each parameter not wanted.
+  **Layman:** The bulk resize job should treat a picture the same way as adding it one at a time: a rotated photo stays upright.
+  Kind: fix.
+  Source: Batch 64 lane B 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
