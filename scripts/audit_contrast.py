@@ -45,15 +45,18 @@ PAIRS = [
     ('error (UI)',       '--status-error',   '--bg-darkest',   3.0, 'error badges'),
 ]
 
-# Known theme slugs (keep in sync with themes.css selectors).
+
+_COMMENT_RE = re.compile(r'/\*.*?\*/', re.DOTALL)
+
+
+def theme_slugs(css: str) -> list[str]:
+    """Every theme themes.css has a selector for, in order of first use."""
+    selector = r'\[data-theme="([a-z0-9-]+)"\]'
+    return list(dict.fromkeys(re.findall(selector, _COMMENT_RE.sub('', css))))
+
+
 # `cyberpunk` is the default, defined in variables.css :root.
-THEMES = [
-    'cyberpunk', 'matrix', 'amber', 'ocean', 'christian', 'bladerunner', 'elite',
-    'arcade', 'pocketlcd', 'sunset', 'vector', 'pacman', 'castlevania',
-    'metroid', 'zelda', 'mario', 'sonic', 'doom', 'wipeout',
-    'crash', 'spyro', 'ffvii', 'halo', 'gears', 'forza',
-    'fable',
-]
+THEMES = ['cyberpunk', *theme_slugs(THEMES_CSS.read_text())]
 
 
 def parse_root_vars(css: str) -> dict[str, str]:
@@ -71,9 +74,6 @@ def parse_theme_vars(css: str, theme: str) -> dict[str, str]:
     if not m:
         return {}
     return _parse_decl_block(m.group(1))
-
-
-_COMMENT_RE = re.compile(r'/\*.*?\*/', re.DOTALL)
 
 
 def _parse_decl_block(body: str) -> dict[str, str]:

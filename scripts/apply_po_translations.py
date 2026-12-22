@@ -34,7 +34,6 @@ signal to fix and re-run.
 import io
 import json
 import os
-import re
 import sys
 
 from babel.messages.pofile import read_po, write_po
@@ -43,16 +42,7 @@ _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, _REPO_ROOT)
 
 from services.atomic_io import atomic_write_bytes  # noqa: E402
-
-# gettext-named %(x)s / %(x)d, bare printf %s %d %i %f, brace {name}, and
-# the % signs themselves: %% and a lone % count separately, because Jinja's
-# newstyle gettext formats every template string and a lone % where the
-# English had %% breaks the page.
-_PLACEHOLDER_RE = re.compile(r'%%|%\([^)]+\)[sdifgx]|%[sdifgx]|%|\{[a-zA-Z0-9_]+\}')
-
-
-def _placeholders(text):
-    return sorted(_PLACEHOLDER_RE.findall(text or ''))
+from services.placeholders import placeholders as _placeholders  # noqa: E402
 
 
 def _mismatch(msg_id, value):

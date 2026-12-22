@@ -157,7 +157,7 @@ def _payload_item(source):
     return {'singular': source[0], 'plural': source[1], 'forms': source[2]}
 
 
-def _translate(locale, items, key):
+def _translate(locale, items, api_key):
     """{key: source} -> {key: translation}, holding only translations that pass _good."""
     language = Locale.parse(locale).english_name
     terms = _load_terms(locale)
@@ -169,7 +169,7 @@ def _translate(locale, items, key):
             payload = {str(i): _payload_item(items[k]) for i, k in enumerate(chunk)}
             blob = json.dumps(payload, ensure_ascii=False).lower()
             used = {en: word for en, word in terms.items() if en.lower() in blob}
-            reply = _ask_claude(_system_prompt(language, used), payload, key)
+            reply = _ask_claude(_system_prompt(language, used), payload, api_key)
             for i, k in enumerate(chunk):
                 value = reply.get(str(i))
                 if _good(items[k], value):

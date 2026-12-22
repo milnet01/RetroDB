@@ -34,7 +34,6 @@ machine.
 """
 
 import os
-import re
 import sys
 
 from babel.messages.pofile import read_po, write_po
@@ -42,6 +41,7 @@ from babel.messages.pofile import read_po, write_po
 # Import the resolved pseudolocale code from the single source of truth.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from services.i18n import PSEUDO_LOCALE  # noqa: E402
+from services.placeholders import PLACEHOLDER_RE  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POT_PATH = os.path.join(REPO_ROOT, 'messages.pot')
@@ -63,29 +63,14 @@ _ACCENT = str.maketrans({
 })
 
 
-# Substitutions that must survive verbatim or the runtime format breaks:
-# gettext-named (%(name)s), literal %%, printf with optional flags/width/
-# precision (%d, %-10.2f, …), and brace-style ({name}). Kept as a single
-# capturing group so re.split yields them at odd indices (see pseudo()).
-_PLACEHOLDER_RE = re.compile(
-    r'(%\([^)]*\)[diouxXeEfFgGsrc%]'   # %(name)s / %(n)d
-    r'|%%'                              # literal percent
-    r'|%[-+ #0]*\d*(?:\.\d+)?[diouxXeEfFgGsrc]'  # %d, %-10.2f, %5s …
-    r'|\{[^}]*\})'                      # {name}
-)
-
-
 def pseudo(text):
     """Bracket + accent a source string; leave substitution placeholders intact.
 
     ``re.split`` with a capturing group interleaves the matched placeholders
-    (odd indices) with the literal runs between them (even indices), so we
-    accent only the even runs and pass placeholders through verbatim. This is
-    correct for literal text that merely *starts* with ``%`` or ``{`` — the old
-    content-prefix guard mis-skipped those. The pilot has no placeholders, but
-    the generator stays correct as Pass 43.5 wraps formatted strings.
+    (odd indices) with the literal runs between them (even indices), so only
+    the even runs are accented and placeholders pass through verbatim.
     """
-    parts = _PLACEHOLDER_RE.split(text)
+    parts = PLACEHOLDER_RE.split(text)
     accented = ''.join(
         part if i % 2 else part.translate(_ACCENT)
         for i, part in enumerate(parts)

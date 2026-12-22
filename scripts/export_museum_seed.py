@@ -38,6 +38,8 @@ def _has(conn, table, column):
 
 
 def _facts(row, manual, given, shipped):
+    # An older database may lack the fact columns or facts_manual: it then has
+    # no facts or corrections of its own to add.
     if manual:
         return {k: row[k] for k in FACTS}
     stored = {k: row[k] for k in FACTS} if 'rival' in row.keys() else {}
@@ -84,12 +86,12 @@ def export_controllers(conn):
         if image and not os.path.isfile(os.path.join(PHOTOS, image)):
             image, missing = None, missing + 1
         item_links = links.get(row['id'], [])
-        key = row.get('catalog_id') or catalog_id(
+        catalog_key = row.get('catalog_id') or catalog_id(
             row['system'] or (item_links[0]['folder'] if item_links else 'any'), row['name'], used)
-        used.add(key)
+        used.add(catalog_key)
         credit = row.get('photo_credit')
         controllers.append({
-            'key': row['id'], 'catalog_id': key, 'name': row['name'], 'system': row['system'],
+            'key': row['id'], 'catalog_id': catalog_key, 'name': row['name'], 'system': row['system'],
             'kind': row.get('kind') or 'controller',
             'sort_order': row['sort_order'], 'manufacturer': row['manufacturer'],
             'release_year': row['release_year'], 'description': row['description'],

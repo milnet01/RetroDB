@@ -146,7 +146,7 @@ File: `static/js/theme.js`. Single module-style object exported as
 
 - `ThemeManager.THEMES` — the list of valid tokens; §2 lists them.
   `services.settings_validators.ALLOWED_THEMES` and
-  `scripts/audit_contrast.py`'s `THEMES` hold the same set. Order matters only for the settings picker; functional code keys off the
+  `scripts/audit_contrast.py`'s `THEMES` (read from `themes.css`) hold the same set. Order matters only for the settings picker; functional code keys off the
   string.
 - `ThemeManager.STORAGE_KEY` — `'retrodb-theme'`. The localStorage key. **Stable
   across versions** — any rename invalidates every user's saved choice.
