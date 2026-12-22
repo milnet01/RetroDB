@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=807 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=808 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11860,6 +11860,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A server address that sets a single default controller is no longer used by any page; decide whether to remove it.
   Kind: investigate.
   Source: Batch 67 fix lanes 2026-12-23.
+
+- 📋 [PASS-59-808] **Titles made from file names keep some country and version tags (bug, LOW).**
+  - **Seen**: `strip_rom_tags` in services/game_utils.py returns
+    "Game (Netherlands)", "Game (Sweden)", "Game (Canada)" and
+    "Game (v1.0.1)"; `extract_filename_hints` reads v1.0.1 as a publisher.
+  - **Check first**: the multi-disc scan may ignore (USA, Europe), so two
+    releases could be grouped as one game.
+  **Layman:** A game file tagged (Netherlands), (Sweden), (Canada) or (v1.0.1) keeps that tag in its title, unlike (Europe) or (v1.1).
+  Kind: fix.
+  Source: Batch 70 fix lanes 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
