@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 22:21+0200\n"
+"POT-Creation-Date: 2026-12-23 00:42+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -278,8 +278,8 @@ msgstr "Aucun jeu avec RetroAchievements dans ce système"
 msgid "Sync already in progress for %(name)s"
 msgstr "Synchronisation déjà en cours pour %(name)s"
 
-#: routes/achievements.py:388 routes/platform_import.py:456
-#: routes/platform_import.py:671 routes/ra_sync.py:139
+#: routes/achievements.py:388 routes/platform_import.py:457
+#: routes/platform_import.py:672 routes/ra_sync.py:139
 msgid "That job belongs to another user"
 msgstr "Cette tâche appartient à un autre utilisateur"
 
@@ -649,7 +649,7 @@ msgid "A bonus disc links to a main game, one level only"
 msgstr "Un disque bonus est lié à un jeu principal, sur un seul niveau"
 
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1493
-#: routes/games.py:1541 routes/platform_import.py:306 routes/scrape_logs.py:106
+#: routes/games.py:1541 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
 #: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:646
 #: routes/scraper.py:667 routes/settings.py:332 routes/settings.py:359
@@ -1003,8 +1003,8 @@ msgstr "Le temps de jeu avec lequel la fenêtre s'est ouverte n'est pas valide"
 msgid "No fields to update"
 msgstr "Aucun champ à mettre à jour"
 
-#: routes/games.py:1282 routes/platform_import.py:414
-#: routes/platform_import.py:629 routes/platform_import.py:906
+#: routes/games.py:1282 routes/platform_import.py:415
+#: routes/platform_import.py:630 routes/platform_import.py:907
 #: routes/trophies.py:1879 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
@@ -1468,19 +1468,19 @@ msgstr "Fichier image introuvable"
 msgid "Background removal failed"
 msgstr "Échec de la suppression de l'arrière-plan"
 
-#: routes/platform_import.py:347
+#: routes/platform_import.py:348
 msgid "No Steam key yet. Add yours under Settings → My Profile."
 msgstr ""
 "Aucune clé Steam pour l'instant. Ajoutez la vôtre dans Paramètres → Mon "
 "profil."
 
-#: routes/platform_import.py:349
+#: routes/platform_import.py:350
 msgid "No Steam ID yet. Add yours under Settings → My Profile."
 msgstr ""
 "Aucun identifiant Steam pour l'instant. Ajoutez le vôtre dans Paramètres "
 "→ Mon profil."
 
-#: routes/platform_import.py:355
+#: routes/platform_import.py:356
 #, python-format
 msgid ""
 "Could not resolve Steam vanity URL \"%(steam_id)s\". Use your 17-digit "
@@ -1489,7 +1489,7 @@ msgstr ""
 "Impossible de résoudre l'URL personnalisée Steam « %(steam_id)s ». "
 "Utilisez plutôt votre identifiant Steam à 17 chiffres."
 
-#: routes/platform_import.py:361
+#: routes/platform_import.py:362
 msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
@@ -1497,19 +1497,19 @@ msgstr ""
 "Aucun jeu trouvé. Vérifiez que votre profil Steam et les détails de vos "
 "jeux sont définis sur Public."
 
-#: routes/platform_import.py:419
+#: routes/platform_import.py:420
 msgid "Could not create Windows system entry"
 msgstr "Impossible de créer l'entrée du système Windows"
 
-#: routes/platform_import.py:476
+#: routes/platform_import.py:477
 msgid "Paste your OpenXBL key first."
 msgstr "Collez d'abord votre clé OpenXBL."
 
-#: routes/platform_import.py:481
+#: routes/platform_import.py:482
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL n'a pas accepté cette clé. Copiez-la à nouveau depuis xbl.io."
 
-#: routes/platform_import.py:485 routes/platform_import.py:545
+#: routes/platform_import.py:486 routes/platform_import.py:546
 #: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
@@ -1517,24 +1517,24 @@ msgstr ""
 "La limite horaire d'OpenXBL est atteinte. Réessayez dans %(minutes)s "
 "minutes."
 
-#: routes/platform_import.py:487 routes/platform_import.py:547
+#: routes/platform_import.py:488 routes/platform_import.py:548
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL n'a pas répondu. Réessayez plus tard."
 
-#: routes/platform_import.py:539 routes/xbox_achievements.py:119
+#: routes/platform_import.py:540 routes/xbox_achievements.py:119
 #: services/jobs/platform_sync.py:857
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Ajoutez d'abord votre clé OpenXBL dans Paramètres > Mon profil."
 
-#: routes/platform_import.py:549
+#: routes/platform_import.py:550
 msgid "No games found in Xbox title history."
 msgstr "Aucun jeu trouvé dans l'historique des titres Xbox."
 
-#: routes/platform_import.py:746
+#: routes/platform_import.py:747
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr "Le NPSSO PSN n'est pas configuré. Ajoutez-le dans Paramètres → Mon profil."
 
-#: routes/platform_import.py:773
+#: routes/platform_import.py:774
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr ""
 "Échec de la récupération de la liste des jeux PSN. Essayez d'abord de "
@@ -2950,9 +2950,9 @@ msgstr "Écran CRT"
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:886
 #: templates/chd_converter.html:156 templates/chd_verify.html:129
-#: templates/controllers.html:310 templates/game_detail.html:652
+#: templates/controllers.html:307 templates/game_detail.html:652
 #: templates/login.html:252 templates/museum/_parts/browse_head.html:27
-#: templates/museum/_parts/controllers.html:17
+#: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:267
 #: templates/psn_trophy_detail.html:318 templates/reports.html:543
 #: templates/screenshot_dedup.html:276 templates/settings_emulators.html:280
@@ -3084,7 +3084,7 @@ msgstr "Cliquez pour filtrer, Maj+clic pour exclure"
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:709
 #: templates/archive_scanner.html:717 templates/base.html:256
 #: templates/base.html:340 templates/base.html:357 templates/base.html:773
-#: templates/compare_games.html:186 templates/controllers.html:270
+#: templates/compare_games.html:186 templates/controllers.html:267
 #: templates/dashboard.html:32 templates/dashboard.html:40
 #: templates/list_detail.html:91 templates/reports.html:490
 #: templates/systems.html:124 templates/tags.html:43 templates/tags.html:82
@@ -3166,7 +3166,7 @@ msgstr "Échec de la connexion"
 msgid "Content generated successfully"
 msgstr "Contenu généré avec succès"
 
-#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:36
+#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:31
 msgid "Controller"
 msgstr "Manette"
 
@@ -3516,7 +3516,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation ignore les codes de triche en mode hardcore."
 
 #: services/js_i18n_strings.py:955 templates/_modals/game_detail_modal.html:71
-#: templates/_settings_tabs/account.html:781 templates/controllers.html:333
+#: templates/_settings_tabs/account.html:781 templates/controllers.html:330
 #: templates/game_detail.html:142 templates/wishlist.html:621
 msgid "Edit"
 msgstr "Modifier"
@@ -3554,15 +3554,14 @@ msgstr "Entrées fusionnées."
 #: templates/archive_scanner.html:1471 templates/chd_converter.html:385
 #: templates/chd_converter.html:468 templates/chd_converter.html:472
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
-#: templates/chd_verify.html:375 templates/controllers.html:936
-#: templates/controllers.html:940 templates/controllers.html:1008
-#: templates/controllers.html:1012 templates/controllers.html:1026
-#: templates/controllers.html:1046 templates/controllers.html:1050
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083 templates/controllers.html:1163
-#: templates/controllers.html:1167 templates/controllers.html:1185
-#: templates/controllers.html:1216 templates/controllers.html:1276
-#: templates/controllers.html:1280 templates/dashboard.html:1233
+#: templates/chd_verify.html:375 templates/controllers.html:914
+#: templates/controllers.html:918 templates/controllers.html:961
+#: templates/controllers.html:981 templates/controllers.html:985
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018 templates/controllers.html:1089
+#: templates/controllers.html:1093 templates/controllers.html:1111
+#: templates/controllers.html:1142 templates/controllers.html:1192
+#: templates/controllers.html:1196 templates/dashboard.html:1233
 #: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:342
@@ -4254,7 +4253,7 @@ msgstr ""
 "\"{match}\". Confirmez avant d'enregistrer."
 
 #: services/js_i18n_strings.py:1103
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Memory"
 msgstr "Mémoire"
 
@@ -4727,7 +4726,7 @@ msgid "Processing..."
 msgstr "Traitement…"
 
 #: services/js_i18n_strings.py:1208
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Processor speed"
 msgstr "Vitesse du processeur"
 
@@ -4795,7 +4794,7 @@ msgstr "Recharger la page"
 msgid "Remove"
 msgstr "Supprimer"
 
-#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:33
 msgid "Remove BG"
 msgstr "Supprimer l'AP"
 
@@ -4803,7 +4802,7 @@ msgstr "Supprimer l'AP"
 msgid "Remove Xbox key"
 msgstr "Supprimer la clé Xbox"
 
-#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:33
 msgid "Remove background"
 msgstr "Supprimer l'arrière-plan"
 
@@ -4824,7 +4823,7 @@ msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "Supprimer votre clé OpenXBL ? Vos jeux et succès importés sont conservés."
 
 #: services/js_i18n_strings.py:1230 templates/archive_scanner.html:974
-#: templates/controllers.html:415 templates/controllers.html:826
+#: templates/controllers.html:414 templates/controllers.html:824
 #: templates/rom_tools_settings.html:400 templates/rom_tools_settings.html:441
 #: templates/settings.html:1357
 #, python-brace-format
@@ -5063,8 +5062,8 @@ msgstr "Effet d'écran"
 
 #: services/js_i18n_strings.py:1280 templates/compare_games.html:194
 #: templates/list_detail.html:99 templates/logs.html:806
-#: templates/museum/_parts/controllers.html:33
-#: templates/museum/_parts/controllers.html:42
+#: templates/museum/_parts/controllers.html:34
+#: templates/museum/_parts/controllers.html:43
 #: templates/psn_trophy_detail.html:313
 msgid "Search"
 msgstr "Rechercher"
@@ -5077,7 +5076,7 @@ msgstr "Échec de la recherche."
 msgid "Search failed. Try again."
 msgstr "La recherche a échoué. Réessayez."
 
-#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:33
+#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:34
 msgid "Search for a new image"
 msgstr "Rechercher une nouvelle image"
 
@@ -5434,8 +5433,8 @@ msgid "System"
 msgstr "Système"
 
 #: services/js_i18n_strings.py:1352 templates/achievements_system.html:51
-#: templates/base.html:135 templates/controllers.html:199
-#: templates/controllers.html:280 templates/dashboard.html:19
+#: templates/base.html:135 templates/controllers.html:206
+#: templates/controllers.html:277 templates/dashboard.html:19
 #: templates/game_detail.html:26 templates/system_games.html:16
 msgid "Systems"
 msgstr "Systèmes"
@@ -5709,7 +5708,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Rejet non géré : {error}"
 
 #: services/js_i18n_strings.py:1404 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Units sold"
 msgstr "Unités vendues"
 
@@ -5763,8 +5762,8 @@ msgstr "Mis à jour"
 msgid "Updated from {from} to {to}."
 msgstr "Mis à jour de {from} vers {to}."
 
-#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:34
-#: templates/museum/_parts/controllers.html:43
+#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:35
+#: templates/museum/_parts/controllers.html:44
 msgid "Upload"
 msgstr "Téléverser"
 
@@ -5781,7 +5780,7 @@ msgstr "Échec du téléversement"
 msgid "Upload failed: {error}"
 msgstr "Échec de l'envoi : {error}"
 
-#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:35
 msgid "Upload your own image"
 msgstr "Téléverser votre propre image"
 
@@ -5936,7 +5935,7 @@ msgid "in queue"
 msgstr "dans la file d'attente"
 
 #: services/js_i18n_strings.py:1451
-#: templates/museum/encyclopedia_system.html:66
+#: templates/museum/encyclopedia_system.html:64
 msgid "not known"
 msgstr "inconnu"
 
@@ -7108,8 +7107,7 @@ msgid "Growth"
 msgstr "Croissance"
 
 #: templates/analytics.html:22 templates/analytics.html:628
-#: templates/museum/_parts/specs.html:18
-#: templates/museum/encyclopedia_system.html:40
+#: templates/museum/_parts/spec_rows.html:16
 msgid "Storage"
 msgstr "Stockage"
 
@@ -7390,8 +7388,8 @@ msgstr "Exhaustivité des champs"
 #: templates/_modals/edit_modal.html:329
 #: templates/_modals/game_edit_modal.html:351 templates/analytics.html:535
 #: templates/analytics.html:2213 templates/base.html:273
-#: templates/compare_games.html:97 templates/controllers.html:239
-#: templates/controllers.html:305 templates/settings_emulators.html:264
+#: templates/compare_games.html:97 templates/controllers.html:236
+#: templates/controllers.html:302 templates/settings_emulators.html:264
 msgid "Description"
 msgstr "Description"
 
@@ -7455,8 +7453,8 @@ msgstr "Meilleurs systèmes par nombre de jeux"
 msgid "Rank"
 msgstr "Rang"
 
-#: templates/analytics.html:626 templates/controllers.html:210
-#: templates/controllers.html:291 templates/museum/_parts/specs.html:8
+#: templates/analytics.html:626 templates/controllers.html:217
+#: templates/controllers.html:288 templates/museum/_parts/spec_rows.html:6
 msgid "Manufacturer"
 msgstr "Fabricant"
 
@@ -7757,8 +7755,8 @@ msgstr "Traitement par lot"
 msgid "Processed"
 msgstr "Traités"
 
-#: templates/archive_scanner.html:742 templates/controllers.html:934
-#: templates/controllers.html:1274 templates/game_detail.html:3809
+#: templates/archive_scanner.html:742 templates/controllers.html:912
+#: templates/controllers.html:1190 templates/game_detail.html:3809
 #: templates/reports.html:510 templates/settings.html:3099
 msgid "Success"
 msgstr "Réussi"
@@ -7773,7 +7771,7 @@ msgid "Waiting to start..."
 msgstr "En attente de démarrage…"
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:769
-#: templates/controllers.html:334 templates/game_detail.html:160
+#: templates/controllers.html:331 templates/game_detail.html:160
 #: templates/logs.html:744 templates/screenshot_dedup.html:554
 #: templates/settings.html:3024 templates/wishlist.html:622
 msgid "Delete"
@@ -8164,7 +8162,7 @@ msgid "Dashboard"
 msgstr "Tableau de bord"
 
 #: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:134
-#: templates/controllers.html:136 templates/game_detail.html:19
+#: templates/controllers.html:143 templates/game_detail.html:19
 #: templates/setup.html:20
 msgid "Library"
 msgstr "Bibliothèque"
@@ -8893,28 +8891,28 @@ msgstr "Erreur lors de la recherche de jeux."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:128 templates/museum/encyclopedia_system.html:89
-#: templates/museum/hall_system.html:43 templates/museum/hall_system.html:54
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
+#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
 msgid "Controllers"
 msgstr "Manettes"
 
-#: templates/controllers.html:129
+#: templates/controllers.html:136
 msgid "Back to Settings"
 msgstr "Retour aux Paramètres"
 
-#: templates/controllers.html:134
+#: templates/controllers.html:141
 msgid "System Defaults"
 msgstr "Valeurs par défaut du système"
 
-#: templates/controllers.html:135 templates/controllers.html:245
+#: templates/controllers.html:142 templates/controllers.html:242
 msgid "Add Controller"
 msgstr "Ajouter une manette"
 
-#: templates/controllers.html:142
+#: templates/controllers.html:149
 msgid "Controller Management"
 msgstr "Gestion des manettes"
 
-#: templates/controllers.html:146
+#: templates/controllers.html:153
 msgid ""
 "Manage controllers and assign default controllers to each system. The "
 "default controller will automatically appear for all games in that "
@@ -8924,11 +8922,11 @@ msgstr ""
 "La manette par défaut apparaîtra automatiquement pour tous les jeux de ce"
 " système."
 
-#: templates/controllers.html:152
+#: templates/controllers.html:159
 msgid "System Default Controllers"
 msgstr "Manettes par défaut des systèmes"
 
-#: templates/controllers.html:155
+#: templates/controllers.html:162
 msgid ""
 "Assign a default controller to each system. Games will inherit this "
 "controller unless manually changed."
@@ -8936,11 +8934,11 @@ msgstr ""
 "Attribuez une manette par défaut à chaque système. Les jeux hériteront de"
 " cette manette sauf modification manuelle."
 
-#: templates/controllers.html:160 templates/controllers.html:340
+#: templates/controllers.html:167 templates/controllers.html:337
 msgid "Auto-Assign Defaults"
 msgstr "Attribuer automatiquement les valeurs par défaut"
 
-#: templates/controllers.html:163
+#: templates/controllers.html:170
 msgid ""
 "Automatically assigns appropriate controllers to all systems based on "
 "hardware type"
@@ -8949,15 +8947,15 @@ msgstr ""
 "selon le type de matériel"
 
 #: templates/_macros/letter_jump.html:8
-#: templates/_macros/library_controls.html:115 templates/controllers.html:172
+#: templates/_macros/library_controls.html:115 templates/controllers.html:179
 msgid "Jump to:"
 msgstr "Aller à :"
 
-#: templates/controllers.html:187
+#: templates/controllers.html:194
 msgid "Add New Controller"
 msgstr "Ajouter une nouvelle manette"
 
-#: templates/controllers.html:190
+#: templates/controllers.html:197
 msgid ""
 "Add a custom controller to the library. Select one or more systems, or "
 "leave empty for \"Universal\" controllers."
@@ -8965,20 +8963,20 @@ msgstr ""
 "Ajoutez une manette personnalisée à la bibliothèque. Sélectionnez un ou "
 "plusieurs systèmes, ou laissez vide pour les manettes « universelles »."
 
-#: templates/controllers.html:195 templates/controllers.html:276
+#: templates/controllers.html:202 templates/controllers.html:273
 msgid "Controller Name"
 msgstr "Nom de la manette"
 
-#: templates/controllers.html:196 templates/controllers.html:277
+#: templates/controllers.html:203 templates/controllers.html:274
 msgid "e.g., SNES Mouse"
 msgstr "par ex. SNES Mouse"
 
-#: templates/controllers.html:204 templates/controllers.html:285
-#: templates/controllers.html:338
+#: templates/controllers.html:211 templates/controllers.html:282
+#: templates/controllers.html:335
 msgid "+ Add system..."
 msgstr "+ Ajouter un système..."
 
-#: templates/controllers.html:207
+#: templates/controllers.html:214
 msgid ""
 "Leave empty for Universal controllers. Select multiple systems for shared"
 " controllers."
@@ -8986,37 +8984,37 @@ msgstr ""
 "Laissez vide pour les manettes universelles. Sélectionnez plusieurs "
 "systèmes pour les manettes partagées."
 
-#: templates/controllers.html:212 templates/controllers.html:293
+#: templates/controllers.html:219 templates/controllers.html:290
 msgid "e.g., Nintendo, Sony, or custom..."
 msgstr "par ex. Nintendo, Sony, ou personnalisé..."
 
-#: templates/controllers.html:230 templates/controllers.html:296
+#: templates/controllers.html:227 templates/controllers.html:293
 msgid "Release Year"
 msgstr "Année de sortie"
 
-#: templates/controllers.html:231 templates/controllers.html:297
+#: templates/controllers.html:228 templates/controllers.html:294
 msgid "e.g., 1992"
 msgstr "par ex. 1992"
 
-#: templates/controllers.html:235 templates/controllers.html:301
-#: templates/museum/_parts/controllers.html:73
-#: templates/museum/gallery_system.html:97
+#: templates/controllers.html:232 templates/controllers.html:298
+#: templates/museum/_parts/controllers.html:71
+#: templates/museum/gallery_system.html:95
 msgid "Button Layout"
 msgstr "Disposition des boutons"
 
-#: templates/controllers.html:236 templates/controllers.html:302
+#: templates/controllers.html:233 templates/controllers.html:299
 msgid "e.g., D-Pad, A, B, Start, Select"
 msgstr "par ex. D-Pad, A, B, Start, Select"
 
-#: templates/controllers.html:240 templates/controllers.html:306
+#: templates/controllers.html:237 templates/controllers.html:303
 msgid "Brief description of the controller..."
 msgstr "Brève description de la manette..."
 
-#: templates/controllers.html:253
+#: templates/controllers.html:250
 msgid "Controller Library"
 msgstr "Bibliothèque de manettes"
 
-#: templates/controllers.html:256
+#: templates/controllers.html:253
 msgid ""
 "All controllers in the database, sorted alphabetically by manufacturer. "
 "Click to expand details. You can delete custom controllers."
@@ -9025,131 +9023,127 @@ msgstr ""
 "selon le fabricant. Cliquez pour afficher les détails. Vous pouvez "
 "supprimer les manettes personnalisées."
 
-#: templates/controllers.html:269
+#: templates/controllers.html:266
 msgid "Edit Controller"
 msgstr "Modifier la manette"
 
-#: templates/controllers.html:288
+#: templates/controllers.html:285
 msgid "Leave empty for Universal controllers."
 msgstr "Laissez vide pour les manettes universelles."
 
 #: templates/_modals/edit_modal.html:16
-#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:313
+#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:310
 #: templates/tags.html:464 templates/wishlist.html:673
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
-#: templates/controllers.html:324
+#: templates/controllers.html:321
 #, python-brace-format
 msgid "Add a default controller for {system}"
 msgstr "Ajouter une manette par défaut pour {system}"
 
-#: templates/controllers.html:326
+#: templates/controllers.html:323
 msgid "No systems found"
 msgstr "Aucun système trouvé"
 
-#: templates/controllers.html:327
+#: templates/controllers.html:324
 msgid "None set"
 msgstr "Aucune définie"
 
-#: templates/controllers.html:328
+#: templates/controllers.html:325
 msgid "+ Add default controller..."
 msgstr "+ Ajouter une manette par défaut..."
 
-#: templates/controllers.html:329
+#: templates/controllers.html:326
 msgid "Universal"
 msgstr "Universelle"
 
-#: templates/controllers.html:330
+#: templates/controllers.html:327
 msgid "Universal (no systems selected)"
 msgstr "Universelle (aucun système sélectionné)"
 
-#: templates/controllers.html:331
+#: templates/controllers.html:328
 msgid "Systems:"
 msgstr "Systèmes :"
 
-#: templates/controllers.html:332
+#: templates/controllers.html:329
 msgid "Buttons:"
 msgstr "Boutons :"
 
-#: templates/controllers.html:335
+#: templates/controllers.html:332
 msgid "No controllers in library. Add some using the form above!"
 msgstr ""
 "Aucune manette dans la bibliothèque. Ajoutez-en avec le formulaire ci-"
 "dessus !"
 
-#: templates/controllers.html:336
+#: templates/controllers.html:333
 msgid "Could not load the controller library. Reload the page to try again."
 msgstr ""
 "Impossible de charger la bibliothèque de manettes. Rechargez la page pour"
 " réessayer."
 
-#: templates/controllers.html:337
+#: templates/controllers.html:334
 #, python-brace-format
 msgid "{count} controllers across {manufacturers} manufacturers"
 msgstr "{count} manettes de {manufacturers} fabricants"
 
-#: templates/controllers.html:339
+#: templates/controllers.html:336
 msgid "Assigning..."
 msgstr "Attribution..."
 
-#: templates/controllers.html:341
+#: templates/controllers.html:338
 #, python-brace-format
 msgid "Successfully assigned {count} default controllers to systems."
 msgstr "{count} manettes par défaut attribuées aux systèmes."
 
-#: templates/controllers.html:342
+#: templates/controllers.html:339
 msgid "Failed to assign controllers"
 msgstr "Échec de l'attribution des manettes"
 
-#: templates/controllers.html:343
+#: templates/controllers.html:340
 msgid "Network error while assigning controllers"
 msgstr "Erreur réseau lors de l'attribution des manettes"
 
-#: templates/controllers.html:557
+#: templates/controllers.html:548
 msgid "Edited"
 msgstr "Modifié"
 
-#: templates/controllers.html:558
+#: templates/controllers.html:549
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr "Modifié ici, donc les mises à jour de RetroDB ne l'écraseront pas."
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Missing Input"
 msgstr "Saisie manquante"
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Please enter a controller name"
 msgstr "Veuillez saisir un nom de manette"
 
-#: templates/controllers.html:934
+#: templates/controllers.html:912
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "La manette « {name} » a été ajoutée à la bibliothèque."
 
-#: templates/controllers.html:936 templates/controllers.html:940
+#: templates/controllers.html:914 templates/controllers.html:918
 msgid "Failed to add controller"
 msgstr "Échec de l'ajout de la manette"
 
-#: templates/controllers.html:1008 templates/controllers.html:1012
-msgid "Failed to set default controller"
-msgstr "Échec de la définition de la manette par défaut"
-
-#: templates/controllers.html:1026 templates/controllers.html:1046
-#: templates/controllers.html:1050
+#: templates/controllers.html:961 templates/controllers.html:981
+#: templates/controllers.html:985
 msgid "Failed to add default controller"
 msgstr "Échec de l'ajout de la manette par défaut"
 
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018
 msgid "Failed to remove default controller"
 msgstr "Échec du retrait de la manette par défaut"
 
-#: templates/controllers.html:1139
+#: templates/controllers.html:1074
 msgid "Delete Controller"
 msgstr "Supprimer la manette"
 
-#: templates/controllers.html:1140
+#: templates/controllers.html:1075
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -9158,33 +9152,33 @@ msgstr ""
 "Voulez-vous vraiment supprimer {name} ?<br><br>Elle sera retirée de la "
 "bibliothèque et des systèmes qui l'utilisent par défaut."
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 msgid "Deleted"
 msgstr "Supprimée"
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "La manette « {name} » a été retirée."
 
-#: templates/controllers.html:1163 templates/controllers.html:1167
+#: templates/controllers.html:1089 templates/controllers.html:1093
 msgid "Failed to delete controller"
 msgstr "Échec de la suppression de la manette"
 
-#: templates/controllers.html:1185
+#: templates/controllers.html:1111
 msgid "Failed to load controller"
 msgstr "Échec du chargement de la manette"
 
-#: templates/controllers.html:1216
+#: templates/controllers.html:1142
 msgid "Failed to load controller data"
 msgstr "Échec du chargement des données de la manette"
 
-#: templates/controllers.html:1274
+#: templates/controllers.html:1190
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "La manette « {name} » a été mise à jour."
 
-#: templates/controllers.html:1276 templates/controllers.html:1280
+#: templates/controllers.html:1192 templates/controllers.html:1196
 msgid "Failed to update controller"
 msgstr "Échec de la mise à jour de la manette"
 
@@ -9824,11 +9818,11 @@ msgid "Delete game from database"
 msgstr "Supprimer le jeu de la base de données"
 
 #: templates/game_detail.html:190 templates/game_detail.html:206
-#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:99
-#: templates/museum/gallery_system.html:24
-#: templates/museum/gallery_system.html:86 templates/museum/hall.html:107
+#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/gallery_system.html:25
+#: templates/museum/gallery_system.html:84 templates/museum/hall.html:107
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Agrandir %(name)s"
@@ -10185,7 +10179,7 @@ msgid "Regional Versions"
 msgstr "Versions régionales"
 
 #: templates/game_detail.html:840 templates/museum/_parts/facts.html:4
-#: templates/museum/_parts/specs.html:9
+#: templates/museum/_parts/spec_rows.html:7
 msgid "Released"
 msgstr "Sorti"
 
@@ -18534,124 +18528,43 @@ msgstr "Histoire pas encore rédigée"
 msgid "Compare tray"
 msgstr "Panier de comparaison"
 
-#: templates/museum/_parts/history.html:7
-#: templates/museum/encyclopedia_system.html:19
-#: templates/museum/gallery_system.html:55
-#, python-format
-msgid "Generated by %(generated_by)s on %(generated_at)s"
-msgstr "Généré par %(generated_by)s le %(generated_at)s"
-
-#: templates/museum/_parts/history.html:22
-#: templates/museum/encyclopedia_system.html:31
-#: templates/museum/gallery_system.html:61
-msgid ""
-"No history generated yet. Click \"Generate Content\" to create AI-"
-"generated history for this system."
-msgstr ""
-"Aucun historique généré pour le moment. Cliquez sur « Générer le contenu "
-"» pour créer un historique généré par IA pour ce système."
-
-#: templates/museum/_parts/specs.html:3
-#: templates/museum/encyclopedia_system.html:38
+#: templates/museum/_parts/specs.html:4
+#: templates/museum/encyclopedia_system.html:36
 msgid "Technical Specifications"
 msgstr "Caractéristiques techniques"
 
-#: templates/museum/_parts/specs.html:10
-#: templates/museum/encyclopedia_system.html:40
-msgid "CPU"
-msgstr "CPU"
-
-#: templates/museum/_parts/specs.html:11
-#: templates/museum/encyclopedia_system.html:40
-msgid "GPU"
-msgstr "GPU"
-
-#: templates/museum/_parts/specs.html:12
-#: templates/museum/encyclopedia_system.html:40
-msgid "RAM"
-msgstr "RAM"
-
-#: templates/museum/_parts/specs.html:13
-#: templates/museum/encyclopedia_system.html:40
-msgid "VRAM"
-msgstr "VRAM"
-
-#: templates/museum/_parts/specs.html:14
-#: templates/museum/encyclopedia_system.html:40
-msgid "Resolution"
-msgstr "Résolution"
-
-#: templates/museum/_parts/specs.html:15
-#: templates/museum/encyclopedia_system.html:40
-msgid "Colors"
-msgstr "Couleurs"
-
-#: templates/museum/_parts/specs.html:16
-#: templates/museum/encyclopedia_system.html:40
-msgid "Sound"
-msgstr "Son"
-
-#: templates/museum/_parts/specs.html:17
-#: templates/museum/encyclopedia_system.html:40
-msgid "Media"
-msgstr "Support"
-
-#: templates/museum/encyclopedia_system.html:49
+#: templates/museum/encyclopedia_system.html:47
 msgid "Fact box"
 msgstr "Fiche technique"
 
-#: templates/museum/encyclopedia_system.html:56
+#: templates/museum/encyclopedia_system.html:54
 msgid "Against its rival"
 msgstr "Face à son rival"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:77
-#: templates/museum/hall_system.html:42
+#: templates/museum/encyclopedia_system.html:75
+#: templates/museum/hall_system.html:43
 msgid "Top 10 Games"
 msgstr "Top 10 des jeux"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:81
-#: templates/museum/gallery_system.html:125
+#: templates/museum/encyclopedia_system.html:79
+#: templates/museum/gallery_system.html:120
 msgid "AI suggested"
 msgstr "Suggéré par IA"
 
-#: templates/museum/encyclopedia_system.html:89
-#: templates/museum/gallery_system.html:75 templates/museum/hall_system.html:55
-msgid ""
-"No controllers registered for this system. Add controllers from the "
-"system game list page."
-msgstr ""
-"Aucune manette enregistrée pour ce système. Ajoutez des manettes depuis "
-"la page de liste des jeux du système."
-
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:59
+#: templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
 msgid "Peripherals"
 msgstr "Périphériques"
 
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/gallery_system.html:76 templates/museum/hall_system.html:60
-msgid ""
-"No add-ons, memory cards or other peripherals are listed for this system "
-"yet."
-msgstr ""
-"Aucun accessoire, carte mémoire ou autre périphérique n'est encore "
-"répertorié pour ce système."
-
-#: templates/museum/_parts/controllers.html:56
-#: templates/museum/encyclopedia_system.html:106
-#: templates/museum/gallery_system.html:101
-msgid "View in 3D"
-msgstr "Voir en 3D"
-
-#: templates/museum/encyclopedia_system.html:118
-#: templates/museum/gallery_system.html:131
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:65
+#: templates/museum/encyclopedia_system.html:114
+#: templates/museum/gallery_system.html:126
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
 msgid "In my library"
 msgstr "Dans ma bibliothèque"
 
-#: templates/museum/encyclopedia_system.html:123
+#: templates/museum/encyclopedia_system.html:119
 msgid "See also"
 msgstr "Voir aussi"
 
@@ -18661,7 +18574,7 @@ msgstr ""
 "Chaque système de votre bibliothèque, présenté comme une pièce "
 "d’exposition avec sa propre plaque."
 
-#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:36
+#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:37
 #, python-format
 msgid "%(n)s of my games runs on it."
 msgid_plural "%(n)s of my games run on it."
@@ -18683,40 +18596,40 @@ msgid_plural "%(n)s games in my library"
 msgstr[0] "%(n)s jeu dans ma bibliothèque"
 msgstr[1] "%(n)s jeux dans ma bibliothèque"
 
-#: templates/museum/gallery_system.html:39
+#: templates/museum/gallery_system.html:40
 msgid "Open my games for it"
 msgstr "Ouvrir mes jeux pour ce système"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:45
+#: templates/museum/gallery_system.html:46
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr ""
 "Faites-le tourner avec la souris ou le doigt, ou avec les touches "
 "fléchées."
 
-#: templates/museum/_parts/history.html:4
-#: templates/museum/gallery_system.html:52 templates/museum/hall_system.html:40
+#: templates/museum/_parts/history.html:5
+#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
 msgid "History"
 msgstr "Histoire"
 
-#: templates/museum/gallery_system.html:65
+#: templates/museum/gallery_system.html:62
 msgid "Exhibit label"
 msgstr "Étiquette de la pièce"
 
-#: templates/museum/gallery_system.html:75
+#: templates/museum/gallery_system.html:72
 msgid "Display case: controllers"
 msgstr "Vitrine : manettes"
 
-#: templates/museum/gallery_system.html:76
+#: templates/museum/gallery_system.html:73
 msgid "Display case: add-ons and peripherals"
 msgstr "Vitrine : accessoires et périphériques"
 
-#: templates/museum/gallery_system.html:114
+#: templates/museum/gallery_system.html:109
 msgid "On show from my library: the top 10"
 msgstr "Exposés depuis ma bibliothèque : le top 10"
 
-#: templates/museum/gallery_system.html:134
-#: templates/museum/hall_system.html:69
+#: templates/museum/gallery_system.html:129
+#: templates/museum/hall_system.html:70
 msgid "Before and after"
 msgstr "Avant et après"
 
@@ -18764,17 +18677,17 @@ msgstr[1] "%(count)s systèmes"
 msgid "Content generated"
 msgstr "Contenu généré"
 
-#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:27
+#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:28
 #, python-format
 msgid "View Library (%(count)s)"
 msgstr "Voir la bibliothèque (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:31
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
 msgid "Back to Museum"
 msgstr "Retour au musée"
 
-#: templates/museum/hall_system.html:41
+#: templates/museum/hall_system.html:42
 msgid "Specifications"
 msgstr "Caractéristiques"
 
@@ -18787,16 +18700,6 @@ msgid "No system matches that search. Clear the search box to see them all."
 msgstr ""
 "Aucun système ne correspond à cette recherche. Videz le champ de "
 "recherche pour tous les voir."
-
-#: templates/museum/_parts/browse_foot.html:13
-#: templates/museum/_parts/dialogs.html:3
-msgid "Hardware image viewer"
-msgstr "Visionneuse d'images de matériel"
-
-#: templates/museum/_parts/browse_foot.html:14
-#: templates/museum/_parts/dialogs.html:4
-msgid "Close hardware viewer"
-msgstr "Fermer la visionneuse de matériel"
 
 #: templates/museum/_parts/browse_head.html:11
 #, python-format
@@ -18819,31 +18722,27 @@ msgstr "réussis,"
 msgid "skipped,"
 msgstr "ignorés,"
 
-#: templates/museum/_parts/controllers.html:12
+#: templates/museum/_parts/controllers.html:13
 msgid "Fetch All Images"
 msgstr "Récupérer toutes les images"
 
-#: templates/museum/_parts/dialogs.html:5
-msgid "Hardware"
-msgstr "Matériel"
-
-#: templates/museum/_parts/dialogs.html:12
+#: templates/museum/_parts/dialogs.html:7
 msgid "Close 3D viewer"
 msgstr "Fermer la vue 3D"
 
-#: templates/museum/_parts/dialogs.html:14
+#: templates/museum/_parts/dialogs.html:9
 msgid "Loading the 3D model…"
 msgstr "Chargement du modèle 3D…"
 
-#: templates/museum/_parts/dialogs.html:15
+#: templates/museum/_parts/dialogs.html:10
 msgid "This 3D model could not be shown."
 msgstr "Ce modèle 3D n’a pas pu être affiché."
 
-#: templates/museum/_parts/dialogs.html:16
+#: templates/museum/_parts/dialogs.html:11
 msgid "This browser cannot show 3D models."
 msgstr "Ce navigateur ne peut pas afficher de modèles 3D."
 
-#: templates/museum/_parts/dialogs.html:17
+#: templates/museum/_parts/dialogs.html:12
 msgid ""
 "3D model: drag or use the arrow keys to turn it, + and - to zoom, Home to"
 " reset"
@@ -18851,7 +18750,7 @@ msgstr ""
 "Modèle 3D : faites glisser ou utilisez les flèches pour le faire tourner,"
 " + et - pour zoomer, Home pour réinitialiser"
 
-#: templates/museum/_parts/dialogs.html:27
+#: templates/museum/_parts/dialogs.html:22
 msgid ""
 "Drag or use the arrow keys to turn • Wheel or + and - to zoom • Double-"
 "click or Home to reset • ESC to close"
@@ -18859,31 +18758,31 @@ msgstr ""
 "Glisser ou flèches pour tourner • Molette ou + et - pour zoomer • Double-"
 "clic ou Home pour réinitialiser • ESC pour fermer"
 
-#: templates/museum/_parts/dialogs.html:33
+#: templates/museum/_parts/dialogs.html:28
 msgid "Controller image viewer"
 msgstr "Visionneuse d'images de manettes"
 
-#: templates/museum/_parts/dialogs.html:34
+#: templates/museum/_parts/dialogs.html:29
 msgid "Close controller viewer"
 msgstr "Fermer la visionneuse de manettes"
 
-#: templates/museum/_parts/dialogs.html:35
+#: templates/museum/_parts/dialogs.html:30
 msgid "Previous controller"
 msgstr "Manette précédente"
 
-#: templates/museum/_parts/dialogs.html:37
+#: templates/museum/_parts/dialogs.html:32
 msgid "Next controller"
 msgstr "Manette suivante"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "Use"
 msgstr "Utilisez"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "arrow keys to navigate"
 msgstr "les flèches pour naviguer"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "ESC to close"
 msgstr "ÉCHAP pour fermer"
 
@@ -18899,7 +18798,8 @@ msgstr "Modifier les infos"
 msgid "Maker"
 msgstr "Fabricant"
 
-#: templates/museum/_parts/facts.html:5 templates/museum/_parts/specs.html:19
+#: templates/museum/_parts/facts.html:5
+#: templates/museum/_parts/spec_rows.html:17
 msgid "Generation"
 msgstr "Génération"
 
@@ -18962,6 +18862,18 @@ msgstr "Par fabricant"
 msgid "Most games in my library"
 msgstr "Le plus de jeux dans ma bibliothèque"
 
+#: templates/museum/_parts/hw_lightbox.html:2
+msgid "Hardware image viewer"
+msgstr "Visionneuse d'images de matériel"
+
+#: templates/museum/_parts/hw_lightbox.html:3
+msgid "Close hardware viewer"
+msgstr "Fermer la visionneuse de matériel"
+
+#: templates/museum/_parts/hw_lightbox.html:4
+msgid "Hardware"
+msgstr "Matériel"
+
 #: templates/museum/_parts/hw_picture.html:7
 msgid "Hardware picture"
 msgstr "Image du matériel"
@@ -19008,11 +18920,11 @@ msgstr "Lancement : %(regions)s"
 msgid "Launches"
 msgstr "Lancement"
 
-#: templates/museum/_parts/model_credit.html:4
+#: templates/museum/_parts/model_credit.html:9
 msgid "3D model made for RetroDB, shared under CC BY 4.0."
 msgstr "Modèle 3D réalisé pour RetroDB, partagé sous CC BY 4.0."
 
-#: templates/museum/_parts/model_credit.html:6
+#: templates/museum/_parts/model_credit.html:14
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed "
@@ -19021,12 +18933,7 @@ msgstr ""
 "Modèle 3D « %(title)s » par %(author)s, partagé sous CC BY-SA 4.0, "
 "modifié pour RetroDB."
 
-#: templates/museum/_parts/model_credit.html:7
-#: templates/museum/_parts/model_credit.html:10
-msgid "Model page"
-msgstr "Page du modèle"
-
-#: templates/museum/_parts/model_credit.html:9
+#: templates/museum/_parts/model_credit.html:16
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for "
@@ -19035,18 +18942,22 @@ msgstr ""
 "Modèle 3D « %(title)s » par %(author)s, partagé sous CC BY 4.0, modifié "
 "pour RetroDB."
 
-#: templates/museum/_parts/model_credit.html:12
+#: templates/museum/_parts/model_credit.html:20
+msgid "Model page"
+msgstr "Page du modèle"
+
+#: templates/museum/_parts/model_credit.html:23
 msgid "Licence"
 msgstr "Licence"
 
-#: templates/museum/_parts/model_credit.html:14
+#: templates/museum/_parts/model_credit.html:26
 #, python-format
 msgid "Logos and trademarks on this model belong to their owners: %(owners)s."
 msgstr ""
 "Les logos et marques de ce modèle appartiennent à leurs propriétaires : "
 "%(owners)s."
 
-#: templates/museum/_parts/model_credit.html:16
+#: templates/museum/_parts/model_credit.html:28
 msgid "All logos and trademarks belong to the companies that own them."
 msgstr ""
 "Tous les logos et toutes les marques appartiennent aux entreprises qui en"
@@ -19077,6 +18988,39 @@ msgstr "Page de la photo"
 msgid "Light gun"
 msgstr "Pistolet optique"
 
+#: templates/museum/_parts/pieces.html:5
+#, python-format
+msgid "Generated by %(generated_by)s on %(generated_at)s"
+msgstr "Généré par %(generated_by)s le %(generated_at)s"
+
+#: templates/museum/_parts/pieces.html:16
+msgid ""
+"No history generated yet. Click \"Generate Content\" to create AI-"
+"generated history for this system."
+msgstr ""
+"Aucun historique généré pour le moment. Cliquez sur « Générer le contenu "
+"» pour créer un historique généré par IA pour ce système."
+
+#: templates/museum/_parts/pieces.html:20
+msgid ""
+"No controllers registered for this system. Add controllers from the "
+"system game list page."
+msgstr ""
+"Aucune manette enregistrée pour ce système. Ajoutez des manettes depuis "
+"la page de liste des jeux du système."
+
+#: templates/museum/_parts/pieces.html:24
+msgid ""
+"No add-ons, memory cards or other peripherals are listed for this system "
+"yet."
+msgstr ""
+"Aucun accessoire, carte mémoire ou autre périphérique n'est encore "
+"répertorié pour ce système."
+
+#: templates/museum/_parts/pieces.html:31
+msgid "View in 3D"
+msgstr "Voir en 3D"
+
 #: templates/museum/_parts/related.html:4
 #, python-format
 msgid "Came before: %(name)s"
@@ -19092,7 +19036,39 @@ msgstr "Suivante : %(name)s"
 msgid "Rival: %(name)s"
 msgstr "Concurrente : %(name)s"
 
-#: templates/museum/_parts/specs.html:32
+#: templates/museum/_parts/spec_rows.html:8
+msgid "CPU"
+msgstr "CPU"
+
+#: templates/museum/_parts/spec_rows.html:9
+msgid "GPU"
+msgstr "GPU"
+
+#: templates/museum/_parts/spec_rows.html:10
+msgid "RAM"
+msgstr "RAM"
+
+#: templates/museum/_parts/spec_rows.html:11
+msgid "VRAM"
+msgstr "VRAM"
+
+#: templates/museum/_parts/spec_rows.html:12
+msgid "Resolution"
+msgstr "Résolution"
+
+#: templates/museum/_parts/spec_rows.html:13
+msgid "Colors"
+msgstr "Couleurs"
+
+#: templates/museum/_parts/spec_rows.html:14
+msgid "Sound"
+msgstr "Son"
+
+#: templates/museum/_parts/spec_rows.html:15
+msgid "Media"
+msgstr "Support"
+
+#: templates/museum/_parts/specs.html:17
 msgid "No specifications available for this system."
 msgstr "Aucune caractéristique disponible pour ce système."
 

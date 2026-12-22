@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 22:21+0200\n"
+"POT-Creation-Date: 2026-12-23 00:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -273,8 +273,8 @@ msgstr "В этой системе нет игр с RetroAchievements"
 msgid "Sync already in progress for %(name)s"
 msgstr "Синхронизация для %(name)s уже выполняется"
 
-#: routes/achievements.py:388 routes/platform_import.py:456
-#: routes/platform_import.py:671 routes/ra_sync.py:139
+#: routes/achievements.py:388 routes/platform_import.py:457
+#: routes/platform_import.py:672 routes/ra_sync.py:139
 msgid "That job belongs to another user"
 msgstr "Это задание принадлежит другому пользователю"
 
@@ -640,7 +640,7 @@ msgid "A bonus disc links to a main game, one level only"
 msgstr "Бонусный диск привязывается к основной игре, только на один уровень"
 
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1493
-#: routes/games.py:1541 routes/platform_import.py:306 routes/scrape_logs.py:106
+#: routes/games.py:1541 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
 #: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:646
 #: routes/scraper.py:667 routes/settings.py:332 routes/settings.py:359
@@ -992,8 +992,8 @@ msgstr "Время игры, с которым было открыто окно,
 msgid "No fields to update"
 msgstr "Нет полей для обновления"
 
-#: routes/games.py:1282 routes/platform_import.py:414
-#: routes/platform_import.py:629 routes/platform_import.py:906
+#: routes/games.py:1282 routes/platform_import.py:415
+#: routes/platform_import.py:630 routes/platform_import.py:907
 #: routes/trophies.py:1879 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
@@ -1446,15 +1446,15 @@ msgstr "Файл изображения не найден"
 msgid "Background removal failed"
 msgstr "Не удалось удалить фон"
 
-#: routes/platform_import.py:347
+#: routes/platform_import.py:348
 msgid "No Steam key yet. Add yours under Settings → My Profile."
 msgstr "Ключа Steam пока нет. Добавьте свой в разделе Настройки → Мой профиль."
 
-#: routes/platform_import.py:349
+#: routes/platform_import.py:350
 msgid "No Steam ID yet. Add yours under Settings → My Profile."
 msgstr "Steam ID пока нет. Добавьте свой в разделе Настройки → Мой профиль."
 
-#: routes/platform_import.py:355
+#: routes/platform_import.py:356
 #, python-format
 msgid ""
 "Could not resolve Steam vanity URL \"%(steam_id)s\". Use your 17-digit "
@@ -1463,7 +1463,7 @@ msgstr ""
 "Не удалось определить произвольный URL Steam «%(steam_id)s». Используйте "
 "вместо этого 17-значный Steam ID."
 
-#: routes/platform_import.py:361
+#: routes/platform_import.py:362
 msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
@@ -1471,42 +1471,42 @@ msgstr ""
 "Игры не найдены. Убедитесь, что ваш профиль Steam и информация об играх "
 "открыты для всех (Public)."
 
-#: routes/platform_import.py:419
+#: routes/platform_import.py:420
 msgid "Could not create Windows system entry"
 msgstr "Не удалось создать запись системы Windows"
 
-#: routes/platform_import.py:476
+#: routes/platform_import.py:477
 msgid "Paste your OpenXBL key first."
 msgstr "Сначала вставьте ключ OpenXBL."
 
-#: routes/platform_import.py:481
+#: routes/platform_import.py:482
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL не принял этот ключ. Скопируйте его ещё раз на xbl.io."
 
-#: routes/platform_import.py:485 routes/platform_import.py:545
+#: routes/platform_import.py:486 routes/platform_import.py:546
 #: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
 msgstr "Достигнут часовой лимит OpenXBL. Попробуйте снова через %(minutes)s мин."
 
-#: routes/platform_import.py:487 routes/platform_import.py:547
+#: routes/platform_import.py:488 routes/platform_import.py:548
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL не ответил. Попробуйте позже."
 
-#: routes/platform_import.py:539 routes/xbox_achievements.py:119
+#: routes/platform_import.py:540 routes/xbox_achievements.py:119
 #: services/jobs/platform_sync.py:857
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Сначала добавьте ключ OpenXBL в разделе «Настройки > Мой профиль»."
 
-#: routes/platform_import.py:549
+#: routes/platform_import.py:550
 msgid "No games found in Xbox title history."
 msgstr "В истории игр Xbox не найдено ни одной игры."
 
-#: routes/platform_import.py:746
+#: routes/platform_import.py:747
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr "NPSSO PSN не настроен. Добавьте его в Настройки → Мой профиль."
 
-#: routes/platform_import.py:773
+#: routes/platform_import.py:774
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr ""
 "Не удалось получить список игр PSN. Сначала попробуйте синхронизировать "
@@ -2902,9 +2902,9 @@ msgstr "ЭЛТ-экран"
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:886
 #: templates/chd_converter.html:156 templates/chd_verify.html:129
-#: templates/controllers.html:310 templates/game_detail.html:652
+#: templates/controllers.html:307 templates/game_detail.html:652
 #: templates/login.html:252 templates/museum/_parts/browse_head.html:27
-#: templates/museum/_parts/controllers.html:17
+#: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:267
 #: templates/psn_trophy_detail.html:318 templates/reports.html:543
 #: templates/screenshot_dedup.html:276 templates/settings_emulators.html:280
@@ -3036,7 +3036,7 @@ msgstr "Нажмите, чтобы отфильтровать; Shift+клик, �
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:709
 #: templates/archive_scanner.html:717 templates/base.html:256
 #: templates/base.html:340 templates/base.html:357 templates/base.html:773
-#: templates/compare_games.html:186 templates/controllers.html:270
+#: templates/compare_games.html:186 templates/controllers.html:267
 #: templates/dashboard.html:32 templates/dashboard.html:40
 #: templates/list_detail.html:91 templates/reports.html:490
 #: templates/systems.html:124 templates/tags.html:43 templates/tags.html:82
@@ -3118,7 +3118,7 @@ msgstr "Не удалось подключиться"
 msgid "Content generated successfully"
 msgstr "Контент успешно сгенерирован"
 
-#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:36
+#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:31
 msgid "Controller"
 msgstr "Контроллер"
 
@@ -3465,7 +3465,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation игнорирует читы в хардкорном режиме."
 
 #: services/js_i18n_strings.py:955 templates/_modals/game_detail_modal.html:71
-#: templates/_settings_tabs/account.html:781 templates/controllers.html:333
+#: templates/_settings_tabs/account.html:781 templates/controllers.html:330
 #: templates/game_detail.html:142 templates/wishlist.html:621
 msgid "Edit"
 msgstr "Редактировать"
@@ -3503,15 +3503,14 @@ msgstr "Записи объединены."
 #: templates/archive_scanner.html:1471 templates/chd_converter.html:385
 #: templates/chd_converter.html:468 templates/chd_converter.html:472
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
-#: templates/chd_verify.html:375 templates/controllers.html:936
-#: templates/controllers.html:940 templates/controllers.html:1008
-#: templates/controllers.html:1012 templates/controllers.html:1026
-#: templates/controllers.html:1046 templates/controllers.html:1050
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083 templates/controllers.html:1163
-#: templates/controllers.html:1167 templates/controllers.html:1185
-#: templates/controllers.html:1216 templates/controllers.html:1276
-#: templates/controllers.html:1280 templates/dashboard.html:1233
+#: templates/chd_verify.html:375 templates/controllers.html:914
+#: templates/controllers.html:918 templates/controllers.html:961
+#: templates/controllers.html:981 templates/controllers.html:985
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018 templates/controllers.html:1089
+#: templates/controllers.html:1093 templates/controllers.html:1111
+#: templates/controllers.html:1142 templates/controllers.html:1192
+#: templates/controllers.html:1196 templates/dashboard.html:1233
 #: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:342
@@ -4198,7 +4197,7 @@ msgstr ""
 " «{match}». Подтвердите перед сохранением."
 
 #: services/js_i18n_strings.py:1103
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Memory"
 msgstr "Память"
 
@@ -4667,7 +4666,7 @@ msgid "Processing..."
 msgstr "Обработка…"
 
 #: services/js_i18n_strings.py:1208
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Processor speed"
 msgstr "Скорость процессора"
 
@@ -4735,7 +4734,7 @@ msgstr "Перезагрузить страницу"
 msgid "Remove"
 msgstr "Удалить"
 
-#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:33
 msgid "Remove BG"
 msgstr "Удалить фон"
 
@@ -4743,7 +4742,7 @@ msgstr "Удалить фон"
 msgid "Remove Xbox key"
 msgstr "Удалить ключ Xbox"
 
-#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:33
 msgid "Remove background"
 msgstr "Удалить фон"
 
@@ -4764,7 +4763,7 @@ msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "Удалить ваш ключ OpenXBL? Импортированные игры и достижения останутся."
 
 #: services/js_i18n_strings.py:1230 templates/archive_scanner.html:974
-#: templates/controllers.html:415 templates/controllers.html:826
+#: templates/controllers.html:414 templates/controllers.html:824
 #: templates/rom_tools_settings.html:400 templates/rom_tools_settings.html:441
 #: templates/settings.html:1357
 #, python-brace-format
@@ -5002,8 +5001,8 @@ msgstr "Эффект экрана"
 
 #: services/js_i18n_strings.py:1280 templates/compare_games.html:194
 #: templates/list_detail.html:99 templates/logs.html:806
-#: templates/museum/_parts/controllers.html:33
-#: templates/museum/_parts/controllers.html:42
+#: templates/museum/_parts/controllers.html:34
+#: templates/museum/_parts/controllers.html:43
 #: templates/psn_trophy_detail.html:313
 msgid "Search"
 msgstr "Поиск"
@@ -5016,7 +5015,7 @@ msgstr "Ошибка поиска."
 msgid "Search failed. Try again."
 msgstr "Поиск не удался. Попробуйте ещё раз."
 
-#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:33
+#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:34
 msgid "Search for a new image"
 msgstr "Найти новое изображение"
 
@@ -5370,8 +5369,8 @@ msgid "System"
 msgstr "Система"
 
 #: services/js_i18n_strings.py:1352 templates/achievements_system.html:51
-#: templates/base.html:135 templates/controllers.html:199
-#: templates/controllers.html:280 templates/dashboard.html:19
+#: templates/base.html:135 templates/controllers.html:206
+#: templates/controllers.html:277 templates/dashboard.html:19
 #: templates/game_detail.html:26 templates/system_games.html:16
 msgid "Systems"
 msgstr "Системы"
@@ -5636,7 +5635,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Необработанное отклонение: {error}"
 
 #: services/js_i18n_strings.py:1404 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Units sold"
 msgstr "Продано устройств"
 
@@ -5690,8 +5689,8 @@ msgstr "Обновлено"
 msgid "Updated from {from} to {to}."
 msgstr "Обновлено с {from} до {to}."
 
-#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:34
-#: templates/museum/_parts/controllers.html:43
+#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:35
+#: templates/museum/_parts/controllers.html:44
 msgid "Upload"
 msgstr "Загрузить"
 
@@ -5708,7 +5707,7 @@ msgstr "Загрузка не удалась"
 msgid "Upload failed: {error}"
 msgstr "Не удалось загрузить: {error}"
 
-#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:35
 msgid "Upload your own image"
 msgstr "Загрузить своё изображение"
 
@@ -5862,7 +5861,7 @@ msgid "in queue"
 msgstr "в очереди"
 
 #: services/js_i18n_strings.py:1451
-#: templates/museum/encyclopedia_system.html:66
+#: templates/museum/encyclopedia_system.html:64
 msgid "not known"
 msgstr "неизвестно"
 
@@ -7017,8 +7016,7 @@ msgid "Growth"
 msgstr "Рост"
 
 #: templates/analytics.html:22 templates/analytics.html:628
-#: templates/museum/_parts/specs.html:18
-#: templates/museum/encyclopedia_system.html:40
+#: templates/museum/_parts/spec_rows.html:16
 msgid "Storage"
 msgstr "Хранилище"
 
@@ -7299,8 +7297,8 @@ msgstr "Заполненность полей"
 #: templates/_modals/edit_modal.html:329
 #: templates/_modals/game_edit_modal.html:351 templates/analytics.html:535
 #: templates/analytics.html:2213 templates/base.html:273
-#: templates/compare_games.html:97 templates/controllers.html:239
-#: templates/controllers.html:305 templates/settings_emulators.html:264
+#: templates/compare_games.html:97 templates/controllers.html:236
+#: templates/controllers.html:302 templates/settings_emulators.html:264
 msgid "Description"
 msgstr "Описание"
 
@@ -7364,8 +7362,8 @@ msgstr "Топ систем по количеству игр"
 msgid "Rank"
 msgstr "Место"
 
-#: templates/analytics.html:626 templates/controllers.html:210
-#: templates/controllers.html:291 templates/museum/_parts/specs.html:8
+#: templates/analytics.html:626 templates/controllers.html:217
+#: templates/controllers.html:288 templates/museum/_parts/spec_rows.html:6
 msgid "Manufacturer"
 msgstr "Производитель"
 
@@ -7666,8 +7664,8 @@ msgstr "Пакетная обработка"
 msgid "Processed"
 msgstr "Обработано"
 
-#: templates/archive_scanner.html:742 templates/controllers.html:934
-#: templates/controllers.html:1274 templates/game_detail.html:3809
+#: templates/archive_scanner.html:742 templates/controllers.html:912
+#: templates/controllers.html:1190 templates/game_detail.html:3809
 #: templates/reports.html:510 templates/settings.html:3099
 msgid "Success"
 msgstr "Успех"
@@ -7682,7 +7680,7 @@ msgid "Waiting to start..."
 msgstr "Ожидание запуска…"
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:769
-#: templates/controllers.html:334 templates/game_detail.html:160
+#: templates/controllers.html:331 templates/game_detail.html:160
 #: templates/logs.html:744 templates/screenshot_dedup.html:554
 #: templates/settings.html:3024 templates/wishlist.html:622
 msgid "Delete"
@@ -8069,7 +8067,7 @@ msgid "Dashboard"
 msgstr "Панель управления"
 
 #: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:134
-#: templates/controllers.html:136 templates/game_detail.html:19
+#: templates/controllers.html:143 templates/game_detail.html:19
 #: templates/setup.html:20
 msgid "Library"
 msgstr "Библиотека"
@@ -8793,28 +8791,28 @@ msgstr "Ошибка при поиске игр."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:128 templates/museum/encyclopedia_system.html:89
-#: templates/museum/hall_system.html:43 templates/museum/hall_system.html:54
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
+#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
 msgid "Controllers"
 msgstr "Контроллеры"
 
-#: templates/controllers.html:129
+#: templates/controllers.html:136
 msgid "Back to Settings"
 msgstr "Назад к настройкам"
 
-#: templates/controllers.html:134
+#: templates/controllers.html:141
 msgid "System Defaults"
 msgstr "Настройки систем по умолчанию"
 
-#: templates/controllers.html:135 templates/controllers.html:245
+#: templates/controllers.html:142 templates/controllers.html:242
 msgid "Add Controller"
 msgstr "Добавить контроллер"
 
-#: templates/controllers.html:142
+#: templates/controllers.html:149
 msgid "Controller Management"
 msgstr "Управление контроллерами"
 
-#: templates/controllers.html:146
+#: templates/controllers.html:153
 msgid ""
 "Manage controllers and assign default controllers to each system. The "
 "default controller will automatically appear for all games in that "
@@ -8824,11 +8822,11 @@ msgstr ""
 "системе. Контроллер по умолчанию будет автоматически отображаться для "
 "всех игр этой системы."
 
-#: templates/controllers.html:152
+#: templates/controllers.html:159
 msgid "System Default Controllers"
 msgstr "Контроллеры по умолчанию для систем"
 
-#: templates/controllers.html:155
+#: templates/controllers.html:162
 msgid ""
 "Assign a default controller to each system. Games will inherit this "
 "controller unless manually changed."
@@ -8836,11 +8834,11 @@ msgstr ""
 "Назначьте контроллер по умолчанию каждой системе. Игры унаследуют этот "
 "контроллер, если не изменить его вручную."
 
-#: templates/controllers.html:160 templates/controllers.html:340
+#: templates/controllers.html:167 templates/controllers.html:337
 msgid "Auto-Assign Defaults"
 msgstr "Автоматически назначить по умолчанию"
 
-#: templates/controllers.html:163
+#: templates/controllers.html:170
 msgid ""
 "Automatically assigns appropriate controllers to all systems based on "
 "hardware type"
@@ -8849,15 +8847,15 @@ msgstr ""
 "зависимости от типа оборудования"
 
 #: templates/_macros/letter_jump.html:8
-#: templates/_macros/library_controls.html:115 templates/controllers.html:172
+#: templates/_macros/library_controls.html:115 templates/controllers.html:179
 msgid "Jump to:"
 msgstr "Перейти к:"
 
-#: templates/controllers.html:187
+#: templates/controllers.html:194
 msgid "Add New Controller"
 msgstr "Добавить новый контроллер"
 
-#: templates/controllers.html:190
+#: templates/controllers.html:197
 msgid ""
 "Add a custom controller to the library. Select one or more systems, or "
 "leave empty for \"Universal\" controllers."
@@ -8865,20 +8863,20 @@ msgstr ""
 "Добавьте собственный контроллер в библиотеку. Выберите одну или несколько"
 " систем либо оставьте пустым для «универсальных» контроллеров."
 
-#: templates/controllers.html:195 templates/controllers.html:276
+#: templates/controllers.html:202 templates/controllers.html:273
 msgid "Controller Name"
 msgstr "Название контроллера"
 
-#: templates/controllers.html:196 templates/controllers.html:277
+#: templates/controllers.html:203 templates/controllers.html:274
 msgid "e.g., SNES Mouse"
 msgstr "например, SNES Mouse"
 
-#: templates/controllers.html:204 templates/controllers.html:285
-#: templates/controllers.html:338
+#: templates/controllers.html:211 templates/controllers.html:282
+#: templates/controllers.html:335
 msgid "+ Add system..."
 msgstr "+ Добавить систему…"
 
-#: templates/controllers.html:207
+#: templates/controllers.html:214
 msgid ""
 "Leave empty for Universal controllers. Select multiple systems for shared"
 " controllers."
@@ -8886,37 +8884,37 @@ msgstr ""
 "Оставьте пустым для универсальных контроллеров. Выберите несколько систем"
 " для общих контроллеров."
 
-#: templates/controllers.html:212 templates/controllers.html:293
+#: templates/controllers.html:219 templates/controllers.html:290
 msgid "e.g., Nintendo, Sony, or custom..."
 msgstr "например, Nintendo, Sony или свой вариант…"
 
-#: templates/controllers.html:230 templates/controllers.html:296
+#: templates/controllers.html:227 templates/controllers.html:293
 msgid "Release Year"
 msgstr "Год выпуска"
 
-#: templates/controllers.html:231 templates/controllers.html:297
+#: templates/controllers.html:228 templates/controllers.html:294
 msgid "e.g., 1992"
 msgstr "например, 1992"
 
-#: templates/controllers.html:235 templates/controllers.html:301
-#: templates/museum/_parts/controllers.html:73
-#: templates/museum/gallery_system.html:97
+#: templates/controllers.html:232 templates/controllers.html:298
+#: templates/museum/_parts/controllers.html:71
+#: templates/museum/gallery_system.html:95
 msgid "Button Layout"
 msgstr "Раскладка кнопок"
 
-#: templates/controllers.html:236 templates/controllers.html:302
+#: templates/controllers.html:233 templates/controllers.html:299
 msgid "e.g., D-Pad, A, B, Start, Select"
 msgstr "например, D-Pad, A, B, Start, Select"
 
-#: templates/controllers.html:240 templates/controllers.html:306
+#: templates/controllers.html:237 templates/controllers.html:303
 msgid "Brief description of the controller..."
 msgstr "Краткое описание контроллера…"
 
-#: templates/controllers.html:253
+#: templates/controllers.html:250
 msgid "Controller Library"
 msgstr "Библиотека контроллеров"
 
-#: templates/controllers.html:256
+#: templates/controllers.html:253
 msgid ""
 "All controllers in the database, sorted alphabetically by manufacturer. "
 "Click to expand details. You can delete custom controllers."
@@ -8925,129 +8923,125 @@ msgstr ""
 "производителю. Нажмите, чтобы развернуть подробности. Собственные "
 "контроллеры можно удалить."
 
-#: templates/controllers.html:269
+#: templates/controllers.html:266
 msgid "Edit Controller"
 msgstr "Редактировать контроллер"
 
-#: templates/controllers.html:288
+#: templates/controllers.html:285
 msgid "Leave empty for Universal controllers."
 msgstr "Оставьте пустым для универсальных контроллеров."
 
 #: templates/_modals/edit_modal.html:16
-#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:313
+#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:310
 #: templates/tags.html:464 templates/wishlist.html:673
 msgid "Save Changes"
 msgstr "Сохранить изменения"
 
-#: templates/controllers.html:324
+#: templates/controllers.html:321
 #, python-brace-format
 msgid "Add a default controller for {system}"
 msgstr "Добавить контроллер по умолчанию для {system}"
 
-#: templates/controllers.html:326
+#: templates/controllers.html:323
 msgid "No systems found"
 msgstr "Системы не найдены"
 
-#: templates/controllers.html:327
+#: templates/controllers.html:324
 msgid "None set"
 msgstr "Не задано"
 
-#: templates/controllers.html:328
+#: templates/controllers.html:325
 msgid "+ Add default controller..."
 msgstr "+ Добавить контроллер по умолчанию..."
 
-#: templates/controllers.html:329
+#: templates/controllers.html:326
 msgid "Universal"
 msgstr "Универсальный"
 
-#: templates/controllers.html:330
+#: templates/controllers.html:327
 msgid "Universal (no systems selected)"
 msgstr "Универсальный (системы не выбраны)"
 
-#: templates/controllers.html:331
+#: templates/controllers.html:328
 msgid "Systems:"
 msgstr "Системы:"
 
-#: templates/controllers.html:332
+#: templates/controllers.html:329
 msgid "Buttons:"
 msgstr "Кнопки:"
 
-#: templates/controllers.html:335
+#: templates/controllers.html:332
 msgid "No controllers in library. Add some using the form above!"
 msgstr "В библиотеке нет контроллеров. Добавьте их с помощью формы выше!"
 
-#: templates/controllers.html:336
+#: templates/controllers.html:333
 msgid "Could not load the controller library. Reload the page to try again."
 msgstr ""
 "Не удалось загрузить библиотеку контроллеров. Обновите страницу и "
 "повторите попытку."
 
-#: templates/controllers.html:337
+#: templates/controllers.html:334
 #, python-brace-format
 msgid "{count} controllers across {manufacturers} manufacturers"
 msgstr "Контроллеров: {count}, производителей: {manufacturers}"
 
-#: templates/controllers.html:339
+#: templates/controllers.html:336
 msgid "Assigning..."
 msgstr "Назначение..."
 
-#: templates/controllers.html:341
+#: templates/controllers.html:338
 #, python-brace-format
 msgid "Successfully assigned {count} default controllers to systems."
 msgstr "Контроллеры по умолчанию назначены системам: {count}."
 
-#: templates/controllers.html:342
+#: templates/controllers.html:339
 msgid "Failed to assign controllers"
 msgstr "Не удалось назначить контроллеры"
 
-#: templates/controllers.html:343
+#: templates/controllers.html:340
 msgid "Network error while assigning controllers"
 msgstr "Сетевая ошибка при назначении контроллеров"
 
-#: templates/controllers.html:557
+#: templates/controllers.html:548
 msgid "Edited"
 msgstr "Отредактировано"
 
-#: templates/controllers.html:558
+#: templates/controllers.html:549
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr "Изменено здесь, поэтому обновления RetroDB не перезапишут это."
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Missing Input"
 msgstr "Нет данных"
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Please enter a controller name"
 msgstr "Введите название контроллера"
 
-#: templates/controllers.html:934
+#: templates/controllers.html:912
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "Контроллер «{name}» добавлен в библиотеку."
 
-#: templates/controllers.html:936 templates/controllers.html:940
+#: templates/controllers.html:914 templates/controllers.html:918
 msgid "Failed to add controller"
 msgstr "Не удалось добавить контроллер"
 
-#: templates/controllers.html:1008 templates/controllers.html:1012
-msgid "Failed to set default controller"
-msgstr "Не удалось задать контроллер по умолчанию"
-
-#: templates/controllers.html:1026 templates/controllers.html:1046
-#: templates/controllers.html:1050
+#: templates/controllers.html:961 templates/controllers.html:981
+#: templates/controllers.html:985
 msgid "Failed to add default controller"
 msgstr "Не удалось добавить контроллер по умолчанию"
 
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018
 msgid "Failed to remove default controller"
 msgstr "Не удалось убрать контроллер по умолчанию"
 
-#: templates/controllers.html:1139
+#: templates/controllers.html:1074
 msgid "Delete Controller"
 msgstr "Удалить контроллер"
 
-#: templates/controllers.html:1140
+#: templates/controllers.html:1075
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -9056,33 +9050,33 @@ msgstr ""
 "Вы уверены, что хотите удалить {name}?<br><br>Он будет удалён из "
 "библиотеки и из всех систем, где используется по умолчанию."
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 msgid "Deleted"
 msgstr "Удалено"
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "Контроллер «{name}» удалён."
 
-#: templates/controllers.html:1163 templates/controllers.html:1167
+#: templates/controllers.html:1089 templates/controllers.html:1093
 msgid "Failed to delete controller"
 msgstr "Не удалось удалить контроллер"
 
-#: templates/controllers.html:1185
+#: templates/controllers.html:1111
 msgid "Failed to load controller"
 msgstr "Не удалось загрузить контроллер"
 
-#: templates/controllers.html:1216
+#: templates/controllers.html:1142
 msgid "Failed to load controller data"
 msgstr "Не удалось загрузить данные контроллера"
 
-#: templates/controllers.html:1274
+#: templates/controllers.html:1190
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "Контроллер «{name}» обновлён."
 
-#: templates/controllers.html:1276 templates/controllers.html:1280
+#: templates/controllers.html:1192 templates/controllers.html:1196
 msgid "Failed to update controller"
 msgstr "Не удалось обновить контроллер"
 
@@ -9722,11 +9716,11 @@ msgid "Delete game from database"
 msgstr "Удалить игру из базы данных"
 
 #: templates/game_detail.html:190 templates/game_detail.html:206
-#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:99
-#: templates/museum/gallery_system.html:24
-#: templates/museum/gallery_system.html:86 templates/museum/hall.html:107
+#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/gallery_system.html:25
+#: templates/museum/gallery_system.html:84 templates/museum/hall.html:107
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Увеличить %(name)s"
@@ -10078,7 +10072,7 @@ msgid "Regional Versions"
 msgstr "Региональные версии"
 
 #: templates/game_detail.html:840 templates/museum/_parts/facts.html:4
-#: templates/museum/_parts/specs.html:9
+#: templates/museum/_parts/spec_rows.html:7
 msgid "Released"
 msgstr "Выпущено"
 
@@ -18320,124 +18314,43 @@ msgstr "История ещё не написана"
 msgid "Compare tray"
 msgstr "Панель сравнения"
 
-#: templates/museum/_parts/history.html:7
-#: templates/museum/encyclopedia_system.html:19
-#: templates/museum/gallery_system.html:55
-#, python-format
-msgid "Generated by %(generated_by)s on %(generated_at)s"
-msgstr "Сгенерировано %(generated_by)s %(generated_at)s"
-
-#: templates/museum/_parts/history.html:22
-#: templates/museum/encyclopedia_system.html:31
-#: templates/museum/gallery_system.html:61
-msgid ""
-"No history generated yet. Click \"Generate Content\" to create AI-"
-"generated history for this system."
-msgstr ""
-"История ещё не сгенерирована. Нажмите «Сгенерировать контент», чтобы "
-"создать историю для этой системы с помощью ИИ."
-
-#: templates/museum/_parts/specs.html:3
-#: templates/museum/encyclopedia_system.html:38
+#: templates/museum/_parts/specs.html:4
+#: templates/museum/encyclopedia_system.html:36
 msgid "Technical Specifications"
 msgstr "Технические характеристики"
 
-#: templates/museum/_parts/specs.html:10
-#: templates/museum/encyclopedia_system.html:40
-msgid "CPU"
-msgstr "Процессор"
-
-#: templates/museum/_parts/specs.html:11
-#: templates/museum/encyclopedia_system.html:40
-msgid "GPU"
-msgstr "Видеопроцессор"
-
-#: templates/museum/_parts/specs.html:12
-#: templates/museum/encyclopedia_system.html:40
-msgid "RAM"
-msgstr "ОЗУ"
-
-#: templates/museum/_parts/specs.html:13
-#: templates/museum/encyclopedia_system.html:40
-msgid "VRAM"
-msgstr "Видеопамять"
-
-#: templates/museum/_parts/specs.html:14
-#: templates/museum/encyclopedia_system.html:40
-msgid "Resolution"
-msgstr "Разрешение"
-
-#: templates/museum/_parts/specs.html:15
-#: templates/museum/encyclopedia_system.html:40
-msgid "Colors"
-msgstr "Цвета"
-
-#: templates/museum/_parts/specs.html:16
-#: templates/museum/encyclopedia_system.html:40
-msgid "Sound"
-msgstr "Звук"
-
-#: templates/museum/_parts/specs.html:17
-#: templates/museum/encyclopedia_system.html:40
-msgid "Media"
-msgstr "Носитель"
-
-#: templates/museum/encyclopedia_system.html:49
+#: templates/museum/encyclopedia_system.html:47
 msgid "Fact box"
 msgstr "Справка"
 
-#: templates/museum/encyclopedia_system.html:56
+#: templates/museum/encyclopedia_system.html:54
 msgid "Against its rival"
 msgstr "Против соперника"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:77
-#: templates/museum/hall_system.html:42
+#: templates/museum/encyclopedia_system.html:75
+#: templates/museum/hall_system.html:43
 msgid "Top 10 Games"
 msgstr "Топ-10 игр"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:81
-#: templates/museum/gallery_system.html:125
+#: templates/museum/encyclopedia_system.html:79
+#: templates/museum/gallery_system.html:120
 msgid "AI suggested"
 msgstr "Предложено ИИ"
 
-#: templates/museum/encyclopedia_system.html:89
-#: templates/museum/gallery_system.html:75 templates/museum/hall_system.html:55
-msgid ""
-"No controllers registered for this system. Add controllers from the "
-"system game list page."
-msgstr ""
-"Для этой системы не зарегистрировано контроллеров. Добавьте контроллеры "
-"со страницы списка игр системы."
-
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:59
+#: templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
 msgid "Peripherals"
 msgstr "Периферия"
 
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/gallery_system.html:76 templates/museum/hall_system.html:60
-msgid ""
-"No add-ons, memory cards or other peripherals are listed for this system "
-"yet."
-msgstr ""
-"Для этой системы пока не указаны дополнения, карты памяти и другая "
-"периферия."
-
-#: templates/museum/_parts/controllers.html:56
-#: templates/museum/encyclopedia_system.html:106
-#: templates/museum/gallery_system.html:101
-msgid "View in 3D"
-msgstr "Смотреть в 3D"
-
-#: templates/museum/encyclopedia_system.html:118
-#: templates/museum/gallery_system.html:131
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:65
+#: templates/museum/encyclopedia_system.html:114
+#: templates/museum/gallery_system.html:126
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
 msgid "In my library"
 msgstr "В моей библиотеке"
 
-#: templates/museum/encyclopedia_system.html:123
+#: templates/museum/encyclopedia_system.html:119
 msgid "See also"
 msgstr "Смотрите также"
 
@@ -18445,7 +18358,7 @@ msgstr "Смотрите также"
 msgid "Every system in your library, shown as an exhibit with its own plaque."
 msgstr "Все системы вашей библиотеки в виде экспонатов с собственными табличками."
 
-#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:36
+#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:37
 #, python-format
 msgid "%(n)s of my games runs on it."
 msgid_plural "%(n)s of my games run on it."
@@ -18469,38 +18382,38 @@ msgstr[0] "%(n)s игра в моей библиотеке"
 msgstr[1] "%(n)s игры в моей библиотеке"
 msgstr[2] "%(n)s игр в моей библиотеке"
 
-#: templates/museum/gallery_system.html:39
+#: templates/museum/gallery_system.html:40
 msgid "Open my games for it"
 msgstr "Открыть мои игры для неё"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:45
+#: templates/museum/gallery_system.html:46
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "Вращайте мышью, пальцем или стрелками на клавиатуре."
 
-#: templates/museum/_parts/history.html:4
-#: templates/museum/gallery_system.html:52 templates/museum/hall_system.html:40
+#: templates/museum/_parts/history.html:5
+#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
 msgid "History"
 msgstr "История"
 
-#: templates/museum/gallery_system.html:65
+#: templates/museum/gallery_system.html:62
 msgid "Exhibit label"
 msgstr "Подпись к экспонату"
 
-#: templates/museum/gallery_system.html:75
+#: templates/museum/gallery_system.html:72
 msgid "Display case: controllers"
 msgstr "Витрина: контроллеры"
 
-#: templates/museum/gallery_system.html:76
+#: templates/museum/gallery_system.html:73
 msgid "Display case: add-ons and peripherals"
 msgstr "Витрина: дополнения и периферия"
 
-#: templates/museum/gallery_system.html:114
+#: templates/museum/gallery_system.html:109
 msgid "On show from my library: the top 10"
 msgstr "Из моей библиотеки на витрине: топ-10"
 
-#: templates/museum/gallery_system.html:134
-#: templates/museum/hall_system.html:69
+#: templates/museum/gallery_system.html:129
+#: templates/museum/hall_system.html:70
 msgid "Before and after"
 msgstr "До и после"
 
@@ -18552,17 +18465,17 @@ msgstr[2] "%(count)s систем"
 msgid "Content generated"
 msgstr "Контент сгенерирован"
 
-#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:27
+#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:28
 #, python-format
 msgid "View Library (%(count)s)"
 msgstr "Просмотреть библиотеку (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:31
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
 msgid "Back to Museum"
 msgstr "Вернуться в музей"
 
-#: templates/museum/hall_system.html:41
+#: templates/museum/hall_system.html:42
 msgid "Specifications"
 msgstr "Характеристики"
 
@@ -18573,16 +18486,6 @@ msgstr "Сначала просканируйте библиотеку ROM, чт
 #: templates/museum/_parts/browse_foot.html:9
 msgid "No system matches that search. Clear the search box to see them all."
 msgstr "Нет систем по этому запросу. Очистите строку поиска, чтобы увидеть все."
-
-#: templates/museum/_parts/browse_foot.html:13
-#: templates/museum/_parts/dialogs.html:3
-msgid "Hardware image viewer"
-msgstr "Просмотр изображений оборудования"
-
-#: templates/museum/_parts/browse_foot.html:14
-#: templates/museum/_parts/dialogs.html:4
-msgid "Close hardware viewer"
-msgstr "Закрыть просмотр оборудования"
 
 #: templates/museum/_parts/browse_head.html:11
 #, python-format
@@ -18605,31 +18508,27 @@ msgstr "успешно,"
 msgid "skipped,"
 msgstr "пропущено,"
 
-#: templates/museum/_parts/controllers.html:12
+#: templates/museum/_parts/controllers.html:13
 msgid "Fetch All Images"
 msgstr "Получить все изображения"
 
-#: templates/museum/_parts/dialogs.html:5
-msgid "Hardware"
-msgstr "Оборудование"
-
-#: templates/museum/_parts/dialogs.html:12
+#: templates/museum/_parts/dialogs.html:7
 msgid "Close 3D viewer"
 msgstr "Закрыть 3D-просмотр"
 
-#: templates/museum/_parts/dialogs.html:14
+#: templates/museum/_parts/dialogs.html:9
 msgid "Loading the 3D model…"
 msgstr "Загрузка 3D-модели…"
 
-#: templates/museum/_parts/dialogs.html:15
+#: templates/museum/_parts/dialogs.html:10
 msgid "This 3D model could not be shown."
 msgstr "Не удалось показать эту 3D-модель."
 
-#: templates/museum/_parts/dialogs.html:16
+#: templates/museum/_parts/dialogs.html:11
 msgid "This browser cannot show 3D models."
 msgstr "Этот браузер не может показывать 3D-модели."
 
-#: templates/museum/_parts/dialogs.html:17
+#: templates/museum/_parts/dialogs.html:12
 msgid ""
 "3D model: drag or use the arrow keys to turn it, + and - to zoom, Home to"
 " reset"
@@ -18637,7 +18536,7 @@ msgstr ""
 "3D-модель: перетаскивай или используй стрелки, чтобы повернуть, + и - для"
 " масштаба, Home для сброса"
 
-#: templates/museum/_parts/dialogs.html:27
+#: templates/museum/_parts/dialogs.html:22
 msgid ""
 "Drag or use the arrow keys to turn • Wheel or + and - to zoom • Double-"
 "click or Home to reset • ESC to close"
@@ -18645,31 +18544,31 @@ msgstr ""
 "Перетаскивай или используй стрелки для поворота • Колесо или + и - для "
 "масштаба • Двойной щелчок или Home для сброса • ESC для закрытия"
 
-#: templates/museum/_parts/dialogs.html:33
+#: templates/museum/_parts/dialogs.html:28
 msgid "Controller image viewer"
 msgstr "Просмотр изображений контроллера"
 
-#: templates/museum/_parts/dialogs.html:34
+#: templates/museum/_parts/dialogs.html:29
 msgid "Close controller viewer"
 msgstr "Закрыть просмотр контроллера"
 
-#: templates/museum/_parts/dialogs.html:35
+#: templates/museum/_parts/dialogs.html:30
 msgid "Previous controller"
 msgstr "Предыдущий контроллер"
 
-#: templates/museum/_parts/dialogs.html:37
+#: templates/museum/_parts/dialogs.html:32
 msgid "Next controller"
 msgstr "Следующий контроллер"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "Use"
 msgstr "Использовать"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "arrow keys to navigate"
 msgstr "стрелки для навигации"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "ESC to close"
 msgstr "ESC для закрытия"
 
@@ -18685,7 +18584,8 @@ msgstr "Редактировать данные"
 msgid "Maker"
 msgstr "Производитель"
 
-#: templates/museum/_parts/facts.html:5 templates/museum/_parts/specs.html:19
+#: templates/museum/_parts/facts.html:5
+#: templates/museum/_parts/spec_rows.html:17
 msgid "Generation"
 msgstr "Поколение"
 
@@ -18748,6 +18648,18 @@ msgstr "По производителю"
 msgid "Most games in my library"
 msgstr "Больше всего игр в моей библиотеке"
 
+#: templates/museum/_parts/hw_lightbox.html:2
+msgid "Hardware image viewer"
+msgstr "Просмотр изображений оборудования"
+
+#: templates/museum/_parts/hw_lightbox.html:3
+msgid "Close hardware viewer"
+msgstr "Закрыть просмотр оборудования"
+
+#: templates/museum/_parts/hw_lightbox.html:4
+msgid "Hardware"
+msgstr "Оборудование"
+
 #: templates/museum/_parts/hw_picture.html:7
 msgid "Hardware picture"
 msgstr "Изображение устройства"
@@ -18794,11 +18706,11 @@ msgstr "Запуск: %(regions)s"
 msgid "Launches"
 msgstr "Запуск"
 
-#: templates/museum/_parts/model_credit.html:4
+#: templates/museum/_parts/model_credit.html:9
 msgid "3D model made for RetroDB, shared under CC BY 4.0."
 msgstr "3D-модель, созданная для RetroDB, доступна по лицензии CC BY 4.0."
 
-#: templates/museum/_parts/model_credit.html:6
+#: templates/museum/_parts/model_credit.html:14
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed "
@@ -18807,12 +18719,7 @@ msgstr ""
 "3D-модель «%(title)s», автор: %(author)s, доступна по лицензии CC BY-SA "
 "4.0, изменена для RetroDB."
 
-#: templates/museum/_parts/model_credit.html:7
-#: templates/museum/_parts/model_credit.html:10
-msgid "Model page"
-msgstr "Страница модели"
-
-#: templates/museum/_parts/model_credit.html:9
+#: templates/museum/_parts/model_credit.html:16
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for "
@@ -18821,18 +18728,22 @@ msgstr ""
 "3D-модель «%(title)s», автор: %(author)s, доступна по лицензии CC BY 4.0,"
 " изменена для RetroDB."
 
-#: templates/museum/_parts/model_credit.html:12
+#: templates/museum/_parts/model_credit.html:20
+msgid "Model page"
+msgstr "Страница модели"
+
+#: templates/museum/_parts/model_credit.html:23
 msgid "Licence"
 msgstr "Лицензия"
 
-#: templates/museum/_parts/model_credit.html:14
+#: templates/museum/_parts/model_credit.html:26
 #, python-format
 msgid "Logos and trademarks on this model belong to their owners: %(owners)s."
 msgstr ""
 "Логотипы и товарные знаки на этой модели принадлежат их владельцам: "
 "%(owners)s."
 
-#: templates/museum/_parts/model_credit.html:16
+#: templates/museum/_parts/model_credit.html:28
 msgid "All logos and trademarks belong to the companies that own them."
 msgstr "Все логотипы и товарные знаки принадлежат компаниям-владельцам."
 
@@ -18861,6 +18772,39 @@ msgstr "Страница фото"
 msgid "Light gun"
 msgstr "Световой пистолет"
 
+#: templates/museum/_parts/pieces.html:5
+#, python-format
+msgid "Generated by %(generated_by)s on %(generated_at)s"
+msgstr "Сгенерировано %(generated_by)s %(generated_at)s"
+
+#: templates/museum/_parts/pieces.html:16
+msgid ""
+"No history generated yet. Click \"Generate Content\" to create AI-"
+"generated history for this system."
+msgstr ""
+"История ещё не сгенерирована. Нажмите «Сгенерировать контент», чтобы "
+"создать историю для этой системы с помощью ИИ."
+
+#: templates/museum/_parts/pieces.html:20
+msgid ""
+"No controllers registered for this system. Add controllers from the "
+"system game list page."
+msgstr ""
+"Для этой системы не зарегистрировано контроллеров. Добавьте контроллеры "
+"со страницы списка игр системы."
+
+#: templates/museum/_parts/pieces.html:24
+msgid ""
+"No add-ons, memory cards or other peripherals are listed for this system "
+"yet."
+msgstr ""
+"Для этой системы пока не указаны дополнения, карты памяти и другая "
+"периферия."
+
+#: templates/museum/_parts/pieces.html:31
+msgid "View in 3D"
+msgstr "Смотреть в 3D"
+
 #: templates/museum/_parts/related.html:4
 #, python-format
 msgid "Came before: %(name)s"
@@ -18876,7 +18820,39 @@ msgstr "Преемница: %(name)s"
 msgid "Rival: %(name)s"
 msgstr "Конкурент: %(name)s"
 
-#: templates/museum/_parts/specs.html:32
+#: templates/museum/_parts/spec_rows.html:8
+msgid "CPU"
+msgstr "Процессор"
+
+#: templates/museum/_parts/spec_rows.html:9
+msgid "GPU"
+msgstr "Видеопроцессор"
+
+#: templates/museum/_parts/spec_rows.html:10
+msgid "RAM"
+msgstr "ОЗУ"
+
+#: templates/museum/_parts/spec_rows.html:11
+msgid "VRAM"
+msgstr "Видеопамять"
+
+#: templates/museum/_parts/spec_rows.html:12
+msgid "Resolution"
+msgstr "Разрешение"
+
+#: templates/museum/_parts/spec_rows.html:13
+msgid "Colors"
+msgstr "Цвета"
+
+#: templates/museum/_parts/spec_rows.html:14
+msgid "Sound"
+msgstr "Звук"
+
+#: templates/museum/_parts/spec_rows.html:15
+msgid "Media"
+msgstr "Носитель"
+
+#: templates/museum/_parts/specs.html:17
 msgid "No specifications available for this system."
 msgstr "Для этой системы нет характеристик."
 

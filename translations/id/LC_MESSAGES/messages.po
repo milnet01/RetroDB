@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 22:21+0200\n"
+"POT-Creation-Date: 2026-12-23 00:42+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: id\n"
@@ -269,8 +269,8 @@ msgstr "Tidak ada game dengan RetroAchievements di sistem ini"
 msgid "Sync already in progress for %(name)s"
 msgstr "Sinkronisasi sedang berlangsung untuk %(name)s"
 
-#: routes/achievements.py:388 routes/platform_import.py:456
-#: routes/platform_import.py:671 routes/ra_sync.py:139
+#: routes/achievements.py:388 routes/platform_import.py:457
+#: routes/platform_import.py:672 routes/ra_sync.py:139
 msgid "That job belongs to another user"
 msgstr "Tugas itu milik pengguna lain"
 
@@ -634,7 +634,7 @@ msgid "A bonus disc links to a main game, one level only"
 msgstr "Disk bonus terhubung ke satu game utama, hanya satu tingkat"
 
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1493
-#: routes/games.py:1541 routes/platform_import.py:306 routes/scrape_logs.py:106
+#: routes/games.py:1541 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
 #: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:646
 #: routes/scraper.py:667 routes/settings.py:332 routes/settings.py:359
@@ -988,8 +988,8 @@ msgstr "Waktu bermain saat jendela dibuka tidak valid"
 msgid "No fields to update"
 msgstr "Tidak ada kolom untuk diperbarui"
 
-#: routes/games.py:1282 routes/platform_import.py:414
-#: routes/platform_import.py:629 routes/platform_import.py:906
+#: routes/games.py:1282 routes/platform_import.py:415
+#: routes/platform_import.py:630 routes/platform_import.py:907
 #: routes/trophies.py:1879 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
@@ -1448,15 +1448,15 @@ msgstr "Berkas gambar tidak ditemukan"
 msgid "Background removal failed"
 msgstr "Penghapusan latar belakang gagal"
 
-#: routes/platform_import.py:347
+#: routes/platform_import.py:348
 msgid "No Steam key yet. Add yours under Settings → My Profile."
 msgstr "Belum ada kunci Steam. Tambahkan milik Anda di Pengaturan → Profil Saya."
 
-#: routes/platform_import.py:349
+#: routes/platform_import.py:350
 msgid "No Steam ID yet. Add yours under Settings → My Profile."
 msgstr "Belum ada ID Steam. Tambahkan milik Anda di Pengaturan → Profil Saya."
 
-#: routes/platform_import.py:355
+#: routes/platform_import.py:356
 #, python-format
 msgid ""
 "Could not resolve Steam vanity URL \"%(steam_id)s\". Use your 17-digit "
@@ -1465,7 +1465,7 @@ msgstr ""
 "Tidak dapat menyelesaikan URL vanity Steam \"%(steam_id)s\". Gunakan "
 "Steam ID 17 digit Anda sebagai gantinya."
 
-#: routes/platform_import.py:361
+#: routes/platform_import.py:362
 msgid ""
 "No games found. Check that your Steam profile and game details are set to"
 " Public."
@@ -1473,42 +1473,42 @@ msgstr ""
 "Tidak ada game yang ditemukan. Pastikan profil Steam dan detail game Anda"
 " diatur ke Publik."
 
-#: routes/platform_import.py:419
+#: routes/platform_import.py:420
 msgid "Could not create Windows system entry"
 msgstr "Tidak dapat membuat entri sistem Windows"
 
-#: routes/platform_import.py:476
+#: routes/platform_import.py:477
 msgid "Paste your OpenXBL key first."
 msgstr "Tempelkan kunci OpenXBL Anda terlebih dahulu."
 
-#: routes/platform_import.py:481
+#: routes/platform_import.py:482
 msgid "OpenXBL did not accept that key. Copy it again from xbl.io."
 msgstr "OpenXBL tidak menerima kunci itu. Salin lagi dari xbl.io."
 
-#: routes/platform_import.py:485 routes/platform_import.py:545
+#: routes/platform_import.py:486 routes/platform_import.py:546
 #: routes/xbox_achievements.py:133
 #, python-format
 msgid "OpenXBL's hourly limit was reached. Try again in %(minutes)s minutes."
 msgstr "Batas per jam OpenXBL sudah tercapai. Coba lagi dalam %(minutes)s menit."
 
-#: routes/platform_import.py:487 routes/platform_import.py:547
+#: routes/platform_import.py:488 routes/platform_import.py:548
 msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL tidak menjawab. Coba lagi nanti."
 
-#: routes/platform_import.py:539 routes/xbox_achievements.py:119
+#: routes/platform_import.py:540 routes/xbox_achievements.py:119
 #: services/jobs/platform_sync.py:857
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Tambahkan kunci OpenXBL Anda di Pengaturan > Profil Saya terlebih dahulu."
 
-#: routes/platform_import.py:549
+#: routes/platform_import.py:550
 msgid "No games found in Xbox title history."
 msgstr "Tidak ada game yang ditemukan dalam riwayat judul Xbox."
 
-#: routes/platform_import.py:746
+#: routes/platform_import.py:747
 msgid "PSN NPSSO not configured. Add it under Settings → My Profile."
 msgstr "PSN NPSSO belum dikonfigurasi. Tambahkan di Pengaturan → Profil Saya."
 
-#: routes/platform_import.py:773
+#: routes/platform_import.py:774
 msgid "Failed to fetch PSN game list. Try syncing trophies first."
 msgstr "Gagal mengambil daftar game PSN. Coba sinkronkan trofi terlebih dahulu."
 
@@ -2908,9 +2908,9 @@ msgstr "Layar CRT"
 #: templates/archive_scanner.html:758 templates/base.html:346
 #: templates/base.html:364 templates/base.html:886
 #: templates/chd_converter.html:156 templates/chd_verify.html:129
-#: templates/controllers.html:310 templates/game_detail.html:652
+#: templates/controllers.html:307 templates/game_detail.html:652
 #: templates/login.html:252 templates/museum/_parts/browse_head.html:27
-#: templates/museum/_parts/controllers.html:17
+#: templates/museum/_parts/controllers.html:18
 #: templates/museum/_parts/facts_editor.html:16 templates/psn_trophies.html:267
 #: templates/psn_trophy_detail.html:318 templates/reports.html:543
 #: templates/screenshot_dedup.html:276 templates/settings_emulators.html:280
@@ -3042,7 +3042,7 @@ msgstr "Klik untuk memfilter, Shift+klik untuk mengecualikan"
 #: templates/_settings_tabs/account.html:47 templates/archive_scanner.html:709
 #: templates/archive_scanner.html:717 templates/base.html:256
 #: templates/base.html:340 templates/base.html:357 templates/base.html:773
-#: templates/compare_games.html:186 templates/controllers.html:270
+#: templates/compare_games.html:186 templates/controllers.html:267
 #: templates/dashboard.html:32 templates/dashboard.html:40
 #: templates/list_detail.html:91 templates/reports.html:490
 #: templates/systems.html:124 templates/tags.html:43 templates/tags.html:82
@@ -3124,7 +3124,7 @@ msgstr "Koneksi gagal"
 msgid "Content generated successfully"
 msgstr "Konten berhasil dibuat"
 
-#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:36
+#: services/js_i18n_strings.py:876 templates/museum/_parts/dialogs.html:31
 msgid "Controller"
 msgstr "Kontroler"
 
@@ -3471,7 +3471,7 @@ msgid "DuckStation ignores cheats in hardcore mode."
 msgstr "DuckStation mengabaikan cheat dalam mode hardcore."
 
 #: services/js_i18n_strings.py:955 templates/_modals/game_detail_modal.html:71
-#: templates/_settings_tabs/account.html:781 templates/controllers.html:333
+#: templates/_settings_tabs/account.html:781 templates/controllers.html:330
 #: templates/game_detail.html:142 templates/wishlist.html:621
 msgid "Edit"
 msgstr "Edit"
@@ -3509,15 +3509,14 @@ msgstr "Entri digabungkan."
 #: templates/archive_scanner.html:1471 templates/chd_converter.html:385
 #: templates/chd_converter.html:468 templates/chd_converter.html:472
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
-#: templates/chd_verify.html:375 templates/controllers.html:936
-#: templates/controllers.html:940 templates/controllers.html:1008
-#: templates/controllers.html:1012 templates/controllers.html:1026
-#: templates/controllers.html:1046 templates/controllers.html:1050
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083 templates/controllers.html:1163
-#: templates/controllers.html:1167 templates/controllers.html:1185
-#: templates/controllers.html:1216 templates/controllers.html:1276
-#: templates/controllers.html:1280 templates/dashboard.html:1233
+#: templates/chd_verify.html:375 templates/controllers.html:914
+#: templates/controllers.html:918 templates/controllers.html:961
+#: templates/controllers.html:981 templates/controllers.html:985
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018 templates/controllers.html:1089
+#: templates/controllers.html:1093 templates/controllers.html:1111
+#: templates/controllers.html:1142 templates/controllers.html:1192
+#: templates/controllers.html:1196 templates/dashboard.html:1233
 #: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:342
@@ -4204,7 +4203,7 @@ msgstr ""
 "\"{match}\". Konfirmasi sebelum menyimpan."
 
 #: services/js_i18n_strings.py:1103
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Memory"
 msgstr "Memori"
 
@@ -4671,7 +4670,7 @@ msgid "Processing..."
 msgstr "Memproses..."
 
 #: services/js_i18n_strings.py:1208
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Processor speed"
 msgstr "Kecepatan prosesor"
 
@@ -4737,7 +4736,7 @@ msgstr "Muat ulang halaman"
 msgid "Remove"
 msgstr "Hapus"
 
-#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1223 templates/museum/_parts/controllers.html:33
 msgid "Remove BG"
 msgstr "Hapus BG"
 
@@ -4745,7 +4744,7 @@ msgstr "Hapus BG"
 msgid "Remove Xbox key"
 msgstr "Hapus kunci Xbox"
 
-#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:32
+#: services/js_i18n_strings.py:1225 templates/museum/_parts/controllers.html:33
 msgid "Remove background"
 msgstr "Hapus latar belakang"
 
@@ -4768,7 +4767,7 @@ msgstr ""
 "ada."
 
 #: services/js_i18n_strings.py:1230 templates/archive_scanner.html:974
-#: templates/controllers.html:415 templates/controllers.html:826
+#: templates/controllers.html:414 templates/controllers.html:824
 #: templates/rom_tools_settings.html:400 templates/rom_tools_settings.html:441
 #: templates/settings.html:1357
 #, python-brace-format
@@ -5007,8 +5006,8 @@ msgstr "Efek layar"
 
 #: services/js_i18n_strings.py:1280 templates/compare_games.html:194
 #: templates/list_detail.html:99 templates/logs.html:806
-#: templates/museum/_parts/controllers.html:33
-#: templates/museum/_parts/controllers.html:42
+#: templates/museum/_parts/controllers.html:34
+#: templates/museum/_parts/controllers.html:43
 #: templates/psn_trophy_detail.html:313
 msgid "Search"
 msgstr "Cari"
@@ -5021,7 +5020,7 @@ msgstr "Pencarian gagal."
 msgid "Search failed. Try again."
 msgstr "Pencarian gagal. Coba lagi."
 
-#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:33
+#: services/js_i18n_strings.py:1283 templates/museum/_parts/controllers.html:34
 msgid "Search for a new image"
 msgstr "Cari gambar baru"
 
@@ -5371,8 +5370,8 @@ msgid "System"
 msgstr "Sistem"
 
 #: services/js_i18n_strings.py:1352 templates/achievements_system.html:51
-#: templates/base.html:135 templates/controllers.html:199
-#: templates/controllers.html:280 templates/dashboard.html:19
+#: templates/base.html:135 templates/controllers.html:206
+#: templates/controllers.html:277 templates/dashboard.html:19
 #: templates/game_detail.html:26 templates/system_games.html:16
 msgid "Systems"
 msgstr "Sistem"
@@ -5639,7 +5638,7 @@ msgid "Unhandled rejection: {error}"
 msgstr "Penolakan tak tertangani: {error}"
 
 #: services/js_i18n_strings.py:1404 templates/museum/_parts/facts.html:6
-#: templates/museum/encyclopedia_system.html:57
+#: templates/museum/encyclopedia_system.html:55
 msgid "Units sold"
 msgstr "Unit terjual"
 
@@ -5693,8 +5692,8 @@ msgstr "Diperbarui"
 msgid "Updated from {from} to {to}."
 msgstr "Diperbarui dari {from} ke {to}."
 
-#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:34
-#: templates/museum/_parts/controllers.html:43
+#: services/js_i18n_strings.py:1415 templates/museum/_parts/controllers.html:35
+#: templates/museum/_parts/controllers.html:44
 msgid "Upload"
 msgstr "Unggah"
 
@@ -5711,7 +5710,7 @@ msgstr "Unggah gagal"
 msgid "Upload failed: {error}"
 msgstr "Unggahan gagal: {error}"
 
-#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:34
+#: services/js_i18n_strings.py:1419 templates/museum/_parts/controllers.html:35
 msgid "Upload your own image"
 msgstr "Unggah gambar Anda sendiri"
 
@@ -5867,7 +5866,7 @@ msgid "in queue"
 msgstr "dalam antrean"
 
 #: services/js_i18n_strings.py:1451
-#: templates/museum/encyclopedia_system.html:66
+#: templates/museum/encyclopedia_system.html:64
 msgid "not known"
 msgstr "tidak diketahui"
 
@@ -7019,8 +7018,7 @@ msgid "Growth"
 msgstr "Pertumbuhan"
 
 #: templates/analytics.html:22 templates/analytics.html:628
-#: templates/museum/_parts/specs.html:18
-#: templates/museum/encyclopedia_system.html:40
+#: templates/museum/_parts/spec_rows.html:16
 msgid "Storage"
 msgstr "Penyimpanan"
 
@@ -7301,8 +7299,8 @@ msgstr "Kelengkapan Kolom"
 #: templates/_modals/edit_modal.html:329
 #: templates/_modals/game_edit_modal.html:351 templates/analytics.html:535
 #: templates/analytics.html:2213 templates/base.html:273
-#: templates/compare_games.html:97 templates/controllers.html:239
-#: templates/controllers.html:305 templates/settings_emulators.html:264
+#: templates/compare_games.html:97 templates/controllers.html:236
+#: templates/controllers.html:302 templates/settings_emulators.html:264
 msgid "Description"
 msgstr "Deskripsi"
 
@@ -7366,8 +7364,8 @@ msgstr "Sistem Teratas berdasarkan Jumlah Game"
 msgid "Rank"
 msgstr "Peringkat"
 
-#: templates/analytics.html:626 templates/controllers.html:210
-#: templates/controllers.html:291 templates/museum/_parts/specs.html:8
+#: templates/analytics.html:626 templates/controllers.html:217
+#: templates/controllers.html:288 templates/museum/_parts/spec_rows.html:6
 msgid "Manufacturer"
 msgstr "Produsen"
 
@@ -7668,8 +7666,8 @@ msgstr "Pemrosesan Massal"
 msgid "Processed"
 msgstr "Diproses"
 
-#: templates/archive_scanner.html:742 templates/controllers.html:934
-#: templates/controllers.html:1274 templates/game_detail.html:3809
+#: templates/archive_scanner.html:742 templates/controllers.html:912
+#: templates/controllers.html:1190 templates/game_detail.html:3809
 #: templates/reports.html:510 templates/settings.html:3099
 msgid "Success"
 msgstr "Berhasil"
@@ -7684,7 +7682,7 @@ msgid "Waiting to start..."
 msgstr "Menunggu untuk mulai..."
 
 #: templates/_settings_tabs/account.html:783 templates/archive_scanner.html:769
-#: templates/controllers.html:334 templates/game_detail.html:160
+#: templates/controllers.html:331 templates/game_detail.html:160
 #: templates/logs.html:744 templates/screenshot_dedup.html:554
 #: templates/settings.html:3024 templates/wishlist.html:622
 msgid "Delete"
@@ -8071,7 +8069,7 @@ msgid "Dashboard"
 msgstr "Dasbor"
 
 #: templates/_settings_tabs/_tab_bar.html:8 templates/base.html:134
-#: templates/controllers.html:136 templates/game_detail.html:19
+#: templates/controllers.html:143 templates/game_detail.html:19
 #: templates/setup.html:20
 msgid "Library"
 msgstr "Pustaka"
@@ -8793,28 +8791,28 @@ msgstr "Terjadi kesalahan saat mencari game."
 
 #: templates/_settings_tabs/customization.html:5
 #: templates/_settings_tabs/customization.html:12 templates/controllers.html:5
-#: templates/controllers.html:128 templates/museum/encyclopedia_system.html:89
-#: templates/museum/hall_system.html:43 templates/museum/hall_system.html:54
+#: templates/controllers.html:135 templates/museum/encyclopedia_system.html:87
+#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:55
 msgid "Controllers"
 msgstr "Kontroler"
 
-#: templates/controllers.html:129
+#: templates/controllers.html:136
 msgid "Back to Settings"
 msgstr "Kembali ke Pengaturan"
 
-#: templates/controllers.html:134
+#: templates/controllers.html:141
 msgid "System Defaults"
 msgstr "Default Sistem"
 
-#: templates/controllers.html:135 templates/controllers.html:245
+#: templates/controllers.html:142 templates/controllers.html:242
 msgid "Add Controller"
 msgstr "Tambah Kontroler"
 
-#: templates/controllers.html:142
+#: templates/controllers.html:149
 msgid "Controller Management"
 msgstr "Manajemen Kontroler"
 
-#: templates/controllers.html:146
+#: templates/controllers.html:153
 msgid ""
 "Manage controllers and assign default controllers to each system. The "
 "default controller will automatically appear for all games in that "
@@ -8824,11 +8822,11 @@ msgstr ""
 "Kontroler default akan otomatis muncul untuk semua game di sistem "
 "tersebut."
 
-#: templates/controllers.html:152
+#: templates/controllers.html:159
 msgid "System Default Controllers"
 msgstr "Kontroler Default Sistem"
 
-#: templates/controllers.html:155
+#: templates/controllers.html:162
 msgid ""
 "Assign a default controller to each system. Games will inherit this "
 "controller unless manually changed."
@@ -8836,11 +8834,11 @@ msgstr ""
 "Tetapkan kontroler default untuk setiap sistem. Game akan mewarisi "
 "kontroler ini kecuali diubah secara manual."
 
-#: templates/controllers.html:160 templates/controllers.html:340
+#: templates/controllers.html:167 templates/controllers.html:337
 msgid "Auto-Assign Defaults"
 msgstr "Tetapkan Default Otomatis"
 
-#: templates/controllers.html:163
+#: templates/controllers.html:170
 msgid ""
 "Automatically assigns appropriate controllers to all systems based on "
 "hardware type"
@@ -8849,15 +8847,15 @@ msgstr ""
 "berdasarkan jenis perangkat keras"
 
 #: templates/_macros/letter_jump.html:8
-#: templates/_macros/library_controls.html:115 templates/controllers.html:172
+#: templates/_macros/library_controls.html:115 templates/controllers.html:179
 msgid "Jump to:"
 msgstr "Lompat ke:"
 
-#: templates/controllers.html:187
+#: templates/controllers.html:194
 msgid "Add New Controller"
 msgstr "Tambah Kontroler Baru"
 
-#: templates/controllers.html:190
+#: templates/controllers.html:197
 msgid ""
 "Add a custom controller to the library. Select one or more systems, or "
 "leave empty for \"Universal\" controllers."
@@ -8865,20 +8863,20 @@ msgstr ""
 "Tambahkan kontroler khusus ke pustaka. Pilih satu atau beberapa sistem, "
 "atau biarkan kosong untuk kontroler \"Universal\"."
 
-#: templates/controllers.html:195 templates/controllers.html:276
+#: templates/controllers.html:202 templates/controllers.html:273
 msgid "Controller Name"
 msgstr "Nama Kontroler"
 
-#: templates/controllers.html:196 templates/controllers.html:277
+#: templates/controllers.html:203 templates/controllers.html:274
 msgid "e.g., SNES Mouse"
 msgstr "mis., SNES Mouse"
 
-#: templates/controllers.html:204 templates/controllers.html:285
-#: templates/controllers.html:338
+#: templates/controllers.html:211 templates/controllers.html:282
+#: templates/controllers.html:335
 msgid "+ Add system..."
 msgstr "+ Tambah sistem..."
 
-#: templates/controllers.html:207
+#: templates/controllers.html:214
 msgid ""
 "Leave empty for Universal controllers. Select multiple systems for shared"
 " controllers."
@@ -8886,37 +8884,37 @@ msgstr ""
 "Biarkan kosong untuk kontroler Universal. Pilih beberapa sistem untuk "
 "kontroler bersama."
 
-#: templates/controllers.html:212 templates/controllers.html:293
+#: templates/controllers.html:219 templates/controllers.html:290
 msgid "e.g., Nintendo, Sony, or custom..."
 msgstr "mis., Nintendo, Sony, atau khusus..."
 
-#: templates/controllers.html:230 templates/controllers.html:296
+#: templates/controllers.html:227 templates/controllers.html:293
 msgid "Release Year"
 msgstr "Tahun Rilis"
 
-#: templates/controllers.html:231 templates/controllers.html:297
+#: templates/controllers.html:228 templates/controllers.html:294
 msgid "e.g., 1992"
 msgstr "mis., 1992"
 
-#: templates/controllers.html:235 templates/controllers.html:301
-#: templates/museum/_parts/controllers.html:73
-#: templates/museum/gallery_system.html:97
+#: templates/controllers.html:232 templates/controllers.html:298
+#: templates/museum/_parts/controllers.html:71
+#: templates/museum/gallery_system.html:95
 msgid "Button Layout"
 msgstr "Tata Letak Tombol"
 
-#: templates/controllers.html:236 templates/controllers.html:302
+#: templates/controllers.html:233 templates/controllers.html:299
 msgid "e.g., D-Pad, A, B, Start, Select"
 msgstr "mis., D-Pad, A, B, Start, Select"
 
-#: templates/controllers.html:240 templates/controllers.html:306
+#: templates/controllers.html:237 templates/controllers.html:303
 msgid "Brief description of the controller..."
 msgstr "Deskripsi singkat kontroler..."
 
-#: templates/controllers.html:253
+#: templates/controllers.html:250
 msgid "Controller Library"
 msgstr "Pustaka Kontroler"
 
-#: templates/controllers.html:256
+#: templates/controllers.html:253
 msgid ""
 "All controllers in the database, sorted alphabetically by manufacturer. "
 "Click to expand details. You can delete custom controllers."
@@ -8925,129 +8923,125 @@ msgstr ""
 "produsen. Klik untuk memperluas detail. Anda dapat menghapus kontroler "
 "khusus."
 
-#: templates/controllers.html:269
+#: templates/controllers.html:266
 msgid "Edit Controller"
 msgstr "Edit Kontroler"
 
-#: templates/controllers.html:288
+#: templates/controllers.html:285
 msgid "Leave empty for Universal controllers."
 msgstr "Biarkan kosong untuk kontroler Universal."
 
 #: templates/_modals/edit_modal.html:16
-#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:313
+#: templates/_modals/game_edit_modal.html:366 templates/controllers.html:310
 #: templates/tags.html:464 templates/wishlist.html:673
 msgid "Save Changes"
 msgstr "Simpan Perubahan"
 
-#: templates/controllers.html:324
+#: templates/controllers.html:321
 #, python-brace-format
 msgid "Add a default controller for {system}"
 msgstr "Tambahkan kontroler default untuk {system}"
 
-#: templates/controllers.html:326
+#: templates/controllers.html:323
 msgid "No systems found"
 msgstr "Tidak ada sistem ditemukan"
 
-#: templates/controllers.html:327
+#: templates/controllers.html:324
 msgid "None set"
 msgstr "Belum diatur"
 
-#: templates/controllers.html:328
+#: templates/controllers.html:325
 msgid "+ Add default controller..."
 msgstr "+ Tambah kontroler default..."
 
-#: templates/controllers.html:329
+#: templates/controllers.html:326
 msgid "Universal"
 msgstr "Universal"
 
-#: templates/controllers.html:330
+#: templates/controllers.html:327
 msgid "Universal (no systems selected)"
 msgstr "Universal (tidak ada sistem dipilih)"
 
-#: templates/controllers.html:331
+#: templates/controllers.html:328
 msgid "Systems:"
 msgstr "Sistem:"
 
-#: templates/controllers.html:332
+#: templates/controllers.html:329
 msgid "Buttons:"
 msgstr "Tombol:"
 
-#: templates/controllers.html:335
+#: templates/controllers.html:332
 msgid "No controllers in library. Add some using the form above!"
 msgstr "Tidak ada kontroler di pustaka. Tambahkan lewat formulir di atas!"
 
-#: templates/controllers.html:336
+#: templates/controllers.html:333
 msgid "Could not load the controller library. Reload the page to try again."
 msgstr ""
 "Pustaka kontroler tidak dapat dimuat. Muat ulang halaman untuk mencoba "
 "lagi."
 
-#: templates/controllers.html:337
+#: templates/controllers.html:334
 #, python-brace-format
 msgid "{count} controllers across {manufacturers} manufacturers"
 msgstr "{count} kontroler dari {manufacturers} produsen"
 
-#: templates/controllers.html:339
+#: templates/controllers.html:336
 msgid "Assigning..."
 msgstr "Menetapkan..."
 
-#: templates/controllers.html:341
+#: templates/controllers.html:338
 #, python-brace-format
 msgid "Successfully assigned {count} default controllers to systems."
 msgstr "Berhasil menetapkan {count} kontroler default ke sistem."
 
-#: templates/controllers.html:342
+#: templates/controllers.html:339
 msgid "Failed to assign controllers"
 msgstr "Gagal menetapkan kontroler"
 
-#: templates/controllers.html:343
+#: templates/controllers.html:340
 msgid "Network error while assigning controllers"
 msgstr "Kesalahan jaringan saat menetapkan kontroler"
 
-#: templates/controllers.html:557
+#: templates/controllers.html:548
 msgid "Edited"
 msgstr "Diedit"
 
-#: templates/controllers.html:558
+#: templates/controllers.html:549
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr "Diubah di sini, jadi pembaruan RetroDB tidak akan menimpanya."
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Missing Input"
 msgstr "Input Kosong"
 
-#: templates/controllers.html:890 templates/controllers.html:1236
+#: templates/controllers.html:881 templates/controllers.html:1162
 msgid "Please enter a controller name"
 msgstr "Silakan masukkan nama kontroler"
 
-#: templates/controllers.html:934
+#: templates/controllers.html:912
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "Kontroler \"{name}\" telah ditambahkan ke pustaka."
 
-#: templates/controllers.html:936 templates/controllers.html:940
+#: templates/controllers.html:914 templates/controllers.html:918
 msgid "Failed to add controller"
 msgstr "Gagal menambahkan kontroler"
 
-#: templates/controllers.html:1008 templates/controllers.html:1012
-msgid "Failed to set default controller"
-msgstr "Gagal mengatur kontroler default"
-
-#: templates/controllers.html:1026 templates/controllers.html:1046
-#: templates/controllers.html:1050
+#: templates/controllers.html:961 templates/controllers.html:981
+#: templates/controllers.html:985
 msgid "Failed to add default controller"
 msgstr "Gagal menambahkan kontroler default"
 
-#: templates/controllers.html:1062 templates/controllers.html:1079
-#: templates/controllers.html:1083
+#: templates/controllers.html:997 templates/controllers.html:1014
+#: templates/controllers.html:1018
 msgid "Failed to remove default controller"
 msgstr "Gagal menghapus kontroler default"
 
-#: templates/controllers.html:1139
+#: templates/controllers.html:1074
 msgid "Delete Controller"
 msgstr "Hapus Kontroler"
 
-#: templates/controllers.html:1140
+#: templates/controllers.html:1075
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -9056,33 +9050,33 @@ msgstr ""
 "Yakin ingin menghapus {name}?<br><br>Ini akan menghapusnya dari pustaka "
 "dan dari sistem mana pun yang memakainya sebagai default."
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 msgid "Deleted"
 msgstr "Terhapus"
 
-#: templates/controllers.html:1161
+#: templates/controllers.html:1087
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "Kontroler \"{name}\" telah dihapus."
 
-#: templates/controllers.html:1163 templates/controllers.html:1167
+#: templates/controllers.html:1089 templates/controllers.html:1093
 msgid "Failed to delete controller"
 msgstr "Gagal menghapus kontroler"
 
-#: templates/controllers.html:1185
+#: templates/controllers.html:1111
 msgid "Failed to load controller"
 msgstr "Gagal memuat kontroler"
 
-#: templates/controllers.html:1216
+#: templates/controllers.html:1142
 msgid "Failed to load controller data"
 msgstr "Gagal memuat data kontroler"
 
-#: templates/controllers.html:1274
+#: templates/controllers.html:1190
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "Kontroler \"{name}\" telah diperbarui."
 
-#: templates/controllers.html:1276 templates/controllers.html:1280
+#: templates/controllers.html:1192 templates/controllers.html:1196
 msgid "Failed to update controller"
 msgstr "Gagal memperbarui kontroler"
 
@@ -9720,11 +9714,11 @@ msgid "Delete game from database"
 msgstr "Hapus game dari database"
 
 #: templates/game_detail.html:190 templates/game_detail.html:206
-#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:29
+#: templates/game_detail.html:227 templates/museum/_parts/controllers.html:30
 #: templates/museum/_parts/hw_picture.html:17
-#: templates/museum/encyclopedia_system.html:99
-#: templates/museum/gallery_system.html:24
-#: templates/museum/gallery_system.html:86 templates/museum/hall.html:107
+#: templates/museum/encyclopedia_system.html:98
+#: templates/museum/gallery_system.html:25
+#: templates/museum/gallery_system.html:84 templates/museum/hall.html:107
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Perbesar %(name)s"
@@ -10082,7 +10076,7 @@ msgid "Regional Versions"
 msgstr "Versi Regional"
 
 #: templates/game_detail.html:840 templates/museum/_parts/facts.html:4
-#: templates/museum/_parts/specs.html:9
+#: templates/museum/_parts/spec_rows.html:7
 msgid "Released"
 msgstr "Dirilis"
 
@@ -18299,124 +18293,43 @@ msgstr "Sejarah belum ditulis"
 msgid "Compare tray"
 msgstr "Baki perbandingan"
 
-#: templates/museum/_parts/history.html:7
-#: templates/museum/encyclopedia_system.html:19
-#: templates/museum/gallery_system.html:55
-#, python-format
-msgid "Generated by %(generated_by)s on %(generated_at)s"
-msgstr "Dibuat oleh %(generated_by)s pada %(generated_at)s"
-
-#: templates/museum/_parts/history.html:22
-#: templates/museum/encyclopedia_system.html:31
-#: templates/museum/gallery_system.html:61
-msgid ""
-"No history generated yet. Click \"Generate Content\" to create AI-"
-"generated history for this system."
-msgstr ""
-"Belum ada sejarah yang dibuat. Klik \"Buat Konten\" untuk membuat sejarah"
-" hasil AI untuk sistem ini."
-
-#: templates/museum/_parts/specs.html:3
-#: templates/museum/encyclopedia_system.html:38
+#: templates/museum/_parts/specs.html:4
+#: templates/museum/encyclopedia_system.html:36
 msgid "Technical Specifications"
 msgstr "Spesifikasi Teknis"
 
-#: templates/museum/_parts/specs.html:10
-#: templates/museum/encyclopedia_system.html:40
-msgid "CPU"
-msgstr "CPU"
-
-#: templates/museum/_parts/specs.html:11
-#: templates/museum/encyclopedia_system.html:40
-msgid "GPU"
-msgstr "GPU"
-
-#: templates/museum/_parts/specs.html:12
-#: templates/museum/encyclopedia_system.html:40
-msgid "RAM"
-msgstr "RAM"
-
-#: templates/museum/_parts/specs.html:13
-#: templates/museum/encyclopedia_system.html:40
-msgid "VRAM"
-msgstr "VRAM"
-
-#: templates/museum/_parts/specs.html:14
-#: templates/museum/encyclopedia_system.html:40
-msgid "Resolution"
-msgstr "Resolusi"
-
-#: templates/museum/_parts/specs.html:15
-#: templates/museum/encyclopedia_system.html:40
-msgid "Colors"
-msgstr "Warna"
-
-#: templates/museum/_parts/specs.html:16
-#: templates/museum/encyclopedia_system.html:40
-msgid "Sound"
-msgstr "Suara"
-
-#: templates/museum/_parts/specs.html:17
-#: templates/museum/encyclopedia_system.html:40
-msgid "Media"
-msgstr "Media"
-
-#: templates/museum/encyclopedia_system.html:49
+#: templates/museum/encyclopedia_system.html:47
 msgid "Fact box"
 msgstr "Kotak fakta"
 
-#: templates/museum/encyclopedia_system.html:56
+#: templates/museum/encyclopedia_system.html:54
 msgid "Against its rival"
 msgstr "Melawan saingannya"
 
 #: templates/museum/_parts/top_games.html:3
-#: templates/museum/encyclopedia_system.html:77
-#: templates/museum/hall_system.html:42
+#: templates/museum/encyclopedia_system.html:75
+#: templates/museum/hall_system.html:43
 msgid "Top 10 Games"
 msgstr "10 Game Teratas"
 
 #: templates/museum/_parts/top_games.html:28
-#: templates/museum/encyclopedia_system.html:81
-#: templates/museum/gallery_system.html:125
+#: templates/museum/encyclopedia_system.html:79
+#: templates/museum/gallery_system.html:120
 msgid "AI suggested"
 msgstr "Disarankan AI"
 
-#: templates/museum/encyclopedia_system.html:89
-#: templates/museum/gallery_system.html:75 templates/museum/hall_system.html:55
-msgid ""
-"No controllers registered for this system. Add controllers from the "
-"system game list page."
-msgstr ""
-"Tidak ada kontroler yang terdaftar untuk sistem ini. Tambahkan kontroler "
-"dari halaman daftar game sistem."
-
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/hall_system.html:44 templates/museum/hall_system.html:59
+#: templates/museum/encyclopedia_system.html:88
+#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:60
 msgid "Peripherals"
 msgstr "Periferal"
 
-#: templates/museum/encyclopedia_system.html:90
-#: templates/museum/gallery_system.html:76 templates/museum/hall_system.html:60
-msgid ""
-"No add-ons, memory cards or other peripherals are listed for this system "
-"yet."
-msgstr ""
-"Belum ada add-on, kartu memori, atau periferal lain yang tercantum untuk "
-"sistem ini."
-
-#: templates/museum/_parts/controllers.html:56
-#: templates/museum/encyclopedia_system.html:106
-#: templates/museum/gallery_system.html:101
-msgid "View in 3D"
-msgstr "Lihat dalam 3D"
-
-#: templates/museum/encyclopedia_system.html:118
-#: templates/museum/gallery_system.html:131
-#: templates/museum/hall_system.html:45 templates/museum/hall_system.html:65
+#: templates/museum/encyclopedia_system.html:114
+#: templates/museum/gallery_system.html:126
+#: templates/museum/hall_system.html:46 templates/museum/hall_system.html:66
 msgid "In my library"
 msgstr "Di Pustaka saya"
 
-#: templates/museum/encyclopedia_system.html:123
+#: templates/museum/encyclopedia_system.html:119
 msgid "See also"
 msgstr "Lihat juga"
 
@@ -18426,7 +18339,7 @@ msgstr ""
 "Setiap sistem di Pustaka Anda, ditampilkan sebagai pameran dengan "
 "plakatnya sendiri."
 
-#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:36
+#: templates/museum/gallery.html:28 templates/museum/gallery_system.html:37
 #, python-format
 msgid "%(n)s of my games runs on it."
 msgid_plural "%(n)s of my games run on it."
@@ -18448,38 +18361,38 @@ msgid_plural "%(n)s games in my library"
 msgstr[0] "%(n)s game di pustaka saya"
 msgstr[1] "%(n)s game di pustaka saya"
 
-#: templates/museum/gallery_system.html:39
+#: templates/museum/gallery_system.html:40
 msgid "Open my games for it"
 msgstr "Buka Game saya untuknya"
 
 #: templates/museum/_parts/hw_picture.html:25
-#: templates/museum/gallery_system.html:45
+#: templates/museum/gallery_system.html:46
 msgid "Turn it with your mouse or finger, or the arrow keys."
 msgstr "Putar dengan mouse atau jari, atau tombol panah."
 
-#: templates/museum/_parts/history.html:4
-#: templates/museum/gallery_system.html:52 templates/museum/hall_system.html:40
+#: templates/museum/_parts/history.html:5
+#: templates/museum/gallery_system.html:53 templates/museum/hall_system.html:41
 msgid "History"
 msgstr "Sejarah"
 
-#: templates/museum/gallery_system.html:65
+#: templates/museum/gallery_system.html:62
 msgid "Exhibit label"
 msgstr "Label pameran"
 
-#: templates/museum/gallery_system.html:75
+#: templates/museum/gallery_system.html:72
 msgid "Display case: controllers"
 msgstr "Etalase: kontroler"
 
-#: templates/museum/gallery_system.html:76
+#: templates/museum/gallery_system.html:73
 msgid "Display case: add-ons and peripherals"
 msgstr "Etalase: add-on dan periferal"
 
-#: templates/museum/gallery_system.html:114
+#: templates/museum/gallery_system.html:109
 msgid "On show from my library: the top 10"
 msgstr "Dipamerkan dari Pustaka saya: 10 teratas"
 
-#: templates/museum/gallery_system.html:134
-#: templates/museum/hall_system.html:69
+#: templates/museum/gallery_system.html:129
+#: templates/museum/hall_system.html:70
 msgid "Before and after"
 msgstr "Sebelum dan sesudah"
 
@@ -18527,17 +18440,17 @@ msgstr[1] "%(count)s sistem"
 msgid "Content generated"
 msgstr "Konten dibuat"
 
-#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:27
+#: templates/museum/_parts/related.html:8 templates/museum/hall_system.html:28
 #, python-format
 msgid "View Library (%(count)s)"
 msgstr "Lihat Pustaka (%(count)s)"
 
 #: templates/museum/_parts/not_found.html:5
-#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:31
+#: templates/museum/_parts/related.html:10 templates/museum/hall_system.html:32
 msgid "Back to Museum"
 msgstr "Kembali ke Museum"
 
-#: templates/museum/hall_system.html:41
+#: templates/museum/hall_system.html:42
 msgid "Specifications"
 msgstr "Spesifikasi"
 
@@ -18550,16 +18463,6 @@ msgid "No system matches that search. Clear the search box to see them all."
 msgstr ""
 "Tidak ada sistem yang cocok dengan pencarian itu. Kosongkan kotak "
 "pencarian untuk melihat semuanya."
-
-#: templates/museum/_parts/browse_foot.html:13
-#: templates/museum/_parts/dialogs.html:3
-msgid "Hardware image viewer"
-msgstr "Penampil gambar perangkat keras"
-
-#: templates/museum/_parts/browse_foot.html:14
-#: templates/museum/_parts/dialogs.html:4
-msgid "Close hardware viewer"
-msgstr "Tutup penampil perangkat keras"
 
 #: templates/museum/_parts/browse_head.html:11
 #, python-format
@@ -18582,31 +18485,27 @@ msgstr "berhasil,"
 msgid "skipped,"
 msgstr "dilewati,"
 
-#: templates/museum/_parts/controllers.html:12
+#: templates/museum/_parts/controllers.html:13
 msgid "Fetch All Images"
 msgstr "Ambil Semua Gambar"
 
-#: templates/museum/_parts/dialogs.html:5
-msgid "Hardware"
-msgstr "Perangkat keras"
-
-#: templates/museum/_parts/dialogs.html:12
+#: templates/museum/_parts/dialogs.html:7
 msgid "Close 3D viewer"
 msgstr "Tutup penampil 3D"
 
-#: templates/museum/_parts/dialogs.html:14
+#: templates/museum/_parts/dialogs.html:9
 msgid "Loading the 3D model…"
 msgstr "Memuat model 3D…"
 
-#: templates/museum/_parts/dialogs.html:15
+#: templates/museum/_parts/dialogs.html:10
 msgid "This 3D model could not be shown."
 msgstr "Model 3D ini tidak dapat ditampilkan."
 
-#: templates/museum/_parts/dialogs.html:16
+#: templates/museum/_parts/dialogs.html:11
 msgid "This browser cannot show 3D models."
 msgstr "Browser ini tidak dapat menampilkan model 3D."
 
-#: templates/museum/_parts/dialogs.html:17
+#: templates/museum/_parts/dialogs.html:12
 msgid ""
 "3D model: drag or use the arrow keys to turn it, + and - to zoom, Home to"
 " reset"
@@ -18614,7 +18513,7 @@ msgstr ""
 "Model 3D: seret atau gunakan tombol panah untuk memutar, + dan - untuk "
 "zoom, Home untuk mengatur ulang"
 
-#: templates/museum/_parts/dialogs.html:27
+#: templates/museum/_parts/dialogs.html:22
 msgid ""
 "Drag or use the arrow keys to turn • Wheel or + and - to zoom • Double-"
 "click or Home to reset • ESC to close"
@@ -18622,31 +18521,31 @@ msgstr ""
 "Seret atau gunakan tombol panah untuk memutar • Roda atau + dan - untuk "
 "zoom • Klik dua kali atau Home untuk mengatur ulang • ESC untuk menutup"
 
-#: templates/museum/_parts/dialogs.html:33
+#: templates/museum/_parts/dialogs.html:28
 msgid "Controller image viewer"
 msgstr "Penampil gambar kontroler"
 
-#: templates/museum/_parts/dialogs.html:34
+#: templates/museum/_parts/dialogs.html:29
 msgid "Close controller viewer"
 msgstr "Tutup penampil kontroler"
 
-#: templates/museum/_parts/dialogs.html:35
+#: templates/museum/_parts/dialogs.html:30
 msgid "Previous controller"
 msgstr "Kontroler sebelumnya"
 
-#: templates/museum/_parts/dialogs.html:37
+#: templates/museum/_parts/dialogs.html:32
 msgid "Next controller"
 msgstr "Kontroler berikutnya"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "Use"
 msgstr "Gunakan"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "arrow keys to navigate"
 msgstr "tombol panah untuk menavigasi"
 
-#: templates/museum/_parts/dialogs.html:39
+#: templates/museum/_parts/dialogs.html:34
 msgid "ESC to close"
 msgstr "ESC untuk menutup"
 
@@ -18662,7 +18561,8 @@ msgstr "Edit fakta"
 msgid "Maker"
 msgstr "Pembuat"
 
-#: templates/museum/_parts/facts.html:5 templates/museum/_parts/specs.html:19
+#: templates/museum/_parts/facts.html:5
+#: templates/museum/_parts/spec_rows.html:17
 msgid "Generation"
 msgstr "Generasi"
 
@@ -18725,6 +18625,18 @@ msgstr "Menurut pembuat"
 msgid "Most games in my library"
 msgstr "Game terbanyak di Pustaka saya"
 
+#: templates/museum/_parts/hw_lightbox.html:2
+msgid "Hardware image viewer"
+msgstr "Penampil gambar perangkat keras"
+
+#: templates/museum/_parts/hw_lightbox.html:3
+msgid "Close hardware viewer"
+msgstr "Tutup penampil perangkat keras"
+
+#: templates/museum/_parts/hw_lightbox.html:4
+msgid "Hardware"
+msgstr "Perangkat keras"
+
 #: templates/museum/_parts/hw_picture.html:7
 msgid "Hardware picture"
 msgstr "Gambar perangkat keras"
@@ -18771,11 +18683,11 @@ msgstr "Diluncurkan di %(regions)s"
 msgid "Launches"
 msgstr "Diluncurkan"
 
-#: templates/museum/_parts/model_credit.html:4
+#: templates/museum/_parts/model_credit.html:9
 msgid "3D model made for RetroDB, shared under CC BY 4.0."
 msgstr "Model 3D yang dibuat untuk RetroDB, dibagikan di bawah CC BY 4.0."
 
-#: templates/museum/_parts/model_credit.html:6
+#: templates/museum/_parts/model_credit.html:14
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed "
@@ -18784,12 +18696,7 @@ msgstr ""
 "Model 3D “%(title)s” oleh %(author)s, dibagikan di bawah CC BY-SA 4.0, "
 "diubah untuk RetroDB."
 
-#: templates/museum/_parts/model_credit.html:7
-#: templates/museum/_parts/model_credit.html:10
-msgid "Model page"
-msgstr "Halaman model"
-
-#: templates/museum/_parts/model_credit.html:9
+#: templates/museum/_parts/model_credit.html:16
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for "
@@ -18798,16 +18705,20 @@ msgstr ""
 "Model 3D “%(title)s” oleh %(author)s, dibagikan di bawah CC BY 4.0, "
 "diubah untuk RetroDB."
 
-#: templates/museum/_parts/model_credit.html:12
+#: templates/museum/_parts/model_credit.html:20
+msgid "Model page"
+msgstr "Halaman model"
+
+#: templates/museum/_parts/model_credit.html:23
 msgid "Licence"
 msgstr "Lisensi"
 
-#: templates/museum/_parts/model_credit.html:14
+#: templates/museum/_parts/model_credit.html:26
 #, python-format
 msgid "Logos and trademarks on this model belong to their owners: %(owners)s."
 msgstr "Logo dan merek dagang pada model ini milik pemiliknya: %(owners)s."
 
-#: templates/museum/_parts/model_credit.html:16
+#: templates/museum/_parts/model_credit.html:28
 msgid "All logos and trademarks belong to the companies that own them."
 msgstr "Semua logo dan merek dagang adalah milik perusahaan yang memilikinya."
 
@@ -18836,6 +18747,39 @@ msgstr "Halaman foto"
 msgid "Light gun"
 msgstr "Light gun"
 
+#: templates/museum/_parts/pieces.html:5
+#, python-format
+msgid "Generated by %(generated_by)s on %(generated_at)s"
+msgstr "Dibuat oleh %(generated_by)s pada %(generated_at)s"
+
+#: templates/museum/_parts/pieces.html:16
+msgid ""
+"No history generated yet. Click \"Generate Content\" to create AI-"
+"generated history for this system."
+msgstr ""
+"Belum ada sejarah yang dibuat. Klik \"Buat Konten\" untuk membuat sejarah"
+" hasil AI untuk sistem ini."
+
+#: templates/museum/_parts/pieces.html:20
+msgid ""
+"No controllers registered for this system. Add controllers from the "
+"system game list page."
+msgstr ""
+"Tidak ada kontroler yang terdaftar untuk sistem ini. Tambahkan kontroler "
+"dari halaman daftar game sistem."
+
+#: templates/museum/_parts/pieces.html:24
+msgid ""
+"No add-ons, memory cards or other peripherals are listed for this system "
+"yet."
+msgstr ""
+"Belum ada add-on, kartu memori, atau periferal lain yang tercantum untuk "
+"sistem ini."
+
+#: templates/museum/_parts/pieces.html:31
+msgid "View in 3D"
+msgstr "Lihat dalam 3D"
+
 #: templates/museum/_parts/related.html:4
 #, python-format
 msgid "Came before: %(name)s"
@@ -18851,7 +18795,39 @@ msgstr "Sesudahnya: %(name)s"
 msgid "Rival: %(name)s"
 msgstr "Pesaing: %(name)s"
 
-#: templates/museum/_parts/specs.html:32
+#: templates/museum/_parts/spec_rows.html:8
+msgid "CPU"
+msgstr "CPU"
+
+#: templates/museum/_parts/spec_rows.html:9
+msgid "GPU"
+msgstr "GPU"
+
+#: templates/museum/_parts/spec_rows.html:10
+msgid "RAM"
+msgstr "RAM"
+
+#: templates/museum/_parts/spec_rows.html:11
+msgid "VRAM"
+msgstr "VRAM"
+
+#: templates/museum/_parts/spec_rows.html:12
+msgid "Resolution"
+msgstr "Resolusi"
+
+#: templates/museum/_parts/spec_rows.html:13
+msgid "Colors"
+msgstr "Warna"
+
+#: templates/museum/_parts/spec_rows.html:14
+msgid "Sound"
+msgstr "Suara"
+
+#: templates/museum/_parts/spec_rows.html:15
+msgid "Media"
+msgstr "Media"
+
+#: templates/museum/_parts/specs.html:17
 msgid "No specifications available for this system."
 msgstr "Tidak ada spesifikasi yang tersedia untuk sistem ini."
 
