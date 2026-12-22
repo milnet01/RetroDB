@@ -525,7 +525,12 @@ def api_clz_parse():
 
 
 def _create_system(folder):
-    """The id of the system for `folder`, created if the library lacks it."""
+    """The id of the system for `folder`, created if the library lacks it.
+
+    For an admin only: the folder can be any platform CLZ_PLATFORM_MAP knows.
+    The Steam, Xbox and PSN imports create their few fixed systems for anyone
+    with edit permission (platform_import._ensure_system_exists).
+    """
     system_name, logo, system_type = system_defaults(folder)
     execute("INSERT OR IGNORE INTO systems (name, folder, logo, system_type) VALUES (?, ?, ?, ?)",
             (system_name, folder, logo, system_type))

@@ -50,7 +50,9 @@ def _ensure_system_exists(folder, name=None):
     """Ensure a system exists in the DB, auto-creating if needed.
 
     Only someone who may edit the library creates one; for anyone else (a
-    viewer fetching a library) a missing system stays missing.
+    viewer fetching a library) a missing system stays missing. The callers name
+    a fixed few folders. The CLZ import takes a folder for any platform in the
+    uploaded file, and creates one for an admin only (clz_import._create_system).
 
     Returns:
         dict: {id, name, folder} or None
@@ -103,18 +105,14 @@ def _link_by_title(c, field, value, game_id):
 
 
 class _DuplicateIndex:
-    """Duplicate lookup for a whole fetched library, built with one query.
+    """Duplicate lookup for a whole library, built with one query, so that a
+    large library is not re-read and re-normalised once per title.
 
-    Checking each fetched title with its own queries re-read and
-    re-normalised every game of the target system per title, so a
-    1 000-game Steam library against a 1 000-game Windows system cost a
-    million title normalisations and 2 000 queries.
-
-    `find()` answers as the per-title check did: the platform-ID match
-    anywhere in the library first, then a normalised-title match among the
-    games of the given system. The first row in rowid order wins. Only the
+    `find()` is what the previews and the import both ask: the platform-ID
+    match anywhere in the library first, then a normalised-title match among
+    the games of the given system. The first row in rowid order wins. Only the
     titles of `system_ids`, the systems the import fills, are read and
-    normalised (PASS-59-178).
+    normalised.
     """
 
     def __init__(self, platform_field, system_ids):
@@ -136,6 +134,18 @@ class _DuplicateIndex:
                 if norm:
                     self._by_title.setdefault((norm, row['system_id']), row['id'])
 
+    def holder_of(self, platform_value):
+        """The game_id holding this platform ID, else None."""
+        return self._by_platform_id.get(platform_value)
+
+    def record(self, game_id, platform_value, title=None, system_id=None):
+        """Note what an import gave a game, so that later entries find it."""
+        self._by_platform_id.setdefault(platform_value, game_id)
+        self._holding_an_id.add(game_id)
+        norm = normalize_title(title)
+        if norm and system_id:
+            self._by_title.setdefault((norm, system_id), game_id)
+
     def find(self, title, system_id, platform_value=None):
         """Existing game_id for this title / platform ID, else None."""
         if platform_value and platform_value in self._by_platform_id:
@@ -148,6 +158,155 @@ class _DuplicateIndex:
     def can_link(self, game_id):
         """True when `find` matched a game by title that holds no platform ID yet."""
         return game_id is not None and game_id not in self._holding_an_id
+
+
+class _PlatformExtras:
+    """What one platform does beside the shared import. This one does nothing."""
+
+    def __init__(self, cursor):
+        self.cursor = cursor
+
+    def has_game(self, platform_id):
+        """True when the user already gave this ID a game by other means."""
+        return False
+
+    def tie(self, platform_id, game_id):
+        """Called whenever the import finds or makes the game holding an ID."""
+
+    def after_commit(self, counts):
+        """Extra fields for the reply."""
+        return {}
+
+
+class _SteamExtras(_PlatformExtras):
+    def after_commit(self, counts):
+        # Fills these games from their store pages and brings achievements and
+        # play time. One already running reaches them on the next sync.
+        details_coming = False
+        if counts['imported'] or counts['linked']:
+            from services.jobs import steam_sync_job
+            details_coming = steam_sync_job.start(user_id=g.user['id']).get('success', False)
+        return {'details_coming': details_coming}
+
+
+class _PsnExtras(_PlatformExtras):
+    """Points this user's PSN trophy rows at the games the import finds."""
+
+    def __init__(self, cursor):
+        super().__init__(cursor)
+        self._hand_linked = {row['npwr_id'] for row in cursor.execute(
+            "SELECT npwr_id FROM psn_games WHERE user_id = ? AND link_set_by_hand = 1 "
+            "AND linked_game_id IS NOT NULL", (g.user['id'],)).fetchall()}
+
+    def has_game(self, platform_id):
+        return platform_id in self._hand_linked
+
+    def tie(self, platform_id, game_id):
+        # link_set_by_hand fixes a trophy row's link against the trophy sync's
+        # title matching. It is set by a person, and here too, because the
+        # link rests on the NPWR id. A row already fixed is left alone. Scoped
+        # to the caller, so one user's import never re-points another's row.
+        self.cursor.execute(
+            "UPDATE psn_games SET linked_game_id = ?, link_set_by_hand = 1 "
+            "WHERE npwr_id = ? AND user_id = ? AND link_set_by_hand = 0",
+            (game_id, platform_id, g.user['id']))
+
+
+def _import_games(selected_games, source, id_key, field, systems, platform_of,
+                  extras_class=_PlatformExtras):
+    """Add the selected games to the library and answer with the counts.
+
+    Per entry: a platform ID the library holds is skipped; a title found on the
+    target system is linked, or skipped when it holds another ID; the rest are
+    added.
+
+    Args:
+        selected_games: the entries the page sent.
+        source: 'Steam', 'Xbox' or 'PSN', for the log and the rom_path.
+        id_key: the key an entry carries its platform ID under.
+        field: the games column for that ID, one of _PLATFORM_ID_FIELDS.
+        systems: {folder: system} the import may fill.
+        platform_of: the folder an entry belongs to; one not in `systems` fails.
+        extras_class: the platform's _PlatformExtras.
+    """
+    counts = {'imported': 0, 'linked': 0, 'skipped': 0, 'failed': 0}
+    conn = None
+    try:
+        conn = get_db()
+        c = conn.cursor()
+        dupes = _DuplicateIndex(field, {system['id'] for system in systems.values()})
+        extras = extras_class(c)
+
+        for game in selected_games:
+            if not isinstance(game, dict):   # a malformed entry fails alone
+                counts['failed'] += 1
+                continue
+            try:
+                platform_id = _sent_id(game.get(id_key))
+                title, sort_title = new_game_title(game.get('name'))
+                platform = platform_of(game)
+                system = systems.get(platform)
+                if not title or not platform_id or not system:
+                    counts['failed'] += 1
+                    continue
+                system_id = system['id']
+
+                holder = dupes.holder_of(platform_id)
+                if holder is not None:
+                    extras.tie(platform_id, holder)
+                    counts['skipped'] += 1
+                    continue
+                if extras.has_game(platform_id):
+                    counts['skipped'] += 1
+                    continue
+                match = dupes.find(title, system_id)
+                if match:
+                    if _link_by_title(c, field, platform_id, match):
+                        extras.tie(platform_id, match)
+                        dupes.record(match, platform_id)
+                        counts['linked'] += 1
+                    else:
+                        counts['skipped'] += 1
+                    continue
+
+                c.execute(f"""
+                    INSERT INTO games (
+                        title, sort_title, system_id, rom_path, scraped,
+                        {field}, created_at
+                    ) VALUES (?, ?, ?, ?, 0, ?, ?)
+                """, (
+                    title,
+                    sort_title,
+                    system_id,
+                    f"{source.lower()}_import/{platform}/{platform_id}",
+                    platform_id,
+                    datetime.now(timezone.utc).isoformat(),
+                ))
+                new_game_id = c.lastrowid
+                extras.tie(platform_id, new_game_id)
+                counts['imported'] += 1
+                dupes.record(new_game_id, platform_id, title, system_id)
+
+            except Exception as e:
+                logger.error(f"{source} Import: Failed to import '{game.get('name')}': {e}")
+                counts['failed'] += 1
+
+        conn.commit()
+        if counts['imported']:
+            invalidate_analytics_cache()
+
+        logger.info(f"{source} Import complete: {counts['imported']} imported, "
+                    f"{counts['linked']} linked, {counts['skipped']} skipped, "
+                    f"{counts['failed']} failed")
+
+        return success(**counts, **extras.after_commit(counts))
+
+    except Exception as e:
+        logger.error(f"{source} Import error: {e}")
+        return error(_('An internal error occurred'), 500)
+    finally:
+        if conn:
+            conn.close()
 
 
 # =============================================================================
@@ -259,102 +418,8 @@ def api_steam_import():
     if not system:
         return error(_('Could not create Windows system entry'), 500)
 
-    system_id = system['id']
-    imported = 0
-    linked = 0
-    skipped = 0
-    failed = 0
-
-    conn = None
-    try:
-        conn = get_db()
-        c = conn.cursor()
-
-        # Build lookup for duplicate detection
-        existing_steam_ids = set()
-        existing_norm = {}
-        for row in c.execute("SELECT id, steam_app_id, title, system_id FROM games ORDER BY id").fetchall():
-            if row['steam_app_id']:
-                existing_steam_ids.add(row['steam_app_id'])
-            existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
-
-        for game in selected_games:
-            if not isinstance(game, dict):   # a malformed entry fails alone
-                failed += 1
-                continue
-            try:
-                app_id = _sent_id(game.get('appid'))
-                title, sort_title = new_game_title(game.get('name'))
-                if not title or not app_id:
-                    failed += 1
-                    continue
-
-                # Check duplicates
-                if app_id in existing_steam_ids:
-                    skipped += 1
-                    continue
-                match = existing_norm.get((normalize_title(title), system_id))
-                if match:
-                    if _link_by_title(c, 'steam_app_id', app_id, match):
-                        linked += 1
-                        existing_steam_ids.add(app_id)
-                    else:
-                        skipped += 1
-                    continue
-
-                # Generate rom_path
-                rom_path = f"steam_import/windows/{app_id}"
-
-                c.execute("""
-                    INSERT INTO games (
-                        title, sort_title, system_id, rom_path, scraped,
-                        steam_app_id, created_at
-                    ) VALUES (?, ?, ?, ?, 0, ?, ?)
-                """, (
-                    title,
-                    sort_title,
-                    system_id,
-                    rom_path,
-                    app_id,
-                    datetime.now(timezone.utc).isoformat(),
-                ))
-
-                imported += 1
-                existing_steam_ids.add(app_id)
-                existing_norm[(normalize_title(title), system_id)] = c.lastrowid
-
-            except Exception as e:
-                logger.error(f"Steam Import: Failed to import '{game.get('name')}': {e}")
-                failed += 1
-
-        conn.commit()
-        if imported:
-            invalidate_analytics_cache()
-
-        logger.info(f"Steam Import complete: {imported} imported, {linked} linked, "
-                    f"{skipped} skipped, {failed} failed")
-
-        # Fills these games from their store pages and brings achievements and
-        # play time. One already running reaches them on the next sync.
-        details_coming = False
-        if imported or linked:
-            from services.jobs import steam_sync_job
-            details_coming = steam_sync_job.start(user_id=g.user['id']).get('success', False)
-
-        return success(
-            imported=imported,
-            linked=linked,
-            skipped=skipped,
-            failed=failed,
-            details_coming=details_coming,
-        )
-
-    except Exception as e:
-        logger.error(f"Steam Import error: {e}")
-        return error(_('An internal error occurred'), 500)
-    finally:
-        if conn:
-            conn.close()
+    return _import_games(selected_games, 'Steam', 'appid', 'steam_app_id',
+                         {'windows': system}, lambda game: 'windows', _SteamExtras)
 
 
 @bp.route('/api/steam/sync-achievements', methods=['POST'])
@@ -570,100 +635,8 @@ def api_xbox_import():
         if system:
             xbox_systems[folder] = system
 
-    imported = 0
-    linked = 0
-    skipped = 0
-    failed = 0
-
-    conn = None
-    try:
-        conn = get_db()
-        c = conn.cursor()
-
-        # Build lookup
-        existing_xbox_ids = set()
-        existing_norm = {}
-        for row in c.execute("SELECT id, xbox_title_id, title, system_id FROM games ORDER BY id").fetchall():
-            if row['xbox_title_id']:
-                existing_xbox_ids.add(row['xbox_title_id'])
-            existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
-
-        for game in selected_games:
-            if not isinstance(game, dict):   # a malformed entry fails alone
-                failed += 1
-                continue
-            try:
-                title_id = _sent_id(game.get('title_id'))
-                title, sort_title = new_game_title(game.get('name'))
-                platform = game.get('platform', 'xboxone')
-                if not title or not title_id:
-                    failed += 1
-                    continue
-
-                system = xbox_systems.get(platform)
-                if not system:
-                    failed += 1
-                    continue
-
-                system_id = system['id']
-
-                # Check duplicates
-                if title_id in existing_xbox_ids:
-                    skipped += 1
-                    continue
-                match = existing_norm.get((normalize_title(title), system_id))
-                if match:
-                    if _link_by_title(c, 'xbox_title_id', title_id, match):
-                        linked += 1
-                        existing_xbox_ids.add(title_id)
-                    else:
-                        skipped += 1
-                    continue
-
-                rom_path = f"xbox_import/{platform}/{title_id}"
-
-                c.execute("""
-                    INSERT INTO games (
-                        title, sort_title, system_id, rom_path, scraped,
-                        xbox_title_id, created_at
-                    ) VALUES (?, ?, ?, ?, 0, ?, ?)
-                """, (
-                    title,
-                    sort_title,
-                    system_id,
-                    rom_path,
-                    title_id,
-                    datetime.now(timezone.utc).isoformat(),
-                ))
-
-                imported += 1
-                existing_xbox_ids.add(title_id)
-                existing_norm[(normalize_title(title), system_id)] = c.lastrowid
-
-            except Exception as e:
-                logger.error(f"Xbox Import: Failed to import '{game.get('name')}': {e}")
-                failed += 1
-
-        conn.commit()
-        if imported:
-            invalidate_analytics_cache()
-
-        logger.info(f"Xbox Import complete: {imported} imported, {linked} linked, "
-                    f"{skipped} skipped, {failed} failed")
-
-        return success(
-            imported=imported,
-            linked=linked,
-            skipped=skipped,
-            failed=failed,
-        )
-
-    except Exception as e:
-        logger.error(f"Xbox Import error: {e}")
-        return error(_('An internal error occurred'), 500)
-    finally:
-        if conn:
-            conn.close()
+    return _import_games(selected_games, 'Xbox', 'title_id', 'xbox_title_id',
+                         xbox_systems, lambda game: game.get('platform', 'xboxone'))
 
 
 @bp.route('/api/xbox/sync-achievements', methods=['POST'])
@@ -934,127 +907,11 @@ def api_psn_import():
 
     # Ensure all needed PSN systems exist
     psn_systems_by_folder = {}
-    for platform_str, folder in PSN_PLATFORM_MAP.items():
+    for folder in PSN_PLATFORM_MAP.values():
         system = _ensure_system_exists(folder)
         if system:
             psn_systems_by_folder[folder] = system
 
-    imported = 0
-    linked = 0
-    skipped = 0
-    failed = 0
-
-    conn = None
-    try:
-        conn = get_db()
-        c = conn.cursor()
-
-        def link_trophies(npwr_id, game_id):
-            # link_set_by_hand fixes a trophy row's link against the trophy sync's
-            # title matching. It is set by a person, and here too, because the
-            # link rests on the NPWR id. A row already fixed is left alone.
-            c.execute("UPDATE psn_games SET linked_game_id = ?, link_set_by_hand = 1 "
-                      "WHERE npwr_id = ? AND user_id = ? AND link_set_by_hand = 0",
-                      (game_id, npwr_id, g.user['id']))
-
-        # Build lookup for duplicate detection
-        existing_psn_ids = {}
-        existing_norm = {}
-        for row in c.execute("SELECT id, psn_npwr_id, title, system_id FROM games "
-                             "ORDER BY id").fetchall():
-            if row['psn_npwr_id']:
-                existing_psn_ids.setdefault(row['psn_npwr_id'], row['id'])
-            existing_norm.setdefault((normalize_title(row['title']), row['system_id']), row['id'])
-        # Trophies this user linked to a game by hand already have their game.
-        hand_linked = {row['npwr_id'] for row in c.execute(
-            "SELECT npwr_id FROM psn_games WHERE user_id = ? AND link_set_by_hand = 1 "
-            "AND linked_game_id IS NOT NULL", (g.user['id'],)).fetchall()}
-
-        for game in selected_games:
-            if not isinstance(game, dict):   # a malformed entry fails alone
-                failed += 1
-                continue
-            try:
-                npwr_id = _sent_id(game.get('npwr_id'))
-                title, sort_title = new_game_title(game.get('name'))
-                platform = game.get('platform', 'ps4')
-                if not title or not npwr_id:
-                    failed += 1
-                    continue
-
-                system = psn_systems_by_folder.get(platform)
-                if not system:
-                    failed += 1
-                    continue
-
-                system_id = system['id']
-
-                # Check duplicates
-                if npwr_id in existing_psn_ids:
-                    link_trophies(npwr_id, existing_psn_ids[npwr_id])
-                    skipped += 1
-                    continue
-                if npwr_id in hand_linked:
-                    skipped += 1
-                    continue
-                match = existing_norm.get((normalize_title(title), system_id))
-                if match:
-                    # As Steam and Xbox do (PASS-59-241).
-                    if _link_by_title(c, 'psn_npwr_id', npwr_id, match):
-                        link_trophies(npwr_id, match)
-                        linked += 1
-                        existing_psn_ids[npwr_id] = match
-                    else:
-                        skipped += 1
-                    continue
-
-                rom_path = f"psn_import/{platform}/{npwr_id}"
-
-                c.execute("""
-                    INSERT INTO games (
-                        title, sort_title, system_id, rom_path, scraped,
-                        psn_npwr_id, created_at
-                    ) VALUES (?, ?, ?, ?, 0, ?, ?)
-                """, (
-                    title,
-                    sort_title,
-                    system_id,
-                    rom_path,
-                    npwr_id,
-                    datetime.now(timezone.utc).isoformat(),
-                ))
-
-                # Link the PSN trophy record to the imported game.
-                # Pass 31.1 — scope by user so user B's import can't
-                # inadvertently repoint user A's trophy row to a new game.
-                new_game_id = c.lastrowid
-                link_trophies(npwr_id, new_game_id)
-
-                imported += 1
-                existing_psn_ids[npwr_id] = new_game_id
-                existing_norm[(normalize_title(title), system_id)] = new_game_id
-
-            except Exception as e:
-                logger.error(f"PSN Import: Failed to import '{game.get('name')}': {e}")
-                failed += 1
-
-        conn.commit()
-        if imported:
-            invalidate_analytics_cache()
-
-        logger.info(f"PSN Import complete: {imported} imported, {linked} linked, "
-                    f"{skipped} skipped, {failed} failed")
-
-        return success(
-            imported=imported,
-            linked=linked,
-            skipped=skipped,
-            failed=failed,
-        )
-
-    except Exception as e:
-        logger.error(f"PSN Import error: {e}")
-        return error(_('An internal error occurred'), 500)
-    finally:
-        if conn:
-            conn.close()
+    return _import_games(selected_games, 'PSN', 'npwr_id', 'psn_npwr_id',
+                         psn_systems_by_folder, lambda game: game.get('platform', 'ps4'),
+                         _PsnExtras)
