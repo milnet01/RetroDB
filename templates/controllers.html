@@ -331,6 +331,7 @@ const CTRL_TEXT = {
     delete: {{ _('Delete')|tojson }},
     libraryEmpty: {{ _('No controllers in library. Add some using the form above!')|tojson }},
     libraryLoadFailed: {{ _('Could not load the controller library. Reload the page to try again.')|tojson }},
+    systemsLoadFailed: {{ _('Error loading system controllers')|tojson }},
     libraryCount: {{ _('{count} controllers across {manufacturers} manufacturers')|tojson }},
     addSystem: {{ _('+ Add system...')|tojson }},
     assigning: {{ _('Assigning...')|tojson }},
@@ -460,7 +461,7 @@ async function loadSystemControllerCards() {
         console.error('Error loading system controllers:', error);
         const grid = document.getElementById('systemControllersGrid');
         if (grid) {
-            grid.innerHTML = '<div class="text-muted" style="grid-column: span 2;">Error loading system controllers</div>';
+            grid.innerHTML = '<div class="text-muted" style="grid-column: span 2;">' + escapeHtml(CTRL_TEXT.systemsLoadFailed) + '</div>';
         }
     }
 }
