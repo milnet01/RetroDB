@@ -19,6 +19,10 @@ logger = logging.getLogger(__name__)
 
 POLL_SECONDS = 2
 
+# The 'code' in RA Sync's and RA Refresh's start() reply when one is already
+# running, here or on another worker process: the request waits its turn.
+RA_BUSY_CODE = 'busy'
+
 
 class RAQueue:
     """Waiting RA Sync / RA Refresh requests, first come first served."""
@@ -89,7 +93,7 @@ class RAQueue:
             if not self._items and not self.busy():
                 result = self._start_job(kind, system_id, system_name, user_id, start_kwargs)
                 # Another worker process took the account first: wait.
-                if result.get('success') or 'already running' not in str(result.get('error', '')):
+                if result.get('success') or result.get('code') != RA_BUSY_CODE:
                     return {'result': result}
         return {'queued': self.add(kind, system_id, system_name, user_id=user_id)}
 
@@ -128,7 +132,7 @@ class RAQueue:
             item = self._items.pop(0)
             result = self._start_job(item['kind'], item['system_id'],
                                      item['system_name'], item['user_id'])
-            if not result.get('success') and 'already running' in str(result.get('error', '')):
+            if not result.get('success') and result.get('code') == RA_BUSY_CODE:
                 # Another worker process took the account first: wait again.
                 self._items.insert(0, item)
                 return None

@@ -174,7 +174,23 @@ def test_lost_race_for_the_account_waits_again(jobs, monkeypatch):
     from services import jobs as jobs_pkg
     from services.jobs import ra_queue
     monkeypatch.setattr(jobs_pkg.ra_refresh_job, 'start', lambda **kw: {
-        'success': False, 'error': 'RA refresh is already running on another worker process.'})
+        'success': False, 'code': 'busy', 'error': 'Any wording at all.'})
     ra_queue.add('refresh', None, 'All Systems')
     assert ra_queue.start_next() is None
     assert [i['kind'] for i in ra_queue.items()] == ['refresh']
+
+
+@pytest.mark.parametrize('cls_name', ['RASyncJob', 'RARefreshJob'])
+@pytest.mark.parametrize('running', [True, False])
+def test_a_job_that_cannot_start_says_it_is_busy(monkeypatch, cls_name, running):
+    """Both refusals of start(), here or on another worker, carry the code
+    the queue reads."""
+    import app  # noqa: F401
+    from services import jobs as jobs_pkg
+    cls = getattr(jobs_pkg, cls_name)
+    job = cls()
+    job.running = running
+    monkeypatch.setitem(cls.start.__globals__, 'acquire_job_singleton_lock',
+                        lambda _name: None)
+    reply = job.start(SYSTEM_ID)
+    assert reply['success'] is False and reply['code'] == 'busy'

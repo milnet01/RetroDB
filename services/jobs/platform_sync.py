@@ -9,6 +9,7 @@ import time
 import logging
 from datetime import datetime, timezone
 
+from services.jobs.checkpoint import resume_rows, sync_checkpoint
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -519,19 +520,9 @@ class SteamSyncJob:
                 game_ids = self._resume_game_ids
                 self._resume_game_ids = None
 
-                # Fetch full game rows for non-None IDs
                 conn = _get_conn()
-                c = conn.cursor()
-                id_map = {}
-                real_ids = [gid for gid in game_ids if gid is not None]
-                if real_ids:
-                    placeholders = ','.join('?' * len(real_ids))
-                    c.execute(f"{_STEAM_GAMES_SQL} WHERE g.id IN ({placeholders})", real_ids)
-                    for row in c.fetchall():
-                        id_map[row['id']] = dict(row)
+                games = resume_rows(conn, _STEAM_GAMES_SQL + " WHERE g.id IN ({ids})", game_ids)
                 conn.close()
-
-                games = [id_map.get(gid) if gid is not None else None for gid in game_ids]
             else:
                 conn = _get_conn()
                 c = conn.cursor()
@@ -590,20 +581,10 @@ class SteamSyncJob:
                         self.current_index = i + 1
                         self.current_game_title = game['title']
 
-                    # Persist progress periodically
-                    _now = time.time()
-                    if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
-                        with self._lock:
-                            _progress = {
-                                # Item i has not run yet: persist the finished count,
-                                # since resume slices ids[current:] (Pass 49.8).
-                                'current': i, 'total': len(games),
-                                'success': self.success_count, 'failed': self.failed_count,
-                                'skipped': self.skipped_count,
-                                'current_item': self.current_game_title,
-                            }
-                        persist_job_progress(persist_id, _progress)
-                        _last_persist_time = _now
+                    progress, _last_persist_time = sync_checkpoint(
+                        self, i, len(games), _last_persist_time)
+                    if progress:
+                        persist_job_progress(persist_id, progress)
 
                     try:
                         if not game['store_filled']:
@@ -706,7 +687,7 @@ class XboxSyncJob:
 
     Each user's OpenXBL key lives in `user_platform_tokens` (PASS-59-261), so
     the job must know whose key to call with. `start(user_id=…)` captures that
-    at dispatch time and the worker thread reaches back through `self.user_id`.
+    at dispatch time and the worker thread reaches back through `self._user_id`.
     """
 
     def __init__(self):
@@ -729,7 +710,7 @@ class XboxSyncJob:
         self.current_game_title = ""
         self.error_message = None
         self._resume_game_ids = None  # Set by resume_from_params for proper resume
-        self.user_id = None  # Pass 27.3 — whose Xbox tokens to authenticate with
+        self._user_id = None  # Pass 27.3 — whose Xbox tokens to authenticate with
 
     def get_status(self):
         """Get current sync status"""
@@ -772,7 +753,7 @@ class XboxSyncJob:
             self.reset()
             self._singleton_fd = singleton_fd
             self.job_id = f"xbox_sync_{int(time.time())}"
-            self.user_id = user_id
+            self._user_id = user_id
             self.running = True
 
         self._thread = threading.Thread(target=self._run_sync, daemon=True)
@@ -819,7 +800,7 @@ class XboxSyncJob:
                 self.reset()
                 self._singleton_fd = singleton_fd
                 self.job_id = f"xbox_sync_{int(time.time())}_resume"
-                self.user_id = user_id
+                self._user_id = user_id
                 self._resume_game_ids = pad_resume_game_ids(resume_index, remaining_ids)
                 self.running = True
                 restore_progress_counts(self, resume_index, progress)
@@ -849,7 +830,7 @@ class XboxSyncJob:
         persist_id = None
 
         try:
-            session = load_tokens(self.user_id)
+            session = load_tokens(self._user_id)
             if not session:
                 with self._lock:
                     self.completed = True
@@ -864,23 +845,13 @@ class XboxSyncJob:
                 game_ids = self._resume_game_ids
                 self._resume_game_ids = None
 
-                # Fetch full game rows for non-None IDs
                 conn = _get_conn()
-                c = conn.cursor()
-                id_map = {}
-                real_ids = [gid for gid in game_ids if gid is not None]
-                if real_ids:
-                    placeholders = ','.join('?' * len(real_ids))
-                    c.execute(f"""
-                        SELECT g.id, g.title, g.xbox_title_id, s.folder AS system_folder
-                        FROM games g LEFT JOIN systems s ON s.id = g.system_id
-                        WHERE g.id IN ({placeholders})
-                    """, real_ids)
-                    for row in c.fetchall():
-                        id_map[row['id']] = dict(row)
+                games = resume_rows(conn, """
+                    SELECT g.id, g.title, g.xbox_title_id, s.folder AS system_folder
+                    FROM games g LEFT JOIN systems s ON s.id = g.system_id
+                    WHERE g.id IN ({ids})
+                """, game_ids)
                 conn.close()
-
-                games = [id_map.get(gid) if gid is not None else None for gid in game_ids]
             else:
                 conn = _get_conn()
                 c = conn.cursor()
@@ -896,7 +867,7 @@ class XboxSyncJob:
                         ON gap.game_id = g.id AND gap.user_id = ?
                     WHERE g.xbox_title_id IS NOT NULL AND g.xbox_title_id != ''
                     ORDER BY gap.last_synced IS NOT NULL, gap.last_synced, g.id
-                """, (self.user_id,))
+                """, (self._user_id,))
                 games = [dict(row) for row in c.fetchall()]
                 conn.close()
 
@@ -924,7 +895,7 @@ class XboxSyncJob:
             # user rather than silently defaulting to admin).
             persist_id = persist_job_start('xbox_sync', {
                 'game_ids': [g['id'] if g is not None else None for g in games],
-                'user_id': self.user_id,
+                'user_id': self._user_id,
             })
 
             if not games:
@@ -951,19 +922,10 @@ class XboxSyncJob:
                         self.current_index = i + 1
                         self.current_game_title = game['title']
 
-                    _now = time.time()
-                    if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
-                        with self._lock:
-                            _progress = {
-                                # Item i has not run yet: persist the finished count,
-                                # since resume slices ids[current:] (Pass 49.8).
-                                'current': i, 'total': len(games),
-                                'success': self.success_count, 'failed': self.failed_count,
-                                'skipped': self.skipped_count,
-                                'current_item': self.current_game_title,
-                            }
-                        persist_job_progress(persist_id, _progress)
-                        _last_persist_time = _now
+                    progress, _last_persist_time = sync_checkpoint(
+                        self, i, len(games), _last_persist_time)
+                    if progress:
+                        persist_job_progress(persist_id, progress)
 
                     try:
                         result = get_achievements(
@@ -983,11 +945,11 @@ class XboxSyncJob:
                             continue
 
                         _upsert_xbox_progress(
-                            sync_cursor, game['id'], self.user_id,
+                            sync_cursor, game['id'], self._user_id,
                             game['xbox_title_id'], result)
                         # Save individual achievements.
                         _upsert_xbox_achievements(
-                            sync_cursor, game['id'], result.get('achievements', []), self.user_id)
+                            sync_cursor, game['id'], result.get('achievements', []), self._user_id)
 
                         # Commit each game immediately. Batching across games left
                         # a prior game's writes uncommitted, so the next game's

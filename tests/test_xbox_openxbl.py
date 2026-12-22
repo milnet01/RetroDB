@@ -293,7 +293,7 @@ def test_the_sync_takes_unsynced_games_first_and_stops_at_the_limit(tmp_path, mo
     monkeypatch.setattr(scrape_xbox, 'get_achievements', fake_achievements)
 
     job = mod.XboxSyncJob()
-    job.user_id = 7
+    job._user_id = 7
     job.running = True
     job._run_sync()
 
@@ -320,7 +320,7 @@ def test_a_game_openxbl_answers_nothing_for_still_waits_its_turn(tmp_path, monke
 
     monkeypatch.setattr(mod, 'shutdown_requested', _Shutdown())
     job = mod.XboxSyncJob()
-    job.user_id = 7
+    job._user_id = 7
     job.running = True
     job._run_sync()
 
@@ -346,7 +346,7 @@ def test_the_sync_skips_games_whose_counts_have_not_moved(tmp_path, monkeypatch)
                         lambda _k, _x, title_id, xbox360=False: asked.append(title_id)
                         or {'achievements': [], 'earned': 0, 'total': 0})
     job = mod.XboxSyncJob()
-    job.user_id = 7
+    job._user_id = 7
     job.running = True
     job._run_sync()
 

@@ -9,6 +9,7 @@ import time
 import sqlite3
 import logging
 
+from services.jobs.checkpoint import resume_rows, sync_checkpoint
 from services.jobs.base import (
     _get_conn, _commit_with_retry, _get_ra_credentials,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -18,6 +19,7 @@ from services.jobs.base import (
     try_acquire_singleton_or_warn,
 )
 from services.jobs.platform_sync import _upsert_ra_progress
+from services.jobs.ra_queue import RA_BUSY_CODE
 
 logger = logging.getLogger(__name__)
 
@@ -81,12 +83,14 @@ class RASyncJob:
         game_achievement_progress rows to upsert)."""
         with self._lock:
             if self.running:
-                return {'success': False, 'error': 'Sync already running'}
+                return {'success': False, 'code': RA_BUSY_CODE,
+                        'error': 'Sync already running'}
 
             singleton_fd = acquire_job_singleton_lock('ra_sync')
             if singleton_fd is None:
                 return {
                     'success': False,
+                    'code': RA_BUSY_CODE,
                     'error': 'RA sync is already running on another worker process.',
                 }
 
@@ -217,24 +221,13 @@ class RASyncJob:
                 game_ids = self._resume_game_ids
                 self._resume_game_ids = None
 
-                # Fetch full game rows for non-None IDs
                 conn = _get_conn()
-                c = conn.cursor()
-                id_map = {}
-                real_ids = [gid for gid in game_ids if gid is not None]
-                if real_ids:
-                    placeholders = ','.join('?' * len(real_ids))
-                    c.execute(f"""
-                        SELECT id, title, ra_game_id FROM games
-                        WHERE id IN ({placeholders})
-                          AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
-                    """, real_ids)
-                    for row in c.fetchall():
-                        id_map[row['id']] = dict(row)
+                games = resume_rows(conn, """
+                    SELECT id, title, ra_game_id FROM games
+                    WHERE id IN ({ids})
+                      AND (is_bonus_disc = 0 OR is_bonus_disc IS NULL)
+                """, game_ids)
                 conn.close()
-
-                # Build games list preserving None placeholders
-                games = [id_map.get(gid) if gid is not None else None for gid in game_ids]
             elif self._preset_game_ids is not None:
                 preset_ids = self._preset_game_ids
                 self._preset_game_ids = None
@@ -300,23 +293,10 @@ class RASyncJob:
                         self.current_index = i + 1
                         self.current_game_title = game['title']
 
-                    # Persist progress every 10 items or 30 seconds. Each game
-                    # already commits its own writes (per-game commit below), so
-                    # there is never anything pending to flush before persist
-                    # opens its own connection.
-                    _now = time.time()
-                    if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
-                        with self._lock:
-                            _progress = {
-                                # Item i has not run yet: persist the finished count,
-                                # since resume slices ids[current:] (Pass 49.8).
-                                'current': i, 'total': len(games),
-                                'success': self.success_count, 'failed': self.failed_count,
-                                'skipped': self.skipped_count,
-                                'current_item': self.current_game_title
-                            }
-                        persist_job_progress(persist_id, _progress)
-                        _last_persist_time = _now
+                    progress, _last_persist_time = sync_checkpoint(
+                        self, i, len(games), _last_persist_time)
+                    if progress:
+                        persist_job_progress(persist_id, progress)
 
                     try:
                         # Fetch user progress from RA API

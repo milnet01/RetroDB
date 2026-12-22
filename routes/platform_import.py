@@ -668,7 +668,7 @@ def api_xbox_cancel_sync():
     """Cancel the Xbox achievement sync."""
     from services.jobs import xbox_sync_job
     from services.jobs.base import may_control
-    if not may_control(xbox_sync_job.user_id, g.user):
+    if not may_control(xbox_sync_job._user_id, g.user):
         return error(_('That job belongs to another user'), 403)
     return jsonify(xbox_sync_job.cancel())
 

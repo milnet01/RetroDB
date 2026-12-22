@@ -206,7 +206,7 @@ def _drive_xbox(env):
     env.monkeypatch.setattr(xbox, 'get_achievements', _ach)
 
     job = mod.XboxSyncJob()
-    job.user_id = USER_ID
+    job._user_id = USER_ID
     job.running = True
     job._run_sync()
     return mod.XboxSyncJob

@@ -12,6 +12,7 @@ from services.achievement_linking import (
     NO_RA_MATCH, match_ra_game_for_file, ra_link_info, save_ra_link,
 )
 from services.hltb_service import extract_alt_titles
+from services.jobs.checkpoint import resume_rows, sync_checkpoint
 from services.jobs.base import (
     _get_conn, _commit_with_retry, _get_ra_credentials,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -20,6 +21,7 @@ from services.jobs.base import (
     pad_resume_game_ids, restore_progress_counts,
     try_acquire_singleton_or_warn,
 )
+from services.jobs.ra_queue import RA_BUSY_CODE
 
 logger = logging.getLogger(__name__)
 
@@ -79,12 +81,14 @@ class RARefreshJob:
         reads the name from the DB (routes/ra_sync.py passes it)."""
         with self._lock:
             if self.running:
-                return {'success': False, 'error': 'Refresh already running'}
+                return {'success': False, 'code': RA_BUSY_CODE,
+                        'error': 'Refresh already running'}
 
             singleton_fd = acquire_job_singleton_lock('ra_refresh')
             if singleton_fd is None:
                 return {
                     'success': False,
+                    'code': RA_BUSY_CODE,
                     'error': 'RA refresh is already running on another worker process.',
                 }
 
@@ -195,29 +199,18 @@ class RARefreshJob:
                 game_ids = self._resume_game_ids
                 self._resume_game_ids = None
 
-                # Fetch full game rows for non-None IDs
                 conn = _get_conn()
-                c = conn.cursor()
-                id_map = {}
-                real_ids = [gid for gid in game_ids if gid is not None]
-                if real_ids:
-                    placeholders = ','.join('?' * len(real_ids))
-                    c.execute(f"""
-                        SELECT g.id, g.title, g.rom_path, g.alternate_titles, s.folder as system_folder, s.name as system_name
-                        FROM games g
-                        JOIN systems s ON g.system_id = s.id
-                        WHERE g.id IN ({placeholders})
-                    """, real_ids)
-                    for row in c.fetchall():
-                        g = dict(row)
-                        folder = g['system_folder'].lower() if g['system_folder'] else ''
-                        if folder in RA_CONSOLE_MAP:
-                            g['ra_console_id'] = RA_CONSOLE_MAP[folder]
-                        id_map[g['id']] = g
+                games = resume_rows(conn, """
+                    SELECT g.id, g.title, g.rom_path, g.alternate_titles, s.folder as system_folder, s.name as system_name
+                    FROM games g
+                    JOIN systems s ON g.system_id = s.id
+                    WHERE g.id IN ({ids})
+                """, game_ids)
                 conn.close()
-
-                # Build games list preserving None placeholders
-                games = [id_map.get(gid) if gid is not None else None for gid in game_ids]
+                for game in filter(None, games):
+                    folder = game['system_folder'].lower() if game['system_folder'] else ''
+                    if folder in RA_CONSOLE_MAP:
+                        game['ra_console_id'] = RA_CONSOLE_MAP[folder]
             else:
                 # Build query - get games with system folder for RA_CONSOLE_MAP lookup
                 conn = _get_conn()
@@ -294,23 +287,10 @@ class RARefreshJob:
                         self.current_game_title = game['title']
                         self.current_system_name = game.get('system_name', '')
 
-                    # Persist progress every 10 items or 30 seconds. Each game
-                    # already commits its own writes (per-game commit below), so
-                    # there is never anything pending to flush before persist
-                    # opens its own connection.
-                    _now = time.time()
-                    if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
-                        with self._lock:
-                            _progress = {
-                                # Item i has not run yet: persist the finished count,
-                                # since resume slices ids[current:] (Pass 49.8).
-                                'current': i, 'total': len(games),
-                                'success': self.success_count, 'failed': self.failed_count,
-                                'skipped': self.skipped_count,
-                                'current_item': self.current_game_title
-                            }
-                        persist_job_progress(persist_id, _progress)
-                        _last_persist_time = _now
+                    progress, _last_persist_time = sync_checkpoint(
+                        self, i, len(games), _last_persist_time)
+                    if progress:
+                        persist_job_progress(persist_id, progress)
 
                     try:
                         console_id = game['ra_console_id']

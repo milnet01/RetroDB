@@ -10,6 +10,7 @@ import logging
 from datetime import datetime
 from services.log_redactor import redact
 
+from services.jobs.checkpoint import sync_checkpoint
 from services.jobs.base import (
     _get_conn, _commit_with_retry,
     persist_job_start, persist_job_progress, persist_job_complete,
@@ -446,23 +447,13 @@ class PSNRefreshJob:
                             break
                         self.current_index = i + 1
 
-                    # Persist progress every 10 items or 30 seconds
-                    # Commit pending writes first to release write lock before persist
-                    # opens its own connection (SQLite allows only one writer at a time)
-                    _now = time.time()
-                    if (i % 10 == 0 or _now - _last_persist_time >= 30) and i > 0:
+                    progress, _last_persist_time = sync_checkpoint(
+                        self, i, len(self.npwr_ids), _last_persist_time)
+                    if progress:
+                        # Commit first to release the write lock: saving progress
+                        # opens its own connection (SQLite allows one writer).
                         _commit_with_retry(write_conn)
-                        with self._lock:
-                            _progress = {
-                                # Item i has not run yet: persist the finished count,
-                                # since resume slices ids[current:] (Pass 49.8).
-                                'current': i, 'total': len(self.npwr_ids),
-                                'success': self.success_count, 'failed': self.failed_count,
-                                'skipped': self.skipped_count,
-                                'current_item': self.current_game_title
-                            }
-                        persist_job_progress(persist_id, _progress)
-                        _last_persist_time = _now
+                        persist_job_progress(persist_id, progress)
 
                     # Check for pause - wait until resumed (outside lock to avoid deadlock).
                     # Pass 40.10 — wait on shutdown_requested so a SIGTERM

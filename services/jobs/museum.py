@@ -15,6 +15,7 @@ from services.jobs.base import (
     _get_conn, persist_job_start, persist_job_progress, persist_job_complete,
     resolve_terminal_status, shutdown_requested,
     acquire_job_singleton_lock, release_singleton_fd,
+    restore_progress_counts, try_acquire_singleton_or_warn,
 )
 from services.system_catalog import SYSTEM_SPECS
 
@@ -134,11 +135,8 @@ class MuseumGenerateJob:
         with self._lock:
             if self.running:
                 return False
-            singleton_fd = acquire_job_singleton_lock('museum_generate')
+            singleton_fd = try_acquire_singleton_or_warn('museum_generate')
             if singleton_fd is None:
-                logger.warning(
-                    "Museum resume refused: lock held by another worker process"
-                )
                 return False
             self.reset()
             self._singleton_fd = singleton_fd
@@ -146,9 +144,7 @@ class MuseumGenerateJob:
             self.overwrite = overwrite
             self.start_time = datetime.now(timezone.utc).isoformat()
             self._resume_index = resume_index
-            self.success_count = int(progress.get('success', 0)) if progress else 0
-            self.failed_count = int(progress.get('failed', 0)) if progress else 0
-            self.skipped_count = int(progress.get('skipped', 0)) if progress else 0
+            restore_progress_counts(self, resume_index, progress)
 
             self._thread = threading.Thread(
                 target=self._worker,
@@ -392,14 +388,14 @@ def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=N
     """The top-ten list as JSON: the DB's games, then the AI's to fill it.
     Touches no database, so it can run in a thread."""
     existing_titles = [g['title'] for g in db_games]
+    from_db = [
+        {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
+        for i, g in enumerate(db_games)
+    ]
 
     if len(existing_titles) >= 10:
         # Already have 10 scored games — use DB data
-        top_games = [
-            {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
-            for i, g in enumerate(db_games)
-        ]
-        return json.dumps(top_games)
+        return json.dumps(from_db)
 
     # Need AI to fill remaining spots
     prompt = _build_top_games_prompt(system_name, existing_titles)
@@ -411,10 +407,7 @@ def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=N
             ai_games = ai_data.get('top_games', [])
 
             # Combine: DB games first, then AI suggestions
-            top_games = [
-                {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
-                for i, g in enumerate(db_games)
-            ]
+            top_games = list(from_db)
 
             rank = len(top_games) + 1
             for ag in ai_games:
@@ -431,11 +424,7 @@ def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=N
         logger.warning(f"Museum: Top games AI error for {system_name}: {e}")
 
     # Fallback: just return DB games
-    top_games = [
-        {'title': g['title'], 'rank': i + 1, 'source': 'db', 'score': g['critic_score']}
-        for i, g in enumerate(db_games)
-    ]
-    return json.dumps(top_games) if top_games else '[]'
+    return json.dumps(from_db)
 
 
 def with_top_games(conn, system_id, system_name, call_fn, api_key, model, call_kwargs, main):

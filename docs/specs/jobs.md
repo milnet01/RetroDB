@@ -36,7 +36,7 @@ can be resumed (or surfaced) on the next start.
 | `bulk_scrape.py` | `BulkScrapeJob` | `bulk_scrape_job` | Bulk metadata fill / full re-scrape across a system or selection; has a per-process **queue** of follow-on jobs and pause/resume/promote/demote operations. |
 | `ra_sync.py` | `RASyncJob` | `ra_sync_job` | Per-user RetroAchievements progress sync — pulls per-game earned/total achievements + points. |
 | `ra_refresh.py` | `RARefreshJob` | `ra_refresh_job` | Walks games to discover whether each has a RetroAchievements entry (populates `games.ra_game_id`). |
-| `ra_queue.py` | `RAQueue` | `ra_queue` | Not a job: RA Sync and RA Refresh share one account, so a request made while either runs waits here and starts when both are idle (PASS-59-268). Routes call `submit()`, which starts the job or queues it under the queue's lock, so a request never jumps one already waiting; `/api/ra-queue` lists and cancels. |
+| `ra_queue.py` | `RAQueue` | `ra_queue` | Not a job: RA Sync and RA Refresh share one account, so a request made while either runs waits here and starts when both are idle (PASS-59-268). A `start()` refused because one is already running replies with `code: RA_BUSY_CODE`, which the queue reads instead of the message. Routes call `submit()`, which starts the job or queues it under the queue's lock, so a request never jumps one already waiting; `/api/ra-queue` lists and cancels. |
 | `psn_refresh.py` | `PSNRefreshJob` | `psn_refresh_job` | Bulk pull of PSN trophy detail with a 2.5 s rate-limit between games. |
 | `museum.py` | `MuseumGenerateJob` | `museum_generate_job` | AI generation of per-system museum content (history / summary / top games). |
 | `image_resize.py` | `ImageResizeJob` | `image_resize_job` | Standardises boxart/screenshots/etc. via Real-ESRGAN upscale + Lanczos downscale. |
@@ -343,7 +343,10 @@ PASS-59-243):
    `AiFillBulkJob`.
    Use the shared `pad_resume_game_ids` / `restore_progress_counts` /
    `try_acquire_singleton_or_warn` helpers in `services/jobs/base.py`
-   (search the symbol names; line numbers drift). The remaining
+   (search the symbol names; line numbers drift). The per-game sync jobs
+   (Steam, Xbox, PSN, RA Sync, RA Refresh) save progress through
+   `sync_checkpoint`, and all but PSN read a resumed run's games back with
+   `resume_rows`, both in `services/jobs/checkpoint.py`. The remaining
    singletons (`ImageResizeJob`, `AltTitlesBackfillJob`,
    `HLTBBulkLookupJob`, `WebPMigrateJob`, `MuseumImageFetchJob`,
    `PlayerCoresJob`) have no

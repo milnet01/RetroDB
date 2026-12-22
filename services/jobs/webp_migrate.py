@@ -356,7 +356,7 @@ def _migrate_one(item):
     """
     import config
     from PIL import Image
-    from services.image_utils import _save_image, _make_responsive_variants
+    from services.image_utils import _RESPONSIVE_VARIANTS, _save_image, _make_responsive_variants
 
     full_path = item['full_path']
     stem, ext = os.path.splitext(item['filename'])
@@ -450,8 +450,9 @@ def _migrate_one(item):
 
     # Clean up sibling responsive variants for the OLD extension; regenerate
     # them against the new .webp so card srcset stays in sync.
-    if item['image_type'] in ('boxart', 'boxart_3d'):
-        for suffix in ('sm', 'md'):
+    sizes = _RESPONSIVE_VARIANTS.get(item['image_type'])
+    if sizes:
+        for suffix, _width in sizes:
             for variant_ext in _CONVERTIBLE_EXTS:
                 old_variant = os.path.join(directory, f"{stem}-{suffix}{variant_ext}")
                 if os.path.exists(old_variant):

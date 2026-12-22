@@ -129,7 +129,7 @@ def test_resume_job_needs_the_starting_routes_rights(admin_test_client, monkeypa
 @pytest.mark.parametrize('job_name,owner_attr,url', [
     ('ra_sync_job', '_user_id', '/api/achievements/sync-cancel'),
     ('steam_sync_job', '_user_id', '/api/steam/cancel-sync'),
-    ('xbox_sync_job', 'user_id', '/api/xbox/cancel-sync'),
+    ('xbox_sync_job', '_user_id', '/api/xbox/cancel-sync'),
 ])
 @pytest.mark.parametrize('caller,allowed', [
     ({'id': 2, 'username': 'e-stub', 'role': 'editor'}, False),   # another editor
