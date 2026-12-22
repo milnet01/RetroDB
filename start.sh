@@ -13,17 +13,6 @@ CYAN='\033[0;36m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
-# AMD GPU ROCm compatibility — gfx1032 has no ROCm kernels of its own and must
-# be told to load gfx1030's.  Only set it for a card that actually needs it: on
-# a different architecture this loads kernels for the wrong ISA and the ESRGAN
-# upscaler hangs or crashes instead of failing cleanly.  An explicit value from
-# the environment always wins (Pass 59.17).
-if [[ -z "${HSA_OVERRIDE_GFX_VERSION:-}" ]] \
-   && command -v rocminfo >/dev/null 2>&1 \
-   && rocminfo 2>/dev/null | grep -q 'gfx1032'; then
-    export HSA_OVERRIDE_GFX_VERSION=10.3.0
-fi
-
 # Get script directory
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR" || exit 1
@@ -89,12 +78,11 @@ fi
 
 # Create directories if they don't exist
 echo -e "${YELLOW}Checking directories...${NC}"
-mkdir -p database
-mkdir -p static/images/boxart
-mkdir -p static/images/screenshots
-mkdir -p static/images/systems
-mkdir -p static/images/ratings
-echo -e "${GREEN}✓ Directories ready${NC}"
+if $PYTHON installer_core.py; then
+    echo -e "${GREEN}✓ Directories ready${NC}"
+else
+    echo -e "${RED}✗ Some directories are missing - see above${NC}"
+fi
 
 # Build CSS
 echo -e "${YELLOW}Building CSS bundle...${NC}"
