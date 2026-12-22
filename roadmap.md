@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=802 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=804 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -9974,7 +9974,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-621] **Comments in the picture and media code say what the code does (readability, LOW).**
+- ✅ [PASS-59-621] **Comments in the picture and media code say what the code does (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L16-F03, L16-F07, L16-F08, L16-F11, L16-F12, L16-F13,
@@ -9984,6 +9984,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 65). Comments and two private names in the
+  picture code say what it does.
   **Layman:** Several comments and names in the picture code describe something other than what happens.
   Kind: refactor.
   Source: review 2026-12-07.
@@ -10023,7 +10025,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-624] **Unused code in the picture and 3D box files is removed (dead-code, LOW).**
+- ✅ [PASS-59-624] **Unused code in the picture and 3D box files is removed (dead-code, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L17-F22, L17-F23, L17-F25, L17-F26, L16-C06, L16-C07,
@@ -10033,6 +10035,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Details**: evidence, impact and fix per finding in
     `.review-reports/2026-12-07/close-findings-readability-delivery.json`
     (gitignored, local only).
+  Shipped 2026-12-22 (Batch 65). Unused code removed; one name a test
+  uses and two Slipcase names kept.
   **Layman:** A few leftover definitions and imports are never used.
   Kind: chore.
   Source: review 2026-12-07.
@@ -11749,12 +11753,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
 
-- 📋 [PASS-59-798] **Bulk image resize ignores a photo's rotation and drops a margin crop (bug, MEDIUM).**
+- ✅ [PASS-59-798] **Bulk image resize ignores a photo's rotation and drops a margin crop (bug, MEDIUM).**
   services/jobs/image_resize.py calls image_utils.resize_to_standard with
   its old behaviour kept by parameter. Unlike the single-image call it
   ignores EXIF orientation, does not save a margin crop on a picture already
   the right size, opens any format Pillow knows, and ignores defer_upscale.
   Reproduce the rotation first; then drop each parameter not wanted.
+  Shipped 2026-12-22 (Batch 65). The bulk resize runs resize_to_standard,
+  as adding one picture does, and counts a failure as failed.
   **Layman:** The bulk resize job should treat a picture the same way as adding it one at a time: a rotated photo stays upright.
   Kind: fix.
   Source: Batch 64 lane B 2026-12-22.
@@ -11795,6 +11801,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** On the Dashboard, a size such as 7.9 GB can split, with GB on its own line; it should stay on one line.
   Kind: fix.
   Source: Website screenshots 2026-12-22.
+
+- 📋 [PASS-59-803] **Steam import says "No Steam key yet" to someone who has a key but no saved Steam ID (bug, LOW).**
+  - **Found**: by reading the code, not yet reproduced.
+  - **Where**: `api_steam_fetch_library` in routes/platform_import.py.
+    `_get_steam_credentials` returns nothing for a non-admin unless both
+    the key and the ID are saved, so the ID typed on the page is not enough.
+  - **Fix**: use the saved key with the typed ID. An admin with only a key
+    of their own falls back to the install-wide pair today; decide that too.
+  **Layman:** Someone who saved a Steam key but not a Steam ID can type the ID on the import page and still be told they have no key.
+  Kind: fix.
+  Source: Batch 66 fix lanes 2026-12-22.
+
+- 📋 [PASS-59-804] **The home Neo Geo and Visual Pinball are typed Arcade outside the museum (LOW).**
+  - **Where**: `SYSTEM_TYPE_MAP` in services/game_utils.py gives Arcade for
+    `neogeoaes`, `vpinball` and the bare folder `sega`. The museum excepts
+    them in `_NOT_ARCADE_BOARDS` (PASS-59-574).
+  - **Fix needs a decision first**: which type each should have. Correcting
+    the map would let the museum drop its exception.
+  **Layman:** The museum treats these two as not arcade, but the rest of RetroDB sets their system type to Arcade.
+  Kind: investigate.
+  Source: Batch 66 fix lanes 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
