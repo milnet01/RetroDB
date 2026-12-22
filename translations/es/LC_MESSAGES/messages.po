@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 00:42+0200\n"
+"POT-Creation-Date: 2026-12-23 01:03+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -176,7 +176,7 @@ msgstr "No hay juegos en la biblioteca"
 msgid "Setup has already been completed"
 msgstr "La configuración inicial ya se completó"
 
-#: app.py:1841 routes/settings.py:564 routes/tools.py:492
+#: app.py:1841 routes/settings.py:564 routes/tools.py:489
 msgid "Permission denied"
 msgstr "Permiso denegado"
 
@@ -233,8 +233,8 @@ msgstr "Sistema no encontrado o sin juegos con logros"
 #: routes/games.py:1081 routes/games.py:1209 routes/games.py:1367
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:730
-#: routes/reports.py:832 routes/trophies.py:1571 services/cheats.py:1090
+#: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:672
+#: routes/reports.py:774 routes/trophies.py:1571 services/cheats.py:1090
 #: services/hltb_service.py:296 services/hltb_service.py:422
 msgid "Game not found"
 msgstr "Juego no encontrado"
@@ -307,7 +307,7 @@ msgstr "Descripción del juego"
 #: templates/achievement_game.html:150 templates/analytics.html:537
 #: templates/analytics.html:2215 templates/compare_games.html:73
 #: templates/dashboard.html:382 templates/game_detail.html:362
-#: templates/psn_trophy_detail.html:248 templates/reports.html:1193
+#: templates/psn_trophy_detail.html:248 templates/reports.html:1158
 #: templates/settings.html:1316 templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -322,7 +322,7 @@ msgstr "Género"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:538
 #: templates/analytics.html:2216 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1193
+#: templates/game_detail.html:352 templates/reports.html:1158
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "Desarrolladora"
@@ -337,7 +337,7 @@ msgstr "Desarrolladora"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:539
 #: templates/analytics.html:2217 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:841
-#: templates/reports.html:1193 templates/settings.html:1314
+#: templates/reports.html:1158 templates/settings.html:1314
 msgid "Publisher"
 msgstr "Distribuidora"
 
@@ -378,7 +378,7 @@ msgstr "Modos de juego"
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:548
 #: templates/analytics.html:2226 templates/compare_games.html:75
 #: templates/game_detail.html:838 templates/reports.html:462
-#: templates/reports.html:1193 templates/settings.html:1312
+#: templates/reports.html:1158 templates/settings.html:1312
 msgid "Region"
 msgstr "Región"
 
@@ -667,7 +667,7 @@ msgstr "El cuerpo de la solicitud debe ser un objeto JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "Falta bonus_id o parent_id"
 
-#: routes/bonus_discs.py:342 routes/reports.py:820
+#: routes/bonus_discs.py:342 routes/reports.py:762
 msgid "Missing game_id"
 msgstr "Falta game_id"
 
@@ -1050,12 +1050,12 @@ msgstr "El módulo del scraper de IA no está disponible"
 msgid "No filename provided"
 msgstr "No se proporcionó ningún nombre de archivo"
 
-#: routes/games_media.py:85 routes/reports.py:723 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:665 routes/scrape_logs.py:40
 #: routes/settings.py:368
 msgid "Invalid filename"
 msgstr "Nombre de archivo no válido"
 
-#: routes/games_media.py:93 routes/reports.py:732 routes/reports.py:834
+#: routes/games_media.py:93 routes/reports.py:674 routes/reports.py:776
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME encuentra un juego por el nombre de su archivo, así que este archivo"
@@ -1065,7 +1065,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "No se encontró el archivo ROM en el disco"
 
-#: routes/games_media.py:103 routes/reports.py:763 routes/reports.py:847
+#: routes/games_media.py:103 routes/reports.py:705 routes/reports.py:789
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1074,20 +1074,20 @@ msgstr ""
 " nombre dañaría ese disco. Cambia el nombre del archivo .cue o .gdi en su"
 " lugar."
 
-#: routes/games_media.py:118 routes/reports.py:772 routes/reports.py:918
+#: routes/games_media.py:118 routes/reports.py:714 routes/reports.py:834
 msgid "Destination is outside the configured ROM root"
 msgstr "El destino está fuera de la raíz de ROMs configurada"
 
-#: routes/games_media.py:122 routes/reports.py:776
+#: routes/games_media.py:122 routes/reports.py:718
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "No se puede renombrar: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:782 routes/reports.py:924
+#: routes/games_media.py:127 routes/reports.py:724 routes/reports.py:840
 msgid "A file with that name already exists"
 msgstr "Ya existe un archivo con ese nombre"
 
-#: routes/games_media.py:130 routes/reports.py:791
+#: routes/games_media.py:130 routes/reports.py:733
 msgid "M3U files must keep the .m3u extension"
 msgstr "Los archivos M3U deben conservar la extensión .m3u"
 
@@ -1504,7 +1504,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL no respondió. Inténtalo de nuevo más tarde."
 
 #: routes/platform_import.py:540 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:857
+#: services/jobs/platform_sync.py:838
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "Primero añade tu clave de OpenXBL en Ajustes > Mi perfil."
 
@@ -1533,7 +1533,7 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:786
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:342
+#: templates/_settings_tabs/system.html:62 templates/reports.html:346
 #: templates/reports.html:423 templates/reports.html:498
 msgid "All Systems"
 msgstr "Todos los sistemas"
@@ -1547,70 +1547,70 @@ msgstr "El sistema %(name)s no admite RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Esa tarea ya no está en espera"
 
-#: routes/reports.py:450
+#: routes/reports.py:513
 msgid "Unknown system"
 msgstr "Sistema desconocido"
 
-#: routes/reports.py:471 routes/reports.py:635
+#: routes/reports.py:521 routes/reports.py:577
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "La ruta de ROMs no está configurada. Ve a Ajustes → Rutas para "
 "establecerla."
 
-#: routes/reports.py:628
+#: routes/reports.py:570
 msgid "Missing required parameters"
 msgstr "Faltan parámetros obligatorios"
 
-#: routes/reports.py:631 routes/reports.py:641 routes/tools.py:672
-#: routes/tools.py:736 routes/tools.py:783
+#: routes/reports.py:573 routes/reports.py:583 routes/tools.py:669
+#: routes/tools.py:733 routes/tools.py:780
 msgid "Invalid path"
 msgstr "Ruta no válida"
 
-#: routes/reports.py:648 routes/reports.py:675
+#: routes/reports.py:590 routes/reports.py:617
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s ya existe. Muévelo o cámbiale el nombre primero."
 
-#: routes/reports.py:654
+#: routes/reports.py:596
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "La carpeta no existe: %(folder_path)s"
 
-#: routes/reports.py:720
+#: routes/reports.py:662
 msgid "Missing game_id or new_name"
 msgstr "Falta game_id o new_name"
 
-#: routes/reports.py:736 routes/reports.py:838
+#: routes/reports.py:678 routes/reports.py:780
 msgid "No ROM path set"
 msgstr "No se ha establecido ninguna ruta de ROMs"
 
-#: routes/reports.py:742
+#: routes/reports.py:684
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Este archivo cambió de nombre después del último escaneo. Vuelve a "
 "escanear y luego renombra."
 
-#: routes/reports.py:744
+#: routes/reports.py:686
 msgid "The file already has this name; nothing to rename."
 msgstr "El archivo ya tiene este nombre; no hay nada que renombrar."
 
-#: routes/reports.py:759 routes/reports.py:843
+#: routes/reports.py:701 routes/reports.py:785
 msgid "ROM file not found"
 msgstr "Archivo ROM no encontrado"
 
-#: routes/reports.py:851
+#: routes/reports.py:793
 msgid "No scraped title available"
 msgstr "No hay ningún título obtenido disponible"
 
-#: routes/reports.py:869
+#: routes/reports.py:805
 msgid "Title is empty after sanitization"
 msgstr "El título queda vacío tras la depuración"
 
-#: routes/reports.py:892
+#: routes/reports.py:808
 msgid "Generated filename contains invalid characters"
 msgstr "El nombre de archivo generado contiene caracteres no válidos"
 
-#: routes/reports.py:898
+#: routes/reports.py:814
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1627,7 +1627,7 @@ msgstr "Archivo de registro no válido"
 msgid "The log file could not be read"
 msgstr "No se pudo leer el archivo de registro"
 
-#: routes/scrape_logs.py:127 routes/tools.py:675
+#: routes/scrape_logs.py:127 routes/tools.py:672
 msgid "File not found"
 msgstr "Archivo no encontrado"
 
@@ -1762,17 +1762,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "No se pudo copiar la copia de seguridad; no se ha cambiado nada."
 
 #: routes/settings.py:545 routes/settings.py:622 routes/settings.py:665
-#: routes/tools.py:422 services/js_i18n_strings.py:998
+#: routes/tools.py:419 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2658
 msgid "Failed to save settings"
 msgstr "No se pudieron guardar los ajustes"
 
-#: routes/settings.py:601 routes/tools.py:414
+#: routes/settings.py:601 routes/tools.py:411
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Clave de ajuste desconocida: %(key)s"
 
-#: routes/settings.py:607 routes/tools.py:417
+#: routes/settings.py:607 routes/tools.py:414
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Valor no válido para '%(key)s': %(reason)s"
@@ -1834,19 +1834,19 @@ msgstr "El juego no tiene logros"
 msgid "System ID required"
 msgstr "Se requiere el ID del sistema"
 
-#: routes/tools.py:140
+#: routes/tools.py:141
 msgid "Invalid scan path"
 msgstr "Ruta de análisis no válida"
 
-#: routes/tools.py:400
+#: routes/tools.py:397
 msgid "Administrator privileges required"
 msgstr "Se requieren privilegios de administrador"
 
-#: routes/tools.py:404
+#: routes/tools.py:401
 msgid "Settings payload must be an object"
 msgstr "Los datos de los ajustes deben ser un objeto"
 
-#: routes/tools.py:407
+#: routes/tools.py:404
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -1854,138 +1854,138 @@ msgstr ""
 "No se pudo leer la configuración guardada de ROM Tools, así que no se "
 "guardó nada. Corrige o elimina data/rom_tools_config.json."
 
-#: routes/tools.py:441
+#: routes/tools.py:438
 msgid "Set the ROM folder in Settings first"
 msgstr "Primero define la carpeta de ROM en Ajustes"
 
-#: routes/tools.py:457 routes/tools.py:1356
+#: routes/tools.py:454 routes/tools.py:1353
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "La ruta no existe: %(path)s"
 
-#: routes/tools.py:523
+#: routes/tools.py:520
 msgid "Task not found"
 msgstr "Tarea no encontrada"
 
-#: routes/tools.py:560 routes/tools.py:578 routes/tools.py:600
+#: routes/tools.py:557 routes/tools.py:575 routes/tools.py:597
 msgid "Only an admin or the person who started this task can change it"
 msgstr "Solo un administrador o la persona que inició esta tarea puede modificarla"
 
-#: routes/tools.py:570 routes/tools.py:592
+#: routes/tools.py:567 routes/tools.py:589
 msgid "Task not found or not running"
 msgstr "Tarea no encontrada o no en ejecución"
 
-#: routes/tools.py:614
+#: routes/tools.py:611
 msgid "Task not found or not paused"
 msgstr "Tarea no encontrada o no pausada"
 
-#: routes/tools.py:669 routes/tools.py:733 routes/tools.py:780
+#: routes/tools.py:666 routes/tools.py:730 routes/tools.py:777
 msgid "No path provided"
 msgstr "No se proporcionó ninguna ruta"
 
-#: routes/tools.py:704
+#: routes/tools.py:701
 msgid "No archive path provided"
 msgstr "No se proporcionó ninguna ruta de archivo comprimido"
 
-#: routes/tools.py:707
+#: routes/tools.py:704
 msgid "Invalid archive path"
 msgstr "Ruta de archivo comprimido no válida"
 
-#: routes/tools.py:710
+#: routes/tools.py:707
 msgid "No files to remove"
 msgstr "No hay archivos que eliminar"
 
-#: routes/tools.py:777
+#: routes/tools.py:774
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging debe ser verdadero o falso"
 
-#: routes/tools.py:814
+#: routes/tools.py:811
 msgid "delete_archives must be true or false"
 msgstr "delete_archives debe ser verdadero o falso"
 
-#: routes/tools.py:817
+#: routes/tools.py:814
 msgid "No paths provided"
 msgstr "No se proporcionaron rutas"
 
-#: routes/tools.py:901
+#: routes/tools.py:898
 msgid "This system's emulator cannot read CHD files"
 msgstr "El emulador de este sistema no puede leer archivos CHD"
 
-#: routes/tools.py:902
+#: routes/tools.py:899
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman no puede leer archivos .mds; conviértelo primero a .cue o .iso"
 
-#: routes/tools.py:923
+#: routes/tools.py:920
 msgid "chdman not found. Please install MAME tools."
 msgstr "No se encontró chdman. Instala las herramientas de MAME."
 
-#: routes/tools.py:1072
+#: routes/tools.py:1069
 msgid "chdman not found"
 msgstr "No se encontró chdman"
 
-#: routes/tools.py:1350
+#: routes/tools.py:1347
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Método de duplicados desconocido: %(method)s"
 
-#: routes/tools.py:1394 routes/tools.py:1731
+#: routes/tools.py:1391 routes/tools.py:1728
 msgid "These scan results have expired. Scan again, then delete."
 msgstr ""
 "Estos resultados del escaneo han caducado. Vuelve a escanear y luego "
 "elimina."
 
-#: routes/tools.py:1399
+#: routes/tools.py:1396
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Conserva al menos una copia de cada juego. No se eliminó nada."
 
-#: routes/tools.py:1408
+#: routes/tools.py:1405
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "No está en los resultados del análisis: %(path)s"
 
-#: routes/tools.py:1412
+#: routes/tools.py:1409
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ruta no válida: %(path)s"
 
-#: routes/tools.py:1417
+#: routes/tools.py:1414
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "Una lista de reproducción incluye este disco: %(path)s"
 
-#: routes/tools.py:1423
+#: routes/tools.py:1420
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "No se puede eliminar (la carpeta es de solo lectura): %(path)s"
 
-#: routes/tools.py:1445
+#: routes/tools.py:1442
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Archivo no encontrado: %(path)s"
 
-#: routes/tools.py:1449
+#: routes/tools.py:1446
 msgid "An error occurred during processing"
 msgstr "Se produjo un error durante el procesamiento"
 
-#: routes/tools.py:1675
+#: routes/tools.py:1672
 msgid "This system has no screenshot check"
 msgstr "Este sistema no tiene revisión de capturas"
 
-#: routes/tools.py:1741
+#: routes/tools.py:1738
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr ""
 "Conserva al menos una copia de cada captura de pantalla. No se eliminó "
 "nada."
 
-#: routes/tools.py:1753
+#: routes/tools.py:1750
 msgid "Not one of the duplicates the scan found"
 msgstr "No es uno de los duplicados que encontró el análisis"
 
-#: routes/tools.py:1769
+#: routes/tools.py:1766
 msgid "The game no longer exists"
 msgstr "El juego ya no existe"
 
-#: routes/tools.py:1782
+#: routes/tools.py:1779
 msgid "Not listed on this game"
 msgstr "No aparece en este juego"
 
@@ -2124,7 +2124,7 @@ msgstr "Juego no encontrado o no es un juego de Xbox"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "No se pudieron obtener los logros de Xbox. Inténtalo de nuevo más tarde."
 
-#: scraper/rom_tools.py:981
+#: scraper/rom_tools.py:975
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3523,14 +3523,14 @@ msgstr "Entradas fusionadas."
 #: templates/archive_scanner.html:1471 templates/chd_converter.html:385
 #: templates/chd_converter.html:468 templates/chd_converter.html:472
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
-#: templates/chd_verify.html:375 templates/controllers.html:914
-#: templates/controllers.html:918 templates/controllers.html:961
-#: templates/controllers.html:981 templates/controllers.html:985
-#: templates/controllers.html:997 templates/controllers.html:1014
-#: templates/controllers.html:1018 templates/controllers.html:1089
-#: templates/controllers.html:1093 templates/controllers.html:1111
-#: templates/controllers.html:1142 templates/controllers.html:1192
-#: templates/controllers.html:1196 templates/dashboard.html:1233
+#: templates/chd_verify.html:375 templates/controllers.html:915
+#: templates/controllers.html:919 templates/controllers.html:962
+#: templates/controllers.html:982 templates/controllers.html:986
+#: templates/controllers.html:998 templates/controllers.html:1015
+#: templates/controllers.html:1019 templates/controllers.html:1090
+#: templates/controllers.html:1094 templates/controllers.html:1112
+#: templates/controllers.html:1143 templates/controllers.html:1193
+#: templates/controllers.html:1197 templates/dashboard.html:1233
 #: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:342
@@ -3540,9 +3540,9 @@ msgstr "Entradas fusionadas."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1176
-#: templates/reports.html:1179 templates/reports.html:1245
-#: templates/reports.html:1248 templates/rom_tools_settings.html:511
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1141
+#: templates/reports.html:1144 templates/reports.html:1210
+#: templates/reports.html:1213 templates/rom_tools_settings.html:511
 #: templates/rom_tools_settings.html:514 templates/settings.html:2245
 #: templates/settings.html:2387 templates/settings.html:2805
 #: templates/settings.html:2809 templates/settings.html:2828
@@ -4791,7 +4791,7 @@ msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "¿Quitar tu clave de OpenXBL? Tus juegos y logros importados se conservan."
 
 #: services/js_i18n_strings.py:1230 templates/archive_scanner.html:974
-#: templates/controllers.html:414 templates/controllers.html:824
+#: templates/controllers.html:415 templates/controllers.html:825
 #: templates/rom_tools_settings.html:400 templates/rom_tools_settings.html:441
 #: templates/settings.html:1357
 #, python-brace-format
@@ -5838,7 +5838,7 @@ msgid "Xbox Imports"
 msgstr "Importaciones Xbox"
 
 #: services/js_i18n_strings.py:1441 templates/dashboard.html:383
-#: templates/reports.html:465 templates/reports.html:1193
+#: templates/reports.html:465 templates/reports.html:1158
 #: templates/settings.html:1313
 msgid "Year"
 msgstr "Año"
@@ -6413,7 +6413,7 @@ msgstr "Ejecuta %(name)s una vez para que cree sus ajustes y vuelve a jugar."
 msgid "The player has no core for this system."
 msgstr "El reproductor no tiene un núcleo para este sistema."
 
-#: services/jobs/alt_titles_backfill.py:40
+#: services/jobs/alt_titles_backfill.py:37
 msgid ""
 "IGDB and ScreenScraper are both stopped (limit reached, key refused or "
 "not answering), so the backfill was stopped. Check Settings > Scraping."
@@ -6422,7 +6422,7 @@ msgstr ""
 " sin respuesta), así que se detuvo la recuperación. Revisa Ajustes > "
 "Scrapeo."
 
-#: services/jobs/hltb_bulk.py:43
+#: services/jobs/hltb_bulk.py:41
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
@@ -6430,17 +6430,17 @@ msgstr ""
 "Las fuentes de tiempo de juego no responden, por lo que se detuvo la "
 "búsqueda. Inténtalo de nuevo más tarde."
 
-#: services/jobs/hltb_bulk.py:135
+#: services/jobs/hltb_bulk.py:114
 msgid "The play time lookup is already running"
 msgstr "La búsqueda de tiempo de juego ya está en curso"
 
-#: services/jobs/hltb_bulk.py:140
+#: services/jobs/hltb_bulk.py:119
 msgid "The play time lookup is already running on another worker process."
 msgstr ""
 "La búsqueda de tiempo de juego ya está en curso en otro proceso de "
 "trabajo."
 
-#: services/jobs/hltb_bulk.py:159
+#: services/jobs/hltb_bulk.py:138
 msgid "No play time lookup is running to cancel"
 msgstr "No hay ninguna búsqueda de tiempo de juego en curso que cancelar"
 
@@ -6448,45 +6448,45 @@ msgstr "No hay ninguna búsqueda de tiempo de juego en curso que cancelar"
 msgid "Wait for the WebP migration to finish first."
 msgstr "Espera primero a que termine la migración a WebP."
 
-#: services/jobs/platform_sync.py:432 services/jobs/platform_sync.py:765
+#: services/jobs/platform_sync.py:433 services/jobs/platform_sync.py:746
 msgid "Sync already running"
 msgstr "Ya hay una sincronización en curso"
 
-#: services/jobs/platform_sync.py:437
+#: services/jobs/platform_sync.py:438
 msgid "Steam sync is already running on another worker process."
 msgstr ""
 "La sincronización de Steam ya se está ejecutando en otro proceso de "
 "trabajo."
 
-#: services/jobs/platform_sync.py:455 services/jobs/platform_sync.py:788
+#: services/jobs/platform_sync.py:456 services/jobs/platform_sync.py:769
 msgid "No running sync to cancel"
 msgstr "No hay ninguna sincronización en curso que cancelar"
 
-#: services/jobs/platform_sync.py:549
+#: services/jobs/platform_sync.py:540
 msgid "Steam API key or Steam ID not configured"
 msgstr "Clave de API de Steam o ID de Steam sin configurar"
 
-#: services/jobs/platform_sync.py:568
+#: services/jobs/platform_sync.py:559
 msgid "No Steam games found to sync"
 msgstr "No se encontraron juegos de Steam para sincronizar"
 
-#: services/jobs/platform_sync.py:670
+#: services/jobs/platform_sync.py:651
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr ""
 "Clave de API de Steam o ID de Steam sin configurar: solo se completaron "
 "los datos de la tienda."
 
-#: services/jobs/platform_sync.py:770
+#: services/jobs/platform_sync.py:751
 msgid "Xbox sync is already running on another worker process."
 msgstr ""
 "La sincronización de Xbox ya se está ejecutando en otro proceso de "
 "trabajo."
 
-#: services/jobs/platform_sync.py:934
+#: services/jobs/platform_sync.py:905
 msgid "No Xbox games found to sync"
 msgstr "No se encontraron juegos de Xbox para sincronizar"
 
-#: services/jobs/platform_sync.py:977
+#: services/jobs/platform_sync.py:939
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -7709,8 +7709,8 @@ msgstr "Procesamiento por lotes"
 msgid "Processed"
 msgstr "Procesados"
 
-#: templates/archive_scanner.html:742 templates/controllers.html:912
-#: templates/controllers.html:1190 templates/game_detail.html:3809
+#: templates/archive_scanner.html:742 templates/controllers.html:913
+#: templates/controllers.html:1191 templates/game_detail.html:3809
 #: templates/reports.html:510 templates/settings.html:3099
 msgid "Success"
 msgstr "Éxito"
@@ -8886,7 +8886,7 @@ msgstr ""
 "Asigna un mando predeterminado a cada sistema. Los juegos heredarán este "
 "mando salvo que se cambie manualmente."
 
-#: templates/controllers.html:167 templates/controllers.html:337
+#: templates/controllers.html:167 templates/controllers.html:338
 msgid "Auto-Assign Defaults"
 msgstr "Asignar predeterminados automáticamente"
 
@@ -8924,7 +8924,7 @@ msgid "e.g., SNES Mouse"
 msgstr "p. ej., SNES Mouse"
 
 #: templates/controllers.html:211 templates/controllers.html:282
-#: templates/controllers.html:335
+#: templates/controllers.html:336
 msgid "+ Add system..."
 msgstr "+ Añadir sistema..."
 
@@ -9035,69 +9035,73 @@ msgstr ""
 "de nuevo."
 
 #: templates/controllers.html:334
+msgid "Error loading system controllers"
+msgstr "Error al cargar los mandos de los sistemas"
+
+#: templates/controllers.html:335
 #, python-brace-format
 msgid "{count} controllers across {manufacturers} manufacturers"
 msgstr "{count} mandos de {manufacturers} fabricantes"
 
-#: templates/controllers.html:336
+#: templates/controllers.html:337
 msgid "Assigning..."
 msgstr "Asignando..."
 
-#: templates/controllers.html:338
+#: templates/controllers.html:339
 #, python-brace-format
 msgid "Successfully assigned {count} default controllers to systems."
 msgstr "Se asignaron {count} mandos predeterminados a los sistemas."
 
-#: templates/controllers.html:339
+#: templates/controllers.html:340
 msgid "Failed to assign controllers"
 msgstr "No se pudieron asignar los mandos"
 
-#: templates/controllers.html:340
+#: templates/controllers.html:341
 msgid "Network error while assigning controllers"
 msgstr "Error de red al asignar los mandos"
 
-#: templates/controllers.html:548
+#: templates/controllers.html:549
 msgid "Edited"
 msgstr "Editado"
 
-#: templates/controllers.html:549
+#: templates/controllers.html:550
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr ""
 "Cambiado aquí, así que las actualizaciones de RetroDB no lo "
 "sobrescribirán."
 
-#: templates/controllers.html:881 templates/controllers.html:1162
+#: templates/controllers.html:882 templates/controllers.html:1163
 msgid "Missing Input"
 msgstr "Falta un dato"
 
-#: templates/controllers.html:881 templates/controllers.html:1162
+#: templates/controllers.html:882 templates/controllers.html:1163
 msgid "Please enter a controller name"
 msgstr "Introduce un nombre para el mando"
 
-#: templates/controllers.html:912
+#: templates/controllers.html:913
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "El mando \"{name}\" se ha añadido a la biblioteca."
 
-#: templates/controllers.html:914 templates/controllers.html:918
+#: templates/controllers.html:915 templates/controllers.html:919
 msgid "Failed to add controller"
 msgstr "No se pudo añadir el mando"
 
-#: templates/controllers.html:961 templates/controllers.html:981
-#: templates/controllers.html:985
+#: templates/controllers.html:962 templates/controllers.html:982
+#: templates/controllers.html:986
 msgid "Failed to add default controller"
 msgstr "No se pudo añadir el mando predeterminado"
 
-#: templates/controllers.html:997 templates/controllers.html:1014
-#: templates/controllers.html:1018
+#: templates/controllers.html:998 templates/controllers.html:1015
+#: templates/controllers.html:1019
 msgid "Failed to remove default controller"
 msgstr "No se pudo quitar el mando predeterminado"
 
-#: templates/controllers.html:1074
+#: templates/controllers.html:1075
 msgid "Delete Controller"
 msgstr "Eliminar mando"
 
-#: templates/controllers.html:1075
+#: templates/controllers.html:1076
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -9106,33 +9110,33 @@ msgstr ""
 "¿Seguro que quieres eliminar {name}?<br><br>Se quitará de la biblioteca y"
 " de los sistemas que lo usen como predeterminado."
 
-#: templates/controllers.html:1087
+#: templates/controllers.html:1088
 msgid "Deleted"
 msgstr "Eliminado"
 
-#: templates/controllers.html:1087
+#: templates/controllers.html:1088
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "El mando \"{name}\" se ha quitado."
 
-#: templates/controllers.html:1089 templates/controllers.html:1093
+#: templates/controllers.html:1090 templates/controllers.html:1094
 msgid "Failed to delete controller"
 msgstr "No se pudo eliminar el mando"
 
-#: templates/controllers.html:1111
+#: templates/controllers.html:1112
 msgid "Failed to load controller"
 msgstr "No se pudo cargar el mando"
 
-#: templates/controllers.html:1142
+#: templates/controllers.html:1143
 msgid "Failed to load controller data"
 msgstr "No se pudieron cargar los datos del mando"
 
-#: templates/controllers.html:1190
+#: templates/controllers.html:1191
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "El mando \"{name}\" se ha actualizado."
 
-#: templates/controllers.html:1192 templates/controllers.html:1196
+#: templates/controllers.html:1193 templates/controllers.html:1197
 msgid "Failed to update controller"
 msgstr "No se pudo actualizar el mando"
 
@@ -9297,7 +9301,7 @@ msgstr "Continuar jugando"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:332
 #: templates/dashboard.html:380 templates/dashboard.html:446
 #: templates/dashboard.html:501 templates/game_detail.html:839
-#: templates/list_detail.html:45 templates/reports.html:1194
+#: templates/list_detail.html:45 templates/reports.html:1159
 #: templates/settings.html:1352
 msgid "Title"
 msgstr "Título"
@@ -9579,7 +9583,7 @@ msgstr "Eliminar no seleccionados"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:686 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:291 templates/screenshot_dedup.html:340
+#: templates/reports.html:305 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "Borrar"
@@ -9685,7 +9689,7 @@ msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:282 templates/rom_tools_hub.html:280
+#: templates/reports.html:296 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "Informes de ROMs"
 
@@ -9776,7 +9780,7 @@ msgstr "Eliminar juego de la base de datos"
 #: templates/museum/_parts/hw_picture.html:17
 #: templates/museum/encyclopedia_system.html:98
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:107
+#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "Ampliar %(name)s"
@@ -11521,9 +11525,9 @@ msgstr ""
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "Crea un archivo de lista M3U para compatibilidad con ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:340
+#: templates/multi_disc_organizer.html:141 templates/reports.html:344
 #: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1206
+#: templates/reports.html:1171
 msgid "System:"
 msgstr "Sistema:"
 
@@ -11938,71 +11942,71 @@ msgstr "Juego desvinculado"
 msgid "Failed to unlink game"
 msgstr "No se pudo desvincular el juego"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:283
+#: templates/reports.html:12
+msgid "Missing Region"
+msgstr "Región ausente"
+
+#: templates/reports.html:13
+msgid "Missing Year"
+msgstr "Año ausente"
+
+#: templates/reports.html:14
+msgid "Missing Publisher"
+msgstr "Distribuidora ausente"
+
+#: templates/reports.html:15
+msgid "Invalid Characters"
+msgstr "Caracteres no válidos"
+
+#: templates/reports.html:16
+msgid "Contains Underscores"
+msgstr "Contiene guiones bajos"
+
+#: templates/reports.html:17
+msgid "Wrong Brackets"
+msgstr "Corchetes incorrectos"
+
+#: templates/reports.html:18
+msgid "Moved Article"
+msgstr "Artículo desplazado"
+
+#: templates/reports.html:297 templates/rom_tools_hub.html:283
 msgid "Analyze ROM filenames against naming standards and scraped metadata"
 msgstr ""
 "Analiza los nombres de archivo de ROMs según los estándares de "
 "nomenclatura y los metadatos scrapeados"
 
-#: templates/reports.html:288
+#: templates/reports.html:302
 msgid "Last scan:"
 msgstr "Último escaneo:"
 
-#: templates/reports.html:290
+#: templates/reports.html:304
 msgid "Clear cached results"
 msgstr "Borrar resultados en caché"
 
-#: templates/reports.html:294
+#: templates/reports.html:308
 msgid "Scan All ROMs"
 msgstr "Escanear todas las ROMs"
 
-#: templates/reports.html:303
+#: templates/reports.html:317
 msgid "Non-Standard Names"
 msgstr "Nombres no estándar"
 
-#: templates/reports.html:308
+#: templates/reports.html:322
 msgid "Name Mismatches"
 msgstr "Discrepancias de nombre"
 
-#: templates/reports.html:318 templates/reports.html:349
-msgid "Missing Region"
-msgstr "Región ausente"
-
-#: templates/reports.html:322 templates/reports.html:350
-msgid "Missing Year"
-msgstr "Año ausente"
-
-#: templates/reports.html:326 templates/reports.html:351
-msgid "Missing Publisher"
-msgstr "Distribuidora ausente"
-
-#: templates/reports.html:330 templates/reports.html:352
-msgid "Invalid Characters"
-msgstr "Caracteres no válidos"
-
-#: templates/reports.html:334
+#: templates/reports.html:338
 msgid "Other Issues"
 msgstr "Otros problemas"
 
-#: templates/reports.html:346 templates/reports.html:499
+#: templates/reports.html:350 templates/reports.html:499
 msgid "Issue Type:"
 msgstr "Tipo de problema:"
 
-#: templates/reports.html:348 templates/reports.html:499
+#: templates/reports.html:352 templates/reports.html:499
 msgid "All Issues"
 msgstr "Todos los problemas"
-
-#: templates/reports.html:353
-msgid "Contains Underscores"
-msgstr "Contiene guiones bajos"
-
-#: templates/reports.html:354
-msgid "Wrong Brackets"
-msgstr "Corchetes incorrectos"
-
-#: templates/reports.html:355
-msgid "Moved Article"
-msgstr "Artículo desplazado"
 
 #: templates/reports.html:359 templates/reports.html:436
 msgid "Search:"
@@ -12107,100 +12111,100 @@ msgstr "Estos archivos no se renombraron:"
 msgid "Start Rename"
 msgstr "Iniciar renombrado"
 
-#: templates/reports.html:707
+#: templates/reports.html:692
 msgid "Cleared"
 msgstr "Borrado"
 
-#: templates/reports.html:707
+#: templates/reports.html:692
 msgid "Scan results have been cleared."
 msgstr "Se han borrado los resultados del escaneo."
 
-#: templates/reports.html:812
+#: templates/reports.html:797
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr ""
 "Algunas comprobaciones del escaneo dieron errores. Consulta la consola "
 "del navegador para más detalles."
 
-#: templates/reports.html:997
+#: templates/reports.html:974
 msgid "No naming issues match the current filter."
 msgstr "Ningún problema de nombres coincide con el filtro actual."
 
-#: templates/reports.html:998
+#: templates/reports.html:975
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr ""
 "¡No se encontraron problemas de nombres! Todas las ROM siguen el estándar"
 " de nomenclatura."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1162
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1127
 msgid "Rename File"
 msgstr "Renombrar archivo"
 
-#: templates/reports.html:1162
+#: templates/reports.html:1127
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "Renombrar el archivo ROM a:<br><code>{name}</code>"
 
-#: templates/reports.html:1173
+#: templates/reports.html:1138
 msgid "Renamed"
 msgstr "Renombrado"
 
-#: templates/reports.html:1173 templates/reports.html:1237
+#: templates/reports.html:1138 templates/reports.html:1202
 msgid "File renamed successfully."
 msgstr "Archivo renombrado correctamente."
 
-#: templates/reports.html:1193 templates/settings.html:1317
+#: templates/reports.html:1158 templates/settings.html:1317
 msgid "System Type"
 msgstr "Tipo de sistema"
 
-#: templates/reports.html:1193 templates/settings.html:1318
+#: templates/reports.html:1158 templates/settings.html:1318
 msgid "System Name"
 msgstr "Nombre del sistema"
 
-#: templates/reports.html:1199
+#: templates/reports.html:1164
 msgid "Cannot Rename"
 msgstr "No se puede renombrar"
 
-#: templates/reports.html:1199
+#: templates/reports.html:1164
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr ""
 "No hay un nombre de archivo sugerido. Vuelve a escanear para actualizar "
 "los datos."
 
-#: templates/reports.html:1212
+#: templates/reports.html:1177
 msgid "Naming convention:"
 msgstr "Convención de nombres:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1216
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1181
 msgid "Current filename:"
 msgstr "Nombre de archivo actual:"
 
-#: templates/reports.html:1220
+#: templates/reports.html:1185
 msgid "Rename to:"
 msgstr "Renombrar a:"
 
-#: templates/reports.html:1223
+#: templates/reports.html:1188
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr ""
 "Esto renombrará el archivo en el disco. Asegúrate de tener copias de "
 "seguridad."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1226
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1191
 msgid "Rename ROM File"
 msgstr "Renombrar archivo ROM"
 
-#: templates/reports.html:1294 templates/reports.html:1463
+#: templates/reports.html:1315
 msgid "No Items"
 msgstr "Sin elementos"
 
-#: templates/reports.html:1294 templates/reports.html:1463
+#: templates/reports.html:1315
 msgid "No items with suggested names match your current filters."
 msgstr "Ningún elemento con nombre sugerido coincide con tus filtros actuales."
 
-#: templates/reports.html:1326
+#: templates/reports.html:1345
 msgid "Cancel Batch Rename?"
 msgstr "¿Cancelar el renombrado por lotes?"
 
-#: templates/reports.html:1327
+#: templates/reports.html:1346
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "Hay un renombrado por lotes en curso. ¿Seguro que quieres cancelarlo?"
 
@@ -18487,7 +18491,7 @@ msgstr "Visitar esta pieza"
 msgid "Show another"
 msgstr "Mostrar otra"
 
-#: templates/museum/gallery.html:60 templates/museum/hall.html:98
+#: templates/museum/gallery.html:60 templates/museum/hall.html:97
 #, python-format
 msgid "%(n)s game in my library"
 msgid_plural "%(n)s games in my library"
@@ -18543,7 +18547,7 @@ msgstr ""
 "que dejó de fabricarse. Las barras una junto a otra estuvieron a la venta"
 " al mismo tiempo. Elige una barra para abrir ese sistema."
 
-#: templates/museum/hall.html:44
+#: templates/museum/hall.html:43
 #, python-format
 msgid ""
 "%(count)s system is not on the chart: the year it stopped being made is "
@@ -18558,18 +18562,18 @@ msgstr[1] ""
 "%(count)s sistemas no aparecen en el gráfico: todavía no se sabe el año "
 "en que dejaron de fabricarse."
 
-#: templates/museum/hall.html:50
+#: templates/museum/hall.html:49
 msgid "Jump to a generation"
 msgstr "Ir a una generación"
 
-#: templates/museum/hall.html:67
+#: templates/museum/hall.html:66
 #, python-format
 msgid "%(count)s system"
 msgid_plural "%(count)s systems"
 msgstr[0] "%(count)s sistema"
 msgstr[1] "%(count)s sistemas"
 
-#: templates/museum/hall.html:101
+#: templates/museum/hall.html:100
 msgid "Content generated"
 msgstr "Contenido generado"
 
@@ -18816,11 +18820,11 @@ msgstr "Sale en %(regions)s"
 msgid "Launches"
 msgstr "Lanzamiento"
 
-#: templates/museum/_parts/model_credit.html:9
+#: templates/museum/_parts/model_credit.html:10
 msgid "3D model made for RetroDB, shared under CC BY 4.0."
 msgstr "Modelo 3D creado para RetroDB, compartido bajo CC BY 4.0."
 
-#: templates/museum/_parts/model_credit.html:14
+#: templates/museum/_parts/model_credit.html:15
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed "
@@ -18829,7 +18833,7 @@ msgstr ""
 "Modelo 3D «%(title)s» de %(author)s, compartido bajo CC BY-SA 4.0, "
 "modificado para RetroDB."
 
-#: templates/museum/_parts/model_credit.html:16
+#: templates/museum/_parts/model_credit.html:17
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for "
@@ -18838,22 +18842,22 @@ msgstr ""
 "Modelo 3D «%(title)s» de %(author)s, compartido bajo CC BY 4.0, "
 "modificado para RetroDB."
 
-#: templates/museum/_parts/model_credit.html:20
+#: templates/museum/_parts/model_credit.html:21
 msgid "Model page"
 msgstr "Página del modelo"
 
-#: templates/museum/_parts/model_credit.html:23
+#: templates/museum/_parts/model_credit.html:24
 msgid "Licence"
 msgstr "Licencia"
 
-#: templates/museum/_parts/model_credit.html:26
+#: templates/museum/_parts/model_credit.html:27
 #, python-format
 msgid "Logos and trademarks on this model belong to their owners: %(owners)s."
 msgstr ""
 "Los logotipos y marcas de este modelo pertenecen a sus propietarios: "
 "%(owners)s."
 
-#: templates/museum/_parts/model_credit.html:28
+#: templates/museum/_parts/model_credit.html:29
 msgid "All logos and trademarks belong to the companies that own them."
 msgstr "Todos los logotipos y marcas pertenecen a las empresas que los poseen."
 

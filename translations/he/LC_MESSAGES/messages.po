@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 00:42+0200\n"
+"POT-Creation-Date: 2026-12-23 01:03+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -173,7 +173,7 @@ msgstr "אין משחקים בספרייה"
 msgid "Setup has already been completed"
 msgstr "ההתקנה כבר הושלמה"
 
-#: app.py:1841 routes/settings.py:564 routes/tools.py:492
+#: app.py:1841 routes/settings.py:564 routes/tools.py:489
 msgid "Permission denied"
 msgstr "ההרשאה נדחתה"
 
@@ -226,8 +226,8 @@ msgstr "המערכת לא נמצאה או שאין בה משחקים עם היש
 #: routes/games.py:1081 routes/games.py:1209 routes/games.py:1367
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:730
-#: routes/reports.py:832 routes/trophies.py:1571 services/cheats.py:1090
+#: routes/games_media.py:258 routes/launch.py:283 routes/reports.py:672
+#: routes/reports.py:774 routes/trophies.py:1571 services/cheats.py:1090
 #: services/hltb_service.py:296 services/hltb_service.py:422
 msgid "Game not found"
 msgstr "המשחק לא נמצא"
@@ -300,7 +300,7 @@ msgstr "תיאור המשחק"
 #: templates/achievement_game.html:150 templates/analytics.html:537
 #: templates/analytics.html:2215 templates/compare_games.html:73
 #: templates/dashboard.html:382 templates/game_detail.html:362
-#: templates/psn_trophy_detail.html:248 templates/reports.html:1193
+#: templates/psn_trophy_detail.html:248 templates/reports.html:1158
 #: templates/settings.html:1316 templates/steam_achievement_game.html:121
 #: templates/xbox_achievement_game.html:114
 msgid "Genre"
@@ -315,7 +315,7 @@ msgstr "ז'אנר"
 #: templates/_modals/game_edit_modal.html:173
 #: templates/_settings_tabs/data.html:102 templates/analytics.html:538
 #: templates/analytics.html:2216 templates/compare_games.html:70
-#: templates/game_detail.html:352 templates/reports.html:1193
+#: templates/game_detail.html:352 templates/reports.html:1158
 #: templates/settings.html:1315
 msgid "Developer"
 msgstr "מפתח"
@@ -330,7 +330,7 @@ msgstr "מפתח"
 #: templates/_settings_tabs/data.html:101 templates/analytics.html:539
 #: templates/analytics.html:2217 templates/compare_games.html:71
 #: templates/game_detail.html:342 templates/game_detail.html:841
-#: templates/reports.html:1193 templates/settings.html:1314
+#: templates/reports.html:1158 templates/settings.html:1314
 msgid "Publisher"
 msgstr "מוציא לאור"
 
@@ -371,7 +371,7 @@ msgstr "מצבי משחק"
 #: templates/_modals/game_edit_modal.html:160 templates/analytics.html:548
 #: templates/analytics.html:2226 templates/compare_games.html:75
 #: templates/game_detail.html:838 templates/reports.html:462
-#: templates/reports.html:1193 templates/settings.html:1312
+#: templates/reports.html:1158 templates/settings.html:1312
 msgid "Region"
 msgstr "אזור"
 
@@ -656,7 +656,7 @@ msgstr "גוף הבקשה חייב להיות אובייקט JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "חסר bonus_id או parent_id"
 
-#: routes/bonus_discs.py:342 routes/reports.py:820
+#: routes/bonus_discs.py:342 routes/reports.py:762
 msgid "Missing game_id"
 msgstr "חסר game_id"
 
@@ -1033,12 +1033,12 @@ msgstr "מודול מגרד ה-AI אינו זמין"
 msgid "No filename provided"
 msgstr "לא סופק שם קובץ"
 
-#: routes/games_media.py:85 routes/reports.py:723 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:665 routes/scrape_logs.py:40
 #: routes/settings.py:368
 msgid "Invalid filename"
 msgstr "שם קובץ לא חוקי"
 
-#: routes/games_media.py:93 routes/reports.py:732 routes/reports.py:834
+#: routes/games_media.py:93 routes/reports.py:674 routes/reports.py:776
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME מזהה משחק לפי שם הקובץ שלו, ולכן אי אפשר לשנות את שם הקובץ הזה."
 
@@ -1046,7 +1046,7 @@ msgstr "MAME מזהה משחק לפי שם הקובץ שלו, ולכן אי אפ
 msgid "ROM file not found on disk"
 msgstr "קובץ ה-ROM לא נמצא בדיסק"
 
-#: routes/games_media.py:103 routes/reports.py:763 routes/reports.py:847
+#: routes/games_media.py:103 routes/reports.py:705 routes/reports.py:789
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1054,20 +1054,20 @@ msgstr ""
 "קובץ .cue או .gdi מפנה למסלול הזה בשמו, ולכן שינוי השם ישבור את הדיסק. "
 "שנו במקום זאת את שם קובץ ה-.cue או ה-.gdi."
 
-#: routes/games_media.py:118 routes/reports.py:772 routes/reports.py:918
+#: routes/games_media.py:118 routes/reports.py:714 routes/reports.py:834
 msgid "Destination is outside the configured ROM root"
 msgstr "היעד נמצא מחוץ לתיקיית השורש המוגדרת של ה-ROM"
 
-#: routes/games_media.py:122 routes/reports.py:776
+#: routes/games_media.py:122 routes/reports.py:718
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "לא ניתן לשנות שם: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:782 routes/reports.py:924
+#: routes/games_media.py:127 routes/reports.py:724 routes/reports.py:840
 msgid "A file with that name already exists"
 msgstr "קובץ בשם זה כבר קיים"
 
-#: routes/games_media.py:130 routes/reports.py:791
+#: routes/games_media.py:130 routes/reports.py:733
 msgid "M3U files must keep the .m3u extension"
 msgstr "קבצי M3U חייבים לשמור על הסיומת .m3u"
 
@@ -1472,7 +1472,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL לא ענה. נסו שוב מאוחר יותר."
 
 #: routes/platform_import.py:540 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:857
+#: services/jobs/platform_sync.py:838
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "הוסיפו תחילה את מפתח ה-OpenXBL שלכם בהגדרות > הפרופיל שלי."
 
@@ -1499,7 +1499,7 @@ msgstr ""
 
 #: routes/ra_sync.py:65 services/js_i18n_strings.py:786
 #: templates/_macros/library_controls.html:31
-#: templates/_settings_tabs/system.html:62 templates/reports.html:342
+#: templates/_settings_tabs/system.html:62 templates/reports.html:346
 #: templates/reports.html:423 templates/reports.html:498
 msgid "All Systems"
 msgstr "כל המערכות"
@@ -1513,66 +1513,66 @@ msgstr "המערכת %(name)s אינה תומכת ב-RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "המשימה הזו כבר לא ממתינה"
 
-#: routes/reports.py:450
+#: routes/reports.py:513
 msgid "Unknown system"
 msgstr "מערכת לא ידועה"
 
-#: routes/reports.py:471 routes/reports.py:635
+#: routes/reports.py:521 routes/reports.py:577
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "נתיב ה-ROM לא הוגדר. עבור להגדרות ← נתיבים כדי להגדירו."
 
-#: routes/reports.py:628
+#: routes/reports.py:570
 msgid "Missing required parameters"
 msgstr "חסרים פרמטרים נדרשים"
 
-#: routes/reports.py:631 routes/reports.py:641 routes/tools.py:672
-#: routes/tools.py:736 routes/tools.py:783
+#: routes/reports.py:573 routes/reports.py:583 routes/tools.py:669
+#: routes/tools.py:733 routes/tools.py:780
 msgid "Invalid path"
 msgstr "נתיב לא חוקי"
 
-#: routes/reports.py:648 routes/reports.py:675
+#: routes/reports.py:590 routes/reports.py:617
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s כבר קיים. העבירו אותו או שנו את שמו קודם."
 
-#: routes/reports.py:654
+#: routes/reports.py:596
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "התיקייה אינה קיימת: %(folder_path)s"
 
-#: routes/reports.py:720
+#: routes/reports.py:662
 msgid "Missing game_id or new_name"
 msgstr "חסר game_id או new_name"
 
-#: routes/reports.py:736 routes/reports.py:838
+#: routes/reports.py:678 routes/reports.py:780
 msgid "No ROM path set"
 msgstr "לא הוגדר נתיב ROM"
 
-#: routes/reports.py:742
+#: routes/reports.py:684
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "שם הקובץ הזה שונה אחרי הסריקה האחרונה. סרוק שוב ואז שנה את השם."
 
-#: routes/reports.py:744
+#: routes/reports.py:686
 msgid "The file already has this name; nothing to rename."
 msgstr "לקובץ כבר יש את השם הזה; אין מה לשנות."
 
-#: routes/reports.py:759 routes/reports.py:843
+#: routes/reports.py:701 routes/reports.py:785
 msgid "ROM file not found"
 msgstr "קובץ ה-ROM לא נמצא"
 
-#: routes/reports.py:851
+#: routes/reports.py:793
 msgid "No scraped title available"
 msgstr "אין כותרת מגורדת זמינה"
 
-#: routes/reports.py:869
+#: routes/reports.py:805
 msgid "Title is empty after sanitization"
 msgstr "הכותרת ריקה לאחר הניקוי"
 
-#: routes/reports.py:892
+#: routes/reports.py:808
 msgid "Generated filename contains invalid characters"
 msgstr "שם הקובץ שנוצר מכיל תווים לא חוקיים"
 
-#: routes/reports.py:898
+#: routes/reports.py:814
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1589,7 +1589,7 @@ msgstr "קובץ יומן לא חוקי"
 msgid "The log file could not be read"
 msgstr "לא ניתן היה לקרוא את קובץ היומן"
 
-#: routes/scrape_logs.py:127 routes/tools.py:675
+#: routes/scrape_logs.py:127 routes/tools.py:672
 msgid "File not found"
 msgstr "הקובץ לא נמצא"
 
@@ -1716,17 +1716,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "לא ניתן היה להעתיק את הגיבוי פנימה; דבר לא שונה."
 
 #: routes/settings.py:545 routes/settings.py:622 routes/settings.py:665
-#: routes/tools.py:422 services/js_i18n_strings.py:998
+#: routes/tools.py:419 services/js_i18n_strings.py:998
 #: templates/settings.html:875 templates/settings.html:2658
 msgid "Failed to save settings"
 msgstr "שמירת ההגדרות נכשלה"
 
-#: routes/settings.py:601 routes/tools.py:414
+#: routes/settings.py:601 routes/tools.py:411
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "מפתח הגדרה לא ידוע: %(key)s"
 
-#: routes/settings.py:607 routes/tools.py:417
+#: routes/settings.py:607 routes/tools.py:414
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "ערך לא חוקי עבור '%(key)s': %(reason)s"
@@ -1788,19 +1788,19 @@ msgstr "למשחק אין הישגים"
 msgid "System ID required"
 msgstr "נדרש מזהה מערכת"
 
-#: routes/tools.py:140
+#: routes/tools.py:141
 msgid "Invalid scan path"
 msgstr "נתיב סריקה לא חוקי"
 
-#: routes/tools.py:400
+#: routes/tools.py:397
 msgid "Administrator privileges required"
 msgstr "נדרשות הרשאות מנהל"
 
-#: routes/tools.py:404
+#: routes/tools.py:401
 msgid "Settings payload must be an object"
 msgstr "מטען ההגדרות חייב להיות אובייקט"
 
-#: routes/tools.py:407
+#: routes/tools.py:404
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -1808,134 +1808,134 @@ msgstr ""
 "לא ניתן היה לקרוא את הגדרות ROM Tools השמורות, ולכן דבר לא נשמר. תקן או "
 "הסר את data/rom_tools_config.json."
 
-#: routes/tools.py:441
+#: routes/tools.py:438
 msgid "Set the ROM folder in Settings first"
 msgstr "הגדר תחילה את תיקיית ה-ROM בהגדרות"
 
-#: routes/tools.py:457 routes/tools.py:1356
+#: routes/tools.py:454 routes/tools.py:1353
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "הנתיב אינו קיים: %(path)s"
 
-#: routes/tools.py:523
+#: routes/tools.py:520
 msgid "Task not found"
 msgstr "המשימה לא נמצאה"
 
-#: routes/tools.py:560 routes/tools.py:578 routes/tools.py:600
+#: routes/tools.py:557 routes/tools.py:575 routes/tools.py:597
 msgid "Only an admin or the person who started this task can change it"
 msgstr "רק מנהל או מי שהפעיל את המשימה הזו יכולים לשנות אותה"
 
-#: routes/tools.py:570 routes/tools.py:592
+#: routes/tools.py:567 routes/tools.py:589
 msgid "Task not found or not running"
 msgstr "המשימה לא נמצאה או אינה פועלת"
 
-#: routes/tools.py:614
+#: routes/tools.py:611
 msgid "Task not found or not paused"
 msgstr "המשימה לא נמצאה או אינה מושהית"
 
-#: routes/tools.py:669 routes/tools.py:733 routes/tools.py:780
+#: routes/tools.py:666 routes/tools.py:730 routes/tools.py:777
 msgid "No path provided"
 msgstr "לא סופק נתיב"
 
-#: routes/tools.py:704
+#: routes/tools.py:701
 msgid "No archive path provided"
 msgstr "לא סופק נתיב ארכיון"
 
-#: routes/tools.py:707
+#: routes/tools.py:704
 msgid "Invalid archive path"
 msgstr "נתיב ארכיון לא חוקי"
 
-#: routes/tools.py:710
+#: routes/tools.py:707
 msgid "No files to remove"
 msgstr "אין קבצים להסרה"
 
-#: routes/tools.py:777
+#: routes/tools.py:774
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging חייב להיות אמת או שקר"
 
-#: routes/tools.py:814
+#: routes/tools.py:811
 msgid "delete_archives must be true or false"
 msgstr "delete_archives חייב להיות אמת או שקר"
 
-#: routes/tools.py:817
+#: routes/tools.py:814
 msgid "No paths provided"
 msgstr "לא סופקו נתיבים"
 
-#: routes/tools.py:901
+#: routes/tools.py:898
 msgid "This system's emulator cannot read CHD files"
 msgstr "האמולטור של מערכת זו אינו יכול לקרוא קובצי CHD"
 
-#: routes/tools.py:902
+#: routes/tools.py:899
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman אינו יכול לקרוא קובצי .mds; המר אותו תחילה ל-.cue או ל-.iso"
 
-#: routes/tools.py:923
+#: routes/tools.py:920
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman לא נמצא. התקן את כלי MAME."
 
-#: routes/tools.py:1072
+#: routes/tools.py:1069
 msgid "chdman not found"
 msgstr "chdman לא נמצא"
 
-#: routes/tools.py:1350
+#: routes/tools.py:1347
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "שיטת כפילויות לא ידועה: %(method)s"
 
-#: routes/tools.py:1394 routes/tools.py:1731
+#: routes/tools.py:1391 routes/tools.py:1728
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "תוצאות סריקה אלה פגו. סרוק שוב ואז מחק."
 
-#: routes/tools.py:1399
+#: routes/tools.py:1396
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "השאר לפחות עותק אחד של כל משחק. דבר לא נמחק."
 
-#: routes/tools.py:1408
+#: routes/tools.py:1405
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "לא נמצא בתוצאות הסריקה: %(path)s"
 
-#: routes/tools.py:1412
+#: routes/tools.py:1409
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "נתיב לא חוקי: %(path)s"
 
-#: routes/tools.py:1417
+#: routes/tools.py:1414
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "רשימת השמעה כוללת את הדיסק הזה: %(path)s"
 
-#: routes/tools.py:1423
+#: routes/tools.py:1420
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "לא ניתן למחוק (התיקייה היא לקריאה בלבד): %(path)s"
 
-#: routes/tools.py:1445
+#: routes/tools.py:1442
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "הקובץ לא נמצא: %(path)s"
 
-#: routes/tools.py:1449
+#: routes/tools.py:1446
 msgid "An error occurred during processing"
 msgstr "אירעה שגיאה במהלך העיבוד"
 
-#: routes/tools.py:1675
+#: routes/tools.py:1672
 msgid "This system has no screenshot check"
 msgstr "למערכת הזו אין בדיקת צילומי מסך"
 
-#: routes/tools.py:1741
+#: routes/tools.py:1738
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "יש להשאיר לפחות עותק אחד מכל צילום מסך. לא נמחק דבר."
 
-#: routes/tools.py:1753
+#: routes/tools.py:1750
 msgid "Not one of the duplicates the scan found"
 msgstr "לא אחד מהכפילויות שהסריקה מצאה"
 
-#: routes/tools.py:1769
+#: routes/tools.py:1766
 msgid "The game no longer exists"
 msgstr "המשחק כבר לא קיים"
 
-#: routes/tools.py:1782
+#: routes/tools.py:1779
 msgid "Not listed on this game"
 msgstr "לא רשום במשחק זה"
 
@@ -2070,7 +2070,7 @@ msgstr "המשחק לא נמצא או שאינו משחק Xbox"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "לא ניתן היה לקבל הישגים מ-Xbox. נסה שוב מאוחר יותר."
 
-#: scraper/rom_tools.py:981
+#: scraper/rom_tools.py:975
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
@@ -3458,14 +3458,14 @@ msgstr "הרשומות מוזגו."
 #: templates/archive_scanner.html:1471 templates/chd_converter.html:385
 #: templates/chd_converter.html:468 templates/chd_converter.html:472
 #: templates/chd_verify.html:290 templates/chd_verify.html:371
-#: templates/chd_verify.html:375 templates/controllers.html:914
-#: templates/controllers.html:918 templates/controllers.html:961
-#: templates/controllers.html:981 templates/controllers.html:985
-#: templates/controllers.html:997 templates/controllers.html:1014
-#: templates/controllers.html:1018 templates/controllers.html:1089
-#: templates/controllers.html:1093 templates/controllers.html:1111
-#: templates/controllers.html:1142 templates/controllers.html:1192
-#: templates/controllers.html:1196 templates/dashboard.html:1233
+#: templates/chd_verify.html:375 templates/controllers.html:915
+#: templates/controllers.html:919 templates/controllers.html:962
+#: templates/controllers.html:982 templates/controllers.html:986
+#: templates/controllers.html:998 templates/controllers.html:1015
+#: templates/controllers.html:1019 templates/controllers.html:1090
+#: templates/controllers.html:1094 templates/controllers.html:1112
+#: templates/controllers.html:1143 templates/controllers.html:1193
+#: templates/controllers.html:1197 templates/dashboard.html:1233
 #: templates/duplicate_finder.html:645 templates/duplicate_finder.html:648
 #: templates/game_detail.html:4187 templates/game_detail.html:4191
 #: templates/local_trophy_detail.html:342
@@ -3475,9 +3475,9 @@ msgstr "הרשומות מוזגו."
 #: templates/multi_disc_organizer.html:275
 #: templates/multi_disc_organizer.html:278
 #: templates/multi_disc_organizer.html:351
-#: templates/multi_disc_organizer.html:354 templates/reports.html:1176
-#: templates/reports.html:1179 templates/reports.html:1245
-#: templates/reports.html:1248 templates/rom_tools_settings.html:511
+#: templates/multi_disc_organizer.html:354 templates/reports.html:1141
+#: templates/reports.html:1144 templates/reports.html:1210
+#: templates/reports.html:1213 templates/rom_tools_settings.html:511
 #: templates/rom_tools_settings.html:514 templates/settings.html:2245
 #: templates/settings.html:2387 templates/settings.html:2805
 #: templates/settings.html:2809 templates/settings.html:2828
@@ -4695,7 +4695,7 @@ msgid "Remove your OpenXBL key? Your imported games and achievements stay."
 msgstr "להסיר את מפתח ה-OpenXBL שלכם? המשחקים וההישגים שייבאתם נשארים."
 
 #: services/js_i18n_strings.py:1230 templates/archive_scanner.html:974
-#: templates/controllers.html:414 templates/controllers.html:824
+#: templates/controllers.html:415 templates/controllers.html:825
 #: templates/rom_tools_settings.html:400 templates/rom_tools_settings.html:441
 #: templates/settings.html:1357
 #, python-brace-format
@@ -5721,7 +5721,7 @@ msgid "Xbox Imports"
 msgstr "ייבוא Xbox"
 
 #: services/js_i18n_strings.py:1441 templates/dashboard.html:383
-#: templates/reports.html:465 templates/reports.html:1193
+#: templates/reports.html:465 templates/reports.html:1158
 #: templates/settings.html:1313
 msgid "Year"
 msgstr "שנה"
@@ -6271,7 +6271,7 @@ msgstr "הפעל את %(name)s פעם אחת כדי שייצור את ההגדר
 msgid "The player has no core for this system."
 msgstr "לנגן אין ליבה למערכת זו."
 
-#: services/jobs/alt_titles_backfill.py:40
+#: services/jobs/alt_titles_backfill.py:37
 msgid ""
 "IGDB and ScreenScraper are both stopped (limit reached, key refused or "
 "not answering), so the backfill was stopped. Check Settings > Scraping."
@@ -6279,21 +6279,21 @@ msgstr ""
 "IGDB ו-ScreenScraper נעצרו שניהם (הגבלה הושגה, המפתח נדחה או שאין מענה), "
 "ולכן המילוי נעצר. בדוק את הגדרות > גירוד."
 
-#: services/jobs/hltb_bulk.py:43
+#: services/jobs/hltb_bulk.py:41
 msgid ""
 "The play time sources are not answering, so the lookup was stopped. Try "
 "again later."
 msgstr "מקורות זמן המשחק אינם מגיבים, ולכן החיפוש הופסק. נסה שוב מאוחר יותר."
 
-#: services/jobs/hltb_bulk.py:135
+#: services/jobs/hltb_bulk.py:114
 msgid "The play time lookup is already running"
 msgstr "חיפוש זמן המשחק כבר פועל"
 
-#: services/jobs/hltb_bulk.py:140
+#: services/jobs/hltb_bulk.py:119
 msgid "The play time lookup is already running on another worker process."
 msgstr "חיפוש זמן המשחק כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/hltb_bulk.py:159
+#: services/jobs/hltb_bulk.py:138
 msgid "No play time lookup is running to cancel"
 msgstr "אין חיפוש זמן משחק פועל שאפשר לבטל"
 
@@ -6301,39 +6301,39 @@ msgstr "אין חיפוש זמן משחק פועל שאפשר לבטל"
 msgid "Wait for the WebP migration to finish first."
 msgstr "המתן תחילה לסיום המעבר ל-WebP."
 
-#: services/jobs/platform_sync.py:432 services/jobs/platform_sync.py:765
+#: services/jobs/platform_sync.py:433 services/jobs/platform_sync.py:746
 msgid "Sync already running"
 msgstr "סנכרון כבר פועל"
 
-#: services/jobs/platform_sync.py:437
+#: services/jobs/platform_sync.py:438
 msgid "Steam sync is already running on another worker process."
 msgstr "סנכרון Steam כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:455 services/jobs/platform_sync.py:788
+#: services/jobs/platform_sync.py:456 services/jobs/platform_sync.py:769
 msgid "No running sync to cancel"
 msgstr "אין סנכרון פעיל לביטול"
 
-#: services/jobs/platform_sync.py:549
+#: services/jobs/platform_sync.py:540
 msgid "Steam API key or Steam ID not configured"
 msgstr "מפתח ה-API של Steam או מזהה Steam לא הוגדרו"
 
-#: services/jobs/platform_sync.py:568
+#: services/jobs/platform_sync.py:559
 msgid "No Steam games found to sync"
 msgstr "לא נמצאו משחקי Steam לסנכרון"
 
-#: services/jobs/platform_sync.py:670
+#: services/jobs/platform_sync.py:651
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "מפתח API של Steam או מזהה Steam לא הוגדרו: מולאו רק פרטי החנות."
 
-#: services/jobs/platform_sync.py:770
+#: services/jobs/platform_sync.py:751
 msgid "Xbox sync is already running on another worker process."
 msgstr "סנכרון Xbox כבר פועל בתהליך עבודה אחר."
 
-#: services/jobs/platform_sync.py:934
+#: services/jobs/platform_sync.py:905
 msgid "No Xbox games found to sync"
 msgstr "לא נמצאו משחקי Xbox לסנכרון"
 
-#: services/jobs/platform_sync.py:977
+#: services/jobs/platform_sync.py:939
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -7543,8 +7543,8 @@ msgstr "עיבוד מרוכז"
 msgid "Processed"
 msgstr "עובדו"
 
-#: templates/archive_scanner.html:742 templates/controllers.html:912
-#: templates/controllers.html:1190 templates/game_detail.html:3809
+#: templates/archive_scanner.html:742 templates/controllers.html:913
+#: templates/controllers.html:1191 templates/game_detail.html:3809
 #: templates/reports.html:510 templates/settings.html:3099
 msgid "Success"
 msgstr "הצלחה"
@@ -8703,7 +8703,7 @@ msgid ""
 "controller unless manually changed."
 msgstr "הקצה בקר ברירת מחדל לכל מערכת. משחקים יירשו בקר זה אלא אם ישונה ידנית."
 
-#: templates/controllers.html:167 templates/controllers.html:337
+#: templates/controllers.html:167 templates/controllers.html:338
 msgid "Auto-Assign Defaults"
 msgstr "הקצה ברירות מחדל אוטומטית"
 
@@ -8739,7 +8739,7 @@ msgid "e.g., SNES Mouse"
 msgstr "לדוגמה, SNES Mouse"
 
 #: templates/controllers.html:211 templates/controllers.html:282
-#: templates/controllers.html:335
+#: templates/controllers.html:336
 msgid "+ Add system..."
 msgstr "+ הוסף מערכת..."
 
@@ -8843,67 +8843,71 @@ msgid "Could not load the controller library. Reload the page to try again."
 msgstr "לא ניתן לטעון את ספריית הבקרים. טען את הדף מחדש ונסה שוב."
 
 #: templates/controllers.html:334
+msgid "Error loading system controllers"
+msgstr "שגיאה בטעינת הבקרים של המערכות"
+
+#: templates/controllers.html:335
 #, python-brace-format
 msgid "{count} controllers across {manufacturers} manufacturers"
 msgstr "{count} בקרים מ-{manufacturers} יצרנים"
 
-#: templates/controllers.html:336
+#: templates/controllers.html:337
 msgid "Assigning..."
 msgstr "משייך..."
 
-#: templates/controllers.html:338
+#: templates/controllers.html:339
 #, python-brace-format
 msgid "Successfully assigned {count} default controllers to systems."
 msgstr "{count} בקרי ברירת מחדל שויכו למערכות."
 
-#: templates/controllers.html:339
+#: templates/controllers.html:340
 msgid "Failed to assign controllers"
 msgstr "שיוך הבקרים נכשל"
 
-#: templates/controllers.html:340
+#: templates/controllers.html:341
 msgid "Network error while assigning controllers"
 msgstr "שגיאת רשת בעת שיוך הבקרים"
 
-#: templates/controllers.html:548
+#: templates/controllers.html:549
 msgid "Edited"
 msgstr "נערך"
 
-#: templates/controllers.html:549
+#: templates/controllers.html:550
 msgid "Changed here, so RetroDB updates will not overwrite it."
 msgstr "שונה כאן, ולכן עדכוני RetroDB לא ידרסו אותו."
 
-#: templates/controllers.html:881 templates/controllers.html:1162
+#: templates/controllers.html:882 templates/controllers.html:1163
 msgid "Missing Input"
 msgstr "חסר קלט"
 
-#: templates/controllers.html:881 templates/controllers.html:1162
+#: templates/controllers.html:882 templates/controllers.html:1163
 msgid "Please enter a controller name"
 msgstr "נא להזין שם בקר"
 
-#: templates/controllers.html:912
+#: templates/controllers.html:913
 #, python-brace-format
 msgid "Controller \"{name}\" has been added to the library."
 msgstr "הבקר \"{name}\" נוסף לספרייה."
 
-#: templates/controllers.html:914 templates/controllers.html:918
+#: templates/controllers.html:915 templates/controllers.html:919
 msgid "Failed to add controller"
 msgstr "הוספת הבקר נכשלה"
 
-#: templates/controllers.html:961 templates/controllers.html:981
-#: templates/controllers.html:985
+#: templates/controllers.html:962 templates/controllers.html:982
+#: templates/controllers.html:986
 msgid "Failed to add default controller"
 msgstr "הוספת בקר ברירת מחדל נכשלה"
 
-#: templates/controllers.html:997 templates/controllers.html:1014
-#: templates/controllers.html:1018
+#: templates/controllers.html:998 templates/controllers.html:1015
+#: templates/controllers.html:1019
 msgid "Failed to remove default controller"
 msgstr "הסרת בקר ברירת מחדל נכשלה"
 
-#: templates/controllers.html:1074
+#: templates/controllers.html:1075
 msgid "Delete Controller"
 msgstr "מחק בקר"
 
-#: templates/controllers.html:1075
+#: templates/controllers.html:1076
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete {name}?<br><br>This will remove it from "
@@ -8912,33 +8916,33 @@ msgstr ""
 "בטוח שברצונך למחוק את {name}?<br><br>הפעולה תסיר אותו מהספרייה ומכל מערכת"
 " שמשתמשת בו כברירת מחדל."
 
-#: templates/controllers.html:1087
+#: templates/controllers.html:1088
 msgid "Deleted"
 msgstr "נמחק"
 
-#: templates/controllers.html:1087
+#: templates/controllers.html:1088
 #, python-brace-format
 msgid "Controller \"{name}\" has been removed."
 msgstr "הבקר \"{name}\" הוסר."
 
-#: templates/controllers.html:1089 templates/controllers.html:1093
+#: templates/controllers.html:1090 templates/controllers.html:1094
 msgid "Failed to delete controller"
 msgstr "מחיקת הבקר נכשלה"
 
-#: templates/controllers.html:1111
+#: templates/controllers.html:1112
 msgid "Failed to load controller"
 msgstr "טעינת הבקר נכשלה"
 
-#: templates/controllers.html:1142
+#: templates/controllers.html:1143
 msgid "Failed to load controller data"
 msgstr "טעינת נתוני הבקר נכשלה"
 
-#: templates/controllers.html:1190
+#: templates/controllers.html:1191
 #, python-brace-format
 msgid "Controller \"{name}\" has been updated."
 msgstr "הבקר \"{name}\" עודכן."
 
-#: templates/controllers.html:1192 templates/controllers.html:1196
+#: templates/controllers.html:1193 templates/controllers.html:1197
 msgid "Failed to update controller"
 msgstr "עדכון הבקר נכשל"
 
@@ -9103,7 +9107,7 @@ msgstr "המשך לשחק"
 #: templates/_modals/game_edit_modal.html:112 templates/dashboard.html:332
 #: templates/dashboard.html:380 templates/dashboard.html:446
 #: templates/dashboard.html:501 templates/game_detail.html:839
-#: templates/list_detail.html:45 templates/reports.html:1194
+#: templates/list_detail.html:45 templates/reports.html:1159
 #: templates/settings.html:1352
 msgid "Title"
 msgstr "כותרת"
@@ -9382,7 +9386,7 @@ msgstr "מחק לא-נבחרים"
 #: templates/duplicate_finder.html:301 templates/game_detail.html:134
 #: templates/game_detail.html:686 templates/local_trophy_detail.html:155
 #: templates/local_trophy_detail.html:379 templates/museum/encyclopedia.html:80
-#: templates/reports.html:291 templates/screenshot_dedup.html:340
+#: templates/reports.html:305 templates/screenshot_dedup.html:340
 #: templates/systems.html:52
 msgid "Clear"
 msgstr "נקה"
@@ -9487,7 +9491,7 @@ msgid "Passwords do not match."
 msgstr "הסיסמאות אינן תואמות."
 
 #: templates/_macros/nav_tabs.html:65 templates/game_detail.html:21
-#: templates/reports.html:282 templates/rom_tools_hub.html:280
+#: templates/reports.html:296 templates/rom_tools_hub.html:280
 msgid "ROM Reports"
 msgstr "דוחות ROM"
 
@@ -9578,7 +9582,7 @@ msgstr "מחק את המשחק ממסד הנתונים"
 #: templates/museum/_parts/hw_picture.html:17
 #: templates/museum/encyclopedia_system.html:98
 #: templates/museum/gallery_system.html:25
-#: templates/museum/gallery_system.html:84 templates/museum/hall.html:107
+#: templates/museum/gallery_system.html:84 templates/museum/hall.html:106
 #, python-format
 msgid "Enlarge %(name)s"
 msgstr "הגדל את %(name)s"
@@ -11301,9 +11305,9 @@ msgstr "מוסיף קובץ <code>noload.txt</code> כדי למנוע מ-ES-DE �
 msgid "Creates an M3U playlist file for ES-DE compatibility"
 msgstr "יוצר קובץ רשימת השמעה M3U לתאימות עם ES-DE"
 
-#: templates/multi_disc_organizer.html:141 templates/reports.html:340
+#: templates/multi_disc_organizer.html:141 templates/reports.html:344
 #: templates/reports.html:421 templates/reports.html:498
-#: templates/reports.html:1206
+#: templates/reports.html:1171
 msgid "System:"
 msgstr "מערכת:"
 
@@ -11708,69 +11712,69 @@ msgstr "קישור המשחק בוטל"
 msgid "Failed to unlink game"
 msgstr "ביטול קישור המשחק נכשל"
 
-#: templates/reports.html:283 templates/rom_tools_hub.html:283
-msgid "Analyze ROM filenames against naming standards and scraped metadata"
-msgstr "נתח שמות קובצי ROM מול תקני שמות ומטא-נתונים מגורדים"
-
-#: templates/reports.html:288
-msgid "Last scan:"
-msgstr "סריקה אחרונה:"
-
-#: templates/reports.html:290
-msgid "Clear cached results"
-msgstr "נקה תוצאות שמורות במטמון"
-
-#: templates/reports.html:294
-msgid "Scan All ROMs"
-msgstr "סרוק את כל קובצי ה-ROM"
-
-#: templates/reports.html:303
-msgid "Non-Standard Names"
-msgstr "שמות לא תקניים"
-
-#: templates/reports.html:308
-msgid "Name Mismatches"
-msgstr "אי-התאמות שם"
-
-#: templates/reports.html:318 templates/reports.html:349
+#: templates/reports.html:12
 msgid "Missing Region"
 msgstr "אזור חסר"
 
-#: templates/reports.html:322 templates/reports.html:350
+#: templates/reports.html:13
 msgid "Missing Year"
 msgstr "שנה חסרה"
 
-#: templates/reports.html:326 templates/reports.html:351
+#: templates/reports.html:14
 msgid "Missing Publisher"
 msgstr "מוציא לאור חסר"
 
-#: templates/reports.html:330 templates/reports.html:352
+#: templates/reports.html:15
 msgid "Invalid Characters"
 msgstr "תווים לא חוקיים"
 
-#: templates/reports.html:334
-msgid "Other Issues"
-msgstr "בעיות אחרות"
-
-#: templates/reports.html:346 templates/reports.html:499
-msgid "Issue Type:"
-msgstr "סוג בעיה:"
-
-#: templates/reports.html:348 templates/reports.html:499
-msgid "All Issues"
-msgstr "כל הבעיות"
-
-#: templates/reports.html:353
+#: templates/reports.html:16
 msgid "Contains Underscores"
 msgstr "מכיל קווים תחתונים"
 
-#: templates/reports.html:354
+#: templates/reports.html:17
 msgid "Wrong Brackets"
 msgstr "סוגריים שגויים"
 
-#: templates/reports.html:355
+#: templates/reports.html:18
 msgid "Moved Article"
 msgstr "תווית שהוזזה"
+
+#: templates/reports.html:297 templates/rom_tools_hub.html:283
+msgid "Analyze ROM filenames against naming standards and scraped metadata"
+msgstr "נתח שמות קובצי ROM מול תקני שמות ומטא-נתונים מגורדים"
+
+#: templates/reports.html:302
+msgid "Last scan:"
+msgstr "סריקה אחרונה:"
+
+#: templates/reports.html:304
+msgid "Clear cached results"
+msgstr "נקה תוצאות שמורות במטמון"
+
+#: templates/reports.html:308
+msgid "Scan All ROMs"
+msgstr "סרוק את כל קובצי ה-ROM"
+
+#: templates/reports.html:317
+msgid "Non-Standard Names"
+msgstr "שמות לא תקניים"
+
+#: templates/reports.html:322
+msgid "Name Mismatches"
+msgstr "אי-התאמות שם"
+
+#: templates/reports.html:338
+msgid "Other Issues"
+msgstr "בעיות אחרות"
+
+#: templates/reports.html:350 templates/reports.html:499
+msgid "Issue Type:"
+msgstr "סוג בעיה:"
+
+#: templates/reports.html:352 templates/reports.html:499
+msgid "All Issues"
+msgstr "כל הבעיות"
 
 #: templates/reports.html:359 templates/reports.html:436
 msgid "Search:"
@@ -11875,92 +11879,92 @@ msgstr "שמות הקבצים האלה לא שונו:"
 msgid "Start Rename"
 msgstr "התחל שינוי שם"
 
-#: templates/reports.html:707
+#: templates/reports.html:692
 msgid "Cleared"
 msgstr "נוקה"
 
-#: templates/reports.html:707
+#: templates/reports.html:692
 msgid "Scan results have been cleared."
 msgstr "תוצאות הסריקה נוקו."
 
-#: templates/reports.html:812
+#: templates/reports.html:797
 msgid "Some scan checks encountered errors. Check browser console for details."
 msgstr "חלק מבדיקות הסריקה נתקלו בשגיאות. פרטים נוספים בקונסולת הדפדפן."
 
-#: templates/reports.html:997
+#: templates/reports.html:974
 msgid "No naming issues match the current filter."
 msgstr "אין בעיות מתן שמות התואמות את המסנן הנוכחי."
 
-#: templates/reports.html:998
+#: templates/reports.html:975
 msgid "No naming issues found! All ROMs follow the naming standard."
 msgstr "לא נמצאו בעיות מתן שמות! כל ה-ROMs עומדים בתקן מתן השמות."
 
-#: templates/_modals/rename_modal.html:20 templates/reports.html:1162
+#: templates/_modals/rename_modal.html:20 templates/reports.html:1127
 msgid "Rename File"
 msgstr "שנה שם קובץ"
 
-#: templates/reports.html:1162
+#: templates/reports.html:1127
 #, python-brace-format
 msgid "Rename ROM file to:<br><code>{name}</code>"
 msgstr "שנה את שם קובץ ה-ROM ל:<br><code>{name}</code>"
 
-#: templates/reports.html:1173
+#: templates/reports.html:1138
 msgid "Renamed"
 msgstr "השם שונה"
 
-#: templates/reports.html:1173 templates/reports.html:1237
+#: templates/reports.html:1138 templates/reports.html:1202
 msgid "File renamed successfully."
 msgstr "שם הקובץ שונה בהצלחה."
 
-#: templates/reports.html:1193 templates/settings.html:1317
+#: templates/reports.html:1158 templates/settings.html:1317
 msgid "System Type"
 msgstr "סוג מערכת"
 
-#: templates/reports.html:1193 templates/settings.html:1318
+#: templates/reports.html:1158 templates/settings.html:1318
 msgid "System Name"
 msgstr "שם מערכת"
 
-#: templates/reports.html:1199
+#: templates/reports.html:1164
 msgid "Cannot Rename"
 msgstr "לא ניתן לשנות שם"
 
-#: templates/reports.html:1199
+#: templates/reports.html:1164
 msgid "No suggested filename available. Please re-scan to refresh the data."
 msgstr "אין שם קובץ מוצע. סרוק שוב כדי לרענן את הנתונים."
 
-#: templates/reports.html:1212
+#: templates/reports.html:1177
 msgid "Naming convention:"
 msgstr "מוסכמת מתן שמות:"
 
-#: templates/_modals/rename_modal.html:8 templates/reports.html:1216
+#: templates/_modals/rename_modal.html:8 templates/reports.html:1181
 msgid "Current filename:"
 msgstr "שם קובץ נוכחי:"
 
-#: templates/reports.html:1220
+#: templates/reports.html:1185
 msgid "Rename to:"
 msgstr "שנה שם ל:"
 
-#: templates/reports.html:1223
+#: templates/reports.html:1188
 msgid "This will rename the file on disk. Make sure you have backups."
 msgstr "פעולה זו תשנה את שם הקובץ בדיסק. ודא שיש לך גיבויים."
 
-#: templates/_modals/rename_modal.html:4 templates/reports.html:1226
+#: templates/_modals/rename_modal.html:4 templates/reports.html:1191
 msgid "Rename ROM File"
 msgstr "שנה שם קובץ ROM"
 
-#: templates/reports.html:1294 templates/reports.html:1463
+#: templates/reports.html:1315
 msgid "No Items"
 msgstr "אין פריטים"
 
-#: templates/reports.html:1294 templates/reports.html:1463
+#: templates/reports.html:1315
 msgid "No items with suggested names match your current filters."
 msgstr "אין פריטים עם שמות מוצעים התואמים למסננים הנוכחיים."
 
-#: templates/reports.html:1326
+#: templates/reports.html:1345
 msgid "Cancel Batch Rename?"
 msgstr "לבטל שינוי שמות קבוצתי?"
 
-#: templates/reports.html:1327
+#: templates/reports.html:1346
 msgid "A batch rename is in progress. Are you sure you want to cancel?"
 msgstr "שינוי שמות קבוצתי מתבצע כעת. לבטל אותו?"
 
@@ -18030,7 +18034,7 @@ msgstr "בקר בתערוכה הזו"
 msgid "Show another"
 msgstr "הצג אחרת"
 
-#: templates/museum/gallery.html:60 templates/museum/hall.html:98
+#: templates/museum/gallery.html:60 templates/museum/hall.html:97
 #, python-format
 msgid "%(n)s game in my library"
 msgid_plural "%(n)s games in my library"
@@ -18085,7 +18089,7 @@ msgstr ""
 "כל פס משתרע מההשקה הראשונה של מערכת ועד השנה שבה הופסק ייצורה. פסים "
 "צמודים נמכרו באותו זמן. בחרו פס כדי לפתוח את המערכת."
 
-#: templates/museum/hall.html:44
+#: templates/museum/hall.html:43
 #, python-format
 msgid ""
 "%(count)s system is not on the chart: the year it stopped being made is "
@@ -18096,18 +18100,18 @@ msgid_plural ""
 msgstr[0] "מערכת %(count)s לא מופיעה בתרשים: השנה שבה הופסק ייצורה עדיין לא ידועה."
 msgstr[1] "%(count)s מערכות לא מופיעות בתרשים: השנה שבה הופסק ייצורן עדיין לא ידועה."
 
-#: templates/museum/hall.html:50
+#: templates/museum/hall.html:49
 msgid "Jump to a generation"
 msgstr "קפצו לדור"
 
-#: templates/museum/hall.html:67
+#: templates/museum/hall.html:66
 #, python-format
 msgid "%(count)s system"
 msgid_plural "%(count)s systems"
 msgstr[0] "%(count)s מערכת"
 msgstr[1] "%(count)s מערכות"
 
-#: templates/museum/hall.html:101
+#: templates/museum/hall.html:100
 msgid "Content generated"
 msgstr "התוכן נוצר"
 
@@ -18352,11 +18356,11 @@ msgstr "יוצאת ב%(regions)s"
 msgid "Launches"
 msgstr "השקה"
 
-#: templates/museum/_parts/model_credit.html:9
+#: templates/museum/_parts/model_credit.html:10
 msgid "3D model made for RetroDB, shared under CC BY 4.0."
 msgstr "מודל תלת-ממדי שנוצר עבור RetroDB, משותף תחת CC BY 4.0."
 
-#: templates/museum/_parts/model_credit.html:14
+#: templates/museum/_parts/model_credit.html:15
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed "
@@ -18365,7 +18369,7 @@ msgstr ""
 "מודל תלת-ממדי „%(title)s” מאת %(author)s, משותף תחת CC BY-SA 4.0, שונה "
 "עבור RetroDB."
 
-#: templates/museum/_parts/model_credit.html:16
+#: templates/museum/_parts/model_credit.html:17
 #, python-format
 msgid ""
 "3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for "
@@ -18374,20 +18378,20 @@ msgstr ""
 "מודל תלת-ממדי „%(title)s” מאת %(author)s, משותף תחת CC BY 4.0, שונה עבור "
 "RetroDB."
 
-#: templates/museum/_parts/model_credit.html:20
+#: templates/museum/_parts/model_credit.html:21
 msgid "Model page"
 msgstr "דף המודל"
 
-#: templates/museum/_parts/model_credit.html:23
+#: templates/museum/_parts/model_credit.html:24
 msgid "Licence"
 msgstr "רישיון"
 
-#: templates/museum/_parts/model_credit.html:26
+#: templates/museum/_parts/model_credit.html:27
 #, python-format
 msgid "Logos and trademarks on this model belong to their owners: %(owners)s."
 msgstr "הלוגואים וסימני המסחר בדגם זה שייכים לבעליהם: %(owners)s."
 
-#: templates/museum/_parts/model_credit.html:28
+#: templates/museum/_parts/model_credit.html:29
 msgid "All logos and trademarks belong to the companies that own them."
 msgstr "כל הלוגואים וסימני המסחר שייכים לחברות שמחזיקות בהם."
 
