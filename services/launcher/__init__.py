@@ -5,7 +5,7 @@
 #   from services.launcher import (
 #       get_launcher,
 #       Launcher, LaunchContext, LaunchHandle, LaunchStatus,
-#       LauncherError, BinaryNotFoundError, LaunchResolutionError,
+#       LauncherError, LaunchResolutionError,
 #   )
 #
 # Pass 44 — singleton factory keyed on the launcher_backend setting.  The
@@ -22,14 +22,14 @@ from settings_manager import get_setting
 
 from services.launcher.base import (
     Launcher, LaunchContext, LaunchHandle, LaunchStatus,
-    LauncherError, BinaryNotFoundError, LaunchResolutionError,
+    LauncherError, LaunchResolutionError,
 )
 from services.launcher.local import LocalLauncher
 
 __all__ = [
     'get_launcher',
     'Launcher', 'LaunchContext', 'LaunchHandle', 'LaunchStatus',
-    'LauncherError', 'BinaryNotFoundError', 'LaunchResolutionError',
+    'LauncherError', 'LaunchResolutionError',
 ]
 
 

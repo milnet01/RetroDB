@@ -123,8 +123,10 @@ def _user_system_dir() -> str:
 
 
 def system_dir_in_use() -> str:
-    """The system folder launches use, without filling it: the player's own
-    when a BIOS folder is set (PASS-59-352), else the user's."""
+    """The system folder a launch is expected to use, without filling it:
+    the player's own when a BIOS folder is set (PASS-59-352), else the
+    user's. A launch that fails to prepare its own folder uses the user's
+    instead (_system_dir), and this does not see that."""
     from services import player_bios
     return str(profile_dir() / 'system') if player_bios.bios_folder() else _user_system_dir()
 
@@ -192,7 +194,9 @@ def _set_keys(path: Path, values: dict) -> None:
 
 
 # -----------------------------------------------------------------------------
-# The game's record (§4.5): what RetroDB wrote, and what the user set
+# The game's record (§4.5): what RetroDB wrote, and what the user set.
+# services/cheats.py keeps three keys here too: cheat_source, cheats_library
+# and fbneo_cheats. Deleting the record forgets which cheat copy to remove.
 # -----------------------------------------------------------------------------
 
 def _record(game_id: int) -> dict:

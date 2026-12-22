@@ -30,11 +30,6 @@ class LaunchResolutionError(LauncherError):
     """
 
 
-class BinaryNotFoundError(LauncherError):
-    """Raised when the resolved binary doesn't exist on PATH and has no
-    valid binary_path_override."""
-
-
 # -----------------------------------------------------------------------------
 # Dataclasses
 # -----------------------------------------------------------------------------
