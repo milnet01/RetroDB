@@ -33,7 +33,7 @@ from typing import Optional
 import requests
 
 import platform_utils
-from services import player, player_cores
+from services import folder_swap, player, player_cores
 
 logger = logging.getLogger(__name__)
 
@@ -224,19 +224,8 @@ def install() -> Path:
         (staging / 'installed.json').write_text(
             json.dumps({'version': VERSION, 'sha256': sha}), encoding='utf-8')
         dest = app_dir()
-        old = None
-        if dest.exists():
-            old = profile / f'.app-old-{os.getpid()}'
-            os.replace(dest, old)
-        try:
-            os.replace(staging, dest)
-        except OSError:
-            if old:
-                os.replace(old, dest)   # the old install back, not none
-            raise
+        folder_swap.swap_into_place(staging, dest)
         staging = None
-        if old:
-            shutil.rmtree(old, ignore_errors=True)
         logger.info("RetroArch %s installed in %s", VERSION, dest)
         return dest / PROGRAMS[h]
     except (OSError, tarfile.TarError, KeyError, requests.RequestException) as e:

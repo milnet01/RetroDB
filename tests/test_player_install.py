@@ -227,3 +227,32 @@ def test_route_needs_manage_settings(monkeypatch):
     client = _make_authed_client(mod, monkeypatch, 'player')
     assert client.post('/api/player/retroarch/install', headers=CSRF).status_code == 403
     assert calls == []
+
+
+def test_a_leftover_old_folder_does_not_block_the_next_install(linux, monkeypatch):
+    """PASS-59-609: a folder left by an earlier swap is not in the way."""
+    monkeypatch.setattr(player_install, '_unpack', _fake_unpack)
+    player_install.install()
+    left = player_install.player.profile_dir() / f'.app-old-{os.getpid()}'
+    left.mkdir()
+    (left / 'stale').write_text('x')
+    assert player_install.install() == player_install.program()
+
+
+def test_a_failed_swap_keeps_the_existing_install(linux, monkeypatch):
+    """PASS-59-609: when the new install cannot be moved into place, the
+    old one is put back."""
+    monkeypatch.setattr(player_install, '_unpack', _fake_unpack)
+    first = player_install.install()
+    real_replace = os.replace
+
+    def replace(src, dst):
+        if os.path.basename(str(src)).startswith('.app-new-'):
+            raise OSError('disk full')
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(os, 'replace', replace)
+    with pytest.raises(player_install.InstallError, match='disk full'):
+        player_install.install()
+    assert player_install.program() == first
+    assert _leftovers() == []

@@ -44,6 +44,7 @@ import requests
 from flask_babel import lazy_gettext as _
 
 import config
+from services import folder_swap
 from services.disc_serial import SERIAL_RE
 
 logger = logging.getLogger(__name__)
@@ -209,22 +210,8 @@ def download_pack(pack) -> int:
                 with zf.open(info) as src, open(dest, 'wb') as out:
                     shutil.copyfileobj(src, out, _CHUNK)
                 count += 1
-        dest = packs / pack
-        old = None
-        if dest.exists():
-            # Its own name: two downloads of one pack shared `-old-<pid>`.
-            old = Path(tempfile.mkdtemp(prefix=f'.{pack}-old-', dir=packs)) / pack
-            os.replace(dest, old)
-        try:
-            os.replace(staging, dest)
-        except OSError:
-            if old:
-                os.replace(old, dest)   # the old pack back, not none
-                shutil.rmtree(old.parent, ignore_errors=True)
-            raise
+        folder_swap.swap_into_place(staging, packs / pack)
         staging = None
-        if old:
-            shutil.rmtree(old.parent, ignore_errors=True)
         sources = pack_sources()
         sources[pack] = {'url': PACKS[pack], 'files': count,
                          'downloaded_at': time.strftime('%Y-%m-%d %H:%M')}
