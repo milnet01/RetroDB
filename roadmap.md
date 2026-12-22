@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=801 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=802 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11786,6 +11786,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** One Pillow warning is skipped because no fixed version exists yet; update Pillow and remove the skip when one does.
   Kind: security.
   Source: Pre-push gate 2026-12-22.
+
+- 📋 [PASS-59-802] **The Dashboard storage figure breaks onto two lines (bug, LOW).**
+  Seen in v3.35.4 at 1280x800: format_size puts a plain space before the
+  unit, and .stat-card .stat-value (static/css/features/stat-boxes.css) is
+  3rem wide text. Not yet reproduced on main. Check a longer value
+  (1023.9 GB) and the phone width too, and other cards that show a size.
+  **Layman:** On the Dashboard, a size such as 7.9 GB can split, with GB on its own line; it should stay on one line.
+  Kind: fix.
+  Source: Website screenshots 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
