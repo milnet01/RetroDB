@@ -2,7 +2,8 @@
 
 import pytest
 
-from services.formatters import format_size, get_manufacturer, MANUFACTURER_MAP
+from services.formatters import FOLDER_ALIASES, format_size, get_manufacturer
+from services.system_catalog import SYSTEM_SPECS
 
 
 class TestFormatSize:
@@ -66,31 +67,15 @@ class TestGetManufacturer:
         assert get_manufacturer('') == 'Other'
         assert get_manufacturer(None) == 'Other'
 
-    def test_no_duplicate_keys(self):
-        """Regression for F601 duplicate-key bugs. Reparse source to catch
-        the 'last wins' silent override that ruff flagged in earlier audits."""
-        import ast
-        # Use REPO_ROOT-anchored read_source so the test runs from any CWD —
-        # the previous `Path('services/formatters.py')` would FileNotFoundError
-        # when pytest was invoked from outside the repo root (test-audit
-        # c-002 MED hardcoded_data).
-        from tests._util import read_source
-        src = read_source('services/formatters.py')
-        tree = ast.parse(src)
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Assign) and any(
-                isinstance(t, ast.Name) and t.id == 'MANUFACTURER_MAP' for t in node.targets
-            ):
-                assert isinstance(node.value, ast.Dict)
-                keys = [k.value for k in node.value.keys if isinstance(k, ast.Constant)]
-                assert len(keys) == len(set(keys)), \
-                    f"Duplicate keys in MANUFACTURER_MAP: {[k for k in keys if keys.count(k) > 1]}"
-                return
-        raise AssertionError("MANUFACTURER_MAP assignment not found in formatters.py")
+    def test_a_folder_alias_only_points_at_the_catalog(self):
+        # The catalog is the one place makers are written (PASS-59-578): the
+        # table here may only send a folder it lacks to one it has.
+        for alias, folder in FOLDER_ALIASES.items():
+            assert alias not in SYSTEM_SPECS
+            assert folder in SYSTEM_SPECS
 
-    def test_map_has_expected_size(self):
-        """Sanity check that MANUFACTURER_MAP hasn't shrunk unexpectedly."""
-        assert len(MANUFACTURER_MAP) >= 40
+    def test_3do_maker_is_the_one_the_museum_shows(self):
+        assert get_manufacturer('3do') == SYSTEM_SPECS['3do']['manufacturer']
 
 
 @pytest.mark.parametrize('folder,maker', [
@@ -101,3 +86,10 @@ class TestGetManufacturer:
 def test_manufacturer_falls_back_to_system_specs(folder, maker):
     # ES-DE folders the short map lacked were all "Other" on Analytics (PASS-59-249).
     assert get_manufacturer(folder) == maker
+
+
+def test_arcade_folders_share_one_entry_but_not_one_dict():
+    folders = ('arcade', 'mame', 'fbneo', 'consolearcade')
+    entries = [SYSTEM_SPECS[f] for f in folders]
+    assert all(e == entries[0] for e in entries)
+    assert len({id(e) for e in SYSTEM_SPECS.values()}) == len(SYSTEM_SPECS)

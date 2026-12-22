@@ -1251,7 +1251,7 @@ deviates should be migrated when touched (see `roadmap.md`).
 | Classes | `PascalCase` | `BulkScrapeJob`, `SecretRedactor`, `HLTBLookup` |
 | Functions / methods | `snake_case` | `get_current_user()`, `apply_hybrid_metadata_to_game()` |
 | Variables | `snake_case` | `game_id`, `match_confidence` |
-| Module-level constants | `SCREAMING_SNAKE_CASE` | `ROLE_PERMISSIONS`, `MANUFACTURER_MAP`, `COMPUTER_SYSTEMS` |
+| Module-level constants | `SCREAMING_SNAKE_CASE` | `ROLE_PERMISSIONS`, `FOLDER_ALIASES`, `COMPUTER_SYSTEMS` |
 | Module-private helpers | `_leading_underscore` | `_extract_alt_titles()`, `_apply_pending_match()` |
 | Decorators | `snake_case`, verb-phrase | `@login_required`, `@admin_required`, `@handle_api_errors` |
 | Test files | `test_<subject>.py` | `test_alternate_titles.py`, `test_routes_smoke.py` |

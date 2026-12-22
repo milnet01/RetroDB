@@ -178,7 +178,55 @@ SYSTEM_NAME_MAP = {
 }
 
 
-# Technical specifications for gaming systems
+# Specs that several folders share. Each folder takes its own copy with
+# dict(), naming only what differs.
+_MEGA_DRIVE = {
+    "manufacturer": "Sega",
+    "released": "1988 (JP), 1989 (NA)",
+    "cpu": "Motorola 68000 @ 7.6 MHz + Z80 @ 3.58 MHz",
+    "ram": "64 KB + 8 KB",
+    "vram": "64 KB",
+    "resolution": "320×224 to 320×448",
+    "colors": "512 (61 on screen)",
+    "sound": "Yamaha YM2612 + SN76489",
+    "media": "Cartridge",
+    "generation": "4th Generation",
+}
+_SEGA_32X = {
+    "manufacturer": "Sega",
+    "released": "1994",
+    "cpu": "2× Hitachi SH-2 @ 23 MHz",
+    "ram": "256 KB + 256 KB VRAM",
+    "vram": "256 KB",
+    "resolution": "320×224",
+    "colors": "32,768",
+    "sound": "PWM",
+    "media": "Cartridge",
+    "generation": "4th Generation",
+}
+_ARCADE_BOARDS = {
+    "manufacturer": "Various",
+    "released": "1970s–Present",
+    "cpu": "Various",
+    "ram": "Various",
+    "resolution": "Various",
+    "colors": "Various",
+    "sound": "Various",
+    "media": "ROM Boards",
+    "generation": "Arcade",
+}
+
+# Technical specifications for gaming systems.
+# Most values are shown as written, but code also reads these, so keep their
+# shapes:
+#   released     services/museum_views.py takes every 4-digit number as a launch
+#                year, with a region in brackets right after it: "1983 (JP), 1985 (NA)"
+#   cpu          the first "<number> kHz|MHz|GHz" is the clock on the museum's bars
+#   ram          the first "<number> bytes|KB|MB|GB" is the memory on those bars
+#   manufacturer makers are split on " / " and the first one groups the system
+#                (Analytics and the museum's family lines)
+#   generation   routes/museum.py matches the exact text to order and date the
+#                museum's groups; "Handheld" or "Hybrid" in it makes a handheld
 SYSTEM_SPECS = {
     # Nintendo
     "nes": {
@@ -542,30 +590,8 @@ SYSTEM_SPECS = {
         "media": "Cartridge, Sega Card",
         "generation": "3rd Generation",
     },
-    "megadrive": {
-        "manufacturer": "Sega",
-        "released": "1988 (JP), 1989 (NA)",
-        "cpu": "Motorola 68000 @ 7.6 MHz + Z80 @ 3.58 MHz",
-        "ram": "64 KB + 8 KB",
-        "vram": "64 KB",
-        "resolution": "320×224 to 320×448",
-        "colors": "512 (61 on screen)",
-        "sound": "Yamaha YM2612 + SN76489",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
-    "genesis": {
-        "manufacturer": "Sega",
-        "released": "1989 (NA)",
-        "cpu": "Motorola 68000 @ 7.6 MHz + Z80 @ 3.58 MHz",
-        "ram": "64 KB + 8 KB",
-        "vram": "64 KB",
-        "resolution": "320×224 to 320×448",
-        "colors": "512 (61 on screen)",
-        "sound": "Yamaha YM2612 + SN76489",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
+    "megadrive": dict(_MEGA_DRIVE),
+    "genesis": dict(_MEGA_DRIVE, released="1989 (NA)"),
     "segacd": {
         "manufacturer": "Sega",
         "released": "1991 (JP), 1992 (NA)",
@@ -578,18 +604,7 @@ SYSTEM_SPECS = {
         "media": "CD-ROM",
         "generation": "4th Generation",
     },
-    "sega32x": {
-        "manufacturer": "Sega",
-        "released": "1994",
-        "cpu": "2× Hitachi SH-2 @ 23 MHz",
-        "ram": "256 KB + 256 KB VRAM",
-        "vram": "256 KB",
-        "resolution": "320×224",
-        "colors": "32,768",
-        "sound": "PWM",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
+    "sega32x": dict(_SEGA_32X),
     "saturn": {
         "manufacturer": "Sega",
         "released": "1994 (JP), 1995 (NA)",
@@ -626,42 +641,9 @@ SYSTEM_SPECS = {
         "media": "Cartridge",
         "generation": "4th Generation (Handheld)",
     },
-    "megadrivejp": {
-        "manufacturer": "Sega",
-        "released": "1988 (JP)",
-        "cpu": "Motorola 68000 @ 7.6 MHz + Z80 @ 3.58 MHz",
-        "ram": "64 KB + 8 KB",
-        "vram": "64 KB",
-        "resolution": "320×224 to 320×448",
-        "colors": "512 (61 on screen)",
-        "sound": "Yamaha YM2612 + SN76489",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
-    "sega32xjp": {
-        "manufacturer": "Sega",
-        "released": "1994 (JP)",
-        "cpu": "2× Hitachi SH-2 @ 23 MHz",
-        "ram": "256 KB + 256 KB VRAM",
-        "vram": "256 KB",
-        "resolution": "320×224",
-        "colors": "32,768",
-        "sound": "PWM",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
-    "sega32xna": {
-        "manufacturer": "Sega",
-        "released": "1994 (NA)",
-        "cpu": "2× Hitachi SH-2 @ 23 MHz",
-        "ram": "256 KB + 256 KB VRAM",
-        "vram": "256 KB",
-        "resolution": "320×224",
-        "colors": "32,768",
-        "sound": "PWM",
-        "media": "Cartridge",
-        "generation": "4th Generation",
-    },
+    "megadrivejp": dict(_MEGA_DRIVE, released="1988 (JP)"),
+    "sega32xjp": dict(_SEGA_32X, released="1994 (JP)"),
+    "sega32xna": dict(_SEGA_32X, released="1994 (NA)"),
     "saturnjp": {
         "manufacturer": "Sega",
         "released": "1994 (JP)",
@@ -1670,28 +1652,6 @@ SYSTEM_SPECS = {
         "media": "CD-ROM, Floppy, Hard Drive",
         "generation": "PC",
     },
-    "arcade": {
-        "manufacturer": "Various",
-        "released": "1970s-Present",
-        "cpu": "Various",
-        "ram": "Various",
-        "resolution": "Various",
-        "colors": "Various",
-        "sound": "Various",
-        "media": "ROM Boards",
-        "generation": "Arcade",
-    },
-    "mame": {
-        "manufacturer": "Various",
-        "released": "1970s-Present",
-        "cpu": "Various",
-        "ram": "Various",
-        "resolution": "Various",
-        "colors": "Various",
-        "sound": "Various",
-        "media": "ROM Boards",
-        "generation": "Arcade",
-    },
 
     # Microsoft
     "xbox": {
@@ -1747,18 +1707,10 @@ SYSTEM_SPECS = {
         "generation": "9th Generation",
     },
 
-    # Arcade variants
-    "fbneo": {
-        "manufacturer": "Various",
-        "released": "1970s–Present",
-        "cpu": "Various",
-        "ram": "Various",
-        "resolution": "Various",
-        "colors": "Various",
-        "sound": "Various",
-        "media": "ROM Boards",
-        "generation": "Arcade",
-    },
+    # Arcade
+    "arcade": dict(_ARCADE_BOARDS),
+    "mame": dict(_ARCADE_BOARDS),
+    "fbneo": dict(_ARCADE_BOARDS),
     "daphne": {
         "manufacturer": "Various",
         "released": "1983–1991",
@@ -1770,17 +1722,7 @@ SYSTEM_SPECS = {
         "media": "Laserdisc",
         "generation": "Arcade",
     },
-    "consolearcade": {
-        "manufacturer": "Various",
-        "released": "1970s–Present",
-        "cpu": "Various",
-        "ram": "Various",
-        "resolution": "Various",
-        "colors": "Various",
-        "sound": "Various",
-        "media": "ROM Boards",
-        "generation": "Arcade",
-    },
+    "consolearcade": dict(_ARCADE_BOARDS),
     "pcarcade": {
         "manufacturer": "Various",
         "released": "1990s–Present",
