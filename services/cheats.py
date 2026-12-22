@@ -693,17 +693,15 @@ def fbneo_view(rom_path) -> list:
     return [{'name': n, 'enabled': False, 'locked': True} for n in names]
 
 
-def _place_fbneo(game_id, rom_path: Path) -> None:
-    """Copy the set's .ini where FBNeo reads it, unless a file the user put
-    there already is. The record names the copy before it is made, so a
+def _place_fbneo(game_id, rom_path: Path, system: Path) -> None:
+    """Copy the set's .ini into `system`, the system folder this launch's
+    RetroArch reads, where FBNeo finds it, unless a file the user put there
+    already is. The record names the copy before it is made, so a
     session that never ended still has it removed by the next."""
     from services import player
     src = _fbneo_file(rom_path)
     if src is None:
         return
-    # The folder this launch's RetroArch reads: with a BIOS folder set it is
-    # the player's own, which links to the user's (PASS-59-352).
-    system = Path(player.system_dir_in_use())
     dest = system / 'fbneo' / 'cheats' / f'{rom_set_name(rom_path)}.ini'
     rec = player._record(game_id)
     if dest.exists() and rec.get('fbneo_cheats') != str(dest):
@@ -901,15 +899,15 @@ def _save_pack_sources(sources):
                                 json.dumps(sources, indent=1, sort_keys=True))
 
 
-def place_for_launch(game_id, core, rom_path: Path, profile: Path) -> None:
+def place_for_launch(game_id, core, rom_path: Path, profile: Path, system: Path) -> None:
     """Copy the game's list to <profile>/cheats/<library name>/<ROM
     basename>.cht, where RetroArch loads it, or remove a stale copy there
-    (INV-1); FBNeo's own file goes in place too. Never raises: a cheat
-    problem never stops a launch (INV-11)."""
+    (INV-1); FBNeo's own file goes into `system`, the system folder the
+    launch chose. Never raises: a cheat problem never stops a launch (INV-11)."""
     from services import player, player_cores
     try:
         if core == 'fbneo':
-            _place_fbneo(game_id, rom_path)
+            _place_fbneo(game_id, rom_path, system)
         library = player_cores.library_name(core)
         if not library:
             logger.warning("cheats: core %s has no library name; launching without cheats", core)

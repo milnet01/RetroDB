@@ -29,8 +29,8 @@
 --primary-cyan: #4cc9f0
 --primary-cyan-dark: #3a9fc2
 --primary-cyan-light: #7dd8f5
---primary-cyan-glow: rgba(76, 201, 240, 0.5)
---neon-cyan: #4cc9f0
+--primary-cyan-glow: color-mix(in srgb, var(--primary-cyan) 50%, transparent)
+--neon-cyan: var(--primary-cyan)
 ```
 
 #### Secondary Colors (Magenta - Secondary accent)
@@ -189,7 +189,7 @@ The fonts are served from `static/fonts/`, declared in `static/css/core/fonts.cs
 
 ### Glow Effects
 ```css
---shadow-glow-cyan: 0 0 20px rgba(76, 201, 240, 0.3)
+--shadow-glow-cyan: 0 0 20px color-mix(in srgb, var(--primary-cyan) 30%, transparent)
 --shadow-glow-magenta: 0 0 20px rgba(247, 37, 133, 0.3)
 ```
 

@@ -122,11 +122,34 @@ def test_the_fbneo_copy_stays_out_of_the_users_folder(tmp_path, monkeypatch):
     own = cheats.store_dir() / 'own' / 'fbneo'
     own.mkdir(parents=True)
     (own / 'sf2.ini').write_text(FBNEO_INI)
-    cheats._place_fbneo(7, Path('/roms/fbneo/sf2.zip'))
+    cheats._place_fbneo(7, Path('/roms/fbneo/sf2.zip'), profile / 'system')
     assert sorted(p.name for p in (user / 'fbneo' / 'cheats').iterdir()) == ['mine.ini']
     placed = profile / 'system' / 'fbneo' / 'cheats' / 'sf2.ini'
     assert placed.read_text() == FBNEO_INI
     assert (profile / 'system' / 'fbneo' / 'cheats' / 'mine.ini').is_file()   # still seen
+
+
+# --- L18-F04: the FBNeo copy follows the system folder the launch chose ------
+
+def test_the_fbneo_copy_goes_where_a_launch_without_its_bios_folder_reads(tmp_path, monkeypatch):
+    from services import cheats, player, player_bios, player_cores
+    monkeypatch.setattr('config.BASE_DIR', str(tmp_path / 'base'))
+    user = tmp_path / 'user_system'
+    user.mkdir()
+    monkeypatch.setattr(player, 'profile_dir', lambda: tmp_path / 'profile')
+    monkeypatch.setattr(player, '_user_system_dir', lambda: str(user))
+    monkeypatch.setattr(player_bios, 'bios_folder', lambda: tmp_path / 'bios')
+    monkeypatch.setattr(player_cores, 'fetch_info', lambda: False)
+
+    def cannot_prepare(*_a, **_k):
+        raise OSError('disk full')
+    monkeypatch.setattr(player_bios, 'prepare', cannot_prepare)
+    own = cheats.store_dir() / 'own' / 'fbneo'
+    own.mkdir(parents=True)
+    (own / 'sf2.ini').write_text(FBNEO_INI)
+    player.launch_args({'id': 7, 'system_folder': 'fbneo'}, None, str(tmp_path / 'core.so'),
+                       Path('/roms/fbneo/sf2.zip'), 'tok', core='fbneo')
+    assert (user / 'fbneo' / 'cheats' / 'sf2.ini').read_text() == FBNEO_INI
 
 
 # --- A07#11: a bad args_template is the user's error, not the server's -------

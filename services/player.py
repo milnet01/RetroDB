@@ -124,15 +124,6 @@ def _user_system_dir() -> str:
     return str(Path('~/.config/retroarch/system').expanduser())
 
 
-def system_dir_in_use() -> str:
-    """The system folder a launch is expected to use, without filling it:
-    the player's own when a BIOS folder is set (PASS-59-352), else the
-    user's. A launch that fails to prepare its own folder uses the user's
-    instead (_system_dir), and this does not see that."""
-    from services import player_bios
-    return str(profile_dir() / 'system') if player_bios.bios_folder() else _user_system_dir()
-
-
 def _system_dir(core_path: str) -> str:
     """The system (BIOS) folder a launch uses: the player's own, filled from
     the BIOS folder in Settings > Paths when one is set (PASS-59-352), else
@@ -348,7 +339,8 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
               file=e.filename or profile, error=e.strerror or e)) from e
     if core:
         from services import cheats
-        cheats.place_for_launch(game['id'], core, rom_path, profile)
+        cheats.place_for_launch(game['id'], core, rom_path, profile,
+                                Path(keys['system_directory']))
     return (['--config', str(base), '--appendconfig', '|'.join(layers),
              *extras, '-L', core_path, str(rom_path)], port)
 
