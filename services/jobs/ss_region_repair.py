@@ -192,7 +192,7 @@ class SsRegionRepairJob:
         self.replaced_count = 0
         self.changed_ids = []  # games this run changed, in order: the page fetches new ones only
         self.no_match_count = 0
-        self.failed_count = 0
+        self.failed_count = 0  # files that failed, plus games that failed whole
         self.current_game = ""
         self.start_time = None
         self.error_message = None
@@ -420,6 +420,8 @@ class SsRegionRepairJob:
                             break
                         self.current_index = i + 1
                         self.current_game = game['title']
+                    # A folder with no ScreenScraper system is not looked up:
+                    # it stays unchecked and in no count.
                     if not get_system_id(game['system_folder']):
                         continue
 

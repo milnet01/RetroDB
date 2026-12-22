@@ -48,6 +48,8 @@ def request_shutdown(timeout=5.0):
         logger.warning(f"Shutdown: could not import jobs package: {e}")
         return
 
+    # webp_migrate_job is left out on purpose: a restart marks it interrupted
+    # and running it again is safe (docs/specs/jobs.md §8).
     candidates = [
         getattr(_jobs_pkg, 'bulk_scrape_job', None),
         getattr(_jobs_pkg, 'ra_sync_job', None),
@@ -447,19 +449,16 @@ def release_singleton_fd(job_obj, attr='_singleton_fd'):
 # =============================================================================
 # RESUME-PATH HELPERS (Pass 38.8)
 # =============================================================================
-# Six job classes (RASyncJob, RARefreshJob, SteamSyncJob, XboxSyncJob,
-# PSNRefreshJob, BulkScrapeJob) share the same `resume_from_params`
-# scaffolding: pad the ID list with None placeholders for already-processed
-# items, restore counts from progress, and (for the cross-process-locked
-# four) acquire the singleton lock or log + bail.  These helpers fold the
-# repeats so future divergences land in one place.
+# What the `resume_from_params` methods share: pad the ID list with None
+# placeholders for already-processed items, restore counts from progress,
+# and acquire the singleton lock or log and bail.
 
 def pad_resume_game_ids(resume_index, remaining_ids):
     """Prepend `resume_index` None placeholders to `remaining_ids`.
 
     The worker thread iterates the padded list by index, skipping Nones,
     so its `current_index` stays consistent with the original total
-    rather than restarting from zero.  Used by every resume_from_params."""
+    rather than restarting from zero."""
     return [None] * resume_index + list(remaining_ids)
 
 
@@ -498,7 +497,7 @@ def persist_job_start(job_type, params=None):
     """Record a new job starting in the job_queue table.
 
     Args:
-        job_type: One of 'bulk_scrape', 'ra_sync', 'ra_refresh', 'psn_refresh'
+        job_type: The job's name, such as 'bulk_scrape' or 'hltb_bulk'
         params: Optional dict of job-specific parameters (stored as JSON)
 
     Returns:
@@ -616,7 +615,7 @@ def mark_interrupted_job_failed(job_id):
 
 
 def mark_jobs_interrupted():
-    """Mark all 'running' and 'queued' jobs as 'interrupted' at startup.
+    """Mark all 'running', 'queued' and 'resuming' jobs as 'interrupted' at startup.
 
     Both running and queued jobs are orphaned after a server restart — the
     in-memory state (threads, queue) is lost.  Marking them all as
@@ -835,7 +834,7 @@ def sweep_old_job_history(retention_days=None):
     """Delete completed/failed/dismissed/cancelled jobs older than the
     retention window so `job_queue` doesn't grow unbounded.
 
-    Active states (running, queued, interrupted) are never swept — only
+    Active states (running, queued, resuming, interrupted) are never swept — only
     terminal states whose record is purely historical.
 
     Args:

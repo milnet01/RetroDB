@@ -945,7 +945,7 @@ class BulkScrapeJob:
         _last_optimize_time = _last_persist_time
 
         # Long-lived connection for progress persistence: avoids opening a
-        # fresh sqlite connection (6 PRAGMAs) on every ~10-item progress tick.
+        # fresh sqlite connection (and its PRAGMAs) on every ~10-item progress tick.
         # Closed in both the success and exception branches below.
         try:
             _progress_conn = _get_conn()

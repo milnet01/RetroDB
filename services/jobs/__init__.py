@@ -104,6 +104,10 @@ __all__ = [
     'MuseumImageFetchJob',
     'PlayerCoresJob',
     'AiFillBulkJob',
+    'MameNamesJob',
+    'SsRegionRepairJob',
+    'MobyGamesCatchUpJob',
+    'RAQueue',
     # Singleton instances
     'bulk_scrape_job',
     'ra_sync_job',
