@@ -290,7 +290,7 @@ def test_start_bat_checks_python3_with_a_run_time_errorlevel():
 def test_install_launcher_quotes_exec_and_escapes_sed(tmp_path):
     import shutil
     import subprocess
-    bundle = tmp_path / 'my bundle & co'
+    bundle = tmp_path / 'my bundle & co | more'
     (bundle / 'packaging' / 'icons').mkdir(parents=True)
     shutil.copy(ROOT / 'packaging' / 'standalone' / 'install-launcher.sh', bundle)
     shutil.copy(ROOT / 'packaging' / 'RetroDB.desktop', bundle / 'packaging')

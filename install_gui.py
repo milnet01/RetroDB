@@ -608,6 +608,10 @@ class InstallerApp:
                 self.root.quit()
                 return
             self._log(f'RetroDB stopped while starting. See {log_path}', 'error')
+            # Flush, not _poll_queue: the install's polling ended at 'done', so
+            # nothing else would show the line. True is deliberate although the
+            # launch failed: the install succeeded, and it puts the Launch
+            # button back.
             self._flush_queue()
             self._on_complete(True)
 
