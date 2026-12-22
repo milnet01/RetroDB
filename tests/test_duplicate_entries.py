@@ -7,6 +7,7 @@ import sqlite3
 import pytest
 
 from services import duplicate_entries as de
+from services import version_groups
 from tests._versions_util import vdb  # noqa: F401 — fixture
 
 VIEWER = {'id': 1, 'username': 'viewer-stub', 'role': 'viewer'}
@@ -85,6 +86,56 @@ def test_an_import_kept_over_a_rom_file_takes_the_file(vdb):
     gone = vdb.game('Halo 3', rom='Halo 3 (USA, Europe).iso')
     de.merge(keep, [gone])
     assert _row(vdb, keep)['rom_path'] == '/roms/p59106/Halo 3 (USA, Europe).iso'
+
+
+def _linked(vdb, count):
+    """An import outside any group, and `count` imports linked as versions."""
+    keep = vdb.game('Ico', rom_path='steam_import/ico')
+    others = [vdb.game('Ico', rom_path=f'psn_import/ps2/ico{i}') for i in range(count)]
+    return keep, others, version_groups.link(others)
+
+
+def test_merge_takes_over_a_group_of_two(vdb):
+    keep, (gone, other), group = _linked(vdb, 2)
+    assert de.merge(keep, [gone]) == 1
+    assert (vdb.group_of(keep), vdb.group_of(other)) == (group, group)
+    assert vdb.orphan_groups() == 0
+
+
+def test_merge_takes_over_a_larger_group_from_its_preferred_version(vdb):
+    keep, (gone, b, c), group = _linked(vdb, 3)
+    vdb.conn.execute("UPDATE games SET region = 'USA' WHERE id = ?", (gone,))
+    vdb.conn.commit()
+    de.merge(keep, [gone])
+    assert [vdb.group_of(i) for i in (keep, b, c)] == [group] * 3
+
+
+def test_merge_does_not_put_a_bonus_disc_in_a_group(vdb):
+    keep, (gone, other), _ = _linked(vdb, 2)
+    vdb.conn.execute("UPDATE games SET is_bonus_disc = 1 WHERE id = ?", (keep,))
+    vdb.conn.commit()
+    assert de.merge(keep, [gone]) == 1
+    assert (vdb.group_of(keep), vdb.group_of(other)) == (None, None)
+    assert vdb.orphan_groups() == 0
+
+
+@pytest.mark.parametrize('bonus', [0, 1])
+def test_merge_of_a_whole_group_leaves_no_group_of_one(vdb, bonus):
+    keep, others, _ = _linked(vdb, 2)
+    vdb.conn.execute("UPDATE games SET is_bonus_disc = ? WHERE id = ?", (bonus, keep))
+    vdb.conn.commit()
+    assert de.merge(keep, others) == 2
+    assert vdb.group_of(keep) is None
+    assert vdb.orphan_groups() == 0
+
+
+def test_merge_from_two_groups_takes_the_first(vdb):
+    keep, (a, b), group = _linked(vdb, 2)
+    c, d = (vdb.game('Ico', rom_path=f'xbox_import/ico{i}') for i in range(2))
+    version_groups.link([c, d])
+    de.merge(keep, [a, c])
+    assert (vdb.group_of(keep), vdb.group_of(b), vdb.group_of(d)) == (group, group, None)
+    assert vdb.orphan_groups() == 0
 
 
 def test_merge_refuses_two_rom_files_and_writes_nothing(vdb):

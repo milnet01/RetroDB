@@ -311,11 +311,13 @@ unchanged: identical bytes are a duplicate whatever the grouping.
   signal.
   *Breaks when:* a signal is missing or needs another to fire.
 
-- **INV-9** — Nothing links games except the link route.
+- **INV-9** — Nothing links games except the link route. A Duplicate Entries
+  merge (`duplicate_entries.merge`) makes no new link: a kept game that is in
+  no group and is not a bonus disc takes the removed game's group.
   *Test:* `command grep -rn "SET version_group_id = ?" --include=*.py services routes scraper`
-  lists only `services/version_groups.py` → every line is
-  `services/version_groups.py` (2026-10-19). The migration's triggers only
-  clear the column.
+  lists only `services/version_groups.py` and `services/duplicate_entries.py`.
+  The migration's triggers only clear the column.
+  `tests/test_duplicate_entries.py` holds the merge's part.
   *Breaks when:* a scraper or job writes a link.
 
 - **INV-10** — The scraper fills `igdb_id` and `screenscraper_id` only when

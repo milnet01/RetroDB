@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 # Columns a merge never copies across: the row's identity, and the title the
 # editor sees (the removed title becomes an alternate title instead).
 _NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_locked',
-               'alternate_titles'}
+               'alternate_titles', 'version_group_id'}
 
 # Columns that name a game without a foreign key.
 _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
@@ -204,6 +204,15 @@ def merge(keep_id, remove_ids, copies=False):
             # PASS-59-370 — never the kept game itself, nor a game this merge removes.
             if sets.get('parent_game_id') in (keep_id, *remove):
                 sets.pop('parent_game_id')
+
+            # Read now: an earlier removal may have dissolved the group. Given
+            # before the delete, or 016's triggers dissolve a group left with
+            # one game. A bonus disc is never a member.
+            group = conn.execute("SELECT version_group_id FROM games WHERE id = ?",
+                                 (gone_id,)).fetchone()[0]
+            if group and not keep['version_group_id'] and keep['is_bonus_disc'] != 1:
+                conn.execute("UPDATE games SET version_group_id = ? WHERE id = ?",
+                             (group, keep_id))
 
             conn.execute("DELETE FROM games WHERE id = ?", (gone_id,))
             if _is_import(keep['rom_path']) and not _is_import(gone['rom_path']):
