@@ -38,7 +38,7 @@
 {% include 'museum/_parts/filters.html' %}
 
 <div id="museumTimeline">
-    {% for kind, title in [('Console', _('Home consoles')), ('Handheld', _('Handhelds')), ('Computer', _('Computers')), ('Arcade', _('Arcade')), ('Engine', _('Game engines'))] %}
+    {% for kind, title in wings %}
     {% set wing = entries|selectattr('system_type', 'equalto', kind)|sort(attribute='sort_year,name')|list %}
     {% if wing %}
     <section class="museum-wing" data-museum-group aria-labelledby="museumWing{{ loop.index }}">

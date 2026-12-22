@@ -198,20 +198,26 @@ def _get_top_games(system_id, museum_data):
     return top_games
 
 
-def _get_system_type(folder):
-    """Determine system type from generation string."""
-    from services.game_utils import COMPUTER_SYSTEMS, ENGINE_SYSTEMS, HANDHELD_SYSTEMS
-    specs = SYSTEM_SPECS.get(folder, {})
-    gen = specs.get('generation', '')
+# SYSTEM_TYPE_MAP calls these Arcade, but they are not arcade boards: the home
+# Neo Geo, a folder named only after Sega, and a pinball simulator.
+_NOT_ARCADE_BOARDS = frozenset({'neogeoaes', 'sega', 'vpinball'})
 
-    if folder in COMPUTER_SYSTEMS:
-        return 'Computer'
-    if folder in ENGINE_SYSTEMS:
-        return 'Engine'
-    if folder in HANDHELD_SYSTEMS:
-        return 'Handheld'
-    if 'arcade' in folder.lower() or folder in ('mame', 'fbneo', 'daphne'):
+
+def _map_type(folder):
+    """SYSTEM_TYPE_MAP's kind for a folder as the museum reads it, or None."""
+    from services.game_utils import SYSTEM_TYPE_MAP
+    return None if folder in _NOT_ARCADE_BOARDS else SYSTEM_TYPE_MAP.get(folder)
+
+
+def _get_system_type(folder):
+    """The museum's kind for a folder: the shared map's, else a guess from
+    the folder name and the catalogue generation."""
+    mapped = _map_type(folder)
+    if mapped in ('Computer', 'Engine', 'Handheld', 'Arcade'):
+        return mapped
+    if 'arcade' in folder.lower():
         return 'Arcade'
+    gen = SYSTEM_SPECS.get(folder, {}).get('generation', '')
     if 'Handheld' in gen or 'Hybrid' in gen:
         return 'Handheld'
     return 'Console'
@@ -238,13 +244,8 @@ def _generation_of(folder):
     gen = SYSTEM_SPECS.get(folder, {}).get('generation', '')
     if gen:
         return gen
-    from services.game_utils import COMPUTER_SYSTEMS
-    if folder in COMPUTER_SYSTEMS:
-        return 'Computers'
-    if folder in ('arcade', 'mame', 'fbneo', 'daphne', 'consolearcade', 'pcarcade',
-                  'model2', 'model3', 'naomi', 'naomi2', 'stv'):
-        return 'Arcade'
-    return 'Other'
+    buckets = {'Computer': 'Computers', 'Arcade': 'Arcade'}
+    return buckets.get(_map_type(folder), 'Other')
 
 
 def _museum_entries(db):
@@ -315,9 +316,14 @@ def museum():
         if gen_key not in GENERATION_ORDER:
             sorted_generations.append((gen_key, gen_key, '', sys_list))
 
+    # The gallery's wings, in order: one for each kind _get_system_type gives.
+    wings = [('Console', _('Home consoles')), ('Handheld', _('Handhelds')),
+             ('Computer', _('Computers')), ('Arcade', _('Arcade')), ('Engine', _('Game engines'))]
+
     view = _museum_view()
     return render_template(f'museum/{view}.html',
                            museum_view=view,
+                           wings=wings,
                            entries=entries,
                            generations=sorted_generations,
                            chart=museum_views.lifespan_chart(entries),
