@@ -947,21 +947,23 @@ class TestPass45_6DecompressionBomb:
         )
 
     def test_image_open_sites_catch_decompression_bomb(self):
-        """Every ``Image.open`` call site in services/image_utils.py must
-        catch ``DecompressionBombError`` explicitly so the security log
+        """Every ``Image.open`` call site in services/image_utils.py and
+        services/image_srcset.py must catch ``DecompressionBombError`` explicitly so the security log
         shows a distinct rejection line (mirrors the source-grep pattern
         used by Pass 40.13/45.4 for textContent default)."""
         import ast
-        path = os.path.join(_REPO_ROOT, 'services', 'image_utils.py')
-        with open(path, encoding='utf-8') as f:
-            tree = ast.parse(f.read())
+        nodes = []
+        for name in ('image_utils.py', 'image_srcset.py'):
+            path = os.path.join(_REPO_ROOT, 'services', name)
+            with open(path, encoding='utf-8') as f:
+                nodes += list(ast.walk(ast.parse(f.read())))
 
         def _is_attr(node, owner, name):
             return (isinstance(node, ast.Attribute) and node.attr == name
                     and isinstance(node.value, ast.Name) and node.value.id == owner)
 
         opens = []
-        for fn in ast.walk(tree):
+        for fn in nodes:
             if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 continue
             n_open = sum(
@@ -974,7 +976,7 @@ class TestPass45_6DecompressionBomb:
                 for n in ast.walk(fn))
             if n_open:
                 opens.append((fn.name, n_open, n_catch))
-        assert opens, "no Image.open() call sites found in services/image_utils.py"
+        assert opens, "no Image.open() call sites found in the image modules"
         # Each function that opens an image must catch the bomb at least once
         # per open site (counted in code, so comments and imports don't count).
         missing = [o for o in opens if o[2] < o[1]]

@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from flask import g
 
 from services.formatters import format_size
-from services.image_utils import boxart_srcset
+from services.image_srcset import boxart_srcset
 from services.normalization import split_names
 
 

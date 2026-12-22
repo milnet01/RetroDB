@@ -16,6 +16,7 @@ import threading
 import time
 
 from services import apply_progress
+from services.gpu_providers import GPU_PROVIDERS, choose_providers
 
 logger = logging.getLogger(__name__)
 
@@ -430,7 +431,6 @@ def _enhance_local(img_np):
 # Repair script surfaced when a GPU provider was requested but silently fell
 # back to CPU (usually a missing ROCm system library after a ROCm upgrade).
 _ROCM_REPAIR_SCRIPT = 'scripts/fix_onnxruntime_rocm_rocsolver.sh'
-_GPU_PROVIDERS = ('ROCMExecutionProvider', 'CUDAExecutionProvider')
 
 
 def _gpu_fallback_warning(requested, active):
@@ -442,8 +442,8 @@ def _gpu_fallback_warning(requested, active):
     provider-load error and drops to CPU. This turns that into a clear pointer
     at the repair script.
     """
-    requested_gpu = [p for p in requested if p in _GPU_PROVIDERS]
-    if not requested_gpu or any(p in active for p in _GPU_PROVIDERS):
+    requested_gpu = [p for p in requested if p in GPU_PROVIDERS]
+    if not requested_gpu or any(p in active for p in GPU_PROVIDERS):
         return None
     return (
         f"Real-ESRGAN: GPU provider(s) {requested_gpu} requested but none "
@@ -467,6 +467,34 @@ def _session_options(ort):
     options.intra_op_num_threads = UPSCALE_MAX_THREADS
     options.inter_op_num_threads = 1
     return options
+
+
+def _build_upscaler(ort, model_path, providers):
+    """(session, upscaler) for the model at `model_path` on `providers`."""
+    import config
+    session = ort.InferenceSession(model_path, sess_options=_session_options(ort),
+                                   providers=providers)
+    active = session.get_providers()
+
+    # Surface a silent GPU->CPU fallback with a pointer to the repair script.
+    fallback_msg = _gpu_fallback_warning(providers, active)
+    if fallback_msg:
+        logger.warning(fallback_msg)
+
+    # Auto-detect tile size from the model's expected input shape
+    # Some ONNX models have fixed input dims (e.g. 64x64)
+    input_shape = session.get_inputs()[0].shape  # e.g. [1, 3, 64, 64] or [1, 3, 'h', 'w']
+    if (len(input_shape) == 4
+            and isinstance(input_shape[2], int)
+            and isinstance(input_shape[3], int)):
+        tile_size = min(input_shape[2], input_shape[3])
+        logger.info(f"Real-ESRGAN model expects fixed {input_shape[2]}x{input_shape[3]} tiles")
+    else:
+        tile_size = getattr(config, 'REALESRGAN_TILE_SIZE', 256)
+    is_gpu = any(p in active for p in GPU_PROVIDERS)
+    upscaler = _OnnxUpscaler(session, tile_size=tile_size,
+                             tile_pad=0 if tile_size <= 64 else 10, gpu=is_gpu)
+    return session, upscaler
 
 
 def _init_upscaler(allow_gpu=True):
@@ -499,42 +527,12 @@ def _init_upscaler(allow_gpu=True):
         # Prefer GPU providers, fall back to CPU
         # CUDA = NVIDIA, ROCm = AMD (prefer ROCm EP over MIGraphX — MIGraphX
         # does slow ahead-of-time compilation on first load)
-        # Note: onnxruntime-rocm will abort() if GPU isn't accessible (e.g. user
-        # not in render group). Pre-check /dev/kfd access before requesting GPU.
-        available = set(ort.get_available_providers())
-        providers = []
-        if allow_gpu:
-            _rocm_accessible = os.access('/dev/kfd', os.R_OK | os.W_OK)
-            if 'CUDAExecutionProvider' in available:
-                providers.append('CUDAExecutionProvider')
-            if 'ROCMExecutionProvider' in available and _rocm_accessible:
-                providers.append('ROCMExecutionProvider')
-            elif 'ROCMExecutionProvider' in available:
-                logger.warning("ROCm provider available but /dev/kfd not accessible (add user to 'render' group)")
-        providers.append('CPUExecutionProvider')
-
-        session = ort.InferenceSession(model_path, sess_options=_session_options(ort),
-                                       providers=providers)
+        providers = choose_providers(ort, allow_gpu=allow_gpu)
+        session, _upscaler = _build_upscaler(ort, model_path, providers)
         active = session.get_providers()
-
-        # Surface a silent GPU->CPU fallback with a pointer to the repair script.
-        _fallback_msg = _gpu_fallback_warning(providers, active)
-        if _fallback_msg:
-            logger.warning(_fallback_msg)
-
-        # Auto-detect tile size from the model's expected input shape
-        # Some ONNX models have fixed input dims (e.g. 64x64)
         model_input = session.get_inputs()[0]
-        input_shape = model_input.shape  # e.g. [1, 3, 64, 64] or [1, 3, 'h', 'w']
-        if (len(input_shape) == 4
-                and isinstance(input_shape[2], int)
-                and isinstance(input_shape[3], int)):
-            tile_size = min(input_shape[2], input_shape[3])
-            logger.info(f"Real-ESRGAN model expects fixed {input_shape[2]}x{input_shape[3]} tiles")
-        else:
-            tile_size = getattr(config, 'REALESRGAN_TILE_SIZE', 256)
-        is_gpu = any(p in active for p in ('CUDAExecutionProvider', 'ROCMExecutionProvider'))
-        _upscaler = _OnnxUpscaler(session, tile_size=tile_size, tile_pad=0 if tile_size <= 64 else 10, gpu=is_gpu)
+        tile_size = _upscaler._tile_size
+        is_gpu = _upscaler._gpu
 
         if 'CUDAExecutionProvider' in active:
             backend = 'CUDA'
@@ -578,9 +576,7 @@ def _init_upscaler(allow_gpu=True):
                 _gpu_queue = None
                 _gpu_thread = None
                 # Rebuild session without GPU
-                session = ort.InferenceSession(model_path, sess_options=_session_options(ort),
-                                           providers=['CPUExecutionProvider'])
-                _upscaler = _OnnxUpscaler(session, tile_size=tile_size, tile_pad=0 if tile_size <= 64 else 10, gpu=False)
+                session, _upscaler = _build_upscaler(ort, model_path, ['CPUExecutionProvider'])
                 backend = 'CPU'
                 logger.info(f"Real-ESRGAN ONNX reloaded ({backend} mode, tile={tile_size}px, max_tiles={_upscaler.max_tiles})")
 
@@ -832,140 +828,14 @@ def _make_responsive_variants(path, image_type):
         logger.warning(f"Responsive variant generation failed for {path}: {e}")
 
 
-def boxart_srcset(filename, sizes=None, image_type='boxart', existing=None):
-    """Return a `srcset` string for a boxart filename, skipping missing variants.
-
-    `filename` is the bare filename stored in the DB (e.g. `12_tgdb.webp`).
-    `image_type` is the subdirectory under `static/images/` — `boxart` (default)
-    or `boxart_3d`. The original plus each existing `-sm` / `-md` sibling is
-    included so the browser can pick the smallest candidate that satisfies the
-    rendered width. Returns an empty string when the original is missing.
-
-    `existing` is an optional pre-computed set of filenames in the target
-    directory (see `boxart_dir_listing()`). Supplying it lets the caller batch
-    existence checks across many filenames — the function then skips the
-    per-file `os.path.exists` calls and the PIL `Image.open` width read, using
-    a conservative fallback (760 w) for the original's width descriptor.
-    Without it, the function falls back to the per-file path used by the
-    detail-page hero `<img>`.
-    """
+def standard_size(image_type):
+    """(target pixels, preserve_rgba) for a picture of this type: the longest
+    edge for controllers and hardware, else the height."""
     import config
-
-    if not filename:
-        return ''
-
-    boxart_dir = os.path.join(config.IMAGE_PATH, image_type)
-
-    if existing is not None:
-        if filename not in existing:
-            return ''
-        candidates = []
-        for suffix, target_w in (sizes or _RESPONSIVE_VARIANTS.get(image_type, _RESPONSIVE_VARIANTS['boxart'])):
-            variant_filename = os.path.basename(_variant_path(filename, suffix))
-            if variant_filename in existing:
-                candidates.append(f"/static/images/{image_type}/{variant_filename} {target_w}w")
-        # Skip PIL open in batch mode — 500 PIL reads per request defeats the
-        # whole point of grid-card srcset. The 760 fallback is a 7:10 boxart
-        # ratio at the standardized 1080 height; the browser only picks the
-        # original when DPR demands it.
-        candidates.append(f"/static/images/{image_type}/{filename} 760w")
-        return ', '.join(candidates) if candidates else ''
-
-    original_path = os.path.join(boxart_dir, filename)
-    if not os.path.exists(original_path):
-        return ''
-
-    candidates = []
-    for suffix, target_w in (sizes or _RESPONSIVE_VARIANTS.get(image_type, _RESPONSIVE_VARIANTS['boxart'])):
-        variant_filename = os.path.basename(_variant_path(filename, suffix))
-        if os.path.exists(os.path.join(boxart_dir, variant_filename)):
-            candidates.append(f"/static/images/{image_type}/{variant_filename} {target_w}w")
-
-    # Width descriptor for the original: use actual pixel width when cheap to
-    # read; otherwise fall back to a conservative upper bound (the
-    # standardized target height of 1080 implies ~760 w for a 7:10 ratio).
-    try:
-        from PIL import Image
-        with Image.open(original_path, formats=ALLOWED_IMAGE_FORMATS) as img:
-            orig_w = img.size[0]
-    except Image.DecompressionBombError as e:
-        logger.warning(f"boxart_srcset: decompression bomb rejected for {original_path} ({e})")
-        orig_w = 760
-    except Exception:
-        orig_w = 760
-    candidates.append(f"/static/images/{image_type}/{filename} {orig_w}w")
-
-    return ', '.join(candidates)
-
-
-# PASS-59-376: a folder's listing is kept until the folder changes, so a
-# library page does not list every box image on disk. Adding, removing or
-# renaming a file changes the folder's mtime. A listing taken within two
-# seconds of that mtime is not trusted: the filesystem clock is coarse
-# enough that a second change in the same tick keeps the same mtime. Some
-# filesystems (FAT, some network shares) never change a folder's mtime, so
-# a listing is also taken again after a minute.
-_LISTING_CACHE = {}
-_LISTING_SETTLE_NS = 2_000_000_000
-_LISTING_MAX_AGE_NS = 60_000_000_000
-
-
-def _listing_until_folder_changes(directory):
-    try:
-        mtime = os.stat(directory).st_mtime_ns
-    except OSError:
-        _LISTING_CACHE.pop(directory, None)
-        return set()
-    now = time.time_ns()
-    cached = _LISTING_CACHE.get(directory)
-    if cached and cached[0] == mtime and now - cached[2] < _LISTING_MAX_AGE_NS:
-        return cached[1]
-    try:
-        listing = frozenset(entry.name for entry in os.scandir(directory) if entry.is_file())
-    except OSError:
-        return set()
-    if now - mtime > _LISTING_SETTLE_NS:
-        _LISTING_CACHE[directory] = (mtime, listing, now)
-    return listing
-
-
-def boxart_dir_listing(image_type='boxart'):
-    """Return the set of filenames in `static/images/<image_type>/`.
-
-    Used by `build_game_card()` to batch-check boxart existence across many
-    cards per request (one `os.scandir` instead of N `os.path.exists` + N
-    `PIL.Image.open` calls). The listing is kept until the folder changes
-    (`_listing_until_folder_changes`), and cached on `flask.g` for the
-    lifetime of the request — call this once before a card-rendering loop and
-    pass the returned set to `boxart_srcset(filename, existing=...)`.
-
-    Returns an empty set if the directory is missing or unreadable, so callers
-    can pass the result through unconditionally — `'' in empty_set` is `False`
-    and `boxart_srcset` correctly returns `''` when the file is unknown.
-    """
-    import config
-
-    cache_attr = f'_boxart_listing_{image_type}'
-    try:
-        from flask import g, has_request_context
-        if has_request_context():
-            cached = getattr(g, cache_attr, None)
-            if cached is not None:
-                return cached
-    except Exception:
-        has_request_context = lambda: False  # noqa: E731
-
-    directory = os.path.join(config.IMAGE_PATH, image_type)
-    listing = _listing_until_folder_changes(directory)
-
-    try:
-        from flask import g, has_request_context
-        if has_request_context():
-            setattr(g, cache_attr, listing)
-    except Exception:
-        pass
-
-    return listing
+    if image_type in ('controllers', 'hardware'):
+        return config.IMAGE_TARGET_LONGEST_EDGE, True
+    # 3D boxart often has transparency
+    return config.IMAGE_TARGET_HEIGHT, image_type == 'boxart_3d'
 
 
 def standardize_downloaded_image(path, image_type, still_wanted=None):
@@ -994,13 +864,7 @@ def standardize_downloaded_image(path, image_type, still_wanted=None):
             box_scans.cut_out(path)
         return
 
-    if image_type in ('controllers', 'hardware'):
-        target = config.IMAGE_TARGET_LONGEST_EDGE
-        preserve_rgba = True
-    else:
-        target = config.IMAGE_TARGET_HEIGHT
-        preserve_rgba = image_type == 'boxart_3d'  # 3D boxart often has transparency
-
+    target, preserve_rgba = standard_size(image_type)
     standardize_image(path, image_type, target, preserve_rgba, still_wanted)
 
 
@@ -1026,18 +890,38 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
             recreate it as an orphan (PASS-59-163), or a newer one was written
             over it, which must win (PASS-59-373).
     """
+    resize_to_standard(path, image_type, target, preserve_rgba, still_wanted)
+
+
+def resize_to_standard(path, image_type, target, preserve_rgba=False, still_wanted=None, *,
+                       formats=ALLOWED_IMAGE_FORMATS, upright=True,
+                       save_cropped_margins=True, raise_errors=False, may_defer=True):
+    """The resize steps behind standardize_image and the bulk resize job.
+    Returns 'skipped', 'upscaled' or 'downscaled'.
+
+    Args:
+        formats: Pillow formats the file may be opened as; None for any.
+        upright: Apply the EXIF orientation before resizing.
+        save_cropped_margins: Save a controller or hardware picture that was
+            already the right size but had a transparent margin cropped off.
+        raise_errors: Raise when the file cannot be opened or saved, instead
+            of logging an open failure and ignoring a save failure.
+        may_defer: Leave a small picture alone while defer_upscale is set.
+
+    The other arguments are standardize_image's.
+    """
     import config
     from PIL import Image
 
     # A GIF is never re-saved (_save_image), so resizing one is wasted work.
     if os.path.splitext(path)[1].lower() == '.gif':
-        return
+        return 'skipped'
 
     # Already the right size: say so from the header, without decoding
     # (PASS-59-395). Controllers and hardware need the pixels for the crop.
     ratio = header_height_ratio(path, image_type, target)
     if ratio is not None and config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
-        return
+        return 'skipped'
 
     # Pass 32.9: decode inside a context manager and copy pixels off the
     # source handle before the upscale / downscale branches. A raising
@@ -1045,17 +929,21 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
     # table on bulk jobs of 10k boxart. Also sidesteps the Windows file
     # lock when _save_image() rewrites the same path.
     try:
-        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as src:
+        with Image.open(path, formats=formats) as src:
             src.load()
-            img = _upright(src)
+            img = _upright(src) if upright else src
             if img is src:
                 img = src.copy()
     except Image.DecompressionBombError as e:
         logger.warning(f"Image standardize: decompression bomb rejected for {path} ({e})")
-        return
+        if raise_errors:
+            raise
+        return 'skipped'
     except Exception as e:
         logger.warning(f"Image standardize: cannot open {path}: {e}")
-        return
+        if raise_errors:
+            raise
+        return 'skipped'
 
     try:
         # For controllers/hardware, crop excess transparent space first.
@@ -1084,26 +972,32 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
         if config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
             # Already the right size, but a cropped margin is still saved
             # (PASS-59-625).
-            if cropped_margins and (still_wanted is None or still_wanted()):
+            if (save_cropped_margins and cropped_margins
+                    and (still_wanted is None or still_wanted())):
                 _save_image(img, path, still_wanted)
-            return
+            return 'skipped'
 
-        # _upscale_image / _downscale_image always return a NEW PIL image and
-        # never close their input, so close the source copy after reassigning.
+        # _upscale_image / _downscale_image never close their input, so close
+        # the source copy after reassigning.
         if ratio < config.IMAGE_UPSCALE_THRESHOLD:
-            if defer_upscale.get():
-                return
+            if may_defer and defer_upscale.get():
+                return 'skipped'
             resized = _upscale_image(img, image_type, target, preserve_rgba)
+            action = 'upscaled'
         else:
             resized = _downscale_image(img, image_type, target)
+            action = 'downscaled'
         if resized is not img:
             img.close()
         img = resized
 
         if img is not None:
             if still_wanted is not None and not still_wanted():
-                return
-            _save_image(img, path, still_wanted)
+                return 'skipped'
+            # PASS-59-238 — a failed save is a failure, not an upscale.
+            if not _save_image(img, path, still_wanted) and raise_errors:
+                raise OSError(f"could not save {path}")
+        return action
     finally:
         try:
             if img is not None:

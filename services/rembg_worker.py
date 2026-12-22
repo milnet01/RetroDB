@@ -26,6 +26,7 @@ import logging
 import os
 
 from services import upscale_worker
+from services.gpu_providers import choose_providers
 
 logger = logging.getLogger(__name__)
 
@@ -74,20 +75,11 @@ def get():
 # -----------------------------------------------------------------------------
 
 def _providers(cpu_only):
-    """GPU providers first when onnxruntime offers one, else CPU. ROCm only
-    when /dev/kfd is readable and writable: onnxruntime-rocm aborts the
-    process otherwise (docs/specs/image-pipeline.md, Dispatch)."""
+    """The providers for the rembg session (gpu_providers.choose_providers)."""
     if cpu_only:
         return ['CPUExecutionProvider']
     import onnxruntime as ort
-    available = set(ort.get_available_providers())
-    if 'ROCMExecutionProvider' in available and not os.access('/dev/kfd', os.R_OK | os.W_OK):
-        logger.warning("ROCm provider available but /dev/kfd not accessible "
-                       "(add user to 'render' group); using CPU")
-        available.discard('ROCMExecutionProvider')
-    preferred = ['CUDAExecutionProvider', 'ROCMExecutionProvider',
-                 'CoreMLExecutionProvider', 'CPUExecutionProvider']
-    return [p for p in preferred if p in available] or None
+    return choose_providers(ort, coreml=True)
 
 
 def _model_missing():

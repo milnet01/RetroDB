@@ -8,11 +8,11 @@ import pytest
 from PIL import Image
 
 import config
-from services import image_utils
+from services import image_srcset, image_utils
+from services.image_srcset import boxart_srcset
 from services.image_utils import (
     _ensure_format_matches_extension,
     _make_responsive_variants,
-    boxart_srcset,
     finalize_downloaded_image,
 )
 
@@ -175,7 +175,7 @@ class TestBoxartSrcset:
         write_variant('g-sm.webp', 160, 224)
         write_variant('g-md.webp', 320, 448)
 
-        srcset = image_utils.boxart_srcset('g.webp')
+        srcset = image_srcset.boxart_srcset('g.webp')
         assert 'g-sm.webp 160w' in srcset
         assert 'g-md.webp 320w' in srcset
         # Original always included so a too-large viewport still has a choice.
@@ -185,7 +185,7 @@ class TestBoxartSrcset:
         monkeypatch.setattr(config, 'IMAGE_FORMAT', 'webp', raising=False)
         monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path), raising=False)
         (tmp_path / 'boxart').mkdir()
-        assert image_utils.boxart_srcset('does-not-exist.webp') == ''
+        assert image_srcset.boxart_srcset('does-not-exist.webp') == ''
 
     def test_empty_for_none_or_empty_string(self):
         assert boxart_srcset(None) == ''
@@ -198,7 +198,7 @@ class TestBoxartSrcset:
         write_variant('g.webp', 800, 1120)
         write_variant('g-md.webp', 320, 448)
 
-        srcset = image_utils.boxart_srcset('g.webp')
+        srcset = image_srcset.boxart_srcset('g.webp')
         assert 'g-sm.webp' not in srcset
         assert 'g-md.webp 320w' in srcset
 
@@ -217,7 +217,7 @@ class TestBoxartSrcset:
         monkeypatch.setattr(_PIL, 'open', lambda *a, **kw: opens.append(a) or original_open(*a, **kw))
 
         existing = {'g.webp', 'g-sm.webp'}
-        srcset = image_utils.boxart_srcset('g.webp', existing=existing)
+        srcset = image_srcset.boxart_srcset('g.webp', existing=existing)
 
         assert opens == [], "batch mode must not call PIL.Image.open"
         assert 'g-sm.webp 160w' in srcset
@@ -226,18 +226,18 @@ class TestBoxartSrcset:
 
     def test_batch_mode_empty_when_filename_absent(self):
         """Filename missing from the existence set → '' (no candidate emitted)."""
-        assert image_utils.boxart_srcset('gone.webp', existing={'a.webp', 'b.webp'}) == ''
+        assert image_srcset.boxart_srcset('gone.webp', existing={'a.webp', 'b.webp'}) == ''
 
     def test_boxart_dir_listing_scandir(self, boxart_with_files):
         boxart_dir, write_variant = boxart_with_files
         write_variant('a.webp', 800, 1120)
         write_variant('b.webp', 800, 1120)
-        listing = image_utils.boxart_dir_listing('boxart')
+        listing = image_srcset.boxart_dir_listing('boxart')
         assert 'a.webp' in listing
         assert 'b.webp' in listing
         # Subdir entries are excluded by the is_file() guard.
         (boxart_dir / 'sub').mkdir()
-        listing = image_utils.boxart_dir_listing('boxart')
+        listing = image_srcset.boxart_dir_listing('boxart')
         assert 'sub' not in listing
 
     def test_boxart_3d_image_type(self, tmp_path, monkeypatch):
@@ -248,7 +248,7 @@ class TestBoxartSrcset:
         Image.new('RGB', (800, 1120)).save(boxart_3d_dir / 'g.webp', format='WEBP')
         Image.new('RGB', (160, 224)).save(boxart_3d_dir / 'g-sm.webp', format='WEBP')
 
-        srcset = image_utils.boxart_srcset(
+        srcset = image_srcset.boxart_srcset(
             'g.webp',
             image_type='boxart_3d',
             existing={'g.webp', 'g-sm.webp'},

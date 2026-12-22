@@ -23,7 +23,7 @@ from services.game_utils import (
     generate_sort_title,
     normalize_players_value,
 )
-from services.image_utils import boxart_srcset, boxart_dir_listing
+from services.image_srcset import boxart_srcset, boxart_dir_listing
 from services.upscale_queue import upscale_later
 
 logger = logging.getLogger(__name__)

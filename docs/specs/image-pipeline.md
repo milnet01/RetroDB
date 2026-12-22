@@ -383,7 +383,7 @@ yields `12_tgdb-sm.webp` (same dir, same ext). Variants are skipped
 when the source is already narrower than the target (no upscaling the
 variant unnecessarily).
 
-**Template wiring**: `boxart_srcset(filename)` builds the `srcset=`
+**Template wiring**: `services/image_srcset.py::boxart_srcset(filename)` builds the `srcset=`
 string for the detail-page hero `<img>`. It probes each variant on disk
 and emits only those that exist, then appends the original with a
 conservative width descriptor (PIL-read width if cheap, else 760 px as
@@ -393,7 +393,7 @@ original → empty string, so templates can `{% if srcset %}` cleanly.
 Pass 18.3 wired this into the detail-page hero. **FU.2 (v3.6.18)
 extended it to the card grid.** The grid path uses a request-scoped batch
 existence cache to avoid 500-cards × per-card `stat`:
-`services/image_utils.py::boxart_dir_listing()` keeps a folder's
+`services/image_srcset.py::boxart_dir_listing()` keeps a folder's
 `os.scandir()` until the folder's mtime changes, or for at most a
 minute (PASS-59-376), and per
 request against `flask.g`, and
@@ -554,12 +554,16 @@ Pass 40.9: `persist_job_start` before the loop,
 in `finally`, every shared-counter read/write under `self._lock`,
 `acquire_job_singleton_lock` so two workers can't race the same files.
 
-For the *image* side: `_standardize_with_tracking` mirrors the
-single-shot `standardize_image` flow (decode in context manager → copy
-pixels → close source → upscale/downscale/skip → atomic save) and adds
-result tracking (`'skipped'` / `'upscaled'` / `'downscaled'`). After
-each save it regenerates the responsive variants so cards pick up the
-new primary on the next page load.
+For the *image* side: `_standardize_with_tracking` and the single-shot
+`standardize_image` both run `image_utils.resize_to_standard` (decode
+in context manager → copy pixels → close source → upscale/downscale/skip
+→ atomic save), which returns `'skipped'` / `'upscaled'` /
+`'downscaled'`. The job asks it for four things the single-shot call does
+not: it opens any format Pillow knows, ignores the EXIF orientation, does
+not save a margin crop on a picture already the right size, and raises
+when a file cannot be opened or saved. After each upscale or downscale the
+job regenerates the responsive variants so cards pick up the new primary
+on the next page load.
 
 The job's input list **excludes the `-sm` / `-md` variants** it writes
 itself (suffixes read from `_RESPONSIVE_VARIANTS`, so the two cannot

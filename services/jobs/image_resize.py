@@ -220,7 +220,7 @@ class ImageResizeJob:
                 self.persist_id = persist_id
 
             # Build file list
-            from services.image_utils import _RESPONSIVE_VARIANTS
+            from services.image_utils import _RESPONSIVE_VARIANTS, standard_size
 
             files_to_process = []
             for img_type in image_types:
@@ -231,12 +231,7 @@ class ImageResizeJob:
                 if not os.path.isdir(dir_path):
                     continue
 
-                if img_type in ('controllers', 'hardware'):
-                    target = config.IMAGE_TARGET_LONGEST_EDGE
-                    preserve_rgba = True
-                else:
-                    target = config.IMAGE_TARGET_HEIGHT
-                    preserve_rgba = img_type == 'boxart_3d'  # 3D boxart often has transparency
+                target, preserve_rgba = standard_size(img_type)
 
                 # Skip the responsive variants this job's own output creates.
                 # They live beside the primary and the listing matched on
@@ -366,77 +361,20 @@ class ImageResizeJob:
 def _standardize_with_tracking(path, image_type, target, preserve_rgba):
     """Standardize image and return action taken: 'skipped', 'upscaled', or 'downscaled'.
 
-    Similar to standardize_image but returns a status string for tracking.
+    Raises when the file cannot be opened or saved, so the job counts it as
+    failed.
     """
-    import config
-    from PIL import Image
-    from services.image_utils import _upscale_image, _downscale_image, _save_image
+    from services.image_utils import resize_to_standard
 
     if not os.path.isfile(path):
         logger.debug(f"Image resize: file no longer exists {path} (deleted by dedup?)")
         return 'skipped'
-    # A GIF is never re-saved (_save_image), so resizing one is wasted work.
-    if os.path.splitext(path)[1].lower() == '.gif':
-        return 'skipped'
 
-    # Already the right size: say so from the header, no decode (PASS-59-395).
-    # Controllers and hardware are judged after a crop that needs the pixels.
-    from services.image_utils import header_height_ratio
-    header_ratio = header_height_ratio(path, image_type, target)
-    if (header_ratio is not None
-            and config.IMAGE_UPSCALE_THRESHOLD <= header_ratio <= config.IMAGE_DOWNSCALE_THRESHOLD):
-        return 'skipped'
-
-    # Pass 32.9: decode inside a context manager and copy pixels off the
-    # source handle. The pre-existing flow leaked a file descriptor on any
-    # raising path through _upscale_image — 10 000+ leaked FDs on a bulk
-    # resize job exhausts the process's open-file limit.
-    try:
-        with Image.open(path) as src:
-            src.load()
-            img = src.copy()
-    except Exception as e:
-        logger.warning(f"Image resize: cannot open {path}: {e}")
-        raise
-
-    result_img = None
-    try:
-        # For controllers/hardware, crop excess transparent space first
-        if image_type in ('controllers', 'hardware') and img.mode == 'RGBA':
-            bbox = img.getbbox()
-            if bbox:
-                img = img.crop(bbox)
-
-        w, h = img.size
-        if image_type in ('controllers', 'hardware'):
-            current = max(w, h)
-        else:
-            current = h
-
-        ratio = current / target
-        if config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
-            return 'skipped'
-
-        if ratio < config.IMAGE_UPSCALE_THRESHOLD:
-            result_img = _upscale_image(img, image_type, target, preserve_rgba)
-            action = 'upscaled'
-        else:
-            result_img = _downscale_image(img, image_type, target)
-            action = 'downscaled'
-
-        # PASS-59-238 — a failed save is a failure, not an upscale.
-        if result_img is not None and not _save_image(result_img, path):
-            raise OSError(f"could not save {path}")
-    finally:
-        try:
-            if result_img is not None and result_img is not img:
-                result_img.close()
-        except Exception:
-            pass
-        try:
-            img.close()
-        except Exception:
-            pass
+    action = resize_to_standard(
+        path, image_type, target, preserve_rgba,
+        formats=None, upright=False, save_cropped_margins=False, raise_errors=True, may_defer=False)
+    if action == 'skipped':
+        return action
 
     # Regenerate responsive variants for boxart-family types so cards / hero
     # images pick up the new primary on the next page load.
