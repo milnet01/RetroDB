@@ -7,6 +7,7 @@ Usage:
     python build_css.py         # Build main.min.css (minified)
     python build_css.py --dev   # Just verify all files exist
     python build_css.py --no-minify  # Concatenate without minifying
+    python build_css.py --force      # Rebuild even when up to date
 """
 
 import hashlib

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 RetroDB JS Build Script
-Concatenates and conservatively minifies deferred JS files into a single bundle.
+Concatenates and conservatively minifies deferred JS files into two bundles.
 
 Usage:
     python build_js.py              # Build core.bundle.js + games.bundle.js (minified)
     python build_js.py --dev        # Just verify all files exist
     python build_js.py --no-minify  # Concatenate without minifying
+    python build_js.py --force      # Rebuild even when up to date
 
 Notes:
     - theme.js is NOT included (loaded separately for FOUC prevention)
@@ -48,38 +49,32 @@ GAMES_ORDER = [
 # exists before any concatenation runs.
 JS_ORDER = CORE_ORDER + GAMES_ORDER
 
-# Files NOT included in any bundle (loaded separately)
-EXCLUDED = [
-    'theme.js',              # FOUC prevention - loaded non-deferred
-    'all-games-controller.js',  # Page-specific
-    'achievements.js',          # Page-specific
-    'settings-page.js',         # Page-specific
-    'settings-accounts.js',     # Page-specific (Settings > Account sign-ins and avatar)
-    'settings-maintenance.js',  # Page-specific (Settings > System data maintenance)
-    'log-viewer.js',            # Page-specific
-    'rom-tools.js',             # Page-specific
-    'museum.js',                # Page-specific
-    'hardware-model.js',        # Page-specific (museum system page, PASS-59-345)
-    'versions.js',              # Page-specific (game page + Regional Versions)
-    'duplicate-entries.js',     # Page-specific (ROM Tools > Duplicate Entries)
-    'ai-fill-bulk.js',          # Page-specific (ROM Tools > Bulk AI Fill)
-    'mame-names.js',            # Page-specific (ROM Tools > MAME Names)
-    'updates.js',               # Page-specific (Settings > Updates + dashboard banner)
-    'help-search.js',           # Page-specific (Help manual search)
-    'achievement-list.js',      # Page-specific (Steam, Xbox and RA system achievement lists)
-]
-
 BUNDLES = [
     ('core.bundle.js', CORE_ORDER),
     ('games.bundle.js', GAMES_ORDER),
 ]
-OUTPUT_FILENAME = 'core.bundle.js'  # primary output for freshness checks
+OUTPUT_FILENAME = 'core.bundle.js'  # named in the "up-to-date" message
 
 
 def get_js_dir():
     """Get the JS directory path."""
     script_dir = Path(__file__).parent
     return script_dir / 'static' / 'js'
+
+
+def js_i18n_sources(js_dir):
+    """Sorted names of every hand-written JS source (generated bundles out).
+
+    Globbed, so a new file is scanned for t() calls without being listed.
+    """
+    return sorted(
+        p.name for p in js_dir.glob('*.js') if not p.name.endswith('.bundle.js')
+    )
+
+
+# Files in no bundle: theme.js (loaded non-deferred, to prevent a flash of the
+# wrong theme) and the scripts that single pages load for themselves.
+EXCLUDED = [name for name in js_i18n_sources(get_js_dir()) if name not in JS_ORDER]
 
 
 def get_manifest_path():
@@ -146,7 +141,7 @@ def is_output_fresh():
 
     Skips the rebuild when no source has changed since the last build — makes
     the mandatory "rebuild JS after edits" step a no-op when nothing touched
-    the bundled JS, instead of re-reading and re-concatenating 9 files.
+    the bundled JS, instead of re-reading and re-concatenating every source.
     """
     js_dir = get_js_dir()
 
@@ -154,11 +149,9 @@ def is_output_fresh():
     # or the bundle membership, rebuild regardless of source mtimes.
     script_mtime = Path(__file__).resolve().stat().st_mtime
 
-    # Pass 59.16 — every i18n-scanned source, not just the bundled ones.
-    # build() regenerates services/js_i18n_strings.py, so a t() added to a
-    # page-specific file (settings-page.js, museum.js, theme.js...) must
-    # invalidate the build; iterating BUNDLES alone reported "up-to-date" and
-    # main() returned before the manifest was ever rewritten.
+    # Every i18n-scanned source, not just the bundled ones: build() regenerates
+    # services/js_i18n_strings.py, so a t() added to a page script
+    # (settings-page.js, museum.js, theme.js...) must invalidate the build.
     watched = set(js_i18n_sources(js_dir))
     for _bundle_name, order in BUNDLES:
         watched.update(order)
@@ -296,20 +289,11 @@ def _hash_vendor_files(js_dir):
 # =============================================================================
 # i18n JS msgid manifest (Pass 43.3)
 # =============================================================================
-# Every source JS file (NOT the generated bundles). The manifest is the runtime
-# key set for window.I18N; catalog coverage comes separately from babel.cfg's
-# [javascript:] mapping. The CI gate (scripts/check_i18n_fresh.py) cross-checks
-# the two. See docs/specs/i18n.md §6.
-# Pass 59.15 — globbed, not enumerated. The old `CORE_ORDER + GAMES_ORDER +
-# EXCLUDED` list silently omitted every JS file added since it was written, so
-# a t() call in one was never scanned, never reached the catalog, and never
-# failed the CI gate (which calls this same collector, so it compared a blind
-# scan against a blind manifest). A glob scans a new file by default.
-def js_i18n_sources(js_dir):
-    """Sorted names of every hand-written JS source (generated bundles out)."""
-    return sorted(
-        p.name for p in js_dir.glob('*.js') if not p.name.endswith('.bundle.js')
-    )
+# The source files and the matching rules behind services/js_i18n_strings.py,
+# which holds the runtime key set for window.I18N and the _() anchors that put
+# the same msgids in the gettext catalog (see render_js_i18n_module). The CI
+# gate (scripts/check_i18n_fresh.py) scans with the same collector. See
+# docs/specs/i18n.md §6.
 
 # t('...') / t("...") literal calls — single-line, quote immediately after `t(`
 # (optional whitespace tolerated). \b before t so format()/print() never match;
