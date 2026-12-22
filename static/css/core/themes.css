@@ -5,7 +5,21 @@
    The variable names are roles, not hues: --primary-cyan, --secondary-magenta,
    --accent-purple and the --neon-* set hold each theme's own colours (green in
    Matrix, amber in Amber, blue in Ocean, and so on), never fixed cyan or magenta.
+   --neon-cyan and the cyan glows follow --primary-cyan (variables.css), so no
+   theme sets them.
    ============================================================================= */
+
+/* A theme's red or purple can be lighter than the default's, which makes these
+   tints lighter too, so the text on them is lifted to keep its contrast. Only
+   themed pages: html has no data-theme under the default theme. */
+[data-theme] .btn-danger:hover,
+[data-theme] .btn-danger-outline:hover {
+    color: color-mix(in srgb, var(--neon-red) 90%, white);
+}
+
+[data-theme] .genre-option.selected {
+    color: color-mix(in srgb, var(--neon-purple) 90%, white);
+}
 
 /* =============================================================================
    MATRIX THEME — Green/black hacker aesthetic
@@ -16,7 +30,6 @@
     --primary-cyan: #00ff41;
     --primary-cyan-dark: #00cc33;
     --primary-cyan-light: #66ff88;
-    --primary-cyan-glow: rgba(0, 255, 65, 0.5);
 
     /* Secondary Colors */
     --secondary-magenta: #008f11;
@@ -62,11 +75,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(0, 255, 65, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(0, 143, 17, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #00ff41;
     --neon-green: #00ff41;
     --neon-orange: #a0e000;
     --neon-red: #ff3333;
@@ -118,7 +129,6 @@
     --primary-cyan: #ffb000;
     --primary-cyan-dark: #cc8c00;
     --primary-cyan-light: #ffc944;
-    --primary-cyan-glow: rgba(255, 176, 0, 0.5);
 
     /* Secondary Colors */
     --secondary-magenta: #ff6600;
@@ -164,11 +174,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 176, 0, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 102, 0, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #ffb000;
     --neon-green: #ddaa00;
     --neon-orange: #ff7700;
     --neon-red: #ff4422;
@@ -219,7 +227,6 @@
     --primary-cyan: #4dabf7;
     --primary-cyan-dark: #3d8bd4;
     --primary-cyan-light: #74c0fa;
-    --primary-cyan-glow: rgba(77, 171, 247, 0.5);
 
     /* Secondary Colors */
     --secondary-magenta: #20c997;
@@ -265,11 +272,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(77, 171, 247, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(32, 201, 151, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #4dabf7;
     --neon-green: #40c057;
     --neon-orange: #fab005;
     --neon-red: #fa5252;
@@ -322,7 +327,6 @@
     --primary-cyan: #d4a843;
     --primary-cyan-dark: #b08a30;
     --primary-cyan-light: #e8c86a;
-    --primary-cyan-glow: rgba(212, 168, 67, 0.5);
 
     /* Secondary Colors */
     --secondary-magenta: #7b4db0;
@@ -368,11 +372,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(212, 168, 67, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(123, 77, 176, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #d4a843;
     --neon-green: #c0a040;
     --neon-orange: #e8a030;
     --neon-red: #d07272;
@@ -423,7 +425,6 @@
     --primary-cyan: #1a9fff;
     --primary-cyan-dark: #1480d4;
     --primary-cyan-light: #55b8ff;
-    --primary-cyan-glow: rgba(26, 159, 255, 0.5);
 
     /* Secondary Colors */
     --secondary-magenta: #ff2d7c;
@@ -469,11 +470,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(26, 159, 255, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 45, 124, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #1a9fff;
     --neon-green: #22cc88;
     --neon-orange: #ff8c30;
     --neon-red: #ff2d5e;
@@ -527,7 +526,6 @@
     --primary-cyan: #00ff00;
     --primary-cyan-dark: #00cc00;
     --primary-cyan-light: #66ff66;
-    --primary-cyan-glow: rgba(0, 255, 0, 0.5);
 
     /* Secondary Colors — vector white/grey for wireframes */
     --secondary-magenta: #cccccc;
@@ -573,11 +571,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows — bright vector glow */
-    --shadow-glow-cyan: 0 0 20px rgba(0, 255, 0, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(204, 204, 204, 0.3);
 
     /* Neon Colors for Components */
-    --neon-cyan: #00ff00;
     --neon-green: #00ff00;
     --neon-orange: #ffff00;
     --neon-red: #ff0000;
@@ -629,7 +625,6 @@
     --primary-cyan: #ffd23f;
     --primary-cyan-dark: #cca832;
     --primary-cyan-light: #ffe282;
-    --primary-cyan-glow: rgba(255, 210, 63, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff3b3b;
@@ -675,11 +670,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 210, 63, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 59, 59, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ffd23f;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -727,7 +720,6 @@
     --primary-cyan: #9bbc0f;
     --primary-cyan-dark: #7c960c;
     --primary-cyan-light: #bed363;
-    --primary-cyan-glow: rgba(155, 188, 15, 0.5);
 
     /* Secondary */
     --secondary-magenta: #7fae3a;
@@ -773,11 +765,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(155, 188, 15, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(127, 174, 58, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #9bbc0f;
     --neon-green: #b8e04a;
     --neon-orange: #e0d040;
     --neon-red: #ff6a4a;
@@ -820,7 +810,6 @@
     --primary-cyan: #ffb347;
     --primary-cyan-dark: #cc8f39;
     --primary-cyan-light: #ffce87;
-    --primary-cyan-glow: rgba(255, 179, 71, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff5e8a;
@@ -866,11 +855,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 179, 71, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 94, 138, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ffb347;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -918,7 +905,6 @@
     --primary-cyan: #7fd4ff;
     --primary-cyan-dark: #66aacc;
     --primary-cyan-light: #ace3ff;
-    --primary-cyan-glow: rgba(127, 212, 255, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ffd400;
@@ -964,11 +950,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(127, 212, 255, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 212, 0, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #7fd4ff;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1017,7 +1001,6 @@
     --primary-cyan: #ffe600;
     --primary-cyan-dark: #ccb800;
     --primary-cyan-light: #ffef59;
-    --primary-cyan-glow: rgba(255, 230, 0, 0.5);
 
     /* Secondary */
     --secondary-magenta: #4a72ff;
@@ -1063,11 +1046,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 230, 0, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(74, 114, 255, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ffe600;
     --neon-green: #3ee08a;
     --neon-orange: #ffc83d;
     --neon-red: #ff3030;
@@ -1116,7 +1097,6 @@
     --primary-cyan: #e0b14a;
     --primary-cyan-dark: #b38e3b;
     --primary-cyan-light: #ebcc89;
-    --primary-cyan-glow: rgba(224, 177, 74, 0.5);
 
     /* Secondary */
     --secondary-magenta: #e0304a;
@@ -1162,11 +1142,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(224, 177, 74, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(224, 48, 74, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #e0b14a;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1215,7 +1193,6 @@
     --primary-cyan: #ff8a1f;
     --primary-cyan-dark: #cc6e19;
     --primary-cyan-light: #ffb36d;
-    --primary-cyan-glow: rgba(255, 138, 31, 0.5);
 
     /* Secondary */
     --secondary-magenta: #2fe0c8;
@@ -1261,11 +1238,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 138, 31, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(47, 224, 200, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ff8a1f;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1314,7 +1289,6 @@
     --primary-cyan: #e8c547;
     --primary-cyan-dark: #ba9e39;
     --primary-cyan-light: #f0d987;
-    --primary-cyan-glow: rgba(232, 197, 71, 0.5);
 
     /* Secondary */
     --secondary-magenta: #4fcf6f;
@@ -1360,11 +1334,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(232, 197, 71, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(79, 207, 111, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #e8c547;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1413,7 +1385,6 @@
     --primary-cyan: #ffcc1f;
     --primary-cyan-dark: #cca319;
     --primary-cyan-light: #ffde6d;
-    --primary-cyan-glow: rgba(255, 204, 31, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff4a3a;
@@ -1459,11 +1430,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 204, 31, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 74, 58, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ffcc1f;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1512,7 +1481,6 @@
     --primary-cyan: #3f9bff;
     --primary-cyan-dark: #327ccc;
     --primary-cyan-light: #82beff;
-    --primary-cyan-glow: rgba(63, 155, 255, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ffd21f;
@@ -1558,11 +1526,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(63, 155, 255, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 210, 31, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #3f9bff;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1611,7 +1577,6 @@
     --primary-cyan: #ff6a1f;
     --primary-cyan-dark: #cc5519;
     --primary-cyan-light: #ff9e6d;
-    --primary-cyan-glow: rgba(255, 106, 31, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff3040;
@@ -1657,11 +1622,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 106, 31, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 48, 64, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ff6a1f;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1710,7 +1673,6 @@
     --primary-cyan: #00e5ff;
     --primary-cyan-dark: #00b7cc;
     --primary-cyan-light: #59eeff;
-    --primary-cyan-glow: rgba(0, 229, 255, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff3fb0;
@@ -1756,11 +1718,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(0, 229, 255, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 63, 176, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #00e5ff;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1809,7 +1769,6 @@
     --primary-cyan: #ff8a1a;
     --primary-cyan-dark: #cc6e15;
     --primary-cyan-light: #ffb36a;
-    --primary-cyan-glow: rgba(255, 138, 26, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff4a4a;
@@ -1855,11 +1814,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 138, 26, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 74, 74, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ff8a1a;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -1908,7 +1865,6 @@
     --primary-cyan: #b57bff;
     --primary-cyan-dark: #9162cc;
     --primary-cyan-light: #cfa9ff;
-    --primary-cyan-glow: rgba(181, 123, 255, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ffcc33;
@@ -1954,11 +1910,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(181, 123, 255, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 204, 51, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #b57bff;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -2007,7 +1961,6 @@
     --primary-cyan: #5dff9a;
     --primary-cyan-dark: #4acc7b;
     --primary-cyan-light: #96ffbd;
-    --primary-cyan-glow: rgba(93, 255, 154, 0.5);
 
     /* Secondary */
     --secondary-magenta: #5aa8ff;
@@ -2053,11 +2006,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(93, 255, 154, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(90, 168, 255, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #5dff9a;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -2106,7 +2057,6 @@
     --primary-cyan: #9acf4a;
     --primary-cyan-dark: #7ba63b;
     --primary-cyan-light: #bde089;
-    --primary-cyan-glow: rgba(154, 207, 74, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ffb81f;
@@ -2152,11 +2102,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(154, 207, 74, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 184, 31, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #9acf4a;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -2205,7 +2153,6 @@
     --primary-cyan: #e03434;
     --primary-cyan-dark: #b32a2a;
     --primary-cyan-light: #eb7b7b;
-    --primary-cyan-glow: rgba(224, 52, 52, 0.5);
 
     /* Secondary */
     --secondary-magenta: #b0b0b0;
@@ -2251,11 +2198,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(224, 52, 52, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(176, 176, 176, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #e03434;
     --neon-green: #7fd06a;
     --neon-orange: #ffc83d;
     --neon-red: #ff5050;
@@ -2304,7 +2249,6 @@
     --primary-cyan: #ff7a2f;
     --primary-cyan-dark: #cc6226;
     --primary-cyan-light: #ffa978;
-    --primary-cyan-glow: rgba(255, 122, 47, 0.5);
 
     /* Secondary */
     --secondary-magenta: #ff3fa8;
@@ -2350,11 +2294,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(255, 122, 47, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(255, 63, 168, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #ff7a2f;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
@@ -2403,7 +2345,6 @@
     --primary-cyan: #e8b84a;
     --primary-cyan-dark: #ba933b;
     --primary-cyan-light: #f0d189;
-    --primary-cyan-glow: rgba(232, 184, 74, 0.5);
 
     /* Secondary */
     --secondary-magenta: #5acf84;
@@ -2449,11 +2390,9 @@
     --status-connected: var(--primary-cyan);
 
     /* Glow shadows */
-    --shadow-glow-cyan: 0 0 20px rgba(232, 184, 74, 0.3);
     --shadow-glow-magenta: 0 0 20px rgba(90, 207, 132, 0.3);
 
     /* Neon colours */
-    --neon-cyan: #e8b84a;
     --neon-green: #3ddc84;
     --neon-orange: #ffc83d;
     --neon-red: #ff5c5c;
