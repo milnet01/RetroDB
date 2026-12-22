@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=799 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=800 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11753,6 +11753,15 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The Universal Cart Case, PS1 Multiway case and PS1 Maxibox should open the way the real ones do.
   Kind: fix.
   Source: Batch 64 lane D 2026-12-22.
+
+- 📋 [PASS-59-800] **A job notice that stays up covers buttons at the bottom of the screen (ux, LOW).**
+  #unifiedToastContainer took the clicks meant for Open the box in the 3D
+  zoom at 375px wide and for the Merge button on Duplicate Entries at
+  1440x900. The notice stays until closed. Leave room under the content, or
+  lift the notice clear of the controls.
+  **Layman:** The "Bulk scrape finished" notice can sit over buttons such as Open the box until you close it.
+  Kind: ux.
+  Source: Batch 64 click test 2026-12-22.
 
 ## 4.0.x — Fixes and new features for the web version
 
