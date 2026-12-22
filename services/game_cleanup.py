@@ -15,7 +15,7 @@ import logging
 import os
 
 from services.database import execute, get_db, get_db_with_context, query
-from services.game_utils import RATING_COLUMNS, reset_game_title_from_filename
+from services.game_utils import IMPORT_SOURCES, RATING_COLUMNS, reset_game_title_from_filename
 from services.media_cleanup import GAMES_MEDIA_SQL, delete_game_images
 from services.normalization import canonicalize_metadata
 from services.release_dates import source_date
@@ -26,7 +26,7 @@ logger = logging.getLogger(__name__)
 
 # Virtual rom_path prefixes for games imported from external platforms —
 # these have no on-disk ROM, so don't treat them as "missing".
-VIRTUAL_ROM_PREFIXES = ('clz_import/', 'steam_import/', 'xbox_import/', 'psn_import/')
+VIRTUAL_ROM_PREFIXES = tuple(IMPORT_SOURCES)
 
 # How many removed games the two clean-up actions list back to the page. The
 # page counts the rest from the list it receives, so this is the only copy.

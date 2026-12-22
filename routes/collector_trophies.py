@@ -21,6 +21,7 @@ from services.api_helpers import handle_api_errors, success
 from services.auth import login_required, permission_required
 from services.database import get_request_db, query
 from services.formatters import get_manufacturer
+from services.game_utils import IMPORT_SOURCES
 from services.playtime import main_story_hours
 
 logger = logging.getLogger(__name__)
@@ -427,14 +428,9 @@ def _gather_collection_stats(user_id):
         (user_id,), one=True,
     )['c']
 
-    stats['has_platform_import'] = 1 if query("""
-        SELECT 1 FROM games
-        WHERE rom_path LIKE 'steam_import/%'
-           OR rom_path LIKE 'xbox_import/%'
-           OR rom_path LIKE 'psn_import/%'
-           OR rom_path LIKE 'clz_import/%'
-        LIMIT 1
-    """, one=True) else 0
+    imported = ' OR '.join(f"rom_path LIKE '{p}%'" for p in IMPORT_SOURCES)
+    stats['has_platform_import'] = 1 if query(
+        f"SELECT 1 FROM games WHERE {imported} LIMIT 1", one=True) else 0
 
     stats['critics_pick_90_count'] = query(
         "SELECT COUNT(*) AS c FROM games WHERE critic_score >= 90",

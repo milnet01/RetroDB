@@ -21,6 +21,7 @@ import logging
 from services.achievement_linking import normalize_title_for_dedup
 from services.database import get_db, query, execute
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
+from services.game_utils import IMPORT_SOURCES
 
 logger = logging.getLogger(__name__)
 
@@ -36,10 +37,6 @@ _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales',
 # Pair tables: a row about the removed game says nothing about the kept one.
 _PAIR_TABLES = {'duplicate_rejections', 'version_link_rejections'}
 
-_SOURCES = {'clz_import/': 'clz', 'steam_import/': 'steam',
-            'xbox_import/': 'xbox', 'psn_import/': 'psn'}
-
-
 class MergeError(Exception):
     def __init__(self, reason):
         super().__init__(reason)
@@ -51,7 +48,7 @@ def _is_import(rom_path):
 
 
 def _source(rom_path):
-    for prefix, name in _SOURCES.items():
+    for prefix, name in IMPORT_SOURCES.items():
         if (rom_path or '').startswith(prefix):
             return name
     return 'file'

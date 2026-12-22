@@ -169,8 +169,26 @@ def get_system_type(system_folder):
     return detected if detected in _NAMING_TYPES else 'console'
 
 
-_REGION_WORDS = (r'USA|Europe|Japan|World|Germany|France|Spain|Italy|Australia|Brazil'
-                 r'|Korea|China|Taiwan|Asia|UK|Netherlands|Sweden|Canada')
+# The country names every region-tag pattern in the app accepts. Each pattern
+# adds its own extras, because each answers a different question: what is not a
+# publisher (below), what to cut from a title (strip_rom_tags), and what the
+# reports accept (routes/reports.py). docs/ROM_NAMING_STANDARD.md lists the
+# names to use.
+CORE_REGION_WORDS = r'USA|Europe|Japan|World|Germany|France|Spain|Italy|Australia|Brazil|Korea'
+
+# A disc number as a filename tag carries it: "Disc 1", "Disk 2 of 3".
+DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
+
+# Console folders whose games can span several discs.
+DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast',
+                       '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu')
+
+# Games imported from another service carry a made-up rom_path under one of
+# these prefixes: there is no file on disk behind it.
+IMPORT_SOURCES = {'clz_import/': 'clz', 'steam_import/': 'steam',
+                  'xbox_import/': 'xbox', 'psn_import/': 'psn'}
+
+_REGION_WORDS = CORE_REGION_WORDS + r'|China|Taiwan|Asia|UK|Netherlands|Sweden|Canada'
 
 # Tags that are NOT publisher names (used by extract_filename_hints)
 _KNOWN_NON_PUBLISHER_TAGS = re.compile(
@@ -392,6 +410,27 @@ def build_filename(title, ext, tags, game_data):
         if value:
             parts.append(f'({value})')
     return ' '.join(parts) + ext
+
+
+def suggested_filename(game, title, ext, tags, system_type):
+    """The name the naming convention gives a game, or '' when nothing of the
+    title survives the characters a filename cannot hold.
+
+    `game` is a row with region, release_date, publisher, developer, genre and
+    system_name. A game with no region is named as USA.
+    """
+    clean_title = _sanitize_filename_value(title)
+    if not clean_title:
+        return ''
+    return build_filename(clean_title, ext, tags, {
+        'region': game['region'] or 'USA',
+        'release_date': game['release_date'] or '',
+        'publisher': game['publisher'] or '',
+        'developer': game['developer'] or '',
+        'genre': game['genre'] or '',
+        'system_type': system_type,
+        'system_name': game['system_name'] or '',
+    })
 
 
 # Roman numeral to Arabic mapping for title sorting
@@ -1260,7 +1299,7 @@ def parse_dump_tags(rom_path):
         tag = tag.strip()
         if re.fullmatch(r'Rev\s*[\w.]+|v\d+(\.\d+)*[a-z]?', tag, re.IGNORECASE):
             tags['revision'] = tag
-        elif re.fullmatch(r'Dis[ck]\s*\d+(\s*of\s*\d+)?', tag, re.IGNORECASE):
+        elif re.fullmatch(DISC_TAG, tag, re.IGNORECASE):
             tags['disc'] = tag
         else:
             parts = [p.strip() for p in tag.split(',')]
@@ -1291,7 +1330,7 @@ def strip_rom_tags(name):
     derive_title_from_filename and the manual-search title (PASS-59-539).
     """
     # Remove Disc indicators like (Disc 1 of 3) - must be done before general parentheses removal
-    name = re.sub(r'\s*\((?:Disc|Disk)\s*\d+(?:\s*of\s*\d+)?\)', '', name, flags=re.IGNORECASE)
+    name = re.sub(r'\s*\(' + DISC_TAG + r'\)', '', name, flags=re.IGNORECASE)
 
     # Dump flags: [!] and a flag letter with an optional number or letters
     # after it: [b] [b1] [h1C] [a2] [o1] [p1] [t1] [f1]. A word such as [hyper]
@@ -1302,8 +1341,8 @@ def strip_rom_tags(name):
     name = re.sub(r'(?<=\))\.+$', '', name)
 
     # Region and language tags, alone or comma-joined: (USA), (USA, Europe), (En,Fr,De)
-    region = (r'(?:USA|Europe|Japan|World|UK|Germany|France|Spain|Italy|Australia'
-              r'|Brazil|Korea|China|Taiwan|Asia|U|E|J|W|En|Fr|De|Es|It|Ja)')
+    region = (r'(?:' + CORE_REGION_WORDS
+              + r'|UK|China|Taiwan|Asia|U|E|J|W|En|Fr|De|Es|It|Ja)')
     name = re.sub(r'\s*\(' + region + r'(?:,\s*' + region + r')*\)', '', name,
                   flags=re.IGNORECASE)
     

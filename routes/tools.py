@@ -26,6 +26,7 @@ import settings_manager
 from services.atomic_io import atomic_write_json
 from services.database import execute, query
 from services.disc_files import SHEETS, playlists_naming, sheet_tracks, sheets_naming, tracks_in
+from services.game_utils import DISC_SYSTEM_FOLDERS
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required, editor_required
 from services.security import safe_path
@@ -352,15 +353,11 @@ def duplicate_finder():
 @login_required
 def multi_disc_organizer():
     """Multi-Disc Organizer tool page"""
-    disc_system_folders = [
-        'psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast', 
-        '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu'
-    ]
     systems = query("""
         SELECT id, name, folder FROM systems 
         WHERE folder IN ({})
         ORDER BY name COLLATE NOCASE
-    """.format(','.join(['?' for _ in disc_system_folders])), disc_system_folders)
+    """.format(','.join('?' * len(DISC_SYSTEM_FOLDERS))), DISC_SYSTEM_FOLDERS)
     return render_template('multi_disc_organizer.html', systems=systems, rom_path=_get_rom_path())
 
 

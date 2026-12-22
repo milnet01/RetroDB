@@ -13,7 +13,7 @@ import time
 
 from services.database import query
 from services.game_status import STATUS_COLUMN, STATUS_JOIN
-from services.game_utils import RATING_SYSTEM_KEYS, RATING_SYSTEMS, strip_trademarks
+from services.game_utils import IMPORT_SOURCES, RATING_SYSTEM_KEYS, RATING_SYSTEMS, strip_trademarks
 from services.normalization import split_names
 
 logger = logging.getLogger(__name__)
@@ -397,18 +397,14 @@ def _build_games_query(params, count_only=False, ids_only=False, user_id=None,
             values.append(params['not_rating'])
 
     source = params.get('source')
-    if source == 'clz':
-        conditions.append("g.rom_path LIKE 'clz_import/%'")
-    elif source == 'steam':
-        conditions.append("g.rom_path LIKE 'steam_import/%'")
-    elif source == 'xbox':
-        conditions.append("g.rom_path LIKE 'xbox_import/%'")
-    elif source == 'psn':
-        conditions.append("g.rom_path LIKE 'psn_import/%'")
+    prefixes = {name: prefix for prefix, name in IMPORT_SOURCES.items()}
+    if source in prefixes:
+        conditions.append(f"g.rom_path LIKE '{prefixes[source]}%'")
     elif source == 'rom':
         # Explicit inner parens: the AND chain must group before the OR with
         # IS NULL, otherwise SQL precedence still works but reads ambiguously.
-        conditions.append("((g.rom_path NOT LIKE 'clz_import/%' AND g.rom_path NOT LIKE 'steam_import/%' AND g.rom_path NOT LIKE 'xbox_import/%' AND g.rom_path NOT LIKE 'psn_import/%') OR g.rom_path IS NULL)")
+        not_imported = ' AND '.join(f"g.rom_path NOT LIKE '{p}%'" for p in IMPORT_SOURCES)
+        conditions.append(f"(({not_imported}) OR g.rom_path IS NULL)")
 
     if params.get('search'):
         conditions.append("(g.title LIKE ? ESCAPE '\\' OR COALESCE(g.sort_title, '') LIKE ? ESCAPE '\\')")

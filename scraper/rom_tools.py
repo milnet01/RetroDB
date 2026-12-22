@@ -477,12 +477,6 @@ class ROMToolsConfig:
     ignore_region_tags: bool = True
     include_archives: bool = False
     
-    # Multi-disc systems (for M3U generation)
-    multi_disc_systems: List[str] = field(default_factory=lambda: [
-        "3do", "dreamcast", "gamecube", "psx", "ps2", "ps3", "psp",
-        "saturn", "segacd", "wii", "pcenginecd", "neogeocd"
-    ])
-    
     def to_dict(self) -> dict:
         return asdict(self)
     

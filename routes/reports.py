@@ -2,7 +2,6 @@
 # RETRODB - Reports Blueprint
 # =============================================================================
 # ROM Reports and naming validation routes
-# Extracted from app.py for better code organization
 # =============================================================================
 
 from flask import Blueprint, render_template, request
@@ -19,7 +18,8 @@ import config
 from services.database import query, execute
 from services.disc_files import sheets_naming, tracks_in
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
-from services.game_utils import ARCADE_SET_FOLDERS, get_system_type, build_filename, is_arcade_set
+from services.game_utils import (ARCADE_SET_FOLDERS, CORE_REGION_WORDS, DISC_SYSTEM_FOLDERS,
+                                 get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
@@ -35,10 +35,8 @@ reports_bp = Blueprint('reports', __name__)
 
 
 def _get_rom_path():
-    """v3.6.5 — resolve rom_path at call time via settings_manager.
-    config.ROM_PATH is the hardcoded `""` default and is never mutated at
-    runtime; reading it directly meant multi-disc scan / create-M3U used an
-    empty base path regardless of user settings."""
+    """The ROM root from Settings, read at call time: config.ROM_PATH is only
+    the empty default."""
     return settings_manager.get_effective_path('rom_path', config.ROM_PATH)
 
 
@@ -62,10 +60,14 @@ INVALID_CHARS = [':', '?', '*', '/', '\\', '"', '<', '>', '|']
 
 # A region tag: one region, or several split by commas, "(USA, Europe)".
 # docs/ROM_NAMING_STANDARD.md lists the regions.
-_REGION_WORDS = (r'USA|Europe|Japan|World|Germany|France|Spain|Italy|'
-                 r'Australia|Brazil|Korea|Asia|En|Eu|JP|US')
+_REGION_WORDS = CORE_REGION_WORDS + r'|Asia|En|Eu|JP|US'
 REGION_TAG_RE = re.compile(
     rf'\(((?:{_REGION_WORDS})(?:,\s*(?:{_REGION_WORDS}))*)\)', re.IGNORECASE)
+
+# A disc's own region tag, kept in the multi-disc game's name so two releases
+# stay apart. One tag only, and language codes count.
+_DISC_REGION_TAG = (r'\((?:' + CORE_REGION_WORDS
+                    + r'|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)\)')
 
 # Year pattern
 YEAR_PATTERN = r'\((?:19|20)\d{2}\)'
@@ -131,9 +133,6 @@ def api_reports_naming_check():
         title = game['title'] or ''
         system = game['system'] or 'unknown'
         rom_path = game['rom_path'] or ''
-        region = game['region'] or ''
-        release_date = game['release_date'] or ''
-        publisher = game['publisher'] or ''
         
         systems.add(system)
         
@@ -172,9 +171,6 @@ def api_reports_naming_check():
                 found_issues.append('moved-article')
         
         system_type = system_type_of(system)
-        system_name = game['system_name'] or ''
-        developer = game['developer'] or ''
-        genre = game['genre'] or ''
 
         # Load user's naming convention for this system type
         tags = naming_settings.get(system_type, ['region'])
@@ -198,27 +194,11 @@ def api_reports_naming_check():
             if not has_publisher:
                 found_issues.append('missing-publisher')
 
-        # Generate suggested name using build_filename
         if found_issues and title:
-            clean_title = title
-            for char, repl in [(':', ' -'), ('?', ''), ('*', ''), ('/', '-'), ('\\', '-'), ('"', "'"), ('<', ''), ('>', ''), ('|', '-')]:
-                clean_title = clean_title.replace(char, repl)
-            clean_title = clean_title.strip()
-
-            if clean_title:
-                ext = os.path.splitext(filename)[1]
-                game_data = {
-                    'region': region or 'USA',
-                    'release_date': release_date,
-                    'publisher': publisher,
-                    'developer': developer,
-                    'genre': genre,
-                    'system_type': system_type,
-                    'system_name': system_name,
-                }
-                suggested = build_filename(clean_title, ext, tags, game_data)
-                if suggested == filename:
-                    suggested = None  # nothing to rename
+            ext = os.path.splitext(filename)[1]
+            suggested = suggested_filename(game, title, ext, tags, system_type) or None
+            if suggested == filename:
+                suggested = None  # nothing to rename
         
         if found_issues:
             issues.append({
@@ -350,9 +330,6 @@ def api_reports_name_mismatch():
 
         region = db_region or 'USA'
         release_date = game['release_date'] or ''
-        publisher = game['publisher'] or ''
-        developer = game['developer'] or ''
-        genre = game['genre'] or ''
         system_name = game['system_name'] or ''
         system_type = system_type_of(system)
 
@@ -360,24 +337,8 @@ def api_reports_name_mismatch():
         tags = naming_settings.get(system_type, ['region'])
 
         # Build the suggested filename so the UI can show it
-        clean_title = scraped_title
-        for char, repl in [(':', ' -'), ('?', ''), ('*', ''), ('/', '-'), ('\\', '-'), ('"', "'"), ('<', ''), ('>', ''), ('|', '-')]:
-            clean_title = clean_title.replace(char, repl)
-        clean_title = clean_title.strip()
         ext = os.path.splitext(filename)[1].lower()
-
-        suggested = ''
-        if clean_title:
-            game_data = {
-                'region': region,
-                'release_date': release_date,
-                'publisher': publisher,
-                'developer': developer,
-                'genre': genre,
-                'system_type': system_type,
-                'system_name': system_name,
-            }
-            suggested = build_filename(clean_title, ext, tags, game_data)
+        suggested = suggested_filename(game, scraped_title, ext, tags, system_type)
 
         # Skip if the suggested name matches the current filename
         # (rename would be a no-op)
@@ -411,11 +372,10 @@ def api_reports_name_mismatch():
 
 def _disc_files_in(folder, extensions):
     """Top-level files in `folder` whose extension is one of `extensions`,
-    matched case-insensitively, each listed once.
+    matched case-insensitively.
 
-    The old per-extension glob of `*.bin` plus `*.BIN` listed every file
-    twice where the filesystem ignores case (Windows, macOS), so one
-    "Game (Disc 1).bin" looked like a two-disc set.
+    Each is listed once even where the filesystem ignores case, or one
+    "Game (Disc 1).bin" would look like a two-disc set.
     """
     wanted = {e.lower() for e in extensions}
     with os.scandir(folder) as entries:
@@ -424,45 +384,135 @@ def _disc_files_in(folder, extensions):
                 and os.path.splitext(e.name)[1].lower() in wanted]
 
 
+_DISC_FILE_EXTENSIONS = ('.bin', '.iso', '.cue', '.img', '.mdf', '.chd', '.cso',
+                         '.pbp', '.rvz', '.wbfs', '.gcz')
+
+# How a file name numbers its disc; the first pattern that matches wins.
+_DISC_NUMBER_PATTERNS = (
+    r'\(Disc\s*(\d+)\s*(?:of\s*(\d+))?\)',  # (Disc 1 of 3) or (Disc 1)
+    r'\(CD\s*(\d+)\)',  # (CD 1)
+    r'\(Disk\s*(\d+)\)',  # (Disk 1)
+    r'Disc\s*(\d+)',  # Disc 1
+    r'CD\s*(\d+)',  # CD 1
+    r'd(\d+)(?!\d)',  # d1, d2 (but not d10 matched as d1)
+)
+
+
+def _disc_number_match(name):
+    """The match of the first disc-number pattern found in `name`, or None."""
+    for pattern in _DISC_NUMBER_PATTERNS:
+        match = re.search(pattern, name, re.IGNORECASE)
+        if match:
+            return match
+    return None
+
+
+def _folders_without_playlist(system, system_path):
+    """Game folders under a console folder that hold two or more disc files,
+    at least one numbered as a disc, and have no .m3u beside them."""
+    found = []
+    subfolders = [d for d in os.listdir(system_path)
+                  if os.path.isdir(os.path.join(system_path, d))
+                  and not d.startswith('.')]
+
+    for subfolder in subfolders:
+        files = _disc_files_in(os.path.join(system_path, subfolder), _DISC_FILE_EXTENSIONS)
+        has_m3u = os.path.exists(os.path.join(system_path, f"{subfolder}.m3u"))
+        has_disc_indicator = any(_disc_number_match(os.path.basename(f)) for f in files)
+
+        if len(files) >= 2 and has_disc_indicator and not has_m3u:
+            found.append({
+                'system': system,
+                'name': subfolder,
+                'disc_count': len(files),
+                'files': sorted([os.path.basename(f) for f in files]),
+                'path': system_path,
+                'in_folder': True,
+                'needs_m3u': True
+            })
+            logger.info(f"Multi-disc scan: Found folder '{subfolder}' with {len(files)} discs but no M3U")
+    return found
+
+
+def _loose_disc_name(name, disc_match):
+    """The game name of a loose disc file: what comes before the disc number,
+    with the file's region tag."""
+    base_name = name[:disc_match.start()].strip()
+
+    # The number leads the name: keep the rest of the name instead.
+    if not base_name:
+        base_name = re.sub(r'\s*\(Disc\s*\d+(?:\s*of\s*\d+)?\)\s*', ' ', name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s*\(CD\s*\d+\)\s*', ' ', base_name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s*\(Disk\s*\d+\)\s*', ' ', base_name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s*Disc\s*\d+\s*', ' ', base_name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s*CD\s*\d+\s*', ' ', base_name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s*d\d+\s*', ' ', base_name, flags=re.IGNORECASE)
+        base_name = re.sub(r'\s+', ' ', base_name).strip()
+
+    region_match = re.search(_DISC_REGION_TAG, name, re.IGNORECASE)
+    if region_match:
+        region = region_match.group(0)  # e.g., "(USA)"
+        if region.lower() not in base_name.lower():
+            base_name = f"{base_name} {region}"
+    return base_name
+
+
+def _loose_disc_games(system, system_path):
+    """Multi-disc games whose files still lie loose in a console folder."""
+    disc_files = _disc_files_in(system_path, _DISC_FILE_EXTENSIONS)
+    logger.info(f"Multi-disc scan: Found {len(disc_files)} top-level disc files in {system}")
+
+    game_groups = {}
+    for filepath in disc_files:
+        filename = os.path.basename(filepath)
+        name_without_ext = os.path.splitext(filename)[0]
+        disc_match = _disc_number_match(name_without_ext)
+        if disc_match:
+            base_name = _loose_disc_name(name_without_ext, disc_match)
+            game_groups.setdefault(base_name, []).append(filename)
+            logger.info(f"Multi-disc scan: Matched '{filename}' -> base name '{base_name}'")
+
+    found = []
+    for name, files in game_groups.items():
+        if len(files) < 2:
+            continue
+        # A playlist or folder of that name means it is organised already.
+        has_m3u = os.path.exists(os.path.join(system_path, f"{name}.m3u"))
+        has_folder = os.path.isdir(os.path.join(system_path, name))
+
+        if not has_m3u and not has_folder:
+            found.append({
+                'system': system,
+                'name': name,
+                'disc_count': len(files),
+                'files': sorted(files),
+                'path': system_path
+            })
+            logger.info(f"Multi-disc scan: Found loose game '{name}' with {len(files)} discs")
+        else:
+            logger.info(f"Multi-disc scan: Skipping '{name}' - already organized (M3U: {has_m3u}, Folder: {has_folder})")
+    return found
+
+
 @reports_bp.route('/api/reports/multidisc-scan', methods=['POST'])
 @login_required
 @handle_api_errors
 def api_reports_multidisc_scan():
-    """Scan for loose multi-disc files that need to be organized"""
+    """Scan for multi-disc games that still need a folder or a playlist"""
     data = request.get_json() or {}
     system_filter = data.get('system', '')
-    
-    # Disc-based systems (expanded list)
-    disc_systems = [
-        'psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast', 
-        '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu'
-    ]
-    
+
+    disc_systems = DISC_SYSTEM_FOLDERS
+
     if system_filter:
-        # Look up the system folder name from the database.
-        # Pass 25.2 — previously fell back to `disc_systems = [system_filter]`
-        # on lookup miss, so a `system='../../etc'` value flowed into the
-        # subsequent `os.path.join(config.ROM_PATH, system)` + glob() calls
-        # and enumerated outside ROM_PATH. Reject unknown values outright.
+        # A system not in the table is refused: the folder name is joined onto
+        # the ROM root below, so a value like '../../etc' must not get through.
         system_info = query("SELECT folder FROM systems WHERE id = ? OR folder = ?",
                           (system_filter, system_filter), one=True)
         if not system_info:
             return error(_('Unknown system'), 400)
         disc_systems = [system_info['folder']]
-    
-    # Disc file extensions (expanded)
-    disc_extensions = ['.bin', '.iso', '.cue', '.img', '.mdf', '.chd', '.cso', '.pbp', '.rvz', '.wbfs', '.gcz']
-    
-    # Pattern to match disc numbers
-    disc_patterns = [
-        r'\(Disc\s*(\d+)\s*(?:of\s*(\d+))?\)',  # (Disc 1 of 3) or (Disc 1)
-        r'\(CD\s*(\d+)\)',  # (CD 1)
-        r'\(Disk\s*(\d+)\)',  # (Disk 1)
-        r'Disc\s*(\d+)',  # Disc 1
-        r'CD\s*(\d+)',  # CD 1
-        r'd(\d+)(?!\d)',  # d1, d2 (but not d10 matched as d1)
-    ]
-    
+
     multi_disc_games = []
     scanned_systems = []
 
@@ -474,120 +524,13 @@ def api_reports_multidisc_scan():
         system_path = os.path.join(rom_path, system)
         if not os.path.exists(system_path):
             continue
-        
+
         scanned_systems.append(system)
-        
-        # Find all disc files in this system folder (top level only - not in subdirectories)
-        disc_files = _disc_files_in(system_path, disc_extensions)
-        
-        logger.info(f"Multi-disc scan: Found {len(disc_files)} top-level disc files in {system}")
-        
-        # Also scan subdirectories for multi-disc games that might need M3U files
-        subfolders = [d for d in os.listdir(system_path) 
-                     if os.path.isdir(os.path.join(system_path, d)) 
-                     and not d.startswith('.')]
-        
-        for subfolder in subfolders:
-            subfolder_path = os.path.join(system_path, subfolder)
-            m3u_exists = os.path.exists(os.path.join(system_path, f"{subfolder}.m3u"))
-            
-            # Count disc files in this subfolder
-            subfolder_disc_files = _disc_files_in(subfolder_path, disc_extensions)
-            
-            # Check if any files look like multi-disc
-            has_disc_indicator = False
-            for filepath in subfolder_disc_files:
-                filename = os.path.basename(filepath)
-                for pattern in disc_patterns:
-                    if re.search(pattern, filename, re.IGNORECASE):
-                        has_disc_indicator = True
-                        break
-                if has_disc_indicator:
-                    break
-            
-            # If folder has multiple disc files without M3U, report it
-            if len(subfolder_disc_files) >= 2 and has_disc_indicator and not m3u_exists:
-                multi_disc_games.append({
-                    'system': system,
-                    'name': subfolder,
-                    'disc_count': len(subfolder_disc_files),
-                    'files': sorted([os.path.basename(f) for f in subfolder_disc_files]),
-                    'path': system_path,
-                    'in_folder': True,
-                    'needs_m3u': True
-                })
-                logger.info(f"Multi-disc scan: Found folder '{subfolder}' with {len(subfolder_disc_files)} discs but no M3U")
-        
-        # Group by base game name
-        game_groups = {}
-        
-        for filepath in disc_files:
-            filename = os.path.basename(filepath)
-            name_without_ext = os.path.splitext(filename)[0]
-            
-            # Check if this is a disc file
-            disc_match = None
-            for pattern in disc_patterns:
-                match = re.search(pattern, name_without_ext, re.IGNORECASE)
-                if match:
-                    disc_match = match
-                    break
-            
-            if disc_match:
-                # Extract base game name (everything BEFORE the disc indicator)
-                # Find the start position of the disc indicator match
-                disc_start = disc_match.start()
-                base_name = name_without_ext[:disc_start].strip()
-                
-                # If base_name is empty (disc indicator at start), use the whole name without disc
-                if not base_name:
-                    base_name = re.sub(r'\s*\(Disc\s*\d+(?:\s*of\s*\d+)?\)\s*', ' ', name_without_ext, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s*\(CD\s*\d+\)\s*', ' ', base_name, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s*\(Disk\s*\d+\)\s*', ' ', base_name, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s*Disc\s*\d+\s*', ' ', base_name, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s*CD\s*\d+\s*', ' ', base_name, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s*d\d+\s*', ' ', base_name, flags=re.IGNORECASE)
-                    base_name = re.sub(r'\s+', ' ', base_name).strip()
-                
-                # Look for region tag in the full filename (usually at the end)
-                region_pattern = r'\((USA|Europe|Japan|World|Germany|France|Spain|Italy|Australia|Brazil|Korea|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)\)'
-                region_match = re.search(region_pattern, name_without_ext, re.IGNORECASE)
-                if region_match:
-                    region = region_match.group(0)  # e.g., "(USA)"
-                    # Only append if not already in base_name
-                    if region.lower() not in base_name.lower():
-                        base_name = f"{base_name} {region}"
-                
-                key = (system, base_name)
-                if key not in game_groups:
-                    game_groups[key] = []
-                game_groups[key].append(filename)
-                logger.info(f"Multi-disc scan: Matched '{filename}' -> base name '{base_name}'")
-        
-        # Add games with multiple discs that are NOT already organized
-        for (sys, name), files in game_groups.items():
-            if len(files) >= 2:
-                # Check if there's already an M3U or folder for this game
-                m3u_path = os.path.join(system_path, f"{name}.m3u")
-                folder_path = os.path.join(system_path, name)
-                
-                has_m3u = os.path.exists(m3u_path)
-                has_folder = os.path.isdir(folder_path)
-                
-                if not has_m3u and not has_folder:
-                    multi_disc_games.append({
-                        'system': sys,
-                        'name': name,
-                        'disc_count': len(files),
-                        'files': sorted(files),
-                        'path': system_path
-                    })
-                    logger.info(f"Multi-disc scan: Found loose game '{name}' with {len(files)} discs")
-                else:
-                    logger.info(f"Multi-disc scan: Skipping '{name}' - already organized (M3U: {has_m3u}, Folder: {has_folder})")
-    
+        multi_disc_games += _folders_without_playlist(system, system_path)
+        multi_disc_games += _loose_disc_games(system, system_path)
+
     logger.info(f"Multi-disc scan complete: {len(multi_disc_games)} loose games found, scanned systems: {scanned_systems}")
-    
+
     return success(
         games=multi_disc_games,
         scanned_systems=scanned_systems,
@@ -596,7 +539,6 @@ def api_reports_multidisc_scan():
             'total_loose_games': len(multi_disc_games),
         },
     )
-    
 
 
 # =============================================================================
@@ -735,7 +677,7 @@ def api_reports_rename_rom():
     if not old_path:
         return error(_('No ROM path set'), 404)
 
-    # PASS-59-286 — the Reports page sends the name its scan saw. A file
+    # The Reports page sends the name its scan saw. A file
     # renamed since then must not get that scan's old suggestion.
     old_name = data.get('old_name')
     if old_name is not None and old_name != os.path.basename(old_path):
@@ -766,7 +708,7 @@ def api_reports_rename_rom():
     dir_path = os.path.dirname(old_path)
     new_path = os.path.join(dir_path, new_name)
 
-    # Pass 59.48: a stored rom_path outside the ROM root must not make this a
+    # A stored rom_path outside the ROM root must not make this a
     # rename-anywhere primitive.
     if safe_path(dir_path, _get_rom_path()) is None:
         return error(_('Destination is outside the configured ROM root'), 400)
@@ -850,24 +792,7 @@ def api_reports_rename_to_scraped():
     if not title:
         return error(_('No scraped title available'), 400)
 
-    system = game['system'] or ''
-    region = game['region'] or 'USA'
-    release_date = game['release_date'] or ''
-    publisher = game['publisher'] or ''
-    developer = game['developer'] or ''
-    genre = game['genre'] or ''
-    system_name_val = game['system_name'] or ''
-    system_type = get_system_type(system)
-
-    # Clean title for filename
-    clean_title = title
-    for char, repl in [(':', ' -'), ('?', ''), ('*', ''), ('/', '-'), ('\\', '-'), ('"', "'"), ('<', ''), ('>', ''), ('|', '-')]:
-        clean_title = clean_title.replace(char, repl)
-    clean_title = clean_title.strip()
-
-    if not clean_title:
-        return error(_('Title is empty after sanitization'), 400)
-
+    system_type = get_system_type(game['system'] or '')
     ext = os.path.splitext(old_path)[1].lower()
     is_m3u = ext == '.m3u'
 
@@ -875,18 +800,9 @@ def api_reports_rename_to_scraped():
     naming_settings = settings_manager.get_setting('naming_convention', {})
     tags = naming_settings.get(system_type, ['region'])
 
-    game_data = {
-        'region': region,
-        'release_date': release_date,
-        'publisher': publisher,
-        'developer': developer,
-        'genre': genre,
-        'system_type': system_type,
-        'system_name': system_name_val,
-    }
-    new_base_name = build_filename(clean_title, '', tags, game_data)
-
-    new_name = new_base_name + ext
+    new_name = suggested_filename(game, title, ext, tags, system_type)
+    if not new_name:
+        return error(_('Title is empty after sanitization'), 400)
 
     if not safe_filename(new_name):
         return error(_('Generated filename contains invalid characters'), 400)
@@ -912,7 +828,7 @@ def api_reports_rename_to_scraped():
     dir_path = os.path.dirname(old_path)
     new_path = os.path.join(dir_path, new_name)
 
-    # Pass 59.48: a stored rom_path outside the ROM root must not make this a
+    # A stored rom_path outside the ROM root must not make this a
     # rename-anywhere primitive.
     if safe_path(dir_path, _get_rom_path()) is None:
         return error(_('Destination is outside the configured ROM root'), 400)

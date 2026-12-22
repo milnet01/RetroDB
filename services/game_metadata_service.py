@@ -18,6 +18,7 @@ from datetime import datetime
 from services import apply_progress, rpcs3_compat
 from services.game_utils import (
     map_rating,
+    IMPORT_SOURCES,
     RATING_COLUMNS,
     RATING_SYSTEM_KEYS,
     generate_sort_title,
@@ -193,15 +194,8 @@ def import_source_for_rom_path(rom_path):
     Returns 'clz', 'steam', 'xbox', 'psn', or None.
     """
     rp = rom_path or ''
-    if rp.startswith('clz_import/'):
-        return 'clz'
-    if rp.startswith('steam_import/'):
-        return 'steam'
-    if rp.startswith('xbox_import/'):
-        return 'xbox'
-    if rp.startswith('psn_import/'):
-        return 'psn'
-    return None
+    return next((source for prefix, source in IMPORT_SOURCES.items()
+                 if rp.startswith(prefix)), None)
 
 
 # Columns pulled into a game-card dict. The row must have been selected with
