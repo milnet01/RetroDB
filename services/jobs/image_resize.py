@@ -324,6 +324,8 @@ class ImageResizeJob:
                         elif result == 'downscaled':
                             self.downscaled_count += 1
                             self.processed_count += 1
+                        elif result == 'cropped':
+                            self.processed_count += 1
                         else:
                             self.skipped_count += 1
                 except Exception as e:
@@ -359,7 +361,7 @@ class ImageResizeJob:
 
 
 def _standardize_with_tracking(path, image_type, target, preserve_rgba):
-    """Standardize image and return action taken: 'skipped', 'upscaled', or 'downscaled'.
+    """Standardize image and return resize_to_standard's word for what it did.
 
     Raises when the file cannot be opened or saved, so the job counts it as
     failed.
@@ -370,9 +372,7 @@ def _standardize_with_tracking(path, image_type, target, preserve_rgba):
         logger.debug(f"Image resize: file no longer exists {path} (deleted by dedup?)")
         return 'skipped'
 
-    action = resize_to_standard(
-        path, image_type, target, preserve_rgba,
-        formats=None, upright=False, save_cropped_margins=False, raise_errors=True, may_defer=False)
+    action = resize_to_standard(path, image_type, target, preserve_rgba, raise_errors=True)
     if action == 'skipped':
         return action
 

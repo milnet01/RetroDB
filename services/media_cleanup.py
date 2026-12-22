@@ -1,8 +1,9 @@
 # =============================================================================
 # RETRODB - Media cleanup
 # =============================================================================
-# Per-game media deletion + orphan detection for the media directories:
-# boxart, boxart_3d, boxart_back, screenshots, fanart, game_logo, video, manual.
+# Per-game media deletion + orphan detection for every folder in
+# _media_layout(). The orphan sweep also covers the box_faces and box_scans
+# folders (find_orphaned_media).
 # =============================================================================
 
 import logging
@@ -388,10 +389,11 @@ def clean_orphaned_files(files, scan_started_override=None):
          may already have removed it).
       2. It's still NOT a symlink — defence in depth against admin
          tinkering between scan and clean.
-      3. Its mtime is unchanged from scan time. A scraper that wrote
-         to ``42_boxart.webp`` between scan and clean bumps the mtime;
-         the file may now be referenced by a row that was inserted
-         after the scan started.
+      3. It was not modified after the scan STARTED. Comparing with the
+         mtime the scan recorded is not enough: a file written during the
+         scan, before its own stat, records equal values, and the row that
+         names it may be newer than the scan's list of games. That weaker
+         check runs only for a caller that gives no scan start.
     A skipped file is logged at info so admins can see the cleaner
     deferred work rather than silently doing nothing.
 
@@ -444,20 +446,9 @@ def clean_orphaned_files(files, scan_started_override=None):
                     )
                     skipped += 1
                     continue
-            # docs/specs/image-pipeline.md §10 item 3 states the rule as
-            # `stat.st_mtime <= scan_started_at`, i.e. skip anything touched
-            # at or after the scan began. This previously compared the CURRENT
-            # mtime against the SCAN-RECORDED mtime, which misses the exact
-            # window Pass 45.7 exists to close: a file written during the scan
-            # -- after scan_started_at but before its own os.stat -- records
-            # equal values, so the guard read False and the file was deleted.
-            # The games snapshot is taken in the route before the scan, so a
-            # game inserted mid-scan is absent from game_ids and its
-            # just-written boxart is classified orphaned. Same hole let an
-            # in-flight `.save_*` tempfile from _atomic_save be unlinked. The
-            # strong form ran only under scan_started_override, and that value
-            # comes from the CLIENT echoing the preview timestamp, so any
-            # direct API call dropped to this weak branch.
+            # Not modified after the scan started: docs/specs/image-pipeline.md
+            # §10 item 3. This also spares a `.save_*` temp file that
+            # image_utils._atomic_save has written to since then.
             elif scan_started_at is not None:
                 if stat.st_mtime > scan_started_at:
                     logger.info(

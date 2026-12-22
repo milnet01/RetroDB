@@ -17,9 +17,10 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from services.box3d import FACE_HEIGHT
-from services.box3d.cases import CASE_TYPES, CaseType, TrayPrint, case_for
+from services.box3d.cases import (
+    CASE_TYPES, NTSC_J, NTSC_U, PAL, CaseType, TrayPrint, case_for,
+)
 from services.box3d.image_ops import _fold_band_means, _nudge, is_full_cover, split_full_cover
-from services.box3d.cases import NTSC_J, NTSC_U, PAL
 from services.box3d.spine import _get_font, generate_spine
 
 _log = logging.getLogger(__name__)
@@ -88,7 +89,9 @@ def card_case(image: Image.Image, platform: str, current: CaseType) -> CaseType:
 def fold_reach(image: Image.Image) -> int:
     """How far, in px, an offset may move a fold of the back scan `image`:
     the widest end strip any jewel card has, so a fold can cross a whole
-    strip whichever case is shown (SLIP-0111)."""
+    strip whichever case is shown (SLIP-0111).
+
+    RetroDB: nothing calls it here; kept so the file matches Slipcase's."""
     return max(40, math.ceil(image.width * _WIDEST_STRIP_SHARE))
 
 

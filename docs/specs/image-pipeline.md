@@ -281,7 +281,7 @@ the upscale helper is not loaded beside this one (PASS-59-394). It logs to
 
 **Singleton lifecycle**: `_get_local_upscaler()` is lazy, double-checked
 under `_upscaler_lock`. A GPU inference failure trips a one-way circuit
-breaker (`_gpu_failed = True`), tears down the GPU thread, and rebuilds
+breaker (`_cpu_only = True`), tears down the GPU thread, and rebuilds
 the session as CPU-only — every subsequent upscale stays on CPU for the
 process lifetime. This is intentional: a wedged ROCm session can fail
 in obscure ways and CPU is the known-good baseline.
@@ -341,12 +341,11 @@ Tests: `tests/test_upscale_queue.py`.
 
 ## 6. Lanczos downscaling
 
-`_downscale_image()` is the do-the-resize-now helper. Used for:
+`_resize_to_target()` is the do-the-resize-now helper. Used for:
 
 - Downscale path of `standardize_image` (image is above 120% of target).
 - Final exact-size resize after ESRGAN (ESRGAN always upscales 4×;
   Lanczos brings the result to the exact target height).
-- Generating `-sm` / `-md` variants for boxart (§7).
 - Fallback when ESRGAN is unavailable or above the tile budget.
 
 Aspect ratio is preserved: for height-based types (boxart, screenshots,
@@ -358,7 +357,7 @@ Quality settings (`_save_image`):
 
 | ext       | Pillow format | params                                |
 |-----------|---------------|---------------------------------------|
-| `.webp`   | `WEBP`        | `quality=85`, `lossless=False`        |
+| `.webp`   | `WEBP`        | `quality=85` (lossy)                  |
 | `.jpg/.jpeg` | `JPEG`     | `quality=90`; RGBA flattened to RGB   |
 | `.png`    | `PNG`         | default                               |
 | `.gif`    | (no-op)       | passthrough — see §3                  |
@@ -558,11 +557,10 @@ For the *image* side: `_standardize_with_tracking` and the single-shot
 `standardize_image` both run `image_utils.resize_to_standard` (decode
 in context manager → copy pixels → close source → upscale/downscale/skip
 → atomic save), which returns `'skipped'` / `'upscaled'` /
-`'downscaled'`. The job asks it for things the single-shot call does not:
-it opens any format Pillow knows, does not turn a picture by its EXIF
-orientation (the size check before that does read it), does not save a
-margin crop on a picture already the right size, raises when a file
-cannot be opened or saved, and never defers an upscale. After each upscale or downscale the
+`'downscaled'` / `'cropped'` (a controller or hardware picture whose only
+change was losing its transparent margin). The one difference is that the job has it raise when a
+file cannot be opened or saved, so the job counts that file as failed
+(PASS-59-798). After each upscale or downscale the
 job regenerates the responsive variants so cards pick up the new primary
 on the next page load.
 

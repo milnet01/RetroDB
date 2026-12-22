@@ -345,7 +345,7 @@ def child_main(argv):
     """Serve upscales until stdin closes or IDLE_SECONDS pass without one."""
     from services import image_utils
     if CPU_FLAG in argv:
-        image_utils._gpu_failed = True
+        image_utils._cpu_only = True
 
     def _upscale(arr):
         try:

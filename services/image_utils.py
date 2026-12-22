@@ -20,10 +20,12 @@ from services.gpu_providers import GPU_PROVIDERS, choose_providers
 
 logger = logging.getLogger(__name__)
 
-# PASS-59-130 — set by services/upscale_queue.upscale_later() around a scrape:
-# standardize_image then leaves a small image as downloaded, and the queue's
-# background worker upscales it once the game is saved. A ContextVar, so only
-# the scrape's own thread (and pools started with copy_context) defers.
+# PASS-59-130 — while set, standardize_image leaves a small image as it came.
+# services/upscale_queue.py sets it around a scrape (upscale_later) and an
+# Edit-form upload (defer_for), and its background worker upscales the image
+# once the game is saved. A wishlist scrape sets it too, and nothing upscales
+# those pictures later. A ContextVar, so only the setter's own thread (and
+# pools started with copy_context) defers.
 defer_upscale = contextvars.ContextVar('defer_upscale', default=False)
 
 # PASS-59-394 — set around saving a museum photo whose background was just
@@ -39,11 +41,9 @@ plain_upscale = contextvars.ContextVar('plain_upscale', default=False)
 # the worker. Pillow has a built-in cap (`Image.MAX_IMAGE_PIXELS`,
 # default ~89 megapixels): above it Pillow emits a
 # `DecompressionBombWarning`, and above twice it raises
-# `DecompressionBombError`. We set a lower cap once at module import so every
-# `Image.open` call site below inherits it. Pass 41.14.A applied this
-# only to `compute_dhash` in `image_dedup`; here we cover the rest of
-# the image stack (`_validate_image_bytes`, `_atomic_save`,
-# `standardize_image`, `finalize_downloaded_image`, `_OnnxUpscaler`).
+# `DecompressionBombError`. We set a lower cap once at module import. It is
+# Pillow's own global, so it covers every `Image.open` in the process, not
+# only the ones in this file.
 try:
     from PIL import Image as _PIL_Image
     import config as _config
@@ -61,7 +61,9 @@ except ImportError:
 # ---------------------------------------------------------------------------
 _upscaler = None
 _upscaler_checked = False
-_gpu_failed = False
+# True once an upscale has failed on the GPU, or from the start in a helper the
+# server asked to run on the CPU (services/upscale_worker.py).
+_cpu_only = False
 _upscaler_lock = threading.Lock()
 
 # ---------------------------------------------------------------------------
@@ -75,7 +77,6 @@ _upscaler_lock = threading.Lock()
 # thread so the same MIOpen handle (with its warm invoker cache) is reused.
 # ---------------------------------------------------------------------------
 _gpu_queue = None   # queue.Queue — items: (session, input_dict, Event, result_dict) or None to stop
-_gpu_thread = None
 # PASS-59-63 — upper bound on one GPU call (a 256px tile, or the warm-up run
 # with MIOpen benchmarking). A wedged ROCm session otherwise blocks the
 # calling thread forever; the TimeoutError trips the circuit breaker in
@@ -143,11 +144,10 @@ _MODEL_DIGESTS = {
 def _download_model(url, dest):
     """Download the ONNX model file from a URL to dest path.
 
-    Tries the given URL first; a default model falls back to the other
-    default mirrors. A custom model address never falls back: a model chosen
+    Tries the given URL first; a default model then tries any other address
+    in `_MODEL_URLS`. A custom model address never falls back: a model chosen
     by hand is not swapped for another (PASS-59-625), so the caller resizes
     plainly until that address works.
-    Uses a browser-like User-Agent since some hosts block default urllib.
 
     Pass 41.14.B — every URL is run through `services.ssrf.validate_
     outbound_url(require_https=True)` before dereference. `_MODEL_URLS` is
@@ -393,7 +393,7 @@ def _get_local_upscaler():
         # Double-check after acquiring lock
         if _upscaler_checked:
             return _upscaler
-        _init_upscaler(allow_gpu=not _gpu_failed)
+        _init_upscaler(allow_gpu=not _cpu_only)
         _upscaler_checked = True
     return _upscaler
 
@@ -403,27 +403,27 @@ def _enhance_local(img_np):
     side. Returns None when the image is over the tile cap. A GPU failure
     trips the one-way breaker (rebuild on CPU) and re-raises, so this image
     uses Lanczos."""
-    global _gpu_failed, _upscaler, _upscaler_checked, _gpu_queue, _gpu_thread
+    global _cpu_only, _upscaler, _upscaler_checked, _gpu_queue
     upscaler = _get_local_upscaler()
     try:
         return upscaler.enhance(img_np, outscale=4)[0]
     except Exception as e:
-        if upscaler._gpu and not _gpu_failed:
+        if upscaler._gpu and not _cpu_only:
             with _upscaler_lock:
-                if not _gpu_failed:  # Double-check under lock
+                if not _cpu_only:  # Double-check under lock
                     # Circuit breaker: GPU failed, rebuild session with CPU-only
-                    _gpu_failed = True
+                    _cpu_only = True
                     _upscaler_checked = False
                     _upscaler = None
                     # Stop the dedicated GPU thread
                     if _gpu_queue is not None:
                         _gpu_queue.put(None)
                         _gpu_queue = None
-                        _gpu_thread = None
                     logger.warning(f"Real-ESRGAN GPU inference failed — switching to CPU for all future upscales: {e}")
                     _init_upscaler(allow_gpu=False)
                     _upscaler_checked = True
-        elif _gpu_failed:
+        elif upscaler._gpu:
+            # Another call tripped the breaker while this one was running.
             logger.info(f"Real-ESRGAN upscale ended by the switch to CPU: {e}")
         raise
 
@@ -492,8 +492,9 @@ def _build_upscaler(ort, model_path, providers):
     else:
         tile_size = getattr(config, 'REALESRGAN_TILE_SIZE', 256)
     is_gpu = any(p in active for p in GPU_PROVIDERS)
-    upscaler = _OnnxUpscaler(session, tile_size=tile_size,
-                             tile_pad=0 if tile_size <= 64 else 10, gpu=is_gpu)
+    # The default overlap hides the seams between tiles; _OnnxUpscaler drops it
+    # for a fixed-input model, whose tiles have no room for it.
+    upscaler = _OnnxUpscaler(session, tile_size=tile_size, gpu=is_gpu)
     return session, upscaler
 
 
@@ -548,33 +549,30 @@ def _init_upscaler(allow_gpu=True):
         # is funnelled through the same thread (via _gpu_queue) so the per-
         # handle invoker cache is always warm.
         if is_gpu:
-            global _gpu_queue, _gpu_thread
-            import time as _time
+            global _gpu_queue
 
             # Start the dedicated GPU inference thread (daemon so it dies with the process)
             _gpu_queue = queue.Queue()
-            _gpu_thread = threading.Thread(target=_gpu_inference_worker, daemon=True,
-                                           name='gpu-inference')
-            _gpu_thread.start()
+            threading.Thread(target=_gpu_inference_worker, daemon=True,
+                             name='gpu-inference').start()
 
             logger.info("Running GPU warm-up inference (MIOpen algorithm benchmarking)...")
-            t0 = _time.monotonic()
+            t0 = time.monotonic()
             try:
                 dummy = np.zeros((1, 3, tile_size, tile_size), dtype=np.float32)
                 # Run warm-up THROUGH the dedicated thread so the MIOpen
                 # invoker cache is populated on the thread that will serve
                 # all future inference requests.
                 _gpu_run(session, {model_input.name: dummy})
-                elapsed = (_time.monotonic() - t0) * 1000
+                elapsed = (time.monotonic() - t0) * 1000
                 logger.info(f"GPU warm-up complete ({elapsed:.0f}ms)")
             except Exception as warmup_err:
-                elapsed = (_time.monotonic() - t0) * 1000
+                elapsed = (time.monotonic() - t0) * 1000
                 logger.warning(f"GPU warm-up failed ({elapsed:.0f}ms): {warmup_err}")
                 logger.warning("Falling back to CPU-only mode")
                 # Stop the GPU thread — not needed for CPU mode
                 _gpu_queue.put(None)
                 _gpu_queue = None
-                _gpu_thread = None
                 # Rebuild session without GPU
                 session, _upscaler = _build_upscaler(ort, model_path, ['CPUExecutionProvider'])
                 backend = 'CPU'
@@ -894,19 +892,15 @@ def standardize_image(path, image_type, target, preserve_rgba=False, still_wante
 
 
 def resize_to_standard(path, image_type, target, preserve_rgba=False, still_wanted=None, *,
-                       formats=ALLOWED_IMAGE_FORMATS, upright=True,
-                       save_cropped_margins=True, raise_errors=False, may_defer=True):
+                       raise_errors=False):
     """The resize steps behind standardize_image and the bulk resize job.
-    Returns 'skipped', 'upscaled' or 'downscaled'.
+    Returns 'skipped', 'upscaled', 'downscaled', or 'cropped' for a controller
+    or hardware picture that was the right size once its transparent margin
+    came off.
 
     Args:
-        formats: Pillow formats the file may be opened as; None for any.
-        upright: Apply the EXIF orientation before resizing.
-        save_cropped_margins: Save a controller or hardware picture that was
-            already the right size but had a transparent margin cropped off.
         raise_errors: Raise when the file cannot be opened or saved, instead
             of logging an open failure and ignoring a save failure.
-        may_defer: Leave a small picture alone while defer_upscale is set.
 
     The other arguments are standardize_image's.
     """
@@ -929,9 +923,9 @@ def resize_to_standard(path, image_type, target, preserve_rgba=False, still_want
     # table on bulk jobs of 10k boxart. Also sidesteps the Windows file
     # lock when _save_image() rewrites the same path.
     try:
-        with Image.open(path, formats=formats) as src:
+        with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as src:
             src.load()
-            img = _upright(src) if upright else src
+            img = _upright(src)
             if img is src:
                 img = src.copy()
     except Image.DecompressionBombError as e:
@@ -971,21 +965,25 @@ def resize_to_standard(path, image_type, target, preserve_rgba=False, still_want
         ratio = current / target
         if config.IMAGE_UPSCALE_THRESHOLD <= ratio <= config.IMAGE_DOWNSCALE_THRESHOLD:
             # Already the right size, but a cropped margin is still saved
-            # (PASS-59-625).
-            if (save_cropped_margins and cropped_margins
-                    and (still_wanted is None or still_wanted())):
-                _save_image(img, path, still_wanted)
-            return 'skipped'
+            # (PASS-59-625), except to a .jpg name: a JPEG cannot hold the
+            # transparency that is left.
+            if (not cropped_margins
+                    or os.path.splitext(path)[1].lower() in ('.jpg', '.jpeg')
+                    or (still_wanted is not None and not still_wanted())):
+                return 'skipped'
+            if not _save_image(img, path, still_wanted) and raise_errors:
+                raise OSError(f"could not save {path}")
+            return 'cropped'
 
-        # _upscale_image / _downscale_image never close their input, so close
+        # _upscale_image / _resize_to_target never close their input, so close
         # the source copy after reassigning.
         if ratio < config.IMAGE_UPSCALE_THRESHOLD:
-            if may_defer and defer_upscale.get():
+            if defer_upscale.get():
                 return 'skipped'
             resized = _upscale_image(img, image_type, target, preserve_rgba)
             action = 'upscaled'
         else:
-            resized = _downscale_image(img, image_type, target)
+            resized = _resize_to_target(img, image_type, target)
             action = 'downscaled'
         if resized is not img:
             img.close()
@@ -1016,7 +1014,8 @@ def _upscale_image(img, image_type, target, preserve_rgba):
     For RGBA images: separate alpha, upscale RGB, resize alpha, reattach.
 
     Returns:
-        PIL.Image at exact target size, or original if upscaler unavailable.
+        PIL.Image at exact target size. Resized with Lanczos alone when the
+        upscaler is unavailable, fails, or the image is over its tile cap.
     """
     import numpy as np
     from PIL import Image
@@ -1026,7 +1025,7 @@ def _upscale_image(img, image_type, target, preserve_rgba):
     if upscaler is None:
         # Fallback: Lanczos upscale (lower quality but still standardized)
         logger.debug(f"Real-ESRGAN unavailable, using Lanczos upscale for {os.path.basename(img.filename) if hasattr(img, 'filename') else 'image'}")
-        return _downscale_image(img, image_type, target)
+        return _resize_to_target(img, image_type, target)
 
     has_alpha = preserve_rgba and (
         img.mode in ('RGBA', 'LA', 'PA', 'RGBa', 'La')
@@ -1046,7 +1045,7 @@ def _upscale_image(img, image_type, target, preserve_rgba):
             output, _ = upscaler.enhance(rgb_np, outscale=4)
             if output is None:
                 # Too many tiles — fall back to Lanczos
-                return _downscale_image(img, image_type, target)
+                return _resize_to_target(img, image_type, target)
             upscaled_rgb = Image.fromarray(output)
 
             # Resize alpha to match upscaled size
@@ -1062,7 +1061,7 @@ def _upscale_image(img, image_type, target, preserve_rgba):
             output, _ = upscaler.enhance(img_np, outscale=4)
             if output is None:
                 # Too many tiles — fall back to Lanczos
-                return _downscale_image(img, image_type, target)
+                return _resize_to_target(img, image_type, target)
             img = Image.fromarray(output)
 
     except Exception as e:
@@ -1070,11 +1069,12 @@ def _upscale_image(img, image_type, target, preserve_rgba):
         # img is still the original or partially processed — Lanczos resize anyway
 
     # Now resize to exact target
-    return _downscale_image(img, image_type, target)
+    return _resize_to_target(img, image_type, target)
 
 
-def _downscale_image(img, image_type, target):
-    """Resize image to exact target using Lanczos.
+def _resize_to_target(img, image_type, target):
+    """Resize image to exact target using Lanczos, larger or smaller: it is
+    also the fallback when Real-ESRGAN cannot enlarge a picture.
 
     Returns:
         PIL.Image at target size.
@@ -1175,10 +1175,7 @@ def _save_image(img, path, still_wanted=None):
 
     try:
         if ext == '.webp':
-            if img.mode == 'RGBA':
-                _atomic_save(img, path, 'WEBP', still_wanted, quality=85, lossless=False)
-            else:
-                _atomic_save(img, path, 'WEBP', still_wanted, quality=85)
+            _atomic_save(img, path, 'WEBP', still_wanted, quality=85)
         elif ext in ('.jpg', '.jpeg'):
             # JPEG holds only RGB / L / CMYK; a palette or alpha PNG (P, LA,
             # PA, RGBA...) otherwise raises "cannot write mode P as JPEG".

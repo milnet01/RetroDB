@@ -135,7 +135,7 @@ def boxart_dir_listing(image_type='boxart'):
             if cached is not None:
                 return cached
     except Exception:
-        has_request_context = lambda: False  # noqa: E731
+        pass    # no Flask: the listing is only not cached
 
     directory = os.path.join(config.IMAGE_PATH, image_type)
     listing = _listing_until_folder_changes(directory)

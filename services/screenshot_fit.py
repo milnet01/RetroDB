@@ -1,8 +1,11 @@
 """Is a screenshot true to its system? (PASS-59-161)
 
-Fixed-palette machines only. Exact colour values cannot decide it: emulators
-show the same machine in different colours, and stored shots are lossy and
-upscaled. Two palette-free tests are used instead, keyed by systems.folder:
+EIGHT_AND_SIXTEEN_BIT decides which systems refuse IGDB and RAWG screenshots
+of a multi-platform game (scraper/base_scraper.per_game_screenshots_fit). The
+rest is the colour tests, for fixed-palette machines only. Exact colour values
+cannot decide it: emulators show the same machine in different colours, and
+stored shots are lossy and upscaled. Two palette-free tests are used instead,
+keyed by systems.folder:
 
 - At download, the original's exact colour count. Refuses only what is certain,
   which so far means Game Boy alone.

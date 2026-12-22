@@ -461,9 +461,10 @@ def remove_if_built(row):
 
 
 def delete_faces_of(row):
-    """Delete the face files of a games row that has just been deleted. A new
-    game may be given the same id, and its prefix would hide them from the
-    orphan sweep."""
+    """Delete the face files `row`, a games row read earlier, names. Its game
+    has just been deleted, or lives on with its box_faces cleared
+    (remove_box_faces). The orphan sweep cannot do this: a live game's id, or
+    a new game given the same one, protects every file with that prefix."""
     if 'box_faces' not in row.keys() or row['box_faces'] is None:
         return
     old = stored_record(row['box_faces'])
