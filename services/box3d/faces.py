@@ -3,9 +3,8 @@
 # be copied across; RetroDB changes are marked "RetroDB:".
 """The six faces of a game box, for the turnable 3D viewer and the box file.
 
-build_box_model decides the faces the way BoxRenderer.render does, but keeps
-them flat and unshaded: a viewer turns the box, so it applies the lighting
-(SLIP-0104 § 4.2).
+build_box_model keeps the faces flat and unshaded: a viewer turns the box, so
+it applies the lighting (SLIP-0104 § 4.2).
 """
 
 from dataclasses import dataclass
@@ -86,17 +85,16 @@ def build_box_model(
     back_strips: bool | None = None,
     spine_image: Image.Image | None = None,
 ) -> BoxModel:
-    """Build the faces from BoxRenderer.render's face inputs.
+    """Build the box's faces from the loaded pictures.
 
-    A full cover is split with the same offsets render uses, and a loaded
-    back cover wins over the split one. A loaded `spine_image` wins over
-    the split spine; with neither, the spine is generated at the front
-    height's scale. With `show_texture` set, each face
-    carries the case overlay at its own size; the back carries the front
-    overlay mirrored, as render's back view lays it.
+    A full cover is split at the spine offsets, and a loaded back cover wins
+    over the split one. A loaded `spine_image` wins over the split spine;
+    with neither, the spine is generated at the front height's scale. With
+    `show_texture` set, each face carries the case overlay at its own size;
+    the back carries the front overlay mirrored.
 
-    A jewel case takes its faces from jewel_faces, as render does, and its
-    plain faces are its bare plastic, never sampled from the art.
+    A jewel case takes its faces from jewel_faces, and its plain faces are
+    its bare plastic, never sampled from the art.
     """
     if case_type.layout == "jewel":
         return _jewel_model(
@@ -174,7 +172,7 @@ def _jewel_model(
     **face_args,
 ) -> BoxModel:
     """build_box_model for a jewel case (SLIP-0106 § 4.5). A loaded
-    `spine_image` replaces the hinge, as render does."""
+    `spine_image` replaces the hinge."""
     faces = jewel_faces(front_image, back_image, case_type,
                         view_angle=DEFAULT_VIEW_ANGLE, **face_args)
     plastic = case_color or case_type.plastic

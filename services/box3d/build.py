@@ -314,7 +314,9 @@ def _front_aspect(found):
 
 
 def _faces(case, row, found, platform, picked=False):
-    """The built faces as PIL images, and the box model's colours.
+    """(case, faces as PIL images, the box model's colours). The case returned
+    is the one the faces were built on, which may not be the one passed in:
+    a jewel case's back scan can fit another region's card (jewel.card_case).
 
     `picked`: the case was chosen by a person or by a rule, not as the
     region's default, so the back scan's card shape never swaps it

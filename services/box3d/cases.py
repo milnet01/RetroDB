@@ -431,7 +431,7 @@ CASE_TYPES: dict[str, CaseType] = {
         texture="cardboard",
     ),
     # US and PAL SNES and N64 boxes lie landscape; the Japanese ones stand
-    # portrait. Sources: docs/research/SLIP-0108-cartridge-boxes.md.
+    # portrait. Sources: Slipcase's docs/research/SLIP-0108-cartridge-boxes.md.
     "SNES Cartridge Box": CaseType(
         name="SNES Cartridge Box",
         # A US Chrono Trigger box, 7 x 5 x 1.25 in.
@@ -650,7 +650,7 @@ for _name, (_base, _changes) in _VARIANTS.items():
 
 # Edition and special-colour cases, picked by hand (SLIP-0113): the
 # standard case in another plastic. Colours from Wikipedia, Keep case,
-# per docs/research/SLIP-0113-edition-cases.md; every RGB is judged by eye.
+# per Slipcase's docs/research/SLIP-0113-edition-cases.md; every RGB is judged by eye.
 _SILVER = (0xB4, 0xB8, 0xBE)
 _EDITION_PLASTIC: dict[str, tuple[str, dict]] = {
     "PS2 Platinum Case (PAL)": ("PS2 DVD Case", {"plastic": _SILVER}),

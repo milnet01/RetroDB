@@ -28,8 +28,9 @@ def generate_front_texture(case_type: CaseType, width: int, height: int,
 
     Returns an RGBA image with subtle emboss/deboss features drawn as
     semi-transparent highlight/shadow pairs. `back` says the overlay is for
-    a jewel case's back, whose clear base is glossy all over and has no lid
-    ridges.
+    a back face, which leaves off the front logo and the marks in a clear top
+    strip; on a jewel case it also leaves off the lid's ridges, hinge-strip
+    logo and matte strip, the clear base being glossy all over.
     """
     overlay = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
@@ -64,7 +65,8 @@ def generate_front_texture(case_type: CaseType, width: int, height: int,
         overlay.alpha_composite(generate_lid_shine(width, height))
 
     if case_type.top_band_mm and case_type.layout == "wrap":
-        overlay.alpha_composite(_band_moulding(case_type, width, height, logos=not back))
+        overlay.alpha_composite(_band_moulding(
+            case_type, width, height, width / case_type.width, logos=not back))
 
     # A clear keep case shines as a jewel lid does (SLIP-0107 § 4.3).
     if case_type.clear and case_type.layout == "wrap":
@@ -161,12 +163,11 @@ BAND_RIM_LIT = (255, 255, 255, 150)
 BAND_END = (140, 144, 150, 200)
 
 
-def _band_moulding(case_type: CaseType, w: int, h: int, logos: bool = True,
-                   rim: bool = True) -> Image.Image:
+def _band_moulding(case_type: CaseType, w: int, h: int, p: float,
+                   logos: bool = True, rim: bool = True) -> Image.Image:
     """An RGBA overlay painting a face's clear top strip, the opening side on
-    the right. `logos` adds the marks moulded in it; `rim` the lip's inner
-    lines (a spine has none)."""
-    p = w / case_type.width if rim else h / case_type.height
+    the right. `p` is the face's pixels per mm. `logos` adds the marks moulded
+    in the strip; `rim` the lip's inner lines (a spine has none)."""
     edge = _band_edge(case_type, h)
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     shade = np.linspace(0, 1, edge)[:, None, None]
@@ -235,7 +236,8 @@ def generate_spine_texture(case_type: CaseType, width: int, height: int) -> Imag
     elif texture in ("switch", "ds", "psp", "clamshell"):
         _draw_keepcase_spine(draw, width, height)
     if case_type.top_band_mm and case_type.layout == "wrap":
-        overlay.alpha_composite(_band_moulding(case_type, width, height, logos=False, rim=False))
+        overlay.alpha_composite(_band_moulding(
+            case_type, width, height, height / case_type.height, logos=False, rim=False))
 
     return overlay
 
@@ -392,7 +394,7 @@ def _booklet_x(case_type: CaseType, p: float) -> float:
 def _lid_streak(width: int, height: int) -> Image.Image:
     """A glossy lid's diagonal reflection: a soft white band along
     x/w + y/h = 0.7, STREAK_ALPHA at its centre line and gone 0.12 either
-    side, so it misses both corners INV-11 reads."""
+    side, so it reaches no corner."""
     x = np.arange(width, dtype=np.float32)[np.newaxis, :] / width
     y = np.arange(height, dtype=np.float32)[:, np.newaxis] / height
     falloff = np.maximum(0.0, 1.0 - np.abs(x + y - 0.7) / 0.12)
@@ -466,7 +468,7 @@ def generate_moulded_edge(case_type: CaseType, plastic: tuple[int, int, int],
 STRIP_PANEL_MM = (40, 7)
 STRIP_TEXT_MM = 30
 _PANEL_EDGE = 50        # the panel's recessed rim, shadow above and light below
-_STIPPLE = 8            # the strip's grain; under the steps a test reads as moulding
+_STIPPLE = 8            # the strip's grain, fainter than the moulding's shading
 
 
 def _strip_logo(case_type: CaseType, w: int, h: int) -> Image.Image:

@@ -4,12 +4,14 @@
 """Generate spine images from platform templates with game title and serial number."""
 
 import json
+import logging
 import threading
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
 _RESOURCES = Path(__file__).parent  # RetroDB: case_colors.json sits beside this file
+_log = logging.getLogger(__name__)
 
 # A printed title takes about half the spine's width, judged from RetroDB's
 # scanned spines (SLIP-0118); filling it reads as a label, not as print.
@@ -18,26 +20,19 @@ _TITLE_THICKNESS = 0.5
 _SERIAL_ALPHA = 230
 
 
-def _load_case_colors(path: Path) -> tuple[dict, str | None]:
-    """Read the platform colour table, returning what went wrong if anything.
-
-    This runs at import, before any window exists. A bare json.load here meant
-    a truncated file raised during import and the application could not start
-    at all, with no in-app route to recovery; a missing file left the table
-    empty and every spine silently fell back to grey, which looked like a
-    design choice (SLIP-0053). Both now degrade to grey and say so.
-    """
+def _load_case_colors(path: Path) -> dict:
+    """The platform colour table. A missing or damaged file is logged as a
+    warning and gives an empty table, so every spine is grey."""
     try:
         with open(path, encoding="utf-8") as f:
-            return json.load(f), None
-    except FileNotFoundError:
-        return {}, f"{path.name} is missing"
+            return json.load(f)
     except (OSError, ValueError) as e:
-        return {}, f"{path.name} could not be read: {e}"
+        _log.warning("spine colours unavailable, spines are drawn grey: %s: %s",
+                     path.name, e)
+        return {}
 
 
-_colors_path = _RESOURCES / "case_colors.json"
-_CASE_COLORS, CASE_COLORS_ERROR = _load_case_colors(_colors_path)
+_CASE_COLORS = _load_case_colors(_RESOURCES / "case_colors.json")  # read, and logged, once
 
 
 # Platform-specific branding for the spine strip.
@@ -95,8 +90,8 @@ _font_path_cache: dict[bool, str | None] = {}
 
 # Loaded fonts by (path, size). _fit_text's binary search asks for about 30
 # sizes per spine, and each ImageFont.truetype() parses the font file again
-# (SLIP-0047). Per thread: a FreeType face is not safe to share between the
-# GUI thread and a render worker.
+# (SLIP-0047). Per thread: a FreeType face is not safe to share between
+# threads.
 _loaded_fonts = threading.local()
 
 
@@ -248,11 +243,9 @@ def _render_brand_strip(
 ) -> Image.Image:
     """Render the platform branding strip.
 
-    Real game cases have a branded strip at the top of the spine with:
-    - A logo/symbol at the top (e.g. PlayStation PS symbol)
-    - The platform name/number below in large text (e.g. "PS4")
-
-    The logo portion takes ~40% and the name takes ~60% of the strip.
+    PLATFORM_BRANDING gives its text: the maker's name (e.g. "Nintendo") in the
+    top 40% and the console's name (e.g. "GAMECUBE") in large text below.
+    With only one of the two, it takes the whole strip.
     """
     strip = Image.new("RGBA", (strip_width, strip_height), (*brand_color, 255))
     max_thickness = int(strip_width * 0.75)

@@ -40,12 +40,12 @@ def uniform_filter1d(values: np.ndarray, size: int, axis: int = 0) -> np.ndarray
     lower = np.take(total, np.arange(0, n), axis=axis)
     return ((upper - lower) / size).astype(np.float32)
 
-def extract_dominant_edge_color(
+def average_edge_colour(
     image: Image.Image,
     edge: str = "left",
     sample_width: int = 5,
 ) -> tuple[int, int, int]:
-    """Extract the dominant color from an edge of the image.
+    """The average color along one edge of the image.
 
     Args:
         image: Input image.
@@ -53,7 +53,7 @@ def extract_dominant_edge_color(
         sample_width: Number of pixels to sample from the edge.
 
     Returns:
-        (R, G, B) tuple of the dominant color.
+        (R, G, B) of the sampled strip: a two-color edge gives a mix.
     """
     img = image.convert("RGB")
     w, h = img.size
@@ -69,7 +69,7 @@ def extract_dominant_edge_color(
     else:
         region = img.crop((0, 0, min(sample_width, w), h))
 
-    # Quantize to find dominant color
+    # Average the strip down to one pixel
     small = region.resize((1, 1), Image.Resampling.LANCZOS)
     r, g, b = small.getpixel((0, 0))
     return (int(r), int(g), int(b))
@@ -110,8 +110,8 @@ def case_edge_colours(
     plastic = _case_plastic(case_type, case_color)
     if plastic is not None:
         return plastic, plastic, plastic
-    top = extract_dominant_edge_color(front_image, edge="top")
-    return top, extract_dominant_edge_color(front_image, edge="bottom"), top
+    top = average_edge_colour(front_image, edge="top")
+    return top, average_edge_colour(front_image, edge="bottom"), top
 
 
 def inset_in_rim(
@@ -147,12 +147,12 @@ def inset_in_rim(
     right = width - side if opening == "right" else width
     # The lip's inner wall, in shade, so the sheet reads as sunk below it. A
     # one-pixel lip has no room for one and must still read as the plastic.
-    band = round(rim * _RIM_WALL_SHARE) if wall and rim > 1 else 0
-    if band:
+    wall_w = round(rim * _RIM_WALL_SHARE) if wall and rim > 1 else 0
+    if wall_w:
         shade = tuple(round(c * _RIM_WALL_SHADE) for c in plastic)
         framed.paste((*shade, 255), (
-            max(0, left - band), top - band,
-            min(width, right + band), height - rim + band,
+            max(0, left - wall_w), top - wall_w,
+            min(width, right + wall_w), height - rim + wall_w,
         ))
     art = face if face.mode == "RGBA" else face.convert("RGBA")
     art = art.resize((max(1, right - left), height - top - rim), Image.Resampling.LANCZOS)
@@ -379,9 +379,9 @@ def split_full_cover(
         image: Full cover image (back + spine + front, left to right).
         case_type: Case type with real-world dimensions.
         left_offset: Pixel offset for the left spine boundary (start).
-            Positive moves the boundary right (wider spine, narrower back).
+            Positive moves the boundary right (narrower spine, wider back).
         right_offset: Pixel offset for the right spine boundary (end).
-            Positive moves the boundary right (narrower spine, wider front).
+            Positive moves the boundary right (wider spine, narrower front).
         bounds: detect_spine_bounds' result, if the caller already has it.
             It does not depend on the offsets, so a caller splitting one
             image repeatedly need not re-run the detector (SLIP-0067).
@@ -395,9 +395,9 @@ def split_full_cover(
     left_x = max(0, min(left_x + left_offset, w - 2))
     right_x = max(left_x + 1, min(right_x + right_offset, w))
 
-    # Trim a few pixels inward on front/back so the perspective-transform
-    # edge padding never samples spine content.  The spine widens slightly
-    # to absorb the trimmed area (resized to target width anyway).
+    # Trim a few pixels inward on front/back so their edges never show spine
+    # content.  The spine widens slightly to absorb the trimmed area (resized
+    # to target width anyway).
     trim = max(1, round(w * 0.001))
     back_end = max(0, left_x - trim)
     front_start = min(w, right_x + trim)

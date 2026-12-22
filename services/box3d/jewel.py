@@ -6,8 +6,7 @@
 A jewel case has no wrap. The front shows the booklet beside a strip of bare
 tray plastic at the hinge. The back card is folded at both ends, so its
 middle is the back and its two end strips show on the case's two sides.
-BoxRenderer.render and build_box_model both build their faces here, so the
-still render and the box file cannot differ.
+build_box_model (faces.py) takes a jewel case's faces from here.
 """
 
 import logging
@@ -87,7 +86,7 @@ def card_case(image: Image.Image, platform: str, current: CaseType) -> CaseType:
 
 
 def fold_reach(image: Image.Image) -> int:
-    """How far, in px, the sliders may move a fold of the back scan `image`:
+    """How far, in px, an offset may move a fold of the back scan `image`:
     the widest end strip any jewel card has, so a fold can cross a whole
     strip whichever case is shown (SLIP-0111)."""
     return max(40, math.ceil(image.width * _WIDEST_STRIP_SHARE))
@@ -298,7 +297,7 @@ def jewel_faces(
     right strip, else the wrap's spine, else a generated spine; opening from
     the card's left strip, else a generated spine. A scan is seen from
     behind, where the hinge is on the right, so its right strip is the hinge.
-    `view_angle` is the render's, for what a clear tray's window shows.
+    `view_angle` is the angle a clear tray's window is drawn from.
     """
     jewel = case_type.jewel
     plastic = case_type.plastic or (0, 0, 0)
@@ -337,7 +336,7 @@ def jewel_faces(
             back_strips = back_has_strips(back_image, case_type)
         # Three parts need three pixels.
         if back_strips and back_image.width >= 3:
-            # With a wrap loaded the sliders belong to the wrap.
+            # With a wrap loaded the offsets belong to the wrap.
             offsets = (0, 0) if full_cover else (spine_left_offset, spine_right_offset)
             left_strip, middle, right_strip = split_back_card(
                 back_image, case_type, left_offset=offsets[0], right_offset=offsets[1])
