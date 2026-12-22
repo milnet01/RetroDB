@@ -165,9 +165,7 @@ def case_choices(folder):
     empty where no box is built."""
     from services.box3d import cases
     platform = PLATFORMS.get(folder)
-    if platform is None or platform == 'PC':
-        return [] if platform is None else list(_PC_PACKAGING.values())
-    return cases.cases_for_platform(platform)
+    return [] if platform is None else cases.cases_for_platform(platform)
 
 
 def chosen_case(folder, name):

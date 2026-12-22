@@ -150,6 +150,14 @@ class CaseType:
         return (self.keep_side_rim or self.rim_mm) if self.rim_mm else 0.0
 
     @property
+    def booklet_origin_mm(self) -> tuple[float, float]:
+        """A jewel case's booklet, (left, top) on the front: equal margins
+        above, below and right of it, the hinge strip to its left."""
+        booklet_w, booklet_h = self.jewel.booklet
+        margin = (self.height - booklet_h) / 2
+        return self.width - margin - booklet_w, margin
+
+    @property
     def aspect_ratio(self) -> float:
         """Front face width/height ratio."""
         return self.width / self.height
@@ -163,6 +171,9 @@ class CaseType:
 # The standard jewel case's paper: a 120 mm booklet, and a 150 x 118 mm back
 # card with a 6 mm strip at each end.
 _STANDARD_PAPER = JewelGeometry(booklet=(120, 120), back_card=(150, 118), strip=6)
+# The PAL PS1 card, measured from a PAL scan: wider, with end strips that wrap
+# the 18 mm sides.
+_PAL_PS1_PAPER = JewelGeometry(booklet=(120, 120), back_card=(158, 118), strip=13.5)
 # Working estimates, no published source (SLIP-0125 § 4.2): corners measured
 # from the user's straight-on photo, edges and lip height judged by eye, the
 # seam from a closed-case photo, the finger recess's length and height from
@@ -345,14 +356,13 @@ CASE_TYPES: dict[str, CaseType] = {
         jewel=_STANDARD_PAPER, plastic=_BLACK_TRAY,
         tray_print=_PS1_NTSC_TRAY_PRINT,
     ),
-    # Only thicker than the standard case. Its back card is measured from a
-    # PAL scan: wider, with end strips that wrap the 18 mm sides. Its black
-    # parts are matte, its clear parts glossy (the user, 2026-10-21).
+    # Only thicker than the standard case. Its black parts are matte, its clear
+    # parts glossy (the user, 2026-10-21).
     "PS1 Jewel Case (PAL)": CaseType(
         name="PS1 Jewel Case (PAL)",
         width=142, height=125, depth=18,
         platforms=(),
-        jewel=JewelGeometry(booklet=(120, 120), back_card=(158, 118), strip=13.5),
+        jewel=_PAL_PS1_PAPER,
         plastic=_BLACK_TRAY, matte_hinge_strip=True, ridged_hinge_strip=True,
         moulded_logo="PlayStation",
     ),
@@ -372,7 +382,7 @@ CASE_TYPES: dict[str, CaseType] = {
         name="PS1 Multiway Case (PAL)",
         width=142, height=125, depth=25,
         platforms=(),
-        jewel=JewelGeometry(booklet=(120, 120), back_card=(158, 118), strip=13.5),
+        jewel=_PAL_PS1_PAPER,
         plastic=(0xC8, 0xCC, 0xD0),
     ),
     # Carthuplas' "Brilliant Maxibox", some PAL games of 1996 and 1997: no logos.
@@ -380,7 +390,7 @@ CASE_TYPES: dict[str, CaseType] = {
         name="PS1 Maxibox (PAL)",
         width=142, height=125, depth=17,
         platforms=(),
-        jewel=JewelGeometry(booklet=(120, 120), back_card=(158, 118), strip=13.5),
+        jewel=_PAL_PS1_PAPER,
         plastic=_BLACK_TRAY, matte_hinge_strip=True,
     ),
     # "Full Jewel Black Bordered", more common in Japan; when it ended is unsourced.
@@ -388,7 +398,7 @@ CASE_TYPES: dict[str, CaseType] = {
         name="PS1 Jewel Case (NTSC-J, early)",
         width=142, height=129, depth=17,
         platforms=(),
-        jewel=JewelGeometry(booklet=(120, 120), back_card=(158, 118), strip=13.5),
+        jewel=_PAL_PS1_PAPER,
         plastic=_BLACK_TRAY, matte_hinge_strip=True,
         moulded_logo="PlayStation",
     ),
@@ -734,15 +744,17 @@ _CARTRIDGE_PLATFORMS = ("NES", "SNES", "N64", "Genesis", "Mega Drive",
 # cases (SLIP-0113), editions included.
 EXTRA_CASES: dict[str, tuple[str, ...]] = {
     "PC": ("CD Jewel Case",),
-    **{platform: ("Universal Cart Case",) for platform in _CARTRIDGE_PLATFORMS},
     # RetroDB: the variants a rule picks only sometimes, or never (PASS-59-329).
     "PS1": ("PS1 Long Box", "PS1 Multiway Case (PAL)", "PS1 Maxibox (PAL)",
             "PS1 Jewel Case (NTSC-J, early)"),
-    "NES": ("NES Cartridge Box (hang tab)", "Universal Cart Case"),
+    "NES": ("NES Cartridge Box (hang tab)",),
     "3DS": ("New 3DS Case (PAL)",),
     "Xbox One": ("Xbox One Case (embossed logo)",),
     "Xbox Series X": ("Xbox Series X Case (embossed logo)",),
 }
+# Every cartridge platform also offers the universal case, after its variants.
+for _platform in _CARTRIDGE_PLATFORMS:
+    EXTRA_CASES[_platform] = (*EXTRA_CASES.get(_platform, ()), "Universal Cart Case")
 for _name, _base in EDITIONS.items():
     _platform = CASE_TYPES[_base].platforms[0]
     EXTRA_CASES[_platform] = (*EXTRA_CASES.get(_platform, ()), _name)

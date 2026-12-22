@@ -22,6 +22,7 @@ import re
 import secrets
 
 import config
+from services.box3d import FACE_HEIGHT
 from services.database import execute, query
 from services.game_media_service import MAX_IMAGE_SIZE, _validate_image_bytes
 from services.security import safe_path
@@ -46,7 +47,7 @@ SHAPE_REQUIRED = ('corner_radius_mm', 'edge_radius_mm')
 SHAPE_SIGNED = ('recess_offset_mm',)
 
 MAX_BOX_FILE_SIZE = 64 * 1024
-TARGET_HEIGHT = 1080          # the front's height after import; never enlarged
+TARGET_HEIGHT = FACE_HEIGHT   # the front's height after import; never enlarged
 WEBP_QUALITY = 85             # services/image_utils.py stores WebP at 85
 RECORD_VERSION = 1            # this record's own version, not the box file's
 BUILT_SOURCE = 'auto'         # `source` of a record RetroDB built (PASS-59-326)

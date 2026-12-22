@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 from PIL import Image, ImageOps
 
+from services.box3d import FACE_HEIGHT
 from services.box3d.overlays import (
     generate_front_texture, generate_moulded_edge, generate_spine_texture,
 )
@@ -22,11 +23,10 @@ from services.box3d.image_ops import (
 from services.box3d.jewel import DEFAULT_VIEW_ANGLE, jewel_faces
 from services.box3d.spine import generate_spine
 
-# Longest edge of any face picture. A 1600 x 1600 noise picture saves to
-# about 6.7 MB, under RetroDB's 10 MB import limit (SLIP-0104 § 4.1).
-# RetroDB: 1080, the size box_faces keeps, so no face is drawn larger than
-# it is stored (PASS-59-326 §4.1).
-FACE_MAX_EDGE = 1080
+# Longest edge of any face picture.
+# RetroDB: the size box_faces keeps, so no face is drawn larger than it is
+# stored (PASS-59-326 §4.1).
+FACE_MAX_EDGE = FACE_HEIGHT
 
 
 @dataclass

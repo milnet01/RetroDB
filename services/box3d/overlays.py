@@ -90,11 +90,8 @@ def _front_logo(case_type: CaseType, w: int, h: int) -> Image.Image:
     """An RGBA overlay with `case_type.front_logo` embossed in clear plastic,
     centred across the front near its top."""
     p = w / case_type.width
-    font = _get_font(max(4, round(10 * p)), bold=True)
-    left, top, right, bottom = font.getbbox(case_type.front_logo)
-    font = _get_font(max(4, round(font.size * FRONT_LOGO_MM * p / max(1, right - left))),
-                     bold=True)
-    left, top, right, bottom = font.getbbox(case_type.front_logo)
+    font, (left, top, right, bottom) = _font_to_width(
+        case_type.front_logo, max(4, round(10 * p)), FRONT_LOGO_MM, p, bold=True)
     mask = Image.new("L", (w, h), 0)
     ImageDraw.Draw(mask).text(
         ((w - (right - left)) / 2 - left,
@@ -103,20 +100,35 @@ def _front_logo(case_type: CaseType, w: int, h: int) -> Image.Image:
     return _emboss(mask, p)
 
 
+def _font_to_width(text: str, start: int, width_mm: float, p: float,
+                   bold: bool):
+    """(font, bbox) sized from a `start` px font so that `text` is
+    `width_mm` wide at `p` px/mm."""
+    font = _get_font(start, bold=bold)
+    left, _, right, _ = font.getbbox(text)
+    font = _get_font(max(4, round(font.size * width_mm * p / max(1, right - left))), bold=bold)
+    return font, font.getbbox(text)
+
+
+def _bevel(mask: Image.Image, step: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(face, upper edges, lower edges) of the letters in `mask`, each 0 to 1,
+    the edges `step` px deep."""
+    m = np.asarray(mask, dtype=np.float32) / 255
+    above = np.zeros_like(m)
+    above[step:] = m[:-step]
+    below = np.zeros_like(m)
+    below[:-step] = m[step:]
+    return m, np.clip(m - above, 0, 1), np.clip(m - below, 0, 1)
+
+
 def _emboss(mask: Image.Image, p: float, strength: float = 1.0) -> Image.Image:
     """An RGBA overlay raising the white of `mask` out of clear plastic:
     a faint face, lit upper edges, shaded lower ones. `p` is pixels per mm;
     `strength` scales all three."""
     w, h = mask.size
-    m = np.asarray(mask, dtype=np.float32) / 255
-    step = max(1, round(0.2 * p))
-    above = np.zeros_like(m)
-    above[step:] = m[:-step]
-    below = np.zeros_like(m)
-    below[:-step] = m[step:]
-    light = np.clip(strength * (_EMBOSS_FACE * m + _EMBOSS_HIGHLIGHT * np.clip(m - above, 0, 1)),
-                    0, 255)
-    dark = np.clip(strength * _EMBOSS_SHADOW * np.clip(m - below, 0, 1), 0, 255)
+    m, upper, lower = _bevel(mask, max(1, round(0.2 * p)))
+    light = np.clip(strength * (_EMBOSS_FACE * m + _EMBOSS_HIGHLIGHT * upper), 0, 255)
+    dark = np.clip(strength * _EMBOSS_SHADOW * lower, 0, 255)
     rgba = np.zeros((h, w, 4), dtype=np.uint8)
     lit = light >= dark
     rgba[..., :3] = np.where(lit[..., None], 255, 0).astype(np.uint8)
@@ -344,7 +356,7 @@ def _draw_jewel_front(draw: ImageDraw.ImageDraw, case_type: CaseType,
     # The clear lid's margin round the booklet, top, right and bottom, reads
     # lighter than the tray under it in the user's photo.
     lit = (255, 255, 255, _MARGIN_ALPHA)
-    top = round((case_type.height - case_type.jewel.booklet[1]) / 2 * p)
+    top = round(case_type.booklet_origin_mm[1] * p)
     right = round(booklet_x + case_type.jewel.booklet[0] * p)
     x0 = round(booklet_x)
     draw.rectangle([(x0, rim), (w - 1 - rim, top - 1)], fill=lit)
@@ -373,10 +385,8 @@ def _draw_jewel_front(draw: ImageDraw.ImageDraw, case_type: CaseType,
 
 
 def _booklet_x(case_type: CaseType, p: float) -> float:
-    """The booklet's left edge in px at `p` px/mm, as jewel_faces places it."""
-    booklet_w, booklet_h = case_type.jewel.booklet
-    margin = (case_type.height - booklet_h) / 2
-    return (case_type.width - margin - booklet_w) * p
+    """The booklet's left edge in px at `p` px/mm."""
+    return case_type.booklet_origin_mm[0] * p
 
 
 def _lid_streak(width: int, height: int) -> Image.Image:
@@ -436,24 +446,15 @@ def generate_moulded_edge(case_type: CaseType, plastic: tuple[int, int, int],
     left. So one picture serves both.
     """
     p = width / case_type.width
-    font = _get_font(max(4, round(height)), bold=False)
-    left, top, right, bottom = font.getbbox(case_type.moulded_logo)
-    size = max(4, round(font.size * MOULDED_TEXT_MM * p / max(1, right - left)))
-    font = _get_font(size, bold=False)
-    left, top, right, bottom = font.getbbox(case_type.moulded_logo)
+    font, (left, top, right, bottom) = _font_to_width(
+        case_type.moulded_logo, max(4, round(height)), MOULDED_TEXT_MM, p, bold=False)
 
     mask = Image.new("L", (width, height), 0)
     ImageDraw.Draw(mask).text(
         ((width - (right - left)) / 2 - left, (height - (bottom - top)) / 2 - top),
         case_type.moulded_logo, font=font, fill=255)
-    m = np.asarray(mask, dtype=np.float32) / 255
-    step = max(1, round(0.15 * p))
-    above = np.zeros_like(m)
-    above[step:] = m[:-step]
-    below = np.zeros_like(m)
-    below[:-step] = m[step:]
-    shade = (_MOULD_LIFT * m + _MOULD_HIGHLIGHT * np.clip(m - above, 0, 1)
-             - _MOULD_SHADOW * np.clip(m - below, 0, 1))
+    m, upper, lower = _bevel(mask, max(1, round(0.15 * p)))
+    shade = _MOULD_LIFT * m + _MOULD_HIGHLIGHT * upper - _MOULD_SHADOW * lower
     pixels = np.asarray(plastic, dtype=np.float32) + shade[:, :, np.newaxis]
     return Image.fromarray(np.clip(np.round(pixels), 0, 255).astype(np.uint8), "RGB")
 
@@ -491,22 +492,14 @@ def _strip_logo(case_type: CaseType, w: int, h: int) -> Image.Image:
                         outline=(0, 0, 0, _PANEL_EDGE), width=edge)
     d.rounded_rectangle([(0, edge), (pw - 1, ph - 1)], radius=ph // 3,
                         outline=(255, 255, 255, _PANEL_EDGE // 2), width=edge)
-    font = _get_font(max(4, ph), bold=False)
-    left, top, right, bottom = font.getbbox(case_type.strip_logo)
-    font = _get_font(max(4, round(font.size * STRIP_TEXT_MM * p / max(1, right - left))),
-                     bold=False)
-    left, top, right, bottom = font.getbbox(case_type.strip_logo)
+    font, (left, top, right, bottom) = _font_to_width(
+        case_type.strip_logo, max(4, ph), STRIP_TEXT_MM, p, bold=False)
     mask = Image.new("L", (pw, ph), 0)
     ImageDraw.Draw(mask).text(((pw - (right - left)) / 2 - left, (ph - (bottom - top)) / 2 - top),
                               case_type.strip_logo, font=font, fill=255)
-    m = np.asarray(mask, dtype=np.float32) / 255
-    step = max(1, round(0.15 * p))
-    above = np.zeros_like(m)
-    above[step:] = m[:-step]
-    below = np.zeros_like(m)
-    below[:-step] = m[step:]
-    light = np.clip(_MOULD_HIGHLIGHT * 2 * np.clip(m - above, 0, 1) + 3 * _MOULD_LIFT * m, 0, 255)
-    dark = np.clip(_MOULD_SHADOW * 3 * np.clip(m - below, 0, 1), 0, 255)
+    m, upper, lower = _bevel(mask, max(1, round(0.15 * p)))
+    light = np.clip(_MOULD_HIGHLIGHT * 2 * upper + 3 * _MOULD_LIFT * m, 0, 255)
+    dark = np.clip(_MOULD_SHADOW * 3 * lower, 0, 255)
     letters = np.zeros((ph, pw, 4), dtype=np.uint8)
     lit = light >= dark
     letters[..., :3] = np.where(lit, 255, 0)[..., np.newaxis]

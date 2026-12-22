@@ -100,6 +100,11 @@ _font_path_cache: dict[bool, str | None] = {}
 _loaded_fonts = threading.local()
 
 
+def _brightness(c: tuple[int, int, int]) -> float:
+    """How bright a colour looks, 0 to 255 (ITU-R 601 weights)."""
+    return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000
+
+
 def _relative_luminance(c: tuple[int, int, int]) -> float:
     """WCAG relative luminance of an sRGB colour."""
     def _lin(v: float) -> float:
@@ -218,6 +223,22 @@ def _shrink_to_height(img: Image.Image, max_height: int) -> Image.Image:
     return img.resize((width, max_height), Image.Resampling.LANCZOS)
 
 
+def _paste_in_zone(
+    canvas: Image.Image,
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    color: tuple[int, int, int, int],
+    top: int,
+    zone_h: int,
+) -> None:
+    """Paste `text`, turned to read down the spine, centred across `canvas` and
+    in the zone `zone_h` px high from `top`, shrunk if too long for it."""
+    img = _shrink_to_height(_render_rotated_text(text, font, color), zone_h)
+    x = (canvas.width - img.width) // 2
+    y = top + (zone_h - img.height) // 2
+    canvas.paste(img, (x, y), img)
+
+
 def _render_brand_strip(
     platform: str,
     strip_width: int,
@@ -241,11 +262,7 @@ def _render_brand_strip(
         # Fallback: just render the platform name
         font, _, _ = _fit_text(platform, max_width=strip_height - 4,
                                max_height=max_thickness, bold=True)
-        txt_img = _shrink_to_height(
-            _render_rotated_text(platform, font, text_color), strip_height)
-        x = (strip_width - txt_img.width) // 2
-        y = (strip_height - txt_img.height) // 2
-        strip.paste(txt_img, (x, y), txt_img)
+        _paste_in_zone(strip, platform, font, text_color, 0, strip_height)
         return strip
 
     logo = branding["logo"]
@@ -262,22 +279,14 @@ def _render_brand_strip(
             logo, max_width=logo_zone - gap * 2,
             max_height=int(max_thickness * 0.55), bold=True,
         )
-        logo_img = _shrink_to_height(
-            _render_rotated_text(logo, logo_font, text_color), logo_zone)
-        lx = (strip_width - logo_img.width) // 2
-        ly = (logo_zone - logo_img.height) // 2
-        strip.paste(logo_img, (lx, ly), logo_img)
+        _paste_in_zone(strip, logo, logo_font, text_color, 0, logo_zone)
 
         # Platform name (large, bold)
         name_font, _, _ = _fit_text(
             name, max_width=name_zone - gap * 2,
             max_height=int(max_thickness * 0.85), bold=True,
         )
-        name_img = _shrink_to_height(
-            _render_rotated_text(name, name_font, text_color), name_zone)
-        nx = (strip_width - name_img.width) // 2
-        ny = logo_zone + (name_zone - name_img.height) // 2
-        strip.paste(name_img, (nx, ny), name_img)
+        _paste_in_zone(strip, name, name_font, text_color, logo_zone, name_zone)
 
     elif name:
         # Single element
@@ -285,22 +294,14 @@ def _render_brand_strip(
             name, max_width=strip_height - 4,
             max_height=max_thickness, bold=True,
         )
-        txt_img = _shrink_to_height(
-            _render_rotated_text(name, font, text_color), strip_height)
-        x = (strip_width - txt_img.width) // 2
-        y = (strip_height - txt_img.height) // 2
-        strip.paste(txt_img, (x, y), txt_img)
+        _paste_in_zone(strip, name, font, text_color, 0, strip_height)
 
     elif logo:
         font, _, _ = _fit_text(
             logo, max_width=strip_height - 4,
             max_height=max_thickness, bold=True,
         )
-        txt_img = _shrink_to_height(
-            _render_rotated_text(logo, font, text_color), strip_height)
-        x = (strip_width - txt_img.width) // 2
-        y = (strip_height - txt_img.height) // 2
-        strip.paste(txt_img, (x, y), txt_img)
+        _paste_in_zone(strip, logo, font, text_color, 0, strip_height)
 
     return strip
 
@@ -345,9 +346,6 @@ def generate_spine(
         body_color = bg_color
 
     if text_color is None:
-        brightness = (
-            body_color[0] * 299 + body_color[1] * 587 + body_color[2] * 114
-        ) / 1000
         accent_hex = platform_colors.get("accent")
         accent = _hex_to_rgb(accent_hex) if accent_hex else None
         if accent is not None and _contrast_ok(accent, body_color):
@@ -356,11 +354,11 @@ def generate_spine(
             # The platform accent is unreadable against this spine colour --
             # which a user-picked spine colour makes reachable, e.g. the white
             # accent of PS3/PSP/N64 on a light spine.
-            text_color = (0, 0, 0) if brightness > 128 else (255, 255, 255)
+            text_color = (0, 0, 0) if _brightness(body_color) > 128 else (255, 255, 255)
 
     # Auto-contrast for brand strip text
-    brand_brightness = (brand_color[0] * 299 + brand_color[1] * 587 + brand_color[2] * 114) / 1000
-    brand_text_color = (0, 0, 0, 255) if brand_brightness > 128 else (255, 255, 255, 255)
+    brand_text_color = ((0, 0, 0, 255) if _brightness(brand_color) > 128
+                        else (255, 255, 255, 255))
 
     text_rgba = (*text_color, 255)
     serial_rgba = (*text_color, _SERIAL_ALPHA)
@@ -386,8 +384,7 @@ def generate_spine(
     spine.paste(brand_strip, (0, 0), brand_strip)
 
     # Separator line between brand strip and body
-    body_brightness = (body_color[0] * 299 + body_color[1] * 587 + body_color[2] * 114) / 1000
-    if body_brightness < 80:
+    if _brightness(body_color) < 80:
         sep_color = (255, 255, 255, 35)
     else:
         sep_color = (0, 0, 0, 35)
@@ -401,11 +398,8 @@ def generate_spine(
             printed_title, max_width=title_zone_h,
             max_height=int(spine_width * _TITLE_THICKNESS), bold=True,
         )
-        title_img = _shrink_to_height(
-            _render_rotated_text(printed_title, title_font, text_rgba), title_zone_h)
-        tx = (spine_width - title_img.width) // 2
-        ty = title_y_start + (title_zone_h - title_img.height) // 2
-        spine.paste(title_img, (tx, ty), title_img)
+        _paste_in_zone(spine, printed_title, title_font, text_rgba,
+                       title_y_start, title_zone_h)
 
     # --- Serial number (bottom, very small, split into lines) ---
     if serial:
@@ -421,11 +415,8 @@ def generate_spine(
                 max_height=int(max_text_thickness * 0.35),
                 bold=True,
             )
-            serial_img = _shrink_to_height(
-                _render_rotated_text(serial, serial_font, serial_rgba), serial_zone_h)
-            sx = (spine_width - serial_img.width) // 2
-            sy = spine_height - serial_zone_h + (serial_zone_h - serial_img.height) // 2
-            spine.paste(serial_img, (sx, sy), serial_img)
+            _paste_in_zone(spine, serial, serial_font, serial_rgba,
+                           spine_height - serial_zone_h, serial_zone_h)
 
     # --- Subtle edge lines for definition ---
     edge_avg = (body_color[0] + body_color[1] + body_color[2]) / 3
@@ -459,7 +450,5 @@ def _draw_serial_lines(
     font, _, _ = _fit_text(widest, max_width=line_h - 1, max_height=max_h, bold=True)
 
     for i, part in enumerate(parts):
-        img = _shrink_to_height(_render_rotated_text(part, font, color), line_h)
-        x = (spine_width - img.width) // 2
-        y = spine_height - serial_zone_h + i * line_h + (line_h - img.height) // 2
-        spine.paste(img, (x, y), img)
+        _paste_in_zone(spine, part, font, color,
+                       spine_height - serial_zone_h + i * line_h, line_h)

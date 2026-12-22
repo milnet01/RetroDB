@@ -17,6 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 from PIL import Image, ImageDraw
 
+from services.box3d import FACE_HEIGHT
 from services.box3d.cases import CASE_TYPES, CaseType, TrayPrint, case_for
 from services.box3d.image_ops import _fold_band_means, _nudge, is_full_cover, split_full_cover
 from services.box3d.cases import NTSC_J, NTSC_U, PAL
@@ -24,11 +25,11 @@ from services.box3d.spine import _get_font, generate_spine
 
 _log = logging.getLogger(__name__)
 
-# Most pixels per mm a face is built at. LaunchBox's 1200 px at 2x
-# supersampling needs about 15.5 px/mm on a PAL case at 30 degrees.
-# RetroDB: 7.6, so a 142 mm jewel front is built about 1080 px wide, the
+# Most pixels per mm a face is built at.
+# RetroDB: the widest jewel front is built about FACE_HEIGHT px wide, the
 # size faces.FACE_MAX_EDGE keeps (PASS-59-326 §4.1).
-JEWEL_PX_PER_MM_MAX = 7.6
+JEWEL_PX_PER_MM_MAX = round(FACE_HEIGHT / max(
+    case.width for case in CASE_TYPES.values() if case.layout == "jewel"), 1)
 
 # The widest end strip, as a share of its card's width: PAL PS1's.
 _WIDEST_STRIP_SHARE = max(case.jewel.strip / case.jewel.back_card[0]
@@ -322,12 +323,12 @@ def jewel_faces(
     # Front: the booklet with equal top, bottom and right margins; the strip
     # left of it is the hinge strip, bare tray seen through the lid.
     front = Image.new("RGBA", (max(1, round(W * p)), max(1, round(H * p))), (*plastic, 255))
-    margin = (H - booklet_h) / 2
+    booklet_x, margin = case_type.booklet_origin_mm
     front.alpha_composite(
         booklet.convert("RGBA").resize(
             (max(1, round(booklet_w * p)), max(1, round(booklet_h * p))),
             Image.Resampling.LANCZOS),
-        (round((W - margin - booklet_w) * p), round(margin * p)),
+        (round(booklet_x * p), round(margin * p)),
     )
 
     left_strip = right_strip = middle = None
@@ -358,7 +359,7 @@ def jewel_faces(
     if case_type.tray_print is not None:
         # A clear tray shows the back card's printed panel through the
         # front's hinge strip. Scans do not carry it, so it is drawn.
-        panel = tray_print_panel(case_type.tray_print, (W - margin - booklet_w, card_h), p)
+        panel = tray_print_panel(case_type.tray_print, (booklet_x, card_h), p)
         front.alpha_composite(
             _through_window(panel, case_type.tray_print, D * _WINDOW_DEPTH_SCALE, view_angle, p),
             (0, round((H - card_h) / 2 * p)),
