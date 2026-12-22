@@ -47,12 +47,12 @@ def _edge(xs: np.ndarray, ys: np.ndarray, height: int):
     return slope, intercept
 
 
-def _straighten(im: Image.Image, x_one: int, x_two: int, top, bottom,
+def _straighten(im: Image.Image, x_near: int, x_far: int, top, bottom,
                 size: tuple[int, int]) -> Image.Image:
-    """The face between columns x_one and x_two, given in either order, as a
+    """The face between columns x_near and x_far, given in either order, as a
     flat `size` picture."""
     at = lambda line, x: line[0] * x + line[1]  # noqa: E731
-    left, right = min(x_one, x_two), max(x_one, x_two)
+    left, right = min(x_near, x_far), max(x_near, x_far)
     quad = (left, at(top, left), left, at(bottom, left),
             right, at(bottom, right), right, at(top, right))
     return im.transform(size, Image.Transform.QUAD, quad, Image.Resampling.BICUBIC)

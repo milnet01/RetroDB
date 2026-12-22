@@ -40,12 +40,12 @@ def uniform_filter1d(values: np.ndarray, size: int, axis: int = 0) -> np.ndarray
     lower = np.take(total, np.arange(0, n), axis=axis)
     return ((upper - lower) / size).astype(np.float32)
 
-def average_edge_colour(
+def extract_dominant_edge_color(
     image: Image.Image,
     edge: str = "left",
     sample_width: int = 5,
 ) -> tuple[int, int, int]:
-    """The average color along one edge of the image.
+    """The average color along one edge of the image; the name is Slipcase's.
 
     Args:
         image: Input image.
@@ -110,8 +110,8 @@ def case_edge_colours(
     plastic = _case_plastic(case_type, case_color)
     if plastic is not None:
         return plastic, plastic, plastic
-    top = average_edge_colour(front_image, edge="top")
-    return top, average_edge_colour(front_image, edge="bottom"), top
+    top = extract_dominant_edge_color(front_image, edge="top")
+    return top, extract_dominant_edge_color(front_image, edge="bottom"), top
 
 
 def inset_in_rim(
@@ -147,12 +147,12 @@ def inset_in_rim(
     right = width - side if opening == "right" else width
     # The lip's inner wall, in shade, so the sheet reads as sunk below it. A
     # one-pixel lip has no room for one and must still read as the plastic.
-    wall_w = round(rim * _RIM_WALL_SHARE) if wall and rim > 1 else 0
-    if wall_w:
+    band = round(rim * _RIM_WALL_SHARE) if wall and rim > 1 else 0
+    if band:
         shade = tuple(round(c * _RIM_WALL_SHADE) for c in plastic)
         framed.paste((*shade, 255), (
-            max(0, left - wall_w), top - wall_w,
-            min(width, right + wall_w), height - rim + wall_w,
+            max(0, left - band), top - band,
+            min(width, right + band), height - rim + band,
         ))
     art = face if face.mode == "RGBA" else face.convert("RGBA")
     art = art.resize((max(1, right - left), height - top - rim), Image.Resampling.LANCZOS)

@@ -558,10 +558,11 @@ For the *image* side: `_standardize_with_tracking` and the single-shot
 `standardize_image` both run `image_utils.resize_to_standard` (decode
 in context manager → copy pixels → close source → upscale/downscale/skip
 → atomic save), which returns `'skipped'` / `'upscaled'` /
-`'downscaled'`. The job asks it for four things the single-shot call does
-not: it opens any format Pillow knows, ignores the EXIF orientation, does
-not save a margin crop on a picture already the right size, and raises
-when a file cannot be opened or saved. After each upscale or downscale the
+`'downscaled'`. The job asks it for things the single-shot call does not:
+it opens any format Pillow knows, does not turn a picture by its EXIF
+orientation (the size check before that does read it), does not save a
+margin crop on a picture already the right size, raises when a file
+cannot be opened or saved, and never defers an upscale. After each upscale or downscale the
 job regenerates the responsive variants so cards pick up the new primary
 on the next page load.
 

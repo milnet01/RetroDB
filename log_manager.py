@@ -83,6 +83,8 @@ CATEGORY_LOGGERS = {
     'image_resize': [
         'services.jobs.image_resize',
         'services.image_utils',
+        'services.image_srcset',
+        'services.gpu_providers',
     ],
     'rom_tools': [
         'rom_tools',

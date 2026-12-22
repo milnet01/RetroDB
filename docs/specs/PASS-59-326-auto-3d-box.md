@@ -73,8 +73,8 @@ copied across. Two changes only:
 - **Built at the stored size.** Slipcase builds faces up to 1600 px and the
   import then shrinks them to 1080. The port caps the front at
   `box_faces.TARGET_HEIGHT` (1080 px) tall from the start, and a jewel
-  case's pixels per mm at `TARGET_HEIGHT / case height`, so no face is
-  drawn larger than it is kept.
+  case's pixels per mm at `TARGET_HEIGHT` over the widest jewel case's
+  width, so no face is drawn larger than it is kept.
 
 ### 4.2 Choosing the pictures
 

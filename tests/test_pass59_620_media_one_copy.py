@@ -36,12 +36,16 @@ def test_the_sweep_scans_exactly_these_folders(media):
 
 
 def test_the_column_lists_follow_the_layout():
+    fields = tuple(row[0] for row in media_cleanup._media_layout())
+    assert media_cleanup._GAMES_MEDIA_COLUMNS == fields
+    assert media_cleanup._WISHLIST_MEDIA_COLUMNS == tuple(
+        f for f in fields if f not in media_cleanup._NOT_ON_WISHLIST)
     games = 'boxart, boxart_3d, screenshots, fanart, game_logo, boxart_back, video, manual'
     assert media_cleanup.GAMES_MEDIA_SQL == games
     assert media_cleanup.WISHLIST_MEDIA_SQL == 'boxart, boxart_3d, screenshots, fanart, video, manual'
 
 
-def test_a_new_media_type_reaches_every_list(media, monkeypatch):
+def test_a_new_media_type_reaches_the_sweep_and_the_used_names(media, monkeypatch):
     real = media_cleanup._media_layout
     monkeypatch.setattr(media_cleanup, '_media_layout', lambda: real() + (
         ('spinart', str(media / 'images' / 'spinart'), 'images/', False),))

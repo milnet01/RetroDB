@@ -211,7 +211,8 @@ _GAMES_MEDIA_COLUMNS = tuple(field for field, _root, _prefix, _is_list in _media
 _NOT_ON_WISHLIST = ('game_logo', 'boxart_back')
 _WISHLIST_MEDIA_COLUMNS = tuple(c for c in _GAMES_MEDIA_COLUMNS if c not in _NOT_ON_WISHLIST)
 # The one SELECT list of media columns, for every query that reads a game's or
-# wishlist item's files; a new media type is added to _media_layout only.
+# wishlist item's files; a new media type is added to _media_layout,
+# and to _NOT_ON_WISHLIST when the wishlist table lacks its column.
 GAMES_MEDIA_SQL = ', '.join(_GAMES_MEDIA_COLUMNS)
 WISHLIST_MEDIA_SQL = ', '.join(_WISHLIST_MEDIA_COLUMNS)
 

@@ -33,7 +33,7 @@ def test_the_record_carries_what_the_case_holds(monkeypatch):
 def test_the_viewer_draws_what_the_record_says_and_guesses_without_it():
     out = _run(_VIEWER_SETUP + r"""
 const scans = [{kind: 'media', url: 'm.webp', width: 500, height: 500}];
-// A disc is the one inside drawn with a round, many-sided hub.
+// A disc's printed top is drawn in many slices; a cartridge has one picture.
 const disc = (name, holds) => BV.insideParts('keep', {name, width_mm: 135, height_mm: 190, depth_mm: 14},
     null, [0, 0, 0], scans, {holds}).filter(q => q.tex).length > 6;
 console.log(JSON.stringify([disc('Some Box', 'disc'), disc('Some DVD Box', 'cartridge'),

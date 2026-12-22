@@ -22,12 +22,12 @@ _SERIAL_ALPHA = 230
 
 def _load_case_colors(path: Path) -> dict:
     """The platform colour table. A missing or damaged file is logged as a
-    warning and gives an empty table, so every spine is grey."""
+    warning and gives an empty table, so every generated spine is grey."""
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     except (OSError, ValueError) as e:
-        _log.warning("spine colours unavailable, spines are drawn grey: %s: %s",
+        _log.warning("spine colours unavailable, generated spines are drawn grey: %s: %s",
                      path.name, e)
         return {}
 
