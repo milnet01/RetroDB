@@ -8,10 +8,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _started_job_types():
-    """Every job type some module under services/ persists with persist_job_start
-    persist_job_queued or
-    run_game_list_job (ra_queue builds its type from a prefix, so it is
-    matched separately)."""
+    """Every job type some module under services/ persists with persist_job_start,
+    persist_job_queued or run_game_list_job (ra_queue builds its type from a
+    prefix, so it is matched separately)."""
     found = set()
     for path in (ROOT / 'services').rglob('*.py'):
         found |= set(re.findall(r"(?:persist_job_(?:start|queued)\(|run_game_list_job\(\s*self,)\s*'(\w+)'",

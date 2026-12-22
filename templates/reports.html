@@ -688,6 +688,8 @@ function clearScanResults() {
     ['filter-system', 'filter-mismatch-system'].forEach(id => {
         document.getElementById(id).options.length = 1;
     });
+    updateBatchCount('batchRenameBtn', 'batchCount', 0);
+    updateBatchCount('mismatchBatchRenameBtn', 'mismatchBatchCount', 0);
     updateLastScanIndicator(null);
     showModal('✅ ' + {{ _('Cleared')|tojson }}, {{ _('Scan results have been cleared.')|tojson }});
 }
@@ -812,6 +814,8 @@ function populateSystemFilters() {
             select.add(new Option(sys, sys));
         });
         select.value = current;
+        // A system with no games left is not in the list: show all again.
+        if (select.selectedIndex === -1) select.selectedIndex = 0;
     });
 }
 
@@ -943,7 +947,6 @@ function updateSortIndicators(tab) {
     });
 }
 
-// Update batch rename button state
 // A suggestion that equals the current name has nothing to rename (older
 // cached scans can still hold one).
 function hasRenameSuggestion(item) {
@@ -953,9 +956,13 @@ function hasRenameSuggestion(item) {
 function updateBatchRenameButton(filteredItems) {
     if (!Array.isArray(filteredItems)) filteredItems = [];
     const itemsWithSuggestions = filteredItems.filter(hasRenameSuggestion);
-    const count = itemsWithSuggestions.length;
-    const btn = document.getElementById('batchRenameBtn');
-    const countSpan = document.getElementById('batchCount');
+    updateBatchCount('batchRenameBtn', 'batchCount', itemsWithSuggestions.length);
+}
+
+// Show how many files a Batch Rename button would rename; off when none
+function updateBatchCount(buttonId, countId, count) {
+    const btn = document.getElementById(buttonId);
+    const countSpan = document.getElementById(countId);
     if (!btn || !countSpan) return;  // viewers have no rename controls
 
     countSpan.textContent = count;
@@ -1061,12 +1068,7 @@ function applyMismatchFilters() {
 
     // Update batch rename button count (only items with suggestions)
     const renameable = filtered.filter(i => i.suggested_name);
-    const btn = document.getElementById('mismatchBatchRenameBtn');
-    const countSpan = document.getElementById('mismatchBatchCount');
-    if (btn && countSpan) {
-        countSpan.textContent = renameable.length;
-        btn.disabled = renameable.length === 0;
-    }
+    updateBatchCount('mismatchBatchRenameBtn', 'mismatchBatchCount', renameable.length);
 
     saveFilterState();
 }
@@ -1287,9 +1289,10 @@ const BATCH_KINDS = {
         systemFilter: 'filter-mismatch-system',
         typeFilter: 'filter-mismatch-type',
         candidates: getFilteredMismatchItemsWithSuggestions,
-        // The server works out the new name from the game's scraped data.
+        // The server works out the new name from the game's scraped data, and
+        // refuses when it is not the one shown here.
         url: '/api/reports/rename-to-scraped',
-        requestBody: item => ({ game_id: item.game_id }),
+        requestBody: item => ({ game_id: item.game_id, expected_name: item.suggested_name }),
         rows: () => mismatchIssues,
         countId: 'count-mismatch',
         refresh: applyMismatchFilters

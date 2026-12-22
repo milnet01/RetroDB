@@ -1059,6 +1059,9 @@
   - type: fix
     label: 분석이 이제 3DO의 제조사를 Panasonic이 아니라 박물관과 같이 The 3DO Company로 표시합니다
     en: Analytics now names The 3DO Company as the maker of the 3DO, as the museum does, instead of Panasonic
+  - type: fix
+    label: ROM 보고서 페이지에서 이름 불일치 탭의 일괄 이름 변경은 이제 스캔 이후 바뀐 게임에 확인하지 않은 이름을 붙이지 않고 건너뜁니다. 결과를 지우면 일괄 이름 변경 버튼이 꺼집니다. 박물관에서는 NEC와 Hudson Soft처럼 협력사와 함께 만든 콘솔이 주 제조사의 색을 사용합니다
+    en: On the ROM Reports page, a batch rename from the Name Mismatches tab now skips a game that changed since the scan, instead of giving it a name you did not see, and Clear switches the batch rename buttons off. In the museum, consoles made with a partner, such as NEC with Hudson Soft, share the main maker's colour
   body: "<ul>\n  <li><strong>4.0은 RetroDB의 마지막 대규모 웹 버전입니다.</strong> 새 버전은 Windows, Linux, macOS용 데스크톱 앱과 Android 앱으로 나오며, 기존 라이브러리를 그대로 열 수 있습니다. 웹 버전은 계속 사용할 수 있으며, 버그 수정과 가끔 새로운 기능도 제공됩니다. 데스크톱 앱이 출시되면 설정 → 업데이트에서 링크를 확인할 수 있습니다.</li>\n  <li><strong>도움말 설명서가 모든 언어에서 최신 상태입니다.</strong>\n    영어 설명서에만 있던 부분도 이제 번역되었습니다.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

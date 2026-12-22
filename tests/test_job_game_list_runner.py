@@ -14,6 +14,7 @@ def saved(monkeypatch):
     calls = {'complete': []}
     monkeypatch.setattr(base, '_get_conn', lambda: sqlite3.connect(':memory:'))
     monkeypatch.setattr(base, 'persist_job_start', lambda t, p: calls.update(start=(t, p)) or 1)
+    monkeypatch.setattr(base, 'release_singleton_fd', lambda job: None)
     monkeypatch.setattr(base, 'persist_job_complete',
                         lambda i, status, error=None: calls['complete'].append((status, error)))
     return calls
@@ -76,6 +77,8 @@ def test_an_empty_list_and_a_failing_prepare(saved):
         raise RuntimeError('no table')
 
     broken = _job()
+    saved.pop('start')
     base.run_game_list_job(broken, 'demo', 'Demo', prepare, progress_counts=dict,
                            summary=lambda: '', log=base.logger)
     assert (broken.completed, broken.running, broken.error_message) == (True, False, 'no table')
+    assert 'start' not in saved and saved['complete'] == [('completed', None)]  # no row for it

@@ -1,7 +1,7 @@
 """PASS-59-657: the ROM Reports page keeps one copy of each shared thing."""
 import re
 
-from tests._util import read_source
+from tests._util import read_source, run_node_json
 
 PAGE = 'templates/reports.html'
 
@@ -12,9 +12,50 @@ def test_one_batch_runner_serves_both_tabs():
     assert src.count("getElementById('batchSuccessCount').textContent = success;") == 1
     # The Start button always runs the same handler; the run asks which tab.
     assert "setAttribute('data-on-click'" not in src
-    # Both rename routes are still reached.
-    assert "url: '/api/reports/rename-rom'," in src
-    assert "url: '/api/reports/rename-to-scraped'," in src
+
+
+def _between(src, start, end):
+    body = src[src.index(start):]
+    return body[:body.index(end)]
+
+
+def test_each_tab_renames_through_its_own_route_with_a_stale_check():
+    src = read_source(PAGE)
+    naming = _between(src, '    naming: {\n        title:', '\n    }')
+    mismatch = _between(src, '    mismatch: {\n        title:', '\n    }')
+    assert "url: '/api/reports/rename-rom'," in naming
+    assert 'old_name: item.filename, new_name: item.suggested }' in naming
+    assert "url: '/api/reports/rename-to-scraped'," in mismatch
+    assert 'expected_name: item.suggested_name }' in mismatch
+    assert "openBatchModal('naming')" in _between(src, 'function startBatchRename()', '\n}')
+    assert "openBatchModal('mismatch')" in _between(src, 'function startMismatchBatchRename()', '\n}')
+
+
+def test_a_system_gone_from_the_scan_goes_back_to_all_systems():
+    fill = _between(read_source(PAGE), 'function populateSystemFilters()', '\n}\n') + '\n}\n'
+    out = run_node_json("""
+      class Select {
+        constructor() { this.options = [{value: ''}, {value: 'Gone'}]; this.selectedIndex = 1; }
+        add(o) { this.options.push(o); }
+        get value() { return (this.options[this.selectedIndex] || {value: ''}).value; }
+        set value(v) { this.selectedIndex = this.options.findIndex(o => o.value === v); }
+      }
+      const els = {'filter-system': new Select(), 'filter-mismatch-system': new Select()};
+      els['filter-mismatch-system'].options[1].value = 'NES';
+      const document = {getElementById: id => els[id]};
+      function Option(text, value) { this.value = value; }
+      let allSystems = ['SNES', 'NES'];
+      """ + fill + """
+      populateSystemFilters();
+      console.log(JSON.stringify(Object.values(els).map(e => [e.selectedIndex, e.value])));
+    """)
+    assert out == [[0, ''], [1, 'NES']]
+
+
+def test_clear_switches_the_batch_buttons_off():
+    body = _between(read_source(PAGE), 'function clearScanResults()', '\n}\n')
+    assert "updateBatchCount('batchRenameBtn', 'batchCount', 0)" in body
+    assert "updateBatchCount('mismatchBatchRenameBtn', 'mismatchBatchCount', 0)" in body
 
 
 def test_no_fallback_for_the_old_cache_shape():

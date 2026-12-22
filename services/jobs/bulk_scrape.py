@@ -1197,6 +1197,9 @@ class BulkScrapeJob:
             # and the singleton lock held (A03#10). Match settings are read
             # once, before the loop.
             from scraper.scraper_manager import load_scraper_settings, get_match_settings
+            # The per-game code imports from this too; loaded here, a broken
+            # module fails the job instead of every game in turn.
+            import services.game_metadata_service  # noqa: F401
             match_settings = get_match_settings()
 
             for i, game_id in enumerate(_game_ids):

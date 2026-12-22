@@ -34,14 +34,17 @@ def _backfill_db(tmp_path, games):
 
 def _run_backfill(tmp_path, games, search):
     from services.jobs import alt_titles_backfill as backfill
+    from services.jobs import base
     job = backfill.AltTitlesBackfillJob()
     results = []
-    with patch.object(backfill, '_get_conn', side_effect=_backfill_db(tmp_path, games)), \
-         patch.object(backfill, 'persist_job_start', return_value='p1'), \
-         patch.object(backfill, 'persist_job_progress', return_value=None), \
-         patch.object(backfill, 'persist_job_complete',
+    connect = _backfill_db(tmp_path, games)
+    with patch.object(backfill, '_get_conn', side_effect=connect), \
+         patch.object(base, '_get_conn', side_effect=connect), \
+         patch.object(base, 'persist_job_start', return_value='p1'), \
+         patch.object(base, 'persist_job_progress', return_value=None), \
+         patch.object(base, 'persist_job_complete',
                       side_effect=lambda *a, **k: results.append((a, k))), \
-         patch.object(backfill, 'release_singleton_fd'), \
+         patch.object(base, 'release_singleton_fd'), \
          patch.object(backfill, 'configured_sources', return_value=['igdb']), \
          patch('scraper.scraper_manager.scraper_manager.search_games', side_effect=search):
         job.running = True
