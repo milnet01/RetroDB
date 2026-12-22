@@ -28,6 +28,10 @@
 # those .so files resolve from the host's current ROCm 6.4 install
 # (`librocblas.so.4`, `libamdhip64.so.6`, `libhipblaslt.so.0`, etc.).
 #
+# `fix_onnxruntime_rocm_rocsolver.sh` also supplies `librocsolver.so.0`, as
+# the distro-style package. Run it first to have rpm track that library; this
+# script still copies its own into /usr/local/lib.
+#
 # Re-run this script after any system update that touches ROCm or any
 # `pip install` that reinstalls `onnxruntime-rocm`. Also see its sibling
 # `fix_onnxruntime_rocm_execstack.py` for the exec-stack patch.

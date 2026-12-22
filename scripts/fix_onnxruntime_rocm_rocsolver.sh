@@ -16,6 +16,10 @@
 # exec-stack patch (`fix_onnxruntime_rocm_execstack.py`) and the legacy hipBLAS
 # ABI bridge (`fix_onnxruntime_rocm_libhipblas.sh`).
 #
+# The two overlap: libhipblas.sh also supplies librocsolver.so.0, as a copy in
+# /usr/local/lib, and once it has, this script finds it and does nothing. Run
+# this one first to have rpm track an installed rocsolver.
+#
 # What this does
 # --------------
 # Idempotent. If `librocsolver.so.0` already resolves, it exits OK. Otherwise it
