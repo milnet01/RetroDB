@@ -60,6 +60,11 @@ from settings_manager import get_setting
 
 logger = logging.getLogger(__name__)
 
+# A RetroArch `key = value` line, quotes optional: retroarch.cfg, a core's
+# .info and a core-options file. The player's own files are held to the quoted
+# form (services/player.py).
+LOOSE_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$')
+
 # PASS-59-140 — settings RetroDB lays over the user's own retroarch.cfg on
 # every RetroArch launch, so one bad local value cannot break games.
 _RETROARCH_OVERRIDES = Path(config.BASE_DIR) / 'data' / 'retroarch-overrides.cfg'
@@ -126,7 +131,6 @@ _VICE_PAD_DEFAULTS = {
     'vice_mapper_rl': 'RETROK_LEFT', 'vice_mapper_rr': 'RETROK_RIGHT',
     'vice_mapper_start': 'RETROK_F1',
 }
-_OPT_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$')
 
 
 def _vice_option_files(binary_str: str, core_path: str, rom_path: Path) -> list:
@@ -164,7 +168,7 @@ def _merge_pad_defaults(target: Path) -> None:
     lines = target.read_text(encoding='utf-8').splitlines(True) if target.is_file() else []
     todo = dict(_VICE_PAD_DEFAULTS)
     for i, line in enumerate(lines):
-        km = _OPT_LINE.match(line)
+        km = LOOSE_CFG_LINE.match(line)
         if km and km.group(1) in todo:
             value = todo.pop(km.group(1))
             if km.group(2) == '---':

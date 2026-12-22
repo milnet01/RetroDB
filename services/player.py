@@ -35,7 +35,9 @@ from services.launcher.base import LaunchResolutionError
 
 logger = logging.getLogger(__name__)
 
-_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"([^"\n]*)"\s*$')
+# The quoted form only: _read rejects a whole file on a line that does not
+# match. launch_resolver.LOOSE_CFG_LINE takes unquoted values too.
+_STRICT_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"([^"\n]*)"\s*$')
 _SKIP_LINE = re.compile(r'^\s*(#.*)?$')
 
 # §4.4's base block. Rewritten before every launch; every other line of the
@@ -164,7 +166,7 @@ def _read(path: Path) -> Optional[dict]:
         return {}
     out = {}
     for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
-        m = _CFG_LINE.match(line)
+        m = _STRICT_CFG_LINE.match(line)
         if m:
             out[m.group(1)] = m.group(2)
         elif not _SKIP_LINE.match(line):
@@ -183,7 +185,7 @@ def _set_keys(path: Path, values: dict) -> None:
     lines = path.read_text(encoding='utf-8').splitlines(True) if path.is_file() else []
     todo = dict(values)
     for i, line in enumerate(lines):
-        m = _CFG_LINE.match(line) or re.match(r'^\s*([A-Za-z0-9_]+)\s*=', line)
+        m = _STRICT_CFG_LINE.match(line) or re.match(r'^\s*([A-Za-z0-9_]+)\s*=', line)
         if m and m.group(1) in values:
             lines[i] = f'{m.group(1)} = "{values[m.group(1)]}"\n' if m.group(1) in todo else ''
             todo.pop(m.group(1), None)
