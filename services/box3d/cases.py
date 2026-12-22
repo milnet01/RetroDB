@@ -131,6 +131,18 @@ class CaseType:
     keep_side_rim: float = 0.0
     # The real shape the 3D viewer draws; None for a flat box (SLIP-0125).
     shape: CaseShape | None = None
+    # RetroDB: whether a disc sits inside, where `holds` cannot tell from
+    # the paper and overlay.
+    disc: bool | None = None
+
+    @property
+    def holds(self) -> str:
+        """What the 3D viewer draws inside: "disc", or "cartridge" (a card or
+        a PSP's UMD too)."""
+        disc = self.disc
+        if disc is None:
+            disc = self.jewel is not None or self.texture in ("dvd", "bluray")
+        return "disc" if disc else "cartridge"
 
     @property
     def layout(self) -> str:
@@ -348,6 +360,7 @@ CASE_TYPES: dict[str, CaseType] = {
         width=144, height=207, depth=21,
         platforms=("Saturn", "Sega CD"),
         plastic=_BLACK_KEEP, texture="clamshell", keep_rim=_CLAMSHELL_RIM_MM,
+        disc=True,
     ),
     "PS1 Jewel Case (NTSC-U)": CaseType(
         name="PS1 Jewel Case (NTSC-U)",
@@ -514,7 +527,7 @@ CASE_TYPES: dict[str, CaseType] = {
         name="PC Engine HuCard Case",
         width=142, height=125, depth=10,
         platforms=(),
-        jewel=_STANDARD_PAPER, plastic=_BLACK_TRAY,
+        jewel=_STANDARD_PAPER, plastic=_BLACK_TRAY, disc=False,
     ),
     # One owner's measurement, axes unlabelled; LaunchBox's images stand it
     # portrait. Early games came in cardboard; this is the later plastic case.

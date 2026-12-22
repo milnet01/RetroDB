@@ -350,7 +350,9 @@
     const SHOW_THROUGH = 0.55;  // a cover's picture seen through its paper: faded this far to white
     const CARDBOARD = [0.72, 0.66, 0.56];
     const CARTRIDGE = [0.12, 0.12, 0.13];   // a cartridge's bare plastic
-    const DISC_CASES = /PS[2-5]|DVD|Blu-ray|Xbox|Wii|GameCube|Jewel|Long Box|Multiway|Maxibox/;
+    // Whether a case holds a disc, asked only of a case type RetroDB does not
+    // know; for the rest the record says (cases.py::CaseType.holds).
+    const UNKNOWN_DISC_CASES = /PS[2-5]|DVD|Blu-ray|Xbox|Wii|GameCube|Jewel|Long Box|Multiway|Maxibox/;
     // Cards and small cartridges held in a keep case: [name, width, height, thickness] in mm.
     const CARDS = [[/Switch/, 21, 31, 3.3], [/3DS|DS Case/, 35, 33, 3.8], [/Vita/, 22, 30, 2],
         [/PSP/, 64, 65, 4.2], [/HuCard/, 54, 85, 1]];
@@ -360,6 +362,9 @@
     // ConsoleMods' "Dimensions for Game Cartridges" gives 109 x 70 x 17 mm,
     // one mould for Genesis and PAL; the user's ruler read 108 x 70 (2026-11-21).
     const CLIPPED_CARTRIDGES = [[/Genesis Clamshell/, 109, 70, 17]];
+    // The booklet under a PS5 or PS3 case's clips: how far it lies off the
+    // lid's inside, and how thick it is, in mm.
+    const BOOKLET = {gap: 0.15, thick: 1.5};
 
     function caseKind(name) {
         const n = String(name || '');
@@ -480,7 +485,8 @@
     const scanUrl = s => (s ? `/static/${encodeURI(s.url)}` : null);
 
     // What sits inside the case, placed as it sits when the case is closed.
-    // `game` is what the record says of the game: {discs, region, covers: face → picture}.
+    // `game` is what the record says of the game and its case:
+    // {discs, region, covers: face → picture, holds: 'disc' | 'cartridge' | null}.
     function insideParts(kind, c, shape, plastic, scans, game = {}) {
         const out = [];
         const w = c.width_mm / 2, h = c.height_mm / 2, d = c.depth_mm / 2;
@@ -499,17 +505,7 @@
             inside = insides[0] || null;
         }
 
-        if (kind === 'carton') {
-            const ch = 0.75 * c.height_mm, ct = Math.min(0.6 * c.depth_mm, 22);
-            const cw = Math.min(c.width_mm - 8, ch * (aspectOf(media) || 0.8));
-            out.push(...cuboid([0, -h + ch / 2 + 1, d - ct / 2 - 2], [cw, ch, ct], 'slide', CARTRIDGE,
-                {front: scanUrl(media)}, 0.45 * ch));
-            if (manual) {
-                out.push(...cuboid([0, 0, -d + 2], [c.width_mm - 6, c.height_mm - 6, 1.5], 'slide', [1, 1, 1],
-                    {front: scanUrl(manual)}, 0.25 * c.height_mm));
-            }
-            return out;
-        }
+        if (kind === 'carton') return cartonParts(c, media, manual);
 
         const lidInside = d - sheet - PAPER_MM;   // the lid's inside, facing -z
         const spread = !insideLeft && aspectOf(inside) > 1.2;
@@ -546,73 +542,116 @@
             out.push(...ps5Base(c, floor, plastic, media));
         } else if (ps3) {
             out.push(...ps3Base(c, floor, plastic, media));
-        } else if (DISC_CASES.test(name)) {
-            const r = Math.min(/GameCube/.test(name) ? 40 : 60, w - 3, h - 3);
-            out.push(...annulus(0, 0, floor, floor + 1.2, r + 1, r + 2.5, 'base', plastic));
-            out.push(...rosette(0, 0, floor, floor + 5, 'base', plastic));
-            out.push(...annulus(0, 0, floor + 2, floor + 3.2, 7.5, r, 'base', SILVER, scanUrl(media)));
+        } else if (game.holds ? game.holds === 'disc' : UNKNOWN_DISC_CASES.test(name)) {
+            out.push(...discBase(c, floor, plastic, media));
         } else if (CLIPPED_CARTRIDGES.some(([pattern]) => pattern.test(name))) {
-            const [, long, short, ct] = CLIPPED_CARTRIDGES.find(([pattern]) => pattern.test(name));
-            // No scan: on its side, as in the user's PAL case.
-            const across = (aspectOf(media) || 0) > 1;
-            const [cw, ch] = across ? [long, short] : [short, long];
-            const high = Math.min(ct + 1, c.depth_mm - 2), clip = 3;
-            out.push(...cuboid([0, 0, floor + ct / 2], [cw, ch, ct], 'base', CARTRIDGE,
-                {front: scanUrl(media)}));
-            for (const y of [ch / 2 + clip / 2, -ch / 2 - clip / 2]) {
-                out.push(...cuboid([0, y, floor + high / 2], [14, clip, high], 'base', plastic));
-            }
+            out.push(...clippedCartridgeBase(c, floor, plastic, media));
         } else {
-            const card = CARDS.find(([pattern]) => pattern.test(name));
-            let [cw, ch, ct] = card ? card.slice(1) : [0.75 * c.width_mm, 0.55 * c.height_mm,
-                Math.min(c.depth_mm - 3, 18)];
-            if (!card && aspectOf(media)) cw = Math.min(c.width_mm - 10, ch * aspectOf(media));
-            const cy = card ? h * 0.25 : 0, wall = 1.5, high = Math.min(ct + 1, c.depth_mm - 2);
-            out.push(...cuboid([0, cy, floor + ct / 2], [cw, ch, ct], 'base', CARTRIDGE,
-                {front: scanUrl(media)}));
-            for (const [x, y, sx, sy] of [[0, ch / 2 + wall, cw + 4 * wall, wall], [0, -ch / 2 - wall, cw + 4 * wall, wall],
-                [cw / 2 + wall, 0, wall, ch], [-cw / 2 - wall, 0, wall, ch]]) {
-                out.push(...cuboid([x, cy + y, floor + high / 2], [sx, sy, high], 'base', plastic));
-            }
+            out.push(...cardBase(c, floor, plastic, media));
         }
 
-        if (kind === 'jewel') {
-            // Two tabs on the lid's opening side hold the booklet.
-            for (const y of [h * 0.4, -h * 0.4]) {
-                out.push(...cuboid([w - 3, y, lidInside - 1], [4, 10, 2], 'lid', plastic));
-            }
-            return out;
-        }
-        if (/PS2/.test(name) && !manual) {
-            // The memory-card holder: a low frame. A manual lies over it, so
-            // it is drawn only without one: its walls, edge-on under the
-            // manual, would show through in streaks.
-            const [mx, my, mw, mh] = [w - 40, -h + 35, 60, 44];
-            for (const [x, y, sx, sy] of [[0, mh / 2, mw, 1.5], [0, -mh / 2, mw, 1.5],
-                [mw / 2, 0, 1.5, mh], [-mw / 2, 0, 1.5, mh]]) {
-                out.push(...cuboid([mx + x, my + y, lidInside - 1.5], [sx, sy, 3], 'lid', plastic));
-            }
-        }
-        if (ps5) {
-            out.push(...ps5Lid(c, lidInside, plastic, manual));
-            return out;
-        }
-        if (ps3) {
-            out.push(...ps3Lid(c, lidInside, plastic, manual));
-            return out;
-        }
-        if (manual) {
-            const aspect = aspectOf(manual) || 0.7;
-            let bh = c.height_mm - 16, bw = bh * aspect;
-            if (bw > c.width_mm - 14) { bw = c.width_mm - 14; bh = bw / aspect; }
-            const z = lidInside - 4;
-            out.push(...cuboid([0, 0, z], [bw, bh, 1.5], 'lid', [1, 1, 1], {back: scanUrl(manual)}));
-            // The clips at its top and bottom edges; a GameCube's are its own.
-            for (const y of gamecube ? [] : [bh / 2 - 1, -bh / 2 + 1]) {
-                out.push(...cuboid([0, y, z - 1.5], [14, 4, 1.5], 'lid', plastic));
-            }
-        }
+        if (kind === 'jewel') return out.concat(jewelTabs(c, lidInside, plastic));
+        if (/PS2/.test(name) && !manual) out.push(...memoryCardHolder(c, lidInside, plastic));
+        if (ps5) return out.concat(ps5Lid(c, lidInside, plastic, manual));
+        if (ps3) return out.concat(ps3Lid(c, lidInside, plastic, manual));
+        // A GameCube's clips are its own, drawn by gamecubeLid.
+        if (manual) out.push(...plainBooklet(c, lidInside, plastic, manual, !gamecube));
         if (gamecube) out.push(...gamecubeLid(c, lidInside, plastic, !!manual, game.region, !inside));
+        return out;
+    }
+
+    // --- Plain insides ----------------------------------------------------
+    // What insideParts picks from for a case with no design of its own.
+
+    // A card box's cartridge and manual, which rise out of its top.
+    function cartonParts(c, media, manual) {
+        const h = c.height_mm / 2, d = c.depth_mm / 2;
+        const ch = 0.75 * c.height_mm, ct = Math.min(0.6 * c.depth_mm, 22);
+        const cw = Math.min(c.width_mm - 8, ch * (aspectOf(media) || 0.8));
+        const out = cuboid([0, -h + ch / 2 + 1, d - ct / 2 - 2], [cw, ch, ct], 'slide', CARTRIDGE,
+            {front: scanUrl(media)}, 0.45 * ch);
+        if (manual) {
+            out.push(...cuboid([0, 0, -d + 2], [c.width_mm - 6, c.height_mm - 6, 1.5], 'slide', [1, 1, 1],
+                {front: scanUrl(manual)}, 0.25 * c.height_mm));
+        }
+        return out;
+    }
+
+    // A disc on its hub, inside a low ring.
+    function discBase(c, floor, plastic, media) {
+        const w = c.width_mm / 2, h = c.height_mm / 2;
+        // Any GameCube takes the 80 mm disc. "GameCube Case (NTSC-J)" is drawn
+        // here: GAMECUBE leaves it out, its DVD-sized tray being wider than
+        // that case.
+        const r = Math.min(/GameCube/.test(c.name || '') ? 40 : 60, w - 3, h - 3);
+        return [...annulus(0, 0, floor, floor + 1.2, r + 1, r + 2.5, 'base', plastic),
+            ...rosette(0, 0, floor, floor + 5, 'base', plastic),
+            ...annulus(0, 0, floor + 2, floor + 3.2, 7.5, r, 'base', SILVER, scanUrl(media))];
+    }
+
+    // A cartridge held by a clip at each end (CLIPPED_CARTRIDGES).
+    function clippedCartridgeBase(c, floor, plastic, media) {
+        const [, long, short, ct] = CLIPPED_CARTRIDGES.find(([pattern]) => pattern.test(c.name || ''));
+        // No scan: on its side, as in the user's PAL case.
+        const across = (aspectOf(media) || 0) > 1;
+        const [cw, ch] = across ? [long, short] : [short, long];
+        const high = Math.min(ct + 1, c.depth_mm - 2), clip = 3;
+        const out = cuboid([0, 0, floor + ct / 2], [cw, ch, ct], 'base', CARTRIDGE,
+            {front: scanUrl(media)});
+        for (const y of [ch / 2 + clip / 2, -ch / 2 - clip / 2]) {
+            out.push(...cuboid([0, y, floor + high / 2], [14, clip, high], 'base', plastic));
+        }
+        return out;
+    }
+
+    // A card or small cartridge walled round: a CARDS size, else a share of
+    // the case.
+    function cardBase(c, floor, plastic, media) {
+        const h = c.height_mm / 2;
+        const card = CARDS.find(([pattern]) => pattern.test(c.name || ''));
+        let [cw, ch, ct] = card ? card.slice(1) : [0.75 * c.width_mm, 0.55 * c.height_mm,
+            Math.min(c.depth_mm - 3, 18)];
+        if (!card && aspectOf(media)) cw = Math.min(c.width_mm - 10, ch * aspectOf(media));
+        const cy = card ? h * 0.25 : 0, wall = 1.5, high = Math.min(ct + 1, c.depth_mm - 2);
+        const out = cuboid([0, cy, floor + ct / 2], [cw, ch, ct], 'base', CARTRIDGE,
+            {front: scanUrl(media)});
+        for (const [x, y, sx, sy] of [[0, ch / 2 + wall, cw + 4 * wall, wall], [0, -ch / 2 - wall, cw + 4 * wall, wall],
+            [cw / 2 + wall, 0, wall, ch], [-cw / 2 - wall, 0, wall, ch]]) {
+            out.push(...cuboid([x, cy + y, floor + high / 2], [sx, sy, high], 'base', plastic));
+        }
+        return out;
+    }
+
+    // Two tabs on a jewel lid's opening side hold the booklet.
+    function jewelTabs(c, lidInside, plastic) {
+        const w = c.width_mm / 2, h = c.height_mm / 2;
+        return [h * 0.4, -h * 0.4].flatMap(y => cuboid([w - 3, y, lidInside - 1], [4, 10, 2], 'lid', plastic));
+    }
+
+    // A PS2 case's memory-card holder: a low frame. A manual lies over it, so
+    // it is drawn only without one: its walls, edge-on under the manual,
+    // would show through in streaks.
+    function memoryCardHolder(c, lidInside, plastic) {
+        const out = [], w = c.width_mm / 2, h = c.height_mm / 2;
+        const [mx, my, mw, mh] = [w - 40, -h + 35, 60, 44];
+        for (const [x, y, sx, sy] of [[0, mh / 2, mw, 1.5], [0, -mh / 2, mw, 1.5],
+            [mw / 2, 0, 1.5, mh], [-mw / 2, 0, 1.5, mh]]) {
+            out.push(...cuboid([mx + x, my + y, lidInside - 1.5], [sx, sy, 3], 'lid', plastic));
+        }
+        return out;
+    }
+
+    // The booklet off the lid, with a clip at its top and bottom edges when
+    // `clips`.
+    function plainBooklet(c, lidInside, plastic, manual, clips) {
+        const aspect = aspectOf(manual) || 0.7;
+        let bh = c.height_mm - 16, bw = bh * aspect;
+        if (bw > c.width_mm - 14) { bw = c.width_mm - 14; bh = bw / aspect; }
+        const z = lidInside - 4;
+        const out = cuboid([0, 0, z], [bw, bh, 1.5], 'lid', [1, 1, 1], {back: scanUrl(manual)});
+        for (const y of clips ? [bh / 2 - 1, -bh / 2 + 1] : []) {
+            out.push(...cuboid([0, y, z - 1.5], [14, 4, 1.5], 'lid', plastic));
+        }
         return out;
     }
 
@@ -624,8 +663,7 @@
     // the spine at the bottom; two disc-handling pictures sit at the bottom by
     // the opening side; "NINTENDO GAMECUBE" and its cube are moulded across
     // the top. A two-disc case holds its first disc on a hinged hexagonal flap
-    // over the second. Not drawn, being unreadable in the photos: the patent
-    // line along the hinge, the model number and the CE mark.
+    // over the second.
     const GAMECUBE = /^GameCube (DVD|Player's Choice) Case/;
     const GC_TRAY = {x: 4, y: 1, halfW: 54, halfH: 53, flatH: 28, thick: 1.5};
     const GC_HOLE = {length: 18, tongue: 10};       // the latch hole in the finger groove
@@ -895,14 +933,14 @@
     };
 
     // The wall round a half's inside, from z0 to z1; `p` is the case's sizes (PS5 or PS3).
-    function ps5Wall(c, z0, z1, name, colour, p = PS5) {
+    function caseWall(c, z0, z1, name, colour, p = PS5) {
         const x = c.width_mm / 2 - p.wallIn, y = c.height_mm / 2 - p.wallIn, t = p.wallWidth;
         return [[[-x, y], [x, y]], [[x, y], [x, -y]], [[x, -y], [-x, -y]], [[-x, -y], [-x, y]]]
             .flatMap(([a, b]) => bar(a, b, t, z0, z1, name, colour));
     }
 
     // The disc ring of a PS5 or PS3 case (`p`): its top drops into a rounded dip at each of p.dips.
-    function ps5Ring(z0, colour, p = PS5, segments = 120) {
+    function discRing(z0, colour, p = PS5, segments = 120) {
         const out = [], r0 = p.ringIn, r1 = p.ringOut;
         const topAt = a => {
             let z = z0 + p.ringHigh;
@@ -968,7 +1006,7 @@
     // The disc half: wall, ring, hub and the disc on it.
     function ps5Base(c, floor, plastic, media) {
         const out = [], raised = lift(plastic, 0.1), p = PS5;
-        out.push(...ps5Wall(c, floor, -0.5, 'base', raised));
+        out.push(...caseWall(c, floor, -0.5, 'base', raised));
         // The hooks that keep the case shut, on the opening wall's inside near
         // each end; they reach up past the seam into the lid when it closes.
         const hx = c.width_mm / 2 - p.wallIn - p.wallWidth / 2 - p.latch.reach / 2;
@@ -976,7 +1014,7 @@
             out.push(...cuboid([hx, s * (c.height_mm / 2 - p.latch.fromEnd), (floor + 1 + 0.8) / 2],
                 [p.latch.reach, p.latch.length, 0.8 - floor - 1], 'base', raised));
         }
-        out.push(...ps5Ring(floor, raised));
+        out.push(...discRing(floor, raised));
         const top = floor + p.platformHigh, hub = ps5HubPicture(raised);
         out.push(...annulus(0, 0, floor, top, p.button, p.platform, 'base', raised, hub));
         for (let k = 0; k < p.tongues; k++) {
@@ -1000,7 +1038,7 @@
     function bookletClip(w, cy, clip, lidInside, raised) {
         const out = [];
         const zc = lidInside - clip.high;   // the clips' face, over the booklet
-        const bookletTop = 1.65;            // the booklet's face, above the lid's inside
+        const bookletTop = BOOKLET.gap + BOOKLET.thick;   // the booklet's face, above the lid's inside
         // A clip: a flat frame with rounded corners on its spine side, held over the
         // booklet's corner by a post past the booklet's edge. A U slot runs right
         // through it; the tongue inside joins the frame at the spine end, runs flat,
@@ -1064,13 +1102,13 @@
     function ps5Lid(c, lidInside, plastic, manual) {
         const out = [], w = c.width_mm / 2, h = c.height_mm / 2, raised = lift(plastic, 0.1);
         const {clip, rail} = PS5;
-        out.push(...ps5Wall(c, 0.5, lidInside, 'lid', raised));
+        out.push(...caseWall(c, 0.5, lidInside, 'lid', raised));
         if (manual) {
             // Between the rails, its opening-side edge under the clips (photos, 2026-11-25).
             const aspect = aspectOf(manual) || 0.7, edge = w - PS5.bookletFromOpening;
             let bh = 2 * (h - rail.fromEdge) - 3, bw = Math.min(bh * aspect, edge + w - PS5.wallIn - 2);
             if (bw < bh * aspect) bh = bw / aspect;
-            out.push(...cuboid([edge - bw / 2, 0, lidInside - 0.15 - 1.5 / 2], [bw, bh, 1.5], 'lid', [1, 1, 1],
+            out.push(...cuboid([edge - bw / 2, 0, lidInside - BOOKLET.gap - BOOKLET.thick / 2], [bw, bh, BOOKLET.thick], 'lid', [1, 1, 1],
                 {back: scanUrl(manual)}));
         }
         for (const s of [1, -1]) {
@@ -1212,14 +1250,14 @@
     function ps3Base(c, floor, plastic, media) {
         const out = [], raised = lift(plastic, 0.1), p = PS3, h = c.height_mm / 2;
         const x = c.width_mm / 2 - p.wallIn, top = floor + p.padHigh, discTop = floor + p.discAt + 1.2;
-        out.push(...ps5Wall(c, floor, -0.5, 'base', raised, p));
+        out.push(...caseWall(c, floor, -0.5, 'base', raised, p));
         out.push(...bar([-x, h - p.cross.fromTop], [x, h - p.cross.fromTop], p.cross.width,
             floor, floor + p.cross.high, 'base', raised));
         // A tiny rib on the top wall's inside, midway (photo 053).
         out.push(...cuboid([0, h - p.wallIn - p.wallWidth - 0.5, (floor - 0.5) / 2], [1, 1, -0.5 - floor],
             'base', raised));
         out.push(...ps3Catches(c, floor, -0.5, 'base', raised, true));
-        out.push(...ps5Ring(floor, raised, p));
+        out.push(...discRing(floor, raised, p));
         out.push(...annulus(0, 0, floor, top, 0.01, p.pad, 'base', raised, ps3HubPicture(raised), 64));
         const corner = deg => [p.button * Math.cos(rad(deg)), p.button * Math.sin(rad(deg))];
         out.push(...prism([corner(90), corner(210), corner(330)], top, floor + p.buttonHigh, 'base',
@@ -1241,7 +1279,7 @@
     function ps3Lid(c, lidInside, plastic, manual) {
         const out = [], w = c.width_mm / 2, h = c.height_mm / 2, raised = lift(plastic, 0.1), p = PS3;
         const x = w - p.wallIn, crossY = h - p.cross.fromTop;
-        out.push(...ps5Wall(c, 0.5, lidInside, 'lid', raised, p));
+        out.push(...caseWall(c, 0.5, lidInside, 'lid', raised, p));
         out.push(...bar([-x, crossY], [x, crossY], p.cross.width, lidInside - p.cross.high, lidInside,
             'lid', raised));
         out.push(...ps3Catches(c, 0.5, lidInside, 'lid', raised, false));
@@ -1253,7 +1291,7 @@
             const aspect = aspectOf(manual) || 0.7, edge = w - p.bookletFromOpening;
             let bh = y1 - y0, bw = Math.min(bh * aspect, edge + w - p.wallIn - 2);
             if (bw < bh * aspect) bh = bw / aspect;
-            booklet.push(...cuboid([edge - bw / 2, (y0 + y1) / 2, lidInside - 0.15 - 1.5 / 2], [bw, bh, 1.5], 'lid',
+            booklet.push(...cuboid([edge - bw / 2, (y0 + y1) / 2, lidInside - BOOKLET.gap - BOOKLET.thick / 2], [bw, bh, BOOKLET.thick], 'lid',
                 [1, 1, 1], {back: scanUrl(manual)}));
         }
         return glass(out).concat(booklet);
@@ -1510,7 +1548,7 @@
         const shines = p => p.clear || (!p.tex && !(p.shell && kind === 'carton'));
         const patches = splitShell(shell, hinge)
             .concat(insideParts(kind, record.case, shape, plastic, scans,
-                {discs: record.discs || 1, region: record.region,
+                {discs: record.discs || 1, region: record.region, holds: record.holds,
                     covers: {front: faceUrl('front'), back: faceUrl('back')}}));
         if (record.hanging_tab) patches.push(...hangingTab(record.case, plastic));
         if (shape && hasRecess(shape) && GAMECUBE.test(record.case.name)) {
