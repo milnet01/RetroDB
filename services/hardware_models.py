@@ -6,7 +6,8 @@ numbers, matched as whole tokens in the controller's name, because the
 controllers table's ids differ between installs and its names carry the
 maker's part number ("DualShock (SCPH-1200)").
 
-Every model is CC BY 4.0 unless its entry names another `licence` (CC BY-SA 4.0).
+The allowed licences are CC BY 4.0 (the default when an entry names none) and
+CC BY-SA 4.0 (the entry's `licence`), as CONTRIBUTING.md says.
 A downloaded one carries its title, author and
 Sketchfab page, and was changed here (cleaned, cut, shrunk); `ours` marks a
 model made for RetroDB. One that carries real logos names their owners in

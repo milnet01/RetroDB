@@ -125,6 +125,30 @@ def museum_rows():
     conn.close()
 
 
+# The licences CONTRIBUTING.md accepts; an entry that names none is CC BY 4.0.
+ALLOWED_LICENCES = {'CC BY 4.0', 'CC BY-SA 4.0'}
+
+
+@pytest.mark.parametrize('key', sorted(LISTED))
+def test_model_has_an_allowed_licence(key):
+    assert LISTED[key].get('licence', 'CC BY 4.0') in ALLOWED_LICENCES
+
+
+@pytest.mark.parametrize('ours', [False, True])
+def test_credit_never_claims_cc_by_for_another_licence(ours):
+    import app
+    from flask import render_template_string
+
+    model = {'title': 'A pad', 'author': 'Someone', 'source': 'https://example.org/pad',
+             'licence': 'CC0 1.0', 'ours': ours}
+    with app.app.test_request_context('/'):
+        html = render_template_string(
+            '{% from "museum/_parts/model_credit.html" import model_credit %}{{ model_credit(m) }}',
+            m=model)
+    assert 'CC0 1.0' in html
+    assert 'CC BY' not in html and 'creativecommons.org' not in html
+
+
 def test_museum_page_offers_each_model_with_its_credit(museum_rows, admin_test_client):
     client, _csrf = admin_test_client()
     html = client.get(f'/museum/{SYSTEM_ID}').get_data(as_text=True)

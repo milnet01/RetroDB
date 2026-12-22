@@ -1,0 +1,21 @@
+{# The specification keys and labels, listed once, in the order shown. Calls
+   the caller with the label and value of each one the console has, except
+   the keys in `skip`. A macro, so the labels are translated per request. #}
+{% macro spec_rows(specs, skip=()) %}
+{% for key, label in [
+    ('manufacturer', _('Manufacturer')),
+    ('released', _('Released')),
+    ('cpu', _('CPU')),
+    ('gpu', _('GPU')),
+    ('ram', _('RAM')),
+    ('vram', _('VRAM')),
+    ('resolution', _('Resolution')),
+    ('colors', _('Colors')),
+    ('sound', _('Sound')),
+    ('media', _('Media')),
+    ('storage', _('Storage')),
+    ('generation', _('Generation'))
+] if key not in skip and specs.get(key) %}
+{{ caller(label, specs[key]) }}
+{% endfor %}
+{%- endmacro %}

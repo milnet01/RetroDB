@@ -1,0 +1,5 @@
+{# The console pages' scripts, the same in all three views. #}
+<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
+{% if page_models %}
+<script src="{{ url_for('static', filename='js/hardware-model.js') }}?v={{ config.APP_VERSION }}"></script>
+{% endif %}

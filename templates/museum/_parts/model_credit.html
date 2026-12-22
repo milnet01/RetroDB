@@ -1,15 +1,27 @@
-{# Who made a 3D model and under what licence (PASS-59-345); `m` is a models.json entry. #}
+{# Who made a 3D model and under what licence (PASS-59-345); `m` is a models.json
+   entry. The allowed licences are CC BY 4.0 (the default when an entry names
+   none) and CC BY-SA 4.0, as CONTRIBUTING.md says. Any other is shown as the
+   entry writes it, with no Creative Commons link. #}
 {% macro model_credit(m) %}
-{% if m.ours %}
+{% set licence = m.licence or 'CC BY 4.0' %}
+{% set cc_code = {'CC BY 4.0': 'by', 'CC BY-SA 4.0': 'by-sa'}.get(licence) %}
+{% if m.ours and licence == 'CC BY 4.0' %}
 {{ _('3D model made for RetroDB, shared under CC BY 4.0.') }}
-{% elif m.licence == 'CC BY-SA 4.0' %}
-{{ _('3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
-<a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
+{% elif m.ours %}
+{{ licence }}
 {% else %}
+{% if licence == 'CC BY-SA 4.0' %}
+{{ _('3D model “%(title)s” by %(author)s, shared under CC BY-SA 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
+{% elif licence == 'CC BY 4.0' %}
 {{ _('3D model “%(title)s” by %(author)s, shared under CC BY 4.0, changed for RetroDB.', title=m.title, author=m.author) }}
+{% else %}
+{{ m.title }}, {{ m.author }}, {{ licence }}
+{% endif %}
 <a href="{{ m.source }}" target="_blank" rel="noopener noreferrer">{{ _('Model page') }}</a>
 {% endif %}
-<a href="https://creativecommons.org/licenses/{{ 'by-sa' if m.licence == 'CC BY-SA 4.0' else 'by' }}/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
+{% if cc_code %}
+<a href="https://creativecommons.org/licenses/{{ cc_code }}/4.0/" target="_blank" rel="noopener noreferrer">{{ _('Licence') }}</a>
+{% endif %}
 {% if m.logos %}
 <br>{{ _('Logos and trademarks on this model belong to their owners: %(owners)s.', owners=m.logos|join(', ')) }}
 {% else %}

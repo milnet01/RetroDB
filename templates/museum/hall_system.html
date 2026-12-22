@@ -5,12 +5,13 @@
 
 {% block content %}
 {# The content and image buttons call editor-only APIs (PASS-59-346). #}
-{% set can_edit = current_user and current_user.role in ('admin', 'editor') %}
+{% set can_edit = has_permission('edit') %}
 <div class="page-box grid-4 museum-system-page museum-view-hall">
 {% if not system %}
 {% include 'museum/_parts/not_found.html' %}
 {% else %}
 {% include 'museum/_parts/view_switch.html' %}
+{% from "museum/_parts/pieces.html" import no_controllers_text, no_peripherals_text %}
 
 <div class="museum-system-header">
     <div class="museum-hero-layout">
@@ -52,12 +53,12 @@
 {% include 'museum/_parts/top_games.html' %}
 
 {% with kit=controllers, kit_id='controllers', kit_title=_('Controllers'),
-        kit_empty=_('No controllers registered for this system. Add controllers from the system game list page.') %}
+        kit_empty=no_controllers_text() %}
 {% include 'museum/_parts/controllers.html' %}
 {% endwith %}
 
 {% with kit=peripherals, kit_id='peripherals', kit_title=_('Peripherals'),
-        kit_empty=_('No add-ons, memory cards or other peripherals are listed for this system yet.') %}
+        kit_empty=no_peripherals_text() %}
 {% include 'museum/_parts/controllers.html' %}
 {% endwith %}
 
@@ -75,8 +76,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/museum.js') }}?v={{ config.APP_VERSION }}"></script>
-{% if page_models %}
-<script src="{{ url_for('static', filename='js/hardware-model.js') }}?v={{ config.APP_VERSION }}"></script>
-{% endif %}
+{% include 'museum/_parts/system_scripts.html' %}
 {% endblock %}

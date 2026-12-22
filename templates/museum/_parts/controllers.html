@@ -2,6 +2,7 @@
    kit (the items), kit_id, kit_title and kit_empty before including. The
    bulk photo search covers every item of the console, so it shows once. #}
 {% from "museum/_parts/photo_credit.html" import photo_credit, kind_chip %}
+{% from "museum/_parts/pieces.html" import view_3d_button %}
 <section class="museum-section" id="{{ kit_id }}" style="display: none;">
     <div class="museum-section-header">
         <h2 class="museum-section-title">{{ kit_title }}</h2>
@@ -51,10 +52,7 @@
             </div>
             <div class="museum-controller-info">
                 <h4 class="museum-controller-name">{{ ctrl.name }}</h4>
-                {% if ctrl.model %}
-                <button type="button" class="btn btn-xs btn-secondary museum-model-button" data-on-click="openHardwareModel" data-args='["$this"]'
-                        data-model-key="{{ ctrl.model.key }}" data-model-url="{{ url_for('static', filename=ctrl.model.url) }}" data-model-name="{{ ctrl.name }}">{{ _('View in 3D') }}</button>
-                {% endif %}
+                {{ view_3d_button(ctrl) }}
                 <div class="museum-controller-meta">
                     {% if ctrl.manufacturer %}
                     <span class="museum-meta-chip">{{ ctrl.manufacturer }}</span>
