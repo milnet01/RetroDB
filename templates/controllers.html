@@ -4,6 +4,13 @@
 
 {% block title %}{{ _('Controllers') }} - RetroDB{% endblock %}
 
+{# The makers the page offers, with their icons: the datalist and the script both read this. #}
+{% set makers = [
+    ('Nintendo', '🍄'), ('Sega', '🔵'), ('Sony', '🎮'), ('Atari', '🕹️'), ('NEC', '💿'),
+    ('SNK', '👊'), ('Microsoft', '🎯'), ('Commodore', '💾'), ('Mattel', '🎲'), ('Coleco', '🌟'),
+    ('Bandai', '🎌'), ('Third Party', '🔧'), ('Other', '📦')
+] %}
+
 {% block styles %}
 <style>
 /* ============================================
@@ -211,19 +218,9 @@
                     <input type="text" class="form-input" id="newControllerManufacturer"
                            list="manufacturerSuggestions" placeholder="{{ _('e.g., Nintendo, Sony, or custom...') }}">
                     <datalist id="manufacturerSuggestions">
-                        <option value="Nintendo">
-                        <option value="Sega">
-                        <option value="Sony">
-                        <option value="Atari">
-                        <option value="NEC">
-                        <option value="SNK">
-                        <option value="Microsoft">
-                        <option value="Commodore">
-                        <option value="Mattel">
-                        <option value="Coleco">
-                        <option value="Bandai">
-                        <option value="Third Party">
-                        <option value="Other">
+                        {% for name, icon in makers %}
+                        <option value="{{ name }}">
+                        {% endfor %}
                     </datalist>
                 </div>
                 <div class="form-group">
@@ -348,8 +345,8 @@ const CTRL_TEXT = {
 // =============================================================================
 
 async function loadControllers() {
-    // Load system controllers table
-    await loadSystemControllersTable();
+    // Load the per-system cards
+    await loadSystemControllerCards();
     // Load controller library
     await loadControllerLibrary();
     // Populate system dropdown for adding controllers
@@ -358,7 +355,13 @@ async function loadControllers() {
     renderSystemTags('new');
 }
 
-async function loadSystemControllersTable() {
+// The jump-nav letter a system name files under: A-Z, or '#' for anything else.
+function jumpLetter(name) {
+    const firstChar = name.charAt(0).toUpperCase();
+    return /^[A-Z]$/.test(firstChar) ? firstChar : '#';
+}
+
+async function loadSystemControllerCards() {
     try {
         // Get all systems
         const systemsResponse = await fetch('/api/systems');
@@ -381,11 +384,7 @@ async function loadSystemControllersTable() {
         
         // Build letter map for navigation
         const letterMap = new Set();
-        sortedSystems.forEach(system => {
-            const firstChar = system.name.charAt(0).toUpperCase();
-            // The cards' own rule: anything not A-Z goes under '#'.
-            letterMap.add(/[A-Z]/.test(firstChar) ? firstChar : '#');
-        });
+        sortedSystems.forEach(system => letterMap.add(jumpLetter(system.name)));
         
         // Build cards for each system
         const cards = await Promise.all(sortedSystems.map(async (system) => {
@@ -424,12 +423,8 @@ async function loadSystemControllersTable() {
                 .map(c => `<option value="${c.id}">${c.manufacturer ? escapeHtml(c.manufacturer) + ' - ' : ''}${escapeHtml(c.name)}</option>`)
                 .join('');
             
-            // Determine data-letter attribute
-            const firstChar = system.name.charAt(0).toUpperCase();
-            const dataLetter = /[A-Z]/.test(firstChar) ? firstChar : '#';
-            
             return `
-                <div class="system-controller-card glass-panel" data-system-name="${escapeHtml(system.name)}" data-letter="${dataLetter}" style="padding: var(--spacing-md);">
+                <div class="system-controller-card glass-panel" data-system-name="${escapeHtml(system.name)}" data-letter="${jumpLetter(system.name)}" style="padding: var(--spacing-md);">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-sm);">
                         <strong style="font-size: 0.95rem; color: var(--text-primary);">${escapeHtml(system.name)}</strong>
                         <span style="color: ${statusColor}; font-size: 0.85rem;">${statusIcon}</span>
@@ -501,16 +496,12 @@ function scrollToSystemLetter(letter) {
     }
 }
 
-// Initialize sticky nav visibility observer
-let stickyNavObserved = false;
+// Show the sticky nav only while the cards it jumps through are in view
 function initStickyNavObserver() {
     const wrapper = document.getElementById('systemControllersWrapper');
     const stickyNav = document.getElementById('systemControllersStickyNav');
 
-    // Once per page: each tab switch called this, adding a scroll listener
-    // that was never removed (PASS-59-284).
-    if (!wrapper || !stickyNav || stickyNavObserved) return;
-    stickyNavObserved = true;
+    if (!wrapper || !stickyNav) return;
     
     // Use scroll event to check if we're within the wrapper bounds
     let ticking = false;
@@ -524,10 +515,10 @@ function initStickyNavObserver() {
         // 2. The bottom of the wrapper is still below the nav height (wrapperRect.bottom > navHeight + 20)
         const shouldShow = wrapperRect.top <= 0 && wrapperRect.bottom > (navHeight + 20);
         
-        // Also show if wrapper is fully visible (hasn't started scrolling yet)
-        const fullyVisible = wrapperRect.top > 0;
+        // Also show it before the wrapper's top has scrolled off the screen
+        const notYetScrolledPast = wrapperRect.top > 0;
         
-        if (shouldShow || fullyVisible) {
+        if (shouldShow || notYetScrolledPast) {
             stickyNav.classList.remove('nav-hidden');
         } else {
             stickyNav.classList.add('nav-hidden');
@@ -547,7 +538,7 @@ function initStickyNavObserver() {
     updateStickyNavVisibility();
 }
 
-// Initialize observer when DOM is ready and tab is visible
+// Initialize the observer once the DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
     // Delay init slightly to ensure elements exist
     setTimeout(initStickyNavObserver, 500);
@@ -561,6 +552,50 @@ function showLibraryLoadError(container) {
     if (container) {
         container.innerHTML = '<p class="text-danger" role="alert">' + escapeHtml(CTRL_TEXT.libraryLoadFailed) + '</p>';
     }
+}
+
+// The system badges beside a controller's name in the library
+function renderSystemBadges(c) {
+    if (c.system_names && c.system_names.length > 0) {
+        if (c.system_names.length <= 2) {
+            return c.system_names.map(name => 
+                `<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px;">${escapeHtml(name)}</span>`
+            ).join('');
+        } else {
+            // Show first system + count
+            return `<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px;">${escapeHtml(c.system_names[0])} +${c.system_names.length - 1}</span>`;
+        }
+    }
+    return '<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px; opacity: 0.6;">' + escapeHtml(CTRL_TEXT.universal) + '</span>';
+}
+
+// One controller in the library: its clickable row and the hidden details under it
+function renderControllerRow(c) {
+    return `
+    <div class="controller-item" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); cursor: pointer;" 
+         role="button" tabindex="0" aria-expanded="false" data-on-click="toggleControllerDetails" data-args="${actionArgs('$this')}" data-controller-id="${c.id}">
+        <div style="flex: 1;">
+            <span style="font-size: 0.9rem; color: var(--text-primary);">${escapeHtml(c.name)}</span>
+            ${c.release_year ? `<span class="text-muted" style="font-size: 0.75rem; margin-left: 8px;">(${escapeHtml(String(c.release_year))})</span>` : ''}
+            ${c.edited ? `<span class="badge badge-warning controller-edited" title="${escapeHtml(EDITED_HINT)}">${escapeHtml(EDITED_LABEL)}</span>` : ''}
+            ${renderSystemBadges(c)}
+        </div>
+        <span class="expand-icon text-muted" style="font-size: 0.8rem;">▼</span>
+    </div>
+    <div class="controller-details" style="display: none; padding: 8px 12px; background: color-mix(in srgb, var(--primary-cyan) 5%, transparent); border-radius: var(--radius-sm); margin-top: -4px; font-size: 0.85rem;">
+        <p style="margin: 0 0 8px 0; color: var(--neon-cyan);"><strong>${escapeHtml(CTRL_TEXT.systemsLabel)}</strong> ${escapeHtml(c.system_name || CTRL_TEXT.universal)}</p>
+        ${c.description ? `<p style="margin: 0 0 8px 0; color: var(--text-secondary);">${escapeHtml(c.description)}</p>` : ''}
+        ${c.button_layout ? `<p style="margin: 0; color: var(--text-muted);"><strong>${escapeHtml(CTRL_TEXT.buttonsLabel)}</strong> ${escapeHtml(c.button_layout)}</p>` : ''}
+        <div style="margin-top: 8px; display: flex; gap: 8px;">
+            <button type="button" class="btn btn-primary btn-sm" data-on-click="openEditControllerModal" data-args="${actionArgs(c.id)}" data-stop>
+                ✏️ ${escapeHtml(CTRL_TEXT.edit)}
+            </button>
+            <button type="button" class="btn btn-danger btn-sm" data-name="${escapeHtml(c.name)}" data-on-click="deleteController" data-args="${actionArgs(c.id, '$this.dataset.name')}" data-stop>
+                🗑️ ${escapeHtml(CTRL_TEXT.delete)}
+            </button>
+        </div>
+    </div>
+    `;
 }
 
 async function loadControllerLibrary() {
@@ -590,20 +625,7 @@ async function loadControllerLibrary() {
                 a.localeCompare(b, undefined, {sensitivity: 'base'})
             );
             
-            // Helper to render system badges
-            function renderSystemBadges(c) {
-                if (c.system_names && c.system_names.length > 0) {
-                    if (c.system_names.length <= 2) {
-                        return c.system_names.map(name => 
-                            `<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px;">${escapeHtml(name)}</span>`
-                        ).join('');
-                    } else {
-                        // Show first system + count
-                        return `<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px;">${escapeHtml(c.system_names[0])} +${c.system_names.length - 1}</span>`;
-                    }
-                }
-                return '<span class="badge badge-secondary" style="font-size: 0.65rem; margin-left: 4px; opacity: 0.6;">' + escapeHtml(CTRL_TEXT.universal) + '</span>';
-            }
+            sortedManufacturers.forEach(mfg => byManufacturer[mfg].sort((a, b) => a.name.localeCompare(b.name)));
             
             // Generate HTML for each manufacturer group
             const groupsHtml = sortedManufacturers.map(mfg => `
@@ -613,31 +635,7 @@ async function loadControllerLibrary() {
                         <span class="badge badge-secondary" style="font-size: 0.7rem;">${byManufacturer[mfg].length}</span>
                     </h5>
                     <div class="controller-list" style="display: flex; flex-direction: column; gap: 6px;">
-                        ${byManufacturer[mfg].sort((a, b) => a.name.localeCompare(b.name)).map(c => `
-                            <div class="controller-item" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); cursor: pointer;" 
-                                 role="button" tabindex="0" aria-expanded="false" data-on-click="toggleControllerDetails" data-args="${actionArgs('$this')}" data-controller-id="${c.id}">
-                                <div style="flex: 1;">
-                                    <span style="font-size: 0.9rem; color: var(--text-primary);">${escapeHtml(c.name)}</span>
-                                    ${c.release_year ? `<span class="text-muted" style="font-size: 0.75rem; margin-left: 8px;">(${escapeHtml(String(c.release_year))})</span>` : ''}
-                                    ${c.edited ? `<span class="badge badge-warning controller-edited" title="${escapeHtml(EDITED_HINT)}">${escapeHtml(EDITED_LABEL)}</span>` : ''}
-                                    ${renderSystemBadges(c)}
-                                </div>
-                                <span class="expand-icon text-muted" style="font-size: 0.8rem;">▼</span>
-                            </div>
-                            <div class="controller-details" style="display: none; padding: 8px 12px; background: color-mix(in srgb, var(--primary-cyan) 5%, transparent); border-radius: var(--radius-sm); margin-top: -4px; font-size: 0.85rem;">
-                                <p style="margin: 0 0 8px 0; color: var(--neon-cyan);"><strong>${escapeHtml(CTRL_TEXT.systemsLabel)}</strong> ${escapeHtml(c.system_name || CTRL_TEXT.universal)}</p>
-                                ${c.description ? `<p style="margin: 0 0 8px 0; color: var(--text-secondary);">${escapeHtml(c.description)}</p>` : ''}
-                                ${c.button_layout ? `<p style="margin: 0; color: var(--text-muted);"><strong>${escapeHtml(CTRL_TEXT.buttonsLabel)}</strong> ${escapeHtml(c.button_layout)}</p>` : ''}
-                                <div style="margin-top: 8px; display: flex; gap: 8px;">
-                                    <button type="button" class="btn btn-primary btn-sm" data-on-click="openEditControllerModal" data-args="${actionArgs(c.id)}" data-stop>
-                                        ✏️ ${escapeHtml(CTRL_TEXT.edit)}
-                                    </button>
-                                    <button type="button" class="btn btn-danger btn-sm" data-name="${escapeHtml(c.name)}" data-on-click="deleteController" data-args="${actionArgs(c.id, '$this.dataset.name')}" data-stop>
-                                        🗑️ ${escapeHtml(CTRL_TEXT.delete)}
-                                    </button>
-                                </div>
-                            </div>
-                        `).join('')}
+                        ${byManufacturer[mfg].map(renderControllerRow).join('')}
                     </div>
                 </div>
             `).join('');
@@ -672,7 +670,7 @@ function applyControllerMasonry() {
     const groups = Array.from(container.querySelectorAll('.controller-group'));
     if (groups.length === 0) return;
     
-    // Don't apply if container is hidden (tab not active)
+    // Don't apply if the container has no width (not laid out)
     const containerWidth = container.offsetWidth;
     if (containerWidth === 0) {
         // Reset any previously applied absolute positioning
@@ -737,9 +735,11 @@ window.addEventListener('resize', () => {
 // Store systems list globally for reuse
 let controllerSystemsList = [];
 
-// Track selected systems for new and edit forms
-let newControllerSelectedSystems = [];
-let editControllerSelectedSystems = [];
+// The two controller forms: the systems picked in each and the elements showing them
+const systemForms = {
+    new: { selected: [], selectId: 'newControllerSystemSelect', tagsId: 'newControllerSystemTags' },
+    edit: { selected: [], selectId: 'editControllerSystemSelect', tagsId: 'editControllerSystemTags' }
+};
 
 // Populate the system dropdown for adding controllers
 async function populateControllerSystemDropdown() {
@@ -752,8 +752,8 @@ async function populateControllerSystemDropdown() {
         controllerSystemsList = (data.systems || []).sort((a, b) => a.name.localeCompare(b.name));
         
         // Populate both new and edit dropdowns
-        populateSystemSelect('newControllerSystemSelect');
-        populateSystemSelect('editControllerSystemSelect');
+        populateSystemSelect(systemForms.new.selectId);
+        populateSystemSelect(systemForms.edit.selectId);
     } catch (error) {
         console.error('Error loading systems for controller dropdown:', error);
     }
@@ -775,13 +775,12 @@ function populateSystemSelect(selectId) {
 }
 
 function addSystemToController(mode) {
-    const selectId = mode === 'new' ? 'newControllerSystemSelect' : 'editControllerSystemSelect';
-    const select = document.getElementById(selectId);
+    const select = document.getElementById(systemForms[mode].selectId);
     const systemId = parseInt(select.value);
     
     if (!systemId) return;
     
-    const selectedSystems = mode === 'new' ? newControllerSelectedSystems : editControllerSelectedSystems;
+    const selectedSystems = systemForms[mode].selected;
     
     // Check if already added
     if (selectedSystems.find(s => s.id === systemId)) {
@@ -800,7 +799,7 @@ function addSystemToController(mode) {
 }
 
 function removeSystemFromController(mode, systemId) {
-    const selectedSystems = mode === 'new' ? newControllerSelectedSystems : editControllerSelectedSystems;
+    const selectedSystems = systemForms[mode].selected;
     const index = selectedSystems.findIndex(s => s.id === systemId);
     if (index !== -1) {
         selectedSystems.splice(index, 1);
@@ -809,9 +808,8 @@ function removeSystemFromController(mode, systemId) {
 }
 
 function renderSystemTags(mode) {
-    const containerId = mode === 'new' ? 'newControllerSystemTags' : 'editControllerSystemTags';
-    const container = document.getElementById(containerId);
-    const selectedSystems = mode === 'new' ? newControllerSelectedSystems : editControllerSelectedSystems;
+    const container = document.getElementById(systemForms[mode].tagsId);
+    const selectedSystems = systemForms[mode].selected;
     
     if (!container) return;
     
@@ -829,36 +827,19 @@ function renderSystemTags(mode) {
 }
 
 function getSelectedSystemIds(mode) {
-    const selectedSystems = mode === 'new' ? newControllerSelectedSystems : editControllerSelectedSystems;
-    return selectedSystems.map(s => s.id);
+    return systemForms[mode].selected.map(s => s.id);
 }
 
 function clearSelectedSystems(mode) {
-    if (mode === 'new') {
-        newControllerSelectedSystems = [];
-    } else {
-        editControllerSelectedSystems = [];
-    }
+    systemForms[mode].selected = [];
     renderSystemTags(mode);
 }
 
+// Each maker's icon, by name
+const MAKER_ICONS = Object.fromEntries({{ makers|tojson }});
+
 function getManufacturerIcon(manufacturer) {
-    const icons = {
-        'Nintendo': '🍄',
-        'Sega': '🔵',
-        'Sony': '🎮',
-        'Atari': '🕹️',
-        'NEC': '💿',
-        'SNK': '👊',
-        'Microsoft': '🎯',
-        'Commodore': '💾',
-        'Mattel': '🎲',
-        'Coleco': '🌟',
-        'Bandai': '🎌',
-        'Third Party': '🔧',
-        'Other': '📦'
-    };
-    return icons[manufacturer] || '📦';
+    return MAKER_ICONS[manufacturer] || '📦';
 }
 
 function toggleControllerDetails(element) {
@@ -876,6 +857,16 @@ function toggleControllerDetails(element) {
     
     // Re-apply masonry layout after height change
     requestAnimationFrame(() => applyControllerMasonry());
+}
+
+// Reload both lists after a change and put the page back where it was.
+// Loading the library also refreshes the maker suggestions.
+async function reloadControllerLists(scrollY = window.scrollY) {
+    await loadControllerLibrary();
+    await loadSystemControllerCards();
+    requestAnimationFrame(() => {
+        window.scrollTo(0, scrollY);
+    });
 }
 
 async function addNewController() {
@@ -916,20 +907,7 @@ async function addNewController() {
             document.getElementById('newControllerButtons').value = '';
             document.getElementById('newControllerDescription').value = '';
             
-            // Save scroll position before reloading
-            const scrollY = window.scrollY;
-            
-            // Reload library and system dropdowns
-            await loadControllerLibrary();
-            await loadSystemControllersTable();
-            
-            // Restore scroll position after reload
-            requestAnimationFrame(() => {
-                window.scrollTo(0, scrollY);
-            });
-            
-            // Update manufacturer suggestions with any new ones
-            updateManufacturerSuggestions();
+            await reloadControllerLists();
             
             showModal('✅ ' + {{ _('Success')|tojson }}, t({{ _('Controller "{name}" has been added to the library.')|tojson }}, {name}));
         } else {
@@ -940,13 +918,6 @@ async function addNewController() {
         showModal('❌ ' + {{ _('Error')|tojson }}, {{ _('Failed to add controller')|tojson }});
     }
 }
-
-// Default manufacturer suggestions
-const DEFAULT_MANUFACTURERS = [
-    'Nintendo', 'Sega', 'Sony', 'Atari', 'NEC', 'SNK',
-    'Microsoft', 'Commodore', 'Mattel', 'Coleco', 'Bandai',
-    'Third Party', 'Other'
-];
 
 // Update manufacturer suggestions datalist from already-fetched controller data
 function updateManufacturerSuggestionsFromData(controllers) {
@@ -959,7 +930,7 @@ function updateManufacturerSuggestionsFromData(controllers) {
     });
     
     // Combine all manufacturers
-    const allManufacturers = new Set([...DEFAULT_MANUFACTURERS, ...dbManufacturers]);
+    const allManufacturers = new Set([...Object.keys(MAKER_ICONS), ...dbManufacturers]);
     
     // Sort alphabetically (but keep 'Other' and 'Third Party' at end)
     const sorted = Array.from(allManufacturers).sort((a, b) => {
@@ -974,42 +945,6 @@ function updateManufacturerSuggestionsFromData(controllers) {
     const datalist = document.getElementById('manufacturerSuggestions');
     if (datalist) {
         datalist.innerHTML = sorted.map(m => `<option value="${escapeHtml(m)}">`).join('');
-    }
-}
-
-// Fetch controllers and update manufacturer suggestions (standalone call)
-async function updateManufacturerSuggestions() {
-    try {
-        const response = await fetch('/api/controllers');
-        const data = await response.json();
-        
-        if (data.success && data.controllers) {
-            updateManufacturerSuggestionsFromData(data.controllers);
-        }
-    } catch (error) {
-        console.error('Error updating manufacturer suggestions:', error);
-    }
-}
-
-async function setSystemDefaultController(systemId, controllerId) {
-    try {
-        const response = await fetch(`/api/systems/${systemId}/default-controller`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ controller_id: controllerId || null })
-        });
-        
-        const data = await response.json();
-        
-        if (data.success) {
-            // Quietly reload to update the status column
-            loadSystemControllersTable();
-        } else {
-            showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to set default controller')|tojson }});
-        }
-    } catch (error) {
-        console.error('Error setting default controller:', error);
-        showModal('❌ ' + {{ _('Error')|tojson }}, {{ _('Failed to set default controller')|tojson }});
     }
 }
 
@@ -1041,7 +976,7 @@ async function addDefaultController(systemId, controllerId) {
         const data = await response.json();
         
         if (data.success) {
-            loadSystemControllersTable();
+            loadSystemControllerCards();
         } else {
             showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to add default controller')|tojson }});
         }
@@ -1074,7 +1009,7 @@ async function removeDefaultController(systemId, controllerId) {
         const data = await response.json();
         
         if (data.success) {
-            loadSystemControllersTable();
+            loadSystemControllerCards();
         } else {
             showModal('❌ ' + {{ _('Error')|tojson }}, data.error || {{ _('Failed to remove default controller')|tojson }});
         }
@@ -1106,8 +1041,8 @@ async function autoAssignDefaultControllers() {
                     ✅ ${escapeHtml(CTRL_TEXT.assigned.replace('{count}', data.assigned))}
                 </div>
             `;
-            // Reload the table
-            loadSystemControllersTable();
+            // Reload the cards
+            loadSystemControllerCards();
         } else {
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
@@ -1140,9 +1075,6 @@ async function deleteController(controllerId, controllerName) {
         t({{ _('Are you sure you want to delete {name}?<br><br>This will remove it from the library and any systems using it as default.')|tojson }}, {name: '<strong>' + escapeHtml(controllerName) + '</strong>'}),
         async () => {
             try {
-                // Save scroll position before reloading
-                const scrollY = window.scrollY;
-                
                 const response = await fetch(`/api/controllers/${controllerId}`, {
                     method: 'DELETE'
                 });
@@ -1150,13 +1082,7 @@ async function deleteController(controllerId, controllerName) {
                 const data = await response.json();
                 
                 if (data.success) {
-                    await loadControllerLibrary();
-                    await loadSystemControllersTable();
-                    
-                    // Restore scroll position after reload
-                    requestAnimationFrame(() => {
-                        window.scrollTo(0, scrollY);
-                    });
+                    await reloadControllerLists();
                     
                     showModal('✅ ' + {{ _('Deleted')|tojson }}, t({{ _('Controller "{name}" has been removed.')|tojson }}, {name: controllerName}));
                 } else {
@@ -1195,10 +1121,10 @@ async function openEditControllerModal(controllerId) {
         document.getElementById('editControllerButtons').value = c.button_layout || '';
         document.getElementById('editControllerDescription').value = c.description || '';
 
-        editControllerSelectedSystems = [];
+        systemForms.edit.selected = [];
         if (c.system_ids && c.system_ids.length > 0 && c.system_names) {
             for (let i = 0; i < c.system_ids.length; i++) {
-                editControllerSelectedSystems.push({
+                systemForms.edit.selected.push({
                     id: c.system_ids[i],
                     name: c.system_names[i]
                 });
@@ -1238,7 +1164,7 @@ async function saveControllerChanges() {
     }
     
     try {
-        // Save scroll position before reloading
+        // Where to return to after the reload, read before the dialog closes
         const scrollY = window.scrollY;
         
         const response = await fetch(`/api/controllers/${controllerId}`, {
@@ -1259,17 +1185,7 @@ async function saveControllerChanges() {
         if (data.success) {
             closeEditControllerModal();
             
-            // Reload library and system dropdowns
-            await loadControllerLibrary();
-            await loadSystemControllersTable();
-            
-            // Restore scroll position after reload
-            requestAnimationFrame(() => {
-                window.scrollTo(0, scrollY);
-            });
-            
-            // Update manufacturer suggestions
-            updateManufacturerSuggestions();
+            await reloadControllerLists(scrollY);
             
             showModal('✅ ' + {{ _('Success')|tojson }}, t({{ _('Controller "{name}" has been updated.')|tojson }}, {name}));
         } else {
