@@ -464,6 +464,7 @@ class PSNRefreshJob:
                         # No request was made, so no rate-limit wait (PASS-59-390).
                         continue
 
+                    from routes.trophies import PSNNoPlatformError
                     try:
                         # Sync trophies (similar to api_psn_sync_game logic)
                         trophies_synced = self._sync_game_trophies(
@@ -475,6 +476,10 @@ class PSNRefreshJob:
 
                         logger.info(f"PSN Refresh: Synced {trophies_synced} trophies for {psn_game['title']}")
 
+                    except PSNNoPlatformError:
+                        logger.info(f"PSN refresh: skipping {npwr_id} ({psn_game['title']}) — PSN lists no console for it")
+                        with self._lock:
+                            self.skipped_count += 1
                     except Exception as e:
                         logger.warning(f"Error syncing PSN trophies for {npwr_id} ({psn_game['title']}): {e}")
                         import traceback

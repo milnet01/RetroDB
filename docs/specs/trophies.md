@@ -141,23 +141,26 @@ cross-process `flock` named after the job, persisted progress and resume.
 |---|---|---|---|
 | `RARefreshJob` (`ra_refresh`) | `/api/refresh-retroachievements[/<system_id>]` (admin) | global RA account (`_get_ra_credentials`) | `games` RA columns; commits per game |
 | `RASyncJob` (`ra_sync`) | `/api/achievements/sync-system/<id>` (editor) | the caller's own RA account, else the global one | `games.ra_achievement_count`; the caller's `game_achievement_progress` |
-| `PSNRefreshJob` (`psn_refresh`) | `/api/psn/bulk-refresh/start` (login) | the caller's NPSSO | the caller's `psn_games`, `psn_trophies` |
+| `PSNRefreshJob` (`psn_refresh`) | `/api/psn/bulk-refresh/start` (editor) | the caller's NPSSO | the caller's `psn_games`, `psn_trophies` |
 | `SteamSyncJob` (`steam_sync`) | `/api/steam-achievements/sync-all`, `/api/steam/sync-achievements` (editor), and a Steam import that added or linked a game | caller's `user_settings`, else `scraper_settings.json` for an admin only; the store step needs none | the caller's Steam rows and `platform_play_time`; empty `games` fields, once per game, from the store (`docs/specs/scrapers.md` §10) |
 | `XboxSyncJob` (`xbox_sync`) | `/api/xbox-achievements/sync-all`, `/api/xbox/sync-achievements` (editor) | the caller's OpenXBL key | the caller's Xbox rows; games the caller never synced go first, then the longest unsynced. One title-history call first; a synced game whose earned and total there match the stored ones is skipped, and every game is asked about when the history has no counts. A 429 ends the run with a message |
 
 Also:
 
-- **PSN full sync** (`/api/psn/sync`, login) is a daemon thread, not a job
+- **PSN full sync** (`/api/psn/sync`, editor) is a daemon thread, not a job
   class. One may run per user (`_psn_sync_states`, `_psn_sync_lock`). It is
   not persisted and has no cancel route. It commits each title before
   downloading its icon, so no write lock is held during a download.
 - **Single-game syncs** run in the request: RA (`/api/achievements/sync/<id>`,
   editor, with the caller's own RA credentials), PSN
-  (`/api/psn/sync/<npwr_id>`, login), Steam and Xbox (editor). A failed
-  fetch answers 502, never success. The PSN one marks a game
+  (`/api/psn/sync/<npwr_id>`, editor), Steam and Xbox (editor). A failed
+  fetch answers 502, never success. A PSN title with no console listed has no
+  trophy list to fetch: the single sync answers 422 and the bulk refresh counts
+  it skipped. The PSN one marks a game
   `trophies_synced` only once its trophy list is saved. A game's RA page
   waits at most 8 s for RetroAchievements, with no retry.
-- **Ownership of the PSN bulk refresh.** Pause, resume and cancel refuse a
+- **Ownership of the PSN bulk refresh.** Its pause, resume and cancel routes
+  need an editor. Pause, resume and cancel refuse a
   caller who did not start it (`PSNRefreshJob._owns`). Its status blanks the
   current game for other users.
 - **PSN keep-alive** (`services/jobs/psn_keepalive.py`) refreshes a user's

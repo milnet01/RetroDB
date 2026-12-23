@@ -1162,6 +1162,11 @@ class PSNTrophyListError(Exception):
     """A game's counts were saved but its trophy list was not."""
 
 
+class PSNNoPlatformError(PSNTrophyListError):
+    """PSN lists no console for this title, so it has no trophy list to
+    fetch; trying again changes nothing."""
+
+
 def _trophy_type_letter(raw):
     """One letter (P, G, S or B) for a PSN trophy type: an enum, a value or text."""
     name = 'bronze'
@@ -1255,7 +1260,7 @@ def save_psn_game_trophies(client, npwr_id, psn_game, target_title, conn, user_i
     try:
         title_platform = target_title.title_platform
         if not title_platform:
-            raise PSNTrophyListError("No platform available")
+            raise PSNNoPlatformError("No platform available")
         platform_enum = next(iter(title_platform))
         # include_progress is required for earned status and dates; "all"
         # fetches the base game and every DLC group.
@@ -1354,7 +1359,7 @@ def _upsert_psn_title(conn, user_id, title, platform, icon_url, linked_game_id):
 
 
 @bp.route('/api/psn/sync', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_sync_all():
     """Start PSN trophy sync as a background job"""
     uid = g.user['id']
@@ -1550,7 +1555,7 @@ def _run_psn_full_sync(psnawp, user_id):
 
 
 @bp.route('/api/psn/sync/<npwr_id>', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_sync_game(npwr_id):
     """Sync trophies for a specific PSN game"""
     if not is_valid_npwr_id(npwr_id):
@@ -1602,6 +1607,10 @@ def api_psn_sync_game(npwr_id):
                     client, npwr_id, psn_game, target_title, conn, user_id)
             finally:
                 conn.close()
+        except PSNNoPlatformError:
+            logger.info(f"No trophy list for {npwr_id}: PSN lists no console for it")
+            return error(_('Trophy counts were updated. PlayStation lists no console '
+                           'for this game, so it has no trophy list to fetch.'), 422)
         except PSNTrophyListError as te:
             logger.warning(f"Could not sync individual trophies for {npwr_id}: {te}")
             # The counts are saved, but the trophies are not: say so, and
@@ -1865,7 +1874,7 @@ def api_psn_save_npsso():
 # -----------------------------------------------------------------------------
 
 @bp.route('/api/psn/bulk-refresh/start', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_bulk_refresh_start():
     """Start a bulk PSN trophy refresh job"""
     from services.jobs import psn_refresh_job
@@ -1919,7 +1928,7 @@ def api_psn_bulk_refresh_status():
 # The three control routes pass the caller's id so the job can refuse a
 # request from someone who does not own the running refresh (2026-09-01).
 @bp.route('/api/psn/bulk-refresh/pause', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_bulk_refresh_pause():
     """Pause the PSN bulk refresh job"""
     from services.jobs import psn_refresh_job
@@ -1927,7 +1936,7 @@ def api_psn_bulk_refresh_pause():
 
 
 @bp.route('/api/psn/bulk-refresh/resume', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_bulk_refresh_resume():
     """Resume the PSN bulk refresh job"""
     from services.jobs import psn_refresh_job
@@ -1935,7 +1944,7 @@ def api_psn_bulk_refresh_resume():
 
 
 @bp.route('/api/psn/bulk-refresh/cancel', methods=['POST'])
-@login_required
+@editor_required
 def api_psn_bulk_refresh_cancel():
     """Cancel the PSN bulk refresh job"""
     from services.jobs import psn_refresh_job
