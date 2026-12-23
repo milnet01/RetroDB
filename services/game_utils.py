@@ -184,8 +184,10 @@ DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
 
 # Console folders whose games can span several discs. A folder RetroDB sets an
 # emulator up for belongs only when that emulator opens an .m3u, or an organized
-# game would stop launching (PASS-59-764).
-DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast',
+# game would stop launching (PASS-59-764). Mega CD and the Japanese folders are
+# the same machines as segacd and saturn, whose cores open one.
+DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'saturnjp', 'segacd',
+                       'megacd', 'megacdjp', 'dreamcast',
                        '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu',
                        'cdimono1')
 
