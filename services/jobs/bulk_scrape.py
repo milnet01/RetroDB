@@ -624,12 +624,6 @@ class BulkScrapeJob:
 
     def _finish_hand_off(self, new_running_job, displaced, old_thread):
         try:
-            # The promoted job leaves the queue here, not via
-            # _start_next_queued, so drop its 'queued' job_queue row too — left
-            # behind, a restart turned it into a recoverable "interrupted"
-            # scrape that had already run.
-            remove_queued_job(new_running_job.get('db_queue_id'))
-
             # Wait for the old worker to leave its current game before the
             # new job's state is set: a worker that woke after reset() would
             # count the next game for the wrong job.
@@ -650,6 +644,11 @@ class BulkScrapeJob:
                 self._take_up(new_running_job)
                 worker = self._new_worker()
             worker.start()
+            # The promoted job leaves the queue here, not via
+            # _start_next_queued, so drop its 'queued' job_queue row too — left
+            # behind, a restart offers a scrape that had already run. Last, as
+            # there: removed earlier, a restart during the wait loses it.
+            remove_queued_job(new_running_job.get('db_queue_id'))
         finally:
             with self._lock:
                 self._handing_off = False
