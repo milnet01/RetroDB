@@ -42,6 +42,13 @@ def test_bars_at_the_windows_bottom_clear_the_notice():
         bottom = re.search(r'(?<![-\w])bottom:[^;]+', _rule(rel, selector))
         assert bottom and ROOM in bottom[0], selector
     assert f'bottom: max(20px, {ROOM})' in read_source('static/js/main.js')
+    # A phone's own rules outrank those, and lift each bar over the nav bar too.
+    for selector in ('.launch-indicator', '.launch-indicator-popover',
+                     '.bulk-action-bar', '.museum-compare-tray'):
+        bottom = re.search(r'(?<![-\w])bottom:[^;]+', _rule(
+            'static/css/layout/mobile-nav.css', f'body:has(.mobile-bottom-bar) {selector}'))
+        assert bottom and ROOM in bottom[0], selector
+        assert '--mobile-bar-height' in bottom[0], selector
 
 
 def test_a_resize_reserves_the_room_again():
