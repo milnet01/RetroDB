@@ -1062,6 +1062,9 @@
   - type: fix
     label: 在 ROM 報告頁面，從名稱不符分頁批次重新命名時，現在會略過掃描後有變動的遊戲，而不會給它一個你沒有看過的名稱；清除結果後，批次重新命名按鈕會停用。在博物館中，與夥伴合作製造的主機（例如 NEC 與 Hudson Soft）使用主要製造商的顏色
     en: On the ROM Reports page, a batch rename from the Name Mismatches tab now skips a game that changed since the scan, instead of giving it a name you did not see, and Clear switches the batch rename buttons off. In the museum, consoles made with a partner, such as NEC with Hudson Soft, share the main maker's colour
+  - type: fix
+    label: 徽章、按鈕和標籤現在使用所選主題自帶的綠色、橘色、紅色和紫色。當你為某個遊戲選擇的模擬器設定不再提供時，該遊戲現在會使用你為其系統選擇的設定，而不是預設值。當 RetroDB 無法準備 BIOS 資料夾時，現在也能找到街機遊戲的金手指
+    en: Badges, buttons and tags now use the chosen theme's own green, orange, red and purple. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
