@@ -9,6 +9,7 @@ import sqlite3
 import pytest
 
 from routes import reports
+from services import disc_files
 from services.database import execute, query
 from tests.test_pass59_826_organize_moves_tracks import _set, psx  # noqa: F401
 from tests.test_pass59_rom_tools import rom_client  # noqa: F401
@@ -73,7 +74,7 @@ def test_a_playlist_that_cannot_be_written_undoes_the_moves(psx, monkeypatch):  
             return real
         real.close()
         return FullDisk()
-    monkeypatch.setattr(reports, 'open', full, raising=False)
+    monkeypatch.setattr(disc_files, 'open', full, raising=False)
     assert organize(files)['success'] is False
     assert _names(folder) == before
 

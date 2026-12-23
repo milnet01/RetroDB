@@ -75,3 +75,28 @@ def test_organizing_lists_disks_in_number_order(rom_client):  # noqa: F811
     assert resp.get_json()['success'], resp.get_json()
     assert (roms / 'c64' / 'Game.m3u').read_text(encoding='utf-8').splitlines() == [
         f'Game/{n}' for n in names]
+
+
+# --- a failed playlist write leaves nothing behind --------------------------
+
+def test_a_full_disk_leaves_no_part_playlist_and_a_retry_works(tmp_path, monkeypatch):
+    import scraper.rom_tools as rom_tools
+    path = _archive(tmp_path, [1, 2])
+
+    class FullDisk(io.StringIO):
+        def write(self, _text):
+            raise OSError(errno.ENOSPC, 'No space left on device')
+
+    def full(name, mode='r', **kwargs):
+        real = open(name, mode, **kwargs)
+        if not str(name).endswith('.m3u'):
+            return real
+        real.close()
+        return FullDisk()
+
+    with monkeypatch.context() as broken:
+        for module in (rom_tools, disc_files):
+            broken.setattr(module, 'open', full, raising=False)
+        assert _create(path)['success'] is False
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['Game.zip']
+    assert _create(path)['success']

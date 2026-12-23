@@ -119,6 +119,18 @@ def disc_order(name):
             for i, part in enumerate(re.split(r'(\d+)', name))]
 
 
+def write_new_playlist(m3u_path, text):
+    """Write a .m3u that does not exist yet. A failed write leaves no part of
+    it, which would block the next try (PASS-59-845)."""
+    f = open(m3u_path, 'x', encoding='utf-8', errors='surrogateescape')
+    try:
+        with f:
+            f.write(text)
+    except Exception:
+        os.remove(m3u_path)
+        raise
+
+
 def playlist_entry(line):
     """The path one .m3u line names, relative to the playlist; '' for a blank
     or comment line. Every reader of a playlist line asks here: a first line

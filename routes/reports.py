@@ -17,7 +17,7 @@ import config
 # Import services layer
 from services.database import query, execute
 from services.disc_files import (SHEETS, disc_order, named_tracks, playlists_naming,
-                                 sheet_tracks, sheets_naming, tracks_in)
+                                 sheet_tracks, sheets_naming, tracks_in, write_new_playlist)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
@@ -582,14 +582,7 @@ def _write_playlist(m3u_path, name, folder_path, files):
     tracks = tracks_in(folder_path)
     text = ''.join(f"{name}/{filename}\n" for filename in files
                    if os.path.realpath(os.path.join(folder_path, filename)) not in tracks)
-    f = open(m3u_path, 'x', encoding='utf-8')
-    try:
-        with f:
-            f.write(text)
-    except Exception:
-        # Part of a playlist would block the next try.
-        os.remove(m3u_path)
-        raise
+    write_new_playlist(m3u_path, text)
 
 
 def _point_game(old, new):

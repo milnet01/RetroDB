@@ -22,7 +22,7 @@ import uuid
 
 from services.atomic_io import flush_to_disk
 from services.disc_files import (
-    SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names,
+    SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names, write_new_playlist,
 )
 
 logger = logging.getLogger(__name__)
@@ -1243,9 +1243,7 @@ class ArchiveScanner:
             m3u_entries = sorted(m3u_entries, key=disc_order)
             
             # Write M3U file
-            with open(m3u_path, 'w', encoding='utf-8') as f:
-                for entry in m3u_entries:
-                    f.write(f"{entry}\n")
+            write_new_playlist(m3u_path, ''.join(f"{entry}\n" for entry in m3u_entries))
             
             playlist_written = True
             logger.info(f"Created M3U: {m3u_path} with {len(m3u_entries)} entries")
