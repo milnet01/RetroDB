@@ -7,7 +7,8 @@
 #
 # This module links and unlinks games (INV-9). One other module writes
 # `games.version_group_id`: `duplicate_entries.merge` gives a kept game in no
-# group the removed game's, unless the kept game is a bonus disc. The migration's triggers (016_version_groups) keep
+# group the removed game's, unless the kept game is a bonus disc or is rejected
+# against a member of that group. The migration's triggers (016_version_groups) keep
 # the group rules when a row is deleted, becomes a bonus disc, or changes
 # system; this module keeps them on link and unlink. Nothing is ever linked
 # without the user.

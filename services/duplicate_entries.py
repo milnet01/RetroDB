@@ -113,6 +113,17 @@ def _clean_ids(game_ids):
     return ids
 
 
+def _rejected_in_group(conn, keep_id, group, merging):
+    """Is the kept game marked "not a version" of a member of `group` that
+    stays after this merge of the `merging` ids (PASS-59-797)?"""
+    return conn.execute(
+        f"""SELECT 1 FROM version_link_rejections r
+            JOIN games m ON m.id IN (r.game_a, r.game_b)
+            WHERE ? IN (r.game_a, r.game_b) AND m.version_group_id = ?
+              AND m.id NOT IN ({','.join('?' * len(merging))})""",
+        (keep_id, group, *merging)).fetchone() is not None
+
+
 def _game_references(conn):
     """(table, column) for every column that names a game, games excluded."""
     refs = []
@@ -213,11 +224,13 @@ def merge(keep_id, remove_ids, copies=False):
 
             # Read now: an earlier removal may have dissolved the group. Given
             # before the delete, or 016's triggers dissolve a group left with
-            # one game. A bonus disc is never a member.
+            # one game. A bonus disc is never a member, and a game is never
+            # joined to one the user said it is not a version of.
             group = conn.execute("SELECT version_group_id FROM games WHERE id = ?",
                                  (gone_id,)).fetchone()[0]
             if (group and not keep['version_group_id']
-                    and sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1):
+                    and sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1
+                    and not _rejected_in_group(conn, keep_id, group, ids)):
                 conn.execute("UPDATE games SET version_group_id = ? WHERE id = ?",
                              (group, keep_id))
 

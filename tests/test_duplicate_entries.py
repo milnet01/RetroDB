@@ -151,6 +151,21 @@ def test_merging_another_entry_into_a_bonus_disc_leaves_it_a_bonus_disc(vdb):
     assert (row['is_bonus_disc'], row['parent_game_id']) == (1, main)
 
 
+def test_merge_does_not_join_a_group_holding_a_rejected_version(vdb):
+    # PASS-59-797 — the merge linked two games marked "not versions".
+    keep, (gone, b, c), group = _linked(vdb, 3)
+    version_groups.reject([keep, b])
+    assert de.merge(keep, [gone]) == 1
+    assert [vdb.group_of(i) for i in (keep, b, c)] == [None, group, group]
+
+
+def test_merge_ignores_a_rejection_of_a_game_it_removes(vdb):
+    keep, (a, b, c), group = _linked(vdb, 3)
+    version_groups.reject([keep, b])
+    assert de.merge(keep, [a, b]) == 2
+    assert (vdb.group_of(keep), vdb.group_of(c)) == (group, group)
+
+
 def test_merge_from_two_groups_takes_the_first(vdb):
     keep, (a, b), group = _linked(vdb, 2)
     c, d = (vdb.game('Ico', rom_path=f'xbox_import/ico{i}') for i in range(2))

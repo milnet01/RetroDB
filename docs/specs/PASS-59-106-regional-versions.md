@@ -313,7 +313,9 @@ unchanged: identical bytes are a duplicate whatever the grouping.
 
 - **INV-9** — Nothing links games except the link route. A Duplicate Entries
   merge (`duplicate_entries.merge`) makes no new link: a kept game that is in
-  no group and is not a bonus disc takes the removed game's group.
+  no group and is not a bonus disc takes the removed game's group. It stays
+  ungrouped when it is rejected as a version of a member of that group that
+  the merge keeps.
   *Test:* `command grep -rn "SET version_group_id = ?" --include=*.py services routes scraper`
   lists only `services/version_groups.py` and `services/duplicate_entries.py`.
   The migration's triggers only clear the column.
