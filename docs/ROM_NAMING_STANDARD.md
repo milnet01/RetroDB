@@ -100,8 +100,8 @@ When a ROM works for multiple regions, use **USA** as the default for consoles.
 > The table above is the **canonical curated set**. The ROM Reports
 > region check (`routes/reports.py::REGION_TAG_RE`) recognises a fixed
 > alternation: `USA`, `Europe`, `Japan`, `World`, `Germany`, `France`,
-> `Spain`, `Italy`, `Australia`, `Brazil`, `Korea`, `Asia`, `En`, `Eu`,
-> `JP`, `US`, alone or several split by commas, as `(USA, Europe)`. Other No-Intro / TOSEC / Redump tags like `(PAL)`,
+> `Spain`, `Italy`, `Australia`, `Brazil`, `Korea`, `China`, `Taiwan`, `Asia`,
+> `UK`, `Netherlands`, `Sweden`, `Canada`, `En`, `Eu`, `JP`, `US`, alone or several split by commas, as `(USA, Europe)`. Other No-Intro / TOSEC / Redump tags like `(PAL)`,
 > `(NTSC)`, `(En,Fr,De,Es,It)` are recognised by ES-DE and by external
 > scrapers as region/language markers, but ROM Reports will currently
 > flag them as `missing-region`. If you rely on the ROM Reports
