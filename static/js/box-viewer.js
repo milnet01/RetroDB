@@ -366,7 +366,10 @@
     // lid's inside, and how thick it is, in mm.
     const BOOKLET = {gap: 0.15, thick: 1.5};
 
-    function caseKind(name) {
+    // How a case opens: the record says (cases.py::CaseType.opens); a case type
+    // RetroDB does not know is guessed by name.
+    function caseKind(name, opens) {
+        if (opens) return opens;
         const n = String(name || '');
         if (/Jewel/.test(n)) return 'jewel';
         if (/Cartridge Box|Game Boy Box|GBA Box|Game Gear Box|Atari 2600 Box/.test(n)) return 'carton';
@@ -1515,7 +1518,7 @@
     // grouped by what fills them and how they move.
     function buildMesh() {
         const shape = record.shape && typeof record.shape === 'object' ? record.shape : null;
-        kind = caseKind(record.case.name);
+        kind = caseKind(record.case.name, record.opens);
         hinge = hingeOf(kind, record.case);
         const plastic = hexColour(record.colours.edge);
         const inner = kind === 'carton' ? CARDBOARD : plastic;
@@ -1704,7 +1707,7 @@
         canvas.width = Math.round(rect.width * dpr);
         canvas.height = Math.round(rect.height * dpr);
         fitShut = Math.min(rect.height * 0.8 / hmm, rect.width * 0.8 / Math.hypot(wmm, dmm));
-        fitOpen = caseKind(record.case.name) === 'carton'
+        fitOpen = caseKind(record.case.name, record.opens) === 'carton'
             ? Math.min(rect.height * 0.8 / (hmm * 1.45), rect.width * 0.8 / Math.hypot(wmm, dmm))
             : Math.min(rect.height * 0.8 / hmm, rect.width * 0.85 / (2 * wmm + dmm));
         radius = Math.hypot(2 * wmm + dmm, 1.5 * hmm, wmm) / 2;

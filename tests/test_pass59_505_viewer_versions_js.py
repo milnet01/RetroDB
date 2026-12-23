@@ -482,7 +482,7 @@ console.log(JSON.stringify(byFace));
 
 def test_case_names_pick_how_the_box_opens():
     out = _run(_VIEWER_SETUP + r"""
-console.log(JSON.stringify(['PS2 Jewel Case', 'GBA Box', 'Atari 2600 Box', 'Cartridge Box', 'DVD Keep Case', '', null, undefined].map(BV.caseKind)));
+console.log(JSON.stringify(['PS2 Jewel Case', 'GBA Box', 'Atari 2600 Box', 'Cartridge Box', 'DVD Keep Case', '', null, undefined].map(n => BV.caseKind(n))));
 """)
     assert out == ['jewel', 'carton', 'carton', 'carton', 'keep', 'keep', 'keep', 'keep']
 
