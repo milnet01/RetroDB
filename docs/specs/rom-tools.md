@@ -295,13 +295,14 @@ which are on `PATH`. CHD convert and verify refuse to start when
   later conversion of the same disc removes it once it is a day old, so never
   one a running conversion is writing (PASS-59-379).
 - **`chdman` missing.** Convert and verify return 400 before creating a task.
-- **Archive tool missing.** The `subprocess.run` call raises; the scanner
-  logs a warning and reports no issues for that archive
-  (`_check_archive_issues` catches the exception).
+- **Archive tool missing, or its test timing out.** The archive is not
+  checked for corruption and is not reported as corrupted; a scan logs one
+  warning for all of them. A `.zip` without `unzip` is tested with Python's
+  `zipfile`.
 - **Timeouts.** Each external call has one (`convert_one_to_chd`: one hour
   for convert, ten minutes for verify; extraction five minutes with nothing
   written; member removal two minutes). A timeout marks that file failed and
-  the run goes on.
+  the run goes on, except in the archive test above.
 - **File gone between scan and action.** Verify counts it invalid; duplicate
   delete counts it failed; screenshot delete counts it deleted.
 - **The copy being kept is gone before a duplicate delete.** That file is not

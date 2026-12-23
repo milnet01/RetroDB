@@ -258,11 +258,14 @@ def _clz_columns(table, previous_map):
     """(column map, index of the first data row) for `table`, or None to skip it.
 
     Only the first page of a CLZ export has a header row (the one with a
-    "Platform" cell); later tables reuse `previous_map`.
+    platform and a title heading); later tables reuse `previous_map`.
     """
     header_row = None
     for i, row in enumerate(table):
-        if row and any('Platform' in str(cell) for cell in row if cell):
+        cells = [str(cell) for cell in row or () if cell]
+        # Whole words: a "Platformer" genre is not the platform heading.
+        if all(any(re.search(rf'\b{word}\b', cell, re.IGNORECASE) for cell in cells)
+               for word in ('platform', 'title')):
             header_row = i
             break
 

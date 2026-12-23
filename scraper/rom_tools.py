@@ -708,6 +708,8 @@ class ArchiveScanner:
         self.task: Optional[TaskStatus] = None
         # The patterns of the running scan; None means UNWANTED_PATTERNS.
         self._custom_unwanted_patterns: Optional[List[str]] = None
+        # One reason for each archive the running scan could not test.
+        self._unchecked: List[str] = []
     
     def _staging_folder(self) -> str:
         """Where Create M3U moves original archives: under the saved
@@ -748,6 +750,7 @@ class ArchiveScanner:
         # Use custom unwanted patterns if provided, otherwise use class default
         # PASS-59-63 — an empty list means "delete nothing", not "use defaults".
         self._custom_unwanted_patterns = unwanted_patterns
+        self._unchecked = []
         if unwanted_patterns is not None:
             logger.info(f"Using custom unwanted patterns: {unwanted_patterns}")
         
@@ -784,6 +787,12 @@ class ArchiveScanner:
                     update_task(task)  # the polled status carries results["issues"]
                 
                 task.results["archives_scanned"] += 1
+            
+            if self._unchecked:
+                note = (f"{len(self._unchecked)} archives not checked for corruption; "
+                        f"first: {self._unchecked[0]}")
+                logger.warning(note)
+                task.logs.append(f"[{_timestamp()}] {note}")
             
             task.status = "completed" if task.status != "cancelled" else "cancelled"
             task.end_time = time.time()
@@ -825,7 +834,7 @@ class ArchiveScanner:
 
             # Check for corruption
             if modes.get("corrupted", True):
-                if not self._verify_archive(archive_path):
+                if self._verify_archive(archive_path) is False:
                     issues.append({
                         "type": "corrupted",
                         "path": str(archive_path),
@@ -1372,8 +1381,9 @@ class ArchiveScanner:
                 return ext
         return path.suffix.lower()
     
-    def _verify_archive(self, archive_path: Path) -> bool:
-        """Verify archive integrity"""
+    def _verify_archive(self, archive_path: Path) -> Optional[bool]:
+        """Test an archive: True if sound, False if damaged, None if it could
+        not be tested (no test program, or it did not finish)."""
         ext = self._get_extension(archive_path)
         if ext not in self.ARCHIVE_TEST_COMMANDS:
             return True
@@ -1382,8 +1392,27 @@ class ArchiveScanner:
             cmd = self.ARCHIVE_TEST_COMMANDS[ext] + [str(archive_path)]
             result = subprocess.run(cmd, capture_output=True, timeout=300)
             return result.returncode == 0
-        except Exception:
+        except FileNotFoundError as e:
+            if ext == ".zip":
+                return self._test_zip(archive_path)
+            self._unchecked.append(f"{archive_path.name}: {e}")
+        except Exception as e:
+            self._unchecked.append(f"{archive_path.name}: {e}")
+        return None
+
+    def _test_zip(self, archive_path: Path) -> Optional[bool]:
+        """_verify_archive for a .zip when unzip is not installed."""
+        import zipfile
+        import zlib
+        try:
+            with zipfile.ZipFile(archive_path) as zf:
+                return zf.testzip() is None
+        except (zipfile.BadZipFile, zlib.error, EOFError):
             return False
+        except Exception as e:
+            # Encrypted, or packed by a method zipfile cannot read.
+            self._unchecked.append(f"{archive_path.name}: {e}")
+            return None
     
     def _list_archive_contents(self, archive_path: Path) -> Optional[List[str]]:
         """The member names of an archive, or None when it could not be listed."""
