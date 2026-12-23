@@ -1483,6 +1483,10 @@ def api_duplicate_finder_delete():
                 path=fp))
             continue
         kept = copies[0]
+        if any(playlists_naming(track, playlist_cache) for track in tracks):
+            results['failed'] += 1
+            results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
+            continue
         # PASS-59-370 — a file its folder will not let go keeps its game.
         if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
             results['failed'] += 1

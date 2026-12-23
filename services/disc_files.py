@@ -152,20 +152,29 @@ def playlists_naming(path, cache=None):
 
 
 def repoint_playlists(old, new):
-    """Make every playlist that lists `old` list `new` instead."""
+    """Make every playlist that lists `old` list `new` instead. Where that
+    would list `new` twice in a row (a .cue and its track both become one
+    .chd), it is listed once."""
     target = os.path.realpath(old)
+    replacement = os.path.realpath(new)
     for m3u in playlists_naming(old):
         text = _read(m3u)
         if text is None:
             continue  # never write a playlist that could not be read
         folder = os.path.dirname(m3u)
         out = []
+        previous = None  # the disc the last kept disc line names
         for line in text.splitlines(keepends=True):
             entry = line.strip()
-            if entry and not entry.startswith('#') and \
-                    os.path.realpath(os.path.join(folder, entry)) == target:
-                ending = line[len(line.rstrip('\r\n')):]
-                line = os.path.relpath(new, folder).replace(os.sep, '/') + ending
+            if entry and not entry.startswith('#'):
+                disc = os.path.realpath(os.path.join(folder, entry))
+                if disc == target:
+                    ending = line[len(line.rstrip('\r\n')):]
+                    line = os.path.relpath(new, folder).replace(os.sep, '/') + ending
+                    disc = replacement
+                if disc == replacement == previous:
+                    continue
+                previous = disc
             out.append(line)
         # Write beside it and swap, so a failed write leaves the old list.
         tmp = m3u + '.retrodb-tmp'

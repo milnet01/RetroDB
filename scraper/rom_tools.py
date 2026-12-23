@@ -390,6 +390,7 @@ def _delete_converted_source(src: Path, chd: Path) -> None:
         if os.path.splitext(track)[1].lower() in _NOT_TRACKS:
             continue
         if os.path.isfile(track) and not sheets_naming(track):
+            repoint_playlists(track, str(chd))
             os.remove(track)
 
 
