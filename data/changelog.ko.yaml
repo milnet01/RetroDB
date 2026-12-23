@@ -1065,6 +1065,39 @@
   - type: fix
     label: 모든 페이지의 레이블, 버튼, 태그, 색이 입혀진 상자가 이제 선택한 테마 고유의 색을 사용합니다. 팝업 메시지는 모든 테마에서 성공, 경고, 오류에 같은 색을 유지하며, 빨간색은 더 밝아져 읽기 쉬워졌습니다. 게임 하나에 선택한 에뮬레이터 설정이 더 이상 제공되지 않으면, 이제 그 게임은 기본값 대신 해당 시스템에 선택한 설정을 사용합니다. RetroDB가 BIOS 폴더를 준비할 수 없을 때에도 이제 아케이드 게임의 치트를 찾습니다
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: 중복 찾기가 더 이상 남기려던 사본이 스캔 이후 사라진 경우에 ROM을 삭제하지 않으므로 마지막 사본이 지워질 수 없습니다. 느린 드라이브의 큰 압축 파일이 아직 압축을 푸는 중인데 5분 후에 중단되는 일도 없어졌습니다
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: 미디어 정리가 더 신중해졌습니다. 아직 사용 중인 커버의 작은 사본과 링크를 통해 사용되는 그림은 남기며, 폴더를 읽을 수 없거나 시스템 잔여 파일만 있을 때 그림 참조를 더 이상 지우지 않습니다. 게임을 삭제해도 이름이 비슷한 다른 게임의 그림은 더 이상 지워지지 않습니다
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: 중복 병합이 더 안전해졌습니다. 보너스 디스크를 자신의 본편 게임과 병합할 수 있고 목록에도 남으며, 서로의 다른 버전이 아니라고 표시한 게임은 연결되지 않고, 그 답변은 남기는 게임으로 옮겨집니다
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: 빨간색, 보라색 등 색이 있는 레이블, 버튼, 메시지가 모든 테마에서 색이 입혀진 배경 위에서 더 읽기 쉬워졌습니다
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: 화면에 남아 있는 작업 알림이 더 이상 페이지, 팝업 창, 3D 박스 보기 하단의 버튼을 가리지 않습니다. 휴대전화에서 선택 막대와 박물관의 비교 막대가 더 이상 하단 메뉴 뒤에 가려지지 않습니다. 대시보드와 분석의 긴 숫자는 카드 안에서 한 줄로 유지됩니다
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: RetroDB가 읽을 수 없는 출시일은 이제 이전 날짜를 지우는 대신 메시지를 표시하며, 2024-1-5 같은 날짜도 인식합니다
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: 플레이 시간 조회가 제목이 내 게임과 비슷하지 않으면 다른 게임의 시간을 더 이상 제안하지 않습니다. 대량 AI 채우기는 AI가 단지 줄 값이 없는 게임을 더 이상 실패로 세지 않으며, AI가 응답하지 않으면 다시 시도합니다
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: 파일 이름에서 만든 제목에 (Netherlands)나 (v1.0.1) 같은 국가 또는 버전 태그가 더 이상 남지 않고, ROM 리포트가 이러한 국가 태그를 인식하며, 멀티 디스크 스캔이 지역이 다른 출시판을 따로 구분합니다. 설정의 장르 및 모드 정리 화면은 스크래핑 시 남지 않을 단어를 표시합니다
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: Steam 가져오기가 저장된 키와 페이지에 입력한 Steam ID로 작동하며, Steam ID를 저장해야 할 때는 Steam 동기화가 알려 줍니다
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: 다중 디스크 PlayStation 케이스, Maxibox, PC Engine 카드 케이스가 이제 3D 박스 보기에서 실물처럼 열리고, Universal Cart Case는 투명 플라스틱입니다. 다중 디스크 PlayStation 케이스는 박스를 다시 만들면 검은색입니다
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: RetroDB의 폴더 자리를 파일이 가로막고 있어도 이제 로그에 경고를 남기고 시작합니다
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0은 RetroDB의 마지막 대규모 웹 버전입니다.</strong> 새 버전은 Windows, Linux, macOS용 데스크톱 앱과 Android 앱으로 나오며, 기존 라이브러리를 그대로 열 수 있습니다. 웹 버전은 계속 사용할 수 있으며, 버그 수정과 가끔 새로운 기능도 제공됩니다. 데스크톱 앱이 출시되면 설정 → 업데이트에서 링크를 확인할 수 있습니다.</li>\n  <li><strong>도움말 설명서가 모든 언어에서 최신 상태입니다.</strong>\n    영어 설명서에만 있던 부분도 이제 번역되었습니다.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

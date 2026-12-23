@@ -1065,6 +1065,39 @@
   - type: fix
     label: Les libellés, les boutons, les étiquettes et les encadrés teintés de chaque page utilisent désormais les couleurs propres au thème choisi. Les messages contextuels gardent les mêmes couleurs de réussite, d'avertissement et d'erreur dans tous les thèmes, avec un rouge plus clair et plus facile à lire. Quand un paramètre d'émulateur que vous avez choisi pour un jeu n'est plus proposé, le jeu utilise maintenant le paramètre que vous avez choisi pour son système au lieu de la valeur par défaut. Les codes de triche des jeux d'arcade sont désormais trouvés quand RetroDB ne peut pas préparer le dossier BIOS
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: Le Détecteur de doublons ne supprime plus une ROM lorsque la copie que vous alliez garder a disparu depuis l'analyse, il ne peut donc plus retirer votre dernière copie. Une grosse archive sur un disque lent n'est plus arrêtée au bout de cinq minutes alors qu'elle est encore en cours de décompression
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: Le nettoyage des médias est plus prudent. Il conserve les petites copies d'une jaquette encore utilisée et les images utilisées à travers un lien, et il n'efface plus les références aux images lorsqu'un dossier ne peut pas être lu ou ne contient que des restes du système. Supprimer un jeu ne retire plus l'image d'un autre jeu au nom similaire
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: La fusion des doublons est plus sûre. Un disque bonus peut être fusionné avec son propre jeu principal et reste dans vos listes, les jeux que vous avez marqués comme n'étant pas des versions l'un de l'autre ne sont pas liés, et ces réponses suivent le jeu que vous gardez
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: Les libellés, boutons et messages rouges, violets et d'autres couleurs sont plus faciles à lire sur leurs fonds teintés, dans tous les thèmes
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: Un avis de tâche qui reste à l'écran ne recouvre plus les boutons au bas d'une page, d'une fenêtre contextuelle ou de la vue de la boîte 3D. Sur un téléphone, la barre de sélection et la barre de comparaison du musée ne se trouvent plus derrière le menu du bas. Les grands nombres du Tableau de bord et des Analyses restent sur une seule ligne dans leur carte
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: Une date de sortie que RetroDB ne peut pas lire affiche désormais un message au lieu d'effacer l'ancienne date, et les dates comme 2024-1-5 sont acceptées
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: Les recherches de temps de jeu ne proposent plus la durée d'un autre jeu lorsque le titre n'est pas proche du vôtre. Le Remplissage IA en masse ne compte plus un jeu comme échoué lorsque l'IA n'a tout simplement aucune valeur à donner, et réessaie lorsque l'IA n'a pas répondu
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: Les titres tirés des noms de fichiers ne conservent plus les mentions de pays ou de version comme (Netherlands) ou (v1.0.1), les Rapports ROM acceptent ces mentions de pays, et l'analyse multi-disques garde séparées les éditions de régions différentes. L'écran de nettoyage des genres et des modes dans les Paramètres signale les mots qu'une récupération ne conserverait pas
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: L'importation Steam fonctionne avec une clé enregistrée et un identifiant Steam que vous saisissez sur la page, et la synchronisation Steam vous indique quand votre identifiant Steam doit être enregistré
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: Le boîtier PlayStation multi-disques, la Maxibox et le boîtier de carte PC Engine s'ouvrent désormais comme les vrais dans la vue de la boîte 3D, et la Universal Cart Case est en plastique transparent. Le boîtier PlayStation multi-disques est noir quand vous reconstruisez sa boîte
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: RetroDB démarre désormais, avec un avertissement dans le journal, lorsqu'un fichier occupe la place d'un de ses dossiers
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0 est la dernière grande version web de RetroDB.</strong> Les nouvelles versions seront une application de bureau pour Windows, Linux et macOS, ainsi qu'une application Android, et ouvriront votre Bibliothèque existante. La version web reste disponible et continue de recevoir des corrections de bugs et, de temps en temps, une nouvelle fonctionnalité. Paramètres → Mises à jour renvoie vers l'application de bureau dès sa sortie.</li>\n  <li><strong>Le manuel d'aide est à jour dans toutes les langues.</strong>\n    Les sections qui n'existaient qu'en anglais dans le manuel sont maintenant traduites.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

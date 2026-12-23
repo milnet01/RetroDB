@@ -1065,6 +1065,39 @@
   - type: fix
     label: Os rótulos, botões, tags e caixas coloridas de todas as páginas agora usam as cores próprias do tema escolhido. As mensagens pop-up mantêm em todos os temas as mesmas cores de sucesso, aviso e erro, com um vermelho mais claro e mais fácil de ler. Quando uma configuração do emulador que você escolheu para um jogo não é mais oferecida, o jogo agora usa a configuração que você escolheu para o sistema dele em vez da padrão. Os cheats de jogos de arcade agora são encontrados quando o RetroDB não consegue preparar a pasta de BIOS
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: O Localizador de Duplicatas não exclui mais uma ROM quando a cópia que você ia manter sumiu desde a varredura, então ele não consegue remover sua última cópia. Um arquivo compactado grande em um disco lento não é mais interrompido após cinco minutos enquanto ainda está sendo extraído
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: A limpeza de mídia está mais cuidadosa. Ela mantém as cópias pequenas de uma capa ainda em uso e as imagens usadas por meio de um link, e não apaga mais referências a imagens quando uma pasta não pode ser lida ou contém apenas sobras do sistema. Excluir um jogo não remove mais a imagem de outro jogo com nome parecido
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: Mesclar duplicatas está mais seguro. Um disco bônus pode ser mesclado com o próprio jogo principal e continua nas suas listas, jogos que você marcou como não sendo versões um do outro não são vinculados, e essas respostas passam para o jogo que você mantém
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: Rótulos, botões e mensagens em vermelho, roxo e outras cores estão mais fáceis de ler sobre seus fundos coloridos, em todos os temas
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: Um aviso de tarefa que fica na tela não cobre mais os botões na parte de baixo de uma página, de uma janela pop-up ou da visualização da caixa 3D. No celular, a barra de seleção e a barra de comparação do museu não ficam mais atrás do menu inferior. Números longos no Painel e em Análises ficam em uma linha dentro do cartão
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: Uma data de lançamento que o RetroDB não consegue ler agora mostra uma mensagem em vez de apagar a data antiga, e datas como 2024-1-5 são aceitas
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: A busca de tempo de jogo não oferece mais o tempo de outro jogo quando o título não é parecido com o seu. O Preenchimento em Lote com AI não conta mais um jogo como falha quando a AI simplesmente não tem um valor para dar, e tenta de novo quando a AI não respondeu
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: Títulos criados a partir de nomes de arquivo não mantêm mais marcações de país ou versão como (Netherlands) ou (v1.0.1), os Relatórios de ROM aceitam essas marcações de país, e a varredura multidisco mantém separadas as edições de regiões diferentes. A tela de limpeza de gêneros e modos em Configurações sinaliza palavras que um scrape não manteria
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: A importação da Steam funciona com uma chave salva e um Steam ID que você digita na página, e a sincronização da Steam avisa quando seu Steam ID precisa ser salvo
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: O estojo de PlayStation com vários discos, o Maxibox e o estojo de cartão do PC Engine agora abrem como os de verdade na visualização da caixa 3D, e o Universal Cart Case é de plástico transparente. O estojo de PlayStation com vários discos fica preto quando você recria a caixa
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: O RetroDB agora inicia, com um aviso no log, quando um arquivo está no lugar de uma de suas pastas
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>A 4.0 é a última grande versão web do RetroDB.</strong> As novas versões serão um aplicativo para computador, para Windows, Linux e macOS, e um aplicativo para Android, e abrirão a sua Biblioteca atual. A versão web continua disponível e ainda recebe correções de bugs e, de vez em quando, um recurso novo. Configurações → Atualizações terá o link do aplicativo para computador quando ele for lançado.</li>\n  <li><strong>O manual de ajuda está atualizado em todos os idiomas.</strong>\n    As seções que só existiam no manual em inglês agora estão traduzidas.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

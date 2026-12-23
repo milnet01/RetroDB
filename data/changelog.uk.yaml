@@ -1065,6 +1065,39 @@
   - type: fix
     label: Написи, кнопки, мітки й підфарбовані блоки на всіх сторінках тепер використовують власні кольори вибраної теми. Спливні повідомлення в усіх темах зберігають ті самі кольори для успіху, попередження та помилки, а червоний став світлішим і читається легше. Коли налаштування емулятора, вибране вами для однієї гри, більше не пропонується, гра тепер використовує налаштування, вибране вами для її системи, а не значення за замовчуванням. Чити для аркадних ігор тепер знаходяться, коли RetroDB не може підготувати папку BIOS
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: Пошук дублікатів більше не видаляє ROM, якщо копія, яку ви збиралися залишити, зникла після сканування, тож він не може видалити вашу останню копію. Розпакування великого архіву на повільному диску більше не переривається через п'ять хвилин, доки воно ще триває
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: Очищення медіа стало обережнішим. Воно зберігає зменшені копії обкладинки, яка ще використовується, і зображення, що використовуються через посилання, та більше не стирає посилання на зображення, коли папку не можна прочитати або в ній лише системні залишки. Видалення гри більше не видаляє зображення іншої гри зі схожою назвою
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: Об'єднання дублікатів стало безпечнішим. Бонусний диск можна об'єднати з його основною грою, і він залишається у ваших списках; ігри, які ви позначили як не версії одна одної, не пов'язуються, а ці відповіді переходять до гри, яку ви залишаєте
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: Червоні, фіолетові та інші кольорові написи, кнопки й повідомлення стали легше читатися на підфарбованому тлі в усіх темах
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: Сповіщення про завдання, що лишається на екрані, більше не закриває кнопки внизу сторінки, спливного вікна чи перегляду 3D-коробки. На телефоні панель вибору та панель порівняння в музеї більше не ховаються за нижнім меню. Довгі числа на Панелі керування та в Аналітиці вміщуються в один рядок у своїй картці
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: Дата випуску, яку RetroDB не може прочитати, тепер викликає повідомлення, а не стирає стару дату, і дати на кшталт 2024-1-5 приймаються
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: Пошук часу гри більше не пропонує час іншої гри, коли назва не схожа на вашу. Масове заповнення ШІ більше не вважає гру невдалою, коли в ШІ просто немає значення, і повторює спробу, якщо ШІ не відповів
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: Назви, утворені з імен файлів, більше не зберігають позначки країни чи версії на кшталт (Netherlands) або (v1.0.1), Звіти ROM приймають ці позначки країн, а пошук багатодискових ігор розділяє видання для різних регіонів. Екран очищення жанрів і режимів у налаштуваннях позначає слова, які скрапінг не зберіг би
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: Імпорт зі Steam працює зі збереженим ключем і Steam ID, введеним на сторінці, а синхронізація Steam повідомляє, коли ваш Steam ID треба зберегти
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: Багатодисковий футляр PlayStation, Maxibox і футляр для картки PC Engine тепер відкриваються в перегляді 3D-коробки як справжні, а Universal Cart Case зроблено з прозорого пластику. Багатодисковий футляр PlayStation стає чорним, коли ви заново будуєте його коробку
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: RetroDB тепер запускається з попередженням у журналі, коли файл займає місце однієї з його папок
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0 — остання велика вебверсія RetroDB.</strong> Нові версії будуть настільним застосунком для Windows, Linux і macOS, а також застосунком для Android, і відкриють вашу наявну бібліотеку. Вебверсія залишається доступною і далі отримує виправлення помилок, а час від часу й нові функції. Налаштування → Оновлення міститиме посилання на настільний застосунок, коли він вийде.</li>\n  <li><strong>Інструкція актуальна в усіх мовах.</strong>\n    Розділи, які раніше були лише в англійській інструкції, тепер перекладено.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

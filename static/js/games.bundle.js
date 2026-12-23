@@ -1423,7 +1423,7 @@ const GameDetailModal = {
         const loading = document.getElementById('gameDetailLoading');
         if (!this._loadingHtml) this._loadingHtml = loading.innerHTML;
         loading.innerHTML =
-            `<p style="color: var(--neon-red);">${escapeHtml(message)}</p>
+            `<p style="color: var(--neon-red-text);">${escapeHtml(message)}</p>
              <button class="btn btn-secondary" data-on-click="closeGameDetailModal">${escapeHtml(t('Close'))}</button>`;
     },
 
@@ -2771,8 +2771,10 @@ window.GameEditModal = GameEditModal;
 
 /**
  * Initialize a date text input with auto-formatting and validation.
- * - Only allows digits, auto-inserts / after YYYY and MM
- * - On blur, validates the date is real (rejects 2024/02/30 etc.)
+ * - Auto-inserts - after YYYY and MM when only digits are typed
+ * - On blur, pads a one-digit month or day; the server judges the date
+ * - Stops a form submit on a date that does not exist, unless it is the value
+ *   the page was served with (PASS-59-812)
  * - Syncs with a companion hidden date picker if present
  * @param {string} textId - ID of the text input
  * @param {string} [pickerId] - ID of the hidden date picker input
@@ -2781,26 +2783,47 @@ window.initDateMask = function(textId, pickerId) {
     const input = document.getElementById(textId);
     if (!input) return;
 
-    input.addEventListener('input', function() {
-        let v = this.value.replace(/[^\d]/g, '');
-        if (v.length > 8) v = v.slice(0, 8);
-        if (v.length > 4) v = v.slice(0, 4) + '-' + v.slice(4);
-        if (v.length > 7) v = v.slice(0, 7) + '-' + v.slice(7);
-        this.value = v;
+    const pattern = input.getAttribute('pattern');
+    const check = () => {
+        const stored = input.value === input.defaultValue;
+        if (pattern) {
+            if (stored) input.removeAttribute('pattern');
+            else input.setAttribute('pattern', pattern);
+        }
+        const m = input.value.match(/^(\d{4})(?:[-/](\d{1,2})(?:[-/](\d{1,2}))?)?$/);
+        let real = true;
+        if (m && !stored) {
+            const [, year, month, day] = m.map(part => Number(part ?? 1));
+            const date = new Date(0);
+            date.setUTCFullYear(year, month - 1, day);
+            real = year > 0 && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+        }
+        input.setCustomValidity(real ? '' : t('That date does not exist.'));
+    };
+
+    const format = () => {
+        if (/[^\d\-/]/.test(input.value)) return;
+        const parts = input.value.split(/[-/]/);
+        const widths = [4, 2, 2];
+        for (let i = 0; i < parts.length && i < widths.length - 1; i++) {
+            if (parts[i].length > widths[i]) {
+                parts.splice(i, 1, parts[i].slice(0, widths[i]), parts[i].slice(widths[i]));
+            }
+        }
+        const joined = parts.join('-');
+        if (joined !== input.value) input.value = joined;
+    };
+    input.addEventListener('input', () => {
+        format();
+        check();
     });
 
     input.addEventListener('blur', function() {
-        const v = this.value;
-        if (!v) return;
-        const m = v.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
-        if (!m) { this.value = ''; return; }
-        const year = parseInt(m[1]);
-        const month = m[2] ? parseInt(m[2]) : 1;
-        const day = m[3] ? parseInt(m[3]) : 1;
-        const d = new Date(year, month - 1, day);
-        if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day) {
-            this.value = '';
-        }
+        const m = this.value.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/);
+        if (!m) return;
+        this.value = m.slice(1).filter(Boolean)
+            .map(part => part.padStart(2, '0')).join('-');
+        check();
     });
 
     if (pickerId) {
@@ -2808,9 +2831,11 @@ window.initDateMask = function(textId, pickerId) {
         if (picker) {
             picker.addEventListener('change', function() {
                 input.value = this.value;
+                check();
             });
         }
     }
+    check();
 };
 
 if (document.readyState === 'loading') {

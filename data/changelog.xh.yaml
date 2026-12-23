@@ -1065,6 +1065,39 @@
   - type: fix
     label: Iilebhile, amaqhosha, iithegi neebhokisi ezinombala kwiphepha ngalinye ngoku zisebenzisa imibala yomxholo owukhethileyo. Imiyalezo eqhumayo igcina imibala efanayo yempumelelo, yesilumkiso neyempazamo kuyo yonke imixholo, inobomvu obukhanyayo obufundeka lula. Xa iseethingi ye-emulator owayikhethela umdlalo omnye ingasekho, loo mdlalo ngoku usebenzisa iseethingi owayikhethela isistim yawo endaweni yemiselweyo. Iinkohliso zemidlalo ye-arcade ngoku ziyafumaneka xa i-RetroDB ingakwazi ukulungisa ifolda ye-BIOS
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: Umfumani Weziphindaphindiweyo akasacimi i-ROM xa ikopi obuza kuyigcina ingasekho ukususela ekuskeneni, ngoko akanakuyisusa ikopi yakho yokugqibela. I-archive enkulu kwidrayivu ecothayo ayisamiswa emva kwemizuzu emihlanu ngeli lixa isakhutshwa
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: Ukucocwa kwemidiya kulumke ngakumbi. Kugcina iikopi ezincinci zekhava esasetyenziswayo nemifanekiso esetyenziswa ngelinki, kwaye akusazicimi iimbekiselo zemifanekiso xa ifolda ingenakufundwa okanye iqulethe iintsalela zesistim kuphela. Ukucima umdlalo akusawususi umfanekiso womnye umdlalo onegama elifanayo
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: Ukudibanisa iziphindaphindiweyo kukhuseleke ngakumbi. Idiski yebhonasi ingadityaniswa nomdlalo wayo ophambili kwaye ihlala kwizintlu zakho, imidlalo oyiphawule njengengezizo iinguqulelo zomnye nomnye ayidityaniswa, kwaye ezo mpendulo zidlulela kumdlalo owugcinayo
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: Iilebhile, amaqhosha nemiyalezo ebomvu, emfusa neminye imibala kulula ukuyifunda kwimvelaphi yayo enombala, kuwo wonke umxholo
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: Isaziso somsebenzi esihlala kwiskrini asisawagqumi amaqhosha asezantsi kwephepha, kwifestile eqhumayo okanye kwimbonakalo yebhokisi ye-3D. Kwifowuni, ibha yokukhetha nebha yokuthelekisa yeMyuziyam azisekho emva kwemenyu esezantsi. Amanani amade kwi-Dashboard nakuHlalutyo ahlala kumgca omnye ngaphakathi kwekhadi lawo
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: Umhla wokukhutshwa i-RetroDB engenakuwufunda ngoku unika umyalezo endaweni yokucima umhla omdala, kwaye imihla efana no-2024-1-5 iyamkelwa
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: Ukukhangela ixesha lokudlala akusalinikezeli ixesha lomnye umdlalo xa isihloko singasondelanga kwesakho. Ukuzalisa nge-AI Ngobuninzi akusawubali umdlalo njengosilelyo xa i-AI ingenalo nje ixabiso lokunika, kwaye kuzama kwakhona xa i-AI ingaphendulanga
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: Izihloko ezenziwe kumagama eefayile azisazigcini iithegi zelizwe okanye zenguqulelo ezifana ne-(Netherlands) okanye (v1.0.1), Iingxelo zeROM ziyazamkela ezo thegi zamazwe, kwaye ukuskena kweediski ezininzi kugcina ukukhutshwa kwemimandla eyahlukeneyo kwahlukene. Iskrini sokucoca iintlobo neemowudi kwiiSethingi siphawula amagama abengayi kugcinwa kukukhutshwa kweenkcukacha
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: Ukungenisa kwe-Steam kusebenza ngeqhosha eligciniweyo ne-Steam ID oyichwetheza kwiphepha, kwaye ukuvumelanisa kwe-Steam kukuxelela xa i-Steam ID yakho kufuneka igcinwe
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: Ikheyisi ye-PlayStation yeediski ezininzi, iMaxibox nekheyisi yekhadi le-PC Engine ngoku zivuleka njengezokwenyani kwimbonakalo yebhokisi ye-3D, kwaye i-Universal Cart Case yiplastiki ebonakalayo. Ikheyisi ye-PlayStation yeediski ezininzi imnyama xa uyakha kwakhona ibhokisi yayo
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: I-RetroDB ngoku iyaqala, inesilumkiso kwilog, xa ifayile isendleleni yenye yeefolda zayo
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0 lolona guqulelo lukhulu lokugqibela lewebhu lwe-RetroDB.</strong> Iinguqulelo ezintsha ziza kuba sisicelo sedesktop se-Windows, i-Linux kunye ne-macOS, kunye nesicelo se-Android, kwaye ziza kuvula ithala lakho elikhoyo. Uguqulelo lewebhu luhlala lukhoyo kwaye lusafumana izilungisi zeempazamo, kwaye ngamaxesha athile nenqaku elitsha. Iisethingi → Uhlaziyo zinikeza ikhonkco kwisicelo sedesktop xa sikhutshiwe.</li>\n  <li><strong>Incwadana Yomyalelo yoncedo isanda kuhlaziywa kuzo zonke iilwimi.</strong>\n    Icandelo ebelikho kuphela kwiNcwadana Yomyalelo yesiNgesi ngoku lihlelelelwe.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

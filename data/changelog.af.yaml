@@ -1065,6 +1065,39 @@
   - type: fix
     label: Byskrifte, knoppies, merkers en gekleurde blokke op elke bladsy gebruik nou die gekose tema se eie kleure. Opspringboodskappe behou in elke tema dieselfde kleure vir sukses, waarskuwing en fout, met 'n ligter rooi wat makliker is om te lees. Wanneer 'n emulatorinstelling wat jy vir een speletjie gekies het, nie meer aangebied word nie, gebruik die speletjie nou die instelling wat jy vir sy stelsel gekies het in plaas van die verstek. Kulkodes vir arkadespeletjies word nou gevind wanneer RetroDB nie die BIOS-lêergids kan voorberei nie
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: Duplikaatvinder skrap nie meer 'n ROM wanneer die kopie wat jy wou hou sedert die skandering verdwyn het nie, so dit kan nie jou laaste kopie verwyder nie. 'n Groot argief op 'n stadige skyf word nie meer na vyf minute gestop terwyl dit nog uitpak nie
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: Media-opruiming is versigtiger. Dit behou die klein kopieë van 'n omslag wat nog in gebruik is en prente wat deur 'n skakel gebruik word, en dit maak nie meer prentverwysings skoon wanneer 'n vouer nie gelees kan word nie of net stelseloorskiet bevat. Om 'n speletjie te skrap, verwyder nie meer 'n ander speletjie se prent met 'n soortgelyke naam nie
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: Die samevoeging van duplikate is veiliger. 'n Bonusskyf kan met sy eie hoofspeletjie saamgevoeg word en bly in jou lyste, speletjies wat jy gemerk het as nie weergawes van mekaar nie word nie gekoppel nie, en daardie antwoorde skuif na die speletjie wat jy behou
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: Rooi, pers en ander gekleurde byskrifte, knoppies en boodskappe is makliker om op hul getinte agtergronde te lees, in elke tema
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: '''n Taakkennisgewing wat op die skerm bly, bedek nie meer die knoppies onderaan ''n bladsy, ''n opspringvenster of die 3D-boks-aansig nie. Op ''n foon sit die keusebalk en die museum se vergelykbalk nie meer agter die onderste kieslys nie. Lang syfers op die Kontrolebord en Analise bly op een reël binne hul kaart'
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: '''n Vrystellingsdatum wat RetroDB nie kan lees nie, gee nou ''n boodskap in plaas daarvan om die ou datum uit te vee, en datums soos 2024-1-5 word aanvaar'
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: Soektogte na speeltyd bied nie meer 'n ander speletjie se tyd aan wanneer die titel nie naby joune is nie. Massa-AI-vul tel nie meer 'n speletjie as mislukt wanneer die AI eenvoudig geen waarde het om te gee nie, en probeer weer wanneer die AI nie geantwoord het nie
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: Titels wat uit lêername gemaak word, behou nie meer land- of weergawemerkers soos (Netherlands) of (v1.0.1) nie, ROM-verslae aanvaar daardie landmerkers, en die multi-skyf-skandering hou uitgawes vir verskillende streke uitmekaar. Die opruimskerm vir genres en modusse in Instellings merk woorde wat 'n skraap nie sou behou nie
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: Steam-invoer werk met 'n gestoorde sleutel en 'n Steam-ID wat jy op die bladsy tik, en Steam-sinkronisering sê vir jou wanneer jou Steam-ID gestoor moet word
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: Die multi-skyf-PlayStation-houer, die Maxibox en die PC Engine-kaarthouer gaan nou oop soos die regtes in die 3D-boks-aansig, en die Universal Cart Case is deursigtige plastiek. Die multi-skyf-PlayStation-houer is swart wanneer jy sy boks weer bou
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: RetroDB begin nou, met 'n waarskuwing in die logboek, wanneer 'n lêer in die pad van een van sy vouers is
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0 is die laaste groot webweergawe van RetroDB.</strong> Nuwe weergawes sal 'n lessenaartoepassing vir Windows, Linux en macOS wees, en 'n Android-toepassing, en sal jou bestaande biblioteek oopmaak. Die webweergawe bly beskikbaar en kry steeds foutregstellings, en so nou en dan 'n nuwe funksie. Instellings → Updates bevat 'n skakel na die lessenaartoepassing as dit uit is.</li>\n  <li><strong>Die hulphandleiding is in elke taal op datum.</strong>\n    Afdelings wat net in die Engelse handleiding was, is nou vertaal.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

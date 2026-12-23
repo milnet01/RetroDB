@@ -1065,6 +1065,39 @@
   - type: fix
     label: 所有頁面上的標示文字、按鈕、標籤和著色方框現在使用所選主題自帶的顏色。彈出訊息在每個主題中都保持相同的成功、警告和錯誤顏色，其中紅色更淺，更容易閱讀。當你為某個遊戲選擇的模擬器設定不再提供時，該遊戲現在會使用你為其系統選擇的設定，而不是預設值。當 RetroDB 無法準備 BIOS 資料夾時，現在也能找到街機遊戲的金手指
     en: Labels, buttons, tags and tinted boxes on every page now use the chosen theme's own colours. Pop-up messages keep the same colours for success, warning and error in every theme, with a lighter red that is easier to read. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
+  - type: fix
+    label: 當你打算保留的那一份在掃描之後已經不見時，重複查找器不再刪除 ROM，因此不會刪掉你的最後一份。慢速硬碟上的大型壓縮檔在仍在解壓縮時，不再於五分鐘後被中止
+    en: Duplicate Finder no longer deletes a ROM when the copy you were keeping has gone since the scan, so it cannot remove your last copy. A big archive on a slow drive is no longer stopped after five minutes while it is still unpacking
+  - type: fix
+    label: 媒體清理更加謹慎。它會保留仍在使用的封面小圖和透過連結使用的圖片；當資料夾無法讀取或只含系統殘留檔案時，不再清除圖片參照。刪除遊戲不再刪掉名稱相似的另一款遊戲的圖片
+    en: Media cleanup is more careful. It keeps the small copies of a cover still in use and pictures used through a link, and it no longer clears picture references when a folder cannot be read or holds only system leftovers. Deleting a game no longer removes another game's picture with a similar name
+  - type: fix
+    label: 合併重複項目更加安全。附贈光碟可以與它自己的主遊戲合併並保留在你的清單中；你標記為彼此不是對方版本的遊戲不會被關聯，這些回答會轉移到你保留的遊戲上
+    en: Merging duplicates is safer. A bonus disc can be merged with its own main game and stays in your lists, games you marked as not versions of each other are not linked, and those answers move to the game you keep
+  - type: fix
+    label: 紅色、紫色及其他顏色的標籤、按鈕和訊息在所有主題的著色背景上都更容易閱讀
+    en: Red, purple and other coloured labels, buttons and messages are easier to read on their tinted backgrounds, in every theme
+  - type: fix
+    label: 停留在螢幕上的工作通知不再遮住頁面、彈出視窗或 3D 盒裝檢視底部的按鈕。在手機上，選取列和博物館的比較欄不再藏在底部選單後面。儀表板和分析中的長數字在卡片內保持單行
+    en: A job notice that stays on screen no longer covers the buttons at the bottom of a page, a pop-up window or the 3D box view. On a phone, the selection bar and the museum's compare bar no longer sit behind the bottom menu. Long figures on the Dashboard and Analytics stay on one line inside their card
+  - type: fix
+    label: RetroDB 無法讀取的發行日期現在會顯示訊息，而不是清除原有日期；並且接受 2024-1-5 這樣的日期
+    en: A release date RetroDB cannot read now gives a message instead of wiping the old date, and dates such as 2024-1-5 are accepted
+  - type: fix
+    label: 當標題與你的遊戲不相近時，遊玩時長查詢不再提供另一款遊戲的時長。當 AI 只是沒有可提供的值時，批量 AI 填充不再將該遊戲計為失敗；當 AI 沒有回覆時會重試
+    en: Play time lookups no longer offer a different game's time when the title is not close to yours. Bulk AI Fill no longer counts a game as failed when the AI simply has no value to give, and tries again when the AI did not reply
+  - type: fix
+    label: 由檔名產生的標題不再保留 (Netherlands) 或 (v1.0.1) 之類的國家或版本標記，ROM 報告接受這些國家標記，多光碟掃描會將不同地區的版本分開。設定中的類型和模式清理畫面會標出抓取時不會保留的詞
+    en: Titles made from file names no longer keep country or version tags such as (Netherlands) or (v1.0.1), ROM Reports accepts those country tags, and the multi-disc scan keeps releases for different regions apart. The genre and modes clean-up screen in Settings flags words that a scrape would not keep
+  - type: fix
+    label: Steam 匯入現在可以使用已儲存的金鑰和你在頁面上輸入的 Steam ID；當你的 Steam ID 需要儲存時，Steam 同步會提示你
+    en: Steam import works with a saved key and a Steam ID you type on the page, and Steam sync tells you when your Steam ID needs saving
+  - type: fix
+    label: 多片光碟的 PlayStation 盒、Maxibox 盒和 PC Engine 卡片盒現在在 3D 盒裝檢視中像實物一樣打開，Universal Cart Case 為透明塑膠。重新製作盒子後，多片光碟的 PlayStation 盒為黑色
+    en: The multi-disc PlayStation case, the Maxibox and the PC Engine card case now open like the real ones in the 3D box view, and the Universal Cart Case is see-through plastic. The multi-disc PlayStation case is black when you build its box again
+  - type: fix
+    label: 當某個檔案佔用了 RetroDB 某個資料夾的位置時，RetroDB 現在會照常啟動，並在記錄檔中留下警告
+    en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 網頁版的最後一個大版本。</strong>新版本將是適用於 Windows、Linux 和 macOS 的桌面應用程式，以及 Android 應用程式，並可直接開啟你現有的遊戲庫。網頁版仍可使用，並會繼續提供錯誤修正，偶爾也會加入新功能。桌面應用程式推出後，設定 → 更新 會提供連結。</li>\n  <li><strong>各語言的說明書都已更新至最新內容。</strong>\n    原本只有英文說明書才有的章節,現在都已翻譯。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

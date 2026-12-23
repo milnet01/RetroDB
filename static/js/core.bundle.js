@@ -2075,6 +2075,7 @@ const UnifiedToastController = {
             this.container = document.getElementById('unifiedToastContainer');
             this.positionContainer();
             this.positionBackToTop();
+            this.watchRoom();
             return;
         }
 
@@ -2082,6 +2083,7 @@ const UnifiedToastController = {
         this.container.id = 'unifiedToastContainer';
         this.container.className = 'unified-toast-container';
         document.body.appendChild(this.container);
+        this.watchRoom();
 
         this.container.addEventListener('click', (e) => {
             const target = e.target.closest('[data-toast-action]');
@@ -2132,6 +2134,7 @@ const UnifiedToastController = {
                 resizeTimer = setTimeout(() => {
                     this.positionContainer();
                     this.positionBackToTop();
+                    this.reserveRoom();
                 }, 150);
             };
             window.addEventListener('resize', this._resizeHandler, { passive: true });
@@ -2199,6 +2202,23 @@ const UnifiedToastController = {
         });
 
         this._currentToastWidth = toastWidth;
+    },
+
+    /** Keep --toast-room right as notices come, go and change size. */
+    watchRoom() {
+        if (this._roomObserver || typeof ResizeObserver !== 'function') return;
+        this._roomObserver = new ResizeObserver(() => this.reserveRoom());
+        this._roomObserver.observe(this.container);
+    },
+
+    /**
+     * Tell the page how much of the window's bottom the notices take, as
+     * --toast-room, so it can be scrolled clear of them.
+     */
+    reserveRoom() {
+        const box = this.container.getBoundingClientRect();
+        const room = box.height ? Math.ceil(window.innerHeight - box.top) + 8 : 0;
+        document.documentElement.style.setProperty('--toast-room', room + 'px');
     },
 
     /**
@@ -2672,7 +2692,8 @@ const UnifiedToastController = {
                             <div class="toast-progress-fill" data-progress style="width: ${percent}%"></div>
                         </div>
                         <div class="toast-progress-text">
-                            <span data-current>${fmt(current)}</span> / <span data-total>${fmt(total)}</span> (<span data-percent>${percent}</span>%)
+                            <span><span data-current>${fmt(current)}</span> / <span data-total>${fmt(total)}</span></span>
+                            <span>(<span data-percent>${percent}</span>%)</span>
                         </div>
                         ${statsHTML}
                     </div>
@@ -4195,7 +4216,7 @@ async function cleanMissingRoms() {
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -4252,7 +4273,7 @@ async function clearClzImports() {
                     if (resultDiv) {
                         if (data.removed > 0) {
                             let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
-                            html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
+                            html += `<strong style="color: var(--neon-red-text);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
                                 html += `<li>${escapeHtml(game.title)}</li>`;
@@ -4575,7 +4596,7 @@ const KeyboardShortcuts = {
             indicator.id = 'shortcut-pending';
             indicator.style.cssText = `
                 position: fixed;
-                bottom: 20px;
+                bottom: max(20px, var(--toast-room, 0px));
                 left: 50%;
                 transform: translateX(-50%);
                 background: var(--card-bg, #141a23);
