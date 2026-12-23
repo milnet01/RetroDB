@@ -455,7 +455,9 @@ async function runScan(scan) {
     
     addLogEntry(t({{ _('Starting scan on: {path}')|tojson }}, {path}), 'info');
     addLogEntry(t({{ _('Method: {method}, Recursive: {recursive}, Ignore Region: {region}')|tojson }},
-                  {method, recursive: String(recursive), region: String(ignoreRegion)}));
+                  {method: document.querySelector(`#scanMethod option[value="${method}"]`).textContent.trim(),
+                   recursive: recursive ? {{ _('Yes')|tojson }} : {{ _('No')|tojson }},
+                   region: ignoreRegion ? {{ _('Yes')|tojson }} : {{ _('No')|tojson }}}));
     
     try {
         const response = await fetch('/api/rom-tools/duplicate-finder/scan', {
@@ -517,8 +519,8 @@ function renderDuplicateGroups() {
                     <button type="button" class="duplicate-group-toggle" data-on-click="toggleGroup" data-args="${actionArgs(gi)}" aria-expanded="true" aria-controls="group-${gi}">
                         <span class="duplicate-group-title"><span id="arrow-${gi}">▼</span> ${escapeHtml(group.name)}</span>
                         <span class="group-stats">
-                            <span>${group.count} files</span>
-                            <span class="wasted">Wasted: ${formatBytes(group.wasted)}</span>
+                            <span>${escapeHtml(t({{ _('{count} files')|tojson }}, {count: formatNumber(group.count)}))}</span>
+                            <span class="wasted">${escapeHtml(t({{ _('Wasted: {size}')|tojson }}, {size: formatBytes(group.wasted)}))}</span>
                         </span>
                     </button>
                 </h4>

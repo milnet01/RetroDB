@@ -448,7 +448,7 @@ async function startScan() {
     document.getElementById('progressBar').textContent = '0%';
     dedupGroups = [];
 
-    addLogEntry(t({{ _('Starting screenshot dedup scan ({method})')|tojson }}, {method}), 'info');
+    addLogEntry(t({{ _('Starting screenshot dedup scan ({method})')|tojson }}, {method: document.querySelector('#scanMethod option[value="' + method + '"]').textContent.trim()}), 'info');
 
     try {
         const response = await fetch('/api/rom-tools/screenshot-dedup/scan', {
@@ -528,7 +528,7 @@ function renderResults() {
         html += '<span class="game-dedup-title"><span id="arrow-' + gi + '">&#9660;</span> ' + escapeHtml(game.game_title);
         html += ' <span class="game-system">(' + escapeHtml(game.system_name) + ')</span></span>';
         html += '<span class="group-stats">';
-        html += '<span>' + totalDupes + ' duplicate(s)</span>';
+        html += '<span>' + escapeHtml(t({{ _('Duplicates: {count}')|tojson }}, {count: formatNumber(totalDupes)})) + '</span>';
         html += '<span class="reclaimable">' + formatBytes(totalSize) + '</span>';
         html += '</span></button></h4>';
 
@@ -536,7 +536,7 @@ function renderResults() {
 
         game.duplicate_sets.forEach(function(dset, si) {
             if (game.duplicate_sets.length > 1) {
-                html += '<div class="dup-set-label">Set ' + (si + 1) + '</div>';
+                html += '<div class="dup-set-label">' + escapeHtml(t({{ _('Set {number}')|tojson }}, {number: formatNumber(si + 1)})) + '</div>';
             }
             html += '<div class="dup-set"><div class="dup-set-grid">';
 
