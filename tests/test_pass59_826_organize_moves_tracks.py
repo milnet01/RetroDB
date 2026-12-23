@@ -96,3 +96,26 @@ def test_one_disc_and_its_tracks_is_not_offered(psx):
     (folder / 'Game (Disc 1) (Track 1).bin').write_bytes(b'x')
     _cue(folder, 'Game (Disc 1)', 'Game (Disc 1) (Track 1).bin')
     assert reports._loose_disc_games('psx', str(folder)) == []
+
+
+def test_a_missing_track_is_named_with_its_sheet(psx):
+    organize, folder = psx
+    files = _set(folder)
+    (folder / 'second.bin').unlink()
+    error = organize(files)['error']
+    assert 'Game (Disc 2).cue' in error and 'second.bin' in error
+
+
+def test_a_shared_track_is_named_with_the_other_sheet(psx):
+    organize, folder = psx
+    files = _set(folder)
+    _cue(folder, 'Other', 'first.bin')
+    error = organize(files)['error']
+    assert 'Other.cue' in error and 'first.bin' in error
+
+
+def test_a_sheet_naming_no_track_is_named(psx):
+    organize, folder = psx
+    files = _set(folder)
+    (folder / 'Game (Disc 1).cue').write_text('REM empty\n')
+    assert 'Game (Disc 1).cue' in organize(files)['error']
