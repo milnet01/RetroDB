@@ -300,7 +300,7 @@
 }
 
 .slot-remove:hover {
-    background: color-mix(in srgb, var(--neon-red) 30%, transparent);
+    background: color-mix(in srgb, var(--neon-red) 25%, transparent);
 }
 
 .compare-vs {
@@ -610,7 +610,7 @@ async function searchForCompare() {
     } catch (e) {
         if (!isLatest()) return;
         console.error('Error searching:', e);
-        results.innerHTML = '<div class="compare-search-hint" style="color: var(--neon-red);">' + {{ _('Error searching games.')|tojson }} + '</div>';
+        results.innerHTML = '<div class="compare-search-hint" style="color: var(--neon-red-text);">' + {{ _('Error searching games.')|tojson }} + '</div>';
     }
 }
 

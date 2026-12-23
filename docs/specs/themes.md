@@ -32,6 +32,15 @@ which cannot read a variable. The canvas colours in `theme.js` still draw the
 fixed cyan.
 The theme and tag-colour swatches keep their fixed colours on purpose.
 
+Text in the red, purple or magenta accent on a tint of itself takes the
+matching `--*-text` name (`--neon-red-text`, `--neon-purple-text`,
+`--secondary-magenta-text`, `--accent-purple-text`; `--primary-cyan-text` for
+icons and cyan on a two-colour tint). Each name mixes the accent with white, in
+the default theme too, as far as it needs to read at 4.5:1 on the strongest tint
+in use; a theme whose accent needs more sets its own share in its block.
+Borders, backgrounds and glows keep the plain accent
+(`tests/test_pass59_664_theme_tints.py`).
+
 ---
 
 ## 2. Theme inventory

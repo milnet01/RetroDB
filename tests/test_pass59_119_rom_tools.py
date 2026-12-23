@@ -176,6 +176,19 @@ def test_duplicate_delete_removes_a_spare_copy(dup_group):
     assert not a.exists() and b.exists()
 
 
+@pytest.mark.parametrize('kept', ['gone', 'a link to the other'])
+def test_duplicate_delete_keeps_the_last_copy_when_the_kept_one_is_gone(dup_group, kept):
+    """PASS-59-822: the scan can be old; the copy to keep may have gone since."""
+    post, task_id, a, b = dup_group
+    b.unlink()
+    if kept != 'gone':
+        b.symlink_to(a)
+    results = post('/api/rom-tools/duplicate-finder/delete',
+                   {'task_id': task_id, 'files': [str(a)]}).get_json()['results']
+    assert (results['deleted'], results['failed']) == (0, 1)
+    assert a.exists() and str(a) in results['errors'][0]
+
+
 # --- Pause and cancel on the routes registry -------------------------------
 
 def test_paused_verify_waits_and_can_be_cancelled(rom_client, monkeypatch):  # noqa: F811

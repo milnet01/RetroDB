@@ -145,6 +145,14 @@ class CaseType:
         return "disc" if disc else "cartridge"
 
     @property
+    def opens(self) -> str:
+        """How the 3D viewer opens it: "jewel" (a thin lid), "carton" (a flap
+        on top) or "keep" (like a book)."""
+        if self.jewel is not None:
+            return "jewel"
+        return "carton" if self.texture == "cardboard" else "keep"
+
+    @property
     def layout(self) -> str:
         """Either "wrap" (back + spine + front) or "jewel" (booklet and back card)."""
         return "wrap" if self.jewel is None else "jewel"
@@ -396,7 +404,9 @@ CASE_TYPES: dict[str, CaseType] = {
         width=142, height=125, depth=25,
         platforms=(),
         jewel=_PAL_PS1_PAPER,
-        plastic=(0xC8, 0xCC, 0xD0),
+        # Black trays and a ridged black hinge strip under a clear lid
+        # (psxpaldb's and the user's photos); no moulding seen on it.
+        plastic=_BLACK_TRAY, matte_hinge_strip=True, ridged_hinge_strip=True,
     ),
     # Carthuplas' "Brilliant Maxibox", some PAL games of 1996 and 1997: no logos.
     "PS1 Maxibox (PAL)": CaseType(
@@ -610,11 +620,13 @@ CASE_TYPES: dict[str, CaseType] = {
         platforms=("Switch 2",),
         plastic=_RED_KEEP, texture="switch",
     ),
+    # The Universal Game Case: see-through plastic with a sleeve, opening like
+    # a book, a cartridge in its cradle (sellers' photos, 2026-12-23).
     "Universal Cart Case": CaseType(
         name="Universal Cart Case",
         width=135, height=185, depth=24.5,
         platforms=(),
-        texture="cardboard",
+        clear=True, texture="dvd", disc=False,
     ),
 }
 

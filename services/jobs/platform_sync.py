@@ -55,7 +55,7 @@ def _shared_steam_credentials():
     return '', ''
 
 
-def _get_steam_credentials(user_id=None):
+def _get_steam_credentials(user_id=None, id_typed=False):
     """Return (steam_api_key, steam_id) for the caller.
 
     Credentials live in user_settings, keyed by user_id (Pass 31.4). The
@@ -63,6 +63,9 @@ def _get_steam_credentials(user_id=None):
     admin with none of their own, or a caller with no user, and never anyone
     else, whose library would otherwise land under the admin's account
     (PASS-59-241; docs/specs/auth.md allows only the RA fallback for all).
+
+    `id_typed` says the caller supplies the Steam ID, so their own saved key
+    counts without a saved ID; the ID returned may then be ''.
     """
     if user_id is None:
         return _shared_steam_credentials()
@@ -78,12 +81,71 @@ def _get_steam_credentials(user_id=None):
         finally:
             conn.close()
         if row:
-            if row['steam_api_key'] and row['steam_id']:
-                return row['steam_api_key'], row['steam_id']
+            if row['steam_api_key'] and (row['steam_id'] or id_typed):
+                return row['steam_api_key'], row['steam_id'] or ''
             is_admin = row['role'] == 'admin'
     except Exception as e:
         logger.warning(f"Could not load per-user Steam credentials: {e}")
     return _shared_steam_credentials() if is_admin else ('', '')
+
+
+def steam_id_for_typed_key(user_id):
+    """The saved Steam ID that goes with a key typed with no ID, or ''.
+
+    The caller's own, if saved. The install-wide ID only when the typed key
+    replaces the install-wide one: an admin with no key of their own. An
+    admin's own key is never paired with it (PASS-59-816).
+    """
+    conn = _get_conn()
+    try:
+        row = conn.execute(
+            "SELECT us.steam_api_key, us.steam_id, u.role FROM users u "
+            "LEFT JOIN user_settings us ON us.user_id = u.id WHERE u.id = ?",
+            (user_id,),
+        ).fetchone()
+    finally:
+        conn.close()
+    if not row:
+        return ''
+    if row['steam_id']:
+        return row['steam_id']
+    if row['role'] == 'admin' and not row['steam_api_key']:
+        return _shared_steam_credentials()[1]
+    return ''
+
+
+# Where to save a missing ID: beside the caller's own key, or beside the
+# install-wide one.
+_ID_NOT_SAVED = (
+    N_("Steam ID not saved. Add it under Settings → My Profile."),
+    N_("Steam ID not saved. Add it under Settings → Scraping."))
+_ID_NOT_SAVED_STORE_ONLY = (
+    N_("Steam ID not saved (add it under Settings → My Profile): "
+       "only store details were filled."),
+    N_("Steam ID not saved (add it under Settings → Scraping): "
+       "only store details were filled."))
+
+
+def _has_own_steam_key(user_id):
+    conn = _get_conn()
+    try:
+        row = conn.execute("SELECT steam_api_key FROM user_settings WHERE user_id = ?",
+                           (user_id,)).fetchone()
+    finally:
+        conn.close()
+    return bool(row and row['steam_api_key'])
+
+
+def steam_account_problem(user_id, otherwise, id_missing=_ID_NOT_SAVED):
+    """What to tell a caller whose sync has no Steam account: one of
+    `id_missing` when a key is there and only the saved ID is not, else
+    `otherwise`. An ID typed on the import page is not saved, so the sync
+    cannot use it."""
+    key, steam_id = _get_steam_credentials(user_id=user_id, id_typed=True)
+    if key and not steam_id:
+        own, install_wide = id_missing
+        return own if _has_own_steam_key(user_id) else install_wide
+    return otherwise
 
 
 # `store_filled`: a scrape history entry from the Steam store means it has already
@@ -537,7 +599,8 @@ class SteamSyncJob:
                 with self._lock:
                     self.completed = True
                     self.running = False
-                    self.error_message = N_("Steam API key or Steam ID not configured")
+                    self.error_message = steam_account_problem(
+                        self._user_id, N_("Steam API key or Steam ID not configured"))
                 release_singleton_fd(self)
                 return
 
@@ -648,8 +711,11 @@ class SteamSyncJob:
                 _final_status = resolve_terminal_status(self.cancelled)
                 if not has_account:
                     # The store filled what it could; say why nothing else was.
-                    self.note_message = N_("Steam API key or Steam ID not configured: "
-                                            "only store details were filled.")
+                    self.note_message = steam_account_problem(
+                        self._user_id,
+                        N_("Steam API key or Steam ID not configured: "
+                           "only store details were filled."),
+                        id_missing=_ID_NOT_SAVED_STORE_ONLY)
             release_singleton_fd(self)
 
             if persist_id:

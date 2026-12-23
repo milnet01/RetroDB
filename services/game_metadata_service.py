@@ -13,7 +13,8 @@
 # =============================================================================
 
 import logging
-from datetime import datetime
+import re
+from datetime import date
 
 from services import apply_progress, rpcs3_compat
 from services.game_utils import (
@@ -72,6 +73,38 @@ def cross_map_ratings(ratings):
     return result
 
 
+# Year first only: in "1-5-2024" the day and the month cannot be told apart.
+_TYPED_DATE_RE = re.compile(r'(\d{4})(?:[-/]\s*(\d{1,2})(?:[-/]\s*(\d{1,2}))?)?')
+
+
+def _read_typed_date(value):
+    """The stored form of a typed release date, or None if it cannot be read.
+
+    A value that is not text (only a hand-made JSON body sends one) cannot be
+    read either, rather than raising (PASS-59-448).
+    """
+    match = _TYPED_DATE_RE.fullmatch(value) if isinstance(value, str) else None
+    if not match:
+        return None
+    parts = [int(part) for part in match.groups() if part]
+    try:
+        read = date(*(parts + [1, 1])[:3])
+    except ValueError:
+        return None
+    return read.isoformat()[:(4, 7, 10)[len(parts) - 1]]
+
+
+def refused_release_date(payload, normalized, stored):
+    """Whether an edit must be refused for its release date (PASS-59-812).
+
+    The stored value sent back untouched is not refused, even when it cannot
+    be read, or an old row could not be edited at all.
+    """
+    typed = payload.get('release_date')
+    return (bool(typed) and 'release_date' not in normalized
+            and str(typed).strip() != str(stored or '').strip())
+
+
 def normalize_game_edit(payload):
     """Sanitise a game-edit payload for an UPDATE on the games row.
 
@@ -83,7 +116,8 @@ def normalize_game_edit(payload):
     Behaviour:
         - Strips whitespace on every string value; the empty string maps to None.
         - `release_date`: accepts `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, with
-          `/` or `-`; junk → None.
+          `/` or `-` and a one-digit month or day. A value that cannot be
+          read is left out of the result, so no caller clears a date with it.
         - `players`: routed through `normalize_players_value` so the INTEGER
           column stays well-typed (Pass 40.6 invariant).
         - `units_sold`: routed through `scrape_ai.parse_units_sold`; junk
@@ -102,7 +136,9 @@ def normalize_game_edit(payload):
 
     Returns:
         dict: shallow copy of `payload` with the transforms above applied.
-              Keys absent from `payload` stay absent in the result.
+              Keys absent from `payload` stay absent in the result; an
+              unreadable `release_date` is dropped (see
+              `refused_release_date`).
     """
     out = dict(payload)
 
@@ -115,22 +151,14 @@ def normalize_game_edit(payload):
             v = v.strip()
             out[k] = v if v != '' else None
 
-    # release_date — accept slashes; a year, or a year and month, is kept as
-    # scrapers store it when that is all a source knows (PASS-59-164).
-    # A non-text value (only a hand-made JSON body sends one) is invalid
-    # like a bad date, not a 500 (PASS-59-448).
-    if out.get('release_date') and not isinstance(out['release_date'], str):
-        out['release_date'] = None
+    # release_date — a year, or a year and month, is kept as scrapers store
+    # it when that is all a source knows (PASS-59-164).
     if out.get('release_date'):
-        rd = out['release_date'].replace('/', '-')
-        # release_dates._clean_date screens what sources send; a typed date
-        # gets neither its year range nor its digit-shape check.
-        fmt = {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}.get(len(rd))
-        try:
-            datetime.strptime(rd, fmt)
-            out['release_date'] = rd
-        except (TypeError, ValueError):
-            out['release_date'] = None
+        read = _read_typed_date(out['release_date'])
+        if read:
+            out['release_date'] = read
+        else:
+            del out['release_date']
 
     # players — INTEGER column; Pass 40.6 invariant.
     if 'players' in out:

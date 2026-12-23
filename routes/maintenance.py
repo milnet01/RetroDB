@@ -164,9 +164,10 @@ def api_clear_scraped_data():
 
 def _scan_orphaned_media():
     """The orphan scan over every game and wishlist row (PASS-59-238)."""
+    started = time.time()  # before the reads: a file newer than them is spared
     games = query(f"SELECT id, {GAMES_MEDIA_SQL} FROM games")
     wishlist = query(f"SELECT id, {WISHLIST_MEDIA_SQL} FROM wishlist")
-    return find_orphaned_media(games, wishlist)
+    return find_orphaned_media(games, wishlist, scan_started_at=started)
 
 
 @bp.route('/api/orphaned-media/preview', methods=['GET'])

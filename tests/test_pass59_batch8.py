@@ -78,7 +78,7 @@ def test_bad_completion_status_is_422_with_field(admin_test_client, db):
 def test_non_text_date_and_similar_games_are_dropped_not_500():
     from services.game_metadata_service import normalize_game_edit
     out = normalize_game_edit({'release_date': 2002, 'similar_games': 5})
-    assert out['release_date'] is None
+    assert 'release_date' not in out
     assert out['similar_games'] is None
 
 

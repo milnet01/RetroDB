@@ -42,6 +42,7 @@ DIRECTORIES = (
     'static/images/trophies',
     'static/images/avatars',
     'static/images/hardware',
+    'static/images/controllers',
 )
 
 # What build_js.py writes into static/js.
@@ -261,14 +262,17 @@ def js_bundles_exist(base_dir):
                for name in JS_BUNDLES)
 
 
-def create_directories(base_dir):
+def create_directories(base_dir, image_path=None):
     """Create whichever of DIRECTORIES are missing under `base_dir` and return
     how many were made. Every one is tried; an OSError then names those that
-    could not be made."""
+    could not be made. `image_path` takes the place of static/images, for a
+    config that keeps the pictures elsewhere."""
     created = 0
     failures = []
     for d in DIRECTORIES:
         path = os.path.join(base_dir, d)
+        if image_path and d.startswith('static/images/'):
+            path = os.path.join(image_path, d[len('static/images/'):])
         if os.path.isdir(path):
             continue
         try:

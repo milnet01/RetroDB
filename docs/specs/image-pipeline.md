@@ -479,10 +479,14 @@ from the maintenance routes (`routes/maintenance.py`):
 A file is "orphaned" when both: (a) its `<game_id>_` filename prefix
 doesn't match any live game ID, nor its `w<item_id>_` prefix any live
 wishlist item (PASS-59-238), and (b) the bare filename isn't
-referenced by any games-row or wishlist-row media column.
+referenced by any games-row or wishlist-row media column. A `-sm` / `-md`
+copy counts as referenced when its original is (PASS-59-789). A file is also
+kept when a symlink in a media folder points at it and the link's own name
+passes (a) or (b) (PASS-59-819).
 
 **Pass 45.7 race fix**: each candidate carries `mtime` and
-`scan_started_at`. At delete time, `clean_orphaned_files` re-checks:
+`scan_started_at`, taken before the route reads the rows (PASS-59-789). At
+delete time, `clean_orphaned_files` re-checks:
 
 1. File still exists (a peer cleaner / user delete may have removed it).
 2. Still not a symlink (defence in depth).

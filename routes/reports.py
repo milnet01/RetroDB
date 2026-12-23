@@ -16,10 +16,9 @@ import config
 
 # Import services layer
 from services.database import query, execute
-from services.disc_files import sheets_naming, tracks_in
+from services.disc_files import playlists_naming, sheets_naming, tracks_in
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
-from services.game_utils import (ARCADE_SET_FOLDERS, CORE_REGION_WORDS, DISC_SYSTEM_FOLDERS,
-                                 get_system_type, is_arcade_set, suggested_filename)
+from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
@@ -60,14 +59,46 @@ INVALID_CHARS = [':', '?', '*', '/', '\\', '"', '<', '>', '|']
 
 # A region tag: one region, or several split by commas, "(USA, Europe)".
 # docs/ROM_NAMING_STANDARD.md lists the regions.
-_REGION_WORDS = CORE_REGION_WORDS + r'|Asia|En|Eu|JP|US'
+_REGION_WORDS = REGION_WORDS + r'|En|Eu|JP|US'
 REGION_TAG_RE = re.compile(
     rf'\(((?:{_REGION_WORDS})(?:,\s*(?:{_REGION_WORDS}))*)\)', re.IGNORECASE)
 
+# Region alias map for comparison (filename value → canonical forms)
+_REGION_ALIASES = {
+    'usa': ['usa', 'us', 'north america'],
+    'us': ['usa', 'us', 'north america'],
+    'north america': ['usa', 'us', 'north america'],
+    'europe': ['europe', 'eu', 'pal'],
+    'eu': ['europe', 'eu', 'pal'],
+    'pal': ['europe', 'eu', 'pal'],
+    'japan': ['japan', 'jp'],
+    'jp': ['japan', 'jp'],
+    'world': ['world', 'worldwide'],
+    'worldwide': ['world', 'worldwide'],
+    'en': ['usa', 'us', 'north america', 'en'],
+    # A country's release is often scraped as its wider region.
+    'uk': ['europe', 'eu', 'pal'],
+    'netherlands': ['europe', 'eu', 'pal'],
+    'sweden': ['europe', 'eu', 'pal'],
+    'canada': ['usa', 'us', 'north america'],
+    'china': ['asia'],
+    'taiwan': ['asia'],
+}
+
+
+def _regions_match(file_region, db_region):
+    """Case-insensitive region comparison with alias support."""
+    fr = file_region.lower().strip()
+    dr = db_region.lower().strip()
+    if fr == dr:
+        return True
+    return dr in _REGION_ALIASES.get(fr, ())
+
+
 # A disc's own region tag, kept in the multi-disc game's name so two releases
-# stay apart. One tag only, and language codes count.
-_DISC_REGION_TAG = (r'\((?:' + CORE_REGION_WORDS
-                    + r'|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)\)')
+# stay apart. Alone or comma-joined, and language codes count.
+_DISC_REGION_WORD = r'(?:' + REGION_WORDS + r'|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)'
+_DISC_REGION_TAG = rf'\({_DISC_REGION_WORD}(?:,\s*{_DISC_REGION_WORD})*\)'
 
 # Year pattern
 YEAR_PATTERN = r'\((?:19|20)\d{2}\)'
@@ -254,30 +285,6 @@ def api_reports_name_mismatch():
 
     year_re = re.compile(r'\(((?:19|20)\d{2})\)')
 
-    # Region alias map for comparison (filename value → canonical forms)
-    region_aliases = {
-        'usa': ['usa', 'us', 'north america'],
-        'us': ['usa', 'us', 'north america'],
-        'north america': ['usa', 'us', 'north america'],
-        'europe': ['europe', 'eu', 'pal'],
-        'eu': ['europe', 'eu', 'pal'],
-        'pal': ['europe', 'eu', 'pal'],
-        'japan': ['japan', 'jp'],
-        'jp': ['japan', 'jp'],
-        'world': ['world', 'worldwide'],
-        'worldwide': ['world', 'worldwide'],
-        'en': ['usa', 'us', 'north america', 'en'],
-    }
-
-    def regions_match(file_region, db_region):
-        """Case-insensitive region comparison with alias support."""
-        fr = file_region.lower().strip()
-        dr = db_region.lower().strip()
-        if fr == dr:
-            return True
-        aliases = region_aliases.get(fr, [fr])
-        return dr in aliases
-
     # Read once, not once per game.
     naming_settings = settings_manager.get_setting('naming_convention', {})
     system_type_of = _system_types()
@@ -313,7 +320,7 @@ def api_reports_name_mismatch():
         file_region_m = REGION_TAG_RE.search(name_without_ext)
         if file_region_m and db_region:
             # "(USA, Europe)" agrees with a game whose region is either.
-            if not any(regions_match(r, db_region) for r in file_region_m.group(1).split(',')):
+            if not any(_regions_match(r, db_region) for r in file_region_m.group(1).split(',')):
                 mismatch_types.append('region')
 
         # Year mismatch: compare filename year tag with DB release year
@@ -457,6 +464,21 @@ def _loose_disc_name(name, disc_match):
     return base_name
 
 
+def _listed_untagged(system_path, name, files):
+    """Whether a playlist named as the game without its region tag lists these
+    discs. A set organised before the tag became part of the name has one."""
+    untagged = re.sub(rf'\s*{_DISC_REGION_TAG}$', '', name, flags=re.IGNORECASE)
+    m3u_path = os.path.join(system_path, f"{untagged}.m3u")
+    if untagged == name or not os.path.exists(m3u_path):
+        return False
+    # A track a .cue or .gdi names is part of that disc, not listed itself.
+    tracks = tracks_in(system_path)
+    discs = [path for path in (os.path.join(system_path, f) for f in files)
+             if os.path.realpath(path) not in tracks]
+    cache = {}
+    return bool(discs) and all(m3u_path in playlists_naming(path, cache) for path in discs)
+
+
 def _loose_disc_games(system, system_path):
     """Multi-disc games whose files still lie loose in a console folder."""
     disc_files = _disc_files_in(system_path, _DISC_FILE_EXTENSIONS)
@@ -477,7 +499,8 @@ def _loose_disc_games(system, system_path):
         if len(files) < 2:
             continue
         # A playlist or folder of that name means it is organised already.
-        has_m3u = os.path.exists(os.path.join(system_path, f"{name}.m3u"))
+        has_m3u = (os.path.exists(os.path.join(system_path, f"{name}.m3u"))
+                   or _listed_untagged(system_path, name, files))
         has_folder = os.path.isdir(os.path.join(system_path, name))
 
         if not has_m3u and not has_folder:

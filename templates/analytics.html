@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% set adaptive_layout = true %}
 {% from "_macros/score_bands.html" import rating_class %}
+{% from "_macros/stat_figure.html" import stat_figure %}
 
 {% block title %}Analytics - RetroDB{% endblock %}
 
@@ -73,28 +74,28 @@
             <span class="stat-label">{{ _('Total Games') }}</span>
             <div class="stat-icon">🎮</div>
         </div>
-        <div class="stat-value">{{ stats.total_games|format_number }}</div>
+        {{ stat_figure(stats.total_games|format_number) }}
     </div>
     <div class="stat-card">
         <div class="stat-card-header">
             <span class="stat-label">{{ _('Total Systems') }}</span>
             <div class="stat-icon">🖥️</div>
         </div>
-        <div class="stat-value">{{ stats.total_systems|format_number }}</div>
+        {{ stat_figure(stats.total_systems|format_number) }}
     </div>
     <div class="stat-card">
         <div class="stat-card-header">
             <span class="stat-label">{{ _('Total Storage') }}</span>
             <div class="stat-icon">💾</div>
         </div>
-        <div class="stat-value">{{ stats.total_storage }}</div>
+        {{ stat_figure(stats.total_storage) }}
     </div>
     <div class="stat-card">
         <div class="stat-card-header">
             <span class="stat-label">{{ _('Completion Rate') }}</span>
             <div class="stat-icon">📊</div>
         </div>
-        <div class="stat-value">{{ stats.completion_rate }}%</div>
+        {{ stat_figure(stats.completion_rate ~ '%') }}
     </div>
 </div>
 
@@ -1020,7 +1021,7 @@ tr:nth-child(3) .rank-badge {
 
 .score-stat-value.score-good { color: var(--neon-green); }
 .score-stat-value.score-mixed { color: #eab308; }
-.score-stat-value.score-bad { color: var(--neon-red); }
+.score-stat-value.score-bad { color: var(--neon-red-text); }
 
 .score-stat-value .score-unit {
     font-size: 1rem;
@@ -1354,7 +1355,7 @@ tr:nth-child(3) .rank-badge {
 
 .metadata-bar-value.meta-good { color: var(--neon-green); }
 .metadata-bar-value.meta-mixed { color: #eab308; }
-.metadata-bar-value.meta-low { color: var(--neon-red); }
+.metadata-bar-value.meta-low { color: var(--neon-red-text); }
 
 .metadata-bar-track {
     height: 8px;

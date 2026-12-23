@@ -12,6 +12,7 @@ paths:
 ### Page wiring
 - A box that takes a path gets `browse_button()` from `_macros/browse_button.html` beside it, in a `.path-input-row`, and a row in `tests/test_path_browser.py`. The button shows for admins only: `/api/settings/browse-paths` can list any folder on the computer.
 - The achievement and trophy pages share templates/_macros/game_page.html (`key_details`, the playtime box `hltb_panel` and its pieces) and templates/_macros/letter_jump.html (`letter_jump_bar`). A page that uses the playtime box calls `HLTBManager.bindPanel(prefix, gameId, systemFolder)` once the page is ready; it defines `<prefix>LookupHLTB`, `<prefix>ConfirmHLTB`, `<prefix>CancelHLTB` and `<prefix>ClearHLTB`. The Steam, Xbox and RetroAchievements system lists load `static/js/achievement-list.js` (page-specific, not bundled): `filterGames`, the alphabet bar, and on Steam and Xbox the Sync All button, whose `#syncAllBtn` carries `data-api-prefix` and `data-started-msg`.
+- The figure on a `.stat-card` comes from `stat_figure()` in `_macros/stat_figure.html`, which lets a long one shrink to fit its card.
 - Both `/games` (Library) and `/system/<id>` use `AllGamesController` and draw their filter, A–Z, sort and select bars from `_macros/library_controls.html` — keep them in sync.
 - The game page's Previous / Next links follow the list it was opened from (`?from=library`, else its console). `AllGamesController` saves each list's filter and sort params per tab via `RetroDB.saveGameNavContext`; the game page sends them to `/api/games/neighbors`.
 

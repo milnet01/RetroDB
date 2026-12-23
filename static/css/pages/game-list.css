@@ -526,7 +526,7 @@
 
 .bulk-btn {
     border-color: rgba(147, 51, 234, 0.4);
-    color: var(--neon-purple);
+    color: var(--neon-purple-text);
 }
 
 .bulk-btn:hover {
@@ -537,7 +537,7 @@
 .bulk-btn.active {
     border-color: var(--neon-purple);
     background: rgba(147, 51, 234, 0.25);
-    color: var(--neon-purple);
+    color: var(--neon-purple-text);
 }
 
 .bulk-action-btn {
@@ -716,7 +716,7 @@
 }
 
 .bulk-result-item.success { color: var(--neon-green); }
-.bulk-result-item.failed { color: var(--neon-red); }
+.bulk-result-item.failed { color: var(--neon-red-text); }
 .bulk-result-item.skipped { color: var(--neon-orange); }
 
 .bulk-scrape-footer {
@@ -1574,7 +1574,7 @@
    nothing above. */
 .bulk-action-bar {
     position: sticky;
-    bottom: var(--spacing-md);
+    bottom: max(var(--spacing-md), var(--toast-room, 0px));
     z-index: 101;
     display: flex;
     flex-wrap: wrap;
@@ -1761,7 +1761,7 @@ button.filter-option {
 
 .filter-modal.exclude-mode .filter-option[aria-checked="true"]::before {
     content: '✕';
-    color: var(--neon-red);
+    color: var(--neon-red-text);
     border-color: var(--neon-red);
 }
 

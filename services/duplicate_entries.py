@@ -27,14 +27,17 @@ logger = logging.getLogger(__name__)
 
 # Columns a merge never copies across: the row's identity, and the title the
 # editor sees (the removed title becomes an alternate title instead).
+# Whether the kept game is a bonus disc is its own, never taken over.
 _NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_locked',
-               'alternate_titles', 'version_group_id'}
+               'alternate_titles', 'version_group_id', 'is_bonus_disc'}
 
 # Columns that name a game without a foreign key.
 _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
                        ('title_proposals', 'game_id'))
 
-# Pair tables: a row about the removed game says nothing about the kept one.
+# Pair tables: a "not duplicates" answer about the removed game says nothing
+# about the kept one. "Not versions" answers are copied to the kept game first
+# (_move_version_answers) and the originals dropped here.
 _PAIR_TABLES = {'duplicate_rejections', 'version_link_rejections'}
 
 class MergeError(Exception):
@@ -113,6 +116,33 @@ def _clean_ids(game_ids):
     return ids
 
 
+def _rejected_in_group(conn, keep_id, group, merging):
+    """Is the kept game marked "not a version" of a member of `group` that
+    stays after this merge of the `merging` ids (PASS-59-797)?"""
+    return conn.execute(
+        f"""SELECT 1 FROM version_link_rejections r
+            JOIN games m ON m.id IN (r.game_a, r.game_b)
+            WHERE ? IN (r.game_a, r.game_b) AND m.version_group_id = ?
+              AND m.id NOT IN ({','.join('?' * len(merging))})""",
+        (keep_id, group, *merging)).fetchone() is not None
+
+
+def _move_version_answers(conn, keep_id, gone_id, merging):
+    """The removed game's "not versions" answers now hold for the kept game.
+    Left to be dropped: one about another game of this merge (`merging` ids),
+    and one about a member of the kept game's own version group, which wins."""
+    conn.execute(
+        f"""INSERT OR IGNORE INTO version_link_rejections (game_a, game_b, created_at)
+            SELECT MIN(other, ?), MAX(other, ?), created_at FROM (
+                SELECT CASE WHEN game_a = ? THEN game_b ELSE game_a END AS other, created_at
+                FROM version_link_rejections WHERE ? IN (game_a, game_b))
+            WHERE other NOT IN ({','.join('?' * len(merging))})
+              AND other NOT IN (
+                  SELECT m.id FROM games m JOIN games k
+                  ON k.version_group_id = m.version_group_id WHERE k.id = ?)""",
+        (keep_id, keep_id, gone_id, gone_id, *merging, keep_id))
+
+
 def _game_references(conn):
     """(table, column) for every column that names a game, games excluded."""
     refs = []
@@ -179,6 +209,13 @@ def merge(keep_id, remove_ids, copies=False):
 
         columns = [c[1] for c in conn.execute("PRAGMA table_info(games)")]
         refs = _game_references(conn)
+        # The kept disc's own game goes first: once it is absorbed the kept
+        # game is no bonus disc, which decides what it takes from the others.
+        remove.sort(key=lambda i: i != rows[keep_id]['parent_game_id'])
+        # Every answer moves before any merging, so whether the kept game
+        # joins a group does not hang on the rows' ids (PASS-59-797).
+        for gone_id in remove:
+            _move_version_answers(conn, keep_id, gone_id, ids)
         for gone_id in remove:
             keep = dict(conn.execute("SELECT * FROM games WHERE id = ?", (keep_id,)).fetchone())
             gone = rows[gone_id]
@@ -198,16 +235,34 @@ def merge(keep_id, remove_ids, copies=False):
                          (keep_id, gone_id, keep_id))
             if keep.get('parent_game_id') == gone_id:
                 sets['parent_game_id'] = None
-            # PASS-59-370 — never the kept game itself, nor a game this merge removes.
-            if sets.get('parent_game_id') in (keep_id, *remove):
-                sets.pop('parent_game_id')
+                # PASS-59-796 — the kept disc is now the game itself. Left a
+                # bonus disc with no parent, no list shows it; not_bonus_disc
+                # stops auto-link marking it again by its title.
+                if keep.get('is_bonus_disc'):
+                    sets.update(is_bonus_disc=0, not_bonus_disc=1)
+                # Before the delete: the foreign key refuses to remove a game
+                # that the kept row still names as its parent.
+                conn.execute("UPDATE games SET parent_game_id = NULL WHERE id = ?",
+                             (keep_id,))
+            # PASS-59-370 — never the kept game itself, nor a game this merge
+            # removes. PASS-59-813 — and only a bonus disc has a parent, which
+            # must be a game that exists.
+            parent = sets.get('parent_game_id')
+            if parent is not None and (
+                    parent in (keep_id, *remove)
+                    or sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1
+                    or not conn.execute("SELECT 1 FROM games WHERE id = ?", (parent,)).fetchone()):
+                del sets['parent_game_id']
 
             # Read now: an earlier removal may have dissolved the group. Given
             # before the delete, or 016's triggers dissolve a group left with
-            # one game. A bonus disc is never a member.
+            # one game. A bonus disc is never a member, and a game is never
+            # joined to one the user said it is not a version of.
             group = conn.execute("SELECT version_group_id FROM games WHERE id = ?",
                                  (gone_id,)).fetchone()[0]
-            if group and not keep['version_group_id'] and keep['is_bonus_disc'] != 1:
+            if (group and not keep['version_group_id']
+                    and sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1
+                    and not _rejected_in_group(conn, keep_id, group, ids)):
                 conn.execute("UPDATE games SET version_group_id = ? WHERE id = ?",
                              (group, keep_id))
 
@@ -224,6 +279,12 @@ def merge(keep_id, remove_ids, copies=False):
             # Pictures the kept game took over stay on disk.
             kept_over = {c for c in ('box_faces', 'box_scans') if c in sets}
             removed_rows.append({k: (None if k in kept_over else gone[k]) for k in gone.keys()})
+        # No list shows a bonus disc with no parent. One left with none, and
+        # merged with a game that is no bonus disc, is that game (PASS-59-796).
+        if any(rows[i]['is_bonus_disc'] != 1 for i in remove):
+            conn.execute("UPDATE games SET is_bonus_disc = 0, not_bonus_disc = 1 "
+                         "WHERE id = ? AND is_bonus_disc = 1 AND parent_game_id IS NULL",
+                         (keep_id,))
         conn.commit()
     except Exception:
         conn.rollback()

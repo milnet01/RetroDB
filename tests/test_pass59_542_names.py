@@ -22,9 +22,17 @@ NAMES = [
      None, [], None),
     ("(USA, Europe)", "USA, Europe", True, "Game - Sub",
      None, [], None),
-    ("(Netherlands)", None, True, "Game - Sub (Netherlands)",
+    ("(Netherlands)", "Netherlands", True, "Game - Sub",
      None, [], None),
-    ("(UK)", None, True, "Game - Sub",
+    ("(UK)", "UK", True, "Game - Sub",
+     None, [], None),
+    ("(Sweden)", "Sweden", True, "Game - Sub",
+     None, [], None),
+    ("(Canada)", "Canada", True, "Game - Sub",
+     None, [], None),
+    ("(China)", "China", True, "Game - Sub",
+     None, [], None),
+    ("(Taiwan)", "Taiwan", True, "Game - Sub",
      None, [], None),
     ("(Asia)", "Asia", True, "Game - Sub",
      None, [], None),
@@ -42,7 +50,7 @@ NAMES = [
      None, ["En", "Fr", "De"], None),
     ("(Rev 1)", None, True, "Game - Sub",
      "Rev 1", [], None),
-    ("(v1.0.1)", None, False, "Game - Sub (v1.0.1)",
+    ("(v1.0.1)", None, True, "Game - Sub",
      "v1.0.1", [], None),
     ("(Disc 1 of 2)", None, True, "Game - Sub",
      None, [], "Disc 1 of 2"),
@@ -73,7 +81,7 @@ def test_what_each_path_reads_in_a_tag(tag, region, not_publisher, stripped,
     ('Bare Disc 1 (Japan)', 'Bare (Japan)'),
     ('Game (USA) (Disc 1)', 'Game (USA)'),
     ('Game Disc 1 (ko)', 'Game (ko)'),
-    ('Game Disc 1 (USA, Europe)', 'Game'),
+    ('Game Disc 1 (USA, Europe)', 'Game (USA, Europe)'),
     ('(Disc 1) Front', 'Front'),
     ('CD1 Lead', 'Lead'),
 ])
@@ -108,3 +116,12 @@ def test_suggested_filename():
 ])
 def test_import_source(rom_path, source):
     assert import_source_for_rom_path(rom_path) == source
+
+
+@pytest.mark.parametrize('tag, stored', [('UK', 'Europe'), ('Netherlands', 'Europe'),
+                                         ('Sweden', 'Europe'), ('Canada', 'USA'),
+                                         ('China', 'Asia'), ('Taiwan', 'Asia')])
+def test_a_country_tag_agrees_with_the_wider_region_stored(tag, stored):
+    """PASS-59-815: accepting the tag must not turn it into a mismatch."""
+    assert reports._regions_match(tag, stored)
+    assert not reports._regions_match(tag, 'Japan')

@@ -33,15 +33,19 @@ _FREE_SPACE_RESERVE = 1024 ** 3
 
 
 def _folder_bytes(folder):
-    """Bytes held by the files under `folder` (what extraction has written so far)."""
-    total = 0
+    """(bytes, disk use) of the files under `folder`. An unpacker may give a file
+    its full size before filling it, so only disk use shows progress; its unit
+    is the system's, for comparing with an earlier reading only."""
+    total = on_disk = 0
     for root, _dirs, names in os.walk(folder):
         for name in names:
             try:
-                total += os.lstat(os.path.join(root, name)).st_size
+                info = os.lstat(os.path.join(root, name))
             except OSError:
-                pass
-    return total
+                continue
+            total += info.st_size
+            on_disk += getattr(info, 'st_blocks', info.st_size)  # none on Windows
+    return total, on_disk
 
 
 def _run_extract(cmd, folder, max_bytes=None, timeout=300):
@@ -50,7 +54,8 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     Returns an object with returncode, stdout and stderr, like subprocess.run.
     The command is killed (with its children) when `folder` grows past
     `max_bytes` (default: MAX_EXTRACT_BYTES, and never more than the free space
-    less 1 GB) or when `timeout` seconds pass. The check reads what is on disk,
+    less 1 GB) or when it writes nothing for `timeout` seconds, so a big archive
+    on a slow drive may take as long as it needs. The check reads what is on disk,
     so an archive whose header lies about its sizes is still stopped.
     """
     import signal
@@ -67,15 +72,20 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
     reader = threading.Thread(target=lambda: collected.append(proc.communicate()), daemon=True)
     reader.start()
     deadline = time.monotonic() + timeout
+    written = 0
     reason = None
     while reader.is_alive():
         reader.join(0.2)
         if not reader.is_alive():
             break
-        if time.monotonic() > deadline:
-            reason = f'Extraction timed out after {timeout} seconds'
-        elif _folder_bytes(folder) > max_bytes:
-            reason = f'Extraction stopped: the archive unpacks past the size limit ({max_bytes} bytes)'
+        size, on_disk = _folder_bytes(folder)
+        if on_disk > written:
+            written = on_disk
+            deadline = time.monotonic() + timeout
+        if size > max_bytes:
+            reason = f'the archive unpacks to more than the limit of {format_size(max_bytes)}'
+        elif time.monotonic() > deadline:
+            reason = f'nothing was unpacked for {timeout} seconds'
         if reason:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)

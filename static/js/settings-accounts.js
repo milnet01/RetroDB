@@ -96,9 +96,9 @@ async function psnSaveAndTest(npsso) {
             loadPsnTokenStatus();
             return true;
         }
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
+        resultSpan.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
     } catch (e) {
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
+        resultSpan.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
     }
     return false;
 }
@@ -111,13 +111,13 @@ async function loadPsnTokenStatus() {
     try {
         const resp = await fetch('/api/psn/token-info');
         const data = await resp.json();
-        let color, bg, icon, msg;
+        let color, textColor, bg, icon, msg;
         if (data.refused) {
             const when = new Date(data.refused_at * 1000).toLocaleDateString(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-            color = 'var(--neon-red)'; bg = 'color-mix(in srgb, var(--neon-red) 10%, transparent)'; icon = '&#10007;';
+            color = 'var(--neon-red)'; textColor = 'var(--neon-red-text)'; bg = 'color-mix(in srgb, var(--neon-red) 10%, transparent)'; icon = '&#10007;';
             msg = t('Sony refused your saved NPSSO token on %(date)s. Get a new one with the steps below.').replace('%(date)s', when);
         } else if (data.has_token) {
-            color = 'var(--neon-green)'; bg = 'color-mix(in srgb, var(--neon-green) 10%, transparent)'; icon = '&#10003;';
+            color = 'var(--neon-green)'; textColor = color; bg = 'color-mix(in srgb, var(--neon-green) 10%, transparent)'; icon = '&#10003;';
             msg = t('Connected to PSN. RetroDB keeps the sign-in going by itself. You need a new token only if Sony refuses this one.');
         } else {
             statusEl.style.display = 'none';
@@ -126,7 +126,7 @@ async function loadPsnTokenStatus() {
         statusEl.style.display = 'flex';
         statusEl.style.background = bg;
         statusEl.style.border = '1px solid ' + color;
-        statusEl.innerHTML = '<span style="color:' + color + '; font-weight: 600;">' + icon + '</span>' +
+        statusEl.innerHTML = '<span style="color:' + textColor + '; font-weight: 600;">' + icon + '</span>' +
             '<span style="color: var(--text-primary);">' + escapeHtml(msg) + '</span>';
     } catch (e) {
         statusEl.style.display = 'none';
@@ -170,10 +170,10 @@ async function xboxSaveKey(apiKey) {
             result.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml(msg) + '</span>';
             loadXboxKeyStatus();
         } else {
-            result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
+            result.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
         }
     } catch (e) {
-        result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
+        result.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
     }
 }
 

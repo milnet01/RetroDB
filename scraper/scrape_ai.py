@@ -939,6 +939,39 @@ _PLACEHOLDER_ANSWERS = {'none', 'n/a', 'na', 'null', 'unknown', 'tbd', '-'}
 _SAME_CONSOLE = {'Genesis', 'Mega Drive'}
 
 
+class NoValues(dict):
+    """An empty get_game_details answer that is not a failure: there was nothing
+    to ask, or the AI said it has no value for what was asked."""
+
+
+class NothingToAsk(NoValues):
+    """The NoValues for a game the AI was not asked about at all."""
+
+
+# A key the AI may leave out when the key it belongs to is there and empty: a
+# score's count, and the all-platforms total beside the sales figure.
+_COMPANION_OF = {'all_platforms_units': 'units_sold',
+                 'critic_score_count': 'critic_score',
+                 'user_score_count': 'user_score'}
+
+
+def _says_no_value(raw_text, asked, ignored=()):
+    """True when the reply is JSON naming every one of the `asked` keys, each
+    explicitly empty or in `ignored`: an answer rightly set aside
+    (PASS-59-814). The prompts ask for all of them, with "" or null for the
+    unknown, so a reply leaving one out has not answered it, except a key in
+    _COMPANION_OF whose main key is there. Unreadable text, or a value that
+    was refused, is not this."""
+    data = json_object(raw_text) or {}
+    keys = [key for key in asked
+            if key in data or _COMPANION_OF.get(key) not in data]
+    return bool(keys) and all(key in data for key in keys) and all(
+        key in ignored or data[key] in (None, 0, [], {}) or (
+            isinstance(data[key], str)
+            and data[key].strip().lower() in _PLACEHOLDER_ANSWERS | {''})
+        for key in keys)
+
+
 def known_platforms(names):
     """`other_platforms` text from a source's platform names: the schema's own
     spelling, sorted, once each. A name the schema has no entry for is left out."""
@@ -1195,7 +1228,10 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
             provider that is down (A09a#2, PASS-59-693)
 
     Returns:
-        dict of metadata fields filled by AI, or None on failure.
+        dict of metadata fields filled by AI, or None on failure. An empty
+        NoValues when the AI has no value (NothingToAsk when there was
+        nothing to fill); a plain empty dict when the answer could not be used,
+        or one of two calls got no reply.
     """
     provider_config = get_active_provider()
     if not provider_config:
@@ -1233,7 +1269,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
                     if only_fields is None or 'title' in only_fields else None)
     if not missing_fields and not official_for and not ask_sales:
         logger.info(f"AI scraper: no missing fields for '{title}'")
-        return {}
+        return NothingToAsk()
 
     validate_count = len(validate_existing)
     empty_count = len(missing_fields) - validate_count + ask_sales
@@ -1256,7 +1292,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
 
     result = {}
     answered = False
+    said_none = []  # one verdict per reply read
     down = False
+    reply_text = None
     if missing_fields or official_for:
         prompt = _build_prompt(title, system_name, missing_fields,
                                existing_values=validate_existing,
@@ -1273,19 +1311,28 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result = _parse_ai_response(raw_text)
+            reply_text = raw_text
         else:
+            said_none.append(False)  # no reply is not "no value"
             logger.warning(f"AI scraper: empty response from {provider}")
 
+    ignored = set()  # answers that are right to leave out
     if result.get('other_platforms'):
         result['other_platforms'] = _drop_own_platform(result['other_platforms'], system_name)
         if not result['other_platforms']:
             result.pop('other_platforms')
+            ignored.add('other_platforms')
 
     # Keep an official title only when it was asked for and not rejected.
     official = result.get('official_title')
     if official and (not official_for or _official_title_rejected(game_id, official)):
         result.pop('official_title')
         result.pop('old_title_region', None)
+        ignored.add('official_title')
+
+    if reply_text:
+        asked = missing_fields + (['official_title'] if official_for else [])
+        said_none.append(_says_no_value(reply_text, asked, ignored))
 
     if ask_sales:
         _outage.down = False
@@ -1295,7 +1342,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result.update(_parse_sales(raw_text, title))
+            said_none.append(_says_no_value(raw_text, ('units_sold', 'all_platforms_units')))
         else:
+            said_none.append(False)
             logger.warning(f"AI scraper: empty sales response from {provider}")
         missing_fields.append('units_sold')
 
@@ -1314,6 +1363,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if rejected:
             msg += f" | {len(rejected)} rejected/empty: {rejected}"
         logger.info(msg)
+    elif all(said_none):
+        logger.info(f"AI scraper: the AI has no value for '{title}'")
+        return NoValues()
     else:
         logger.warning("AI scraper: no valid fields parsed from response")
 

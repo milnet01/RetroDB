@@ -1,0 +1,5 @@
+{# The figure on a .stat-card. --chars lets the stylesheet shrink a long one to
+   fit its card (static/css/features/stat-boxes.css, PASS-59-802). #}
+{% macro stat_figure(text) -%}
+<div class="stat-value" style="--chars: {{ text|string|length }}">{{ text }}</div>
+{%- endmacro %}

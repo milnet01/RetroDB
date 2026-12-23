@@ -317,7 +317,7 @@ def test_extraction_is_killed_past_the_size_cap(tmp_path):
     cmd = ['sh', '-c', 'while :; do head -c 1000000 /dev/zero >> "$1/big.bin"; done', 'sh', str(folder)]
     start = time.time()
     result = _run_extract(cmd, folder, max_bytes=3_000_000, timeout=60)
-    assert result.returncode != 0 and 'size limit' in result.stderr
+    assert result.returncode != 0 and 'more than the limit of 2.86 MB' in result.stderr
     assert time.time() - start < 30
 
 
@@ -333,7 +333,18 @@ def test_extraction_within_the_cap_succeeds(tmp_path):
 def test_extraction_times_out(tmp_path):
     from scraper.rom_tools import _run_extract
     result = _run_extract(['sleep', '30'], tmp_path, max_bytes=10**9, timeout=1)
-    assert result.returncode != 0 and 'timed out' in result.stderr
+    assert result.returncode != 0 and 'nothing was unpacked for 1 seconds' in result.stderr
+
+
+def test_a_slow_extraction_that_keeps_writing_is_not_stopped(tmp_path):
+    """PASS-59-822: the time limit is for a stall, not for a big archive."""
+    from scraper.rom_tools import _run_extract
+    folder = tmp_path / 'out'
+    folder.mkdir()
+    cmd = ['sh', '-c', 'for i in 1 2 3 4 5 6; do head -c 50000 /dev/urandom >> "$1/big.bin"; sleep 0.5; done',
+           'sh', str(folder)]
+    result = _run_extract(cmd, folder, max_bytes=10**9, timeout=1.5)
+    assert result.returncode == 0, result.stderr
 
 
 # --- A10#15: browse-folders needs a ROM path --------------------------------

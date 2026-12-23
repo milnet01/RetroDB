@@ -101,11 +101,14 @@ def api_steam_sync_single(game_id):
         _upsert_steam_achievements,
         _upsert_steam_progress,
         _get_steam_credentials,
+        steam_account_problem,
+        N_,
     )
 
     steam_api_key, steam_id = _get_steam_credentials(user_id=g.user['id'])
     if not steam_api_key or not steam_id:
-        return error(_('Steam credentials not configured'), 400)
+        return error(_(steam_account_problem(
+            g.user['id'], N_('Steam credentials not configured'))), 400)
 
     game = query("SELECT id, title, steam_app_id FROM games WHERE id = ?", (game_id,), one=True)
     if not game or not game['steam_app_id']:

@@ -510,7 +510,7 @@
                         <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ _('Success') }}</div>
                     </div>
                     <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: color-mix(in srgb, var(--neon-red) 10%, transparent); border: 1px solid color-mix(in srgb, var(--neon-red) 30%, transparent); border-radius: var(--radius-md);">
-                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--neon-red);" id="batchFailedCount">0</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--neon-red-text);" id="batchFailedCount">0</div>
                         <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ _('Failed') }}</div>
                     </div>
                     <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: rgba(100, 116, 139, 0.1); border: 1px solid rgba(100, 116, 139, 0.3); border-radius: var(--radius-md);">
@@ -1181,7 +1181,7 @@ function renameToScraped(item) {
             </div>
             <div style="margin-bottom: 0.5rem;">
                 <span style="color: var(--text-secondary);">${ {{ _('Current filename:')|tojson }} }</span><br>
-                <code style="color: var(--neon-red);">${escapeHtml(item.filename)}</code>
+                <code style="color: var(--neon-red-text);">${escapeHtml(item.filename)}</code>
             </div>
             <div style="margin-bottom: 0.75rem;">
                 <span style="color: var(--text-secondary);">${ {{ _('Rename to:')|tojson }} }</span><br>

@@ -594,7 +594,7 @@ async function toggleTagGames(tagId) {
         }
     } catch (e) {
         console.error('Error loading tag games:', e);
-        grid.innerHTML = '<div style="text-align: center; padding: var(--spacing-lg); color: var(--neon-red);">' + {{ _('Error loading games.')|tojson }} + '</div>';
+        grid.innerHTML = '<div style="text-align: center; padding: var(--spacing-lg); color: var(--neon-red-text);">' + {{ _('Error loading games.')|tojson }} + '</div>';
     }
 
     // Scroll to panel

@@ -118,13 +118,15 @@
     /* Where the progress bar of a finished, failed or paused job toast ends. */
     --toast-status-fill-end: #f72585;
 
-    /* An accent as text on a tint of itself. Themed pages lift it
-       (themes.css), so it keeps its contrast; the default theme does not. */
-    --neon-red-text: var(--neon-red);
-    --neon-purple-text: var(--neon-purple);
-    --secondary-magenta-text: var(--secondary-magenta);
+    /* An accent as text, lifted towards white as far as it needs to read at
+       4.5:1 on the strongest tint of itself in use, over --bg-darkest,
+       --card-bg and --bg-medium. themes.css sets each theme's own shares.
+       Borders, backgrounds and glows keep the plain accent. */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 77%, white);
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 79%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 81%, white);
     --primary-cyan-text: var(--primary-cyan);
-    --accent-purple-text: var(--accent-purple);
+    --accent-purple-text: color-mix(in srgb, var(--accent-purple) 55%, white);
 
     /* Neon Colors for Components */
     --neon-cyan: var(--primary-cyan);

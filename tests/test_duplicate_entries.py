@@ -129,6 +129,43 @@ def test_merge_of_a_whole_group_leaves_no_group_of_one(vdb, bonus):
     assert vdb.orphan_groups() == 0
 
 
+def test_merging_a_bonus_disc_with_its_own_main_game_keeps_it_listed(vdb):
+    # PASS-59-796 — the kept disc lost its parent but stayed hidden.
+    main = vdb.game('Halo', rom_path='clz_import/xbox/Halo')
+    disc = vdb.game('Halo Bonus Disc', rom='Halo Bonus Disc (USA).iso',
+                    is_bonus_disc=1, parent_game_id=main)
+    second = vdb.game('Halo Extras', rom_path='clz_import/xbox/Halo Extras',
+                      is_bonus_disc=1, parent_game_id=main)
+    de.merge(disc, [main])
+    row = _row(vdb, disc)
+    assert (row['is_bonus_disc'], row['parent_game_id'], row['not_bonus_disc']) == (0, None, 1)
+    assert _row(vdb, second)['parent_game_id'] == disc
+
+
+def test_merging_another_entry_into_a_bonus_disc_leaves_it_a_bonus_disc(vdb):
+    main = vdb.game('Halo', rom_path='clz_import/xbox/Halo')
+    disc = vdb.game('Halo Bonus Disc', is_bonus_disc=1, parent_game_id=main)
+    other = vdb.game('Halo Bonus Disc', rom_path='psn_import/ps2/halodisc')
+    de.merge(disc, [other])
+    row = _row(vdb, disc)
+    assert (row['is_bonus_disc'], row['parent_game_id']) == (1, main)
+
+
+def test_merge_does_not_join_a_group_holding_a_rejected_version(vdb):
+    # PASS-59-797 — the merge linked two games marked "not versions".
+    keep, (gone, b, c), group = _linked(vdb, 3)
+    version_groups.reject([keep, b])
+    assert de.merge(keep, [gone]) == 1
+    assert [vdb.group_of(i) for i in (keep, b, c)] == [None, group, group]
+
+
+def test_merge_ignores_a_rejection_of_a_game_it_removes(vdb):
+    keep, (a, b, c), group = _linked(vdb, 3)
+    version_groups.reject([keep, b])
+    assert de.merge(keep, [a, b]) == 2
+    assert (vdb.group_of(keep), vdb.group_of(c)) == (group, group)
+
+
 def test_merge_from_two_groups_takes_the_first(vdb):
     keep, (a, b), group = _linked(vdb, 2)
     c, d = (vdb.game('Ico', rom_path=f'xbox_import/ico{i}') for i in range(2))
@@ -204,3 +241,144 @@ def test_page_renders_for_an_editor(admin_test_client):
     resp = client.get('/tools/duplicate-entries')
     assert resp.status_code == 200
     assert b'id="duplicateEntries"' in resp.data
+
+
+def _bonus(vdb, game_id, parent):
+    vdb.conn.execute("UPDATE games SET is_bonus_disc = 1, parent_game_id = ? WHERE id = ?",
+                     (parent, game_id))
+    vdb.conn.commit()
+
+
+def test_a_kept_game_that_is_no_bonus_disc_takes_no_parent(vdb):
+    """PASS-59-813"""
+    other = vdb.game('Collection', rom='Collection.iso')
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    _bonus(vdb, gone, other)
+    de.merge(keep, [gone])
+    assert _row(vdb, keep)['parent_game_id'] is None
+
+
+def test_a_kept_bonus_disc_takes_the_removed_games_parent(vdb):
+    other = vdb.game('Collection', rom='Collection.iso')
+    keep = vdb.game('Fuse Disc', rom='Fuse.iso', is_bonus_disc=1)
+    gone = vdb.game('Fuse Disc', rom_path='clz_import/ps3/Fuse Disc')
+    _bonus(vdb, gone, other)
+    de.merge(keep, [gone])
+    assert _row(vdb, keep)['parent_game_id'] == other
+
+
+def test_not_versions_answers_move_to_the_kept_game(vdb):
+    """PASS-59-813"""
+    other = vdb.game('Fuse 2', rom='Fuse 2.iso')
+    both = vdb.game('Fuse 3', rom='Fuse 3.iso')
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    for a, b in ((other, gone), (both, keep), (both, gone), (keep, gone)):
+        vdb.conn.execute("INSERT INTO version_link_rejections VALUES (?, ?, '2026-01-01')",
+                         (min(a, b), max(a, b)))
+    vdb.conn.commit()
+    de.merge(keep, [gone])
+    pairs = vdb.conn.execute("SELECT game_a, game_b FROM version_link_rejections "
+                             "WHERE ? IN (game_a, game_b) OR ? IN (game_a, game_b) "
+                             "ORDER BY 1, 2", (keep, gone)).fetchall()
+    assert [tuple(p) for p in pairs] == [(other, keep), (both, keep)]
+
+
+@pytest.mark.parametrize('parent_first', [True, False])
+def test_the_result_does_not_depend_on_which_row_is_older(vdb, parent_first):
+    """PASS-59-796: a kept bonus disc merged with its own game and another
+    entry of it ends up in that entry's version group in either order."""
+    def parent():
+        return vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+
+    def grouped():
+        other = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR1')
+        mate = vdb.game('Fuse (Japan)', rom='Fuse (Japan).iso')
+        version_groups.link([other, mate])
+        return other
+
+    if parent_first:
+        main, other = parent(), grouped()
+    else:
+        other, main = grouped(), parent()
+    keep = vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=1, parent_game_id=main)
+    group = vdb.group_of(other)
+    de.merge(keep, [main, other])
+    assert vdb.group_of(keep) == group
+
+
+def test_a_kept_main_game_is_not_made_a_bonus_disc_by_its_own_disc(vdb):
+    """PASS-59-796"""
+    keep = vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=None)
+    disc = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse', is_bonus_disc=1, parent_game_id=keep)
+    de.merge(keep, [disc])
+    assert not _row(vdb, keep)['is_bonus_disc']
+
+
+@pytest.mark.parametrize('grouped_first', [True, False])
+def test_not_versions_answers_of_every_removed_game_count(vdb, grouped_first):
+    """PASS-59-797: whichever row is older, the kept game does not join a group
+    holding a game another removed row was not a version of."""
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    mate = vdb.game('Fuse (Japan)', rom='Fuse (Japan).iso')
+
+    def grouped():
+        other = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR1')
+        version_groups.link([other, mate])
+        return other
+
+    def answering():
+        other = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+        version_groups.reject([other, mate])
+        return other
+
+    if grouped_first:
+        first, second = grouped(), answering()
+    else:
+        first, second = answering(), grouped()
+    de.merge(keep, [first, second])
+    assert vdb.group_of(keep) is None
+
+
+def test_the_kept_games_own_group_beats_a_removed_games_answer(vdb):
+    """PASS-59-797"""
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    mate = vdb.game('Fuse (Japan)', rom='Fuse (Japan).iso')
+    version_groups.link([keep, mate])
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+    version_groups.reject([gone, mate])
+    group = vdb.group_of(keep)
+    de.merge(keep, [gone])
+    assert vdb.group_of(keep) == group
+    assert vdb.conn.execute(
+        "SELECT COUNT(*) FROM version_link_rejections WHERE ? IN (game_a, game_b)",
+        (keep,)).fetchone()[0] == 0
+
+
+@pytest.mark.parametrize('main_first', [True, False])
+def test_an_unlinked_bonus_disc_merged_with_its_game_stays_listed(vdb, main_first):
+    """PASS-59-796: no list shows a bonus disc with no parent."""
+    def main():
+        return vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+
+    def disc():
+        return vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=1)
+
+    if main_first:
+        gone, keep = main(), disc()
+    else:
+        keep, gone = disc(), main()
+    de.merge(keep, [gone])
+    row = _row(vdb, keep)
+    assert (row['is_bonus_disc'], row['not_bonus_disc']) == (0, 1)
+
+
+def test_a_disc_whose_new_parent_is_also_removed_stays_listed(vdb):
+    """PASS-59-796"""
+    keep = vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=1)
+    main = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+    disc = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR1', is_bonus_disc=1, parent_game_id=main)
+    de.merge(keep, [disc, main])
+    row = _row(vdb, keep)
+    assert (row['is_bonus_disc'], row['parent_game_id']) == (0, None)

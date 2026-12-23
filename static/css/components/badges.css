@@ -40,7 +40,7 @@
 .badge-danger {
     background: color-mix(in srgb, var(--neon-red) 15%, transparent);
     border-color: var(--neon-red);
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 .badge-purple {
@@ -117,13 +117,17 @@
 .game-badge.esrb-e10, .game-badge.pegi-7 { --rating-color: var(--rating-age-child); }
 .game-badge.esrb-t, .game-badge.pegi-12 { --rating-color: var(--rating-age-teen); }
 .game-badge.esrb-m, .game-badge.pegi-16 { --rating-color: var(--rating-age-mature); }
-.game-badge.esrb-ao, .game-badge.pegi-18 { --rating-color: var(--rating-age-adult); }
+.game-badge.esrb-ao, .game-badge.pegi-18 {
+    --rating-color: var(--rating-age-adult);
+    /* The board's red is too dim as text on its own tint (PASS-59-809). */
+    --rating-text: color-mix(in srgb, var(--rating-color) 85%, white);
+}
 
 .game-badge.esrb-e, .game-badge.esrb-e10, .game-badge.esrb-t, .game-badge.esrb-m, .game-badge.esrb-ao,
 .game-badge.pegi-3, .game-badge.pegi-7, .game-badge.pegi-12, .game-badge.pegi-16, .game-badge.pegi-18 {
     background: color-mix(in srgb, var(--rating-color) 15%, transparent);
     border-color: var(--rating-color);
-    color: var(--rating-color);
+    color: var(--rating-text, var(--rating-color));
 }
 
 /* Rating pending: no board colour yet, so the theme's grey */
@@ -163,7 +167,7 @@
 .game-badge.genre {
     background: color-mix(in srgb, var(--neon-purple) 15%, transparent);
     border-color: var(--neon-purple);
-    color: var(--neon-purple);
+    color: var(--neon-purple-text);
 }
 
 /* Year Badge */
@@ -206,13 +210,16 @@
     --compat-color: var(--rpcs3-nothing);
     background: color-mix(in srgb, var(--compat-color) 15%, transparent);
     border-color: var(--compat-color);
-    color: var(--compat-color);
+    color: var(--compat-text, var(--compat-color));
 }
 
 .game-badge.rpcs3-compat.compat-playable { --compat-color: var(--rpcs3-playable); }
 .game-badge.rpcs3-compat.compat-ingame { --compat-color: var(--rpcs3-ingame); }
 .game-badge.rpcs3-compat.compat-intro { --compat-color: var(--rpcs3-intro); }
-.game-badge.rpcs3-compat.compat-loadable { --compat-color: var(--rpcs3-loadable); }
+.game-badge.rpcs3-compat.compat-loadable {
+    --compat-color: var(--rpcs3-loadable);
+    --compat-text: color-mix(in srgb, var(--compat-color) 85%, white);
+}
 
 /* =============================================================================
    COMPLETION STATUS BADGES
@@ -402,9 +409,11 @@
    ============================================================================= */
 
 .system-type-badge, .system-type-tag {
+    /* --type-color tints; --type-text is the same colour as readable text. */
     --type-color: var(--text-muted);
+    --type-text: var(--text-secondary);
     background: color-mix(in srgb, var(--type-color) 20%, transparent);
-    color: var(--type-color);
+    color: var(--type-text);
     border: 1px solid color-mix(in srgb, var(--type-color) 40%, transparent);
 }
 
@@ -419,8 +428,8 @@
     text-transform: uppercase;
 }
 
-.system-type-badge.console, .system-type-tag.console { --type-color: var(--primary-cyan); }
-.system-type-badge.handheld, .system-type-tag.handheld { --type-color: var(--neon-green); }
-.system-type-badge.computer, .system-type-tag.computer { --type-color: var(--neon-purple); }
-.system-type-badge.arcade, .system-type-tag.arcade { --type-color: var(--system-arcade); }
-.system-type-badge.engine, .system-type-tag.engine { --type-color: var(--system-engine); }
+.system-type-badge.console, .system-type-tag.console { --type-color: var(--primary-cyan); --type-text: var(--primary-cyan-text); }
+.system-type-badge.handheld, .system-type-tag.handheld { --type-color: var(--neon-green); --type-text: var(--neon-green); }
+.system-type-badge.computer, .system-type-tag.computer { --type-color: var(--neon-purple); --type-text: var(--neon-purple-text); }
+.system-type-badge.arcade, .system-type-tag.arcade { --type-color: var(--system-arcade); --type-text: var(--system-arcade); }
+.system-type-badge.engine, .system-type-tag.engine { --type-color: var(--system-engine); --type-text: var(--system-engine); }

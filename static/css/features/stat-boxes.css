@@ -27,6 +27,8 @@
     font-weight: 700;
     color: var(--neon-cyan);
     line-height: 1.2;
+    /* A figure and its unit (7.9 GB) stay on one line (PASS-59-802). */
+    white-space: nowrap;
     text-shadow: 0 0 20px color-mix(in srgb, var(--primary-cyan) 50%, transparent);
 }
 
@@ -104,10 +106,17 @@
     color: var(--primary-cyan-text);
 }
 
+.stat-card {
+    container-type: inline-size;
+}
+
 /* Stat card value override */
 .stat-card .stat-value {
     font-family: var(--font-heading);
-    font-size: 3rem;
+    /* Shrinks to fit its card, by the number of characters in it (--chars, from
+       _macros/stat_figure.html). Orbitron figures measure up to 0.75
+       of the font size per character. */
+    font-size: min(3rem, calc(100cqi / (var(--chars, 1) * 0.76)));
     font-weight: 700;
     color: var(--text-primary);
     line-height: 1;
@@ -148,7 +157,7 @@
 }
 
 .stat-box.danger .stat-value {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 .stat-box.success .stat-value {

@@ -4,7 +4,7 @@
 
 .launch-indicator {
     position: fixed;
-    bottom: var(--spacing-lg);
+    bottom: max(var(--spacing-lg), var(--toast-room, 0px));
     right: var(--spacing-lg);
     z-index: 1000;
     display: inline-flex;
@@ -45,7 +45,7 @@
 
 .launch-indicator-popover {
     position: fixed;
-    bottom: calc(var(--spacing-lg) + 2.5rem);
+    bottom: calc(max(var(--spacing-lg), var(--toast-room, 0px)) + 2.5rem);
     right: var(--spacing-lg);
     z-index: 1001;
     min-width: 280px;
