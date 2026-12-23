@@ -179,3 +179,18 @@ def test_a_tgdb_screenshot_already_on_disk_is_listed_without_a_download(tmp_path
         'w1', {'filled_fields': []})
 
     assert (fetched, metadata['screenshots']) == ([], name)
+
+
+# --- PASS-59-742: the RAWG merger hands its screenshot list to the shared loop
+
+def test_rawg_passes_its_own_screenshot_list_to_the_shared_loop(monkeypatch):
+    from scraper import metadata_merger as mm
+    seen = []
+    monkeypatch.setattr(mm, 'per_game_screenshots_fit', lambda *a: True)
+    monkeypatch.setattr(mm, '_fetch_new_screenshots',
+                        lambda game_id, existing, *a, **k: seen.append(list(existing)) or [])
+    metadata = mm.empty_metadata()
+    metadata['screenshots'] = 'a.webp, b.webp'
+    mm.apply_rawg_to_metadata(metadata, {'screenshot_urls': ['https://x/1.jpg']}, 'w1',
+                              {'filled_fields': []})
+    assert seen == [['a.webp', 'b.webp']]
