@@ -9,6 +9,7 @@ hltb_lookup imports them back, so one copy serves both.
 """
 
 import logging
+import re
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
 
@@ -32,6 +33,13 @@ YEAR_MISMATCH_GAP = 1
 # only asked when the primary one scores below it.
 GOOD_MATCH = 0.95
 
+# A title-search hit scoring under this is another game and is never offered.
+# Also the bar a saved match is checked against (hltb_service).
+TITLE_FLOOR = 0.6
+
+# Where a title's subtitle starts: a colon, or a dash standing alone.
+_SUBTITLE_BREAK = re.compile(':|[ ][-–—][ ]')
+
 # Candidates whose times are fetched in one game_time_to_beats request.
 _MAX_CANDIDATES = 10
 
@@ -53,6 +61,22 @@ def title_score(search_title, result_name):
     if not sequel_numbers_agree(result_name, search_title):
         return min(score, SEQUEL_SCORE_CAP)
     return score
+
+
+def _is_the_title_without_subtitle(short, full):
+    """True when `short` is what `full` says before its subtitle."""
+    head = _SUBTITLE_BREAK.split(full, maxsplit=1)
+    return len(head) > 1 and canonical_title(short) == canonical_title(head[0])
+
+
+def may_be_same_game(search_title, result_name):
+    """False when a title search's hit is too unlike the title to be offered."""
+    if title_score(search_title, result_name) >= TITLE_FLOOR:
+        return True
+    # "Halo" and "Halo: Combat Evolved" score low and are one game.
+    return sequel_numbers_agree(result_name, search_title) and (
+        _is_the_title_without_subtitle(search_title, result_name)
+        or _is_the_title_without_subtitle(result_name, search_title))
 
 
 def release_year(release_date):
@@ -162,14 +186,15 @@ class _Lookup:
     def _gather(self, search):
         """Search the primary title, then alternates while no title scores near
         exact. search(term) returns candidates. Returns [(candidate, score,
-        term_searched)], one per candidate, at its best score."""
+        term_searched)], one per candidate, at its best score; a candidate
+        that is another game by its title is left out."""
         seen = {}
         best = 0.0
 
         def ask(term):
             nonlocal best
             for cand in search(term):
-                if cand is None:
+                if cand is None or not may_be_same_game(term, cand['name']):
                     continue
                 score = title_score(term, cand['name'])
                 if cand['id'] not in seen or score > seen[cand['id']][1]:

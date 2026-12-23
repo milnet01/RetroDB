@@ -35,11 +35,6 @@ OTHER_GAME_REASONS = ('wrong_platform', 'wrong_year')
 # Queue reasons for a match already on the game: rejecting one clears it.
 STORED_REASONS = ('stored_platform', 'stored_title')
 
-# A saved match whose title scores below this against the game's title and every
-# alternate title is not the game. Old rows were accepted at 0.95 by a score that
-# let sequels through, and people saved lower ones by hand, so the bar is low.
-STORED_TITLE_FLOOR = 0.6
-
 
 class HLTBError(Exception):
     """Base class for HLTB service errors. Carries an HTTP-friendly status code."""
@@ -384,7 +379,7 @@ def _drop_queued(game_id):
 def stored_match_problem(game):
     """Why a saved match looks wrong: a queue reason, or None."""
     from scraper.hltb_lookup import SYSTEM_TO_HLTB_PLATFORM, on_platform
-    from scraper.playtime_sources import title_score
+    from scraper.playtime_sources import TITLE_FLOOR, title_score
 
     # A saved platform is judged by HowLongToBeat's platform names; IGDB's and
     # RAWG's are spelled differently, so only a HowLongToBeat match is.
@@ -395,7 +390,7 @@ def stored_match_problem(game):
             and not on_platform(wanted, game['hltb_match_platform']):
         return 'stored_platform'
     titles = [game['title']] + extract_alt_titles(game['alternate_titles'])
-    if not any(title_score(t, game['hltb_match_name']) >= STORED_TITLE_FLOOR for t in titles):
+    if not any(title_score(t, game['hltb_match_name']) >= TITLE_FLOOR for t in titles):
         return 'stored_title'
     return None
 

@@ -109,8 +109,8 @@ def fill_game(game, fields=None):
     """Ask the AI about one game (a load_game() row) and save what it fills.
 
     `fields` is the set of columns it may fill (see columns_for); None fills
-    every field. Returns the list of fields filled, or None when the AI gave
-    no data.
+    every field. Returns the list of fields filled (empty when the AI has no
+    value to give), or None when it gave no usable answer.
 
     The steps, in order: ask the AI (the values shown to it are not the stored
     ones, see _prompt_values); turn its answer into `sets` (column -> new
@@ -119,7 +119,7 @@ def fill_game(game, fields=None):
     """
     game_id = game['id']
     from scraper.scrape_ai import (
-        AI_FILLABLE_FIELDS, get_game_details as ai_get_details,
+        AI_FILLABLE_FIELDS, NoValues, get_game_details as ai_get_details,
     )
     from scraper.hybrid_scraper import get_system_default_controller_name
 
@@ -152,7 +152,7 @@ def fill_game(game, fields=None):
         only_fields=ask_fields,
     )
 
-    if not ai_data:
+    if not ai_data and not isinstance(ai_data, NoValues):
         return None
 
     sets, filled_fields, replaced = _answer_to_sets(
@@ -177,8 +177,8 @@ def fill_game(game, fields=None):
     game = {**game, 'scrape_history': now.get('scrape_history')}
 
     # An answer with nothing new is recorded too, so a bulk re-run does not
-    # ask, and pay for, the same game again (PASS-59-586). `ai_data` is
-    # never empty here: an empty answer returned above.
+    # ask, and pay for, the same game again (PASS-59-586). A failed answer
+    # returned above and records nothing.
     history_json = _history_json(game, filled_fields, replaced, answered)
     if history_json is not None:
         sets['scrape_history'] = history_json

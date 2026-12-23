@@ -939,6 +939,23 @@ _PLACEHOLDER_ANSWERS = {'none', 'n/a', 'na', 'null', 'unknown', 'tbd', '-'}
 _SAME_CONSOLE = {'Genesis', 'Mega Drive'}
 
 
+class NoValues(dict):
+    """An empty get_game_details answer that is not a failure: there was nothing
+    to ask, or the AI said it has no value for what was asked."""
+
+
+def _says_no_value(raw_text, asked):
+    """True when the reply is JSON naming at least one of the `asked` keys and
+    every asked key it names is explicitly empty. Unreadable text, or a value
+    that was refused, is not this."""
+    data = json_object(raw_text) or {}
+    values = [data[key] for key in asked if key in data]
+    return bool(values) and all(
+        value in (None, 0, [], {}) or (
+            isinstance(value, str) and value.strip().lower() in _PLACEHOLDER_ANSWERS | {''})
+        for value in values)
+
+
 def known_platforms(names):
     """`other_platforms` text from a source's platform names: the schema's own
     spelling, sorted, once each. A name the schema has no entry for is left out."""
@@ -1195,7 +1212,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
             provider that is down (A09a#2, PASS-59-693)
 
     Returns:
-        dict of metadata fields filled by AI, or None on failure.
+        dict of metadata fields filled by AI, or None on failure. An empty
+        NoValues when there is nothing to fill; a plain empty dict when the
+        answer could not be used.
     """
     provider_config = get_active_provider()
     if not provider_config:
@@ -1233,7 +1252,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
                     if only_fields is None or 'title' in only_fields else None)
     if not missing_fields and not official_for and not ask_sales:
         logger.info(f"AI scraper: no missing fields for '{title}'")
-        return {}
+        return NoValues()
 
     validate_count = len(validate_existing)
     empty_count = len(missing_fields) - validate_count + ask_sales
@@ -1256,6 +1275,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
 
     result = {}
     answered = False
+    said_none = []  # one verdict per reply read
     down = False
     if missing_fields or official_for:
         prompt = _build_prompt(title, system_name, missing_fields,
@@ -1273,6 +1293,8 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result = _parse_ai_response(raw_text)
+            asked = missing_fields + (['official_title'] if official_for else [])
+            said_none.append(_says_no_value(raw_text, asked))
         else:
             logger.warning(f"AI scraper: empty response from {provider}")
 
@@ -1295,6 +1317,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result.update(_parse_sales(raw_text, title))
+            said_none.append(_says_no_value(raw_text, ('units_sold', 'all_platforms_units')))
         else:
             logger.warning(f"AI scraper: empty sales response from {provider}")
         missing_fields.append('units_sold')
@@ -1314,6 +1337,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if rejected:
             msg += f" | {len(rejected)} rejected/empty: {rejected}"
         logger.info(msg)
+    elif all(said_none):
+        logger.info(f"AI scraper: the AI has no value for '{title}'")
+        return NoValues()
     else:
         logger.warning("AI scraper: no valid fields parsed from response")
 

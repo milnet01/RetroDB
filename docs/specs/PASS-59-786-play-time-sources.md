@@ -72,7 +72,10 @@ carrying the source's game id and report count, plus a new `source`
 `services/jobs/hltb_bulk.py` imports this one instead, so the review queue,
 confidence rules and bulk classification keep working unchanged.
 
-Order, stopping at the first answer with at least one figure:
+Order, stopping at the first answer with at least one figure. A title-search
+hit (steps 2 and 3) is dropped when `may_be_same_game` says it is another game:
+it scores under `TITLE_FLOOR` and neither title is the other without its
+subtitle.
 
 1. **IGDB by id.** When the game has `games.igdb_id`, one request:
    `fields game_id,hastily,normally,completely,count; where game_id = N;`
