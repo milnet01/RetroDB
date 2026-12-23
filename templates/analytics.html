@@ -87,7 +87,7 @@
             <span class="stat-label">{{ _('Total Storage') }}</span>
             <div class="stat-icon">💾</div>
         </div>
-        <div class="stat-value">{{ stats.total_storage }}</div>
+        <div class="stat-value stat-value-size" style="--chars: {{ stats.total_storage|length }}">{{ stats.total_storage }}</div>
     </div>
     <div class="stat-card">
         <div class="stat-card-header">
