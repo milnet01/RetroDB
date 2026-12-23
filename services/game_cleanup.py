@@ -73,13 +73,32 @@ def delete_games_detached(conn, game_ids):
         conn.execute(f"DELETE FROM games WHERE id IN ({placeholders})", chunk)
 
 
+# Files a ROM folder holds that are not games. Hidden ones are covered by the
+# dot rule in _is_empty_dir.
+_FOLDER_LEFTOVERS = frozenset({'systeminfo.txt', 'thumbs.db', 'ehthumbs.db', 'desktop.ini'})
+
+
 def _is_empty_dir(path):
-    """True when path is a directory with no entries (or cannot be listed)."""
+    """True when path is a directory holding nothing but hidden files and
+    leftovers (or cannot be listed)."""
     try:
         with os.scandir(path) as it:
-            return next(it, None) is None
+            return all(entry.name.startswith('.') or entry.name.lower() in _FOLDER_LEFTOVERS
+                       for entry in it)
     except OSError:
         return True
+
+
+def _is_gone(rom_path):
+    """True only when the disk says nothing is at rom_path. A link to a drive
+    that is away is still there, and any other error means we cannot tell."""
+    try:
+        os.stat(rom_path)
+    except FileNotFoundError:
+        return not os.path.lexists(rom_path)
+    except OSError:
+        return False
+    return False
 
 
 def clean_missing_roms():
@@ -101,7 +120,7 @@ def clean_missing_roms():
             continue
         if rom_path.startswith(VIRTUAL_ROM_PREFIXES):
             continue
-        if not os.path.exists(rom_path):
+        if _is_gone(rom_path):
             # Guard against a transiently-offline mount (NFS / USB / external
             # drive): if the ROM's own parent directory is also gone, the
             # file's absence is ambiguous and could be an unmounted share —
@@ -113,10 +132,11 @@ def clean_missing_roms():
             # and treat its absence as genuinely-missing.
             #
             # The same ambiguity holds when the parent exists but is empty: an
-            # unplugged drive leaves its empty mount folder behind, so a ROM
-            # kept directly in the drive's top folder looks just like a
-            # deleted one. A folder that still holds other files is a live
-            # folder, so a ROM missing from it is genuinely gone.
+            # unplugged drive leaves its empty mount folder behind, perhaps
+            # with a stray file in it, so a ROM kept directly in the drive's
+            # top folder looks just like a deleted one. A folder that still
+            # holds other files is a live folder, so a ROM missing from it is
+            # genuinely gone.
             parent = os.path.dirname(rom_path)
             if parent and (not os.path.isdir(parent) or _is_empty_dir(parent)):
                 continue
@@ -132,16 +152,25 @@ def clean_missing_roms():
     missing_ids = [m['id'] for m in missing]
 
     # One transaction for the reads and the deletes (chunked for SQLite's
-    # host-parameter cap).
+    # host-parameter cap). The write lock is taken first, so no game can be
+    # renamed between reading its path and deleting it.
     rows = []
+    checked = {m['id']: m['path'] for m in missing}
     with get_db_with_context() as conn:
+        conn.execute("BEGIN IMMEDIATE")
         for start in range(0, len(missing_ids), 500):
             chunk = missing_ids[start:start + 500]
             rows += conn.execute(
                 f"SELECT * FROM games WHERE id IN ({','.join('?' * len(chunk))})",
                 chunk).fetchall()
-        delete_games_detached(conn, missing_ids)
+        # A game renamed since its file was looked for is kept.
+        renamed = {row['id'] for row in rows if row['rom_path'] != checked[row['id']]}
+        rows = [row for row in rows if row['id'] not in renamed]
+        missing = [m for m in missing if m['id'] not in renamed]
+        delete_games_detached(conn, [m['id'] for m in missing])
 
+    if not missing:
+        return 0, []
     _after_removal(rows)
     for m in missing:
         logger.info(f"Removed missing ROM: {m['title']} ({m['path']})")
