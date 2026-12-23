@@ -580,10 +580,68 @@ def _write_playlist(m3u_path, name, folder_path, files):
     """Write the .m3u for a game folder. A track a .cue or .gdi in the
     folder names is part of that disc, so only the sheet is listed."""
     tracks = tracks_in(folder_path)
-    with open(m3u_path, 'x', encoding='utf-8') as f:
-        for filename in files:
-            if os.path.realpath(os.path.join(folder_path, filename)) not in tracks:
-                f.write(f"{name}/{filename}\n")
+    text = ''.join(f"{name}/{filename}\n" for filename in files
+                   if os.path.realpath(os.path.join(folder_path, filename)) not in tracks)
+    f = open(m3u_path, 'x', encoding='utf-8')
+    try:
+        with f:
+            f.write(text)
+    except Exception:
+        # Part of a playlist would block the next try.
+        os.remove(m3u_path)
+        raise
+
+
+def _point_game(old, new):
+    """The game that was the file `old` follows it to `new`."""
+    execute("UPDATE games SET rom_path = ? WHERE rom_path = ?", (new, old))
+
+
+def _on_disk(path):
+    """Like os.path.lexists, but a drive that does not answer raises: that is
+    not the same as "no such file"."""
+    try:
+        os.lstat(path)
+    except FileNotFoundError:
+        return False
+    return True
+
+
+def _put_back(moved, half_done, system_path, folder_path):
+    """Undo an organize that failed (PASS-59-830). `moved`: the names whose
+    file and game are in the folder; `half_done`: the name whose move failed,
+    or None. Returns the names that could not go back."""
+    def paths(filename):
+        return os.path.join(system_path, filename), os.path.join(folder_path, filename)
+
+    stuck = []
+    if half_done:
+        src, dst = paths(half_done)
+        try:
+            if _on_disk(src):
+                if _on_disk(dst):
+                    os.remove(dst)  # a copy to another disk that did not finish
+            else:
+                shutil.move(dst, src)
+        except Exception as e:
+            logger.error(f"Multi-disc undo: {dst} could not go back: {e}")
+            stuck.append(half_done)
+    for filename in reversed(moved):
+        src, dst = paths(filename)
+        try:
+            if _on_disk(src):
+                raise FileExistsError(f'{src} exists again')
+            # The game first: if that fails, game and file both stay.
+            _point_game(dst, src)
+            try:
+                shutil.move(dst, src)
+            except Exception:
+                _point_game(src, dst)
+                raise
+        except Exception as e:
+            logger.error(f"Multi-disc undo: {dst} could not go back: {e}")
+            stuck.append(filename)
+    return sorted(stuck)
 
 
 def _moving_with(system_path, files):
@@ -685,24 +743,45 @@ def api_reports_organize_multidisc():
             return error(_('%(name)s already exists. Move or rename it first.')
                          % {'name': f"{name}/{filename}"}, 400)
 
+    new_folder = not os.path.isdir(folder_path)
     os.makedirs(folder_path, exist_ok=True)
+    noload_path = os.path.join(folder_path, 'noload.txt')
+    new_noload = not os.path.lexists(noload_path)
 
     moved_files = []
-    for filename in moving:
-        src = os.path.join(system_path, filename)
-        dst = os.path.join(folder_path, filename)
-        if os.path.exists(src):
-            shutil.move(src, dst)
-            # The game that was this file follows it into the folder.
-            execute("UPDATE games SET rom_path = ? WHERE rom_path = ?", (dst, src))
-            moved_files.append(filename)
+    half_done = None
+    try:
+        for filename in moving:
+            src = os.path.join(system_path, filename)
+            dst = os.path.join(folder_path, filename)
+            if os.path.exists(src):
+                half_done = filename
+                shutil.move(src, dst)
+                _point_game(src, dst)
+                moved_files.append(filename)
+                half_done = None
 
-    # Create noload.txt
-    noload_path = os.path.join(folder_path, 'noload.txt')
-    with open(noload_path, 'w') as f:
-        pass  # Empty file
+        if new_noload:
+            with open(noload_path, 'w'):
+                pass  # Empty file
 
-    _write_playlist(m3u_path, name, folder_path, moved_files)
+        _write_playlist(m3u_path, name, folder_path, moved_files)
+    except Exception as e:
+        logger.exception(f"Organizing {name} failed, undoing its moves")
+        stuck = _put_back(moved_files, half_done, system_path, folder_path)
+        try:
+            if new_noload and not stuck and os.path.lexists(noload_path):
+                os.remove(noload_path)
+            if new_folder and not stuck:
+                os.rmdir(folder_path)
+        except OSError as leftover:
+            logger.warning(f"Multi-disc undo: {folder_path} was not tidied: {leftover}")
+        reason = getattr(e, 'strerror', None) or str(e)
+        if stuck:
+            return error(_('Organizing failed (%(reason)s), and these files could not be put back. They are still in the folder %(folder)s: %(files)s')
+                         % {'reason': reason, 'folder': name, 'files': ', '.join(stuck)}, 500)
+        return error(_('Organizing failed (%(reason)s). Every file was put back where it was.')
+                     % {'reason': reason}, 500)
     logger.info(f"Organized multi-disc game: {name} ({len(moved_files)} files)")
 
     return success(
