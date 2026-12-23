@@ -145,6 +145,14 @@ class CaseType:
         return "disc" if disc else "cartridge"
 
     @property
+    def opens(self) -> str:
+        """How the 3D viewer opens it: "jewel" (a thin lid), "carton" (a flap
+        on top) or "keep" (like a book)."""
+        if self.jewel is not None:
+            return "jewel"
+        return "carton" if self.texture == "cardboard" else "keep"
+
+    @property
     def layout(self) -> str:
         """Either "wrap" (back + spine + front) or "jewel" (booklet and back card)."""
         return "wrap" if self.jewel is None else "jewel"
@@ -610,11 +618,13 @@ CASE_TYPES: dict[str, CaseType] = {
         platforms=("Switch 2",),
         plastic=_RED_KEEP, texture="switch",
     ),
+    # The Universal Game Case: see-through plastic with a sleeve, opening like
+    # a book, a cartridge in its cradle (sellers' photos, 2026-12-23).
     "Universal Cart Case": CaseType(
         name="Universal Cart Case",
         width=135, height=185, depth=24.5,
         platforms=(),
-        texture="cardboard",
+        clear=True, texture="dvd", disc=False,
     ),
 }
 

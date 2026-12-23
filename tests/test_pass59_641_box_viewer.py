@@ -40,3 +40,31 @@ console.log(JSON.stringify([disc('Some Box', 'disc'), disc('Some DVD Box', 'cart
     disc('Some DVD Box', null), disc('Some Box', undefined)]));
 """)
     assert out == [True, False, True, False]
+
+
+def test_each_case_opens_the_way_the_real_one_does():
+    """PASS-59-799: by what the case is made of, not by its name."""
+    opens = {name: cases.CASE_TYPES[name].opens for name in cases.CASE_TYPES}
+    for name in ('PS1 Multiway Case (PAL)', 'PS1 Maxibox (PAL)', 'PC Engine HuCard Case',
+                 'PS1 Jewel Case (PAL)', 'CD Jewel Case'):
+        assert opens[name] == 'jewel', name
+    for name in ('Universal Cart Case', 'PS1 Long Box', 'PS2 DVD Case', 'Genesis Clamshell'):
+        assert opens[name] == 'keep', name
+    assert opens['NES Cartridge Box'] == 'carton'
+
+
+def test_the_record_says_how_the_case_opens(monkeypatch):
+    monkeypatch.setattr(box_faces, '_face_path', lambda name: __file__)
+    for name, opens in (('PS1 Maxibox (PAL)', 'jewel'), ('Universal Cart Case', 'keep'),
+                        ('A case Slipcase added later', None)):
+        record = {'faces': {face: 'x.webp' for face in box_faces.FACES}, 'case': {'name': name}}
+        row = SimpleNamespace(box_faces=json.dumps(record), rom_path=None)
+        assert box_faces.faces_for(vars(row))['opens'] == opens, name
+
+
+def test_the_viewer_opens_a_case_as_the_record_says():
+    out = _run(_VIEWER_SETUP + r"""
+console.log(JSON.stringify([BV.caseKind('PS1 Maxibox (PAL)', 'jewel'), BV.caseKind('GBA Box', 'keep'),
+    BV.caseKind('GBA Box', null)]));
+""")
+    assert out == ['jewel', 'keep', 'carton']

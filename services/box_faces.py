@@ -129,6 +129,8 @@ def faces_for(game_row):
     # 'disc' or 'cartridge', for what the viewer draws inside; None for a
     # case type RetroDB does not know, which the viewer then guesses by name.
     record['holds'] = known.holds if known else None
+    # 'jewel', 'carton' or 'keep': how it opens. None the same way.
+    record['opens'] = known.opens if known else None
     # How many discs the open case holds (a GameCube's flap, PASS-59-329),
     # read from the game's .m3u playlist as the page loads.
     from services.box3d.build import disc_count
