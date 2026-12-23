@@ -23,10 +23,10 @@
     .system-badge {
         display: inline-block;
         padding: 0.25rem 0.5rem;
-        background: rgba(168, 85, 247, 0.15);
+        background: color-mix(in srgb, var(--neon-purple) 15%, transparent);
         border: 1px solid var(--accent-purple);
         border-radius: 4px;
-        color: var(--accent-purple);
+        color: var(--accent-purple-text);
         font-size: 0.75rem;
         font-weight: 600;
         text-transform: uppercase;
@@ -54,13 +54,13 @@
     }
 
     .badge-warning {
-        background: rgba(245, 158, 11, 0.15);
+        background: color-mix(in srgb, var(--neon-orange) 15%, transparent);
         border: 1px solid var(--neon-orange);
         color: var(--neon-orange);
     }
 
     .badge-danger {
-        background: rgba(239, 68, 68, 0.15);
+        background: color-mix(in srgb, var(--neon-red) 15%, transparent);
         border: 1px solid var(--neon-red);
         color: var(--neon-red);
     }

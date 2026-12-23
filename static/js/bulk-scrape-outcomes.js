@@ -103,7 +103,7 @@ const BulkScrapeOutcomes = {
         card.id = this.CARD_ID;
         card.className = 'unified-toast bulk-outcomes-card';
         card.dataset.key = this._dismissKey(summary);
-        card.style.setProperty('--toast-color', summary.failed ? 'var(--neon-orange)' : 'var(--neon-green)');
+        card.style.setProperty('--toast-color', summary.failed ? 'var(--toast-warning)' : 'var(--toast-success)');
         const text = t('Bulk scrape finished: {failed} failed, {skipped} skipped',
                        {failed: formatNumber(summary.failed), skipped: formatNumber(summary.skipped)});
         card.innerHTML = `

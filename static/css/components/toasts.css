@@ -158,7 +158,7 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 }
 
 .toast-title.paused {
-    color: var(--neon-orange);
+    color: var(--toast-warning);
 }
 
 .toast-system-name {
@@ -192,7 +192,7 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 
 .toast-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--toast-color, var(--primary-cyan)), var(--secondary-magenta, #f72585));
+    background: linear-gradient(90deg, var(--toast-color, var(--primary-cyan)), var(--toast-fill-end, var(--secondary-magenta)));
     border-radius: 2px;
     transition: width var(--transition-normal);
 }
@@ -233,11 +233,11 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 }
 
 .toast-stats .stat.success,
-.toast-stats .stat-success { color: var(--neon-green); }
+.toast-stats .stat-success { color: var(--toast-success); }
 .toast-stats .stat.failed,
-.toast-stats .stat-failed { color: var(--neon-red); }
+.toast-stats .stat-failed { color: var(--toast-error); }
 .toast-stats .stat.skipped,
-.toast-stats .stat-skipped { color: var(--neon-orange); }
+.toast-stats .stat-skipped { color: var(--toast-warning); }
 
 /* =============================================================================
    TOAST META
@@ -288,19 +288,19 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 
 .toast-btn.pause:hover,
 .toast-ctrl-btn.pause:hover {
-    background: color-mix(in srgb, var(--neon-orange) 20%, transparent);
-    color: var(--neon-orange);
+    background: color-mix(in srgb, var(--toast-warning) 20%, transparent);
+    color: var(--toast-warning);
 }
 
 .toast-btn.pause.is-paused {
-    background: color-mix(in srgb, var(--neon-green) 15%, transparent);
-    color: var(--neon-green);
+    background: color-mix(in srgb, var(--toast-success) 15%, transparent);
+    color: var(--toast-success);
 }
 
 .toast-btn.cancel:hover,
 .toast-ctrl-btn.cancel:hover {
-    background: color-mix(in srgb, var(--neon-red) 20%, transparent);
-    color: var(--neon-red);
+    background: color-mix(in srgb, var(--toast-error) 20%, transparent);
+    color: var(--toast-error);
 }
 
 /* =============================================================================
@@ -321,7 +321,7 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 .ra-refresh-queued-toast { --toast-color: color-mix(in srgb, var(--neon-purple) 80%, black); }
 
 /* Completed Toast */
-.toast-completed { --toast-color: var(--neon-green); }
+.toast-completed { --toast-color: var(--toast-success); }
 
 /* =============================================================================
    QUEUED TOAST COMPACT STYLES
@@ -423,23 +423,23 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 
 /* Notification Variants */
 .notification-success {
-    border-color: var(--neon-green);
-    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--neon-green) 20%, transparent);
+    border-color: var(--toast-success);
+    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--toast-success) 20%, transparent);
 }
 
 .notification-error {
-    border-color: var(--neon-red);
-    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--neon-red) 20%, transparent);
+    border-color: var(--toast-error);
+    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--toast-error) 20%, transparent);
 }
 
 .notification-warning {
-    border-color: var(--neon-orange);
-    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--neon-orange) 20%, transparent);
+    border-color: var(--toast-warning);
+    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--toast-warning) 20%, transparent);
 }
 
 .notification-info {
-    border-color: var(--primary-cyan);
-    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--primary-cyan) 20%, transparent);
+    border-color: var(--toast-info);
+    box-shadow: var(--shadow-lg), 0 0 15px color-mix(in srgb, var(--toast-info) 20%, transparent);
 }
 
 /* =============================================================================

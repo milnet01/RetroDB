@@ -19,7 +19,7 @@
     --secondary-magenta: #f72585;
     --secondary-magenta-dark: #c41d6a;
     --secondary-magenta-light: #f95fa3;
-    --secondary-magenta-glow: rgba(247, 37, 133, 0.5);
+    --secondary-magenta-glow: color-mix(in srgb, var(--secondary-magenta) 50%, transparent);
 
     /* Accent Colors */
     --accent-purple: #7209b7;
@@ -66,7 +66,7 @@
     --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
     --shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.6);
     --shadow-glow-cyan: 0 0 20px color-mix(in srgb, var(--primary-cyan) 30%, transparent);
-    --shadow-glow-magenta: 0 0 20px rgba(247, 37, 133, 0.3);
+    --shadow-glow-magenta: 0 0 20px color-mix(in srgb, var(--secondary-magenta) 30%, transparent);
 
     /* Border Radius */
     --radius-sm: 4px;
@@ -107,6 +107,24 @@
     /* A game's logo above its title (PASS-59-224) */
     --game-logo-max-height: 120px;
     --game-logo-max-width: 400px;
+
+    /* Toast status colours: what a pop-up or job toast says happened. The same
+       in every theme (user's decision), so no theme sets them. Each reads at
+       4.5:1 on every theme's toast, which is why the red is a light one. */
+    --toast-success: #22c55e;
+    --toast-error: #f26666;
+    --toast-warning: #f59e0b;
+    --toast-info: #4cc9f0;
+    /* Where the progress bar of a finished, failed or paused job toast ends. */
+    --toast-status-fill-end: #f72585;
+
+    /* An accent as text on a tint of itself. Themed pages lift it
+       (themes.css), so it keeps its contrast; the default theme does not. */
+    --neon-red-text: var(--neon-red);
+    --neon-purple-text: var(--neon-purple);
+    --secondary-magenta-text: var(--secondary-magenta);
+    --primary-cyan-text: var(--primary-cyan);
+    --accent-purple-text: var(--accent-purple);
 
     /* Neon Colors for Components */
     --neon-cyan: var(--primary-cyan);
@@ -157,11 +175,7 @@
     --cyan-bg: color-mix(in srgb, var(--primary-cyan) 15%, transparent);
     --cyan-bg-light: color-mix(in srgb, var(--primary-cyan) 10%, transparent);
     --cyan-bg-strong: color-mix(in srgb, var(--primary-cyan) 20%, transparent);
-    --green-bg: color-mix(in srgb, var(--neon-green) 15%, transparent);
-    --red-bg: color-mix(in srgb, var(--neon-red) 15%, transparent);
-    --orange-bg: color-mix(in srgb, var(--neon-orange) 15%, transparent);
-    --purple-bg: color-mix(in srgb, var(--neon-purple) 15%, transparent);
-    --magenta-bg: rgba(247, 37, 133, 0.15);
+    --magenta-bg: color-mix(in srgb, var(--secondary-magenta) 15%, transparent);
 
     /* RPCS3 compatibility statuses, in rpcs3.net's own colours */
     --rpcs3-playable: #1ebc61;

@@ -138,15 +138,15 @@
 .collector-rank-card.rank-tier-1 { border-color: var(--text-muted); box-shadow: none; }
 .collector-rank-card.rank-tier-2,
 .collector-rank-card.rank-tier-3 { border-color: var(--primary-cyan); }
-.collector-rank-card.rank-tier-4 { border-color: var(--neon-green); box-shadow: 0 0 16px rgba(34, 197, 94, 0.18); }
-.collector-rank-card.rank-tier-5 { border-color: var(--neon-orange); box-shadow: 0 0 16px rgba(245, 158, 11, 0.2); }
+.collector-rank-card.rank-tier-4 { border-color: var(--neon-green); box-shadow: 0 0 16px color-mix(in srgb, var(--neon-green) 18%, transparent); }
+.collector-rank-card.rank-tier-5 { border-color: var(--neon-orange); box-shadow: 0 0 16px color-mix(in srgb, var(--neon-orange) 20%, transparent); }
 .collector-rank-card.rank-tier-6,
-.collector-rank-card.rank-tier-7 { border-color: var(--neon-purple); box-shadow: 0 0 20px rgba(168, 85, 247, 0.25); }
+.collector-rank-card.rank-tier-7 { border-color: var(--neon-purple); box-shadow: 0 0 20px color-mix(in srgb, var(--neon-purple) 25%, transparent); }
 .collector-rank-card.rank-tier-8,
 .collector-rank-card.rank-tier-9 {
     border-color: var(--secondary-magenta);
-    background: linear-gradient(135deg, var(--bg-medium) 0%, rgba(247, 37, 133, 0.08) 100%);
-    box-shadow: 0 0 24px rgba(247, 37, 133, 0.3);
+    background: linear-gradient(135deg, var(--bg-medium) 0%, color-mix(in srgb, var(--secondary-magenta) 8%, transparent) 100%);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--secondary-magenta) 30%, transparent);
 }
 
 .collector-rank-title {
@@ -450,8 +450,8 @@
 
 /* Tier-specific accents */
 .trophy-tier-section[data-tier="platinum"] .trophy-card.earned {
-    border-color: rgba(168, 85, 247, 0.4);
-    background: linear-gradient(135deg, var(--card-bg), rgba(168, 85, 247, 0.08));
+    border-color: color-mix(in srgb, var(--neon-purple) 40%, transparent);
+    background: linear-gradient(135deg, var(--card-bg), color-mix(in srgb, var(--neon-purple) 8%, transparent));
 }
 
 .trophy-tier-section[data-tier="platinum"] .trophy-card.earned .trophy-card-name {
@@ -459,8 +459,8 @@
 }
 
 .trophy-tier-section[data-tier="gold"] .trophy-card.earned {
-    border-color: rgba(245, 158, 11, 0.4);
-    background: linear-gradient(135deg, var(--card-bg), rgba(245, 158, 11, 0.08));
+    border-color: color-mix(in srgb, var(--neon-orange) 40%, transparent);
+    background: linear-gradient(135deg, var(--card-bg), color-mix(in srgb, var(--neon-orange) 8%, transparent));
 }
 
 .trophy-tier-section[data-tier="gold"] .trophy-card.earned .trophy-card-name {

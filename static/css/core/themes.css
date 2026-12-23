@@ -5,20 +5,34 @@
    The variable names are roles, not hues: --primary-cyan, --secondary-magenta,
    --accent-purple and the --neon-* set hold each theme's own colours (green in
    Matrix, amber in Amber, blue in Ocean, and so on), never fixed cyan or magenta.
-   --neon-cyan and the cyan glows follow --primary-cyan (variables.css), so no
-   theme sets them.
+   --neon-cyan and the glows follow --primary-cyan and --secondary-magenta
+   (variables.css), so no theme sets them.
    ============================================================================= */
 
-/* A theme's red or purple can be lighter than the default's, which makes these
-   tints lighter too, so the text on them is lifted to keep its contrast. Only
-   themed pages: html has no data-theme under the default theme. */
-[data-theme] .btn-danger:hover,
-[data-theme] .btn-danger-outline:hover {
-    color: color-mix(in srgb, var(--neon-red) 90%, white);
+/* The -text names are declared in variables.css. A theme's accent can be
+   lighter or darker than the default's, and its tint moves with it, so accent text on a tint is lifted towards white to keep its
+   contrast. Only themed pages: html has no data-theme under the default. */
+[data-theme] {
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 90%, white);
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 90%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 90%, white);
+    --primary-cyan-text: color-mix(in srgb, var(--primary-cyan) 90%, white);
+    --accent-purple-text: color-mix(in srgb, var(--accent-purple) 90%, white);
 }
 
-[data-theme] .genre-option.selected {
-    color: color-mix(in srgb, var(--neon-purple) 90%, white);
+/* Red text on the other accent's tint, and an icon on a two-colour tint: both
+   need more lift than a colour on its own tint. */
+[data-theme] .status-invalid {
+    color: color-mix(in srgb, var(--neon-red) 70%, white);
+}
+
+[data-theme] .stat-icon {
+    color: color-mix(in srgb, var(--primary-cyan) 80%, white);
+}
+
+/* The white cross on the red delete button: a lighter red needs a darker disc. */
+[data-theme] .screenshot-delete-btn {
+    background: color-mix(in srgb, var(--neon-red) 75%, black);
 }
 
 /* =============================================================================
@@ -35,7 +49,6 @@
     --secondary-magenta: #008f11;
     --secondary-magenta-dark: #006b0d;
     --secondary-magenta-light: #33b833;
-    --secondary-magenta-glow: rgba(0, 143, 17, 0.5);
 
     /* Accent Colors */
     --accent-purple: #00aa22;
@@ -73,9 +86,6 @@
     --status-online: #00ff41;
     --status-offline: #ff3333;
     --status-connected: var(--primary-cyan);
-
-    /* Shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(0, 143, 17, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #00ff41;
@@ -134,7 +144,6 @@
     --secondary-magenta: #ff6600;
     --secondary-magenta-dark: #cc5200;
     --secondary-magenta-light: #ff8833;
-    --secondary-magenta-glow: rgba(255, 102, 0, 0.5);
 
     /* Accent Colors */
     --accent-purple: #cc7700;
@@ -172,9 +181,6 @@
     --status-online: #ffcc00;
     --status-offline: #ff4422;
     --status-connected: var(--primary-cyan);
-
-    /* Shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 102, 0, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #ddaa00;
@@ -232,7 +238,6 @@
     --secondary-magenta: #20c997;
     --secondary-magenta-dark: #1aaa7f;
     --secondary-magenta-light: #4dd8ad;
-    --secondary-magenta-glow: rgba(32, 201, 151, 0.5);
 
     /* Accent Colors */
     --accent-purple: #5c7cfa;
@@ -270,9 +275,6 @@
     --status-online: #40c057;
     --status-offline: #fa5252;
     --status-connected: var(--primary-cyan);
-
-    /* Shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(32, 201, 151, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #40c057;
@@ -332,7 +334,6 @@
     --secondary-magenta: #7b4db0;
     --secondary-magenta-dark: #5f3a8a;
     --secondary-magenta-light: #9b6dd0;
-    --secondary-magenta-glow: rgba(123, 77, 176, 0.5);
 
     /* Accent Colors */
     --accent-purple: #6a3d9a;
@@ -370,9 +371,6 @@
     --status-online: #d4a843;
     --status-offline: #d07272;
     --status-connected: var(--primary-cyan);
-
-    /* Shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(123, 77, 176, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #c0a040;
@@ -430,7 +428,6 @@
     --secondary-magenta: #ff2d7c;
     --secondary-magenta-dark: #d42060;
     --secondary-magenta-light: #ff5a9a;
-    --secondary-magenta-glow: rgba(255, 45, 124, 0.5);
 
     /* Accent Colors */
     --accent-purple: #b040e0;
@@ -468,9 +465,6 @@
     --status-online: #22cc88;
     --status-offline: #ff2d5e;
     --status-connected: var(--primary-cyan);
-
-    /* Shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 45, 124, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #22cc88;
@@ -531,7 +525,6 @@
     --secondary-magenta: #cccccc;
     --secondary-magenta-dark: #999999;
     --secondary-magenta-light: #e0e0e0;
-    --secondary-magenta-glow: rgba(204, 204, 204, 0.5);
 
     /* Accent Colors */
     --accent-purple: #00cc66;
@@ -571,7 +564,6 @@
     --status-connected: var(--primary-cyan);
 
     /* Shadows — bright vector glow */
-    --shadow-glow-magenta: 0 0 20px rgba(204, 204, 204, 0.3);
 
     /* Neon Colors for Components */
     --neon-green: #00ff00;
@@ -630,7 +622,6 @@
     --secondary-magenta: #ff3b3b;
     --secondary-magenta-dark: #cc2f2f;
     --secondary-magenta-light: #ff8080;
-    --secondary-magenta-glow: rgba(255, 59, 59, 0.5);
 
     /* Accent */
     --accent-purple: #3fa9ff;
@@ -668,9 +659,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 59, 59, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -725,7 +713,6 @@
     --secondary-magenta: #7fae3a;
     --secondary-magenta-dark: #668b2e;
     --secondary-magenta-light: #acca7f;
-    --secondary-magenta-glow: rgba(127, 174, 58, 0.5);
 
     /* Accent */
     --accent-purple: #d0e080;
@@ -763,9 +750,6 @@
     --status-online: #b8e04a;
     --status-offline: #ff6a4a;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(127, 174, 58, 0.3);
 
     /* Neon colours */
     --neon-green: #b8e04a;
@@ -815,7 +799,6 @@
     --secondary-magenta: #ff5e8a;
     --secondary-magenta-dark: #cc4b6e;
     --secondary-magenta-light: #ff96b3;
-    --secondary-magenta-glow: rgba(255, 94, 138, 0.5);
 
     /* Accent */
     --accent-purple: #9a7bff;
@@ -853,9 +836,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 94, 138, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -910,7 +890,6 @@
     --secondary-magenta: #ffd400;
     --secondary-magenta-dark: #ccaa00;
     --secondary-magenta-light: #ffe359;
-    --secondary-magenta-glow: rgba(255, 212, 0, 0.5);
 
     /* Accent */
     --accent-purple: #ff5fd8;
@@ -948,9 +927,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 212, 0, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1006,7 +982,6 @@
     --secondary-magenta: #4a72ff;
     --secondary-magenta-dark: #3b5bcc;
     --secondary-magenta-light: #89a3ff;
-    --secondary-magenta-glow: rgba(74, 114, 255, 0.5);
 
     /* Accent */
     --accent-purple: #ff7fd0;
@@ -1044,9 +1019,6 @@
     --status-online: #3ee08a;
     --status-offline: #ff3030;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(74, 114, 255, 0.3);
 
     /* Neon colours */
     --neon-green: #3ee08a;
@@ -1102,7 +1074,6 @@
     --secondary-magenta: #e0304a;
     --secondary-magenta-dark: #b3263b;
     --secondary-magenta-light: #eb7889;
-    --secondary-magenta-glow: rgba(224, 48, 74, 0.5);
 
     /* Accent */
     --accent-purple: #9a5fd8;
@@ -1140,9 +1111,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(224, 48, 74, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1198,7 +1166,6 @@
     --secondary-magenta: #2fe0c8;
     --secondary-magenta-dark: #26b3a0;
     --secondary-magenta-light: #78ebdb;
-    --secondary-magenta-glow: rgba(47, 224, 200, 0.5);
 
     /* Accent */
     --accent-purple: #ff5040;
@@ -1236,9 +1203,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(47, 224, 200, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1294,7 +1258,6 @@
     --secondary-magenta: #4fcf6f;
     --secondary-magenta-dark: #3fa659;
     --secondary-magenta-light: #8de0a1;
-    --secondary-magenta-glow: rgba(79, 207, 111, 0.5);
 
     /* Accent */
     --accent-purple: #5a9fff;
@@ -1332,9 +1295,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(79, 207, 111, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1390,7 +1350,6 @@
     --secondary-magenta: #ff4a3a;
     --secondary-magenta-dark: #cc3b2e;
     --secondary-magenta-light: #ff897f;
-    --secondary-magenta-glow: rgba(255, 74, 58, 0.5);
 
     /* Accent */
     --accent-purple: #3fcf5a;
@@ -1428,9 +1387,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 74, 58, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1486,7 +1442,6 @@
     --secondary-magenta: #ffd21f;
     --secondary-magenta-dark: #cca819;
     --secondary-magenta-light: #ffe26d;
-    --secondary-magenta-glow: rgba(255, 210, 31, 0.5);
 
     /* Accent */
     --accent-purple: #3fd060;
@@ -1524,9 +1479,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 210, 31, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1582,7 +1534,6 @@
     --secondary-magenta: #ff3040;
     --secondary-magenta-dark: #cc2633;
     --secondary-magenta-light: #ff7883;
-    --secondary-magenta-glow: rgba(255, 48, 64, 0.5);
 
     /* Accent */
     --accent-purple: #c8a040;
@@ -1620,9 +1571,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 48, 64, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1678,7 +1626,6 @@
     --secondary-magenta: #ff3fb0;
     --secondary-magenta-dark: #cc328d;
     --secondary-magenta-light: #ff82cc;
-    --secondary-magenta-glow: rgba(255, 63, 176, 0.5);
 
     /* Accent */
     --accent-purple: #e8ff3f;
@@ -1716,9 +1663,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 63, 176, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1774,7 +1718,6 @@
     --secondary-magenta: #ff4a4a;
     --secondary-magenta-dark: #cc3b3b;
     --secondary-magenta-light: #ff8989;
-    --secondary-magenta-glow: rgba(255, 74, 74, 0.5);
 
     /* Accent */
     --accent-purple: #4a9aff;
@@ -1812,9 +1755,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 74, 74, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1870,7 +1810,6 @@
     --secondary-magenta: #ffcc33;
     --secondary-magenta-dark: #cca329;
     --secondary-magenta-light: #ffde7a;
-    --secondary-magenta-glow: rgba(255, 204, 51, 0.5);
 
     /* Accent */
     --accent-purple: #5fd0ff;
@@ -1908,9 +1847,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 204, 51, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -1966,7 +1902,6 @@
     --secondary-magenta: #5aa8ff;
     --secondary-magenta-dark: #4886cc;
     --secondary-magenta-light: #94c6ff;
-    --secondary-magenta-glow: rgba(90, 168, 255, 0.5);
 
     /* Accent */
     --accent-purple: #c8a0ff;
@@ -2004,9 +1939,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(90, 168, 255, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -2062,7 +1994,6 @@
     --secondary-magenta: #ffb81f;
     --secondary-magenta-dark: #cc9319;
     --secondary-magenta-light: #ffd16d;
-    --secondary-magenta-glow: rgba(255, 184, 31, 0.5);
 
     /* Accent */
     --accent-purple: #4fb0ff;
@@ -2100,9 +2031,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 184, 31, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -2158,7 +2086,6 @@
     --secondary-magenta: #b0b0b0;
     --secondary-magenta-dark: #8d8d8d;
     --secondary-magenta-light: #cccccc;
-    --secondary-magenta-glow: rgba(176, 176, 176, 0.5);
 
     /* Accent */
     --accent-purple: #d08a4a;
@@ -2196,9 +2123,6 @@
     --status-online: #7fd06a;
     --status-offline: #ff5050;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(176, 176, 176, 0.3);
 
     /* Neon colours */
     --neon-green: #7fd06a;
@@ -2254,7 +2178,6 @@
     --secondary-magenta: #ff3fa8;
     --secondary-magenta-dark: #cc3286;
     --secondary-magenta-light: #ff82c6;
-    --secondary-magenta-glow: rgba(255, 63, 168, 0.5);
 
     /* Accent */
     --accent-purple: #2fd8ff;
@@ -2292,9 +2215,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(255, 63, 168, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;
@@ -2350,7 +2270,6 @@
     --secondary-magenta: #5acf84;
     --secondary-magenta-dark: #48a66a;
     --secondary-magenta-light: #94e0af;
-    --secondary-magenta-glow: rgba(90, 207, 132, 0.5);
 
     /* Accent */
     --accent-purple: #7f9fff;
@@ -2388,9 +2307,6 @@
     --status-online: #3ddc84;
     --status-offline: #ff5c5c;
     --status-connected: var(--primary-cyan);
-
-    /* Glow shadows */
-    --shadow-glow-magenta: 0 0 20px rgba(90, 207, 132, 0.3);
 
     /* Neon colours */
     --neon-green: #3ddc84;

@@ -263,9 +263,9 @@
 }
 
 .wishlist-action-btn.danger:hover {
-    background: rgba(239, 68, 68, 0.2);
-    color: var(--neon-red);
-    border-color: rgba(239, 68, 68, 0.4);
+    background: color-mix(in srgb, var(--neon-red) 20%, transparent);
+    color: var(--neon-red-text);
+    border-color: color-mix(in srgb, var(--neon-red) 40%, transparent);
 }
 
 /* Scraped boxart thumbnail */
@@ -357,16 +357,16 @@
 }
 
 .scrape-status.scraped {
-    background: rgba(34, 197, 94, 0.12);
+    background: color-mix(in srgb, var(--neon-green) 12%, transparent);
     color: var(--neon-green);
-    border: 1px solid rgba(34, 197, 94, 0.35);
+    border: 1px solid color-mix(in srgb, var(--neon-green) 35%, transparent);
 }
 
 .scrape-status.failed,
 .scrape-status.no_match {
-    background: rgba(239, 68, 68, 0.12);
+    background: color-mix(in srgb, var(--neon-red) 12%, transparent);
     color: var(--neon-red);
-    border: 1px solid rgba(239, 68, 68, 0.35);
+    border: 1px solid color-mix(in srgb, var(--neon-red) 35%, transparent);
 }
 
 .scrape-status.scraping::before {

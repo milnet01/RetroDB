@@ -72,8 +72,8 @@ const ToastTypes = {
         icon: '⏳',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     RA_SYNC: {
         id: 'ra-sync',
@@ -88,8 +88,8 @@ const ToastTypes = {
         icon: '🏆',
         activeColor: 'var(--neon-orange)',
         queuedColor: 'color-mix(in srgb, var(--neon-orange) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     RA_REFRESH: {
         id: 'ra-refresh',
@@ -104,8 +104,8 @@ const ToastTypes = {
         icon: '🔄',
         activeColor: 'var(--neon-purple)',
         queuedColor: 'color-mix(in srgb, var(--neon-purple) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     PSN_REFRESH: {
         id: 'psn-refresh',
@@ -121,8 +121,8 @@ const ToastTypes = {
         icon: '🏆',
         activeColor: 'var(--accent-psn)',
         queuedColor: 'color-mix(in srgb, var(--accent-psn) 70%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     IMAGE_RESIZE: {
         id: 'image-resize',
@@ -139,8 +139,8 @@ const ToastTypes = {
         icon: '🖼️',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     BOX_BUILD: {
         id: 'box-build',
@@ -155,8 +155,8 @@ const ToastTypes = {
         icon: '📦',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     AI_FILL: {
         id: 'ai-fill',
@@ -173,8 +173,8 @@ const ToastTypes = {
         icon: '🤖',
         activeColor: 'var(--secondary-magenta)',
         queuedColor: 'var(--secondary-magenta-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     HLTB_BULK: {
         id: 'hltb-bulk',
@@ -189,8 +189,8 @@ const ToastTypes = {
         icon: '⏱',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     ALT_TITLES: {
         id: 'alt-titles-backfill',
@@ -205,8 +205,8 @@ const ToastTypes = {
         icon: '🌐',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     }
 };
 
@@ -1356,6 +1356,8 @@ const UnifiedToastController = {
         
         const borderColor = data.paused ? config.pausedColor : config.activeColor;
         toast.style.setProperty('--toast-color', borderColor);
+        // A status looks the same in every theme, progress bar and all.
+        toast.style.setProperty('--toast-fill-end', data.paused ? 'var(--toast-status-fill-end)' : '');
         
         toast.innerHTML = this.getActiveToastHTML(type, config, data);
         
@@ -1432,8 +1434,10 @@ const UnifiedToastController = {
         toast.dataset.lastState = stateSignature;
 
         // Update color
-        const borderColor = failedText ? 'var(--neon-red)' : isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
+        const borderColor = failedText ? 'var(--toast-error)' : isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
         toast.style.setProperty('--toast-color', borderColor);
+        const isStatus = failedText || isComplete || isPaused;
+        toast.style.setProperty('--toast-fill-end', isStatus ? 'var(--toast-status-fill-end)' : '');
 
         // Update icon (theme-aware)
         const icon = toast.querySelector('.toast-icon');

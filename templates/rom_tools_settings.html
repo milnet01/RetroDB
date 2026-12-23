@@ -217,7 +217,7 @@
 
     {% set any_missing = not tool_status.tools.unzip or not tool_status.tools.zip or not tool_status.tools['7z'] or not tool_status.tools.unrar or not tool_status.tools.chdman %}
     {% if any_missing %}
-    <div class="info-banner" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(247, 37, 133, 0.1)); border-color: rgba(255, 193, 7, 0.3);">
+    <div class="info-banner" style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), color-mix(in srgb, var(--secondary-magenta) 10%, transparent)); border-color: rgba(255, 193, 7, 0.3);">
         <span class="info-icon">⚠️</span>
         <div class="info-text">
             <h4>{{ _('Missing Tools (%(platform)s)', platform=tool_status.platform) }}</h4>

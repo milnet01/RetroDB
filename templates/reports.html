@@ -124,9 +124,9 @@
 }
 
 .issue-badge.missing-region {
-    background: rgba(239, 68, 68, 0.2);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--neon-red) 20%, transparent);
+    color: color-mix(in srgb, var(--neon-red) 80%, white);
+    border: 1px solid color-mix(in srgb, var(--neon-red) 30%, transparent);
 }
 
 .issue-badge.missing-year {
@@ -136,15 +136,15 @@
 }
 
 .issue-badge.missing-publisher {
-    background: rgba(168, 85, 247, 0.2);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: color-mix(in srgb, var(--neon-purple) 20%, transparent);
+    color: color-mix(in srgb, var(--neon-purple) 72%, white);
+    border: 1px solid color-mix(in srgb, var(--neon-purple) 30%, transparent);
 }
 
 .issue-badge.invalid-chars {
-    background: rgba(239, 68, 68, 0.2);
-    color: #f87171;
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--neon-red) 20%, transparent);
+    color: color-mix(in srgb, var(--neon-red) 80%, white);
+    border: 1px solid color-mix(in srgb, var(--neon-red) 30%, transparent);
 }
 
 .issue-badge.name-mismatch {
@@ -166,9 +166,9 @@
 }
 
 .issue-badge.moved-article {
-    background: rgba(168, 85, 247, 0.2);
-    color: #c084fc;
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: color-mix(in srgb, var(--neon-purple) 20%, transparent);
+    color: color-mix(in srgb, var(--neon-purple) 72%, white);
+    border: 1px solid color-mix(in srgb, var(--neon-purple) 30%, transparent);
 }
 
 /* Filename cells */
@@ -239,7 +239,7 @@
 }
 
 .action-btn.rename:hover {
-    background: rgba(34, 197, 94, 0.1);
+    background: color-mix(in srgb, var(--neon-green) 10%, transparent);
 }
 
 /* Loading state */
@@ -505,11 +505,11 @@
             <!-- Progress View -->
             <div id="batchProgressView" style="display: none;">
                 <div class="batch-stats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                    <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: var(--radius-md);">
+                    <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: color-mix(in srgb, var(--neon-green) 10%, transparent); border: 1px solid color-mix(in srgb, var(--neon-green) 30%, transparent); border-radius: var(--radius-md);">
                         <div style="font-size: 1.5rem; font-weight: 700; color: var(--neon-green);" id="batchSuccessCount">0</div>
                         <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ _('Success') }}</div>
                     </div>
-                    <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: var(--radius-md);">
+                    <div class="batch-stat" style="text-align: center; padding: 0.75rem; background: color-mix(in srgb, var(--neon-red) 10%, transparent); border: 1px solid color-mix(in srgb, var(--neon-red) 30%, transparent); border-radius: var(--radius-md);">
                         <div style="font-size: 1.5rem; font-weight: 700; color: var(--neon-red);" id="batchFailedCount">0</div>
                         <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ _('Failed') }}</div>
                     </div>

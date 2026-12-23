@@ -295,17 +295,17 @@
 }
 
 .user-indicator-role.admin {
-    background: rgba(168, 85, 247, 0.2);
-    color: var(--neon-purple);
+    background: color-mix(in srgb, var(--neon-purple) 20%, transparent);
+    color: var(--neon-purple-text);
 }
 
 .user-indicator-role.editor {
-    background: rgba(34, 197, 94, 0.2);
+    background: color-mix(in srgb, var(--neon-green) 20%, transparent);
     color: var(--neon-green);
 }
 
 .user-indicator-role.viewer {
-    background: rgba(245, 158, 11, 0.2);
+    background: color-mix(in srgb, var(--neon-orange) 20%, transparent);
     color: var(--neon-orange);
 }
 
@@ -349,16 +349,16 @@
 .user-indicator-rank.rank-tier-1 { background: rgba(154, 160, 166, 0.18); color: var(--text-secondary); border-color: rgba(154, 160, 166, 0.4); }
 .user-indicator-rank.rank-tier-2 { background: color-mix(in srgb, var(--primary-cyan) 12%, transparent); color: var(--primary-cyan); border-color: color-mix(in srgb, var(--primary-cyan) 30%, transparent); }
 .user-indicator-rank.rank-tier-3 { background: color-mix(in srgb, var(--primary-cyan) 18%, transparent); color: var(--primary-cyan); border-color: color-mix(in srgb, var(--primary-cyan) 45%, transparent); }
-.user-indicator-rank.rank-tier-4 { background: rgba(34, 197, 94, 0.15); color: var(--neon-green); border-color: rgba(34, 197, 94, 0.4); }
-.user-indicator-rank.rank-tier-5 { background: rgba(245, 158, 11, 0.15); color: var(--neon-orange); border-color: rgba(245, 158, 11, 0.45); }
-.user-indicator-rank.rank-tier-6 { background: rgba(168, 85, 247, 0.15); color: var(--neon-purple); border-color: rgba(168, 85, 247, 0.4); }
-.user-indicator-rank.rank-tier-7 { background: rgba(168, 85, 247, 0.22); color: var(--neon-purple); border-color: rgba(168, 85, 247, 0.55); }
-.user-indicator-rank.rank-tier-8 { background: rgba(247, 37, 133, 0.18); color: var(--secondary-magenta); border-color: rgba(247, 37, 133, 0.5); }
+.user-indicator-rank.rank-tier-4 { background: color-mix(in srgb, var(--neon-green) 15%, transparent); color: var(--neon-green); border-color: color-mix(in srgb, var(--neon-green) 40%, transparent); }
+.user-indicator-rank.rank-tier-5 { background: color-mix(in srgb, var(--neon-orange) 15%, transparent); color: var(--neon-orange); border-color: color-mix(in srgb, var(--neon-orange) 45%, transparent); }
+.user-indicator-rank.rank-tier-6 { background: color-mix(in srgb, var(--neon-purple) 15%, transparent); color: var(--neon-purple-text); border-color: color-mix(in srgb, var(--neon-purple) 40%, transparent); }
+.user-indicator-rank.rank-tier-7 { background: color-mix(in srgb, var(--neon-purple) 22%, transparent); color: var(--neon-purple-text); border-color: color-mix(in srgb, var(--neon-purple) 55%, transparent); }
+.user-indicator-rank.rank-tier-8 { background: color-mix(in srgb, var(--secondary-magenta) 18%, transparent); color: var(--secondary-magenta-text); border-color: color-mix(in srgb, var(--secondary-magenta) 50%, transparent); }
 .user-indicator-rank.rank-tier-9 {
-    background: linear-gradient(135deg, rgba(247, 37, 133, 0.3), rgba(168, 85, 247, 0.3));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--secondary-magenta) 30%, transparent), color-mix(in srgb, var(--neon-purple) 30%, transparent));
     color: var(--text-primary);
     border-color: var(--secondary-magenta);
-    box-shadow: 0 0 8px rgba(247, 37, 133, 0.35);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--secondary-magenta) 35%, transparent);
 }
 
 /* PASS-59-361: sign-out is a POST, so the button sits in a form. */

@@ -1093,7 +1093,7 @@ async function cleanMissingRoms() {
 
                     if (resultDiv) {
                         if (data.removed > 0) {
-                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: rgba(239, 68, 68, 0.1);">`;
+                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
                             html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
@@ -1151,7 +1151,7 @@ async function clearClzImports() {
 
                     if (resultDiv) {
                         if (data.removed > 0) {
-                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: rgba(239, 68, 68, 0.1);">`;
+                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
                             html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
@@ -1532,10 +1532,10 @@ const KeyboardShortcuts = {
                 left: 50%;
                 transform: translateX(-50%);
                 background: var(--card-bg, #141a23);
-                border: 1px solid var(--primary-cyan, #4cc9f0);
+                border: 1px solid var(--primary-cyan);
                 border-radius: 8px;
                 padding: 8px 16px;
-                color: var(--primary-cyan, #4cc9f0);
+                color: var(--primary-cyan);
                 font-family: var(--font-mono, monospace);
                 font-size: 14px;
                 z-index: 10001;
@@ -1689,7 +1689,7 @@ function showShortcutsModal() {
                 border-radius: 4px;
                 font-family: var(--font-mono, monospace);
                 font-size: 0.85rem;
-                color: var(--primary-cyan, #4cc9f0);
+                color: var(--primary-cyan);
                 text-align: center;
             }
             .shortcut-row span { color: var(--text-secondary, #9aa0a6); margin-left: 8px; }

@@ -1093,7 +1093,7 @@ const AllGamesController = (function() {
         {key: 'ra_only', btn: '.ra-filter-btn', remove: 'data-on-click="AllGamesController.toggleRAFilter"', icon: '&#127942;',
          cls: 'filter-tag ra-tag', label: () => t('Has Achievements')},
         {key: 'show_bonus', btn: '.bonus-filter-btn', remove: 'data-on-click="AllGamesController.toggleBonusDiscFilter"', icon: '&#127873;',
-         cls: 'filter-tag', style: 'background:rgba(168,85,247,0.15);border-color:#a855f7;color:#a855f7;',
+         cls: 'filter-tag', style: 'background:color-mix(in srgb, var(--neon-purple) 15%, transparent);border-color:var(--neon-purple);color:var(--neon-purple);',
          label: () => t('Showing Bonus Discs')},
         {key: 'unscraped', btn: '.unscraped-filter-btn', remove: 'data-on-click="AllGamesController.toggleUnscrapedFilter"', icon: '&#128237;',
          cls: 'filter-tag', label: () => t('Unscraped')}

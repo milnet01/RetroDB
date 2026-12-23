@@ -150,7 +150,7 @@ select option {
     background: var(--neon-red);
     border-radius: 28px;
     transition: all 0.3s ease;
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(239, 68, 68, 0.3);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px color-mix(in srgb, var(--neon-red) 30%, transparent);
 }
 
 .toggle-slider:before {
@@ -168,7 +168,7 @@ select option {
 
 .toggle-switch input:checked + .toggle-slider {
     background: var(--neon-green);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 15px rgba(34, 197, 94, 0.5);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 15px color-mix(in srgb, var(--neon-green) 50%, transparent);
 }
 
 .toggle-switch input:checked + .toggle-slider:before {

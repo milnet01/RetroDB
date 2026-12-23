@@ -376,15 +376,15 @@
 }
 
 .system-feature-badge.ra-badge {
-    background: rgba(168, 85, 247, 0.15);
-    color: var(--neon-purple);
-    border: 1px solid rgba(168, 85, 247, 0.3);
+    background: color-mix(in srgb, var(--neon-purple) 15%, transparent);
+    color: var(--neon-purple-text);
+    border: 1px solid color-mix(in srgb, var(--neon-purple) 30%, transparent);
 }
 
 .system-feature-badge.trophy-badge {
-    background: rgba(245, 158, 11, 0.15);
+    background: color-mix(in srgb, var(--neon-orange) 15%, transparent);
     color: var(--neon-orange);
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    border: 1px solid color-mix(in srgb, var(--neon-orange) 30%, transparent);
 }
 
 /* Filter Results Bar */
@@ -406,9 +406,9 @@
 }
 
 .filter-clear-btn {
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: var(--neon-red);
+    background: color-mix(in srgb, var(--neon-red) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--neon-red) 30%, transparent);
+    color: var(--neon-red-text);
     padding: 4px 12px;
     border-radius: var(--radius-full);
     font-size: 0.75rem;
@@ -419,7 +419,7 @@
 }
 
 .filter-clear-btn:hover {
-    background: rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--neon-red) 30%, transparent);
 }
 
 /* Specs Modal */
@@ -454,7 +454,7 @@
     align-items: center;
     padding: var(--spacing-lg);
     border-bottom: 1px solid var(--card-border);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 10%, transparent), rgba(247, 37, 133, 0.1));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--primary-cyan) 10%, transparent), color-mix(in srgb, var(--secondary-magenta) 10%, transparent));
 }
 
 .specs-modal-header h2 {

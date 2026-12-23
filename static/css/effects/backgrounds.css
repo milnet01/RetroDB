@@ -19,7 +19,7 @@ body::before {
         to top right,
         color-mix(in srgb, var(--primary-cyan) 8%, transparent) 0%,          /* Subtle cyan at bottom-left */
         rgba(114, 9, 183, 0.06) 25%,           /* Hint of purple */
-        rgba(247, 37, 133, 0.04) 50%,          /* Hint of magenta */
+        color-mix(in srgb, var(--secondary-magenta) 4%, transparent) 50%,          /* Hint of magenta */
         color-mix(in srgb, var(--card-bg) 2%, transparent) 75%,            /* Fading to dark */
         transparent 100%                       /* Dark at top-right */
     );

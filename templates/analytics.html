@@ -1537,6 +1537,8 @@ const withAlpha = (hex, a) => {
 const theme = {
     accent: themeColor('--primary-cyan'),
     magenta: themeColor('--secondary-magenta'),
+    green: themeColor('--neon-green'),
+    orange: themeColor('--neon-orange'),
     text: themeColor('--text-primary'),
     textSoft: themeColor('--text-secondary'),
     muted: themeColor('--text-muted'),
@@ -1555,7 +1557,8 @@ if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').m
     Chart.defaults.animation = false;
 }
 
-// Color palette: the theme's two colours first, then fixed data colours
+// Color palette: the theme's two colours first, then fixed data colours. A
+// chart with several series keeps fixed ones, so no theme makes two alike.
 const chartColors = {
     cyan: withAlpha(theme.accent, 0.8),
     magenta: withAlpha(theme.magenta, 0.8),
@@ -2190,8 +2193,8 @@ whenChartVisible(lengthCtx, () => {
             datasets: [{
                 label: {{ _('Games')|tojson }},
                 data: {{ length_data|tojson }},
-                backgroundColor: chartColors.orange,
-                borderColor: '#f59e0b',
+                backgroundColor: withAlpha(theme.orange, 0.8),
+                borderColor: theme.orange,
                 borderWidth: 1,
                 borderRadius: 4
             }]
@@ -2301,12 +2304,12 @@ whenChartVisible(growthCtx, () => {
             datasets: [{
                 label: {{ _('Total Games')|tojson }},
                 data: {{ growth_data|tojson }},
-                borderColor: '#22c55e',
-                backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                borderColor: theme.green,
+                backgroundColor: withAlpha(theme.green, 0.15),
                 borderWidth: 2,
                 fill: true,
                 tension: 0.3,
-                pointBackgroundColor: '#22c55e',
+                pointBackgroundColor: theme.green,
                 pointBorderColor: theme.page,
                 pointBorderWidth: 2,
                 pointRadius: 3,
