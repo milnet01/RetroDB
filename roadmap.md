@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=819 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=821 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11967,6 +11967,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Media cleanup should keep a picture that is used through a link, and say when a folder cannot be read.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-820] **On a phone, Scrape Selected (0) and a job notice's count break into pieces (bug, LOW).**
+  A flex row treats each bracket and number as its own item:
+  templates/_macros/library_controls.html and `.toast-progress-text` in
+  static/js/toast-controller.js. Wrap each count in one span.
+  **Layman:** The numbers on the select buttons and job notices stay together, as in (30%).
+  Kind: fix.
+  Source: Batch 72 click test 2026-12-23.
+
+- 📋 [PASS-59-821] **A very tall pop-up can run off the screen, and a merge into a bonus disc can lose its version group (investigate, LOW).**
+  Both from Batch 72 lanes, not reproduced in the app. Pop-ups: with stand-in
+  pages, a very tall custom, bulk scrape or scrape dialog runs past the
+  screen and scrolls only while a job notice shows. Merge: a kept bonus
+  disc that becomes a main game does not take over the removed game's
+  version group (services/duplicate_entries.py).
+  **Layman:** Two small oddities to check: very tall pop-ups, and one rare kind of merge.
+  Kind: ux.
+  Source: Batch 72 lanes 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
