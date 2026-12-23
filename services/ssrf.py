@@ -19,10 +19,14 @@
 
 import ipaddress
 import logging
+import re
 import socket
 import threading
+import unicodedata
 from contextlib import contextmanager
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urlunparse
+
+import idna  # requests' own dependency, so the two convert names alike
 
 logger = logging.getLogger(__name__)
 
@@ -40,17 +44,59 @@ def _ip_is_public(ip_obj):
     return ip_obj.is_global and not ip_obj.is_multicast
 
 
+_HOST_NAME = re.compile(r'[a-z0-9._-]+')
+
+
+def _ascii_host(host):
+    """The form of `host` that requests looks up: lower case, and IDNA 2008
+    (the `idna` package, as requests uses) for a Unicode name. The standard
+    library's codec is IDNA 2003 and turns a sharp s into "ss", another host.
+    Raises ValueError for what is neither a host name nor an IPv6 address."""
+    if host.isascii():
+        name = host.lower()
+    else:
+        name = idna.encode(host, uts46=True).decode('ascii')
+    if ':' in name:
+        ipaddress.ip_address(name.split('%')[0])
+    elif not _HOST_NAME.fullmatch(name):
+        raise ValueError(f'not a host name: {name!r}')
+    return name
+
+
+def _checked_url(url):
+    """`(url, host, parsed)` with a Unicode host already in its ASCII form, so
+    the name validated is the name pinned and requested. Raises ValueError for
+    a URL that urllib3 could read another way than urlparse does."""
+    if '\\' in url or any(c.isspace() or unicodedata.category(c) == 'Cc' for c in url):
+        raise ValueError('backslash, space or control character in URL')
+    parsed = urlparse(url)
+    if '@' in parsed.netloc:
+        raise ValueError('URL holds a user name or password')
+    port = parsed.port  # raises for a port that is not a number in range
+    if not parsed.hostname:
+        return url, None, parsed
+    host = _ascii_host(parsed.hostname)
+    if not parsed.netloc.isascii():
+        netloc = f'[{host}]' if ':' in host else host
+        if port is not None:
+            netloc += f':{port}'
+        url = urlunparse(parsed._replace(netloc=netloc))
+    return url, host, parsed
+
+
 def validate_outbound_url(url, *, require_https=False):
     """Validate that `url` is safe to dereference from the server.
 
     Checks:
+        - no backslash, space, control character, user name or password
         - scheme is http or https (or https only if require_https=True)
-        - host is present
+        - host is present, a Unicode name converted as requests converts it
         - every resolved A/AAAA record points at a public IP
 
     Returns:
         (ok: bool, reason_or_url: str, resolved_ips: list[str])
-        On success: (True, parsed_url_string, resolved_ips)
+        On success: (True, url_to_request, resolved_ips); request that URL,
+            whose Unicode host is now in ASCII
         On failure: (False, error_reason, [])
 
     NOTE: this does a getaddrinfo lookup. Callers concerned about DNS
@@ -60,18 +106,20 @@ def validate_outbound_url(url, *, require_https=False):
     if not isinstance(url, str) or not url:
         return False, 'missing url', []
 
-    parsed = urlparse(url)
+    try:
+        url, host, parsed = _checked_url(url)
+    except ValueError as e:
+        return False, f'malformed URL: {e}', []
     if parsed.scheme not in _ALLOWED_SCHEMES:
         return False, f'disallowed scheme: {parsed.scheme}', []
     if require_https and parsed.scheme != 'https':
         return False, 'https is required', []
-    host = parsed.hostname
     if not host:
         return False, 'missing hostname', []
 
     try:
         infos = socket.getaddrinfo(host, None)
-    except socket.gaierror as e:
+    except (socket.gaierror, UnicodeError) as e:
         return False, f'DNS failure: {e}', []
 
     resolved = []
@@ -106,15 +154,15 @@ _orig_getaddrinfo = None
 
 def _host_key(host):
     """`Example.COM.` and `example.com` name one host (PASS-49-7), and so do
-    a Unicode name and its xn-- form, which is what the connection looks up."""
+    a Unicode name and the xn-- form the connection looks up."""
     if isinstance(host, bytes):
         host = host.decode('ascii', 'replace')
     if not host:
         return host
     host = str(host).rstrip('.').lower()
     try:
-        return host.encode('idna').decode('ascii')
-    except UnicodeError:
+        return _ascii_host(host)
+    except ValueError:
         return host
 
 
@@ -218,6 +266,7 @@ def pinned_get(session, url, *, max_redirects=3, timeout=5):
             raise BlockedURL(reason)
         if not ips:
             raise BlockedURL('no address to pin')
+        current = reason  # the URL as checked
         with pin_host_ip(urlparse(current).hostname, ips[0]), \
                 session.get(current, timeout=timeout, stream=True, allow_redirects=False) as r:
             if r.status_code not in _REDIRECT_CODES:
@@ -252,6 +301,7 @@ def validate_redirect_chain(session, start_url, *, max_redirects=3, timeout=5,
             return None, result
         if not ips:
             return None, 'no address to pin'
+        current = result  # the URL as checked
         try:
             # PASS-49-3 — connect to the address just checked; a second
             # lookup could be answered with a private one (DNS rebinding).
