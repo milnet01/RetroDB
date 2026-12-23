@@ -46,6 +46,7 @@ from services.release_dates import (
     source_date,
 )
 from scraper.base_scraper import (
+    within_screenscraper_limit,
     downloaded_media_ok, per_game_screenshots_fit, screenshot_impossible_for_game,
 )
 from scraper.image_dedup import (
@@ -90,6 +91,7 @@ def fill_labels(metadata, result, field, text, source):
             result['filled_fields'].append(f'{target} ({source})')
 
 
+@within_screenscraper_limit
 def _fetch_atomic(url, dest_path, *, timeout, accept=None):
     """Fetch `url` into `dest_path` whole or not at all; True when it is there.
 

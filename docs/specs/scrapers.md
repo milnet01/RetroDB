@@ -302,7 +302,7 @@ Hand-off points:
 
 | Service | Gap between calls | Stops when | For |
 |---|---|---|---|
-| ScreenScraper | The reply's `maxrequestspermin`; doubled on a 429. One call at a time. Its media downloads run at most `min(3, maxthreads)` at once, and so does the screenshot pool (`account_max_threads`: 1 until a reply gives `maxthreads`) | A 430 or 431, a reply in words naming a quota, or a reply at its daily limit | One hour: the service does not say when its day ends |
+| ScreenScraper | The reply's `maxrequestspermin`; doubled on a 429. One call at a time. API calls and downloads from screenscraper.fr addresses together hold at most `maxthreads` thread slots, across all scrapes (`scrape_screenscraper.thread_slot`, PASS-59-696). Its media downloads run at most `min(3, maxthreads)` at once, and so does the screenshot pool (`account_max_threads`: 1 until a reply gives `maxthreads`) | A 430 or 431, a reply in words naming a quota, or a reply at its daily limit | One hour: the service does not say when its day ends |
 | TheGamesDB | None; the limit is monthly | A reply shows a key spent, or a 403 or 429: that key is passed over. All keys passed over stops the service | The reply's refresh timer, or one day |
 | RAWG | 0.3 s | A 401, 403 or 429 naming a limit, or `X-RateLimit-Remaining` at zero | One day |
 | IGDB | 0.26 s: its limit is 4 a second | Never; a 429 raises, as other errors do | - |

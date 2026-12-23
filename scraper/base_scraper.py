@@ -6,6 +6,7 @@
 # scraper module can use without requiring class inheritance.
 # =============================================================================
 
+import functools
 import requests
 import logging
 import random
@@ -14,6 +15,7 @@ import os
 import re
 import sqlite3
 import sys
+from urllib.parse import urlsplit
 
 # Ensure project root is on path for config import
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -254,6 +256,22 @@ def downloaded_media_ok(tmp_path, dest_path):
         return False
 
 
+def within_screenscraper_limit(fetch):
+    """Run `fetch(url, ...)` holding one of the ScreenScraper account's threads
+    when the address is ScreenScraper's (PASS-59-696)."""
+    @functools.wraps(fetch)
+    def limited(url, *args, **kwargs):
+        host = urlsplit(url or '').hostname or ''
+        if host != 'screenscraper.fr' and not host.endswith('.screenscraper.fr'):
+            return fetch(url, *args, **kwargs)
+        # Imported here: scrape_screenscraper imports this module.
+        from scraper.scrape_screenscraper import thread_slot
+        with thread_slot():
+            return fetch(url, *args, **kwargs)
+    return limited
+
+
+@within_screenscraper_limit
 def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=False):
     """
     Download an image from a URL to a local path. Skips download if the

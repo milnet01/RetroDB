@@ -57,3 +57,57 @@ def test_a_pinned_download_never_reuses_an_unpinned_connection(
         assert metadata_merger._fetch_atomic(f'{base}/media', dest, timeout=5)
 
     assert not set(ports['/media']) & set(ports['/api'])
+
+
+# --- PASS-59-696: downloads and API calls share the account's thread limit ----
+
+def test_screenscraper_downloads_and_calls_share_the_thread_limit(tmp_path, monkeypatch):
+    import time
+
+    from scraper import base_scraper, metadata_merger, scrape_screenscraper as ss
+    from services import ssrf
+
+    active, peak, seen, lock = [0], [0], [], threading.Lock()
+
+    def request():
+        with lock:
+            active[0] += 1
+            peak[0] = max(peak[0], active[0])
+        time.sleep(0.05)
+        with lock:
+            active[0] -= 1
+            seen.append(1)
+
+    class Reply:
+        status_code = 404
+        headers = {}
+
+        def __enter__(self):
+            request()
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+    def api_reply(url, params, timeout, retries):
+        request()
+
+    monkeypatch.setattr(ss, 'account_max_threads', 1)
+    monkeypatch.setattr(ss, '_ss_request', api_reply)
+    monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda url, **k: (True, url, ['93.184.216.34']))
+    monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda s, url, **k: (url, '93.184.216.34', None))
+    monkeypatch.setattr(base_scraper._download_session, 'get', lambda *a, **k: Reply())
+
+    url = 'https://neoclone.screenscraper.fr/api2/mediaJeu.php'
+    jobs = [
+        lambda: base_scraper.download_image(url, str(tmp_path / 'a.png')),
+        lambda: metadata_merger._fetch_atomic(url, str(tmp_path / 'b.pdf'), timeout=5),
+        lambda: ss._ss_request_with_retry(url, []),
+    ]
+    threads = [threading.Thread(target=job) for job in jobs]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(5)
+
+    assert (len(seen), peak[0]) == (3, 1)
