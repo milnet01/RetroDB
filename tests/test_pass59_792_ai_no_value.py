@@ -39,3 +39,25 @@ def test_a_malformed_answer_still_fails(db, monkeypatch, reply, field):  # noqa:
 
 def test_nothing_left_to_ask_is_unchanged(db, monkeypatch):  # noqa: F811
     assert _fill(monkeypatch, db, 'unused', {'franchise'}, franchise='Halo') == []
+
+
+def test_only_the_games_own_console_is_unchanged(db, monkeypatch):  # noqa: F811
+    """PASS-59-814"""
+    system = db.conn.execute("SELECT name FROM systems WHERE id = ?",
+                             (db.sids[0],)).fetchone()[0]
+    db.conn.execute("UPDATE systems SET name = 'PlayStation' WHERE id = ?", (db.sids[0],))
+    db.conn.commit()
+    try:
+        assert _fill(monkeypatch, db, '{"other_platforms": "PlayStation"}',
+                     {'other_platforms'}) == []
+    finally:
+        db.conn.execute("UPDATE systems SET name = ? WHERE id = ?", (system, db.sids[0]))
+        db.conn.commit()
+
+
+def test_only_a_rejected_official_title_is_unchanged(db, monkeypatch):  # noqa: F811
+    """PASS-59-814"""
+    from scraper import scrape_ai
+    monkeypatch.setattr(scrape_ai, '_official_title_rejected',
+                        lambda _gid, title: title == 'Quantum Split')
+    assert _fill(monkeypatch, db, '{"official_title": "Quantum Split"}', {'title'}) == []

@@ -944,16 +944,18 @@ class NoValues(dict):
     to ask, or the AI said it has no value for what was asked."""
 
 
-def _says_no_value(raw_text, asked):
+def _says_no_value(raw_text, asked, ignored=()):
     """True when the reply is JSON naming at least one of the `asked` keys and
-    every asked key it names is explicitly empty. Unreadable text, or a value
-    that was refused, is not this."""
+    every asked key it names is explicitly empty, or is in `ignored`: an
+    answer rightly set aside (PASS-59-814). Unreadable text, or a value that
+    was refused, is not this."""
     data = json_object(raw_text) or {}
-    values = [data[key] for key in asked if key in data]
-    return bool(values) and all(
-        value in (None, 0, [], {}) or (
-            isinstance(value, str) and value.strip().lower() in _PLACEHOLDER_ANSWERS | {''})
-        for value in values)
+    keys = [key for key in asked if key in data]
+    return bool(keys) and all(
+        key in ignored or data[key] in (None, 0, [], {}) or (
+            isinstance(data[key], str)
+            and data[key].strip().lower() in _PLACEHOLDER_ANSWERS | {''})
+        for key in keys)
 
 
 def known_platforms(names):
@@ -1277,6 +1279,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     answered = False
     said_none = []  # one verdict per reply read
     down = False
+    reply_text = None
     if missing_fields or official_for:
         prompt = _build_prompt(title, system_name, missing_fields,
                                existing_values=validate_existing,
@@ -1293,21 +1296,27 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         if raw_text:
             answered = True
             result = _parse_ai_response(raw_text)
-            asked = missing_fields + (['official_title'] if official_for else [])
-            said_none.append(_says_no_value(raw_text, asked))
+            reply_text = raw_text
         else:
             logger.warning(f"AI scraper: empty response from {provider}")
 
+    ignored = set()  # answers that are right to leave out
     if result.get('other_platforms'):
         result['other_platforms'] = _drop_own_platform(result['other_platforms'], system_name)
         if not result['other_platforms']:
             result.pop('other_platforms')
+            ignored.add('other_platforms')
 
     # Keep an official title only when it was asked for and not rejected.
     official = result.get('official_title')
     if official and (not official_for or _official_title_rejected(game_id, official)):
         result.pop('official_title')
         result.pop('old_title_region', None)
+        ignored.add('official_title')
+
+    if reply_text:
+        asked = missing_fields + (['official_title'] if official_for else [])
+        said_none.append(_says_no_value(reply_text, asked, ignored))
 
     if ask_sales:
         _outage.down = False
