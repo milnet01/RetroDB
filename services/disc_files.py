@@ -62,6 +62,11 @@ def sheet_tracks(sheet):
     return [t for t in tracks if _inside(t, folder)]
 
 
+def named_tracks(sheet):
+    """The track file names a .cue or .gdi holds, as written."""
+    return track_names(_read(sheet) or '', os.path.splitext(sheet)[1].lower())
+
+
 def complete_tracks(sheet):
     """A sheet's track files when it names at least one and every named one is
     a file inside its folder; else []. Only then does it hold a whole disc."""
@@ -114,6 +119,11 @@ def _playlist_entries(m3u):
         entry = line.strip()
         if entry and not entry.startswith('#'):
             yield line, os.path.join(folder, entry)
+
+
+def playlist_discs(m3u):
+    """The disc paths a .m3u lists, in order, whether or not they exist."""
+    return [path for _line, path in _playlist_entries(m3u)]
 
 
 def _listed_in(folder):

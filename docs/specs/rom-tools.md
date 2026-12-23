@@ -67,7 +67,7 @@ The 2026-09-01 review found defects in ROM Tools that could only be phrased as
 | Remove files from archive | (archive scanner) | Deletes named members from a `.zip` (`zip -d`) or `.7z` (`7z d`). `.rar` is refused. |
 | Clean archive | (archive scanner) | Deletes every member whose basename matches the saved unwanted patterns. |
 | Create M3U / batch | (archive scanner) | Extracts a multi-file archive into a sibling folder, writes `noload.txt` and a sibling `.m3u`, and optionally moves the archive to the staging folder. The page calls `create-m3u` once per archive; nothing in the UI calls `batch-create-m3u`. |
-| CHD converter | `/tools/chd-converter` | Runs `chdman createcd` on `.iso`, `.cue`, `.gdi` and `.mds` files; optionally deletes the source. |
+| CHD converter | `/tools/chd-converter` | Runs `chdman` on `.iso`, `.cue` and `.gdi` files (`createdvd` for a PS2 or PSP `.iso`, else `createcd`); a `.mds` is listed but never converted. Optionally deletes the source. |
 | CHD verify | `/tools/chd-verify` | Runs `chdman verify`. Changes nothing. |
 | Duplicate finder | `/tools/duplicate-finder` | Groups ROM files by hash, name or both; the delete call removes the files the user picked. |
 | Screenshot dedup | `/tools/screenshot-dedup` | Groups a game's screenshots by MD5 or perceptual hash; the delete call removes files and rewrites `games.screenshots`. |
@@ -83,7 +83,7 @@ The Multi-Disc Organizer page is served from `routes/tools.py`, but its API is
 |---|---|---|
 | Remove files / clean archive | No. Members are gone. | Admin only. `safe_path` on the archive path. Clean refuses when the patterns match every member, and a pattern made only of `*`, `?` and `.` is refused at save. Success is reported only when a re-listing shows members actually left (`ArchiveScanner.remove_files_from_archive`). Member names follow `--` (zip) or `-i!` (7z), so a name starting with `-` is not read as a switch. |
 | Create M3U | Partly. The archive is moved, not deleted. | Admin only. `move_to_staging` defaults to true and the page does not send it, so every M3U built from the page moves its archive. `safe_path` on every path. Refuses when the `.m3u` or the game folder already exists (PASS-59-63, see §13). The archive moves only when the caller asks (`move_to_staging`, or `delete_archives` on the batch call). The staging folder is server-side: `ArchiveScanner._staging_folder()`, which is `<temp_path>/m3u_staging`, else `data/m3u_staging` under RetroDB's own folder. The old default `temp_path`, `<system temp>/retrodb_romtools`, counts as empty. A name clash in staging gets a `_N` suffix. |
-| CHD convert | Source deletion has no undo. | Admin only. `safe_path` per file, inside the worker. `convert_one_to_chd` writes `<name>.chd.part`, verifies it when verify is on, and only then renames it to `.chd`. The source is deleted only after the `.chd` is in place, and only when `chd_delete_originals` (or the request's `delete_originals`) is true. A failed run removes the `.part` file. With verify off, the source is kept, and the result says so. A `.cue` or `.gdi` goes with its tracks, except a track another sheet in the folder names, and never a `.cue`, `.gdi`, `.m3u` or `.chd` a malformed sheet names. A `.chd` source is refused. A PS2 or PSP `.iso` is made with `createdvd` (PSP with 2048-byte hunks, `chd_command`), everything else with `createcd`. The source's game becomes the `.chd`'s, merged into the game the `.chd` already was. An existing `.chd` is replaced only when Skip existing is off (the request's `skip_existing`, else `chd_skip_existing`). |
+| CHD convert | Source deletion has no undo. | Admin only. `safe_path` per file, inside the worker. `convert_one_to_chd` writes `<name>.chd.<random>.part`, verifies it when verify is on, and only then renames it to `.chd`. The source is deleted only after the `.chd` is in place, and only when `chd_delete_originals` (or the request's `delete_originals`) is true. A failed run removes the `.part` file. With verify off, the source is kept, and the result says so. A `.cue` or `.gdi` goes with its tracks, except a track another sheet in the folder names, and never a `.cue`, `.gdi`, `.m3u` or `.chd` a malformed sheet names. A `.chd` source is refused. A PS2 or PSP `.iso` is made with `createdvd` (PSP with 2048-byte hunks, `chd_command`), everything else with `createcd`. The source's game becomes the `.chd`'s, merged into the game the `.chd` already was. An existing `.chd` is replaced only when Skip existing is off (the request's `skip_existing`, else `chd_skip_existing`). |
 | Duplicate delete | No. `os.remove`. | Admin only. `safe_path` per file. Nothing is staged. The request names its scan (`task_id`); the server refuses the whole request when it would delete every file of a group, refuses it when the scan is gone, and skips any file that scan did not group. The deleted file's game becomes the kept copy's, merged into it when the kept copy is a game too, before the file goes; a file whose game cannot follow (the kept copy is a game on another system) stays. A kept `.cue` or `.gdi` counts as a copy only when it names at least one track and every named track is a file in its folder that this delete does not remove. |
 | Screenshot delete | No. `os.remove`. | Admin only. A filename containing a path separator or `..` is refused. Files live under `static/images/screenshots/`, not the ROM root. A kept shot that is a link to the deleted one does not count as a copy. A file another game lists, or a link in use points at, leaves this game's list and stays on disk. |
 | Save settings | Yes, by saving again. | Admin only (checked inside the handler). Every key goes through `validate_rom_tools_value`; an unknown key is refused. |
@@ -207,7 +207,7 @@ which are on `PATH`. CHD convert and verify refuse to start when
   tests/test_pass40_1_8_security.py::TestPass40_1ChdmanPathValidator
   "tests/test_pass40_1_8_security.py::TestPass40_1RouteIntegration::test_post_rejects_attacker_chdman_path"`
   → `14 passed`. *Breaks when:* `/usr/bin/python3` or `/tmp/chdman` is accepted.
-- **INV-5** — A `.chd` appears at its final name only after `chdman createcd`
+- **INV-5** — A `.chd` appears at its final name only after `chdman`'s create
   succeeded and, when verify is on, `chdman verify` passed on the `.part`
   file. The source is deleted only after that. *Test:* `python3 -m pytest -q
   tests/test_pass40_9_16_security.py::TestPass40_11ChdAtomicConversion` →
@@ -291,8 +291,9 @@ which are on `PATH`. CHD convert and verify refuse to start when
   folder cleared at boot loses any archive staged there. The default is
   `data/m3u_staging`, which is not cleared.
 - **Restart mid-task.** Both registries are in memory. The task and its log
-  are lost; a CHD conversion leaves at most a `.chd.part` file, which the next
-  run of the same file removes.
+  are lost; a CHD conversion leaves at most a `.chd.<random>.part` file. A
+  later conversion of the same disc removes it once it is a day old, so never
+  one a running conversion is writing (PASS-59-379).
 - **`chdman` missing.** Convert and verify return 400 before creating a task.
 - **Archive tool missing.** The `subprocess.run` call raises; the scanner
   logs a warning and reports no issues for that archive

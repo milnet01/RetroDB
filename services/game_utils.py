@@ -182,10 +182,10 @@ VERSION_TAG = r'v\d+(?:\.\d+)*[a-z]?'
 # A disc number as a filename tag carries it: "Disc 1", "Disk 2 of 3".
 DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
 
-# Console folders whose games can span several discs. A folder RetroDB sets an
-# emulator up for belongs only when that emulator opens an .m3u, or an organized
-# game would stop launching (PASS-59-764). Mega CD and the Japanese folders are
-# the same machines as segacd and saturn, whose cores open one.
+# Console folders whose games can span several discs. An emulator that opens no
+# .m3u is handed the playlist's first disc at launch
+# (launch_resolver._content_path), so an organized game still starts. Mega CD
+# and the Japanese folders are the same machines as segacd and saturn.
 DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'saturnjp', 'segacd',
                        'megacd', 'megacdjp', 'dreamcast',
                        '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu',

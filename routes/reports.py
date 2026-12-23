@@ -16,7 +16,7 @@ import config
 
 # Import services layer
 from services.database import query, execute
-from services.disc_files import (SHEETS, complete_tracks, playlists_naming, sheet_tracks,
+from services.disc_files import (SHEETS, named_tracks, playlists_naming, sheet_tracks,
                                  sheets_naming, tracks_in)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
@@ -595,20 +595,28 @@ def _moving_with(system_path, files):
     for filename in files:
         if os.path.splitext(filename)[1].lower() not in SHEETS:
             continue
-        tracks = complete_tracks(os.path.join(system_path, filename))
+        sheet = os.path.join(system_path, filename)
+        named = named_tracks(sheet)
+        if not named:
+            return None, _('%(sheet)s names no track file, so this game was not organized.') % {'sheet': filename}
         # A track kept in another folder would not follow its sheet.
-        if not tracks or any(os.path.normpath(os.path.dirname(t)) != os.path.normpath(system_path)
-                             for t in tracks):
-            return None, _('ROM file not found')
-        names.update(dict.fromkeys(os.path.basename(t) for t in tracks))
+        beside = {os.path.basename(t) for t in sheet_tracks(sheet)
+                  if os.path.isfile(t)
+                  and os.path.normpath(os.path.dirname(t)) == os.path.normpath(system_path)}
+        for track in named:
+            if os.path.normpath(track) not in beside:
+                return None, _('%(sheet)s names the track %(track)s, which is not beside it, so this game was not organized.') % {
+                    'sheet': filename, 'track': track}
+        names.update(dict.fromkeys(os.path.normpath(t) for t in named))
 
     moving = {os.path.realpath(os.path.join(system_path, n)) for n in names}
     staying = [n for n in os.listdir(system_path)
                if os.path.splitext(n)[1].lower() in SHEETS and n not in files]
     for sheet in staying:
-        if any(os.path.realpath(t) in moving
-               for t in sheet_tracks(os.path.join(system_path, sheet))):
-            return None, _('A .cue or .gdi file names this track, so renaming it would break that disc. Rename the .cue or .gdi file instead.')
+        for track in sheet_tracks(os.path.join(system_path, sheet)):
+            if os.path.realpath(track) in moving:
+                return None, _('%(sheet)s also uses %(track)s, so moving it would break that disc. This game was not organized.') % {
+                    'sheet': sheet, 'track': os.path.basename(track)}
     return list(names), None
 
 

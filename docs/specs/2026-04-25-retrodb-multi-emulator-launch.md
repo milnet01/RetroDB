@@ -263,6 +263,10 @@ Unknown `{tokens}` raise `LaunchResolutionError("Unknown template variable: {x}"
 7. Auto-append `extra_args` / `launch_args_override`: if the template did **not** contain the literal substring `{system_extra_args}`, append ` ` + `system_emulators.extra_args` (when non-empty) to the substituted string. Same for `{game_extra_args}` and `games.launch_args_override`. The check is on the **pre-substitution** template string.
 8. `shlex.split` the final string → `argv`.
 9. Validate `rom_path`: must exist, must be a regular file, must resolve under one of the configured ROM root directories (existing RetroDB scan paths; reject otherwise to defeat path traversal via DB tampering).
+A `.m3u` given to an emulator that opens none (PCSX2, RPCS3, Cemu, PPSSPP;
+the neocd, ppsspp and yabasanshiro cores) is replaced by its first disc that
+exists, which step 9 checks too (`_content_path`, PASS-59-827).
+
 10. Return `LaunchContext(binary=Path, argv=List[str], cwd=Path|None, env=dict|None, game_id, emulator_id, token=secrets.token_urlsafe(12))`.
 
 ## Service layer

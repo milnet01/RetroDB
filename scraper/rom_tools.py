@@ -208,6 +208,23 @@ def chd_verify_failure(proc, src: Path) -> Optional[str]:
     return _failure_reason((wrong_sum or lines or [''])[-1], src)
 
 
+# A conversion's .part file is written for at most an hour and verified for ten
+# minutes, so one this old belongs to no running conversion.
+_STALE_PART_SECONDS = 86400
+
+
+def _remove_stale_parts(dst: Path) -> None:
+    """Remove the part files a killed conversion of `dst` left behind."""
+    own = re.compile(re.escape(dst.name) + r'\.[0-9a-f]{12}\.part')
+    try:
+        for entry in os.scandir(dst.parent):
+            if (own.fullmatch(entry.name)
+                    and time.time() - entry.stat().st_mtime > _STALE_PART_SECONDS):
+                os.unlink(entry.path)
+    except OSError as e:
+        logger.warning(f"Old part files of {dst.name} not removed: {e}")
+
+
 def convert_one_to_chd(
     src_path: str,
     chdman_path: str,
@@ -286,6 +303,8 @@ def convert_one_to_chd(
                 legacy_tmp.unlink()
             except OSError:
                 pass
+
+        _remove_stale_parts(dst)
 
         cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout)
