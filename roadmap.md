@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=826 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=827 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12022,6 +12022,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Organizing a multi-disc game moves every file of each disc together.
   Kind: fix.
   Source: Batch 73 fix lanes 2026-12-23.
+
+- 📋 [PASS-59-827] **A multi-disc game with a playlist may not start in an emulator that cannot read playlists (bug, MEDIUM).**
+  PCSX2, RPCS3, Cemu and the neocd core list no .m3u support, yet the
+  Multi-Disc Organizer writes one for their systems. Launch should hand over
+  the first disc of the playlist instead. Found by the Batch 73 cold review.
+  **Layman:** A multi-disc game starts from its first disc when the emulator cannot read a playlist.
+  Kind: fix.
+  Source: Batch 73 review 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
