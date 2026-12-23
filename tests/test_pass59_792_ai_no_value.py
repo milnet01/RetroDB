@@ -99,3 +99,20 @@ def test_a_game_never_asked_about_gets_no_history(db, monkeypatch):  # noqa: F81
 ])
 def test_an_answer_leaving_an_asked_key_out_still_fails(db, monkeypatch, reply):  # noqa: F811
     assert _fill(monkeypatch, db, reply, {'franchise', 'genre'}) is None
+
+
+@pytest.mark.parametrize('reply, fields', [
+    ('{"units_sold": null}', {'units_sold'}),
+    ('{"critic_score": null}', {'critic_score', 'critic_score_count'}),
+    ('{"user_score": ""}', {'user_score', 'user_score_count'}),
+])
+def test_an_empty_value_needs_no_companion_key(db, monkeypatch, reply, fields):  # noqa: F811
+    assert _fill(monkeypatch, db, reply, fields) == []
+
+
+@pytest.mark.parametrize('reply, fields', [
+    ('{"all_platforms_units": null}', {'units_sold'}),
+    ('{"critic_score_count": null}', {'critic_score', 'critic_score_count'}),
+])
+def test_a_companion_alone_is_no_answer(db, monkeypatch, reply, fields):  # noqa: F811
+    assert _fill(monkeypatch, db, reply, fields) is None

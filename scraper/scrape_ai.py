@@ -948,18 +948,28 @@ class NothingToAsk(NoValues):
     """The NoValues for a game the AI was not asked about at all."""
 
 
+# A key the AI may leave out when the key it belongs to is there and empty: a
+# score's count, and the all-platforms total beside the sales figure.
+_COMPANION_OF = {'all_platforms_units': 'units_sold',
+                 'critic_score_count': 'critic_score',
+                 'user_score_count': 'user_score'}
+
+
 def _says_no_value(raw_text, asked, ignored=()):
     """True when the reply is JSON naming every one of the `asked` keys, each
     explicitly empty or in `ignored`: an answer rightly set aside
     (PASS-59-814). The prompts ask for all of them, with "" or null for the
-    unknown, so a reply leaving one out has not answered it. Unreadable text,
-    or a value that was refused, is not this."""
+    unknown, so a reply leaving one out has not answered it, except a key in
+    _COMPANION_OF whose main key is there. Unreadable text, or a value that
+    was refused, is not this."""
     data = json_object(raw_text) or {}
-    return bool(asked) and all(key in data for key in asked) and all(
+    keys = [key for key in asked
+            if key in data or _COMPANION_OF.get(key) not in data]
+    return bool(keys) and all(key in data for key in keys) and all(
         key in ignored or data[key] in (None, 0, [], {}) or (
             isinstance(data[key], str)
             and data[key].strip().lower() in _PLACEHOLDER_ANSWERS | {''})
-        for key in asked)
+        for key in keys)
 
 
 def known_platforms(names):
