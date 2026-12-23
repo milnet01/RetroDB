@@ -11,6 +11,7 @@ import routes.tools as tools
 from services import disc_files, rom_rename
 from tests.test_pass59_137_m3u_repoints_game import m3u  # noqa: F401
 from tests.test_pass59_237_disc_files import dup_scan  # noqa: F401
+from tests.test_pass59_840_folder_games import _delete
 from tests.test_pass59_rom_tools import rom_client  # noqa: F401
 from tests._versions_util import vdb  # noqa: F401
 
@@ -193,3 +194,36 @@ def test_a_batch_repoints_each_game_before_the_next_archive(vdb, m3u, monkeypatc
     monkeypatch.setattr(ArchiveScanner, 'create_m3u_playlist', create)
     post('batch-create-m3u', {'paths': [str(first), str(second)]})
     assert seen == [str(first), str(first.with_suffix('.m3u'))]
+
+
+# --- duplicate delete ---------------------------------------------------------
+
+def test_two_deletes_at_once_keep_one_copy(dup_scan, monkeypatch):  # noqa: F811
+    post, roms, run = dup_scan
+    a, b = roms / 'a.sfc', roms / 'b.sfc'
+    for f in (a, b):
+        f.write_bytes(b'same')
+    task_id = post('/api/rom-tools/duplicate-finder/scan',
+                   {'path': str(roms), 'method': 'hash'}).get_json()['task_id']
+    for _ in range(200):
+        if tools._rom_tool_tasks[task_id]['status'] != 'running':
+            break
+        time.sleep(0.02)
+    # Both requests reach the check together, unless one is held back.
+    meet, real = threading.Barrier(2), tools._is_other_copy
+
+    def check(kept, doomed):
+        answer = real(kept, doomed)
+        try:
+            meet.wait(timeout=1)
+        except threading.BrokenBarrierError:
+            pass
+        return answer
+
+    monkeypatch.setattr(tools, '_is_other_copy', check)
+    threads = [threading.Thread(target=_delete, args=(post, task_id, f)) for f in (a, b)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert [a.exists(), b.exists()].count(True) == 1

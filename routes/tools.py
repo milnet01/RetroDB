@@ -1425,6 +1425,11 @@ def _is_other_copy(kept, doomed):
     return bool(tracks) and not any(os.path.realpath(t) in doomed for t in tracks)
 
 
+# PASS-59-845 — one delete at a time: two at once, each keeping the copy the
+# other removes, would both pass their check and leave none.
+_duplicate_delete_lock = threading.Lock()
+
+
 @tools_bp.route('/api/rom-tools/duplicate-finder/delete', methods=['POST'])
 @admin_required
 @handle_api_errors
@@ -1449,73 +1454,74 @@ def api_duplicate_finder_delete():
     results = {'deleted': 0, 'failed': 0, 'freed_space': 0, 'errors': []}
     playlist_cache = {}  # PASS-59-380 — each folder's playlists read once
 
-    for fp in files:
-        if fp not in grouped:
-            results['failed'] += 1
-            results['errors'].append(_('Not in the scan results: %(path)s', path=fp))
-            continue
-        if safe_path(fp, _get_rom_path()) is None:
-            results['failed'] += 1
-            results['errors'].append(_('Invalid path: %(path)s', path=fp))
-            continue
-        # PASS-59-237 — a disc a playlist lists is the game's own copy.
-        if playlists_naming(fp, playlist_cache):
-            results['failed'] += 1
-            results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
-            continue
-        # PASS-59-822 — the copy kept must still be there, and be another file
-        # than this one: the scan may be old, and this could be the last copy.
-        # PASS-59-405 — a sheet is its whole disc: its tracks go too.
-        tracks = _tracks_deleted_with(fp)
-        doomed = {os.path.realpath(p) for p in (fp, *tracks)}
-        copies = [f for group in groups if fp in group for f in sorted(group - requested)
-                  if _is_other_copy(f, doomed)]
-        if not copies:
-            results['failed'] += 1
-            results['errors'].append(
-                _('Not deleted, because the copy you are keeping is gone: %(path)s', path=fp))
-            continue
-        # PASS-59-840 — a game never moves to a file of another system.
-        if query("SELECT 1 FROM games WHERE rom_path IN (?, ?)",
-                 (fp, os.path.realpath(fp)), one=True):
-            system = chd_system_of(fp, _get_rom_path())
-            copies = [f for f in copies if chd_system_of(f, _get_rom_path()) == system]
-        if not copies:
-            results['failed'] += 1
-            results['errors'].append(_(
-                'Not deleted, because the copy you are keeping is on another system: %(path)s',
-                path=fp))
-            continue
-        kept = copies[0]
-        if any(playlists_naming(track, playlist_cache) for track in tracks):
-            results['failed'] += 1
-            results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
-            continue
-        # PASS-59-370 — a file its folder will not let go keeps its game.
-        if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
-            results['failed'] += 1
-            results['errors'].append(_('Cannot delete (folder is read-only): %(path)s', path=fp))
-            continue
-        try:
-            if os.path.exists(fp):
-                size = os.path.getsize(fp)
-                # The game that was this file is now the copy kept. The record
-                # moves first: a file whose game cannot follow stays.
-                _game_follows(fp, kept)
-                os.remove(fp)
-                for track in tracks:
-                    if os.path.isfile(track):
-                        size += os.path.getsize(track)
-                        os.remove(track)
-                results['deleted'] += 1
-                results['freed_space'] += size
-            else:
+    with _duplicate_delete_lock:
+        for fp in files:
+            if fp not in grouped:
                 results['failed'] += 1
-                results['errors'].append(_('File not found: %(path)s', path=fp))
-        except Exception as e:
-            results['failed'] += 1
-            logger.error(f"Error deleting duplicate file: {e}")
-            results['errors'].append(_('An error occurred during processing'))
+                results['errors'].append(_('Not in the scan results: %(path)s', path=fp))
+                continue
+            if safe_path(fp, _get_rom_path()) is None:
+                results['failed'] += 1
+                results['errors'].append(_('Invalid path: %(path)s', path=fp))
+                continue
+            # PASS-59-237 — a disc a playlist lists is the game's own copy.
+            if playlists_naming(fp, playlist_cache):
+                results['failed'] += 1
+                results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
+                continue
+            # PASS-59-822 — the copy kept must still be there, and be another file
+            # than this one: the scan may be old, and this could be the last copy.
+            # PASS-59-405 — a sheet is its whole disc: its tracks go too.
+            tracks = _tracks_deleted_with(fp)
+            doomed = {os.path.realpath(p) for p in (fp, *tracks)}
+            copies = [f for group in groups if fp in group for f in sorted(group - requested)
+                      if _is_other_copy(f, doomed)]
+            if not copies:
+                results['failed'] += 1
+                results['errors'].append(
+                    _('Not deleted, because the copy you are keeping is gone: %(path)s', path=fp))
+                continue
+            # PASS-59-840 — a game never moves to a file of another system.
+            if query("SELECT 1 FROM games WHERE rom_path IN (?, ?)",
+                     (fp, os.path.realpath(fp)), one=True):
+                system = chd_system_of(fp, _get_rom_path())
+                copies = [f for f in copies if chd_system_of(f, _get_rom_path()) == system]
+            if not copies:
+                results['failed'] += 1
+                results['errors'].append(_(
+                    'Not deleted, because the copy you are keeping is on another system: %(path)s',
+                    path=fp))
+                continue
+            kept = copies[0]
+            if any(playlists_naming(track, playlist_cache) for track in tracks):
+                results['failed'] += 1
+                results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
+                continue
+            # PASS-59-370 — a file its folder will not let go keeps its game.
+            if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
+                results['failed'] += 1
+                results['errors'].append(_('Cannot delete (folder is read-only): %(path)s', path=fp))
+                continue
+            try:
+                if os.path.exists(fp):
+                    size = os.path.getsize(fp)
+                    # The game that was this file is now the copy kept. The record
+                    # moves first: a file whose game cannot follow stays.
+                    _game_follows(fp, kept)
+                    os.remove(fp)
+                    for track in tracks:
+                        if os.path.isfile(track):
+                            size += os.path.getsize(track)
+                            os.remove(track)
+                    results['deleted'] += 1
+                    results['freed_space'] += size
+                else:
+                    results['failed'] += 1
+                    results['errors'].append(_('File not found: %(path)s', path=fp))
+            except Exception as e:
+                results['failed'] += 1
+                logger.error(f"Error deleting duplicate file: {e}")
+                results['errors'].append(_('An error occurred during processing'))
 
     return success(results=results)
 
