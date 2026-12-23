@@ -106,9 +106,12 @@ def tracks_in(folder):
 
 
 def sheets_naming(path):
-    """The sheets in the file's own folder that name it as a track."""
+    """The sheets in the file's folder or the one above that name it as a
+    track."""
     target = os.path.realpath(path)
-    return [sheet for sheet in _files_with(os.path.dirname(path), SHEETS)
+    here = os.path.dirname(os.path.abspath(path))
+    return [sheet for folder in dict.fromkeys((here, os.path.dirname(here)))
+            for sheet in _files_with(folder, SHEETS)
             if target in {os.path.realpath(t) for t in sheet_tracks(sheet)}]
 
 

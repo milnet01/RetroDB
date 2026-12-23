@@ -2,11 +2,14 @@
 import errno
 import io
 import threading
+import time
 import zipfile
 
 import pytest
 
+import routes.tools as tools
 from services import disc_files, rom_rename
+from tests.test_pass59_237_disc_files import dup_scan  # noqa: F401
 from tests.test_pass59_rom_tools import rom_client  # noqa: F401
 from tests._versions_util import vdb  # noqa: F401
 
@@ -118,3 +121,36 @@ def test_organizing_refuses_when_a_disc_has_vanished(rom_client, in_folder):  # 
     assert resp['success'] is False and 'Game (Disk 2).d64' in resp['error']
     assert not (system / 'Game.m3u').exists()
     assert (home / 'Game (Disk 1).d64').exists()
+
+
+# --- a sheet in the parent folder keeps its tracks --------------------------
+
+def _parent_sheet(folder):
+    (folder / 'Game').mkdir(parents=True)
+    track = folder / 'Game' / 'Track 02.bin'
+    track.write_bytes(b'audio')
+    (folder / 'Game.cue').write_text('FILE "Game/Track 02.bin" BINARY\n',
+                                     encoding='utf-8')
+    return track
+
+
+def test_a_sheet_in_the_folder_above_names_its_track(tmp_path):
+    track = _parent_sheet(tmp_path)
+    assert disc_files.sheets_naming(str(track)) == [str(tmp_path / 'Game.cue')]
+
+
+@pytest.mark.parametrize('start, recursive', [('', True), ('Game', False)])
+def test_the_duplicate_scan_leaves_a_parent_sheets_track_alone(
+        dup_scan, start, recursive):  # noqa: F811
+    post, roms, _run = dup_scan
+    _parent_sheet(roms / 'psx')
+    (roms / 'psx' / 'Game' / 'copy.bin').write_bytes(b'audio')
+    task_id = post('/api/rom-tools/duplicate-finder/scan',
+                   {'path': str(roms / 'psx' / start), 'method': 'hash',
+                    'recursive': recursive}).get_json()['task_id']
+    task = tools._rom_tool_tasks[task_id]
+    for _ in range(200):
+        if task['status'] != 'running':
+            break
+        time.sleep(0.02)
+    assert task['status'] == 'completed' and task['results']['groups'] == []

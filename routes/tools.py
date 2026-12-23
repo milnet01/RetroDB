@@ -1173,15 +1173,18 @@ def _duplicate_scan_files(path, recursive, extensions, rom_root, task):
     # also when the folder scanned is itself inside one.
     if any(is_folder_game(part) for part in os.path.relpath(path, rom_root).split(os.sep)):
         return files
+    # PASS-59-845 — a sheet may name tracks in a folder below it: what one
+    # names stays a track all the way down the walk.
+    tracks = tracks_in(os.path.dirname(os.path.normpath(path)))
     if recursive:
         for root, dirs, filenames in os.walk(path):
             dirs[:] = [d for d in dirs if not is_folder_game(d)]
-            tracks = tracks_in(root)
+            tracks |= tracks_in(root)
             files.extend(fp for fp in (os.path.join(root, n) for n in filenames)
                          if wanted(fp, tracks))
             task['current_action'] = f'Scanning: {os.path.basename(root)}'
     else:
-        tracks = tracks_in(path)
+        tracks |= tracks_in(path)
         files.extend(fp for fp in (os.path.join(path, n) for n in os.listdir(path))
                      if os.path.isfile(fp) and wanted(fp, tracks))
     return files
