@@ -304,15 +304,10 @@ def delete_game_images(games):
     return deleted
 
 
-def delete_unshared_media(row, box_faces=True):
-    """Delete the media files a just-deleted games or wishlist row named,
-    except any file another row still names (PASS-59-238). Returns the count.
-    The game page's Clear passes box_faces=False: a Slipcase box is never
-    scraped data (PASS-59-142).
-
-    Call after the row's DELETE, so a failure here strands only files the
-    orphan sweep can reclaim, never a reference to a missing file.
-    """
+def unshared_media(row):
+    """The media values of a games or wishlist row, without any file that a
+    row in the database still names. Read it after the row is deleted or
+    cleared, so that the row does not count itself."""
     keys = row.keys()
     named = []
     for field, _root, _prefix, is_list in _media_layout():
@@ -330,6 +325,20 @@ def delete_unshared_media(row, box_faces=True):
             own[field] = ','.join(e for e in entries if os.path.basename(e) not in still_named)
         elif os.path.basename(row[field].strip()) not in still_named:
             own[field] = row[field]
+    return own
+
+
+def delete_unshared_media(row, box_faces=True):
+    """Delete the media files a just-deleted games or wishlist row named,
+    except any file another row still names (PASS-59-238). Returns the count.
+    The game page's Clear passes box_faces=False: a Slipcase box is never
+    scraped data (PASS-59-142).
+
+    Call after the row's DELETE, so a failure here strands only files the
+    orphan sweep can reclaim, never a reference to a missing file.
+    """
+    keys = row.keys()
+    own = unshared_media(row)
     if box_faces and 'box_faces' in keys:
         from services.box_faces import delete_faces_of
         delete_faces_of(row)

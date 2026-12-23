@@ -16,7 +16,7 @@ import os
 
 from services.database import execute, get_db, get_db_with_context, query
 from services.game_utils import IMPORT_SOURCES, RATING_COLUMNS, reset_game_title_from_filename
-from services.media_cleanup import GAMES_MEDIA_SQL, delete_game_images
+from services.media_cleanup import GAMES_MEDIA_SQL, delete_game_images, unshared_media
 from services.normalization import canonicalize_metadata
 from services.release_dates import source_date
 from services import upscale_queue
@@ -286,7 +286,9 @@ def clear_scraped_data(system_id=None, delete_images=False):
     invalidate_filter_cache()     # its genres, makers and years are gone (PASS-59-548)
 
     if delete_images:
-        images_deleted = delete_game_images(games)
+        # A generator, so each game's names are read just before its files go:
+        # a scrape running meanwhile may have saved one of them again.
+        images_deleted = delete_game_images(unshared_media(game) for game in games)
     # The scans go with their record whatever delete_images says: the orphan
     # sweep keeps a live game's files, so nothing else would remove them.
     # A 3D box built from those scans goes too; an imported one stays
