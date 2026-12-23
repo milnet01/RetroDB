@@ -104,7 +104,7 @@ visually. Treat the list as required:
 - Primary palette: `--primary-cyan`, `--primary-cyan-dark`,
   `--primary-cyan-light`
 - Secondary palette: `--secondary-magenta`, `--secondary-magenta-dark`,
-  `--secondary-magenta-light`, `--secondary-magenta-glow`
+  `--secondary-magenta-light`
 - Accents: `--accent-purple`, `--accent-blue`, `--accent-violet`
 - Backgrounds: `--bg-darkest`, `--bg-dark`, `--bg-darker`, `--bg-medium`,
   `--bg-light`, `--bg-lighter`
@@ -113,7 +113,6 @@ visually. Treat the list as required:
 - Border alias: `--border-color`
 - Status palette: `--status-success`, `--status-warning`, `--status-error`,
   `--status-info`, `--status-online`, `--status-offline`, `--status-connected`
-- Glow shadow: `--shadow-glow-magenta`
 - Neon set: `--neon-green`, `--neon-orange`, `--neon-red`,
   `--neon-purple`, `--neon-gray`
 - Trophy tiers: `--trophy-platinum`, `--trophy-gold`, `--trophy-silver`,
@@ -121,8 +120,11 @@ visually. Treat the list as required:
 - Toast backgrounds: `--toast-bg-from`, `--toast-bg-to`,
   `--toast-queued-bg-from`, `--toast-queued-bg-to`
 
-`variables.css` works out `--neon-cyan`, `--primary-cyan-glow` and
-`--shadow-glow-cyan` from `--primary-cyan`, so a theme must not set them.
+`variables.css` works out `--neon-cyan` and the glows (`--primary-cyan-glow`,
+`--secondary-magenta-glow`, `--shadow-glow-*`) from the two main colours, so a
+theme must not set them. `--toast-success`, `--toast-error`, `--toast-warning`
+and `--toast-info` are the same in every theme, so a theme must not set them
+either.
 
 Plus two **mandatory pseudo-element blocks** per theme (these are the body
 backdrop and scanlines — they don't fall back, they vanish if absent):

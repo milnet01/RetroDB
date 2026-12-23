@@ -38,7 +38,7 @@
 --secondary-magenta: #f72585
 --secondary-magenta-dark: #c41d6a
 --secondary-magenta-light: #f95fa3
---secondary-magenta-glow: rgba(247, 37, 133, 0.5)
+--secondary-magenta-glow: color-mix(in srgb, var(--secondary-magenta) 50%, transparent)
 ```
 
 #### Accent Colors (Purple family)
@@ -190,7 +190,7 @@ The fonts are served from `static/fonts/`, declared in `static/css/core/fonts.cs
 ### Glow Effects
 ```css
 --shadow-glow-cyan: 0 0 20px color-mix(in srgb, var(--primary-cyan) 30%, transparent)
---shadow-glow-magenta: 0 0 20px rgba(247, 37, 133, 0.3)
+--shadow-glow-magenta: 0 0 20px color-mix(in srgb, var(--secondary-magenta) 30%, transparent)
 ```
 
 ### Transitions

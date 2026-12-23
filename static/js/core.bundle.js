@@ -1460,8 +1460,8 @@ const ToastTypes = {
         icon: '⏳',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     RA_SYNC: {
         id: 'ra-sync',
@@ -1476,8 +1476,8 @@ const ToastTypes = {
         icon: '🏆',
         activeColor: 'var(--neon-orange)',
         queuedColor: 'color-mix(in srgb, var(--neon-orange) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     RA_REFRESH: {
         id: 'ra-refresh',
@@ -1492,8 +1492,8 @@ const ToastTypes = {
         icon: '🔄',
         activeColor: 'var(--neon-purple)',
         queuedColor: 'color-mix(in srgb, var(--neon-purple) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     PSN_REFRESH: {
         id: 'psn-refresh',
@@ -1509,8 +1509,8 @@ const ToastTypes = {
         icon: '🏆',
         activeColor: 'var(--accent-psn)',
         queuedColor: 'color-mix(in srgb, var(--accent-psn) 70%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     IMAGE_RESIZE: {
         id: 'image-resize',
@@ -1526,8 +1526,8 @@ const ToastTypes = {
         icon: '🖼️',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     BOX_BUILD: {
         id: 'box-build',
@@ -1542,8 +1542,8 @@ const ToastTypes = {
         icon: '📦',
         activeColor: 'var(--neon-green)',
         queuedColor: 'color-mix(in srgb, var(--neon-green) 80%, black)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     AI_FILL: {
         id: 'ai-fill',
@@ -1560,8 +1560,8 @@ const ToastTypes = {
         icon: '🤖',
         activeColor: 'var(--secondary-magenta)',
         queuedColor: 'var(--secondary-magenta-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     HLTB_BULK: {
         id: 'hltb-bulk',
@@ -1576,8 +1576,8 @@ const ToastTypes = {
         icon: '⏱',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     },
     ALT_TITLES: {
         id: 'alt-titles-backfill',
@@ -1592,8 +1592,8 @@ const ToastTypes = {
         icon: '🌐',
         activeColor: 'var(--neon-cyan)',
         queuedColor: 'var(--primary-cyan-dark)',
-        completedColor: 'var(--neon-green)',
-        pausedColor: 'var(--neon-orange)'
+        completedColor: 'var(--toast-success)',
+        pausedColor: 'var(--toast-warning)'
     }
 };
 
@@ -2631,6 +2631,7 @@ const UnifiedToastController = {
 
         const borderColor = data.paused ? config.pausedColor : config.activeColor;
         toast.style.setProperty('--toast-color', borderColor);
+        toast.style.setProperty('--toast-fill-end', data.paused ? 'var(--toast-status-fill-end)' : '');
 
         toast.innerHTML = this.getActiveToastHTML(type, config, data);
 
@@ -2705,8 +2706,10 @@ const UnifiedToastController = {
         }
         toast.dataset.lastState = stateSignature;
 
-        const borderColor = failedText ? 'var(--neon-red)' : isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
+        const borderColor = failedText ? 'var(--toast-error)' : isComplete ? config.completedColor : (isPaused ? config.pausedColor : config.activeColor);
         toast.style.setProperty('--toast-color', borderColor);
+        const isStatus = failedText || isComplete || isPaused;
+        toast.style.setProperty('--toast-fill-end', isStatus ? 'var(--toast-status-fill-end)' : '');
 
         const icon = toast.querySelector('.toast-icon');
         if (icon) {
@@ -3269,7 +3272,7 @@ const BulkScrapeOutcomes = {
         card.id = this.CARD_ID;
         card.className = 'unified-toast bulk-outcomes-card';
         card.dataset.key = this._dismissKey(summary);
-        card.style.setProperty('--toast-color', summary.failed ? 'var(--neon-orange)' : 'var(--neon-green)');
+        card.style.setProperty('--toast-color', summary.failed ? 'var(--toast-warning)' : 'var(--toast-success)');
         const text = t('Bulk scrape finished: {failed} failed, {skipped} skipped',
                        {failed: formatNumber(summary.failed), skipped: formatNumber(summary.skipped)});
         card.innerHTML = `
@@ -4191,7 +4194,7 @@ async function cleanMissingRoms() {
 
                     if (resultDiv) {
                         if (data.removed > 0) {
-                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: rgba(239, 68, 68, 0.1);">`;
+                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
                             html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
@@ -4248,7 +4251,7 @@ async function clearClzImports() {
 
                     if (resultDiv) {
                         if (data.removed > 0) {
-                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: rgba(239, 68, 68, 0.1);">`;
+                            let html = `<div class="glass-panel" style="padding: var(--spacing-md); background: color-mix(in srgb, var(--neon-red) 10%, transparent);">`;
                             html += `<strong style="color: var(--neon-red);">${escapeHtml(t('Removed {n} CLZ Import games:', {n: formatNumber(data.removed)}))}</strong>`;
                             html += `<ul style="margin-top: var(--spacing-sm); font-size: 0.9rem;">`;
                             for (const game of data.removed_games) {
@@ -4576,10 +4579,10 @@ const KeyboardShortcuts = {
                 left: 50%;
                 transform: translateX(-50%);
                 background: var(--card-bg, #141a23);
-                border: 1px solid var(--primary-cyan, #4cc9f0);
+                border: 1px solid var(--primary-cyan);
                 border-radius: 8px;
                 padding: 8px 16px;
-                color: var(--primary-cyan, #4cc9f0);
+                color: var(--primary-cyan);
                 font-family: var(--font-mono, monospace);
                 font-size: 14px;
                 z-index: 10001;
@@ -4710,7 +4713,7 @@ function showShortcutsModal() {
                 border-radius: 4px;
                 font-family: var(--font-mono, monospace);
                 font-size: 0.85rem;
-                color: var(--primary-cyan, #4cc9f0);
+                color: var(--primary-cyan);
                 text-align: center;
             }
             .shortcut-row span { color: var(--text-secondary, #9aa0a6); margin-left: 8px; }
