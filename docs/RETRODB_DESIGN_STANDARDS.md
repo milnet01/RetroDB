@@ -1366,8 +1366,7 @@ user_version`. Every migration is run at most once per install.
 
 1. Create `services/migrations/scripts/NNN_short_description.py` where
    `NNN` is the next zero-padded number. Find the current next-number with
-   `ls services/migrations/scripts/ | tail -1` — at time of writing 012 is
-   the latest landed, so the next would be 013.
+   `ls services/migrations/scripts/ | tail -1`.
 2. The module must expose a single function:
    ```python
    def apply(conn):
@@ -1406,6 +1405,9 @@ Once a migration ships in a tagged release, it is frozen:
   inconsistent state on next startup.
 - Schema typos and bugs are corrected by **adding a new migration** that
   fixes them.
+- **One exception:** a shipped migration that fails and stops start-up is
+  fixed in place, because a later migration never runs. Change only what stops
+  it, so a database that already ran it needs nothing more.
 
 ### 25.4 Transactions and failure handling
 
