@@ -8,7 +8,7 @@ from flask import Blueprint, request, render_template
 from flask_babel import gettext as _
 import logging
 
-from services.database import query, execute
+from services.database import query, execute, get_db
 from services.auth import login_required, editor_required, permission_required
 from services.api_helpers import handle_api_errors, success, error
 
@@ -28,6 +28,22 @@ def _parse_release_year(value):
     if isinstance(value, str) and value.strip().isdigit():
         return True, int(value.strip())
     return False, None
+
+def _parse_system_ids(values):
+    """The listed system ids as a set, blanks skipped; None when `values` is
+    not a list or an entry is not the id of a system."""
+    if not isinstance(values, list):
+        return None
+    ids = set()
+    for value in values:
+        if value is None or value == '':
+            continue
+        if isinstance(value, bool) or not str(value).isdecimal():
+            return None
+        ids.add(int(value))
+    known = {row['id'] for row in query("SELECT id FROM systems")}
+    return ids if ids <= known else None
+
 
 logger = logging.getLogger(__name__)
 
@@ -216,25 +232,32 @@ def api_update_controller(controller_id):
     if duplicate:
         return error(_('Another controller named "%(name)s" already exists') % {'name': name}, 400)
 
-    # Update controller (without system_id - we use junction table)
-    execute("""
-        UPDATE controllers
-        SET name = ?, manufacturer = ?, release_year = ?, description = ?, button_layout = ?,
-            edited = 1
-        WHERE id = ?
-    """, (name, manufacturer, release_year, description, button_layout, controller_id))
+    system_ids = _parse_system_ids(system_ids)
+    if system_ids is None:
+        return error(_('System not found'), 404)
 
-    # Update system associations - remove old ones and add new ones
-    execute("DELETE FROM system_controllers WHERE controller_id = ?", (controller_id,))
-    for sys_id in system_ids:
-        if sys_id:
-            try:
-                execute("""
-                    INSERT OR IGNORE INTO system_controllers (system_id, controller_id)
-                    VALUES (?, ?)
-                """, (int(sys_id), controller_id))
-            except Exception as e:
-                logger.warning(f"Could not add system {sys_id} to controller {controller_id}: {e}")
+    # One transaction. A link that stays is left alone, so it keeps is_default.
+    conn = get_db()
+    try:
+        with conn:
+            # Without system_id - the junction table holds the systems
+            conn.execute("""
+                UPDATE controllers
+                SET name = ?, manufacturer = ?, release_year = ?, description = ?, button_layout = ?,
+                    edited = 1
+                WHERE id = ?
+            """, (name, manufacturer, release_year, description, button_layout, controller_id))
+            linked = {row[0] for row in conn.execute(
+                "SELECT system_id FROM system_controllers WHERE controller_id = ?",
+                (controller_id,))}
+            conn.executemany(
+                "DELETE FROM system_controllers WHERE controller_id = ? AND system_id = ?",
+                [(controller_id, sys_id) for sys_id in linked - system_ids])
+            conn.executemany(
+                "INSERT OR IGNORE INTO system_controllers (system_id, controller_id) VALUES (?, ?)",
+                [(sys_id, controller_id) for sys_id in system_ids - linked])
+    finally:
+        conn.close()
 
     return success(message=f'Updated controller "{name}"')
 

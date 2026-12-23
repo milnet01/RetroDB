@@ -6,6 +6,7 @@ editor deleted stays deleted. A copy stored before keys existed is adopted by
 name, counted as edited where it differs from the release.
 """
 import json
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -124,6 +125,10 @@ def editor_over_memory_db(photos, admin_test_client, monkeypatch):  # noqa: F811
         return cur.lastrowid
     monkeypatch.setattr(controllers, 'query', fake_query)
     monkeypatch.setattr(controllers, 'execute', fake_execute)
+    # The edit route's own connection: the same database, left open afterwards.
+    monkeypatch.setattr(controllers, 'get_db', lambda: MagicMock(
+        wraps=conn, __enter__=lambda _s: conn.__enter__(),
+        __exit__=lambda _s, *exc: conn.__exit__(*exc), close=lambda: None))
     client, csrf = admin_test_client()
     hdr = {'X-CSRF-Token': csrf}
     return (conn,
