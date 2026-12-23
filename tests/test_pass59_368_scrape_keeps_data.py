@@ -44,7 +44,7 @@ def _fake_network(monkeypatch, body):
     monkeypatch.setattr(ssrf, 'validate_outbound_url', lambda u: (True, u, ['93.184.216.34']))
     monkeypatch.setattr(ssrf, 'validate_and_pin_url', lambda s, u, **k: (u, '93.184.216.34', None))
     monkeypatch.setattr(ssrf, 'pin_host_ip', lambda h, ip: contextlib.nullcontext())
-    monkeypatch.setattr(base_scraper._http_session, 'get', lambda *a, **k: _Reply(body))
+    monkeypatch.setattr(base_scraper._download_session, 'get', lambda *a, **k: _Reply(body))
 
 
 def test_a_nomedia_reply_never_replaces_good_boxart(tmp_path, monkeypatch):

@@ -24,11 +24,11 @@ import contextvars
 import os
 import re
 import logging
-import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from config import IMAGE_PATH, STATIC_PATH
 from services import apply_progress
+from services.game_utils import RATING_COLUMNS
 from services.image_utils import (
     preferred_image_extension,
     finalize_downloaded_image,
@@ -46,6 +46,7 @@ from services.release_dates import (
     source_date,
 )
 from scraper.base_scraper import (
+    within_screenscraper_limit,
     downloaded_media_ok, per_game_screenshots_fit, screenshot_impossible_for_game,
 )
 from scraper.image_dedup import (
@@ -90,6 +91,7 @@ def fill_labels(metadata, result, field, text, source):
             result['filled_fields'].append(f'{target} ({source})')
 
 
+@within_screenscraper_limit
 def _fetch_atomic(url, dest_path, *, timeout, accept=None):
     """Fetch `url` into `dest_path` whole or not at all; True when it is there.
 
@@ -103,7 +105,7 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
     """
     import tempfile
     from services.ssrf import BlockedURL, pinned_get
-    from scraper.base_scraper import _http_session
+    from scraper.base_scraper import _download_session
 
     if not url or not dest_path:
         return False
@@ -125,11 +127,11 @@ def _fetch_atomic(url, dest_path, *, timeout, accept=None):
         logger.warning(f"Download error for {url}: cannot write to {dirname}: {e}")
         return False
     try:
-        # Pass 51.3: reuse the pooled base_scraper session so a game's images
+        # Pass 51.3: reuse base_scraper's download pool so a game's images
         # don't each pay a fresh TCP+TLS handshake. pinned_get checks every
         # redirect hop and pins it to the address checked (Pass 45.2), in one
         # request per hop.
-        with pinned_get(_http_session, url, max_redirects=3, timeout=timeout) as r:
+        with pinned_get(_download_session, url, max_redirects=3, timeout=timeout) as r:
             if r.status_code != 200:
                 logger.warning(f"Download failed: HTTP {r.status_code} — {url}")
                 return False
@@ -360,15 +362,7 @@ def empty_metadata():
         'description': None,
         'players': None,
         'modes': None,
-        'esrb_rating': None,
-        'pegi_rating': None,
-        'cero_rating': None,
-        'usk_rating': None,
-        'acb_rating': None,
-        'fpb_rating': None,
-        'grac_rating': None,
-        'classind_rating': None,
-        'china_rating': None,
+        **dict.fromkeys(RATING_COLUMNS),
         'boxart': None,
         'boxart_3d': None,
         'screenshots': None,
@@ -469,7 +463,7 @@ def _download_screenshots_parallel(download_jobs, existing_hashes, source_label,
         existing_hashes = existing_hashes()
 
     # Phase 1 — download all candidates at once (bounded pool over the shared
-    # base_scraper session). results[i] is the filename jobs[i] produced, or None.
+    # base_scraper download session). results[i] is the filename jobs[i] produced, or None.
     results = [None] * len(download_jobs)
 
     def _run(idx):
@@ -566,7 +560,7 @@ def _fill_regional_dates(metadata, found, label, result):
 def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=False,
                            media_force=False):
     """Apply TGDB data to metadata dict"""
-    from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image
+    from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image, tgdb_image_file
 
     field_map = {
         'title': 'name',
@@ -661,32 +655,19 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if ss_urls:
         existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
         existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-        judged = _judged_screenshots(db_game_id, existing_screenshots)
-        relisted = []
-
         start_num = len(existing_screenshots) + 1
+        candidates, suffix_of = [], {}
+        for i, url in enumerate(ss_urls[:5]):
+            suffix = f'_ss{start_num + i}'
+            filename = tgdb_image_file(db_game_id, url, 'screenshots', suffix)[1]
+            suffix_of[filename] = suffix
+            candidates.append((url, filename))
 
-        def _tgdb_ss_job(url, suffix):
-            # download_tgdb_image both downloads and returns the filename. Skip
-            # the dedup (return None) when the name collides with an existing
-            # shot, so a same-name re-download is never treated as a duplicate
-            # and deleted — preserving the old `if filename in existing: continue`.
-            fn = download_tgdb_image(db_game_id, url, 'screenshots', suffix=suffix, overwrite=media_force)
-            return fn if (fn and fn not in existing_screenshots and fn not in relisted) else None
-
-        _todo = [(i, url) for i, url in enumerate(ss_urls[:5])
-                 if not _judged_before(judged, url, existing_screenshots, relisted)]
-        _jobs = [
-            (lambda u=url, s=f'_ss{start_num + i}': _tgdb_ss_job(u, s))
-            for i, url in _todo
-        ]
-
-        # Fetch all screenshots concurrently, then dedup in order.
-        new_screenshots = relisted + _download_screenshots_parallel(
-            _jobs,
-            lambda: (get_existing_screenshot_hashes(existing_screenshots, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            'TGDB', urls=[url for _i, url in _todo], game_id=db_game_id)
+        new_screenshots = _fetch_new_screenshots(
+            db_game_id, existing_screenshots, candidates, 'TGDB',
+            lambda u, p: download_tgdb_image(db_game_id, u, 'screenshots',
+                                             suffix=suffix_of[os.path.basename(p)],
+                                             overwrite=media_force))
 
         if new_screenshots:
             all_screenshots = existing_screenshots + new_screenshots
@@ -1548,12 +1529,10 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     if ss_data.get('_matched_file'):
         result['filled_fields'].append('matched by file (ScreenScraper)')
 
-    # `ss_data` is a raw jeu record. Each text field below reads the raw key
-    # first, then a flat key (title, description, ...); no current caller
-    # sends the flat shape (PASS-59-747).
+    # `ss_data` is a raw jeu record.
 
     # Title - always set when primary source (fill_only=False), matching IGDB/RAWG
-    title = get_regional(ss_data.get('noms')) or ss_data.get('title')
+    title = get_regional(ss_data.get('noms'))
     if title and (not metadata['title'] or not fill_only):
         metadata['title'] = normalize_title(title)
         result['filled_fields'].append('title (ScreenScraper)')
@@ -1576,16 +1555,14 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # Description - only fill if empty
     # Wrong-language text would stop an English source filling the field.
-    desc = get_localized(ss_data.get('synopsis'), any_language=False) or ss_data.get('description')
+    desc = get_localized(ss_data.get('synopsis'), any_language=False)
     if desc and not metadata['description']:
         metadata['description'] = desc
         result['filled_fields'].append('description (ScreenScraper)')
 
     # Release date - only fill if empty
-    dates = ss_data.get('dates') or ss_data.get('release_date')
-    if isinstance(dates, str):
-        _fill_release_date(metadata, source_date(dates), 'ScreenScraper', result)
-    elif dates:
+    dates = ss_data.get('dates')
+    if dates:
         nearest = next((i for i in by_region(dates, own_region) if i.get('text')), {})
         is_own = (nearest.get('region') or '').lower() in region_codes(own_region)
         _fill_release_date(metadata, source_date(nearest.get('text')), 'ScreenScraper',
@@ -1593,16 +1570,16 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
         _fill_regional_dates(metadata, screenscraper_regional_dates(dates), 'ScreenScraper', result)
 
     # Developer/Publisher - only fill if empty
-    if (ss_data.get('developpeur') or ss_data.get('developer')) and not metadata['developer']:
-        dev = ss_data.get('developpeur') or ss_data['developer']
+    if ss_data.get('developpeur') and not metadata['developer']:
+        dev = ss_data['developpeur']
         if isinstance(dev, dict):
             metadata['developer'] = dev.get('text', '')
         else:
             metadata['developer'] = str(dev)
         result['filled_fields'].append('developer (ScreenScraper)')
 
-    if (ss_data.get('editeur') or ss_data.get('publisher')) and not metadata['publisher']:
-        pub = ss_data.get('editeur') or ss_data['publisher']
+    if ss_data.get('editeur') and not metadata['publisher']:
+        pub = ss_data['editeur']
         if isinstance(pub, dict):
             metadata['publisher'] = pub.get('text', '')
         else:
@@ -1613,19 +1590,16 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     genres = ss_data.get('genres', [])
     if genres and not metadata['genre']:
         genre_names = []
-        if isinstance(genres, str):
-            genre_names.append(genres)
-        else:
-            for g in genres:
-                name = get_localized(g.get('noms', []))
-                if name:
-                    genre_names.append(name)
+        for g in genres:
+            name = get_localized(g.get('noms', []))
+            if name:
+                genre_names.append(name)
         if genre_names:
             fill_labels(metadata, result, 'genre', ', '.join(genre_names), 'ScreenScraper')
 
     # Players - only fill if empty
-    if (ss_data.get('joueurs') or ss_data.get('players')) and not metadata['players']:
-        players = ss_data.get('joueurs') or ss_data['players']
+    if ss_data.get('joueurs') and not metadata['players']:
+        players = ss_data['joueurs']
         if isinstance(players, dict):
             metadata['players'] = players.get('text', '')
         else:
@@ -1643,27 +1617,20 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
         if franchise_names:
             metadata['franchise'] = ', '.join(dict.fromkeys(franchise_names))
             result['filled_fields'].append('franchise (ScreenScraper)')
-    # Also check for pre-processed franchise from newer scraper format
-    if ss_data.get('franchise') and not metadata.get('franchise'):
-        metadata['franchise'] = ss_data['franchise']
-        result['filled_fields'].append('franchise (ScreenScraper)')
 
     # Game modes - only fill if empty
     modes_data = ss_data.get('modes', [])
     if modes_data and not metadata.get('modes'):
-        if isinstance(modes_data, str):
-            fill_labels(metadata, result, 'modes', modes_data, 'ScreenScraper')
-        elif isinstance(modes_data, list):
-            mode_names = []
-            for m in modes_data:
-                if isinstance(m, dict):
-                    name = get_localized(m.get('noms', []))
-                    if name:
-                        mode_names.append(name)
-                elif isinstance(m, str):
-                    mode_names.append(m)
-            if mode_names:
-                fill_labels(metadata, result, 'modes', ', '.join(mode_names), 'ScreenScraper')
+        mode_names = []
+        for m in modes_data:
+            if isinstance(m, dict):
+                name = get_localized(m.get('noms', []))
+                if name:
+                    mode_names.append(name)
+            elif isinstance(m, str):
+                mode_names.append(m)
+        if mode_names:
+            fill_labels(metadata, result, 'modes', ', '.join(mode_names), 'ScreenScraper')
 
     # Ratings - only fill if empty
     for c in ss_data.get('classifications', []):
@@ -1675,21 +1642,9 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                 metadata[field] = value
                 result['filled_fields'].append(f'{field} (ScreenScraper)')
 
-    # Also check for pre-processed rating fields from newer scraper format
-    _ss_rating_fields = ['esrb_rating', 'pegi_rating', 'cero_rating', 'usk_rating',
-                         'acb_rating', 'fpb_rating', 'grac_rating', 'classind_rating']
-    for rf in _ss_rating_fields:
-        if ss_data.get(rf) and not metadata.get(rf):
-            metadata[rf] = ss_data[rf]
-            result['filled_fields'].append(f'{rf} (ScreenScraper)')
-
     # User score (community rating) - only fill if empty
     # ScreenScraper's "note" is 0-20 scale, convert to 0-100
-    if ss_data.get('user_score') and not metadata.get('user_score'):
-        metadata['user_score'] = ss_data['user_score']
-        result['filled_fields'].append('user_score (ScreenScraper)')
-    elif not metadata.get('user_score'):
-        # Try raw note field (0-20 scale)
+    if not metadata.get('user_score'):
         note = ss_data.get('note', {})
         if isinstance(note, dict):
             note_text = note.get('text', '')
@@ -1705,9 +1660,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                 pass
 
     # Media downloads
-    # Handle both raw API format (medias list) and parsed format (a flat `media` dict of ready URLs)
     medias = ss_data.get('medias', [])
-    parsed_media = ss_data.get('media', {})
     workers = _screenscraper_workers()
 
     # Every file but the screenshots is chosen first, then they download
@@ -1730,11 +1683,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # Boxart (2D) - only download if not already present (never replace existing)
     if not metadata['boxart']:
-        boxart_url = parsed_media.get('boxart_front')
-        if boxart_url:
-            ext = _url_ext(boxart_url, 'png')
-        else:
-            boxart_url, ext = _pick_media(medias, ('box-2D', 'boite-2D'), 'png', own_region)
+        boxart_url, ext = _pick_media(medias, ('box-2D', 'boite-2D'), 'png', own_region)
 
         if boxart_url:
             media_jobs['boxart'] = _ss_job(
@@ -1744,11 +1693,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # 3D Boxart - only download if not already present
     if not metadata.get('boxart_3d'):
-        boxart_3d_url = parsed_media.get('boxart_3d')
-        if boxart_3d_url:
-            ext = _url_ext(boxart_3d_url, 'png')
-        else:
-            boxart_3d_url, ext = _pick_media(medias, ('box-3D',), 'png', own_region)
+        boxart_3d_url, ext = _pick_media(medias, ('box-3D',), 'png', own_region)
 
         if boxart_3d_url:
             media_jobs['boxart_3d'] = _ss_job(
@@ -1758,11 +1703,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # Back of the box - only download if not already present
     if _wants(metadata, 'boxart_back'):
-        back_url = parsed_media.get('boxart_back')
-        if back_url:
-            ext = _url_ext(back_url, 'png')
-        else:
-            back_url, ext = _pick_media(medias, ('box-2D-back',), 'png', own_region)
+        back_url, ext = _pick_media(medias, ('box-2D-back',), 'png', own_region)
         if back_url:
             media_jobs['boxart_back'] = _ss_job(
                 [(back_url, ext)], os.path.join(IMAGE_PATH, 'boxart_back'),
@@ -1783,18 +1724,11 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # Fanart - only download if not already present
     if not metadata['fanart']:
-        fanart_url = parsed_media.get('fanart')
-        if not fanart_url:
-            for m in medias:
-                if m.get('type') == 'fanart':
-                    fanart_url = m.get('url')
-                    if fanart_url:
-                        ext = _safe_ext(m.get('format'), 'jpg')
-                        break
-            else:
-                ext = 'jpg'
-        else:
-            ext = _url_ext(fanart_url, 'jpg')
+        fanart_url, ext = None, 'jpg'
+        for m in medias:
+            if m.get('type') == 'fanart' and m.get('url'):
+                fanart_url, ext = m['url'], _safe_ext(m.get('format'), 'jpg')
+                break
 
         if fanart_url:
             media_jobs['fanart'] = _ss_job(
@@ -1816,11 +1750,8 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     if not metadata['video']:
         # The smaller `video-normalized` first; the full `video` only if that
         # one cannot be had, such as over the download size cap.
-        if parsed_media.get('video'):
-            video_choices = [(parsed_media['video'], _url_ext(parsed_media['video'], 'mp4'))]
-        else:
-            video_choices = [_pick_media(medias, (kind,), 'mp4', own_region)
-                             for kind in ('video-normalized', 'video')]
+        video_choices = [_pick_media(medias, (kind,), 'mp4', own_region)
+                         for kind in ('video-normalized', 'video')]
         if any(url for url, _e in video_choices):
             media_jobs['video'] = _ss_job(
                 video_choices, os.path.join(STATIC_PATH, 'videos'),
@@ -1828,11 +1759,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
 
     # Manual - only download if not already present
     if not metadata['manual']:
-        manual_url = parsed_media.get('manual')
-        if manual_url:
-            ext = _url_ext(manual_url, 'pdf')
-        else:
-            manual_url, ext = _pick_media(medias, ('manuel',), 'pdf', own_region)
+        manual_url, ext = _pick_media(medias, ('manuel',), 'pdf', own_region)
 
         if manual_url:
             media_jobs['manual'] = _ss_job(
@@ -1863,21 +1790,16 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
     start_num = len(existing_screenshots)
 
-    # Collect up to 5 candidate screenshot URLs — the parsed screenshot first,
-    # then the raw medias list — assigning a distinct indexed filename to each,
+    # Collect up to 5 candidate screenshot URLs from the medias list,
+    # assigning a distinct indexed filename to each,
     # skipping any already present. They then download concurrently.
     _ss_candidates = []
-    if parsed_media.get('screenshot'):
-        _u = parsed_media['screenshot']
-        _ss_candidates.append((_u, _url_ext(_u, 'png')))
     for m in medias:
         if m.get('type') == 'ss' and m.get('url'):
             _ss_candidates.append((m['url'], _safe_ext(m.get('format'), 'png')))
     # Four shots and the title screen, which keeps its place in the five.
     _ss_candidates = _ss_candidates[:4]
     _title_url, _title_ext = _pick_media(medias, ('sstitle',), 'png', own_region)
-    if parsed_media.get('titlescreen'):
-        _title_url, _title_ext = parsed_media['titlescreen'], _url_ext(parsed_media['titlescreen'], 'png')
     if _title_url:
         _ss_candidates.append((_title_url, _title_ext))
 
@@ -1991,18 +1913,8 @@ def apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True):
         metadata['modes'] = normalize_modes(ai_data['modes'])
         result['filled_fields'].append('modes (AI)')
 
-    if ai_data.get('esrb_rating') and _should_apply('esrb_rating'):
-        metadata['esrb_rating'] = ai_data['esrb_rating']
-        result['filled_fields'].append('esrb_rating (AI)')
-
-    if ai_data.get('pegi_rating') and _should_apply('pegi_rating'):
-        metadata['pegi_rating'] = ai_data['pegi_rating']
-        result['filled_fields'].append('pegi_rating (AI)')
-
-    # Additional age rating fields
-    rating_fields = ['cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating',
-                     'grac_rating', 'classind_rating', 'china_rating']
-    for field in rating_fields:
+    # Age rating fields, one per board
+    for field in RATING_COLUMNS:
         if ai_data.get(field) and _should_apply(field):
             metadata[field] = ai_data[field]
             result['filled_fields'].append(f'{field} (AI)')

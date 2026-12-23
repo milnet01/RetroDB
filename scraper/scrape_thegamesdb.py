@@ -766,6 +766,20 @@ def _fetch_game_images(game_id):
 # IMAGE DOWNLOAD
 # =============================================================================
 
+def tgdb_image_file(db_game_id, image_url, image_type, suffix=''):
+    """(absolute address, file name) a TheGamesDB image is downloaded from and to."""
+    # TGDB sometimes returns relative paths.
+    if image_url.startswith('//'):
+        image_url = 'https:' + image_url
+    elif not image_url.startswith('http'):
+        image_url = f"https://cdn.thegamesdb.net/{image_url.removeprefix('/')}"
+    # The address's extension or jpg, translated to the configured ingest
+    # format (e.g. WebP).
+    url_ext = os.path.splitext(image_url.split('?')[0])[1] or '.jpg'
+    from services.image_utils import preferred_image_extension
+    return image_url, f"{db_game_id}_tgdb{suffix}{preferred_image_extension(image_type, url_ext)}"
+
+
 def _download_tgdb_image(db_game_id, image_url, image_type, suffix='', overwrite=False):
     """Download a TGDB image to IMAGE_PATH/<image_type>/.
 
@@ -781,22 +795,8 @@ def _download_tgdb_image(db_game_id, image_url, image_type, suffix='', overwrite
         return None
 
     try:
-        # Make URL absolute (TGDB CDN sometimes returns relative paths).
-        if image_url.startswith('//'):
-            image_url = 'https:' + image_url
-        elif not image_url.startswith('http'):
-            if image_url.startswith('/'):
-                image_url = f"https://cdn.thegamesdb.net{image_url}"
-            else:
-                image_url = f"https://cdn.thegamesdb.net/{image_url}"
-
-        # Get file extension from URL or default to jpg, then translate to the
-        # configured ingest format (e.g. WebP).
-        url_ext = os.path.splitext(image_url.split('?')[0])[1] or '.jpg'
-        from services.image_utils import media_folder, preferred_image_extension
-        ext = preferred_image_extension(image_type, url_ext)
-
-        filename = f"{db_game_id}_tgdb{suffix}{ext}"
+        from services.image_utils import media_folder
+        image_url, filename = tgdb_image_file(db_game_id, image_url, image_type, suffix)
         local_dir = os.path.join(IMAGE_PATH, media_folder(image_type))
         os.makedirs(local_dir, exist_ok=True)
         local_path = os.path.join(local_dir, filename)

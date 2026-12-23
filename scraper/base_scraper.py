@@ -6,6 +6,7 @@
 # scraper module can use without requiring class inheritance.
 # =============================================================================
 
+import functools
 import requests
 import logging
 import random
@@ -14,6 +15,7 @@ import os
 import re
 import sqlite3
 import sys
+from urllib.parse import urlsplit
 
 # Ensure project root is on path for config import
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -27,6 +29,12 @@ _http_session = requests.Session()
 _http_session.headers.update({
     'Accept': 'application/json',
 })
+
+# Downloads of addresses a scraper was handed have a pool of their own, used
+# only inside pin_host_ip(). A kept-alive connection is reused with no DNS
+# lookup, so one an unpinned API call opened would skip the pin (PASS-59-695).
+_download_session = requests.Session()
+_download_session.headers.update(_http_session.headers)
 
 
 def get_scraper_conn():
@@ -248,6 +256,22 @@ def downloaded_media_ok(tmp_path, dest_path):
         return False
 
 
+def within_screenscraper_limit(fetch):
+    """Run `fetch(url, ...)` holding one of the ScreenScraper account's threads
+    when the address is ScreenScraper's (PASS-59-696)."""
+    @functools.wraps(fetch)
+    def limited(url, *args, **kwargs):
+        host = urlsplit(url or '').hostname or ''
+        if host != 'screenscraper.fr' and not host.endswith('.screenscraper.fr'):
+            return fetch(url, *args, **kwargs)
+        # Imported here: scrape_screenscraper imports this module.
+        from scraper.scrape_screenscraper import thread_slot
+        with thread_slot():
+            return fetch(url, *args, **kwargs)
+    return limited
+
+
+@within_screenscraper_limit
 def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=False):
     """
     Download an image from a URL to a local path. Skips download if the
@@ -328,7 +352,7 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
         # Walk the redirect chain manually so every hop goes through the
         # SSRF validator. If no redirect is returned, safe_url == url.
         safe_url, pinned_ip, err = validate_and_pin_url(
-            _http_session, url, max_redirects=3, timeout=timeout,
+            _download_session, url, max_redirects=3, timeout=timeout,
         )
         if err:
             logger.warning(f"SSRF block: redirect chain rejected for {url} ({err})")
@@ -346,7 +370,7 @@ def download_image(url, dest_path, timeout=15, screenshot_of=None, overwrite=Fal
         # Pass 45.2: pin_host_ip() forces every getaddrinfo for `pinned_host`
         # within this thread to return `pinned_ip` for the duration of the GET,
         # so a hostile DNS server can't flip the record after validation.
-        with pin_host_ip(pinned_host, pinned_ip), _http_session.get(safe_url, timeout=timeout, stream=True, allow_redirects=False) as response:
+        with pin_host_ip(pinned_host, pinned_ip), _download_session.get(safe_url, timeout=timeout, stream=True, allow_redirects=False) as response:
             if response.status_code != 200:
                 logger.warning(f"Image download failed: HTTP {response.status_code} - {safe_url}")
                 return False

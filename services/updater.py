@@ -23,12 +23,11 @@ import os
 import re
 import shutil
 import stat
-import subprocess
 import sys
 import threading
 import time
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional
 
 import requests

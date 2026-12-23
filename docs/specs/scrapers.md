@@ -302,7 +302,7 @@ Hand-off points:
 
 | Service | Gap between calls | Stops when | For |
 |---|---|---|---|
-| ScreenScraper | The reply's `maxrequestspermin`; doubled on a 429. One call at a time. Its media downloads run at most `min(3, maxthreads)` at once, and so does the screenshot pool (`account_max_threads`: 1 until a reply gives `maxthreads`) | A 430 or 431, a reply in words naming a quota, or a reply at its daily limit | One hour: the service does not say when its day ends |
+| ScreenScraper | The reply's `maxrequestspermin`; doubled on a 429. One call at a time. API calls and downloads from screenscraper.fr addresses together hold at most `maxthreads` thread slots, across all scrapes (`scrape_screenscraper.thread_slot`, PASS-59-696). Its media downloads run at most `min(3, maxthreads)` at once, and so does the screenshot pool (`account_max_threads`: 1 until a reply gives `maxthreads`) | A 430 or 431, a reply in words naming a quota, or a reply at its daily limit | One hour: the service does not say when its day ends |
 | TheGamesDB | None; the limit is monthly | A reply shows a key spent, or a 403 or 429: that key is passed over. All keys passed over stops the service | The reply's refresh timer, or one day |
 | RAWG | 0.3 s | A 401, 403 or 429 naming a limit, or `X-RateLimit-Remaining` at zero | One day |
 | IGDB | 0.26 s: its limit is 4 a second | Never; a 429 raises, as other errors do | - |
@@ -320,7 +320,7 @@ The Settings allowance check calls TheGamesDB's `/v1/API/Limit`, which its docum
 
 `http_get(url, params=None, headers=None, timeout=30, retries=2, max_bytes=None)` and `http_post(url, data=None, json_data=None, headers=None, timeout=30, retries=2, max_bytes=None)`:
 
-- Shared `requests.Session` for connection pooling.
+- Shared `requests.Session` for connection pooling. Downloads of addresses a scraper was handed use a second one (`base_scraper._download_session`), only inside `pin_host_ip`, so a kept-alive connection opened without the pin is never reused for them (PASS-59-695).
 - Exponential backoff with jitter on transient failures: `(2 ** attempt) + random.random()` seconds, max 2 retries (Pass 26.4). 429 respects `Retry-After` header (capped at 60 s). 500/502/503/504 retried; other 4xx returned to caller.
 - `max_bytes` cap on response body (Pass 32.14) — checks `Content-Length` first, then `len(response.content)`. Applied on AI + RA paths where the body is otherwise unbounded.
 

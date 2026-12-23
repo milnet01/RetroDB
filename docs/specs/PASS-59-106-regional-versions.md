@@ -212,7 +212,8 @@ numeral II to X not joined to a hyphen, so "X-Men" has none). On the
 live library, wrong scrapes gave sequels their first game's ids
 (2026-10-19). Two numbered names still pair: a regional
 release can be renumbered (Final Fantasy III in the USA is Final Fantasy
-VI in Japan). Pairs join into groups through
+VI in Japan). A file whose name carries a bad-dump mark (`[b]`, `[b1]`) is
+never paired with one that does not (PASS-59-746). Pairs join into groups through
 shared members. Each suggestion lists its members and the signals that
 fired.
 

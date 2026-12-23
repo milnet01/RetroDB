@@ -365,7 +365,7 @@ class TestPass40_15DownloadImageAtomic:
         monkeypatch.setattr(ssrf_mod, 'validate_redirect_chain',
                             lambda *a, **kw: ('http://example.test/img.png', None))
 
-        # Stub _http_session.get to return a fake streaming response.
+        # Stub _download_session.get to return a fake streaming response.
         class _Resp:
             status_code = 200
             headers = {'Content-Length': '12'}
@@ -385,7 +385,7 @@ class TestPass40_15DownloadImageAtomic:
             def get(self, *a, **kw):
                 return _Resp()
 
-        monkeypatch.setattr(mod, '_http_session', _Session())
+        monkeypatch.setattr(mod, '_download_session', _Session())
 
         dest = tmp_path / 'sub' / 'image.png'
         ok = mod.download_image('http://example.test/img.png', str(dest))

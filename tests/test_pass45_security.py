@@ -478,7 +478,7 @@ class TestPass45_2DnsRebindingPin:
         fake_get, observed = self._capture_pin_during_get()
 
         from scraper import base_scraper
-        monkeypatch.setattr(base_scraper._http_session, 'get',
+        monkeypatch.setattr(base_scraper._download_session, 'get',
                             lambda *a, **kw: fake_get(*a, **kw))
         # Skip the post-download finalize step — we only care about the GET.
         monkeypatch.setattr('services.image_utils.finalize_downloaded_image',
@@ -500,12 +500,12 @@ class TestPass45_2DnsRebindingPin:
         fake_get, observed = self._capture_pin_during_get()
 
         # Pass 51.3: _download_and_finalize now streams through the shared
-        # base_scraper._http_session (pooled connection reuse), mirroring
+        # base_scraper._download_session (pooled connection reuse), mirroring
         # base_scraper.download_image. pin_host_ip() still wraps the GET, so the
         # DNS-rebinding guarantee is unchanged — patch the session the function
         # actually uses (same object the local import binds), not module `requests`.
         from scraper import metadata_merger, base_scraper
-        monkeypatch.setattr(base_scraper._http_session, 'get',
+        monkeypatch.setattr(base_scraper._download_session, 'get',
                             lambda *a, **kw: fake_get(*a, **kw))
         monkeypatch.setattr(metadata_merger, 'finalize_downloaded_image',
                             lambda *a, **kw: None)

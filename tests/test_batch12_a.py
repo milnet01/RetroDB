@@ -130,8 +130,8 @@ def merger_network(tmp_path, monkeypatch):
         monkeypatch.setattr(m, 'IMAGE_PATH', str(tmp_path))
     monkeypatch.setattr(mod, 'finalize_downloaded_image', lambda *a: None)
     session = _Session({})
-    monkeypatch.setattr(base_scraper._http_session, 'get', session.get)
-    monkeypatch.setattr(base_scraper._http_session, 'head', session.head)
+    monkeypatch.setattr(base_scraper._download_session, 'get', session.get)
+    monkeypatch.setattr(base_scraper._download_session, 'head', session.head)
     os.makedirs(tmp_path / 'screenshots', exist_ok=True)
     return session, tmp_path
 
@@ -180,10 +180,12 @@ def _ss_media_run(monkeypatch, fail=()):
     metadata['boxart_back'] = None
     metadata['game_logo'] = None
     ss = {
-        'media': {'boxart_front': 'https://x/b.png', 'boxart_3d': 'https://x/3.png',
-                  'boxart_back': 'https://x/k.png', 'fanart': 'https://x/f.jpg',
-                  'manual': 'https://x/m.pdf'},
-        'medias': [{'type': 'wheel-hd', 'url': 'https://x/whd.png', 'format': 'png'},
+        'medias': [{'type': 'box-2D', 'url': 'https://x/b.png', 'format': 'png'},
+                   {'type': 'box-3D', 'url': 'https://x/3.png', 'format': 'png'},
+                   {'type': 'box-2D-back', 'url': 'https://x/k.png', 'format': 'png'},
+                   {'type': 'fanart', 'url': 'https://x/f.jpg', 'format': 'jpg'},
+                   {'type': 'manuel', 'url': 'https://x/m.pdf', 'format': 'pdf'},
+                   {'type': 'wheel-hd', 'url': 'https://x/whd.png', 'format': 'png'},
                    {'type': 'wheel', 'url': 'https://x/w.jpg', 'format': 'jpg'},
                    {'type': 'video-normalized', 'url': 'https://x/vn.mp4', 'format': 'mp4'},
                    {'type': 'video', 'url': 'https://x/v.mkv', 'format': 'mkv'}],

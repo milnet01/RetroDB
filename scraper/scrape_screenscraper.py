@@ -13,6 +13,7 @@ import logging
 import re
 import os
 import threading
+from contextlib import contextmanager
 
 from services import rom_identity
 from services.game_utils import is_arcade_set
@@ -27,6 +28,25 @@ logger = logging.getLogger(__name__)
 # again after this long: one call an hour, against a run's thousands.
 _LIMIT_RECHECK_SECONDS = 3600
 _one_at_a_time = threading.Lock()
+# Requests to ScreenScraper under way: API calls and media downloads together
+# stay within account_max_threads (PASS-59-696).
+_thread_freed = threading.Condition()
+_threads_in_use = 0
+
+
+@contextmanager
+def thread_slot():
+    """Hold one of the account's threads, waiting while all are in use."""
+    global _threads_in_use
+    with _thread_freed:
+        _thread_freed.wait_for(lambda: _threads_in_use < max(1, account_max_threads))
+        _threads_in_use += 1
+    try:
+        yield
+    finally:
+        with _thread_freed:
+            _threads_in_use -= 1
+            _thread_freed.notify_all()
 
 # ScreenScraper API endpoints
 API_BASE = "https://api.screenscraper.fr/api2"
@@ -204,7 +224,8 @@ def check_credentials(username, password, dev_id=None, dev_password=None):
     try:
         params = auth_params(username, password, dev_id, dev_password)
 
-        response = http_get(USER_INFO_URL, params=params, timeout=30)
+        with thread_slot():
+            response = http_get(USER_INFO_URL, params=params, timeout=30)
 
         if response is not None and response.status_code == 200:
             data = response.json()
@@ -674,11 +695,21 @@ def _note_account_limits(data):
 
 
 def _ss_request_with_retry(url, params, timeout=60, retries=2):
-    """Take the one-at-a-time lock (a free account's maxthreads is 1), then make
-    the call with _ss_request, which does the retrying. Call this, not
-    _ss_request: it skips the lock."""
-    with _one_at_a_time:
+    """Take the one-at-a-time lock and a thread slot, then make the call with
+    _ss_request, which does the retrying. Call this, not _ss_request: it skips
+    both."""
+    with _one_at_a_time, thread_slot():
         return _ss_request(url, params, timeout, retries)
+
+
+def _refused_as_too_large(response):
+    """A reply over the size cap, as an empty 413: the service answered, so a
+    caller must not count it as down (PASS-59-704). Closing returns the pooled
+    connection a streamed reply holds (PASS-59-247)."""
+    response.close()
+    response.status_code = 413
+    response._content = b''
+    return response
 
 
 def _ss_request(url, params, timeout, retries):
@@ -687,11 +718,13 @@ def _ss_request(url, params, timeout, retries):
 
     Retries on timeouts, 429 (too fast) and 5xx (server errors) with exponential
     backoff. 430 and 431 mean the day's limit is spent, so they stop the service
-    instead. Returns the Response object, or None with nothing sent if stopped.
+    instead. Returns the Response object, or None when no reply came or nothing
+    was sent because the service is stopped.
 
     Pass 25.7 — enforce MAX_API_RESPONSE_BYTES (default 10 MB) on successful
     responses. A giant SS JSON body would OOM the worker during `.json()`
-    parse; bail before Python has to allocate the decode buffer.
+    parse; bail before Python has to allocate the decode buffer. Such a reply
+    comes back as _refused_as_too_large leaves it.
     """
     import time as _time
 
@@ -716,10 +749,7 @@ def _ss_request(url, params, timeout, retries):
                     logger.warning(
                         f"ScreenScraper response too large ({declared} > {max_bytes}) — skipping"
                     )
-                    # A streamed reply holds its pooled connection until
-                    # closed (PASS-59-247).
-                    response.close()
-                    return None
+                    return _refused_as_too_large(response)
                 # Force full body read under the cap so downstream .json()
                 # gets a bounded payload. Abort as soon as we exceed max_bytes
                 # rather than letting requests buffer the whole body.
@@ -732,8 +762,7 @@ def _ss_request(url, params, timeout, retries):
                         logger.warning(
                             f"ScreenScraper response exceeded {max_bytes} bytes mid-stream — discarding"
                         )
-                        response.close()
-                        return None
+                        return _refused_as_too_large(response)
                 # Re-inject the bounded body so callers can still use .json()/.text.
                 response._content = bytes(buf)
                 return response
