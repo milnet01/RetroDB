@@ -322,14 +322,14 @@ def rom_tools_hub():
 
 
 @tools_bp.route('/tools/archive-scanner')
-@login_required
+@editor_required
 def archive_scanner():
     """Archive Scanner tool page"""
     return render_template('archive_scanner.html', rom_path=_get_rom_path())
 
 
 @tools_bp.route('/tools/chd-converter')
-@login_required
+@editor_required
 def chd_converter():
     """CHD Converter tool page"""
     return render_template('chd_converter.html', rom_path=_get_rom_path(),
@@ -337,14 +337,14 @@ def chd_converter():
 
 
 @tools_bp.route('/tools/chd-verify')
-@login_required
+@editor_required
 def chd_verify():
     """CHD Verify tool page"""
     return render_template('chd_verify.html', rom_path=_get_rom_path())
 
 
 @tools_bp.route('/tools/duplicate-finder')
-@login_required
+@editor_required
 def duplicate_finder():
     """Duplicate Finder tool page"""
     return render_template('duplicate_finder.html', rom_path=_get_rom_path(),
@@ -1712,7 +1712,7 @@ def api_screenshot_review_scan():
 
 
 @tools_bp.route('/tools/screenshot-dedup')
-@login_required
+@editor_required
 def screenshot_dedup():
     """Screenshot Deduplication tool page"""
     return render_template('screenshot_dedup.html')
