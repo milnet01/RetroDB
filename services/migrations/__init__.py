@@ -83,6 +83,7 @@ MIGRATIONS = [
     '056_games_ra_index',
     '057_games_last_scraped',
     '058_playtime_source',
+    '059_home_system_types',
 ]
 
 

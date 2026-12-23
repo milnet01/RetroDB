@@ -198,9 +198,9 @@ def _get_top_games(system_id, museum_data):
     return top_games
 
 
-# SYSTEM_TYPE_MAP calls these Arcade, but they are not arcade boards: the home
-# Neo Geo, a folder named only after Sega, and a pinball simulator.
-_NOT_ARCADE_BOARDS = frozenset({'neogeoaes', 'sega', 'vpinball'})
+# SYSTEM_TYPE_MAP calls this Arcade, but a folder named only after Sega may
+# hold anything.
+_NOT_ARCADE_BOARDS = frozenset({'sega'})
 
 
 def _map_type(folder):

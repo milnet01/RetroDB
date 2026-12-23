@@ -34,7 +34,7 @@ SYSTEM_TYPE_MAP = {
     '3do': 'Console', 'jaguar': 'Console', 'jaguarcd': 'Console', 'colecovision': 'Console', 'coleco': 'Console',
     'intellivision': 'Console', 'channelf': 'Console', 'odyssey2': 'Console', 'videopac': 'Console', 'vectrex': 'Console',
     'atari2600': 'Console', 'atari5200': 'Console', 'atari7800': 'Console',
-    'neogeo': 'Console', 'neogeocd': 'Console', 'neogeocdjp': 'Console',
+    'neogeo': 'Console', 'neogeoaes': 'Console', 'neogeocd': 'Console', 'neogeocdjp': 'Console',
     'fds': 'Console', 'famicom': 'Console', 'superfamicom': 'Console', 'sfc': 'Console',
     'satellaview': 'Console', 'sufami': 'Console',
     'pokemini': 'Console', 'uzebox': 'Console', 'megaduck': 'Console',
@@ -72,6 +72,7 @@ SYSTEM_TYPE_MAP = {
     'neogeopocket': 'Handheld', 'neogeopocketcolor': 'Handheld', 'swancrystal': 'Handheld',
 
     # Computers
+    'vpinball': 'Computer',  # Visual Pinball, a Windows program
     'amiga': 'Computer', 'amiga500': 'Computer', 'amiga600': 'Computer', 'amiga1200': 'Computer', 'amigacd32': 'Computer',
     'amstradcpc': 'Computer', 'cpc': 'Computer', 'apple2': 'Computer', 'apple2gs': 'Computer',
     'atari800': 'Computer', 'atarist': 'Computer', 'atarixe': 'Computer',
@@ -121,11 +122,10 @@ SYSTEM_TYPE_MAP = {
     'model1': 'Arcade', 'model2': 'Arcade', 'model3': 'Arcade',
     'sega': 'Arcade', 'segamodel': 'Arcade',
     'daphne': 'Arcade', 'laserdisc': 'Arcade',
-    'neogeoaes': 'Arcade', 'consolearcade': 'Arcade',
+    'consolearcade': 'Arcade',
     'stv': 'Arcade',  # Sega Titan Video
     'triforce': 'Arcade',  # Nintendo/Sega/Namco arcade
     'type-x': 'Arcade',  # Taito Type X
-    'vpinball': 'Arcade',  # Virtual Pinball
 }
 
 # Computer systems use Year + Publisher naming in ROM filenames.
