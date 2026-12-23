@@ -597,7 +597,7 @@ const UnifiedToastController = {
 
     /**
      * Set up BroadcastChannel for cross-tab communication.
-     * Messages: job-started, job-completed, job-cancelled
+     * Messages: job-started, job-ended, job-cancelled
      */
     setupBroadcastChannel() {
         try {
@@ -613,7 +613,7 @@ const UnifiedToastController = {
 
     /**
      * Broadcast a job event to all other tabs.
-     * @param {string} event - Event type: 'job-started', 'job-completed', 'job-cancelled'
+     * @param {string} event - Event type: 'job-started', 'job-ended', 'job-cancelled'
      * @param {string} jobType - Operation type (e.g. 'bulk-scrape', 'ra-sync')
      * @param {Object} [data] - Optional status data to include
      */
@@ -644,7 +644,7 @@ const UnifiedToastController = {
                 this._startActivePolling(jobType);
                 break;
             }
-            case 'job-completed': {
+            case 'job-ended': {
                 // Another tab's poll saw the job stop (it finished, or ended
                 // without finishing) — poll once more to settle our toast
                 this.activeOperations.set(jobType, false);
@@ -1109,7 +1109,7 @@ const UnifiedToastController = {
             } else if (!isActive && wasActive && data.completed) {
                 // Job completed normally — stop polling, broadcast
                 this._stopTypePolling(type);
-                this.broadcast('job-completed', type, data);
+                this.broadcast('job-ended', type, data);
             } else if (!isActive && wasActive && !data.completed && hasToast) {
                 // Job stopped without completing (server restart) but toast still visible.
                 // Keep polling at a slower rate to detect auto-resume.
@@ -1122,10 +1122,10 @@ const UnifiedToastController = {
                 }
             } else if (!isActive && wasActive) {
                 // Job stopped without completing and no toast shows: stop polling.
-                // Other tabs still get 'job-completed', whose handler does one
+                // Other tabs still get 'job-ended', whose handler does one
                 // last poll of this job.
                 this._stopTypePolling(type);
-                this.broadcast('job-completed', type, data);
+                this.broadcast('job-ended', type, data);
             } else if (!isActive && !this.pollCallbacks.has(type) && !hasToast) {
                 // Not active, no callback, no toast — ensure no interval is running
                 this._stopTypePolling(type);
