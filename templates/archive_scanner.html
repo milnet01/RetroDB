@@ -769,12 +769,13 @@
 const DELETE_LABEL = {{ _('Delete')|tojson }};
 const CREATE_M3U_LABEL = {{ _('Create M3U')|tojson }};
 let currentTaskId = null;
+let resultsTaskId = null;  // the scan the shown rows came from
 let isPaused = false;
 let scanResults = [];
 let currentArchivePath = null;
 let currentArchiveType = null;
 let basePath = {{ rom_path|tojson }} + '/';
-let excludedPaths = ['mame', 'ps3', 'xbox360'];
+let excludedPaths = [];  // the server default, until the settings load
 
 // Batch operation state
 let batchState = {
@@ -884,6 +885,7 @@ SessionState.setKey('archiveScannerState');
 function saveSessionState() {
     SessionState.save({
         taskId: currentTaskId,
+        resultsTaskId: resultsTaskId,
         results: scanResults,
         isPaused: isPaused
     });
@@ -893,6 +895,7 @@ function loadSessionState() {
     try {
         const state = SessionState.load();
         if (state) {
+            resultsTaskId = state.resultsTaskId || null;
             if (state.taskId) {
                 // Try to reconnect to the task
                 currentTaskId = state.taskId;
@@ -926,6 +929,7 @@ function loadSessionState() {
                 updateStats();
                 document.getElementById('statsSummary').style.display = 'flex';
                 updateBatchButtons();
+                if (resultsTaskId) expireForgottenResults(resultsTaskId);
             }
         }
     } catch (error) {
@@ -935,6 +939,19 @@ function loadSessionState() {
 
 function clearSessionState() {
     SessionState.clear();
+}
+
+// PASS-59-823 — finished rows outlive the server's record of their scan.
+// A 404 says it forgot them; any other failure leaves the rows alone.
+async function expireForgottenResults(taskId) {
+    try {
+        await API.get(`/api/rom-tools/task/${taskId}`);
+    } catch (error) {
+        // A scan started meanwhile owns the table now.
+        if (error.status === 404 && resultsTaskId === taskId) {
+            SessionState.expire(clearResults);
+        }
+    }
 }
 
 async function loadSettings() {
@@ -1103,6 +1120,7 @@ async function startScan() {
         
         if (data.success) {
             currentTaskId = data.task_id;
+            resultsTaskId = data.task_id;
             saveSessionState();  // Save task ID to session
             TaskPoller.start(currentTaskId, {
                 onProgress: handleScanProgress,
@@ -1172,6 +1190,7 @@ function handleScanDone() {
 
 function handleScanNotFound() {
     currentTaskId = null;
+    resultsTaskId = null;  // the partial rows are kept, as the message says
     resetUI();
     saveSessionState();
     showModal('⚠️ ' + {{ _('Scan Interrupted')|tojson }}, {{ _('The scan was interrupted (server may have restarted). Results so far have been preserved.')|tojson }});
@@ -1192,6 +1211,7 @@ async function cancelScan() {
 
 function clearResults() {
     scanResults = [];
+    resultsTaskId = null;
     updateResultsTable();
     updateStats();
     document.getElementById('statsSummary').style.display = 'none';
@@ -1211,7 +1231,7 @@ function updateResultsTable() {
                 <td colspan="6">
                     <div class="empty-state">
                         <div class="icon">📦</div>
-                        <p>No issues found yet. Run a scan to detect archive problems.</p>
+                        <p>${escapeHtml({{ _('No issues found yet. Run a scan to detect archive problems.')|tojson }})}</p>
                     </div>
                 </td>
             </tr>
@@ -1219,6 +1239,13 @@ function updateResultsTable() {
         return;
     }
     
+    // The badge's capitals come from .type-badge's text-transform.
+    const typeLabels = {
+        'corrupted': {{ _('Corrupted')|tojson }},
+        'multi-file': {{ _('Multi-file')|tojson }},
+        'unwanted': {{ _('Unwanted')|tojson }}
+    };
+
     tbody.innerHTML = scanResults.map((result, index) => {
         // Format file count based on type
         let fileCountDisplay = result.file_count || '-';
@@ -1230,11 +1257,11 @@ function updateResultsTable() {
         <tr data-index="${index}">
             <td>${index + 1}</td>
             <td>${escapeHtml(result.timestamp || formatTimestamp(new Date()))}</td>
-            <td><span class="type-badge ${escapeHtml(result.type)}">${escapeHtml(result.type.toUpperCase())}</span></td>
-            <td title="${result.type === 'multi-file' ? 'ROM files / Total files' : ''}">${escapeHtml(String(fileCountDisplay))}</td>
+            <td><span class="type-badge ${escapeHtml(result.type)}">${escapeHtml(typeLabels[result.type] || result.type)}</span></td>
+            <td title="${result.type === 'multi-file' ? escapeHtml({{ _('ROM files / Total files')|tojson }}) : ''}">${escapeHtml(String(fileCountDisplay))}</td>
             <td class="path-cell" title="${escapeHtml(result.path)}" data-path="${escapeHtml(result.path)}" data-on-click="viewArchive" data-args="${actionArgs('$this.dataset.path', String(result.type))}">${escapeHtml(result.relative_path || result.path)}</td>
             <td class="action-cell">
-                <button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="viewArchive" data-args="${actionArgs('$this.dataset.path', String(result.type))}">👁️ View</button>
+                <button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="viewArchive" data-args="${actionArgs('$this.dataset.path', String(result.type))}">👁️ ${escapeHtml({{ _('View')|tojson }})}</button>
                 ${IS_ADMIN_USER && result.type === 'unwanted' ? `<button type="button" class="action-btn danger" data-path="${escapeHtml(result.path)}" data-on-click="removeUnwanted" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(DELETE_LABEL)}" title="${escapeHtml(DELETE_LABEL)}">🗑️</button>` : ''}
                 ${IS_ADMIN_USER && result.type === 'multi-file' ? `<button type="button" class="action-btn" data-path="${escapeHtml(result.path)}" data-on-click="createM3U" data-args="${actionArgs('$this.dataset.path')}" aria-label="${escapeHtml(CREATE_M3U_LABEL)}" title="${escapeHtml(CREATE_M3U_LABEL)}">💿</button>` : ''}
             </td>
@@ -1266,7 +1293,7 @@ async function viewArchive(path, type) {
     currentArchivePath = path;
     currentArchiveType = type || 'unknown';
     document.getElementById('archiveModalTitle').textContent = `📦 ${path.split('/').pop()}`;
-    document.getElementById('archiveFileList').innerHTML = '<li class="archive-file-item">Loading...</li>';
+    document.getElementById('archiveFileList').innerHTML = '<li class="archive-file-item">' + escapeHtml({{ _('Loading...')|tojson }}) + '</li>';
     document.getElementById('archiveModal').classList.add('active');
     
     // Show/hide Remove Selected button based on type
@@ -1315,11 +1342,11 @@ async function viewArchive(path, type) {
                 }).join('');
             }
         } else {
-            document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">Error: ${escapeHtml(data.error || 'Could not read archive')}</li>`;
+            document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">${escapeHtml(t({{ _('Error: {message}')|tojson }}, {message: data.error || {{ _('Could not read archive')|tojson }}}))}</li>`;
         }
     } catch (error) {
         if (request !== archiveRequest) return;
-        document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">Error: ${escapeHtml(error.message || 'An error occurred')}</li>`;
+        document.getElementById('archiveFileList').innerHTML = `<li class="archive-file-item">${escapeHtml(t({{ _('Error: {message}')|tojson }}, {message: error.message || {{ _('An error occurred')|tojson }}}))}</li>`;
     }
 }
 
