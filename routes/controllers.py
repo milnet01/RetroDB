@@ -374,22 +374,6 @@ def api_set_system_default_controllers(system_id):
     return success(message=f'Set {len(controller_ids)} default controller(s)')
 
 
-@bp.route('/api/systems/<int:system_id>/default-controller', methods=['POST'])
-@editor_required
-@handle_api_errors
-def api_set_system_default_controller(system_id):
-    """Set one default controller for a system, or clear it"""
-    data = request.get_json(silent=True)
-    if not isinstance(data, dict):
-        return error(_('Request body must be a JSON object'), 400)
-
-    refused = _set_default_controllers(system_id, [data.get('controller_id')])
-    if refused:
-        return refused
-
-    return success(message='Default controller updated')
-
-
 @bp.route('/api/systems/assign-default-controllers', methods=['POST'])
 @editor_required
 @handle_api_errors

@@ -1,6 +1,4 @@
-"""Both default-controller endpoints replace a system's defaults the same way."""
-import pytest
-
+"""Setting a system's default controllers replaces the old ones."""
 from tests.test_pass59_63_routes import db  # noqa: F401
 
 
@@ -10,25 +8,21 @@ def _state(db, cid):
     return link['is_default'] if link else None
 
 
-@pytest.mark.parametrize('url, body', [
-    ('default-controllers', lambda cid: {'controller_ids': [cid]}),
-    ('default-controller', lambda cid: {'controller_id': cid}),
-])
-def test_setting_and_clearing_defaults(db, admin_test_client, url, body):  # noqa: F811
+def test_setting_and_clearing_defaults(db, admin_test_client):  # noqa: F811
     old, new = (db.conn.execute("INSERT INTO controllers (name) VALUES (?)",
-                                (f'P5963 {url} {n}',)).lastrowid for n in ('old', 'new'))
+                                (f'P5963 one {n}',)).lastrowid for n in ('old', 'new'))
     db.conn.execute("INSERT INTO system_controllers (system_id, controller_id, is_default) "
                     "VALUES (?, ?, 1)", (db.sid, old))
     db.conn.execute("UPDATE systems SET default_controller_id = ? WHERE id = ?", (old, db.sid))
     db.conn.commit()
     client, csrf = admin_test_client()
-    post = lambda payload: client.post(f'/api/systems/{db.sid}/{url}', json=payload,
+    post = lambda payload: client.post(f'/api/systems/{db.sid}/default-controllers', json=payload,
                                        headers={'X-CSRF-Token': csrf})
 
-    assert post(body(987654321)).status_code == 404
+    assert post({'controller_ids': [987654321]}).status_code == 404
     assert _state(db, old) == 1
 
-    assert post(body(new)).status_code == 200
+    assert post({'controller_ids': [new]}).status_code == 200
     assert (_state(db, old), _state(db, new)) == (0, 1)
     column = db.conn.execute("SELECT default_controller_id FROM systems WHERE id = ?",
                              (db.sid,)).fetchone()

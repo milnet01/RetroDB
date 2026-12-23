@@ -101,7 +101,6 @@ def test_unmark_bonus_disc_clears_parent(db, admin_test_client):
     ('post', '/api/controllers'),
     ('put', '/api/controllers/1'),
     ('post', '/api/systems/1/default-controllers'),
-    ('post', '/api/systems/1/default-controller'),
     ('post', '/api/bonus-discs/link'),
     ('post', '/api/bonus-discs/mark'),
 ])
