@@ -12748,12 +12748,13 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-838] **Fill Missing no longer skips a game after an empty AI Fill (MEDIUM, S).**
+- ✅ [PASS-59-838] **Fill Missing no longer skips a game after an empty AI Fill (MEDIUM, S).**
   - `services/jobs/bulk_scrape.py` reads the newest history entry, and
     an AI Fill counts as a scrape that found nothing. Use the newest entry
     that is not an AI Fill.
   - `test_nothing_new_days_reads_utc_and_local_times` uses an AI entry
     and changes with it.
+  Done 2026-12-24 in 4474ae81.
   **Layman:** A game that AI Fill could not help is left out of Fill Missing for 30 days.
   Kind: fix.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
@@ -12767,6 +12768,9 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
     a locally built standalone ever shared?, 2026-12-24). Recommended:
     do not share the build in `dist/` until this is fixed. The fix
     itself does not wait.
+  Fixed 2026-12-24 in a139214b, checked with the build command stubbed.
+  The item stays open for the user's answer above, and until the next real
+  standalone build has been looked at.
   **Layman:** A package built on the developer machine would contain that machine's own settings file.
   Kind: security.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
@@ -12808,11 +12812,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 1.
 
-- 📋 [PASS-59-842] **Editing a controller keeps it as a console's default (HIGH, S).**
+- ✅ [PASS-59-842] **Editing a controller keeps it as a console's default (HIGH, S).**
   - `routes/controllers.py` deletes all console links and adds them back
     without `is_default`. In one transaction, delete only links no
     longer listed and add only new ones.
   - Found by reading the code; not run yet.
+  Done 2026-12-24 in 8669eac8.
   **Layman:** Changing any detail of a controller silently removes it as the default controller on its consoles.
   Kind: fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
@@ -12829,12 +12834,13 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-844] **Archive scan and CLZ import: healthy files and pages are not refused (MEDIUM, S).**
+- ✅ [PASS-59-844] **Archive scan and CLZ import: healthy files and pages are not refused (MEDIUM, S).**
   - `_verify_archive` in `scraper/rom_tools.py` returns "corrupt" when
     the test program is missing or times out. Report "not checked".
   - `_clz_columns` in `routes/clz_import.py` takes any row holding the
     word "Platform" as the header, a "Platformer" genre too. Ask for both
     a platform and a title heading. No sample PDF was at hand.
+  Done 2026-12-24 in 9570cbfc.
   **Layman:** A missing unzip program makes every zip look corrupted, and a CLZ page can be skipped without a word.
   Kind: fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
