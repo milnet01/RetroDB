@@ -27,8 +27,9 @@ logger = logging.getLogger(__name__)
 
 # Columns a merge never copies across: the row's identity, and the title the
 # editor sees (the removed title becomes an alternate title instead).
+# Whether the kept game is a bonus disc is its own, never taken over.
 _NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_locked',
-               'alternate_titles', 'version_group_id'}
+               'alternate_titles', 'version_group_id', 'is_bonus_disc'}
 
 # Columns that name a game without a foreign key.
 _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
@@ -205,6 +206,9 @@ def merge(keep_id, remove_ids, copies=False):
 
         columns = [c[1] for c in conn.execute("PRAGMA table_info(games)")]
         refs = _game_references(conn)
+        # The kept disc's own game goes first: once it is absorbed the kept
+        # game is no bonus disc, which decides what it takes from the others.
+        remove.sort(key=lambda i: i != rows[keep_id]['parent_game_id'])
         for gone_id in remove:
             _move_version_answers(conn, keep_id, gone_id)
             keep = dict(conn.execute("SELECT * FROM games WHERE id = ?", (keep_id,)).fetchone())

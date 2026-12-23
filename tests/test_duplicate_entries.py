@@ -283,3 +283,34 @@ def test_not_versions_answers_move_to_the_kept_game(vdb):
                              "WHERE ? IN (game_a, game_b) OR ? IN (game_a, game_b) "
                              "ORDER BY 1, 2", (keep, gone)).fetchall()
     assert [tuple(p) for p in pairs] == [(other, keep), (both, keep)]
+
+
+@pytest.mark.parametrize('parent_first', [True, False])
+def test_the_result_does_not_depend_on_which_row_is_older(vdb, parent_first):
+    """PASS-59-796: a kept bonus disc merged with its own game and another
+    entry of it ends up in that entry's version group in either order."""
+    def parent():
+        return vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+
+    def grouped():
+        other = vdb.game('Fuse', rom_path='psn_import/ps3/NPWR1')
+        mate = vdb.game('Fuse (Japan)', rom='Fuse (Japan).iso')
+        version_groups.link([other, mate])
+        return other
+
+    if parent_first:
+        main, other = parent(), grouped()
+    else:
+        other, main = grouped(), parent()
+    keep = vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=1, parent_game_id=main)
+    group = vdb.group_of(other)
+    de.merge(keep, [main, other])
+    assert vdb.group_of(keep) == group
+
+
+def test_a_kept_main_game_is_not_made_a_bonus_disc_by_its_own_disc(vdb):
+    """PASS-59-796"""
+    keep = vdb.game('Fuse', rom='Fuse.iso', is_bonus_disc=None)
+    disc = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse', is_bonus_disc=1, parent_game_id=keep)
+    de.merge(keep, [disc])
+    assert not _row(vdb, keep)['is_bonus_disc']
