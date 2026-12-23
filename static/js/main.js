@@ -1528,7 +1528,7 @@ const KeyboardShortcuts = {
             indicator.id = 'shortcut-pending';
             indicator.style.cssText = `
                 position: fixed;
-                bottom: 20px;
+                bottom: max(20px, var(--toast-room, 0px));
                 left: 50%;
                 transform: translateX(-50%);
                 background: var(--card-bg, #141a23);

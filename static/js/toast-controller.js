@@ -799,6 +799,9 @@ const UnifiedToastController = {
                 resizeTimer = setTimeout(() => {
                     this.positionContainer();
                     this.positionBackToTop();
+                    // Crossing the phone width moves the notice without
+                    // resizing it, which the size observer does not see.
+                    this.reserveRoom();
                 }, 150);
             };
             window.addEventListener('resize', this._resizeHandler, { passive: true });
