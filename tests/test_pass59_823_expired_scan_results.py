@@ -100,11 +100,12 @@ def _archive(html, task_status):
 
 
 @needs_node
-def test_archive_rows_of_a_forgotten_scan_are_cleared_with_a_message(pages):
+def test_archive_rows_of_a_forgotten_scan_stay_and_the_page_says_so_once(pages):
     out = _archive(pages('/tools/archive-scanner', {}), 404)
-    assert out['notices'] == [EXPIRED]
-    assert out['left'] == 0
-    assert 'archiveScannerState' not in out['store']
+    assert out['notices'] == ['These results are from an earlier scan. '
+                              'Scan again if your files have changed.']
+    assert out['left'] == 1
+    assert json.loads(out['store']['archiveScannerState'])['resultsTaskId'] is None
 
 
 @needs_node

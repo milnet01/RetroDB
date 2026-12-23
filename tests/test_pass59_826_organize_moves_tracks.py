@@ -119,3 +119,22 @@ def test_a_sheet_naming_no_track_is_named(psx):
     files = _set(folder)
     (folder / 'Game (Disc 1).cue').write_text('REM empty\n')
     assert 'Game (Disc 1).cue' in organize(files)['error']
+
+
+def test_a_sheet_with_a_byte_order_mark_is_organized(psx):
+    organize, folder = psx
+    files = _set(folder)
+    for name in files:
+        (folder / name).write_text((folder / name).read_text(), encoding='utf-8-sig')
+    assert organize(files)['success'] is True
+
+
+def test_tracks_linked_from_another_folder_move_with_their_sheet(psx, tmp_path):
+    organize, folder = psx
+    files = _set(folder)
+    elsewhere = tmp_path / 'other-drive'
+    elsewhere.mkdir()
+    (folder / 'first.bin').rename(elsewhere / 'first.bin')
+    (folder / 'first.bin').symlink_to(elsewhere / 'first.bin')
+    assert organize(files)['success'] is True
+    assert (folder / 'Game' / 'first.bin').read_bytes() == b'x'

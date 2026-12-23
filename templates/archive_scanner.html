@@ -929,7 +929,7 @@ function loadSessionState() {
                 updateStats();
                 document.getElementById('statsSummary').style.display = 'flex';
                 updateBatchButtons();
-                if (resultsTaskId) expireForgottenResults(resultsTaskId);
+                if (resultsTaskId) noteForgottenResults(resultsTaskId);
             }
         }
     } catch (error) {
@@ -941,15 +941,18 @@ function clearSessionState() {
     SessionState.clear();
 }
 
-// PASS-59-823 — finished rows outlive the server's record of their scan.
-// A 404 says it forgot them; any other failure leaves the rows alone.
-async function expireForgottenResults(taskId) {
+// PASS-59-823 — finished rows outlive the server's record of their scan. They
+// still work, as every action here names the file and not the scan, so they
+// stay, and the page says once that they may be out of date.
+async function noteForgottenResults(taskId) {
     try {
         await API.get(`/api/rom-tools/task/${taskId}`);
     } catch (error) {
         // A scan started meanwhile owns the table now.
         if (error.status === 404 && resultsTaskId === taskId) {
-            SessionState.expire(clearResults);
+            resultsTaskId = null;
+            saveSessionState();
+            showNotification({{ _('These results are from an earlier scan. Scan again if your files have changed.')|tojson }}, 'info');
         }
     }
 }

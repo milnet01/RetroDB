@@ -546,7 +546,8 @@
 /* =============================================================================
    ROOM FOR A JOB NOTICE (PASS-59-800, PASS-59-817)
    A notice sits above every pop-up, so each backdrop gives up the bottom of the
-   window it takes (--toast-room, from toast-controller.js). `html` outranks the
+   window it takes (--toast-room, from toast-controller.js), up to half of it, so
+   a pop-up stays usable on a phone held sideways with two jobs running. `html` outranks the
    padding rules later files and page styles set on these backdrops.
    ============================================================================= */
 
@@ -554,16 +555,16 @@ html :is(.modal-overlay, .modal, .custom-modal, .about-modal-overlay, .gdm-light
         .museum-lightbox, .bulk-scrape-modal, .filter-modal, .archive-modal,
         .batch-progress-modal, .scrape-modal, .rename-modal-overlay,
         .avatar-picker-overlay, .specs-modal) {
-    padding-bottom: var(--toast-room, 0px);
+    padding-bottom: min(var(--toast-room, 0px), 50vh);
 }
 
 /* These backdrops have padding of their own, kept when no notice shows. */
 html :is(.game-detail-modal, .game-edit-modal) {
-    padding-bottom: max(var(--spacing-lg), var(--toast-room, 0px));
+    padding-bottom: max(var(--spacing-lg), min(var(--toast-room, 0px), 50vh));
 }
 
 html .update-overlay {
-    padding-bottom: max(var(--spacing-md), var(--toast-room, 0px));
+    padding-bottom: max(var(--spacing-md), min(var(--toast-room, 0px), 50vh));
 }
 
 /* A long message or form scrolls inside its dialog instead of running off the

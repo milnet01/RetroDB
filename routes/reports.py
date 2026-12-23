@@ -599,12 +599,12 @@ def _moving_with(system_path, files):
         named = named_tracks(sheet)
         if not named:
             return None, _('%(sheet)s names no track file, so this game was not organized.') % {'sheet': filename}
-        # A track kept in another folder would not follow its sheet.
-        beside = {os.path.basename(t) for t in sheet_tracks(sheet)
-                  if os.path.isfile(t)
-                  and os.path.normpath(os.path.dirname(t)) == os.path.normpath(system_path)}
         for track in named:
-            if os.path.normpath(track) not in beside:
+            # A track in another folder would not follow its sheet, and a link
+            # with a relative target would point nowhere once moved.
+            path = os.path.join(system_path, track)
+            if (os.path.dirname(os.path.normpath(track)) or not os.path.isfile(path)
+                    or (os.path.islink(path) and not os.path.isabs(os.readlink(path)))):
                 return None, _('%(sheet)s names the track %(track)s, which is not beside it, so this game was not organized.') % {
                     'sheet': filename, 'track': track}
         names.update(dict.fromkeys(os.path.normpath(t) for t in named))

@@ -26,7 +26,8 @@ def _read(path):
     try:
         # surrogateescape keeps bytes that are not UTF-8, so a name read here
         # still opens and is written back unchanged (PASS-59-280).
-        with open(path, encoding='utf-8', errors='surrogateescape', newline='') as f:
+        # utf-8-sig drops the mark a Windows editor may put before the first line.
+        with open(path, encoding='utf-8-sig', errors='surrogateescape', newline='') as f:
             return f.read()
     except OSError:
         return None
