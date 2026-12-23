@@ -70,7 +70,7 @@ async function clearScrapedData() {
     showConfirm(
         '⚠️ ' + t('Clear Scraped Data'),
         t('This will clear all scraped metadata from games in {system}.', {system: '<strong>' + escapeHtml(systemName) + '</strong>'}) + '<br><br>'
-         + (deleteImages ? '<strong style="color: var(--neon-red);">⚠️ ' + t('Downloaded images will also be deleted!') + '</strong><br><br>' : '')
+         + (deleteImages ? '<strong style="color: var(--neon-red-text);">⚠️ ' + t('Downloaded images will also be deleted!') + '</strong><br><br>' : '')
          + t('This cannot be undone. Are you sure?'),
         async () => {
             const restoreButton = setButtonBusy(btn, t('Clearing...'));

@@ -723,6 +723,7 @@ const UnifiedToastController = {
             this.container = document.getElementById('unifiedToastContainer');
             this.positionContainer();
             this.positionBackToTop();
+            this.watchRoom();
             return;
         }
         
@@ -730,6 +731,7 @@ const UnifiedToastController = {
         this.container.id = 'unifiedToastContainer';
         this.container.className = 'unified-toast-container';
         document.body.appendChild(this.container);
+        this.watchRoom();
 
         // Pass 45.4 — single delegated click handler routes the active toasts'
         // actions (navigate / pause / cancel) and the RA queue's cancel
@@ -876,6 +878,23 @@ const UnifiedToastController = {
         this._currentToastWidth = toastWidth;
     },
     
+    /** Keep --toast-room right as notices come, go and change size. */
+    watchRoom() {
+        if (this._roomObserver || typeof ResizeObserver !== 'function') return;
+        this._roomObserver = new ResizeObserver(() => this.reserveRoom());
+        this._roomObserver.observe(this.container);
+    },
+
+    /**
+     * Tell the page how much of the window's bottom the notices take, as
+     * --toast-room, so it can be scrolled clear of them.
+     */
+    reserveRoom() {
+        const box = this.container.getBoundingClientRect();
+        const room = box.height ? Math.ceil(window.innerHeight - box.top) + 8 : 0;
+        document.documentElement.style.setProperty('--toast-room', room + 'px');
+    },
+
     /**
      * Position the Back to Top button 10px to the right of the content box's right edge.
      * Falls back to right: 20px, over the content, if it would go off-screen.

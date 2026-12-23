@@ -196,7 +196,8 @@
 
     .main-content {
         padding-top: calc(var(--mobile-header-height) + var(--spacing-md));
-        padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + var(--spacing-md));
+        padding-bottom: max(calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + var(--spacing-md)),
+                            var(--toast-room, 0px));
     }
 
     body:has(.mobile-bottom-bar) .back-to-top-btn {

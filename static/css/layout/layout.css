@@ -22,6 +22,8 @@
     flex: 1;
     margin-left: var(--sidebar-width);
     padding: var(--spacing-xl);
+    /* Scroll room under the content while a job notice shows (PASS-59-800). */
+    padding-bottom: max(var(--spacing-xl), var(--toast-room, 0px));
     transition: margin-left var(--transition-normal);
     display: flex;
     justify-content: center;

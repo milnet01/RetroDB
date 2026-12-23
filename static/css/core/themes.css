@@ -9,12 +9,12 @@
    (variables.css), so no theme sets them.
    ============================================================================= */
 
-/* The -text names are declared in variables.css. A theme's accent can be
-   lighter or darker than the default's, and its tint moves with it, so accent
-   text on a tint is lifted towards white to keep its contrast. Only themed
-   pages: html has no data-theme under the default. */
+/* The -text names are declared in variables.css with the default theme's
+   shares. These are the shares for themed pages (html has no data-theme under
+   the default); a theme whose accent needs more lift sets its own in its block,
+   which wins by coming later. */
 [data-theme] {
-    --neon-red-text: color-mix(in srgb, var(--neon-red) 90%, white);
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 88%, white);
     --neon-purple-text: color-mix(in srgb, var(--neon-purple) 90%, white);
     --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 90%, white);
     --primary-cyan-text: color-mix(in srgb, var(--primary-cyan) 90%, white);
@@ -24,11 +24,6 @@
 /* An icon on a two-colour tint needs more lift than a colour on its own. */
 [data-theme] .stat-icon {
     color: color-mix(in srgb, var(--primary-cyan) 80%, white);
-}
-
-/* The white cross on the red delete button: a lighter red needs a darker disc. */
-[data-theme] .screenshot-delete-btn {
-    background: color-mix(in srgb, var(--neon-red) 75%, black);
 }
 
 /* =============================================================================
@@ -101,6 +96,10 @@
     --toast-bg-to: rgba(0, 20, 5, 0.95);
     --toast-queued-bg-from: rgba(0, 12, 0, 0.90);
     --toast-queued-bg-to: rgba(0, 22, 5, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 84%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 85%, white);
 }
 
 /* Matrix - Body background gradient */
@@ -196,6 +195,9 @@
     --toast-bg-to: rgba(28, 20, 8, 0.95);
     --toast-queued-bg-from: rgba(20, 16, 4, 0.90);
     --toast-queued-bg-to: rgba(30, 22, 8, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 87%, white);
 }
 
 /* Amber - Sunrise gradient from bottom center */
@@ -290,6 +292,9 @@
     --toast-bg-to: rgba(10, 18, 32, 0.95);
     --toast-queued-bg-from: rgba(8, 14, 24, 0.90);
     --toast-queued-bg-to: rgba(12, 20, 34, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 77%, white);
 }
 
 /* Ocean - Moon and water ambient glow */
@@ -386,6 +391,11 @@
     --toast-bg-to: rgba(22, 16, 30, 0.95);
     --toast-queued-bg-from: rgba(16, 12, 22, 0.90);
     --toast-queued-bg-to: rgba(24, 18, 32, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 87%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 75%, white);
+    --accent-purple-text: color-mix(in srgb, var(--accent-purple) 66%, white);
 }
 
 /* Christian - Cathedral light from above */
@@ -480,6 +490,11 @@
     --toast-bg-to: rgba(14, 18, 28, 0.95);
     --toast-queued-bg-from: rgba(10, 12, 20, 0.90);
     --toast-queued-bg-to: rgba(16, 20, 30, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 84%, white);
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 80%, white);
+    --accent-purple-text: color-mix(in srgb, var(--accent-purple) 85%, white);
 }
 
 /* Blade Runner - Neon city glow from below */
@@ -577,6 +592,9 @@
     --toast-bg-to: rgba(0, 12, 0, 0.95);
     --toast-queued-bg-from: rgba(0, 8, 0, 0.90);
     --toast-queued-bg-to: rgba(0, 15, 0, 0.90);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 79%, white);
 }
 
 /* Elite - Deep space starfield hint */
@@ -1032,6 +1050,10 @@
     --toast-bg-to: rgba(28, 27, 22, 0.95);
     --toast-queued-bg-from: rgba(4, 4, 3, 0.9);
     --toast-queued-bg-to: rgba(28, 27, 22, 0.9);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-red-text: color-mix(in srgb, var(--neon-red) 86%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 89%, white);
 }
 
 /* Pac-Man - Backdrop glow */
@@ -1124,6 +1146,11 @@
     --toast-bg-to: rgba(36, 28, 26, 0.95);
     --toast-queued-bg-from: rgba(14, 8, 10, 0.9);
     --toast-queued-bg-to: rgba(36, 28, 26, 0.9);
+
+    /* Accent text that needs more than the shared lift */
+    --neon-purple-text: color-mix(in srgb, var(--neon-purple) 83%, white);
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 79%, white);
+    --accent-purple-text: color-mix(in srgb, var(--accent-purple) 89%, white);
 }
 
 /* Castlevania - Backdrop glow */
@@ -1584,6 +1611,9 @@
     --toast-bg-to: rgba(38, 28, 23, 0.95);
     --toast-queued-bg-from: rgba(16, 9, 7, 0.9);
     --toast-queued-bg-to: rgba(38, 28, 23, 0.9);
+
+    /* Accent text that needs more than the shared lift */
+    --secondary-magenta-text: color-mix(in srgb, var(--secondary-magenta) 88%, white);
 }
 
 /* Doom - Backdrop glow */
@@ -2136,6 +2166,14 @@
     --toast-bg-to: rgba(34, 33, 33, 0.95);
     --toast-queued-bg-from: rgba(13, 13, 13, 0.9);
     --toast-queued-bg-to: rgba(34, 33, 33, 0.9);
+
+    /* Accent text that needs more than the shared lift */
+    --primary-cyan-text: color-mix(in srgb, var(--primary-cyan) 65%, white);
+}
+
+/* Gears' red accent needs more lift on the icon than other themes' accents */
+[data-theme="gears"] .stat-icon {
+    color: var(--primary-cyan-text);
 }
 
 /* Gears of War - Backdrop glow */

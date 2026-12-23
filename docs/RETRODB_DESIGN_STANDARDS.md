@@ -118,6 +118,10 @@ every theme, so no theme overrides it.
   `.system-badge` rule.
 - Tints come from the token, never a second copy of its value:
   `color-mix(in srgb, var(--brand-xbox) 15%, transparent)`.
+- Text in an accent colour takes its `--*-text` name, never the plain
+  `--neon-red`, `--neon-purple` or `--accent-purple`, in every theme
+  (`docs/specs/themes.md` §1). A new tinted rule with such text goes in the
+  list in `tests/test_pass59_664_theme_tints.py`.
 - Text in a brand colour still clears 4.5:1, where the theme's own colours
   must. Nothing checks this automatically.
 

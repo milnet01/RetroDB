@@ -91,7 +91,7 @@
 .modal-close-btn:hover,
 .archive-modal-close:hover,
 .modal .modal-close:hover {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 /* The focus ring of every close button is the global one in core/reset.css. */
@@ -146,6 +146,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    /* Shrinks with the window, the stage first, so the bar stays in view. */
+    min-height: 0;
+    max-height: 100%;
+}
+
+/* The zoom sits above a job notice, so its Open the box button stays clear
+   (PASS-59-800). */
+#boxartZoomModal {
+    padding-bottom: var(--toast-room, 0px);
 }
 
 .box-viewer[hidden] {
@@ -156,6 +165,7 @@
     position: relative;
     width: min(90vw, 80vh);
     height: 72vh;
+    min-height: 0;
     cursor: grab;
     touch-action: none;
     user-select: none;

@@ -68,7 +68,7 @@
 
                 {% set has_avatar = current_user_settings and current_user_settings.avatar %}
                 <div id="avatarRemoveRow" style="text-align: center; margin-top: 0.75rem; {% if not has_avatar %}display: none;{% endif %}">
-                    <a href="#" data-on-click="removeAvatar" data-prevent style="color: var(--neon-red); font-size: 0.85rem;">{{ _('Remove avatar') }}</a>
+                    <a href="#" data-on-click="removeAvatar" data-prevent style="color: var(--neon-red-text); font-size: 0.85rem;">{{ _('Remove avatar') }}</a>
                 </div>
 
                 <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem;">
@@ -659,7 +659,7 @@
             <!-- Error Timeout -->
             <div class="form-group">
                 <label class="form-label" style="display: flex; align-items: center; gap: var(--spacing-sm);" for="notifTimeoutError">
-                    <span style="color: var(--neon-red);">❌</span> {{ _('Error Notifications') }}
+                    <span style="color: var(--neon-red-text);">❌</span> {{ _('Error Notifications') }}
                 </label>
                 <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
                     <input type="number" class="form-input" id="notifTimeoutError"

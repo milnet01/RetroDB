@@ -27,6 +27,8 @@
     font-weight: 700;
     color: var(--neon-cyan);
     line-height: 1.2;
+    /* A figure and its unit (7.9 GB) stay on one line (PASS-59-802). */
+    white-space: nowrap;
     text-shadow: 0 0 20px color-mix(in srgb, var(--primary-cyan) 50%, transparent);
 }
 
@@ -104,6 +106,10 @@
     color: var(--primary-cyan-text);
 }
 
+.stat-card {
+    container-type: inline-size;
+}
+
 /* Stat card value override */
 .stat-card .stat-value {
     font-family: var(--font-heading);
@@ -113,6 +119,12 @@
     line-height: 1;
     margin-bottom: var(--spacing-xs);
     text-shadow: none;
+}
+
+/* A size shrinks to fit its card, by the number of characters in it (--chars,
+   set by the template). An Orbitron character is about 0.66 of its size wide. */
+.stat-card .stat-value.stat-value-size {
+    font-size: min(3rem, calc(100cqi / (var(--chars) * 0.68)));
 }
 
 .stat-subtitle {
@@ -148,7 +160,7 @@
 }
 
 .stat-box.danger .stat-value {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 .stat-box.success .stat-value {

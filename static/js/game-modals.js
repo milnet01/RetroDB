@@ -530,7 +530,7 @@ const GameDetailModal = {
         const loading = document.getElementById('gameDetailLoading');
         if (!this._loadingHtml) this._loadingHtml = loading.innerHTML;
         loading.innerHTML =
-            `<p style="color: var(--neon-red);">${escapeHtml(message)}</p>
+            `<p style="color: var(--neon-red-text);">${escapeHtml(message)}</p>
              <button class="btn btn-secondary" data-on-click="closeGameDetailModal">${escapeHtml(t('Close'))}</button>`;
     },
 

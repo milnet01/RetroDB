@@ -112,8 +112,9 @@ body:has(.sidebar.collapsed) .unified-toast-container {
     min-width: 0;
 }
 
+/* A dark shade of the toast's colour: a lighter one would dim the title. */
 .toast-main:hover {
-    background: color-mix(in srgb, var(--toast-color, var(--primary-cyan)) 8%, transparent);
+    background: color-mix(in srgb, color-mix(in srgb, var(--toast-color, var(--primary-cyan)) 20%, black) 40%, transparent);
 }
 
 /* Inset, so the toast's rounded edge cannot clip the keyboard focus ring. */
@@ -162,7 +163,7 @@ body:has(.sidebar.collapsed) .unified-toast-container {
 }
 
 .toast-system-name {
-    color: var(--neon-purple);
+    color: var(--neon-purple-text);
     font-size: 0.75rem;
     font-weight: 500;
     white-space: nowrap;

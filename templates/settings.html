@@ -250,7 +250,7 @@
 }
 
 .log-line.error {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 </style>
 <style>
@@ -588,7 +588,7 @@
 }
 
 .option-tag .delete-btn:hover {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 .add-option-row {
@@ -673,7 +673,7 @@
 }
 
 .logo-reference-table .status-missing {
-    color: var(--neon-red);
+    color: var(--neon-red-text);
 }
 
 /* System Type Badges */
@@ -1463,7 +1463,7 @@ function addRegionOption() {
     const badge = document.createElement('span');
     badge.className = 'badge badge-info';
     badge.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-size:0.85rem;';
-    badge.innerHTML = `${escapeHtml(val)}<button type="button" class="btn-icon-only" data-region="${escapeHtml(val)}" data-on-click="removeRegionOption" data-args="${actionArgs('$this', '$this.dataset.region')}" title="${escapeHtml({{ _('Remove')|tojson }})}" style="background:none;border:none;color:var(--neon-red);cursor:pointer;font-size:1rem;padding:0 2px;" aria-label="${escapeHtml({{ _('Remove')|tojson }})}">&times;</button>`;
+    badge.innerHTML = `${escapeHtml(val)}<button type="button" class="btn-icon-only" data-region="${escapeHtml(val)}" data-on-click="removeRegionOption" data-args="${actionArgs('$this', '$this.dataset.region')}" title="${escapeHtml({{ _('Remove')|tojson }})}" style="background:none;border:none;color:var(--neon-red-text);cursor:pointer;font-size:1rem;padding:0 2px;" aria-label="${escapeHtml({{ _('Remove')|tojson }})}">&times;</button>`;
     container.appendChild(badge);
     // Also add to default region dropdown
     const sel = document.getElementById('defaultRegionSelect');
@@ -2975,10 +2975,10 @@ async function saveLoggingSettings() {
         if (data.success) {
             result.innerHTML = '<span style="color: var(--neon-green);">✓ ' + escapeHtml({{ _('Logging settings saved!')|tojson }}) + '</span>';
         } else {
-            result.innerHTML = `<span style="color: var(--neon-red);">✗ ${escapeHtml(data.error || {{ _('Failed to save')|tojson }})}</span>`;
+            result.innerHTML = `<span style="color: var(--neon-red-text);">✗ ${escapeHtml(data.error || {{ _('Failed to save')|tojson }})}</span>`;
         }
     } catch (error) {
-        result.innerHTML = `<span style="color: var(--neon-red);">✗ ${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: error.message}))}</span>`;
+        result.innerHTML = `<span style="color: var(--neon-red-text);">✗ ${escapeHtml(t({{ _('Error: {error}')|tojson }}, {error: error.message}))}</span>`;
     } finally {
         restoreButton();
         setTimeout(() => { result.innerHTML = ''; }, 5000);
@@ -3035,7 +3035,7 @@ async function loadLogFiles() {
             container.innerHTML = '<p class="text-muted">' + escapeHtml({{ _('No log files found. Logs will appear here after scraping or ROM operations.')|tojson }}) + '</p>';
         }
     } catch (error) {
-        container.innerHTML = `<p style="color: var(--neon-red);">${escapeHtml(t({{ _('Error loading log files: {error}')|tojson }}, {error: error.message}))}</p>`;
+        container.innerHTML = `<p style="color: var(--neon-red-text);">${escapeHtml(t({{ _('Error loading log files: {error}')|tojson }}, {error: error.message}))}</p>`;
     }
 }
 
