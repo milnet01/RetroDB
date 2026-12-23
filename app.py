@@ -573,9 +573,8 @@ def set_security_headers(response):
     response.headers['X-Frame-Options'] = 'SAMEORIGIN'
     response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
     response.headers['Permissions-Policy'] = (
-        'browsing-topics=(), camera=(), microphone=(), geolocation=(), '
-        'payment=(), usb=(), interest-cohort=(), accelerometer=(), '
-        'gyroscope=(), magnetometer=(), midi=()'
+        'camera=(), microphone=(), geolocation=(), payment=(), usb=(), '
+        'accelerometer=(), gyroscope=(), magnetometer=(), midi=()'
     )
     # HSTS only when the operator has flagged TLS is in front. On plain HTTP
     # localhost the header is ignored anyway, but sending it unconditionally

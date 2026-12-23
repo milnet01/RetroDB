@@ -46,11 +46,9 @@ MAX_MESSAGES = 10
 MESSAGE_CHARS = 200
 SERVER_START_SECONDS = 120
 PAGE_TIMEOUT_MS = 30_000
-# Console lines dropped from the report: Chrome's notice about two
-# Permissions-Policy features it no longer knows (on every page), and its
-# echo of a failed load, which failed_requests already lists.
-IGNORED_CONSOLE = ('Permissions-Policy header: Unrecognized feature',
-                   'Failed to load resource')
+# Console lines dropped from the report: Chrome's echo of a failed load,
+# which failed_requests already lists.
+IGNORED_CONSOLE = ('Failed to load resource',)
 # The scratch copy starts with no scraped media, so these always 404 there.
 MEDIA_PREFIX = '/static/images/'
 # Wide screenshots are halved to save the reader's tokens; narrow ones are
