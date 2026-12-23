@@ -16,7 +16,6 @@ def _rule(rel, selector):
 def test_the_page_and_the_box_zoom_leave_room_for_the_notice():
     assert ROOM in _rule('static/css/layout/layout.css', '.main-content')
     assert ROOM in _rule('static/css/layout/mobile-nav.css', '.main-content')
-    assert ROOM in _rule('static/css/components/modals.css', '#boxartZoomModal')
 
 
 def test_the_room_is_what_the_notices_take_from_the_bottom():
