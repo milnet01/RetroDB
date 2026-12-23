@@ -114,7 +114,8 @@ def test_non_object_json_body_is_400(admin_test_client, method, url, body):
 
 
 @pytest.mark.parametrize('method,url,body,status,error', [
-    ('post', '/api/update-system-type', {'system_id': 999999999, 'system_type': None}, 200, None),
+    ('post', '/api/update-system-type', {'system_id': 999999999, 'system_type': None}, 404,
+     'System not found'),
     ('post', '/api/dropdown-options/region', {'value': None}, 400, 'Value is required'),
     ('post', '/api/controllers', {'name': None, 'manufacturer': None}, 400,
      'Controller name is required'),

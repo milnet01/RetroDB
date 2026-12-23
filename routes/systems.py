@@ -190,8 +190,10 @@ def api_update_system_type():
     if not system_id:
         return error(_('System ID required'), 400)
 
+    if not query("SELECT 1 FROM systems WHERE id = ?", (system_id,), one=True):
+        return error(_('System not found'), 404)
     execute("UPDATE systems SET system_type = ? WHERE id = ?", (system_type, system_id))
-    return success(message=f'System type updated to {system_type}')
+    return success(message=_('System type updated to %(type)s', type=system_type))
 
 
 @bp.route('/api/refresh-system-types', methods=['POST'])
