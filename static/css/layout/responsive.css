@@ -82,6 +82,9 @@
 
     .page-title {
         font-size: 1.8rem;
+        /* A long translated word breaks rather than widening the page. */
+        hyphens: auto;
+        overflow-wrap: anywhere;
     }
 
     .stats-grid {
@@ -116,6 +119,14 @@
     .tool-tab {
         padding: 0.75rem 0.5rem;
         font-size: 0.8rem;
+    }
+
+    /* Holds the hidden label inside its tab. Loose, it reached past the strip
+       and made the whole page scroll sideways (PASS-59-697). */
+    .tool-tab,
+    .dashboard-nav-link,
+    .analytics-nav-link {
+        position: relative;
     }
 
     /* Hidden from sight only: a screen reader still names the tab (§11) */

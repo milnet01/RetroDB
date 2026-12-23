@@ -1057,6 +1057,9 @@ tr:nth-child(3) .rank-badge {
 .dq-extras-chart h4,
 .leaderboard-section h4,
 .score-list-section h4 {
+    /* A long translated word breaks rather than widening the page. */
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-family: var(--font-heading);
     font-size: 1rem;
     color: var(--text-primary);
