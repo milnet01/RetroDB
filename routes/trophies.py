@@ -14,6 +14,7 @@ import threading
 
 import config
 from services.database import query, execute, get_db
+from services.game_query import escape_like
 from services.api_helpers import success, error, job_reply, json_body
 from services.auth import login_required, admin_required, editor_required
 from services.jobs.base import _download_psn_trophy_image as download_psn_trophy_image
@@ -757,9 +758,8 @@ def _psn_game_filters(search, platform, letter):
     where_clauses = ["pg.user_id = ?"]
     params = [g.user['id']]
     if search:
-        escaped = search.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
         where_clauses.append("pg.title LIKE ? ESCAPE '\\'")
-        params.append(f'%{escaped}%')
+        params.append(f'%{escape_like(search)}%')
     if platform:
         where_clauses.append("LOWER(pg.platform) = ?")
         params.append(platform.lower())
@@ -1665,8 +1665,7 @@ def api_psn_search_games():
 
     try:
         # Search across all PlayStation systems by default
-        escaped = search_query.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
-        search_term = f"%{escaped}%"
+        search_term = f"%{escape_like(search_query)}%"
         games = query(f"""
             SELECT g.id, g.title, g.boxart, s.name as system_name, s.folder as system_folder
             FROM games g
