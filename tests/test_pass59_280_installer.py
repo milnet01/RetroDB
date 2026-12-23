@@ -79,10 +79,11 @@ class TestPipInstall:
 
 
 class TestChoosePython:
-    def test_existing_folder_wins(self, tmp_path):
+    def test_existing_folder_wins(self, tmp_path, monkeypatch):
         venv = installer_core.venv_python(str(tmp_path))
         os.makedirs(os.path.dirname(venv))
         open(venv, 'w').close()
+        monkeypatch.setattr(installer_core.subprocess, 'run', _Runs((0, '')))
         assert installer_core.choose_python(str(tmp_path)) == (venv, 'venv', '')
 
     def test_an_open_python_is_used_as_is(self, tmp_path, monkeypatch):

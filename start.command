@@ -29,7 +29,13 @@ fi
 
 # RetroDB's own Python folder: install.py makes it where the system's Python
 # forbids installing packages.
-pick_venv() { if [ -x .venv/bin/python ]; then PYTHON=.venv/bin/python; fi; }
+# One left half made, by an install that failed part way, is passed over.
+pick_venv() {
+    if .venv/bin/python -c "import flask" 2>/dev/null \
+            || .venv/bin/python -m pip --version &> /dev/null; then
+        PYTHON=.venv/bin/python
+    fi
+}
 pick_venv
 echo "  OK: Python found ($($PYTHON --version))"
 

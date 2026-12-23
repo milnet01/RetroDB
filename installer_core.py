@@ -12,6 +12,7 @@ existing bundle' fallback).
 """
 
 import os
+import shutil
 import subprocess
 import sys
 import sysconfig
@@ -189,22 +190,38 @@ def externally_managed():
     return bool(stdlib) and os.path.isfile(os.path.join(stdlib, 'EXTERNALLY-MANAGED'))
 
 
+def has_pip(python):
+    """True when `python` runs and has pip."""
+    try:
+        return subprocess.run([python, '-m', 'pip', '--version'],
+                              capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
 def choose_python(base_dir):
     """Return `(python, how, output)`: the interpreter to install into.
 
     how is 'venv' (RetroDB's own folder already exists), 'venv-created'
     (made now, because this system Python forbids installs), 'system' (this
     interpreter), or 'failed' (the folder could not be made; output says why).
+
+    A folder whose Python has no pip counts as absent: Debian without
+    python3-venv leaves one when making it fails (PASS-59-835). Making it
+    again repairs it in place, and a failure removes only a new folder.
     """
     existing = venv_python(base_dir)
-    if os.path.exists(existing):
+    if os.path.exists(existing) and has_pip(existing):
         return existing, 'venv', ''
     if not externally_managed():
         return sys.executable, 'system', ''
-    result = subprocess.run(
-        [sys.executable, '-m', 'venv', os.path.join(base_dir, VENV_DIR)],
-        capture_output=True, text=True, cwd=base_dir)
+    folder = os.path.join(base_dir, VENV_DIR)
+    was_there = os.path.lexists(folder)
+    result = subprocess.run([sys.executable, '-m', 'venv', folder],
+                            capture_output=True, text=True, cwd=base_dir)
     if result.returncode != 0 or not os.path.exists(existing):
+        if not was_there:
+            shutil.rmtree(folder, ignore_errors=True)
         return None, 'failed', (result.stderr or result.stdout).strip()
     return existing, 'venv-created', ''
 

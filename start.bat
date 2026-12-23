@@ -30,8 +30,11 @@ if %errorlevel% neq 0 (
 ) else (
     set PYTHON=python
 )
-REM RetroDB's own Python folder, where install.py made one.
-if exist ".venv\Scripts\python.exe" set PYTHON=.venv\Scripts\python.exe
+REM RetroDB's own Python folder, where install.py made one. One left half made,
+REM by an install that failed part way, is passed over.
+if exist ".venv\Scripts\python.exe" (
+    (".venv\Scripts\python.exe" -c "import flask" || ".venv\Scripts\python.exe" -m pip --version) >nul 2>&1 && set PYTHON=.venv\Scripts\python.exe
+)
 echo   OK: Python found
 
 REM Resolve the port once (PORT -^> RETRODB_PORT -^> config default) so the
@@ -60,7 +63,9 @@ if %errorlevel% neq 0 (
         pause
         exit /b 1
     )
-    if exist ".venv\Scripts\python.exe" set PYTHON=.venv\Scripts\python.exe
+    if exist ".venv\Scripts\python.exe" (
+        (".venv\Scripts\python.exe" -c "import flask" || ".venv\Scripts\python.exe" -m pip --version) >nul 2>&1 && set PYTHON=.venv\Scripts\python.exe
+    )
 )
 
 REM Create directories if needed

@@ -59,12 +59,21 @@ def is_running() -> bool:
         return False
 
 
+def _has_flask(python) -> bool:
+    try:
+        return subprocess.run([str(python), '-c', 'import flask'],
+                              capture_output=True).returncode == 0
+    except OSError:
+        return False
+
+
 def _python() -> str:
-    """Prefer a project venv interpreter, else the current one."""
+    """Prefer a project venv interpreter, else the current one. A venv left
+    half made by a failed install cannot run RetroDB (PASS-59-835)."""
     for venv in ('.venv', 'venv'):
         cand = ROOT / venv / ('Scripts' if os.name == 'nt' else 'bin') / (
             'python.exe' if os.name == 'nt' else 'python')
-        if cand.exists():
+        if cand.exists() and _has_flask(cand):
             return str(cand)
     return sys.executable
 
