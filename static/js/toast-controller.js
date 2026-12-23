@@ -1420,7 +1420,8 @@ const UnifiedToastController = {
                             <div class="toast-progress-fill" data-progress style="width: ${percent}%"></div>
                         </div>
                         <div class="toast-progress-text">
-                            <span data-current>${fmt(current)}</span> / <span data-total>${fmt(total)}</span> (<span data-percent>${percent}</span>%)
+                            <span><span data-current>${fmt(current)}</span> / <span data-total>${fmt(total)}</span></span>
+                            <span>(<span data-percent>${percent}</span>%)</span>
                         </div>
                         ${statsHTML}
                     </div>
