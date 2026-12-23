@@ -262,3 +262,28 @@ def test_a_title_made_from_an_underscored_file_name_is_still_replaced():
 ])
 def test_the_set_name_is_the_file_name_without_folder_or_extension(path, name):
     assert mame_names.rom_set_name(path) == name
+
+
+def test_a_title_locked_while_the_lists_are_read_is_kept(tmp_path, mame_db, monkeypatch):
+    """PASS-59-845: a title typed during the parse is not written over."""
+    import sqlite3
+    import config
+    conn, _sid, ids = mame_db
+    path = tmp_path / 'list.xml'
+    path.write_text(LIST)
+    real_read = mame_names.read_machines
+
+    def read_then_edit(*args, **kwargs):
+        got = real_read(*args, **kwargs)
+        # The job's thread needs a connection of its own.
+        other = sqlite3.connect(config.DB_PATH)
+        other.execute("UPDATE games SET title = 'Typed', title_locked = 1 WHERE id = ?",
+                      (ids['dyger'],))
+        other.commit()
+        other.close()
+        return got
+
+    monkeypatch.setattr(mame_names, 'read_machines', read_then_edit)
+    _run_job([str(path)])
+    row = conn.execute("SELECT title FROM games WHERE id = ?", (ids['dyger'],)).fetchone()
+    assert row['title'] == 'Typed'

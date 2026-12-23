@@ -128,6 +128,12 @@ class MameNamesJob:
                               if category_path and not self._stopping() else {})
                 with self._lock:
                     self.reading = False
+                # Parsing the lists takes long: read the games again, so a
+                # title typed or a scrape saved meanwhile is what gets judged.
+                found = {r['id'] for r in rows}
+                rows = [r for r in mame_names.arcade_rows(conn) if r['id'] in found]
+                with self._lock:
+                    self.total_games = len(rows)
                 self._apply(conn, rows, machines, categories)
                 _commit_with_retry(conn)
             finally:
