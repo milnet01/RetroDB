@@ -341,3 +341,73 @@ def test_no_style_colours_text_with_a_plain_red_or_purple():
 
 def test_nothing_names_the_dropped_tint_variables():
     assert not re.search(r'--(green|red|orange|purple)-bg\b', _css('core/variables.css'))
+
+
+# PASS-59-809: the same, where the colour comes through a variable.
+# Accents that have a -text name (text-muted's readable stand-in is text-secondary).
+LIFTED = r'(?:neon-red|neon-purple|accent-purple|secondary-magenta|primary-cyan|text-muted)'
+
+
+def _scripted_sources():
+    paths = glob.glob(os.path.join(REPO_ROOT, 'templates/**/*.html'), recursive=True)
+    paths += [f for f in glob.glob(os.path.join(REPO_ROOT, 'static/js/*.js'))
+              if not f.endswith(('.min.js', '.bundle.js'))]
+    for path in paths:
+        rel = os.path.relpath(path, REPO_ROOT).replace(os.sep, '/')
+        if not rel.startswith('templates/help'):
+            yield rel, read_source(rel)
+
+
+def test_no_script_colours_text_with_a_variable_that_also_tints():
+    bad = []
+    for rel, text in _scripted_sources():
+        # color:${name}  or  color:' + name
+        used = set(re.findall(r'''(?<![-\w])color:\s*(?:\$\{|['"]\s*\+\s*)(\w+)''', text))
+        for name in used:
+            if re.search(rf'color-mix\(in srgb,\s*\$\{{{name}\}}', text):
+                bad.append((rel, name, 'also the tint'))
+            if re.search(rf'''\b{name}\s*=\s*['"]var\(--{LIFTED}\)''', text):
+                bad.append((rel, name, 'a plain accent'))
+    assert bad == []
+
+
+def test_wishlist_priority_text_reads_on_its_tint_in_every_theme():
+    html = read_source('templates/wishlist.html')
+    priorities = re.findall(r"'color': '(var\(--[a-z-]+\))', 'text': '(var\(--[a-z-]+\))'", html)
+    assert len(priorities) == 5
+    share = re.search(r'background: color-mix\(in srgb, \$\{color\} (\d+)%', html)[1]
+    low = [(theme, text, round(worst, 2))
+           for theme in audit_contrast.THEMES for colour, text in priorities
+           if (worst := min(_ratios(text, f'color-mix(in srgb, {colour} {share}%, transparent)',
+                                    _theme_vars(theme)))) < 4.5]
+    assert low == []
+
+
+# (base rule, the classes that pick its colour)
+VARIABLE_BADGES = [
+    ('.system-type-badge', ['console', 'handheld', 'computer', 'arcade', 'engine'], '.{}'),
+    ('.game-badge.rpcs3-compat', ['playable', 'ingame', 'intro', 'loadable'], '.compat-{}'),
+]
+AGE_BADGES = ['esrb-e', 'esrb-e10', 'esrb-t', 'esrb-m', 'esrb-ao']
+
+
+def test_badge_text_set_by_a_variable_reads_on_its_tint_in_every_theme():
+    cases = []
+    for base, names, suffix in VARIABLE_BADGES:
+        cases.append((base, _rule(BADGES, base)))
+        cases += [(base + suffix.format(n), {**_rule(BADGES, base), **_rule(BADGES, base + suffix.format(n))})
+                  for n in names]
+    cases += [(n, {**_rule(BADGES, f'.game-badge.{n}')}) for n in AGE_BADGES]
+    low = []
+    for theme in audit_contrast.THEMES:
+        for name, rule in cases:
+            variables = {**_theme_vars(theme), **{k: v for k, v in rule.items() if k.startswith('--')}}
+            text = rule['color']
+            if m := re.fullmatch(r'var\((--[a-z-]+), var\((--[a-z-]+)\)\)', text):
+                text = f'var({m[1] if m[1] in variables else m[2]})'
+            if m := re.fullmatch(r'var\((--[a-z-]+)\)', text):
+                text = variables[m[1]]
+            worst = min(_ratios(text, rule['background'], variables))
+            if worst < 4.5:
+                low.append((theme, name, round(worst, 2)))
+    assert low == []

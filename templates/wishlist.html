@@ -2,11 +2,11 @@
 {% set adaptive_layout = true %}
 {# The priorities, once: the filter tabs, the picker and the script read this. #}
 {% set priorities = [
-    {'id': 1, 'label': _('Must Have'), 'color': 'var(--neon-red)'},
-    {'id': 2, 'label': _('High'), 'color': 'var(--neon-orange)'},
-    {'id': 3, 'label': _('Medium'), 'color': 'var(--primary-cyan)'},
-    {'id': 4, 'label': _('Low'), 'color': 'var(--text-secondary)'},
-    {'id': 5, 'label': _('Someday'), 'color': 'var(--text-muted)'},
+    {'id': 1, 'label': _('Must Have'), 'color': 'var(--neon-red)', 'text': 'var(--neon-red-text)'},
+    {'id': 2, 'label': _('High'), 'color': 'var(--neon-orange)', 'text': 'var(--neon-orange)'},
+    {'id': 3, 'label': _('Medium'), 'color': 'var(--primary-cyan)', 'text': 'var(--primary-cyan-text)'},
+    {'id': 4, 'label': _('Low'), 'color': 'var(--text-secondary)', 'text': 'var(--text-secondary)'},
+    {'id': 5, 'label': _('Someday'), 'color': 'var(--text-muted)', 'text': 'var(--text-secondary)'},
 ] %}
 {% set default_priority = 2 %}
 
@@ -573,6 +573,7 @@ function renderWishlistCard(item) {
     const p = PRIORITY_BY_ID[item.priority] ? item.priority : DEFAULT_PRIORITY;
     const label = PRIORITY_BY_ID[p].label;
     const color = PRIORITY_BY_ID[p].color;
+    const textColor = PRIORITY_BY_ID[p].text;
     const date = item.added_at ? formatDate(item.added_at) : '';
 
     // Prefer the scraper-linked system name over the free-text one
@@ -600,7 +601,7 @@ function renderWishlistCard(item) {
 
     return `
         <div class="wishlist-item" data-priority="${p}" data-id="${item.id}" style="--priority-color: ${color};">
-            <div class="wishlist-priority-badge" style="background: color-mix(in srgb, ${color} 12%, transparent); color: ${color}; border: 1px solid color-mix(in srgb, ${color} 25%, transparent);">
+            <div class="wishlist-priority-badge" style="background: color-mix(in srgb, ${color} 12%, transparent); color: ${textColor}; border: 1px solid color-mix(in srgb, ${color} 25%, transparent);">
                 <span class="priority-dot" style="background: ${color};"></span>
                 ${label}
             </div>

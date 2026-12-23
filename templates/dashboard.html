@@ -1301,13 +1301,14 @@ document.addEventListener('DOMContentLoaded', () => initNavScrollSpy('.dashboard
         if (!(data && data.refused)) return;
         const msg = {{ _('Sony refused your saved PlayStation Network token. Get a new one to keep trophy and library sync working.')|tojson }};
         const color = 'var(--neon-red)';
+        const textColor = 'var(--neon-red-text)';
         banner.style.background = 'color-mix(in srgb, var(--neon-red) 10%, transparent)';
         banner.style.border = '1px solid ' + color;
         banner.style.display = 'flex';
         banner.innerHTML =
-            '<span style="color:' + color + '; font-weight:600;">&#9888;</span>' +
+            '<span style="color:' + textColor + '; font-weight:600;">&#9888;</span>' +
             '<span style="color: var(--text-primary); flex:1;">' + escapeHtml(msg) + '</span>' +
-            '<a href="/settings#account" style="color:' + color + '; font-weight:600; text-decoration:underline; white-space:nowrap;">' +
+            '<a href="/settings#account" style="color:' + textColor + '; font-weight:600; text-decoration:underline; white-space:nowrap;">' +
             {{ _('Get a new token')|tojson }} + '</a>' +
             '<button type="button" id="psnBannerDismiss" aria-label="' + {{ _('Dismiss')|tojson }} +
             '" style="background:none; border:none; color: var(--text-secondary); cursor:pointer; font-size:18px; line-height:1; padding:0 4px;">&times;</button>';
