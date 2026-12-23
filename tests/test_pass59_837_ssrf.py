@@ -27,9 +27,7 @@ def names(monkeypatch):
     'http://user@public.example/',
     'http://user:pw@public.example/',
     'http://@public.example/',
-    'http://public.example/a b',
     'http://public.example /',
-    ' http://public.example/',
     'http://public.example/a\tb',
     'http://public.example/a\r\nHost: x',
     'http://public.example/\x00',
@@ -61,6 +59,8 @@ def test_a_real_url_passes_unchanged(names, url):
 
 @pytest.mark.parametrize('url,host,expected', [
     (SHARP_S_URL, 'xn--fa-hia.example', 'http://xn--fa-hia.example/p'),
+    # requests sends a space as %20; a scraped picture address may hold one
+    (' http://public.example/a b.png ', 'public.example', 'http://public.example/a%20b.png'),
     ('https://B\xdcCHER.example:8443/b%20c?q=1', 'xn--bcher-kva.example',
      'https://xn--bcher-kva.example:8443/b%20c?q=1'),
 ])

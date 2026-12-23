@@ -66,9 +66,11 @@ def _ascii_host(host):
 def _checked_url(url):
     """`(url, host, parsed)` with a Unicode host already in its ASCII form, so
     the name validated is the name pinned and requested. Raises ValueError for
-    a URL that urllib3 could read another way than urlparse does."""
+    a URL that urllib3 could read another way than urlparse does. A plain
+    space becomes %20, as requests sends it."""
+    url = url.strip(' ').replace(' ', '%20')
     if '\\' in url or any(c.isspace() or unicodedata.category(c) == 'Cc' for c in url):
-        raise ValueError('backslash, space or control character in URL')
+        raise ValueError('backslash, white space or control character in URL')
     parsed = urlparse(url)
     if '@' in parsed.netloc:
         raise ValueError('URL holds a user name or password')
@@ -88,7 +90,8 @@ def validate_outbound_url(url, *, require_https=False):
     """Validate that `url` is safe to dereference from the server.
 
     Checks:
-        - no backslash, space, control character, user name or password
+        - no backslash, control character, user name or password, and no
+          white space but plain spaces, which are encoded
         - scheme is http or https (or https only if require_https=True)
         - host is present, a Unicode name converted as requests converts it
         - every resolved A/AAAA record points at a public IP
