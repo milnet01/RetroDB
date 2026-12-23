@@ -165,6 +165,15 @@ database.
      `data/psn_tokens.json`, `data/xbox_tokens.json`, `data/.secret_key`,
      and every file under `static/images/` and `static/videos/` that the
      new tree does not itself ship.
+   - **The user's files inside the bundle** (`updater_apply.MISPLACED`):
+     older standalones saved videos in `_internal/static/videos/`. Before the
+     swap, the helper hard-links them into `static/videos/` beside the
+     program, from the installed `_internal/` and from every earlier rollback
+     folder, newest first, never over a file already there (moved or copied
+     where the drive has no hard links). Step 7 undoes it. A standalone start
+     does the same for a version unpacked by hand
+     (`recover_misplaced`), looking in the rollback folders once
+     (`.update/misplaced-recovered`).
 3. **source only:** when `requirements.lock` changed, run the new tree's
    `installer_core.pip_install(select_pip_args(...))` with the install's own
    Python, passing `system_ok=True` where that `pip_install` takes it: an
@@ -179,7 +188,8 @@ database.
 6. **Success:** write `status_path` `{"result": "updated", ...}`, delete the
    download, and on Linux/macOS the staging tree. `rollback_dir` stays until
    the next update, for a manual revert; every other `rollback-*` folder
-   beside it is deleted.
+   beside it is deleted, unless it holds a user's file that could not be
+   carried out.
 7. **Failure** (swap error, dependency install error, no healthy start):
    stop the new process, put every recorded file back, remove files the
    update added, reinstall the old `requirements.lock` if step 3 ran,
@@ -241,5 +251,7 @@ Settings > System > Updates has the toggle.
   files, restores the database and restarts the old one), and the manifest
   removing files a later version dropped. An exit before the swap (an
   unknown plan version, a missing plan key, a folder that cannot be made)
-  restarts the old version too (`_restart_old`, PASS-59-244).
+  restarts the old version too (`_restart_old`, PASS-59-244). A standalone
+  keeps the videos of its old bundle, and a rollback gives them back
+  (`tests/test_pass59_834_video_root.py`).
 - Routes: admin-only, state machine refusals.

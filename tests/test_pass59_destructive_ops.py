@@ -162,9 +162,10 @@ def _split_layout(tmp_path, monkeypatch):
     data = tmp_path / 'data' / 'static' / 'images'
     monkeypatch.setattr(config, 'STATIC_PATH', str(bundle))
     monkeypatch.setattr(config, 'IMAGE_PATH', str(data))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(data.parent / 'videos'), raising=False)
     for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
         (data / sub).mkdir(parents=True, exist_ok=True)
-    (bundle / 'videos').mkdir(parents=True, exist_ok=True)
+    (data.parent / 'videos').mkdir(parents=True, exist_ok=True)
     return bundle, data
 
 

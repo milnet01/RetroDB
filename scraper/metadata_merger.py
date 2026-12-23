@@ -26,13 +26,14 @@ import re
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from config import IMAGE_PATH, STATIC_PATH
+from config import IMAGE_PATH
 from services import apply_progress
 from services.game_utils import RATING_COLUMNS
 from services.image_utils import (
     preferred_image_extension,
     finalize_downloaded_image,
 )
+from services.media_paths import video_dir
 from services.normalization import (
     clean_description, modes_from_igdb, multiplayer_for_platform, normalize_genre,
     normalize_modes, split_labels,
@@ -1769,7 +1770,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
                          for kind in ('video-normalized', 'video')]
         if any(url for url, _e in video_choices):
             media_jobs['video'] = _ss_job(
-                video_choices, os.path.join(STATIC_PATH, 'videos'),
+                video_choices, video_dir(),
                 lambda e: f"{db_game_id}_ss_video.{e}", timeout=60)
 
     # Manual - only download if not already present

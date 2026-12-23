@@ -11,6 +11,7 @@ import math
 import os
 
 import config
+from services.media_paths import video_dir
 from services.security import safe_path
 
 logger = logging.getLogger(__name__)
@@ -31,7 +32,7 @@ def _media_layout():
         ('fanart',      os.path.join(config.IMAGE_PATH, 'fanart'),      'images/', False),
         ('game_logo',   os.path.join(config.IMAGE_PATH, 'game_logos'),  'images/', False),
         ('boxart_back', os.path.join(config.IMAGE_PATH, 'boxart_back'), 'images/', False),
-        ('video',       os.path.join(config.STATIC_PATH, 'videos'),     'videos/', False),
+        ('video',       video_dir(),                                    'videos/', False),
         ('manual',      os.path.join(config.IMAGE_PATH, 'manuals'),     'images/', False),
     )
 
@@ -42,11 +43,11 @@ def _container_base(container_prefix):
     Pass 59.72 -- "images/..." lives under the parent of IMAGE_PATH, the
     writable tree; find_orphaned_media computes its rel_path against the same
     base. Joining it to STATIC_PATH pointed into the read-only bundle in a
-    frozen build. Videos live under STATIC_PATH in both builds.
+    frozen build. "videos/..." is joined to the parent of the video folder.
     """
     if container_prefix == 'images/':
         return os.path.dirname(config.IMAGE_PATH)
-    return config.STATIC_PATH
+    return os.path.dirname(video_dir())
 
 
 def _locate(value, root_dir, container_prefix):
@@ -182,7 +183,7 @@ def _swept_dirs():
     instead of inferring it from a ``'static' in dir_path`` substring test.
     Image dirs resolve against the parent of IMAGE_PATH so rel_path is
     ``images/<sub>/<file>`` (the form DB references use); the video dir resolves
-    against STATIC_PATH so rel_path is ``videos/<file>``. In standalone
+    against its own parent so rel_path is ``videos/<file>``. In standalone
     (PyInstaller) builds STATIC_PATH and IMAGE_PATH diverge, so the old
     substring inference produced a wrong, ``../``-laden relpath.
     """

@@ -14,6 +14,7 @@ import re
 import tempfile
 
 import config
+from services.media_paths import video_dir
 from services.security import safe_path
 
 logger = logging.getLogger(__name__)
@@ -84,9 +85,9 @@ def _media_candidate(filename, media_type):
     # so checking an IMAGE_PATH candidate for containment in STATIC_PATH is
     # always False and remove_media_file silently no-ops on every image.
     if media_type == 'video':
-        base = config.STATIC_PATH
+        base = os.path.dirname(video_dir())
         if not filename.startswith('/') and not filename.startswith('videos/'):
-            candidate = os.path.join(base, 'videos', filename)
+            candidate = os.path.join(video_dir(), filename)
         else:
             candidate = os.path.join(base, filename.lstrip('/'))
     else:
@@ -110,12 +111,12 @@ def resolve_media_path(filename, media_type):
     (e.g. "images/boxart/42_boxart.jpg"), and "videos/"-prefixed video paths.
 
     Pass 32.11: the returned path is always validated to live inside
-    `config.STATIC_PATH` (via services.security.safe_path). A scraper
+    the media root (via services.security.safe_path). A scraper
     filename derived from a URL could otherwise contain `../...`, letting
     `remove_media_file` delete files outside the image root. Returns None
     if the resolved path escapes the root it was resolved against
     (IMAGE_PATH for images, its parent for container-relative images,
-    STATIC_PATH for video) -- these are separate trees in a frozen build.
+    the video folder's parent for video) -- these are separate trees in a frozen build.
     """
     if not filename:
         return None

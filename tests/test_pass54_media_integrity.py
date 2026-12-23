@@ -18,6 +18,7 @@ def _nested_layout(tmp_path, monkeypatch):
     import config
     static = tmp_path / 'static'
     monkeypatch.setattr(config, 'STATIC_PATH', str(static))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(static / 'videos'), raising=False)
     monkeypatch.setattr(config, 'IMAGE_PATH', str(static / 'images'))
     for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
         (static / 'images' / sub).mkdir(parents=True, exist_ok=True)

@@ -386,7 +386,7 @@ Pinned by `TestPasswordPolicyAndRateLimit::test_min_length_raised_to_12`.
   An `/api/*` request gets a 403 JSON error; any other request gets the
   force-change page. Allowed endpoints: `{auth.api_change_password,
   auth.api_force_change_password, auth.logout, static,
-  serve_static_image, setup_page, setup_api}`. Pinned by
+  serve_static_image, serve_static_video, setup_page, setup_api}`. Pinned by
   `TestForcePasswordChangeMiddleware`.
 
 ---
@@ -452,7 +452,7 @@ keeps POSTing without a GET round-trip.
 
 **Validation.** `app.py::validate_csrf` is a `@before_request` hook.
 Skipped for `GET / HEAD / OPTIONS` and the exempt endpoint set
-`{static, serve_static_image}`. The setup
+`{static, serve_static_image, serve_static_video}`. The setup
 wizard's two POST routes are not exempt: before setup they need no sign-in,
 so the token is their only guard against a cross-site post. Otherwise compares
 `request.headers['X-CSRF-Token']` (or `_csrf_token` form field) against

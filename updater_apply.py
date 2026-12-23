@@ -48,6 +48,15 @@ PROTECTED_DIRS = ('database/', 'logs/', '.update/')
 
 MANIFEST = os.path.join('.update', 'manifest.json')
 
+# The user's own files that older standalone versions saved inside the bundle,
+# which an update replaces whole. Each is a file or a folder, at the same
+# relative path in the bundle and beside the program, where it belongs.
+BUNDLE_NAME = '_internal'
+MISPLACED = (os.path.join('static', 'videos'),)
+# Written once a start has looked in the rollback folders, so a file the user
+# deletes later does not come back from one.
+RECOVERED = os.path.join('.update', 'misplaced-recovered')
+
 
 def is_protected(rel):
     """True for a path (relative, '/'-separated) an update must not write."""
@@ -364,6 +373,129 @@ def swap_standalone(plan, swap):
         swap.put(name, os.path.join(staging, name))
 
 
+# -----------------------------------------------------------------------------
+# The user's files an older standalone kept inside the bundle (PASS-59-834)
+# -----------------------------------------------------------------------------
+
+def _misplaced_files(bundle):
+    """Relative paths of every MISPLACED file in `bundle`."""
+    for rel in MISPLACED:
+        path = os.path.join(bundle, rel)
+        if os.path.isdir(path):
+            for name in tree_files(path):
+                yield os.path.join(rel, *name.split('/'))
+        elif os.path.isfile(path):
+            yield rel
+
+
+def _place(src, dst, move):
+    """Put `src` at `dst`, which does not exist. Without `move` both keep
+    it, sharing the disk space, unless the drive has no hard links."""
+    if os.path.islink(src):
+        # Pointed at its target: a relative link would break in a new folder.
+        os.symlink(os.path.realpath(src), dst, target_is_directory=os.path.isdir(src))
+        if move:
+            os.remove(src)
+        return
+    if not move:
+        try:
+            os.link(src, dst)
+            return
+        except OSError:
+            pass
+    try:
+        os.rename(src, dst)
+        return
+    except OSError:
+        pass    # another drive
+    tmp = dst + '.partial'
+    try:
+        shutil.copy2(src, tmp)
+        os.replace(tmp, dst)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    if move:
+        os.remove(src)
+
+
+def carry_out(bundle, base_dir, log, carried, move=False):
+    """Put every MISPLACED file of `bundle` at its place under `base_dir`,
+    never over a file already there. Adds each (source, destination) to
+    `carried`; returns False when one could not be placed, which is logged."""
+    before = len(carried)
+    ok = True
+
+    def carry(rel):
+        src, dst = os.path.join(bundle, rel), os.path.join(base_dir, rel)
+        if os.path.lexists(dst):
+            return True
+        try:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            _place(src, dst, move)
+        except OSError as e:
+            log(f'could not keep {rel}: {e}')
+            return False
+        carried.append((src, dst))
+        return True
+
+    for rel in MISPLACED:
+        # A folder that is itself a link, to another drive say, stays one.
+        if os.path.islink(os.path.join(bundle, rel)):
+            try:
+                os.rmdir(os.path.join(base_dir, rel))
+            except OSError:
+                pass    # absent, or holds files: then file by file, below
+            carry(rel)
+    for rel in list(_misplaced_files(bundle)):
+        ok = carry(rel) and ok
+    if len(carried) > before:
+        log(f'kept {len(carried) - before} of your files from {bundle}')
+    return ok
+
+
+def put_back(carried, log):
+    """Undo carry_out, once the old bundle is back in place."""
+    for src, dst in reversed(carried):
+        try:
+            if os.path.lexists(src):
+                os.remove(dst)
+            else:
+                os.makedirs(os.path.dirname(src), exist_ok=True)
+                os.replace(dst, src)
+        except OSError as e:
+            log(f'undo: could not put back {src}: {e}')
+
+
+def rollback_bundles(update_dir):
+    """The bundles set aside by past updates, newest first."""
+    try:
+        folders = [os.path.join(update_dir, name) for name in os.listdir(update_dir)
+                   if name.startswith('rollback-')]
+        folders.sort(key=os.path.getmtime, reverse=True)
+    except OSError:
+        return []
+    return [os.path.join(folder, BUNDLE_NAME) for folder in folders]
+
+
+def recover_misplaced(base_dir, bundle_dir, log):
+    """At the start of a standalone: move out what a version unpacked over an
+    older one finds in its own bundle, and once, what past updates set aside."""
+    ok = carry_out(bundle_dir, base_dir, log, [], move=True)
+    done = os.path.join(base_dir, RECOVERED)
+    bundles = rollback_bundles(os.path.dirname(done))
+    if not bundles or os.path.exists(done):
+        return
+    for bundle in bundles:
+        # Linked, not moved: an update still being checked may roll back.
+        ok = carry_out(bundle, base_dir, log, []) and ok
+    if ok:
+        try:
+            open(done, 'w').close()
+        except OSError as e:
+            log(f'could not write {done}: {e}')
+
+
 def file_digest(path):
     import hashlib
     try:
@@ -520,7 +652,8 @@ def start_app(plan):
 
 
 def prune_rollbacks(plan):
-    """Keep only this update's rollback folder (spec §5.2 step 6)."""
+    """Keep only this update's rollback folder (spec §5.2 step 6), and any
+    that holds a user's file which could not be carried out of it."""
     keep = os.path.abspath(plan['rollback_dir'])
     parent = os.path.dirname(keep)
     try:
@@ -530,7 +663,9 @@ def prune_rollbacks(plan):
     for name in names:
         path = os.path.join(parent, name)
         if (name.startswith('rollback-') and os.path.abspath(path) != keep
-                and os.path.isdir(path) and not os.path.islink(path)):
+                and os.path.isdir(path) and not os.path.islink(path)
+                and all(os.path.lexists(os.path.join(plan['install_dir'], rel))
+                        for rel in _misplaced_files(os.path.join(path, BUNDLE_NAME)))):
             shutil.rmtree(path, ignore_errors=True)
 
 
@@ -609,8 +744,15 @@ def apply(plan):
     # The old server, which held update.log open, has exited.
     rotate_log(log.path)
 
+    carried = []
     try:
         backup_database(plan, log)
+        if plan['kind'] == 'standalone':
+            # Before the swap takes the old bundle away, and before anything
+            # deletes a rollback folder: an older helper left files there.
+            for bundle in [os.path.join(plan['install_dir'], BUNDLE_NAME),
+                           *rollback_bundles(os.path.dirname(plan['rollback_dir']))]:
+                carry_out(bundle, plan['install_dir'], log, carried)
         shutil.rmtree(plan['rollback_dir'], ignore_errors=True)
         os.makedirs(plan['rollback_dir'], exist_ok=True)
         swap = Swap(plan['install_dir'], plan['rollback_dir'], log)
@@ -618,6 +760,7 @@ def apply(plan):
         # Nothing swapped yet: say why and bring the old version back.
         reason = f'could not prepare the update: {e!r}'
         log(reason)
+        put_back(carried, log)
         try:
             write_status(plan, 'failed', reason=reason)
         except (OSError, KeyError):
@@ -645,6 +788,7 @@ def apply(plan):
         log(f'rolling back: {reason}')
         stop(proc)
         swap.undo()
+        put_back(carried, log)
         if plan['kind'] != 'standalone':
             purge_bytecode(plan['install_dir'])
         if packages_changed:

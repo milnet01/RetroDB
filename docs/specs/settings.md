@@ -37,7 +37,7 @@ as the JSON stores; it appears in the table for symmetry.
 ### What lives where
 
 - **`config.py`** — `APP_VERSION`, `APP_LAST_UPDATE`, `BASE_DIR`, `BUNDLE_DIR`,
-  `DB_PATH`, `STATIC_PATH`, `IMAGE_PATH`, slow-query thresholds, image-format
+  `DB_PATH`, `STATIC_PATH`, `IMAGE_PATH`, `VIDEO_PATH`, slow-query thresholds, image-format
   default, max upload size, backup retention, job-history retention. These are
   knobs the developer needs to touch when shipping a release or when an
   operator wants to harden the deployment. The legacy stub fields (`ROM_PATH`,

@@ -14,7 +14,7 @@ import sys
 # Add parent directory to path for config import
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
-from config import IMAGE_PATH, STATIC_PATH
+from config import IMAGE_PATH
 from scraper.base_scraper import get_scraper_conn
 from scraper.image_dedup import get_existing_screenshot_hashes, keep_screenshot_if_unique
 from scraper.filename_regions import extract_region_from_filename
@@ -25,6 +25,7 @@ from scraper.title_normalizer import retry_without_accents
 # Import settings_manager for dynamic path resolution
 # (config.py has empty defaults; actual paths live in data/settings.json)
 import settings_manager
+from services.media_paths import video_dir
 from services.release_dates import source_date
 
 
@@ -629,8 +630,7 @@ def _copy_media(db_game_id, src_path, dest_folder, stem):
         logger.warning(f"  Not copying {dest_folder}: {src_path} is not a {dest_folder} file type")
         return None
     filename = f"{db_game_id}_{stem}{ext}"
-    root = STATIC_PATH if dest_folder == 'videos' else IMAGE_PATH
-    dest_dir = os.path.join(root, dest_folder)
+    dest_dir = video_dir() if dest_folder == 'videos' else os.path.join(IMAGE_PATH, dest_folder)
     os.makedirs(dest_dir, exist_ok=True)
     dest_path = os.path.join(dest_dir, filename)
     # The caps a download has, so a stray huge file is not copied

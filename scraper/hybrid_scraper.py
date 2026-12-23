@@ -13,7 +13,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from config import IMAGE_PATH, STATIC_PATH
+from config import IMAGE_PATH
 from settings_manager import DEFAULT_REGION_OPTIONS
 from services.field_sources import credits as field_credits
 from services.normalization import NAME_FIELDS, canonicalize_metadata, use_library_spellings
@@ -21,6 +21,7 @@ from services.release_dates import year_gap_with_own_region
 from services.game_utils import generate_sort_title, infer_rating_from_content, RATING_SYSTEM_KEYS, RATING_SYSTEMS
 from services.game_metadata_service import cross_map_ratings
 from services.media_cleanup import media_dir_is_healthy
+from services.media_paths import video_dir
 from services import apply_progress
 
 logger = logging.getLogger(__name__)
@@ -1470,10 +1471,9 @@ def _clear_stale_media_refs(c, conn, db_game_id, metadata, own_clears):
                 metadata[field] = None
                 stale_media.append((field, value))
 
-    # Video lives in STATIC_PATH/videos/
     video_value = metadata.get('video')
     if video_value:
-        _video_dir = os.path.join(STATIC_PATH, 'videos')
+        _video_dir = video_dir()
         if not os.path.exists(os.path.join(_video_dir, video_value)):
             if not media_dir_is_healthy(_video_dir):
                 logger.warning(f"Media dir {_video_dir} missing/empty — "
@@ -1534,7 +1534,7 @@ def _clear_stale_media_refs_for_overwrite(c, conn, db_game_id, game, metadata,
                 and media_dir_is_healthy(directory)):
             _force_stale.append((field, value))
     video_value = game.get('video')
-    _video_dir = os.path.join(STATIC_PATH, 'videos')
+    _video_dir = video_dir()
     if (video_value and not os.path.exists(os.path.join(_video_dir, video_value))
             and media_dir_is_healthy(_video_dir)):
         _force_stale.append(('video', video_value))

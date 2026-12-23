@@ -50,6 +50,10 @@ DB_PATH = os.environ.get('RETRODB_DB_PATH', os.path.join(BASE_DIR, "database", "
 # use → identical behaviour to before.
 STATIC_PATH = os.environ.get('RETRODB_STATIC_PATH', os.path.join(BUNDLE_DIR, "static"))
 IMAGE_PATH = os.environ.get('RETRODB_IMAGE_PATH', os.path.join(BASE_DIR, "static", "images"))
+# Beside IMAGE_PATH, never in the bundle: an update replaces the bundle whole
+# (PASS-59-834). A moved static folder keeps its videos.
+VIDEO_PATH = os.path.join(
+    os.environ.get('RETRODB_STATIC_PATH', os.path.join(BASE_DIR, "static")), "videos")
 # The settings files are env-overridable for the same reason: a test that
 # saves settings must not write the real files (PASS-59-239).
 SETTINGS_FILE = os.environ.get(

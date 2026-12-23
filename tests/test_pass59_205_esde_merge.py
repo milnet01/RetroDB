@@ -80,8 +80,7 @@ def library(tmp_path, monkeypatch):
     monkeypatch.setattr('scraper.base_scraper.DB_PATH', lib.db)
     for module in (hybrid_scraper, scrape_esde, image_dedup):
         monkeypatch.setattr(module, 'IMAGE_PATH', lib.images)
-    for module in (hybrid_scraper, scrape_esde):
-        monkeypatch.setattr(module, 'STATIC_PATH', lib.static)
+    monkeypatch.setattr(config, 'VIDEO_PATH', os.path.join(lib.static, 'videos'), raising=False)
     monkeypatch.setattr(scrape_esde, '_get_esde_gamelists_path',
                         lambda: os.path.join(lib.esde, 'gamelists'))
     monkeypatch.setattr(scrape_esde, '_get_esde_media_path',

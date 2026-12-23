@@ -213,6 +213,7 @@ def test_a_non_finite_override_does_not_disable_the_guard(tmp_path, monkeypatch,
     from services import media_cleanup
     monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path / 'images'))
     monkeypatch.setattr(config, 'STATIC_PATH', str(tmp_path / 'static'))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(tmp_path / 'static' / 'videos'), raising=False)
     for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
         (tmp_path / 'images' / sub).mkdir(parents=True)
     (tmp_path / 'static' / 'videos').mkdir(parents=True)
@@ -233,6 +234,7 @@ def test_a_late_override_cannot_lift_the_scan_guard(tmp_path, monkeypatch):
     from services import media_cleanup
     monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path / 'images'))
     monkeypatch.setattr(config, 'STATIC_PATH', str(tmp_path / 'static'))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(tmp_path / 'static' / 'videos'), raising=False)
     for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
         (tmp_path / 'images' / sub).mkdir(parents=True)
     (tmp_path / 'static' / 'videos').mkdir(parents=True)

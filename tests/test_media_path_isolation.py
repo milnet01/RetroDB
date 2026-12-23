@@ -68,11 +68,13 @@ from tests._util import REPO_ROOT  # noqa: E402
 def _live_paths():
     import settings_manager
     import routes.scraper as routes_scraper
+    from services.media_paths import video_dir
     from scraper import scraper_manager, scrape_ai
     return {
         "DB_PATH": config.DB_PATH,
         "IMAGE_PATH": config.IMAGE_PATH,
         "STATIC_PATH": config.STATIC_PATH,
+        "video_dir()": video_dir(),
         "settings_manager.SETTINGS_FILE": settings_manager.SETTINGS_FILE,
         "routes.scraper.SCRAPER_SETTINGS_FILE": routes_scraper.SCRAPER_SETTINGS_FILE,
         "scraper_manager.SCRAPER_SETTINGS_FILE": scraper_manager.SCRAPER_SETTINGS_FILE,

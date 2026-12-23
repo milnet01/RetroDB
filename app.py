@@ -93,6 +93,7 @@ from services.game_utils import (
 from services.template_filters import register_filters as _register_template_filters
 from services.database_init import init_database, ensure_user_tables
 from services.assets import asset_url
+from services.media_paths import video_dir
 from services.settings_validators import ALLOWED_THEMES
 from services.api_helpers import handle_api_errors, json_body, text_field, success as api_success, error as api_error
 from services.security import validate_settings_path
@@ -336,6 +337,17 @@ def serve_static_image(filepath):
     if os.path.isfile(bundle_full):
         return send_from_directory(_BUNDLE_IMAGE_DIR, filepath)
     abort(404)
+
+
+@app.route('/static/videos/<path:filepath>')
+def serve_static_video(filepath):
+    """A game video from the video folder, which in a standalone is outside
+    the bundle Flask serves /static from (PASS-59-834). One still in the
+    bundle, because start-up could not move it, is served from there."""
+    folder = video_dir()
+    if os.path.isfile(os.path.join(folder, filepath)):
+        return send_from_directory(folder, filepath)
+    return app.send_static_file(f'videos/{filepath}')
 
 
 # =============================================================================
@@ -811,7 +823,7 @@ def assign_request_id():
 # Static files and library images need no signed-in user: skipping the user
 # and settings lookups saves two queries per image, about a hundred images a
 # library page (PASS-59-377).
-_ASSET_ENDPOINTS = frozenset({'static', 'serve_static_image'})
+_ASSET_ENDPOINTS = frozenset({'static', 'serve_static_image', 'serve_static_video'})
 
 
 @app.before_request
@@ -875,7 +887,7 @@ def validate_csrf():
 
     # Exempt endpoints that must work without a CSRF token
     csrf_exempt = {
-        'static', 'serve_static_image',
+        'static', 'serve_static_image', 'serve_static_video',
     }
     if request.endpoint in csrf_exempt:
         return
@@ -931,7 +943,7 @@ def check_first_time_setup():
     """Redirect to setup wizard on first launch"""
     # Skip for static files, the setup route itself, and API endpoints used by setup
     if not request.endpoint or request.endpoint in ('static', 'serve_static_image',
-                                                     'setup_page', 'setup_api',
+                                                     'serve_static_video', 'setup_page', 'setup_api',
                                                      'setup_browse_folders',
                                                      'api_timezones',
                                                      'auth.api_login', 'auth.login', 'auth.logout'):
@@ -958,7 +970,7 @@ def check_force_password_change():
     # Allow access to password change endpoint, logout, static, and setup
     allowed_endpoints = ('auth.api_change_password', 'auth.api_force_change_password',
                          'auth.logout', 'static', 'serve_static_image',
-                         'setup_page', 'setup_api')
+                         'serve_static_video', 'setup_page', 'setup_api')
     if request.endpoint in allowed_endpoints:
         return
     # Pass 59.77: an /api/* caller reads JSON. The HTML page with a 200 read
@@ -2127,6 +2139,11 @@ def _prepare_folders(log_to_files):
             logger.info("File-based logging initialized")
         except OSError as e:
             logger.warning(f"File logging is off: {e}")
+    if getattr(sys, 'frozen', False):
+        # Files an older version saved inside the bundle (PASS-59-834). The
+        # update helper moves them too; this covers a copy updated by hand.
+        import updater_apply
+        updater_apply.recover_misplaced(config.BASE_DIR, config.BUNDLE_DIR, logger.info)
 
 
 def should_open_browser(environ, frozen):

@@ -78,6 +78,7 @@ from services.game_media_service import (
 )
 from services.image_utils import media_folder
 from services.media_cleanup import shown_screenshots
+from services.media_paths import video_dir
 
 logger = logging.getLogger(__name__)
 
@@ -590,7 +591,7 @@ def game_detail(game_id):
                     back_filename = _upload('custom_boxart_back', 'boxart_back', 'custom_back', back_filename)
 
                     video_upload = request.files.get('custom_video')
-                    uploaded = save_upload(video_upload, os.path.join(config.STATIC_PATH, 'videos'), game_id, 'custom', ALLOWED_VIDEO_EXT)
+                    uploaded = save_upload(video_upload, video_dir(), game_id, 'custom', ALLOWED_VIDEO_EXT)
                     if uploaded:
                         video_filename = uploaded
                     elif video_upload and video_upload.filename:

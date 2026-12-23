@@ -1008,6 +1008,7 @@ class TestPass45_7OrphanCleanupRace:
         from services import media_cleanup
         monkeypatch.setattr(media_cleanup.config, 'IMAGE_PATH', str(tmp_path / 'images'))
         monkeypatch.setattr(media_cleanup.config, 'STATIC_PATH', str(tmp_path / 'static'))
+        monkeypatch.setattr(media_cleanup.config, 'VIDEO_PATH', str(tmp_path / 'static' / 'videos'), raising=False)
         for sub in ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos', 'boxart_back', 'manuals'):
             (tmp_path / 'images' / sub).mkdir(parents=True, exist_ok=True)
         (tmp_path / 'static' / 'videos').mkdir(parents=True, exist_ok=True)

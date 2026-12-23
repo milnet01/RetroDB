@@ -19,6 +19,7 @@ _FOLDERS = {'boxart': 'boxart', 'boxart_3d': 'boxart_3d', 'screenshots': 'screen
 def media(tmp_path, monkeypatch):
     monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path / 'images'))
     monkeypatch.setattr(config, 'STATIC_PATH', str(tmp_path))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(tmp_path / 'videos'), raising=False)
     return tmp_path
 
 

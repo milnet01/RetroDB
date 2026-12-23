@@ -16,6 +16,7 @@ FOLDERS = ('boxart', 'boxart_3d', 'screenshots', 'fanart', 'game_logos',
 def media(tmp_path, monkeypatch):
     static = tmp_path / 'static'
     monkeypatch.setattr(config, 'STATIC_PATH', str(static))
+    monkeypatch.setattr(config, 'VIDEO_PATH', str(static / 'videos'), raising=False)
     monkeypatch.setattr(config, 'IMAGE_PATH', str(static / 'images'))
     for sub in FOLDERS:
         (static / 'images' / sub).mkdir(parents=True)
