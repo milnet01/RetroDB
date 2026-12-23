@@ -157,3 +157,25 @@ def test_the_merger_takes_a_new_rating_board_from_the_one_list(monkeypatch):
     assert 'new_rating' in metadata
     mm.apply_ai_to_metadata(metadata, {'new_rating': 'X'}, 1, {'filled_fields': []})
     assert metadata['new_rating'] == 'X'
+
+
+# --- PASS-59-740: TheGamesDB screenshots use the shared loop ------------------
+
+def test_a_tgdb_screenshot_already_on_disk_is_listed_without_a_download(tmp_path, monkeypatch):
+    from scraper import image_dedup, metadata_merger as mm, scrape_thegamesdb as tgdb
+    for module in (mm, tgdb, image_dedup):
+        monkeypatch.setattr(module, 'IMAGE_PATH', str(tmp_path), raising=False)
+    fetched = []
+    monkeypatch.setattr(tgdb, 'download_image',
+                        lambda url, path, **k: fetched.append(url) or True)
+    from services.image_utils import preferred_image_extension
+    name = f"w1_tgdb_ss1{preferred_image_extension('screenshots', '.jpg')}"
+    (tmp_path / 'screenshots').mkdir()
+    (tmp_path / 'screenshots' / name).write_bytes(b'x')
+
+    metadata = mm.empty_metadata()
+    mm.apply_tgdb_to_metadata(
+        metadata, {'screenshot_urls': ['https://cdn.thegamesdb.net/screenshots/a.jpg']},
+        'w1', {'filled_fields': []})
+
+    assert (fetched, metadata['screenshots']) == ([], name)

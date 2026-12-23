@@ -561,7 +561,7 @@ def _fill_regional_dates(metadata, found, label, result):
 def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=False,
                            media_force=False):
     """Apply TGDB data to metadata dict"""
-    from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image
+    from scraper.scrape_thegamesdb import _download_tgdb_image as download_tgdb_image, tgdb_image_file
 
     field_map = {
         'title': 'name',
@@ -656,32 +656,19 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
     if ss_urls:
         existing_screenshots = metadata['screenshots'].split(',') if metadata['screenshots'] else []
         existing_screenshots = [s.strip() for s in existing_screenshots if s.strip()]
-        judged = _judged_screenshots(db_game_id, existing_screenshots)
-        relisted = []
-
         start_num = len(existing_screenshots) + 1
+        candidates, suffix_of = [], {}
+        for i, url in enumerate(ss_urls[:5]):
+            suffix = f'_ss{start_num + i}'
+            filename = tgdb_image_file(db_game_id, url, 'screenshots', suffix)[1]
+            suffix_of[filename] = suffix
+            candidates.append((url, filename))
 
-        def _tgdb_ss_job(url, suffix):
-            # download_tgdb_image both downloads and returns the filename. Skip
-            # the dedup (return None) when the name collides with an existing
-            # shot, so a same-name re-download is never treated as a duplicate
-            # and deleted — preserving the old `if filename in existing: continue`.
-            fn = download_tgdb_image(db_game_id, url, 'screenshots', suffix=suffix, overwrite=media_force)
-            return fn if (fn and fn not in existing_screenshots and fn not in relisted) else None
-
-        _todo = [(i, url) for i, url in enumerate(ss_urls[:5])
-                 if not _judged_before(judged, url, existing_screenshots, relisted)]
-        _jobs = [
-            (lambda u=url, s=f'_ss{start_num + i}': _tgdb_ss_job(u, s))
-            for i, url in _todo
-        ]
-
-        # Fetch all screenshots concurrently, then dedup in order.
-        new_screenshots = relisted + _download_screenshots_parallel(
-            _jobs,
-            lambda: (get_existing_screenshot_hashes(existing_screenshots, db_game_id)
-                     + get_existing_screenshot_hashes(relisted)),
-            'TGDB', urls=[url for _i, url in _todo], game_id=db_game_id)
+        new_screenshots = _fetch_new_screenshots(
+            db_game_id, existing_screenshots, candidates, 'TGDB',
+            lambda u, p: download_tgdb_image(db_game_id, u, 'screenshots',
+                                             suffix=suffix_of[os.path.basename(p)],
+                                             overwrite=media_force))
 
         if new_screenshots:
             all_screenshots = existing_screenshots + new_screenshots
