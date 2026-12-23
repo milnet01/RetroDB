@@ -12691,7 +12691,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 1.
 
-- 📋 [PASS-59-834] **Standalone build: videos survive an update (HIGH, M).**
+- ✅ [PASS-59-834] **Standalone build: videos survive an update (HIGH, M).**
   - `STATIC_PATH` is inside `_internal` in a packaged build, and an
     update replaces `_internal` whole. The rollback copy goes at the
     update after that.
@@ -12700,17 +12700,22 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
     out of the old `_internal`, because the old version cannot.
   - Test: a packaged config puts videos outside the bundle, and the swap
     keeps a video placed in the old tree.
+  Done 2026-12-24 in 3dc7840d. Older videos are carried out of the old
+  bundle and the rollback folders. Checked in tests with a made-up
+  packaged layout, not with a real build.
   **Layman:** In the packaged version, game videos are stored where an update replaces them, so they are lost.
   Kind: fix.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 1.
 
-- 📋 [PASS-59-835] **Installer: a half-made .venv no longer blocks every later install (HIGH, S).**
+- ✅ [PASS-59-835] **Installer: a half-made .venv no longer blocks every later install (HIGH, S).**
   - `choose_python` in `installer_core.py` accepts any existing
     `.venv`, even one without pip.
   - Remove `.venv` when making it fails, and treat one whose
     `-m pip --version` fails as absent. `start.sh` picks the same one.
   - Test: a `.venv` made without pip is not chosen.
+  Done 2026-12-24 in d41e99b6, the desktop launcher too. `start.bat` was
+  checked as text only.
   **Layman:** If the first install fails part way, trying again fails too, and the hint shown does not help.
   Kind: fix.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
@@ -12813,11 +12818,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-843] **ROM Tools settings survive an update in the standalone build (MEDIUM, S).**
+- ✅ [PASS-59-843] **ROM Tools settings survive an update in the standalone build (MEDIUM, S).**
   - `_rom_tools_config_path` in `routes/tools.py` is built from the
     code's own folder, which is `_internal` in a packaged build. Build it
     from `config.BASE_DIR`, and move an old copy across once.
   - Goes well with PASS-59-834, the same cause for videos.
+  Done 2026-12-24 in 8a7001db.
   **Layman:** In the packaged version, ROM Tools settings are lost at every update.
   Kind: fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
