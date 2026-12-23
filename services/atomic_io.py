@@ -22,6 +22,7 @@ __all__ = [
     'atomic_write_bytes',
     'atomic_write_text',
     'fsync_path',
+    'flush_to_disk',
 ]
 
 
@@ -35,6 +36,25 @@ def fsync_path(path):
     fd = os.open(path, os.O_RDONLY)
     try:
         os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def flush_to_disk(path):
+    """fsync a file or a folder, raising only when the disk fails the write.
+
+    A filesystem with no fsync is let through (_NO_FSYNC_ERRNOS), and Windows
+    has no folder to sync. A file is opened for writing, which Windows needs.
+    """
+    is_folder = os.path.isdir(path)
+    if is_folder and os.name == 'nt':
+        return
+    fd = os.open(path, os.O_RDONLY if is_folder else os.O_RDWR)
+    try:
+        os.fsync(fd)
+    except OSError as exc:
+        if exc.errno not in _NO_FSYNC_ERRNOS:
+            raise
     finally:
         os.close(fd)
 

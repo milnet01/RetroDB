@@ -20,6 +20,7 @@ import logging
 import posixpath
 import uuid
 
+from services.atomic_io import flush_to_disk
 from services.disc_files import (
     SHEETS, repoint_playlists, sheet_tracks, sheets_naming, track_names,
 )
@@ -337,6 +338,9 @@ def convert_one_to_chd(
                 result["error"] = reason or "Verify failed"
                 return result
 
+        # PASS-59-836 — on disk before it takes the name, so a power cut
+        # cannot leave an empty .chd where the source used to be.
+        flush_to_disk(str(tmp))
         os.replace(str(tmp), str(dst))
         result["status"] = "success"
         result["compressed_size"] = dst.stat().st_size
@@ -348,6 +352,7 @@ def convert_one_to_chd(
             result["original_kept"] = True
         elif delete_original:
             try:
+                flush_to_disk(str(dst.parent))  # the rename itself
                 _delete_converted_source(src, dst)
             except OSError as e:
                 # Conversion succeeded; surface the delete failure but
