@@ -36,8 +36,8 @@ _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales',
                        ('title_proposals', 'game_id'))
 
 # Pair tables: a "not duplicates" answer about the removed game says nothing
-# about the kept one. "Not versions" answers move first (_move_version_answers),
-# so none is left to drop here.
+# about the kept one. "Not versions" answers are copied to the kept game first
+# (_move_version_answers) and the originals dropped here.
 _PAIR_TABLES = {'duplicate_rejections', 'version_link_rejections'}
 
 class MergeError(Exception):
@@ -127,17 +127,20 @@ def _rejected_in_group(conn, keep_id, group, merging):
         (keep_id, group, *merging)).fetchone() is not None
 
 
-def _move_version_answers(conn, keep_id, gone_id):
+def _move_version_answers(conn, keep_id, gone_id, merging):
     """The removed game's "not versions" answers now hold for the kept game.
-    Its own pair with the kept game, and one the kept game already has, are
-    left to be dropped."""
+    Left to be dropped: one about another game of this merge (`merging` ids),
+    and one about a member of the kept game's own version group, which wins."""
     conn.execute(
-        """INSERT OR IGNORE INTO version_link_rejections (game_a, game_b, created_at)
-           SELECT MIN(other, ?), MAX(other, ?), created_at FROM (
-               SELECT CASE WHEN game_a = ? THEN game_b ELSE game_a END AS other, created_at
-               FROM version_link_rejections WHERE ? IN (game_a, game_b))
-           WHERE other != ?""",
-        (keep_id, keep_id, gone_id, gone_id, keep_id))
+        f"""INSERT OR IGNORE INTO version_link_rejections (game_a, game_b, created_at)
+            SELECT MIN(other, ?), MAX(other, ?), created_at FROM (
+                SELECT CASE WHEN game_a = ? THEN game_b ELSE game_a END AS other, created_at
+                FROM version_link_rejections WHERE ? IN (game_a, game_b))
+            WHERE other NOT IN ({','.join('?' * len(merging))})
+              AND other NOT IN (
+                  SELECT m.id FROM games m JOIN games k
+                  ON k.version_group_id = m.version_group_id WHERE k.id = ?)""",
+        (keep_id, keep_id, gone_id, gone_id, *merging, keep_id))
 
 
 def _game_references(conn):
@@ -209,8 +212,11 @@ def merge(keep_id, remove_ids, copies=False):
         # The kept disc's own game goes first: once it is absorbed the kept
         # game is no bonus disc, which decides what it takes from the others.
         remove.sort(key=lambda i: i != rows[keep_id]['parent_game_id'])
+        # Every answer moves before any merging, so whether the kept game
+        # joins a group does not hang on the rows' ids (PASS-59-797).
         for gone_id in remove:
-            _move_version_answers(conn, keep_id, gone_id)
+            _move_version_answers(conn, keep_id, gone_id, ids)
+        for gone_id in remove:
             keep = dict(conn.execute("SELECT * FROM games WHERE id = ?", (keep_id,)).fetchone())
             gone = rows[gone_id]
             sets = {c: gone[c] for c in columns
