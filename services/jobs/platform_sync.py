@@ -55,7 +55,7 @@ def _shared_steam_credentials():
     return '', ''
 
 
-def _get_steam_credentials(user_id=None):
+def _get_steam_credentials(user_id=None, id_typed=False):
     """Return (steam_api_key, steam_id) for the caller.
 
     Credentials live in user_settings, keyed by user_id (Pass 31.4). The
@@ -63,6 +63,9 @@ def _get_steam_credentials(user_id=None):
     admin with none of their own, or a caller with no user, and never anyone
     else, whose library would otherwise land under the admin's account
     (PASS-59-241; docs/specs/auth.md allows only the RA fallback for all).
+
+    `id_typed` says the caller supplies the Steam ID, so their own saved key
+    counts without a saved ID; the ID returned may then be ''.
     """
     if user_id is None:
         return _shared_steam_credentials()
@@ -78,8 +81,8 @@ def _get_steam_credentials(user_id=None):
         finally:
             conn.close()
         if row:
-            if row['steam_api_key'] and row['steam_id']:
-                return row['steam_api_key'], row['steam_id']
+            if row['steam_api_key'] and (row['steam_id'] or id_typed):
+                return row['steam_api_key'], row['steam_id'] or ''
             is_admin = row['role'] == 'admin'
     except Exception as e:
         logger.warning(f"Could not load per-user Steam credentials: {e}")

@@ -333,16 +333,18 @@ def api_steam_fetch_library():
 
     # The caller's own key and ID; only an admin falls back to the install-wide pair.
     from services.jobs.platform_sync import _get_steam_credentials
-    steam_api_key, steam_id = _get_steam_credentials(user_id=g.user['id'])
+    data = request.get_json() or {}
+    typed_id = str(data.get('steam_id') or '').strip()
+    steam_api_key, steam_id = _get_steam_credentials(user_id=g.user['id'],
+                                                     id_typed=bool(typed_id))
 
     # Allow overriding from request body
-    data = request.get_json() or {}
     # The page fills its key box from a settings reply that masks the key, so
     # an unchanged box sends back the mask, which Steam refuses.
     typed_key = data.get('steam_api_key')
     if typed_key and not is_masked_sentinel(typed_key):
         steam_api_key = typed_key
-    steam_id = str(data.get('steam_id') or steam_id or '').strip()
+    steam_id = typed_id or str(steam_id or '').strip()
 
     if not steam_api_key:
         return error(_('No Steam key yet. Add yours under Settings → My Profile.'), 400)

@@ -177,7 +177,7 @@ def sync(tmp_path, monkeypatch):
         {'appid': 10, 'playtime_forever': 90, 'rtime_last_played': 1700000000}])
 
     def run(credentials=('key', 'id')):
-        monkeypatch.setattr(platform_sync, '_get_steam_credentials', lambda user_id=None: credentials)
+        monkeypatch.setattr(platform_sync, '_get_steam_credentials', lambda user_id=None, **_: credentials)
         job = platform_sync.SteamSyncJob()
         job._user_id = 7
         job.running = True
@@ -285,7 +285,7 @@ def test_fetch_tells_a_game_to_link_from_one_already_imported(windows, monkeypat
 def test_fetch_uses_the_saved_key_when_the_page_echoes_its_mask(windows, monkeypatch, admin_test_client):
     """The page fills its key box from a settings reply that masks the key."""
     from services.jobs import platform_sync as jobs
-    monkeypatch.setattr(jobs, '_get_steam_credentials', lambda user_id=None: ('real-key', '1'))
+    monkeypatch.setattr(jobs, '_get_steam_credentials', lambda user_id=None, **_: ('real-key', '1'))
     used = []
     monkeypatch.setattr(scrape_steam, 'get_owned_games', lambda key, sid: used.append(key) or [])
     client, csrf = admin_test_client()
