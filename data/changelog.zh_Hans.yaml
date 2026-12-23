@@ -1098,6 +1098,9 @@
   - type: fix
     label: 当某个文件占用了 RetroDB 某个文件夹的位置时，RetroDB 现在会照常启动，并在日志中记录警告
     en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
+  - type: fix
+    label: 重复查找器现在会先确认你保留的光盘镜像仍有全部音轨文件，然后才删除另一份；删除重复截图时会保留另一款游戏仍在使用的图片
+    en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
   body: "<ul>\n  <li><strong>4.0 是 RetroDB 网页版的最后一个大版本。</strong>新版本将推出适用于 Windows、Linux 和 macOS 的桌面应用，以及 Android 应用，并且可以直接打开你现有的游戏库。网页版仍可使用，并会继续获得错误修复，偶尔还会加入新功能。桌面应用发布后，会在 设置 → 更新 中提供链接。</li>\n  <li><strong>各语言的帮助说明书均已更新至最新。</strong>以前只有英文说明书才有的部分,现在都已翻译。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

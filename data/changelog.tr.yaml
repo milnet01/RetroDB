@@ -1098,6 +1098,9 @@
   - type: fix
     label: RetroDB artık, klasörlerinden birinin yerinde bir dosya olduğunda günlüğe bir uyarı yazarak başlıyor
     en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
+  - type: fix
+    label: Kopya Bulucu artık diğer kopyayı silmeden önce sakladığınız disk kalıbının tüm parça dosyalarının hâlâ yerinde olduğunu denetliyor; yinelenen ekran görüntülerini silmek de başka bir oyunun hâlâ kullandığı resmi koruyor
+    en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
   body: "<ul>\n  <li><strong>4.0, RetroDB'nin son büyük web sürümüdür.</strong> Yeni sürümler Windows, Linux ve macOS için bir masaüstü uygulaması ve bir Android uygulaması olacak ve mevcut Kütüphanenizi açacak. Web sürümü indirilebilir kalır, hata düzeltmeleri almaya devam eder ve ara sıra yeni bir özellik de gelir. Masaüstü uygulaması çıktığında Ayarlar → Güncellemeler bölümünde bağlantısı yer alacak.</li>\n  <li><strong>Yardım kılavuzu her dilde güncel.</strong>\n    Yalnızca İngilizce kılavuzda bulunan bölümler artık çevrildi.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

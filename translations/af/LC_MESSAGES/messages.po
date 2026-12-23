@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 08:05+0200\n"
+"POT-Creation-Date: 2026-12-23 08:17+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: af\n"
@@ -174,7 +174,7 @@ msgstr "Geen speletjies in biblioteek nie"
 msgid "Setup has already been completed"
 msgstr "Opstelling is reeds voltooi"
 
-#: app.py:1842 routes/settings.py:564 routes/tools.py:489
+#: app.py:1842 routes/settings.py:564 routes/tools.py:491
 msgid "Permission denied"
 msgstr "Toestemming geweier"
 
@@ -1562,8 +1562,8 @@ msgstr "ROM-pad nie opgestel nie. Gaan na Instellings → Paaie om dit te stel."
 msgid "Missing required parameters"
 msgstr "Vereiste parameters ontbreek"
 
-#: routes/reports.py:596 routes/reports.py:606 routes/tools.py:669
-#: routes/tools.py:733 routes/tools.py:780
+#: routes/reports.py:596 routes/reports.py:606 routes/tools.py:671
+#: routes/tools.py:735 routes/tools.py:782
 msgid "Invalid path"
 msgstr "Ongeldige pad"
 
@@ -1628,7 +1628,7 @@ msgstr "Ongeldige loglêer"
 msgid "The log file could not be read"
 msgstr "Die loglêer kon nie gelees word nie"
 
-#: routes/scrape_logs.py:127 routes/tools.py:672
+#: routes/scrape_logs.py:127 routes/tools.py:674
 msgid "File not found"
 msgstr "Lêer nie gevind nie"
 
@@ -1761,17 +1761,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "Die rugsteun kon nie ingekopieer word nie; niks is verander nie."
 
 #: routes/settings.py:545 routes/settings.py:622 routes/settings.py:665
-#: routes/tools.py:419 services/js_i18n_strings.py:999
+#: routes/tools.py:421 services/js_i18n_strings.py:999
 #: templates/settings.html:875 templates/settings.html:2658
 msgid "Failed to save settings"
 msgstr "Kon nie instellings stoor nie"
 
-#: routes/settings.py:601 routes/tools.py:411
+#: routes/settings.py:601 routes/tools.py:413
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "Onbekende instellingsleutel: %(key)s"
 
-#: routes/settings.py:607 routes/tools.py:414
+#: routes/settings.py:607 routes/tools.py:416
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "Ongeldige waarde vir '%(key)s': %(reason)s"
@@ -1829,19 +1829,19 @@ msgstr "Speletjie het geen prestasies nie"
 msgid "System ID required"
 msgstr "Stelsel-ID vereis"
 
-#: routes/tools.py:141
+#: routes/tools.py:143
 msgid "Invalid scan path"
 msgstr "Ongeldige skandeerpad"
 
-#: routes/tools.py:397
+#: routes/tools.py:399
 msgid "Administrator privileges required"
 msgstr "Administrateurregte vereis"
 
-#: routes/tools.py:401
+#: routes/tools.py:403
 msgid "Settings payload must be an object"
 msgstr "Instellingslading moet 'n objek wees"
 
-#: routes/tools.py:404
+#: routes/tools.py:406
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -1849,143 +1849,143 @@ msgstr ""
 "Die gestoorde ROM Tools-instellings kon nie gelees word nie, so niks is "
 "gestoor nie. Herstel of verwyder data/rom_tools_config.json."
 
-#: routes/tools.py:438
+#: routes/tools.py:440
 msgid "Set the ROM folder in Settings first"
 msgstr "Stel eers die ROM-gids in Instellings"
 
-#: routes/tools.py:454 routes/tools.py:1353
+#: routes/tools.py:456 routes/tools.py:1355
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "Pad bestaan nie: %(path)s"
 
-#: routes/tools.py:520
+#: routes/tools.py:522
 msgid "Task not found"
 msgstr "Taak nie gevind nie"
 
-#: routes/tools.py:557 routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:559 routes/tools.py:577 routes/tools.py:599
 msgid "Only an admin or the person who started this task can change it"
 msgstr "Net 'n admin of die persoon wat hierdie taak begin het, kan dit verander"
 
-#: routes/tools.py:567 routes/tools.py:589
+#: routes/tools.py:569 routes/tools.py:591
 msgid "Task not found or not running"
 msgstr "Taak nie gevind nie of loop nie"
 
-#: routes/tools.py:611
+#: routes/tools.py:613
 msgid "Task not found or not paused"
 msgstr "Taak nie gevind nie of is nie gepouseer nie"
 
-#: routes/tools.py:666 routes/tools.py:730 routes/tools.py:777
+#: routes/tools.py:668 routes/tools.py:732 routes/tools.py:779
 msgid "No path provided"
 msgstr "Geen pad verskaf nie"
 
-#: routes/tools.py:701
+#: routes/tools.py:703
 msgid "No archive path provided"
 msgstr "Geen argiefpad verskaf nie"
 
-#: routes/tools.py:704
+#: routes/tools.py:706
 msgid "Invalid archive path"
 msgstr "Ongeldige argiefpad"
 
-#: routes/tools.py:707
+#: routes/tools.py:709
 msgid "No files to remove"
 msgstr "Geen lêers om te verwyder nie"
 
-#: routes/tools.py:774
+#: routes/tools.py:776
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging moet waar of vals wees"
 
-#: routes/tools.py:811
+#: routes/tools.py:813
 msgid "delete_archives must be true or false"
 msgstr "delete_archives moet waar of vals wees"
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "No paths provided"
 msgstr "Geen paaie verskaf nie"
 
-#: routes/tools.py:898
+#: routes/tools.py:900
 msgid "This system's emulator cannot read CHD files"
 msgstr "Hierdie stelsel se emulator kan nie CHD-lêers lees nie"
 
-#: routes/tools.py:899
+#: routes/tools.py:901
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman kan nie .mds-lêers lees nie; skakel dit eers om na .cue of .iso"
 
-#: routes/tools.py:920
+#: routes/tools.py:922
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman nie gevind nie. Installeer asseblief MAME-gereedskap."
 
-#: routes/tools.py:1069
+#: routes/tools.py:1071
 msgid "chdman not found"
 msgstr "chdman nie gevind nie"
 
-#: routes/tools.py:1347
+#: routes/tools.py:1349
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "Onbekende duplikaatmetode: %(method)s"
 
-#: routes/tools.py:1391 routes/tools.py:1736
+#: routes/tools.py:1414 routes/tools.py:1757
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "Hierdie skanderingsresultate het verval. Skandeer weer en verwyder dan."
 
-#: routes/tools.py:1396
+#: routes/tools.py:1419
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "Hou ten minste een kopie van elke speletjie. Niks is verwyder nie."
 
-#: routes/tools.py:1405
+#: routes/tools.py:1428
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "Nie in die skanderingsresultate nie: %(path)s"
 
-#: routes/tools.py:1409
+#: routes/tools.py:1432
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "Ongeldige pad: %(path)s"
 
-#: routes/tools.py:1414
+#: routes/tools.py:1437
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "'n Snitlys bevat hierdie skyf: %(path)s"
 
-#: routes/tools.py:1423
+#: routes/tools.py:1449
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "Nie uitgevee nie, want die kopie wat jy hou, is weg: %(path)s"
 
-#: routes/tools.py:1428
+#: routes/tools.py:1454
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "Kan nie uitvee nie (gids is leesalleen): %(path)s"
 
-#: routes/tools.py:1450
+#: routes/tools.py:1471
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "Lêer nie gevind nie: %(path)s"
 
-#: routes/tools.py:1454
+#: routes/tools.py:1475
 msgid "An error occurred during processing"
 msgstr "'n Fout het tydens verwerking voorgekom"
 
-#: routes/tools.py:1680
+#: routes/tools.py:1701
 msgid "This system has no screenshot check"
 msgstr "Hierdie stelsel het geen skermkiekie-kontrole nie"
 
-#: routes/tools.py:1746
+#: routes/tools.py:1767
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "Hou ten minste een kopie van elke skermkiekie. Niks is verwyder nie."
 
-#: routes/tools.py:1758
+#: routes/tools.py:1779
 msgid "Not one of the duplicates the scan found"
 msgstr "Nie een van die duplikate wat die skandering gevind het nie"
 
-#: routes/tools.py:1774
+#: routes/tools.py:1795
 msgid "The game no longer exists"
 msgstr "Die speletjie bestaan nie meer nie"
 
-#: routes/tools.py:1787
+#: routes/tools.py:1808
 msgid "Not listed on this game"
 msgstr "Nie op hierdie speletjie gelys nie"
 
-#: routes/tools.py:1794
+#: routes/tools.py:1818
 msgid "The copy you are keeping is gone"
 msgstr "Die kopie wat jy hou, is weg"
 

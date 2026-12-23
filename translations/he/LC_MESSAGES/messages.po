@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 08:05+0200\n"
+"POT-Creation-Date: 2026-12-23 08:17+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: he\n"
@@ -173,7 +173,7 @@ msgstr "אין משחקים בספרייה"
 msgid "Setup has already been completed"
 msgstr "ההתקנה כבר הושלמה"
 
-#: app.py:1842 routes/settings.py:564 routes/tools.py:489
+#: app.py:1842 routes/settings.py:564 routes/tools.py:491
 msgid "Permission denied"
 msgstr "ההרשאה נדחתה"
 
@@ -1533,8 +1533,8 @@ msgstr "נתיב ה-ROM לא הוגדר. עבור להגדרות ← נתיבי�
 msgid "Missing required parameters"
 msgstr "חסרים פרמטרים נדרשים"
 
-#: routes/reports.py:596 routes/reports.py:606 routes/tools.py:669
-#: routes/tools.py:733 routes/tools.py:780
+#: routes/reports.py:596 routes/reports.py:606 routes/tools.py:671
+#: routes/tools.py:735 routes/tools.py:782
 msgid "Invalid path"
 msgstr "נתיב לא חוקי"
 
@@ -1597,7 +1597,7 @@ msgstr "קובץ יומן לא חוקי"
 msgid "The log file could not be read"
 msgstr "לא ניתן היה לקרוא את קובץ היומן"
 
-#: routes/scrape_logs.py:127 routes/tools.py:672
+#: routes/scrape_logs.py:127 routes/tools.py:674
 msgid "File not found"
 msgstr "הקובץ לא נמצא"
 
@@ -1724,17 +1724,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "לא ניתן היה להעתיק את הגיבוי פנימה; דבר לא שונה."
 
 #: routes/settings.py:545 routes/settings.py:622 routes/settings.py:665
-#: routes/tools.py:419 services/js_i18n_strings.py:999
+#: routes/tools.py:421 services/js_i18n_strings.py:999
 #: templates/settings.html:875 templates/settings.html:2658
 msgid "Failed to save settings"
 msgstr "שמירת ההגדרות נכשלה"
 
-#: routes/settings.py:601 routes/tools.py:411
+#: routes/settings.py:601 routes/tools.py:413
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "מפתח הגדרה לא ידוע: %(key)s"
 
-#: routes/settings.py:607 routes/tools.py:414
+#: routes/settings.py:607 routes/tools.py:416
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "ערך לא חוקי עבור '%(key)s': %(reason)s"
@@ -1792,19 +1792,19 @@ msgstr "למשחק אין הישגים"
 msgid "System ID required"
 msgstr "נדרש מזהה מערכת"
 
-#: routes/tools.py:141
+#: routes/tools.py:143
 msgid "Invalid scan path"
 msgstr "נתיב סריקה לא חוקי"
 
-#: routes/tools.py:397
+#: routes/tools.py:399
 msgid "Administrator privileges required"
 msgstr "נדרשות הרשאות מנהל"
 
-#: routes/tools.py:401
+#: routes/tools.py:403
 msgid "Settings payload must be an object"
 msgstr "מטען ההגדרות חייב להיות אובייקט"
 
-#: routes/tools.py:404
+#: routes/tools.py:406
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
@@ -1812,143 +1812,143 @@ msgstr ""
 "לא ניתן היה לקרוא את הגדרות ROM Tools השמורות, ולכן דבר לא נשמר. תקן או "
 "הסר את data/rom_tools_config.json."
 
-#: routes/tools.py:438
+#: routes/tools.py:440
 msgid "Set the ROM folder in Settings first"
 msgstr "הגדר תחילה את תיקיית ה-ROM בהגדרות"
 
-#: routes/tools.py:454 routes/tools.py:1353
+#: routes/tools.py:456 routes/tools.py:1355
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "הנתיב אינו קיים: %(path)s"
 
-#: routes/tools.py:520
+#: routes/tools.py:522
 msgid "Task not found"
 msgstr "המשימה לא נמצאה"
 
-#: routes/tools.py:557 routes/tools.py:575 routes/tools.py:597
+#: routes/tools.py:559 routes/tools.py:577 routes/tools.py:599
 msgid "Only an admin or the person who started this task can change it"
 msgstr "רק מנהל או מי שהפעיל את המשימה הזו יכולים לשנות אותה"
 
-#: routes/tools.py:567 routes/tools.py:589
+#: routes/tools.py:569 routes/tools.py:591
 msgid "Task not found or not running"
 msgstr "המשימה לא נמצאה או אינה פועלת"
 
-#: routes/tools.py:611
+#: routes/tools.py:613
 msgid "Task not found or not paused"
 msgstr "המשימה לא נמצאה או אינה מושהית"
 
-#: routes/tools.py:666 routes/tools.py:730 routes/tools.py:777
+#: routes/tools.py:668 routes/tools.py:732 routes/tools.py:779
 msgid "No path provided"
 msgstr "לא סופק נתיב"
 
-#: routes/tools.py:701
+#: routes/tools.py:703
 msgid "No archive path provided"
 msgstr "לא סופק נתיב ארכיון"
 
-#: routes/tools.py:704
+#: routes/tools.py:706
 msgid "Invalid archive path"
 msgstr "נתיב ארכיון לא חוקי"
 
-#: routes/tools.py:707
+#: routes/tools.py:709
 msgid "No files to remove"
 msgstr "אין קבצים להסרה"
 
-#: routes/tools.py:774
+#: routes/tools.py:776
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging חייב להיות אמת או שקר"
 
-#: routes/tools.py:811
+#: routes/tools.py:813
 msgid "delete_archives must be true or false"
 msgstr "delete_archives חייב להיות אמת או שקר"
 
-#: routes/tools.py:814
+#: routes/tools.py:816
 msgid "No paths provided"
 msgstr "לא סופקו נתיבים"
 
-#: routes/tools.py:898
+#: routes/tools.py:900
 msgid "This system's emulator cannot read CHD files"
 msgstr "האמולטור של מערכת זו אינו יכול לקרוא קובצי CHD"
 
-#: routes/tools.py:899
+#: routes/tools.py:901
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman אינו יכול לקרוא קובצי .mds; המר אותו תחילה ל-.cue או ל-.iso"
 
-#: routes/tools.py:920
+#: routes/tools.py:922
 msgid "chdman not found. Please install MAME tools."
 msgstr "chdman לא נמצא. התקן את כלי MAME."
 
-#: routes/tools.py:1069
+#: routes/tools.py:1071
 msgid "chdman not found"
 msgstr "chdman לא נמצא"
 
-#: routes/tools.py:1347
+#: routes/tools.py:1349
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "שיטת כפילויות לא ידועה: %(method)s"
 
-#: routes/tools.py:1391 routes/tools.py:1736
+#: routes/tools.py:1414 routes/tools.py:1757
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "תוצאות סריקה אלה פגו. סרוק שוב ואז מחק."
 
-#: routes/tools.py:1396
+#: routes/tools.py:1419
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "השאר לפחות עותק אחד של כל משחק. דבר לא נמחק."
 
-#: routes/tools.py:1405
+#: routes/tools.py:1428
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "לא נמצא בתוצאות הסריקה: %(path)s"
 
-#: routes/tools.py:1409
+#: routes/tools.py:1432
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "נתיב לא חוקי: %(path)s"
 
-#: routes/tools.py:1414
+#: routes/tools.py:1437
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "רשימת השמעה כוללת את הדיסק הזה: %(path)s"
 
-#: routes/tools.py:1423
+#: routes/tools.py:1449
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "לא נמחק, כי העותק שאתם שומרים כבר לא קיים: %(path)s"
 
-#: routes/tools.py:1428
+#: routes/tools.py:1454
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "לא ניתן למחוק (התיקייה היא לקריאה בלבד): %(path)s"
 
-#: routes/tools.py:1450
+#: routes/tools.py:1471
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "הקובץ לא נמצא: %(path)s"
 
-#: routes/tools.py:1454
+#: routes/tools.py:1475
 msgid "An error occurred during processing"
 msgstr "אירעה שגיאה במהלך העיבוד"
 
-#: routes/tools.py:1680
+#: routes/tools.py:1701
 msgid "This system has no screenshot check"
 msgstr "למערכת הזו אין בדיקת צילומי מסך"
 
-#: routes/tools.py:1746
+#: routes/tools.py:1767
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "יש להשאיר לפחות עותק אחד מכל צילום מסך. לא נמחק דבר."
 
-#: routes/tools.py:1758
+#: routes/tools.py:1779
 msgid "Not one of the duplicates the scan found"
 msgstr "לא אחד מהכפילויות שהסריקה מצאה"
 
-#: routes/tools.py:1774
+#: routes/tools.py:1795
 msgid "The game no longer exists"
 msgstr "המשחק כבר לא קיים"
 
-#: routes/tools.py:1787
+#: routes/tools.py:1808
 msgid "Not listed on this game"
 msgstr "לא רשום במשחק זה"
 
-#: routes/tools.py:1794
+#: routes/tools.py:1818
 msgid "The copy you are keeping is gone"
 msgstr "העותק שאתם שומרים כבר לא קיים"
 

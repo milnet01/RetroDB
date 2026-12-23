@@ -1098,6 +1098,9 @@
   - type: fix
     label: RetroDB のフォルダーの場所をファイルがふさいでいても、ログに警告を残して起動するようになりました
     en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
+  - type: fix
+    label: 重複ファインダーは、もう一方のコピーを削除する前に、残すディスクイメージのトラックファイルがすべて揃っていることを確認するようになりました。また、重複するスクリーンショットを削除しても、別のゲームがまだ使っている画像は残ります
+    en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

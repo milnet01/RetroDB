@@ -1098,6 +1098,9 @@
   - type: fix
     label: RetroDB démarre désormais, avec un avertissement dans le journal, lorsqu'un fichier occupe la place d'un de ses dossiers
     en: RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders
+  - type: fix
+    label: Le Détecteur de doublons vérifie désormais que l'image disque que vous gardez possède encore tous ses fichiers de pistes avant de supprimer l'autre copie, et la suppression des captures d'écran en double conserve une image qu'un autre jeu utilise encore
+    en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
   body: "<ul>\n  <li><strong>4.0 est la dernière grande version web de RetroDB.</strong> Les nouvelles versions seront une application de bureau pour Windows, Linux et macOS, ainsi qu'une application Android, et ouvriront votre Bibliothèque existante. La version web reste disponible et continue de recevoir des corrections de bugs et, de temps en temps, une nouvelle fonctionnalité. Paramètres → Mises à jour renvoie vers l'application de bureau dès sa sortie.</li>\n  <li><strong>Le manuel d'aide est à jour dans toutes les langues.</strong>\n    Les sections qui n'existaient qu'en anglais dans le manuel sont maintenant traduites.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
