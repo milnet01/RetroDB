@@ -109,7 +109,7 @@
             <span>🖼️</span> {{ _('Missing Media References') }}
         </h3>
         <p class="text-muted" style="margin-bottom: var(--spacing-md);">
-            {{ _('The reverse of orphaned-media cleanup: find games whose boxart, screenshots, video or manual point to files that are no longer on disk, and clear those stale references so scrapers can re-download them. If a whole media folder looks missing or empty (for example an unmounted drive), its references are kept and flagged rather than wiped.') }}
+            {{ _('The reverse of orphaned-media cleanup: find games whose boxart, screenshots, video or manual point to files that are no longer on disk, and clear those stale references so scrapers can re-download them. If a whole media folder looks missing or empty, or cannot be read (for example an unmounted drive or a permission problem), or the disk cannot say whether a file is there, the references are kept and flagged rather than wiped.') }}
         </p>
         <div style="display: flex; gap: var(--spacing-md); align-items: center; flex-wrap: wrap;">
             <button type="button" data-on-click="previewMissingMediaRefs" class="btn btn-secondary" id="previewMissingRefsBtn">
