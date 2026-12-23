@@ -395,25 +395,23 @@ class TestPass59_16FreshnessScope:
         before generate_js_i18n_manifest ever ran."""
         import build_js
 
-        # Sandbox the whole thing — sources, bundles and the manifest — so the
-        # real tree is untouched and the mtimes are set, not inherited.
+        # Sandbox the whole thing — sources, bundles and both manifests — so
+        # the real tree is untouched.
         work = tmp_path / 'js'
         shutil.copytree(build_js.get_js_dir(), work)
         manifest = tmp_path / 'js_i18n_strings.py'
-        manifest.write_text('JS_I18N_KEYS = []\n')
         monkeypatch.setattr(build_js, 'get_js_dir', lambda: work)
         monkeypatch.setattr(build_js, 'js_i18n_manifest_path', lambda: manifest)
-
-        # Outputs newer than every input, including build_js.py itself.
-        newest = max(p.stat().st_mtime for p in list(work.iterdir()) + [
-            pathlib.Path(build_js.__file__)])
-        for out in [work / name for name, _ in build_js.BUNDLES] + [manifest]:
-            os.utime(out, (newest + 10, newest + 10))
+        monkeypatch.setattr(build_js, 'get_manifest_path',
+                            lambda: tmp_path / 'asset_manifest.json')
+        build_js.build()
         assert build_js.is_output_fresh(), 'baseline should start fresh'
 
         page_specific = work / 'settings-page.js'
         assert page_specific.exists(), 'page-specific source missing from sandbox'
-        os.utime(page_specific, (newest + 20, newest + 20))  # as an edit would
+        page_specific.write_text(  # an edit that adds a msgid
+            page_specific.read_text(encoding='utf-8') + "\nt('pass59 16 new');\n",
+            encoding='utf-8')
         assert not build_js.is_output_fresh()
 
 

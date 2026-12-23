@@ -408,6 +408,9 @@ def test_js_build_is_fresh_after_an_edit_that_adds_no_msgid(tmp_path, monkeypatc
     monkeypatch.setattr(build_js, 'js_i18n_sources', lambda d: ['page.js'])
     monkeypatch.setattr(build_js, 'collect_js_i18n_keys', lambda d: [])
     monkeypatch.setattr(build_js, 'BUNDLES', [(o.name, []) for o in outputs])
+    monkeypatch.setattr(build_js, 'get_manifest_path', lambda: tmp_path / 'assets.json')
+    build_js.update_manifest_entries(
+        {f'js/{o.name}': build_js._content_hash(o) for o in outputs})
     assert build_js.is_output_fresh()
 
 

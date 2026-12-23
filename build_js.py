@@ -136,49 +136,24 @@ def verify_files():
     return missing
 
 
-def is_output_fresh():
-    """Return True when every bundle is newer than every source file it owns.
+def is_output_fresh(do_minify=True):
+    """Return True when every output already holds what a build would write.
 
-    Skips the rebuild when no source has changed since the last build — makes
-    the mandatory "rebuild JS after edits" step a no-op when nothing touched
-    the bundled JS, instead of re-reading and re-concatenating every source.
+    Judged by content, not modification time: a source edited while a build
+    was running is older than the bundle that lacks it (PASS-59-739). Makes
+    the mandatory "rebuild JS after edits" step a no-op when nothing changed.
     """
     js_dir = get_js_dir()
-
-    # Also consider the build script itself — if we changed the minifier
-    # or the bundle membership, rebuild regardless of source mtimes.
-    script_mtime = Path(__file__).resolve().stat().st_mtime
-
-    # Every i18n-scanned source, not just the bundled ones: build() regenerates
-    # services/js_i18n_strings.py, so a t() added to a page script
-    # (settings-page.js, museum.js, theme.js...) must invalidate the build.
-    watched = set(js_i18n_sources(js_dir))
-    for _bundle_name, order in BUNDLES:
-        watched.update(order)
-    # build() records the vendor files' hashes too.
-    vendor_dir = js_dir / 'vendor'
-    if vendor_dir.is_dir():
-        watched.update(f'vendor/{p.name}' for p in vendor_dir.iterdir() if p.is_file())
-
-    outputs = [js_dir / bundle_name for bundle_name, _order in BUNDLES]
-    outputs.append(js_i18n_manifest_path())
-
-    for output_path in outputs:
-        if not output_path.exists():
+    expected = {js_dir / name: render_bundle(js_dir, order, do_minify)
+                for name, order in BUNDLES}
+    expected[js_i18n_manifest_path()] = render_js_i18n_module(collect_js_i18n_keys(js_dir))
+    for path, text in expected.items():
+        if not path.exists() or path.read_text(encoding='utf-8') != text:
             return False
-        output_mtime = output_path.stat().st_mtime
-        newer = script_mtime > output_mtime or any(
-            (js_dir / js_file).exists() and (js_dir / js_file).stat().st_mtime > output_mtime
-            for js_file in watched)
-        if newer and output_path == outputs[-1]:
-            # The msgid manifest is rewritten only when its content changes,
-            # so an older one is still fresh when it would come out the same.
-            newer = (output_path.read_text(encoding='utf-8')
-                     != render_js_i18n_module(collect_js_i18n_keys(js_dir)))
-        if newer:
-            return False
-
-    return True
+    # The cache-bust hashes build() records for the bundles and vendor files.
+    hashes = {f'js/{name}': _content_hash(js_dir / name) for name, _order in BUNDLES}
+    hashes.update(_hash_vendor_files(js_dir))
+    return hashes.items() <= _load_manifest().items()
 
 
 def minify_js(js_text):
@@ -223,6 +198,19 @@ def minify_js(js_text):
     return text
 
 
+def _wrap(js_file, content):
+    """One source in its own IIFE, to prevent variable leaking."""
+    return f'// === {js_file} ===\n(function(){{\n{content}\n}})();\n'
+
+
+def render_bundle(js_dir, order, do_minify=True):
+    """The text a build writes for one bundle; a missing source is left out."""
+    combined = '\n'.join(
+        _wrap(js_file, (js_dir / js_file).read_text(encoding='utf-8'))
+        for js_file in order if (js_dir / js_file).exists())
+    return minify_js(combined) if do_minify else combined
+
+
 def _build_one(js_dir, bundle_name, order, do_minify):
     """Concatenate `order` into `bundle_name`; return (orig, final) byte size."""
     output = []
@@ -241,9 +229,7 @@ def _build_one(js_dir, bundle_name, order, do_minify):
             lines = content.count('\n') + 1
             total_lines += lines
 
-        # Wrap each file in an IIFE to prevent variable leaking
-        wrapped = f'// === {js_file} ===\n(function(){{\n{content}\n}})();\n'
-        output.append(wrapped)
+        output.append(_wrap(js_file, content))
         file_count += 1
 
         size_kb = len(content.encode('utf-8')) / 1024
@@ -469,7 +455,7 @@ def main():
         print(f"All {len(JS_ORDER)} JS files verified!")
         return
 
-    if not force and is_output_fresh():
+    if not force and is_output_fresh(do_minify=not no_minify):
         print(f"{OUTPUT_FILENAME} is up-to-date — no source changes detected. (use --force to rebuild)")
         return
 
