@@ -48,9 +48,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.." || { echo "cannot cd to repo root"; exit 
 GREEN=$'\e[32m'; RED=$'\e[31m'; BOLD=$'\e[1m'; RST=$'\e[0m'
 FAILED=()
 step() { printf '\n%s▶ %s%s\n' "$BOLD" "$1" "$RST"; }
-ok()   { printf '%s  ✓ %s%s\n' "$GREEN" "$1" "$RST"; }
-fail() { printf '%s  ✗ %s%s\n' "$RED" "$1" "$RST"; FAILED+=("$1"); }
 have() { command -v "$1" >/dev/null 2>&1; }
+# Progress for this machine's shared job queue. Does nothing where that tool is
+# absent (GitHub, another computer). Each check ends in one ok or fail, so those
+# two do the counting.
+tasks() { if have quiet-machine; then quiet-machine tasks "$1" || true; fi; }
+ok()   { printf '%s  ✓ %s%s\n' "$GREEN" "$1" "$RST"; tasks +1; }
+fail() { printf '%s  ✗ %s%s\n' "$RED" "$1" "$RST"; FAILED+=("$1"); tasks +1; }
 # A check whose tool is absent is a failure, not a skip — see the header.
 missing() { fail "$1 not installed  ($2)"; }
 
@@ -301,6 +305,9 @@ if [ "${1:-}" = "--job" ]; then
 elif [ "$#" -gt 0 ]; then
   echo "unknown option: $1  (see the top of this script)"; exit 2
 else
+  # Four checks per Python version; then translations, semgrep, pip-audit, two
+  # lockfiles and the workflow lint.
+  tasks $(( ${#PYTHONS[@]} * 4 + 6 ))
   for py in "${PYTHONS[@]}"; do run_job lint-and-smoke "$py"; done
   for job in i18n-fresh semgrep pip-audit lockfile-drift; do run_job "$job" "$PRIMARY"; done
   workflow_lint
