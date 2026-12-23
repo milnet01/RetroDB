@@ -666,8 +666,6 @@ def get_unique_values(field):
     """
     _validate_field(field)
 
-    norm_map = _get_combined_map(field)
-
     # field is validated against _ALLOWED_FIELDS whitelist above — safe for SQL interpolation
     rows = query(f"SELECT id, {field} FROM games WHERE {field} IS NOT NULL AND {field} != ''")
 
@@ -688,22 +686,13 @@ def get_unique_values(field):
     # Build result with suggestions
     results = []
     for key, info in sorted(value_counts.items(), key=lambda x: x[1]['display'].lower()):
-        # Only a value with / or | goes through split_labels. A single word is
-        # looked up in the combined map alone: the field's allowed values and
-        # _LABEL_MOVES are not applied to it, so this screen can show a word as
-        # fine that a scrape would drop or move to another field.
-        if re.search(r'[/|]', info['display']):
-            # Canonical names only, as a scrape would store them; a word that
-            # belongs to another field is left out, and nothing left means no change.
-            suggested = split_labels(field, info['display'])[0]
-            if suggested:
-                needs_change = True  # Always suggest splitting compound values
-            else:
-                suggested = info['display']
-                needs_change = False
-        else:
-            suggested = norm_map.get(key, info['display'])
-            needs_change = suggested.lower() != info['display'].lower()
+        # Canonical names only, as a scrape would store them; a word that
+        # belongs to another field is left out. Nothing left is flagged with no
+        # suggestion: a scrape would not keep the value. A compound value is
+        # always worth splitting.
+        suggested = split_labels(field, info['display'])[0]
+        needs_change = (not suggested or bool(re.search(r'[/|]', info['display']))
+                        or suggested.lower() != key)
         results.append({
             'value': info['display'],
             'count': info['count'],

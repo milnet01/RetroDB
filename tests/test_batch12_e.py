@@ -29,8 +29,8 @@ def test_compound_genre_suggests_canonical_names_only(vdb):
     mixed = rows["Shoot'em Up / Vertical"]
     assert mixed['suggested'] == 'Shoot-em-up' and mixed['needs_change']
     nothing = rows['Vertical / Zzzunknown12e']
-    assert nothing['needs_change'] is False
-    assert nothing['suggested'] == 'Vertical / Zzzunknown12e'
+    assert nothing['needs_change'] is True
+    assert nothing['suggested'] == ''
 
 
 def test_analytics_returns_keys_not_english_labels(vdb):
