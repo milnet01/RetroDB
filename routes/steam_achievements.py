@@ -131,9 +131,11 @@ def api_steam_sync_single(game_id):
         conn = get_db()
         c = conn.cursor()
 
-        _upsert_steam_progress(c, game_id, g.user['id'], game['steam_app_id'], result)
+        # Achievements first: they may ask Steam for the schema, which must
+        # happen before the first write locks the database (PASS-59-389).
         _upsert_steam_achievements(c, game_id, game['steam_app_id'], steam_api_key, result,
                                    g.user['id'], lang=language)
+        _upsert_steam_progress(c, game_id, g.user['id'], game['steam_app_id'], result)
 
         conn.commit()
 

@@ -591,6 +591,8 @@ your migration — not in the runner.
 | 056 | `056_games_ra_index.py` | Create the partial index `idx_games_ra_linked` on RetroAchievements-linked games. | PASS-59-392. Speeds the achievements pages' per-console totals. |
 | 057 | `057_games_last_scraped.py` | Add `games.last_scraped`, kept in step with `scrape_history` by triggers. | PASS-59-377. Feeds the dashboard's "Recently scraped" list. |
 | 058 | `058_playtime_source.py` | Add `games.playtime_source`, `playtime_source_id`, `playtime_reports` and `hltb_pending_matches.source`; credit every stored time to `hltb`. | PASS-59-786. IGDB and RAWG replace HowLongToBeat; a typed time is `manual`. |
+| 059 | `059_home_system_types.py` | Home Neo Geo rows become Console and Visual Pinball rows Computer, where they still said Arcade. | PASS-59-804. `SYSTEM_TYPE_MAP` had both wrong. |
+| 060 | `060_steam_achievement_text.py` | Add `steam_achievements.hidden` and `lang`. | PASS-59-218. Text in the user's language; hidden achievements stay covered until asked for. |
 
 ---
 

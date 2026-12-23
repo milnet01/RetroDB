@@ -122,6 +122,19 @@ def test_the_same_language_does_not_ask_for_the_schema_again(db, steam, admin_te
     assert steam['asked'] == [('player', 'german')]
 
 
+def test_refresh_asks_steam_before_it_writes(db, steam, admin_test_client, monkeypatch):  # noqa: F811
+    """A write first would lock the database for the length of Steam's answer."""
+    write = platform_sync._upsert_steam_progress
+
+    def progress(*args):
+        steam['asked'].append('write')
+        write(*args)
+    monkeypatch.setattr(platform_sync, '_upsert_steam_progress', progress)
+    _user(db, 5, 'de')
+    _sync_one(admin_test_client, _steam_game(db), 5)
+    assert steam['asked'] == [('player', 'german'), ('schema', 'german'), 'write']
+
+
 def test_a_failed_schema_keeps_text_hidden_and_language(db, steam, admin_test_client):  # noqa: F811
     game_id = _steam_game(db)
     _user(db, 5, 'de')
