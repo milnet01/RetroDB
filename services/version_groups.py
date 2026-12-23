@@ -38,6 +38,9 @@ _GOODTOOLS_CODES = {'usa': 'U', 'europe': 'E', 'japan': 'J', 'world': 'W'}
 # One `(...)` or `[...]` tag in a ROM filename.
 _TAG_RE = re.compile(r'[(\[]([^()\[\]]*)[)\]]')
 
+# A GoodTools bad-dump mark: [b], [b1], [bf].
+_BAD_DUMP_RE = re.compile(r'\[b(?:\d\w*|f)?\]', re.IGNORECASE)
+
 # A sequel number in a title: a number, or a Roman numeral II to X.
 # A hyphen ends no numeral, so the X in "X-Men" is not one.
 _SEQUEL_RE = re.compile(r'\b\d+\b|(?<![\w-])(?:II|III|IV|V|VI|VII|VIII|IX|X)(?![\w-])')
@@ -356,8 +359,8 @@ def suggest_groups(system_id=None):
 
     Pairs non-bonus games on one system, not already in one group and not
     rejected, on any one signal in SIGNALS. Two discs of one game are never
-    paired, nor a filename with a sequel number and one without. Pairs
-    sharing a game join into one suggestion.
+    paired, nor a filename with a sequel number and one without, nor a bad
+    dump and a good copy. Pairs sharing a game join into one suggestion.
 
     Returns [{'games': [...], 'signals': [...]}].
     """
@@ -380,6 +383,7 @@ def suggest_groups(system_id=None):
         g['variant'] = _variant_tags(g['rom_path'])
         g['disc'] = parse_dump_tags(g['rom_path'])['disc']
         g['sequel'] = _has_sequel_number(g['rom_path'])
+        g['bad_dump'] = bool(_BAD_DUMP_RE.search(os.path.basename(g['rom_path'] or '')))
 
     pair_signals = {}
 
@@ -444,6 +448,8 @@ def suggest_groups(system_id=None):
             return False
         # A sequel and its first game; a wrong scrape can give both one id.
         if ga['sequel'] != gb['sequel']:
+            return False
+        if ga['bad_dump'] != gb['bad_dump']:
             return False
         return True
 

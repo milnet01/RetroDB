@@ -194,3 +194,22 @@ def test_rawg_passes_its_own_screenshot_list_to_the_shared_loop(monkeypatch):
     mm.apply_rawg_to_metadata(metadata, {'screenshot_urls': ['https://x/1.jpg']}, 'w1',
                               {'filled_fields': []})
     assert seen == [['a.webp', 'b.webp']]
+
+
+# --- PASS-59-746: a bad dump is not suggested as a version of the good copy ----
+
+def test_a_bad_dump_is_not_suggested_as_a_version_of_the_good_copy(monkeypatch):
+    from services import version_groups as vg
+    rows = [{'id': i, 'system_id': 1, 'title': 'Game', 'rom_path': path, 'region': None,
+             'igdb_id': 5, 'screenscraper_id': None, 'alternate_titles': None,
+             'version_group_id': None}
+            for i, path in enumerate(['Game (USA).zip', 'Game [b1].zip', 'Game (Europe).zip',
+                                      'Other [a].zip', 'Other (USA).zip'], start=1)]
+    for row in rows[3:]:
+        row.update(title='Other', igdb_id=9)
+    monkeypatch.setattr(vg, 'query',
+                        lambda sql, *a, **k: [] if 'rejections' in sql else rows)
+
+    suggested = [sorted(g['id'] for g in s['games']) for s in vg.suggest_groups()]
+
+    assert sorted(suggested) == [[1, 3], [4, 5]]
