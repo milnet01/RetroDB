@@ -9,6 +9,7 @@ import pytest
 
 import routes.tools as tools
 from services import disc_files, rom_rename
+from tests.test_pass59_137_m3u_repoints_game import m3u  # noqa: F401
 from tests.test_pass59_237_disc_files import dup_scan  # noqa: F401
 from tests.test_pass59_rom_tools import rom_client  # noqa: F401
 from tests._versions_util import vdb  # noqa: F401
@@ -154,3 +155,41 @@ def test_the_duplicate_scan_leaves_a_parent_sheets_track_alone(
             break
         time.sleep(0.02)
     assert task['status'] == 'completed' and task['results']['groups'] == []
+
+
+# --- the game follows its playlist ------------------------------------------
+
+@pytest.mark.parametrize('route', ['create-m3u', 'batch-create-m3u'])
+def test_a_stale_game_on_the_playlist_path_does_not_orphan_the_archive_game(
+        vdb, m3u, route):  # noqa: F811
+    post, archive = m3u
+    first, second = archive('One'), archive('Two')
+    stale = vdb.game('Stale', rom_path=str(first.with_suffix('.m3u')))
+    vdb.game('One', rom_path=str(first))
+    two = vdb.game('Two', rom_path=str(second))
+    paths = [first, second] if route == 'batch-create-m3u' else [first]
+    body = ({'paths': [str(p) for p in paths]} if route == 'batch-create-m3u'
+            else {'path': str(first), 'move_to_staging': True})
+    post(route, body)
+    rows = dict(vdb.conn.execute('SELECT id, rom_path FROM games').fetchall())
+    assert rows[stale] == str(first.with_suffix('.m3u'))
+    assert str(first) not in rows.values()
+    if route == 'batch-create-m3u':
+        assert rows[two] == str(second.with_suffix('.m3u'))
+
+
+def test_a_batch_repoints_each_game_before_the_next_archive(vdb, m3u, monkeypatch):  # noqa: F811
+    from scraper.rom_tools import ArchiveScanner
+    post, archive = m3u
+    first, second = archive('One'), archive('Two')
+    one = vdb.game('One', rom_path=str(first))
+    real, seen = ArchiveScanner.create_m3u_playlist, []
+
+    def create(self, path, **kwargs):
+        seen.append(vdb.conn.execute('SELECT rom_path FROM games WHERE id = ?',
+                                     (one,)).fetchone()[0])
+        return real(self, path, **kwargs)
+
+    monkeypatch.setattr(ArchiveScanner, 'create_m3u_playlist', create)
+    post('batch-create-m3u', {'paths': [str(first), str(second)]})
+    assert seen == [str(first), str(first.with_suffix('.m3u'))]

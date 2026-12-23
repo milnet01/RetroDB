@@ -749,9 +749,9 @@ def _repoint_to_m3u(archive_path, m3u_path):
     its metadata and media stay with it whether or not the archive moved."""
     if not m3u_path:
         return
-    from services.database import execute
-    execute("UPDATE games SET rom_path = ?, file_size = ? WHERE rom_path = ?",
-            (m3u_path, os.path.getsize(m3u_path), archive_path))
+    _game_follows(archive_path, m3u_path)
+    execute("UPDATE games SET file_size = ? WHERE rom_path = ?",
+            (os.path.getsize(m3u_path), m3u_path))
 
 
 @tools_bp.route('/api/rom-tools/archive-scanner/create-m3u', methods=['POST'])
@@ -828,15 +828,14 @@ def api_archive_scanner_batch_create_m3u():
 
     rom_config = _rom_tools_config()
     scanner = ArchiveScanner(rom_config)
-    result = scanner.batch_create_m3u(valid_paths, delete_archives, scanner._staging_folder())
+    # PASS-59-845 — each game follows its playlist at once: a batch stopped
+    # part way leaves no game naming an archive that has moved.
+    result = scanner.batch_create_m3u(valid_paths, delete_archives, scanner._staging_folder(),
+                                      on_created=_repoint_to_m3u)
     if rejected and 'details' in result:
         result['details'].extend(rejected)
         result['processed'] += len(rejected)
         result['failed'] += len(rejected)
-    for detail in result['details']:
-        if detail.get('success'):
-            _repoint_to_m3u(detail['path'], detail.get('m3u_path'))
-
     return jsonify(result)
     
 

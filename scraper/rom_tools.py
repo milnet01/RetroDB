@@ -1294,13 +1294,16 @@ class ArchiveScanner:
                 shutil.rmtree(extract_folder, ignore_errors=True)
     
     def batch_create_m3u(self, archive_paths: List[str], delete_archives: bool = False, 
-                          staging_folder: str = None) -> Dict[str, Any]:
+                          staging_folder: str = None,
+                          on_created=None) -> Dict[str, Any]:
         """Create M3U playlists for multiple multi-file archives
         
         Args:
             archive_paths: List of archive file paths to process
             delete_archives: If True, move original archives to staging folder after successful extraction
             staging_folder: Folder to move archives to instead of deleting (default: _staging_folder())
+            on_created: Called with (archive path, playlist path) as soon as
+                each playlist is made, before the next archive is touched
 
         Returns:
             Dictionary with success/failure counts and details
@@ -1348,6 +1351,8 @@ class ArchiveScanner:
                 }
                 
                 if result.get("success"):
+                    if on_created:
+                        on_created(archive_path, result.get("m3u_path"))
                     results["succeeded"] += 1
                     
                     # create_m3u_playlist moves the archive itself when asked
