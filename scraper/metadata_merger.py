@@ -397,7 +397,8 @@ def empty_metadata():
     }
 
 
-def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch, *, workers=None):
+def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch, *, workers=None,
+                           overwrite=False):
     """The screenshot loop every source shares (PASS-59-589).
 
     `candidates` is [(url, filename)] in preference order, `existing` the
@@ -406,8 +407,15 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
     (_skip_screenshot), needs no download. `fetch(url, local_path)` downloads
     one. Returns the names to add to the game: shots already on disk but
     unlisted first, then the downloads that survived the duplicate check.
+
+    `overwrite` is Full Re-scrape without "Keep existing media": file names go
+    by position, so one on disk, or a "kept" verdict, may hold an old picture.
+    Only a listed name is skipped, `fetch` replaces the rest, and a picture
+    that does not arrive leaves the old file on the game.
     """
     judged = _judged_screenshots(db_game_id, existing)
+    if overwrite:
+        judged = {url: seen for url, seen in judged.items() if seen[0] != 'kept'}
     relisted = []
     jobs = []
     urls = []
@@ -415,10 +423,12 @@ def _fetch_new_screenshots(db_game_id, existing, candidates, source_label, fetch
         local_path = os.path.join(IMAGE_PATH, 'screenshots', filename)
         if _judged_before(judged, url, existing, relisted):
             continue
-        if _skip_screenshot(filename, local_path, existing, relisted):
+        if filename in existing or (
+                not overwrite and _skip_screenshot(filename, local_path, existing, relisted)):
             continue
         urls.append(url)
-        jobs.append(lambda u=url, p=local_path, f=filename: f if fetch(u, p) else None)
+        jobs.append(lambda u=url, p=local_path, f=filename:
+                    f if fetch(u, p) or (overwrite and os.path.exists(p)) else None)
     # Fetch all screenshots concurrently, then dedup in order.
     return relisted + _download_screenshots_parallel(
         jobs,
@@ -667,7 +677,8 @@ def apply_tgdb_to_metadata(metadata, tgdb_data, db_game_id, result, fill_only=Fa
             db_game_id, existing_screenshots, candidates, 'TGDB',
             lambda u, p: download_tgdb_image(db_game_id, u, 'screenshots',
                                              suffix=suffix_of[os.path.basename(p)],
-                                             overwrite=media_force))
+                                             overwrite=media_force),
+            overwrite=media_force)
 
         if new_screenshots:
             all_screenshots = existing_screenshots + new_screenshots
@@ -848,7 +859,7 @@ def _igdb_objects(items):
 
 
 def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=False,
-                           platform_id=None, own_region=None):
+                           platform_id=None, own_region=None, media_force=False):
     """Apply IGDB data to metadata dict.
 
     Dates come from `release_dates` for `platform_id`, nearest `own_region`
@@ -985,7 +996,8 @@ def apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result, fill_only=Fa
 
         new_ss_files = _fetch_new_screenshots(
             db_game_id, existing_screenshots, _candidates, 'IGDB',
-            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=10, screenshot_of=db_game_id))
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=10, screenshot_of=db_game_id),
+            overwrite=media_force)
 
         if new_ss_files:
             all_screenshots = existing_screenshots + new_ss_files
@@ -1060,7 +1072,7 @@ def _rawg_date(rawg_data, platform_id):
 
 
 def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=False,
-                           platform_id=None):
+                           platform_id=None, media_force=False):
     """Apply RAWG.io data to metadata dict"""
 
     # Title
@@ -1166,7 +1178,8 @@ def apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result, fill_only=Fa
         ]
         downloaded = _fetch_new_screenshots(
             db_game_id, existing_ss, _candidates, 'RAWG',
-            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id),
+            overwrite=media_force)
 
         if downloaded:
             metadata['screenshots'] = ','.join(existing_ss + downloaded)
@@ -1284,7 +1297,7 @@ def _moby_cover(group, type_name):
 
 
 def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_only=False,
-                                platform_id=None, own_region=None):
+                                platform_id=None, own_region=None, media_force=False):
     """Apply one MobyGames record, fill-only (spec §4.4). The covers come from one
     cover group for this platform, so front, back and scans are one box."""
     from services import box_scans
@@ -1352,7 +1365,8 @@ def apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result, fill_on
         ]
         downloaded = _fetch_new_screenshots(
             db_game_id, existing_ss, candidates, label,
-            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id),
+            overwrite=media_force)
         if downloaded:
             metadata['screenshots'] = ','.join(existing_ss + downloaded)
             result['filled_fields'].append(f'screenshots ({label})')
@@ -1398,7 +1412,7 @@ def _download_first(urls, directory, filename, image_type):
     return any(_download_and_finalize(url, local_path, image_type, timeout=15) for url in urls)
 
 
-def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result):
+def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result, media_force=False):
     """Fill empty fields from a Steam store reply for this exact game.
 
     Left out on purpose. The date is the Steam release: DOOM 3 says 2007, not
@@ -1449,7 +1463,8 @@ def apply_steam_to_metadata(metadata, details, app_id, db_game_id, result):
         ]
         downloaded = _fetch_new_screenshots(
             db_game_id, existing, candidates, 'Steam',
-            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id))
+            lambda u, p: _download_and_finalize(u, p, 'screenshots', timeout=15, screenshot_of=db_game_id),
+            overwrite=media_force)
         if downloaded:
             metadata['screenshots'] = ','.join(existing + downloaded)
             result['filled_fields'].append('screenshots (Steam)')
@@ -1484,7 +1499,7 @@ def _pick_media(medias, types, default_ext, own_region):
 
 
 def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_only=False,
-                                    own_region=None):
+                                    own_region=None, media_force=False):
     """
     Apply ScreenScraper data to metadata dict.
 
@@ -1810,7 +1825,7 @@ def apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result, fill_
     ss_files = _fetch_new_screenshots(
         db_game_id, existing_screenshots, _candidates, 'ScreenScraper',
         lambda u, p: download_ss_media(u, p, timeout=10, image_type='screenshots', screenshot_of=db_game_id),
-        workers=workers)
+        workers=workers, overwrite=media_force)
 
     if ss_files:
         all_screenshots = existing_screenshots + ss_files

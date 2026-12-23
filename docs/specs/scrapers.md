@@ -51,6 +51,7 @@ Two modes:
 - **Normal (default; `force_overwrite=False`)** — pre-populate `metadata` from the existing `games` row so every per-source merger sees the current state and only writes into still-empty fields. Stale media references (file deleted but DB still names it) are detected via `os.path.exists` and conditionally NULLed under a `WHERE id = ? AND <field> = ?` guard so a concurrent upload between stat and clear isn't wiped (Pass 40.15).
 - **Full Re-scrape (`force_overwrite=True`)** — `metadata` starts empty; every source applies as if the row were new. ES-DE deletes the row's old box art and 3D box only when it copied a replacement itself; a field another source already filled in this run is left alone. It is one of the fill-only exceptions in §5.
   - TheGamesDB pictures: without Keep existing media, a picture with the same file name is replaced (`overwrite`, through `download_image`'s check-before-replace path).
+  - Screenshots from every online source: without Keep existing media, one whose file name is already on disk is downloaded again (`_fetch_new_screenshots(overwrite=True)`), and the old file stays listed when the new one does not arrive.
   - **Keep existing media (`keep_media=True`, bulk mode `full_rescrape_keep_media`)** — seeds each media field whose file is on disk (`_seed_kept_media`), so it is not downloaded again and ES-DE leaves it alone; new screenshots still append (PASS-59-133).
 
 Walk order:

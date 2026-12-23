@@ -1373,21 +1373,25 @@ def _apply_fallback(source, data, metadata, result, sources_data, db_game_id,
         label = 'TheGamesDB'
     elif source == 'igdb':
         apply_igdb_to_metadata(metadata, data, db_game_id, result, fill_only=True,
-                               platform_id=get_igdb_platform_id(system_folder), own_region=own_region)
+                               platform_id=get_igdb_platform_id(system_folder), own_region=own_region,
+                               media_force=media_force)
         label = 'IGDB'
     elif source == 'screenscraper':
         logger.info(f"Found ScreenScraper match: {data.get('nom', 'Unknown')} (ID: {data.get('id')})")
         apply_screenscraper_to_metadata(metadata, data, db_game_id, result, fill_only=True,
-                                        own_region=own_region)
+                                        own_region=own_region,
+                                        media_force=media_force)
         label = 'ScreenScraper'
     elif source == 'mobygames':
         apply_mobygames_to_metadata(metadata, data, db_game_id, result, fill_only=True,
                                     platform_id=moby_platform_id(system_folder),
-                                    own_region=own_region)
+                                    own_region=own_region,
+                                    media_force=media_force)
         label = 'MobyGames'
     elif source == 'rawg':
         apply_rawg_to_metadata(metadata, data, db_game_id, result, fill_only=True,
-                               platform_id=rawg_platform_id(system_folder))
+                               platform_id=rawg_platform_id(system_folder),
+                               media_force=media_force)
         label = 'RAWG'
     else:
         raise ValueError(f"No fallback applier for source {source!r}")
@@ -1738,7 +1742,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                     sources_data['igdb'] = igdb_data
                     apply_igdb_to_metadata(metadata, igdb_data, db_game_id, result,
                                            platform_id=get_igdb_platform_id(system_folder),
-                                           own_region=game_own_region(game))
+                                           own_region=game_own_region(game),
+                                           media_force=media_force)
                     result['sources_used'].append('IGDB')
             except Exception as e:
                 logger.warning(f"Primary IGDB fetch/apply failed for {primary_id}: {e}; "
@@ -1751,7 +1756,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                 if rawg_data:
                     sources_data['rawg'] = rawg_data
                     apply_rawg_to_metadata(metadata, rawg_data, db_game_id, result,
-                                           platform_id=rawg_platform_id(system_folder))
+                                           platform_id=rawg_platform_id(system_folder),
+                                           media_force=media_force)
                     result['sources_used'].append('RAWG')
             except Exception as e:
                 logger.warning(f"Primary RAWG fetch/apply failed for {primary_id}: {e}; "
@@ -1765,7 +1771,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                     sources_data['mobygames'] = moby_data
                     apply_mobygames_to_metadata(metadata, moby_data, db_game_id, result,
                                                 platform_id=moby_platform_id(system_folder),
-                                                own_region=game_own_region(game))
+                                                own_region=game_own_region(game),
+                                                media_force=media_force)
                     result['sources_used'].append('MobyGames')
             except Exception as e:
                 logger.warning(f"Primary MobyGames fetch/apply failed for {primary_id}: {e}; "
@@ -1786,7 +1793,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
                     if ss_data:
                         sources_data['screenscraper'] = ss_data
                         apply_screenscraper_to_metadata(metadata, ss_data, db_game_id, result,
-                                                        own_region=game_own_region(game, ss_data))
+                                                        own_region=game_own_region(game, ss_data),
+                                                        media_force=media_force)
                         result['sources_used'].append('ScreenScraper')
                     else:
                         logger.warning(f"ScreenScraper has no record for {primary_id}")
@@ -1796,7 +1804,8 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
 
         elif primary_source == 'steam':
             try:
-                apply_steam_to_metadata(metadata, primary_data, primary_id, db_game_id, result)
+                apply_steam_to_metadata(metadata, primary_data, primary_id, db_game_id, result,
+                                        media_force=media_force)
                 result['sources_used'].append('Steam')
             except Exception as e:
                 logger.warning(f"Steam store apply failed for {primary_id}: {e}; "

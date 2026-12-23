@@ -181,6 +181,71 @@ def test_a_tgdb_screenshot_already_on_disk_is_listed_without_a_download(tmp_path
     assert (fetched, metadata['screenshots']) == ([], name)
 
 
+@pytest.mark.parametrize('source', ['tgdb', 'igdb', 'rawg', 'mobygames', 'screenscraper', 'steam'])
+@pytest.mark.parametrize('arrives', [True, False])
+def test_full_rescrape_replaces_a_screenshot_of_the_same_name(
+        source, arrives, tmp_path, monkeypatch):
+    from scraper import image_dedup, metadata_merger as mm, scrape_thegamesdb as tgdb
+    for module in (mm, tgdb, image_dedup):
+        monkeypatch.setattr(module, 'IMAGE_PATH', str(tmp_path), raising=False)
+    fetched = []
+
+    def fetch(url, path, *a, **k):
+        if 'screenshots' in str(path):
+            fetched.append(url)
+        return arrives
+
+    monkeypatch.setattr(tgdb, 'download_image', fetch)
+    monkeypatch.setattr(mm, '_download_and_finalize', fetch)
+    monkeypatch.setattr(mm, 'per_game_screenshots_fit', lambda *a: True)
+    monkeypatch.setattr(mm, 'keep_screenshot_if_unique', lambda *a: True)
+    url = 'https://cdn.thegamesdb.net/a.jpg'
+    stem, ext, call = {
+        'tgdb': ('w1_tgdb_ss1', '.jpg', lambda m, r, **k: mm.apply_tgdb_to_metadata(
+            m, {'screenshot_urls': [url]}, 'w1', r, **k)),
+        'igdb': ('w1_igdb_ss1', '.jpg', lambda m, r, **k: mm.apply_igdb_to_metadata(
+            m, {'screenshots': [{'url': url}]}, 'w1', r, **k)),
+        'rawg': ('w1_rawg_ss1', '.jpg', lambda m, r, **k: mm.apply_rawg_to_metadata(
+            m, {'screenshot_urls': [url]}, 'w1', r, **k)),
+        'mobygames': ('w1_moby_ss1', '.jpg', lambda m, r, **k: mm.apply_mobygames_to_metadata(
+            m, {'screenshots': [{'platform_id': 9, 'images': [{'image_url': url}]}]},
+            'w1', r, platform_id=9, **k)),
+        'screenscraper': ('w1_ss_screenshot_0', '.jpg',
+                          lambda m, r, **k: mm.apply_screenscraper_to_metadata(
+                              m, {'medias': [{'type': 'ss', 'url': url, 'format': 'jpg'}]},
+                              'w1', r, **k)),
+        'steam': ('w1_steam_ss1', '.jpg', lambda m, r, **k: mm.apply_steam_to_metadata(
+            m, {'screenshots': [{'path_full': url}]}, '10', 'w1', r, **k)),
+    }[source]
+    name = f"{stem}{mm.preferred_image_extension('screenshots', ext)}"
+    (tmp_path / 'screenshots').mkdir()
+    (tmp_path / 'screenshots' / name).write_bytes(b'old picture')
+
+    metadata = mm.empty_metadata()
+    call(metadata, {'filled_fields': []}, media_force=True)
+
+    # A picture that does not arrive leaves the old one on the game.
+    assert (fetched, metadata['screenshots']) == ([url], name)
+
+
+def test_full_rescrape_fetches_again_a_shot_judged_kept(tmp_path, monkeypatch):
+    from scraper import metadata_merger as mm
+    monkeypatch.setattr(mm, 'IMAGE_PATH', str(tmp_path))
+    url = 'https://x/a.jpg'
+    monkeypatch.setattr(mm, '_judged_screenshots',
+                        lambda *a: {mm.screenshot_url_key(url): ('kept', 'old.webp')})
+    monkeypatch.setattr(mm, 'keep_screenshot_if_unique', lambda *a: True)
+    monkeypatch.setattr(mm, 'get_existing_screenshot_hashes', lambda *a: [])
+    (tmp_path / 'screenshots').mkdir()
+    (tmp_path / 'screenshots' / 'old.webp').write_bytes(b'x')
+    fetched = []
+
+    got = mm._fetch_new_screenshots('w1', ['primary.webp'], [(url, 'new.webp')], 'X',
+                                    lambda u, p: fetched.append(u) or True, overwrite=True)
+
+    assert (fetched, got) == ([url], ['new.webp'])
+
+
 # --- PASS-59-742: the RAWG merger hands its screenshot list to the shared loop
 
 def test_rawg_passes_its_own_screenshot_list_to_the_shared_loop(monkeypatch):
