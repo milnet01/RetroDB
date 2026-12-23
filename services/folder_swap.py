@@ -19,7 +19,11 @@ def swap_into_place(staging: Path, dest: Path) -> None:
         # A name of its own: a shared one collides between two swaps, or with
         # what an earlier swap could not remove.
         aside = Path(tempfile.mkdtemp(prefix=f'.{dest.name}-old-', dir=dest.parent))
-        os.replace(dest, aside / dest.name)
+        try:
+            os.replace(dest, aside / dest.name)
+        except OSError:                 # the old folder is in use: it stays
+            aside.rmdir()
+            raise
     try:
         os.replace(staging, dest)
     except OSError:

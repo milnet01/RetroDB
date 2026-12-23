@@ -185,8 +185,12 @@ def main():
     # ── Step 6: Directories ──────────────────────────────────────────────
     step += 1
     print(f"{_bold(f'[{step}/{total_steps}]')} Creating required directories...")
-    created = installer_core.create_directories(base_dir)
-    print(f"  {_green('OK')}: {len(installer_core.DIRECTORIES)} directories ready ({created} created)")
+    try:
+        created = installer_core.create_directories(base_dir)
+        print(f"  {_green('OK')}: {len(installer_core.DIRECTORIES)} directories ready ({created} created)")
+    except OSError as e:
+        print(f"  {_red('ERROR')}: Could not create folders: {e}")
+        errors.append('Some folders could not be created')
 
     # ── Step 7: Build CSS ────────────────────────────────────────────────
     step += 1

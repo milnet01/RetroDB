@@ -25,6 +25,20 @@ def test_a_first_install_needs_no_old_folder(tmp_path):
     assert (tmp_path / 'app' / 'new').exists()
 
 
+def test_an_old_folder_that_will_not_move_stays_and_nothing_is_left(tmp_path, monkeypatch):
+    _folder(tmp_path / 'app', 'old')
+    staging = _folder(tmp_path / 'new', 'new')
+
+    def replace(src, dst):
+        raise OSError('in use')
+
+    monkeypatch.setattr(os, 'replace', replace)
+    with pytest.raises(OSError, match='in use'):
+        folder_swap.swap_into_place(staging, tmp_path / 'app')
+    assert (tmp_path / 'app' / 'old').exists()
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['app', 'new']
+
+
 def test_a_failed_move_puts_the_old_folder_back(tmp_path, monkeypatch):
     _folder(tmp_path / 'app', 'old')
     staging = _folder(tmp_path / 'new', 'new')
