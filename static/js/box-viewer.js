@@ -1896,6 +1896,8 @@
         }
         wireControls();
         window.addEventListener('resize', debounce(onResize, 150));
+        // The stage also shrinks when a job notice takes room under the zoom.
+        if (typeof ResizeObserver === 'function') new ResizeObserver(debounce(onResize, 150)).observe(stage);
     }
 
     window.BoxViewer = {show, setRecord, boxPatches, caseKind, splitShell, insideParts};
