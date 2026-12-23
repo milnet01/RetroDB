@@ -46,6 +46,16 @@ class TestNormalizeReleaseDate:
         out = normalize_game_edit({'release_date': '1996-04-27'})
         assert out['release_date'] == '1996-04-27'
 
+    # PASS-59-795 — strptime takes a space or a short part, and the typed
+    # text was stored as it was.
+    @pytest.mark.parametrize('typed,stored', [
+        ('2024-12- 1', '2024-12-01'),
+        ('2024/12/ 1', '2024-12-01'),
+        ('１９９６', '1996'),
+    ])
+    def test_stores_the_canonical_form(self, typed, stored):
+        assert normalize_game_edit({'release_date': typed})['release_date'] == stored
+
     def test_slashes_converted_to_dashes(self):
         out = normalize_game_edit({'release_date': '1996/04/27'})
         assert out['release_date'] == '1996-04-27'

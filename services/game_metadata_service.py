@@ -127,8 +127,9 @@ def normalize_game_edit(payload):
         # gets neither its year range nor its digit-shape check.
         fmt = {4: '%Y', 7: '%Y-%m', 10: '%Y-%m-%d'}.get(len(rd))
         try:
-            datetime.strptime(rd, fmt)
-            out['release_date'] = rd
+            # strptime takes a space for a digit, so store what it read,
+            # not the typed text (PASS-59-795).
+            out['release_date'] = datetime.strptime(rd, fmt).date().isoformat()[:len(rd)]
         except (TypeError, ValueError):
             out['release_date'] = None
 
