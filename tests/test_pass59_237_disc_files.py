@@ -408,6 +408,15 @@ def test_dedup_keeps_one_copy(shots):
     assert (folder / 'a.webp').exists() and (folder / 'b.webp').exists()
 
 
+def test_dedup_keeps_the_last_copy_when_the_kept_one_is_gone(shots):
+    """PASS-59-822: the scan can be old."""
+    delete, folder = shots
+    (folder / 'b.webp').unlink()
+    results = delete('a.webp').get_json()['results']
+    assert (results['deleted'], results['failed']) == (0, 1)
+    assert (folder / 'a.webp').exists()
+
+
 def test_dedup_needs_the_scan(shots):
     delete, folder = shots
     resp = delete('a.webp', task='gone')

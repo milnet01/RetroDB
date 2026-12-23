@@ -293,13 +293,16 @@ which are on `PATH`. CHD convert and verify refuse to start when
   logs a warning and reports no issues for that archive
   (`_check_archive_issues` catches the exception).
 - **Timeouts.** Each external call has one (`convert_one_to_chd`: one hour
-  for convert, ten minutes for verify; extraction five minutes; member
-  removal two minutes). A timeout marks that file failed and the run goes on.
+  for convert, ten minutes for verify; extraction five minutes with nothing
+  written; member removal two minutes). A timeout marks that file failed and
+  the run goes on.
 - **File gone between scan and action.** Verify counts it invalid; duplicate
   delete counts it failed; screenshot delete counts it deleted.
+- **The copy being kept is gone before a duplicate delete.** That file is not
+  deleted, and counts as failed with the reason.
 - **Scan results gone before a duplicate delete.** The routes registry drops
-  a finished scan after `_TASK_RETENTION_SECONDS`; a delete naming it is
-  refused and the page says to scan again.
+  a finished scan older than `_TASK_RETENTION_SECONDS` when the next scan
+  starts; a delete naming it is refused and the page says to scan again.
 
 ## 7. Tests
 

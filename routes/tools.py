@@ -1413,7 +1413,15 @@ def api_duplicate_finder_delete():
             results['failed'] += 1
             results['errors'].append(_('A playlist lists this disc: %(path)s', path=fp))
             continue
-        kept = next(f for group in groups if fp in group for f in sorted(group - requested))
+        # PASS-59-822 — the copy kept must still be there, and be another file
+        # than this one: the scan may be old, and this could be the last copy.
+        kept = next((f for group in groups if fp in group for f in sorted(group - requested)
+                     if os.path.isfile(f) and os.path.realpath(f) != os.path.realpath(fp)), None)
+        if kept is None:
+            results['failed'] += 1
+            results['errors'].append(
+                _('Not deleted, because the copy you are keeping is gone: %(path)s', path=fp))
+            continue
         # PASS-59-370 — a file its folder will not let go keeps its game.
         if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
             results['failed'] += 1
@@ -1777,6 +1785,13 @@ def api_screenshot_dedup_delete():
                 results['failed'] += 1
                 results['failed_files'].append(
                     {'filename': fn, 'reason': _('Not listed on this game')})
+                continue
+            # PASS-59-822 — the scan may be old: the shot kept must still be there.
+            if not any(os.path.isfile(os.path.join(screenshots_dir, other))
+                       for s in sets[game_id] if fn in s for other in s - requested[game_id]):
+                results['failed'] += 1
+                results['failed_files'].append(
+                    {'filename': fn, 'reason': _('The copy you are keeping is gone')})
                 continue
             filepath = os.path.join(screenshots_dir, fn)
             try:
