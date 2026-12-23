@@ -96,9 +96,9 @@ async function psnSaveAndTest(npsso) {
             loadPsnTokenStatus();
             return true;
         }
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
+        resultSpan.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
     } catch (e) {
-        resultSpan.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
+        resultSpan.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
     }
     return false;
 }
@@ -170,10 +170,10 @@ async function xboxSaveKey(apiKey) {
             result.innerHTML = '<span style="color: var(--neon-green);">' + escapeHtml(msg) + '</span>';
             loadXboxKeyStatus();
         } else {
-            result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
+            result.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(data.error || t('Connection failed')) + '</span>';
         }
     } catch (e) {
-        result.innerHTML = '<span style="color: var(--neon-red);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
+        result.innerHTML = '<span style="color: var(--neon-red-text);">' + escapeHtml(t('Error: %(msg)s').replace('%(msg)s', e.message)) + '</span>';
     }
 }
 

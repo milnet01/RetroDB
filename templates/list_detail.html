@@ -412,7 +412,7 @@ async function searchGamesForList() {
     } catch (e) {
         if (!isLatest()) return;
         console.error('Error searching games:', e);
-        results.innerHTML = '<div class="add-game-hint" style="color: var(--neon-red);">' + {{ _('Error searching games.')|tojson }} + '</div>';
+        results.innerHTML = '<div class="add-game-hint" style="color: var(--neon-red-text);">' + {{ _('Error searching games.')|tojson }} + '</div>';
     }
 }
 
