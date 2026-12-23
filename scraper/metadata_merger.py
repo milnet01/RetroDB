@@ -29,6 +29,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from config import IMAGE_PATH, STATIC_PATH
 from services import apply_progress
+from services.game_utils import RATING_COLUMNS
 from services.image_utils import (
     preferred_image_extension,
     finalize_downloaded_image,
@@ -362,15 +363,7 @@ def empty_metadata():
         'description': None,
         'players': None,
         'modes': None,
-        'esrb_rating': None,
-        'pegi_rating': None,
-        'cero_rating': None,
-        'usk_rating': None,
-        'acb_rating': None,
-        'fpb_rating': None,
-        'grac_rating': None,
-        'classind_rating': None,
-        'china_rating': None,
+        **dict.fromkeys(RATING_COLUMNS),
         'boxart': None,
         'boxart_3d': None,
         'screenshots': None,
@@ -1934,18 +1927,8 @@ def apply_ai_to_metadata(metadata, ai_data, db_game_id, result, fill_only=True):
         metadata['modes'] = normalize_modes(ai_data['modes'])
         result['filled_fields'].append('modes (AI)')
 
-    if ai_data.get('esrb_rating') and _should_apply('esrb_rating'):
-        metadata['esrb_rating'] = ai_data['esrb_rating']
-        result['filled_fields'].append('esrb_rating (AI)')
-
-    if ai_data.get('pegi_rating') and _should_apply('pegi_rating'):
-        metadata['pegi_rating'] = ai_data['pegi_rating']
-        result['filled_fields'].append('pegi_rating (AI)')
-
-    # Additional age rating fields
-    rating_fields = ['cero_rating', 'usk_rating', 'acb_rating', 'fpb_rating',
-                     'grac_rating', 'classind_rating', 'china_rating']
-    for field in rating_fields:
+    # Age rating fields, one per board
+    for field in RATING_COLUMNS:
         if ai_data.get(field) and _should_apply(field):
             metadata[field] = ai_data[field]
             result['filled_fields'].append(f'{field} (AI)')

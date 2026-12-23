@@ -146,3 +146,14 @@ def test_screenscraper_applier_reads_no_flat_keys():
         'esrb_rating': 'E', 'media': {'fanart': 'https://x/f.jpg'},
     }, 1, {'filled_fields': []})
     assert {k: v for k, v in metadata.items() if v} == {}
+
+
+# --- PASS-59-737: the merger's board lists come from RATING_COLUMNS -----------
+
+def test_the_merger_takes_a_new_rating_board_from_the_one_list(monkeypatch):
+    from scraper import metadata_merger as mm
+    monkeypatch.setattr(mm, 'RATING_COLUMNS', (*mm.RATING_COLUMNS, 'new_rating'), raising=False)
+    metadata = mm.empty_metadata()
+    assert 'new_rating' in metadata
+    mm.apply_ai_to_metadata(metadata, {'new_rating': 'X'}, 1, {'filled_fields': []})
+    assert metadata['new_rating'] == 'X'
