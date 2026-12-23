@@ -51,7 +51,7 @@ from flask_babel import gettext as _
 
 from services.atomic_io import atomic_write_text
 from services.database import query
-from services.disc_files import playlist_discs
+from services.disc_files import playlist_discs, sheet_tracks
 from services.game_query import load_game
 from services.launcher.base import LaunchContext, LaunchResolutionError
 from services import cheats, player, player_cores, player_install, ra_sign_in
@@ -92,19 +92,27 @@ _KEYBOARD_CORE_PREFIXES = (
 # list m3u.
 _NO_PLAYLIST_BINARIES = frozenset({'pcsx2-qt', 'rpcs3', 'cemu', 'PPSSPPSDL'})
 _NO_PLAYLIST_CORES = ('neocd_', 'ppsspp_', 'yabasanshiro_')
+# PASS-59-828 — PCSX2 lists .cue in its file picker but fails to open one
+# ("Unable to identify the ISO image type"); it opens the .bin the sheet names.
+_NO_CUE_BINARIES = frozenset({'pcsx2-qt'})
 
 
 def _content_path(emu, core_path: str, rom_path: Path) -> Path:
-    """What the emulator is given: the ROM, or for a playlist it cannot open,
-    the playlist's first disc that exists."""
-    if rom_path.suffix.lower() != '.m3u':
-        return rom_path
+    """What the emulator is given: the ROM; for a playlist it cannot open, the
+    playlist's first disc that exists; for a .cue it cannot open, the sheet's
+    first track that exists."""
+    binary = None if core_path else emu.get('binary_name')
     no_playlist = (Path(core_path).name.startswith(_NO_PLAYLIST_CORES) if core_path
-                   else emu.get('binary_name') in _NO_PLAYLIST_BINARIES)
-    if not no_playlist:
-        return rom_path
-    return next((Path(d) for d in playlist_discs(str(rom_path)) if os.path.exists(d)),
-                rom_path)
+                   else binary in _NO_PLAYLIST_BINARIES)
+    if no_playlist and rom_path.suffix.lower() == '.m3u':
+        rom_path = _first_on_disk(playlist_discs(str(rom_path)), rom_path)
+    if binary in _NO_CUE_BINARIES and rom_path.suffix.lower() == '.cue':
+        rom_path = _first_on_disk(sheet_tracks(str(rom_path)), rom_path)
+    return rom_path
+
+
+def _first_on_disk(paths, otherwise: Path) -> Path:
+    return next((Path(p) for p in paths if os.path.exists(p)), otherwise)
 
 
 def _is_keyboard_core(core: str) -> bool:

@@ -87,3 +87,35 @@ def test_the_built_in_player_passes_the_disc_too(playerdb, monkeypatch):  # noqa
     ctx = launch_resolver.resolve_launch_context(game_id=1)
     assert str(folder / 'Game' / 'Game (Disc 1).bin') in ctx.argv
     assert str(m3u) not in ctx.argv
+
+
+# --- PASS-59-828: PCSX2 opens no .cue, but opens the .bin it names -----------
+
+def _cue_disc(folder, track='Game.bin'):
+    (folder / 'Game.bin').write_bytes(b'x')
+    cue = folder / 'Game.cue'
+    cue.write_text(f'FILE "{track}" BINARY\n  TRACK 01 MODE2/2352\n')
+    return cue
+
+
+def test_pcsx2_gets_the_bin_of_a_cue(tmp_path):
+    cue = _cue_disc(tmp_path)
+    emu = {'binary_name': 'pcsx2-qt'}
+    assert launch_resolver._content_path(emu, '', cue) == tmp_path / 'Game.bin'
+    m3u = tmp_path / 'Game.m3u'
+    m3u.write_text('Game.cue\n')
+    assert launch_resolver._content_path(emu, '', m3u) == tmp_path / 'Game.bin'
+
+
+def test_a_cue_with_no_track_on_hand_is_left_as_it_is(tmp_path):
+    cue = _cue_disc(tmp_path, 'Gone.bin')
+    assert launch_resolver._content_path({'binary_name': 'pcsx2-qt'}, '', cue) == cue
+
+
+@pytest.mark.parametrize('emu,core', [
+    ({'binary_name': 'duckstation-qt'}, ''),
+    ({'binary_name': 'retroarch'}, '/cores/pcsx2_libretro.so'),
+])
+def test_other_emulators_get_the_cue(tmp_path, emu, core):
+    cue = _cue_disc(tmp_path)
+    assert launch_resolver._content_path(emu, core, cue) == cue
