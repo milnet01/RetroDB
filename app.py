@@ -76,6 +76,7 @@ import settings_manager
 
 # Import log manager for file-based logging
 import log_manager
+import installer_core
 
 # Import services layer
 from services.atomic_io import atomic_write_json
@@ -2113,6 +2114,22 @@ if _is_worker:
 # =============================================================================
 
 
+def _prepare_folders(log_to_files):
+    """Make the folders RetroDB needs, then start file logging. A folder that
+    cannot be made (a file sits in its place, say) is warned about and start-up
+    goes on, as the launchers do."""
+    try:
+        installer_core.create_directories(config.BASE_DIR, config.IMAGE_PATH)
+    except OSError as e:
+        logger.warning(f"Could not create folders: {e}")
+    if log_to_files:
+        try:
+            log_manager.setup_all_logging()
+            logger.info("File-based logging initialized")
+        except OSError as e:
+            logger.warning(f"File logging is off: {e}")
+
+
 def should_open_browser(environ, frozen):
     """Whether the server opens the browser once its port is bound.
 
@@ -2195,21 +2212,8 @@ if __name__ == '__main__':
         logger.info(f"Starting {config.APP_NAME} v{config.APP_VERSION}")
         logger.info("=" * 60)
 
-    # Create required directories (always, in both processes is fine)
-    for subdir in ['boxart', 'boxart_3d', 'screenshots', 'systems', 'ratings', 'fanart', 'videos', 'manuals', 'avatars', 'controllers', 'game_logos', 'boxart_back']:
-        os.makedirs(os.path.join(config.IMAGE_PATH, subdir), exist_ok=True)
-
-    # Create data directory for settings (anchored to BASE_DIR — see config.py;
-    # writable user-data root, not the bundled-assets root).
-    os.makedirs(os.path.join(config.BASE_DIR, 'data'), exist_ok=True)
-
-    # Create logs directory (BASE_DIR for the same reason).
-    os.makedirs(os.path.join(config.BASE_DIR, 'logs'), exist_ok=True)
-
-    # Initialize file-based logging (only once)
-    if is_serving_child or not config.DEBUG_MODE:
-        log_manager.setup_all_logging()
-        logger.info("File-based logging initialized")
+    # File logging only in the serving process, so it is set up once.
+    _prepare_folders(log_to_files=is_serving_child or not config.DEBUG_MODE)
 
     # Pass 50.1 — start the PSN session keep-alive (a daily check that renews a
     # sign-in near the end of its 10-day refresh token). Only in

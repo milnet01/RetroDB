@@ -453,10 +453,6 @@ def apply_for_launch(game_id) -> Optional[str]:
         return None
 
 
-def _labels(spec) -> dict:
-    return {k: k for k in choice_keys(spec)}
-
-
 def _player_view(game, emu, table, game_id) -> list:
     """The player's settings rows: game choice, else system choice, else the
     table default; a key set in the player's menu shows as `emulator`."""

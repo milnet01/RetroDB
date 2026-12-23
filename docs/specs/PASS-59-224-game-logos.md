@@ -67,8 +67,8 @@ Chosen here, not by the user:
   `services/migrations/__init__.py::MIGRATIONS`, `retrodb.spec`'s hidden
   imports and `docs/specs/migrations.md`'s table. NULL means no logo. The
   wishlist table does not get the column.
-- Folder `<IMAGE_PATH>/game_logos/`, created in `app.py`'s startup list and
-  `installer_core.py::DIRECTORIES`.
+- Folder `<IMAGE_PATH>/game_logos/`, listed in
+  `installer_core.py::DIRECTORIES`, which `app.py` also uses at start-up.
 - Filenames `{game_id}_{source}_logo{ext}`, with source `esde`, `ss`, `tgdb`,
   `igdb`, `steam` or `custom`.
 
