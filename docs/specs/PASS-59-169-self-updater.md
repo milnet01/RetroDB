@@ -146,7 +146,8 @@ database.
 
 1. Wait up to 120 s for `pid` to exit. Then copy the database to
    `db_backup` with SQLite's backup API, owner-only and integrity-checked;
-   a failed copy changes nothing and restarts the old version.
+   a failed copy or a missing database changes nothing and restarts the old
+   version. A relative `db_path` or `db_backup` is read from `restart_cwd`.
 2. Swap, recording every step in `rollback_dir`:
    - **standalone:** move the old `_internal/` and every top-level file the
      new tree also has (program, start script, `install-launcher.sh`,

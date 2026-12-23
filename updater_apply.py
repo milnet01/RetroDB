@@ -559,8 +559,10 @@ def backup_database(plan, log):
     import sqlite3
     import tempfile
     backup, db = plan.get('db_backup'), plan.get('db_path')
-    if not backup or not db or not os.path.exists(db):
+    if not backup or not db:
         return
+    if not os.path.exists(db):
+        raise UpdateFailed(f'the database {db} was not found, so it could not be copied')
     folder = os.path.dirname(backup) or '.'
     os.makedirs(folder, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(backup) + '.',
@@ -767,6 +769,11 @@ def apply(plan):
         if plan.get('pid') is None or wait_for_exit(plan['pid']):
             _restart_old(plan, log)
         return 1
+    # An older release's plan can hold RETRODB_DB_PATH as typed, relative to
+    # the folder RetroDB runs in; this helper runs in another.
+    for key in ('db_path', 'db_backup'):
+        if plan.get(key):
+            plan[key] = os.path.join(plan['restart_cwd'], plan[key])
     log(f"updating {plan.get('from_version')} -> {plan.get('to_version')} ({plan.get('kind')})")
 
     if not wait_for_exit(plan['pid']):

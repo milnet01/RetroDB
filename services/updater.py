@@ -547,7 +547,8 @@ def build_plan(tree, kind, version, port, db_backup) -> dict:
         'pid': os.getpid(), 'port': port,
         'restart_argv': argv, 'restart_cwd': cwd,
         'host': config.SERVER_HOST,
-        'db_path': config.DB_PATH, 'db_backup': db_backup,
+        # In full: the helper runs in another folder.
+        'db_path': os.path.abspath(config.DB_PATH), 'db_backup': db_backup,
         'status_path': p['status'], 'log_path': p['log'],
     }
 
@@ -561,7 +562,7 @@ def helper_argv(tree, kind, plan_path) -> list:
 def _backup_path(version) -> str:
     """Where the helper copies the database once this process has stopped
     (PASS-59-174): a copy taken here would miss what the job drain saves."""
-    backup_dir = backups_dir()
+    backup_dir = os.path.abspath(backups_dir())
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     return os.path.join(backup_dir, f'pre_update_{config.APP_VERSION}_to_{version}_{stamp}.db')
 
