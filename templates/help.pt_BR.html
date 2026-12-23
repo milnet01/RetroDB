@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>Extração de ZIP</td><td>unzip (normalmente já instalado)</td></tr>
+                <tr><td>Remoção de arquivos de um ZIP</td><td>zip</td></tr>
                 <tr><td>Suporte a arquivos 7z</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>Suporte a arquivos RAR</td><td>unrar</td></tr>
                 <tr><td>Conversão/verificação de CHD</td><td>chdman (mame-tools)</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>Boas Práticas de Segurança</h3>
         <ul>
-            <li><strong>Altere a senha padrão</strong> &mdash; A senha padrão de administrador (<code>admin</code>) deve ser alterada imediatamente no primeiro login. Use uma senha forte de pelo menos 12 caracteres.</li>
+            <li><strong>Use uma senha de administrador forte</strong> &mdash; O Assistente de Configuração pede o nome e a senha de administrador; escolha uma com pelo menos 12 caracteres. Se o assistente nunca foi concluído, a conta é <code>admin</code> com a senha <code>admin</code>, e o RetroDB pede que você a altere no primeiro login.</li>
             <li><strong>Use um proxy reverso HTTPS</strong> &mdash; O RetroDB não fornece TLS/SSL por conta própria. Coloque-o atrás de um proxy reverso (por exemplo, Nginx, Caddy, Traefik) com HTTPS habilitado para criptografar o tráfego entre os clientes e o servidor.</li>
             <li><strong>Restrinja o acesso à rede</strong> &mdash; Evite expor o RetroDB diretamente à internet pública. Use uma VPN ou restrinja o acesso à sua rede local. Se o acesso remoto for necessário, use um proxy reverso com autenticação.</li>
             <li><strong>Mantenha backups regulares</strong> &mdash; Use o recurso de backup integrado em Configurações para criar backups periódicos do banco de dados. Armazene os backups em um local separado do aplicativo.</li>

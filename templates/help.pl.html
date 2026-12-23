@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>Rozpakowywanie ZIP</td><td>unzip (zwykle preinstalowany)</td></tr>
+                <tr><td>Usuwanie plików z ZIP</td><td>zip</td></tr>
                 <tr><td>Obsługa archiwów 7z</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>Obsługa archiwów RAR</td><td>unrar</td></tr>
                 <tr><td>Konwersja/weryfikacja CHD</td><td>chdman (mame-tools)</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>Najlepsze praktyki bezpieczeństwa</h3>
         <ul>
-            <li><strong>Zmień domyślne hasło</strong> &mdash; domyślne hasło administratora (<code>admin</code>) powinno zostać zmienione natychmiast po pierwszym zalogowaniu. Używaj silnego hasła składającego się z co najmniej 12 znaków.</li>
+            <li><strong>Używaj silnego hasła administratora</strong> &mdash; Kreator konfiguracji prosi o nazwę i hasło administratora; wybierz hasło mające co najmniej 12 znaków. Jeśli kreator nigdy nie został ukończony, konto to <code>admin</code> z hasłem <code>admin</code>, a RetroDB poprosi o jego zmianę przy pierwszym logowaniu.</li>
             <li><strong>Używaj serwera proxy HTTPS</strong> &mdash; RetroDB samo w sobie nie zapewnia TLS/SSL. Umieść je za serwerem proxy (np. Nginx, Caddy, Traefik) z włączonym HTTPS, aby szyfrować ruch między klientami a serwerem.</li>
             <li><strong>Ogranicz dostęp sieciowy</strong> &mdash; unikaj wystawiania RetroDB bezpośrednio do publicznego internetu. Użyj VPN lub ogranicz dostęp do swojej sieci lokalnej. Jeśli potrzebny jest dostęp zdalny, użyj serwera proxy z uwierzytelnianiem.</li>
             <li><strong>Wykonuj regularne kopie zapasowe</strong> &mdash; użyj wbudowanej funkcji kopii zapasowej w Ustawieniach, aby tworzyć okresowe kopie zapasowe bazy danych. Przechowuj kopie zapasowe w innej lokalizacji niż aplikacja.</li>

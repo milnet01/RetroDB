@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP-Entpacken</td><td>unzip (meist vorinstalliert)</td></tr>
+                <tr><td>Dateien aus einem ZIP entfernen</td><td>zip</td></tr>
                 <tr><td>7z-Archivunterstützung</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>RAR-Archivunterstützung</td><td>unrar</td></tr>
                 <tr><td>CHD-Konvertierung/-Überprüfung</td><td>chdman (mame-tools)</td></tr>
@@ -2057,7 +2058,7 @@
     <div class="card-body">
         <h3>Bewährte Sicherheitspraktiken</h3>
         <ul>
-            <li><strong>Ändern Sie das Standardpasswort</strong> &mdash; Das Standard-Administratorpasswort (<code>admin</code>) sollte bei der ersten Anmeldung sofort geändert werden. Verwenden Sie ein starkes Passwort mit mindestens 12 Zeichen.</li>
+            <li><strong>Verwenden Sie ein starkes Admin-Passwort</strong> &mdash; Der Einrichtungsassistent fragt Sie nach dem Admin-Namen und dem Passwort; wählen Sie eines mit mindestens 12 Zeichen. Wurde der Assistent nie abgeschlossen, lautet das Konto <code>admin</code> mit dem Passwort <code>admin</code>, und RetroDB fordert Sie bei der ersten Anmeldung auf, es zu ändern.</li>
             <li><strong>Verwenden Sie einen HTTPS-Reverse-Proxy</strong> &mdash; RetroDB bietet selbst kein TLS/SSL. Platzieren Sie es hinter einem Reverse-Proxy (z. B. Nginx, Caddy, Traefik) mit aktiviertem HTTPS, um den Datenverkehr zwischen Clients und Server zu verschlüsseln.</li>
             <li><strong>Beschränken Sie den Netzwerkzugriff</strong> &mdash; Vermeiden Sie es, RetroDB direkt dem öffentlichen Internet auszusetzen. Verwenden Sie ein VPN oder beschränken Sie den Zugriff auf Ihr lokales Netzwerk. Wenn Fernzugriff benötigt wird, verwenden Sie einen Reverse-Proxy mit Authentifizierung.</li>
             <li><strong>Erstellen Sie regelmäßige Sicherungen</strong> &mdash; Verwenden Sie die integrierte Sicherungsfunktion unter Einstellungen, um regelmäßige Datenbanksicherungen zu erstellen. Bewahren Sie Sicherungen an einem von der Anwendung getrennten Ort auf.</li>

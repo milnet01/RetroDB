@@ -116,6 +116,7 @@ The **Standalone** download needs only a web browser. The plain zip also needs:
 ### Optional Tools (for ROM Tools features)
 
 - **unzip** - ZIP archive extraction
+- **zip** - removing files from a ZIP archive
 - **7-Zip** (`p7zip-full`) - 7z archive extraction
 - **unrar** - RAR archive support
 - **chdman** (`mame-tools`) - CHD conversion and verification

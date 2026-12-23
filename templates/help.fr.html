@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>Extraction ZIP</td><td>unzip (généralement préinstallé)</td></tr>
+                <tr><td>Suppression de fichiers d'un ZIP</td><td>zip</td></tr>
                 <tr><td>Prise en charge des archives 7z</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>Prise en charge des archives RAR</td><td>unrar</td></tr>
                 <tr><td>Conversion/vérification CHD</td><td>chdman (mame-tools)</td></tr>
@@ -2057,7 +2058,7 @@
     <div class="card-body">
         <h3>Bonnes pratiques de sécurité</h3>
         <ul>
-            <li><strong>Changez le mot de passe par défaut</strong> &mdash; Le mot de passe administrateur par défaut (<code>admin</code>) doit être changé immédiatement à la première connexion. Utilisez un mot de passe fort d'au moins 12 caractères.</li>
+            <li><strong>Utilisez un mot de passe administrateur fort</strong> &mdash; L'assistant de configuration vous demande le nom et le mot de passe de l'administrateur ; choisissez-en un d'au moins 12 caractères. Si l'assistant n'a jamais été terminé, le compte est <code>admin</code> avec le mot de passe <code>admin</code>, et RetroDB vous demande de le changer à votre première connexion.</li>
             <li><strong>Utilisez un proxy inverse HTTPS</strong> &mdash; RetroDB ne fournit pas le TLS/SSL par lui-même. Placez-le derrière un proxy inverse (par ex. Nginx, Caddy, Traefik) avec HTTPS activé pour chiffrer le trafic entre les clients et le serveur.</li>
             <li><strong>Restreignez l'accès réseau</strong> &mdash; Évitez d'exposer RetroDB directement à l'internet public. Utilisez un VPN ou restreignez l'accès à votre réseau local. Si un accès distant est nécessaire, utilisez un proxy inverse avec authentification.</li>
             <li><strong>Conservez des sauvegardes régulières</strong> &mdash; Utilisez la fonction de sauvegarde intégrée dans les Paramètres pour créer des sauvegardes périodiques de la base de données. Stockez les sauvegardes dans un emplacement distinct de l'application.</li>

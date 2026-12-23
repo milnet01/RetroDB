@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>Ekstraksi ZIP</td><td>unzip (biasanya sudah terpasang)</td></tr>
+                <tr><td>Menghapus file dari ZIP</td><td>zip</td></tr>
                 <tr><td>Dukungan arsip 7z</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>Dukungan arsip RAR</td><td>unrar</td></tr>
                 <tr><td>Konversi/verifikasi CHD</td><td>chdman (mame-tools)</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>Praktik Terbaik Keamanan</h3>
         <ul>
-            <li><strong>Ganti kata sandi bawaan</strong> &mdash; Kata sandi admin bawaan (<code>admin</code>) harus segera diganti saat login pertama kali. Gunakan kata sandi kuat setidaknya 12 karakter.</li>
+            <li><strong>Gunakan kata sandi admin yang kuat</strong> &mdash; Wizard Penyiapan meminta nama dan kata sandi admin kepada Anda; pilih kata sandi setidaknya 12 karakter. Jika wizard tidak pernah diselesaikan, akunnya adalah <code>admin</code> dengan kata sandi <code>admin</code>, dan RetroDB meminta Anda menggantinya saat pertama kali login.</li>
             <li><strong>Gunakan reverse proxy HTTPS</strong> &mdash; RetroDB tidak menyediakan TLS/SSL sendiri. Tempatkan di belakang reverse proxy (mis. Nginx, Caddy, Traefik) dengan HTTPS diaktifkan untuk mengenkripsi lalu lintas antara klien dan server.</li>
             <li><strong>Batasi akses jaringan</strong> &mdash; Hindari mengekspos RetroDB langsung ke internet publik. Gunakan VPN atau batasi akses ke jaringan lokal Anda. Jika akses jarak jauh diperlukan, gunakan reverse proxy dengan autentikasi.</li>
             <li><strong>Buat cadangan rutin</strong> &mdash; Gunakan fitur cadangan bawaan di Settings untuk membuat cadangan database secara berkala. Simpan cadangan di lokasi terpisah dari aplikasi.</li>

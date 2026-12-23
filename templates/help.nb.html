@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP-utpakking</td><td>unzip (vanligvis forhåndsinstallert)</td></tr>
+                <tr><td>Fjerne filer fra en ZIP</td><td>zip</td></tr>
                 <tr><td>7z-arkivstøtte</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>RAR-arkivstøtte</td><td>unrar</td></tr>
                 <tr><td>CHD-konvertering/verifisering</td><td>chdman (mame-tools)</td></tr>
@@ -2053,7 +2054,7 @@
     <div class="card-body">
         <h3>Beste praksis for sikkerhet</h3>
         <ul>
-            <li><strong>Endre standardpassordet</strong> &mdash; Standard admin-passord (<code>admin</code>) bør endres umiddelbart ved første innlogging. Bruk et sterkt passord på minst 12 tegn.</li>
+            <li><strong>Bruk et sterkt admin-passord</strong> &mdash; Oppsettsveiviseren spør deg om admin-navn og passord; velg et passord på minst 12 tegn. Hvis veiviseren aldri ble fullført, er kontoen <code>admin</code> med passordet <code>admin</code>, og RetroDB ber deg endre det første gang du logger inn.</li>
             <li><strong>Bruk en HTTPS-omvendt proxy</strong> &mdash; RetroDB tilbyr ikke TLS/SSL på egen hånd. Plasser det bak en omvendt proxy (f.eks. Nginx, Caddy, Traefik) med HTTPS aktivert for å kryptere trafikken mellom klienter og serveren.</li>
             <li><strong>Begrens nettverkstilgang</strong> &mdash; Unngå å eksponere RetroDB direkte mot det åpne internett. Bruk en VPN eller begrens tilgangen til det lokale nettverket ditt. Hvis fjerntilgang er nødvendig, bruk en omvendt proxy med autentisering.</li>
             <li><strong>Ta regelmessige sikkerhetskopier</strong> &mdash; Bruk den innebygde sikkerhetskopifunksjonen under Innstillinger for å opprette periodiske databasesikkerhetskopier. Lagre sikkerhetskopier på et annet sted enn applikasjonen.</li>

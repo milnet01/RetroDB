@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP 解壓</td><td>unzip（通常已預裝）</td></tr>
+                <tr><td>從 ZIP 中移除檔案</td><td>zip</td></tr>
                 <tr><td>7z 壓縮檔支援</td><td>7z（p7zip-full）</td></tr>
                 <tr><td>RAR 壓縮檔支援</td><td>unrar</td></tr>
                 <tr><td>CHD 轉換／校驗</td><td>chdman（mame-tools）</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>安全最佳實踐</h3>
         <ul>
-            <li><strong>更改預設密碼</strong> &mdash; 預設的管理員密碼（<code>admin</code>）應在首次登入時立即更改。請使用至少 12 個字符的強密碼。</li>
+            <li><strong>使用高強度的管理員密碼</strong> &mdash; 設定精靈會要求你輸入管理員名稱和密碼；請選擇至少 12 個字符的密碼。如果從未完成精靈，帳戶為 <code>admin</code>，密碼為 <code>admin</code>，首次登入時 RetroDB 會要求你更改密碼。</li>
             <li><strong>使用 HTTPS 反向代理</strong> &mdash; RetroDB 本身不提供 TLS/SSL。請將其置於反向代理（例如 Nginx、Caddy、Traefik）之後並啟用 HTTPS，以加密客戶端與伺服器之間的流量。</li>
             <li><strong>限制網路存取</strong> &mdash; 避免將 RetroDB 直接暴露到公共互聯網。請使用 VPN 或將存取限制在你的本地網路內。如果需要遠端存取，請使用帶身份驗證的反向代理。</li>
             <li><strong>保持定期備份</strong> &mdash; 使用設定中內建的備份功能定期創建資料庫備份。將備份存放在與應用程式不同的位置。</li>

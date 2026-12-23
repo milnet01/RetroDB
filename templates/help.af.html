@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP-uitpak</td><td>unzip (gewoonlik reeds geïnstalleer)</td></tr>
+                <tr><td>Lêers uit 'n ZIP verwyder</td><td>zip</td></tr>
                 <tr><td>7z-argiefondersteuning</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>RAR-argiefondersteuning</td><td>unrar</td></tr>
                 <tr><td>CHD-omskakeling/-verifikasie</td><td>chdman (mame-tools)</td></tr>
@@ -2057,7 +2058,7 @@
     <div class="card-body">
         <h3>Beste Sekuriteitspraktyke</h3>
         <ul>
-            <li><strong>Verander die verstekwagwoord</strong> &mdash; Die verstek-admin-wagwoord (<code>admin</code>) behoort onmiddellik met eerste aanmelding verander te word. Gebruik 'n sterk wagwoord van ten minste 12 karakters.</li>
+            <li><strong>Gebruik 'n sterk admin-wagwoord</strong> &mdash; Die Opstelassistent vra jou vir die admin-naam en -wagwoord; kies een van ten minste 12 karakters. As die assistent nooit voltooi is nie, is die rekening <code>admin</code> met die wagwoord <code>admin</code>, en RetroDB vra jou om dit te verander wanneer jy die eerste keer aanmeld.</li>
             <li><strong>Gebruik 'n HTTPS-omgekeerde-instaanbediener</strong> &mdash; RetroDB bied nie self TLS/SSL nie. Plaas dit agter 'n omgekeerde-instaanbediener (bv. Nginx, Caddy, Traefik) met HTTPS aangeskakel om verkeer tussen kliënte en die bediener te enkripteer.</li>
             <li><strong>Beperk netwerktoegang</strong> &mdash; Vermy om RetroDB direk aan die publieke internet bloot te stel. Gebruik 'n VPN of beperk toegang tot jou plaaslike netwerk. As afgeleë toegang nodig is, gebruik 'n omgekeerde-instaanbediener met verifikasie.</li>
             <li><strong>Hou gereelde rugsteune</strong> &mdash; Gebruik die ingeboude rugsteunfunksie onder Instellings om periodieke databasisrugsteune te skep. Stoor rugsteune op 'n aparte plek van die toepassing.</li>

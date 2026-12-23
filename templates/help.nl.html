@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP-extractie</td><td>unzip (meestal al geïnstalleerd)</td></tr>
+                <tr><td>Bestanden uit een ZIP verwijderen</td><td>zip</td></tr>
                 <tr><td>Ondersteuning voor 7z-archieven</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>Ondersteuning voor RAR-archieven</td><td>unrar</td></tr>
                 <tr><td>CHD-conversie/-verificatie</td><td>chdman (mame-tools)</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>Beste praktijken voor beveiliging</h3>
         <ul>
-            <li><strong>Wijzig het standaardwachtwoord</strong> &mdash; Het standaard beheerderswachtwoord (<code>admin</code>) moet direct bij de eerste aanmelding worden gewijzigd. Gebruik een sterk wachtwoord van minstens 12 tekens.</li>
+            <li><strong>Gebruik een sterk beheerderswachtwoord</strong> &mdash; De installatiewizard vraagt u om de beheerdersnaam en het wachtwoord; kies er een van minstens 12 tekens. Als de wizard nooit is voltooid, is het account <code>admin</code> met het wachtwoord <code>admin</code>, en vraagt RetroDB u het te wijzigen wanneer u zich voor het eerst aanmeldt.</li>
             <li><strong>Gebruik een HTTPS-reverseproxy</strong> &mdash; RetroDB biedt zelf geen TLS/SSL. Plaats het achter een reverseproxy (bijv. Nginx, Caddy, Traefik) met HTTPS ingeschakeld om het verkeer tussen clients en de server te versleutelen.</li>
             <li><strong>Beperk netwerktoegang</strong> &mdash; Vermijd het rechtstreeks blootstellen van RetroDB aan het openbare internet. Gebruik een VPN of beperk de toegang tot uw lokale netwerk. Als toegang op afstand nodig is, gebruik dan een reverseproxy met authenticatie.</li>
             <li><strong>Houd regelmatig back-ups bij</strong> &mdash; Gebruik de ingebouwde back-upfunctie in Instellingen om periodiek databaseback-ups te maken. Bewaar back-ups op een andere locatie dan de toepassing.</li>

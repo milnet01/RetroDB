@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP çıkarma</td><td>unzip (genellikle önceden kurulu)</td></tr>
+                <tr><td>ZIP içinden dosya kaldırma</td><td>zip</td></tr>
                 <tr><td>7z arşiv desteği</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>RAR arşiv desteği</td><td>unrar</td></tr>
                 <tr><td>CHD dönüştürme/doğrulama</td><td>chdman (mame-tools)</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>En İyi Güvenlik Uygulamaları</h3>
         <ul>
-            <li><strong>Varsayılan şifreyi değiştirin</strong> &mdash; Varsayılan yönetici şifresi (<code>admin</code>) ilk girişte hemen değiştirilmelidir. En az 12 karakterlik güçlü bir şifre kullanın.</li>
+            <li><strong>Güçlü bir yönetici şifresi kullanın</strong> &mdash; Kurulum Sihirbazı sizden yönetici adını ve şifresini ister; en az 12 karakterlik bir şifre seçin. Sihirbaz hiç tamamlanmadıysa hesap <code>admin</code>, şifre de <code>admin</code> olur ve RetroDB ilk girişinizde şifreyi değiştirmenizi ister.</li>
             <li><strong>HTTPS ters proxy kullanın</strong> &mdash; RetroDB kendi başına TLS/SSL sağlamaz. İstemciler ve sunucu arasındaki trafiği şifrelemek için HTTPS etkinleştirilmiş bir ters proxy'nin (örn. Nginx, Caddy, Traefik) arkasına yerleştirin.</li>
             <li><strong>Ağ erişimini kısıtlayın</strong> &mdash; RetroDB'yi doğrudan genel internete açmaktan kaçının. Bir VPN kullanın veya erişimi yerel ağınızla sınırlayın. Uzaktan erişim gerekiyorsa, kimlik doğrulamalı bir ters proxy kullanın.</li>
             <li><strong>Düzenli yedekler alın</strong> &mdash; Periyodik veritabanı yedekleri oluşturmak için Ayarlar altındaki yerleşik yedekleme özelliğini kullanın. Yedekleri uygulamadan ayrı bir konumda saklayın.</li>

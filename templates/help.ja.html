@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP の展開</td><td>unzip（通常はプリインストール）</td></tr>
+                <tr><td>ZIP からのファイル削除</td><td>zip</td></tr>
                 <tr><td>7z アーカイブのサポート</td><td>7z（p7zip-full）</td></tr>
                 <tr><td>RAR アーカイブのサポート</td><td>unrar</td></tr>
                 <tr><td>CHD の変換／検証</td><td>chdman（mame-tools）</td></tr>
@@ -2059,7 +2060,7 @@
     <div class="card-body">
         <h3>セキュリティのベストプラクティス</h3>
         <ul>
-            <li><strong>デフォルトパスワードを変更する</strong> &mdash; デフォルトの管理者パスワード（<code>admin</code>）は初回ログイン時にすぐ変更すべきです。少なくとも 12 文字の強力なパスワードを使ってください。</li>
+            <li><strong>強力な管理者パスワードを使う</strong> &mdash; セットアップウィザードで管理者の名前とパスワードを入力します。パスワードは 12 文字以上にしてください。ウィザードを一度も完了していない場合、アカウントは <code>admin</code>、パスワードは <code>admin</code> で、初回サインイン時に RetroDB が変更を求めます。</li>
             <li><strong>HTTPS リバースプロキシを使う</strong> &mdash; RetroDB は単体では TLS/SSL を提供しません。HTTPS を有効にしたリバースプロキシ（例: Nginx、Caddy、Traefik）の背後に配置し、クライアントとサーバー間の通信を暗号化してください。</li>
             <li><strong>ネットワークアクセスを制限する</strong> &mdash; RetroDB を公開インターネットに直接公開するのは避けてください。VPN を使うか、アクセスをローカルネットワークに制限してください。リモートアクセスが必要な場合は、認証付きのリバースプロキシを使ってください。</li>
             <li><strong>定期的にバックアップを取る</strong> &mdash; 設定の組み込みバックアップ機能を使って定期的なデータベースバックアップを作成してください。バックアップはアプリケーションとは別の場所に保管してください。</li>

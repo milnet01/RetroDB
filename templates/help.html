@@ -199,6 +199,7 @@
             </thead>
             <tbody>
                 <tr><td>ZIP extraction</td><td>unzip (usually pre-installed)</td></tr>
+                <tr><td>Removing files from a ZIP</td><td>zip</td></tr>
                 <tr><td>7z archive support</td><td>7z (p7zip-full)</td></tr>
                 <tr><td>RAR archive support</td><td>unrar</td></tr>
                 <tr><td>CHD conversion/verification</td><td>chdman (mame-tools)</td></tr>
@@ -2061,7 +2062,7 @@
     <div class="card-body">
         <h3>Security Best Practices</h3>
         <ul>
-            <li><strong>Change the default password</strong> &mdash; The default admin password (<code>admin</code>) should be changed immediately on first login. Use a strong password of at least 12 characters.</li>
+            <li><strong>Use a strong admin password</strong> &mdash; The setup wizard asks you for the admin name and password; choose one of at least 12 characters. If the wizard was never finished, the account is <code>admin</code> with the password <code>admin</code>, and RetroDB asks you to change it when you first sign in.</li>
             <li><strong>Use an HTTPS reverse proxy</strong> &mdash; RetroDB does not provide TLS/SSL on its own. Place it behind a reverse proxy (e.g. Nginx, Caddy, Traefik) with HTTPS enabled to encrypt traffic between clients and the server.</li>
             <li><strong>Restrict network access</strong> &mdash; Avoid exposing RetroDB directly to the public internet. Use a VPN or restrict access to your local network. If remote access is needed, use a reverse proxy with authentication.</li>
             <li><strong>Keep regular backups</strong> &mdash; Use the built-in backup feature under Settings to create periodic database backups. Store backups in a separate location from the application.</li>
