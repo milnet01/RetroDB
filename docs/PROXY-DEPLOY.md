@@ -22,7 +22,8 @@ re-emit `X-Forwarded-For` from the client, anyone can forge it.
 
 When `RETRODB_TRUST_PROXY=1` is set:
 
-- `app.py` configures `ProxyFix(x_for=1, x_proto=1, x_host=1, x_prefix=0)`.
+- `app.py` configures `ProxyFix(x_for=1, x_proto=1, x_host=1, x_prefix=0)`,
+  and tells waitress to keep these headers, which it removes otherwise.
 - This trusts **exactly one hop** of `X-Forwarded-For` /
   `X-Forwarded-Proto` / `X-Forwarded-Host`.
 - The hop must be a proxy you control that:

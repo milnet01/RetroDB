@@ -180,6 +180,13 @@ def _env_flag(name):
     return os.environ.get(name, '').lower() in ('true', '1', 'yes')
 
 
+def _waitress_proxy_options():
+    """waitress removes X-Forwarded-* from every request unless told not to,
+    which leaves ProxyFix nothing to read; they are kept only behind a proxy
+    the operator trusts (RETRODB_TRUST_PROXY)."""
+    return {'clear_untrusted_proxy_headers': not _env_flag('RETRODB_TRUST_PROXY')}
+
+
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 # Operators fronting RetroDB with a TLS reverse proxy should set
@@ -2297,7 +2304,8 @@ if __name__ == '__main__':
         # bound rather than after a guessed delay; a request made before
         # run() waits in the listen backlog.
         try:
-            server = create_server(app, host=host, port=port, threads=16)
+            server = create_server(app, host=host, port=port, threads=16,
+                                   **_waitress_proxy_options())
         except OSError as _bind_err:
             if _bind_err.errno == errno.EADDRINUSE:
                 _die_port_in_use(port)
