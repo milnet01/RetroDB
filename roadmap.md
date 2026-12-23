@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=839 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=845 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12669,7 +12669,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: peer-request-2026-12-23.
   Priority: 3.
 
-- 📋 [PASS-59-833] **Clean-up tools delete pictures and games that are still wanted (HIGH, M).**
+- ✅ [PASS-59-833] **Clean-up tools delete pictures and games that are still wanted (HIGH, M).**
   - Clean Orphaned Media does not read `box_faces` or `box_scans`, so
     after a duplicate merge it deletes pictures the kept game names
     (`services/media_cleanup.py`, `routes/maintenance.py`).
@@ -12682,6 +12682,10 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   - Removing a media entry that is a link deletes the link's target
     (`services/game_media_service.py`).
   - Test each on a temporary folder: the file or game must stay.
+  Done 2026-12-24 in 2fd12211 (orphan sweep), 4ecdc3d0 (missing ROMs),
+  329a9eec (bulk clear) and 4a3f809b (linked media). A folder left with
+  only hidden files or `systeminfo.txt` now keeps its games, because it
+  looks the same as a drive that is away.
   **Layman:** Three clean-up buttons can remove box pictures still in use, or games whose drive is only unplugged.
   Kind: fix.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
@@ -12762,6 +12766,80 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: security.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 2.
+
+- 📋 [PASS-59-840] **ROM Tools: duplicate and CHD deletes never take part of another game (HIGH, M).**
+  - Name mode compares name and type only: every `disc.gdi` in its own
+    folder is one group, and so is one name on two systems. Add the
+    system to the key, and the folder's name for a generic file name
+    (`routes/tools.py`).
+  - The scan walks into folder games such as `.PS3` and offers their
+    inner files. Skip those folders, as `scan_roms.py` does.
+  - CHD conversion deletes an `.iso` that a `.cue` still names as a
+    track. Skip such a source and refuse to delete it
+    (`scraper/rom_tools.py`).
+  - A playlist line naming a track (`Disc 1.bin`) points at nothing after
+    the conversion. Point it at the `.chd`; in a duplicate delete,
+    refuse when a playlist names a track.
+  - Found by reading the code; not run yet. Each gets a failing test.
+  **Layman:** The duplicate finder can offer files of different games for deletion, and a CHD conversion can delete a disc file another file still needs.
+  Kind: fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 1.
+
+- 📋 [PASS-59-841] **An unreadable ROM keeps its RetroAchievements link and progress (HIGH, S).**
+  - `match_ra_game_for_file` falls back to the title when the file
+    cannot be read. With no title match, `save_ra_link` clears the link
+    and deletes every user's RetroAchievements progress for that game.
+  - Return a "could not read" result, and keep the existing link. All
+    callers: refresh job, scrape and the single-game route.
+  - Found by reading the code; not run yet.
+  **Layman:** If a drive is unplugged during a RetroAchievements refresh, a game can lose its link and everyone's progress.
+  Kind: fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 1.
+
+- 📋 [PASS-59-842] **Editing a controller keeps it as a console's default (HIGH, S).**
+  - `routes/controllers.py` deletes all console links and adds them back
+    without `is_default`. In one transaction, delete only links no
+    longer listed and add only new ones.
+  - Found by reading the code; not run yet.
+  **Layman:** Changing any detail of a controller silently removes it as the default controller on its consoles.
+  Kind: fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 2.
+
+- 📋 [PASS-59-843] **ROM Tools settings survive an update in the standalone build (MEDIUM, S).**
+  - `_rom_tools_config_path` in `routes/tools.py` is built from the
+    code's own folder, which is `_internal` in a packaged build. Build it
+    from `config.BASE_DIR`, and move an old copy across once.
+  - Goes well with PASS-59-834, the same cause for videos.
+  **Layman:** In the packaged version, ROM Tools settings are lost at every update.
+  Kind: fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 2.
+
+- 📋 [PASS-59-844] **Archive scan and CLZ import: healthy files and pages are not refused (MEDIUM, S).**
+  - `_verify_archive` in `scraper/rom_tools.py` returns "corrupt" when
+    the test program is missing or times out. Report "not checked".
+  - `_clz_columns` in `routes/clz_import.py` takes any row holding the
+    word "Platform" as the header, a "Platformer" genre too. Ask for both
+    a platform and a title heading. No sample PDF was at hand.
+  **Layman:** A missing unzip program makes every zip look corrupted, and a CLZ page can be skipped without a word.
+  Kind: fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 3.
+
+- 📋 [PASS-59-845] **Work through the medium and low findings of the December code review.**
+  - The findings are in `.review-reports/2026-12-23/review-code.md`
+    (on this machine only), medium ones first. Check each against the code
+    before fixing.
+  - The review is not complete: games, scraping, launching, museum,
+    trophies, reports, CI, JavaScript, templates and CSS are still to be
+    read. The same folder lists them.
+  **Layman:** The review also listed smaller problems, which need checking and fixing in batches.
+  Kind: review-fix.
+  Source: review-code 2026-12-23, checked against the code 2026-12-24.
+  Priority: 3.
 
 ## Desktop milestone 1 — browse and play
 
