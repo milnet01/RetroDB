@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=832 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=839 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12668,6 +12668,100 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: marketing.
   Source: peer-request-2026-12-23.
   Priority: 3.
+
+- 📋 [PASS-59-833] **Clean-up tools delete pictures and games that are still wanted (HIGH, M).**
+  - Clean Orphaned Media does not read `box_faces` or `box_scans`, so
+    after a duplicate merge it deletes pictures the kept game names
+    (`services/media_cleanup.py`, `routes/maintenance.py`).
+  - Clean Missing ROMs counts a ROM link whose drive is offline, or a
+    mount folder holding only a stray file, as missing, and removes the
+    games (`services/game_cleanup.py`). Missing means: not found, and
+    no link there either.
+  - Bulk Clear Scraped Data deletes a file without asking whether another
+    row names it (`names_still_used`).
+  - Removing a media entry that is a link deletes the link's target
+    (`services/game_media_service.py`).
+  - Test each on a temporary folder: the file or game must stay.
+  **Layman:** Three clean-up buttons can remove box pictures still in use, or games whose drive is only unplugged.
+  Kind: fix.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 1.
+
+- 📋 [PASS-59-834] **Standalone build: videos survive an update (HIGH, M).**
+  - `STATIC_PATH` is inside `_internal` in a packaged build, and an
+    update replaces `_internal` whole. The rollback copy goes at the
+    update after that.
+  - Give videos a `VIDEO_PATH` beside `IMAGE_PATH`, used by every
+    reader, writer and the serving route. The updater also moves videos
+    out of the old `_internal`, because the old version cannot.
+  - Test: a packaged config puts videos outside the bundle, and the swap
+    keeps a video placed in the old tree.
+  **Layman:** In the packaged version, game videos are stored where an update replaces them, so they are lost.
+  Kind: fix.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 1.
+
+- 📋 [PASS-59-835] **Installer: a half-made .venv no longer blocks every later install (HIGH, S).**
+  - `choose_python` in `installer_core.py` accepts any existing
+    `.venv`, even one without pip.
+  - Remove `.venv` when making it fails, and treat one whose
+    `-m pip --version` fails as absent. `start.sh` picks the same one.
+  - Test: a `.venv` made without pip is not chosen.
+  **Layman:** If the first install fails part way, trying again fails too, and the hint shown does not help.
+  Kind: fix.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 2.
+
+- 📋 [PASS-59-836] **Scrape, WebP and CHD jobs delete the old file only when the new one is safe (MEDIUM, M).**
+  - Full Re-scrape removes the old art before the row is saved
+    (`scraper/scrape_esde.py`), and leaves its small copies behind.
+  - WebP migration adopts any `.webp` of the same name, so two different
+    screenshots become one (`services/jobs/webp_migrate.py`). The rule
+    in `docs/specs/image-pipeline.md` 12.1 changes with it.
+  - CHD conversion removes the sources without flushing the new file to
+    disk first (`scraper/rom_tools.py`). Loss there needs a power cut
+    and was not reproduced.
+  **Layman:** Some jobs delete the original picture or disc file a moment too early, so a failure could lose it.
+  Kind: fix.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 2.
+
+- 📋 [PASS-59-837] **Sign-in redirect, proxy addresses and outbound URL checks (MEDIUM, M).**
+  - After sign-in, accept only a path on this site (`routes/auth.py`,
+    `docs/specs/auth.md`).
+  - With `RETRODB_TRUST_PROXY=1`, waitress drops the proxy's headers
+    before the app reads them, so all visitors share one address
+    (`app.py`).
+  - `services/ssrf.py` must check the same host name the client connects
+    to: refuse odd characters, and convert names once (LOW).
+  **Layman:** Closes gaps in how the app checks web addresses and visitors behind a proxy.
+  Kind: security.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 2.
+
+- 📋 [PASS-59-838] **Fill Missing no longer skips a game after an empty AI Fill (MEDIUM, S).**
+  - `services/jobs/bulk_scrape.py` reads the newest history entry, and
+    an AI Fill counts as a scrape that found nothing. Use the newest entry
+    that is not an AI Fill.
+  - `test_nothing_new_days_reads_utc_and_local_times` uses an AI entry
+    and changes with it.
+  **Layman:** A game that AI Fill could not help is left out of Fill Missing for 30 days.
+  Kind: fix.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 3.
+
+- 📋 [PASS-59-839] **A locally built standalone uses the example config (MEDIUM, S).**
+  - `build_dist.py` bundles the working `config.py`. The release
+    workflow swaps in `config.example.py` first; the local build does
+    not. Make it do the same.
+  - Waiting-on: user (is any key filled in in your `config.py`, and was
+    a locally built standalone ever shared?, 2026-12-24). Recommended:
+    do not share the build in `dist/` until this is fixed. The fix
+    itself does not wait.
+  **Layman:** A package built on the developer machine would contain that machine's own settings file.
+  Kind: security.
+  Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
+  Priority: 2.
 
 ## Desktop milestone 1 — browse and play
 
