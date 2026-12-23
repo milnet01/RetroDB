@@ -602,3 +602,17 @@ def test_job_status_carries_the_current_download():
     job._next()
     st = job.get_status()
     assert (st['item_bytes'], st['item_size']) == (0, None)
+
+
+def test_a_leftover_old_shader_folder_does_not_block_the_next_install(pc):
+    """PASS-59-609: a folder left by an earlier swap is not in the way."""
+    import os
+    from services import player
+    pc.http.routes[pc.SHADERS_URL] = _Resp(200, _zip({'old.slangp': b'old'}))
+    pc.install_shaders()
+    left = player.profile_dir() / f'.shaders-old-{os.getpid()}'
+    left.mkdir()
+    (left / 'stale.slangp').write_bytes(b'stale')
+    pc.http.routes[pc.SHADERS_URL] = _Resp(200, _zip({'new.slangp': b'new'}))
+    pc.install_shaders()
+    assert (pc.shaders_dir() / 'new.slangp').read_bytes() == b'new'

@@ -2,10 +2,13 @@
 # RETRODB - LaunchResolver
 # =============================================================================
 # Turns a game_id into a fully-resolved LaunchContext (binary path + argv +
-# token). It spawns nothing, but it is not read-only: a RetroArch launch
+# token). It spawns no emulator, but it is not read-only: a RetroArch launch
 # writes data/retroarch-overrides*.cfg, and a VICE launch adds pad defaults to
-# the user's own core-options files. _mapping_resolves (the Play button's
-# check) runs `flatpak info`.
+# the user's own core-options files. A bundled-player launch writes the
+# profile's settings and the game's record, deletes every run/*.cfg (and may
+# write one for this launch), copies cheat files, may fill the profile's
+# system folder from the BIOS folder, and may add database mappings.
+# _mapping_resolves (the Play button's check) runs `flatpak info`.
 #
 # Resolution algorithm (PASS-59-64 §4.1):
 #   1. Load game; raise if missing.
@@ -56,6 +59,11 @@ import config
 from settings_manager import get_setting
 
 logger = logging.getLogger(__name__)
+
+# A RetroArch `key = value` line, quotes optional: retroarch.cfg, a core's
+# .info and a core-options file. The player's own files are held to the quoted
+# form (services/player.py).
+LOOSE_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$')
 
 # PASS-59-140 — settings RetroDB lays over the user's own retroarch.cfg on
 # every RetroArch launch, so one bad local value cannot break games.
@@ -123,7 +131,6 @@ _VICE_PAD_DEFAULTS = {
     'vice_mapper_rl': 'RETROK_LEFT', 'vice_mapper_rr': 'RETROK_RIGHT',
     'vice_mapper_start': 'RETROK_F1',
 }
-_OPT_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$')
 
 
 def _vice_option_files(binary_str: str, core_path: str, rom_path: Path) -> list:
@@ -161,7 +168,7 @@ def _merge_pad_defaults(target: Path) -> None:
     lines = target.read_text(encoding='utf-8').splitlines(True) if target.is_file() else []
     todo = dict(_VICE_PAD_DEFAULTS)
     for i, line in enumerate(lines):
-        km = _OPT_LINE.match(line)
+        km = LOOSE_CFG_LINE.match(line)
         if km and km.group(1) in todo:
             value = todo.pop(km.group(1))
             if km.group(2) == '---':
@@ -259,8 +266,9 @@ def core_file(retroarch_core: str, binary: Optional[str] = None) -> Path:
     """Where a RetroArch core file lives: the `retroarch_cores_dir` setting,
     else the folder the RetroArch's own retroarch.cfg names (`binary`, else
     the `retroarch_binary` setting), else RetroArch's default cores folder.
-    The launch, the Play button's check and the BIOS check all find a core
-    here."""
+    For a RetroArch row, the launch, the Play button's check and the BIOS
+    check find a core here. The bundled player's cores are in its own
+    profile: see player.core_file."""
     cores_dir = (get_setting('retroarch_cores_dir', '')
                  or _cfg_cores_dir(binary or get_setting('retroarch_binary', ''))
                  or _default_cores_dir())
@@ -285,9 +293,9 @@ def _fix_hint():
 
 def _resolve_binary(emu_row, sys_emu_row) -> str:
     """Apply the resolver's binary lookup chain: the row's own override,
-    then the `retroarch_binary` setting for RetroArch rows, then PATH
-    (PASS-59-64 INV-1). Also called from emulator_adapters and
-    standalone_settings, despite the underscore."""
+    then the `retroarch_binary` setting for RetroArch rows, then for the
+    player the program Get RetroArch installed, then PATH (PASS-59-64
+    INV-1)."""
     if emu_row.get('binary_path_override'):
         path = emu_row['binary_path_override']
         if not os.access(path, os.X_OK):
@@ -314,8 +322,7 @@ def _resolve_binary(emu_row, sys_emu_row) -> str:
 def _pick_mapping(system_id, emulator_override_id, system_name=''):
     """Return (emulator row or None, system_emulators row or None): the game's
     override emulator with its system's row for it, else the system's default
-    row, else its lowest-id row. Raises when the system has no row at all.
-    Also called from standalone_settings, despite the underscore."""
+    row, else its lowest-id row. Raises when the system has no row at all."""
     if emulator_override_id:
         emu = query("SELECT * FROM emulators WHERE id = ?",
                     (emulator_override_id,), one=True)
@@ -725,11 +732,11 @@ def resolve_launch_context(game_id: int) -> LaunchContext:
     problem = rom_launch_problem(rom_path_obj)
     if problem:
         raise LaunchResolutionError(problem)
-    overrides = _retroarch_overrides(core_path) if emu.get('is_retroarch') else []
+    leading_args = _retroarch_overrides(core_path) if emu.get('is_retroarch') else []
     if cheats.is_mame(emu):
         # Before the template, so a -plugin the user typed there wins.
-        overrides = cheats.mame_launch_args()
-    argv = list(binary_argv_prefix) + overrides + substituted
+        leading_args = cheats.mame_launch_args()
+    argv = list(binary_argv_prefix) + leading_args + substituted
     if core_path:
         _vice_pad_defaults(binary_str, core_path, rom_path_obj)
 

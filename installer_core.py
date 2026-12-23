@@ -3,7 +3,8 @@ RetroDB Installer Core
 Shared logic between `install.py` (CLI) and `install_gui.py` (Tkinter wizard):
 distro detection, RetroDB's own Python folder, pip install, module import
 probe, build-script runner, config-copy + directory manifests. Each frontend keeps its own UI loop
-(print() vs self._log()) and reuses these helpers.
+(print() vs self._log()) and reuses these helpers. Run as a script, it
+creates the folders in DIRECTORIES: the start scripts' folder step.
 
 Pass 38.3 — extracted to close the rule-of-three triggered by the Pass 38.5
 bundle-name drift (two installers checking different filenames in 'use
@@ -42,6 +43,9 @@ DIRECTORIES = (
     'static/images/avatars',
     'static/images/hardware',
 )
+
+# What build_js.py writes into static/js.
+JS_BUNDLES = ('core.bundle.js', 'games.bundle.js')
 
 CORE_MODULES = (
     ('flask', 'Flask'),
@@ -250,6 +254,33 @@ def run_build_script(base_dir, script_name, python=None):
     return result.returncode == 0, result.stdout or result.stderr
 
 
+def js_bundles_exist(base_dir):
+    """True when every JS bundle is already built, so an install whose JS
+    build failed can carry on with them."""
+    return all(os.path.exists(os.path.join(base_dir, 'static', 'js', name))
+               for name in JS_BUNDLES)
+
+
+def create_directories(base_dir):
+    """Create whichever of DIRECTORIES are missing under `base_dir` and return
+    how many were made. Every one is tried; an OSError then names those that
+    could not be made."""
+    created = 0
+    failures = []
+    for d in DIRECTORIES:
+        path = os.path.join(base_dir, d)
+        if os.path.isdir(path):
+            continue
+        try:
+            os.makedirs(path, exist_ok=True)
+            created += 1
+        except OSError as e:
+            failures.append(str(e))
+    if failures:
+        raise OSError('; '.join(failures))
+    return created
+
+
 def server_url(base_dir, python=None):
     """The address RetroDB will answer on: server_port.py's port (the
     environment, then the saved setting, then config), as the start scripts
@@ -284,3 +315,10 @@ def select_pip_args(base_dir):
     if os.path.exists(req_path):
         return ['-r', req_path], 'fallback'
     return None, 'missing'
+
+
+if __name__ == '__main__':
+    try:
+        create_directories(os.path.dirname(os.path.abspath(__file__)))
+    except OSError as e:
+        sys.exit(f'Could not create folders: {e}')

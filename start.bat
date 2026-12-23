@@ -64,13 +64,7 @@ if %errorlevel% neq 0 (
 )
 
 REM Create directories if needed
-if not exist database mkdir database
-if not exist logs mkdir logs
-if not exist data mkdir data
-if not exist "static\images\boxart" mkdir "static\images\boxart"
-if not exist "static\images\screenshots" mkdir "static\images\screenshots"
-if not exist "static\images\systems" mkdir "static\images\systems"
-if not exist "static\images\ratings" mkdir "static\images\ratings"
+%PYTHON% installer_core.py
 
 REM Build CSS
 echo Building CSS bundle...

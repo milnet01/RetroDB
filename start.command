@@ -57,8 +57,7 @@ if ! $PYTHON -c "import flask" 2>/dev/null; then
 fi
 
 # Create directories
-mkdir -p database logs data
-mkdir -p static/images/{boxart,screenshots,systems,ratings}
+$PYTHON installer_core.py
 
 # Build CSS
 $PYTHON build_css.py > /dev/null 2>&1

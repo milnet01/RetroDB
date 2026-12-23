@@ -93,7 +93,6 @@ def test_without_a_bios_folder_launches_use_the_users_system_folder(monkeypatch,
     monkeypatch.setattr(player, '_user_system_dir', lambda: str(tmp_path / 'user'))
     monkeypatch.setattr(player_bios, 'bios_folder', lambda: None)
     assert player._system_dir(str(tmp_path / 'core.so')) == str(tmp_path / 'user')
-    assert player.system_dir_in_use() == str(tmp_path / 'user')
 
 
 def test_with_a_bios_folder_launches_use_the_players_own(monkeypatch, tmp_path, folders):
@@ -105,7 +104,7 @@ def test_with_a_bios_folder_launches_use_the_players_own(monkeypatch, tmp_path, 
     monkeypatch.setattr(player, 'profile_dir', lambda: tmp_path / 'profile')
     monkeypatch.setattr(player_bios, 'bios_folder', lambda: bios)
     used = player._system_dir(str(tmp_path / 'core.so'))
-    assert used == str(tmp_path / 'profile' / 'system') == player.system_dir_in_use()
+    assert used == str(tmp_path / 'profile' / 'system')
     assert (tmp_path / 'profile' / 'system' / 'scph5501.bin').is_file()
 
 

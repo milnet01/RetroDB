@@ -32,7 +32,8 @@ def _node(script):
 @pytest.mark.skipif(not shutil.which('node'), reason='node not installed')
 def test_shared_badge_helpers_behave():
     src = '\n'.join(_func(MODALS, n) for n in (
-        'scoreBadgeClass', 'achievementPctClass', 'achievementBadgeHtml', 'trophyBadgesHtml'))
+        'scoreBadgeClass', 'achievementPctClass', 'progressBadgeHtml',
+        'achievementBadgeHtml', 'trophyBadgesHtml'))
     got = _node(src + """
 console.log(JSON.stringify({
   cls: [74.6, 74.4, 49.5, 49.4, 100].map(scoreBadgeClass),
@@ -52,7 +53,7 @@ def test_score_and_achievement_markup_written_once():
         assert not re.search(r">= 75 \?", src.replace(_func(MODALS, 'scoreBadgeClass'), ''))
     assert CTRL.count("'ach-complete'") == 0 and MODALS.count("'ach-complete'") == 1
     assert 'achievement-progress' not in CTRL
-    assert MODALS.count('achievement-progress') == 3  # unified, PSN, RPCS3 inside the helpers
+    assert MODALS.count('achievement-progress') == 1  # progressBadgeHtml draws all three
     assert 'window.scoreBadgeClass(' in CTRL and 'window.achievementBadgeHtml(' in CTRL
 
 
@@ -61,6 +62,47 @@ def test_rating_columns_defined_once():
     assert "esrb: 'esrb_rating'" not in CTRL
     assert 'window.RATING_COLUMNS = RATING_COLUMNS;' in MODALS
     assert '_RATING_COLUMNS' not in CTRL and '_MODAL_RATING_COLS' not in MODALS
+
+
+def test_age_rating_and_completion_markup_written_once():
+    assert '_getPreferredRating' not in CTRL and '_getAllRatings' not in CTRL
+    assert 'age-rating-badge' not in CTRL
+    assert 'window.ageRatingBadgesHtml(game)' in CTRL
+    assert 'csLabels' not in CTRL and 'window.completionCardBadge(' in CTRL
+    assert MODALS.count("t('In Progress')") == 1
+    assert "t('Completion Status')" not in MODALS + CTRL
+    assert 'gemEsrbRating' not in MODALS  # open() and save() loop RATING_COLUMNS
+
+
+@pytest.mark.skipif(not shutil.which('node'), reason='node not installed')
+def test_completion_badges_behave():
+    table = re.search(r'^const COMPLETION_STATES = \{.*?^\};', MODALS, re.S | re.M)
+    assert table
+    src = '\n'.join([table.group(0), _func(MODALS, 'completionCardBadge'),
+                     _func(MODALS, 'completionBadgeHtml')])
+    got = _node("const t = s => s, escapeHtml = s => s;\n" + src + """
+console.log(JSON.stringify({
+  card: completionCardBadge('100_percent'),
+  view: completionBadgeHtml('in_progress'),
+  none: [completionCardBadge('not_started'), completionBadgeHtml('')],
+  keys: Object.keys(COMPLETION_STATES),
+}));""")
+    assert got['card'] == {'className': 'game-badge completion hundred-percent',
+                           'title': 'Completion status', 'text': '\U0001F3C6 100%'}
+    assert got['view'] == '<span class="completion-badge status-in_progress">In Progress</span>'
+    assert got['none'] == [None, '']
+    from services.game_status import STATUSES
+    assert got['keys'] == [s for s in STATUSES if s != 'not_started']
+
+
+def test_edit_window_has_a_dropdown_for_every_rating_column():
+    """open() and save() build the dropdown ids from the rating system keys."""
+    from services.game_utils import RATING_SYSTEM_KEYS
+    html = (JS.parent.parent / 'templates/_modals/game_edit_modal.html').read_text(encoding='utf-8')
+    for key in RATING_SYSTEM_KEYS:
+        assert f'id="gem{key.capitalize()}Rating"' in html, key
+    table = re.search(r'^const RATING_COLUMNS = \{.*?^\};', MODALS, re.S | re.M).group(0)
+    assert sorted(re.findall(r'(\w+):', table)) == sorted(RATING_SYSTEM_KEYS)
 
 
 def test_letter_jump_reuses_reset_and_fetch():

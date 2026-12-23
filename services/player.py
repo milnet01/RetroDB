@@ -35,7 +35,9 @@ from services.launcher.base import LaunchResolutionError
 
 logger = logging.getLogger(__name__)
 
-_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"([^"\n]*)"\s*$')
+# The quoted form only: _read rejects a whole file on a line that does not
+# match. launch_resolver.LOOSE_CFG_LINE takes unquoted values too.
+_STRICT_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"([^"\n]*)"\s*$')
 _SKIP_LINE = re.compile(r'^\s*(#.*)?$')
 
 # §4.4's base block. Rewritten before every launch; every other line of the
@@ -122,13 +124,6 @@ def _user_system_dir() -> str:
     return str(Path('~/.config/retroarch/system').expanduser())
 
 
-def system_dir_in_use() -> str:
-    """The system folder launches use, without filling it: the player's own
-    when a BIOS folder is set (PASS-59-352), else the user's."""
-    from services import player_bios
-    return str(profile_dir() / 'system') if player_bios.bios_folder() else _user_system_dir()
-
-
 def _system_dir(core_path: str) -> str:
     """The system (BIOS) folder a launch uses: the player's own, filled from
     the BIOS folder in Settings > Paths when one is set (PASS-59-352), else
@@ -162,7 +157,7 @@ def _read(path: Path) -> Optional[dict]:
         return {}
     out = {}
     for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
-        m = _CFG_LINE.match(line)
+        m = _STRICT_CFG_LINE.match(line)
         if m:
             out[m.group(1)] = m.group(2)
         elif not _SKIP_LINE.match(line):
@@ -181,7 +176,7 @@ def _set_keys(path: Path, values: dict) -> None:
     lines = path.read_text(encoding='utf-8').splitlines(True) if path.is_file() else []
     todo = dict(values)
     for i, line in enumerate(lines):
-        m = _CFG_LINE.match(line) or re.match(r'^\s*([A-Za-z0-9_]+)\s*=', line)
+        m = _STRICT_CFG_LINE.match(line) or re.match(r'^\s*([A-Za-z0-9_]+)\s*=', line)
         if m and m.group(1) in values:
             lines[i] = f'{m.group(1)} = "{values[m.group(1)]}"\n' if m.group(1) in todo else ''
             todo.pop(m.group(1), None)
@@ -192,7 +187,9 @@ def _set_keys(path: Path, values: dict) -> None:
 
 
 # -----------------------------------------------------------------------------
-# The game's record (§4.5): what RetroDB wrote, and what the user set
+# The game's record (§4.5): what RetroDB wrote, and what the user set.
+# services/cheats.py keeps three keys here too: cheat_source, cheats_library
+# and fbneo_cheats. Deleting the record forgets which cheat copy to remove.
 # -----------------------------------------------------------------------------
 
 def _record(game_id: int) -> dict:
@@ -342,7 +339,8 @@ def launch_args(game: dict, sys_emu: Optional[dict], core_path: str,
               file=e.filename or profile, error=e.strerror or e)) from e
     if core:
         from services import cheats
-        cheats.place_for_launch(game['id'], core, rom_path, profile)
+        cheats.place_for_launch(game['id'], core, rom_path, profile,
+                                Path(keys['system_directory']))
     return (['--config', str(base), '--appendconfig', '|'.join(layers),
              *extras, '-L', core_path, str(rom_path)], port)
 

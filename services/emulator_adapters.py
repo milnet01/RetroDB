@@ -18,8 +18,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Optional
 
-from services.launch_resolver import (LaunchResolutionError, _FLATPAK_RE,
-                                      _resolve_binary, core_file)
+from services.launch_resolver import (LOOSE_CFG_LINE, LaunchResolutionError,
+                                      _FLATPAK_RE, _resolve_binary, core_file)
 
 # (binary, data dir or None, system_emulators row) -> status dict
 BiosRule = Callable[[Path, Optional[Path], Optional[dict]], dict]
@@ -194,14 +194,11 @@ def _rpcs3_bios(binary, data_dir, sys_emu):
     return _status([] if firmware.is_file() else [str(firmware)], [str(firmware)])
 
 
-_CFG_LINE = re.compile(r'^\s*([A-Za-z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$')
-
-
 def _cfg(path: Path) -> dict:
     """RetroArch's `key = "value"` format, shared by retroarch.cfg and .info."""
     out = {}
     for line in path.read_text(encoding='utf-8', errors='replace').splitlines():
-        m = _CFG_LINE.match(line)
+        m = LOOSE_CFG_LINE.match(line)
         if m:
             out[m.group(1)] = m.group(2)
     return out

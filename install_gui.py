@@ -412,7 +412,8 @@ class InstallerApp:
         except (subprocess.CalledProcessError, FileNotFoundError):
             self._set_step(step, 'failed')
             self._log('  pip is not available — cannot install dependencies', 'error')
-            self._log('  Run setup.sh to install system packages first', 'error')
+            hint = installer_core.pip_install_hint(installer_core.detect_distro())
+            self._log(f'  Install it with:  {hint}', 'error')
             self._finish(False)
             return
 
@@ -496,12 +497,7 @@ class InstallerApp:
         self._set_step(step, 'running')
         self._log('Creating directories...')
 
-        created = 0
-        for d in installer_core.DIRECTORIES:
-            path = os.path.join(base_dir, d)
-            if not os.path.exists(path):
-                os.makedirs(path, exist_ok=True)
-                created += 1
+        created = installer_core.create_directories(base_dir)
 
         self._log(f'  {len(installer_core.DIRECTORIES)} directories ready ({created} created)', 'success')
         self._set_step(step, 'done')
@@ -541,14 +537,10 @@ class InstallerApp:
             self._log('  build_js.py not found', 'warning')
             self._set_step(step, 'warning')
         elif js_ok:
-            self._log('  \u2713 core.bundle.js + games.bundle.js built', 'success')
+            self._log(f"  \u2713 {' + '.join(installer_core.JS_BUNDLES)} built", 'success')
             self._set_step(step, 'done')
         else:
-            # Pass 38.5 — Pass 13 split the single app.bundle.js into core +
-            # games. The "use existing bundle" fallback now checks both.
-            js_dir = os.path.join(base_dir, 'static', 'js')
-            if os.path.exists(os.path.join(js_dir, 'core.bundle.js')) and \
-               os.path.exists(os.path.join(js_dir, 'games.bundle.js')):
+            if installer_core.js_bundles_exist(base_dir):
                 self._log('  Build failed, using existing bundles', 'warning')
                 self._set_step(step, 'warning')
             else:
@@ -616,6 +608,10 @@ class InstallerApp:
                 self.root.quit()
                 return
             self._log(f'RetroDB stopped while starting. See {log_path}', 'error')
+            # Flush, not _poll_queue: the install's polling ended at 'done', so
+            # nothing else would show the line. True is deliberate although the
+            # launch failed: the install succeeded, and it puts the Launch
+            # button back.
             self._flush_queue()
             self._on_complete(True)
 

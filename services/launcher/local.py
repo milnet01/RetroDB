@@ -166,7 +166,7 @@ class LocalLauncher:
     @staticmethod
     def _ask_to_quit(entry: ProcessEntry) -> None:
         """The first stop request: a network QUIT to a player that has a
-        command port (macOS, Windows), else one SIGTERM."""
+        quit port (macOS, Windows), else one SIGTERM."""
         if entry.quit_port:
             send_quit(entry.quit_port)
             return

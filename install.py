@@ -185,13 +185,12 @@ def main():
     # ── Step 6: Directories ──────────────────────────────────────────────
     step += 1
     print(f"{_bold(f'[{step}/{total_steps}]')} Creating required directories...")
-    created = 0
-    for d in installer_core.DIRECTORIES:
-        path = os.path.join(base_dir, d)
-        if not os.path.exists(path):
-            os.makedirs(path, exist_ok=True)
-            created += 1
-    print(f"  {_green('OK')}: {len(installer_core.DIRECTORIES)} directories ready ({created} created)")
+    try:
+        created = installer_core.create_directories(base_dir)
+        print(f"  {_green('OK')}: {len(installer_core.DIRECTORIES)} directories ready ({created} created)")
+    except OSError as e:
+        print(f"  {_red('ERROR')}: Could not create folders: {e}")
+        errors.append('Some folders could not be created')
 
     # ── Step 7: Build CSS ────────────────────────────────────────────────
     step += 1
@@ -216,13 +215,9 @@ def main():
     if js_ok is None:
         print(f"  {_yellow('SKIP')}: build_js.py not found")
     elif js_ok:
-        print(f"  {_green('OK')}: core.bundle.js + games.bundle.js built")
+        print(f"  {_green('OK')}: {' + '.join(installer_core.JS_BUNDLES)} built")
     else:
-        # Pass 38.5 — Pass 13 split the single app.bundle.js into core +
-        # games. The "use existing bundle" fallback now checks both.
-        js_dir = os.path.join(base_dir, 'static', 'js')
-        if os.path.exists(os.path.join(js_dir, 'core.bundle.js')) and \
-           os.path.exists(os.path.join(js_dir, 'games.bundle.js')):
+        if installer_core.js_bundles_exist(base_dir):
             print(f"  {_yellow('WARN')}: JS build failed, using existing bundles")
         else:
             print(f"  {_red('ERROR')}: JS build failed and no existing bundles found")

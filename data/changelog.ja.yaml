@@ -1062,6 +1062,9 @@
   - type: fix
     label: ROM レポートページで、名前の不一致タブからの一括名前変更は、スキャン後に変更されたゲームに、確認していない名前を付けず、スキップするようになりました。結果を消去すると、一括名前変更ボタンは無効になります。ミュージアムでは、NEC と Hudson Soft のように共同で作られたゲーム機が、主なメーカーの色で表示されます
     en: On the ROM Reports page, a batch rename from the Name Mismatches tab now skips a game that changed since the scan, instead of giving it a name you did not see, and Clear switches the batch rename buttons off. In the museum, consoles made with a partner, such as NEC with Hudson Soft, share the main maker's colour
+  - type: fix
+    label: バッジ、ボタン、タグが、選んだテーマ固有の緑、オレンジ、赤、紫を使うようになりました。1 つのゲーム向けに選んだエミュレーター設定が提供されなくなった場合、そのゲームはデフォルトではなく、その機種向けに選んだ設定を使うようになりました。RetroDB が BIOS フォルダーを準備できない場合でも、アーケードゲームのチートが見つかるようになりました
+    en: Badges, buttons and tags now use the chosen theme's own green, orange, red and purple. When an emulator setting you chose for one game is no longer offered, the game now uses the setting you chose for its system instead of the default. Cheats for arcade games are now found when RetroDB cannot prepare the BIOS folder
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

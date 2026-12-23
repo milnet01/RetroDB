@@ -255,3 +255,10 @@ def test_a_title_made_from_an_underscored_file_name_is_still_replaced():
     row = _row(title='gnw smb', rom_path='/r/mame/gnw_smb.zip')
     changes = mame_names.changes_for(row, {'description': 'Game & Watch: Super Mario Bros.'}, None)
     assert changes['title'] == 'Game & Watch: Super Mario Bros.'
+
+
+@pytest.mark.parametrize('path,name', [
+    ('/roms/mame/pacman.zip', 'pacman'), ('../../pacman', 'pacman'), ('', ''), (None, ''),
+])
+def test_the_set_name_is_the_file_name_without_folder_or_extension(path, name):
+    assert mame_names.rom_set_name(path) == name

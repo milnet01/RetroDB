@@ -100,83 +100,6 @@ const AllGamesController = (function() {
     let currentFetchController = null;
 
     // =========================================================================
-    // RATING SYSTEM HELPERS
-    // =========================================================================
-
-    // Map system key → db_column: window.RATING_COLUMNS, defined once in game-modals.js
-
-    /**
-     * Get the preferred rating for a game, cross-mapping if needed.
-     * @param {Object} game - Game object from API
-     * @returns {Object|null} {system, value, image, crossmapped} or null
-     */
-    function _getPreferredRating(game) {
-        const pref = window.PREFERRED_RATING_SYSTEM || 'esrb';
-        const imgMap = window.RATING_IMAGE_MAP || {};
-        const keys = window.RATING_SYSTEM_KEYS || Object.keys(window.RATING_COLUMNS);
-
-        // Direct value in preferred system
-        const prefCol = window.RATING_COLUMNS[pref];
-        if (prefCol && game[prefCol]) {
-            return {
-                system: pref,
-                value: game[prefCol],
-                image: imgMap[`${pref}:${game[prefCol]}`] || '',
-                crossmapped: false
-            };
-        }
-
-        // Cross-map from any available rating
-        const r2t = window.RATING_TO_TIER || {};
-        const t2r = window.TIER_TO_RATING || {};
-        for (const sysKey of keys) {
-            if (sysKey === pref) continue;
-            const col = window.RATING_COLUMNS[sysKey];
-            const val = game[col];
-            if (val) {
-                const tier = r2t[`${sysKey}:${val}`];
-                if (tier !== undefined) {
-                    const mapped = t2r[`${pref}:${tier}`];
-                    if (mapped) {
-                        return {
-                            system: pref,
-                            value: mapped,
-                            image: imgMap[`${pref}:${mapped}`] || '',
-                            crossmapped: true
-                        };
-                    }
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Get all direct (non-cross-mapped) ratings for a game (admin view).
-     * @param {Object} game - Game object from API
-     * @returns {Array} Array of {system, value, image} objects
-     */
-    function _getAllRatings(game) {
-        const imgMap = window.RATING_IMAGE_MAP || {};
-        const keys = window.RATING_SYSTEM_KEYS || Object.keys(window.RATING_COLUMNS);
-        const names = window.RATING_SYSTEM_NAMES || {};
-        const ratings = [];
-        for (const sysKey of keys) {
-            const col = window.RATING_COLUMNS[sysKey];
-            const val = game[col];
-            if (val) {
-                ratings.push({
-                    system: sysKey,
-                    value: val,
-                    image: imgMap[`${sysKey}:${val}`] || '',
-                    name: names[sysKey] || sysKey.toUpperCase()
-                });
-            }
-        }
-        return ratings;
-    }
-
-    // =========================================================================
     // LETTER NAVIGATION HELPER
     // =========================================================================
 
@@ -753,35 +676,10 @@ const AllGamesController = (function() {
         // own row), then completion status, critic and user score, RPCS3
         // compatibility, achievements and trophies.
         let ratingBadges = '';
-        // Age rating badges — admin sees all, users see preferred only
-        if (window.IS_ADMIN) {
-            const allRatings = _getAllRatings(game);
-            for (const r of allRatings) {
-                const tooltip = `${r.name}: ${r.value}`;
-                if (r.image) {
-                    ratingBadges += `<span class="game-badge age-rating-badge" title="${esc(tooltip)}"><img src="/static/images/ratings/${r.image}" alt="${esc(r.value)}" class="age-rating-img"></span>`;
-                } else {
-                    ratingBadges += `<span class="game-badge age-rating-badge" title="${esc(tooltip)}">${esc(r.name.split(' (')[0])} ${esc(r.value)}</span>`;
-                }
-            }
-        } else {
-            const ageRating = _getPreferredRating(game);
-            if (ageRating) {
-                const sysName = (window.RATING_SYSTEM_NAMES || {})[ageRating.system] || ageRating.system.toUpperCase();
-                const tooltip = ageRating.crossmapped
-                    ? t('{system}: {value} (cross-mapped)', { system: sysName, value: ageRating.value })
-                    : `${sysName}: ${ageRating.value}`;
-                if (ageRating.image) {
-                    ratingBadges += `<span class="game-badge age-rating-badge${ageRating.crossmapped ? ' crossmapped' : ''}" title="${esc(tooltip)}"><img src="/static/images/ratings/${ageRating.image}" alt="${esc(ageRating.value)}" class="age-rating-img"></span>`;
-                } else {
-                    ratingBadges += `<span class="game-badge age-rating-badge${ageRating.crossmapped ? ' crossmapped' : ''}" title="${esc(tooltip)}">${esc(sysName.split(' (')[0])} ${esc(ageRating.value)}</span>`;
-                }
-            }
-        }
-        if (game.completion_status && game.completion_status !== 'not_started') {
-            const csClass = game.completion_status === '100_percent' ? 'hundred-percent' : game.completion_status.replace(/_/g, '-');
-            const csLabels = { in_progress: '&#127918; ' + esc(t('In Progress')), played: '&#128377;&#65039; ' + esc(t('Played')), completed: '&#9989; ' + esc(t('Completed')), '100_percent': '&#127942; 100%' };
-            ratingBadges += `<span class="game-badge completion ${csClass}" title="${esc(t('Completion status'))}">${csLabels[game.completion_status] || ''}</span>`;
+        ratingBadges += window.ageRatingBadgesHtml(game);
+        const completion = window.completionCardBadge(game.completion_status);
+        if (completion) {
+            ratingBadges += `<span class="${completion.className}" title="${esc(completion.title)}">${esc(completion.text)}</span>`;
         }
         if (game.critic_score) {
             const cs = Math.round(game.critic_score);

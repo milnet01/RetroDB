@@ -44,7 +44,9 @@ import requests
 from flask_babel import lazy_gettext as _
 
 import config
+from services import folder_swap
 from services.disc_serial import SERIAL_RE
+from services.mame_names import rom_set_name
 
 logger = logging.getLogger(__name__)
 
@@ -61,8 +63,8 @@ _CHUNK = 1024 * 1024
 
 # DuckStation's emulator id, main settings file, and the section holding
 # EnableCheats; PCSX2's the same (§4.5).
-_STANDALONE = {'duckstation-qt': ('duckstation', 'settings.ini', 'Cheats'),
-               'pcsx2-qt': ('pcsx2', 'inis/PCSX2.ini', 'EmuCore')}
+_STANDALONE = {'duckstation-qt': ('duckstation', 'Cheats'),
+               'pcsx2-qt': ('pcsx2', 'EmuCore')}
 
 # Wider than disc_serial.SERIAL_RE: the DuckStation pack also names discs
 # such as SLP-86051, and an import keeps those files.
@@ -209,22 +211,8 @@ def download_pack(pack) -> int:
                 with zf.open(info) as src, open(dest, 'wb') as out:
                     shutil.copyfileobj(src, out, _CHUNK)
                 count += 1
-        dest = packs / pack
-        old = None
-        if dest.exists():
-            # Its own name: two downloads of one pack shared `-old-<pid>`.
-            old = Path(tempfile.mkdtemp(prefix=f'.{pack}-old-', dir=packs)) / pack
-            os.replace(dest, old)
-        try:
-            os.replace(staging, dest)
-        except OSError:
-            if old:
-                os.replace(old, dest)   # the old pack back, not none
-                shutil.rmtree(old.parent, ignore_errors=True)
-            raise
+        folder_swap.swap_into_place(staging, packs / pack)
         staging = None
-        if old:
-            shutil.rmtree(old.parent, ignore_errors=True)
         sources = pack_sources()
         sources[pack] = {'url': PACKS[pack], 'files': count,
                          'downloaded_at': time.strftime('%Y-%m-%d %H:%M')}
@@ -570,16 +558,10 @@ def _cheat_list(xml, label) -> tuple:
     return names, switches
 
 
-def _set_name(rom_path) -> str:
-    """The arcade set a ROM path names: its file name, without folder or
-    extension, so it is never a path."""
-    return Path(str(rom_path or '')).stem
-
-
 def _mame_set(rom_path) -> tuple:
     """(names, switches) in the collection for the set at `rom_path`. A
     collection imported before PASS-59-314 holds no switches."""
-    stem = _set_name(rom_path)
+    stem = rom_set_name(rom_path)
     f = mame_dir() / _MAME_NAMES
     if not stem or not f.is_file():
         return [], []
@@ -604,7 +586,7 @@ def mame_names(rom_path) -> list:
 
 
 def _mame_on_file(rom_path) -> Path:
-    return mame_dir() / _MAME_ON / f'{_set_name(rom_path)}.txt'
+    return mame_dir() / _MAME_ON / f'{rom_set_name(rom_path)}.txt'
 
 
 def mame_view(rom_path) -> list:
@@ -675,7 +657,7 @@ def mame_launch_args() -> list:
 
 def _fbneo_file(rom_path) -> Optional[Path]:
     """The set's .ini in the store, own/ winning over the pack; None if neither."""
-    stem = _set_name(rom_path)
+    stem = rom_set_name(rom_path)
     if not stem:
         return None
     for layer in ('own', 'packs'):
@@ -711,18 +693,16 @@ def fbneo_view(rom_path) -> list:
     return [{'name': n, 'enabled': False, 'locked': True} for n in names]
 
 
-def _place_fbneo(game_id, rom_path: Path) -> None:
-    """Copy the set's .ini where FBNeo reads it, unless a file the user put
-    there already is. The record names the copy before it is made, so a
+def _place_fbneo(game_id, rom_path: Path, system: Path) -> None:
+    """Copy the set's .ini into `system`, the system folder this launch's
+    RetroArch reads, where FBNeo finds it, unless a file the user put there
+    already is. The record names the copy before it is made, so a
     session that never ended still has it removed by the next."""
     from services import player
     src = _fbneo_file(rom_path)
     if src is None:
         return
-    # The folder this launch's RetroArch reads: with a BIOS folder set it is
-    # the player's own, which links to the user's (PASS-59-352).
-    system = Path(player.system_dir_in_use())
-    dest = system / 'fbneo' / 'cheats' / f'{_set_name(rom_path)}.ini'
+    dest = system / 'fbneo' / 'cheats' / f'{rom_set_name(rom_path)}.ini'
     rec = player._record(game_id)
     if dest.exists() and rec.get('fbneo_cheats') != str(dest):
         return
@@ -919,15 +899,15 @@ def _save_pack_sources(sources):
                                 json.dumps(sources, indent=1, sort_keys=True))
 
 
-def place_for_launch(game_id, core, rom_path: Path, profile: Path) -> None:
+def place_for_launch(game_id, core, rom_path: Path, profile: Path, system: Path) -> None:
     """Copy the game's list to <profile>/cheats/<library name>/<ROM
     basename>.cht, where RetroArch loads it, or remove a stale copy there
-    (INV-1); FBNeo's own file goes in place too. Never raises: a cheat
-    problem never stops a launch (INV-11)."""
+    (INV-1); FBNeo's own file goes into `system`, the system folder the
+    launch chose. Never raises: a cheat problem never stops a launch (INV-11)."""
     from services import player, player_cores
     try:
         if core == 'fbneo':
-            _place_fbneo(game_id, rom_path)
+            _place_fbneo(game_id, rom_path, system)
         library = player_cores.library_name(core)
         if not library:
             logger.warning("cheats: core %s has no library name; launching without cheats", core)
@@ -992,7 +972,9 @@ def _standalone_state(ctx, kind) -> dict:
     """What the panel shows and a save writes, read from the emulator's
     files every time (INV-6)."""
     from services import standalone_settings as ss
-    name, main_ini, flag_section = kind
+    from services.emulator_adapters import adapter_for
+    name, flag_section = kind
+    main_ini = adapter_for(ctx['emulator']).data_marker
     emu_dir = _emulator_cheats_dir(ctx['data_dir'], main_ini)
     store = {n: p for n, p in _store_files(name).items()
              if _standalone_match(name, n, ctx['serial'], ctx.get('crc'))}
@@ -1030,7 +1012,7 @@ def _standalone_save(ctx, kind, enabled) -> None:
     # A name RetroDB does not list (DuckStation's built-in cheats) stays on.
     names = listed + [n for n in st['enabled'] if n not in st['names']]
     lines = ss.write_values(st['lines'], 'Cheats', 'Enable', names)
-    lines = ss.write_value(lines, {'section': kind[2], 'key': 'EnableCheats'},
+    lines = ss.write_value(lines, {'section': kind[1], 'key': 'EnableCheats'},
                            'true' if names else 'false')
     ss.write_lines(ctx['file'], lines)
 

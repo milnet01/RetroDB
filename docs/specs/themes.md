@@ -102,7 +102,7 @@ falls back to the cyberpunk baseline value, which will almost certainly clash
 visually. Treat the list as required:
 
 - Primary palette: `--primary-cyan`, `--primary-cyan-dark`,
-  `--primary-cyan-light`, `--primary-cyan-glow`
+  `--primary-cyan-light`
 - Secondary palette: `--secondary-magenta`, `--secondary-magenta-dark`,
   `--secondary-magenta-light`, `--secondary-magenta-glow`
 - Accents: `--accent-purple`, `--accent-blue`, `--accent-violet`
@@ -113,13 +113,16 @@ visually. Treat the list as required:
 - Border alias: `--border-color`
 - Status palette: `--status-success`, `--status-warning`, `--status-error`,
   `--status-info`, `--status-online`, `--status-offline`, `--status-connected`
-- Glow shadows: `--shadow-glow-cyan`, `--shadow-glow-magenta`
-- Neon set: `--neon-cyan`, `--neon-green`, `--neon-orange`, `--neon-red`,
+- Glow shadow: `--shadow-glow-magenta`
+- Neon set: `--neon-green`, `--neon-orange`, `--neon-red`,
   `--neon-purple`, `--neon-gray`
 - Trophy tiers: `--trophy-platinum`, `--trophy-gold`, `--trophy-silver`,
   `--trophy-bronze`
 - Toast backgrounds: `--toast-bg-from`, `--toast-bg-to`,
   `--toast-queued-bg-from`, `--toast-queued-bg-to`
+
+`variables.css` works out `--neon-cyan`, `--primary-cyan-glow` and
+`--shadow-glow-cyan` from `--primary-cyan`, so a theme must not set them.
 
 Plus two **mandatory pseudo-element blocks** per theme (these are the body
 backdrop and scanlines — they don't fall back, they vanish if absent):

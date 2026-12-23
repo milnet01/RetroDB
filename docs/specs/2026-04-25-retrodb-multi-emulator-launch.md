@@ -271,7 +271,7 @@ Unknown `{tokens}` raise `LaunchResolutionError("Unknown template variable: {x}"
 services/launcher/
   __init__.py           # get_launcher() factory; reads settings.launcher_backend
   base.py               # Launcher Protocol; LaunchContext, LaunchHandle, LaunchStatus dataclasses;
-                        # LaunchResolutionError, LauncherError, BinaryNotFoundError
+                        # LaunchResolutionError, LauncherError
   local.py              # LocalLauncher: subprocess.Popen + in-process registry
   registry.py           # ProcessRegistry: thread-safe {token: (Popen, started_at, game_id, emulator_id)}
                         # GC pass on every status() call; entries linger 1h after exit so the UI can

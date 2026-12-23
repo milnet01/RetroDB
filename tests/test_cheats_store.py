@@ -5,6 +5,7 @@ No network: each download serves a zip built in tmp_path through a stub of
 requests.get.
 """
 import hashlib
+import os
 import zipfile
 
 import pytest
@@ -162,3 +163,24 @@ def test_a_download_redirected_to_another_host_fails(store, tmp_path, monkeypatc
     with pytest.raises(cheats.CheatError):
         cheats.download_pack('duckstation')
     assert not (store / 'packs' / 'duckstation').exists()
+
+
+def test_a_failed_pack_swap_keeps_the_old_pack(store, tmp_path, monkeypatch):
+    """PASS-59-609: when the new pack cannot be moved into place, the old
+    one is put back."""
+    _serve(monkeypatch, tmp_path, {'Sony - PlayStation/Old (USA).cht': RA_CHT})
+    cheats.download_pack('retroarch')
+    before = _tree_hash(store / 'packs')
+    _serve(monkeypatch, tmp_path, {'Sony - PlayStation/New (USA).cht': RA_CHT})
+    real_replace = os.replace
+
+    def replace(src, dst):
+        if os.path.basename(str(src)).startswith('.retroarch-') and '-old-' not in str(src) \
+                and os.path.basename(str(dst)) == 'retroarch':
+            raise OSError('disk full')
+        return real_replace(src, dst)
+
+    monkeypatch.setattr(os, 'replace', replace)
+    with pytest.raises(cheats.CheatError, match='disk full'):
+        cheats.download_pack('retroarch')
+    assert _tree_hash(store / 'packs') == before

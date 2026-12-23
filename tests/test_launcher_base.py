@@ -4,7 +4,6 @@ from pathlib import Path
 import pytest
 
 from services.launcher.base import (
-    BinaryNotFoundError,
     LaunchContext,
     LaunchHandle,
     LaunchResolutionError,
@@ -82,9 +81,6 @@ class TestExceptions:
 
     def test_resolution_error_inherits_launcher_error(self):
         assert issubclass(LaunchResolutionError, LauncherError)
-
-    def test_binary_not_found_inherits_launcher_error(self):
-        assert issubclass(BinaryNotFoundError, LauncherError)
 
 
 class TestLauncherProtocol:

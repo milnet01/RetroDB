@@ -25,12 +25,13 @@ from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from services import ra_sign_in
 from services import standalone_settings as ss
 from services.database import get_db_with_context, query
+from services.emulator_adapters import ADAPTERS
 
 logger = logging.getLogger(__name__)
 
 # Main settings file and section, from each emulator's source.
-_FILES = {'duckstation-qt': ('settings.ini', 'Cheevos'),
-          'pcsx2-qt': ('inis/PCSX2.ini', 'Achievements')}
+_FILES = {name: (ADAPTERS[name].data_marker, section) for name, section in
+          (('duckstation-qt', 'Cheevos'), ('pcsx2-qt', 'Achievements'))}
 _SECRETS = 'secrets.ini'                     # PCSX2's, beside its PCSX2.ini
 _REMOVE = ('Username', 'Token', 'LoginTimestamp', 'AvatarURL')
 
@@ -191,7 +192,9 @@ def sign_out(username) -> None:
                  "WHERE setting = 'ra_username' AND written = ?", (username,))
     for row in rows:
         path = Path(row['file_path'])
-        section = 'Cheevos' if path.name == 'settings.ini' else 'Achievements'
+        section = next((s for main, s in _FILES.values() if path.name == Path(main).name), None)
+        if section is None:
+            continue
         try:
             written = ss._written(path)
             if ss.read_value(ss._read_lines(path), _field(section, 'Username')) == username:

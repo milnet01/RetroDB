@@ -425,17 +425,9 @@ class TestPass59_17RocmOverrideGated:
     architecture makes the ESRGAN upscaler hang or crash rather than fail
     cleanly."""
 
-    def test_not_exported_unconditionally(self):
-        for line in _read('start.sh').splitlines():
-            # An unindented export is a top-level one; the gated form sits
-            # inside an `if`, so it is indented.
-            if line.startswith('export HSA_OVERRIDE_GFX_VERSION'):
-                pytest.fail('HSA_OVERRIDE_GFX_VERSION is exported at top level')
-
-    def test_gated_on_the_card_and_the_environment(self):
-        src = _code(_read('start.sh'))
-        assert 'HSA_OVERRIDE_GFX_VERSION:-' in src, 'an explicit value must win'
-        assert 'gfx1032' in src, 'the override must be gated on the card'
+    def test_the_launcher_leaves_the_override_to_the_app(self):
+        # services/gpu_env.py, called from app.py, decides from the cards.
+        assert 'HSA_OVERRIDE_GFX_VERSION' not in _code(_read('start.sh'))
 
 
 # -----------------------------------------------------------------------------

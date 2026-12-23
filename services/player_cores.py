@@ -38,7 +38,7 @@ import requests
 from flask_babel import gettext as _
 
 import platform_utils
-from services import player
+from services import folder_swap, player
 from services.database import get_db_with_context, query
 from services.launcher.base import LaunchResolutionError
 
@@ -555,19 +555,8 @@ def install_shaders() -> Path:
                 with zf.open(info) as src, open(target, 'wb') as out:
                     shutil.copyfileobj(src, out, _CHUNK)
         dest = shaders_dir()
-        old = None
-        if dest.exists():
-            old = profile / f'.shaders-old-{os.getpid()}'
-            os.replace(dest, old)
-        try:
-            os.replace(staging, dest)
-        except OSError:
-            if old:
-                os.replace(old, dest)   # the old pack back, not none
-            raise
+        folder_swap.swap_into_place(staging, dest)
         staging = None
-        if old:
-            shutil.rmtree(old, ignore_errors=True)
         return dest
     except (OSError, zipfile.BadZipFile, requests.RequestException) as e:
         raise CoreInstallError(str(e)) from e
