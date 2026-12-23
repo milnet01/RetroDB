@@ -1507,7 +1507,7 @@ def api_duplicate_finder_delete():
                     'Not deleted, because the copy you are keeping is on another system: %(path)s',
                     path=fp))
                 continue
-                # PASS-59-845 — the scan compared content as it was then. A file cut
+            # PASS-59-845 — the scan compared content as it was then. A file cut
             # short or replaced since is no longer known to be a copy.
             copies = [f for f in copies if _file_stamp(f) == stamps.get(f, _file_stamp(f))]
             if not copies or (os.path.exists(fp)
