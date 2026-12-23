@@ -183,6 +183,11 @@ _RETIRED_SETTINGS = frozenset({'server_host', 'debug_mode',
                                'enable_scanlines'})
 
 
+class _UnreadSettings(dict):
+    """Defaults handed out because settings.json could not be read. The mark
+    travels with the dict, so another reader's good load cannot clear it."""
+
+
 def ensure_settings_dir():
     """Ensure the data directory exists"""
     os.makedirs(os.path.dirname(SETTINGS_FILE), exist_ok=True)
@@ -252,6 +257,7 @@ def load_settings():
                 _settings_read_failed = False
             except Exception as e:
                 logger.warning(f"Could not load settings.json: {e}")
+                settings = _UnreadSettings(settings)
                 _settings_cache = copy.deepcopy(settings)
                 _settings_cache_mtime = None
                 _settings_read_failed = True
@@ -278,7 +284,7 @@ def _settings_file_parses():
         return False
 
 
-def _guard_unreadable_file():
+def _guard_unreadable_file(settings):
     """Pass 59.42 — decide whether a save may proceed after a failed read.
 
     The caller's dict was built from DEFAULTS, so writing it would destroy the
@@ -288,7 +294,8 @@ def _guard_unreadable_file():
     let the next load read the real file.
     """
     global _settings_read_failed
-    if not _settings_read_failed or not os.path.exists(SETTINGS_FILE):
+    defaults_in_hand = _settings_read_failed or isinstance(settings, _UnreadSettings)
+    if not defaults_in_hand or not os.path.exists(SETTINGS_FILE):
         return True
     if _settings_file_parses():
         logger.error("Refusing to save settings: the last read of settings.json "
@@ -308,7 +315,7 @@ def save_settings(settings):
     ensure_settings_dir()
 
     try:
-        if not _guard_unreadable_file():
+        if not _guard_unreadable_file(settings):
             return False
         atomic_write_json(SETTINGS_FILE, settings)
         logger.info("Saved user settings to settings.json")
