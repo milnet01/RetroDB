@@ -16,6 +16,7 @@
 # Contract: docs/specs/PASS-59-169-self-updater.md §5.
 # =============================================================================
 
+import errno
 import json
 import os
 import shutil
@@ -594,18 +595,49 @@ def restore_database(plan, log):
     backup, db = plan.get('db_backup'), plan.get('db_path')
     if not backup or not db or not os.path.exists(backup):
         return
-    for suffix in ('-wal', '-shm'):
-        try:
-            os.remove(db + suffix)
-        except OSError:
-            pass
     # Copied beside the database, then renamed over it, so a crash mid-copy
     # never leaves a half-written roms.db.
     tmp = db + '.restore-partial'
-    shutil.copy2(backup, tmp)
-    os.replace(tmp, db)
+    aside = []
+    try:
+        shutil.copy2(backup, tmp)
+        _fsync_file(tmp)
+        # The -wal holds the live database's latest writes, and would be
+        # replayed into the restored one: aside only while the rename can
+        # still fail, then gone.
+        for suffix in ('-wal', '-shm'):
+            try:
+                os.replace(db + suffix, db + suffix + '.aside')
+                aside.append(suffix)
+            except FileNotFoundError:
+                pass
+        os.replace(tmp, db)
+    except BaseException:
+        for suffix in aside:
+            os.replace(db + suffix + '.aside', db + suffix)
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        raise
+    for suffix in aside:
+        try:
+            os.remove(db + suffix + '.aside')
+        except OSError as e:
+            log(f'could not delete {db}{suffix}.aside: {e}')
     _fsync_dir(os.path.dirname(db) or '.')
     log(f'database restored from {os.path.basename(backup)}')
+
+
+def _fsync_file(path):
+    """Write a file through to the disk; raises when the disk fails, and
+    lets through a drive that has no fsync."""
+    fd = os.open(path, os.O_RDWR)
+    try:
+        os.fsync(fd)
+    except OSError as e:
+        if e.errno not in (errno.EINVAL, errno.ENOTSUP, errno.EOPNOTSUPP):
+            raise
+    finally:
+        os.close(fd)
 
 
 def _fsync_dir(folder):

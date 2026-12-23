@@ -193,8 +193,9 @@ database.
 7. **Failure** (swap error, dependency install error, no healthy start):
    stop the new process, put every recorded file back, remove files the
    update added, reinstall the old `requirements.lock` if step 3 ran,
-   restore the database from `db_backup` (removing `-wal` / `-shm`, copying
-   beside it and renaming over it) if the
+   restore the database from `db_backup` (copying beside
+   it, then moving `-wal` / `-shm` away and renaming over it; a failure at
+   any step leaves the live database and its `-wal` as they were) if the
    new version was started, start the old version the same way, and write
    `{"result": "rolled_back", "reason": ...}`.
 
