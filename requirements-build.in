@@ -1,7 +1,7 @@
 # Build tools for the Standalone bundle (build_dist.py --standalone --cpu-only).
 # Never shipped as a dependency of the app; PyInstaller only packs it.
 # Compile into the hash-pinned requirements-build.lock with:
-#   uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal -o requirements-build.lock
+#   uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements-build.lock
 # `-c requirements.lock` holds every package both locks name at the app lock's
 # version, so the build installs both locks in one hash-checked pip command.
 # Exact pin so Dependabot's pip group bumps it (docs/DEPENDENCY_POLICY.md).

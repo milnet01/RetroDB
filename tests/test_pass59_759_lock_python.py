@@ -13,7 +13,8 @@ FLAG = '--python-version %d.%d' % MIN_PYTHON
 
 
 @pytest.mark.parametrize('name', ['CLAUDE.md', 'docs/DEPENDENCY_POLICY.md',
-                                  'scripts/ci_local.sh'])
+                                  'scripts/ci_local.sh', 'requirements-build.in',
+                                  '.github/workflows/dependabot-lockfile.yml'])
 def test_every_lock_compile_command_names_the_python(name):
     text = (ROOT / name).read_text(encoding='utf-8').replace('\\\n', ' ')
     commands = [ln for ln in text.splitlines() if 'uv pip compile requirements' in ln]

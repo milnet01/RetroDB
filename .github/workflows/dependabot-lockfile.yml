@@ -75,9 +75,9 @@ jobs:
           # --require-hashes` in the installers. The drift check that compares
           # them is job_lockfile_drift in scripts/ci_local.sh.
           uv pip compile requirements.txt --strip-extras --generate-hashes --universal \
-            --quiet -o requirements.lock
+            --python-version 3.12 --quiet -o requirements.lock
           uv pip compile requirements-build.in -c requirements.lock --strip-extras \
-            --generate-hashes --universal --quiet -o requirements-build.lock
+            --generate-hashes --universal --python-version 3.12 --quiet -o requirements-build.lock
 
       - name: Hand the locks to push-lockfile
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
