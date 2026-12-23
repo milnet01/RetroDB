@@ -2,6 +2,7 @@
 page, and never with another account's saved ID."""
 import json
 import sqlite3
+from types import SimpleNamespace
 
 import pytest
 
@@ -90,3 +91,65 @@ def test_one_games_sync_says_when_only_the_id_is_missing(fetch, saved_key, messa
     fetch(MEMBER, saved_key, '', {})
     from services.jobs.platform_sync import steam_account_problem
     assert steam_account_problem(MEMBER['id'], 'Steam credentials not configured') == message
+
+
+# PASS-59-816 -- what a sync says when only the ID is missing
+EDITOR = {'id': 9805, 'username': 'steam-803-editor', 'role': 'editor'}
+
+
+@pytest.fixture
+def steam_game():
+    conn = sqlite3.connect(config.DB_PATH)
+    sid = conn.execute("INSERT INTO systems (name, folder) VALUES ('Steam 803', 'steam803')"
+                       ).lastrowid
+    gid = conn.execute("INSERT INTO games (system_id, title, rom_path, steam_app_id) "
+                       "VALUES (?, 'Steam 803', '/roms/steam-803', '5970803')", (sid,)).lastrowid
+    conn.commit()
+    yield gid
+    conn.execute("DELETE FROM games WHERE id = ?", (gid,))
+    conn.execute("DELETE FROM systems WHERE id = ?", (sid,))
+    conn.execute("DELETE FROM users WHERE id = ?", (EDITOR['id'],))
+    conn.execute("DELETE FROM user_settings WHERE user_id = ?", (EDITOR['id'],))
+    conn.commit()
+    conn.close()
+
+
+ACCOUNTS = [
+    # caller, their key, install-wide key, where the message sends them
+    (EDITOR, 'OWNKEY', '', 'Settings → My Profile'),
+    (ADMIN, '', 'SHAREDKEY', 'Settings → Scraping'),
+]
+
+
+def _account(fetch, tmp_path, user, own_key, shared_key):
+    (tmp_path / 'scraper_settings.json').write_text(json.dumps(
+        {'api_keys': {'steam_api_key': shared_key, 'steam_id': ''}}))
+    fetch(user, own_key, '', {})
+
+
+@pytest.mark.parametrize('user, own_key, shared_key, place', ACCOUNTS)
+def test_one_games_sync_names_where_the_id_is_saved(
+        fetch, admin_test_client, steam_game, tmp_path, user, own_key, shared_key, place):
+    _account(fetch, tmp_path, user, own_key, shared_key)
+    client, csrf = admin_test_client(user=user)
+    reply = client.post(f'/api/steam-achievements/sync/{steam_game}',
+                        headers={'X-CSRF-Token': csrf})
+    assert reply.status_code == 400
+    assert reply.get_json()['error'] == f'Steam ID not saved. Add it under {place}.'
+
+
+@pytest.mark.parametrize('user, own_key, shared_key, place', ACCOUNTS)
+def test_the_bulk_sync_names_where_the_id_is_saved(
+        fetch, monkeypatch, steam_game, tmp_path, user, own_key, shared_key, place):
+    from services.jobs import platform_sync
+    _account(fetch, tmp_path, user, own_key, shared_key)
+    monkeypatch.setattr(platform_sync, '_fill_from_steam_store', lambda game: None)
+    monkeypatch.setattr(platform_sync, 'shutdown_requested',
+                        SimpleNamespace(wait=lambda s: None))
+    for name in ('persist_job_start', 'persist_job_progress', 'persist_job_complete'):
+        monkeypatch.setattr(platform_sync, name, lambda *a, **k: None)
+    job = platform_sync.SteamSyncJob()
+    job._user_id, job.running = user['id'], True
+    job._run_sync()
+    assert job.get_status()['note'] == (
+        f'Steam ID not saved (add it under {place}): only store details were filled.')

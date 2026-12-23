@@ -175,6 +175,66 @@ def shown_screenshots(value):
     return [s for s in shots if os.path.exists(os.path.join(ss_dir, s))]
 
 
+def _swept_dirs():
+    """(folder, media type, base for rel_path) of every media folder.
+
+    Pass 48.4 — each entry carries the base its rel_path is computed against,
+    instead of inferring it from a ``'static' in dir_path`` substring test.
+    Image dirs resolve against the parent of IMAGE_PATH so rel_path is
+    ``images/<sub>/<file>`` (the form DB references use); the video dir resolves
+    against STATIC_PATH so rel_path is ``videos/<file>``. In standalone
+    (PyInstaller) builds STATIC_PATH and IMAGE_PATH diverge, so the old
+    substring inference produced a wrong, ``../``-laden relpath.
+    """
+    image_base = os.path.dirname(config.IMAGE_PATH)
+    media_dirs = [(root_dir, field, _container_base(prefix))
+                  for field, root_dir, prefix, _is_list in _media_layout()]
+    # Folders no column above names, swept by the same rules.
+    media_dirs += [
+        # PASS-59-142 — Slipcase box faces, named <game_id>_<face>_<token>.
+        # The prefix rule below sweeps a deleted game's; an import deletes
+        # the files it replaces, so none is referenced only by the column.
+        (os.path.join(config.IMAGE_PATH, 'box_faces'),   'box_faces',   image_base),
+        # PASS-59-183 — MobyGames box scans, <game_id>_<kind>_<n>_<token>.
+        # A replaced record's files are deleted when it is replaced.
+        (os.path.join(config.IMAGE_PATH, 'box_scans'),   'box_scans',   image_base),
+        # PASS-59-399 — the strip's small copies, under their scan's name.
+        (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
+    ]
+    return media_dirs
+
+
+def _media_links():
+    """(name, real path of its target) of every symlink in a media folder."""
+    links = []
+    for dir_path, _media_type, _rel_base in _swept_dirs():
+        if not os.path.isdir(dir_path):
+            continue
+        with os.scandir(dir_path) as entries:
+            links += [(entry.name, os.path.realpath(entry.path))
+                      for entry in entries if entry.is_symlink()]
+    return links
+
+
+def _files_links_use():
+    """Real paths that a link in use points at (PASS-59-819), for a delete.
+    None when that cannot be checked, and then nothing may be removed."""
+    from services.database import query
+    try:
+        links = _media_links()
+        if not links:
+            return set()
+        named = names_still_used([name for name, _target in links])
+        live = {prefix + str(row['id'])
+                for prefix, table in (('', 'games'), ('w', 'wishlist'))
+                for row in query(f"SELECT id FROM {table}")}
+    except Exception as e:
+        logger.warning(f"Media links could not be checked, keeping files: {e}")
+        return None
+    return {target for name, target in links
+            if name in named or name.split('_')[0] in live}
+
+
 def delete_game_images(games):
     """Delete image/media files for a list of game rows.
 
@@ -189,6 +249,17 @@ def delete_game_images(games):
     from services.image_utils import _RESPONSIVE_VARIANTS, _variant_path
 
     deleted = 0
+    linked = []  # holds _files_links_use(), asked once, when first needed
+
+    def remove(path, label):
+        """Remove the file unless a link in use points at it."""
+        if not path or not os.path.exists(path):
+            return False
+        if not linked:
+            linked.append(_files_links_use())
+        if linked[0] is None or os.path.realpath(path) in linked[0]:
+            return False
+        return _try_remove(path, label)
 
     for game in games:
         keys = game.keys() if hasattr(game, 'keys') else game
@@ -205,15 +276,15 @@ def delete_game_images(games):
                     if not entry:
                         continue
                     resolved = _resolve_media_path(entry, root_dir, container_prefix)
-                    if _try_remove(resolved, field):
+                    if remove(resolved, field):
                         deleted += 1
             else:
                 resolved = _resolve_media_path(value, root_dir, container_prefix)
-                if _try_remove(resolved, field):
+                if remove(resolved, field):
                     deleted += 1
                 if resolved and field in _RESPONSIVE_VARIANTS:
                     for suffix, _w in _RESPONSIVE_VARIANTS[field]:
-                        if _try_remove(_variant_path(resolved, suffix), field):
+                        if remove(_variant_path(resolved, suffix), field):
                             deleted += 1
 
     return deleted
@@ -344,29 +415,6 @@ def find_orphaned_media(games, wishlist=(), scan_started_at=None):
     # file instead of a walk over every reference (orphans x references).
     referenced_basenames = {os.path.basename(ref) for ref in referenced_files}
 
-    # Pass 48.4 — each entry carries the base its rel_path is computed
-    # against, instead of inferring it from a ``'static' in dir_path``
-    # substring test. Image dirs resolve against the parent of IMAGE_PATH so
-    # rel_path is ``images/<sub>/<file>`` (the form DB references use); the
-    # video dir resolves against STATIC_PATH so rel_path is ``videos/<file>``.
-    # In standalone (PyInstaller) builds STATIC_PATH and IMAGE_PATH diverge,
-    # so the old substring inference produced a wrong, ``../``-laden relpath.
-    image_base = os.path.dirname(config.IMAGE_PATH)
-    media_dirs = [(root_dir, field, _container_base(prefix))
-                  for field, root_dir, prefix, _is_list in _media_layout()]
-    # Folders no column above names, swept by the same rules.
-    media_dirs += [
-        # PASS-59-142 — Slipcase box faces, named <game_id>_<face>_<token>.
-        # The prefix rule below sweeps a deleted game's; an import deletes
-        # the files it replaces, so none is referenced only by the column.
-        (os.path.join(config.IMAGE_PATH, 'box_faces'),   'box_faces',   image_base),
-        # PASS-59-183 — MobyGames box scans, <game_id>_<kind>_<n>_<token>.
-        # A replaced record's files are deleted when it is replaced.
-        (os.path.join(config.IMAGE_PATH, 'box_scans'),   'box_scans',   image_base),
-        # PASS-59-399 — the strip's small copies, under their scan's name.
-        (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
-    ]
-
     def in_use(filename):
         """Does a row name this file, or does its id prefix name a live row?"""
         try:
@@ -389,13 +437,8 @@ def find_orphaned_media(games, wishlist=(), scan_started_at=None):
 
     # PASS-59-819 — a file that a link in use points at is in use, whichever
     # media folder holds it. Removing it would break the link.
-    link_targets = set()
-    for dir_path, _media_type, _rel_base in media_dirs:
-        if not os.path.isdir(dir_path):
-            continue
-        with os.scandir(dir_path) as entries:
-            link_targets.update(os.path.realpath(entry.path) for entry in entries
-                                if entry.is_symlink() and in_use(entry.name))
+    media_dirs = _swept_dirs()
+    link_targets = {target for name, target in _media_links() if in_use(name)}
 
     orphaned = []
     total_size = 0

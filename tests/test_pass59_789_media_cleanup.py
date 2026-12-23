@@ -189,3 +189,40 @@ def test_sweep_takes_the_target_of_a_link_nothing_names(media):
     (boxart / 'linked.png').symlink_to(_put(boxart / 'original.png'))
     orphans, _ = media_cleanup.find_orphaned_media([])
     assert [o['filename'] for o in orphans] == ['original.png']
+
+
+@pytest.mark.parametrize('delete', ['delete_game_images', 'delete_unshared_media'])
+def test_deleting_a_game_keeps_a_file_another_games_link_points_at(media, monkeypatch, delete):
+    boxart = media / 'images' / 'boxart'
+    target = _put(boxart / 'original.png')
+    (boxart / 'linked.png').symlink_to(target)
+    monkeypatch.setattr('services.database.query',
+                        lambda sql, *a, **k: [_game(id=2, boxart='linked.png')]
+                        if 'FROM games' in sql else [])
+    row = _game(boxart='original.png')
+    if delete == 'delete_game_images':
+        assert media_cleanup.delete_game_images([row]) == 0
+    else:
+        assert media_cleanup.delete_unshared_media(row, box_faces=False) == 0
+    assert target.exists()
+
+
+def test_deleting_keeps_the_file_when_the_links_cannot_be_checked(media, monkeypatch):
+    boxart = media / 'images' / 'boxart'
+    target = _put(boxart / 'original.png')
+    (boxart / 'linked.png').symlink_to(target)
+
+    def broken(*a, **k):
+        raise RuntimeError('no database')
+
+    monkeypatch.setattr('services.database.query', broken)
+    assert media_cleanup.delete_game_images([_game(boxart='original.png')]) == 0
+    assert target.exists()
+
+
+def test_a_link_nothing_names_does_not_keep_a_file(media, monkeypatch):
+    boxart = media / 'images' / 'boxart'
+    target = _put(boxart / 'original.png')
+    (boxart / 'linked.png').symlink_to(target)
+    monkeypatch.setattr('services.database.query', lambda *a, **k: [])
+    assert media_cleanup.delete_game_images([_game(boxart='original.png')]) == 1

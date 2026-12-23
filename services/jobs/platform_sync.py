@@ -114,13 +114,37 @@ def steam_id_for_typed_key(user_id):
     return ''
 
 
-def steam_account_problem(user_id, otherwise, id_missing=None):
-    """What to tell a caller whose sync has no Steam account: `id_missing`
-    when a key is there and only the saved ID is not, else `otherwise`. An ID
-    typed on the import page is not saved, so the sync cannot use it."""
+# Where to save a missing ID: beside the caller's own key, or beside the
+# install-wide one.
+_ID_NOT_SAVED = (
+    N_("Steam ID not saved. Add it under Settings → My Profile."),
+    N_("Steam ID not saved. Add it under Settings → Scraping."))
+_ID_NOT_SAVED_STORE_ONLY = (
+    N_("Steam ID not saved (add it under Settings → My Profile): "
+       "only store details were filled."),
+    N_("Steam ID not saved (add it under Settings → Scraping): "
+       "only store details were filled."))
+
+
+def _has_own_steam_key(user_id):
+    conn = _get_conn()
+    try:
+        row = conn.execute("SELECT steam_api_key FROM user_settings WHERE user_id = ?",
+                           (user_id,)).fetchone()
+    finally:
+        conn.close()
+    return bool(row and row['steam_api_key'])
+
+
+def steam_account_problem(user_id, otherwise, id_missing=_ID_NOT_SAVED):
+    """What to tell a caller whose sync has no Steam account: one of
+    `id_missing` when a key is there and only the saved ID is not, else
+    `otherwise`. An ID typed on the import page is not saved, so the sync
+    cannot use it."""
     key, steam_id = _get_steam_credentials(user_id=user_id, id_typed=True)
     if key and not steam_id:
-        return id_missing or N_("Steam ID not saved. Add it under Settings → My Profile.")
+        own, install_wide = id_missing
+        return own if _has_own_steam_key(user_id) else install_wide
     return otherwise
 
 
@@ -691,8 +715,7 @@ class SteamSyncJob:
                         self._user_id,
                         N_("Steam API key or Steam ID not configured: "
                            "only store details were filled."),
-                        id_missing=N_("Steam ID not saved (add it under Settings → My Profile): "
-                                      "only store details were filled."))
+                        id_missing=_ID_NOT_SAVED_STORE_ONLY)
             release_singleton_fd(self)
 
             if persist_id:
