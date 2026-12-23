@@ -145,11 +145,10 @@ const RARefreshController = {
         const btn = document.getElementById('refreshRABtn');
         if (!btn) return;
 
-        const _ti = typeof getThemedIcon === 'function' ? getThemedIcon : (k) => ({ starting: '\u23F3', queued: '\uD83D\uDCCB', running: '\u23F3', error: '\u274C' }[k] || k);
         const originalText = btn.innerHTML;
         // The job poller puts this back when the refresh ends (PASS-59-383).
         btn.dataset.idleHtml = originalText;
-        btn.innerHTML = `<span class="filter-icon">${_ti('starting')}</span> ${t('Starting...')}`;
+        btn.innerHTML = `<span class="filter-icon">${getThemedIcon('starting')}</span> ${t('Starting...')}`;
         btn.disabled = true;
 
         try {
@@ -160,7 +159,7 @@ const RARefreshController = {
                 if (data.queued) {
                     // The server holds it and starts it later (PASS-59-268)
                     btn.dataset.raState = 'queued';
-                    btn.innerHTML = `<span class="filter-icon">${_ti('queued')}</span> ${t('Queued')}`;
+                    btn.innerHTML = `<span class="filter-icon">${getThemedIcon('queued')}</span> ${t('Queued')}`;
                     if (typeof UnifiedToastController !== 'undefined') {
                         UnifiedToastController.raJobQueued(data);
                     }
@@ -175,20 +174,20 @@ const RARefreshController = {
                 });
 
                 // Update button to show running state
-                btn.innerHTML = `<span class="filter-icon">${_ti('running')}</span> ${t('Running...')}`;
+                btn.innerHTML = `<span class="filter-icon">${getThemedIcon('running')}</span> ${t('Running...')}`;
                 if (typeof showNotification !== 'undefined') {
                     showNotification(t('Refreshing RA for {system}...', {system: systemName || t('system')}), 'info');
                 }
             } else {
                 if (typeof showModal !== 'undefined') {
-                    showModal(_ti('error') + ' ' + t('Error'), data.error || t('Unknown error'));
+                    showModal(getThemedIcon('error') + ' ' + t('Error'), data.error || t('Unknown error'));
                 }
                 btn.innerHTML = originalText;
                 btn.disabled = false;
             }
         } catch (err) {
             if (typeof showModal !== 'undefined') {
-                showModal(_ti('error') + ' ' + t('Error'), t('Error refreshing RetroAchievements: {error}', {error: err.message}));
+                showModal(getThemedIcon('error') + ' ' + t('Error'), t('Error refreshing RetroAchievements: {error}', {error: err.message}));
             }
             btn.innerHTML = originalText;
             btn.disabled = false;
