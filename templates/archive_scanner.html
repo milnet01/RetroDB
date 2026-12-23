@@ -775,7 +775,7 @@ let scanResults = [];
 let currentArchivePath = null;
 let currentArchiveType = null;
 let basePath = {{ rom_path|tojson }} + '/';
-let excludedPaths = ['mame', 'ps3', 'xbox360'];
+let excludedPaths = [];  // the server default, until the settings load
 
 // Batch operation state
 let batchState = {
