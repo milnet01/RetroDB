@@ -257,6 +257,7 @@
             </span>
             <span class="quick-fix-arrow" aria-hidden="true">→</span>
         </a>
+        {% if has_perm('edit') %}{# PASS-59-788: the page is editor-only #}
         <a href="{{ url_for('tools.duplicate_finder') }}" class="quick-fix">
             <span class="quick-fix-icon" aria-hidden="true">🔁</span>
             <span class="quick-fix-body">
@@ -265,6 +266,7 @@
             </span>
             <span class="quick-fix-arrow" aria-hidden="true">→</span>
         </a>
+        {% endif %}
         <a href="{{ url_for('settings.settings') }}#system" class="quick-fix">
             <span class="quick-fix-icon" aria-hidden="true">📁</span>
             <span class="quick-fix-body">

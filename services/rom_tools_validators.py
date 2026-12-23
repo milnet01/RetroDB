@@ -152,13 +152,8 @@ def _unwanted_patterns_validator(value):
 
 _VALIDATORS = {
     'roms_path':                _path_string_validator(allow_empty=True),
-    'output_path':              _path_string_validator(allow_empty=True),
     'temp_path':                _path_string_validator(allow_empty=True),
-    'archive_types':            _string_list_validator(max_items=32, max_len=16),
     'recursive_scan':           _bool_validator,
-    'verify_integrity':         _bool_validator,
-    'generate_m3u':             _bool_validator,
-    'remove_unwanted':          _bool_validator,
     'unwanted_patterns':        _unwanted_patterns_validator,
     'excluded_paths':           _string_list_validator(max_items=128, max_len=4096),
     'chdman_path':              _chdman_path_validator,

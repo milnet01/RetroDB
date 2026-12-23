@@ -32,6 +32,13 @@ MAX_EXTRACT_BYTES = 64 * 1024 ** 3
 _FREE_SPACE_RESERVE = 1024 ** 3
 
 
+def _(message, **values):
+    """gettext for the errors a user sees. Flask is imported here, so this
+    module loads without it; outside an app the English text comes back."""
+    from flask_babel import gettext
+    return gettext(message, **values)
+
+
 def _folder_bytes(folder):
     """(bytes, disk use) of the files under `folder`. An unpacker may give a file
     its full size before filling it, so only disk use shows progress; its unit
@@ -83,9 +90,10 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
             written = on_disk
             deadline = time.monotonic() + timeout
         if size > max_bytes:
-            reason = f'the archive unpacks to more than the limit of {format_size(max_bytes)}'
+            reason = _('the archive unpacks to more than the limit of %(size)s',
+                       size=format_size(max_bytes))
         elif time.monotonic() > deadline:
-            reason = f'nothing was unpacked for {timeout} seconds'
+            reason = _('nothing was unpacked for %(seconds)s seconds', seconds=timeout)
         if reason:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
@@ -153,12 +161,13 @@ def chd_skip_reason(path: str, system: str) -> Optional[str]:
     return None
 
 
-def chd_command(path: str, system: str) -> str:
-    """The chdman command for a source: createdvd for a DVD system's .iso,
-    createcd for everything else."""
+def chd_command(path: str, system: str) -> List[str]:
+    """The chdman command and its options for a source: createdvd for a DVD
+    system's .iso, createcd for everything else. A PSP image takes 2048-byte
+    hunks, as PPSSPP's docs give the command."""
     if system in CHD_DVD_SYSTEMS and os.path.splitext(path)[1].lower() == '.iso':
-        return 'createdvd'
-    return 'createcd'
+        return ['createdvd', '-hs', '2048'] if system == 'psp' else ['createdvd']
+    return ['createcd']
 
 
 def _disc_size(src: Path) -> int:
@@ -185,6 +194,18 @@ def _failure_reason(text: str, src: Path, limit: int = 200) -> str:
     line = lines[-1] if lines else ''
     line = line.replace(str(src.parent) + os.sep, '').replace(str(src.parent), '')
     return line[:limit]
+
+
+def chd_verify_failure(proc, src: Path) -> Optional[str]:
+    """None when `chdman verify` passed, else its reason ('' when it gave none).
+    chdman 0.289 exits 0 on a wrong checksum, so its message is read too."""
+    text = proc.stderr or ''
+    if proc.returncode == 0 and 'SHA1 in header' not in text:
+        return None
+    lines = [ln for ln in text.replace('\r', '\n').splitlines()
+             if ln.strip() and not ln.startswith('Fatal error occurred')]
+    wrong_sum = [ln for ln in lines if 'SHA1 in header' in ln]
+    return _failure_reason((wrong_sum or lines or [''])[-1], src)
 
 
 def convert_one_to_chd(
@@ -266,7 +287,7 @@ def convert_one_to_chd(
             except OSError:
                 pass
 
-        cmd = [chdman_path, chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
+        cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout)
 
         if proc.returncode != 0 or not tmp.exists():
@@ -279,10 +300,11 @@ def convert_one_to_chd(
                 [chdman_path, "verify", "-i", str(tmp)],
                 capture_output=True, text=True, timeout=verify_timeout,
             )
-            if verify.returncode != 0:
+            reason = chd_verify_failure(verify, src)
+            if reason is not None:
                 result["status"] = "failed"
                 result["verify_failed"] = True  # PASS-59-616: callers read this, not the text
-                result["error"] = _failure_reason(verify.stderr, src) or "Verify failed"
+                result["error"] = reason or "Verify failed"
                 return result
 
         os.replace(str(tmp), str(dst))
@@ -385,6 +407,61 @@ def _safe_under_root(path: Path, root_resolved: Path) -> bool:
         return False
 
 
+def _zip_member_name(info) -> str:
+    """A zip member's name. Without the zip's UTF-8 flag zipfile reads the
+    bytes as cp437; a name that is valid UTF-8 is read as UTF-8, so it matches
+    what `zip` and `unzip` write."""
+    if not info.flag_bits & 0x800:
+        try:
+            return info.filename.encode('cp437').decode('utf-8')
+        except UnicodeError:
+            pass
+    return info.filename
+
+
+def _parse_7z_listing(text: str, archive_path: Path) -> List[Dict[str, Any]]:
+    """The files in `7z l -slt` output."""
+    archive_name = archive_path.name
+    entries, current = [], None
+    for line in text.splitlines():
+        line = line.strip()
+        key, sep, value = line.partition(" = ")
+        if line.startswith("Path = "):
+            current = None
+            # The first block is the archive itself.
+            if value and value != str(archive_path) and not value.endswith(archive_name):
+                current = {"name": value, "size": 0}
+                entries.append(current)
+        elif current is None or not sep:
+            continue
+        elif key in ("Size", "Packed Size"):
+            if value.isdigit():
+                current["size" if key == "Size" else "compressed"] = int(value)
+        elif (key == "Folder" and value == "+") or (key == "Attributes" and value.startswith("D")):
+            current["folder"] = True
+    return [e for e in entries if not e.pop("folder", False)]
+
+
+def _parse_rar_listing(text: str) -> List[Dict[str, Any]]:
+    """The files in `unrar lt` output."""
+    entries, current = [], None
+    for line in text.splitlines():
+        key, sep, value = line.strip().partition(": ")
+        if not sep:
+            continue
+        if key == "Name":
+            current = {"name": value, "size": 0}
+            entries.append(current)
+        elif current is None:
+            continue
+        elif key in ("Size", "Packed size"):
+            if value.isdigit():
+                current["size" if key == "Size" else "compressed"] = int(value)
+        elif key == "Type" and value == "Directory":
+            current["folder"] = True
+    return [e for e in entries if not e.pop("folder", False)]
+
+
 # =============================================================================
 # CONFIGURATION
 # =============================================================================
@@ -431,13 +508,12 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
             if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
 
 
-# The scanner's own unwanted-file list, used when a scan passes no patterns.
-# The default a user gets on the ROM Tools pages is the different, shorter list
-# in routes/tools.py rom_tools_defaults().
+# The unwanted-file list a new user gets and a scan given no patterns uses.
+# An extension stands for every file that ends in it. No name patterns such as
+# "release.*": they could take a game's own file.
 DEFAULT_UNWANTED_PATTERNS = (
-    "*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.htm",
-    "*.sfv", "readme", "readme.*", "release", "release.*", "*.md5", "*.sha1",
-    "*.png", "*.jpg", "*.jpeg", "*.gif", "*.scr",
+    ".txt", ".nfo", ".diz", ".url", ".html", ".htm",
+    ".sfv", ".png", ".jpg", ".jpeg", ".gif", ".scr",
 )
 
 # The file types an emulator loads from an archive: more than one of them
@@ -465,15 +541,10 @@ class ROMToolsConfig:
     # routes/tools.py reads from the settings file, so changing a default
     # here does not change what runs.
     roms_path: str = ""
-    output_path: str = ""  # Saved setting; nothing reads it yet
     temp_path: str = ""  # Empty means RetroDB's own data folder (PASS-59-119)
     
     # Archive Scanner settings
-    archive_types: List[str] = field(default_factory=lambda: [".zip", ".7z", ".rar"])
     recursive_scan: bool = True
-    verify_integrity: bool = False
-    generate_m3u: bool = False
-    remove_unwanted: bool = False
     unwanted_patterns: List[str] = field(default_factory=lambda: list(DEFAULT_UNWANTED_PATTERNS))
     
     # CHD settings
@@ -787,7 +858,7 @@ class ArchiveScanner:
             patterns = self._as_globs(self._custom_unwanted_patterns)
             logger.debug(f"Using instance custom patterns: {patterns}")
         else:
-            patterns = self.UNWANTED_PATTERNS
+            patterns = self._as_globs(self.UNWANTED_PATTERNS)
             logger.debug(f"Using default patterns: {patterns}")
         
         for filepath in contents:
@@ -808,90 +879,40 @@ class ArchiveScanner:
         """Get detailed contents of an archive with file sizes"""
         path = Path(archive_path)
         ext = self._get_extension(path)
-        
+
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
-        
-        files = []
-        archive_name = path.name  # Get the archive filename to filter it out
-        
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
+
+        files = self._list_members(path)
+        if files is None:
+            return {"success": False, "error": _("The archive could not be read")}
+        return {"success": True, "files": files}
+
+    def _list_members(self, archive_path: Path) -> Optional[List[Dict[str, Any]]]:
+        """The files in an archive (no folders), each {name, size} and
+        `compressed` when the tool gives it, or None when it could not be
+        listed (PASS-59-405: an unreadable archive is not an empty one)."""
+        ext = self._get_extension(archive_path)
         try:
             if ext == ".zip":
-                # Use zipfile for accurate info
                 import zipfile
-                with zipfile.ZipFile(path, 'r') as zf:
-                    for info in zf.infolist():
-                        if not info.is_dir():
-                            files.append({
-                                "name": info.filename,
-                                "size": info.file_size,
-                                "compressed": info.compress_size
-                            })
-            elif ext == ".7z":
-                # Use -slt for structured output that's reliable to parse
-                cmd = ["7z", "l", "-slt", str(path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    current_file = {}
-                    for line in result.stdout.splitlines():
-                        line = line.strip()
-                        if line.startswith("Path = "):
-                            # Start of new file entry
-                            if current_file.get("name"):
-                                files.append(current_file)
-                            filename = line[7:]
-                            # Skip if this is the archive itself (first entry in -slt output)
-                            if filename == archive_name or filename == str(path) or filename.endswith(archive_name):
-                                current_file = {}  # Reset, don't track this entry
-                            else:
-                                current_file = {"name": filename, "size": 0}
-                        elif line.startswith("Size = ") and current_file.get("name"):
-                            try:
-                                current_file["size"] = int(line[7:])
-                            except ValueError:
-                                current_file["size"] = 0
-                        elif line.startswith("Packed Size = ") and current_file.get("name"):
-                            try:
-                                current_file["compressed"] = int(line[14:])
-                            except ValueError:
-                                pass
-                        elif line.startswith("Folder = +"):
-                            # This is a folder, skip it
-                            current_file = {}
-                    # Don't forget the last file
-                    if current_file.get("name"):
-                        files.append(current_file)
-            elif ext == ".rar":
-                # 'unrar lt' prints one 'Name:' / 'Size:' block per member.
-                cmd = ["unrar", "lt", str(path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    current_file = {}
-                    for line in result.stdout.splitlines():
-                        line = line.strip()
-                        if line.startswith("Name: "):
-                            if current_file.get("name"):
-                                files.append(current_file)
-                            current_file = {"name": line[6:], "size": 0}
-                        elif line.startswith("Size: ") and current_file:
-                            try:
-                                current_file["size"] = int(line[6:])
-                            except ValueError:
-                                current_file["size"] = 0
-                        elif line.startswith("Packed size: ") and current_file:
-                            try:
-                                current_file["compressed"] = int(line[13:])
-                            except ValueError:
-                                pass
-                    if current_file.get("name"):
-                        files.append(current_file)
-            
-            return {"success": True, "files": files}
-            
+                with zipfile.ZipFile(archive_path) as zf:
+                    return [{"name": _zip_member_name(info), "size": info.file_size,
+                             "compressed": info.compress_size}
+                            for info in zf.infolist() if not info.is_dir()]
+            # "lt" and "-slt" print one "Key: value" or "Key = value" block per member.
+            cmd = (["7z", "l", "-slt", str(archive_path)] if ext == ".7z"
+                   else ["unrar", "lt", str(archive_path)])
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if result.returncode != 0:
+                return None
+            if ext == ".7z":
+                return _parse_7z_listing(result.stdout, archive_path)
+            return _parse_rar_listing(result.stdout)
         except Exception as e:
-            logger.error(f"Error getting archive contents: {e}")
-            return {"success": False, "error": str(e)}
-    
+            logger.error(f"Error listing archive contents: {e}")
+            return None
+
     def remove_files_from_archive(self, archive_path: str, files_to_remove: List[str]) -> Dict[str, Any]:
         """Remove specific files from an archive"""
         path = Path(archive_path)
@@ -902,20 +923,20 @@ class ArchiveScanner:
             logger.info(f"  File to remove: '{f}'")
         
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
         
         if ext not in self.DELETABLE_TYPES:
-            return {"success": False, "error": f"Archive type {ext} doesn't support file deletion"}
+            return {"success": False, "error": _("Archive type %(type)s doesn't support file deletion", type=ext)}
         
         # PASS-59-237 — 7z reads * and ? as wildcards even after -i!.
         if ext == ".7z" and any(c in f for f in files_to_remove for c in "*?"):
             return {"success": False,
-                    "error": "A name with * or ? cannot be removed from a .7z safely"}
+                    "error": _("A name with * or ? cannot be removed from a .7z safely")}
 
         # Get current contents before deletion for verification
         listed = self._list_archive_contents(path)
         if listed is None:
-            return {"success": False, "error": "The archive could not be read; nothing removed"}
+            return {"success": False, "error": _("The archive could not be read; nothing removed")}
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
@@ -932,7 +953,7 @@ class ArchiveScanner:
                 for f in files_to_remove:
                     cmd.extend(["-i!" + f])
             else:
-                return {"success": False, "error": "File deletion not supported for this archive type"}
+                return {"success": False, "error": _("File deletion not supported for this archive type")}
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
@@ -949,7 +970,7 @@ class ArchiveScanner:
             if listed is None:
                 # PASS-59-405 — an unreadable archive is not an empty one.
                 return {"success": False,
-                        "error": "The archive could not be read again to check what was removed"}
+                        "error": _("The archive could not be read again to check what was removed")}
             contents_after = set(listed)
             actually_removed = contents_before - contents_after
             logger.info(f"Verification: {len(actually_removed)} files were actually removed")
@@ -962,7 +983,7 @@ class ArchiveScanner:
             if extra:
                 logger.error(f"Removed files nobody asked for: {sorted(extra)}")
                 return {"success": False,
-                        "error": "Also removed: " + ", ".join(sorted(extra))}
+                        "error": _("Also removed: %(files)s", files=", ".join(sorted(extra)))}
             if result.returncode == 0 and actually_removed:
                 logger.info(f"Successfully removed {len(actually_removed)} files from {archive_path}")
                 reply = {"success": True, "removed_count": len(actually_removed)}
@@ -975,12 +996,11 @@ class ArchiveScanner:
                 logger.warning("Command succeeded but no files were actually removed. Possible filename mismatch.")
                 logger.warning(f"Requested files: {files_to_remove}")
                 logger.warning(f"Files in archive: {list(contents_before)[:10]}...")
-                return {"success": False, "error": "No files were removed. The filenames may not match exactly."}
+                return {"success": False, "error": _("No files were removed. The filenames may not match exactly.")}
             else:
                 # Every non-zero exit is a failure; no partial success is handled.
                 error_msg = result.stderr or result.stdout or "Failed to remove files"
                 logger.error(f"Failed to remove files: {error_msg}")
-                from flask_babel import gettext as _
                 return {"success": False,
                         "error": _("The %(tool)s tool could not remove the files from the archive "
                                    "(exit code %(code)s). Nothing was confirmed removed.")
@@ -988,7 +1008,7 @@ class ArchiveScanner:
                 
         except subprocess.TimeoutExpired:
             logger.error(f"Timeout removing files from {archive_path}")
-            return {"success": False, "error": "Operation timed out after 120 seconds"}
+            return {"success": False, "error": _("Operation timed out after 120 seconds")}
         except Exception as e:
             logger.error(f"Exception removing files: {e}")
             return {"success": False, "error": str(e)}
@@ -1010,13 +1030,13 @@ class ArchiveScanner:
         unwanted = self._find_unwanted_files(file_names, unwanted_patterns)
         
         if not unwanted:
-            return {"success": True, "removed_count": 0, "message": "No unwanted files found"}
+            return {"success": True, "removed_count": 0, "message": _("No unwanted files found")}
 
         # PASS-59-119 — patterns that match every member would empty the
         # archive, ROMs included; refuse rather than trust the saved list.
         if len(unwanted) == len(file_names):
             return {"success": False,
-                    "error": "Unwanted patterns match every file in the archive; nothing removed"}
+                    "error": _("Unwanted patterns match every file in the archive; nothing removed")}
 
         logger.info(f"Found {len(unwanted)} unwanted files to remove from {archive_path}")
         for f in unwanted:
@@ -1048,11 +1068,11 @@ class ArchiveScanner:
         path = Path(archive_path)
 
         if not path.exists():
-            return {"success": False, "error": f"Archive not found: {archive_path}"}
+            return {"success": False, "error": _("Archive not found: %(path)s", path=archive_path)}
 
         ext = self._get_extension(path)
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
 
         # Default staging folder
         if not staging_folder:
@@ -1061,14 +1081,14 @@ class ArchiveScanner:
         # List the members; one ROM file is enough, more than one makes a playlist of discs
         contents = self._list_archive_contents(path)
         if contents is None:
-            return {"success": False, "error": "The archive could not be read"}
+            return {"success": False, "error": _("The archive could not be read")}
         
         # Find ROM files in the archive
         rom_files = sorted([f for f in contents if _is_rom_member(f)])
         
         rom_files = _drop_sheet_tracks(rom_files, lambda name: self._read_member_text(path, name))
         if len(rom_files) < 1:
-            return {"success": False, "error": "No ROM files found in archive"}
+            return {"success": False, "error": _("No ROM files found in archive")}
         rom_files, skipped_files = _first_release(rom_files)
 
         # Create folder name from archive name (without extension)
@@ -1083,7 +1103,8 @@ class ArchiveScanner:
         for existing in (m3u_path, extract_folder):
             if existing.exists():
                 return {"success": False,
-                        "error": f"{existing.name} already exists; move or rename it first"}
+                        "error": _("%(name)s already exists; move or rename it first",
+                                   name=existing.name)}
 
         # The folder did not exist (checked above), so it is this call's: any
         # failure before the playlist is written removes it again, or every
@@ -1096,7 +1117,8 @@ class ArchiveScanner:
             extract_folder.mkdir()
         except FileExistsError:
             return {"success": False,
-                    "error": f"{extract_folder.name} already exists; move or rename it first"}
+                    "error": _("%(name)s already exists; move or rename it first",
+                               name=extract_folder.name)}
         except OSError as e:
             return {"success": False, "error": str(e)}
         playlist_written = False
@@ -1110,15 +1132,15 @@ class ArchiveScanner:
             elif ext == ".rar":
                 cmd = ["unrar", "x", "-o+", str(path), str(extract_folder) + "/"]
             else:
-                return {"success": False, "error": f"Extraction not supported for {ext}"}
+                return {"success": False, "error": _("Extraction not supported for %(type)s", type=ext)}
             
             logger.info(f"Extracting archive to {extract_folder}")
             result = _run_extract(cmd, extract_folder)
             
             if result.returncode != 0:
-                error_msg = result.stderr or result.stdout or "Unknown extraction error"
+                error_msg = result.stderr or result.stdout or _("Unknown extraction error")
                 logger.error(f"Extraction failed: {error_msg}")
-                return {"success": False, "error": f"Extraction failed: {error_msg[:200]}"}
+                return {"success": False, "error": _("Extraction failed: %(reason)s", reason=error_msg[:200])}
             
             # Create noload.txt to prevent ES-DE from scanning this folder
             noload_path = extract_folder / "noload.txt"
@@ -1164,7 +1186,7 @@ class ArchiveScanner:
                     logger.debug(f"  M3U entry (searched): {relative_path}")
             
             if not m3u_entries:
-                return {"success": False, "error": "Extraction succeeded but no ROM files found in extracted folder"}
+                return {"success": False, "error": _("Extraction succeeded but no ROM files found in extracted folder")}
             
             # Sort entries for consistent ordering (Disc 1, Disc 2, etc.)
             m3u_entries = sorted(m3u_entries)
@@ -1214,7 +1236,7 @@ class ArchiveScanner:
             
         except subprocess.TimeoutExpired:
             logger.error(f"Extraction timed out for {archive_path}")
-            return {"success": False, "error": "Extraction timed out after 5 minutes"}
+            return {"success": False, "error": _("Extraction timed out after 5 minutes")}
         except Exception as e:
             logger.error(f"M3U creation error: {e}")
             return {"success": False, "error": str(e)}
@@ -1254,7 +1276,7 @@ class ArchiveScanner:
                 logger.info(f"Using staging folder: {staging_folder}")
             except Exception as e:
                 logger.error(f"Failed to create staging folder: {e}")
-                return {"success": False, "error": f"Failed to create staging folder: {e}"}
+                return {"success": False, "error": _("Failed to create staging folder: %(reason)s", reason=e)}
         
         for archive_path in archive_paths:
             results["processed"] += 1
@@ -1330,48 +1352,11 @@ class ArchiveScanner:
             return False
     
     def _list_archive_contents(self, archive_path: Path) -> Optional[List[str]]:
-        """The member names of an archive, or None when it could not be
-        listed (PASS-59-405: an unreadable archive is not an empty one)."""
-        ext = self._get_extension(archive_path)
-        if ext not in self.ARCHIVE_TEST_COMMANDS:
+        """The member names of an archive, or None when it could not be listed."""
+        if self._get_extension(archive_path) not in self.ARCHIVE_TEST_COMMANDS:
             return []
-        
-        archive_name = archive_path.name  # Get the archive filename to filter it out
-        
-        try:
-            if ext == ".7z":
-                # Use -slt for structured output that's easier to parse
-                cmd = ["7z", "l", "-slt", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    files = []
-                    for line in result.stdout.splitlines():
-                        # Look for "Path = filename" lines
-                        if line.startswith("Path = "):
-                            filename = line[7:].strip()  # Remove "Path = " prefix
-                            # Skip empty paths and the archive itself (first entry in -slt output)
-                            if filename and filename != archive_name and not filename.endswith(archive_name):
-                                files.append(filename)
-                    return files
-            elif ext == ".zip":
-                # unzip -Z1 gives just filenames, one per line
-                cmd = ["unzip", "-Z1", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
-                # unzip cannot list a zip with no members, but it is readable.
-                import zipfile
-                with zipfile.ZipFile(archive_path) as zf:
-                    return [n for n in zf.namelist() if not n.endswith("/")]
-            elif ext == ".rar":
-                # unrar lb gives bare listing (just filenames)
-                cmd = ["unrar", "lb", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
-        except Exception as e:
-            logger.debug(f"Error listing archive contents: {e}")
-        return None
+        members = self._list_members(archive_path)
+        return None if members is None else [m["name"] for m in members]
 
     def _read_member_text(self, archive_path: Path, member: str) -> Optional[str]:
         """The text of one small member (a .cue or .gdi), or None when it
@@ -1381,9 +1366,10 @@ class ArchiveScanner:
             if ext == ".zip":
                 import zipfile
                 with zipfile.ZipFile(archive_path) as zf:
-                    if zf.getinfo(member).file_size > _SHEET_MAX_BYTES:
+                    info = next(i for i in zf.infolist() if _zip_member_name(i) == member)
+                    if info.file_size > _SHEET_MAX_BYTES:
                         return None
-                    data = zf.read(member)
+                    data = zf.read(info)
             elif ext in (".7z", ".rar"):
                 # "--" ends the switches, so a name starting "-" is a name.
                 cmd = (["7z", "e", "-so", "--", str(archive_path), member] if ext == ".7z"

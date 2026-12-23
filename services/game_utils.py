@@ -182,9 +182,12 @@ VERSION_TAG = r'v\d+(?:\.\d+)*[a-z]?'
 # A disc number as a filename tag carries it: "Disc 1", "Disk 2 of 3".
 DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
 
-# Console folders whose games can span several discs.
+# Console folders whose games can span several discs. A folder RetroDB sets an
+# emulator up for belongs only when that emulator opens an .m3u, or an organized
+# game would stop launching (PASS-59-764).
 DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast',
-                       '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu')
+                       '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu',
+                       'cdimono1')
 
 # Games imported from another service carry a made-up rom_path under one of
 # these prefixes: there is no file on disk behind it.

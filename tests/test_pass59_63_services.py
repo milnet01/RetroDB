@@ -107,9 +107,9 @@ class TestUnwantedPatterns:
         roms = ['Release of the Dragon (USA).bin', 'Readme Quest (Japan).iso']
         assert s._find_unwanted_files(roms) == []
 
-    def test_default_globs_still_match_readme_files(self):
+    def test_default_extensions_match_junk_files(self):
         s = _scanner()
-        junk = ['README', 'readme.1st', 'Release.nfo']
+        junk = ['README.txt', 'info.DIZ', 'Release.nfo']
         assert sorted(s._find_unwanted_files(junk)) == sorted(junk)
 
 

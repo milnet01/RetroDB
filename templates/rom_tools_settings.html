@@ -268,7 +268,8 @@
         <div class="info-banner" style="margin-bottom: 1rem;">
             <span class="info-icon">💡</span>
             <div class="info-text">
-                {% set scanner_link %}<a href="{{ url_for('tools.archive_scanner') }}" style="color: var(--accent-cyan);">{{ _('Archive Scanner') }}</a>{% endset %}
+                {# PASS-59-788: a viewer may not open the scanner, so sees its name only #}
+                {% set scanner_link %}{% if has_perm('edit') %}<a href="{{ url_for('tools.archive_scanner') }}" style="color: var(--accent-cyan);">{{ _('Archive Scanner') }}</a>{% else %}{{ _('Archive Scanner') }}{% endif %}{% endset %}
                 <p>{{ _('Archive types and scan options (corruption check, M3U creation, unwanted file removal) are configured directly on the %(link)s page.', link=scanner_link) }}</p>
             </div>
         </div>

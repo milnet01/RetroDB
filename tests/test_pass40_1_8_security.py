@@ -99,13 +99,12 @@ class TestPass40_1OtherSettingsValidators:
         assert 'unknown' in reason.lower()
 
     @pytest.mark.parametrize("key", [
-        'recursive_scan', 'verify_integrity', 'generate_m3u',
-        'remove_unwanted', 'chd_verify_after_convert',
+        'recursive_scan', 'chd_verify_after_convert',
         'chd_delete_originals', 'chd_skip_existing',
         'ignore_region_tags', 'include_archives',
     ])
     def test_bool_fields(self, key):
-        # Parametrized — first-failure loop hid which of the 9 keys broke.
+        # Parametrized — first-failure loop hid which of the 6 keys broke.
         from services.rom_tools_validators import validate_rom_tools_value
 
         ok, _, cleaned = validate_rom_tools_value(key, True)
@@ -113,17 +112,15 @@ class TestPass40_1OtherSettingsValidators:
         ok, _, _ = validate_rom_tools_value(key, 'yes')
         assert not ok, f"{key} should reject string"
 
-    def test_archive_types_list(self):
+    @pytest.mark.parametrize("key", [
+        'output_path', 'archive_types', 'verify_integrity', 'generate_m3u',
+        'remove_unwanted',
+    ])
+    def test_retired_keys_are_unknown(self, key):
         from services.rom_tools_validators import validate_rom_tools_value
 
-        ok, _, cleaned = validate_rom_tools_value(
-            'archive_types', ['.zip', '.7z', '.rar']
-        )
-        assert ok
-        assert cleaned == ['.zip', '.7z', '.rar']
-
-        ok, _, _ = validate_rom_tools_value('archive_types', 'zip')
-        assert not ok
+        ok, reason, _ = validate_rom_tools_value(key, True)
+        assert not ok and 'unknown' in reason.lower()
 
     def test_unwanted_patterns_list(self):
         from services.rom_tools_validators import validate_rom_tools_value

@@ -265,7 +265,7 @@ def test_verify_survives_a_file_deleted_before_its_turn(rom_client, monkeypatch)
     present = roms / 'present.chd'
     present.write_bytes(b'x')
     monkeypatch.setattr(tools.subprocess, 'run',
-                        lambda *a, **k: type('R', (), {'returncode': 0})())
+                        lambda *a, **k: type('R', (), {'returncode': 0, 'stderr': ''})())
 
     resp = post('/api/rom-tools/chd-verify/verify',
                 {'files': [str(roms / 'gone.chd'), str(present)]})

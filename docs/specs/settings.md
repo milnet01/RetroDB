@@ -78,10 +78,10 @@ as the JSON stores; it appears in the table for symmetry.
   block (TGDB, IGDB, RAWG, ScreenScraper, RetroAchievements, Steam, Xbox, and
   the AI provider keys).
 - **`data/rom_tools_config.json`** — ROM Tools paths (`roms_path`,
-  `output_path`, `temp_path`), `chdman_path`, scanner toggles
+  `temp_path`), `chdman_path`, scanner toggles
   (`scanner_types`, `scanner_modes`), CHD options
   (`chd_verify_after_convert`, `chd_delete_originals`, `chd_skip_existing`),
-  duplicate-finder mode, archive-type allowlist.
+  duplicate-finder mode.
 - **`user_platform_tokens`** — JSON-encoded blob per `(user_id, platform)`:
   PSN's OAuth tokens, and the user's OpenXBL key for `xbox` (PASS-59-261). Replaced the legacy shared
   `data/psn_tokens.json` / `data/xbox_tokens.json` files in Pass 27.2 because
