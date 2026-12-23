@@ -120,7 +120,11 @@ Decorators are from `services/auth.py`.
 | `admin_required` | Archive `remove-files`, `clean`, `create-m3u`, `batch-create-m3u`; `chd-converter/convert`; `chd-verify/verify`; `duplicate-finder/delete`; `screenshot-dedup/delete` |
 | admin, checked in the handler | `POST /api/rom-tools/settings` |
 
-CHD verify writes nothing, yet is admin-only (Pass 41.10.B).
+CHD verify writes nothing, yet is admin-only (Pass 41.10.B). A check passes
+only when `chdman verify` exits 0 and reports no wrong checksum
+(`chd_verify_failure`, which CHD convert uses too); chdman exits 0 on one. A
+failed check logs chdman's reason, and one past ten minutes logs that it timed
+out.
 
 ### 4.5 Settings
 

@@ -35,7 +35,7 @@ from services.security import safe_path
 from PIL.Image import DecompressionBombError
 
 from scraper.image_dedup import compute_dhash
-from scraper.rom_tools import _safe_under_root, _timestamp
+from scraper.rom_tools import _safe_under_root, _timestamp, chd_verify_failure
 from services import screenshot_fit
 from services.rom_tools_validators import (
     validate_rom_tools_value,
@@ -1095,21 +1095,25 @@ def api_chd_verify_verify():
                 task['results']['total_size'] += file_size
                 result = subprocess.run([chdman_path, 'verify', '-i', file_path],
                                       capture_output=True, text=True, timeout=600)
-                
-                if result.returncode == 0:
-                    task['results']['valid'] += 1
-                    task['results']['files'].append({
-                        'path': file_path, 'name': os.path.basename(file_path),
-                        'size': file_size, 'status': 'valid'
-                    })
+                reason = chd_verify_failure(result, Path(file_path))
+                status = 'valid' if reason is None else 'invalid'
+                task['results'][status] += 1
+                task['results']['files'].append({
+                    'path': file_path, 'name': os.path.basename(file_path),
+                    'size': file_size, 'status': status
+                })
+                if reason is None:
                     task['logs'].append(f"[{_timestamp()}] ✓ Valid")
                 else:
-                    task['results']['invalid'] += 1
-                    task['results']['files'].append({
-                        'path': file_path, 'name': os.path.basename(file_path),
-                        'size': file_size, 'status': 'invalid'
-                    })
-                    task['logs'].append(f"[{_timestamp()}] ✗ Invalid")
+                    task['logs'].append(f"[{_timestamp()}] ✗ Invalid" + (f": {reason}" if reason else ""))
+            except subprocess.TimeoutExpired:
+                task['results']['invalid'] += 1
+                task['results']['files'].append({
+                    'path': file_path, 'name': os.path.basename(file_path),
+                    'size': file_size, 'status': 'invalid'
+                })
+                task['logs'].append(
+                    f"[{_timestamp()}] ✗ Timed out: chdman did not finish within 10 minutes")
             except Exception as e:
                 task['results']['invalid'] += 1
                 task['logs'].append(f"[{_timestamp()}] ✗ Error: {e}")

@@ -195,6 +195,18 @@ def _failure_reason(text: str, src: Path, limit: int = 200) -> str:
     return line[:limit]
 
 
+def chd_verify_failure(proc, src: Path) -> Optional[str]:
+    """None when `chdman verify` passed, else its reason ('' when it gave none).
+    chdman 0.289 exits 0 on a wrong checksum, so its message is read too."""
+    text = proc.stderr or ''
+    if proc.returncode == 0 and 'SHA1 in header' not in text:
+        return None
+    lines = [ln for ln in text.replace('\r', '\n').splitlines()
+             if ln.strip() and not ln.startswith('Fatal error occurred')]
+    wrong_sum = [ln for ln in lines if 'SHA1 in header' in ln]
+    return _failure_reason((wrong_sum or lines or [''])[-1], src)
+
+
 def convert_one_to_chd(
     src_path: str,
     chdman_path: str,
@@ -287,10 +299,11 @@ def convert_one_to_chd(
                 [chdman_path, "verify", "-i", str(tmp)],
                 capture_output=True, text=True, timeout=verify_timeout,
             )
-            if verify.returncode != 0:
+            reason = chd_verify_failure(verify, src)
+            if reason is not None:
                 result["status"] = "failed"
                 result["verify_failed"] = True  # PASS-59-616: callers read this, not the text
-                result["error"] = _failure_reason(verify.stderr, src) or "Verify failed"
+                result["error"] = reason or "Verify failed"
                 return result
 
         os.replace(str(tmp), str(dst))
