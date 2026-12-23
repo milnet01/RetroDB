@@ -170,38 +170,32 @@ def _rebuild_psn_games(cursor, admin_id):
     cursor.execute("CREATE INDEX idx_psn_games_linked ON psn_games(linked_game_id)")
 
 
-def _rebuild_psn_trophies(cursor, admin_id):
-    existing = [row[1] for row in cursor.execute("PRAGMA table_info(psn_trophies)")]
+def _set_trophies_aside(cursor):
+    """Move psn_trophies into a plain copy with no foreign key. Dropping
+    psn_games while trophies point at it would fail the commit, or delete
+    them where the key cascades (PASS-59-845)."""
+    cursor.execute("CREATE TABLE psn_trophies_keep AS SELECT * FROM psn_trophies")
+    cursor.execute("DROP TABLE psn_trophies")
+
+
+def _bring_trophies_back(cursor, admin_id):
+    """Create psn_trophies in its new shape and fill it from the copy."""
+    existing = [row[1] for row in cursor.execute("PRAGMA table_info(psn_trophies_keep)")]
     target = [c for c, _ in _PSN_TROPHIES_COLUMNS]
     shared = [c for c in target if c in existing and c != 'user_id']
     select_cols = ', '.join(shared)
     insert_cols = ', '.join(shared + ['user_id'])
+    owner = 'COALESCE(user_id, ?)' if 'user_id' in existing else '?'
 
-    cursor.execute(f"""
-        CREATE TABLE psn_trophies_new (
-            {_columns_ddl(_PSN_TROPHIES_COLUMNS)},
-            FOREIGN KEY (psn_game_id) REFERENCES psn_games(id)
-        )
-    """)
+    _create_psn_trophies_fresh(cursor)
     cursor.execute(
-        f"INSERT INTO psn_trophies_new ({insert_cols}) "
-        f"SELECT {select_cols}, ? FROM psn_trophies "
+        f"INSERT INTO psn_trophies ({insert_cols}) "
+        f"SELECT {select_cols}, {owner} FROM psn_trophies_keep "
         # Trophies of a PSN game that is gone are dropped (PASS-59-386).
         f"WHERE psn_game_id IN (SELECT id FROM psn_games)",
         (admin_id,),
     )
-    cursor.execute("DROP TABLE psn_trophies")
-    cursor.execute("ALTER TABLE psn_trophies_new RENAME TO psn_trophies")
-    cursor.execute(
-        "CREATE UNIQUE INDEX idx_psn_trophies_unique "
-        "ON psn_trophies(psn_game_id, trophy_id)"
-    )
-    cursor.execute(
-        "CREATE INDEX idx_psn_trophies_game ON psn_trophies(psn_game_id)"
-    )
-    cursor.execute(
-        "CREATE INDEX idx_psn_trophies_user ON psn_trophies(user_id)"
-    )
+    cursor.execute("DROP TABLE psn_trophies_keep")
 
 
 def apply(conn):
@@ -215,6 +209,7 @@ def apply(conn):
     cursor.execute("PRAGMA defer_foreign_keys = ON")
 
     admin_id = _admin_user_id(cursor)
+    trophies_aside = False
 
     # psn_games
     if not _table_exists(cursor, 'psn_games'):
@@ -243,10 +238,15 @@ def apply(conn):
                 "Migration 007: legacy psn_games table exists but no admin user "
                 "is available to backfill ownership. Create an admin user first."
             )
+        if _table_exists(cursor, 'psn_trophies'):
+            _set_trophies_aside(cursor)
+            trophies_aside = True
         _rebuild_psn_games(cursor, admin_id)
 
     # psn_trophies
-    if not _table_exists(cursor, 'psn_trophies'):
+    if trophies_aside:
+        _bring_trophies_back(cursor, admin_id)
+    elif not _table_exists(cursor, 'psn_trophies'):
         _create_psn_trophies_fresh(cursor)
     elif _has_column(cursor, 'psn_trophies', 'user_id'):
         cursor.execute(
@@ -265,7 +265,8 @@ def apply(conn):
                 "Migration 007: legacy psn_trophies table exists but no admin "
                 "user is available to backfill ownership."
             )
-        _rebuild_psn_trophies(cursor, admin_id)
+        _set_trophies_aside(cursor)
+        _bring_trophies_back(cursor, admin_id)
 
     # defer_foreign_keys auto-resets at COMMIT — no explicit restoration needed.
 

@@ -275,3 +275,31 @@ def test_027_rerun_queues_no_second_ra_refresh(tmp_path):
                             ).fetchone()[0] == 1
     finally:
         conn.close()
+
+
+@pytest.mark.parametrize('on_delete', ['', ' ON DELETE CASCADE'])
+def test_007_keeps_trophies_that_point_at_their_game_with_a_foreign_key(tmp_path, on_delete):
+    """PASS-59-845: dropping psn_games while psn_trophies pointed at it failed
+    the commit on every start, or deleted every trophy where the key cascades."""
+    conn = _open(str(tmp_path / 'm007f.db'))
+    try:
+        conn.execute('PRAGMA foreign_keys = ON')
+        admin_id = _seed_admin(conn)
+        conn.execute("CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT)")
+        conn.execute("CREATE TABLE psn_games (id INTEGER PRIMARY KEY, "
+                     "npwr_id TEXT NOT NULL UNIQUE, title TEXT, linked_game_id INTEGER)")
+        conn.execute("CREATE TABLE psn_trophies (id INTEGER PRIMARY KEY, psn_game_id INTEGER "
+                     f"NOT NULL REFERENCES psn_games(id){on_delete}, trophy_id INTEGER, name TEXT)")
+        conn.execute("INSERT INTO psn_games VALUES (1, 'NPWR1', 'One', NULL), (2, 'NPWR2', 'Two', NULL)")
+        conn.execute("INSERT INTO psn_trophies VALUES (5, 1, 0, 'A'), (6, 2, 0, 'B')")
+        conn.commit()
+
+        _run(conn, '007_psn_user_id')
+
+        assert conn.execute("SELECT id, psn_game_id, name, user_id FROM psn_trophies "
+                            "ORDER BY id").fetchall() == [(5, 1, 'A', admin_id), (6, 2, 'B', admin_id)]
+        assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
+        names = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE name LIKE 'psn_%'")}
+        assert names == {'psn_games', 'psn_trophies'}
+    finally:
+        conn.close()
