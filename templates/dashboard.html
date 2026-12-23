@@ -3,6 +3,7 @@
 {% from "_macros/boxart_cell.html" import boxart_cell %}
 {% from "_macros/scraper_status.html" import scraper_status_row %}
 {% from "_macros/score_bands.html" import health_color, health_band, health_label %}
+{% from "_macros/stat_figure.html" import stat_figure %}
 
 {% block title %}Dashboard - RetroDB{% endblock %}
 
@@ -158,7 +159,7 @@
             <span class="stat-label">{{ _('Total Systems') }}</span>
             <div class="stat-icon">🖥️</div>
         </div>
-        <div class="stat-value">{{ stats.total_systems|format_number }}</div>
+        {{ stat_figure(stats.total_systems|format_number) }}
         <div class="stat-subtitle">{{ _('Gaming platforms') }}</div>
     </div>
 
@@ -167,7 +168,7 @@
             <span class="stat-label">{{ _('Total Games') }}</span>
             <div class="stat-icon">🎮</div>
         </div>
-        <div class="stat-value">{{ stats.total_games|format_number }}</div>
+        {{ stat_figure(stats.total_games|format_number) }}
         <div class="stat-subtitle">{{ _('ROMs in library') }}</div>
     </div>
 
@@ -176,7 +177,7 @@
             <span class="stat-label">{{ _('Missing Metadata') }}</span>
             <div class="stat-icon">⚠️</div>
         </div>
-        <div class="stat-value">{{ stats.missing_metadata|format_number }}</div>
+        {{ stat_figure(stats.missing_metadata|format_number) }}
         <div class="stat-subtitle">
             {% if stats.missing_metadata > 0 %}
                 <a href="{{ url_for('games.all_games') }}" style="color: inherit;">{{ _('Action required') }}</a>
@@ -191,7 +192,7 @@
             <span class="stat-label">{{ _('Complete') }}</span>
             <div class="stat-icon">✅</div>
         </div>
-        <div class="stat-value">{{ stats.scraped_games|format_number }}</div>
+        {{ stat_figure(stats.scraped_games|format_number) }}
         <div class="stat-subtitle">{{ _('Games with metadata') }}</div>
     </div>
 </div>
@@ -203,8 +204,7 @@
             <span class="stat-label">{{ _('Total Storage') }}</span>
             <div class="stat-icon">💾</div>
         </div>
-        {% set storage = stats.total_storage|format_size %}
-        <div class="stat-value stat-value-size" style="--chars: {{ storage|length }}">{{ storage }}</div>
+        {{ stat_figure(stats.total_storage|format_size) }}
         <div class="stat-subtitle">{{ _('ROM library size') }}</div>
     </div>
 
@@ -213,7 +213,7 @@
             <span class="stat-label">{{ _('Completion Rate') }}</span>
             <div class="stat-icon">🏆</div>
         </div>
-        <div class="stat-value">{{ stats.completion_rate }}%</div>
+        {{ stat_figure(stats.completion_rate ~ '%') }}
         <div class="stat-subtitle">{% trans count=stats.completed_games, n=stats.completed_games|format_number %}{{ n }} game beaten{% pluralize %}{{ n }} games beaten{% endtrans %}</div>
     </div>
 
@@ -222,7 +222,7 @@
             <span class="stat-label">{{ _('Achievements') }}</span>
             <div class="stat-icon">⭐</div>
         </div>
-        <div class="stat-value">{{ stats.total_earned_achievements|format_number }}</div>
+        {{ stat_figure(stats.total_earned_achievements|format_number) }}
         <div class="stat-subtitle">
             {% if stats.total_available_achievements > 0 %}
                 {% trans n=stats.total_available_achievements|format_number %}of {{ n }} available{% endtrans %}
@@ -237,7 +237,7 @@
             <span class="stat-label">{{ _('Playtime') }}</span>
             <div class="stat-icon">⏱️</div>
         </div>
-        <div class="stat-value">{{ stats.total_hltb_hours|format_number }}h</div>
+        {{ stat_figure((stats.total_hltb_hours|format_number) ~ 'h') }}
         <div class="stat-subtitle">{{ _('Estimated total play time') }}</div>
     </div>
 </div>
