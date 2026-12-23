@@ -227,3 +227,33 @@ def test_two_deletes_at_once_keep_one_copy(dup_scan, monkeypatch):  # noqa: F811
     for t in threads:
         t.join()
     assert [a.exists(), b.exists()].count(True) == 1
+
+
+@pytest.mark.parametrize('changed', ['the kept copy', 'the deleted file', 'a kept track'])
+def test_duplicate_delete_refuses_when_a_file_changed_since_the_scan(
+        dup_scan, changed):  # noqa: F811
+    post, roms, _run = dup_scan
+    if changed == 'a kept track':
+        files = []
+        for name in ('a', 'b'):
+            (roms / f'{name}.bin').write_bytes(b'whole disc')
+            files.append(roms / f'{name}.cue')
+            files[-1].write_text(f'FILE "{name}.bin" BINARY\n', encoding='utf-8')
+        a, b = files
+        target = roms / 'b.bin'
+    else:
+        a, b = roms / 'a.sfc', roms / 'b.sfc'
+        for f in (a, b):
+            f.write_bytes(b'whole game')
+        target = b if changed == 'the kept copy' else a
+    task_id = post('/api/rom-tools/duplicate-finder/scan',
+                   {'path': str(roms), 'method': 'hash'}).get_json()['task_id']
+    for _ in range(200):
+        if tools._rom_tool_tasks[task_id]['status'] != 'running':
+            break
+        time.sleep(0.02)
+    assert tools._rom_tool_tasks[task_id]['results']['groups']
+    target.write_bytes(b'cut')
+    results = _delete(post, task_id, a)
+    assert (results['deleted'], results['failed']) == (0, 1)
+    assert a.exists()

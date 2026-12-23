@@ -1238,6 +1238,17 @@ def _disc_tracks(fp):
     return [t for t in sheet_tracks(fp) if os.path.isfile(t)]
 
 
+def _file_stamp(fp):
+    """Size and change time of a file, and of each track when it is a sheet;
+    None when one cannot be read. The duplicate scan records it, and the
+    delete compares it (PASS-59-845)."""
+    try:
+        stats = [os.stat(p) for p in (fp, *(_disc_tracks(fp) or ()))]
+    except OSError:
+        return None
+    return [[s.st_size, s.st_mtime_ns] for s in stats]
+
+
 def _content_hash(fp, tracks):
     """A file's hash; a sheet's covers each of its tracks in sheet
     order, so two discs whose sheets read alike are not copies."""
@@ -1295,7 +1306,8 @@ def _run_duplicate_scan(task, path, method, recursive, ignore_region, include_ar
             'name': os.path.basename(f),
             # What deleting it frees: a sheet goes with its tracks.
             'size': stat_info.st_size + (content_size if tracks is not None else 0),
-            'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat()
+            'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat(),
+            'stamp': _file_stamp(f),
         }
         items.append((info, tracks, content_size, _duplicate_name_key(stem, ignore_region)))
 
@@ -1446,6 +1458,9 @@ def api_duplicate_finder_delete():
                      expired=True)
     groups = [{f['path'] for f in found.get('files', [])}
               for found in task.get('results', {}).get('groups', [])]
+    stamps = {f['path']: f['stamp']
+              for found in task.get('results', {}).get('groups', [])
+              for f in found.get('files', []) if 'stamp' in f}
     requested = set(files)
     if any(group <= requested for group in groups):
         return error(_('Keep at least one copy of each game. Nothing was deleted.'), 400)
@@ -1491,6 +1506,15 @@ def api_duplicate_finder_delete():
                 results['errors'].append(_(
                     'Not deleted, because the copy you are keeping is on another system: %(path)s',
                     path=fp))
+                continue
+                # PASS-59-845 — the scan compared content as it was then. A file cut
+            # short or replaced since is no longer known to be a copy.
+            copies = [f for f in copies if _file_stamp(f) == stamps.get(f, _file_stamp(f))]
+            if not copies or (os.path.exists(fp)
+                              and _file_stamp(fp) != stamps.get(fp, _file_stamp(fp))):
+                results['failed'] += 1
+                results['errors'].append('%s (%s)' % (
+                    _('These scan results have expired. Scan again, then delete.'), fp))
                 continue
             kept = copies[0]
             if any(playlists_naming(track, playlist_cache) for track in tracks):
