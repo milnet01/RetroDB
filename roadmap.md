@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=808 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=811 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -8404,7 +8404,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-528] **Installer and launcher checks live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-528] **Installer and launcher checks live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02-F01, L02-F02, L02-F07, L02-F10
@@ -8443,7 +8443,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-531] **Launcher install script and install window failure path are explained and safe (readability, MEDIUM).**
+- ✅ [PASS-59-531] **Launcher install script and install window failure path are explained and safe (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L02-F08, L02-F09
@@ -9282,7 +9282,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-580] **The MAME set-name and BIOS rules are written once (readability, LOW).**
+- ✅ [PASS-59-580] **The MAME set-name and BIOS rules are written once (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L15-F12, L15-F13, L15-F14, L15-F15
@@ -9795,7 +9795,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-609] **Swapping a folder into place is one helper that restores the old one on failure (readability, MEDIUM).**
+- ✅ [PASS-59-609] **Swapping a folder into place is one helper that restores the old one on failure (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L18-F01
@@ -9808,7 +9808,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-610] **Launch code comments and docstrings are true (readability, MEDIUM).**
+- ✅ [PASS-59-610] **Launch code comments and docstrings are true (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L18-F02, L18-F04, L18-F05, L18-F06, L18-F07, L18-F08,
@@ -9824,7 +9824,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-611] **Launch settings rules are written once (readability, LOW).**
+- ✅ [PASS-59-611] **Launch settings rules are written once (readability, LOW).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L18-F03, L18-F11, L18-F12, L18-F13, L18-F14, L18-F18
@@ -10300,7 +10300,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-640] **Rating systems, completion labels, badges and the CSRF helper live in one place (readability, MEDIUM).**
+- ✅ [PASS-59-640] **Rating systems, completion labels, badges and the CSRF helper live in one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L22-F05, L22-F06, L22-F07, L22-F18
@@ -10328,7 +10328,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-642] **Launch and relaunch share one reply handler (readability, MEDIUM).**
+- ✅ [PASS-59-642] **Launch and relaunch share one reply handler (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L22-F09
@@ -10719,7 +10719,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07.
 
-- 📋 [PASS-59-664] **Theme colours and their tints follow the theme from one place (readability, MEDIUM).**
+- ✅ [PASS-59-664] **Theme colours and their tints follow the theme from one place (readability, MEDIUM).**
   - **Review type**: Readability (review-readability, 2026-12-07).
   - **Status**: planned. Verified against the code on 2026-12-07.
   - **Findings**: L25-F10, L25-F11
@@ -11870,6 +11870,36 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** A game file tagged (Netherlands), (Sweden), (Canada) or (v1.0.1) keeps that tag in its title, unlike (Europe) or (v1.1).
   Kind: fix.
   Source: Batch 70 fix lanes 2026-12-23.
+
+- 📋 [PASS-59-809] **Red and purple text on its own tint is hard to read, mostly in the default theme (accessibility, MEDIUM).**
+  - **Where**: accent text on a tint of itself falls below 4.5:1. The
+    selectors by theme are in
+    `.review-reports/2026-12-07/contrast-below-4.5.md` (local only).
+  - **Fix**: give the default theme the lift the others have, through the
+    `--*-text` names in `static/css/core/variables.css`, and move the
+    remaining selectors onto those names. This changes how the default
+    theme looks, slightly.
+  **Layman:** Some red and purple labels and buttons are too dim against their tinted background, most of all in the default theme.
+  Kind: accessibility.
+  Source: Batches 62-63 lanes and reviews 2026-12-23.
+
+- 📋 [PASS-59-810] **The start-up folder list in app.py overlaps the installers' list (LOW).**
+  - **Where**: `app.py` makes its own list of image folders at start-up;
+    `installer_core.DIRECTORIES` lacks `controllers`, which that list has.
+  - **Check first**: whether `app.py` still starts when a file sits where a
+    folder belongs. The launchers now warn and go on in that case.
+  - **Also**: `_labels()` in `services/standalone_settings.py` has no
+    caller.
+  **Layman:** Two lists say which folders RetroDB needs, and they do not match.
+  Kind: refactor.
+  Source: Batches 62-63 lanes and reviews 2026-12-23.
+
+- 📋 [PASS-59-811] **The Afrikaans changelog calls cheats two different things (LOW).**
+  - **Where**: `data/changelog.af.yaml` has "kuskopie" and "kusargief" for
+    cheat copy and cheat archive; the catalog says "kulkodes".
+  **Layman:** The Afrikaans release notes use odd words for cheats where the app says kulkodes.
+  Kind: doc-fix.
+  Source: Batches 62-63 lanes and reviews 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
