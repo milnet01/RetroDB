@@ -117,7 +117,8 @@ below it.
    version's helper means the update protocol is always the newest one, and
    on Windows nothing needs to replace a running program.
 4. Answer the request, then shut down exactly as `/api/shutdown` does
-   (drain jobs, SIGTERM).
+   (drain jobs, SIGTERM). The drain runs before the signal, because on
+   Windows the signal ends the process at once.
 
 The browser shows "Restarting…" and polls `/health` until it reports a
 version, then reloads.

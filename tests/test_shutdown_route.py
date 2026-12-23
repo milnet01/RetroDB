@@ -156,9 +156,13 @@ def test_shutdown_body_sigterms_its_own_pid(admin_client, armed_threads,
     import routes.maintenance as maint
     monkeypatch.setattr(maint, 'time', SimpleNamespace(sleep=naps.append))
     monkeypatch.setattr(os, 'kill', lambda pid, sig: calls.append((pid, sig)))
+    # Drained here too: on Windows the SIGTERM ends the process at once and
+    # the handler never runs (PASS-59-845).
+    monkeypatch.setattr('services.jobs.base.request_shutdown',
+                        lambda timeout=None: calls.append('drain'))
     body()
 
     assert naps == [1], 'the body must still wait a second for the reply to flush'
 
-    assert calls == [(os.getpid(), signal.SIGTERM)], \
-        f'expected one SIGTERM to our own pid, got {calls}'
+    assert calls == ['drain', (os.getpid(), signal.SIGTERM)], \
+        f'expected a job drain, then one SIGTERM to our own pid, got {calls}'

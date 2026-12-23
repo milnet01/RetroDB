@@ -672,9 +672,10 @@ def api_restart():
 def api_shutdown():
     """Gracefully shut the server down.
 
-    Mirrors api_restart's delayed-thread pattern, but sends SIGTERM to trigger
-    the graceful-drain handler installed in app.py (drains running jobs, then
-    re-raises to exit) instead of re-exec'ing. The ~1 s sleep lets the JSON
+    Mirrors api_restart's delayed-thread pattern, but ends with SIGTERM
+    instead of re-exec'ing. The jobs are drained here as well as in app.py's
+    SIGTERM handler: on Windows os.kill ends the process at once and that
+    handler never runs (PASS-59-845). The ~1 s sleep lets the JSON
     response flush to the browser before the process dies.
 
     SIGTERM (not sys.exit / os._exit): sys.exit only unwinds this worker thread
@@ -682,7 +683,9 @@ def api_shutdown():
     handler exists to provide.
     """
     def shutdown():
+        from services.jobs.base import request_shutdown
         time.sleep(1)
+        request_shutdown(timeout=5.0)
         os.kill(os.getpid(), signal.SIGTERM)
 
     threading.Thread(target=shutdown, daemon=True).start()

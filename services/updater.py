@@ -575,9 +575,13 @@ def _spawn(argv, cwd):
 def _shutdown_soon():
     """As /api/shutdown: let the reply flush, drain jobs, SIGTERM."""
     import signal
+    from services.jobs.base import request_shutdown
 
     def go():
         time.sleep(1)
+        # On Windows os.kill ends the process at once, so app.py's SIGTERM
+        # handler never runs there: drain here.
+        request_shutdown(timeout=5.0)
         os.kill(os.getpid(), signal.SIGTERM)
     threading.Thread(target=go, daemon=True).start()
 

@@ -4,6 +4,7 @@ Spec: docs/specs/PASS-59-169-self-updater.md §5.
 import json
 import os
 import sqlite3
+from types import SimpleNamespace
 
 import pytest
 
@@ -79,3 +80,19 @@ def test_the_plan_names_the_database_by_its_full_path(tmp_path, monkeypatch):
     plan = updater.build_plan('/tree', 'source', '9.0.0', 5000, updater._backup_path('9.0.0'))
     assert plan['db_path'] == str(tmp_path / 'mine' / 'roms.db')
     assert plan['db_backup'].startswith(str(tmp_path / 'mine' / 'backups'))
+
+
+# --- Running jobs save before the server stops -------------------------------
+
+def test_an_install_drains_the_jobs_itself(monkeypatch):
+    """On Windows os.kill ends the process at once, so app.py's handler, which
+    drains the jobs elsewhere, never runs."""
+    steps = []
+    monkeypatch.setattr('services.jobs.base.request_shutdown',
+                        lambda timeout=None: steps.append('drain'))
+    monkeypatch.setattr(updater.os, 'kill', lambda pid, sig: steps.append('kill'))
+    monkeypatch.setattr(updater, 'time', SimpleNamespace(sleep=lambda s: None))
+    monkeypatch.setattr(updater, 'threading', SimpleNamespace(
+        Thread=lambda target, daemon: SimpleNamespace(start=target)))
+    updater._shutdown_soon()
+    assert steps == ['drain', 'kill']
