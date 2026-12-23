@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=831 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=832 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12652,6 +12652,22 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   **Layman:** Three small styles on the PlayStation pages are written twice, so a change to one can miss the other.
   Kind: refactor.
   Source: Batches 72 and 73, noted 2026-12-23.
+
+- 📋 [PASS-59-832] **Record "What's new" clips for the website after 4.0.0 is published (LOW, S)**
+  - Asked by the website session on 2026-12-23, for the user. Brief:
+    `~/.local/share/claude-handoff/whats-new-videos-brief-2026-12-23.md`.
+  - Three to six clips of 4 to 10 seconds from the published release only,
+    with made-up data and the version text in the corner hidden. The user
+    has allowed real game art for RetroDB videos.
+  - Suggested: search from every page, regional versions shown as one game,
+    cheats with on/off switches, RetroDB updating itself.
+  - Clips and `notes.md` go to
+    `/mnt/Games/Trailers/incoming/retrodb-whats-new/`; then message the
+    website session. Record together with PASS-59-112.
+  **Layman:** Short clips of the new features, for a video on the project website.
+  Kind: marketing.
+  Source: peer-request-2026-12-23.
+  Priority: 3.
 
 ## Desktop milestone 1 — browse and play
 
