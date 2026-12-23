@@ -735,6 +735,18 @@
     label: "RetroDB now starts, with a warning in the log, when a file is in the way of one of its folders"
   - type: fix
     label: "Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses"
+  - type: fix
+    label: "CHD Verify and CHD Converter now notice a damaged disc image that the conversion tool itself reports as fine, so the original is no longer deleted after a bad conversion. A failed check says why, and PSP discs are converted in the form PPSSPP recommends"
+  - type: fix
+    label: "The Multi-Disc Organizer moves a disc's .cue or .gdi file together with all its tracks, refuses an incomplete disc and names the missing file, and also covers Mega CD, Philips CD-i and the Japanese Saturn folder. A game with a playlist now starts from its first disc in emulators that cannot read playlists, such as PCSX2, RPCS3 and Cemu"
+  - type: fix
+    label: "A Full Re-scrape without Keep existing media replaces old screenshots again, whichever site they come from. A file marked as a bad dump is no longer suggested as a version of a good copy, and scrapes that run at the same time stay within your ScreenScraper account's limit"
+  - type: fix
+    label: "Error and success messages shown at the same time no longer cover each other. German and Afrikaans pages fit a phone screen, long PSN trophy counts stay inside their boxes, and button and log texts on the ROM Tools and trophy pages appear in your language"
+  - type: fix
+    label: "PSN trophy sync now follows the same rule as Steam and Xbox: only editors and admins can start it. A PSN game with no console listed is skipped instead of failing, and viewers no longer see tools they cannot use"
+  - type: fix
+    label: "Files you add to your own RetroArch folders now reach the browser player at the next launch, and a queued scrape moved to the front no longer runs twice. A rate-limit check that fails says which service failed and why"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

@@ -1101,6 +1101,24 @@
   - type: fix
     label: 重複ファインダーは、もう一方のコピーを削除する前に、残すディスクイメージのトラックファイルがすべて揃っていることを確認するようになりました。また、重複するスクリーンショットを削除しても、別のゲームがまだ使っている画像は残ります
     en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
+  - type: fix
+    label: "CHD検証とCHDコンバーターは、変換ツール自体が正常と報告する破損ディスクイメージを検出するようになり、変換に失敗したあとで元のファイルが削除されることはなくなりました。チェックに失敗した場合は理由が表示され、PSP のディスクは PPSSPP が推奨する形式で変換されます"
+    en: "CHD Verify and CHD Converter now notice a damaged disc image that the conversion tool itself reports as fine, so the original is no longer deleted after a bad conversion. A failed check says why, and PSP discs are converted in the form PPSSPP recommends"
+  - type: fix
+    label: "マルチディスクオーガナイザーは、ディスクの .cue または .gdi ファイルをすべてのトラックと一緒に移動し、不完全なディスクは拒否して欠けているファイル名を示します。Mega CD、Philips CD-i、日本版 Saturn のフォルダーにも対応しました。プレイリストのあるゲームは、PCSX2、RPCS3、Cemu などプレイリストを読めないエミュレーターでは 1 枚目のディスクから起動するようになりました"
+    en: "The Multi-Disc Organizer moves a disc's .cue or .gdi file together with all its tracks, refuses an incomplete disc and names the missing file, and also covers Mega CD, Philips CD-i and the Japanese Saturn folder. A game with a playlist now starts from its first disc in emulators that cannot read playlists, such as PCSX2, RPCS3 and Cemu"
+  - type: fix
+    label: "「既存のメディアを保持」をオフにした完全再取得では、どのサイトから取得したものでも古いスクリーンショットが再び置き換えられます。不良ダンプと印の付いたファイルは正常なコピーの別バージョンとして提案されなくなり、同時に実行するスクレイプは ScreenScraper アカウントの上限内に収まります"
+    en: "A Full Re-scrape without Keep existing media replaces old screenshots again, whichever site they come from. A file marked as a bad dump is no longer suggested as a version of a good copy, and scrapes that run at the same time stay within your ScreenScraper account's limit"
+  - type: fix
+    label: "同時に表示されるエラーと成功のメッセージが重ならなくなりました。ドイツ語とアフリカーンス語のページがスマートフォンの画面に収まり、長い PSN トロフィー数は枠内に表示され、ROMツールとトロフィーのページのボタンやログの文章が選択した言語で表示されます"
+    en: "Error and success messages shown at the same time no longer cover each other. German and Afrikaans pages fit a phone screen, long PSN trophy counts stay inside their boxes, and button and log texts on the ROM Tools and trophy pages appear in your language"
+  - type: fix
+    label: "PSN トロフィーの同期は Steam や Xbox と同じルールになり、開始できるのは編集者と管理者だけです。コンソールが記載されていない PSN ゲームはエラーにならずにスキップされ、閲覧者には使えないツールが表示されなくなりました"
+    en: "PSN trophy sync now follows the same rule as Steam and Xbox: only editors and admins can start it. A PSN game with no console listed is skipped instead of failing, and viewers no longer see tools they cannot use"
+  - type: fix
+    label: "自分の RetroArch フォルダーに追加したファイルは、次回の起動時にブラウザープレーヤーへ反映されるようになり、キューの先頭へ移動したスクレイプが 2 回実行されることもなくなりました。レート制限の確認に失敗した場合は、どのサービスがなぜ失敗したかが表示されます"
+    en: "Files you add to your own RetroArch folders now reach the browser player at the next launch, and a queued scrape moved to the front no longer runs twice. A rate-limit check that fails says which service failed and why"
   body: "<ul>\n  <li><strong>4.0はRetroDBのWeb版として最後の大きなバージョンです。</strong>今後の新バージョンは、Windows、Linux、macOS向けのデスクトップアプリと、Androidアプリになり、既存のライブラリをそのまま開けます。Web版は引き続き利用でき、バグ修正と、ときどき新機能も提供されます。デスクトップアプリが公開されたら、設定 → アップデート からリンクを確認できます。</li>\n  <li><strong>ヘルプのマニュアルがすべての言語で最新になりました。</strong>\n    英語のマニュアルにしかなかった項目も翻訳されました。</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

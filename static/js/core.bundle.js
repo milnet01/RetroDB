@@ -524,22 +524,21 @@ const Notifications = {
      */
     init() {
         if (!this.container) {
-            this.container = document.createElement('div');
-            this.container.id = 'notification-container';
-            this.container.className = 'notification-container';
-            this.container.setAttribute('role', 'status');
-            this.container.setAttribute('aria-live', 'polite');
-            this.container.setAttribute('aria-atomic', 'false');
-            document.body.appendChild(this.container);
-        }
-        if (!this.assertiveContainer) {
-            this.assertiveContainer = document.createElement('div');
-            this.assertiveContainer.id = 'notification-container-assertive';
-            this.assertiveContainer.className = 'notification-container';
-            this.assertiveContainer.setAttribute('role', 'alert');
-            this.assertiveContainer.setAttribute('aria-live', 'assertive');
-            this.assertiveContainer.setAttribute('aria-atomic', 'false');
-            document.body.appendChild(this.assertiveContainer);
+            const stack = document.createElement('div');
+            stack.className = 'notification-stack';
+            const region = (id, role, live) => {
+                const el = document.createElement('div');
+                el.id = id;
+                el.className = 'notification-container';
+                el.setAttribute('role', role);
+                el.setAttribute('aria-live', live);
+                el.setAttribute('aria-atomic', 'false');
+                stack.appendChild(el);
+                return el;
+            };
+            this.assertiveContainer = region('notification-container-assertive', 'alert', 'assertive');
+            this.container = region('notification-container', 'status', 'polite');
+            document.body.appendChild(stack);
         }
         if (window.NOTIFICATION_TIMEOUTS) {
             this.timeouts = { ...this.timeouts, ...window.NOTIFICATION_TIMEOUTS };
@@ -1963,7 +1962,7 @@ const UnifiedToastController = {
 
     /**
      * Set up BroadcastChannel for cross-tab communication.
-     * Messages: job-started, job-completed, job-cancelled
+     * Messages: job-started, job-ended, job-cancelled
      */
     setupBroadcastChannel() {
         try {
@@ -1978,7 +1977,7 @@ const UnifiedToastController = {
 
     /**
      * Broadcast a job event to all other tabs.
-     * @param {string} event - Event type: 'job-started', 'job-completed', 'job-cancelled'
+     * @param {string} event - Event type: 'job-started', 'job-ended', 'job-cancelled'
      * @param {string} jobType - Operation type (e.g. 'bulk-scrape', 'ra-sync')
      * @param {Object} [data] - Optional status data to include
      */
@@ -2007,7 +2006,7 @@ const UnifiedToastController = {
                 this._startActivePolling(jobType);
                 break;
             }
-            case 'job-completed': {
+            case 'job-ended': {
                 this.activeOperations.set(jobType, false);
                 const endpoint = this.pollingEndpoints.get(jobType);
                 if (endpoint) {
@@ -2408,7 +2407,7 @@ const UnifiedToastController = {
                 this._startActivePolling(type);
             } else if (!isActive && wasActive && data.completed) {
                 this._stopTypePolling(type);
-                this.broadcast('job-completed', type, data);
+                this.broadcast('job-ended', type, data);
             } else if (!isActive && wasActive && !data.completed && hasToast) {
                 this._stopTypePolling(type);
                 const endpoint2 = this.pollingEndpoints.get(type);
@@ -2419,7 +2418,7 @@ const UnifiedToastController = {
                 }
             } else if (!isActive && wasActive) {
                 this._stopTypePolling(type);
-                this.broadcast('job-completed', type, data);
+                this.broadcast('job-ended', type, data);
             } else if (!isActive && !this.pollCallbacks.has(type) && !hasToast) {
                 this._stopTypePolling(type);
             }

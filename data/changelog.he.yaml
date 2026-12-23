@@ -1101,6 +1101,24 @@
   - type: fix
     label: מאתר הכפילויות בודק עכשיו שלתמונת הדיסק שאתה שומר עדיין יש את כל קובצי הרצועות שלה לפני שהוא מוחק את העותק השני, ומחיקת צילומי מסך כפולים שומרת תמונה שמשחק אחר עדיין משתמש בה
     en: Duplicate Finder now checks that the disc image you keep still has all its track files before it deletes the other copy, and deleting duplicate screenshots keeps a picture another game still uses
+  - type: fix
+    label: "אימות CHD וממיר CHD מזהים עכשיו תמונת דיסק פגומה שכלי ההמרה עצמו מדווח עליה כתקינה, כך שהמקור כבר לא נמחק אחרי המרה גרועה. בדיקה שנכשלת מסבירה למה, ודיסקים של PSP מומרים בצורה ש-PPSSPP ממליץ עליה"
+    en: "CHD Verify and CHD Converter now notice a damaged disc image that the conversion tool itself reports as fine, so the original is no longer deleted after a bad conversion. A failed check says why, and PSP discs are converted in the form PPSSPP recommends"
+  - type: fix
+    label: "מארגן רב-דיסקים מעביר את קובץ ה-.cue או ה-.gdi של דיסק יחד עם כל הרצועות שלו, מסרב לדיסק לא שלם ומציין את הקובץ החסר, ומכסה עכשיו גם את Mega CD, את Philips CD-i ואת תיקיית ה-Saturn היפני. משחק עם רשימת השמעה מתחיל עכשיו מהדיסק הראשון שלו באמולטורים שלא יודעים לקרוא רשימות השמעה, כמו PCSX2, RPCS3 ו-Cemu"
+    en: "The Multi-Disc Organizer moves a disc's .cue or .gdi file together with all its tracks, refuses an incomplete disc and names the missing file, and also covers Mega CD, Philips CD-i and the Japanese Saturn folder. A game with a playlist now starts from its first disc in emulators that cannot read playlists, such as PCSX2, RPCS3 and Cemu"
+  - type: fix
+    label: "גירוד מלא מחדש בלי שמירת המדיה הקיימת מחליף שוב צילומי מסך ישנים, מכל אתר שהגיעו. קובץ שמסומן כ-dump פגום כבר לא מוצע כגרסה של עותק תקין, וגירודים שרצים במקביל נשארים בתוך המגבלה של חשבון ScreenScraper שלך"
+    en: "A Full Re-scrape without Keep existing media replaces old screenshots again, whichever site they come from. A file marked as a bad dump is no longer suggested as a version of a good copy, and scrapes that run at the same time stay within your ScreenScraper account's limit"
+  - type: fix
+    label: "הודעות שגיאה והצלחה שמוצגות בו-זמנית כבר לא מכסות זו את זו. דפים בגרמנית ובאפריקאנס מתאימים למסך של טלפון, ספירות ארוכות של גביעי PSN נשארות בתוך התיבות שלהן, וטקסטים של כפתורים ויומנים בדפי כלי ROM והגביעים מופיעים בשפה שלך"
+    en: "Error and success messages shown at the same time no longer cover each other. German and Afrikaans pages fit a phone screen, long PSN trophy counts stay inside their boxes, and button and log texts on the ROM Tools and trophy pages appear in your language"
+  - type: fix
+    label: "סנכרון גביעי PSN פועל עכשיו לפי אותו כלל כמו Steam ו-Xbox: רק עורכים ומנהלים יכולים להפעיל אותו. משחק PSN שלא רשומה לו קונסולה מדולג במקום להיכשל, וצופים כבר לא רואים כלים שאין להם אפשרות להשתמש בהם"
+    en: "PSN trophy sync now follows the same rule as Steam and Xbox: only editors and admins can start it. A PSN game with no console listed is skipped instead of failing, and viewers no longer see tools they cannot use"
+  - type: fix
+    label: "קבצים שאתה מוסיף לתיקיות RetroArch שלך מגיעים עכשיו לנגן בדפדפן כבר בהפעלה הבאה, וגירוד בתור שהועבר לראש התור כבר לא רץ פעמיים. בדיקת מגבלת קצב שנכשלת מציינת איזה שירות נכשל ולמה"
+    en: "Files you add to your own RetroArch folders now reach the browser player at the next launch, and a queued scrape moved to the front no longer runs twice. A rate-limit check that fails says which service failed and why"
   body: "<ul>\n  <li><strong>4.0 היא גרסת הווב הגדולה האחרונה של RetroDB.</strong> הגרסאות החדשות יהיו אפליקציית שולחן עבודה ל-Windows, ל-Linux ול-macOS, ואפליקציה ל-Android, והן יפתחו את הספרייה הקיימת שלכם. גרסת הווב נשארת זמינה וממשיכה לקבל תיקוני באגים, ומדי פעם גם תכונה חדשה. הגדרות ← עדכונים יקשר לאפליקציית שולחן העבודה כשהיא תהיה זמינה.</li>\n  <li><strong>מדריך העזרה מעודכן בכל השפות.</strong>\n    קטעים שהיו רק במדריך באנגלית תורגמו.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4
