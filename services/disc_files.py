@@ -116,6 +116,11 @@ def _playlist_entries(m3u):
             yield line, os.path.join(folder, entry)
 
 
+def playlist_discs(m3u):
+    """The disc paths a .m3u lists, in order, whether or not they exist."""
+    return [path for _line, path in _playlist_entries(m3u)]
+
+
 def _listed_in(folder):
     """{m3u: set of real paths it lists} for each playlist in `folder`."""
     return {m3u: {os.path.realpath(p) for _l, p in _playlist_entries(m3u)}

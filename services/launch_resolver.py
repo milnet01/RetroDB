@@ -51,6 +51,7 @@ from flask_babel import gettext as _
 
 from services.atomic_io import atomic_write_text
 from services.database import query
+from services.disc_files import playlist_discs
 from services.game_query import load_game
 from services.launcher.base import LaunchContext, LaunchResolutionError
 from services import cheats, player, player_cores, player_install, ra_sign_in
@@ -85,6 +86,26 @@ _KEYBOARD_CORE_PREFIXES = (
 # -----------------------------------------------------------------------------
 # Helpers
 # -----------------------------------------------------------------------------
+
+# PASS-59-827 — emulators that open no .m3u: the standalones by binary_name
+# (no playlist handling in their sources) and the cores whose .info does not
+# list m3u.
+_NO_PLAYLIST_BINARIES = frozenset({'pcsx2-qt', 'rpcs3', 'cemu', 'PPSSPPSDL'})
+_NO_PLAYLIST_CORES = ('neocd_', 'ppsspp_', 'yabasanshiro_')
+
+
+def _content_path(emu, core_path: str, rom_path: Path) -> Path:
+    """What the emulator is given: the ROM, or for a playlist it cannot open,
+    the playlist's first disc that exists."""
+    if rom_path.suffix.lower() != '.m3u':
+        return rom_path
+    no_playlist = (Path(core_path).name.startswith(_NO_PLAYLIST_CORES) if core_path
+                   else emu.get('binary_name') in _NO_PLAYLIST_BINARIES)
+    if not no_playlist:
+        return rom_path
+    return next((Path(d) for d in playlist_discs(str(rom_path)) if os.path.exists(d)),
+                rom_path)
+
 
 def _is_keyboard_core(core: str) -> bool:
     """True for a keyboard computer's core; `core` is a file name or a path."""
@@ -636,11 +657,12 @@ def _player_context(game, emu, sys_emu, binary_argv_prefix, rom_path_obj) -> Lau
     if not core_path_obj.exists():
         raise player_cores.CoreMissing(core, game['system_id'], game['system_name'],
                                        core_path_obj)
-    problem = rom_launch_problem(rom_path_obj)
+    content = _content_path(emu, str(core_path_obj), rom_path_obj)
+    problem = rom_launch_problem(rom_path_obj) or rom_launch_problem(content)
     if problem:
         raise LaunchResolutionError(problem)
     token = secrets.token_urlsafe(12)
-    rom_abs = rom_path_obj.resolve()
+    rom_abs = content.resolve()
     player.check_launch(game, sys_emu, rom_abs)
     try:
         if not sys_emu:
@@ -725,11 +747,12 @@ def resolve_launch_context(game_id: int) -> LaunchContext:
     rom_path_obj = Path(game['rom_path'])
     if emu.get('is_player'):
         return _player_context(game, emu, sys_emu, binary_argv_prefix, rom_path_obj)
-    substituted = _build_args(emu, sys_emu, game, rom_path_obj, core_path)
+    content = _content_path(emu, core_path, rom_path_obj)
+    substituted = _build_args(emu, sys_emu, game, content, core_path)
 
     # ---- validate rom_path under scan roots ---------------------------------
     # Before any settings file is written, so a refused launch writes none.
-    problem = rom_launch_problem(rom_path_obj)
+    problem = rom_launch_problem(rom_path_obj) or rom_launch_problem(content)
     if problem:
         raise LaunchResolutionError(problem)
     leading_args = _retroarch_overrides(core_path) if emu.get('is_retroarch') else []
