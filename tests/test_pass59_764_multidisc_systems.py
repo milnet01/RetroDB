@@ -6,7 +6,8 @@ import pytest
 from routes import reports
 from services.game_utils import DISC_SYSTEM_FOLDERS
 
-# Systems whose emulator, as RetroDB sets it up, opens no .m3u or does not exist.
+# Systems the organizer does not offer: RetroDB sets up no emulator for them, or
+# (psp) one with no playlist support.
 NOT_OFFERED = ('tg-cd', 'neogeocdjp', 'amigacd32',
                'cdtv', 'cdi', 'atarijaguarcd', 'jaguarcd', 'fmtowns', 'psp', 'xbox',
                'xbox360')
