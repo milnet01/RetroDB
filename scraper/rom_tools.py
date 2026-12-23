@@ -153,12 +153,23 @@ def chd_system_of(path: str, rom_root: str) -> str:
 
 def chd_skip_reason(path: str, system: str) -> Optional[str]:
     """Why a disc image is not converted: 'no_chd_support' (its emulator
-    cannot read CHD), 'mds_unsupported' (chdman cannot read .mds), or None."""
+    cannot read CHD), 'mds_unsupported' (chdman cannot read .mds),
+    'sheet_track' (a .cue or .gdi names it, so it is part of that disc), or
+    None."""
     if system in CHD_UNREADABLE_SYSTEMS:
         return 'no_chd_support'
     if os.path.splitext(path)[1].lower() == '.mds':
         return 'mds_unsupported'
+    if _is_sheet_track(path):
+        return 'sheet_track'
     return None
+
+
+def _is_sheet_track(path: str) -> bool:
+    """Whether a .cue or .gdi in the file's folder names it. A sheet is never
+    counted as a track, even when a malformed one names it."""
+    return (os.path.splitext(path)[1].lower() not in SHEETS
+            and bool(sheets_naming(path)))
 
 
 def chd_command(path: str, system: str) -> List[str]:
@@ -368,7 +379,10 @@ def _delete_converted_source(src: Path, chd: Path) -> None:
     they go too, except a track another sheet in the folder still names.
     A playlist that listed the source lists the .chd instead. A sheet that
     names a sheet, a playlist or a CHD as a track is malformed: that file
-    stays (PASS-59-370)."""
+    stays (PASS-59-370). A source that is itself a track of a sheet is never
+    deleted (PASS-59-840)."""
+    if _is_sheet_track(str(src)):
+        raise OSError(f"{src.name} is a track of a .cue or .gdi file")
     tracks = sheet_tracks(str(src))
     repoint_playlists(str(src), str(chd))
     src.unlink()

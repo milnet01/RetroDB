@@ -894,6 +894,8 @@ def _chd_skip_text(code):
     worker) gettext returns the English text."""
     if code == 'no_chd_support':
         return _('This system\'s emulator cannot read CHD files')
+    if code == 'sheet_track':
+        return _('A .cue or .gdi file lists this as a track; convert that file instead')
     return _('chdman cannot read .mds files; convert it to .cue or .iso first')
 
 
