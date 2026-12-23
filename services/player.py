@@ -25,6 +25,7 @@ import re
 import shlex
 import socket
 import sys
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -193,14 +194,21 @@ def _set_keys(path: Path, values: dict) -> None:
 # -----------------------------------------------------------------------------
 
 def _record(game_id: int) -> dict:
+    """The game's record, empty when it has none. A damaged one is moved
+    aside. One that cannot be read now raises OSError: the caller would save
+    an empty record over the user's settings (PASS-59-845)."""
     path = _game_file(game_id, 'json')
     try:
         rec = json.loads(path.read_text(encoding='utf-8'))
+        if not isinstance(rec, dict):
+            raise ValueError('not a record')
     except FileNotFoundError:
         rec = {}
-    except (OSError, ValueError) as e:
-        logger.warning("Player settings of game %s unreadable (%s); starting from "
-                       "the recommended ones", game_id, e)
+    except ValueError as e:
+        kept = path.with_name(f'{path.name}.corrupt-{time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())}')
+        path.replace(kept)
+        logger.warning("Player settings of game %s are damaged (%s); kept as %s, starting "
+                       "from the recommended ones", game_id, e, kept)
         rec = {}
     for part in ('written', 'user'):
         rec.setdefault(part, {}).setdefault('cfg', {})
@@ -236,13 +244,20 @@ def release_keys(game_id: int, keys) -> None:
 
 
 def is_customised(game_id: int) -> bool:
-    return _record(game_id)['customised']
+    try:
+        return _record(game_id)['customised']
+    except OSError as e:
+        logger.warning("Player settings of game %s cannot be read now: %s", game_id, e)
+        return False
 
 
 def reset(game_id: int) -> None:
     """Reset to recommended: the next launch writes fresh files. The FBNeo
     cheat copy the record names goes first, as only the record finds it."""
-    placed = _record(game_id).get('fbneo_cheats')
+    try:
+        placed = _record(game_id).get('fbneo_cheats')
+    except OSError:
+        placed = None    # unreadable: it is deleted below all the same
     if placed:
         Path(placed).unlink(missing_ok=True)
     for ext in ('cfg', 'opt', 'json'):
@@ -408,6 +423,7 @@ def _keep_session_changes(game_id: int, rom_path: Path, token: str) -> None:
     from services import cheats
     cheats.take_back(game_id, rom_path, profile_dir())
     rec = _record(game_id)
+    absorbed = []
     for part in ('cfg', 'opt'):
         current = _read(_game_file(game_id, part)) or {}
         for key, value in current.items():
@@ -430,7 +446,10 @@ def _keep_session_changes(game_id: int, rom_path: Path, token: str) -> None:
                 continue
             rec['user']['cfg'][key] = value
             rec['written']['cfg'].pop(key, None)
-        path.unlink()
+        absorbed.append(path)
     if rec['user']['cfg']:
         _write(_game_file(game_id, 'cfg'), _compose(rec, 'cfg'))
     _save_record(game_id, rec)
+    # Only once their values are saved: a failed write loses nothing.
+    for path in absorbed:
+        path.unlink()

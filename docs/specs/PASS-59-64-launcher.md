@@ -350,7 +350,9 @@ contain `|`.
   *customised* mark. After a session, a key whose value differs from what
   RetroDB wrote, or that was absorbed from an override, becomes a user-set
   key and marks the game *customised*. From then on RetroDB regenerates
-  only the keys that are not user-set.
+  only the keys that are not user-set. A damaged `.json` is kept beside
+  it as `<game_id>.json.corrupt-<time>`. One that cannot be read at that
+  moment stops the launch, so an empty record is never saved over it.
 - **Reset to recommended** deletes the game's `.cfg`, `.opt` and `.json`,
   and the FBNeo cheat copy that `.json` names (PASS-59-155 §4.9).
   The next launch writes fresh ones. It is
@@ -578,6 +580,8 @@ Stopping a player, as the fork session read its source:
   mark the game customised. A file with any line that is neither a
   setting, a comment nor blank counts as malformed. Left in the config directory, the next
   session's scan would absorb it into whichever game ran next.
+- **The hook cannot save the game's record** → the override files stay, so
+  the menu changes are not lost; the next session's scan absorbs them.
 - **Two sessions of one game** → prevented by `launch_concurrent_same_game`
   (`reject` by default). Under `kill_and_relaunch`, `kill()` runs the
   killed session's hook before the new launch writes the game cfg (§4.5).

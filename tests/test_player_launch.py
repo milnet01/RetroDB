@@ -578,3 +578,66 @@ def test_run_layer_is_deleted_even_when_the_session_cleanup_fails(playerdb, monk
     with pytest.raises(OSError):
         player.after_session(1, Path('/nonexistent/game.cue'), layer.stem)
     assert not layer.exists()
+
+
+# -----------------------------------------------------------------------------
+# PASS-59-845: the user's kept settings survive a failed read or write
+# -----------------------------------------------------------------------------
+
+def _keep_a_setting(playerdb):
+    from services import player
+    _resolve()
+    rec = player._record(1)
+    rec['user']['cfg']['video_smooth'] = 'true'
+    player._save_record(1, rec)
+    return player._game_file(1, 'json')
+
+
+def test_a_record_that_cannot_be_read_now_is_never_saved_over(playerdb, monkeypatch):
+    from services import player
+    from services.launcher.base import LaunchResolutionError
+    path = _keep_a_setting(playerdb)
+    before = path.read_text()
+    real = Path.read_text
+
+    def read_text(self, *a, **k):
+        if self == path:
+            raise OSError('drive asleep')
+        return real(self, *a, **k)
+
+    with monkeypatch.context() as m:
+        m.setattr(Path, 'read_text', read_text)
+        with pytest.raises(LaunchResolutionError):
+            _resolve()
+        assert player.is_customised(1) is False     # the page still opens
+    assert path.read_text() == before
+
+
+@pytest.mark.parametrize('damaged', ['{"user": {"cfg"', '[1]'])
+def test_a_damaged_record_is_kept_aside(playerdb, damaged):
+    path = _keep_a_setting(playerdb)
+    path.write_text(damaged)
+    _resolve()
+    kept = [p.read_text() for p in path.parent.glob('1.json.corrupt-*')]
+    assert kept == [damaged]
+
+
+def test_menu_changes_wait_for_the_next_session_when_they_cannot_be_saved(playerdb, monkeypatch):
+    from services import player
+    ctx = _resolve()
+    rom = playerdb['rom_file'].resolve()
+    override = playerdb['profile'] / 'config' / 'Beetle PSX HW' / 'crash.cfg'
+    override.parent.mkdir(parents=True, exist_ok=True)
+    override.write_text('video_shader_enable = "true"\n')
+
+    def full(*a):
+        raise OSError('disk full')
+
+    with monkeypatch.context() as m:
+        m.setattr(player, '_save_record', full)
+        with pytest.raises(OSError):
+            player.after_session(1, rom, ctx.token)
+    assert override.exists()
+    player.after_session(1, rom, ctx.token)
+    assert player._record(1)['user']['cfg']['video_shader_enable'] == 'true'
+    assert not override.exists()
