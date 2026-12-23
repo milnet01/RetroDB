@@ -31,3 +31,12 @@ def test_a_backslash_line_names_its_disc(tmp_path):
     m3u = tmp_path / 'Game.m3u'
     m3u.write_text('Game\\d.chd\n', encoding='utf-8')
     assert disc_files.playlists_naming(str(folder / 'd.chd')) == [str(m3u)]
+
+
+# --- a .mds/.mdf pair is one disc -------------------------------------------
+
+def test_an_mds_and_its_mdf_are_one_disc():
+    from scraper.rom_tools import _drop_sheet_tracks
+    names = ['Game (Disc 1).mds', 'Game (Disc 1).mdf', 'Alone.mdf']
+    assert _drop_sheet_tracks(names, lambda _n: None) == [
+        'Game (Disc 1).mds', 'Alone.mdf']

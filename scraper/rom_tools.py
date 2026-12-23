@@ -529,7 +529,8 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
     names: the sheet stands for its whole disc, so a playlist lists the
     sheet and a multi-file count counts one disc. `read_text(name)` returns
     a sheet's text, or None when it cannot be read (its tracks then stay).
-    Names are archive paths with / or \\; the match ignores case."""
+    Names are archive paths with / or \\; the match ignores case. A .mdf
+    with its .mds beside it is that disc's data, so it goes too."""
     def key(name):
         return posixpath.normpath(name.replace('\\', '/')).lower()
     named = set()
@@ -543,6 +544,8 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
         folder = posixpath.dirname(name.replace('\\', '/'))
         named.update(key(posixpath.join(folder, t.replace('\\', '/')))
                      for t in track_names(text, ext))
+    named.update(key(os.path.splitext(n)[0] + '.mdf') for n in names
+                 if n.lower().endswith('.mds'))
     return [n for n in names
             if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
 
