@@ -16,6 +16,7 @@ import re
 import unicodedata
 from functools import lru_cache
 
+from scraper.title_normalizer import APOSTROPHES
 from services import rom_identity
 from services.game_utils import (
     ARCADE_SET_FOLDERS, TRADEMARK_RE as _TRADEMARK_RE, TRADEMARK_SIGNS as _TRADEMARK_CHARS)
@@ -43,8 +44,8 @@ _RA_BRACKETED_SUFFIX = re.compile(r'\s*[\(\[].*?[\)\]]\s*')
 # en/em dash, forward slash, ampersand).
 _RA_SEPARATORS = re.compile(r"[:\-–—/&]")
 
-# RA matching — all apostrophe variants folded to ASCII '.
-_RA_APOSTROPHES = re.compile(r"['’‘ʼʻ`´′ʹ]")
+# RA matching — every apostrophe variant folded to ASCII '.
+_RA_APOSTROPHES = re.compile(f'[{APOSTROPHES}]')
 
 # RA matching — possessive "'s" trailing a word.
 _RA_POSSESSIVE = re.compile(r"'s\b")
