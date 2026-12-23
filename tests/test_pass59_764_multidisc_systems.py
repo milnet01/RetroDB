@@ -6,14 +6,20 @@ import pytest
 from routes import reports
 from services.game_utils import DISC_SYSTEM_FOLDERS
 
-ADDED = ('saturnjp', 'megacd', 'megacdjp', 'tg-cd', 'neogeocdjp', 'amigacd32',
-         'cdtv', 'cdimono1', 'cdi', 'atarijaguarcd', 'jaguarcd', 'fmtowns',
-         'psp', 'xbox', 'xbox360')
+# Systems whose emulator, as RetroDB sets it up, opens no .m3u or does not exist.
+NOT_OFFERED = ('saturnjp', 'megacd', 'megacdjp', 'tg-cd', 'neogeocdjp', 'amigacd32',
+               'cdtv', 'cdi', 'atarijaguarcd', 'jaguarcd', 'fmtowns', 'psp', 'xbox',
+               'xbox360')
 
 
-@pytest.mark.parametrize('folder', ADDED)
-def test_the_disc_system_is_scanned(folder):
-    assert folder in DISC_SYSTEM_FOLDERS
+def test_cdi_is_scanned():
+    # same_cdi, its core, lists m3u.
+    assert 'cdimono1' in DISC_SYSTEM_FOLDERS
+
+
+@pytest.mark.parametrize('folder', NOT_OFFERED)
+def test_a_system_with_no_m3u_evidence_is_not_organized(folder):
+    assert folder not in DISC_SYSTEM_FOLDERS
 
 
 def _gdi_disc(folder, number):
