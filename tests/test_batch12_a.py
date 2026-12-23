@@ -180,10 +180,12 @@ def _ss_media_run(monkeypatch, fail=()):
     metadata['boxart_back'] = None
     metadata['game_logo'] = None
     ss = {
-        'media': {'boxart_front': 'https://x/b.png', 'boxart_3d': 'https://x/3.png',
-                  'boxart_back': 'https://x/k.png', 'fanart': 'https://x/f.jpg',
-                  'manual': 'https://x/m.pdf'},
-        'medias': [{'type': 'wheel-hd', 'url': 'https://x/whd.png', 'format': 'png'},
+        'medias': [{'type': 'box-2D', 'url': 'https://x/b.png', 'format': 'png'},
+                   {'type': 'box-3D', 'url': 'https://x/3.png', 'format': 'png'},
+                   {'type': 'box-2D-back', 'url': 'https://x/k.png', 'format': 'png'},
+                   {'type': 'fanart', 'url': 'https://x/f.jpg', 'format': 'jpg'},
+                   {'type': 'manuel', 'url': 'https://x/m.pdf', 'format': 'pdf'},
+                   {'type': 'wheel-hd', 'url': 'https://x/whd.png', 'format': 'png'},
                    {'type': 'wheel', 'url': 'https://x/w.jpg', 'format': 'jpg'},
                    {'type': 'video-normalized', 'url': 'https://x/vn.mp4', 'format': 'mp4'},
                    {'type': 'video', 'url': 'https://x/v.mkv', 'format': 'mkv'}],

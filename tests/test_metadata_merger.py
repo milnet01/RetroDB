@@ -400,25 +400,6 @@ class TestApplyScreenScraper:
         assert meta['usk_rating'] == '12'
         assert meta['acb_rating'] == 'M'
 
-    def test_parsed_record_shape_applies_text_fields(self, blank):
-        # A record in the flat shape (genres as a string). Iterating that
-        # string raised AttributeError and lost the whole record.
-        meta, result = blank
-        parsed = {
-            'title': 'Sonic the Hedgehog', 'description': 'Gotta go fast.',
-            'release_date': '1991-06-23', 'developer': 'Sonic Team',
-            'publisher': 'Sega', 'genres': 'Platform', 'players': '1',
-            'media': {},
-        }
-        apply_screenscraper_to_metadata(meta, parsed, db_game_id=1, result=result)
-        assert meta['title'] == 'Sonic the Hedgehog'
-        assert meta['description'] == 'Gotta go fast.'
-        assert meta['release_date'] == '1991-06-23'
-        assert meta['developer'] == 'Sonic Team'
-        assert meta['publisher'] == 'Sega'
-        assert meta['genre'] == 'Platformer'
-        assert meta['players'] == '1'
-
     def test_media_url_extension_ignores_query_string(self):
         from scraper.metadata_merger import _url_ext
         url = ('https://neoclone.screenscraper.fr/api2/mediaVideoJeu.php'

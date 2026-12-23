@@ -133,3 +133,16 @@ def test_an_oversized_screenscraper_reply_is_not_the_service_being_down(monkeypa
 
     assert ss.search_game('Sonic', 'megadrive', 'u', 'p') is None
     assert ss.get_game_by_id(1, 'u', 'p', raise_on_outage=True) is None
+
+
+# --- PASS-59-747: only the raw ScreenScraper record shape is read -------------
+
+def test_screenscraper_applier_reads_no_flat_keys():
+    from scraper import metadata_merger as mm
+    metadata = mm.empty_metadata()
+    mm.apply_screenscraper_to_metadata(metadata, {
+        'title': 'T', 'description': 'D', 'release_date': '1991-06-23', 'developer': 'Dev',
+        'publisher': 'Pub', 'players': '1', 'franchise': 'F', 'user_score': 80,
+        'esrb_rating': 'E', 'media': {'fanart': 'https://x/f.jpg'},
+    }, 1, {'filled_fields': []})
+    assert {k: v for k, v in metadata.items() if v} == {}
