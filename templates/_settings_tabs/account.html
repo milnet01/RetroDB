@@ -52,7 +52,7 @@
                 <div class="avatar-grid" id="avatarGrid">
                     {% for i in range(1, 9) %}
                     <button type="button" class="avatar-option {% if current_user_settings and current_user_settings.avatar == 'default_' ~ i %}selected{% endif %}" aria-pressed="{{ 'true' if current_user_settings and current_user_settings.avatar == 'default_' ~ i else 'false' }}" data-avatar="default_{{ i }}" data-on-click="selectDefaultAvatar" data-args='[{{ ("default_" ~ i)|tojson }}, "$this"]'>
-                        <img src="/static/images/avatars/default_{{ i }}.svg" alt="{{ _('Avatar') }} {{ i }}">
+                        <img src="{{ get_avatar_url(current_user, {'avatar': 'default_' ~ i}) }}" alt="{{ _('Avatar') }} {{ i }}">
                     </button>
                     {% endfor %}
                 </div>
