@@ -32,6 +32,13 @@ MAX_EXTRACT_BYTES = 64 * 1024 ** 3
 _FREE_SPACE_RESERVE = 1024 ** 3
 
 
+def _(message, **values):
+    """gettext for the errors a user sees. Flask is imported here, so this
+    module loads without it; outside an app the English text comes back."""
+    from flask_babel import gettext
+    return gettext(message, **values)
+
+
 def _folder_bytes(folder):
     """(bytes, disk use) of the files under `folder`. An unpacker may give a file
     its full size before filling it, so only disk use shows progress; its unit
@@ -83,9 +90,10 @@ def _run_extract(cmd, folder, max_bytes=None, timeout=300):
             written = on_disk
             deadline = time.monotonic() + timeout
         if size > max_bytes:
-            reason = f'the archive unpacks to more than the limit of {format_size(max_bytes)}'
+            reason = _('the archive unpacks to more than the limit of %(size)s',
+                       size=format_size(max_bytes))
         elif time.monotonic() > deadline:
-            reason = f'nothing was unpacked for {timeout} seconds'
+            reason = _('nothing was unpacked for %(seconds)s seconds', seconds=timeout)
         if reason:
             try:
                 os.killpg(proc.pid, signal.SIGKILL)
@@ -810,7 +818,7 @@ class ArchiveScanner:
         ext = self._get_extension(path)
         
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
         
         files = []
         archive_name = path.name  # Get the archive filename to filter it out
@@ -902,20 +910,20 @@ class ArchiveScanner:
             logger.info(f"  File to remove: '{f}'")
         
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
         
         if ext not in self.DELETABLE_TYPES:
-            return {"success": False, "error": f"Archive type {ext} doesn't support file deletion"}
+            return {"success": False, "error": _("Archive type %(type)s doesn't support file deletion", type=ext)}
         
         # PASS-59-237 — 7z reads * and ? as wildcards even after -i!.
         if ext == ".7z" and any(c in f for f in files_to_remove for c in "*?"):
             return {"success": False,
-                    "error": "A name with * or ? cannot be removed from a .7z safely"}
+                    "error": _("A name with * or ? cannot be removed from a .7z safely")}
 
         # Get current contents before deletion for verification
         listed = self._list_archive_contents(path)
         if listed is None:
-            return {"success": False, "error": "The archive could not be read; nothing removed"}
+            return {"success": False, "error": _("The archive could not be read; nothing removed")}
         contents_before = set(listed)
         logger.debug(f"Archive contains {len(contents_before)} files before deletion")
         
@@ -932,7 +940,7 @@ class ArchiveScanner:
                 for f in files_to_remove:
                     cmd.extend(["-i!" + f])
             else:
-                return {"success": False, "error": "File deletion not supported for this archive type"}
+                return {"success": False, "error": _("File deletion not supported for this archive type")}
             
             logger.info(f"Executing command: {cmd[0]} {cmd[1]} ... ({len(files_to_remove)} files)")
             logger.debug(f"Full command: {cmd}")
@@ -949,7 +957,7 @@ class ArchiveScanner:
             if listed is None:
                 # PASS-59-405 — an unreadable archive is not an empty one.
                 return {"success": False,
-                        "error": "The archive could not be read again to check what was removed"}
+                        "error": _("The archive could not be read again to check what was removed")}
             contents_after = set(listed)
             actually_removed = contents_before - contents_after
             logger.info(f"Verification: {len(actually_removed)} files were actually removed")
@@ -962,7 +970,7 @@ class ArchiveScanner:
             if extra:
                 logger.error(f"Removed files nobody asked for: {sorted(extra)}")
                 return {"success": False,
-                        "error": "Also removed: " + ", ".join(sorted(extra))}
+                        "error": _("Also removed: %(files)s", files=", ".join(sorted(extra)))}
             if result.returncode == 0 and actually_removed:
                 logger.info(f"Successfully removed {len(actually_removed)} files from {archive_path}")
                 reply = {"success": True, "removed_count": len(actually_removed)}
@@ -975,12 +983,11 @@ class ArchiveScanner:
                 logger.warning("Command succeeded but no files were actually removed. Possible filename mismatch.")
                 logger.warning(f"Requested files: {files_to_remove}")
                 logger.warning(f"Files in archive: {list(contents_before)[:10]}...")
-                return {"success": False, "error": "No files were removed. The filenames may not match exactly."}
+                return {"success": False, "error": _("No files were removed. The filenames may not match exactly.")}
             else:
                 # Every non-zero exit is a failure; no partial success is handled.
                 error_msg = result.stderr or result.stdout or "Failed to remove files"
                 logger.error(f"Failed to remove files: {error_msg}")
-                from flask_babel import gettext as _
                 return {"success": False,
                         "error": _("The %(tool)s tool could not remove the files from the archive "
                                    "(exit code %(code)s). Nothing was confirmed removed.")
@@ -988,7 +995,7 @@ class ArchiveScanner:
                 
         except subprocess.TimeoutExpired:
             logger.error(f"Timeout removing files from {archive_path}")
-            return {"success": False, "error": "Operation timed out after 120 seconds"}
+            return {"success": False, "error": _("Operation timed out after 120 seconds")}
         except Exception as e:
             logger.error(f"Exception removing files: {e}")
             return {"success": False, "error": str(e)}
@@ -1010,13 +1017,13 @@ class ArchiveScanner:
         unwanted = self._find_unwanted_files(file_names, unwanted_patterns)
         
         if not unwanted:
-            return {"success": True, "removed_count": 0, "message": "No unwanted files found"}
+            return {"success": True, "removed_count": 0, "message": _("No unwanted files found")}
 
         # PASS-59-119 — patterns that match every member would empty the
         # archive, ROMs included; refuse rather than trust the saved list.
         if len(unwanted) == len(file_names):
             return {"success": False,
-                    "error": "Unwanted patterns match every file in the archive; nothing removed"}
+                    "error": _("Unwanted patterns match every file in the archive; nothing removed")}
 
         logger.info(f"Found {len(unwanted)} unwanted files to remove from {archive_path}")
         for f in unwanted:
@@ -1048,11 +1055,11 @@ class ArchiveScanner:
         path = Path(archive_path)
 
         if not path.exists():
-            return {"success": False, "error": f"Archive not found: {archive_path}"}
+            return {"success": False, "error": _("Archive not found: %(path)s", path=archive_path)}
 
         ext = self._get_extension(path)
         if ext not in self.ARCHIVE_TEST_COMMANDS:
-            return {"success": False, "error": f"Unsupported archive type: {ext}"}
+            return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
 
         # Default staging folder
         if not staging_folder:
@@ -1061,14 +1068,14 @@ class ArchiveScanner:
         # List the members; one ROM file is enough, more than one makes a playlist of discs
         contents = self._list_archive_contents(path)
         if contents is None:
-            return {"success": False, "error": "The archive could not be read"}
+            return {"success": False, "error": _("The archive could not be read")}
         
         # Find ROM files in the archive
         rom_files = sorted([f for f in contents if _is_rom_member(f)])
         
         rom_files = _drop_sheet_tracks(rom_files, lambda name: self._read_member_text(path, name))
         if len(rom_files) < 1:
-            return {"success": False, "error": "No ROM files found in archive"}
+            return {"success": False, "error": _("No ROM files found in archive")}
         rom_files, skipped_files = _first_release(rom_files)
 
         # Create folder name from archive name (without extension)
@@ -1083,7 +1090,8 @@ class ArchiveScanner:
         for existing in (m3u_path, extract_folder):
             if existing.exists():
                 return {"success": False,
-                        "error": f"{existing.name} already exists; move or rename it first"}
+                        "error": _("%(name)s already exists; move or rename it first",
+                                   name=existing.name)}
 
         # The folder did not exist (checked above), so it is this call's: any
         # failure before the playlist is written removes it again, or every
@@ -1096,7 +1104,8 @@ class ArchiveScanner:
             extract_folder.mkdir()
         except FileExistsError:
             return {"success": False,
-                    "error": f"{extract_folder.name} already exists; move or rename it first"}
+                    "error": _("%(name)s already exists; move or rename it first",
+                               name=extract_folder.name)}
         except OSError as e:
             return {"success": False, "error": str(e)}
         playlist_written = False
@@ -1110,15 +1119,15 @@ class ArchiveScanner:
             elif ext == ".rar":
                 cmd = ["unrar", "x", "-o+", str(path), str(extract_folder) + "/"]
             else:
-                return {"success": False, "error": f"Extraction not supported for {ext}"}
+                return {"success": False, "error": _("Extraction not supported for %(type)s", type=ext)}
             
             logger.info(f"Extracting archive to {extract_folder}")
             result = _run_extract(cmd, extract_folder)
             
             if result.returncode != 0:
-                error_msg = result.stderr or result.stdout or "Unknown extraction error"
+                error_msg = result.stderr or result.stdout or _("Unknown extraction error")
                 logger.error(f"Extraction failed: {error_msg}")
-                return {"success": False, "error": f"Extraction failed: {error_msg[:200]}"}
+                return {"success": False, "error": _("Extraction failed: %(reason)s", reason=error_msg[:200])}
             
             # Create noload.txt to prevent ES-DE from scanning this folder
             noload_path = extract_folder / "noload.txt"
@@ -1164,7 +1173,7 @@ class ArchiveScanner:
                     logger.debug(f"  M3U entry (searched): {relative_path}")
             
             if not m3u_entries:
-                return {"success": False, "error": "Extraction succeeded but no ROM files found in extracted folder"}
+                return {"success": False, "error": _("Extraction succeeded but no ROM files found in extracted folder")}
             
             # Sort entries for consistent ordering (Disc 1, Disc 2, etc.)
             m3u_entries = sorted(m3u_entries)
@@ -1214,7 +1223,7 @@ class ArchiveScanner:
             
         except subprocess.TimeoutExpired:
             logger.error(f"Extraction timed out for {archive_path}")
-            return {"success": False, "error": "Extraction timed out after 5 minutes"}
+            return {"success": False, "error": _("Extraction timed out after 5 minutes")}
         except Exception as e:
             logger.error(f"M3U creation error: {e}")
             return {"success": False, "error": str(e)}
@@ -1254,7 +1263,7 @@ class ArchiveScanner:
                 logger.info(f"Using staging folder: {staging_folder}")
             except Exception as e:
                 logger.error(f"Failed to create staging folder: {e}")
-                return {"success": False, "error": f"Failed to create staging folder: {e}"}
+                return {"success": False, "error": _("Failed to create staging folder: %(reason)s", reason=e)}
         
         for archive_path in archive_paths:
             results["processed"] += 1
