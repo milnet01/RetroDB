@@ -121,6 +121,12 @@ def link(game_ids):
                          tuple(merged))
         conn.execute(f"UPDATE games SET version_group_id = ? WHERE id IN ({_placeholders(ids)})",
                      (group_id, *ids))
+        # Linking withdraws any "not versions" answer between members, or a
+        # later merge would act on it (PASS-59-813).
+        conn.execute("""DELETE FROM version_link_rejections
+                        WHERE game_a IN (SELECT id FROM games WHERE version_group_id = ?)
+                          AND game_b IN (SELECT id FROM games WHERE version_group_id = ?)""",
+                     (group_id, group_id))
         conn.commit()
     return group_id
 

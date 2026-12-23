@@ -948,6 +948,11 @@ class NothingToAsk(NoValues):
     """The NoValues for a game the AI was not asked about at all."""
 
 
+class PartialValues(dict):
+    """Values from one of the two calls when the other got no reply or an
+    unreadable one: worth saving, but the game is not done."""
+
+
 # A key the AI may leave out when the key it belongs to is there and empty: a
 # score's count, and the all-platforms total beside the sales figure.
 _COMPANION_OF = {'all_platforms_units': 'units_sold',
@@ -966,10 +971,25 @@ def _says_no_value(raw_text, asked, ignored=()):
     keys = [key for key in asked
             if key in data or _COMPANION_OF.get(key) not in data]
     return bool(keys) and all(key in data for key in keys) and all(
-        key in ignored or data[key] in (None, 0, [], {}) or (
-            isinstance(data[key], str)
-            and data[key].strip().lower() in _PLACEHOLDER_ANSWERS | {''})
+        key in ignored or _is_empty_value(key, data[key])
         for key in keys)
+
+
+_NUMBER_KEYS = {'players', 'units_sold', 'all_platforms_units', 'critic_score',
+                'critic_score_count', 'user_score', 'user_score_count'}
+
+
+def _is_empty_value(key, value):
+    """Does this value say "nothing to give" for `key`?"""
+    if value in (None, 0, [], {}):
+        return True
+    if not isinstance(value, str):
+        return False
+    text = value.strip().lower()
+    aliases = RATING_ALIASES.get(key, {})
+    return (text in _PLACEHOLDER_ANSWERS | {''}
+            or (text == '0' and key in _NUMBER_KEYS)
+            or (text in aliases and aliases[text] is None))
 
 
 def known_platforms(names):
@@ -1231,7 +1251,8 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
         dict of metadata fields filled by AI, or None on failure. An empty
         NoValues when the AI has no value (NothingToAsk when there was
         nothing to fill); a plain empty dict when the answer could not be used,
-        or one of two calls got no reply.
+        or one of two calls got no reply; PartialValues when one call gave
+        values and the other got no readable reply.
     """
     provider_config = get_active_provider()
     if not provider_config:
@@ -1295,6 +1316,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     said_none = []  # one verdict per reply read
     down = False
     reply_text = None
+    half_lost = False  # a call with no reply, or an unreadable one
     if missing_fields or official_for:
         prompt = _build_prompt(title, system_name, missing_fields,
                                existing_values=validate_existing,
@@ -1312,7 +1334,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
             answered = True
             result = _parse_ai_response(raw_text)
             reply_text = raw_text
+            half_lost = not json_object(raw_text)
         else:
+            half_lost = True
             said_none.append(False)  # no reply is not "no value"
             logger.warning(f"AI scraper: empty response from {provider}")
 
@@ -1343,7 +1367,9 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
             answered = True
             result.update(_parse_sales(raw_text, title))
             said_none.append(_says_no_value(raw_text, ('units_sold', 'all_platforms_units')))
+            half_lost = half_lost or not json_object(raw_text)
         else:
+            half_lost = True
             said_none.append(False)
             logger.warning(f"AI scraper: empty sales response from {provider}")
         missing_fields.append('units_sold')
@@ -1369,7 +1395,7 @@ def get_game_details(game_id, title, system_name, system_folder=None, existing_m
     else:
         logger.warning("AI scraper: no valid fields parsed from response")
 
-    return result
+    return PartialValues(result) if half_lost and result else result
 
 
 # =============================================================================

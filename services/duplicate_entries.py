@@ -130,7 +130,8 @@ def _rejected_in_group(conn, keep_id, group, merging):
 def _move_version_answers(conn, keep_id, gone_id, merging):
     """The removed game's "not versions" answers now hold for the kept game.
     Left to be dropped: one about another game of this merge (`merging` ids),
-    and one about a member of the kept game's own version group, which wins."""
+    and one about a member of the version group of either game, which the
+    group overrules."""
     conn.execute(
         f"""INSERT OR IGNORE INTO version_link_rejections (game_a, game_b, created_at)
             SELECT MIN(other, ?), MAX(other, ?), created_at FROM (
@@ -139,8 +140,8 @@ def _move_version_answers(conn, keep_id, gone_id, merging):
             WHERE other NOT IN ({','.join('?' * len(merging))})
               AND other NOT IN (
                   SELECT m.id FROM games m JOIN games k
-                  ON k.version_group_id = m.version_group_id WHERE k.id = ?)""",
-        (keep_id, keep_id, gone_id, gone_id, *merging, keep_id))
+                  ON k.version_group_id = m.version_group_id WHERE k.id IN (?, ?))""",
+        (keep_id, keep_id, gone_id, gone_id, *merging, keep_id, gone_id))
 
 
 def _game_references(conn):

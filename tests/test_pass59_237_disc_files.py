@@ -379,6 +379,12 @@ def shots(rom_client, vdb, tmp_path, monkeypatch):  # noqa: F811
     folder.mkdir(parents=True)
     for n in ('a.webp', 'b.webp', 'c.webp', 'other.webp'):
         (folder / n).write_bytes(b'x')
+    # The throwaway DB is shared by the run: another test's row naming
+    # "a.webp" would make the file a shared one (PASS-59-822). Set aside.
+    others = vdb.conn.execute(
+        "SELECT screenshots, id FROM games WHERE screenshots IS NOT NULL").fetchall()
+    vdb.conn.execute("UPDATE games SET screenshots = NULL")
+    vdb.conn.commit()
     gid = vdb.game('Game', screenshots='a.webp, b.webp, c.webp')
     task_id = 'shots-59237'
     tools._rom_tool_tasks[task_id] = {
@@ -393,6 +399,9 @@ def shots(rom_client, vdb, tmp_path, monkeypatch):  # noqa: F811
                      'deletions': [{'game_id': gid, 'filename': n} for n in names]})
     yield delete, folder
     tools._rom_tool_tasks.pop(task_id, None)
+    vdb.conn.executemany("UPDATE games SET screenshots = ? WHERE id = ?",
+                         [tuple(row) for row in others])
+    vdb.conn.commit()
 
 
 def test_dedup_deletes_only_files_the_scan_grouped(shots):
@@ -449,9 +458,8 @@ def test_dedup_keeps_the_record_of_a_file_it_could_not_delete(shots, vdb, monkey
             raise PermissionError('read-only folder')
         return real_remove(path, *a, **kw)
     monkeypatch.setattr('routes.tools.os.remove', remove)
-    gid = vdb.conn.execute('SELECT id FROM games').fetchone()[0]
-    vdb.conn.execute("UPDATE games SET screenshots = 'a.webp, b.webp, c.webp' WHERE id = ?", (gid,))
-    vdb.conn.commit()
+    gid = vdb.conn.execute("SELECT id FROM games WHERE title = 'Game' AND system_id = ?",
+                           (vdb.sid,)).fetchone()[0]
     resp = delete('a.webp')
     results = resp.get_json()['results']
     assert results['failed'] == 1 and results['deleted'] == 0
@@ -460,3 +468,34 @@ def test_dedup_keeps_the_record_of_a_file_it_could_not_delete(shots, vdb, monkey
     kept = vdb.conn.execute('SELECT screenshots FROM games WHERE id = ?', (gid,)).fetchone()[0]
     assert 'a.webp' in kept
     assert (folder / 'a.webp').exists()
+
+
+def _listed(vdb, title):
+    row = vdb.conn.execute("SELECT screenshots FROM games WHERE title = ? AND system_id = ?",
+                           (title, vdb.sid)).fetchone()
+    return row['screenshots']
+
+
+def test_dedup_keeps_the_last_copy_when_the_kept_one_is_a_link_to_it(shots):
+    """PASS-59-822"""
+    delete, folder = shots
+    (folder / 'b.webp').unlink()
+    (folder / 'b.webp').symlink_to(folder / 'a.webp')
+    results = delete('a.webp').get_json()['results']
+    assert (results['deleted'], results['failed']) == (0, 1)
+    assert (folder / 'a.webp').exists()
+
+
+@pytest.mark.parametrize('how', ['listed', 'linked'])
+def test_dedup_leaves_a_file_another_game_uses(shots, vdb, how):  # noqa: F811
+    """PASS-59-822: the entry leaves this game's list; the file stays."""
+    delete, folder = shots
+    if how == 'listed':
+        vdb.game('Other', screenshots='a.webp')
+    else:
+        (folder / 'linked.webp').symlink_to(folder / 'a.webp')
+        vdb.game('Other', screenshots='linked.webp')
+    results = delete('a.webp').get_json()['results']
+    assert (results['deleted'], results['failed'], results['freed_space']) == (0, 0, 0)
+    assert (folder / 'a.webp').exists()
+    assert _listed(vdb, 'Game') == 'b.webp, c.webp'

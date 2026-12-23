@@ -119,7 +119,7 @@ def fill_game(game, fields=None):
     """
     game_id = game['id']
     from scraper.scrape_ai import (
-        AI_FILLABLE_FIELDS, NoValues, NothingToAsk,
+        AI_FILLABLE_FIELDS, NoValues, NothingToAsk, PartialValues,
         get_game_details as ai_get_details,
     )
     from scraper.hybrid_scraper import get_system_default_controller_name
@@ -182,7 +182,8 @@ def fill_game(game, fields=None):
     # returned above and records nothing; a game the AI was not asked about
     # costs nothing to pick again, so it is not marked done.
     history_json = (None if isinstance(ai_data, NothingToAsk)
-                    else _history_json(game, filled_fields, replaced, answered))
+                    else _history_json(game, filled_fields, replaced, answered,
+                                       partial=isinstance(ai_data, PartialValues)))
     if history_json is not None:
         sets['scrape_history'] = history_json
 
@@ -401,7 +402,7 @@ def _drop_changed_meanwhile(sets, filled_fields, replaced, before, now):
             filled_fields.remove(col)
 
 
-def _history_json(game, filled_fields, replaced, answered):
+def _history_json(game, filled_fields, replaced, answered, partial=False):
     """The game's scrape history with this AI fill added, as JSON; None when
     it cannot be built. The still-missing list holds _TRACKED_AS_MISSING."""
     try:
@@ -422,7 +423,9 @@ def _history_json(game, filled_fields, replaced, answered):
             'sources_used': ['AI'],
             'fields_filled': [f'{f} (AI)' for f in filled_fields],
             'fields_missing': still_missing,
-            'scrape_mode': 'ai_fill'
+            # Only 'ai_fill' marks the game done for Bulk AI Fill; a half
+            # answer keeps its credits and is asked again.
+            'scrape_mode': 'ai_fill_partial' if partial else 'ai_fill'
         }
         if replaced:
             history_entry['replaced'] = replaced

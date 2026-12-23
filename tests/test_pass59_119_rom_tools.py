@@ -377,3 +377,54 @@ def test_archive_scanner_shows_no_fixed_staging_path(pages):  # noqa: F811
     batch = html[html.index("""showConfirm('💿 ' + "Batch M3U\""""):]
     batch = batch[:batch.index('async function()')]
     assert 'staging folder' in batch
+
+
+def _sheet_group(post_and_roms, groups_of):
+    """A duplicate scan that grouped the sheets `groups_of`."""
+    import routes.tools as tools
+    post, _roms = post_and_roms
+    task_id = 'dup-59822'
+    tools._rom_tool_tasks[task_id] = {
+        'task_id': task_id, 'task_type': 'duplicate_scan', 'status': 'completed',
+        'results': {'groups': [{'files': [{'path': str(p)} for p in groups_of]}]},
+        'logs': []}
+
+    def delete(path):
+        return post('/api/rom-tools/duplicate-finder/delete',
+                    {'task_id': task_id, 'files': [str(path)]}).get_json()['results']
+    return delete
+
+
+def _cue(folder, name, track):
+    cue = folder / name
+    cue.write_text(f'FILE "{track}" BINARY\n', encoding='utf-8')
+    return cue
+
+
+@pytest.mark.parametrize('kept_track', ['missing', 'a link to the other disc', 'none named'])
+def test_duplicate_delete_keeps_the_disc_when_the_kept_sheet_is_hollow(rom_client, kept_track):  # noqa: F811
+    """PASS-59-822: a sheet is a copy only with its tracks."""
+    roms = rom_client[1]
+    a_bin = roms / 'a.bin'
+    a_bin.write_bytes(b'disc')
+    a = _cue(roms, 'a.cue', 'a.bin')
+    other = roms / 'other'
+    other.mkdir()
+    b = _cue(other, 'b.cue', 'b.bin')
+    if kept_track == 'a link to the other disc':
+        (other / 'b.bin').symlink_to(a_bin)
+    elif kept_track == 'none named':
+        b.write_text('', encoding='utf-8')
+    results = _sheet_group(rom_client, [a, b])(a)
+    assert (results['deleted'], results['failed']) == (0, 1)
+    assert a.exists() and a_bin.exists()
+
+
+def test_duplicate_delete_removes_a_second_sheet_of_one_disc(rom_client):  # noqa: F811
+    """PASS-59-822: the shared track stays, so the kept sheet is a full copy."""
+    roms = rom_client[1]
+    (roms / 'a.bin').write_bytes(b'disc')
+    a, b = _cue(roms, 'a.cue', 'a.bin'), _cue(roms, 'b.cue', 'a.bin')
+    results = _sheet_group(rom_client, [a, b])(a)
+    assert results['deleted'] == 1
+    assert b.exists() and (roms / 'a.bin').exists() and not a.exists()

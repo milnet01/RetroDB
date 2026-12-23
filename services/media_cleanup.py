@@ -235,6 +235,19 @@ def _files_links_use():
             if name in named or name.split('_')[0] in live}
 
 
+def screenshot_used_elsewhere(path, game_id):
+    """Whether the screenshot at `path` must stay although `game_id` drops it:
+    another row lists it, or a link in use points at it. True when that
+    cannot be checked."""
+    name = os.path.basename(path)
+    if names_still_used([name], besides_game=game_id):
+        return True
+    if os.path.islink(path):
+        return False  # removing a link leaves its target
+    targets = _files_links_use()
+    return targets is None or os.path.realpath(path) in targets
+
+
 def delete_game_images(games):
     """Delete image/media files for a list of game rows.
 
@@ -335,12 +348,12 @@ GAMES_MEDIA_SQL = ', '.join(_GAMES_MEDIA_COLUMNS)
 WISHLIST_MEDIA_SQL = ', '.join(_WISHLIST_MEDIA_COLUMNS)
 
 
-def names_still_used(values):
+def names_still_used(values, besides_game=None):
     """The file names among `values` (media values or paths) that a games or
     wishlist row still names. Only rows that may name one are read, not the
     whole library per deleted game (PASS-59-396): LIKE narrows the rows in
     SQLite, then the exact name is checked here, since `_` in a file name is
-    a LIKE wildcard."""
+    a LIKE wildcard. The game `besides_game` is not counted."""
     from services.database import query
     names = {os.path.basename(v.strip()) for v in values if v and v.strip()}
     names.discard('')
@@ -353,6 +366,9 @@ def names_still_used(values):
             chunk = ordered[start:start + 20]
             where = ' OR '.join(f"{c} LIKE ?" for c in columns for _ in chunk)
             params = [f'%{n}%' for _c in columns for n in chunk]
+            if table == 'games' and besides_game is not None:
+                where = f"id != ? AND ({where})"
+                params = [besides_game, *params]
             rows = query(f"SELECT {', '.join(columns)} FROM {table} WHERE {where}", params)
             found |= {os.path.basename(v) for v in _collect_referenced_files(rows)} & names
     return found
