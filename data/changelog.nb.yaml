@@ -1124,6 +1124,30 @@
     en: "The home Neo Geo is now listed as a console and Visual Pinball as a computer system, instead of both as arcade"
   - type: fix
     label: "PS2-spill lagret som en .cue-fil starter nå i PCSX2, som ikke kan åpne en slik: RetroDB gir den .bin-filen i stedet. Hvis disken svikter mens Flerplateorganisatoren flytter et spill, går hver fil tilbake dit den var, og meldingen sier det. Å sjekke ScreenScraper-kontoen din under en skraping teller nå med i tilkoblingene kontoen din tillater"
+  - type: security
+    label: "En manipulert påloggingslenke kan ikke lenger sende deg til et annet nettsted. Bak en omvendt proxy ser RetroDB nå hver besøkendes virkelige adresse, så én persons mislykkede pålogginger blokkerer ikke lenger alle. Nedlastinger kontrollerer nøyaktig den nettadressen de kobler til og avviser feilformede, og en frittstående versjon du bygger selv, inneholder ikke lenger innstillingsfilen din"
+    en: "A crafted sign-in link can no longer send you to another website. Behind a reverse proxy, RetroDB now sees each visitor's real address, so one person's failed sign-ins no longer block everyone. Downloads check exactly the web address they connect to and refuse malformed ones, and a standalone you build yourself no longer includes your settings file"
+  - type: fix
+    label: "Oppryddingsverktøyene beholder det du fortsatt vil ha. Opprydding av foreldreløse medier sletter ikke lenger eskebilder et spill overtok da du slo sammen duplikater. Rydd opp manglende ROM-er beholder spill når en tilkoblet stasjon er borte eller disken ikke kan svare. Når skrapede data slettes, beholdes et bilde som et annet spill fortsatt bruker"
+    en: "Clean-up tools keep what you still want. Clean Orphaned Media no longer deletes box pictures a game took over when you merged duplicates. Clean Missing ROMs keeps games when a linked drive is away or the disk cannot answer. Clearing scraped data keeps a picture another game still uses"
+  - type: fix
+    label: "ROM-verktøyene blander ikke lenger spill. Duplikatsøker foreslår ikke forskjellige spill som kopier av hverandre, og lar PS3-mappespill være hele. CHD-konvertering konverterer eller sletter aldri en fil som er del av en annen disk, og lagrer den nye filen trygt før originalen slettes. Spillelister som lister opp sporfilene til en disk, virker fortsatt"
+    en: "ROM Tools no longer mix up games. Duplicate Finder does not offer different games as copies of each other, and leaves PS3 folder games whole. CHD conversion never converts or deletes a file that is part of another disc, and saves the new file safely before deleting the original. Playlists that list a disc's track files keep working"
+  - type: fix
+    label: "Et spill med en fil som ikke kan leses, for eksempel fordi stasjonen er koblet fra, beholder RetroAchievements-koblingen og alles fremdrift"
+    en: "A game whose file cannot be read, because its drive is unplugged for example, keeps its RetroAchievements link and everyone's progress"
+  - type: fix
+    label: "I den frittstående versjonen går ikke spillvideoer og innstillinger for ROM-verktøy lenger tapt når RetroDB oppdateres, og videoer som forrige oppdatering la til side, hentes tilbake. Hvis en førstegangsinstallasjon mislykkes underveis, virker det nå å kjøre den på nytt"
+    en: "In the standalone version, game videos and ROM Tools settings are no longer lost when RetroDB updates, and videos the last update set aside are brought back. If a first install fails part way, running it again now works"
+  - type: fix
+    label: "En Full reskraping fjerner den gamle eskegrafikken først etter at den nye er lagret, og konvertering av bilder til WebP slår ikke lenger sammen to forskjellige bilder med samme navn"
+    en: "A Full Re-scrape removes the old box art only after the new one is saved, and converting pictures to WebP no longer merges two different pictures that share a name"
+  - type: fix
+    label: "Å redigere en kontroller fjerner den ikke lenger som standardkontroller på konsollene den gjelder. Fyll manglende hopper ikke lenger over et spill fordi AI-utfylling ikke fant noe til det. Et manglende unzip-verktøy får ikke lenger friske arkiver til å se ødelagte ut, og CLZ-import hopper ikke lenger over sider som lister plattformspill"
+    en: "Editing a controller no longer removes it as the default controller on its consoles. Fill Missing no longer skips a game because AI Fill found nothing for it. A missing unzip tool no longer makes healthy archives look corrupted, and CLZ import no longer skips pages that list platform games"
+  - type: enhancement
+    label: "Steam-prestasjoner vises på ditt språk der Steam har en oversettelse, og en skjult prestasjon forblir tildekket til du trykker på Vis"
+    en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
   body: "<ul>\n  <li><strong>4.0 er den siste store nettversjonen av RetroDB.</strong> Nye versjoner kommer som skrivebordsapp for Windows, Linux og macOS, og som Android-app, og vil åpne det eksisterende biblioteket ditt. Nettversjonen er fortsatt tilgjengelig og får fortsatt feilrettinger, og innimellom en ny funksjon. Innstillinger → Oppdateringer lenker til skrivebordsappen når den er klar.</li>\n  <li><strong>Hjelpemanualen er oppdatert på alle språk.</strong>\n    Deler som bare fantes i den engelske manualen, er nå oversatt.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

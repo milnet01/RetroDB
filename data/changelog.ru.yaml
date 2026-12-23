@@ -1124,6 +1124,30 @@
     en: "The home Neo Geo is now listed as a console and Visual Pinball as a computer system, instead of both as arcade"
   - type: fix
     label: "Игры PS2, сохранённые как файл .cue, теперь запускаются в PCSX2, который не может открыть такой файл: RetroDB передаёт ему вместо него файл .bin. Если диск откажет, пока Организатор многодисковых игр перемещает игру, все файлы вернутся на прежнее место, и об этом будет сказано в сообщении. Проверка твоей учётной записи ScreenScraper во время скрапинга теперь учитывается в числе подключений, разрешённых твоей учётной записью"
+  - type: security
+    label: "Поддельная ссылка для входа больше не может отправить вас на другой сайт. За обратным прокси RetroDB теперь видит настоящий адрес каждого посетителя, поэтому неудачные попытки входа одного человека больше не блокируют всех. При загрузках проверяется именно тот веб-адрес, к которому идёт подключение, а неправильно составленные адреса отклоняются, и самостоятельно собранная автономная версия больше не содержит ваш файл настроек"
+    en: "A crafted sign-in link can no longer send you to another website. Behind a reverse proxy, RetroDB now sees each visitor's real address, so one person's failed sign-ins no longer block everyone. Downloads check exactly the web address they connect to and refuse malformed ones, and a standalone you build yourself no longer includes your settings file"
+  - type: fix
+    label: "Инструменты очистки сохраняют то, что вам ещё нужно. Очистка потерянных медиа больше не удаляет изображения коробок, перешедшие к игре при объединении дубликатов. «Очистить отсутствующие ROM» сохраняет игры, когда подключённый диск недоступен или не может ответить. При удалении собранных данных сохраняется изображение, которое ещё использует другая игра"
+    en: "Clean-up tools keep what you still want. Clean Orphaned Media no longer deletes box pictures a game took over when you merged duplicates. Clean Missing ROMs keeps games when a linked drive is away or the disk cannot answer. Clearing scraped data keeps a picture another game still uses"
+  - type: fix
+    label: "Инструменты ROM больше не путают игры. Поиск дубликатов не предлагает разные игры как копии друг друга и не разрывает игры PS3 в папках. Конвертация в CHD никогда не конвертирует и не удаляет файл, входящий в другой диск, и надёжно сохраняет новый файл до удаления оригинала. Плейлисты, перечисляющие файлы дорожек диска, продолжают работать"
+    en: "ROM Tools no longer mix up games. Duplicate Finder does not offer different games as copies of each other, and leaves PS3 folder games whole. CHD conversion never converts or deletes a file that is part of another disc, and saves the new file safely before deleting the original. Playlists that list a disc's track files keep working"
+  - type: fix
+    label: "Игра, файл которой не удаётся прочитать, например из-за отключённого диска, сохраняет связь с RetroAchievements и прогресс всех пользователей"
+    en: "A game whose file cannot be read, because its drive is unplugged for example, keeps its RetroAchievements link and everyone's progress"
+  - type: fix
+    label: "В автономной версии игровые видео и настройки инструментов ROM больше не теряются при обновлении RetroDB, а видео, отложенные последним обновлением, возвращаются. Если первая установка прерывается на середине, повторный запуск теперь срабатывает"
+    en: "In the standalone version, game videos and ROM Tools settings are no longer lost when RetroDB updates, and videos the last update set aside are brought back. If a first install fails part way, running it again now works"
+  - type: fix
+    label: "Полный повторный скрапинг удаляет старую обложку коробки только после сохранения новой, а конвертация изображений в WebP больше не объединяет два разных изображения с одинаковым именем"
+    en: "A Full Re-scrape removes the old box art only after the new one is saved, and converting pictures to WebP no longer merges two different pictures that share a name"
+  - type: fix
+    label: "Редактирование контроллера больше не снимает его с роли контроллера по умолчанию на его консолях. «Заполнить пропуски» больше не пропускает игру из-за того, что заполнение ИИ ничего для неё не нашло. Отсутствие утилиты unzip больше не делает исправные архивы на вид повреждёнными, а импорт из CLZ больше не пропускает страницы со списками платформеров"
+    en: "Editing a controller no longer removes it as the default controller on its consoles. Fill Missing no longer skips a game because AI Fill found nothing for it. A missing unzip tool no longer makes healthy archives look corrupted, and CLZ import no longer skips pages that list platform games"
+  - type: enhancement
+    label: "Достижения Steam отображаются на вашем языке, если в Steam есть перевод, а скрытое достижение остаётся закрытым, пока вы не нажмёте «Показать»"
+    en: "Steam achievements show in your language where Steam has a translation, and a hidden achievement stays covered until you press Show"
   body: "<ul>\n  <li><strong>4.0 — последняя большая веб-версия RetroDB.</strong> Новые версии будут настольным приложением для Windows, Linux и macOS, а также приложением для Android, и откроют вашу существующую библиотеку. Веб-версия остаётся доступной и по-прежнему получает исправления ошибок, а иногда и новые функции. Когда настольное приложение выйдет, ссылка на него появится в разделе Настройки → Обновления.</li>\n  <li><strong>Инструкция актуальна на всех языках.</strong>\n    Разделы, которые раньше были только в английской инструкции, теперь переведены.</li>\n</ul>\n"
   body_en: "<ul>\n  <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions\n    will be a desktop app for Windows, Linux and macOS, and an Android app,\n    and will open your existing library. The web version stays available\n    and still gets bug fixes, and now and then a new feature.\n    Settings → Updates links to the desktop app when it is out.</li>\n  <li><strong>The help manual is up to date in every language.</strong>\n    Sections that were only in the English manual are now translated.</li>\n</ul>\n"
 - version: 3.35.4

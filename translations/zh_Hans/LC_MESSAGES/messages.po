@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 23:16+0200\n"
+"POT-Creation-Date: 2026-12-24 01:04+0200\n"
 "PO-Revision-Date: 2026-07-01 09:16+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_Hans\n"
@@ -18,15 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: app.py:725 app.py:729
+#: app.py:744 app.py:748
 msgid "Not found"
 msgstr "未找到"
 
-#: app.py:739
+#: app.py:758
 msgid "Internal server error"
 msgstr "服务器内部错误"
 
-#: app.py:755
+#: app.py:774
 #, python-format
 msgid ""
 "Upload exceeds the %(total)s MB limit. Each image may be up to %(image)s "
@@ -36,174 +36,174 @@ msgstr ""
 "上传超过了 %(total)s MB 的上限。每张图片最大 %(image)s MB，视频最大 %(video)s "
 "MB；请减少一次上传的文件数。管理员可通过 RETRODB_MAX_UPLOAD_MB 提高总上限。"
 
-#: app.py:786
+#: app.py:805
 msgid "Too many requests. Please wait and try again."
 msgstr "请求过多。请稍候再试。"
 
-#: app.py:886 app.py:891
+#: app.py:905 app.py:910
 msgid "Invalid or missing CSRF token"
 msgstr "CSRF 令牌无效或缺失"
 
-#: app.py:946
+#: app.py:965
 msgid "Setup required"
 msgstr "需要初始设置"
 
-#: app.py:968
+#: app.py:987
 msgid "Password change required"
 msgstr "需要更改密码"
 
-#: app.py:1419
+#: app.py:1438
 msgid "RetroAchievements refresh"
 msgstr "RetroAchievements 刷新"
 
-#: app.py:1420
+#: app.py:1439
 msgid "RetroAchievements sync"
 msgstr "RetroAchievements 同步"
 
-#: app.py:1421
+#: app.py:1440
 msgid "PSN trophy refresh"
 msgstr "PSN 奖杯刷新"
 
-#: app.py:1422
+#: app.py:1441
 msgid "Steam achievement sync"
 msgstr "Steam 成就同步"
 
-#: app.py:1423
+#: app.py:1442
 msgid "Xbox achievement sync"
 msgstr "Xbox 成就同步"
 
-#: app.py:1424
+#: app.py:1443
 msgid "Play time lookup"
 msgstr "游玩时长查询"
 
-#: app.py:1425
+#: app.py:1444
 msgid "Alternate titles backfill"
 msgstr "别名标题补全"
 
-#: app.py:1426 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
+#: app.py:1445 templates/_macros/nav_tabs.html:59 templates/mame_names.html:6
 #: templates/mame_names.html:27 templates/rom_tools_hub.html:384
 msgid "MAME Names"
 msgstr "MAME 命名"
 
-#: app.py:1427
+#: app.py:1446
 msgid "Box and manual region fix"
 msgstr "包装盒和说明书地区修复"
 
-#: app.py:1428
+#: app.py:1447
 msgid "AI fill run"
 msgstr "AI 填充运行"
 
-#: app.py:1429
+#: app.py:1448
 msgid "Museum generation"
 msgstr "博物馆生成"
 
-#: app.py:1430
+#: app.py:1449
 msgid "WebP conversion"
 msgstr "WebP 转换"
 
-#: app.py:1431
+#: app.py:1450
 msgid "Image resize"
 msgstr "图片缩放"
 
-#: app.py:1432
+#: app.py:1451
 msgid "Box build"
 msgstr "盒子构建"
 
-#: app.py:1453 services/js_i18n_strings.py:1401
+#: app.py:1472 services/js_i18n_strings.py:1401
 #: templates/_modals/game_edit_modal.html:237 templates/analytics.html:640
 #: templates/local_trophy_detail.html:191
 #: templates/local_trophy_detail.html:195
 msgid "Unknown"
 msgstr "未知"
 
-#: app.py:1455
+#: app.py:1474
 #, python-format
 msgid "%(system)s bulk scrape was interrupted (%(current)s/%(total)s completed)"
 msgstr "%(system)s 批量抓取已中断(已完成 %(current)s/%(total)s)"
 
-#: app.py:1460
+#: app.py:1479
 #, python-format
 msgid "%(system)s bulk scrape was queued (%(num)s game)"
 msgid_plural "%(system)s bulk scrape was queued (%(num)s games)"
 msgstr[0] "已将%(system)s批量抓取加入队列(%(num)s个游戏)"
 
-#: app.py:1464
+#: app.py:1483
 #, python-format
 msgid "%(job)s was interrupted"
 msgstr "%(job)s 已中断"
 
-#: app.py:1466
+#: app.py:1485
 #, python-format
 msgid "%(job)s was queued"
 msgstr "%(job)s 已加入队列"
 
-#: app.py:1475 services/js_i18n_strings.py:1238
+#: app.py:1494 services/js_i18n_strings.py:1238
 #: templates/archive_scanner.html:1666 templates/ss_region_repair.html:111
 msgid "Resume"
 msgstr "继续"
 
-#: app.py:1475 templates/ss_region_repair.html:109
+#: app.py:1494 templates/ss_region_repair.html:109
 msgid "Start"
 msgstr "开始"
 
-#: app.py:1624 app.py:1635
+#: app.py:1643 app.py:1654
 msgid "Job not found or already handled"
 msgstr "未找到任务或任务已处理"
 
-#: app.py:1629
+#: app.py:1648
 #, python-format
 msgid "No handler for job type '%(type)s'"
 msgstr "没有处理任务类型“%(type)s”的程序"
 
-#: app.py:1632 app.py:1666 services/auth.py:346
+#: app.py:1651 app.py:1685 services/auth.py:346
 msgid "You do not have permission to perform this action"
 msgstr "你没有执行此操作的权限"
 
-#: app.py:1643
+#: app.py:1662
 msgid "Could not resume job — handler returned false"
 msgstr "无法恢复任务:处理程序返回 false"
 
-#: app.py:1679
+#: app.py:1698
 msgid "No games in library"
 msgstr "游戏库中没有游戏"
 
-#: app.py:1819 app.py:1854
+#: app.py:1838 app.py:1873
 msgid "Setup has already been completed"
 msgstr "设置已经完成"
 
-#: app.py:1841 routes/settings.py:557 routes/tools.py:487
+#: app.py:1860 routes/settings.py:557 routes/tools.py:490
 msgid "Permission denied"
 msgstr "权限被拒绝"
 
-#: app.py:1858 routes/collections.py:234 routes/collections.py:318
+#: app.py:1877 routes/collections.py:234 routes/collections.py:318
 #: routes/collections.py:490 routes/collections.py:757
 msgid "No data provided"
 msgstr "未提供数据"
 
-#: app.py:1862
+#: app.py:1881
 msgid "You must accept the license and terms before completing setup"
 msgstr "完成设置前,你必须接受许可和条款"
 
-#: app.py:1870
+#: app.py:1889
 msgid "Choose an admin username and password"
 msgstr "请设置管理员用户名和密码"
 
-#: app.py:1873 routes/auth.py:57 templates/force_change_password.html:49
+#: app.py:1892 routes/auth.py:57 templates/force_change_password.html:49
 #: templates/settings.html:1020 templates/settings.html:1130
 #: templates/setup.html:384
 msgid "Password must be at least 12 characters"
 msgstr "密码长度至少为 12 个字符"
 
-#: app.py:1877 routes/auth.py:501
+#: app.py:1896 routes/auth.py:500
 msgid "Unknown time zone"
 msgstr "未知时区"
 
-#: app.py:1886 routes/settings.py:523
+#: app.py:1905 routes/settings.py:523
 #, python-format
 msgid "Invalid %(field)s: %(result)s"
 msgstr "无效的 %(field)s：%(result)s"
 
-#: app.py:1972
+#: app.py:1991
 msgid ""
 "Could not save your settings. Check that the data folder is writable, "
 "then try again."
@@ -220,8 +220,8 @@ msgstr "未找到系统，或该系统没有包含成就的游戏"
 #: routes/achievements.py:178 routes/achievements.py:467
 #: routes/bonus_discs.py:293 routes/cheats.py:31 routes/cheats.py:49
 #: routes/collections.py:323 routes/collections.py:592 routes/emulators.py:322
-#: routes/emulators.py:335 routes/games.py:392 routes/games.py:969
-#: routes/games.py:1095 routes/games.py:1224 routes/games.py:1384
+#: routes/emulators.py:335 routes/games.py:393 routes/games.py:970
+#: routes/games.py:1096 routes/games.py:1225 routes/games.py:1385
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
 #: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:819
@@ -250,9 +250,10 @@ msgstr "未配置 RetroAchievements"
 msgid "Could not fetch achievement data"
 msgstr "无法获取成就数据"
 
-#: routes/achievements.py:334 routes/controllers.py:330 routes/museum.py:389
-#: routes/museum.py:484 routes/museum.py:546 routes/ra_sync.py:96
-#: routes/systems.py:106 routes/systems.py:194
+#: routes/achievements.py:334 routes/controllers.py:237
+#: routes/controllers.py:353 routes/museum.py:389 routes/museum.py:484
+#: routes/museum.py:546 routes/ra_sync.py:96 routes/systems.py:106
+#: routes/systems.py:194
 msgid "System not found"
 msgstr "未找到系统"
 
@@ -274,7 +275,11 @@ msgstr "该任务属于其他用户"
 msgid "Could not get an answer from RetroAchievements"
 msgstr "无法从 RetroAchievements 获得回应"
 
-#: routes/achievements.py:487
+#: routes/achievements.py:482
+msgid "Could not read the ROM file, so nothing was changed"
+msgstr "无法读取 ROM 文件，因此未做任何更改"
+
+#: routes/achievements.py:489
 msgid "No RetroAchievements found for this game"
 msgstr "未找到该游戏的 RetroAchievements 成就"
 
@@ -483,7 +488,7 @@ msgstr "未选择用户"
 msgid "Too many login attempts. Please try again later."
 msgstr "登录尝试次数过多，请稍后再试。"
 
-#: routes/auth.py:127 routes/auth.py:275 routes/auth.py:341
+#: routes/auth.py:127 routes/auth.py:274 routes/auth.py:340
 msgid "User not found"
 msgstr "未找到用户"
 
@@ -499,115 +504,115 @@ msgstr "需要密码"
 msgid "Invalid password"
 msgstr "密码错误"
 
-#: routes/auth.py:201
+#: routes/auth.py:200
 msgid "You have been logged out"
 msgstr "您已退出登录"
 
-#: routes/auth.py:234
+#: routes/auth.py:233
 msgid "Username is required"
 msgstr "用户名为必填项"
 
-#: routes/auth.py:237 routes/auth.py:277
+#: routes/auth.py:236 routes/auth.py:276
 msgid "Invalid role"
 msgstr "角色无效"
 
-#: routes/auth.py:242
+#: routes/auth.py:241
 msgid "Username already exists"
 msgstr "用户名已存在"
 
-#: routes/auth.py:264
+#: routes/auth.py:263
 #, python-format
 msgid "User \"%(name)s\" created successfully"
 msgstr "用户“%(name)s”创建成功"
 
-#: routes/auth.py:323
+#: routes/auth.py:322
 msgid "The last admin must stay an active admin"
 msgstr "最后一个管理员必须保持为启用状态的管理员"
 
-#: routes/auth.py:345
+#: routes/auth.py:344
 msgid "Cannot delete your own account"
 msgstr "无法删除您自己的账户"
 
-#: routes/auth.py:352 routes/auth.py:369
+#: routes/auth.py:351 routes/auth.py:368
 msgid "Cannot delete the last admin user"
 msgstr "无法删除最后一个管理员用户"
 
-#: routes/auth.py:436 routes/auth.py:571 routes/auth.py:622
+#: routes/auth.py:435 routes/auth.py:570 routes/auth.py:621
 msgid "Not logged in"
 msgstr "未登录"
 
-#: routes/auth.py:474
+#: routes/auth.py:473
 msgid "Only people who can scrape choose these languages."
 msgstr "只有拥有抓取权限的人才能选择这些语言。"
 
-#: routes/auth.py:478
+#: routes/auth.py:477
 msgid "Invalid language"
 msgstr "语言无效"
 
-#: routes/auth.py:485
+#: routes/auth.py:484
 msgid "Steam ID must be the number, not a profile name."
 msgstr "Steam ID 必须是数字，而不是个人资料名称。"
 
-#: routes/auth.py:494
+#: routes/auth.py:493
 msgid "Invalid locale"
 msgstr "无效的语言区域"
 
-#: routes/auth.py:506
+#: routes/auth.py:505
 msgid "Invalid theme"
 msgstr "无效的主题"
 
-#: routes/auth.py:511 routes/auth.py:516
+#: routes/auth.py:510 routes/auth.py:515
 msgid "Invalid value"
 msgstr "无效的值"
 
-#: routes/auth.py:524
+#: routes/auth.py:523
 msgid "Notification times must be whole seconds from 1 to 60."
 msgstr "通知时间必须是 1 到 60 之间的整数秒。"
 
-#: routes/auth.py:532
+#: routes/auth.py:531
 #, python-format
 msgid "Invalid RPCS3 trophy folder: %(reason)s"
 msgstr "无效的 RPCS3 奖杯文件夹：%(reason)s"
 
-#: routes/auth.py:583
+#: routes/auth.py:582
 msgid "Too many attempts. Please try again later."
 msgstr "尝试次数过多，请稍后再试。"
 
-#: routes/auth.py:591 routes/auth.py:631
+#: routes/auth.py:590 routes/auth.py:630
 msgid "New password is required"
 msgstr "需要设置新密码"
 
-#: routes/auth.py:601
+#: routes/auth.py:600
 msgid "Current password is incorrect"
 msgstr "当前密码不正确"
 
-#: routes/auth.py:625
+#: routes/auth.py:624
 msgid "Password change not required"
 msgstr "无需更改密码"
 
-#: routes/auth.py:674
+#: routes/auth.py:673
 msgid "No file provided"
 msgstr "未提供文件"
 
-#: routes/auth.py:678 routes/museum.py:840
+#: routes/auth.py:677 routes/museum.py:840
 msgid "No file selected"
 msgstr "未选择文件"
 
-#: routes/auth.py:683
+#: routes/auth.py:682
 msgid "Invalid file type. Allowed: jpg, png, gif, webp"
 msgstr "文件类型无效。允许的类型：jpg、png、gif、webp"
 
-#: routes/auth.py:688
+#: routes/auth.py:687
 msgid "File too large. Maximum size is 2MB"
 msgstr "文件过大。最大大小为 2MB"
 
-#: routes/auth.py:703
+#: routes/auth.py:702
 msgid ""
 "Avatar uploads require Pillow; please ask the operator to install the "
 "project requirements."
 msgstr "上传头像需要 Pillow；请联系操作员安装项目依赖。"
 
-#: routes/auth.py:722 routes/museum.py:872
+#: routes/auth.py:721 routes/museum.py:872
 msgid "Invalid image file"
 msgstr "无效的图片文件"
 
@@ -627,14 +632,14 @@ msgstr "附赠光盘与主游戏必须属于同一系统"
 msgid "A bonus disc links to a main game, one level only"
 msgstr "额外光盘只能关联到一个主游戏，仅限一级"
 
-#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1509
-#: routes/games.py:1555 routes/platform_import.py:307 routes/scrape_logs.py:106
+#: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1510
+#: routes/games.py:1556 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
 #: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:653
 #: routes/scraper.py:674 routes/settings.py:325 routes/settings.py:352
 #: routes/settings.py:457 routes/settings.py:542 routes/settings.py:575
 #: routes/settings.py:618 routes/settings.py:632 routes/settings.py:661
-#: routes/steam_achievements.py:146 routes/systems.py:165 routes/systems.py:371
+#: routes/steam_achievements.py:148 routes/systems.py:165 routes/systems.py:371
 #: routes/trophies.py:241 routes/trophies.py:655 routes/trophies.py:846
 #: routes/trophies.py:876 routes/trophies.py:1633 routes/trophies.py:1663
 #: routes/trophies.py:1707 routes/trophies.py:1749 routes/trophies.py:1805
@@ -643,8 +648,8 @@ msgid "An internal error occurred"
 msgstr "发生内部错误"
 
 #: routes/bonus_discs.py:306 routes/bonus_discs.py:337
-#: routes/controllers.py:123 routes/controllers.py:193
-#: routes/controllers.py:367 routes/museum.py:552 routes/settings.py:222
+#: routes/controllers.py:139 routes/controllers.py:209
+#: routes/controllers.py:390 routes/museum.py:552 routes/settings.py:222
 #: routes/settings.py:502 routes/settings.py:585 routes/systems.py:186
 msgid "Request body must be a JSON object"
 msgstr "请求正文必须是 JSON 对象"
@@ -677,39 +682,39 @@ msgstr "没有这个金手指包。"
 msgid "Enter a folder to import."
 msgstr "请输入要导入的文件夹。"
 
-#: routes/clz_import.py:336
+#: routes/clz_import.py:339
 #, python-format
 msgid "PDF has %(pages)s pages; maximum is %(max)s."
 msgstr "该 PDF 共有 %(pages)s 页，最多允许 %(max)s 页。"
 
-#: routes/clz_import.py:342
+#: routes/clz_import.py:345
 msgid "This PDF takes too long to read. Export a smaller one from CLZ."
 msgstr "此 PDF 读取时间过长。请从 CLZ 导出一个较小的文件。"
 
-#: routes/clz_import.py:466
+#: routes/clz_import.py:469
 msgid ""
 "pdfplumber module not installed. Please run: pip install pdfplumber "
 "--break-system-packages"
 msgstr "未安装 pdfplumber 模块。请运行：pip install pdfplumber --break-system-packages"
 
-#: routes/clz_import.py:471
+#: routes/clz_import.py:474
 msgid "No file uploaded"
 msgstr "未上传文件"
 
-#: routes/clz_import.py:475
+#: routes/clz_import.py:478
 msgid "File must be a PDF"
 msgstr "文件必须为 PDF"
 
-#: routes/clz_import.py:482
+#: routes/clz_import.py:485
 #, python-format
 msgid "File too large (%(size)sMB). Maximum size is 50MB"
 msgstr "文件过大（%(size)sMB）。最大允许 50MB"
 
-#: routes/clz_import.py:485
+#: routes/clz_import.py:488
 msgid "Invalid PDF file (bad magic bytes)"
 msgstr "无效的 PDF 文件（魔数字节错误）"
 
-#: routes/clz_import.py:554
+#: routes/clz_import.py:557
 msgid "No games to import"
 msgstr "没有可导入的游戏"
 
@@ -802,26 +807,26 @@ msgstr "未找到心愿单项目"
 msgid "A scrape of these wishlist items is already running."
 msgstr "这些愿望单项目已在抓取中。"
 
-#: routes/controllers.py:135 routes/controllers.py:205
+#: routes/controllers.py:151 routes/controllers.py:221
 msgid "Controller name is required"
 msgstr "必须填写手柄名称"
 
-#: routes/controllers.py:137 routes/controllers.py:207
+#: routes/controllers.py:153 routes/controllers.py:223
 msgid "Release year must be a whole number"
 msgstr "发行年份必须为整数"
 
-#: routes/controllers.py:142
+#: routes/controllers.py:158
 #, python-format
 msgid "Controller \"%(name)s\" already exists"
 msgstr "手柄“%(name)s”已存在"
 
-#: routes/controllers.py:212 routes/controllers.py:255
-#: routes/controllers.py:335 routes/museum.py:759 routes/museum.py:833
+#: routes/controllers.py:228 routes/controllers.py:278
+#: routes/controllers.py:358 routes/museum.py:759 routes/museum.py:833
 #: routes/museum.py:910
 msgid "Controller not found"
 msgstr "未找到手柄"
 
-#: routes/controllers.py:217
+#: routes/controllers.py:233
 #, python-format
 msgid "Another controller named \"%(name)s\" already exists"
 msgstr "已存在另一个名为“%(name)s”的手柄"
@@ -888,135 +893,135 @@ msgstr "RetroDB 仅为 DuckStation、PCSX2 和 RPCS3 管理单个游戏的设置
 msgid "Emulator not found"
 msgstr "未找到模拟器"
 
-#: routes/games.py:301 routes/games.py:339
+#: routes/games.py:302 routes/games.py:340
 msgid "No IDs provided"
 msgstr "未提供 ID"
 
-#: routes/games.py:347
+#: routes/games.py:348
 msgid "Provide 1-50 valid IDs"
 msgstr "请提供 1-50 个有效 ID"
 
-#: routes/games.py:380
+#: routes/games.py:381
 msgid ""
 "Not saved: the release date could not be read. Write it as YYYY-MM-DD, "
 "YYYY-MM or YYYY."
 msgstr "未保存：无法读取发行日期。请按 YYYY-MM-DD、YYYY-MM 或 YYYY 的格式填写。"
 
-#: routes/games.py:424
+#: routes/games.py:425
 msgid "No results found. Try modifying the search title."
 msgstr "未找到结果。请尝试修改搜索标题。"
 
-#: routes/games.py:430
+#: routes/games.py:431
 #, python-format
 msgid "Found %(count)s results (%(sources)s)"
 msgstr "找到 %(count)s 个结果(%(sources)s)"
 
-#: routes/games.py:434
+#: routes/games.py:435
 msgid "An error occurred during search"
 msgstr "搜索时出错"
 
-#: routes/games.py:597
+#: routes/games.py:598
 #, python-format
 msgid "Video not saved: it must be an MP4, WebM or OGG file of up to %(mb)s MB."
 msgstr "视频未保存：必须是不超过 %(mb)s MB 的 MP4、WebM 或 OGG 文件。"
 
-#: routes/games.py:610
+#: routes/games.py:611
 #, python-format
 msgid ""
 "Screenshots not added because they match ones the game already has: "
 "%(count)s"
 msgstr "因与该游戏已有的截图相同而未添加的截图：%(count)s"
 
-#: routes/games.py:703
+#: routes/games.py:704
 msgid "Metadata updated successfully!"
 msgstr "元数据更新成功!"
 
-#: routes/games.py:715
+#: routes/games.py:716
 msgid "An error occurred updating metadata"
 msgstr "更新元数据时出错"
 
-#: routes/games.py:750
+#: routes/games.py:751
 #, python-format
 msgid "All metadata cleared. Title reset to: %(title)s"
 msgstr "已清除所有元数据。标题已重置为:%(title)s"
 
-#: routes/games.py:755
+#: routes/games.py:756
 msgid "An error occurred resetting metadata"
 msgstr "重置元数据时出错"
 
-#: routes/games.py:761
+#: routes/games.py:762
 msgid "Game not found after update"
 msgstr "更新后未找到该游戏"
 
-#: routes/games.py:1099
+#: routes/games.py:1100
 msgid "No game selected."
 msgstr "未选择游戏。"
 
-#: routes/games.py:1123
+#: routes/games.py:1124
 msgid "This metadata apply is no longer running."
 msgstr "此元数据应用已不再运行。"
 
-#: routes/games.py:1132
+#: routes/games.py:1133
 #, python-format
 msgid ""
 "Metadata applied from %(sources)s! (%(filled)d fields filled, %(missing)d"
 " still missing)"
 msgstr "已从 %(sources)s 应用元数据！（已填写 %(filled)d 个字段，仍缺少 %(missing)d 个）"
 
-#: routes/games.py:1141
+#: routes/games.py:1142
 msgid "Failed to apply metadata."
 msgstr "应用元数据失败。"
 
-#: routes/games.py:1177
+#: routes/games.py:1178
 msgid "The play time the window opened with is not valid"
 msgstr "窗口打开时的游玩时长无效"
 
-#: routes/games.py:1256 routes/games.py:1308
+#: routes/games.py:1257 routes/games.py:1309
 msgid "No fields to update"
 msgstr "没有可更新的字段"
 
-#: routes/games.py:1299 routes/platform_import.py:418
+#: routes/games.py:1300 routes/platform_import.py:418
 #: routes/platform_import.py:633 routes/platform_import.py:910
 #: routes/trophies.py:1887 templates/game_imports.html:622
 #: templates/game_imports.html:889
 msgid "No games selected"
 msgstr "未选择任何游戏"
 
-#: routes/games.py:1305
+#: routes/games.py:1306
 msgid "Invalid game selection"
 msgstr "游戏选择无效"
 
-#: routes/games.py:1317
+#: routes/games.py:1318
 msgid "Invalid completion status"
 msgstr "完成状态无效"
 
-#: routes/games.py:1360
+#: routes/games.py:1361
 #, python-format
 msgid "%(field)s cannot be appended to"
 msgstr "无法向 %(field)s 追加内容"
 
-#: routes/games.py:1364 services/api_helpers.py:114
+#: routes/games.py:1365 services/api_helpers.py:114
 #, python-format
 msgid "%(field)s must be text"
 msgstr "%(field)s 必须是文本"
 
-#: routes/games.py:1376
+#: routes/games.py:1377
 msgid "No valid fields to update"
 msgstr "没有可更新的有效字段"
 
-#: routes/games.py:1501
+#: routes/games.py:1502
 msgid "Invalid status"
 msgstr "状态无效"
 
-#: routes/games.py:1543
+#: routes/games.py:1544
 msgid "Not authenticated"
 msgstr "未通过身份验证"
 
-#: routes/games.py:1568
+#: routes/games.py:1569
 msgid "Filter type and value required"
 msgstr "需要筛选类型和值"
 
-#: routes/games.py:1581
+#: routes/games.py:1582
 msgid "Invalid filter type"
 msgstr "筛选类型无效"
 
@@ -1537,8 +1542,8 @@ msgstr "%(sheet)s 也使用 %(track)s，移动它会损坏那张光盘。此游�
 msgid "Missing required parameters"
 msgstr "缺少必填参数"
 
-#: routes/reports.py:696 routes/reports.py:706 routes/tools.py:667
-#: routes/tools.py:731 routes/tools.py:778
+#: routes/reports.py:696 routes/reports.py:706 routes/tools.py:670
+#: routes/tools.py:734 routes/tools.py:781
 msgid "Invalid path"
 msgstr "路径无效"
 
@@ -1611,7 +1616,7 @@ msgstr "日志文件无效"
 msgid "The log file could not be read"
 msgstr "无法读取日志文件"
 
-#: routes/scrape_logs.py:127 routes/tools.py:670
+#: routes/scrape_logs.py:127 routes/tools.py:673
 msgid "File not found"
 msgstr "未找到文件"
 
@@ -1734,17 +1739,17 @@ msgid "The backup could not be copied in; nothing was changed."
 msgstr "无法导入该备份,未做任何更改。"
 
 #: routes/settings.py:538 routes/settings.py:615 routes/settings.py:658
-#: routes/tools.py:417 services/js_i18n_strings.py:995
+#: routes/tools.py:420 services/js_i18n_strings.py:995
 #: templates/settings.html:875 templates/settings.html:2674
 msgid "Failed to save settings"
 msgstr "保存设置失败"
 
-#: routes/settings.py:594 routes/tools.py:409
+#: routes/settings.py:594 routes/tools.py:412
 #, python-format
 msgid "Unknown setting key: %(key)s"
 msgstr "未知的设置键：%(key)s"
 
-#: routes/settings.py:600 routes/tools.py:412
+#: routes/settings.py:600 routes/tools.py:415
 #, python-format
 msgid "Invalid value for '%(key)s': %(reason)s"
 msgstr "“%(key)s”的值无效：%(reason)s"
@@ -1805,161 +1810,172 @@ msgstr "需要系统 ID"
 msgid "System type updated to %(type)s"
 msgstr "系统类型已更新为 %(type)s"
 
-#: routes/tools.py:144
+#: routes/tools.py:145
 msgid "Invalid scan path"
 msgstr "扫描路径无效"
 
-#: routes/tools.py:395
+#: routes/tools.py:398
 msgid "Administrator privileges required"
 msgstr "需要管理员权限"
 
-#: routes/tools.py:399
+#: routes/tools.py:402
 msgid "Settings payload must be an object"
 msgstr "设置数据必须为对象"
 
-#: routes/tools.py:402
+#: routes/tools.py:405
 msgid ""
 "The saved ROM Tools settings could not be read, so nothing was saved. Fix"
 " or remove data/rom_tools_config.json."
 msgstr "无法读取已保存的 ROM Tools 设置，因此未保存任何内容。请修复或删除 data/rom_tools_config.json。"
 
-#: routes/tools.py:436
+#: routes/tools.py:439
 msgid "Set the ROM folder in Settings first"
 msgstr "请先在设置中指定 ROM 文件夹"
 
-#: routes/tools.py:452 routes/tools.py:1355
+#: routes/tools.py:455 routes/tools.py:1379
 #, python-format
 msgid "Path does not exist: %(path)s"
 msgstr "路径不存在：%(path)s"
 
-#: routes/tools.py:518
+#: routes/tools.py:521
 msgid "Task not found"
 msgstr "未找到任务"
 
-#: routes/tools.py:555 routes/tools.py:573 routes/tools.py:595
+#: routes/tools.py:558 routes/tools.py:576 routes/tools.py:598
 msgid "Only an admin or the person who started this task can change it"
 msgstr "只有管理员或发起此任务的人才能更改"
 
-#: routes/tools.py:565 routes/tools.py:587
+#: routes/tools.py:568 routes/tools.py:590
 msgid "Task not found or not running"
 msgstr "未找到任务或任务未运行"
 
-#: routes/tools.py:609
+#: routes/tools.py:612
 msgid "Task not found or not paused"
 msgstr "未找到任务或任务未暂停"
 
-#: routes/tools.py:664 routes/tools.py:728 routes/tools.py:775
+#: routes/tools.py:667 routes/tools.py:731 routes/tools.py:778
 msgid "No path provided"
 msgstr "未提供路径"
 
-#: routes/tools.py:699
+#: routes/tools.py:702
 msgid "No archive path provided"
 msgstr "未提供归档路径"
 
-#: routes/tools.py:702
+#: routes/tools.py:705
 msgid "Invalid archive path"
 msgstr "压缩包路径无效"
 
-#: routes/tools.py:705
+#: routes/tools.py:708
 msgid "No files to remove"
 msgstr "没有可移除的文件"
 
-#: routes/tools.py:772
+#: routes/tools.py:775
 msgid "move_to_staging must be true or false"
 msgstr "move_to_staging 必须为 true 或 false"
 
-#: routes/tools.py:809
+#: routes/tools.py:812
 msgid "delete_archives must be true or false"
 msgstr "delete_archives 必须为 true 或 false"
 
-#: routes/tools.py:812
+#: routes/tools.py:815
 msgid "No paths provided"
 msgstr "未提供路径"
 
-#: routes/tools.py:896
+#: routes/tools.py:898
 msgid "This system's emulator cannot read CHD files"
 msgstr "此系统的模拟器无法读取 CHD 文件"
 
-#: routes/tools.py:897
+#: routes/tools.py:900
+msgid "A .cue or .gdi file lists this as a track; convert that file instead"
+msgstr "某个 .cue 或 .gdi 文件将此文件列为音轨；请改为转换那个文件"
+
+#: routes/tools.py:901
 msgid "chdman cannot read .mds files; convert it to .cue or .iso first"
 msgstr "chdman 无法读取 .mds 文件；请先将其转换为 .cue 或 .iso"
 
-#: routes/tools.py:918
+#: routes/tools.py:922
 msgid "chdman not found. Please install MAME tools."
 msgstr "未找到 chdman。请安装 MAME 工具。"
 
-#: routes/tools.py:1067
+#: routes/tools.py:1071
 msgid "chdman not found"
 msgstr "未找到 chdman"
 
-#: routes/tools.py:1349
+#: routes/tools.py:1373
 #, python-format
 msgid "Unknown duplicate method: %(method)s"
 msgstr "未知的重复检测方式：%(method)s"
 
-#: routes/tools.py:1414 routes/tools.py:1758
+#: routes/tools.py:1438 routes/tools.py:1798
 msgid "These scan results have expired. Scan again, then delete."
 msgstr "这些扫描结果已过期。请重新扫描后再删除。"
 
-#: routes/tools.py:1420
+#: routes/tools.py:1444
 msgid "Keep at least one copy of each game. Nothing was deleted."
 msgstr "每个游戏至少保留一份副本。未删除任何内容。"
 
-#: routes/tools.py:1429
+#: routes/tools.py:1453
 #, python-format
 msgid "Not in the scan results: %(path)s"
 msgstr "不在扫描结果中:%(path)s"
 
-#: routes/tools.py:1433
+#: routes/tools.py:1457
 #, python-format
 msgid "Invalid path: %(path)s"
 msgstr "路径无效：%(path)s"
 
-#: routes/tools.py:1438
+#: routes/tools.py:1462 routes/tools.py:1490
 #, python-format
 msgid "A playlist lists this disc: %(path)s"
 msgstr "播放列表包含此光盘:%(path)s"
 
-#: routes/tools.py:1450
+#: routes/tools.py:1474
 #, python-format
 msgid "Not deleted, because the copy you are keeping is gone: %(path)s"
 msgstr "未删除，因为你要保留的副本已不存在：%(path)s"
 
-#: routes/tools.py:1455
+#: routes/tools.py:1484
+#, python-format
+msgid ""
+"Not deleted, because the copy you are keeping is on another system: "
+"%(path)s"
+msgstr "未删除，因为您保留的副本位于另一个系统上：%(path)s"
+
+#: routes/tools.py:1495
 #, python-format
 msgid "Cannot delete (folder is read-only): %(path)s"
 msgstr "无法删除(文件夹为只读):%(path)s"
 
-#: routes/tools.py:1472
+#: routes/tools.py:1512
 #, python-format
 msgid "File not found: %(path)s"
 msgstr "未找到文件:%(path)s"
 
-#: routes/tools.py:1476
+#: routes/tools.py:1516
 msgid "An error occurred during processing"
 msgstr "处理过程中出现错误"
 
-#: routes/tools.py:1702
+#: routes/tools.py:1742
 msgid "This system has no screenshot check"
 msgstr "此系统没有截图检查"
 
-#: routes/tools.py:1769
+#: routes/tools.py:1809
 msgid "Keep at least one copy of each screenshot. Nothing was deleted."
 msgstr "每张截图至少要保留一份。没有任何内容被删除。"
 
-#: routes/tools.py:1781
+#: routes/tools.py:1821
 msgid "Not one of the duplicates the scan found"
 msgstr "不是扫描发现的重复项之一"
 
-#: routes/tools.py:1797
+#: routes/tools.py:1837
 msgid "The game no longer exists"
 msgstr "该游戏已不存在"
 
-#: routes/tools.py:1810
+#: routes/tools.py:1850
 msgid "Not listed on this game"
 msgstr "此游戏中未列出"
 
-#: routes/tools.py:1820
+#: routes/tools.py:1860
 msgid "The copy you are keeping is gone"
 msgstr "你要保留的副本已不存在"
 
@@ -2098,111 +2114,111 @@ msgstr "未找到该游戏，或它不是 Xbox 游戏"
 msgid "Could not get achievements from Xbox. Try again later."
 msgstr "无法从 Xbox 获取成就。请稍后重试。"
 
-#: scraper/rom_tools.py:93
+#: scraper/rom_tools.py:94
 #, python-format
 msgid "the archive unpacks to more than the limit of %(size)s"
 msgstr "压缩包解压后超过了 %(size)s 的上限"
 
-#: scraper/rom_tools.py:96
+#: scraper/rom_tools.py:97
 #, python-format
 msgid "nothing was unpacked for %(seconds)s seconds"
 msgstr "%(seconds)s 秒内未解压出任何内容"
 
-#: scraper/rom_tools.py:903 scraper/rom_tools.py:945 scraper/rom_tools.py:1094
+#: scraper/rom_tools.py:932 scraper/rom_tools.py:974 scraper/rom_tools.py:1123
 #, python-format
 msgid "Unsupported archive type: %(type)s"
 msgstr "不支持的压缩包类型：%(type)s"
 
-#: scraper/rom_tools.py:907 scraper/rom_tools.py:1103
+#: scraper/rom_tools.py:936 scraper/rom_tools.py:1132
 msgid "The archive could not be read"
 msgstr "无法读取压缩包"
 
-#: scraper/rom_tools.py:948
+#: scraper/rom_tools.py:977
 #, python-format
 msgid "Archive type %(type)s doesn't support file deletion"
 msgstr "压缩包类型 %(type)s 不支持删除文件"
 
-#: scraper/rom_tools.py:953
+#: scraper/rom_tools.py:982
 msgid "A name with * or ? cannot be removed from a .7z safely"
 msgstr "无法安全地从 .7z 中移除含有 * 或 ? 的名称"
 
-#: scraper/rom_tools.py:958
+#: scraper/rom_tools.py:987
 msgid "The archive could not be read; nothing removed"
 msgstr "无法读取压缩包；未移除任何内容"
 
-#: scraper/rom_tools.py:975
+#: scraper/rom_tools.py:1004
 msgid "File deletion not supported for this archive type"
 msgstr "此压缩包类型不支持删除文件"
 
-#: scraper/rom_tools.py:992
+#: scraper/rom_tools.py:1021
 msgid "The archive could not be read again to check what was removed"
 msgstr "无法再次读取压缩包以核对已移除的内容"
 
-#: scraper/rom_tools.py:1005
+#: scraper/rom_tools.py:1034
 #, python-format
 msgid "Also removed: %(files)s"
 msgstr "同时移除了：%(files)s"
 
-#: scraper/rom_tools.py:1018
+#: scraper/rom_tools.py:1047
 msgid "No files were removed. The filenames may not match exactly."
 msgstr "未移除任何文件。文件名可能不完全匹配。"
 
-#: scraper/rom_tools.py:1024
+#: scraper/rom_tools.py:1053
 #, python-format
 msgid ""
 "The %(tool)s tool could not remove the files from the archive (exit code "
 "%(code)s). Nothing was confirmed removed."
 msgstr "%(tool)s 工具无法从压缩包中删除这些文件（退出码 %(code)s）。未确认任何文件已被删除。"
 
-#: scraper/rom_tools.py:1030
+#: scraper/rom_tools.py:1059
 msgid "Operation timed out after 120 seconds"
 msgstr "操作在 120 秒后超时"
 
-#: scraper/rom_tools.py:1052
+#: scraper/rom_tools.py:1081
 msgid "No unwanted files found"
 msgstr "未发现多余文件"
 
-#: scraper/rom_tools.py:1058
+#: scraper/rom_tools.py:1087
 msgid "Unwanted patterns match every file in the archive; nothing removed"
 msgstr "多余文件的匹配规则匹配了压缩包中的所有文件；未移除任何内容"
 
-#: scraper/rom_tools.py:1090
+#: scraper/rom_tools.py:1119
 #, python-format
 msgid "Archive not found: %(path)s"
 msgstr "未找到压缩包：%(path)s"
 
-#: scraper/rom_tools.py:1110
+#: scraper/rom_tools.py:1139
 msgid "No ROM files found in archive"
 msgstr "压缩包中未找到 ROM 文件"
 
-#: scraper/rom_tools.py:1125 scraper/rom_tools.py:1139
+#: scraper/rom_tools.py:1154 scraper/rom_tools.py:1168
 #, python-format
 msgid "%(name)s already exists; move or rename it first"
 msgstr "%(name)s 已存在；请先移动或重命名它"
 
-#: scraper/rom_tools.py:1154
+#: scraper/rom_tools.py:1183
 #, python-format
 msgid "Extraction not supported for %(type)s"
 msgstr "不支持解压 %(type)s"
 
-#: scraper/rom_tools.py:1160
+#: scraper/rom_tools.py:1189
 msgid "Unknown extraction error"
 msgstr "未知的解压错误"
 
-#: scraper/rom_tools.py:1162
+#: scraper/rom_tools.py:1191
 #, python-format
 msgid "Extraction failed: %(reason)s"
 msgstr "解压失败：%(reason)s"
 
-#: scraper/rom_tools.py:1208
+#: scraper/rom_tools.py:1237
 msgid "Extraction succeeded but no ROM files found in extracted folder"
 msgstr "解压成功，但在解压出的文件夹中未找到 ROM 文件"
 
-#: scraper/rom_tools.py:1258
+#: scraper/rom_tools.py:1287
 msgid "Extraction timed out after 5 minutes"
 msgstr "解压在 5 分钟后超时"
 
-#: scraper/rom_tools.py:1298
+#: scraper/rom_tools.py:1327
 #, python-format
 msgid "Failed to create staging folder: %(reason)s"
 msgstr "创建暂存文件夹失败：%(reason)s"
@@ -6423,7 +6439,7 @@ msgstr "已达到 OpenXBL 每小时的请求上限。请一小时后再同步：
 msgid "ScreenScraper is not answering, so the fix was stopped. Try again later."
 msgstr "ScreenScraper 没有响应，因此已停止修复。请稍后再试。"
 
-#: services/jobs/webp_migrate.py:98
+#: services/jobs/webp_migrate.py:99
 msgid "Wait for the image resize to finish first."
 msgstr "请先等待图片缩放完成。"
 
@@ -14395,14 +14411,12 @@ msgid "Last synced: %(synced)s"
 msgstr "上次同步：%(synced)s"
 
 #: templates/steam_achievement_game.html:203
-#, fuzzy
 msgid "Hidden achievement"
-msgstr "有成就"
+msgstr "隐藏成就"
 
 #: templates/steam_achievement_game.html:205
-#, fuzzy
 msgid "Show"
-msgstr "正在显示"
+msgstr "显示"
 
 #: templates/steam_achievement_game.html:226
 #: templates/xbox_achievement_game.html:206
