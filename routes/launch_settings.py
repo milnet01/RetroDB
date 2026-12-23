@@ -17,7 +17,7 @@ from pathlib import Path
 from flask import Blueprint, request
 
 from services.api_helpers import handle_api_errors, success
-from services.auth import login_required, admin_required
+from services.auth import admin_required
 from services.database import query, execute
 from services.emulator_adapters import (ADAPTERS, app_program, find_data_dir,
                                        program_kinds)
@@ -112,7 +112,6 @@ def _validate_cores_dir(path: str) -> dict:
 
 
 @bp.route('/api/settings/retroarch/detect', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_retroarch_detect():
@@ -271,7 +270,6 @@ def _wire_systems(emulator_id, system_ids) -> None:
 
 
 @bp.route('/api/settings/emulators/detect', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_emulators_detect():

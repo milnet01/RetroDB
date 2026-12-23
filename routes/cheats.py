@@ -15,7 +15,7 @@ from flask_babel import gettext as _
 
 from services import cheats
 from services.api_helpers import handle_api_errors, success, error
-from services.auth import login_required, admin_required, permission_required
+from services.auth import admin_required, permission_required
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +23,6 @@ bp = Blueprint('cheats', __name__)
 
 
 @bp.route('/api/games/<int:game_id>/cheats', methods=['GET'])
-@login_required
 @permission_required('view')
 @handle_api_errors
 def api_game_cheats(game_id):
@@ -34,7 +33,6 @@ def api_game_cheats(game_id):
 
 
 @bp.route('/api/games/<int:game_id>/cheats', methods=['PUT'])
-@login_required
 @permission_required('edit')
 @handle_api_errors
 def api_put_game_cheats(game_id):
@@ -57,7 +55,6 @@ def api_put_game_cheats(game_id):
 
 
 @bp.route('/api/cheats/packs', methods=['GET'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_cheat_packs():
@@ -67,7 +64,6 @@ def api_cheat_packs():
 
 
 @bp.route('/api/cheats/packs/<pack>', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_download_cheat_pack(pack):
@@ -80,7 +76,6 @@ def api_download_cheat_pack(pack):
 
 
 @bp.route('/api/cheats/import', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_import_cheats():

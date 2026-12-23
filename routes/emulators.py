@@ -33,7 +33,6 @@ bp = Blueprint('emulators', __name__)
 # -----------------------------------------------------------------------------
 
 @bp.route('/settings/emulators', methods=['GET'])
-@login_required
 @admin_required
 def page_emulators_settings():
     from services import player_cores, player_install
@@ -137,7 +136,6 @@ def _validate_emulator_payload(data, require_all=True):
 
 
 @bp.route('/api/emulators', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_create_emulator():
@@ -156,7 +154,6 @@ def api_create_emulator():
 
 
 @bp.route('/api/emulators/<int:emulator_id>', methods=['PUT'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_update_emulator(emulator_id):
@@ -172,7 +169,6 @@ def api_update_emulator(emulator_id):
 
 
 @bp.route('/api/emulators/<int:emulator_id>', methods=['DELETE'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_delete_emulator(emulator_id):
@@ -219,7 +215,6 @@ def _with_player_offers(mappings):
 
 
 @bp.route('/api/system_emulators', methods=['GET'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_list_system_emulators():
@@ -246,7 +241,6 @@ def api_list_system_emulators():
 
 
 @bp.route('/api/system_emulators', methods=['POST'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_map_system_emulator():
@@ -287,7 +281,6 @@ def api_map_system_emulator():
 
 
 @bp.route('/api/system_emulators/<int:mapping_id>', methods=['DELETE'])
-@login_required
 @admin_required
 @handle_api_errors
 def api_delete_system_emulator(mapping_id):
@@ -320,7 +313,6 @@ def _put_choices(emulator_id, scope, scope_id, *, allow_flags):
 
 
 @bp.route('/api/games/<int:game_id>/emulator-settings', methods=['GET'])
-@login_required
 @permission_required('view')
 @handle_api_errors
 def api_game_emulator_settings(game_id):
@@ -332,7 +324,6 @@ def api_game_emulator_settings(game_id):
 
 
 @bp.route('/api/games/<int:game_id>/emulator-settings', methods=['PUT'])
-@login_required
 @permission_required('edit')
 @handle_api_errors
 def api_put_game_emulator_settings(game_id):
@@ -349,7 +340,6 @@ def api_put_game_emulator_settings(game_id):
 
 
 @bp.route('/api/systems/<int:system_id>/emulator-settings/<int:emulator_id>', methods=['GET'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_system_emulator_settings(system_id, emulator_id):
@@ -361,7 +351,6 @@ def api_system_emulator_settings(system_id, emulator_id):
 
 
 @bp.route('/api/systems/<int:system_id>/emulator-settings/<int:emulator_id>', methods=['PUT'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_put_system_emulator_settings(system_id, emulator_id):

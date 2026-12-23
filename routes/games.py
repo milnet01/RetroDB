@@ -1489,7 +1489,6 @@ def api_games_bulk_edit():
 
 
 @bp.route('/api/game/<int:game_id>/completion', methods=['POST'])
-@login_required
 @permission_required('track_progress')
 def api_update_completion(game_id):
     """Set the signed-in person's own completion status (PASS-59-332):
@@ -1511,7 +1510,6 @@ def api_update_completion(game_id):
 
 
 @bp.route('/api/game/<int:game_id>/play-question', methods=['GET', 'POST'])
-@login_required
 @permission_required('track_progress')
 @handle_api_errors
 def api_play_question(game_id):
@@ -1529,7 +1527,6 @@ def api_play_question(game_id):
 
 
 @bp.route('/api/game/<int:game_id>/track-view', methods=['POST'])
-@login_required
 @permission_required('track_progress')
 def api_track_view(game_id):
     """Track that a game was viewed (for recently viewed).

@@ -200,7 +200,6 @@ def _queue_shaders_if_needed(game_id):
 # -----------------------------------------------------------------------------
 
 @bp.route('/api/player/cores/status', methods=['GET'])
-@login_required
 @permission_required('view')
 @handle_api_errors
 def api_player_cores_status():
@@ -210,7 +209,6 @@ def api_player_cores_status():
 
 
 @bp.route('/api/player/retroarch/install', methods=['POST'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_player_retroarch_install():
@@ -225,7 +223,6 @@ def api_player_retroarch_install():
 
 
 @bp.route('/api/player/cores/install', methods=['POST'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_player_cores_install():
@@ -250,7 +247,6 @@ def api_player_cores_install():
 
 
 @bp.route('/api/player/cores/update', methods=['POST'])
-@login_required
 @permission_required('manage_settings')
 @handle_api_errors
 def api_player_cores_update():
@@ -273,7 +269,6 @@ def api_player_cores_update():
 # -----------------------------------------------------------------------------
 
 @bp.route('/api/games/<int:game_id>/player-settings/reset', methods=['POST'])
-@login_required
 @permission_required('edit')
 @handle_api_errors
 def api_player_settings_reset(game_id):
@@ -290,7 +285,6 @@ def api_player_settings_reset(game_id):
 # -----------------------------------------------------------------------------
 
 @bp.route('/api/launch/<token>/status', methods=['GET'])
-@login_required
 @permission_required('view')
 @handle_api_errors
 def api_launch_status(token):
@@ -341,7 +335,6 @@ def _game_info(h):
 
 
 @bp.route('/api/launches/active', methods=['GET'])
-@login_required
 @permission_required('view')
 @handle_api_errors
 def api_launches_active():

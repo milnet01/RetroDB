@@ -38,7 +38,6 @@ bp = Blueprint('controllers', __name__)
 # =============================================================================
 
 @bp.route('/controllers')
-@login_required
 @permission_required('edit')
 def controllers_page():
     """Controller library and per-system defaults; linked from Settings > Customization."""
