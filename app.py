@@ -96,7 +96,7 @@ from services.assets import asset_url
 from services.media_paths import video_dir
 from services.settings_validators import ALLOWED_THEMES
 from services.api_helpers import handle_api_errors, json_body, text_field, success as api_success, error as api_error
-from services.security import validate_settings_path
+from services.security import is_local_path, validate_settings_path
 from services.analytics import (
     build_analytics_context,
 )
@@ -774,7 +774,7 @@ def handle_request_too_large(e):
     if request.path.startswith('/api/'):
         return api_error(msg, 413)
     flash(msg, 'error')
-    return redirect(request.path)
+    return redirect(request.path if is_local_path(request.path) else url_for('dashboard'))
 
 
 @app.errorhandler(HTTPException)

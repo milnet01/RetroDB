@@ -7,7 +7,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, session, g
 from flask_babel import _
 from datetime import datetime, timezone
-from urllib.parse import urlparse
 from zoneinfo import available_timezones
 import json
 import os
@@ -26,7 +25,8 @@ from services.auth import (
     MIN_PASSWORD_LENGTH,
 )
 from services.security import (record_login_attempt, release_login_attempt, reserve_login_attempt,
-                               safe_filename, validate_settings_path)
+                               safe_filename, validate_settings_path,
+                               is_local_path)
 
 bp = Blueprint('auth', __name__)
 
@@ -164,9 +164,8 @@ def api_login():
     execute("UPDATE users SET last_login = ? WHERE id = ?", (datetime.now(timezone.utc).isoformat(), user['id']))
 
     next_url = text_field(data, 'next') or url_for('dashboard')
-    # Prevent open redirect: reject URLs with a netloc or backslashes (CVE-2023-49438)
-    parsed = urlparse(next_url)
-    if parsed.netloc or parsed.scheme or '\\' in next_url:
+    # Open redirect: only a path on this site (CVE-2023-49438 family).
+    if not is_local_path(next_url):
         next_url = url_for('dashboard')
     # Pass 24.3 is handled by the app.py::check_force_password_change
     # before_request hook — if force_password_change=1 the next request

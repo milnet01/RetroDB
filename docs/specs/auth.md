@@ -423,10 +423,11 @@ per-key TTL (the previous form was a soft-DoS amplifier).
   400 otherwise. Reconsider this if the endpoint ever becomes reachable
   before sign-in.
 
-**Open-redirect protection:** `api_login` parses `next` via `urlparse`
-and rejects any URL with a `netloc`, `scheme`, or backslash
-(CVE-2023-49438 family); rejected `next` falls back to
-`url_for('dashboard')`.
+**Open-redirect protection:** `services/security.py::is_local_path` accepts
+only a path starting with one `/`, not two, with no backslash or control
+character (CVE-2023-49438 family). `api_login` puts `url_for('dashboard')`
+in place of a `next` it rejects, and the oversized-upload handler does the
+same with the request's own path.
 
 **Login needs the CSRF token** (PASS-59-361): every visitor's session gets
 a token, so `/api/login` is not exempt and takes JSON only. Otherwise

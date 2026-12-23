@@ -9,6 +9,7 @@ import os
 import time
 import threading
 import logging
+import unicodedata
 from collections import OrderedDict
 
 logger = logging.getLogger(__name__)
@@ -16,6 +17,17 @@ logger = logging.getLogger(__name__)
 # =============================================================================
 # FILENAME & PATH VALIDATION
 # =============================================================================
+
+def is_local_path(value):
+    """True when `value` is a path on this site that is safe to redirect to:
+    one leading "/", not two, and no backslash or control character (a browser
+    reads a backslash as "/" and drops a tab or newline, so either can turn a
+    path into another host's address)."""
+    return (isinstance(value, str)
+            and value.startswith('/') and not value.startswith('//')
+            and '\\' not in value
+            and not any(unicodedata.category(c) == 'Cc' for c in value))
+
 
 def safe_filename(filename):
     """
