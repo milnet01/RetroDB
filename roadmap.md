@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=821 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=822 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11985,6 +11985,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Two small oddities to check: very tall pop-ups, and one rare kind of merge.
   Kind: ux.
   Source: Batch 72 lanes 2026-12-23.
+
+- 📋 [PASS-59-822] **Duplicate Finder can delete the last copy of a game, and a big archive stops unpacking after five minutes (bug, MEDIUM).**
+  Found by the PASS-59-785 checks. api_duplicate_finder_delete in
+  routes/tools.py did not check that the copy being kept still exists.
+  _run_extract in scraper/rom_tools.py timed the whole run, not a stall.
+  **Layman:** Duplicate Finder checks that the copy you keep is still there before deleting the other.
+  Kind: fix.
+  Source: ROM Tools slow checks 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
