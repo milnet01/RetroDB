@@ -641,6 +641,8 @@ async function deleteUnselected() {
                 const title = results.deleted > 0 ? {{ _('Files Deleted')|tojson }} : {{ _('No Files Deleted')|tojson }};
                 showModal((results.failed > 0 ? '⚠️ ' : '✅ ') + title, message);
                 runScan(lastScan || readScanForm());
+            } else if (data.expired) {
+                handleScanNotFound();
             } else {
                 showModal('❌ ' + {{ _('Error')|tojson }}, data.error);
             }

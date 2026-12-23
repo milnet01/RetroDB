@@ -1411,7 +1411,8 @@ def api_duplicate_finder_delete():
     # in a group: the page's keep-one choice is checked here too.
     task = _rom_tool_tasks.get(str(data.get('task_id') or ''))
     if not task or task.get('task_type') != 'duplicate_scan':
-        return error(_('These scan results have expired. Scan again, then delete.'), 400)
+        return error(_('These scan results have expired. Scan again, then delete.'), 400,
+                     expired=True)
     groups = [{f['path'] for f in found.get('files', [])}
               for found in task.get('results', {}).get('groups', [])]
     requested = set(files)
@@ -1754,7 +1755,8 @@ def api_screenshot_dedup_delete():
     # duplicate sets, and never every file of a set.
     task = _rom_tool_tasks.get(str(data.get('task_id') or ''))
     if not task or task.get('task_type') != 'screenshot_dedup':
-        return error(_('These scan results have expired. Scan again, then delete.'), 400)
+        return error(_('These scan results have expired. Scan again, then delete.'), 400,
+                     expired=True)
     sets = {}
     for group in task.get('results', {}).get('groups', []):
         sets[group['game_id']] = [{f['filename'] for f in s['files']}

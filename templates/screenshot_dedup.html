@@ -663,6 +663,8 @@ async function deleteUnselected() {
                         addLogEntry(t({{ _('Could not delete {name}: {reason}')|tojson }},
                             {name: item.filename || '?', reason: item.reason}), 'error');
                     });
+                } else if (data.expired) {
+                    handleScanNotFound();
                 } else {
                     showNotification(data.error || {{ _('Failed to delete')|tojson }}, 'error');
                 }
