@@ -382,6 +382,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Waiting-on (2026-12-14): the user's judgement of the ZX Spectrum and
   C64 results, and a refusal seen on a real download. Nothing else is
   left to build.
+  User asked 2026-12-23 where to see the shots: ROM Tools > Screenshot
+  Review (/tools/screenshot-review). Their judgement is still to come.
   **Layman:** A game's screenshots come from its own console, not from a version on another console.
   Kind: implement.
 
@@ -5131,6 +5133,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   2026-12-14: work has shipped (Sharp X1 b6bbc182, Xbox 360 2317f414;
   4.0.0 changelog: 52 consoles and computers, 28 controllers), so in
   progress, not planned.
+  User, 2026-12-23: as many models as possible. The user expects Opus
+  5.6 to be better at 3D shapes, so new models are built with it. This
+  answers "Next model: ask the user": pick the next ones without asking.
   **Layman:** Every item in the museum can be turned and zoomed in 3D, not only the 21 that can today.
   Kind: feature.
   Source: user-request-2026-11-30.
@@ -11040,48 +11045,53 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: review-fix.
   Source: Batch 11 fixes, 2026-12-08.
 
-- 📋 [PASS-59-695] **Picture downloads use a connection pool of their own, so a reused connection cannot skip the IP pin (security, LOW).**
+- ✅ [PASS-59-695] **Picture downloads use a connection pool of their own, so a reused connection cannot skip the IP pin (security, LOW).**
   ssrf.pinned_get and the validate_and_pin_url downloads share
   base_scraper._http_session with unpinned API calls (base_scraper
   http_get, scrape_screenscraper _ss_request). A kept-alive connection
   opened unpinned is reused with no DNS lookup, so the pin checks
   nothing. Older than Batch 12; found by its cold review.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A picture download could reuse a connection that skipped the address safety check; downloads get their own connections.
   Kind: security.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-696] **ScreenScraper picture downloads and API calls together stay within the account's thread limit (bug, LOW).**
+- ✅ [PASS-59-696] **ScreenScraper picture downloads and API calls together stay within the account's thread limit (bug, LOW).**
   Media downloads do not take scrape_screenscraper._one_at_a_time, and
   the min(3, maxthreads) limit is per merger call, so two scrapes at
   once, or downloads beside API calls, can pass maxthreads.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Two scrapes at once can ask ScreenScraper for more at a time than a free account allows.
   Kind: fix.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-697] **The German Refresh button fits the Analytics page on a phone (bug, LOW).**
+- ✅ [PASS-59-697] **The German Refresh button fits the Analytics page on a phone (bug, LOW).**
   Headless walk 2026-12-09, 375 px, de: the Aktualisieren button in the
   Analytics header reaches 401 px, so the page scrolls sideways.
   Check other locales and every page with the same button.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** In German, the Analytics page is slightly wider than a phone screen because of its Refresh button.
   Kind: fix.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-704] **ScreenScraper search counts a too-large reply as the service being down (bug, LOW).**
+- ✅ [PASS-59-704] **ScreenScraper search counts a too-large reply as the service being down (bug, LOW).**
   scraper/scrape_screenscraper.py _ss_request returns None both for no
   reply and for a 200 reply over MAX_API_RESPONSE_BYTES; _search_once
   now raises SourceDown for any None that is not a service_limits stop,
   so five oversized replies in a row would open the breaker. Have
   _ss_request tell the two apart. Noted by Batch 13 (PASS-59-694).
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A ScreenScraper answer that is too big to read counts as ScreenScraper being down, so a run of them could make RetroDB skip it for two minutes.
   Kind: review-fix.
   Source: Batch 13 fixes, 2026-12-09.
 
-- 📋 [PASS-59-705] **The migration standard says how to fix a shipped migration that stops start-up.**
+- ✅ [PASS-59-705] **The migration standard says how to fix a shipped migration that stops start-up.**
   docs/RETRODB_DESIGN_STANDARDS.md 25.3 says never edit a shipped
   migration's body. Batch 14 (PASS-59-386) had to edit 007, 009, 020
   and 027: a migration that fails on every boot can only be fixed in
   place, since a later one never runs. Add that exception, and drop
   25.1's stale "at time of writing 012 is the latest" line.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The rules for database upgrades forbid the kind of fix Batch 14 needed, and quote an old upgrade number.
   Kind: doc-fix.
   Source: Batch 14 fixes, 2026-12-09.
@@ -11098,12 +11108,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: investigate.
   Source: Batch 14 fixes, 2026-12-09.
 
-- 📋 [PASS-59-707] **Busy button labels on the trophy and achievement pages are translated.**
+- ✅ [PASS-59-707] **Busy button labels on the trophy and achievement pages are translated.**
   "Refreshing...", "Syncing...", "Starting..." and "Searching..." are
   English literals in the template scripts of achievement_game,
   steam/xbox achievement pages, local_trophy_detail and
   collector_trophies. Batch 15 (L31-C08) translated only the labels
   restored after a failure. PASS-59-437 does not list these pages.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** While a trophy or achievement button is working, its label still shows in English.
   Kind: fix.
   Source: Batch 15 fixes, 2026-12-09.
@@ -11134,44 +11145,48 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: perf.
   Source: Batch 16 (PASS-59-430 follow-up), 2026-12-09.
 
-- 📋 [PASS-59-710] **Duplicate Finder and Screenshot Dedup log lines are translated (i18n, LOW).**
+- ✅ [PASS-59-710] **Duplicate Finder and Screenshot Dedup log lines are translated (i18n, LOW).**
   templates/duplicate_finder.html and templates/screenshot_dedup.html
   each write eight English lines into the page's log panel with
   addLogEntry('Starting scan on: ...') and similar. Wrap them with
   {{ _()|tojson }} and a {placeholder}. Noticed in Batch 17 (PASS-59-437).
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The progress log on the Duplicate Finder and Screenshot Dedup pages still shows English in other languages.
   Kind: fix.
   Source: Batch 17 fixes, 2026-12-09.
 
-- 📋 [PASS-59-711] **The shared folder picker's loading and error text is translated (i18n, LOW).**
+- ✅ [PASS-59-711] **The shared folder picker's loading and error text is translated (i18n, LOW).**
   templates/base.html openFolderBrowser writes 'Loading...' and
   'Error: ... Unknown error' as English literals (setup.html's copy
   already wraps them). Wrap them with {{ _()|tojson }}. Noticed in
   Batch 18 (PASS-59-384).
+  Closed 2026-12-23: already translated; base.html wraps these strings.
   **Layman:** The folder picker says Loading and Unknown error in English in every language.
   Kind: fix.
   Source: Batch 18 fixes, 2026-12-09.
 
-- 📋 [PASS-59-712] **Rate-limit check shows a card when IGDB, RetroAchievements or MobyGames cannot be checked (bug, LOW).**
+- ✅ [PASS-59-712] **Rate-limit check shows a card when IGDB, RetroAchievements or MobyGames cannot be checked (bug, LOW).**
   templates/settings.html drawRateLimits adds the IGDB, RA and MobyGames
   cards only on a fulfilled, successful reply; a failed request or
   success:false leaves no card at all, so the service silently drops off
   the list. Show a Connection error / reason card as TheGamesDB does.
   Noticed in Batch 18 (PASS-59-571).
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** If one of three services cannot be checked, it simply vanishes from the rate-limit list instead of saying so.
   Kind: fix.
   Source: Batch 18 fixes, 2026-12-09.
 
-- 📋 [PASS-59-713] **Settings page reads scraper keys through get_saved_api_keys (readability, LOW).**
+- ✅ [PASS-59-713] **Settings page reads scraper keys through get_saved_api_keys (readability, LOW).**
   routes/settings.py settings() builds its own config.py fallback dict for
   scraper api_keys, a second copy of routes/scraper.get_saved_api_keys;
   the two drifted once (TGDB_API_KEY, fixed in Batch 18 PASS-59-418).
   Share the helper. The same file also imports jsonify and json unused.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Two copies of the same key list can drift apart again; keep one.
   Kind: refactor.
   Source: Batch 18 fixes, 2026-12-09.
 
-- 📋 [PASS-59-714] **Routes use one sign-in decorator each, as the auth spec says.**
+- ✅ [PASS-59-714] **Routes use one sign-in decorator each, as the auth spec says.**
   - **Files**: routes/emulators.py, routes/cheats.py, routes/launch.py,
     routes/games.py, routes/launch_settings.py, routes/controllers.py.
   - **Now**: routes there stack @login_required with @admin_required,
@@ -11181,11 +11196,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   - **Fix**: drop the extra @login_required from each such route; the
     existing anon-client tests (assert_sign_in_refused) confirm a stranger
     is still refused.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** No visible change: the code that checks who may use each page follows the project's own rule, so a later change to one check cannot be undone by the other.
   Kind: fix.
   Source: Batch 19 sweep, 2026-12-09.
 
-- 📋 [PASS-59-715] **Remove the unused ROM tool classes that copy the live routes.**
+- ✅ [PASS-59-715] **Remove the unused ROM tool classes that copy the live routes.**
   - **Files**: scraper/rom_tools.py (CHDConverter, CHDVerifier,
     DuplicateFinder, ArchiveScanner.scan with _find_archives,
     _process_archive and _is_multi_disc), and the tests that call them.
@@ -11198,11 +11214,12 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     Point tests/test_pass59_119_rom_tools.py's walk test at
     find_files_by_suffix, and tests/test_pass40_9_16_security.py's
     CHDConverter checks at the route.
+  Closed 2026-12-23: the classes went in f3684c49 and d6fdd9d6.
   **Layman:** No visible change: old copies of the ROM tools that nothing runs are removed, so a later fix lands in the code that really runs.
   Kind: refactor.
   Source: Batch 20 sweep, 2026-12-10.
 
-- 📋 [PASS-59-716] **The ROM Tools tab strip no longer widens the page on a phone.**
+- 🚫 [PASS-59-716] **The ROM Tools tab strip no longer widens the page on a phone.**
   - **Seen**: at 375 px the Archive Scanner page is 603 px wide
     (document.documentElement.scrollWidth, headless Chrome on :5001,
     2026-12-10). The overflow is the .tool-tab links of the ROM Tools
@@ -11213,11 +11230,13 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     strip becomes one row that swipes sideways inside its own box, listed
     in layout/responsive.css; the page itself must not scroll sideways.
   - **Check**: every ROM tool page that shows the strip, at 375 px.
+  Closed 2026-12-23: not reproducible; the page walk at 375px shows no
+  overflow.
   **Layman:** On a phone the ROM Tools pages fit the screen; the row of tool tabs swipes sideways instead of pushing the page wider.
   Kind: fix.
   Source: Batch 20 phone walk, 2026-12-10.
 
-- 📋 [PASS-59-717] **HowLongToBeat lookups fail: the site now puts a browser check in front of its search.**
+- 🚫 [PASS-59-717] **HowLongToBeat lookups fail: the site now puts a browser check in front of its search.**
   Reported by the user 2026-12-10 (Hogwarts Legacy, Lookup HLTB: "HowLongToBeat is
   not answering"). The site works in a browser. Checked 2026-12-10:
   GET /api/search/site/init answers 200 with an HTML page titled
@@ -11228,6 +11247,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   message that names the cause (detect the challenge page) and points to
   typing times by hand; watch whether the check is lifted; look for an
   official or permitted data source.
+  Closed 2026-12-23: overtaken by PASS-59-786, which turned the lookup
+  off. PASS-59-790 is the recheck.
   **Layman:** HowLongToBeat now asks every visitor to pass a browser check, which RetroDB's lookups cannot pass, so How Long to Beat lookups fail until that changes.
   Kind: investigate.
   Source: user-report-2026-12-10.
@@ -11247,13 +11268,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user request, 2026-12-12.
 
-- 📋 [PASS-59-726] **Xhosa and Zulu manuals show stray code in the Elite theme row (FIX, S).**
+- ✅ [PASS-59-726] **Xhosa and Zulu manuals show stray code in the Elite theme row (FIX, S).**
   templates/help.xh.html and help.zu.html escape the ampersand in the Elite row of the themes table three times, so the page shows the text amp; instead of the and-sign. Seen by the PASS-59-724 translation lane, 2026-12-12. Check those two files for other triple escapes.
+  Closed 2026-12-23: no stray code is left in the xh and zu manuals.
   **Layman:** In the Xhosa and Zulu help pages, one line of the themes table shows stray code instead of an & sign.
   Kind: fix.
   Source: PASS-59-724 translation lane, 2026-12-12.
 
-- 📋 [PASS-59-727] **HowLongToBeat lookups fail: the site now answers with a bot-check page (FIX, M).**
+- 🚫 [PASS-59-727] **HowLongToBeat lookups fail: the site now answers with a bot-check page (FIX, M).**
   Seen 2026-12-14: /api/search/site/init and the home page both return a
   "Client Challenge" HTML page (a JavaScript bot check, assets under
   /_fs-ch-*), so _get_auth_token in scraper/hltb_lookup.py fails to parse
@@ -11269,6 +11291,8 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   each play time came from ("Play times from IGDB", "from
   HowLongToBeat", "entered by hand"), so a stored source per game is
   needed. Pairs with PASS-59-729.
+  Closed 2026-12-23: overtaken by PASS-59-786, which turned the lookup
+  off. PASS-59-790 is the recheck.
   **Layman:** Play-time lookups from HowLongToBeat stopped working because the site now blocks programs; switch to IGDB's official play-time data instead.
   Kind: fix.
   Source: live probe and web search, 2026-12-14.
@@ -11288,24 +11312,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: feature.
   Source: user-report-2026-12-14.
 
-- 📋 [PASS-59-731] **Help's security tips describe the first sign-in as it really is (docs, LOW).**
+- ✅ [PASS-59-731] **Help's security tips describe the first sign-in as it really is (docs, LOW).**
   templates/help.html, the "Change the default password" tip in the security list, says the default admin password (admin) should be changed on first login. The setup wizard (app.py setup route) sets the admin name and password, and admin/admin exists only until it is finished (services/database_init.py). README.md was corrected in Batch 34. Reword the tip in help.html and all 20 locale manuals.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Help stops telling everyone to change an admin password that the setup wizard has usually already replaced.
   Kind: doc-fix.
   Source: Batch 34 session, 2026-12-14.
 
-- 📋 [PASS-59-732] **Fold in the two waiting dependency updates: ruff-pre-commit 0.17.7 and the five pip bumps (chore, LOW).**
+- ✅ [PASS-59-732] **Fold in the two waiting dependency updates: ruff-pre-commit 0.17.7 and the five pip bumps (chore, LOW).**
   User, 2026-12-14: make the bumps of GitHub PRs #40 (ruff-pre-commit
   v0.17.6 to 0.17.7) and #41 (five pip-dependency updates) locally,
   regenerate both lockfiles, run the full suite, and close both PRs when
   the batch is pushed.
   User, 2026-12-16: also fold in PR #42 (8 pip-dependency updates, newer
   than #41); close #40, #41 and #42 when the batch is pushed.
+  Closed 2026-12-23: ruff-pre-commit is at v0.17.8 and PRs 40 to 42 are
+  closed.
   **Layman:** The code checker and five libraries move to their newest versions, tested here first.
   Kind: chore.
   Source: user-2026-12-14.
 
-- 📋 [PASS-59-733] **Changing a console's type refuses a console that does not exist, in the user's language (fix, LOW).**
+- ✅ [PASS-59-733] **Changing a console's type refuses a console that does not exist, in the user's language (fix, LOW).**
   Found 2026-12-14 while fixing PASS-59-469: POST /api/update-system-type
   (routes/systems.py api_update_system_type) runs its UPDATE and answers
   200 "System type updated to " for a system_id no row has. Its
@@ -11313,6 +11340,7 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   changed; wrap the message. tests/test_review_followup_fixes.py
   test_null_string_field_is_handled_not_500 pins today's 200 and must
   change with the fix.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Setting the type of a console that is not there says so, instead of claiming it worked.
   Kind: fix.
   Source: PASS-59-469-helper-2026-12-14.
@@ -11323,21 +11351,24 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: Batch 45 session, 2026-12-16.
 
-- 📋 [PASS-59-735] **routes/trophies.py uses the shared LIKE escaping (readability, LOW).**
+- ✅ [PASS-59-735] **routes/trophies.py uses the shared LIKE escaping (readability, LOW).**
   L05-F13 and L14-F24 also name inline copies of the LIKE escaping in routes/trophies.py; use services/game_query.escape_like. Left out of PASS-59-540 because the file was outside its list.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Trophy searches treat % and _ in a title the same way as every other search.
   Kind: refactor.
   Source: Batch 45 session, 2026-12-16.
 
-- 📋 [PASS-59-736] **game-list.js drops its getThemedIcon fallback map (readability, LOW).**
+- ✅ [PASS-59-736] **game-list.js drops its getThemedIcon fallback map (readability, LOW).**
   The _ti fallback in static/js/game-list.js copies the guard PASS-59-627 removed from bulk-scrape.js (L21-F13); getThemedIcon is in the core bundle, which loads first.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** One less copy of the theme icons, so a new icon shows the same everywhere.
   Kind: refactor.
   Source: Batch 45 session, 2026-12-16.
 
-- 📋 [PASS-59-737] **The ScreenScraper rating fill and other partial rating lists read the one board list (readability, LOW).**
+- ✅ [PASS-59-737] **The ScreenScraper rating fill and other partial rating lists read the one board list (readability, LOW).**
   - **Files**: scraper/metadata_merger.py (`_ss_rating_fields`, which also lacks china_rating), services/ai_fill.py, scraper/wishlist_scraper.py, services/bulk_scrape.py.
   - **Fix**: derive from `RATING_COLUMNS` in services/game_utils.py, as PASS-59-545 did elsewhere. Check first whether ScreenScraper ever sends a China rating.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Adding a rating board should need one edit; these lists were left out of the first pass.
   Kind: refactor.
   Source: Batch 47 sweep 2026-12-16 (PASS-59-545).
@@ -11351,35 +11382,39 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: Batch 47 sweep 2026-12-16 (PASS-59-645).
 
-- 📋 [PASS-59-739] **build_js.py once kept a stale games.bundle.js after a source edit (bug, LOW)**
+- ✅ [PASS-59-739] **build_js.py once kept a stale games.bundle.js after a source edit (bug, LOW)**
   Seen 2026-12-16: static/js/game-modals.js was edited, and a plain
   `python3 build_js.py` about 10 seconds later rewrote games.bundle.js
   (new mtime) with the old code; the next plain run said up to date;
   `--force` built it right. is_output_fresh compares mtimes. Cause not
   found. Fix: find it, or key freshness on content hashes.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A rebuild of the page scripts can quietly keep old code, so a fix might not reach the browser.
   Kind: fix.
   Source: Batch 48 2026-12-16.
 
-- 📋 [PASS-59-740] **The TheGamesDB screenshot loop joins the shared one and gets the relist fix (bug, LOW)**
+- ✅ [PASS-59-740] **The TheGamesDB screenshot loop joins the shared one and gets the relist fix (bug, LOW)**
   Batch 49 (PASS-59-589, L10-F06) moved five sources onto metadata_merger._fetch_new_screenshots. TGDB kept its own loop because its file name is built inside its downloader, so it still lacks the relist fix (_skip_screenshot). Fix: let the shared loop take a name per candidate, then move TGDB onto it.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Screenshots from one source can still be downloaded twice when they are already on disk.
   Kind: fix.
   Source: Batch 49 2026-12-16.
 
-- 📋 [PASS-59-741] **services/achievement_linking.py keeps a third apostrophe list and possessive rule (readability, LOW)**
+- ✅ [PASS-59-741] **services/achievement_linking.py keeps a third apostrophe list and possessive rule (readability, LOW)**
   Batch 49 (PASS-59-587) made title_normalizer.APOSTROPHES the one list for scraper matching. achievement_linking.py has its own list and possessive rule. Fix: use the shared list, pinning current link results first.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Game titles with apostrophes may be matched one way for scraping and another for achievements.
   Kind: chore.
   Source: Batch 49 2026-12-16.
 
-- 📋 [PASS-59-742] **The RAWG screenshot test again checks that RAWG passes its own screenshot list (tests, LOW)**
+- ✅ [PASS-59-742] **The RAWG screenshot test again checks that RAWG passes its own screenshot list (tests, LOW)**
   Batch 49 (PASS-59-589) moved the skip into _fetch_new_screenshots; tests/test_pass59_destructive_ops.py TestRawgScreenshotsDoNotCollide no longer checks that the RAWG merger passes existing_ss into it. Restore that check.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A test lost one check when the screenshot code was shared.
   Kind: chore.
   Source: Batch 49 2026-12-16.
 
-- 📋 [PASS-59-743] **A test catches a shared JS helper the pages call but the bundle does not export (test, LOW).**
+- ✅ [PASS-59-743] **A test catches a shared JS helper the pages call but the bundle does not export (test, LOW).**
   Batch 50 added formatHltbPlaytime to static/js/utils.js and three pages called the bare
   name, but the core bundle wraps utils.js in a function and only window.<name> exports
   are global. Unit tests and a cold review passed; a headless browser walk caught it.
@@ -11390,39 +11425,45 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   added there). A test can check that each readonly global listed there
   is assigned on window by some static/js file, since declaring a name
   to ESLint does not export it.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A page could call a helper that is hidden inside the bundled script; a test should catch that before a browser does.
   Kind: test.
   Source: batch-50-2026-12-16.
 
-- 📋 [PASS-59-744] **The HLTB bulk job keeps its own copy of the alternate-title reader (refactor, LOW).**
+- ✅ [PASS-59-744] **The HLTB bulk job keeps its own copy of the alternate-title reader (refactor, LOW).**
   services/jobs/hltb_bulk.py _extract_alt_titles_list duplicates extract_alt_titles.
   Noted by Batch 50 lane C (PASS-59-601); no finding named it.
+  Closed 2026-12-23: the job already uses the shared extract_alt_titles.
   **Layman:** The bulk HLTB job reads alternate titles with its own copy of a shared helper.
   Kind: refactor.
   Source: batch-50-2026-12-16.
 
-- 📋 [PASS-59-745] **An older Xhosa changelog line has a run-together word (doc-fix, LOW).**
+- ✅ [PASS-59-745] **An older Xhosa changelog line has a run-together word (doc-fix, LOW).**
   data/changelog.xh.yaml: an older line holds "amagamaeefayile" (found while translating the Batch 51 line, where the same slip was fixed). Fold into the planned native-speaker check of the xh and zu lines.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** One Xhosa release note joins two words, amagamaeefayile; it should read amagama eefayile.
   Kind: doc-fix.
   Source: Batch 51, 2026-12-16.
 
-- 📋 [PASS-59-746] **A bad-dump file can be offered as a regional version of the good one (investigate, LOW).**
+- ✅ [PASS-59-746] **A bad-dump file can be offered as a regional version of the good one (investigate, LOW).**
   Batch 51 cold review: strip_rom_tags now drops [b1]/[h1C], so "Game [b1]" and "Game (USA)" share a file title, and version suggestions (version_groups, title key from derive_title_from_filename) may pair a bad dump with the good copy. [a] already behaved this way. Check whether suggestions should skip files carrying a dump mark.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Since titles now drop marks like [b1], a bad copy of a game may be suggested as another region of it.
   Kind: investigate.
   Source: Batch 51, 2026-12-16.
 
-- 📋 [PASS-59-747] **The ScreenScraper merger drops its reads of the old flat record shape (readability, LOW).**
+- ✅ [PASS-59-747] **The ScreenScraper merger drops its reads of the old flat record shape (readability, LOW).**
     - **Files**: scraper/metadata_merger.py (apply_screenscraper_to_metadata), tests/test_metadata_merger.py
     - **Details**: PASS-59-605 removed parse_game_data, the only producer of the flat shape (title, description, genres as a string). search_game, get_game_by_id and identify_by_file all return raw jeu records. Remove the flat-key fallbacks and test_parsed_record_shape_applies_text_fields.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Leftover code reads a ScreenScraper record shape nothing sends any more.
   Kind: chore.
   Source: review 2026-12-16 (Batch 52 cold review).
 
-- 📋 [PASS-59-748] **Unused imports Ruff reports are removed (dead-code, LOW).**
+- ✅ [PASS-59-748] **Unused imports Ruff reports are removed (dead-code, LOW).**
     - **Files**: scraper/metadata_merger.py (requests), scraper/scraper_manager.py (two), services/updater.py (subprocess, timezone)
     - **Details**: found by the Batch 52 helper running Ruff; they predate Batch 52. Check each with rg (a test may patch the name on the module) before removing.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A few files import things they never use.
   Kind: chore.
   Source: review 2026-12-16 (Batch 52 cold review).
@@ -11433,84 +11474,100 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: refactor.
   Source: review 2026-12-07 (L06-F23), deferred in Batch 53.
 
-- 📋 [PASS-59-750] **PSN sync routes follow the viewer rule; a PSN title with no platform is skipped, not failed (bug, LOW)**
+- ✅ [PASS-59-750] **PSN sync routes follow the viewer rule; a PSN title with no platform is skipped, not failed (bug, LOW)**
   POST /api/psn/sync, /api/psn/sync/<npwr_id> and /api/psn/bulk-refresh/* are login_required, so a viewer can still sync their own PSN rows although docs/specs/auth.md gives viewers no mutating permission and the PSN game page now hides Refresh from them. Also: a title with no platform raises PSNTrophyListError; the bulk refresh counts it failed and warns on every run, and Refresh answers 502 "try again later" for a condition that never clears. Count it skipped, log at info, and give a message without "try again".
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Viewers cannot start PSN syncs by any route, and a PSN game with no console listed stops showing as a failure.
   Kind: fix.
   Source: Batch 53 cold review 2026-12-17.
 
-- 📋 [PASS-59-751] **Unused BatchOperations helper leaves rom-tools.js (dead-code, LOW)**
+- ✅ [PASS-59-751] **Unused BatchOperations helper leaves rom-tools.js (dead-code, LOW)**
   static/js/rom-tools.js `BatchOperations` appears to have no callers (found by the Batch 54 lane next to L24-F14, which only fixed its comment). Confirm no template or script calls it, then delete it with its export.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A batch-confirm helper in the ROM Tools script that no page calls is removed.
   Kind: refactor.
   Source: Batch 54 2026-12-17.
 
-- 📋 [PASS-59-752] **PSN profile bar and trophy mini-badges have one style copy (readability, LOW)**
+- ✅ [PASS-59-752] **PSN profile bar and trophy mini-badges have one style copy (readability, LOW)**
   templates/psn_trophies.html repeats `.psn-profile-bar`, `.psn-avatar` and `.trophy-mini-badge` / `.tmb-*` from static/css/features/trophies.css. Batch 54 left them because merging could change the look; keep the version that wins today, as PASS-59-662 did.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The PSN page keeps its own copy of two styles that also sit in the shared trophy styles; one copy each stays.
   Kind: refactor.
   Source: Batch 54 2026-12-17.
 
-- 📋 [PASS-59-753] **PSN stats bar trophy counts fit on one line (ui, LOW)**
+- ✅ [PASS-59-753] **PSN stats bar trophy counts fit on one line (ui, LOW)**
   Seen in the Batch 54 walk at 1280 px: each `.psn-stat-box` value wraps ("46 / 605" over two lines); the same before the batch. Fit the value on one line (smaller font or wider box) at desktop and 375 px.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** On the PSN trophies page, big counts such as 7 004 / 22 080 break onto two lines inside their boxes, even on a wide screen.
   Kind: fix.
   Source: Batch 54 2026-12-17.
 
-- 📋 [PASS-59-754] **An error pop-up no longer covers a success pop-up shown at the same time (bug, LOW).**
+- ✅ [PASS-59-754] **An error pop-up no longer covers a success pop-up shown at the same time (bug, LOW).**
   Found walking Batch 55 headless: errors go to the assertive container (#notification-container-assertive), other types to #notification-container; both sit at the same corner, so the cards overlap. Seen before and after Batch 55 (PASS-59-653). Files: static/js/utils.js showNotification, static/css/components/toasts.css.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** When an error and another message show together, the error sits on top of the other one.
   Kind: fix.
   Source: Batch 55 page walk, 2026-12-17.
 
-- 📋 [PASS-59-755] **Settings builds the default avatar address in its own script (readability, LOW).**
+- ✅ [PASS-59-755] **Settings builds the default avatar address in its own script (readability, LOW).**
   Rest of L29-F15: login.html now uses app.py get_avatar_url (PASS-59-656); templates/settings.html still rebuilds the default form in script.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The settings page works out the default profile picture address itself, a third copy of a rule the server already has.
   Kind: refactor.
   Source: Batch 55 lane report, 2026-12-17.
 
-- 📋 [PASS-59-756] **The cross-tab job-completed message is named for what it does (readability, LOW).**
+- ✅ [PASS-59-756] **The cross-tab job-completed message is named for what it does (readability, LOW).**
   static/js/toast-controller.js broadcasts job-completed for a job that stopped without completing, so other tabs do one last poll. PASS-59-652 made the comment true; a rename such as job-ended would match the name to the use.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A message other browser tabs get when a job stops is called job-completed even when the job did not complete.
   Kind: refactor.
   Source: Batch 55 lane report, 2026-12-17.
 
-- 📋 [PASS-59-757] **Afrikaans: check the word for a game controller (translation, LOW)**
+- ✅ [PASS-59-757] **Afrikaans: check the word for a game controller (translation, LOW)**
   The af catalog translates "Controller" as "Beheerder" and "Controllers"
   as "Beheerders" (museum dialogs and hall_system.html). In Afrikaans
   beheerder usually means a manager or administrator. A native speaker
   should pick the game-controller word; the af changelog lines follow the
   catalog until then.
+  User decision 2026-12-23: the word is "speletjiebeheerder". Built on
+  branch b74-int (catalog, help, changelog, term list); waits for the
+  push gate.
+  Shipped 2026-12-23 (12f59a86, 21f40225).
   **Layman:** The Afrikaans screens may call a game controller a "manager".
   Kind: fix.
   Source: translator lane, Batch 56 changelog, 2026-12-17.
 
-- 📋 [PASS-59-758] **Security header names two features Chrome no longer knows (fix, LOW)**
+- ✅ [PASS-59-758] **Security header names two features Chrome no longer knows (fix, LOW)**
   Headless Chrome logs on every page: Permissions-Policy header: Unrecognized feature 'browsing-topics' and 'interest-cohort'. Drop the two or keep only what current browsers read. scripts/walk_pages.py hides this line (IGNORED_CONSOLE); remove that entry once fixed.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The browser console shows two warnings on every page; harmless but noisy.
   Kind: fix.
   Source: Batch 57 session, 2026-12-18.
 
-- 📋 [PASS-59-759] **Lock rebuild depends on which Python uv finds (fix, LOW)**
+- ✅ [PASS-59-759] **Lock rebuild depends on which Python uv finds (fix, LOW)**
   On this machine uv picks its own Python 3.15 by default, so the documented uv pip compile command drops every python < 3.15 package (onnxruntime) from requirements.lock. Rebuilt with UV_PYTHON=/usr/bin/python3.13 on 2026-12-18. Pin the Python in the documented command (CLAUDE.md, DEPENDENCY_POLICY.md, ci_local.sh) so every run resolves the same way.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Rebuilding the install list on a different computer could quietly leave out the image upscaler.
   Kind: fix.
   Source: Batch 57 session, 2026-12-18.
 
-- 📋 [PASS-59-760] **CHD Verify says why a file failed and when it timed out (bug, LOW).**
+- ✅ [PASS-59-760] **CHD Verify says why a file failed and when it timed out (bug, LOW).**
   routes/tools.py chd-verify worker: subprocess.run(capture_output=True, timeout=600) never reads stderr, and TimeoutExpired falls into the broad except as "✗ Error: …". The deleted CHDVerifier class reported both.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A failed check now shows chdman’s reason, and a check that runs too long says it timed out.
   Kind: fix.
   Source: Batch 59 2026-12-19.
 
-- 📋 [PASS-59-761] **ROM Tools keeps one unwanted-file default, one archive listing and no unread settings (readability, LOW).**
+- ✅ [PASS-59-761] **ROM Tools keeps one unwanted-file default, one archive listing and no unread settings (readability, LOW).**
   Left open by Batch 59: routes/tools.py rom_tools_defaults() unwanted list differs from scraper/rom_tools.py DEFAULT_UNWANTED_PATTERNS (decide which a new user gets); get_archive_contents_detailed and _list_archive_contents still separate (L13-F03); archive_scanner.html excludedPaths fallback [mame, ps3, xbox360] vs empty server default (L33-F04); output_path, generate_m3u, remove_unwanted, multi_disc_systems, and (since PASS-59-615) archive_types and verify_integrity are saved but never read.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Leftovers from PASS-59-606: two different junk-file lists, two archive listers, and settings that are saved but never used.
   Kind: refactor.
   Source: Batch 59 2026-12-19.
 
-- 📋 [PASS-59-762] **Duplicate Finder and Screenshot Dedup tabs show their own page titles (LOW).**
+- ✅ [PASS-59-762] **Duplicate Finder and Screenshot Dedup tabs show their own page titles (LOW).**
   Page walk 2026-12-19: both show the generic "ROM Tools - RetroDB" title.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The browser tab says which ROM tool is open, as the other tool pages already do.
   Kind: fix.
   Source: Batch 59 2026-12-19.
@@ -11524,8 +11581,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: ROM Tools feature review 2026-12-21.
 
-- 📋 [PASS-59-764] **Multi-Disc Organizer covers every disc-based system, from one list (bug, LOW).**
+- ✅ [PASS-59-764] **Multi-Disc Organizer covers every disc-based system, from one list (bug, LOW).**
   routes/reports.py api multidisc-scan hard-codes 13 system folders (psx, ps2, ps3, saturn, segacd, dreamcast, 3do, pcenginecd, pcfx, neogeocd, gc, wii, wiiu); routes/tools.py repeats a list. megacd, amigacd32, cdimono1, psp and other disc systems are skipped. The saved multi_disc_systems setting is never read (PASS-59-761).
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Multi-disc games on every CD or DVD system are found, not only on 13 named ones.
   Kind: fix.
   Source: ROM Tools feature review 2026-12-21.
@@ -11662,8 +11720,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: ROM Tools verify-delivery 2026-12-21.
 
-- 📋 [PASS-59-785] **Run ROM Tools' two long checks: 30-minute session expiry and the archive unpack limit (test, LOW).**
+- ✅ [PASS-59-785] **Run ROM Tools' two long checks: 30-minute session expiry and the archive unpack limit (test, LOW).**
   verify-delivery skipped both for time: a tool session left 30 minutes, and an archive whose contents exceed the unpack limit. Run overnight on a scratch copy.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Two slow safety checks on ROM Tools get run, so we know they behave.
   Kind: chore.
   Source: ROM Tools verify-delivery 2026-12-21.
@@ -11685,20 +11744,23 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Live check 2026-12-21.
 
-- 📋 [PASS-59-787] **CHD Converter: check PS2 CD images and PSP block size (bug, LOW).**
+- ✅ [PASS-59-787] **CHD Converter: check PS2 CD images and PSP block size (bug, LOW).**
   scraper/rom_tools.py chd_command sends every ps2/psp .iso to createdvd. A PS2 game on CD stored as .iso also gets createdvd, and PPSSPP may want a 2048-byte hunk (-hs 2048). Batch 62 checked neither; confirm against PCSX2 and PPSSPP docs and a real conversion.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** PS2 and PSP discs are converted to CHD in the exact form their emulators read best.
   Kind: fix.
   Source: Batch 62 cold review 2026-12-21.
 
-- 📋 [PASS-59-788] **Viewers can open editor-only ROM tool pages by address (bug, LOW).**
+- ✅ [PASS-59-788] **Viewers can open editor-only ROM tool pages by address (bug, LOW).**
   PASS-59-777 hid the tabs and buttons, but /tools/archive-scanner, chd-converter, chd-verify, duplicate-finder and screenshot-dedup are @login_required only, so a viewer typing the address sees a page whose Scan answers 403. Decide: redirect with a message, or keep the page read-only.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Someone who may only view games is not shown ROM tool pages they cannot use.
   Kind: fix.
   Source: Batch 62 cold review 2026-12-21.
 
-- 📋 [PASS-59-789] **Media cleanup: 13 reported defects, two medium, need checking and fixing (bug, MEDIUM).**
+- ✅ [PASS-59-789] **Media cleanup: 13 reported defects, two medium, need checking and fixing (bug, MEDIUM).**
   claude-config's review test (2026-12-21) on services/media_cleanup.py reported 13 defects, each confirmed by a blind checker on copies. Medium: D-01 values starting "images/" or "/" are checked only against IMAGE_PATH's parent, so "images/../x" could delete a file elsewhere under static/ (latent; no writer found); D-04 media_dir_is_healthy counts subfolders and leftovers like Thumbs.db as files, defeating the empty-folder guard. Low: D-02 symlinked value deletes its target; D-03 comma split of single-value fields; D-05 orphan sweep deletes -sm/-md of a shared original; D-06 freed-space counts failed deletes; D-07 one unreadable folder stops the scan; D-08 docstrings say mtime, code uses scan start; D-09 ms race on a new game; D-10 shown_screenshots hides images/... values; D-11 unreadable subfolder makes refs read missing; D-12 games read twice; D-13 isfinite TypeError on non-number override. Verify each (finding-checker or a test) before fixing; full list in the inbox message 3283.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The tool that deletes unused pictures gets safer: it cannot remove the wrong file or clear everything when a folder looks empty.
   Kind: fix.
   Source: claude-config review test 2026-12-21.
@@ -11709,14 +11771,16 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: chore.
   Source: PASS-59-786 spec §9, 2026-12-21.
 
-- 📋 [PASS-59-791] **Play time: RAWG fallback offers a different game as the match (bug, MEDIUM).**
+- ✅ [PASS-59-791] **Play time: RAWG fallback offers a different game as the match (bug, MEDIUM).**
   scraper/playtime_sources.py from_rawg/_pick take RAWG's best candidate whatever its title score. Live checks 2026-12-21: 'NBA Live 10' (PSP) → 'NBA 2K13' at 50%, 'Cabela's North American Adventures' → 'Zwei: The Arges Adventure' at 60%, 'Dragon Defender' → 'Double Dragon' at 43%. The bulk job queues them (below 95), so the review list fills with wrong games, and Other matches offers them as 'The lookup now finds another game'. Add a title-score floor for RAWG (and check IGDB's path), with a test.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** When IGDB has no play time, RetroDB no longer suggests a different game's time from RAWG.
   Kind: fix.
   Source: Real-key ROM Tools checks 2026-12-21.
 
-- 📋 [PASS-59-792] **Bulk AI Fill counts a game with no such value as failed (bug, LOW).**
+- ✅ [PASS-59-792] **Bulk AI Fill counts a game with no such value as failed (bug, LOW).**
   Live run 2026-12-21, Franchise on 3 Xbox One games: Halo MCC filled 'Halo'; Quantum Break and Ryse (no series) logged 'no valid fields parsed from response' and the status said failed: 2. Check what the AI answered; if it said there is none, count it as unchanged, not failed.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Bulk AI Fill stops calling a game 'failed' when it simply has no series or value to fill.
   Kind: fix.
   Source: Real-key ROM Tools checks 2026-12-21.
@@ -11734,33 +11798,37 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 64 lane A 2026-12-22.
 
-- 📋 [PASS-59-794] **Settings label clean-up shows a single word as fine that a scrape would drop or move (investigate, LOW).**
+- ✅ [PASS-59-794] **Settings label clean-up shows a single word as fine that a scrape would drop or move (investigate, LOW).**
   services/normalization.py get_unique_values sends only values with / or |
   through split_labels; a single word skips the allowed values and
   _LABEL_MOVES. Decide whether that is wanted, then share the rule or keep it.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The genre and modes clean-up screen should agree with what a scrape would store.
   Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
 
-- 📋 [PASS-59-795] **A typed release date with a space in it is saved as typed (bug, LOW).**
+- ✅ [PASS-59-795] **A typed release date with a space in it is saved as typed (bug, LOW).**
   services/game_metadata_service.py normalize_game_edit: strptime accepts
   "2024-12- 1" and the text is stored unchanged. Store the parsed date.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** A date typed as "2024-12- 1" is tidied or refused instead of being saved with the space.
   Kind: fix.
   Source: Batch 64 lane A 2026-12-22.
 
-- 📋 [PASS-59-796] **Merging a bonus disc with its own main game may hide the kept entry (investigate, MEDIUM).**
+- ✅ [PASS-59-796] **Merging a bonus disc with its own main game may hide the kept entry (investigate, MEDIUM).**
   From reading, not reproduced: services/duplicate_entries.py merge clears
   parent_game_id when the parent is the removed game but leaves
   is_bonus_disc = 1, so the lists hide the row and no parent shows it.
   Reproduce first; then clear the flag too, or refuse the merge.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** If you merge a bonus disc with the game it belongs to and keep the disc, the game may vanish from the lists.
   Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
 
-- 📋 [PASS-59-797] **A merge can link two games the user marked as not versions of each other (investigate, LOW).**
+- ✅ [PASS-59-797] **A merge can link two games the user marked as not versions of each other (investigate, LOW).**
   From reading, not reproduced: when the kept game takes the removed game's
   version group, its own rejections against the other members are not checked.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Merging duplicates should respect an earlier "these are not versions" answer.
   Kind: investigate.
   Source: Batch 64 lane A 2026-12-22.
@@ -11777,20 +11845,22 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 64 lane B 2026-12-22.
 
-- 📋 [PASS-59-799] **Three 3D cases open as the wrong kind of box (bug, LOW).**
+- ✅ [PASS-59-799] **Three 3D cases open as the wrong kind of box (bug, LOW).**
   static/js/box-viewer.js caseKind goes by name: Universal Cart Case is
   cardboard on the server but opens as a plastic keep case; PS1 Multiway
   and PS1 Maxibox have jewel paper but open as keep. Check photos of each
   real case first, then let the server state the kind, as CaseType.holds does.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The Universal Cart Case, PS1 Multiway case and PS1 Maxibox should open the way the real ones do.
   Kind: fix.
   Source: Batch 64 lane D 2026-12-22.
 
-- 📋 [PASS-59-800] **A job notice that stays up covers buttons at the bottom of the screen (ux, LOW).**
+- ✅ [PASS-59-800] **A job notice that stays up covers buttons at the bottom of the screen (ux, LOW).**
   #unifiedToastContainer took the clicks meant for Open the box in the 3D
   zoom at 375px wide and for the Merge button on Duplicate Entries at
   1440x900. The notice stays until closed. Leave room under the content, or
   lift the notice clear of the controls.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The "Bulk scrape finished" notice can sit over buttons such as Open the box until you close it.
   Kind: ux.
   Source: Batch 64 click test 2026-12-22.
@@ -11805,32 +11875,38 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: security.
   Source: Pre-push gate 2026-12-22.
 
-- 📋 [PASS-59-802] **The Dashboard storage figure breaks onto two lines (bug, LOW).**
+- ✅ [PASS-59-802] **The Dashboard storage figure breaks onto two lines (bug, LOW).**
   Seen in v3.35.4 at 1280x800: format_size puts a plain space before the
   unit, and .stat-card .stat-value (static/css/features/stat-boxes.css) is
   3rem wide text. Not yet reproduced on main. Check a longer value
   (1023.9 GB) and the phone width too, and other cards that show a size.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** On the Dashboard, a size such as 7.9 GB can split, with GB on its own line; it should stay on one line.
   Kind: fix.
   Source: Website screenshots 2026-12-22.
 
-- 📋 [PASS-59-803] **Steam import says "No Steam key yet" to someone who has a key but no saved Steam ID (bug, LOW).**
+- ✅ [PASS-59-803] **Steam import says "No Steam key yet" to someone who has a key but no saved Steam ID (bug, LOW).**
   - **Found**: by reading the code, not yet reproduced.
   - **Where**: `api_steam_fetch_library` in routes/platform_import.py.
     `_get_steam_credentials` returns nothing for a non-admin unless both
     the key and the ID are saved, so the ID typed on the page is not enough.
   - **Fix**: use the saved key with the typed ID. An admin with only a key
     of their own falls back to the install-wide pair today; decide that too.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Someone who saved a Steam key but not a Steam ID can type the ID on the import page and still be told they have no key.
   Kind: fix.
   Source: Batch 66 fix lanes 2026-12-22.
 
-- 📋 [PASS-59-804] **The home Neo Geo and Visual Pinball are typed Arcade outside the museum (LOW).**
+- ✅ [PASS-59-804] **The home Neo Geo and Visual Pinball are typed Arcade outside the museum (LOW).**
   - **Where**: `SYSTEM_TYPE_MAP` in services/game_utils.py gives Arcade for
     `neogeoaes`, `vpinball` and the bare folder `sega`. The museum excepts
     them in `_NOT_ARCADE_BOARDS` (PASS-59-574).
   - **Fix needs a decision first**: which type each should have. Correcting
     the map would let the museum drop its exception.
+  User decision 2026-12-23: the home Neo Geo is Console, Visual Pinball
+  is Computer. Built on branch b74-int with migration 059; waits for the
+  push gate.
+  Shipped 2026-12-23 (734cb173).
   **Layman:** The museum treats these two as not arcade, but the rest of RetroDB sets their system type to Arcade.
   Kind: investigate.
   Source: Batch 66 fix lanes 2026-12-22.
@@ -11852,26 +11928,30 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   Kind: fix.
   Source: Batch 67 fix lanes 2026-12-23.
 
-- 📋 [PASS-59-807] **An old default-controller address has no page using it (LOW).**
+- ✅ [PASS-59-807] **An old default-controller address has no page using it (LOW).**
   - **Where**: `POST /api/systems/<id>/default-controller` in
     routes/controllers.py. Its last caller, a function nothing ran, went in
     PASS-59-581. Two tests still use it.
   - **Fix needs a decision first**: remove it, or keep it for outside scripts.
+  User decision 2026-12-23: remove it. Built on branch b74-int; waits
+  for the push gate.
+  Shipped 2026-12-23 (449020c7).
   **Layman:** A server address that sets a single default controller is no longer used by any page; decide whether to remove it.
   Kind: investigate.
   Source: Batch 67 fix lanes 2026-12-23.
 
-- 📋 [PASS-59-808] **Titles made from file names keep some country and version tags (bug, LOW).**
+- ✅ [PASS-59-808] **Titles made from file names keep some country and version tags (bug, LOW).**
   - **Seen**: `strip_rom_tags` in services/game_utils.py returns
     "Game (Netherlands)", "Game (Sweden)", "Game (Canada)" and
     "Game (v1.0.1)"; `extract_filename_hints` reads v1.0.1 as a publisher.
   - **Check first**: the multi-disc scan may ignore (USA, Europe), so two
     releases could be grouped as one game.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** A game file tagged (Netherlands), (Sweden), (Canada) or (v1.0.1) keeps that tag in its title, unlike (Europe) or (v1.1).
   Kind: fix.
   Source: Batch 70 fix lanes 2026-12-23.
 
-- 📋 [PASS-59-809] **Red and purple text on its own tint is hard to read, mostly in the default theme (accessibility, MEDIUM).**
+- ✅ [PASS-59-809] **Red and purple text on its own tint is hard to read, mostly in the default theme (accessibility, MEDIUM).**
   - **Where**: accent text on a tint of itself falls below 4.5:1. The
     selectors by theme are in
     `.review-reports/2026-12-07/contrast-below-4.5.md` (local only).
@@ -11879,154 +11959,173 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
     `--*-text` names in `static/css/core/variables.css`, and move the
     remaining selectors onto those names. This changes how the default
     theme looks, slightly.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Some red and purple labels and buttons are too dim against their tinted background, most of all in the default theme.
   Kind: accessibility.
   Source: Batches 62-63 lanes and reviews 2026-12-23.
 
-- 📋 [PASS-59-810] **The start-up folder list in app.py overlaps the installers' list (LOW).**
+- ✅ [PASS-59-810] **The start-up folder list in app.py overlaps the installers' list (LOW).**
   - **Where**: `app.py` makes its own list of image folders at start-up;
     `installer_core.DIRECTORIES` lacks `controllers`, which that list has.
   - **Check first**: whether `app.py` still starts when a file sits where a
     folder belongs. The launchers now warn and go on in that case.
   - **Also**: `_labels()` in `services/standalone_settings.py` has no
     caller.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Two lists say which folders RetroDB needs, and they do not match.
   Kind: refactor.
   Source: Batches 62-63 lanes and reviews 2026-12-23.
 
-- 📋 [PASS-59-811] **The Afrikaans changelog calls cheats two different things (LOW).**
+- ✅ [PASS-59-811] **The Afrikaans changelog calls cheats two different things (LOW).**
   - **Where**: `data/changelog.af.yaml` has "kuskopie" and "kusargief" for
     cheat copy and cheat archive; the catalog says "kulkodes".
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The Afrikaans release notes use odd words for cheats where the app says kulkodes.
   Kind: doc-fix.
   Source: Batches 62-63 lanes and reviews 2026-12-23.
 
-- 📋 [PASS-59-812] **Editing a game: a date the form cannot read clears the field without a word (bug, MEDIUM).**
+- ✅ [PASS-59-812] **Editing a game: a date the form cannot read clears the field without a word (bug, MEDIUM).**
   services/game_metadata_service.py normalize_game_edit: a date such as
   `2024-1-5` that matches no format is stored as empty. Accept it, or refuse
   the save with a message; never drop the old date.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Typing a release date in a form RetroDB cannot read should give a message, not wipe the date.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-813] **A duplicate merge can carry over the wrong bonus-disc link and forget "not versions" answers (bug, LOW).**
+- ✅ [PASS-59-813] **A duplicate merge can carry over the wrong bonus-disc link and forget "not versions" answers (bug, LOW).**
   From reading, not reproduced. services/duplicate_entries.py: a removed
   bonus disc's parent can be copied onto a kept game that is not a bonus
   disc, and the removed game's "not versions" answers are discarded instead
   of moving to the kept game.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** After merging duplicates, the kept game should not gain a wrong bonus-disc link, and earlier answers should be kept.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-814] **Bulk AI Fill still counts two harmless answers as failed (bug, LOW).**
+- ✅ [PASS-59-814] **Bulk AI Fill still counts two harmless answers as failed (bug, LOW).**
   Left from PASS-59-792: an answer whose only value is "other platforms"
   naming the game's own console, and one whose only value is an official
   title the user already rejected, both count as failed.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Bulk AI Fill should not say failed when its only answer was one RetroDB rightly ignored.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-815] **ROM Reports flags (Netherlands), (Sweden), (Canada) and (UK) as missing a region (bug, LOW).**
+- ✅ [PASS-59-815] **ROM Reports flags (Netherlands), (Sweden), (Canada) and (UK) as missing a region (bug, LOW).**
   `REGION_TAG_RE` in routes/reports.py keeps its own shorter list; use the
   shared region list, and amend docs/ROM_NAMING_STANDARD.md, which
   mentions the limit.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** ROM Reports should accept every country tag RetroDB knows.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-816] **Steam: achievement sync cannot use an ID typed on the import page (bug, LOW).**
+- ✅ [PASS-59-816] **Steam: achievement sync cannot use an ID typed on the import page (bug, LOW).**
   Left from PASS-59-803: sync needs a saved Steam ID, so someone who only
   typed it for the import is told they have no key. Also check a new key
   typed with no ID: it can pair with the saved ID, for an admin the
   install-wide one.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** After importing with a typed Steam ID, achievement sync should work or say that the ID needs saving.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-817] **Other pop-up windows can sit under a job notice (ux, LOW).**
+- ✅ [PASS-59-817] **Other pop-up windows can sit under a job notice (ux, LOW).**
   Left from PASS-59-800, which moved the page and the cover zoom clear of
   `#unifiedToastContainer`. Other modals do not use `--toast-room`.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** A job notice should not cover the buttons of any pop-up window.
   Kind: ux.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-818] **The PS1 Multiway case is drawn in pale grey; the real one is black (fix, LOW).**
+- ✅ [PASS-59-818] **The PS1 Multiway case is drawn in pale grey; the real one is black (fix, LOW).**
   services/box3d/cases.py gives it `plastic` (0xC8, 0xCC, 0xD0). psxpaldb's
   photos of the two-disc case show black trays and a black ridged hinge
   strip under a clear lid. Boxes already built keep their colours until
   rebuilt.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The multi-disc PlayStation case should be black, like the real one.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-819] **Media cleanup: a link to a file in the same folder, and a warning that says missing for unreadable (bug, LOW).**
+- ✅ [PASS-59-819] **Media cleanup: a link to a file in the same folder, and a warning that says missing for unreadable (bug, LOW).**
   Left from PASS-59-789, from reading. If a media file is a symlink to
   another file in the same folder that no game names, the orphan sweep can
   delete that target. The missing-references warning may say missing or
   empty for a folder that cannot be read.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Media cleanup should keep a picture that is used through a link, and say when a folder cannot be read.
   Kind: fix.
   Source: Batch 72 lanes and click test 2026-12-23.
 
-- 📋 [PASS-59-820] **On a phone, Scrape Selected (0) and a job notice's count break into pieces (bug, LOW).**
+- ✅ [PASS-59-820] **On a phone, Scrape Selected (0) and a job notice's count break into pieces (bug, LOW).**
   A flex row treats each bracket and number as its own item:
   templates/_macros/library_controls.html and `.toast-progress-text` in
   static/js/toast-controller.js. Wrap each count in one span.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** The numbers on the select buttons and job notices stay together, as in (30%).
   Kind: fix.
   Source: Batch 72 click test 2026-12-23.
 
-- 📋 [PASS-59-821] **A very tall pop-up can run off the screen, and a merge into a bonus disc can lose its version group (investigate, LOW).**
+- ✅ [PASS-59-821] **A very tall pop-up can run off the screen, and a merge into a bonus disc can lose its version group (investigate, LOW).**
   Both from Batch 72 lanes, not reproduced in the app. Pop-ups: with stand-in
   pages, a very tall custom, bulk scrape or scrape dialog runs past the
   screen and scrolls only while a job notice shows. Merge: a kept bonus
   disc that becomes a main game does not take over the removed game's
   version group (services/duplicate_entries.py).
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Two small oddities to check: very tall pop-ups, and one rare kind of merge.
   Kind: ux.
   Source: Batch 72 lanes 2026-12-23.
 
-- 📋 [PASS-59-822] **Duplicate Finder can delete the last copy of a game, and a big archive stops unpacking after five minutes (bug, MEDIUM).**
+- ✅ [PASS-59-822] **Duplicate Finder can delete the last copy of a game, and a big archive stops unpacking after five minutes (bug, MEDIUM).**
   Found by the PASS-59-785 checks. api_duplicate_finder_delete in
   routes/tools.py did not check that the copy being kept still exists.
   _run_extract in scraper/rom_tools.py timed the whole run, not a stall.
+  Shipped 2026-12-23 in Batch 72, pushed as 21f40225.
   **Layman:** Duplicate Finder checks that the copy you keep is still there before deleting the other.
   Kind: fix.
   Source: ROM Tools slow checks 2026-12-23.
 
-- 📋 [PASS-59-823] **After "scan results have expired", Duplicate Finder and Screenshot Dedup keep showing the old results; the archive page shows old rows with no message (bug, LOW).**
+- ✅ [PASS-59-823] **After "scan results have expired", Duplicate Finder and Screenshot Dedup keep showing the old results; the archive page shows old rows with no message (bug, LOW).**
   Found by the PASS-59-785 checks. The refusal comes from routes/tools.py;
   the pages do not clear their list when they get it.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The page clears an out-of-date list and asks for a new scan.
   Kind: fix.
   Source: ROM Tools slow checks 2026-12-23.
 
-- 📋 [PASS-59-824] **The media cleanup help text in Settings says only "missing or empty" folders are protected (LOW).**
+- ✅ [PASS-59-824] **The media cleanup help text in Settings says only "missing or empty" folders are protected (LOW).**
   templates/_settings_tabs/system.html. Since PASS-59-795 to 797 a folder
   that cannot be read is protected too. Needs all locales.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The help text names every case that is protected.
   Kind: doc.
   Source: Batch 72 review 2026-12-23.
 
-- 📋 [PASS-59-825] **Errors from unpacking an archive are English in every language (bug, LOW).**
+- ✅ [PASS-59-825] **Errors from unpacking an archive are English in every language (bug, LOW).**
   The messages built in _run_extract in scraper/rom_tools.py are not wrapped
   for translation.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Unpacking errors appear in your language.
   Kind: fix.
   Source: Batch 72 review 2026-12-23.
 
-- 📋 [PASS-59-826] **Multi-Disc Organizer moves a loose .cue and can leave its tracks behind (bug, MEDIUM).**
+- ✅ [PASS-59-826] **Multi-Disc Organizer moves a loose .cue and can leave its tracks behind (bug, MEDIUM).**
   Found by the Batch 73 ROM tools lane, by reading routes/reports.py. A track
   whose file name has no disc number is not grouped, so the sheet moves
   without it.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Organizing a multi-disc game moves every file of each disc together.
   Kind: fix.
   Source: Batch 73 fix lanes 2026-12-23.
 
-- 📋 [PASS-59-827] **A multi-disc game with a playlist may not start in an emulator that cannot read playlists (bug, MEDIUM).**
+- ✅ [PASS-59-827] **A multi-disc game with a playlist may not start in an emulator that cannot read playlists (bug, MEDIUM).**
   PCSX2, RPCS3, Cemu and the neocd core list no .m3u support, yet the
   Multi-Disc Organizer writes one for their systems. Launch should hand over
   the first disc of the playlist instead. Found by the Batch 73 cold review.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** A multi-disc game starts from its first disc when the emulator cannot read a playlist.
   Kind: fix.
   Source: Batch 73 review 2026-12-23.
@@ -12295,11 +12394,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: fix.
   Source: noticed-2026-12-08-batch-10.
 
-- 📋 [PASS-59-688] **Help's install lines name the zip program (docs, LOW).**
+- ✅ [PASS-59-688] **Help's install lines name the zip program (docs, LOW).**
   ROM Tools now checks for zip (Batch 10, PASS-59-674), but
   templates/help.html's install lines and its tools table still list
   only unzip, 7z, unrar and chdman. Add zip there and in the locale
   manuals.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** The help says to install zip, which removing files from a .zip needs.
   Kind: fix.
   Source: noticed-2026-12-08-batch-10.
@@ -12334,10 +12434,12 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: perf.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-701] **Decide whether linking a rejected pair of versions by hand clears the rejection (investigate, LOW).**
+- ✅ [PASS-59-701] **Decide whether linking a rejected pair of versions by hand clears the rejection (investigate, LOW).**
   version_groups: suggestions now respect rejections across whole
   groups (A16#8), but the link route does not check rejections. Decide
   whether a hand link is allowed and clears the rejection, or warns.
+  Closed 2026-12-23: answered by PASS-59-813; linking versions by hand
+  clears the rejection.
   **Layman:** You can still link two versions you earlier said were not the same game; decide what that should do.
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
@@ -12350,11 +12452,13 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: doc.
   Source: Batch 12 fixes, 2026-12-09.
 
-- 📋 [PASS-59-703] **A refused screenshot address is looked at again after a game's console changes (investigate, LOW).**
+- 🚫 [PASS-59-703] **A refused screenshot address is looked at again after a game's console changes (investigate, LOW).**
   screenshot_sources keeps 'refused' verdicts judged against the game's
   system (screenshot_impossible_for_game). If the system is corrected
   later, the address stays skipped. Check whether a system can change
   with the same game id, and if so drop refused verdicts then.
+  Closed 2026-12-23: cannot happen; nothing changes a game's console
+  while it keeps its id.
   **Layman:** A screenshot refused for the wrong console may never be tried again after the console is corrected.
   Kind: investigate.
   Source: Batch 12 fixes, 2026-12-09.
@@ -12397,33 +12501,36 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: investigate.
   Source: Batch 22, L01-F01, 2026-12-10.
 
-- 📋 [PASS-59-721] **Making a player system folder its own can leave it empty when its link is broken.**
+- ✅ [PASS-59-721] **Making a player system folder its own can leave it empty when its link is broken.**
   player_bios._own_folder unlinks the link before it lists the
   linked folder, so a link to a file, or one gone dead since prepare(),
   raises with the link already removed; place_for_launch swallows it.
   List the source first, then swap. Pre-existing; newly reached from
   cheats._place_fbneo (Batch 24).
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** If the link to one of your RetroArch folders is broken, the player can end up with an empty copy of that folder instead of an error.
   Kind: fix.
   Source: Batch 24 cold review, 2026-12-11.
 
-- 📋 [PASS-59-722] **A player system folder made its own stops seeing files the user adds to theirs later.**
+- ✅ [PASS-59-722] **A player system folder made its own stops seeing files the user adds to theirs later.**
   _own_folder turns a link into a folder of links made once; prepare()
   adds links only at the top level, so later files in the user's
   fbneo/cheats or a BIOS subfolder are not linked. Decide whether
   prepare() refreshes owned folders each launch. Found by the Batch 24
   cold review.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Once the player keeps its own copy of a folder, new files you put in your own RetroArch folder are not seen by the player until that copy is rebuilt.
   Kind: investigate.
   Source: Batch 24 cold review, 2026-12-11.
 
-- 📋 [PASS-59-723] **A job toast covers the 3D box zoom view's Open button.**
+- ✅ [PASS-59-723] **A job toast covers the 3D box zoom view's Open button.**
   On the game page, with the box zoomed (openBoxartZoom, #boxViewer),
   the unified toast container (#unifiedToastContainer, a bulk scrape
   outcome toast) sits over the "Open the box" button at 1400x900, so a
   click lands on the toast. Seen in the Batch 25 headless walk on a
   :5001 scratch copy. Check the zoom modal and toast stacking, and the
   same for the screenshot viewer.
+  Closed 2026-12-23: fixed by PASS-59-800.
   **Layman:** A finished-job message can sit on top of the Open the box button when you zoom into a game's 3D box, so the click hits the message instead.
   Kind: fix.
   Source: Batch 25 browser walk, 2026-12-11.
@@ -12434,13 +12541,14 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Kind: feature.
   Source: PASS-59-724 scope decision, 2026-12-12.
 
-- 📋 [PASS-59-728] **A scrape for the swapped-in system can be queued twice while a swap finishes (FIX, S).**
+- ✅ [PASS-59-728] **A scrape for the swapped-in system can be queued twice while a swap finishes (FIX, S).**
   From the swap or demote reply until the background hand-off takes up
   the promoted job (up to the 60 s wait for the old worker), that job is
   neither running nor in BulkScrapeJob._queue, so start() for the same
   system and mode passes both duplicate checks and queues a second copy.
   Older than PASS-59-440, which kept the window. Fix: treat the job held
   by the hand-off as running in the duplicate checks.
+  Shipped 2026-12-23 in Batch 73, pushed as 21f40225.
   **Layman:** Starting a scrape for a console just as you swap that console's scrape to the front can queue it twice, so its games get scraped twice.
   Kind: fix.
   Source: PASS-59-440 review lane, 2026-12-14.
@@ -12779,6 +12887,9 @@ Port plan phase 4.
   - **Status**: todo.
 
   ---
+  User decision 2026-12-23: the result shows in both places, ROM Tools
+  for the whole library and each game page for its own game. The user
+  adds the DAT files.
   **Layman:** Check each ROM is a good copy against the No-Intro and Redump lists.
   Kind: implement.
 
@@ -12794,6 +12905,8 @@ Port plan phase 4.
   - **Status**: todo.
 
   ---
+  User decision 2026-12-23: RetroArch first, other emulators after.
+  Copies go to a folder the user chooses, the last 5 per game.
   **Layman:** Back up and restore each game's saves.
   Kind: implement.
 
