@@ -2066,6 +2066,8 @@ window.GameEditModal = GameEditModal;
  * Initialize a date text input with auto-formatting and validation.
  * - Auto-inserts - after YYYY and MM when only digits are typed
  * - On blur, pads a one-digit month or day; the server judges the date
+ * - Stops a form submit on a date that does not exist, unless it is the value
+ *   the page was served with (PASS-59-812)
  * - Syncs with a companion hidden date picker if present
  * @param {string} textId - ID of the text input
  * @param {string} [pickerId] - ID of the hidden date picker input
@@ -2074,12 +2076,33 @@ window.initDateMask = function(textId, pickerId) {
     const input = document.getElementById(textId);
     if (!input) return;
 
+    // The server refuses an impossible date and redirects, losing the other
+    // edits, so the browser stops the submit first. The stored value sent back
+    // untouched is accepted there, so neither check applies to it here.
+    const pattern = input.getAttribute('pattern');
+    const check = () => {
+        const stored = input.value === input.defaultValue;
+        if (pattern) {
+            if (stored) input.removeAttribute('pattern');
+            else input.setAttribute('pattern', pattern);
+        }
+        const m = input.value.match(/^(\d{4})(?:[-/](\d{1,2})(?:[-/](\d{1,2}))?)?$/);
+        let real = true;
+        if (m && !stored) {
+            const [, year, month, day] = m.map(part => Number(part ?? 1));
+            const date = new Date(0);
+            date.setUTCFullYear(year, month - 1, day);
+            real = year > 0 && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+        }
+        input.setCustomValidity(real ? '' : t('That date does not exist.'));
+    };
+
     // Auto-format: insert the hyphen a digit would overrun, keeping the ones
     // typed. Anything else is left as typed, for the save to refuse
     // (PASS-59-812).
-    input.addEventListener('input', function() {
-        if (/[^\d\-/]/.test(this.value)) return;
-        const parts = this.value.split(/[-/]/);
+    const format = () => {
+        if (/[^\d\-/]/.test(input.value)) return;
+        const parts = input.value.split(/[-/]/);
         const widths = [4, 2, 2];
         for (let i = 0; i < parts.length && i < widths.length - 1; i++) {
             if (parts[i].length > widths[i]) {
@@ -2087,7 +2110,11 @@ window.initDateMask = function(textId, pickerId) {
             }
         }
         const joined = parts.join('-');
-        if (joined !== this.value) this.value = joined;
+        if (joined !== input.value) input.value = joined;
+    };
+    input.addEventListener('input', () => {
+        format();
+        check();
     });
 
     // Blur: write a real date out in full. A year, or a year and month, is
@@ -2099,6 +2126,7 @@ window.initDateMask = function(textId, pickerId) {
         if (!m) return;
         this.value = m.slice(1).filter(Boolean)
             .map(part => part.padStart(2, '0')).join('-');
+        check();
     });
 
     // Sync hidden date picker → text field (picker returns YYYY-MM-DD natively)
@@ -2107,9 +2135,11 @@ window.initDateMask = function(textId, pickerId) {
         if (picker) {
             picker.addEventListener('change', function() {
                 input.value = this.value;
+                check();
             });
         }
     }
+    check();
 };
 
 // Init modal date input (deferred — script loads in <head> before modal DOM exists)
