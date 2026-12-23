@@ -31,6 +31,10 @@ logger = logging.getLogger(__name__)
 _NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_locked',
                'alternate_titles', 'version_group_id', 'is_bonus_disc'}
 
+# Flags stored as 0, so never "empty": each follows the value it describes.
+_FLAG_WITH_VALUE = (('has_retroachievements', 'ra_game_id'),
+                    ('hltb_match_reviewed', 'playtime_estimate'))
+
 # Columns that name a game without a foreign key.
 _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
                        ('title_proposals', 'game_id'))
@@ -144,6 +148,15 @@ def _move_version_answers(conn, keep_id, gone_id, merging):
         (keep_id, keep_id, gone_id, gone_id, *merging, keep_id, gone_id))
 
 
+def _move_setting_choices(conn, keep_id, gone_id):
+    """A game's emulator settings name it by scope, not by a foreign key. The
+    kept game's own choice wins; the delete trigger drops what is left."""
+    if conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' "
+                    "AND name = 'emulator_setting_choices'").fetchone():
+        conn.execute("UPDATE OR IGNORE emulator_setting_choices SET scope_id = ? "
+                     "WHERE scope = 'game' AND scope_id = ?", (keep_id, gone_id))
+
+
 def _game_references(conn):
     """(table, column) for every column that names a game, games excluded."""
     refs = []
@@ -222,6 +235,11 @@ def merge(keep_id, remove_ids, copies=False):
             gone = rows[gone_id]
             sets = {c: gone[c] for c in columns
                     if c not in _NOT_FILLED and _empty(keep.get(c)) and not _empty(gone[c])}
+            for flag, value in _FLAG_WITH_VALUE:
+                if value in sets and gone[flag]:
+                    sets[flag] = gone[flag]
+            if gone['scraped'] and not keep['scraped']:
+                sets['scraped'] = gone['scraped']
             if (gone['title'] or '').lower() != (keep['title'] or '').lower() or gone['alternate_titles']:
                 sets['alternate_titles'] = _alternate_titles(keep, gone)
 
@@ -232,6 +250,7 @@ def merge(keep_id, remove_ids, copies=False):
                 conn.execute(f"UPDATE OR IGNORE {table} SET {column} = ? WHERE {column} = ?",
                              (keep_id, gone_id))
                 conn.execute(f"DELETE FROM {table} WHERE {column} = ?", (gone_id,))
+            _move_setting_choices(conn, keep_id, gone_id)
             conn.execute("UPDATE games SET parent_game_id = ? WHERE parent_game_id = ? AND id != ?",
                          (keep_id, gone_id, keep_id))
             if keep.get('parent_game_id') == gone_id:
