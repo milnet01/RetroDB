@@ -163,3 +163,12 @@ def test_sweep_accepts_a_one_shot_iterable(media):
     _put(media / 'images' / 'boxart' / '5_boxart.png')
     games = iter([_game(id=9, boxart='5_boxart.png')])
     assert media_cleanup.find_orphaned_media(games) == ([], 0)
+
+
+def test_a_single_value_with_a_space_after_the_comma_deletes_only_itself(media, monkeypatch):
+    boxart = media / 'images' / 'boxart'
+    own = _put(boxart / 'a, b.png')
+    others = _put(boxart / 'a,b.png')
+    monkeypatch.setattr('services.database.query', lambda *a, **k: [])
+    assert media_cleanup.delete_unshared_media(_game(boxart='a, b.png'), box_faces=False) == 1
+    assert others.exists() and not own.exists()

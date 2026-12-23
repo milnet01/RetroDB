@@ -63,18 +63,6 @@ def _resolve_media_path(value, root_dir, container_prefix):
     PASS-59-789 — it must lie in the field's own folder as well as under the
     directory the value was joined to, and must not be a symlink: removing
     what a link points at is not removing what the row names.
-
-    The joined-to directory is not always STATIC_PATH. In a PyInstaller build
-    config.py splits the two: STATIC_PATH is the read-only bundle (sys._MEIPASS) and IMAGE_PATH
-    is the writable dir beside the launcher. Every image field's root_dir is
-    under IMAGE_PATH, so validating those against STATIC_PATH asked whether a
-    path in one tree sat inside an unrelated one -- always False. That made
-    _media_ref_exists report the WHOLE library missing, and "clear missing
-    media references" NULLed every boxart / boxart_3d / fanart / screenshots /
-    video / manual column in one click. The Pass 54.1 mass-missing guard could
-    not catch it: that guard is handed the real, populated IMAGE_PATH dir and
-    correctly reports it healthy. Invisible from a source checkout, where the
-    two roots coincide.
     """
     path, base = _locate(value, root_dir, container_prefix)
     if os.path.islink(path):
@@ -89,6 +77,18 @@ def _referenced_path(value, root_dir, container_prefix):
     Wider than _resolve_media_path, because here a wrong "missing" costs the
     reference: either the field's folder (which may itself be a symlink to
     another drive) or the directory the value was joined to will do.
+
+    The joined-to directory is not always STATIC_PATH. In a PyInstaller build
+    config.py splits the two: STATIC_PATH is the read-only bundle (sys._MEIPASS) and IMAGE_PATH
+    is the writable dir beside the launcher. Every image field's root_dir is
+    under IMAGE_PATH, so validating those against STATIC_PATH asked whether a
+    path in one tree sat inside an unrelated one -- always False. That made
+    _media_ref_exists report the WHOLE library missing, and "clear missing
+    media references" NULLed every boxart / boxart_3d / fanart / screenshots /
+    video / manual column in one click. The Pass 54.1 mass-missing guard could
+    not catch it: that guard is handed the real, populated IMAGE_PATH dir and
+    correctly reports it healthy. Invisible from a source checkout, where the
+    two roots coincide.
     """
     path, base = _locate(value, root_dir, container_prefix)
     return safe_path(path, root_dir) or safe_path(path, base)
@@ -232,18 +232,19 @@ def delete_unshared_media(row, box_faces=True):
     named = []
     for field, _root, _prefix, is_list in _media_layout():
         if field in keys and row[field]:
-            named += row[field].split(',')
-            if not is_list:  # one name, which may itself hold a comma
-                named.append(row[field])
+            # A single value is one name, which may itself hold a comma.
+            named += row[field].split(',') if is_list else [row[field]]
     still_named = names_still_used(named)
 
     own = {}
     for field, _root, _prefix, is_list in _media_layout():
-        if field in keys and row[field]:
-            if not is_list and os.path.basename(row[field].strip()) in still_named:
-                continue
+        if field not in keys or not row[field]:
+            continue
+        if is_list:
             entries = [e.strip() for e in row[field].split(',') if e.strip()]
             own[field] = ','.join(e for e in entries if os.path.basename(e) not in still_named)
+        elif os.path.basename(row[field].strip()) not in still_named:
+            own[field] = row[field]
     if box_faces and 'box_faces' in keys:
         from services.box_faces import delete_faces_of
         delete_faces_of(row)
