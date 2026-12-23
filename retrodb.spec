@@ -17,6 +17,7 @@
 # Pass 46.3 (2026-04-27) — initial spec.
 # =============================================================================
 
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +26,10 @@ from PyInstaller.utils.hooks import collect_data_files
 # PyInstaller injects `SPEC` (path to this file) at parse time; use it to
 # anchor the project root regardless of where pyinstaller was invoked from.
 PROJECT_ROOT = Path(SPECPATH).resolve()  # noqa: F821 (SPECPATH injected by PyInstaller)
+
+# build_dist.py names a folder holding a copy of app.py, and config.example.py
+# as config.py. Run directly, this spec bundles the project's own config.py.
+ENTRY_DIR = Path(os.environ.get('RETRODB_BUILD_ENTRY_DIR', PROJECT_ROOT))
 
 # -----------------------------------------------------------------------------
 # Hidden imports — modules PyInstaller's static analyser cannot follow.
@@ -254,8 +259,8 @@ EXCLUDES = [
 
 
 a = Analysis(
-    ['app.py'],
-    pathex=[str(PROJECT_ROOT)],
+    [str(ENTRY_DIR / 'app.py')],
+    pathex=[str(ENTRY_DIR), str(PROJECT_ROOT)],
     binaries=[],
     datas=DATAS,
     hiddenimports=HIDDEN_IMPORTS,

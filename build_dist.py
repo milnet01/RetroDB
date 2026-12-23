@@ -29,6 +29,7 @@ import platform
 import shutil
 import subprocess
 import sys
+import tempfile
 import zipfile
 
 # Status output below contains Unicode (e.g. "→" in the size summary). Windows'
@@ -330,11 +331,19 @@ def build_standalone(base_dir, version, host_name, cpu_only=False):
     else:
         pyinstaller_cmd = ['pyinstaller']
 
-    # PyInstaller writes to ./build and ./dist; cwd must be project root.
-    result = subprocess.run(
-        pyinstaller_cmd + [spec_path, '--noconfirm', '--log-level', 'WARN'],
-        cwd=base_dir,
-    )
+    # The bundle gets config.example.py as its config, never this machine's
+    # config.py, which is left alone. retrodb.spec takes app.py from the folder
+    # named here, and PyInstaller searches that folder first, so `import config`
+    # finds the copy. PyInstaller writes to ./build and ./dist; cwd must be
+    # project root.
+    with tempfile.TemporaryDirectory(prefix='retrodb-build-') as entry_dir:
+        for src, dst in (('app.py', 'app.py'), ('config.example.py', 'config.py')):
+            shutil.copyfile(os.path.join(base_dir, src), os.path.join(entry_dir, dst))
+        result = subprocess.run(
+            pyinstaller_cmd + [spec_path, '--noconfirm', '--log-level', 'WARN'],
+            cwd=base_dir,
+            env={**os.environ, 'RETRODB_BUILD_ENTRY_DIR': entry_dir},
+        )
     if result.returncode != 0:
         print(f"ERROR: PyInstaller exited {result.returncode}")
         sys.exit(result.returncode)
