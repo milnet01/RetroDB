@@ -83,10 +83,12 @@ def _own_folder(path: Path):
     """Make path a real folder of ours. A link to one of the user's folders is
     replaced by a folder holding links to its contents."""
     if path.is_symlink():
-        source = Path(os.readlink(path))
+        # Listed before the link goes: a dead link or a link to a file
+        # raises here and is left as it is.
+        children = list(Path(os.readlink(path)).iterdir())
         path.unlink()
         path.mkdir()
-        for child in source.iterdir():
+        for child in children:
             _place(path / child.name, child)
     else:
         path.mkdir(exist_ok=True)
