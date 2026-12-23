@@ -243,10 +243,10 @@ job_lockfile_drift() {
   # So check the exit status first. pip-compile broke exactly this way against
   # pip 26 (Pass 57.3): the gate reported green and CI went red on the same check.
   cp requirements.lock "$fresh"
-  if uv pip compile requirements.txt --strip-extras --generate-hashes --universal \
+  if uv pip compile requirements.txt --strip-extras --generate-hashes --universal --python-version 3.12 \
        --quiet -o "$fresh" >/dev/null 2>"$errlog"; then
     if diff -u <(grep -v '^#' requirements.lock) <(grep -v '^#' "$fresh"); then ok "lockfile in sync"
-    else fail "lockfile drift — run: uv pip compile requirements.txt --strip-extras --generate-hashes --universal -o requirements.lock"; fi
+    else fail "lockfile drift — run: uv pip compile requirements.txt --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements.lock"; fi
   else
     tail -n 3 "$errlog"
     fail "uv pip compile failed to run — drift NOT checked (see error above)"
@@ -254,9 +254,9 @@ job_lockfile_drift() {
   # The Standalone build's tool lock (PASS-59-365), held to the app lock's pins.
   cp requirements-build.lock "$fresh"
   if uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes \
-       --universal --quiet -o "$fresh" >/dev/null 2>"$errlog"; then
+       --universal --python-version 3.12 --quiet -o "$fresh" >/dev/null 2>"$errlog"; then
     if diff -u <(grep -v '^#' requirements-build.lock) <(grep -v '^#' "$fresh"); then ok "build lockfile in sync"
-    else fail "build lockfile drift — run: uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal -o requirements-build.lock"; fi
+    else fail "build lockfile drift — run: uv pip compile requirements-build.in -c requirements.lock --strip-extras --generate-hashes --universal --python-version 3.12 -o requirements-build.lock"; fi
   else
     tail -n 3 "$errlog"
     fail "uv pip compile failed to run — build lock drift NOT checked (see error above)"
