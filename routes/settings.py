@@ -4,11 +4,10 @@
 # Handles settings page, logging configuration, backups, and dropdown options.
 # =============================================================================
 
-from flask import Blueprint, render_template, request, jsonify, g, current_app, abort
+from flask import Blueprint, render_template, request, g, current_app, abort
 from flask_babel import gettext as _
 import sqlite3
 import os
-import json
 import logging
 import sys
 from datetime import datetime, timezone
@@ -111,7 +110,7 @@ def settings():
             """)
 
         # Load saved scraper settings
-        from routes.scraper import api_key_defaults
+        from routes.scraper import get_saved_api_keys, mask_api_keys_for_response
         scraper_settings = {
             'priority': list(DEFAULT_SCRAPER_PRIORITY),
             'enabled': {
@@ -124,22 +123,17 @@ def settings():
                 'screenscraper': getattr(config, 'SCRAPER_SCREENSCRAPER_ENABLED', True),
                 'ai': False
             },
-            'api_keys': api_key_defaults(),
+            'api_keys': get_saved_api_keys(),
         }
 
         # Override with saved settings if available.
-        # Pass 57.5 — via the manager helper, not a fresh open(). The merge
-        # below is unchanged and still `update()`s rather than replaces, which
-        # is what keeps the config.py key fallbacks above visible for any field
-        # the saved file does not carry.
+        # Pass 57.5 — via the manager helper, not a fresh open().
         try:
             saved = load_scraper_settings()
             if 'priority' in saved:
                 scraper_settings['priority'] = saved['priority']
             if 'enabled' in saved:
                 scraper_settings['enabled'].update(saved['enabled'])
-            if 'api_keys' in saved:
-                scraper_settings['api_keys'].update(saved['api_keys'])
             # Load match filtering settings from saved file
             if 'minimum_match_score' in saved:
                 scraper_settings['minimum_match_score'] = saved['minimum_match_score']
@@ -157,7 +151,6 @@ def settings():
 
         # Pass 26.5 — mask secret API keys before the template receives them,
         # so the HTML page never renders the raw key to the DOM.
-        from routes.scraper import mask_api_keys_for_response
         scraper_settings['api_keys'] = mask_api_keys_for_response(scraper_settings.get('api_keys', {}))
 
         # Load user settings (including logging settings)

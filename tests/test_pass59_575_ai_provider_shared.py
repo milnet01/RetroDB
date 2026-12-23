@@ -126,7 +126,7 @@ def test_settings_page_uses_the_shared_key_defaults():
     import routes.settings as st
     assert 'tgdb_public' in rs.api_key_defaults()
     assert 'ai_gemini_project_id' in rs.api_key_defaults()
-    assert 'api_key_defaults()' in inspect.getsource(st)
+    assert 'get_saved_api_keys()' in inspect.getsource(st)
     assert 'THEGAMESDB_API_KEY' not in inspect.getsource(st)
 
 

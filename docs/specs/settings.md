@@ -191,8 +191,9 @@ The collision points worth knowing:
     step-3-before-step-4 note.
 - API keys exist as zero-default attributes in `config.py`
   (`THEGAMESDB_API_KEY`, `IGDB_CLIENT_ID`, …) AND as fields under
-  `scraper_settings.json#api_keys`. The JSON values always win — the
-  `config.py` attributes are vestigial fallbacks for old import paths.
+  `scraper_settings.json#api_keys`. A JSON value that is not empty wins; an
+  empty one falls back to the `config.py` attribute. Scrapers and the Settings
+  page both read through `routes/scraper.get_saved_api_keys`.
 
 ## Atomic-write contract
 
