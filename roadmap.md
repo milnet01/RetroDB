@@ -439,6 +439,9 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   answers with a web page, not data). S6 achievement language and the
   hidden flag are not waiting on anything; they are small and still to
   do.
+  Achievement text in the user's language and covered hidden achievements:
+  5231ebc4 and 35bcb979 (2026-12-24). Two new words wait for the
+  translation batch.
   **Layman:** Steam and Xbox imports keep the extra details those services already send.
   Kind: implement.
 
@@ -12721,7 +12724,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-836] **Scrape, WebP and CHD jobs delete the old file only when the new one is safe (MEDIUM, M).**
+- ✅ [PASS-59-836] **Scrape, WebP and CHD jobs delete the old file only when the new one is safe (MEDIUM, M).**
   - Full Re-scrape removes the old art before the row is saved
     (`scraper/scrape_esde.py`), and leaves its small copies behind.
   - WebP migration adopts any `.webp` of the same name, so two different
@@ -12730,12 +12733,15 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   - CHD conversion removes the sources without flushing the new file to
     disk first (`scraper/rom_tools.py`). Loss there needs a power cut
     and was not reproduced.
+  Done 2026-12-24 in eddb8c34 (re-scrape), d39ec988 (WebP) and 2283eca4
+  (CHD). "Same picture" for WebP means same size, nearly the same
+  fingerprint and colour.
   **Layman:** Some jobs delete the original picture or disc file a moment too early, so a failure could lose it.
   Kind: fix.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-837] **Sign-in redirect, proxy addresses and outbound URL checks (MEDIUM, M).**
+- ✅ [PASS-59-837] **Sign-in redirect, proxy addresses and outbound URL checks (MEDIUM, M).**
   - After sign-in, accept only a path on this site (`routes/auth.py`,
     `docs/specs/auth.md`).
   - With `RETRODB_TRUST_PROXY=1`, waitress drops the proxy's headers
@@ -12743,6 +12749,8 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
     (`app.py`).
   - `services/ssrf.py` must check the same host name the client connects
     to: refuse odd characters, and convert names once (LOW).
+  Done 2026-12-24 in bf1f2568 (sign-in), c616f5ea (proxy), f4547477
+  (outbound URLs), and a follow-up that encodes a plain space.
   **Layman:** Closes gaps in how the app checks web addresses and visitors behind a proxy.
   Kind: security.
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
