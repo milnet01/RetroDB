@@ -34,7 +34,9 @@ _NOT_FILLED = {'id', 'rom_path', 'system_id', 'title', 'sort_title', 'title_lock
 _PLAIN_GAME_COLUMNS = (('bulk_scrape_outcomes', 'game_id'), ('pending_upscales', 'game_id'),
                        ('title_proposals', 'game_id'))
 
-# Pair tables: a row about the removed game says nothing about the kept one.
+# Pair tables: a "not duplicates" answer about the removed game says nothing
+# about the kept one. "Not versions" answers move first (_move_version_answers),
+# so none is left to drop here.
 _PAIR_TABLES = {'duplicate_rejections', 'version_link_rejections'}
 
 class MergeError(Exception):
@@ -124,6 +126,19 @@ def _rejected_in_group(conn, keep_id, group, merging):
         (keep_id, group, *merging)).fetchone() is not None
 
 
+def _move_version_answers(conn, keep_id, gone_id):
+    """The removed game's "not versions" answers now hold for the kept game.
+    Its own pair with the kept game, and one the kept game already has, are
+    left to be dropped."""
+    conn.execute(
+        """INSERT OR IGNORE INTO version_link_rejections (game_a, game_b, created_at)
+           SELECT MIN(other, ?), MAX(other, ?), created_at FROM (
+               SELECT CASE WHEN game_a = ? THEN game_b ELSE game_a END AS other, created_at
+               FROM version_link_rejections WHERE ? IN (game_a, game_b))
+           WHERE other != ?""",
+        (keep_id, keep_id, gone_id, gone_id, keep_id))
+
+
 def _game_references(conn):
     """(table, column) for every column that names a game, games excluded."""
     refs = []
@@ -191,6 +206,7 @@ def merge(keep_id, remove_ids, copies=False):
         columns = [c[1] for c in conn.execute("PRAGMA table_info(games)")]
         refs = _game_references(conn)
         for gone_id in remove:
+            _move_version_answers(conn, keep_id, gone_id)
             keep = dict(conn.execute("SELECT * FROM games WHERE id = ?", (keep_id,)).fetchone())
             gone = rows[gone_id]
             sets = {c: gone[c] for c in columns
@@ -218,9 +234,15 @@ def merge(keep_id, remove_ids, copies=False):
                 # that the kept row still names as its parent.
                 conn.execute("UPDATE games SET parent_game_id = NULL WHERE id = ?",
                              (keep_id,))
-            # PASS-59-370 — never the kept game itself, nor a game this merge removes.
-            if sets.get('parent_game_id') in (keep_id, *remove):
-                sets.pop('parent_game_id')
+            # PASS-59-370 — never the kept game itself, nor a game this merge
+            # removes. PASS-59-813 — and only a bonus disc has a parent, which
+            # must be a game that exists.
+            parent = sets.get('parent_game_id')
+            if parent is not None and (
+                    parent in (keep_id, *remove)
+                    or sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1
+                    or not conn.execute("SELECT 1 FROM games WHERE id = ?", (parent,)).fetchone()):
+                del sets['parent_game_id']
 
             # Read now: an earlier removal may have dissolved the group. Given
             # before the delete, or 016's triggers dissolve a group left with

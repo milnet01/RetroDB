@@ -241,3 +241,45 @@ def test_page_renders_for_an_editor(admin_test_client):
     resp = client.get('/tools/duplicate-entries')
     assert resp.status_code == 200
     assert b'id="duplicateEntries"' in resp.data
+
+
+def _bonus(vdb, game_id, parent):
+    vdb.conn.execute("UPDATE games SET is_bonus_disc = 1, parent_game_id = ? WHERE id = ?",
+                     (parent, game_id))
+    vdb.conn.commit()
+
+
+def test_a_kept_game_that_is_no_bonus_disc_takes_no_parent(vdb):
+    """PASS-59-813"""
+    other = vdb.game('Collection', rom='Collection.iso')
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    _bonus(vdb, gone, other)
+    de.merge(keep, [gone])
+    assert _row(vdb, keep)['parent_game_id'] is None
+
+
+def test_a_kept_bonus_disc_takes_the_removed_games_parent(vdb):
+    other = vdb.game('Collection', rom='Collection.iso')
+    keep = vdb.game('Fuse Disc', rom='Fuse.iso', is_bonus_disc=1)
+    gone = vdb.game('Fuse Disc', rom_path='clz_import/ps3/Fuse Disc')
+    _bonus(vdb, gone, other)
+    de.merge(keep, [gone])
+    assert _row(vdb, keep)['parent_game_id'] == other
+
+
+def test_not_versions_answers_move_to_the_kept_game(vdb):
+    """PASS-59-813"""
+    other = vdb.game('Fuse 2', rom='Fuse 2.iso')
+    both = vdb.game('Fuse 3', rom='Fuse 3.iso')
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/FUSE')
+    for a, b in ((other, gone), (both, keep), (both, gone), (keep, gone)):
+        vdb.conn.execute("INSERT INTO version_link_rejections VALUES (?, ?, '2026-01-01')",
+                         (min(a, b), max(a, b)))
+    vdb.conn.commit()
+    de.merge(keep, [gone])
+    pairs = vdb.conn.execute("SELECT game_a, game_b FROM version_link_rejections "
+                             "WHERE ? IN (game_a, game_b) OR ? IN (game_a, game_b) "
+                             "ORDER BY 1, 2", (keep, gone)).fetchall()
+    assert [tuple(p) for p in pairs] == [(other, keep), (both, keep)]

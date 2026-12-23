@@ -312,7 +312,8 @@ unchanged: identical bytes are a duplicate whatever the grouping.
   *Breaks when:* a signal is missing or needs another to fire.
 
 - **INV-9** — Nothing links games except the link route. A Duplicate Entries
-  merge (`duplicate_entries.merge`) makes no new link: a kept game that is in
+  merge (`duplicate_entries.merge`) moves the removed game's "not versions"
+  answers to the kept game and makes no new link: a kept game that is in
   no group and is not a bonus disc takes the removed game's group. It stays
   ungrouped when it is rejected as a version of a member of that group that
   the merge keeps.
