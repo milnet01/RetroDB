@@ -1116,6 +1116,7 @@ def _atomic_save(img, path, fmt, still_wanted=None, **save_kwargs):
     A `still_wanted` callable that answers False just before the swap
     leaves `path` as it is: a newer file written there meanwhile wins.
     """
+    from services.atomic_io import flush_to_disk, fsync_path
     dirname = os.path.dirname(path) or '.'
     os.makedirs(dirname, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(prefix='.save_', dir=dirname)
@@ -1127,13 +1128,9 @@ def _atomic_save(img, path, fmt, still_wanted=None, **save_kwargs):
         # file but doesn't fsync; without the explicit fsync below, a
         # power loss between PIL's close and os.replace lands a 0-byte or
         # partially-flushed file at the final path on next mount.
-        sync_fd = os.open(tmp_path, os.O_RDONLY)
-        try:
-            os.fsync(sync_fd)
-        except OSError:
-            pass
-        finally:
-            os.close(sync_fd)
+        # A disk error raises, so an unwritten copy never replaces the
+        # original (PASS-59-845); a drive with no fsync is let through.
+        flush_to_disk(tmp_path)
         # PASS-59-238 — mkstemp makes the file 0600; an image must stay
         # readable by a web server or another account, as a plain save is.
         os.chmod(tmp_path, 0o644)
@@ -1144,7 +1141,6 @@ def _atomic_save(img, path, fmt, still_wanted=None, **save_kwargs):
         tmp_path = None
         # Fsync the directory so the rename is durable on next mount.
         try:
-            from services.atomic_io import fsync_path
             fsync_path(dirname)
         except OSError:
             pass

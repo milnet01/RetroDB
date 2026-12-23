@@ -164,7 +164,8 @@ corrupt bytes as "already downloaded" forever.
 wraps Pillow's `img.save(...)` with the same scaffold:
 `mkstemp(prefix='.save_', dir=dirname)` → `img.save(tmp, fmt, **kw)` →
 explicit `os.fsync` on the temp file (Pillow's `img.save` closes the
-fd but doesn't fsync) → `os.replace(tmp, path)` → fsync the parent
+fd but doesn't fsync; a real disk error fails the save, a filesystem
+with no fsync does not) → `os.replace(tmp, path)` → fsync the parent
 directory via `services.atomic_io.fsync_path` so the rename is durable
 on XFS or `nobarrier` mounts. Any exception unlinks the tempfile so the
 directory doesn't accumulate `.save_*` debris.

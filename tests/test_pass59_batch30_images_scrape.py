@@ -255,3 +255,28 @@ def test_a_missing_variant_is_rebuilt(boxart_game, monkeypatch):
     monkeypatch.setattr(upscale_queue, '_make_responsive_variants', lambda *a: built.append(a))
     upscale_queue.process_game(7, 'q')
     assert len(built) == 1
+
+
+def test_an_image_the_disk_failed_to_write_never_replaces_the_original(tmp_path, monkeypatch):
+    """PASS-59-845: a real disk error from fsync was ignored, and the unwritten
+    copy then replaced the only original. A drive with no fsync still saves."""
+    import errno
+    from PIL import Image
+    from services import image_utils
+    path = tmp_path / 'art.png'
+    path.write_bytes(b'original')
+
+    def fsync(code):
+        def fail(fd):
+            raise OSError(code, 'fsync')
+        monkeypatch.setattr(image_utils.os, 'fsync', fail)
+
+    fsync(errno.EIO)
+    with pytest.raises(OSError):
+        image_utils._atomic_save(Image.new('RGB', (2, 2)), str(path), 'PNG')
+    assert path.read_bytes() == b'original'
+    assert [p.name for p in tmp_path.iterdir()] == ['art.png']
+
+    fsync(errno.EINVAL)
+    image_utils._atomic_save(Image.new('RGB', (2, 2)), str(path), 'PNG')
+    assert path.read_bytes() != b'original'
