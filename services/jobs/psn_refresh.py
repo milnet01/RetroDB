@@ -293,8 +293,34 @@ class PSNRefreshJob:
             logger.info(f"Auto-resumed PSN refresh with {len(npwr_ids)} games (from start)")
         return result.get('success', False)
 
+    def _save_renewed_tokens(self):
+        """Sony replaces the refresh token on each renewal, and signing in is
+        the only other time it is saved. Nothing is written once the stored
+        sign-in is no longer the one this run holds."""
+        authenticator = getattr(self._psnawp, 'authenticator', None)
+        tokens = getattr(authenticator, 'token_response', None)
+        if not tokens or tokens.get('refresh_token') == self._refresh_token:
+            return
+        try:
+            from routes.trophies import _load_psn_tokens, _save_psn_tokens
+            stored = _load_psn_tokens(self._user_id) or {}
+            if stored.get('refresh_token') != self._refresh_token:
+                return
+            _save_psn_tokens(tokens, user_id=self._user_id)
+            self._refresh_token = tokens.get('refresh_token')
+        except Exception as e:
+            logger.warning(f"PSN refresh: renewed tokens not saved: {redact(str(e))}")
+
     def _run_refresh(self):
         """Background thread that runs the PSN trophy refresh"""
+        self._psnawp = self._refresh_token = None
+        try:
+            self._refresh_trophies()
+        finally:
+            self._save_renewed_tokens()
+
+    def _refresh_trophies(self):
+        """The run itself."""
         # Persist job start for crash recovery (include npwr_ids + return_url +
         # user_id for resume; Pass 31.5 keeps the originating user bound to the
         # job so a restart can refuse to pick up someone else's NPSSO).
@@ -328,6 +354,10 @@ class PSNRefreshJob:
                 psnawp, error = create_psn_client(self._npsso, user_id=self._user_id)
                 if error:
                     raise Exception(error)
+                self._psnawp = psnawp
+                signed_in = getattr(getattr(psnawp, 'authenticator', None),
+                                    'token_response', None)
+                self._refresh_token = (signed_in or {}).get('refresh_token')
                 client = psnawp.me()
                 logger.info("PSN refresh: authentication successful")
             except Exception as e:
@@ -414,6 +444,7 @@ class PSNRefreshJob:
                         # opens its own connection (SQLite allows one writer).
                         _commit_with_retry(write_conn)
                         persist_job_progress(persist_id, progress)
+                        self._save_renewed_tokens()
 
                     # Check for pause - wait until resumed (outside lock to avoid deadlock).
                     # Pass 40.10 — wait on shutdown_requested so a SIGTERM
