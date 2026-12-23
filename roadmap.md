@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=822 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=825 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11993,6 +11993,27 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Duplicate Finder checks that the copy you keep is still there before deleting the other.
   Kind: fix.
   Source: ROM Tools slow checks 2026-12-23.
+
+- 📋 [PASS-59-823] **After "scan results have expired", Duplicate Finder and Screenshot Dedup keep showing the old results; the archive page shows old rows with no message (bug, LOW).**
+  Found by the PASS-59-785 checks. The refusal comes from routes/tools.py;
+  the pages do not clear their list when they get it.
+  **Layman:** The page clears an out-of-date list and asks for a new scan.
+  Kind: fix.
+  Source: ROM Tools slow checks 2026-12-23.
+
+- 📋 [PASS-59-824] **The media cleanup help text in Settings says only "missing or empty" folders are protected (LOW).**
+  templates/_settings_tabs/system.html. Since PASS-59-795 to 797 a folder
+  that cannot be read is protected too. Needs all locales.
+  **Layman:** The help text names every case that is protected.
+  Kind: doc.
+  Source: Batch 72 review 2026-12-23.
+
+- 📋 [PASS-59-825] **Errors from unpacking an archive are English in every language (bug, LOW).**
+  The messages built in _run_extract in scraper/rom_tools.py are not wrapped
+  for translation.
+  **Layman:** Unpacking errors appear in your language.
+  Kind: fix.
+  Source: Batch 72 review 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
