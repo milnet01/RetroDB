@@ -87,28 +87,32 @@
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/platinum.png') }}" alt="{{ _('Platinum') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Platinum') }}</div>
-            <div class="stat-value platinum">{{ stats.platinum_earned|default(0)|format_number }} / {{ stats.platinum_total|default(0)|format_number }}</div>
+            {% set count = stats.platinum_earned|default(0)|format_number ~ ' / ' ~ stats.platinum_total|default(0)|format_number %}
+            <div class="stat-value platinum" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/gold.png') }}" alt="{{ _('Gold') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Gold') }}</div>
-            <div class="stat-value gold">{{ stats.gold_earned|default(0)|format_number }} / {{ stats.gold_total|default(0)|format_number }}</div>
+            {% set count = stats.gold_earned|default(0)|format_number ~ ' / ' ~ stats.gold_total|default(0)|format_number %}
+            <div class="stat-value gold" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/silver.png') }}" alt="{{ _('Silver') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Silver') }}</div>
-            <div class="stat-value silver">{{ stats.silver_earned|default(0)|format_number }} / {{ stats.silver_total|default(0)|format_number }}</div>
+            {% set count = stats.silver_earned|default(0)|format_number ~ ' / ' ~ stats.silver_total|default(0)|format_number %}
+            <div class="stat-value silver" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/bronze.png') }}" alt="{{ _('Bronze') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Bronze') }}</div>
-            <div class="stat-value bronze">{{ stats.bronze_earned|default(0)|format_number }} / {{ stats.bronze_total|default(0)|format_number }}</div>
+            {% set count = stats.bronze_earned|default(0)|format_number ~ ' / ' ~ stats.bronze_total|default(0)|format_number %}
+            <div class="stat-value bronze" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
 </div>
@@ -321,8 +325,9 @@
    PSN Stats Bar
    ============================================================ */
 .psn-stats-bar {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-xl);
 }
@@ -360,6 +365,18 @@
 
 .psn-stat-box .stat-details {
     flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+/* Too narrow a bar for icon and count side by side: stack them. */
+@container (max-width: 1100px) {
+    .psn-stat-box {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-md);
+    }
 }
 
 .psn-stat-box .stat-label {
@@ -373,9 +390,11 @@
 
 .psn-stat-box .stat-value {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    /* One line, shrinking to fit by the number of characters (--chars). An
+       Orbitron character is about 0.66 of its size wide. */
+    font-size: min(1.6rem, calc(100cqi / (var(--chars, 1) * 0.68)));
     font-weight: 700;
-    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .psn-stat-box .stat-value.platinum { color: var(--trophy-platinum); }
@@ -687,15 +706,15 @@
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
     .psn-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 480px) {
     .psn-stats-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
