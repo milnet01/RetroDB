@@ -55,16 +55,19 @@ NOTHING_NEW_COOLDOWN_DAYS = 30
 
 def nothing_new_days(game):
     """Days since the game's last scrape when that scrape filled nothing;
-    None when it filled something or no scrape is recorded."""
+    None when it filled something or no scrape is recorded. An AI Fill has a
+    history entry of its own and is not a scrape."""
     try:
-        last = json.loads(game.get('scrape_history') or '[]')[-1]
+        history = json.loads(game.get('scrape_history') or '[]')
+        last = next(entry for entry in reversed(history)
+                    if entry.get('scrape_mode') not in ('ai_fill', 'ai_fill_partial'))
         # A scrape no source answered is no verdict on the game.
         if last.get('fields_filled') or not last.get('sources_used'):
             return None
         when = datetime.fromisoformat(last['timestamp'])
-    except (ValueError, TypeError, KeyError, IndexError, AttributeError):
+    except (ValueError, TypeError, KeyError, StopIteration, AttributeError):
         return None
-    # Scrape entries carry local time, AI Fill's UTC.
+    # A stored time is local unless it names its zone.
     now = datetime.now(timezone.utc) if when.tzinfo else datetime.now()
     return (now - when).total_seconds() / 86400
 

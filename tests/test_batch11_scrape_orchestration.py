@@ -283,9 +283,24 @@ def test_nothing_new_days_needs_a_scrape_that_found_nothing(history, expected):
 
 def test_nothing_new_days_reads_utc_and_local_times():
     utc = json.dumps([{'timestamp': (datetime.now(timezone.utc) - timedelta(days=3)).isoformat(),
-                       'fields_filled': [], 'sources_used': ['AI']}])
+                       'fields_filled': [], 'sources_used': ['IGDB']}])
     assert round(bulk_scrape_mod.nothing_new_days({'scrape_history': utc})) == 3
     assert round(bulk_scrape_mod.nothing_new_days({'scrape_history': _entry(10)})) == 10
+
+
+@pytest.mark.parametrize('mode', ['ai_fill', 'ai_fill_partial'])
+def test_nothing_new_days_passes_over_an_ai_fill(mode):
+    ai = {'timestamp': datetime.now(timezone.utc).isoformat(), 'fields_filled': [],
+          'sources_used': ['AI'], 'scrape_mode': mode}
+    found = json.loads(_entry(60, filled=['genre']))
+    nothing = json.loads(_entry(10))
+
+    def days(history):
+        return bulk_scrape_mod.nothing_new_days({'scrape_history': json.dumps(history)})
+
+    assert days(found + [ai]) is None
+    assert days([ai]) is None
+    assert round(days(nothing + [ai])) == 10
 
 
 @pytest.fixture
