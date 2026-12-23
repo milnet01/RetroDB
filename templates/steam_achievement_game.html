@@ -229,7 +229,7 @@
 async function refreshAchievements() {
     const btn = document.getElementById('refreshBtn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> Syncing...';
+    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Syncing...')|tojson }});
 
     try {
         const resp = await fetch('/api/steam-achievements/sync/{{ game.id }}', { method: 'POST' });
