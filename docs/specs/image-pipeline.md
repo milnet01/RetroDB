@@ -617,10 +617,16 @@ early on cancel or shutdown — never on a single bad file. It has no pause.
   is in `get_status()`'s `error_message`, with `completed: true`; the
   run writes no job-history row. The 2× floor covers the "old + new
   both on disk" window for one file.
-- **Resume:** the job adopts an existing `.webp` sibling if it opens and
-  passes `verify()`: the DB row is updated, then the original is
-  unlinked, and the file counts as converted. A sibling that fails
-  `verify()` is re-encoded over.
+- **Name of the new file:** `<stem>.webp`, else `<stem>_1.webp`,
+  `<stem>_2.webp` and so on. A name the row already lists is passed over.
+- **Resume:** an existing file under such a name is adopted only when it
+  holds the original's picture: it passes `verify()`, has the same size, a
+  dHash within 3 bits and about the same average colour. With the original
+  gone, `<stem>.webp` is adopted unless the row lists it. The DB row is
+  updated, then the original is unlinked, and the file counts as converted.
+  A file that fails `verify()` is re-encoded over, unless the row lists it.
+- **Shared original:** it is unlinked only once no wishlist row and no other
+  game's same column names it.
 - **Responsive variants:** for `boxart` and `boxart_3d` only, after each
   conversion that re-encodes, the old `-sm` / `-md` siblings in any of
   `_CONVERTIBLE_EXTS` are removed and `_make_responsive_variants` re-runs

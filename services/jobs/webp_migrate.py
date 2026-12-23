@@ -13,6 +13,7 @@ import os
 import shutil
 import sqlite3
 import threading
+import itertools
 import logging
 import time
 from datetime import datetime, timezone
@@ -348,8 +349,8 @@ def _build_work_list():
 def _migrate_one(item):
     """Convert one file. Returns `(status, bytes_saved)`.
 
-    `status` is `'converted'` (success), `'skipped'` (target .webp already
-    exists or original is gone), or `'failed'` (unrecoverable error). The
+    `status` is `'converted'` (success), `'skipped'` (the original is gone
+    and there is no .webp to adopt), or `'failed'` (unrecoverable error). The
     DB column is updated once the new .webp opens cleanly; only then is
     the original deleted, so a mid-conversion crash leaves at worst an
     orphan .webp + intact original on disk.
@@ -360,31 +361,18 @@ def _migrate_one(item):
 
     full_path = item['full_path']
     stem, ext = os.path.splitext(item['filename'])
-    new_filename = f"{stem}.webp"
     directory = os.path.join(config.IMAGE_PATH, item['image_type'])
+    new_filename, adopt = _webp_target(item, directory, stem)
     new_full_path = os.path.join(directory, new_filename)
 
-    # If the .webp already exists, treat that as a partial-migration
-    # leftover: update the DB to point at it and remove the original
-    # without re-encoding (saves a PIL round-trip and avoids overwriting
-    # whatever variant is already there). Verify it first, as the main
-    # path does: adopting a corrupt leftover would delete the only good
-    # copy. A corrupt one falls through and is re-encoded over.
-    adopt = os.path.exists(new_full_path)
-    if adopt:
-        try:
-            with Image.open(new_full_path) as existing:
-                existing.verify()
-        except Exception as e:
-            logger.warning(f"WebP migration: existing {new_full_path} is corrupt, re-encoding: {e}")
-            adopt = False
-    # PASS-59-238 — adopt before the missing check: when two rows share a
-    # file, the first conversion removes the original and the second row
-    # must still be pointed at the .webp, not left naming a deleted file.
+    # A .webp already holding this picture (a run stopped part way, or a row
+    # sharing the file) is taken as it is, without re-encoding.
+    # PASS-59-238 — adopt before the missing check: a row whose original has
+    # gone is still pointed at the .webp, not left naming a deleted file.
     if adopt:
         original_size = os.path.getsize(full_path) if os.path.isfile(full_path) else 0
         if _update_db_filename(item, new_filename):
-            if original_size and not _wishlist_names(item['filename']):
+            if original_size and not _named_elsewhere(item):
                 try:
                     os.remove(full_path)
                 except OSError as e:
@@ -440,9 +428,7 @@ def _migrate_one(item):
             pass
         return ('failed', 0)
 
-    # PASS-59-370 — the work list comes from games alone; a wishlist item
-    # that names the original keeps it.
-    if not _wishlist_names(item['filename']):
+    if not _named_elsewhere(item):
         try:
             os.remove(full_path)
         except OSError as e:
@@ -472,6 +458,100 @@ def _migrate_one(item):
         pass
     saved = max(0, original_size - new_size)
     return ('converted', saved)
+
+
+# Two files hold one picture when their dHashes differ in at most this many
+# bits (re-encodes differ in 0-3) and their average colours are this close.
+_SAME_PICTURE_BITS = 3
+_SAME_COLOUR_LEVELS = 8
+
+
+def _same_picture(first, second):
+    """True when both files open as one picture: same size, shape and colour.
+    dHash sees only grey levels, so the average colour is compared too."""
+    from PIL import Image, ImageStat
+    from scraper.image_dedup import compute_dhash
+    from services.image_utils import ALLOWED_IMAGE_FORMATS
+
+    seen = []
+    for path in (first, second):
+        bits = compute_dhash(path)
+        if bits is None:
+            return False
+        try:
+            with Image.open(path, formats=ALLOWED_IMAGE_FORMATS) as img:
+                seen.append((img.size, bits, ImageStat.Stat(img.convert('RGB')).mean))
+        except (OSError, ValueError, Image.DecompressionBombError):
+            return False
+    (size_a, bits_a, mean_a), (size_b, bits_b, mean_b) = seen
+    return (size_a == size_b
+            and bin(bits_a ^ bits_b).count('1') <= _SAME_PICTURE_BITS
+            and all(abs(a - b) <= _SAME_COLOUR_LEVELS for a, b in zip(mean_a, mean_b)))
+
+
+def _opens(path):
+    """True when the file passes PIL's integrity check."""
+    from PIL import Image
+    try:
+        with Image.open(path) as img:
+            img.verify()
+        return True
+    except Exception as e:
+        logger.warning(f"WebP migration: existing {path} is corrupt: {e}")
+        return False
+
+
+def _row_entries(item):
+    """The file names the item's column holds now."""
+    conn = _get_conn()
+    try:
+        row = conn.execute(f"SELECT {item['column']} AS val FROM games WHERE id = ?",
+                           (item['game_id'],)).fetchone()
+    finally:
+        conn.close()
+    value = row['val'] if row else None
+    if not value:
+        return []
+    return [s.strip() for s in value.split(',')] if item['is_csv'] else [value]
+
+
+def _webp_target(item, directory, stem):
+    """`(name, adopt)` for the item's .webp: `<stem>.webp`, then `<stem>_1.webp`
+    and so on. A name the row already lists is passed over. An existing file
+    is adopted only when it holds the original's picture, or, for `<stem>.webp`
+    with the original gone, as that conversion's result; a corrupt one is
+    written over."""
+    listed = _row_entries(item)
+    have_original = os.path.isfile(item['full_path'])
+    for n in itertools.count():
+        name = f"{stem}_{n}.webp" if n else f"{stem}.webp"
+        if name in listed:
+            continue
+        path = os.path.join(directory, name)
+        if not os.path.exists(path) or not _opens(path):
+            return name, False
+        if _same_picture(item['full_path'], path) if have_original else not n:
+            return name, True
+
+
+def _named_elsewhere(item):
+    """True when a wishlist row, or another game's same column, names the
+    original: it then stays. Also true when that cannot be read."""
+    filename, column = item['filename'], item['column']
+    if _wishlist_names(filename):
+        return True
+    conn = _get_conn()
+    try:
+        rows = conn.execute(
+            f"SELECT {column} AS val FROM games WHERE id != ? AND {column} LIKE ?",
+            (item['game_id'], f'%{filename}%')).fetchall()
+    except sqlite3.Error as e:
+        logger.warning(f"WebP migration: games not readable, keeping {filename}: {e}")
+        return True
+    finally:
+        conn.close()
+    return any(filename in {os.path.basename(v.strip()) for v in row['val'].split(',')}
+               for row in rows)
 
 
 def _wishlist_names(filename):

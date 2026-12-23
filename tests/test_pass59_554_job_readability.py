@@ -54,7 +54,8 @@ def test_migration_drops_every_listed_variant(tmp_path, monkeypatch):
     monkeypatch.setattr(config, 'IMAGE_PATH', str(tmp_path))
     monkeypatch.setitem(image_utils._RESPONSIVE_VARIANTS, 'boxart', [('xl', 640)])
     monkeypatch.setattr(mod, '_update_db_filename', lambda *_a: True)
-    monkeypatch.setattr(mod, '_wishlist_names', lambda _name: False)
+    monkeypatch.setattr(mod, '_row_entries', lambda _item: ['g.png'])
+    monkeypatch.setattr(mod, '_named_elsewhere', lambda _item: False)
     item = {'filename': 'g.png', 'image_type': 'boxart', 'full_path': str(boxart / 'g.png')}
     assert mod._migrate_one(item)[0] == 'converted'
     assert not os.path.exists(boxart / 'g-xl.png')

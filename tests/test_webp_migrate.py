@@ -210,10 +210,11 @@ class TestMigrateOne:
         from services.jobs.webp_migrate import _build_work_list, _migrate_one
 
         webp_env['write_image']('boxart', 'h.jpg', fmt='JPEG')
-        # Pre-create the .webp target. Distinct content lets us check that
-        # the migrator *did not* overwrite it.
+        # Pre-create the .webp target: the same picture at another quality, so
+        # unchanged bytes show the migrator did not overwrite it.
         webp_path = webp_env['tmp'] / 'images' / 'boxart' / 'h.webp'
-        Image.new('RGB', (100, 140), color=(0, 200, 0)).save(webp_path, format='WEBP')
+        with Image.open(webp_env['tmp'] / 'images' / 'boxart' / 'h.jpg') as original:
+            original.save(webp_path, format='WEBP', quality=50)
         pre_existing_bytes = webp_path.read_bytes()
 
         game_id = webp_env['insert_game'](boxart='h.jpg')
