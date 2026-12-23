@@ -290,6 +290,9 @@ class HLTBBulkLookupJob:
                     keep_old=('playtime_estimate', 'hltb_id', 'hltb_players'),
                     only_unreviewed=True,
                     source=result.get('source'))
+        # An older queued match must not be left to replace this one.
+        write_conn.execute("DELETE FROM hltb_pending_matches WHERE game_id = ?",
+                           (game['id'],))
         with self._lock:
             self.auto_applied_count += 1
 
