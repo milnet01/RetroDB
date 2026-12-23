@@ -29,3 +29,19 @@ def test_two_releases_are_two_multi_disc_games(tmp_path, first, second):
     games = _loose_disc_games('psx', str(tmp_path))
     assert sorted((g['name'], g['disc_count']) for g in games) == sorted(
         (f'Game ({region})', 2) for region in (first, second))
+
+
+@pytest.mark.parametrize('suffix', ['bin', 'chd'])
+def test_a_playlist_under_the_untagged_name_counts_as_organised(tmp_path, suffix):
+    discs = [f'Game (Disc {disc}) (USA, Europe).{suffix}' for disc in (1, 2)]
+    for name in discs:
+        (tmp_path / name).write_bytes(b'x')
+    (tmp_path / 'Game.m3u').write_text(''.join(f'{d}\n' for d in discs), encoding='utf-8')
+    assert _loose_disc_games('psx', str(tmp_path)) == []
+
+
+def test_an_untagged_playlist_of_another_release_does_not_hide_this_one(tmp_path):
+    for disc in (1, 2):
+        (tmp_path / f'Game (Disc {disc}) (USA, Europe).chd').write_bytes(b'x')
+    (tmp_path / 'Game.m3u').write_text('Game (Disc 1) (Japan).chd\n', encoding='utf-8')
+    assert [g['name'] for g in _loose_disc_games('psx', str(tmp_path))] == ['Game (USA, Europe)']
