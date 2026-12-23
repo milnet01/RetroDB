@@ -198,6 +198,15 @@ def merge(keep_id, remove_ids, copies=False):
                          (keep_id, gone_id, keep_id))
             if keep.get('parent_game_id') == gone_id:
                 sets['parent_game_id'] = None
+                # PASS-59-796 — the kept disc is now the game itself. Left a
+                # bonus disc with no parent, no list shows it; not_bonus_disc
+                # stops auto-link marking it again by its title.
+                if keep.get('is_bonus_disc'):
+                    sets.update(is_bonus_disc=0, not_bonus_disc=1)
+                # Before the delete: the foreign key refuses to remove a game
+                # that the kept row still names as its parent.
+                conn.execute("UPDATE games SET parent_game_id = NULL WHERE id = ?",
+                             (keep_id,))
             # PASS-59-370 — never the kept game itself, nor a game this merge removes.
             if sets.get('parent_game_id') in (keep_id, *remove):
                 sets.pop('parent_game_id')
@@ -207,7 +216,8 @@ def merge(keep_id, remove_ids, copies=False):
             # one game. A bonus disc is never a member.
             group = conn.execute("SELECT version_group_id FROM games WHERE id = ?",
                                  (gone_id,)).fetchone()[0]
-            if group and not keep['version_group_id'] and keep['is_bonus_disc'] != 1:
+            if (group and not keep['version_group_id']
+                    and sets.get('is_bonus_disc', keep['is_bonus_disc']) != 1):
                 conn.execute("UPDATE games SET version_group_id = ? WHERE id = ?",
                              (group, keep_id))
 

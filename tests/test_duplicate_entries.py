@@ -129,6 +129,28 @@ def test_merge_of_a_whole_group_leaves_no_group_of_one(vdb, bonus):
     assert vdb.orphan_groups() == 0
 
 
+def test_merging_a_bonus_disc_with_its_own_main_game_keeps_it_listed(vdb):
+    # PASS-59-796 — the kept disc lost its parent but stayed hidden.
+    main = vdb.game('Halo', rom_path='clz_import/xbox/Halo')
+    disc = vdb.game('Halo Bonus Disc', rom='Halo Bonus Disc (USA).iso',
+                    is_bonus_disc=1, parent_game_id=main)
+    second = vdb.game('Halo Extras', rom_path='clz_import/xbox/Halo Extras',
+                      is_bonus_disc=1, parent_game_id=main)
+    de.merge(disc, [main])
+    row = _row(vdb, disc)
+    assert (row['is_bonus_disc'], row['parent_game_id'], row['not_bonus_disc']) == (0, None, 1)
+    assert _row(vdb, second)['parent_game_id'] == disc
+
+
+def test_merging_another_entry_into_a_bonus_disc_leaves_it_a_bonus_disc(vdb):
+    main = vdb.game('Halo', rom_path='clz_import/xbox/Halo')
+    disc = vdb.game('Halo Bonus Disc', is_bonus_disc=1, parent_game_id=main)
+    other = vdb.game('Halo Bonus Disc', rom_path='psn_import/ps2/halodisc')
+    de.merge(disc, [other])
+    row = _row(vdb, disc)
+    assert (row['is_bonus_disc'], row['parent_game_id']) == (1, main)
+
+
 def test_merge_from_two_groups_takes_the_first(vdb):
     keep, (a, b), group = _linked(vdb, 2)
     c, d = (vdb.game('Ico', rom_path=f'xbox_import/ico{i}') for i in range(2))
