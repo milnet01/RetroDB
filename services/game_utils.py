@@ -183,8 +183,11 @@ VERSION_TAG = r'v\d+(?:\.\d+)*[a-z]?'
 DISC_TAG = r'Dis[ck]\s*\d+(?:\s*of\s*\d+)?'
 
 # Console folders whose games can span several discs.
-DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'saturn', 'segacd', 'dreamcast',
-                       '3do', 'pcenginecd', 'pcfx', 'neogeocd', 'gc', 'wii', 'wiiu')
+DISC_SYSTEM_FOLDERS = ('psx', 'ps2', 'ps3', 'psp', 'saturn', 'saturnjp', 'segacd',
+                       'megacd', 'megacdjp', 'dreamcast', '3do', 'pcenginecd',
+                       'tg-cd', 'pcfx', 'neogeocd', 'neogeocdjp', 'gc', 'wii',
+                       'wiiu', 'xbox', 'xbox360', 'amigacd32', 'cdtv', 'cdimono1',
+                       'cdi', 'atarijaguarcd', 'jaguarcd', 'fmtowns')
 
 # Games imported from another service carry a made-up rom_path under one of
 # these prefixes: there is no file on disk behind it.

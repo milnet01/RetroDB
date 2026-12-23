@@ -423,21 +423,26 @@ def _folders_without_playlist(system, system_path):
                   and not d.startswith('.')]
 
     for subfolder in subfolders:
-        files = _disc_files_in(os.path.join(system_path, subfolder), _DISC_FILE_EXTENSIONS)
+        folder = os.path.join(system_path, subfolder)
+        # .gdi only here: the loose-file organizer would move one without its tracks.
+        files = _disc_files_in(folder, _DISC_FILE_EXTENSIONS + ('.gdi',))
+        # A track a .cue or .gdi names is part of that disc, not a disc of its own.
+        tracks = tracks_in(folder)
+        discs = [f for f in files if os.path.realpath(f) not in tracks]
         has_m3u = os.path.exists(os.path.join(system_path, f"{subfolder}.m3u"))
         has_disc_indicator = any(_disc_number_match(os.path.basename(f)) for f in files)
 
-        if len(files) >= 2 and has_disc_indicator and not has_m3u:
+        if len(discs) >= 2 and has_disc_indicator and not has_m3u:
             found.append({
                 'system': system,
                 'name': subfolder,
-                'disc_count': len(files),
-                'files': sorted([os.path.basename(f) for f in files]),
+                'disc_count': len(discs),
+                'files': sorted([os.path.basename(f) for f in discs]),
                 'path': system_path,
                 'in_folder': True,
                 'needs_m3u': True
             })
-            logger.info(f"Multi-disc scan: Found folder '{subfolder}' with {len(files)} discs but no M3U")
+            logger.info(f"Multi-disc scan: Found folder '{subfolder}' with {len(discs)} discs but no M3U")
     return found
 
 
