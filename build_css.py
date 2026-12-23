@@ -10,11 +10,12 @@ Usage:
     python build_css.py --force      # Rebuild even when up to date
 """
 
-import hashlib
-import json
 import re
 import sys
 from pathlib import Path
+
+from build_js import (_content_hash, manifest_holds, outputs_hold,
+                      update_manifest_entries)
 
 # CSS files in load order: later files override earlier ones
 CSS_ORDER = [
@@ -92,34 +93,33 @@ def verify_files():
     return missing
 
 
-def is_output_fresh():
-    """Return True if main.min.css is newer than every source file.
+def render_bundle(css_dir, do_minify=True):
+    """The text a build writes to main.min.css; a missing source is left out."""
+    combined = '\n'.join(
+        (css_dir / name).read_text(encoding='utf-8')
+        for name in CSS_ORDER if (css_dir / name).exists())
+    return minify_css(combined) if do_minify else combined
 
-    Skips the rebuild when no source has changed since the last build — makes
-    the mandatory "rebuild CSS after edits" step a no-op when nothing touched
-    CSS, instead of a 100ms re-read/re-minify every version bump.
+
+def _hashes(css_dir):
+    """The cache-bust entries for main.min.css and the standalone fonts.css.
+
+    Pass 46.1 — fonts.css is served on its own (not bundled), so it is hashed
+    per file and a font-set update propagates without an APP_VERSION bump.
     """
+    paths = {'css/main.min.css': css_dir / 'main.min.css',
+             'css/core/fonts.css': css_dir / 'core' / 'fonts.css'}
+    return {key: _content_hash(path) for key, path in paths.items() if path.exists()}
+
+
+def is_output_fresh(do_minify=True):
+    """Return True when main.min.css and the recorded hashes are what a build
+    would write. Makes the mandatory "rebuild CSS after edits" step a no-op
+    when nothing changed (see build_js.outputs_hold)."""
     css_dir = get_css_dir()
-    output_path = css_dir / 'main.min.css'
-    if not output_path.exists():
-        return False
+    expected = {css_dir / 'main.min.css': render_bundle(css_dir, do_minify)}
+    return outputs_hold(expected) and manifest_holds(_hashes(css_dir))
 
-    output_mtime = output_path.stat().st_mtime
-    # fonts.css is served on its own, but build() records its hash.
-    for css_file in [*CSS_ORDER, 'core/fonts.css']:
-        path = css_dir / css_file
-        if not path.exists():
-            continue
-        if path.stat().st_mtime > output_mtime:
-            return False
-
-    # Also consider the build script itself — if we changed the minifier,
-    # re-run regardless of source mtimes.
-    script_path = Path(__file__).resolve()
-    if script_path.stat().st_mtime > output_mtime:
-        return False
-
-    return True
 
 def _extract_calc_expressions(css_text):
     """Extract calc() expressions and replace with placeholders to protect them.
@@ -233,17 +233,8 @@ def build(do_minify=True):
     with open(output_path, 'w', encoding='utf-8') as f:
         f.write(combined)
 
-    # Record content hash in the shared asset manifest (Pass 13.3).
-    manifest_updates = {'css/main.min.css': _content_hash(output_path)}
-
-    # Pass 46.1 — fonts.css is served standalone (not bundled into main.min.css)
-    # so per-file cache-busting is needed. Hash it whenever build runs so a
-    # font-set update propagates without a full APP_VERSION bump.
-    fonts_path = css_dir / 'core' / 'fonts.css'
-    if fonts_path.exists():
-        manifest_updates['css/core/fonts.css'] = _content_hash(fonts_path)
-
-    _update_manifest(manifest_updates)
+    # Record content hashes in the shared asset manifest (Pass 13.3).
+    update_manifest_entries(_hashes(css_dir))
 
     print("-" * 50)
     print(f"Source: {total_lines} lines across {len(CSS_ORDER)} files")
@@ -253,30 +244,6 @@ def build(do_minify=True):
     print(f"Output: {output_path}")
     print("Build complete!")
 
-
-def _content_hash(path):
-    """First 8 hex chars of SHA-256 of file content."""
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        for chunk in iter(lambda: f.read(65536), b''):
-            h.update(chunk)
-    return h.hexdigest()[:8]
-
-
-def _update_manifest(entries):
-    """Merge entries into static/asset_manifest.json (shared with build_js)."""
-    manifest_path = Path(__file__).parent / 'static' / 'asset_manifest.json'
-    manifest = {}
-    if manifest_path.exists():
-        try:
-            with open(manifest_path, 'r', encoding='utf-8') as f:
-                manifest = json.load(f) or {}
-        except (OSError, json.JSONDecodeError):
-            manifest = {}
-    manifest.update(entries)
-    manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(manifest_path, 'w', encoding='utf-8') as f:
-        json.dump(manifest, f, indent=2, sort_keys=True)
 
 def main():
     """Main entry point."""
@@ -298,7 +265,7 @@ def main():
         print("All CSS files verified!")
         return
 
-    if not force and is_output_fresh():
+    if not force and is_output_fresh(do_minify=not no_minify):
         print("main.min.css is up-to-date — no source changes detected. (use --force to rebuild)")
         return
 

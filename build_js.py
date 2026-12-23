@@ -123,6 +123,22 @@ def update_manifest_entries(entries):
     _write_manifest(manifest)
 
 
+def outputs_hold(expected):
+    """True when every {path: text} a build would write is already on disk.
+
+    Freshness is judged by content, not modification time: a source edited
+    while a build was running is older than the output that lacks it
+    (PASS-59-739). Shared with build_css.
+    """
+    return all(path.exists() and path.read_text(encoding='utf-8') == text
+               for path, text in expected.items())
+
+
+def manifest_holds(entries):
+    """True when the manifest already records these {relative_path: hash}."""
+    return entries.items() <= _load_manifest().items()
+
+
 def verify_files():
     """Verify all JS files exist."""
     js_dir = get_js_dir()
@@ -139,21 +155,19 @@ def verify_files():
 def is_output_fresh(do_minify=True):
     """Return True when every output already holds what a build would write.
 
-    Judged by content, not modification time: a source edited while a build
-    was running is older than the bundle that lacks it (PASS-59-739). Makes
-    the mandatory "rebuild JS after edits" step a no-op when nothing changed.
+    Makes the mandatory "rebuild JS after edits" step a no-op when nothing
+    changed. See outputs_hold for why content, not modification time.
     """
     js_dir = get_js_dir()
     expected = {js_dir / name: render_bundle(js_dir, order, do_minify)
                 for name, order in BUNDLES}
     expected[js_i18n_manifest_path()] = render_js_i18n_module(collect_js_i18n_keys(js_dir))
-    for path, text in expected.items():
-        if not path.exists() or path.read_text(encoding='utf-8') != text:
-            return False
+    if not outputs_hold(expected):
+        return False
     # The cache-bust hashes build() records for the bundles and vendor files.
     hashes = {f'js/{name}': _content_hash(js_dir / name) for name, _order in BUNDLES}
     hashes.update(_hash_vendor_files(js_dir))
-    return hashes.items() <= _load_manifest().items()
+    return manifest_holds(hashes)
 
 
 def minify_js(js_text):
