@@ -16,7 +16,8 @@ import config
 
 # Import services layer
 from services.database import query, execute
-from services.disc_files import playlists_naming, sheets_naming, tracks_in
+from services.disc_files import (SHEETS, complete_tracks, playlists_naming, sheet_tracks,
+                                 sheets_naming, tracks_in)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
@@ -391,8 +392,8 @@ def _disc_files_in(folder, extensions):
                 and os.path.splitext(e.name)[1].lower() in wanted]
 
 
-_DISC_FILE_EXTENSIONS = ('.bin', '.iso', '.cue', '.img', '.mdf', '.chd', '.cso',
-                         '.pbp', '.rvz', '.wbfs', '.gcz')
+_DISC_FILE_EXTENSIONS = ('.bin', '.iso', '.cue', '.gdi', '.img', '.mdf', '.chd',
+                         '.cso', '.pbp', '.rvz', '.wbfs', '.gcz')
 
 # How a file name numbers its disc; the first pattern that matches wins.
 _DISC_NUMBER_PATTERNS = (
@@ -424,8 +425,7 @@ def _folders_without_playlist(system, system_path):
 
     for subfolder in subfolders:
         folder = os.path.join(system_path, subfolder)
-        # .gdi only here: the loose-file organizer would move one without its tracks.
-        files = _disc_files_in(folder, _DISC_FILE_EXTENSIONS + ('.gdi',))
+        files = _disc_files_in(folder, _DISC_FILE_EXTENSIONS)
         # A track a .cue or .gdi names is part of that disc, not a disc of its own.
         tracks = tracks_in(folder)
         discs = [f for f in files if os.path.realpath(f) not in tracks]
@@ -486,7 +486,10 @@ def _listed_untagged(system_path, name, files):
 
 def _loose_disc_games(system, system_path):
     """Multi-disc games whose files still lie loose in a console folder."""
-    disc_files = _disc_files_in(system_path, _DISC_FILE_EXTENSIONS)
+    # A track goes where its sheet goes, so only the sheet is offered.
+    tracks = tracks_in(system_path)
+    disc_files = [f for f in _disc_files_in(system_path, _DISC_FILE_EXTENSIONS)
+                  if os.path.realpath(f) not in tracks]
     logger.info(f"Multi-disc scan: Found {len(disc_files)} top-level disc files in {system}")
 
     game_groups = {}
@@ -583,6 +586,32 @@ def _write_playlist(m3u_path, name, folder_path, files):
                 f.write(f"{name}/{filename}\n")
 
 
+def _moving_with(system_path, files):
+    """The names to move for the loose discs `files`: each file, plus every
+    track of a .cue or .gdi among them. Returns (names, None), or (None, the
+    refusal) when moving them would break a disc."""
+    files = [f for f in files if os.path.exists(os.path.join(system_path, f))]
+    names = dict.fromkeys(files)
+    for filename in files:
+        if os.path.splitext(filename)[1].lower() not in SHEETS:
+            continue
+        tracks = complete_tracks(os.path.join(system_path, filename))
+        # A track kept in another folder would not follow its sheet.
+        if not tracks or any(os.path.normpath(os.path.dirname(t)) != os.path.normpath(system_path)
+                             for t in tracks):
+            return None, _('ROM file not found')
+        names.update(dict.fromkeys(os.path.basename(t) for t in tracks))
+
+    moving = {os.path.realpath(os.path.join(system_path, n)) for n in names}
+    staying = [n for n in os.listdir(system_path)
+               if os.path.splitext(n)[1].lower() in SHEETS and n not in files]
+    for sheet in staying:
+        if any(os.path.realpath(t) in moving
+               for t in sheet_tracks(os.path.join(system_path, sheet))):
+            return None, _('A .cue or .gdi file names this track, so renaming it would break that disc. Rename the .cue or .gdi file instead.')
+    return list(names), None
+
+
 @reports_bp.route('/api/reports/organize-multidisc', methods=['POST'])
 @editor_required
 @handle_api_errors
@@ -640,7 +669,10 @@ def api_reports_organize_multidisc():
         )
 
     # Standard case: move loose files into folder
-    for filename in files:
+    moving, refusal = _moving_with(system_path, files)
+    if refusal:
+        return error(refusal, 400)
+    for filename in moving:
         if os.path.lexists(os.path.join(folder_path, filename)):
             return error(_('%(name)s already exists. Move or rename it first.')
                          % {'name': f"{name}/{filename}"}, 400)
@@ -648,7 +680,7 @@ def api_reports_organize_multidisc():
     os.makedirs(folder_path, exist_ok=True)
 
     moved_files = []
-    for filename in files:
+    for filename in moving:
         src = os.path.join(system_path, filename)
         dst = os.path.join(folder_path, filename)
         if os.path.exists(src):
@@ -663,7 +695,7 @@ def api_reports_organize_multidisc():
         pass  # Empty file
 
     _write_playlist(m3u_path, name, folder_path, moved_files)
-    logger.info(f"Organized multi-disc game: {name} ({len(moved_files)} discs)")
+    logger.info(f"Organized multi-disc game: {name} ({len(moved_files)} files)")
 
     return success(
         m3u_path=m3u_path,
