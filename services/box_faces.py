@@ -462,6 +462,12 @@ def remove_if_built(row):
     return True
 
 
+def file_names(value):
+    """Every file name a stored box record names."""
+    record = stored_record(value)
+    return [name for name in record['faces'].values() if name] if record else []
+
+
 def delete_faces_of(row):
     """Delete the face files `row`, a games row read earlier, names. Its game
     has just been deleted, or lives on with its box_faces cleared

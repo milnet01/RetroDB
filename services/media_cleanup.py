@@ -192,11 +192,12 @@ def _swept_dirs():
     # Folders no column above names, swept by the same rules.
     media_dirs += [
         # PASS-59-142 — Slipcase box faces, named <game_id>_<face>_<token>.
-        # The prefix rule below sweeps a deleted game's; an import deletes
-        # the files it replaces, so none is referenced only by the column.
+        # A merge can leave one named only by the kept game's record, whose
+        # id is not in its name, so the sweep reads the record too.
         (os.path.join(config.IMAGE_PATH, 'box_faces'),   'box_faces',   image_base),
         # PASS-59-183 — MobyGames box scans, <game_id>_<kind>_<n>_<token>.
-        # A replaced record's files are deleted when it is replaced.
+        # A replaced record's files are deleted when it is replaced. A merged
+        # game's record can name files under the removed game's id.
         (os.path.join(config.IMAGE_PATH, 'box_scans'),   'box_scans',   image_base),
         # PASS-59-399 — the strip's small copies, under their scan's name.
         (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
@@ -391,6 +392,18 @@ def _collect_referenced_files(rows):
     return referenced
 
 
+def _box_file_names(games):
+    """Every file the games' box_faces and box_scans records name."""
+    from services import box_faces, box_scans
+    names = set()
+    for row in games:
+        keys = row.keys()
+        for column, module in (('box_faces', box_faces), ('box_scans', box_scans)):
+            if column in keys:
+                names.update(module.file_names(row[column]))
+    return names
+
+
 def _original_of(filename):
     """`x.png` for the card copy `x-sm.png` or `x-md.png`, else None."""
     stem, ext = os.path.splitext(filename)
@@ -430,6 +443,9 @@ def find_orphaned_media(games, wishlist=(), scan_started_at=None):
     # Pass 48.2 matches orphans on basename; a set keeps that one lookup per
     # file instead of a walk over every reference (orphans x references).
     referenced_basenames = {os.path.basename(ref) for ref in referenced_files}
+    # A merge hands a row another game's box files, so their id prefix no
+    # longer protects them; a scan's thumbs/ copy has the scan's name.
+    referenced_basenames |= _box_file_names(games)
 
     def in_use(filename):
         """Does a row name this file, or does its id prefix name a live row?"""

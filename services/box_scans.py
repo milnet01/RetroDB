@@ -336,7 +336,7 @@ def cut_out_stored(value):
     current version. Returns how many files changed."""
     from PIL import Image
     changed = 0
-    for name in _files(value):
+    for name in file_names(value):
         path = _scan_path(name)
         if not (is_media_name(name) and path and os.path.isfile(path)):
             continue
@@ -355,14 +355,14 @@ def cut_out_stored(value):
     return changed
 
 
-def _files(value):
+def file_names(value):
     """Every file name a stored record names."""
     return [i['file'] for i in _items(value) if i.get('file')]
 
 
 def delete_scans(value, keep=()):
     """Delete the files a stored record names, except those in `keep`."""
-    _delete_files(name for name in _files(value) if name not in keep)
+    _delete_files(name for name in file_names(value) if name not in keep)
 
 
 def _delete_files(names):
@@ -424,7 +424,7 @@ def drop_replaced(old_value, new_value):
     """After a Full Re-scrape wrote a new record, delete the old one's files.
     The orphan sweep keeps a live game's files, so nothing else would."""
     if old_value and new_value and old_value != new_value:
-        delete_scans(old_value, keep=set(_files(new_value)))
+        delete_scans(old_value, keep=set(file_names(new_value)))
 
 
 # What the open box (PASS-59-325) shows inside: the disc or cartridge, the
