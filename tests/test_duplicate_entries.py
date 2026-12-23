@@ -382,3 +382,35 @@ def test_a_disc_whose_new_parent_is_also_removed_stays_listed(vdb):
     de.merge(keep, [disc, main])
     row = _row(vdb, keep)
     assert (row['is_bonus_disc'], row['parent_game_id']) == (0, None)
+
+
+def _answers(vdb, a, b):
+    return vdb.conn.execute(
+        "SELECT COUNT(*) FROM version_link_rejections WHERE game_a = ? AND game_b = ?",
+        (min(a, b), max(a, b))).fetchone()[0]
+
+
+def test_linking_games_drops_their_not_versions_answers(vdb):
+    """PASS-59-813: link, unlink, link leaves no answer behind."""
+    a, b = vdb.game('Fuse', rom='Fuse.iso'), vdb.game('Fuse 2', rom='Fuse 2.iso')
+    version_groups.reject([a, b])
+    version_groups.link([a, b])
+    assert _answers(vdb, a, b) == 0
+    version_groups.unlink(a)
+    version_groups.link([a, b])
+    assert _answers(vdb, a, b) == 0 and vdb.group_of(a) == vdb.group_of(b)
+
+
+def test_an_old_answer_inside_the_removed_games_group_is_not_copied(vdb):
+    """PASS-59-813"""
+    keep = vdb.game('Fuse', rom='Fuse.iso')
+    mate = vdb.game('Fuse (Japan)', rom='Fuse (Japan).iso')
+    gone = vdb.game('Fuse', rom_path='clz_import/ps3/Fuse')
+    third = vdb.game('Fuse (Europe)', rom='Fuse (Europe).iso')
+    group = version_groups.link([gone, mate, third])
+    vdb.conn.execute("INSERT INTO version_link_rejections VALUES (?, ?, '2026-01-01')",
+                     (min(gone, mate), max(gone, mate)))
+    vdb.conn.commit()
+    de.merge(keep, [gone])
+    assert vdb.group_of(keep) == group
+    assert _answers(vdb, keep, mate) == 0

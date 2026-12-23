@@ -317,7 +317,9 @@ unchanged: identical bytes are a duplicate whatever the grouping.
   game that is in no group and is not a bonus disc takes the removed game's
   group. It stays ungrouped when it is rejected as a version of a member of
   that group that the merge keeps. A kept game already in a group stays in it:
-  a removed game's answer against a member of that group is dropped.
+  a removed game's answer against a member of that group is dropped, and so is
+  one against a member of the removed game's own group. Linking deletes the
+  answers between members of the resulting group; unlinking adds none.
   *Test:* `command grep -rn "SET version_group_id = ?" --include=*.py services routes scraper`
   lists only `services/version_groups.py` and `services/duplicate_entries.py`.
   The migration's triggers only clear the column.
