@@ -35,7 +35,8 @@ from services.security import safe_path
 from PIL.Image import DecompressionBombError
 
 from scraper.image_dedup import compute_dhash
-from scraper.rom_tools import _safe_under_root, _timestamp, chd_verify_failure
+from scraper.rom_tools import (DEFAULT_UNWANTED_PATTERNS, _safe_under_root, _timestamp,
+                               chd_verify_failure)
 from services import screenshot_fit
 from services.rom_tools_validators import (
     validate_rom_tools_value,
@@ -195,14 +196,9 @@ def rom_tools_defaults():
     (PASS-59-285: it kept its own copy, with a Linux-only ROM path)."""
     return {
         'roms_path': _get_rom_path(),
-        'output_path': '',
         'temp_path': '',  # PASS-59-119 — empty: staging goes under data/
-        'archive_types': ['.zip', '.7z', '.rar'],
         'recursive_scan': True,
-        'verify_integrity': False,
-        'generate_m3u': False,
-        'remove_unwanted': False,
-        'unwanted_patterns': ['.txt', '.nfo', '.diz', '.url', '.html', '.htm', '.sfv', '.png', '.jpg', '.jpeg', '.gif', '.scr'],
+        'unwanted_patterns': list(DEFAULT_UNWANTED_PATTERNS),
         'excluded_paths': [],
         'chdman_path': 'chdman',
         'chd_verify_after_convert': True,

@@ -131,7 +131,8 @@ out.
 `data/rom_tools_config.json`, read by `load_rom_tools_config` over a fixed
 defaults dict and written with `atomic_write_json`. The validator table in
 `services/rom_tools_validators.py::_VALIDATORS` lists every key that may be
-saved. Two keys carry security weight:
+saved. The unwanted-file default is `scraper/rom_tools.py::DEFAULT_UNWANTED_PATTERNS`:
+file extensions only, so no name pattern can take a game's own file. Two keys carry security weight:
 
 - `chdman_path` becomes `argv[0]` of `subprocess.run`. It may be the bare name
   `chdman` or `chdman.exe`, or an absolute path made of one entry in

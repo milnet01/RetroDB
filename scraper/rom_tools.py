@@ -407,6 +407,61 @@ def _safe_under_root(path: Path, root_resolved: Path) -> bool:
         return False
 
 
+def _zip_member_name(info) -> str:
+    """A zip member's name. Without the zip's UTF-8 flag zipfile reads the
+    bytes as cp437; a name that is valid UTF-8 is read as UTF-8, so it matches
+    what `zip` and `unzip` write."""
+    if not info.flag_bits & 0x800:
+        try:
+            return info.filename.encode('cp437').decode('utf-8')
+        except UnicodeError:
+            pass
+    return info.filename
+
+
+def _parse_7z_listing(text: str, archive_path: Path) -> List[Dict[str, Any]]:
+    """The files in `7z l -slt` output."""
+    archive_name = archive_path.name
+    entries, current = [], None
+    for line in text.splitlines():
+        line = line.strip()
+        key, sep, value = line.partition(" = ")
+        if line.startswith("Path = "):
+            current = None
+            # The first block is the archive itself.
+            if value and value != str(archive_path) and not value.endswith(archive_name):
+                current = {"name": value, "size": 0}
+                entries.append(current)
+        elif current is None or not sep:
+            continue
+        elif key in ("Size", "Packed Size"):
+            if value.isdigit():
+                current["size" if key == "Size" else "compressed"] = int(value)
+        elif (key == "Folder" and value == "+") or (key == "Attributes" and value.startswith("D")):
+            current["folder"] = True
+    return [e for e in entries if not e.pop("folder", False)]
+
+
+def _parse_rar_listing(text: str) -> List[Dict[str, Any]]:
+    """The files in `unrar lt` output."""
+    entries, current = [], None
+    for line in text.splitlines():
+        key, sep, value = line.strip().partition(": ")
+        if not sep:
+            continue
+        if key == "Name":
+            current = {"name": value, "size": 0}
+            entries.append(current)
+        elif current is None:
+            continue
+        elif key in ("Size", "Packed size"):
+            if value.isdigit():
+                current["size" if key == "Size" else "compressed"] = int(value)
+        elif key == "Type" and value == "Directory":
+            current["folder"] = True
+    return [e for e in entries if not e.pop("folder", False)]
+
+
 # =============================================================================
 # CONFIGURATION
 # =============================================================================
@@ -453,13 +508,12 @@ def _drop_sheet_tracks(names: List[str], read_text) -> List[str]:
             if os.path.splitext(n)[1].lower() in SHEETS or key(n) not in named]
 
 
-# The scanner's own unwanted-file list, used when a scan passes no patterns.
-# The default a user gets on the ROM Tools pages is the different, shorter list
-# in routes/tools.py rom_tools_defaults().
+# The unwanted-file list a new user gets and a scan given no patterns uses.
+# An extension stands for every file that ends in it. No name patterns such as
+# "release.*": they could take a game's own file.
 DEFAULT_UNWANTED_PATTERNS = (
-    "*.txt", "*.nfo", "*.diz", "*.url", "*.html", "*.htm",
-    "*.sfv", "readme", "readme.*", "release", "release.*", "*.md5", "*.sha1",
-    "*.png", "*.jpg", "*.jpeg", "*.gif", "*.scr",
+    ".txt", ".nfo", ".diz", ".url", ".html", ".htm",
+    ".sfv", ".png", ".jpg", ".jpeg", ".gif", ".scr",
 )
 
 # The file types an emulator loads from an archive: more than one of them
@@ -487,15 +541,10 @@ class ROMToolsConfig:
     # routes/tools.py reads from the settings file, so changing a default
     # here does not change what runs.
     roms_path: str = ""
-    output_path: str = ""  # Saved setting; nothing reads it yet
     temp_path: str = ""  # Empty means RetroDB's own data folder (PASS-59-119)
     
     # Archive Scanner settings
-    archive_types: List[str] = field(default_factory=lambda: [".zip", ".7z", ".rar"])
     recursive_scan: bool = True
-    verify_integrity: bool = False
-    generate_m3u: bool = False
-    remove_unwanted: bool = False
     unwanted_patterns: List[str] = field(default_factory=lambda: list(DEFAULT_UNWANTED_PATTERNS))
     
     # CHD settings
@@ -809,7 +858,7 @@ class ArchiveScanner:
             patterns = self._as_globs(self._custom_unwanted_patterns)
             logger.debug(f"Using instance custom patterns: {patterns}")
         else:
-            patterns = self.UNWANTED_PATTERNS
+            patterns = self._as_globs(self.UNWANTED_PATTERNS)
             logger.debug(f"Using default patterns: {patterns}")
         
         for filepath in contents:
@@ -830,90 +879,40 @@ class ArchiveScanner:
         """Get detailed contents of an archive with file sizes"""
         path = Path(archive_path)
         ext = self._get_extension(path)
-        
+
         if ext not in self.ARCHIVE_TEST_COMMANDS:
             return {"success": False, "error": _("Unsupported archive type: %(type)s", type=ext)}
-        
-        files = []
-        archive_name = path.name  # Get the archive filename to filter it out
-        
+
+        files = self._list_members(path)
+        if files is None:
+            return {"success": False, "error": _("The archive could not be read")}
+        return {"success": True, "files": files}
+
+    def _list_members(self, archive_path: Path) -> Optional[List[Dict[str, Any]]]:
+        """The files in an archive (no folders), each {name, size} and
+        `compressed` when the tool gives it, or None when it could not be
+        listed (PASS-59-405: an unreadable archive is not an empty one)."""
+        ext = self._get_extension(archive_path)
         try:
             if ext == ".zip":
-                # Use zipfile for accurate info
                 import zipfile
-                with zipfile.ZipFile(path, 'r') as zf:
-                    for info in zf.infolist():
-                        if not info.is_dir():
-                            files.append({
-                                "name": info.filename,
-                                "size": info.file_size,
-                                "compressed": info.compress_size
-                            })
-            elif ext == ".7z":
-                # Use -slt for structured output that's reliable to parse
-                cmd = ["7z", "l", "-slt", str(path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    current_file = {}
-                    for line in result.stdout.splitlines():
-                        line = line.strip()
-                        if line.startswith("Path = "):
-                            # Start of new file entry
-                            if current_file.get("name"):
-                                files.append(current_file)
-                            filename = line[7:]
-                            # Skip if this is the archive itself (first entry in -slt output)
-                            if filename == archive_name or filename == str(path) or filename.endswith(archive_name):
-                                current_file = {}  # Reset, don't track this entry
-                            else:
-                                current_file = {"name": filename, "size": 0}
-                        elif line.startswith("Size = ") and current_file.get("name"):
-                            try:
-                                current_file["size"] = int(line[7:])
-                            except ValueError:
-                                current_file["size"] = 0
-                        elif line.startswith("Packed Size = ") and current_file.get("name"):
-                            try:
-                                current_file["compressed"] = int(line[14:])
-                            except ValueError:
-                                pass
-                        elif line.startswith("Folder = +"):
-                            # This is a folder, skip it
-                            current_file = {}
-                    # Don't forget the last file
-                    if current_file.get("name"):
-                        files.append(current_file)
-            elif ext == ".rar":
-                # 'unrar lt' prints one 'Name:' / 'Size:' block per member.
-                cmd = ["unrar", "lt", str(path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    current_file = {}
-                    for line in result.stdout.splitlines():
-                        line = line.strip()
-                        if line.startswith("Name: "):
-                            if current_file.get("name"):
-                                files.append(current_file)
-                            current_file = {"name": line[6:], "size": 0}
-                        elif line.startswith("Size: ") and current_file:
-                            try:
-                                current_file["size"] = int(line[6:])
-                            except ValueError:
-                                current_file["size"] = 0
-                        elif line.startswith("Packed size: ") and current_file:
-                            try:
-                                current_file["compressed"] = int(line[13:])
-                            except ValueError:
-                                pass
-                    if current_file.get("name"):
-                        files.append(current_file)
-            
-            return {"success": True, "files": files}
-            
+                with zipfile.ZipFile(archive_path) as zf:
+                    return [{"name": _zip_member_name(info), "size": info.file_size,
+                             "compressed": info.compress_size}
+                            for info in zf.infolist() if not info.is_dir()]
+            # "lt" and "-slt" print one "Key: value" or "Key = value" block per member.
+            cmd = (["7z", "l", "-slt", str(archive_path)] if ext == ".7z"
+                   else ["unrar", "lt", str(archive_path)])
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            if result.returncode != 0:
+                return None
+            if ext == ".7z":
+                return _parse_7z_listing(result.stdout, archive_path)
+            return _parse_rar_listing(result.stdout)
         except Exception as e:
-            logger.error(f"Error getting archive contents: {e}")
-            return {"success": False, "error": str(e)}
-    
+            logger.error(f"Error listing archive contents: {e}")
+            return None
+
     def remove_files_from_archive(self, archive_path: str, files_to_remove: List[str]) -> Dict[str, Any]:
         """Remove specific files from an archive"""
         path = Path(archive_path)
@@ -1353,48 +1352,11 @@ class ArchiveScanner:
             return False
     
     def _list_archive_contents(self, archive_path: Path) -> Optional[List[str]]:
-        """The member names of an archive, or None when it could not be
-        listed (PASS-59-405: an unreadable archive is not an empty one)."""
-        ext = self._get_extension(archive_path)
-        if ext not in self.ARCHIVE_TEST_COMMANDS:
+        """The member names of an archive, or None when it could not be listed."""
+        if self._get_extension(archive_path) not in self.ARCHIVE_TEST_COMMANDS:
             return []
-        
-        archive_name = archive_path.name  # Get the archive filename to filter it out
-        
-        try:
-            if ext == ".7z":
-                # Use -slt for structured output that's easier to parse
-                cmd = ["7z", "l", "-slt", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    files = []
-                    for line in result.stdout.splitlines():
-                        # Look for "Path = filename" lines
-                        if line.startswith("Path = "):
-                            filename = line[7:].strip()  # Remove "Path = " prefix
-                            # Skip empty paths and the archive itself (first entry in -slt output)
-                            if filename and filename != archive_name and not filename.endswith(archive_name):
-                                files.append(filename)
-                    return files
-            elif ext == ".zip":
-                # unzip -Z1 gives just filenames, one per line
-                cmd = ["unzip", "-Z1", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
-                # unzip cannot list a zip with no members, but it is readable.
-                import zipfile
-                with zipfile.ZipFile(archive_path) as zf:
-                    return [n for n in zf.namelist() if not n.endswith("/")]
-            elif ext == ".rar":
-                # unrar lb gives bare listing (just filenames)
-                cmd = ["unrar", "lb", str(archive_path)]
-                result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-                if result.returncode == 0:
-                    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
-        except Exception as e:
-            logger.debug(f"Error listing archive contents: {e}")
-        return None
+        members = self._list_members(archive_path)
+        return None if members is None else [m["name"] for m in members]
 
     def _read_member_text(self, archive_path: Path, member: str) -> Optional[str]:
         """The text of one small member (a .cue or .gdi), or None when it
@@ -1404,9 +1366,10 @@ class ArchiveScanner:
             if ext == ".zip":
                 import zipfile
                 with zipfile.ZipFile(archive_path) as zf:
-                    if zf.getinfo(member).file_size > _SHEET_MAX_BYTES:
+                    info = next(i for i in zf.infolist() if _zip_member_name(i) == member)
+                    if info.file_size > _SHEET_MAX_BYTES:
                         return None
-                    data = zf.read(member)
+                    data = zf.read(info)
             elif ext in (".7z", ".rar"):
                 # "--" ends the switches, so a name starting "-" is a name.
                 cmd = (["7z", "e", "-so", "--", str(archive_path), member] if ext == ".7z"
