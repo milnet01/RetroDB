@@ -112,8 +112,10 @@ def test_form_save_keeps_an_unreadable_stored_date_sent_back(admin_test_client, 
 
 _MASK = r"""
 const handlers = {};
-const input = {value: '', addEventListener: (name, fn) => { handlers[name] = fn; }};
+const input = {value: '', addEventListener: (name, fn) => { handlers[name] = fn; },
+    getAttribute: () => null, setCustomValidity: () => {}};
 global.window = {};
+global.t = text => text;
 global.document = {getElementById: () => input};
 eval(MASK);
 window.initDateMask('x');
@@ -138,3 +140,54 @@ def test_the_date_box_neither_mangles_nor_empties_what_was_typed():
     assert out.returncode == 0, out.stderr
     assert json.loads(out.stdout) == [
         '1996-04-27', '1996', '2024-01-05', '2024-01-05', '5 Jan 2024', '2024-02-30']
+
+
+_CHECK = r"""
+const attrs = {pattern: '\\d{4}([\\-\\/]\\d{1,2}([\\-\\/]\\d{1,2})?)?'};
+const handlers = {};
+let message = '';
+const input = {value: STORED, defaultValue: STORED,
+    addEventListener: (name, fn) => { handlers[name] = fn; },
+    setCustomValidity: text => { message = text; },
+    getAttribute: name => name in attrs ? attrs[name] : null,
+    setAttribute: (name, v) => { attrs[name] = v; },
+    removeAttribute: name => { delete attrs[name]; }};
+global.window = {};
+global.t = text => text;
+global.document = {getElementById: () => input};
+eval(MASK);
+window.initDateMask('x');
+const state = () => [message !== '', 'pattern' in attrs];
+const out = [state()];
+for (const text of TYPED) { input.value = text; handlers.input.call(input); out.push(state()); }
+console.log(JSON.stringify(out));
+"""
+
+
+def _check(stored, typed):
+    """(has a message, has the pattern) at load and after each value typed."""
+    source = read_source('static/js/game-modals.js')
+    start = source.index('window.initDateMask = ')
+    mask = source[start:source.index('\n};\n', start) + 4]
+    script = (f'const MASK = {json.dumps(mask)};\nconst STORED = {json.dumps(stored)};\n'
+              f'const TYPED = {json.dumps(typed)};\n' + _CHECK)
+    out = subprocess.run([shutil.which('node'), '-e', script], capture_output=True,
+                         text=True, cwd=REPO_ROOT, timeout=30)
+    assert out.returncode == 0, out.stderr
+    return [tuple(state) for state in json.loads(out.stdout)]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not available')
+def test_the_date_box_stops_an_impossible_date():
+    typed = ['2024-02-30', '2024-02-29', '2023-02-29', '1900-02-29', '2000-02-29',
+             '2024-13', '2024-04-31', '2024-0-1', '1996', '2024/1/5', '']
+    assert [bad for bad, _pattern in _check('1996-04-27', typed)[1:]] == [
+        True, False, True, True, False, True, True, True, False, False, False]
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='node not available')
+@pytest.mark.parametrize('stored', ['TBA', '2024-02-30'])
+def test_the_stored_date_sent_back_is_never_blocked(stored):
+    at_load, changed, back = _check(stored, ['2024-02-31', stored])
+    assert at_load == back == (False, False)
+    assert changed == (True, True)

@@ -209,10 +209,19 @@
     }
 
     body:has(.mobile-bottom-bar) .launch-indicator {
-        bottom: calc(var(--mobile-bar-height) + var(--spacing-sm));
+        bottom: max(calc(var(--mobile-bar-height) + var(--spacing-sm)), var(--toast-room, 0px));
     }
 
     body:has(.mobile-bottom-bar) .launch-indicator-popover {
-        bottom: calc(var(--mobile-bar-height) + var(--spacing-sm) + 2.5rem);
+        bottom: calc(max(calc(var(--mobile-bar-height) + var(--spacing-sm)), var(--toast-room, 0px)) + 2.5rem);
+    }
+
+    body:has(.mobile-bottom-bar) .bulk-action-bar {
+        bottom: max(calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px) + var(--spacing-sm)),
+                    var(--toast-room, 0px));
+    }
+
+    body:has(.mobile-bottom-bar) .museum-compare-tray {
+        bottom: max(calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px)), var(--toast-room, 0px));
     }
 }
