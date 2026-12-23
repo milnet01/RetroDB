@@ -172,3 +172,20 @@ def test_a_single_value_with_a_space_after_the_comma_deletes_only_itself(media, 
     monkeypatch.setattr('services.database.query', lambda *a, **k: [])
     assert media_cleanup.delete_unshared_media(_game(boxart='a, b.png'), box_faces=False) == 1
     assert others.exists() and not own.exists()
+
+
+# PASS-59-819 — a file a referenced link points at is in use
+@pytest.mark.parametrize('folder', ['boxart', 'fanart'])
+def test_sweep_keeps_the_target_of_a_referenced_link(media, folder):
+    images = media / 'images'
+    target = _put(images / folder / 'original.png')
+    (images / 'boxart' / 'linked.png').symlink_to(target)
+    orphans, _ = media_cleanup.find_orphaned_media([_game(id=9, boxart='linked.png')])
+    assert orphans == []
+
+
+def test_sweep_takes_the_target_of_a_link_nothing_names(media):
+    boxart = media / 'images' / 'boxart'
+    (boxart / 'linked.png').symlink_to(_put(boxart / 'original.png'))
+    orphans, _ = media_cleanup.find_orphaned_media([])
+    assert [o['filename'] for o in orphans] == ['original.png']

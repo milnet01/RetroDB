@@ -367,6 +367,36 @@ def find_orphaned_media(games, wishlist=(), scan_started_at=None):
         (os.path.join(config.IMAGE_PATH, 'box_scans', 'thumbs'), 'box_scans', image_base),
     ]
 
+    def in_use(filename):
+        """Does a row name this file, or does its id prefix name a live row?"""
+        try:
+            file_prefix = filename.split('_')[0]
+            if file_prefix.isdigit() and int(file_prefix) in game_ids:
+                return True
+            if file_prefix[:1] == 'w' and file_prefix[1:].isdigit() \
+                    and int(file_prefix[1:]) in wishlist_ids:
+                return True
+        except (ValueError, IndexError):
+            pass
+        # Pass 48.2 — match on basename, not a substring. A DB value may
+        # store a path (e.g. ``images/boxart/42.png``); comparing basenames
+        # keeps that protected without the old ``filename in ref`` test also
+        # sparing unrelated refs that merely contain the name as a substring
+        # (e.g. ``42.png`` inside ``442.png`` or ``42.png.bak``).
+        # PASS-59-789 — the card copies of a kept original stay too.
+        return (filename in referenced_basenames
+                or _original_of(filename) in referenced_basenames)
+
+    # PASS-59-819 — a file that a link in use points at is in use, whichever
+    # media folder holds it. Removing it would break the link.
+    link_targets = set()
+    for dir_path, _media_type, _rel_base in media_dirs:
+        if not os.path.isdir(dir_path):
+            continue
+        with os.scandir(dir_path) as entries:
+            link_targets.update(os.path.realpath(entry.path) for entry in entries
+                                if entry.is_symlink() and in_use(entry.name))
+
     orphaned = []
     total_size = 0
     if scan_started_at is None:
@@ -389,19 +419,8 @@ def find_orphaned_media(games, wishlist=(), scan_started_at=None):
             if not os.path.isfile(filepath):
                 continue
 
-            is_orphaned = True
-
-            try:
-                file_prefix = filename.split('_')[0]
-                if file_prefix.isdigit():
-                    game_id = int(file_prefix)
-                    if game_id in game_ids:
-                        is_orphaned = False
-                elif file_prefix[:1] == 'w' and file_prefix[1:].isdigit():
-                    if int(file_prefix[1:]) in wishlist_ids:
-                        is_orphaned = False
-            except (ValueError, IndexError):
-                pass
+            is_orphaned = (not in_use(filename)
+                           and os.path.realpath(filepath) not in link_targets)
 
             if is_orphaned:
                 rel_path = os.path.relpath(filepath, rel_base)
@@ -611,7 +630,8 @@ def find_missing_media_refs(games):
 
       * ``guarded`` — ``[{field, count}]`` for references skipped by the
         Pass 54.1 mass-missing guard: their on-disk directory is missing,
-        empty or unreadable, so treating the files as stale is unsafe (an
+        empty or unreadable, or the disk will not say whether the file is
+        there, so treating the files as stale is unsafe (an
         unmounted drive / bulk deletion). The caller surfaces these as a warning instead of
         clearing them.
     """

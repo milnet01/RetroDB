@@ -231,9 +231,9 @@ async function previewMissingMediaRefs() {
                 const items = guarded.map(g =>
                     `<li><strong>${_escMediaField(g.field)}</strong>: ${escapeHtml(t('{count} reference(s)', {count: g.count}))}</li>`
                 ).join('');
-                guardHtml = resultBoxHtml('warning', `⚠️ ${ t('Some media folders look missing or empty (possibly an unmounted drive or a bulk deletion). Their references were <strong>kept, not cleared</strong>, to protect against wiping your whole library by accident:') }
+                guardHtml = resultBoxHtml('warning', `⚠️ ${ t('Some media folders or files could not be checked: they look missing or empty, or cannot be read (possibly an unmounted drive, a bulk deletion or a permission problem). Their references were <strong>kept, not cleared</strong>, to protect against wiping your whole library by accident:') }
                     <ul style="margin: 0.5rem 0 0 1rem; padding: 0;">${items}</ul>
-                    ${escapeHtml(t('Re-mount the media folder (or re-scrape) and scan again.'))}`, 'margin: 0 0 var(--spacing-md) 0;');
+                    ${escapeHtml(t('Re-mount the media folder or fix its permissions (or re-scrape) and scan again.'))}`, 'margin: 0 0 var(--spacing-md) 0;');
             }
 
             if (missingMediaRefsCount === 0) {
@@ -279,7 +279,7 @@ async function clearMissingMediaRefs() {
                 if (data.success) {
                     const guarded = data.guarded || [];
                     const guardNote = guarded.length > 0
-                        ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t('{count} reference(s) in missing/empty folders were preserved.', {count: guarded.reduce((n, g) => n + g.count, 0)}))}</span>`
+                        ? ` <span style="color: var(--neon-orange);">⚠️ ${escapeHtml(t('{count} reference(s) in missing, empty or unreadable folders were preserved.', {count: guarded.reduce((n, g) => n + g.count, 0)}))}</span>`
                         : '';
                     showResultBox(resultDiv, 'success', `✅ ${t('Cleared {refs} stale reference(s) across {games} game(s).', {refs: '<strong>' + data.cleared + '</strong>', games: '<strong>' + data.game_count + '</strong>'})}${guardNote}`);
                     missingMediaRefsCount = 0;
