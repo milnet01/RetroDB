@@ -90,7 +90,9 @@ All 2026-09-26, by the user unless marked otherwise.
    (PASS-59-352), the player instead uses `<profile>/system`: links to the
    user's system directory's contents plus each file the core's `.info`
    names, found by name under the BIOS folder (`services/player_bios.py`).
-   Neither of the user's folders is written.
+   Where the player keeps a real folder of its own there, each launch also
+   links files added to the user's matching folder since. A real file is never
+   replaced. Neither of the user's folders is written.
 8. **RetroAchievements login belongs to the player.**
 9. **Nothing flows back** beyond the exit code, the stderr tail, and the
    settings files §4.5 reads after a session.

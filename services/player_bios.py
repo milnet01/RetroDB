@@ -94,6 +94,26 @@ def _own_folder(path: Path):
         path.mkdir(exist_ok=True)
 
 
+def _mirror(ours: Path, theirs: Path):
+    """Add to our folder a link for each entry of theirs it lacks, down into
+    the folders we made our own, and drop dead links. A real file is never
+    touched, and a linked folder is never written into."""
+    for entry in ours.iterdir():
+        if entry.is_symlink() and not entry.exists():
+            entry.unlink()
+    if not theirs.is_dir():
+        return
+    for child in theirs.iterdir():
+        target = ours / child.name
+        if not target.exists() and not target.is_symlink():
+            _place(target, child)
+        elif child.is_dir() and target.is_dir() and not target.is_symlink():
+            try:
+                _mirror(target, child)
+            except OSError as e:
+                logger.warning("BIOS: could not refresh folder %s: %s", target, e)
+
+
 def prepare(system_dir: Path, user_system: str, wanted: list, folder: Path) -> str:
     """Fill the player's own system folder for one launch and return it.
 
@@ -101,15 +121,7 @@ def prepare(system_dir: Path, user_system: str, wanted: list, folder: Path) -> s
     dead links removed; a file a core wrote there itself is kept. Each wanted
     firmware not already reachable is linked from the BIOS folder."""
     system_dir.mkdir(parents=True, exist_ok=True)
-    for entry in system_dir.iterdir():
-        if entry.is_symlink() and not entry.exists():
-            entry.unlink()
-    user = Path(user_system)
-    if user.is_dir():
-        for child in user.iterdir():
-            target = system_dir / child.name
-            if not target.exists() and not target.is_symlink():
-                _place(target, child)
+    _mirror(system_dir, Path(user_system))
     found = index(folder)
     for wanted_path in wanted:
         target = system_dir / wanted_path
