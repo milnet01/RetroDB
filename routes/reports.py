@@ -706,6 +706,13 @@ def api_reports_organize_multidisc():
         return error(_('%(name)s already exists. Move or rename it first.')
                      % {'name': os.path.basename(m3u_path)}, 400)
 
+    # PASS-59-845 — the page's scan may be old. A playlist short of a disc
+    # would report success and then block the next try.
+    home = folder_path if in_folder else system_path
+    missing = [f for f in files if not os.path.isfile(os.path.join(home, f))]
+    if missing:
+        return error(_('File not found: %(path)s', path=', '.join(missing)), 400)
+
     if in_folder:
         # Files are already in folder, just create M3U
         if not os.path.isdir(folder_path):

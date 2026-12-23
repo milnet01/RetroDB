@@ -100,3 +100,21 @@ def test_a_full_disk_leaves_no_part_playlist_and_a_retry_works(tmp_path, monkeyp
         assert _create(path)['success'] is False
     assert sorted(p.name for p in tmp_path.iterdir()) == ['Game.zip']
     assert _create(path)['success']
+
+
+# --- no playlist when a disc has vanished -----------------------------------
+
+@pytest.mark.parametrize('in_folder', [True, False])
+def test_organizing_refuses_when_a_disc_has_vanished(rom_client, in_folder):  # noqa: F811
+    post, roms = rom_client
+    system = roms / 'c64'
+    folder = system / 'Game'
+    home = folder if in_folder else system
+    home.mkdir(parents=True)
+    (home / 'Game (Disk 1).d64').write_bytes(b'x')
+    resp = post('/api/reports/organize-multidisc',
+                {'system': 'c64', 'name': 'Game', 'in_folder': in_folder,
+                 'files': ['Game (Disk 1).d64', 'Game (Disk 2).d64']}).get_json()
+    assert resp['success'] is False and 'Game (Disk 2).d64' in resp['error']
+    assert not (system / 'Game.m3u').exists()
+    assert (home / 'Game (Disk 1).d64').exists()
