@@ -36,7 +36,7 @@ from PIL.Image import DecompressionBombError
 
 from scraper.image_dedup import compute_dhash
 from scraper.rom_tools import (DEFAULT_UNWANTED_PATTERNS, _safe_under_root, _timestamp,
-                               chd_verify_failure)
+                               chd_system_of, chd_verify_failure)
 from services import screenshot_fit
 from services.rom_tools_validators import (
     validate_rom_tools_value,
@@ -854,8 +854,7 @@ def api_chd_converter_scan():
     settings = load_rom_tools_config()
     skip_existing = _run_option(data, 'skip_existing', settings, 'chd_skip_existing', True)
 
-    from scraper.rom_tools import (
-        CHD_SCAN_SUFFIXES, chd_skip_reason, chd_system_of, find_files_by_suffix)
+    from scraper.rom_tools import CHD_SCAN_SUFFIXES, chd_skip_reason, find_files_by_suffix
     # PASS-59-380/405 — one walk, and no glob pattern built from the path.
     # Always walks subfolders; the saved "recursive" setting is not read here.
     files = [str(p) for p in find_files_by_suffix(path, list(CHD_SCAN_SUFFIXES))]
@@ -1178,6 +1177,23 @@ def _duplicate_scan_files(path, recursive, extensions, rom_root, task):
     return files
 
 
+# A file name that says which disc or program file it is, not which game.
+_GENERIC_ROM_NAME = re.compile(
+    r'(?:disc|disk|cd|track|eboot|game|boot|default|image|rom|main)[ _-]*\d*')
+
+
+def _name_mode_key(path, rom_root, ignore_region):
+    """What name mode groups on: the system, the file's name and its type
+    (PASS-59-237: Game.cue and Game.bin are one disc, not two copies). A
+    generic name such as disc.gdi or EBOOT.BIN takes its folder's name too."""
+    stem, ext = os.path.splitext(os.path.basename(path))
+    name = _duplicate_name_key(stem, ignore_region)
+    if _GENERIC_ROM_NAME.fullmatch(name):
+        folder = os.path.basename(os.path.dirname(path))
+        name = f"{_duplicate_name_key(folder, ignore_region)}/{name}"
+    return f"{chd_system_of(path, str(rom_root))}/{name}{ext.lower()}"
+
+
 def _duplicate_name_key(name, ignore_region):
     """A name as the duplicate scan compares it. Revision and version tags are
     always dropped, region tags only when `ignore_region`: in name mode two
@@ -1234,9 +1250,9 @@ def _run_duplicate_scan(task, path, method, recursive, ignore_region, include_ar
 
     task['logs'].append(f"[{_timestamp()}] Scanning for files...")
     task['current_action'] = 'Scanning directory for files...'
+    rom_root = Path(_get_rom_path()).resolve()
     files = _duplicate_scan_files(
-        path, recursive, tuple(ext.lower() for ext in extensions),
-        Path(_get_rom_path()).resolve(), task)
+        path, recursive, tuple(ext.lower() for ext in extensions), rom_root, task)
 
     task['total'] = len(files)
     task['logs'].append(f"[{_timestamp()}] Found {len(files)} ROM files")
@@ -1261,7 +1277,7 @@ def _run_duplicate_scan(task, path, method, recursive, ignore_region, include_ar
         except OSError as e:
             task['logs'].append(f"[{_timestamp()}] Error: {os.path.basename(f)}: {e}")
             continue
-        stem, ext = os.path.splitext(os.path.basename(f))
+        stem = os.path.splitext(os.path.basename(f))[0]
         info = {
             'path': f,
             'name': os.path.basename(f),
@@ -1269,15 +1285,15 @@ def _run_duplicate_scan(task, path, method, recursive, ignore_region, include_ar
             'size': stat_info.st_size + (content_size if tracks is not None else 0),
             'modified': datetime.fromtimestamp(stat_info.st_mtime).isoformat()
         }
-        items.append((info, tracks, content_size, _duplicate_name_key(stem, ignore_region), ext.lower()))
+        items.append((info, tracks, content_size, _duplicate_name_key(stem, ignore_region)))
 
     if method == 'hash':
-        candidates = Counter(size for _i, _t, size, _n, _e in items)
+        candidates = Counter(size for _i, _t, size, _n in items)
     elif method == 'both':
-        candidates = Counter((name, size) for _i, _t, size, name, _e in items)
+        candidates = Counter((name, size) for _i, _t, size, name in items)
 
     groups = {}
-    for i, (info, tracks, content_size, name_key, ext) in enumerate(items):
+    for i, (info, tracks, content_size, name_key) in enumerate(items):
         _wait_if_paused(task)
         if task['status'] == 'cancelled':
             break
@@ -1290,9 +1306,7 @@ def _run_duplicate_scan(task, path, method, recursive, ignore_region, include_ar
         try:
             if method == 'name':
                 task['current_action'] = f"Comparing: {info['name']}"
-                # PASS-59-237 — the type too: Game.cue and Game.bin are
-                # one disc, not two copies.
-                key = f"{name_key}{ext}"
+                key = _name_mode_key(info['path'], rom_root, ignore_region)
             else:
                 pre = content_size if method == 'hash' else (name_key, content_size)
                 if candidates[pre] < 2:
@@ -1442,13 +1456,25 @@ def api_duplicate_finder_delete():
         # PASS-59-405 — a sheet is its whole disc: its tracks go too.
         tracks = _tracks_deleted_with(fp)
         doomed = {os.path.realpath(p) for p in (fp, *tracks)}
-        kept = next((f for group in groups if fp in group for f in sorted(group - requested)
-                     if _is_other_copy(f, doomed)), None)
-        if kept is None:
+        copies = [f for group in groups if fp in group for f in sorted(group - requested)
+                  if _is_other_copy(f, doomed)]
+        if not copies:
             results['failed'] += 1
             results['errors'].append(
                 _('Not deleted, because the copy you are keeping is gone: %(path)s', path=fp))
             continue
+        # PASS-59-840 — a game never moves to a file of another system.
+        if query("SELECT 1 FROM games WHERE rom_path IN (?, ?)",
+                 (fp, os.path.realpath(fp)), one=True):
+            system = chd_system_of(fp, _get_rom_path())
+            copies = [f for f in copies if chd_system_of(f, _get_rom_path()) == system]
+        if not copies:
+            results['failed'] += 1
+            results['errors'].append(_(
+                'Not deleted, because the copy you are keeping is on another system: %(path)s',
+                path=fp))
+            continue
+        kept = copies[0]
         # PASS-59-370 — a file its folder will not let go keeps its game.
         if not os.access(os.path.dirname(fp) or '.', os.W_OK | os.X_OK):
             results['failed'] += 1
