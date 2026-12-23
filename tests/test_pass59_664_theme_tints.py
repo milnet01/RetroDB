@@ -12,18 +12,18 @@ import audit_contrast  # noqa: E402
 
 ACCENT_TOKENS = ('--neon-cyan', '--primary-cyan-glow', '--shadow-glow-cyan',
                  '--secondary-magenta-glow', '--shadow-glow-magenta')
-# The default values of --neon-green, -orange, -red and -purple, --primary-cyan
-# and --secondary-magenta, typed out.
+# The default values of --neon-green, -orange, -red and -purple, --primary-cyan,
+# --secondary-magenta and --accent-purple, typed out.
 NEON_COPY = re.compile(
     r'rgba?\(\s*(34\s*,\s*197\s*,\s*94|245\s*,\s*158\s*,\s*11|239\s*,\s*68\s*,\s*68'
-    r'|168\s*,\s*85\s*,\s*247|76\s*,\s*201\s*,\s*240|247\s*,\s*37\s*,\s*133)'
-    r'|(#|%23)(22c55e|f59e0b|ef4444|a855f7|4cc9f0|f72585)([0-9a-f]{2})?\b', re.I)
+    r'|168\s*,\s*85\s*,\s*247|76\s*,\s*201\s*,\s*240|247\s*,\s*37\s*,\s*133|114\s*,\s*9\s*,\s*183)'
+    r'|(#|%23)(22c55e|f59e0b|ef4444|a855f7|4cc9f0|f72585|7209b7)([0-9a-f]{2})?\b', re.I)
 # Lines that may type one of those colours: the file they are in, and a piece
 # of the line. Each is a colour that does not stand for the theme's accent.
 DELIBERATE = {
     # the names' own definitions, and the age rating boards' colours
     'static/css/core/variables.css': (
-        '--primary-cyan:', '--secondary-magenta:', '--neon-', '--toast-', '--rating-age-'),
+        '--primary-cyan:', '--secondary-magenta:', '--accent-purple:', '--neon-', '--toast-', '--rating-age-'),
     'static/css/components/badges.css': ('.platform-vita',),  # PlayStation's own
     'templates/tags.html': ('tag-color-swatch',),  # the colours a tag can be given
     'templates/_settings_tabs/account.html': ('theme-swatch',),  # each theme's preview

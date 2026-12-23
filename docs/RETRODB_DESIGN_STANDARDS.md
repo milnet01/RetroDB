@@ -77,8 +77,9 @@
 #### Status Colors
 
 Two separate token families with overlapping intent — `--status-*` is the
-canonical UI-state surface (use these for success/warning/error toasts,
-form-validation badges, and the launch-indicator chip). `--neon-*` are the
+canonical UI-state surface (use these for form-validation badges and the
+launch-indicator chip). Toasts use `--toast-success`, `--toast-error`,
+`--toast-warning` and `--toast-info`, which are the same in every theme. `--neon-*` are the
 high-saturation palette tokens (use these for accent borders, tag pills, and
 decorative highlights — they aren't interchangeable with the status set).
 

@@ -21,12 +21,7 @@
     --accent-purple-text: color-mix(in srgb, var(--accent-purple) 90%, white);
 }
 
-/* Red text on the other accent's tint, and an icon on a two-colour tint: both
-   need more lift than a colour on its own tint. */
-[data-theme] .status-invalid {
-    color: color-mix(in srgb, var(--neon-red) 70%, white);
-}
-
+/* An icon on a two-colour tint needs more lift than a colour on its own. */
 [data-theme] .stat-icon {
     color: color-mix(in srgb, var(--primary-cyan) 80%, white);
 }

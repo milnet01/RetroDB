@@ -463,7 +463,7 @@ the one most easily missed.
    [data-theme="newtheme"] {
        --primary-cyan: ...;
        /* ...full surface from §3 — all primary, secondary, accent, bg, card,
-          text, border, status, shadow-glow, neon, trophy, toast variables */
+          text, border, status, neon, trophy, toast background variables */
    }
    [data-theme="newtheme"] body::before { background: <atmospheric gradients>; }
    [data-theme="newtheme"] body::after  { background: repeating-linear-gradient(...); }
