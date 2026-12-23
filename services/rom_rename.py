@@ -11,7 +11,7 @@ import os
 from flask_babel import gettext as _
 
 from services.database import get_db_with_context
-from services.disc_files import rename_disc
+from services.disc_files import playlist_entry, rename_disc
 
 logger = logging.getLogger(__name__)
 
@@ -64,18 +64,16 @@ def _record(game_id, new_path, done):
 
 def _rewrite_playlist(m3u_path, old_base, new_base):
     """Point the playlist's lines at its renamed folder; returns the old
-    text. A line names the folder when it starts with it, by / or by the
-    backslash a Windows-made playlist uses. The new text goes to a
+    text. A line names the folder when the path it names starts with it;
+    only that name changes, so the line keeps its own form. The new text goes to a
     temporary file that then replaces the playlist, so a failed write
     leaves the old playlist whole. Bytes that are not UTF-8 are kept."""
     with open(m3u_path, encoding='utf-8', errors='surrogateescape', newline='') as f:
         text = f.read()
     lines = []
     for line in text.splitlines(keepends=True):
-        for sep in ('/', '\\'):
-            if line.startswith(old_base + sep):
-                line = new_base + line[len(old_base):]
-                break
+        if playlist_entry(line).startswith(old_base + os.sep):
+            line = line.replace(old_base, new_base, 1)
         lines.append(line)
     tmp = m3u_path + '.renaming'
     try:

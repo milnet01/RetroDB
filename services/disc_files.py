@@ -112,13 +112,24 @@ def sheets_naming(path):
             if target in {os.path.realpath(t) for t in sheet_tracks(sheet)}]
 
 
+def playlist_entry(line):
+    """The path one .m3u line names, relative to the playlist; '' for a blank
+    or comment line. Every reader of a playlist line asks here: a first line
+    may carry a byte-order mark, and a playlist made on Windows uses
+    backslashes (PASS-59-845)."""
+    entry = line.lstrip(chr(0xfeff)).strip()
+    if not entry or entry.startswith('#'):
+        return ''
+    return os.path.normpath(entry.replace('\\', '/'))
+
+
 def _playlist_entries(m3u):
     """(line, entry path) for each disc line of a .m3u."""
     text = _read(m3u) or ''
     folder = os.path.dirname(m3u)
     for line in text.splitlines(keepends=True):
-        entry = line.strip()
-        if entry and not entry.startswith('#'):
+        entry = playlist_entry(line)
+        if entry:
             yield line, os.path.join(folder, entry)
 
 
@@ -165,8 +176,8 @@ def repoint_playlists(old, new):
         out = []
         previous = None  # the disc the last kept disc line names
         for line in text.splitlines(keepends=True):
-            entry = line.strip()
-            if entry and not entry.startswith('#'):
+            entry = playlist_entry(line)
+            if entry:
                 disc = os.path.realpath(os.path.join(folder, entry))
                 if disc == target:
                     ending = line[len(line.rstrip('\r\n')):]
