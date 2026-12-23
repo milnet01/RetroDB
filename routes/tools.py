@@ -25,10 +25,12 @@ import config
 import settings_manager
 from services.atomic_io import atomic_write_json
 from services.database import execute, query
-from services.disc_files import SHEETS, playlists_naming, sheet_tracks, sheets_naming, tracks_in
+from services.disc_files import (SHEETS, complete_tracks, playlists_naming, sheet_tracks,
+                                 sheets_naming, tracks_in)
 from services.game_utils import DISC_SYSTEM_FOLDERS
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, admin_required, editor_required
+from services.media_cleanup import screenshot_used_elsewhere
 from services.security import safe_path
 from PIL.Image import DecompressionBombError
 
@@ -1376,6 +1378,27 @@ def api_duplicate_finder_scan():
     return success(task_id=task['task_id'])
 
 
+def _tracks_deleted_with(sheet):
+    """The track files that go when this sheet is deleted: its own, less any
+    another sheet in the folder still names (PASS-59-405)."""
+    from scraper.rom_tools import _NOT_TRACKS
+    own = os.path.realpath(sheet)
+    return [t for t in sheet_tracks(sheet)
+            if os.path.splitext(t)[1].lower() not in _NOT_TRACKS
+            and all(os.path.realpath(other) == own for other in sheets_naming(t))]
+
+
+def _is_other_copy(kept, doomed):
+    """Whether `kept` is still a whole copy once the files `doomed` (real
+    paths) are gone. A sheet is one only with every track it names."""
+    if not os.path.isfile(kept) or os.path.realpath(kept) in doomed:
+        return False
+    if os.path.splitext(kept)[1].lower() not in SHEETS:
+        return True
+    tracks = complete_tracks(kept)
+    return bool(tracks) and not any(os.path.realpath(t) in doomed for t in tracks)
+
+
 @tools_bp.route('/api/rom-tools/duplicate-finder/delete', methods=['POST'])
 @admin_required
 @handle_api_errors
@@ -1415,8 +1438,11 @@ def api_duplicate_finder_delete():
             continue
         # PASS-59-822 — the copy kept must still be there, and be another file
         # than this one: the scan may be old, and this could be the last copy.
+        # PASS-59-405 — a sheet is its whole disc: its tracks go too.
+        tracks = _tracks_deleted_with(fp)
+        doomed = {os.path.realpath(p) for p in (fp, *tracks)}
         kept = next((f for group in groups if fp in group for f in sorted(group - requested)
-                     if os.path.isfile(f) and os.path.realpath(f) != os.path.realpath(fp)), None)
+                     if _is_other_copy(f, doomed)), None)
         if kept is None:
             results['failed'] += 1
             results['errors'].append(
@@ -1430,17 +1456,12 @@ def api_duplicate_finder_delete():
         try:
             if os.path.exists(fp):
                 size = os.path.getsize(fp)
-                # PASS-59-405 — a sheet is its whole disc: its tracks go too,
-                # except one another sheet in the folder still names.
-                from scraper.rom_tools import _NOT_TRACKS
-                tracks = [t for t in sheet_tracks(fp)
-                          if os.path.splitext(t)[1].lower() not in _NOT_TRACKS]
                 # The game that was this file is now the copy kept. The record
                 # moves first: a file whose game cannot follow stays.
                 _game_follows(fp, kept)
                 os.remove(fp)
                 for track in tracks:
-                    if os.path.isfile(track) and not sheets_naming(track):
+                    if os.path.isfile(track):
                         size += os.path.getsize(track)
                         os.remove(track)
                 results['deleted'] += 1
@@ -1787,15 +1808,20 @@ def api_screenshot_dedup_delete():
                     {'filename': fn, 'reason': _('Not listed on this game')})
                 continue
             # PASS-59-822 — the scan may be old: the shot kept must still be there.
-            if not any(os.path.isfile(os.path.join(screenshots_dir, other))
-                       for s in sets[game_id] if fn in s for other in s - requested[game_id]):
+            filepath = os.path.join(screenshots_dir, fn)
+            if not any(os.path.isfile(kept) and os.path.realpath(kept) != os.path.realpath(filepath)
+                       for s in sets[game_id] if fn in s
+                       for kept in (os.path.join(screenshots_dir, other)
+                                    for other in s - requested[game_id])):
                 results['failed'] += 1
                 results['failed_files'].append(
                     {'filename': fn, 'reason': _('The copy you are keeping is gone')})
                 continue
-            filepath = os.path.join(screenshots_dir, fn)
             try:
-                if os.path.exists(filepath):
+                # Another game's file stays; only this game's entry goes.
+                if screenshot_used_elsewhere(filepath, game_id):
+                    pass
+                elif os.path.exists(filepath):
                     size = os.path.getsize(filepath)
                     os.remove(filepath)
                     results['deleted'] += 1
@@ -1815,8 +1841,9 @@ def api_screenshot_dedup_delete():
             "UPDATE games SET screenshots = ? WHERE id = ?",
             [', '.join(new_list) if new_list else None, game_id]
         )
+        # Before the next game asks who still lists a file.
+        db.commit()
         results['db_updated'] += 1
 
-    db.commit()
     return success(results=results)
 

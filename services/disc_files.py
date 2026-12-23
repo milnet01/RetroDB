@@ -62,6 +62,17 @@ def sheet_tracks(sheet):
     return [t for t in tracks if _inside(t, folder)]
 
 
+def complete_tracks(sheet):
+    """A sheet's track files when it names at least one and every named one is
+    a file inside its folder; else []. Only then does it hold a whole disc."""
+    text = _read(sheet)
+    named = track_names(text or '', os.path.splitext(sheet)[1].lower())
+    tracks = sheet_tracks(sheet)
+    if len(tracks) != len(named) or not all(os.path.isfile(t) for t in tracks):
+        return []
+    return tracks
+
+
 def _inside(path, folder):
     """True when `path` resolves inside `folder`. CHD conversion deletes a
     sheet's tracks, so a ../ or absolute name must not reach past the disc
