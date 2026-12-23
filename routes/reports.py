@@ -19,7 +19,7 @@ from services.database import query, execute
 from services.disc_files import sheets_naming, tracks_in
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, CORE_REGION_WORDS, DISC_SYSTEM_FOLDERS,
-                                 get_system_type, is_arcade_set, suggested_filename)
+                                 REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
 from services.auth import login_required, editor_required
 from services.rom_scanner import rom_type_problem
@@ -65,9 +65,9 @@ REGION_TAG_RE = re.compile(
     rf'\(((?:{_REGION_WORDS})(?:,\s*(?:{_REGION_WORDS}))*)\)', re.IGNORECASE)
 
 # A disc's own region tag, kept in the multi-disc game's name so two releases
-# stay apart. One tag only, and language codes count.
-_DISC_REGION_TAG = (r'\((?:' + CORE_REGION_WORDS
-                    + r'|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)\)')
+# stay apart. Alone or comma-joined, and language codes count.
+_DISC_REGION_WORD = r'(?:' + REGION_WORDS + r'|En|Ja|De|Fr|Es|It|Pt|Nl|Sv|No|Da|Fi|Ru|Pl|Zh|Ko)'
+_DISC_REGION_TAG = rf'\({_DISC_REGION_WORD}(?:,\s*{_DISC_REGION_WORD})*\)'
 
 # Year pattern
 YEAR_PATTERN = r'\((?:19|20)\d{2}\)'
