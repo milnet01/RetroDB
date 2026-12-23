@@ -75,7 +75,7 @@
                                 <input type="text" name="edit_release_date" id="edit_release_date"
                                        value="{{ game.release_date if game.release_date else '' }}"
                                        placeholder="YYYY-MM-DD"
-                                       pattern="\d{4}(-\d{2}(-\d{2})?)?"
+                                       pattern="\d{4}([\-\/]\d{1,2}([\-\/]\d{1,2})?)?"
                                        style="flex:1;" />
                                 <input type="date" id="editReleaseDatePicker" tabindex="-1" aria-hidden="true" style="position:absolute; opacity:0; width:0; height:0; pointer-events:none;">
                                 <button type="button" class="btn btn-sm btn-secondary" data-on-click="openDatePicker" data-args='["editReleaseDatePicker", "edit_release_date"]' title="{{ _('Pick date') }}" style="padding:4px 8px; font-size:1rem;" aria-label="{{ _('Pick date') }}">📅</button>

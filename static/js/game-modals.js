@@ -2064,8 +2064,8 @@ window.GameEditModal = GameEditModal;
 
 /**
  * Initialize a date text input with auto-formatting and validation.
- * - Only allows digits, auto-inserts / after YYYY and MM
- * - On blur, validates the date is real (rejects 2024/02/30 etc.)
+ * - Auto-inserts - after YYYY and MM when only digits are typed
+ * - On blur, pads a one-digit month or day; the server judges the date
  * - Syncs with a companion hidden date picker if present
  * @param {string} textId - ID of the text input
  * @param {string} [pickerId] - ID of the hidden date picker input
@@ -2074,29 +2074,31 @@ window.initDateMask = function(textId, pickerId) {
     const input = document.getElementById(textId);
     if (!input) return;
 
-    // Auto-format: strip non-digits, insert hyphens
+    // Auto-format: insert the hyphen a digit would overrun, keeping the ones
+    // typed. Anything else is left as typed, for the save to refuse
+    // (PASS-59-812).
     input.addEventListener('input', function() {
-        let v = this.value.replace(/[^\d]/g, '');
-        if (v.length > 8) v = v.slice(0, 8);
-        if (v.length > 4) v = v.slice(0, 4) + '-' + v.slice(4);
-        if (v.length > 7) v = v.slice(0, 7) + '-' + v.slice(7);
-        this.value = v;
+        if (/[^\d\-/]/.test(this.value)) return;
+        const parts = this.value.split(/[-/]/);
+        const widths = [4, 2, 2];
+        for (let i = 0; i < parts.length && i < widths.length - 1; i++) {
+            if (parts[i].length > widths[i]) {
+                parts.splice(i, 1, parts[i].slice(0, widths[i]), parts[i].slice(widths[i]));
+            }
+        }
+        const joined = parts.join('-');
+        if (joined !== this.value) this.value = joined;
     });
 
-    // Blur: validate the date is real. A year, or a year and month, is kept:
-    // scrapers store one when that is all a source knows (PASS-59-164).
+    // Blur: write a real date out in full. A year, or a year and month, is
+    // kept: scrapers store one when that is all a source knows (PASS-59-164).
+    // Anything else stays, so the save refuses it with a message instead of
+    // reading an emptied box as "clear the date".
     input.addEventListener('blur', function() {
-        const v = this.value;
-        if (!v) return;
-        const m = v.match(/^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/);
-        if (!m) { this.value = ''; return; }
-        const year = parseInt(m[1]);
-        const month = m[2] ? parseInt(m[2]) : 1;
-        const day = m[3] ? parseInt(m[3]) : 1;
-        const d = new Date(year, month - 1, day);
-        if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day) {
-            this.value = '';
-        }
+        const m = this.value.match(/^(\d{4})(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/);
+        if (!m) return;
+        this.value = m.slice(1).filter(Boolean)
+            .map(part => part.padStart(2, '0')).join('-');
     });
 
     // Sync hidden date picker → text field (picker returns YYYY-MM-DD natively)

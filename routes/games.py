@@ -49,6 +49,7 @@ from services.game_metadata_service import (
     build_game_card,
     apply_hybrid_metadata_to_game,
     normalize_game_edit, cross_map_ratings, edit_title_lock,
+    refused_release_date,
     import_source_for_rom_path,
 )
 from services.game_query import load_game
@@ -374,6 +375,12 @@ def api_games_card_data():
     return resp
 
 
+def _unreadable_date_message():
+    """Why an edit with an unreadable release date was not saved."""
+    return _("Not saved: the release date could not be read. "
+             "Write it as YYYY-MM-DD, YYYY-MM or YYYY.")
+
+
 @bp.route('/game/<int:game_id>', methods=['GET', 'POST'])
 @login_required
 def game_detail(game_id):
@@ -460,12 +467,18 @@ def game_detail(game_id):
                             or 'edit_controller_support_custom' in request.form)
                         else _stored('controller_support'))
                     _normalized = normalize_game_edit(_payload)
+                    # Refused before anything is written or uploaded.
+                    if refused_release_date(_payload, _normalized, game['release_date']):
+                        flash(_unreadable_date_message(), 'error')
+                        return redirect(url_for('games.game_detail', game_id=game_id))
                     title = _normalized.get('title') or ''
                     sort_title = _normalized.get('sort_title') or ''
                     publisher = _normalized.get('publisher') or ''
                     developer = _normalized.get('developer') or ''
                     genre = _normalized.get('genre') or ''
-                    release_date = _normalized.get('release_date') or ''
+                    # Absent only for the stored value sent back unread.
+                    release_date = _normalized.get('release_date',
+                                                   _payload['release_date'] and game['release_date']) or ''
                     region = _normalized.get('region') or ''
                     franchise = _normalized.get('franchise') or ''
                     other_platforms = _normalized.get('other_platforms') or ''
@@ -1205,7 +1218,8 @@ def api_game_edit(game_id):
     """Save game edits from modal"""
     data = request.get_json() or {}
 
-    game = query("SELECT id, title, title_locked, edition FROM games WHERE id = ?", (game_id,), one=True)
+    game = query("SELECT id, title, title_locked, edition, release_date FROM games WHERE id = ?",
+                 (game_id,), one=True)
     if not game:
         return error(_('Game not found'), 404)
 
@@ -1216,6 +1230,8 @@ def api_game_edit(game_id):
     # (Pass 40.6), rating cross-map, sort_title auto-generation.
     payload = {k: data[k] for k in allowed_fields if k in data}
     normalized = normalize_game_edit(payload)
+    if refused_release_date(payload, normalized, game['release_date']):
+        return error(_unreadable_date_message(), 422, field='release_date')
     # title is NOT NULL: a blank one keeps the stored title, as the
     # form-POST twin does (`title or game['title']`), so the rest still saves.
     if 'title' in normalized and not normalized['title']:

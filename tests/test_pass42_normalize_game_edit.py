@@ -60,14 +60,14 @@ class TestNormalizeReleaseDate:
         out = normalize_game_edit({'release_date': '1996/04/27'})
         assert out['release_date'] == '1996-04-27'
 
-    def test_junk_to_none(self):
+    def test_junk_is_left_out(self):
         out = normalize_game_edit({'release_date': 'not-a-date'})
-        assert out['release_date'] is None
+        assert 'release_date' not in out
 
-    def test_invalid_calendar_to_none(self):
-        # Feb 30 doesn't exist — strptime rejects, helper returns None.
+    def test_invalid_calendar_is_left_out(self):
+        # Feb 30 doesn't exist — strptime rejects, helper leaves it out.
         out = normalize_game_edit({'release_date': '1996-02-30'})
-        assert out['release_date'] is None
+        assert 'release_date' not in out
 
     # PASS-59-164 — scrapers store a year alone (or a year and month) when
     # that is all a source knows; an edit save must keep it, not blank it.
@@ -79,9 +79,9 @@ class TestNormalizeReleaseDate:
         out = normalize_game_edit({'release_date': '1985/09'})
         assert out['release_date'] == '1985-09'
 
-    def test_invalid_month_to_none(self):
+    def test_invalid_month_is_left_out(self):
         out = normalize_game_edit({'release_date': '1985-13'})
-        assert out['release_date'] is None
+        assert 'release_date' not in out
 
 
 class TestNormalizePlayers:
