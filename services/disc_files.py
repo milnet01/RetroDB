@@ -112,6 +112,13 @@ def sheets_naming(path):
             if target in {os.path.realpath(t) for t in sheet_tracks(sheet)}]
 
 
+def disc_order(name):
+    """Sort key that compares the numbers in a name as numbers, so Disk 2
+    comes before Disk 10 (PASS-59-845)."""
+    return [int(part) if i % 2 else part
+            for i, part in enumerate(re.split(r'(\d+)', name))]
+
+
 def playlist_entry(line):
     """The path one .m3u line names, relative to the playlist; '' for a blank
     or comment line. Every reader of a playlist line asks here: a first line

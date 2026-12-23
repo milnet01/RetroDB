@@ -22,7 +22,7 @@ import uuid
 
 from services.atomic_io import flush_to_disk
 from services.disc_files import (
-    SHEETS, repoint_playlists, sheet_tracks, sheets_naming, track_names,
+    SHEETS, disc_order, repoint_playlists, sheet_tracks, sheets_naming, track_names,
 )
 
 logger = logging.getLogger(__name__)
@@ -1240,7 +1240,7 @@ class ArchiveScanner:
                 return {"success": False, "error": _("Extraction succeeded but no ROM files found in extracted folder")}
             
             # Sort entries for consistent ordering (Disc 1, Disc 2, etc.)
-            m3u_entries = sorted(m3u_entries)
+            m3u_entries = sorted(m3u_entries, key=disc_order)
             
             # Write M3U file
             with open(m3u_path, 'w', encoding='utf-8') as f:

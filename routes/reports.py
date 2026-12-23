@@ -16,8 +16,8 @@ import config
 
 # Import services layer
 from services.database import query, execute
-from services.disc_files import (SHEETS, named_tracks, playlists_naming, sheet_tracks,
-                                 sheets_naming, tracks_in)
+from services.disc_files import (SHEETS, disc_order, named_tracks, playlists_naming,
+                                 sheet_tracks, sheets_naming, tracks_in)
 from services.game_cleanup import VIRTUAL_ROM_PREFIXES
 from services.game_utils import (ARCADE_SET_FOLDERS, DISC_SYSTEM_FOLDERS, REGION_WORDS, get_system_type, is_arcade_set, suggested_filename)
 from services.api_helpers import handle_api_errors, success, error
@@ -705,7 +705,7 @@ def api_reports_organize_multidisc():
     if safe_path(folder_path, rom_path) is None:
         return error(_('Invalid path'), 400)
     m3u_path = os.path.join(system_path, f"{name}.m3u")
-    files = sorted(f for f in files if safe_filename(f))
+    files = sorted((f for f in files if safe_filename(f)), key=disc_order)
 
     # PASS-59-237 — never write over a playlist or a file: either may be
     # the only copy, or carry hand edits.

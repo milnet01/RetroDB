@@ -40,3 +40,38 @@ def test_an_mds_and_its_mdf_are_one_disc():
     names = ['Game (Disc 1).mds', 'Game (Disc 1).mdf', 'Alone.mdf']
     assert _drop_sheet_tracks(names, lambda _n: None) == [
         'Game (Disc 1).mds', 'Alone.mdf']
+
+
+# --- Disk 2 comes before Disk 10 --------------------------------------------
+
+def _archive(tmp_path, numbers):
+    path = tmp_path / 'Game.zip'
+    with zipfile.ZipFile(path, 'w') as zf:
+        for n in numbers:
+            zf.writestr(f'Game (Disk {n}).d64', b'x')
+    return path
+
+
+def _create(path):
+    from scraper.rom_tools import ArchiveScanner, ROMToolsConfig
+    return ArchiveScanner(ROMToolsConfig()).create_m3u_playlist(
+        str(path), move_to_staging=False)
+
+
+def test_an_extracted_playlist_lists_disks_in_number_order(tmp_path):
+    result = _create(_archive(tmp_path, [1, 10, 2]))
+    assert result['files'] == [f'Game/Game (Disk {n}).d64' for n in (1, 2, 10)]
+
+
+def test_organizing_lists_disks_in_number_order(rom_client):  # noqa: F811
+    post, roms = rom_client
+    folder = roms / 'c64' / 'Game'
+    folder.mkdir(parents=True)
+    names = [f'Game (Disk {n}).d64' for n in (1, 2, 10)]
+    for name in names:
+        (folder / name).write_bytes(b'x')
+    resp = post('/api/reports/organize-multidisc',
+                {'system': 'c64', 'name': 'Game', 'files': names, 'in_folder': True})
+    assert resp.get_json()['success'], resp.get_json()
+    assert (roms / 'c64' / 'Game.m3u').read_text(encoding='utf-8').splitlines() == [
+        f'Game/{n}' for n in names]
