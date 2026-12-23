@@ -111,3 +111,25 @@ def test_screenscraper_downloads_and_calls_share_the_thread_limit(tmp_path, monk
         thread.join(5)
 
     assert (len(seen), peak[0]) == (3, 1)
+
+
+# --- PASS-59-704: a reply too large to read is not an outage -------------------
+
+def test_an_oversized_screenscraper_reply_is_not_the_service_being_down(monkeypatch):
+    import config
+    from scraper import scrape_screenscraper as ss, service_limits
+
+    class Huge:
+        status_code = 200
+        headers = {'Content-Length': '999999'}
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(config, 'MAX_API_RESPONSE_BYTES', 100, raising=False)
+    monkeypatch.setattr(service_limits, 'wait_for_turn', lambda name: True)
+    monkeypatch.setattr(service_limits, 'stopped', lambda name: None)
+    monkeypatch.setattr(ss._http_session, 'get', lambda *a, **k: Huge())
+
+    assert ss.search_game('Sonic', 'megadrive', 'u', 'p') is None
+    assert ss.get_game_by_id(1, 'u', 'p', raise_on_outage=True) is None
