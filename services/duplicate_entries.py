@@ -279,6 +279,12 @@ def merge(keep_id, remove_ids, copies=False):
             # Pictures the kept game took over stay on disk.
             kept_over = {c for c in ('box_faces', 'box_scans') if c in sets}
             removed_rows.append({k: (None if k in kept_over else gone[k]) for k in gone.keys()})
+        # No list shows a bonus disc with no parent. One left with none, and
+        # merged with a game that is no bonus disc, is that game (PASS-59-796).
+        if any(rows[i]['is_bonus_disc'] != 1 for i in remove):
+            conn.execute("UPDATE games SET is_bonus_disc = 0, not_bonus_disc = 1 "
+                         "WHERE id = ? AND is_bonus_disc = 1 AND parent_game_id IS NULL",
+                         (keep_id,))
         conn.commit()
     except Exception:
         conn.rollback()
