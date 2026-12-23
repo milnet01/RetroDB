@@ -161,12 +161,13 @@ def chd_skip_reason(path: str, system: str) -> Optional[str]:
     return None
 
 
-def chd_command(path: str, system: str) -> str:
-    """The chdman command for a source: createdvd for a DVD system's .iso,
-    createcd for everything else."""
+def chd_command(path: str, system: str) -> List[str]:
+    """The chdman command and its options for a source: createdvd for a DVD
+    system's .iso, createcd for everything else. A PSP image takes 2048-byte
+    hunks, as PPSSPP's docs give the command."""
     if system in CHD_DVD_SYSTEMS and os.path.splitext(path)[1].lower() == '.iso':
-        return 'createdvd'
-    return 'createcd'
+        return ['createdvd', '-hs', '2048'] if system == 'psp' else ['createdvd']
+    return ['createcd']
 
 
 def _disc_size(src: Path) -> int:
@@ -286,7 +287,7 @@ def convert_one_to_chd(
             except OSError:
                 pass
 
-        cmd = [chdman_path, chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
+        cmd = [chdman_path, *chd_command(src_path, system), "-i", str(src), "-o", str(tmp)]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=convert_timeout)
 
         if proc.returncode != 0 or not tmp.exists():
