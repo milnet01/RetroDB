@@ -312,9 +312,11 @@ class RASyncJob:
                         response = ra_http.get(url, params=params, timeout=30)
                         data = response.json() if response.status_code == 200 else None
                         if response.status_code == 200 and not (
-                                isinstance(data, dict) and isinstance(data.get('NumAchievements'), int)):
-                            # A 200 with an error or empty body has no counts:
-                            # writing its zeros would wipe stored progress.
+                                isinstance(data, dict) and isinstance(data.get('NumAchievements'), int)
+                                and isinstance(data.get('NumAwardedToUser'), int)
+                                and 'Achievements' in data):
+                            # A 200 with an error, empty or partial body lacks
+                            # counts: writing zeros would wipe stored progress.
                             logger.warning(f"RA API sent no achievement counts for game {game['id']} (ra_game_id={game['ra_game_id']})")
                             with self._lock:
                                 self.failed_count += 1
@@ -335,14 +337,19 @@ class RASyncJob:
                                                 if a.get('DateEarned') is not None)
 
                             # Update total count on games table
+                            # The link was read when the run began: a game
+                            # re-linked or cleared since takes nothing.
                             ra_cursor.execute(
-                                "UPDATE games SET ra_achievement_count = ? WHERE id = ?",
-                                (total_achievements, game['id']))
+                                "UPDATE games SET ra_achievement_count = ? "
+                                "WHERE id = ? AND ra_game_id = ?",
+                                (total_achievements, game['id'], game['ra_game_id']))
+                            still_linked = ra_cursor.rowcount > 0
 
-                            _upsert_ra_progress(
-                                ra_cursor, game['id'], self._user_id, game['ra_game_id'],
-                                earned, total_achievements, earned_points, total_points,
-                                has_list=bool(achievements))
+                            if still_linked:
+                                _upsert_ra_progress(
+                                    ra_cursor, game['id'], self._user_id, game['ra_game_id'],
+                                    earned, total_achievements, earned_points, total_points,
+                                    has_list=bool(achievements))
                             # Commit each game's writes immediately. Batching
                             # across games left prior successes uncommitted, so
                             # the NEXT game's except-branch rollback() discarded
@@ -352,7 +359,10 @@ class RASyncJob:
                             _commit_with_retry(ra_conn)
 
                             with self._lock:
-                                self.success_count += 1
+                                if still_linked:
+                                    self.success_count += 1
+                                else:
+                                    self.skipped_count += 1
                         else:
                             logger.warning(f"RA API returned {response.status_code} for game {game['id']} (ra_game_id={game['ra_game_id']})")
                             with self._lock:
