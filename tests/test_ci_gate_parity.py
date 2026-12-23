@@ -83,7 +83,10 @@ def test_gate_reads_python_versions_from_the_workflow():
     source = _gate_source()
     assert 'python-version:' in source and 'PRIMARY_PYTHON:' in source
     # A version written in the script would be a second copy of the matrix.
-    code = [ln for ln in source.splitlines() if not ln.lstrip().startswith('#')]
+    # The lock commands name the oldest supported Python instead, which
+    # test_pass59_759_lock_python.py holds to MIN_PYTHON.
+    code = [re.sub(r'--python-version 3\.\d+', '', ln) for ln in source.splitlines()
+            if not ln.lstrip().startswith('#')]
     assert not [ln for ln in code if re.search(r'3\.1[0-9]', ln)]
 
 
