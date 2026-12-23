@@ -203,6 +203,9 @@ class BulkScrapeJob:
         # job twice and lost the first promoted job (PASS-59-243 review).
         self._handing_off = False
         self._handoff_runner = None  # a swap's background half (join_hand_off)
+        # The job a hand-off holds between the queue and running, so the
+        # duplicate check in start() still sees it (PASS-59-728).
+        self._promoted = None
         self.reset()
 
     def reset(self):
@@ -375,7 +378,8 @@ class BulkScrapeJob:
                     }
 
                 # Reject duplicate: same system + same mode already in queue
-                for q in self._queue:
+                promoted = [self._promoted] if self._promoted else []
+                for q in [*self._queue, *promoted]:
                     if system_id is not None and q.get('system_id') == system_id and q.get('scrape_mode') == scrape_mode:
                         logger.info(f"Rejected duplicate bulk scrape for {system_name} (system_id={system_id}, mode={scrape_mode}) — already queued")
                         return {
@@ -608,6 +612,7 @@ class BulkScrapeJob:
                                  'completed': self.current_index},
         }
         self._queue.insert(0, displaced)
+        self._promoted = new_running_job
         self.cancelled = True
         self.paused = False
         old_thread = self._thread
@@ -645,6 +650,7 @@ class BulkScrapeJob:
         finally:
             with self._lock:
                 self._handing_off = False
+                self._promoted = None
 
     def _settle_displaced(self, displaced):
         """Under the lock, once the old worker has stopped: the displaced job
