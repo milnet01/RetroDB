@@ -65,7 +65,7 @@ class TestNormalizeReleaseDate:
         assert 'release_date' not in out
 
     def test_invalid_calendar_is_left_out(self):
-        # Feb 30 doesn't exist — strptime rejects, helper leaves it out.
+        # Feb 30 doesn't exist — date() rejects, helper leaves it out.
         out = normalize_game_edit({'release_date': '1996-02-30'})
         assert 'release_date' not in out
 
