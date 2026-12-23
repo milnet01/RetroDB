@@ -9,7 +9,7 @@ import time
 import logging
 
 from services.achievement_linking import (
-    NO_RA_MATCH, match_ra_game_for_file, ra_link_info, save_ra_link,
+    match_ra_game_for_file, ra_answer, save_ra_link,
 )
 from services.hltb_service import extract_alt_titles
 from services.jobs.checkpoint import resume_rows, sync_checkpoint
@@ -317,9 +317,8 @@ class RARefreshJob:
                         ra_match, copy_fits = match_ra_game_for_file(
                             game['title'], game['rom_path'], game.get('system_folder'), ra_games,
                             extract_alt_titles(game.get('alternate_titles')))
-                        save_ra_link(write_conn, game['id'],
-                                     {**ra_link_info(ra_match), 'copy_fits': copy_fits}
-                                     if ra_match else NO_RA_MATCH)
+                        saved = save_ra_link(write_conn, game['id'],
+                                             ra_answer(ra_match, copy_fits))
 
                         # Commit each game's writes immediately. Batching
                         # across games left prior successes uncommitted, so
@@ -330,7 +329,9 @@ class RARefreshJob:
                         _commit_with_retry(write_conn)
 
                         with self._lock:
-                            if ra_match:
+                            if saved is None:  # the ROM could not be read
+                                self.failed_count += 1
+                            elif ra_match:
                                 self.success_count += 1
                             else:
                                 self.skipped_count += 1

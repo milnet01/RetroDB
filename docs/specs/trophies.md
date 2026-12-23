@@ -113,7 +113,9 @@ source. Its `source` column is whichever sync wrote last.
   progress rows. RA has no manual link endpoint.
 - **RA answers.** `fetch_ra_game_list` returns None for a failed request or an
   empty or malformed list. None changes nothing; a real list without the game
-  clears the link, on a scrape, a refresh and the single-game route alike.
+  clears the link, on a scrape, a refresh and the single-game route alike. A ROM
+  on a `PLAIN_MD5_FOLDERS` system that cannot be read changes no existing link
+  on any of the three; a game with no link may still take a title match.
 - **PSN.** The full sync matches the title with
   `clean_title_for_matching` — exact on the platform's folder, then exact
   across PlayStation folders, then a numbered title plus a subtitle

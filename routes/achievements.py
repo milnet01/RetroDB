@@ -478,6 +478,8 @@ def api_refresh_achievements(game_id):
         db.commit()
     finally:
         db.close()
+    if linked is None:
+        return error(_('Could not read the ROM file, so nothing was changed'), code=503)
     invalidate_analytics_cache()
     if linked:
         return success(

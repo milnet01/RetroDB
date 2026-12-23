@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import config
 from .base_scraper import http_get
 from . import service_limits
-from services.achievement_linking import NO_RA_MATCH, match_ra_game_for_file, ra_link_info
+from services.achievement_linking import match_ra_game_for_file, ra_answer
 
 logger = logging.getLogger(__name__)
 
@@ -244,16 +244,16 @@ def _fetch_ra_game_list(console_id, username, api_key):
 def search_game_by_name(game_name, console_id, rom_path=None, system_folder=None,
                         alternate_titles=None):
     """A game's RA link details; NO_RA_MATCH if RA has no such game; None if RA
-    could not be asked, which says nothing about the game."""
+    could not be asked, which says nothing about the game. An answer marked
+    'unreadable' came from the title alone (see save_ra_link)."""
     games = fetch_ra_game_list(console_id)
     if games is None:
         return None
     match, copy_fits = match_ra_game_for_file(game_name, rom_path, system_folder, games,
                                               alternate_titles)
-    if not match:
-        return NO_RA_MATCH
-    logger.info(f"RA match: '{game_name}' -> '{match.get('Title')}'")
-    return {**ra_link_info(match), 'copy_fits': copy_fits}
+    if match:
+        logger.info(f"RA match: '{game_name}' -> '{match.get('Title')}'")
+    return ra_answer(match, copy_fits)
 
 
 def get_game_info(game_id):

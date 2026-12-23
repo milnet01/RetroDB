@@ -26,21 +26,32 @@ def file_identity(rom_path, crc=True):
     """{'name', 'size', 'crc'} of the game inside rom_path, or None. With
     `crc` False a plain file is not read and its crc is None."""
     try:
-        extension = os.path.splitext(rom_path)[1].lower()
-        if not os.path.isfile(rom_path) or extension in _NO_USEFUL_CRC:
+        if not os.path.isfile(rom_path):
             return None
-        return _zip_identity(rom_path) if extension == '.zip' else _plain_identity(rom_path, crc)
+        return _identity(rom_path, crc)
     except (OSError, ValueError, zipfile.BadZipFile) as e:
         logger.debug(f"Could not read {rom_path}: {e}")
         return None
 
 
-def file_md5(rom_path, limit=MAX_MD5_FILE):
+def _identity(rom_path, crc):
+    """file_identity of a file, letting a read error reach the caller."""
+    extension = os.path.splitext(rom_path)[1].lower()
+    if extension in _NO_USEFUL_CRC:
+        return None
+    return _zip_identity(rom_path) if extension == '.zip' else _plain_identity(rom_path, crc)
+
+
+def file_md5(rom_path, limit=MAX_MD5_FILE, raise_unreadable=False):
     """MD5 of the game inside rom_path, which means reading all of it, or None.
-    Over `limit` bytes gives None. Nothing is written to disk."""
+    Over `limit` bytes gives None. Nothing is written to disk. With
+    `raise_unreadable`, a file that is missing or cannot be read raises
+    OSError, so None only means the file has no hash to give."""
     try:
         # No CRC: it read the whole file once more for nothing (PASS-59-393).
-        identity = file_identity(rom_path, crc=False)
+        if not os.path.isfile(rom_path):
+            raise FileNotFoundError(f"No file at {rom_path}")
+        identity = _identity(rom_path, crc=False)
         if not identity or identity['size'] > limit:
             return None
         digest = hashlib.md5(usedforsecurity=False)
@@ -53,6 +64,8 @@ def file_md5(rom_path, limit=MAX_MD5_FILE):
         return digest.hexdigest()
     except (OSError, ValueError, RuntimeError, EOFError, zipfile.BadZipFile, zlib.error) as e:
         logger.debug(f"Could not read {rom_path}: {e}")
+        if raise_unreadable:
+            raise OSError(f"Could not read {rom_path}: {e}") from e
         return None
 
 

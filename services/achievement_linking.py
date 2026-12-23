@@ -470,6 +470,11 @@ PLAIN_MD5_FOLDERS = frozenset({
 })
 
 
+# match_ra_game_for_file's second value when the file could not be read, so
+# its hash says nothing: the game may well be one RA knows.
+ROM_UNREADABLE = 'unreadable'
+
+
 def match_ra_game_for_file(game_title, rom_path, system_folder, ra_games, alternate_titles=None):
     """(RA game or None, whether this copy can earn its achievements).
 
@@ -484,7 +489,10 @@ def match_ra_game_for_file(game_title, rom_path, system_folder, ra_games, altern
         return title_match, None
     if not any(game.get('Hashes') for game in ra_games):
         return title_match, None
-    md5 = rom_identity.file_md5(rom_path)
+    try:
+        md5 = rom_identity.file_md5(rom_path, raise_unreadable=True)
+    except OSError:
+        return title_match, ROM_UNREADABLE
     if not md5:
         return title_match, None
     for game in ra_games:
@@ -521,17 +529,31 @@ def ra_link_info(ra_game):
     }
 
 
+def ra_answer(ra_game, copy_fits):
+    """What save_ra_link takes for a match_ra_game_for_file result."""
+    info = {**ra_link_info(ra_game), 'copy_fits': copy_fits} if ra_game else dict(NO_RA_MATCH)
+    if copy_fits == ROM_UNREADABLE:
+        info.update(copy_fits=None, unreadable=True)
+    return info
+
+
 def save_ra_link(conn, game_id, ra_info):
     """Store a game's RA link, the only place that sets one; the caller commits.
     (The Clear RA Data routes in routes/ra_sync.py empty these columns in bulk.)
 
-    `ra_info` is `ra_link_info`'s result, or NO_RA_MATCH to clear the link. Never
+    `ra_info` is `ra_answer`'s or `ra_link_info`'s result, or NO_RA_MATCH to
+    clear the link. Never
     call this after a failed request. Progress saved under another link was for
     another game, so it goes; a sync rebuilds it from RA. Returns True if linked.
+
+    An answer for a ROM that could not be read never changes a link, and with
+    no match stores nothing: it returns None (PASS-59-841).
     """
     old = conn.execute("SELECT ra_game_id FROM games WHERE id = ?", (game_id,)).fetchone()
     new_id = ra_info['id'] if ra_info['has_achievements'] else None
     linked = new_id is not None
+    if ra_info.get('unreadable') and (not linked or (old and old[0] is not None)):
+        return None
     conn.execute("""
         UPDATE games SET
             has_retroachievements = ?,

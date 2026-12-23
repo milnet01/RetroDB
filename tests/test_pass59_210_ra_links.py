@@ -228,7 +228,7 @@ def test_scrape_passes_rom_path_and_alternates(scrape, conn):
 
 # --- The refresh job ---------------------------------------------------------------
 
-def _run_refresh(tmp_path, monkeypatch, game_list):
+def _run_refresh(tmp_path, monkeypatch, game_list, folder='gc'):
     from services.jobs import ra_refresh as mod
     db_path = tmp_path / 'r.db'
     db = sqlite3.connect(db_path)
@@ -243,6 +243,7 @@ def _run_refresh(tmp_path, monkeypatch, game_list):
         CREATE TABLE game_achievement_progress (game_id INTEGER, source TEXT);
         ALTER TABLE games ADD COLUMN ra_copy_fits INTEGER;
     """)
+    db.execute("UPDATE systems SET folder = ?", (folder,))
     db.commit()
 
     def _conn():
