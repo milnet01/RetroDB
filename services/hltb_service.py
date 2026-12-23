@@ -631,11 +631,13 @@ class HLTBPendingQueue:
     def reject_all(self, filter_value):
         """Drop every pending match matching the filter. Returns the count dropped."""
         where, params = _bulk_filter_clause(filter_value)
-        rows = query(f"SELECT game_id, reason FROM hltb_pending_matches {where}", params)
+        rows = query(f"SELECT id, game_id, reason FROM hltb_pending_matches {where}",
+                     params)
         for row in rows or []:
             if row['reason'] in STORED_REASONS:
                 lookup_service.clear(row['game_id'])
-        execute(f"DELETE FROM hltb_pending_matches {where}", params)
+            # By id, not by filter: a match queued meanwhile was never seen.
+            execute("DELETE FROM hltb_pending_matches WHERE id = ?", (row['id'],))
         return len(rows or [])
 
     def _stored_suspects(self):
