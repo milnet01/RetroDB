@@ -356,6 +356,10 @@ def top_games_db(conn, system_id):
     """, (system_id,)).fetchall()
 
 
+class PartialTopGames(str):
+    """The library's own games only: the AI was needed and gave none."""
+
+
 def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=None):
     """The top-ten list as JSON: the DB's games, then the AI's to fill it.
     Touches no database, so it can run in a thread."""
@@ -377,6 +381,8 @@ def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=N
         if raw_text:
             ai_data = _parse_museum_response(raw_text)
             ai_games = ai_data.get('top_games', [])
+            if not ai_games:
+                return PartialTopGames(json.dumps(from_db))
 
             # Combine: DB games first, then AI suggestions
             top_games = list(from_db)
@@ -396,7 +402,7 @@ def top_games_json(db_games, system_name, call_fn, api_key, model, call_kwargs=N
         logger.warning(f"Museum: Top games AI error for {system_name}: {e}")
 
     # Fallback: just return DB games
-    return json.dumps(from_db)
+    return PartialTopGames(json.dumps(from_db))
 
 
 def with_top_games(conn, system_id, system_name, call_fn, api_key, model, call_kwargs, main):
@@ -552,7 +558,8 @@ def save_museum_content(conn, system_id, history, summary, top_games_json, provi
 
     The facts are written only while no editor has corrected them
     (facts_manual = 0); a fact the AI did not give is stored empty. A history,
-    summary or top games list the AI did not give keeps the stored one.
+    summary or top games list the AI did not give keeps the stored one. A
+    PartialTopGames list is stored only where there is none.
     """
     now = datetime.now(timezone.utc).isoformat()
     conn.execute("""
@@ -562,7 +569,9 @@ def save_museum_content(conn, system_id, history, summary, top_games_json, provi
         ON CONFLICT(system_id) DO UPDATE SET
             history = COALESCE(NULLIF(excluded.history, ''), history),
             summary = COALESCE(NULLIF(excluded.summary, ''), summary),
-            top_games = COALESCE(NULLIF(NULLIF(excluded.top_games, ''), '[]'), top_games),
+            top_games = CASE WHEN ?
+                THEN COALESCE(NULLIF(NULLIF(top_games, ''), '[]'), excluded.top_games)
+                ELSE COALESCE(NULLIF(NULLIF(excluded.top_games, ''), '[]'), top_games) END,
             generated_at = excluded.generated_at,
             generated_by = excluded.generated_by,
             discontinued = CASE WHEN facts_manual = 1 THEN discontinued ELSE excluded.discontinued END,
@@ -571,7 +580,8 @@ def save_museum_content(conn, system_id, history, summary, top_games_json, provi
             rival = CASE WHEN facts_manual = 1 THEN rival ELSE excluded.rival END
     """, (system_id, history, summary, top_games_json, now, provider,
           facts.get('discontinued'), facts.get('units_sold'),
-          facts.get('launch_price'), facts.get('rival')))
+          facts.get('launch_price'), facts.get('rival'),
+          isinstance(top_games_json, PartialTopGames)))
     return now
 
 
