@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=811 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=819 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -11900,6 +11900,73 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** The Afrikaans release notes use odd words for cheats where the app says kulkodes.
   Kind: doc-fix.
   Source: Batches 62-63 lanes and reviews 2026-12-23.
+
+- 📋 [PASS-59-812] **Editing a game: a date the form cannot read clears the field without a word (bug, MEDIUM).**
+  services/game_metadata_service.py normalize_game_edit: a date such as
+  `2024-1-5` that matches no format is stored as empty. Accept it, or refuse
+  the save with a message; never drop the old date.
+  **Layman:** Typing a release date in a form RetroDB cannot read should give a message, not wipe the date.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-813] **A duplicate merge can carry over the wrong bonus-disc link and forget "not versions" answers (bug, LOW).**
+  From reading, not reproduced. services/duplicate_entries.py: a removed
+  bonus disc's parent can be copied onto a kept game that is not a bonus
+  disc, and the removed game's "not versions" answers are discarded instead
+  of moving to the kept game.
+  **Layman:** After merging duplicates, the kept game should not gain a wrong bonus-disc link, and earlier answers should be kept.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-814] **Bulk AI Fill still counts two harmless answers as failed (bug, LOW).**
+  Left from PASS-59-792: an answer whose only value is "other platforms"
+  naming the game's own console, and one whose only value is an official
+  title the user already rejected, both count as failed.
+  **Layman:** Bulk AI Fill should not say failed when its only answer was one RetroDB rightly ignored.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-815] **ROM Reports flags (Netherlands), (Sweden), (Canada) and (UK) as missing a region (bug, LOW).**
+  `REGION_TAG_RE` in routes/reports.py keeps its own shorter list; use the
+  shared region list, and amend docs/ROM_NAMING_STANDARD.md, which
+  mentions the limit.
+  **Layman:** ROM Reports should accept every country tag RetroDB knows.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-816] **Steam: achievement sync cannot use an ID typed on the import page (bug, LOW).**
+  Left from PASS-59-803: sync needs a saved Steam ID, so someone who only
+  typed it for the import is told they have no key. Also check a new key
+  typed with no ID: it can pair with the saved ID, for an admin the
+  install-wide one.
+  **Layman:** After importing with a typed Steam ID, achievement sync should work or say that the ID needs saving.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-817] **Other pop-up windows can sit under a job notice (ux, LOW).**
+  Left from PASS-59-800, which moved the page and the cover zoom clear of
+  `#unifiedToastContainer`. Other modals do not use `--toast-room`.
+  **Layman:** A job notice should not cover the buttons of any pop-up window.
+  Kind: ux.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-818] **The PS1 Multiway case is drawn in pale grey; the real one is black (fix, LOW).**
+  services/box3d/cases.py gives it `plastic` (0xC8, 0xCC, 0xD0). psxpaldb's
+  photos of the two-disc case show black trays and a black ridged hinge
+  strip under a clear lid. Boxes already built keep their colours until
+  rebuilt.
+  **Layman:** The multi-disc PlayStation case should be black, like the real one.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
+
+- 📋 [PASS-59-819] **Media cleanup: a link to a file in the same folder, and a warning that says missing for unreadable (bug, LOW).**
+  Left from PASS-59-789, from reading. If a media file is a symlink to
+  another file in the same folder that no game names, the orphan sweep can
+  delete that target. The missing-references warning may say missing or
+  empty for a folder that cannot be read.
+  **Layman:** Media cleanup should keep a picture that is used through a link, and say when a folder cannot be read.
+  Kind: fix.
+  Source: Batch 72 lanes and click test 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
