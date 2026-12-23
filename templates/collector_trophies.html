@@ -492,7 +492,7 @@
 async function refreshTrophies() {
     const btn = document.getElementById('refreshBtn');
     btn.disabled = true;
-    btn.textContent = 'Refreshing...';
+    btn.textContent = {{ _('Refreshing...')|tojson }};
 
     try {
         const resp = await fetch('/api/collector-trophies/refresh', { method: 'POST' });

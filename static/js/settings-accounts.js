@@ -322,7 +322,7 @@ async function saveAvatarChoice() {
         const data = await resp.json();
         if (data.success) {
             currentAvatar = selectedDefaultAvatar;
-            const url = '/static/images/avatars/' + selectedDefaultAvatar + '.svg';
+            const url = document.querySelector('.avatar-option[data-avatar="' + selectedDefaultAvatar + '"] img').getAttribute('src');
             updateAllAvatars(url);
             closeAvatarPicker();
             showNotification(t('Avatar updated!'), 'success');

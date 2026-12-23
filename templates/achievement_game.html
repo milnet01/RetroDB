@@ -352,7 +352,7 @@ async function refreshRAProgress() {
     const btn = document.getElementById('refreshRABtn');
     if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span class="btn-icon">⏳</span> Refreshing...';
+        btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Refreshing...')|tojson }});
     }
 
     try {

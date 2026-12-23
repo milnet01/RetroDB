@@ -2351,6 +2351,18 @@ async function drawRateLimits(resultEl) {
         : now.toISOString().slice(0, 16).replace('T', ' ');
     let cards = [];
 
+    // The card of a service whose check failed: its reason, or that the
+    // request itself did not get through.
+    const failedCard = (heading, res) => {
+        const reason = res.status === 'fulfilled'
+            ? res.value.error || t({{ _('Error checking')|tojson }})
+            : t({{ _('Connection error')|tojson }});
+        return `<div class="rate-limit-item status-red">
+            <strong>${heading}</strong>
+            <span class="rate-limit-value text-danger">${escapeHtml(reason)}</span>
+        </div>`;
+    };
+
     // Fetch all in parallel
     const [tgdbRes, ssRes, igdbRes, rawgRes, raRes, mobyRes, aiRes] = await Promise.allSettled([
         fetch('/api/scraper-allowance/tgdb').then(r => r.json()),
@@ -2476,8 +2488,7 @@ async function drawRateLimits(resultEl) {
         </div>`);
     }
 
-    // IGDB: a fixed pace, no quota to read. A failed request shows no card on
-    // purpose; there is no usage figure whose absence the reader would miss.
+    // IGDB: a fixed pace, no quota to read.
     if (igdbRes.status === 'fulfilled' && igdbRes.value.success) {
         const d = igdbRes.value;
         cards.push(`<div class="rate-limit-item status-green">
@@ -2485,6 +2496,8 @@ async function drawRateLimits(resultEl) {
             <span class="rate-limit-value">${t({{ _('{n} requests/second (OAuth token-based)')|tojson }}, {n: escapeHtml(d.limit)})}</span>
             <span class="rate-limit-detail">${t({{ _('Token-based authentication — no daily quota')|tojson }})}</span>
         </div>`);
+    } else {
+        cards.push(failedCard('🌐 IGDB', igdbRes));
     }
 
     // RAWG
@@ -2517,8 +2530,7 @@ async function drawRateLimits(resultEl) {
         </div>`);
     }
 
-    // RetroAchievements: no published limits, only a note. Like IGDB, a failed
-    // request shows no card.
+    // RetroAchievements: no published limits, only a note.
     if (raRes.status === 'fulfilled' && raRes.value.success) {
         const d = raRes.value;
         cards.push(`<div class="rate-limit-item status-gray">
@@ -2526,6 +2538,8 @@ async function drawRateLimits(resultEl) {
             <span class="rate-limit-value">${t({{ _('No published rate limits')|tojson }})}</span>
             <span class="rate-limit-detail">${escapeHtml(d.note)}</span>
         </div>`);
+    } else {
+        cards.push(failedCard('🏆 RetroAchievements', raRes));
     }
 
     // MobyGames: no allowance to ask for, only a pace each reply states.
@@ -2536,6 +2550,8 @@ async function drawRateLimits(resultEl) {
             <span class="rate-limit-value${configured ? '' : ' text-muted'}">${escapeHtml(configured ? t({{ _('Paced by MobyGames')|tojson }}) : t({{ _('Not configured')|tojson }}))}</span>
             ${configured ? `<span class="rate-limit-detail">${escapeHtml(t({{ _('No allowance to check. RetroDB reads the pace from each reply and waits its turn.')|tojson }}))}</span>` : ''}
         </div>`);
+    } else {
+        cards.push(failedCard('📚 MobyGames', mobyRes));
     }
 
     // AI Provider

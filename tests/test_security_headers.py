@@ -43,16 +43,21 @@ class TestPermissionsPolicy:
 
     @pytest.mark.parametrize("feature", [
         'camera', 'microphone', 'geolocation',
-        'payment', 'usb', 'interest-cohort',
-        'browsing-topics',
+        'payment', 'usb',
     ])
     def test_permissions_policy_disables_sensors(self, app_client, feature):
         # Parametrized so each feature is its own pytest node — a regression
-        # that drops 3 of the 7 features shows all three failures at once
+        # that drops 3 of the 5 features shows all three failures at once
         # instead of stopping at the first.
         resp = app_client.get('/health')
         pp = resp.headers['Permissions-Policy']
         assert f'{feature}=()' in pp, f"{feature} not disabled in Permissions-Policy"
+
+
+@pytest.mark.parametrize("feature", ['interest-cohort', 'browsing-topics'])
+def test_permissions_policy_names_no_unknown_feature(app_client, feature):
+    """PASS-59-758: Chrome logs a warning for each name it does not know."""
+    assert feature not in app_client.get('/health').headers['Permissions-Policy']
 
 
 class TestHstsEnvGated:

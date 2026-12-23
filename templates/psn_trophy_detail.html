@@ -614,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function() {
 async function refreshTrophies() {
     const btn = document.getElementById('refreshBtn');
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<span class="btn-icon">⏳</span> Syncing...';
+    btn.innerHTML = '<span class="btn-icon">⏳</span> ' + escapeHtml({{ _('Syncing...')|tojson }});
     btn.disabled = true;
 
     try {
@@ -687,7 +687,7 @@ async function searchGamesForLink() {
         return;
     }
 
-    resultsDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: var(--spacing-sm);">Searching...</div>';
+    resultsDiv.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: var(--spacing-sm);">' + escapeHtml({{ _('Searching...')|tojson }}) + '</div>';
     resultsDiv.style.display = 'block';
 
     try {

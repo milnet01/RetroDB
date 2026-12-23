@@ -17,7 +17,8 @@
         <p class="page-subtitle">{{ _('PlayStation Network') }}{% if psn_profile %} · {{ psn_profile.online_id }}{% endif %}</p>
     </div>
     <div class="header-actions">
-        {% if psn_configured %}
+        {# Every sync needs the editor role (PASS-59-750) #}
+        {% if psn_configured and has_permission('edit') %}
         <button type="button" data-on-click="syncTrophies" class="btn btn-primary" id="syncTrophiesBtn">
             <span class="btn-icon">🔄</span>
             {{ _('Sync Trophies') }}
@@ -48,6 +49,7 @@
     <div class="card-body" style="text-align: center; padding: 60px 20px;">
         <div style="font-size: 4rem; margin-bottom: 20px;">🏆</div>
         <h2 style="margin-bottom: 10px;">{{ _('No PSN Trophies Found') }}</h2>
+        {% if has_permission('edit') %}
         <p class="text-muted" style="margin-bottom: 20px;">
             {{ _('Click "Sync Trophies" to fetch your trophy data from PlayStation Network.') }}
         </p>
@@ -55,6 +57,7 @@
             <span class="btn-icon">🔄</span>
             {{ _('Sync Trophies') }}
         </button>
+        {% endif %}
     </div>
 </section>
 
@@ -84,28 +87,32 @@
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/platinum.png') }}" alt="{{ _('Platinum') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Platinum') }}</div>
-            <div class="stat-value platinum">{{ stats.platinum_earned|default(0)|format_number }} / {{ stats.platinum_total|default(0)|format_number }}</div>
+            {% set count = stats.platinum_earned|default(0)|format_number ~ ' / ' ~ stats.platinum_total|default(0)|format_number %}
+            <div class="stat-value platinum" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/gold.png') }}" alt="{{ _('Gold') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Gold') }}</div>
-            <div class="stat-value gold">{{ stats.gold_earned|default(0)|format_number }} / {{ stats.gold_total|default(0)|format_number }}</div>
+            {% set count = stats.gold_earned|default(0)|format_number ~ ' / ' ~ stats.gold_total|default(0)|format_number %}
+            <div class="stat-value gold" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/silver.png') }}" alt="{{ _('Silver') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Silver') }}</div>
-            <div class="stat-value silver">{{ stats.silver_earned|default(0)|format_number }} / {{ stats.silver_total|default(0)|format_number }}</div>
+            {% set count = stats.silver_earned|default(0)|format_number ~ ' / ' ~ stats.silver_total|default(0)|format_number %}
+            <div class="stat-value silver" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
     <div class="psn-stat-box">
         <div class="stat-icon"><img src="{{ url_for('static', filename='images/trophies/bronze.png') }}" alt="{{ _('Bronze') }}" class="trophy-stat-icon"></div>
         <div class="stat-details">
             <div class="stat-label">{{ _('Bronze') }}</div>
-            <div class="stat-value bronze">{{ stats.bronze_earned|default(0)|format_number }} / {{ stats.bronze_total|default(0)|format_number }}</div>
+            {% set count = stats.bronze_earned|default(0)|format_number ~ ' / ' ~ stats.bronze_total|default(0)|format_number %}
+            <div class="stat-value bronze" style="--chars: {{ count|length }}">{{ count }}</div>
         </div>
     </div>
 </div>
@@ -155,6 +162,8 @@
         </select>
     </div>
 
+    {# Selecting games is only for syncing them. #}
+    {% if has_permission('edit') %}
     <!-- Bulk Controls -->
     <div class="bulk-controls">
         <button type="button" class="filter-btn bulk-btn" data-on-click="PSNTrophyController.toggleBulkMode" id="psnBulkModeBtn">
@@ -173,6 +182,7 @@
             <span class="filter-icon">🔄</span> {% trans %}Sync Selected{% endtrans %} (<span id="psnSelectedCount">0</span>)
         </button>
     </div>
+    {% endif %}
 </div>
 
 <!-- Alphabet Jump Navigation -->
@@ -284,41 +294,6 @@
 
 {% block styles %}
 <style>
-/* ============================================================
-   PSN Profile Bar
-   ============================================================ */
-.psn-profile-bar {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md) var(--spacing-lg);
-    background: color-mix(in srgb, var(--card-bg) 80%, transparent);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    margin-bottom: var(--spacing-lg);
-}
-
-.psn-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-psn), var(--brand-psn-deep));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    border: 2px solid var(--accent-psn);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--accent-psn) 40%, transparent);
-    overflow: hidden;
-}
-
-.psn-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
 .psn-profile-info {
     flex: 1;
 }
@@ -350,8 +325,9 @@
    PSN Stats Bar
    ============================================================ */
 .psn-stats-bar {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--spacing-md);
     margin-bottom: var(--spacing-xl);
 }
@@ -389,6 +365,18 @@
 
 .psn-stat-box .stat-details {
     flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    container-type: inline-size;
+}
+
+/* Too narrow a bar for icon and count side by side: stack them. */
+@container (max-width: 1100px) {
+    .psn-stat-box {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-md);
+    }
 }
 
 .psn-stat-box .stat-label {
@@ -402,9 +390,11 @@
 
 .psn-stat-box .stat-value {
     font-family: var(--font-heading);
-    font-size: 1.6rem;
+    /* One line, shrinking to fit by the number of characters (--chars). An
+       Orbitron character is about 0.66 of its size wide. */
+    font-size: min(1.6rem, calc(100cqi / (var(--chars, 1) * 0.68)));
     font-weight: 700;
-    letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .psn-stat-box .stat-value.platinum { color: var(--trophy-platinum); }
@@ -705,7 +695,7 @@
     color: var(--neon-green);
 }
 
-/* Trophy Mini Badges */
+/* Trophy counts */
 .trophy-counts {
     display: flex;
     gap: 6px;
@@ -713,60 +703,18 @@
     flex-wrap: wrap;
 }
 
-.trophy-mini-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 0.65rem;
-    font-weight: 600;
-    padding: 1px 5px;
-    border-radius: 3px;
-    white-space: nowrap;
-}
-
-.trophy-mini-badge .t-icon {
-    width: 14px;
-    height: 14px;
-    object-fit: contain;
-    vertical-align: middle;
-}
-
-.tmb-platinum {
-    background: color-mix(in srgb, var(--trophy-platinum) 15%, transparent);
-    color: var(--trophy-platinum);
-    border: 1px solid color-mix(in srgb, var(--trophy-platinum) 25%, transparent);
-}
-
-.tmb-gold {
-    background: color-mix(in srgb, var(--trophy-gold) 15%, transparent);
-    color: var(--trophy-gold);
-    border: 1px solid color-mix(in srgb, var(--trophy-gold) 25%, transparent);
-}
-
-.tmb-silver {
-    background: color-mix(in srgb, var(--trophy-silver) 15%, transparent);
-    color: var(--trophy-silver);
-    border: 1px solid color-mix(in srgb, var(--trophy-silver) 25%, transparent);
-}
-
-.tmb-bronze {
-    background: color-mix(in srgb, var(--trophy-bronze) 15%, transparent);
-    color: var(--trophy-bronze);
-    border: 1px solid color-mix(in srgb, var(--trophy-bronze) 25%, transparent);
-}
-
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
     .psn-stats-bar {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 480px) {
     .psn-stats-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

@@ -51,7 +51,7 @@ def _poll(was_active, status):
 def test_a_job_that_finishes_says_so():
     """`wasActive` was read after updateToasts overwrote it, so the end of a
     running job was never noticed."""
-    assert _poll(True, {'running': False, 'completed': True}) == ['job-completed']
+    assert _poll(True, {'running': False, 'completed': True}) == ['job-ended']
 
 
 @needs_node

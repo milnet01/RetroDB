@@ -46,11 +46,9 @@ MAX_MESSAGES = 10
 MESSAGE_CHARS = 200
 SERVER_START_SECONDS = 120
 PAGE_TIMEOUT_MS = 30_000
-# Console lines dropped from the report: Chrome's notice about two
-# Permissions-Policy features it no longer knows (on every page), and its
-# echo of a failed load, which failed_requests already lists.
-IGNORED_CONSOLE = ('Permissions-Policy header: Unrecognized feature',
-                   'Failed to load resource')
+# Console lines dropped from the report: Chrome's echo of a failed load,
+# which failed_requests already lists.
+IGNORED_CONSOLE = ('Failed to load resource',)
 # The scratch copy starts with no scraped media, so these always 404 there.
 MEDIA_PREFIX = '/static/images/'
 # Wide screenshots are halved to save the reader's tokens; narrow ones are
@@ -131,6 +129,21 @@ def clip(text: str) -> str:
     return text if len(text) <= MESSAGE_CHARS else text[:MESSAGE_CHARS] + '…'
 
 
+def sign_in(page, base: str, user_id: int, password: str) -> None:
+    """Sign in and wait to leave the login page; stop the walk if it stays.
+
+    The login page's loginUser() returns nothing, so the address is the answer.
+    """
+    page.goto(f'{base}/login', timeout=PAGE_TIMEOUT_MS)
+    page.evaluate('([i, p]) => loginUser(i, p)', [user_id, password])
+    try:
+        page.wait_for_url(lambda url: not url.split('?')[0].endswith('/login'),
+                          wait_until='networkidle', timeout=PAGE_TIMEOUT_MS)
+    except Exception as exc:
+        raise SystemExit('sign-in failed on the scratch server: '
+                         'still on the login page') from exc
+
+
 def walk(base: str, pages: list[str], widths: list[int], out: Path,
          user_id: int | None, password: str, full_page: bool) -> list[dict]:
     from PIL import Image
@@ -144,11 +157,7 @@ def walk(base: str, pages: list[str], widths: list[int], out: Path,
             context = browser.new_context(viewport={'width': width, 'height': height})
             page = context.new_page()
             if user_id is not None:
-                page.goto(f'{base}/login', timeout=PAGE_TIMEOUT_MS)
-                ok = page.evaluate('([i, p]) => loginUser(i, p)', [user_id, password])
-                page.wait_for_timeout(1000)
-                if ok is False:
-                    raise SystemExit('sign-in failed on the scratch server')
+                sign_in(page, base, user_id, password)
             for path in pages:
                 log: dict = {'console': [], 'page_errors': [], 'failed_requests': []}
                 missing_media = []
