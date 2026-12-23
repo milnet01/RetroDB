@@ -48,16 +48,11 @@ def test_media_force_reaches_the_tgdb_applier(monkeypatch):
     assert seen['media_force'] is True
 
 
-def test_media_force_reaches_the_esde_media_copy(monkeypatch):
+def test_media_force_marks_the_box_art_esde_replaces(monkeypatch):
     from scraper import hybrid_scraper as hs
     import scraper.scrape_esde as esde
-    seen = {}
-
-    def fake_copy(*a, **kw):
-        seen.update(kw)
-        return {}
-    monkeypatch.setattr(esde, 'copy_esde_media', fake_copy)
+    monkeypatch.setattr(esde, 'copy_esde_media', lambda *a, **kw: {'boxart': '1_new.png'})
     metadata = defaultdict(lambda: None)
-    hs._merge_esde(metadata, {}, {'filled_fields': []}, 1, 'nes',
-                   media_force=True, fill_only=True)
-    assert seen['force_overwrite'] is True
+    result = {'filled_fields': []}
+    hs._merge_esde(metadata, {}, result, 1, 'nes', media_force=True, fill_only=True)
+    assert result['_replaced_art'] == {'boxart'}

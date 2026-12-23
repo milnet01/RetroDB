@@ -684,17 +684,13 @@ _ESDE_SCREENSHOTS = (
 )
 
 
-def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
-                    force_overwrite=False):
+def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None):
     """Copy one game's ES-DE media into RetroDB's folders; writes no column.
 
     `existing` maps a media field to its current value. A field that has one
     is left alone, whatever mode this is, so a file another source just
     downloaded is never replaced or deleted. Screenshots are appended to
     `existing['screenshots']`, skipping any that look like one already there.
-
-    `force_overwrite` (Full Re-scrape) deletes the row's old box art once ES-DE
-    has really supplied a replacement.
 
     Returns the names copied in this run only: {field: filename} for single
     media, {'box_scans_media': name} for the disc or cartridge picture, and
@@ -706,7 +702,7 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
     try:
         conn = get_scraper_conn()
         row = conn.execute("""
-            SELECT g.rom_path, s.folder, g.boxart, g.boxart_3d
+            SELECT g.rom_path, s.folder
             FROM games g
             JOIN systems s ON g.system_id = s.id
             WHERE g.id = ?
@@ -717,7 +713,7 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
             logger.error(f"Game {db_game_id} not found")
             return copied
 
-        rom_path, sys_folder, db_boxart, db_boxart_3d = tuple(row)
+        rom_path, sys_folder = tuple(row)
         system_folder = system_folder or sys_folder
         esde_data = game_data.get('esde_data', game_data)
         names = _media_names(rom_path, esde_data)
@@ -770,18 +766,6 @@ def copy_esde_media(db_game_id, game_data, system_folder=None, existing=None,
                     logger.error(f"  Failed to copy physical media: {e}")
                     if os.path.exists(dest):
                         os.remove(dest)
-
-        # Old box art goes only once its replacement is really here.
-        if force_overwrite:
-            for field, old in (('boxart', db_boxart), ('boxart_3d', db_boxart_3d)):
-                if old and copied.get(field) and copied[field] != old:
-                    old_path = os.path.join(IMAGE_PATH, field, old)
-                    if os.path.exists(old_path):
-                        try:
-                            os.remove(old_path)
-                            logger.info(f"  Deleted old {field} (replaced): {old}")
-                        except OSError as e:
-                            logger.warning(f"  Could not delete old {field}: {e}")
 
         # Screenshots: always appended, never replaced.
         listed = [s.strip() for s in (existing.get('screenshots') or '').split(',') if s.strip()]

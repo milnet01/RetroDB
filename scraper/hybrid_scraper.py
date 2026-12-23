@@ -707,6 +707,21 @@ def _left_out(field, metadata, to_write):
     return metadata.get(field) is not None and field in to_write and to_write[field] is None
 
 
+def _delete_replaced_art(before, saved, fields):
+    """Full Re-scrape: delete the box art `fields` named before this scrape,
+    with its small copies, unless a row still names it. Call after the commit,
+    so a failed save never costs the file the row names."""
+    old = {field: before[field] for field in fields
+           if before.get(field) and saved.get(field) and saved[field] != before[field]}
+    if not old:
+        return
+    from services.media_cleanup import delete_unshared_media
+    try:
+        delete_unshared_media(old, box_faces=False)
+    except Exception as e:  # the scrape is saved; a file left over is harmless
+        logger.warning(f"Could not delete replaced art {old}: {e}")
+
+
 def _save_game_row(c, metadata, scrape_history_json, db_game_id, mark_scraped=True):
     """Write the assembled metadata back to the games row (fill-only).
 
@@ -1338,8 +1353,11 @@ def _merge_esde(metadata, details, result, db_game_id, system_folder,
             metadata['modes'] = modes_from_player_count(details.get('players'))
 
     from scraper.scrape_esde import copy_esde_media
-    copied = copy_esde_media(db_game_id, details, system_folder,
-                             existing=metadata, force_overwrite=media_force)
+    copied = copy_esde_media(db_game_id, details, system_folder, existing=metadata)
+    if media_force:
+        # The old box art these replace, for _delete_replaced_art once saved.
+        result.setdefault('_replaced_art', set()).update(
+            field for field in ('boxart', 'boxart_3d') if copied.get(field))
     for field in ('boxart', 'boxart_3d', 'boxart_back', 'fanart', 'game_logo', 'video', 'manual'):
         fill(field, copied.get(field))
     if copied.get('boxart'):
@@ -1946,6 +1964,7 @@ def apply_hybrid_metadata(db_game_id, primary_source, primary_id, system_folder,
         # record is saved.
         from services.box_scans import drop_replaced
         drop_replaced(game.get('box_scans'), to_write.get('box_scans'))
+        _delete_replaced_art(game, to_write, result.pop('_replaced_art', ()))
         # The 3D box, from the scans just saved (PASS-59-326). It never
         # raises, and does nothing when the inputs are unchanged.
         from services.box3d.build import build_for_game
