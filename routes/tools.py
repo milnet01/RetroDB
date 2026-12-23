@@ -35,6 +35,7 @@ from services.security import safe_path
 from PIL.Image import DecompressionBombError
 
 from scraper.image_dedup import compute_dhash
+from scraper.scan_roms import is_folder_game
 from scraper.rom_tools import (DEFAULT_UNWANTED_PATTERNS, _safe_under_root, _timestamp,
                                chd_system_of, chd_verify_failure)
 from services import screenshot_fit
@@ -1164,8 +1165,13 @@ def _duplicate_scan_files(path, recursive, extensions, rom_root, task):
                 and _safe_under_root(Path(filepath), rom_root))
 
     files = []
+    # PASS-59-840 — a folder game is one ROM: nothing inside it is a copy,
+    # also when the folder scanned is itself inside one.
+    if any(is_folder_game(part) for part in os.path.relpath(path, rom_root).split(os.sep)):
+        return files
     if recursive:
         for root, dirs, filenames in os.walk(path):
+            dirs[:] = [d for d in dirs if not is_folder_game(d)]
             tracks = tracks_in(root)
             files.extend(fp for fp in (os.path.join(root, n) for n in filenames)
                          if wanted(fp, tracks))

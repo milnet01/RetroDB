@@ -24,6 +24,12 @@ logger = logging.getLogger(__name__)
 # HELPER FUNCTIONS
 # =============================================================================
 
+def is_folder_game(name):
+    """Whether a folder of this name is one whole game, so the files inside it
+    are never ROMs of their own."""
+    return name.upper().endswith('.PS3')
+
+
 def _rom_entries(system_path, is_ps3, extensions):
     """(path, file name) of each ROM in one system folder, in directory order.
 
@@ -47,7 +53,7 @@ def _rom_entries(system_path, is_ps3, extensions):
         if name.startswith('.') or name == 'systeminfo.txt':
             continue
         if is_ps3:
-            wanted = ((os.path.isdir(path) and name.upper().endswith('.PS3'))
+            wanted = ((os.path.isdir(path) and is_folder_game(name))
                       or (os.path.isfile(path) and name.lower().endswith('.iso')))
         else:
             wanted = (os.path.isfile(path)
