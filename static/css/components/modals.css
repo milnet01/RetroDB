@@ -566,6 +566,13 @@ html .update-overlay {
     padding-bottom: max(var(--spacing-md), var(--toast-room, 0px));
 }
 
+/* A long message or form scrolls inside its dialog instead of running off the
+   window (PASS-59-821). */
+html :is(.custom-modal-content, .scrape-modal-content, .bulk-scrape-content) {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
 /* While a notice shows, a tall dialog shrinks into the room left and scrolls.
    !important beats the max-height some dialogs set inline. */
 html:has(#unifiedToastContainer > *) :is(.modal-overlay, .modal, .custom-modal,

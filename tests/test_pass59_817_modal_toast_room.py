@@ -36,3 +36,12 @@ def test_a_tall_dialog_is_capped_only_while_a_notice_shows():
     for selectors, body in capped:
         assert ':has(#unifiedToastContainer > *)' in selectors
         assert 'overflow-y: auto' in body
+
+
+def test_a_long_dialog_scrolls_with_no_notice_too():
+    """PASS-59-821"""
+    scrolls = set()
+    for selectors, body in _rules():
+        if 'max-height: 90vh' in body and 'overflow-y: auto' in body and 'Toast' not in selectors:
+            scrolls |= _listed(selectors)
+    assert {'.custom-modal-content', '.scrape-modal-content', '.bulk-scrape-content'} <= scrolls
