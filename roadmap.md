@@ -12767,7 +12767,7 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
   Source: review-code 2026-12-23, confirmed by finding-checker 2026-12-24.
   Priority: 2.
 
-- 📋 [PASS-59-840] **ROM Tools: duplicate and CHD deletes never take part of another game (HIGH, M).**
+- ✅ [PASS-59-840] **ROM Tools: duplicate and CHD deletes never take part of another game (HIGH, M).**
   - Name mode compares name and type only: every `disc.gdi` in its own
     folder is one group, and so is one name on two systems. Add the
     system to the key, and the folder's name for a generic file name
@@ -12781,18 +12781,23 @@ After 4.0.0 the web version still gets bug fixes and, now and then, a good new f
     the conversion. Point it at the `.chd`; in a duplicate delete,
     refuse when a playlist names a track.
   - Found by reading the code; not run yet. Each gets a failing test.
+  Done 2026-12-24 in c19e4c59 (names, other systems), e400d1ab (folder
+  games), f780c680 (a track is not converted) and a773ab2c (playlists).
+  Three new messages wait for the translation batch.
   **Layman:** The duplicate finder can offer files of different games for deletion, and a CHD conversion can delete a disc file another file still needs.
   Kind: fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
   Priority: 1.
 
-- 📋 [PASS-59-841] **An unreadable ROM keeps its RetroAchievements link and progress (HIGH, S).**
+- ✅ [PASS-59-841] **An unreadable ROM keeps its RetroAchievements link and progress (HIGH, S).**
   - `match_ra_game_for_file` falls back to the title when the file
     cannot be read. With no title match, `save_ra_link` clears the link
     and deletes every user's RetroAchievements progress for that game.
   - Return a "could not read" result, and keep the existing link. All
     callers: refresh job, scrape and the single-game route.
   - Found by reading the code; not run yet.
+  Done 2026-12-24 in 31acc5bb. A game with no link yet may still take a
+  title match when its file cannot be read.
   **Layman:** If a drive is unplugged during a RetroAchievements refresh, a game can lose its link and everyone's progress.
   Kind: fix.
   Source: review-code 2026-12-23, checked against the code 2026-12-24.
