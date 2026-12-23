@@ -331,10 +331,11 @@ PASS-59-243):
    (§10). `wishlist_scraper.free_stuck_scrapes()` returns wishlist items left
    `scraping` to `unscraped`, so scrape-all tries them again.
 3. The dashboard reads `get_recoverable_jobs()` and offers a banner.
-   `BulkScrapeJob` deduplicates single-system scrapes by
-   `(system_id, scrape_mode)` and auto-dismisses losers (`base.py:606`).
-   Multi-system scrapes (`system_id` None) are distinct selections and are
-   never deduplicated.
+   `BulkScrapeJob` records of one `(system_id, scrape_mode)` are duplicates
+   only when their game lists match or one holds the other; the longer list
+   is kept (of equal lists, the most progress, then the newest) and the rest
+   auto-dismissed. Multi-system scrapes (`system_id` None) are never
+   deduplicated.
 4. User clicks "Resume" → route claims the row (`claim_recoverable_job`;
    a second click finds it taken) and calls `<job>.resume_from_params(params,
    progress)`, which restarts the worker at `progress['current']`. **These

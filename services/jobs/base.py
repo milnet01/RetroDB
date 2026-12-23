@@ -756,9 +756,8 @@ def mark_jobs_interrupted():
 def get_recoverable_jobs():
     """Get deduplicated recoverable jobs, ordered by created_at ASC.
 
-    For bulk_scrape, multiple records for the same system can accumulate across
-    restarts.  We keep only the one with the most progress (or the newest if
-    tied) and auto-dismiss the rest so the dashboard stays clean.
+    For bulk_scrape, multiple records of the same work can accumulate across
+    restarts; the extras are auto-dismissed so the dashboard stays clean.
 
     Returns list of dicts: id, job_type, status, params (parsed), progress (parsed), created_at.
     """
@@ -783,34 +782,35 @@ def get_recoverable_jobs():
                     'created_at': row['created_at']
                 })
 
-            # Deduplicate: for bulk_scrape, keep only the best record per
-            # (system_id, scrape_mode) — prefer most progress, then newest.
-            # A multi-system scrape (system_id None) is a hand-picked game
-            # selection, so two of them are different work, not duplicates:
-            # keying them all to (None, mode) auto-dismissed all but one.
-            best = {}  # key -> job
+            # Deduplicate: for bulk_scrape, two records of one (system_id,
+            # scrape_mode) are one piece of work only when their game lists
+            # match, or one holds the other: a hand-picked selection carries
+            # its system id too. The longer list is kept; of two equal lists,
+            # the most progress, then the newest. A multi-system scrape
+            # (system_id None) is never deduplicated.
+            best = {}  # key -> [(job, its game ids)]
             dismiss_ids = []
             jobs = []
 
             for job in all_jobs:
                 if job['job_type'] == 'bulk_scrape' and job['params'].get('system_id') is not None:
-                    sid = job['params'].get('system_id')
-                    mode = job['params'].get('scrape_mode', 'fill_missing')
-                    key = (sid, mode)
-                    prev = best.get(key)
-                    if prev is None:
-                        best[key] = job
+                    key = (job['params'].get('system_id'),
+                           job['params'].get('scrape_mode', 'fill_missing'))
+                    games = {g for g in job['params'].get('game_ids') or () if g is not None}
+                    kept = best.setdefault(key, [])
+                    twin = next((n for n, (_job, other) in enumerate(kept)
+                                 if games <= other or other <= games), None)
+                    if twin is None:
+                        kept.append((job, games))
+                        continue
+                    prev, other = kept[twin]
+                    rank = (len(games), job['progress'].get('current', 0), job['created_at'])
+                    if rank > (len(other), prev['progress'].get('current', 0),
+                               prev['created_at']):
+                        dismiss_ids.append(prev['id'])
+                        kept[twin] = (job, games)
                     else:
-                        # Keep the one with more progress; if tied, keep newest
-                        prev_progress = prev['progress'].get('current', 0)
-                        this_progress = job['progress'].get('current', 0)
-                        if this_progress > prev_progress or (
-                            this_progress == prev_progress and job['created_at'] > prev['created_at']
-                        ):
-                            dismiss_ids.append(prev['id'])
-                            best[key] = job
-                        else:
-                            dismiss_ids.append(job['id'])
+                        dismiss_ids.append(job['id'])
                 else:
                     jobs.append(job)
 
@@ -826,7 +826,7 @@ def get_recoverable_jobs():
                 logger.info(f"Auto-dismissed {len(dismiss_ids)} duplicate recoverable job(s)")
 
             # Merge: non-bulk_scrape jobs + deduplicated bulk_scrape jobs
-            jobs.extend(best.values())
+            jobs.extend(job for kept in best.values() for job, _games in kept)
             jobs.sort(key=lambda j: j['created_at'])
             return jobs
         finally:
