@@ -205,15 +205,6 @@ class AltTitlesBackfillJob:
     def _backfill_game(self, write_conn, game, scraper_manager, merge_alt_titles,
                        source_game_id):
         """Search for one game and store the alternate titles and source ids."""
-        existing = []
-        if game.get('alternate_titles'):
-            try:
-                parsed = json.loads(game['alternate_titles'])
-                if isinstance(parsed, list):
-                    existing = parsed
-            except (ValueError, TypeError):
-                existing = []
-
         # Unified search over IGDB and ScreenScraper, the two
         # sources whose results carry alt titles, already
         # sorted by score.
@@ -275,6 +266,21 @@ class AltTitlesBackfillJob:
             with self._lock:
                 self.no_new_alts_count += 1
             return
+
+        # Merge into what is stored now, not what the run began with: a
+        # scrape or a merge of duplicates may have added names since.
+        row = write_conn.execute(
+            "SELECT alternate_titles FROM games WHERE id = ?", (game['id'],)).fetchone()
+        if row is None:
+            return
+        existing = []
+        if row[0]:
+            try:
+                parsed = json.loads(row[0])
+                if isinstance(parsed, list):
+                    existing = parsed
+            except (ValueError, TypeError):
+                existing = []
 
         merged = merge_alt_titles(existing, new_alts,
                                   primary_title=game['title'])
