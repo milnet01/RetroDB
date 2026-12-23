@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:49+0200\n"
+"POT-Creation-Date: 2026-12-23 12:52+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: tr\n"
@@ -230,8 +230,8 @@ msgstr "Sistem bulunamadı veya başarım içeren oyunu yok"
 #: routes/games.py:1095 routes/games.py:1224 routes/games.py:1384
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:740
-#: routes/reports.py:842 routes/trophies.py:1576 services/cheats.py:1072
+#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:790
+#: routes/reports.py:892 routes/trophies.py:1576 services/cheats.py:1072
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Oyun bulunamadı"
@@ -640,8 +640,8 @@ msgstr "Bonus disk, yalnızca bir seviye olacak şekilde bir ana Oyun'a bağlan�
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1509
 #: routes/games.py:1555 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
-#: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:646
-#: routes/scraper.py:667 routes/settings.py:325 routes/settings.py:352
+#: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:653
+#: routes/scraper.py:674 routes/settings.py:325 routes/settings.py:352
 #: routes/settings.py:457 routes/settings.py:542 routes/settings.py:575
 #: routes/settings.py:618 routes/settings.py:632 routes/settings.py:661
 #: routes/steam_achievements.py:142 routes/systems.py:165 routes/systems.py:371
@@ -663,7 +663,7 @@ msgstr "İstek gövdesi bir JSON nesnesi olmalıdır"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id veya parent_id eksik"
 
-#: routes/bonus_discs.py:342 routes/reports.py:830
+#: routes/bonus_discs.py:342 routes/reports.py:880
 msgid "Missing game_id"
 msgstr "game_id eksik"
 
@@ -1060,12 +1060,12 @@ msgstr "Yapay zeka kazıyıcı modülü kullanılamıyor"
 msgid "No filename provided"
 msgstr "Dosya adı sağlanmadı"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:783 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Geçersiz dosya adı"
 
-#: routes/games_media.py:93 routes/reports.py:742 routes/reports.py:844
+#: routes/games_media.py:93 routes/reports.py:792 routes/reports.py:894
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME bir oyunu dosya adından bulur, bu yüzden bu dosyanın adı "
@@ -1075,7 +1075,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "ROM dosyası diskte bulunamadı"
 
-#: routes/games_media.py:103 routes/reports.py:773 routes/reports.py:857
+#: routes/games_media.py:103 routes/reports.py:823 routes/reports.py:907
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1084,20 +1084,20 @@ msgstr ""
 "adlandırmak o diski bozar. Bunun yerine .cue veya .gdi dosyasını yeniden "
 "adlandırın."
 
-#: routes/games_media.py:118 routes/reports.py:782 routes/reports.py:902
+#: routes/games_media.py:118 routes/reports.py:832 routes/reports.py:952
 msgid "Destination is outside the configured ROM root"
 msgstr "Hedef, yapılandırılmış ROM kök dizininin dışında"
 
-#: routes/games_media.py:122 routes/reports.py:786
+#: routes/games_media.py:122 routes/reports.py:836
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Yeniden adlandırılamıyor: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:792 routes/reports.py:908
+#: routes/games_media.py:127 routes/reports.py:842 routes/reports.py:958
 msgid "A file with that name already exists"
 msgstr "Bu isimde bir dosya zaten mevcut"
 
-#: routes/games_media.py:130 routes/reports.py:801
+#: routes/games_media.py:130 routes/reports.py:851
 msgid "M3U files must keep the .m3u extension"
 msgstr "M3U dosyaları .m3u uzantısını korumalıdır"
 
@@ -1374,7 +1374,7 @@ msgstr "Arcade"
 msgid "Game engines"
 msgstr "Oyun motorları"
 
-#: routes/museum.py:488 routes/scraper.py:934
+#: routes/museum.py:488 routes/scraper.py:939
 msgid "No AI provider configured"
 msgstr "Yapay zeka sağlayıcısı yapılandırılmamış"
 
@@ -1555,24 +1555,24 @@ msgstr "%(name)s sistemi RetroAchievements'ı desteklemiyor"
 msgid "That job is no longer waiting"
 msgstr "Bu iş artık beklemiyor"
 
-#: routes/reports.py:544
+#: routes/reports.py:545
 msgid "Unknown system"
 msgstr "Bilinmeyen sistem"
 
-#: routes/reports.py:552 routes/reports.py:642
+#: routes/reports.py:553 routes/reports.py:676
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "ROM yolu yapılandırılmamış. Ayarlamak için Ayarlar → Yollar bölümüne "
 "gidin."
 
-#: routes/reports.py:601
+#: routes/reports.py:635
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr ""
 "%(sheet)s hiçbir parça dosyası belirtmiyor, bu yüzden bu oyun "
 "düzenlenmedi."
 
-#: routes/reports.py:608
+#: routes/reports.py:642
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -1581,7 +1581,7 @@ msgstr ""
 "%(sheet)s, yanında bulunmayan %(track)s parçasını belirtiyor, bu yüzden "
 "bu oyun düzenlenmedi."
 
-#: routes/reports.py:618
+#: routes/reports.py:652
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -1590,60 +1590,76 @@ msgstr ""
 "%(sheet)s de %(track)s dosyasını kullanıyor, bu yüzden onu taşımak o "
 "diski bozar. Bu oyun düzenlenmedi."
 
-#: routes/reports.py:635
+#: routes/reports.py:669
 msgid "Missing required parameters"
 msgstr "Gerekli parametreler eksik"
 
-#: routes/reports.py:638 routes/reports.py:648 routes/tools.py:667
+#: routes/reports.py:672 routes/reports.py:682 routes/tools.py:667
 #: routes/tools.py:731 routes/tools.py:778
 msgid "Invalid path"
 msgstr "Geçersiz yol"
 
-#: routes/reports.py:655 routes/reports.py:685
+#: routes/reports.py:689 routes/reports.py:719
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s zaten var. Önce taşıyın veya yeniden adlandırın."
 
-#: routes/reports.py:661
+#: routes/reports.py:695
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Klasör mevcut değil: %(folder_path)s"
 
-#: routes/reports.py:730
+#: routes/reports.py:752
+#, python-format
+msgid ""
+"Organizing failed (%(reason)s), and these files could not be put back. "
+"They are still in the folder %(folder)s: %(files)s"
+msgstr ""
+"Düzenleme başarısız oldu (%(reason)s) ve şu dosyalar geri konamadı. Hâlâ "
+"%(folder)s klasöründeler: %(files)s"
+
+#: routes/reports.py:754
+#, python-format
+msgid "Organizing failed (%(reason)s). Every file was put back where it was."
+msgstr ""
+"Düzenleme başarısız oldu (%(reason)s). Tüm dosyalar eski yerine geri "
+"kondu."
+
+#: routes/reports.py:780
 msgid "Missing game_id or new_name"
 msgstr "game_id veya new_name eksik"
 
-#: routes/reports.py:746 routes/reports.py:848
+#: routes/reports.py:796 routes/reports.py:898
 msgid "No ROM path set"
 msgstr "ROM yolu ayarlanmamış"
 
-#: routes/reports.py:752
+#: routes/reports.py:802
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Bu dosya son taramadan sonra yeniden adlandırılmış. Yeniden tarayın, "
 "sonra adlandırın."
 
-#: routes/reports.py:754
+#: routes/reports.py:804
 msgid "The file already has this name; nothing to rename."
 msgstr "Dosya zaten bu ada sahip; yeniden adlandırılacak bir şey yok."
 
-#: routes/reports.py:769 routes/reports.py:853
+#: routes/reports.py:819 routes/reports.py:903
 msgid "ROM file not found"
 msgstr "ROM dosyası bulunamadı"
 
-#: routes/reports.py:861
+#: routes/reports.py:911
 msgid "No scraped title available"
 msgstr "Kazınmış başlık mevcut değil"
 
-#: routes/reports.py:873
+#: routes/reports.py:923
 msgid "Title is empty after sanitization"
 msgstr "Temizleme sonrası başlık boş"
 
-#: routes/reports.py:876
+#: routes/reports.py:926
 msgid "Generated filename contains invalid characters"
 msgstr "Oluşturulan dosya adı geçersiz karakterler içeriyor"
 
-#: routes/reports.py:882
+#: routes/reports.py:932
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1688,58 +1704,58 @@ msgstr "geçersiz kazıyıcı ayarları: %(reason)s"
 msgid "invalid api keys: %(reason)s"
 msgstr "geçersiz API anahtarları: %(reason)s"
 
-#: routes/scraper.py:663
+#: routes/scraper.py:670
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "%(scraper)s için kota kontrolü desteklenmiyor"
 
-#: routes/scraper.py:711
+#: routes/scraper.py:718
 msgid "No TGDB API key configured"
 msgstr "TGDB API anahtarı yapılandırılmamış"
 
-#: routes/scraper.py:770
+#: routes/scraper.py:777
 msgid "No ScreenScraper credentials configured"
 msgstr "ScreenScraper kimlik bilgileri yapılandırılmamış"
 
-#: routes/scraper.py:777
+#: routes/scraper.py:782
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper HTTP %(code)s yanıtı verdi"
 
-#: routes/scraper.py:796
+#: routes/scraper.py:801
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "ScreenScraper'dan geçersiz JSON yanıtı"
 
-#: routes/scraper.py:799
+#: routes/scraper.py:804
 msgid "Error parsing API response"
 msgstr "API yanıtı ayrıştırılırken hata"
 
-#: routes/scraper.py:816
+#: routes/scraper.py:821
 msgid "No RAWG API key configured"
 msgstr "RAWG API anahtarı yapılandırılmamış"
 
-#: routes/scraper.py:852
+#: routes/scraper.py:857
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements hız sınırlarını yayımlamaz."
 
-#: routes/scraper.py:942
+#: routes/scraper.py:947
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Bilinmeyen yapay zeka sağlayıcısı: %(provider)s"
 
-#: routes/scraper.py:956 routes/scraper.py:957
+#: routes/scraper.py:961 routes/scraper.py:962
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s API anahtarını reddetti. Anahtarı kontrol edip yeniden "
 "kaydedin."
 
-#: routes/scraper.py:958
+#: routes/scraper.py:963
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr "%(provider)s ödeme istiyor: hesapta kredi yok ya da faturalandırma kapalı."
 
-#: routes/scraper.py:959
+#: routes/scraper.py:964
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1748,12 +1764,12 @@ msgstr ""
 "%(provider)s bir kullanım sınırına ulaşıldığını söylüyor. Daha sonra "
 "yeniden deneyin ya da planınızı kontrol edin."
 
-#: routes/scraper.py:961
+#: routes/scraper.py:966
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s %(code)s hatasıyla yanıt verdi."
 
-#: routes/scraper.py:986
+#: routes/scraper.py:991
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Bağlantı hatası: %(error)s"
@@ -5235,7 +5251,7 @@ msgstr "Kaynak Seç"
 
 #: services/js_i18n_strings.py:1294 templates/chd_converter.html:201
 #: templates/chd_verify.html:174 templates/game_imports.html:429
-#: templates/psn_trophies.html:772
+#: templates/psn_trophies.html:745
 #, python-brace-format
 msgid "Select {name}"
 msgstr "{name} seç"
@@ -5401,7 +5417,7 @@ msgid "Starting {title}"
 msgstr "{title} başlatılıyor"
 
 #: services/js_i18n_strings.py:1324 templates/archive_scanner.html:1637
-#: templates/psn_trophies.html:1585
+#: templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "Başlatılıyor..."
 
@@ -6257,17 +6273,17 @@ msgstr "🛑 Sunucuyu Kapat"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Eksik ROM'ları Temizle"
 
-#: services/launch_resolver.py:224
+#: services/launch_resolver.py:232
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Bilinmeyen şablon değişkeni: %(name)s"
 
-#: services/launch_resolver.py:305 services/player.py:277
+#: services/launch_resolver.py:313 services/player.py:277
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "%(field)s %(value)s ayrıştırılamıyor: %(error)s"
 
-#: services/launch_resolver.py:310
+#: services/launch_resolver.py:318
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -6277,85 +6293,85 @@ msgstr ""
 "çalıştırılabilir dosya yolu) ya da Otomatik algıla'ya tıklayın veya "
 "emülatörü paket yöneticinizle kurarak PATH üzerinde olmasını sağlayın."
 
-#: services/launch_resolver.py:324
+#: services/launch_resolver.py:332
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr ""
 "Özel çalıştırılabilir dosya yolu çalıştırılabilen bir program değil: "
 "%(path)s."
 
-#: services/launch_resolver.py:338
+#: services/launch_resolver.py:346
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Emülatör programı PATH üzerinde bulunamadı: %(name)s."
 
-#: services/launch_resolver.py:372
+#: services/launch_resolver.py:380
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "%(system)s sistemi için yapılandırılmış emülatör yok"
 
-#: services/launch_resolver.py:519
+#: services/launch_resolver.py:527
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s, args_template içinde %(token)s öğesinin parçası değil, tam bir "
 "argüman olmalıdır"
 
-#: services/launch_resolver.py:524
+#: services/launch_resolver.py:532
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "args_template içinde %(token)s okunamıyor: %(error)s"
 
-#: services/launch_resolver.py:556
+#: services/launch_resolver.py:564
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "ROM dosyası bulunamadı: %(path)s"
 
-#: services/launch_resolver.py:558
+#: services/launch_resolver.py:566
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "ROM yolu bir dosya veya klasör değil: %(path)s"
 
-#: services/launch_resolver.py:562
+#: services/launch_resolver.py:570
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr "ROM yolu yapılandırılmış tarama klasörlerinin dışında: %(path)s"
 
-#: services/launch_resolver.py:566
+#: services/launch_resolver.py:574
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s başlatılmıyor: %(problem)s"
 
-#: services/launch_resolver.py:649
+#: services/launch_resolver.py:657
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Oynatıcının %(system)s sistemi için çekirdeği yok"
 
-#: services/launch_resolver.py:654
+#: services/launch_resolver.py:662
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Bu bilgisayar için derlenmiş bir %(system)s çekirdeği yok."
 
-#: services/launch_resolver.py:674 services/player.py:338
+#: services/launch_resolver.py:682 services/player.py:338
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Oynatıcı ayarları yazılamıyor (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:716
+#: services/launch_resolver.py:724
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "%(id)s numaralı oyun bulunamadı"
 
-#: services/launch_resolver.py:722
+#: services/launch_resolver.py:730
 msgid "The emulator chosen for this game no longer exists"
 msgstr "Bu oyun için seçilen emülatör artık yok"
 
-#: services/launch_resolver.py:724
+#: services/launch_resolver.py:732
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "%(name)s emülatörü kapalı"
 
-#: services/launch_resolver.py:739
+#: services/launch_resolver.py:747
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -6364,7 +6380,7 @@ msgstr ""
 "%(system)s sistemi için RetroArch seçili, ancak bir RetroArch çekirdeği "
 "ayarlanmamış"
 
-#: services/launch_resolver.py:744
+#: services/launch_resolver.py:752
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "RetroArch çekirdeği bulunamadı: %(path)s"
@@ -8011,7 +8027,7 @@ msgstr "Bir hata oluştu"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:438
 #: templates/chd_verify.html:340 templates/duplicate_finder.html:613
-#: templates/psn_trophies.html:1540
+#: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "Seçim Yok"
 
@@ -8838,7 +8854,7 @@ msgstr "Maksimum rütbeye ulaşıldı. Kusursuz."
 #: templates/collector_trophies.html:66 templates/local_trophies.html:67
 #: templates/local_trophies.html:69 templates/local_trophies.html:136
 #: templates/local_trophy_detail.html:109 templates/psn_trophies.html:87
-#: templates/psn_trophies.html:89 templates/psn_trophies.html:1204
+#: templates/psn_trophies.html:89 templates/psn_trophies.html:1177
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:135
 msgid "Platinum"
@@ -8851,7 +8867,7 @@ msgstr "Efsanevi dönüm noktaları"
 #: templates/collector_trophies.html:67 templates/local_trophies.html:74
 #: templates/local_trophies.html:76 templates/local_trophies.html:140
 #: templates/local_trophy_detail.html:113 templates/psn_trophies.html:95
-#: templates/psn_trophies.html:97 templates/psn_trophies.html:1208
+#: templates/psn_trophies.html:97 templates/psn_trophies.html:1181
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:139
 msgid "Gold"
@@ -8864,7 +8880,7 @@ msgstr "Uzman düzeyinde başarımlar"
 #: templates/collector_trophies.html:68 templates/local_trophies.html:81
 #: templates/local_trophies.html:83 templates/local_trophies.html:144
 #: templates/local_trophy_detail.html:117 templates/psn_trophies.html:103
-#: templates/psn_trophies.html:105 templates/psn_trophies.html:1212
+#: templates/psn_trophies.html:105 templates/psn_trophies.html:1185
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:143
 msgid "Silver"
@@ -8877,7 +8893,7 @@ msgstr "Orta düzey dönüm noktaları"
 #: templates/collector_trophies.html:69 templates/local_trophies.html:88
 #: templates/local_trophies.html:90 templates/local_trophies.html:148
 #: templates/local_trophy_detail.html:121 templates/psn_trophies.html:111
-#: templates/psn_trophies.html:113 templates/psn_trophies.html:1216
+#: templates/psn_trophies.html:113 templates/psn_trophies.html:1189
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:147
 msgid "Bronze"
@@ -11999,7 +12015,7 @@ msgstr "resim"
 msgid "Bulk Trophy Refresh"
 msgstr "Toplu Kupa Yenileme"
 
-#: templates/psn_trophies.html:239 templates/psn_trophies.html:1547
+#: templates/psn_trophies.html:239 templates/psn_trophies.html:1520
 msgid "Starting bulk refresh..."
 msgstr "Toplu yenileme başlatılıyor..."
 
@@ -12015,31 +12031,31 @@ msgstr "atlandı"
 msgid "Rate limited: ~2.5 seconds between games to respect PSN API limits"
 msgstr "Hız sınırlı: PSN API sınırlarına uymak için oyunlar arasında ~2,5 saniye"
 
-#: templates/psn_trophies.html:1103
+#: templates/psn_trophies.html:1076
 msgid "Could not load games."
 msgstr "Oyunlar yüklenemedi."
 
-#: templates/psn_trophies.html:1107
+#: templates/psn_trophies.html:1080
 msgid "Retry"
 msgstr "Yeniden dene"
 
-#: templates/psn_trophies.html:1439
+#: templates/psn_trophies.html:1412
 msgid "Starting PSN sync..."
 msgstr "PSN eşitlemesi başlatılıyor..."
 
-#: templates/psn_trophies.html:1515
+#: templates/psn_trophies.html:1488
 msgid "The sync is no longer running. Close this window and start it again."
 msgstr "Eşitleme artık çalışmıyor. Bu pencereyi kapatın ve yeniden başlatın."
 
-#: templates/psn_trophies.html:1540
+#: templates/psn_trophies.html:1513
 msgid "Please select at least one game to refresh."
 msgstr "Yenilemek için lütfen en az bir oyun seçin."
 
-#: templates/psn_trophies.html:1676
+#: templates/psn_trophies.html:1649
 msgid "Cancel Refresh"
 msgstr "Yenilemeyi İptal Et"
 
-#: templates/psn_trophies.html:1676
+#: templates/psn_trophies.html:1649
 msgid "Are you sure you want to cancel the bulk refresh?"
 msgstr "Toplu yenilemeyi iptal etmek istediğinizden emin misiniz?"
 

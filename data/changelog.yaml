@@ -749,6 +749,8 @@
     label: "Files you add to your own RetroArch folders now reach the browser player at the next launch, and a queued scrape moved to the front no longer runs twice. A rate-limit check that fails says which service failed and why"
   - type: fix
     label: "The home Neo Geo is now listed as a console and Visual Pinball as a computer system, instead of both as arcade"
+  - type: fix
+    label: "PS2 games stored as a .cue file now start in PCSX2, which cannot open one: RetroDB gives it the .bin file instead. If the disk fails while the Multi-Disc Organizer is moving a game, every file goes back where it was and the message says so. Checking your ScreenScraper account during a scrape now counts toward the connections your account allows"
   body: |
     <ul>
       <li><strong>4.0 is the last big web version of RetroDB.</strong> New versions

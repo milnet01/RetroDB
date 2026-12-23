@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 10:49+0200\n"
+"POT-Creation-Date: 2026-12-23 12:52+0200\n"
 "PO-Revision-Date: 2026-06-12 20:10+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -233,8 +233,8 @@ msgstr "Sistema non trovato o senza giochi con obiettivi"
 #: routes/games.py:1095 routes/games.py:1224 routes/games.py:1384
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:740
-#: routes/reports.py:842 routes/trophies.py:1576 services/cheats.py:1072
+#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:790
+#: routes/reports.py:892 routes/trophies.py:1576 services/cheats.py:1072
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Gioco non trovato"
@@ -643,8 +643,8 @@ msgstr "Un disco bonus è collegato a un gioco principale, un solo livello"
 #: routes/bonus_discs.py:239 routes/bonus_discs.py:257 routes/games.py:1509
 #: routes/games.py:1555 routes/platform_import.py:307 routes/scrape_logs.py:106
 #: routes/scrape_logs.py:211 routes/scrape_logs.py:223
-#: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:646
-#: routes/scraper.py:667 routes/settings.py:325 routes/settings.py:352
+#: routes/scrape_logs.py:255 routes/scraper.py:234 routes/scraper.py:653
+#: routes/scraper.py:674 routes/settings.py:325 routes/settings.py:352
 #: routes/settings.py:457 routes/settings.py:542 routes/settings.py:575
 #: routes/settings.py:618 routes/settings.py:632 routes/settings.py:661
 #: routes/steam_achievements.py:142 routes/systems.py:165 routes/systems.py:371
@@ -666,7 +666,7 @@ msgstr "Il corpo della richiesta deve essere un oggetto JSON"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id o parent_id mancante"
 
-#: routes/bonus_discs.py:342 routes/reports.py:830
+#: routes/bonus_discs.py:342 routes/reports.py:880
 msgid "Missing game_id"
 msgstr "game_id mancante"
 
@@ -1063,12 +1063,12 @@ msgstr "Modulo scraper AI non disponibile"
 msgid "No filename provided"
 msgstr "Nessun nome file fornito"
 
-#: routes/games_media.py:85 routes/reports.py:733 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:783 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Nome file non valido"
 
-#: routes/games_media.py:93 routes/reports.py:742 routes/reports.py:844
+#: routes/games_media.py:93 routes/reports.py:792 routes/reports.py:894
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "MAME trova un gioco dal nome del file, quindi questo file non può essere "
@@ -1078,7 +1078,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "File ROM non trovato sul disco"
 
-#: routes/games_media.py:103 routes/reports.py:773 routes/reports.py:857
+#: routes/games_media.py:103 routes/reports.py:823 routes/reports.py:907
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1086,20 +1086,20 @@ msgstr ""
 "Un file .cue o .gdi fa riferimento a questa traccia, quindi rinominarla "
 "renderebbe inutilizzabile il disco. Rinomina invece il file .cue o .gdi."
 
-#: routes/games_media.py:118 routes/reports.py:782 routes/reports.py:902
+#: routes/games_media.py:118 routes/reports.py:832 routes/reports.py:952
 msgid "Destination is outside the configured ROM root"
 msgstr "La destinazione è al di fuori della cartella ROM configurata"
 
-#: routes/games_media.py:122 routes/reports.py:786
+#: routes/games_media.py:122 routes/reports.py:836
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Impossibile rinominare: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:792 routes/reports.py:908
+#: routes/games_media.py:127 routes/reports.py:842 routes/reports.py:958
 msgid "A file with that name already exists"
 msgstr "Esiste già un file con quel nome"
 
-#: routes/games_media.py:130 routes/reports.py:801
+#: routes/games_media.py:130 routes/reports.py:851
 msgid "M3U files must keep the .m3u extension"
 msgstr "I file M3U devono mantenere l'estensione .m3u"
 
@@ -1378,7 +1378,7 @@ msgstr "Arcade"
 msgid "Game engines"
 msgstr "Motori di gioco"
 
-#: routes/museum.py:488 routes/scraper.py:934
+#: routes/museum.py:488 routes/scraper.py:939
 msgid "No AI provider configured"
 msgstr "Nessun provider AI configurato"
 
@@ -1557,24 +1557,24 @@ msgstr "Il sistema %(name)s non supporta RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Questa operazione non è più in attesa"
 
-#: routes/reports.py:544
+#: routes/reports.py:545
 msgid "Unknown system"
 msgstr "Sistema sconosciuto"
 
-#: routes/reports.py:552 routes/reports.py:642
+#: routes/reports.py:553 routes/reports.py:676
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "Percorso ROM non configurato. Vai in Impostazioni → Percorsi per "
 "impostarlo."
 
-#: routes/reports.py:601
+#: routes/reports.py:635
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr ""
 "%(sheet)s non indica alcun file di traccia, quindi questo gioco non è "
 "stato organizzato."
 
-#: routes/reports.py:608
+#: routes/reports.py:642
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -1583,7 +1583,7 @@ msgstr ""
 "%(sheet)s indica la traccia %(track)s, che non si trova accanto ad esso, "
 "quindi questo gioco non è stato organizzato."
 
-#: routes/reports.py:618
+#: routes/reports.py:652
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -1592,60 +1592,77 @@ msgstr ""
 "%(sheet)s usa anche %(track)s, quindi spostarlo rovinerebbe quel disco. "
 "Questo gioco non è stato organizzato."
 
-#: routes/reports.py:635
+#: routes/reports.py:669
 msgid "Missing required parameters"
 msgstr "Parametri obbligatori mancanti"
 
-#: routes/reports.py:638 routes/reports.py:648 routes/tools.py:667
+#: routes/reports.py:672 routes/reports.py:682 routes/tools.py:667
 #: routes/tools.py:731 routes/tools.py:778
 msgid "Invalid path"
 msgstr "Percorso non valido"
 
-#: routes/reports.py:655 routes/reports.py:685
+#: routes/reports.py:689 routes/reports.py:719
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s esiste già. Spostalo o rinominalo prima."
 
-#: routes/reports.py:661
+#: routes/reports.py:695
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "La cartella non esiste: %(folder_path)s"
 
-#: routes/reports.py:730
+#: routes/reports.py:752
+#, python-format
+msgid ""
+"Organizing failed (%(reason)s), and these files could not be put back. "
+"They are still in the folder %(folder)s: %(files)s"
+msgstr ""
+"Organizzazione non riuscita (%(reason)s) e non è stato possibile "
+"rimettere a posto questi file. Si trovano ancora nella cartella "
+"%(folder)s: %(files)s"
+
+#: routes/reports.py:754
+#, python-format
+msgid "Organizing failed (%(reason)s). Every file was put back where it was."
+msgstr ""
+"Organizzazione non riuscita (%(reason)s). Tutti i file sono stati rimessi"
+" dov'erano."
+
+#: routes/reports.py:780
 msgid "Missing game_id or new_name"
 msgstr "game_id o new_name mancante"
 
-#: routes/reports.py:746 routes/reports.py:848
+#: routes/reports.py:796 routes/reports.py:898
 msgid "No ROM path set"
 msgstr "Nessun percorso ROM impostato"
 
-#: routes/reports.py:752
+#: routes/reports.py:802
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Questo file è stato rinominato dopo l'ultima scansione. Ripeti la "
 "scansione, poi rinomina."
 
-#: routes/reports.py:754
+#: routes/reports.py:804
 msgid "The file already has this name; nothing to rename."
 msgstr "Il file ha già questo nome; non c'è nulla da rinominare."
 
-#: routes/reports.py:769 routes/reports.py:853
+#: routes/reports.py:819 routes/reports.py:903
 msgid "ROM file not found"
 msgstr "File ROM non trovato"
 
-#: routes/reports.py:861
+#: routes/reports.py:911
 msgid "No scraped title available"
 msgstr "Nessun titolo recuperato disponibile"
 
-#: routes/reports.py:873
+#: routes/reports.py:923
 msgid "Title is empty after sanitization"
 msgstr "Il titolo è vuoto dopo la sanificazione"
 
-#: routes/reports.py:876
+#: routes/reports.py:926
 msgid "Generated filename contains invalid characters"
 msgstr "Il nome file generato contiene caratteri non validi"
 
-#: routes/reports.py:882
+#: routes/reports.py:932
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1690,60 +1707,60 @@ msgstr "impostazioni dello scraper non valide: %(reason)s"
 msgid "invalid api keys: %(reason)s"
 msgstr "chiavi API non valide: %(reason)s"
 
-#: routes/scraper.py:663
+#: routes/scraper.py:670
 #, python-format
 msgid "Allowance check not supported for %(scraper)s"
 msgstr "Controllo del limite non supportato per %(scraper)s"
 
-#: routes/scraper.py:711
+#: routes/scraper.py:718
 msgid "No TGDB API key configured"
 msgstr "Nessuna chiave API TGDB configurata"
 
-#: routes/scraper.py:770
+#: routes/scraper.py:777
 msgid "No ScreenScraper credentials configured"
 msgstr "Nessuna credenziale ScreenScraper configurata"
 
-#: routes/scraper.py:777
+#: routes/scraper.py:782
 #, python-format
 msgid "ScreenScraper answered HTTP %(code)s"
 msgstr "ScreenScraper ha risposto HTTP %(code)s"
 
-#: routes/scraper.py:796
+#: routes/scraper.py:801
 msgid "Invalid JSON response from ScreenScraper"
 msgstr "Risposta JSON non valida da ScreenScraper"
 
-#: routes/scraper.py:799
+#: routes/scraper.py:804
 msgid "Error parsing API response"
 msgstr "Errore nell'analisi della risposta API"
 
-#: routes/scraper.py:816
+#: routes/scraper.py:821
 msgid "No RAWG API key configured"
 msgstr "Nessuna chiave API RAWG configurata"
 
-#: routes/scraper.py:852
+#: routes/scraper.py:857
 msgid "RetroAchievements does not publish rate limits."
 msgstr "RetroAchievements non pubblica i limiti di frequenza."
 
-#: routes/scraper.py:942
+#: routes/scraper.py:947
 #, python-format
 msgid "Unknown AI provider: %(provider)s"
 msgstr "Provider AI sconosciuto: %(provider)s"
 
-#: routes/scraper.py:956 routes/scraper.py:957
+#: routes/scraper.py:961 routes/scraper.py:962
 #, python-format
 msgid "%(provider)s refused the API key. Check the key and save it again."
 msgstr ""
 "%(provider)s ha rifiutato la chiave API. Controlla la chiave e salvala di"
 " nuovo."
 
-#: routes/scraper.py:958
+#: routes/scraper.py:963
 #, python-format
 msgid "%(provider)s wants payment: the account has no credit or billing is off."
 msgstr ""
 "%(provider)s chiede un pagamento: l’account non ha credito o la "
 "fatturazione è disattivata."
 
-#: routes/scraper.py:959
+#: routes/scraper.py:964
 #, python-format
 msgid ""
 "%(provider)s says a usage limit is reached. Try again later or check your"
@@ -1752,12 +1769,12 @@ msgstr ""
 "%(provider)s segnala che è stato raggiunto un limite di utilizzo. Riprova"
 " più tardi o controlla il tuo piano."
 
-#: routes/scraper.py:961
+#: routes/scraper.py:966
 #, python-format
 msgid "%(provider)s answered with error %(code)s."
 msgstr "%(provider)s ha risposto con l’errore %(code)s."
 
-#: routes/scraper.py:986
+#: routes/scraper.py:991
 #, python-format
 msgid "Connection error: %(error)s"
 msgstr "Errore di connessione: %(error)s"
@@ -5273,7 +5290,7 @@ msgstr "Seleziona fonte"
 
 #: services/js_i18n_strings.py:1294 templates/chd_converter.html:201
 #: templates/chd_verify.html:174 templates/game_imports.html:429
-#: templates/psn_trophies.html:772
+#: templates/psn_trophies.html:745
 #, python-brace-format
 msgid "Select {name}"
 msgstr "Seleziona {name}"
@@ -5440,7 +5457,7 @@ msgid "Starting {title}"
 msgstr "Avvio di {title}"
 
 #: services/js_i18n_strings.py:1324 templates/archive_scanner.html:1637
-#: templates/psn_trophies.html:1585
+#: templates/psn_trophies.html:1558
 msgid "Starting..."
 msgstr "Avvio in corso..."
 
@@ -6296,17 +6313,17 @@ msgstr "🛑 Spegni server"
 msgid "🧹 Clean Missing ROMs"
 msgstr "🧹 Pulisci ROM mancanti"
 
-#: services/launch_resolver.py:224
+#: services/launch_resolver.py:232
 #, python-format
 msgid "Unknown template variable: %(name)s"
 msgstr "Variabile di modello sconosciuta: %(name)s"
 
-#: services/launch_resolver.py:305 services/player.py:277
+#: services/launch_resolver.py:313 services/player.py:277
 #, python-format
 msgid "Cannot parse %(field)s %(value)s: %(error)s"
 msgstr "Impossibile interpretare %(field)s %(value)s: %(error)s"
 
-#: services/launch_resolver.py:310
+#: services/launch_resolver.py:318
 msgid ""
 "Set the path at /settings/emulators (Edit row → Binary path override) or "
 "click Auto-detect, or install the emulator with your package manager so "
@@ -6317,87 +6334,87 @@ msgstr ""
 "automaticamente, oppure installa l'emulatore con il gestore di pacchetti "
 "perché sia nel PATH."
 
-#: services/launch_resolver.py:324
+#: services/launch_resolver.py:332
 #, python-format
 msgid "The binary path override is not a program that can run: %(path)s."
 msgstr ""
 "Il percorso personalizzato dell'eseguibile non è un programma eseguibile:"
 " %(path)s."
 
-#: services/launch_resolver.py:338
+#: services/launch_resolver.py:346
 #, python-format
 msgid "Emulator program not found on PATH: %(name)s."
 msgstr "Programma dell'emulatore non trovato nel PATH: %(name)s."
 
-#: services/launch_resolver.py:372
+#: services/launch_resolver.py:380
 #, python-format
 msgid "No emulator configured for system %(system)s"
 msgstr "Nessun emulatore configurato per il sistema %(system)s"
 
-#: services/launch_resolver.py:519
+#: services/launch_resolver.py:527
 #, python-format
 msgid "%(name)s must be a whole argument in args_template, not part of %(token)s"
 msgstr ""
 "%(name)s deve essere un argomento intero in args_template, non parte di "
 "%(token)s"
 
-#: services/launch_resolver.py:524
+#: services/launch_resolver.py:532
 #, python-format
 msgid "Cannot read args_template at %(token)s: %(error)s"
 msgstr "Impossibile leggere args_template in %(token)s: %(error)s"
 
-#: services/launch_resolver.py:556
+#: services/launch_resolver.py:564
 #, python-format
 msgid "ROM file not found: %(path)s"
 msgstr "File ROM non trovato: %(path)s"
 
-#: services/launch_resolver.py:558
+#: services/launch_resolver.py:566
 #, python-format
 msgid "ROM path is not a file or folder: %(path)s"
 msgstr "Il percorso della ROM non è un file né una cartella: %(path)s"
 
-#: services/launch_resolver.py:562
+#: services/launch_resolver.py:570
 #, python-format
 msgid "ROM path is outside the configured scan folders: %(path)s"
 msgstr ""
 "Il percorso della ROM è fuori dalle cartelle di scansione configurate: "
 "%(path)s"
 
-#: services/launch_resolver.py:566
+#: services/launch_resolver.py:574
 #, python-format
 msgid "Not launching %(name)s: %(problem)s"
 msgstr "%(name)s non viene avviato: %(problem)s"
 
-#: services/launch_resolver.py:649
+#: services/launch_resolver.py:657
 #, python-format
 msgid "The player has no core for system %(system)s"
 msgstr "Il player non ha un core per il sistema %(system)s"
 
-#: services/launch_resolver.py:654
+#: services/launch_resolver.py:662
 #, python-format
 msgid "No core for %(system)s is built for this computer."
 msgstr "Nessun core per %(system)s è compilato per questo computer."
 
-#: services/launch_resolver.py:674 services/player.py:338
+#: services/launch_resolver.py:682 services/player.py:338
 #, python-format
 msgid "Cannot write the player's settings (%(file)s): %(error)s"
 msgstr "Impossibile scrivere le impostazioni del player (%(file)s): %(error)s"
 
-#: services/launch_resolver.py:716
+#: services/launch_resolver.py:724
 #, python-format
 msgid "Game %(id)s not found"
 msgstr "Gioco %(id)s non trovato"
 
-#: services/launch_resolver.py:722
+#: services/launch_resolver.py:730
 msgid "The emulator chosen for this game no longer exists"
 msgstr "L'emulatore scelto per questo gioco non esiste più"
 
-#: services/launch_resolver.py:724
+#: services/launch_resolver.py:732
 #, python-format
 msgid "The emulator %(name)s is turned off"
 msgstr "L'emulatore %(name)s è disattivato"
 
-#: services/launch_resolver.py:739
+#: services/launch_resolver.py:747
 #, python-format
 msgid ""
 "RetroArch is chosen for system %(system)s, but no RetroArch core is set "
@@ -6406,7 +6423,7 @@ msgstr ""
 "RetroArch è scelto per il sistema %(system)s, ma non ha nessun core "
 "RetroArch impostato"
 
-#: services/launch_resolver.py:744
+#: services/launch_resolver.py:752
 #, python-format
 msgid "RetroArch core not found: %(path)s"
 msgstr "Core RetroArch non trovato: %(path)s"
@@ -8058,7 +8075,7 @@ msgstr "Si è verificato un errore"
 
 #: templates/archive_scanner.html:1368 templates/chd_converter.html:438
 #: templates/chd_verify.html:340 templates/duplicate_finder.html:613
-#: templates/psn_trophies.html:1540
+#: templates/psn_trophies.html:1513
 msgid "No Selection"
 msgstr "Nessuna selezione"
 
@@ -8887,7 +8904,7 @@ msgstr "Grado massimo raggiunto. Impeccabile."
 #: templates/collector_trophies.html:66 templates/local_trophies.html:67
 #: templates/local_trophies.html:69 templates/local_trophies.html:136
 #: templates/local_trophy_detail.html:109 templates/psn_trophies.html:87
-#: templates/psn_trophies.html:89 templates/psn_trophies.html:1204
+#: templates/psn_trophies.html:89 templates/psn_trophies.html:1177
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:135
 msgid "Platinum"
@@ -8900,7 +8917,7 @@ msgstr "Traguardi leggendari"
 #: templates/collector_trophies.html:67 templates/local_trophies.html:74
 #: templates/local_trophies.html:76 templates/local_trophies.html:140
 #: templates/local_trophy_detail.html:113 templates/psn_trophies.html:95
-#: templates/psn_trophies.html:97 templates/psn_trophies.html:1208
+#: templates/psn_trophies.html:97 templates/psn_trophies.html:1181
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:139
 msgid "Gold"
@@ -8913,7 +8930,7 @@ msgstr "Obiettivi di livello esperto"
 #: templates/collector_trophies.html:68 templates/local_trophies.html:81
 #: templates/local_trophies.html:83 templates/local_trophies.html:144
 #: templates/local_trophy_detail.html:117 templates/psn_trophies.html:103
-#: templates/psn_trophies.html:105 templates/psn_trophies.html:1212
+#: templates/psn_trophies.html:105 templates/psn_trophies.html:1185
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:143
 msgid "Silver"
@@ -8926,7 +8943,7 @@ msgstr "Traguardi intermedi"
 #: templates/collector_trophies.html:69 templates/local_trophies.html:88
 #: templates/local_trophies.html:90 templates/local_trophies.html:148
 #: templates/local_trophy_detail.html:121 templates/psn_trophies.html:111
-#: templates/psn_trophies.html:113 templates/psn_trophies.html:1216
+#: templates/psn_trophies.html:113 templates/psn_trophies.html:1189
 #: templates/psn_trophy_detail.html:24 templates/psn_trophy_detail.html:32
 #: templates/psn_trophy_detail.html:147
 msgid "Bronze"
@@ -12064,7 +12081,7 @@ msgstr "immagini"
 msgid "Bulk Trophy Refresh"
 msgstr "Aggiornamento trofei in blocco"
 
-#: templates/psn_trophies.html:239 templates/psn_trophies.html:1547
+#: templates/psn_trophies.html:239 templates/psn_trophies.html:1520
 msgid "Starting bulk refresh..."
 msgstr "Avvio dell'aggiornamento in blocco..."
 
@@ -12082,33 +12099,33 @@ msgstr ""
 "Limite di frequenza: ~2,5 secondi tra i giochi per rispettare i limiti "
 "dell'API PSN"
 
-#: templates/psn_trophies.html:1103
+#: templates/psn_trophies.html:1076
 msgid "Could not load games."
 msgstr "Impossibile caricare i giochi."
 
-#: templates/psn_trophies.html:1107
+#: templates/psn_trophies.html:1080
 msgid "Retry"
 msgstr "Riprova"
 
-#: templates/psn_trophies.html:1439
+#: templates/psn_trophies.html:1412
 msgid "Starting PSN sync..."
 msgstr "Avvio della sincronizzazione PSN..."
 
-#: templates/psn_trophies.html:1515
+#: templates/psn_trophies.html:1488
 msgid "The sync is no longer running. Close this window and start it again."
 msgstr ""
 "La sincronizzazione non è più in corso. Chiudi questa finestra e avviala "
 "di nuovo."
 
-#: templates/psn_trophies.html:1540
+#: templates/psn_trophies.html:1513
 msgid "Please select at least one game to refresh."
 msgstr "Seleziona almeno un gioco da aggiornare."
 
-#: templates/psn_trophies.html:1676
+#: templates/psn_trophies.html:1649
 msgid "Cancel Refresh"
 msgstr "Annulla aggiornamento"
 
-#: templates/psn_trophies.html:1676
+#: templates/psn_trophies.html:1649
 msgid "Are you sure you want to cancel the bulk refresh?"
 msgstr "Vuoi davvero annullare l'aggiornamento di massa?"
 
