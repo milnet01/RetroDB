@@ -204,7 +204,9 @@ is ignored inside a transaction), and runs a scoped
 after `ensure_user_tables()` seeds the default admin. Targets:
 `(tags, owner_id)`, `(lists, owner_id)`, `(wishlist, owner_id)`,
 `(psn_sync_status, user_id)`. Each gets
-`UPDATE {table} SET {column} = ? WHERE {column} IS NULL`.
+`UPDATE OR IGNORE {table} SET {column} = ? WHERE {column} IS NULL`: a row
+the admin already has under a UNIQUE rule (a tag of the same name, a PSN
+status) stays ownerless and is logged, so it never stops the start.
 
 **Why it exists:** Pass 30.1 fixed a migration-order bug where
 `ensure_user_tables()` ran AFTER `init_database()` on an upgrade path

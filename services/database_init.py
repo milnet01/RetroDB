@@ -220,8 +220,10 @@ def _backfill_null_owner_ids(cursor, admin_id):
             continue
         if column not in cols:
             continue
+        # OR IGNORE: the admin can already hold a tag of that name, or a PSN
+        # status row. Raising would stop every start (PASS-59-845).
         cursor.execute(
-            f"UPDATE {table} SET {column} = ? WHERE {column} IS NULL",
+            f"UPDATE OR IGNORE {table} SET {column} = ? WHERE {column} IS NULL",
             (admin_id,),
         )
         if cursor.rowcount:
@@ -229,3 +231,8 @@ def _backfill_null_owner_ids(cursor, admin_id):
                 "Backfilled %d NULL %s row(s) in %s to user_id=%d",
                 cursor.rowcount, column, table, admin_id,
             )
+        left = cursor.execute(
+            f"SELECT COUNT(*) FROM {table} WHERE {column} IS NULL").fetchone()[0]
+        if left:
+            logger.warning("%d row(s) in %s keep a NULL %s: user_id=%d already has the same",
+                           left, table, column, admin_id)

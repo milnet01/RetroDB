@@ -93,3 +93,23 @@ def test_skips_tables_without_expected_column():
         # Row untouched, no owner_id column added.
         cols = {r[1] for r in cursor.execute("PRAGMA table_info(tags)")}
         assert 'owner_id' not in cols
+
+
+def test_a_row_the_admin_already_has_never_stops_the_start(caplog):
+    """PASS-59-845: tags are unique per owner and the PSN status per user, so
+    giving the admin a second one raised on every start."""
+    with contextlib.closing(sqlite3.connect(':memory:')) as conn:
+        conn.executescript("""
+            CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT COLLATE NOCASE,
+                               owner_id INTEGER, UNIQUE (owner_id, name));
+            CREATE TABLE psn_sync_status (id INTEGER PRIMARY KEY, user_id INTEGER);
+            CREATE UNIQUE INDEX one_each ON psn_sync_status(user_id) WHERE user_id IS NOT NULL;
+            INSERT INTO tags VALUES (1, 'RPG', NULL), (2, 'rpg', 1), (3, 'Racing', NULL);
+            INSERT INTO psn_sync_status VALUES (1, NULL), (2, 1);
+        """)
+        _backfill_null_owner_ids(conn.cursor(), admin_id=1)
+        assert conn.execute("SELECT id, owner_id FROM tags ORDER BY id").fetchall() == [
+            (1, None), (2, 1), (3, 1)]
+        assert conn.execute("SELECT id, user_id FROM psn_sync_status ORDER BY id").fetchall() == [
+            (1, None), (2, 1)]
+    assert 'tags' in caplog.text
