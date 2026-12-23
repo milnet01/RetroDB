@@ -541,8 +541,17 @@ def _check_mobygames(api_keys, timeout):
     return jsonify({'online': False, 'scraper': scraper, 'reason': reason})
 
 
+def _screenscraper_user_info(api_keys):
+    """Ask ssuserInfos.php about the account, holding one of its threads: a
+    scrape may be using the others (PASS-59-829). 30 s: the API can be slow."""
+    from scraper.scrape_screenscraper import USER_INFO_URL, thread_slot
+    with thread_slot():
+        return requests.get(USER_INFO_URL, params=_screenscraper_params(api_keys),
+                            timeout=30, headers={'User-Agent': 'RetroDB/1.0'})
+
+
 def _check_screenscraper(api_keys, timeout):
-    """ScreenScraper: its user-info call. Needs a longer timeout (30 s): the API can be slow."""
+    """ScreenScraper: its user-info call."""
     scraper = 'screenscraper'
     ss_username = api_keys.get('screenscraper_username', '')
     ss_password = api_keys.get('screenscraper_password', '')
@@ -565,13 +574,11 @@ def _check_screenscraper(api_keys, timeout):
     if not (ss_username and ss_password):
         return jsonify({'online': False, 'scraper': scraper, 'reason': 'No credentials'})
     try:
-        params = _screenscraper_params(api_keys)
-        url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
         # Pass 33.11: raw devid is credential material, so it is
         # not logged (PASS-59-362).
         logger.debug("ScreenScraper checking with a developer id")
 
-        response = requests.get(url, params=params, timeout=30, headers={'User-Agent': 'RetroDB/1.0'})
+        response = _screenscraper_user_info(api_keys)
         data = response.text
 
         # Pass 33.11: the check endpoint's upstream response body can
@@ -769,9 +776,7 @@ def _allowance_screenscraper(api_keys):
     if not api_keys.get('screenscraper_username') or not api_keys.get('screenscraper_password'):
         return error(_('No ScreenScraper credentials configured'), 400)
 
-    # ssuserInfos.php returns the quota info.
-    url = 'https://api.screenscraper.fr/api2/ssuserInfos.php'
-    r = requests.get(url, params=_screenscraper_params(api_keys), timeout=30)  # SS can be slow
+    r = _screenscraper_user_info(api_keys)
 
     if r.status_code != 200:
         return error(_('ScreenScraper answered HTTP %(code)s') % {'code': r.status_code}, 502)
