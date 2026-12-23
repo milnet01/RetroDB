@@ -284,61 +284,6 @@ const SessionState = {
 };
 
 // =============================================================================
-// BATCH OPERATIONS - Common batch action patterns
-// =============================================================================
-
-const BatchOperations = {
-    /**
-     * Execute batch operation with confirmation
-     * @param {Object} options - Batch operation options
-     */
-    async execute(options) {
-        const {
-            title = t('Confirm Action'),
-            message = t('Are you sure?'),
-            endpoint,
-            data,
-            onSuccess,
-            onError,
-            successMessage = t('Operation completed'),
-            errorMessage = t('Operation failed')
-        } = options;
-
-        // Always ask first: the title and message have defaults
-        showConfirm(title, message, async () => {
-            await this._doExecute(endpoint, data, onSuccess, onError, successMessage, errorMessage);
-        });
-    },
-
-    /**
-     * Internal execute method
-     */
-    async _doExecute(endpoint, data, onSuccess, onError, successMessage, errorMessage) {
-        try {
-            const result = await API.post(endpoint, data);
-
-            if (result.success) {
-                if (typeof showNotification === 'function') {
-                    showNotification(result.message || successMessage, 'success');
-                }
-                if (onSuccess) onSuccess(result);
-            } else {
-                if (typeof showNotification === 'function') {
-                    showNotification(result.error || errorMessage, 'error');
-                }
-                if (onError) onError(result);
-            }
-        } catch (error) {
-            console.error('Batch operation error:', error);
-            if (typeof showNotification === 'function') {
-                showNotification(errorMessage + ': ' + error.message, 'error');
-            }
-            if (onError) onError({ error: error.message });
-        }
-    }
-};
-
-// =============================================================================
 // RESULTS TABLE - Common results display patterns
 // =============================================================================
 
@@ -557,7 +502,6 @@ window.addEventListener('pagehide', (e) => {
 
 window.TaskPoller = TaskPoller;
 window.SessionState = SessionState;
-window.BatchOperations = BatchOperations;
 window.ResultsTable = ResultsTable;
 window.PauseButton = PauseButton;
 window.toggleTaskPause = toggleTaskPause;
