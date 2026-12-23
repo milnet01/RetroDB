@@ -1,7 +1,7 @@
 <!-- ants-roadmap-format: 1 -->
 
 <!-- Generated from the Ants Terminal roadmap store. Edit it with roadmap_log; hand edits are discarded by the next write. -->
-<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=825 PASS-60=6 -->
+<!-- ants-roadmap-id-high-water: PASS-12=5 PASS-14=2 PASS-2=9 PASS-38=8 PASS-39=12 PASS-40=16 PASS-41=14 PASS-42=9 PASS-43=6 PASS-45=20 PASS-46=3 PASS-47=6 PASS-48=5 PASS-49=9 PASS-50=4 PASS-51=2 PASS-52=3 PASS-53=13 PASS-54=2 PASS-55=4 PASS-56=2 PASS-57=10 PASS-58=6 PASS-59=826 PASS-60=6 -->
 
 # RetroDB Roadmap
 
@@ -12014,6 +12014,14 @@ Everything in the PASS-59-113 plan, every fix the reviews found, and the work fi
   **Layman:** Unpacking errors appear in your language.
   Kind: fix.
   Source: Batch 72 review 2026-12-23.
+
+- 📋 [PASS-59-826] **Multi-Disc Organizer moves a loose .cue and can leave its tracks behind (bug, MEDIUM).**
+  Found by the Batch 73 ROM tools lane, by reading routes/reports.py. A track
+  whose file name has no disc number is not grouped, so the sheet moves
+  without it.
+  **Layman:** Organizing a multi-disc game moves every file of each disc together.
+  Kind: fix.
+  Source: Batch 73 fix lanes 2026-12-23.
 
 ## 4.0.x — Fixes and new features for the web version
 
