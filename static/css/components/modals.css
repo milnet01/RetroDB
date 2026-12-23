@@ -151,12 +151,6 @@
     max-height: 100%;
 }
 
-/* The zoom sits above a job notice, so its Open the box button stays clear
-   (PASS-59-800). */
-#boxartZoomModal {
-    padding-bottom: var(--toast-room, 0px);
-}
-
 .box-viewer[hidden] {
     display: none;
 }
@@ -547,4 +541,38 @@
 .folder-item .folder-info {
     color: var(--text-muted);
     font-size: 0.8rem;
+}
+
+/* =============================================================================
+   ROOM FOR A JOB NOTICE (PASS-59-800, PASS-59-817)
+   A notice sits above every pop-up, so each backdrop gives up the bottom of the
+   window it takes (--toast-room, from toast-controller.js). `html` outranks the
+   padding rules later files and page styles set on these backdrops.
+   ============================================================================= */
+
+html :is(.modal-overlay, .modal, .custom-modal, .about-modal-overlay, .gdm-lightbox,
+        .museum-lightbox, .bulk-scrape-modal, .filter-modal, .archive-modal,
+        .batch-progress-modal, .scrape-modal, .rename-modal-overlay,
+        .avatar-picker-overlay, .specs-modal) {
+    padding-bottom: var(--toast-room, 0px);
+}
+
+/* These backdrops have padding of their own, kept when no notice shows. */
+html :is(.game-detail-modal, .game-edit-modal) {
+    padding-bottom: max(var(--spacing-lg), var(--toast-room, 0px));
+}
+
+html .update-overlay {
+    padding-bottom: max(var(--spacing-md), var(--toast-room, 0px));
+}
+
+/* While a notice shows, a tall dialog shrinks into the room left and scrolls.
+   !important beats the max-height some dialogs set inline. */
+html:has(#unifiedToastContainer > *) :is(.modal-overlay, .modal, .custom-modal,
+        .about-modal-overlay, .game-detail-modal, .game-edit-modal, .bulk-scrape-modal,
+        .filter-modal, .archive-modal, .batch-progress-modal, .scrape-modal,
+        .rename-modal-overlay, .avatar-picker-overlay, .specs-modal)
+        > [role="dialog"]:not(.boxart-zoom-image) {
+    max-height: min(90vh, 100%) !important;
+    overflow-y: auto !important;
 }

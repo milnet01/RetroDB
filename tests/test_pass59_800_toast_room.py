@@ -16,7 +16,6 @@ def _rule(rel, selector):
 def test_the_page_and_the_box_zoom_leave_room_for_the_notice():
     assert ROOM in _rule('static/css/layout/layout.css', '.main-content')
     assert ROOM in _rule('static/css/layout/mobile-nav.css', '.main-content')
-    assert ROOM in _rule('static/css/components/modals.css', '#boxartZoomModal')
 
 
 def test_the_room_is_what_the_notices_take_from_the_bottom():
@@ -33,3 +32,20 @@ def test_the_room_is_what_the_notices_take_from_the_bottom():
         console.log(JSON.stringify(set));
     ''')
     assert got == [['--toast-room', '132px'], ['--toast-room', '0px']]
+
+
+def test_bars_at_the_windows_bottom_clear_the_notice():
+    for rel, selector in (('static/css/pages/game-list.css', '.bulk-action-bar'),
+                          ('static/css/pages/museum-views.css', '.museum-compare-tray'),
+                          ('static/css/components/launch-indicator.css', '.launch-indicator'),
+                          ('static/css/components/launch-indicator.css', '.launch-indicator-popover')):
+        bottom = re.search(r'(?<![-\w])bottom:[^;]+', _rule(rel, selector))
+        assert bottom and ROOM in bottom[0], selector
+    assert f'bottom: max(20px, {ROOM})' in read_source('static/js/main.js')
+
+
+def test_a_resize_reserves_the_room_again():
+    """Crossing the phone width moves the notice without resizing it."""
+    source = read_source('static/js/toast-controller.js')
+    handler = re.search(r'this\._resizeHandler = \(\) => \{.*?\n            \};', source, re.S)
+    assert handler and 'this.reserveRoom()' in handler[0]

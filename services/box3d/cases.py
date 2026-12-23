@@ -404,7 +404,9 @@ CASE_TYPES: dict[str, CaseType] = {
         width=142, height=125, depth=25,
         platforms=(),
         jewel=_PAL_PS1_PAPER,
-        plastic=(0xC8, 0xCC, 0xD0),
+        # Black trays and a ridged black hinge strip under a clear lid
+        # (psxpaldb's and the user's photos); no moulding seen on it.
+        plastic=_BLACK_TRAY, matte_hinge_strip=True, ridged_hinge_strip=True,
     ),
     # Carthuplas' "Brilliant Maxibox", some PAL games of 1996 and 1997: no logos.
     "PS1 Maxibox (PAL)": CaseType(

@@ -1574,7 +1574,7 @@
    nothing above. */
 .bulk-action-bar {
     position: sticky;
-    bottom: var(--spacing-md);
+    bottom: max(var(--spacing-md), var(--toast-room, 0px));
     z-index: 101;
     display: flex;
     flex-wrap: wrap;
