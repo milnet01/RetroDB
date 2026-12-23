@@ -63,3 +63,30 @@ def test_an_admin_with_only_a_key_uses_it_with_the_typed_id(fetch):
 def test_an_admin_with_only_a_key_and_no_typed_id_keeps_the_shared_pair(fetch):
     _, used = fetch(ADMIN, 'OWNKEY', '', {})
     assert used == [('SHAREDKEY', '999')]
+
+
+# PASS-59-816 -- a key typed with no ID
+def test_an_admins_own_key_is_not_paired_with_the_shared_id(fetch):
+    status, used = fetch(ADMIN, 'OWNKEY', '', {'steam_api_key': 'TYPEDKEY'})
+    assert status == 400 and used == []
+
+
+def test_a_key_replacing_the_shared_one_keeps_the_shared_id(fetch):
+    _, used = fetch(ADMIN, '', '', {'steam_api_key': 'TYPEDKEY'})
+    assert used == [('TYPEDKEY', '999')]
+
+
+@pytest.mark.parametrize('user', [MEMBER, ADMIN])
+def test_a_typed_key_uses_the_callers_own_saved_id(fetch, user):
+    _, used = fetch(user, '', '555', {'steam_api_key': 'TYPEDKEY'})
+    assert used == [('TYPEDKEY', '555')]
+
+
+@pytest.mark.parametrize('saved_key, message', [
+    ('OWNKEY', 'Steam ID not saved. Add it under Settings → My Profile.'),
+    ('', 'Steam credentials not configured'),
+])
+def test_one_games_sync_says_when_only_the_id_is_missing(fetch, saved_key, message):
+    fetch(MEMBER, saved_key, '', {})
+    from services.jobs.platform_sync import steam_account_problem
+    assert steam_account_problem(MEMBER['id'], 'Steam credentials not configured') == message

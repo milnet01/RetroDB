@@ -332,7 +332,7 @@ def api_steam_fetch_library():
     from scraper.scrape_steam import get_owned_games, get_player_summary, resolve_vanity_url
 
     # The caller's own key and ID; only an admin falls back to the install-wide pair.
-    from services.jobs.platform_sync import _get_steam_credentials
+    from services.jobs.platform_sync import _get_steam_credentials, steam_id_for_typed_key
     data = request.get_json() or {}
     typed_id = str(data.get('steam_id') or '').strip()
     steam_api_key, steam_id = _get_steam_credentials(user_id=g.user['id'],
@@ -344,6 +344,7 @@ def api_steam_fetch_library():
     typed_key = data.get('steam_api_key')
     if typed_key and not is_masked_sentinel(typed_key):
         steam_api_key = typed_key
+        steam_id = steam_id_for_typed_key(g.user['id'])
     steam_id = typed_id or str(steam_id or '').strip()
 
     if not steam_api_key:

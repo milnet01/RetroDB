@@ -268,7 +268,8 @@ def test_a_steam_sync_with_no_account_says_only_store_details_were_filled(steam_
                                                                           monkeypatch):
     import services.jobs.platform_sync as platform_sync
     filled = []
-    monkeypatch.setattr(platform_sync, '_get_steam_credentials', lambda user_id=None: (None, None))
+    monkeypatch.setattr(platform_sync, '_get_steam_credentials',
+                        lambda user_id=None, **_: (None, None))
     monkeypatch.setattr(platform_sync, '_fill_from_steam_store', lambda game: filled.append(game['id']))
     monkeypatch.setattr(platform_sync, 'shutdown_requested', SimpleNamespace(wait=lambda s: None))
     monkeypatch.setattr(platform_sync, 'persist_job_start', lambda *a, **k: None)
