@@ -61,3 +61,41 @@ def test_only_a_rejected_official_title_is_unchanged(db, monkeypatch):  # noqa: 
     monkeypatch.setattr(scrape_ai, '_official_title_rejected',
                         lambda _gid, title: title == 'Quantum Split')
     assert _fill(monkeypatch, db, '{"official_title": "Quantum Split"}', {'title'}) == []
+
+
+_NO_SALES = '{"units_sold": null, "all_platforms_units": null, "all_platforms": ""}'
+
+
+@pytest.mark.parametrize('main, sales', [
+    ('', _NO_SALES),
+    ('{"franchise": ""}', ''),
+])
+def test_an_empty_reply_leaves_the_game_failed(db, monkeypatch, main, sales):  # noqa: F811
+    from scraper import scrape_ai
+    from services.ai_fill import fill_game
+    from services.game_query import load_game
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
+                        lambda: {'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
+    monkeypatch.setattr(scrape_ai, 'provider_call', lambda config: (
+        lambda prompt, *a, **k: sales if 'all_platforms_units' in prompt else main, {}))
+    gid = _game(db, 'Quantum Break')
+    assert fill_game(load_game(gid), {'franchise', 'units_sold'}) is None
+
+
+def test_a_game_never_asked_about_gets_no_history(db, monkeypatch):  # noqa: F811
+    from scraper import scrape_ai
+    from services.ai_fill import fill_game
+    from services.game_query import load_game
+    monkeypatch.setattr(scrape_ai, 'get_active_provider',
+                        lambda: {'provider': 'gemini', 'api_key': 'k', 'model': 'm'})
+    gid = _game(db, 'Quantum Break', franchise='Halo')
+    assert fill_game(load_game(gid), {'franchise'}) == []
+    assert not load_game(gid)['scrape_history']
+
+
+@pytest.mark.parametrize('reply', [
+    '{"franchise": ""}',
+    '{"franchise": null, "genre": "Not A Real Genre"}',
+])
+def test_an_answer_leaving_an_asked_key_out_still_fails(db, monkeypatch, reply):  # noqa: F811
+    assert _fill(monkeypatch, db, reply, {'franchise', 'genre'}) is None

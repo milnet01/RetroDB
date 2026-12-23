@@ -119,7 +119,8 @@ def fill_game(game, fields=None):
     """
     game_id = game['id']
     from scraper.scrape_ai import (
-        AI_FILLABLE_FIELDS, NoValues, get_game_details as ai_get_details,
+        AI_FILLABLE_FIELDS, NoValues, NothingToAsk,
+        get_game_details as ai_get_details,
     )
     from scraper.hybrid_scraper import get_system_default_controller_name
 
@@ -178,8 +179,10 @@ def fill_game(game, fields=None):
 
     # An answer with nothing new is recorded too, so a bulk re-run does not
     # ask, and pay for, the same game again (PASS-59-586). A failed answer
-    # returned above and records nothing.
-    history_json = _history_json(game, filled_fields, replaced, answered)
+    # returned above and records nothing; a game the AI was not asked about
+    # costs nothing to pick again, so it is not marked done.
+    history_json = (None if isinstance(ai_data, NothingToAsk)
+                    else _history_json(game, filled_fields, replaced, answered))
     if history_json is not None:
         sets['scrape_history'] = history_json
 
