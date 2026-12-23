@@ -77,23 +77,8 @@ def image_dir(subdir):
     return os.path.join(config.IMAGE_PATH, subdir)
 
 
-def resolve_media_path(filename, media_type):
-    """Return the on-disk path for a stored media filename.
-
-    Accepts bare filenames (e.g. "42_boxart.jpg"), STATIC-prefixed paths
-    (e.g. "images/boxart/42_boxart.jpg"), and "videos/"-prefixed video paths.
-
-    Pass 32.11: the returned path is always validated to live inside
-    `config.STATIC_PATH` (via services.security.safe_path). A scraper
-    filename derived from a URL could otherwise contain `../...`, letting
-    `remove_media_file` delete files outside the image root. Returns None
-    if the resolved path escapes the root it was resolved against
-    (IMAGE_PATH for images, its parent for container-relative images,
-    STATIC_PATH for video) -- these are separate trees in a frozen build.
-    """
-    if not filename:
-        return None
-
+def _media_candidate(filename, media_type):
+    """(path a stored media filename names, the root it was joined to)."""
     # Validate against the root actually joined to. A frozen build puts
     # STATIC_PATH in the read-only bundle and IMAGE_PATH beside the launcher,
     # so checking an IMAGE_PATH candidate for containment in STATIC_PATH is
@@ -115,7 +100,27 @@ def resolve_media_path(filename, media_type):
             # the writable tree, not to the bundle's STATIC_PATH.
             base = os.path.dirname(config.IMAGE_PATH)
             candidate = os.path.join(base, filename.lstrip('/'))
+    return candidate, base
 
+
+def resolve_media_path(filename, media_type):
+    """Return the on-disk path for a stored media filename.
+
+    Accepts bare filenames (e.g. "42_boxart.jpg"), STATIC-prefixed paths
+    (e.g. "images/boxart/42_boxart.jpg"), and "videos/"-prefixed video paths.
+
+    Pass 32.11: the returned path is always validated to live inside
+    `config.STATIC_PATH` (via services.security.safe_path). A scraper
+    filename derived from a URL could otherwise contain `../...`, letting
+    `remove_media_file` delete files outside the image root. Returns None
+    if the resolved path escapes the root it was resolved against
+    (IMAGE_PATH for images, its parent for container-relative images,
+    STATIC_PATH for video) -- these are separate trees in a frozen build.
+    """
+    if not filename:
+        return None
+
+    candidate, base = _media_candidate(filename, media_type)
     safe = safe_path(candidate, base)
     if safe is None:
         logger.warning(
@@ -133,6 +138,10 @@ def remove_media_file(filename, media_type):
         return
     path = resolve_media_path(filename, media_type)
     if not path:
+        return
+    # `path` is what a link points at: removing that is not removing what the
+    # row names, so a linked entry is left alone (PASS-59-789's rule).
+    if os.path.islink(_media_candidate(filename, media_type)[0]):
         return
     from services.image_utils import _RESPONSIVE_VARIANTS, _variant_path
     paths = [path] + [_variant_path(path, suffix)
