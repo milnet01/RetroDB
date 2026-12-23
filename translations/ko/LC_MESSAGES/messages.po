@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 12:52+0200\n"
+"POT-Creation-Date: 2026-12-23 23:16+0200\n"
 "PO-Revision-Date: 2026-06-30 14:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ko\n"
@@ -225,8 +225,8 @@ msgstr "시스템을 찾을 수 없거나 업적이 있는 게임이 없습니�
 #: routes/games.py:1095 routes/games.py:1224 routes/games.py:1384
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:790
-#: routes/reports.py:892 routes/trophies.py:1576 services/cheats.py:1072
+#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:819
+#: routes/reports.py:921 routes/trophies.py:1576 services/cheats.py:1072
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "게임을 찾을 수 없습니다"
@@ -635,7 +635,7 @@ msgstr "보너스 디스크는 메인 게임 하나에만 연결되며, 한 단�
 #: routes/scraper.py:674 routes/settings.py:325 routes/settings.py:352
 #: routes/settings.py:457 routes/settings.py:542 routes/settings.py:575
 #: routes/settings.py:618 routes/settings.py:632 routes/settings.py:661
-#: routes/steam_achievements.py:142 routes/systems.py:165 routes/systems.py:371
+#: routes/steam_achievements.py:146 routes/systems.py:165 routes/systems.py:371
 #: routes/trophies.py:241 routes/trophies.py:655 routes/trophies.py:846
 #: routes/trophies.py:876 routes/trophies.py:1633 routes/trophies.py:1663
 #: routes/trophies.py:1707 routes/trophies.py:1749 routes/trophies.py:1805
@@ -654,7 +654,7 @@ msgstr "요청 본문은 JSON 객체여야 합니다"
 msgid "Missing bonus_id or parent_id"
 msgstr "bonus_id 또는 parent_id가 누락되었습니다"
 
-#: routes/bonus_discs.py:342 routes/reports.py:880
+#: routes/bonus_discs.py:342 routes/reports.py:909
 msgid "Missing game_id"
 msgstr "game_id가 누락되었습니다"
 
@@ -1035,12 +1035,12 @@ msgstr "AI 스크레이퍼 모듈을 사용할 수 없습니다"
 msgid "No filename provided"
 msgstr "제공된 파일 이름이 없습니다"
 
-#: routes/games_media.py:85 routes/reports.py:783 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:812 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "잘못된 파일 이름입니다"
 
-#: routes/games_media.py:93 routes/reports.py:792 routes/reports.py:894
+#: routes/games_media.py:93 routes/reports.py:821 routes/reports.py:923
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr "MAME은 파일 이름으로 게임을 찾기 때문에 이 파일의 이름은 바꿀 수 없습니다."
 
@@ -1048,7 +1048,7 @@ msgstr "MAME은 파일 이름으로 게임을 찾기 때문에 이 파일의 이
 msgid "ROM file not found on disk"
 msgstr "디스크에서 ROM 파일을 찾을 수 없습니다"
 
-#: routes/games_media.py:103 routes/reports.py:823 routes/reports.py:907
+#: routes/games_media.py:103 routes/reports.py:852 routes/reports.py:936
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1056,20 +1056,20 @@ msgstr ""
 ".cue 또는 .gdi 파일이 이 트랙을 지정하고 있어서 이름을 바꾸면 해당 디스크가 손상됩니다. 대신 .cue 또는 .gdi "
 "파일의 이름을 바꾸세요."
 
-#: routes/games_media.py:118 routes/reports.py:832 routes/reports.py:952
+#: routes/games_media.py:118 routes/reports.py:861 routes/reports.py:981
 msgid "Destination is outside the configured ROM root"
 msgstr "대상이 설정된 ROM 루트 외부에 있습니다"
 
-#: routes/games_media.py:122 routes/reports.py:836
+#: routes/games_media.py:122 routes/reports.py:865
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "이름을 바꿀 수 없습니다: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:842 routes/reports.py:958
+#: routes/games_media.py:127 routes/reports.py:871 routes/reports.py:987
 msgid "A file with that name already exists"
 msgstr "해당 이름의 파일이 이미 존재합니다"
 
-#: routes/games_media.py:130 routes/reports.py:851
+#: routes/games_media.py:130 routes/reports.py:880
 msgid "M3U files must keep the .m3u extension"
 msgstr "M3U 파일은 .m3u 확장자를 유지해야 합니다"
 
@@ -1472,7 +1472,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "OpenXBL이 응답하지 않았습니다. 나중에 다시 시도하세요."
 
 #: routes/platform_import.py:543 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:904
+#: services/jobs/platform_sync.py:935
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr "먼저 설정 > 내 프로필에서 OpenXBL 키를 추가하세요."
 
@@ -1511,53 +1511,53 @@ msgstr "시스템 %(name)s은(는) RetroAchievements를 지원하지 않습니�
 msgid "That job is no longer waiting"
 msgstr "해당 작업은 더 이상 대기 중이 아닙니다"
 
-#: routes/reports.py:545
+#: routes/reports.py:544
 msgid "Unknown system"
 msgstr "알 수 없는 시스템입니다"
 
-#: routes/reports.py:553 routes/reports.py:676
+#: routes/reports.py:552 routes/reports.py:700
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr "ROM 경로가 설정되지 않았습니다. 설정 → 경로에서 설정하세요."
 
-#: routes/reports.py:635
+#: routes/reports.py:659
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr "%(sheet)s에 지정된 트랙 파일이 없어 이 게임은 정리하지 않았습니다."
 
-#: routes/reports.py:642
+#: routes/reports.py:666
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
 " was not organized."
 msgstr "%(sheet)s에 지정된 트랙 %(track)s이(가) 같은 위치에 없어 이 게임은 정리하지 않았습니다."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
 "game was not organized."
 msgstr "%(sheet)s은(는) %(track)s도 사용하므로 옮기면 해당 디스크가 손상됩니다. 이 게임은 정리하지 않았습니다."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 msgid "Missing required parameters"
 msgstr "필수 매개변수가 누락되었습니다"
 
-#: routes/reports.py:672 routes/reports.py:682 routes/tools.py:667
+#: routes/reports.py:696 routes/reports.py:706 routes/tools.py:667
 #: routes/tools.py:731 routes/tools.py:778
 msgid "Invalid path"
 msgstr "잘못된 경로입니다"
 
-#: routes/reports.py:689 routes/reports.py:719
+#: routes/reports.py:713 routes/reports.py:743
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s이(가) 이미 있습니다. 먼저 이동하거나 이름을 바꾸세요."
 
-#: routes/reports.py:695
+#: routes/reports.py:719
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "폴더가 존재하지 않습니다: %(folder_path)s"
 
-#: routes/reports.py:752
+#: routes/reports.py:781
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -1566,44 +1566,44 @@ msgstr ""
 "정리하지 못했고(%(reason)s), 다음 파일은 되돌릴 수 없었습니다. 파일은 아직 %(folder)s 폴더에 있습니다: "
 "%(files)s"
 
-#: routes/reports.py:754
+#: routes/reports.py:783
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr "정리하지 못했습니다(%(reason)s). 모든 파일을 원래 위치로 되돌렸습니다."
 
-#: routes/reports.py:780
+#: routes/reports.py:809
 msgid "Missing game_id or new_name"
 msgstr "game_id 또는 new_name이 누락되었습니다"
 
-#: routes/reports.py:796 routes/reports.py:898
+#: routes/reports.py:825 routes/reports.py:927
 msgid "No ROM path set"
 msgstr "설정된 ROM 경로가 없습니다"
 
-#: routes/reports.py:802
+#: routes/reports.py:831
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr "이 파일은 마지막 스캔 이후 이름이 변경되었습니다. 다시 스캔한 다음 이름을 변경하세요."
 
-#: routes/reports.py:804
+#: routes/reports.py:833
 msgid "The file already has this name; nothing to rename."
 msgstr "파일 이름이 이미 이 이름입니다. 변경할 것이 없습니다."
 
-#: routes/reports.py:819 routes/reports.py:903
+#: routes/reports.py:848 routes/reports.py:932
 msgid "ROM file not found"
 msgstr "ROM 파일을 찾을 수 없습니다"
 
-#: routes/reports.py:911
+#: routes/reports.py:940
 msgid "No scraped title available"
 msgstr "사용 가능한 스크래핑된 제목이 없습니다"
 
-#: routes/reports.py:923
+#: routes/reports.py:952
 msgid "Title is empty after sanitization"
 msgstr "정리 후 제목이 비어 있습니다"
 
-#: routes/reports.py:926
+#: routes/reports.py:955
 msgid "Generated filename contains invalid characters"
 msgstr "생성된 파일 이름에 잘못된 문자가 포함되어 있습니다"
 
-#: routes/reports.py:932
+#: routes/reports.py:961
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1789,17 +1789,17 @@ msgstr "유지할 이름이 없습니다"
 msgid "No names ticked to merge"
 msgstr "병합할 이름이 선택되지 않았습니다"
 
-#: routes/steam_achievements.py:115
+#: routes/steam_achievements.py:116
 msgid "Game not found or not a Steam game"
 msgstr "게임을 찾을 수 없거나 Steam 게임이 아닙니다"
 
-#: routes/steam_achievements.py:121
+#: routes/steam_achievements.py:124
 msgid ""
 "Could not get achievements from Steam. Try again later, and check that "
 "your game details are public."
 msgstr "Steam에서 업적을 가져오지 못했습니다. 나중에 다시 시도하고, 게임 세부 정보가 공개로 설정되어 있는지 확인하세요."
 
-#: routes/steam_achievements.py:124
+#: routes/steam_achievements.py:127
 msgid "Game has no achievements"
 msgstr "게임에 업적이 없습니다"
 
@@ -5354,7 +5354,7 @@ msgid "Sync error: {error}"
 msgstr "동기화 오류: {error}"
 
 #: services/js_i18n_strings.py:1342 templates/psn_trophy_detail.html:630
-#: templates/steam_achievement_game.html:242
+#: templates/steam_achievement_game.html:253
 #: templates/xbox_achievement_game.html:233
 msgid "Sync failed"
 msgstr "동기화 실패"
@@ -5365,7 +5365,7 @@ msgid "Sync: {system}"
 msgstr "동기화: {system}"
 
 #: services/js_i18n_strings.py:1344 templates/psn_trophy_detail.html:617
-#: templates/steam_achievement_game.html:232
+#: templates/steam_achievement_game.html:243
 #: templates/xbox_achievement_game.html:223
 msgid "Syncing..."
 msgstr "동기화 중..."
@@ -6411,39 +6411,39 @@ msgid ""
 " were filled."
 msgstr "Steam ID가 저장되어 있지 않아(설정 → 스크래핑에서 추가하세요) 스토어 정보만 채웠습니다."
 
-#: services/jobs/platform_sync.py:495 services/jobs/platform_sync.py:812
+#: services/jobs/platform_sync.py:524 services/jobs/platform_sync.py:843
 msgid "Sync already running"
 msgstr "동기화가 이미 실행 중입니다"
 
-#: services/jobs/platform_sync.py:500
+#: services/jobs/platform_sync.py:529
 msgid "Steam sync is already running on another worker process."
 msgstr "Steam 동기화가 다른 워커 프로세스에서 이미 실행 중입니다."
 
-#: services/jobs/platform_sync.py:518 services/jobs/platform_sync.py:835
+#: services/jobs/platform_sync.py:547 services/jobs/platform_sync.py:866
 msgid "No running sync to cancel"
 msgstr "취소할 실행 중인 동기화가 없습니다"
 
-#: services/jobs/platform_sync.py:603
+#: services/jobs/platform_sync.py:632
 msgid "Steam API key or Steam ID not configured"
 msgstr "Steam API 키 또는 Steam ID가 설정되지 않았습니다"
 
-#: services/jobs/platform_sync.py:622
+#: services/jobs/platform_sync.py:651
 msgid "No Steam games found to sync"
 msgstr "동기화할 Steam 게임이 없습니다"
 
-#: services/jobs/platform_sync.py:716
+#: services/jobs/platform_sync.py:747
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr "Steam API 키 또는 Steam ID가 설정되지 않아 스토어 정보만 채워졌습니다."
 
-#: services/jobs/platform_sync.py:817
+#: services/jobs/platform_sync.py:848
 msgid "Xbox sync is already running on another worker process."
 msgstr "Xbox 동기화가 다른 워커 프로세스에서 이미 실행 중입니다."
 
-#: services/jobs/platform_sync.py:971
+#: services/jobs/platform_sync.py:1002
 msgid "No Xbox games found to sync"
 msgstr "동기화할 Xbox 게임이 없습니다"
 
-#: services/jobs/platform_sync.py:1005
+#: services/jobs/platform_sync.py:1036
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -6709,7 +6709,7 @@ msgid "Locked (%(count)s)"
 msgstr "잠김 (%(count)s)"
 
 #: templates/achievement_game.html:268
-#: templates/steam_achievement_game.html:206
+#: templates/steam_achievement_game.html:217
 #: templates/xbox_achievement_game.html:197
 msgid "All achievements unlocked!"
 msgstr "모든 업적을 잠금 해제했습니다!"
@@ -7054,8 +7054,8 @@ msgstr "스프레드시트용 데이터"
 #: templates/local_trophy_detail.html:376
 #: templates/local_trophy_detail.html:413 templates/psn_trophy_detail.html:63
 #: templates/steam_achievement_game.html:33
-#: templates/steam_achievement_game.html:244
-#: templates/steam_achievement_game.html:249
+#: templates/steam_achievement_game.html:255
+#: templates/steam_achievement_game.html:260
 #: templates/xbox_achievement_game.html:33
 #: templates/xbox_achievement_game.html:235
 #: templates/xbox_achievement_game.html:240
@@ -11180,7 +11180,7 @@ msgstr "일치하는 항목이 없습니다."
 #: templates/settings.html:1750 templates/settings.html:1770
 #: templates/settings.html:1814 templates/settings.html:1836
 #: templates/settings.html:2677 templates/settings.html:2738
-#: templates/settings.html:2997 templates/steam_achievement_game.html:247
+#: templates/settings.html:2997 templates/steam_achievement_game.html:258
 #: templates/xbox_achievement_game.html:238
 #, python-brace-format
 msgid "Error: {error}"
@@ -14488,18 +14488,28 @@ msgstr "Steam Store"
 msgid "Last synced: %(synced)s"
 msgstr "마지막 동기화: %(synced)s"
 
-#: templates/steam_achievement_game.html:215
+#: templates/steam_achievement_game.html:203
+#, fuzzy
+msgid "Hidden achievement"
+msgstr "업적 있음"
+
+#: templates/steam_achievement_game.html:205
+#, fuzzy
+msgid "Show"
+msgstr "표시 중"
+
+#: templates/steam_achievement_game.html:226
 #: templates/xbox_achievement_game.html:206
 msgid "No Individual Achievement Data"
 msgstr "개별 업적 데이터 없음"
 
-#: templates/steam_achievement_game.html:218
+#: templates/steam_achievement_game.html:229
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Steam."
 msgstr "위의 <strong>새로고침</strong>을 클릭하여 Steam에서 개별 업적을 동기화하세요."
 
-#: templates/steam_achievement_game.html:239
+#: templates/steam_achievement_game.html:250
 #: templates/xbox_achievement_game.html:230
 msgid "Achievements synced!"
 msgstr "업적 동기화 완료!"

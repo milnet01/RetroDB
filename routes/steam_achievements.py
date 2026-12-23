@@ -102,6 +102,7 @@ def api_steam_sync_single(game_id):
         _upsert_steam_progress,
         _get_steam_credentials,
         steam_account_problem,
+        steam_language,
         N_,
     )
 
@@ -114,7 +115,9 @@ def api_steam_sync_single(game_id):
     if not game or not game['steam_app_id']:
         return error(_('Game not found or not a Steam game'), 404)
 
-    result = get_player_achievements(steam_api_key, steam_id, game['steam_app_id'])
+    language = steam_language(g.user['id'])
+    result = get_player_achievements(steam_api_key, steam_id, game['steam_app_id'],
+                                     lang=language)
     # None is a failed request or a private profile; a game with none comes
     # back marked no_stats (PASS-59-381).
     if result is None:
@@ -129,7 +132,8 @@ def api_steam_sync_single(game_id):
         c = conn.cursor()
 
         _upsert_steam_progress(c, game_id, g.user['id'], game['steam_app_id'], result)
-        _upsert_steam_achievements(c, game_id, game['steam_app_id'], steam_api_key, result, g.user['id'])
+        _upsert_steam_achievements(c, game_id, game['steam_app_id'], steam_api_key, result,
+                                   g.user['id'], lang=language)
 
         conn.commit()
 

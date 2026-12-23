@@ -188,7 +188,9 @@
                     {% for ach in locked %}
                     <div class="trophy-item locked">
                         <div class="trophy-item-icon">
-                            {% if ach.icon_locked_url %}
+                            {% if ach.hidden %}
+                            <div class="badge-placeholder">🔒</div>
+                            {% elif ach.icon_locked_url %}
                             <img src="{{ ach.icon_locked_url }}" alt="{{ ach.name }}" loading="lazy" decoding="async">
                             {% elif ach.icon_url %}
                             <img src="{{ ach.icon_url }}" alt="{{ ach.name }}" loading="lazy" decoding="async" style="filter: grayscale(100%); opacity: 0.5;">
@@ -197,8 +199,17 @@
                             {% endif %}
                         </div>
                         <div class="trophy-item-info">
+                            {% if ach.hidden %}
+                            <div class="trophy-item-name">{{ _('Hidden achievement') }}</div>
+                            <details class="trophy-item-desc trophy-spoiler">
+                                <summary>{{ _('Show') }}</summary>
+                                <div class="trophy-item-name">{{ ach.name }}</div>
+                                <div>{{ ach.description }}</div>
+                            </details>
+                            {% else %}
                             <div class="trophy-item-name">{{ ach.name }}</div>
                             <div class="trophy-item-desc">{{ ach.description }}</div>
+                            {% endif %}
                         </div>
                     </div>
                     {% endfor %}

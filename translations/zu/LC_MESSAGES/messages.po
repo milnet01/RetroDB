@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-23 12:52+0200\n"
+"POT-Creation-Date: 2026-12-23 23:16+0200\n"
 "PO-Revision-Date: 2026-07-05 16:56+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zu\n"
@@ -233,8 +233,8 @@ msgstr "Isistimu ayitholakali noma ayinamidlalo yezimpumelelo"
 #: routes/games.py:1095 routes/games.py:1224 routes/games.py:1384
 #: routes/games_ai.py:43 routes/games_media.py:43 routes/games_media.py:91
 #: routes/games_media.py:160 routes/games_media.py:225
-#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:790
-#: routes/reports.py:892 routes/trophies.py:1576 services/cheats.py:1072
+#: routes/games_media.py:258 routes/launch.py:278 routes/reports.py:819
+#: routes/reports.py:921 routes/trophies.py:1576 services/cheats.py:1072
 #: services/hltb_service.py:291 services/hltb_service.py:417
 msgid "Game not found"
 msgstr "Umdlalo awutholakali"
@@ -649,7 +649,7 @@ msgstr ""
 #: routes/scraper.py:674 routes/settings.py:325 routes/settings.py:352
 #: routes/settings.py:457 routes/settings.py:542 routes/settings.py:575
 #: routes/settings.py:618 routes/settings.py:632 routes/settings.py:661
-#: routes/steam_achievements.py:142 routes/systems.py:165 routes/systems.py:371
+#: routes/steam_achievements.py:146 routes/systems.py:165 routes/systems.py:371
 #: routes/trophies.py:241 routes/trophies.py:655 routes/trophies.py:846
 #: routes/trophies.py:876 routes/trophies.py:1633 routes/trophies.py:1663
 #: routes/trophies.py:1707 routes/trophies.py:1749 routes/trophies.py:1805
@@ -668,7 +668,7 @@ msgstr "Umzimba wesicelo kufanele ube yi-JSON object"
 msgid "Missing bonus_id or parent_id"
 msgstr "Kushoda i-bonus_id noma i-parent_id"
 
-#: routes/bonus_discs.py:342 routes/reports.py:880
+#: routes/bonus_discs.py:342 routes/reports.py:909
 msgid "Missing game_id"
 msgstr "Kushoda i-game_id"
 
@@ -1065,12 +1065,12 @@ msgstr "Imojula ye-AI scraper ayitholakali"
 msgid "No filename provided"
 msgstr "Alikho igama lefayela elinikeziwe"
 
-#: routes/games_media.py:85 routes/reports.py:783 routes/scrape_logs.py:40
+#: routes/games_media.py:85 routes/reports.py:812 routes/scrape_logs.py:40
 #: routes/settings.py:361
 msgid "Invalid filename"
 msgstr "Igama lefayela elingavumelekile"
 
-#: routes/games_media.py:93 routes/reports.py:792 routes/reports.py:894
+#: routes/games_media.py:93 routes/reports.py:821 routes/reports.py:923
 msgid "MAME finds a game by its file name, so this file cannot be renamed."
 msgstr ""
 "I-MAME ithola umdlalo ngegama lefayela lawo, ngakho leli fayela alikwazi "
@@ -1080,7 +1080,7 @@ msgstr ""
 msgid "ROM file not found on disk"
 msgstr "Ifayela le-ROM alitholakalanga kudiski"
 
-#: routes/games_media.py:103 routes/reports.py:823 routes/reports.py:907
+#: routes/games_media.py:103 routes/reports.py:852 routes/reports.py:936
 msgid ""
 "A .cue or .gdi file names this track, so renaming it would break that "
 "disc. Rename the .cue or .gdi file instead."
@@ -1089,20 +1089,20 @@ msgstr ""
 "igama elisha kungabhuntshisa leyo disk. Kunalokho, qamba kabusha ifayela "
 "le-.cue noma le-.gdi."
 
-#: routes/games_media.py:118 routes/reports.py:832 routes/reports.py:952
+#: routes/games_media.py:118 routes/reports.py:861 routes/reports.py:981
 msgid "Destination is outside the configured ROM root"
 msgstr "Indawo ophokophele kuyo ingaphandle kwe-ROM root elungiselelwe"
 
-#: routes/games_media.py:122 routes/reports.py:836
+#: routes/games_media.py:122 routes/reports.py:865
 #, python-format
 msgid "Cannot rename: %(reason)s"
 msgstr "Ayikwazi ukuqamba kabusha: %(reason)s"
 
-#: routes/games_media.py:127 routes/reports.py:842 routes/reports.py:958
+#: routes/games_media.py:127 routes/reports.py:871 routes/reports.py:987
 msgid "A file with that name already exists"
 msgstr "Ifayela elinalelo gama selivele likhona"
 
-#: routes/games_media.py:130 routes/reports.py:851
+#: routes/games_media.py:130 routes/reports.py:880
 msgid "M3U files must keep the .m3u extension"
 msgstr "Amafayela e-M3U kufanele agcine isandiso se-.m3u"
 
@@ -1519,7 +1519,7 @@ msgid "OpenXBL did not answer. Try again later."
 msgstr "I-OpenXBL ayiphendulanga. Zama futhi emva kwesikhashana."
 
 #: routes/platform_import.py:543 routes/xbox_achievements.py:119
-#: services/jobs/platform_sync.py:904
+#: services/jobs/platform_sync.py:935
 msgid "Add your OpenXBL key in Settings > My Profile first."
 msgstr ""
 "Qala ngokufaka ukhiye wakho we-OpenXBL ku-Izilungiselelo > Iphrofayela "
@@ -1566,24 +1566,24 @@ msgstr "Isistimu %(name)s ayisekeli i-RetroAchievements"
 msgid "That job is no longer waiting"
 msgstr "Lowo msebenzi awusalindile"
 
-#: routes/reports.py:545
+#: routes/reports.py:544
 msgid "Unknown system"
 msgstr "Isistimu engaziwa"
 
-#: routes/reports.py:553 routes/reports.py:676
+#: routes/reports.py:552 routes/reports.py:700
 msgid "ROM path not configured. Go to Settings → Paths to set it."
 msgstr ""
 "Indlela ye-ROM ayilungiselelwanga. Yiya ku-Izilungiselelo → Izindlela "
 "ukuze uyisethe."
 
-#: routes/reports.py:635
+#: routes/reports.py:659
 #, python-format
 msgid "%(sheet)s names no track file, so this game was not organized."
 msgstr ""
 "%(sheet)s ayisho nanoma yiliphi ifayela lethrekhi, ngakho lo mdlalo "
 "awuhlelwanga."
 
-#: routes/reports.py:642
+#: routes/reports.py:666
 #, python-format
 msgid ""
 "%(sheet)s names the track %(track)s, which is not beside it, so this game"
@@ -1592,7 +1592,7 @@ msgstr ""
 "%(sheet)s isho ithrekhi %(track)s, engekho eceleni kwayo, ngakho lo "
 "mdlalo awuhlelwanga."
 
-#: routes/reports.py:652
+#: routes/reports.py:676
 #, python-format
 msgid ""
 "%(sheet)s also uses %(track)s, so moving it would break that disc. This "
@@ -1601,26 +1601,26 @@ msgstr ""
 "%(sheet)s nayo isebenzisa %(track)s, ngakho ukuyihambisa kungonakalisa "
 "leyo diski. Lo mdlalo awuhlelwanga."
 
-#: routes/reports.py:669
+#: routes/reports.py:693
 msgid "Missing required parameters"
 msgstr "Kushoda amapharamitha adingekayo"
 
-#: routes/reports.py:672 routes/reports.py:682 routes/tools.py:667
+#: routes/reports.py:696 routes/reports.py:706 routes/tools.py:667
 #: routes/tools.py:731 routes/tools.py:778
 msgid "Invalid path"
 msgstr "Indlela engavumelekile"
 
-#: routes/reports.py:689 routes/reports.py:719
+#: routes/reports.py:713 routes/reports.py:743
 #, python-format
 msgid "%(name)s already exists. Move or rename it first."
 msgstr "%(name)s sekukhona kakade. Kuhambise noma kuqambe kabusha kuqala."
 
-#: routes/reports.py:695
+#: routes/reports.py:719
 #, python-format
 msgid "Folder does not exist: %(folder_path)s"
 msgstr "Ifolda ayikho: %(folder_path)s"
 
-#: routes/reports.py:752
+#: routes/reports.py:781
 #, python-format
 msgid ""
 "Organizing failed (%(reason)s), and these files could not be put back. "
@@ -1629,48 +1629,48 @@ msgstr ""
 "Ukuhlela kwehlulekile (%(reason)s), futhi la mafayela awakwazanga "
 "ukubuyiselwa. Asekhona kufolda %(folder)s: %(files)s"
 
-#: routes/reports.py:754
+#: routes/reports.py:783
 #, python-format
 msgid "Organizing failed (%(reason)s). Every file was put back where it was."
 msgstr ""
 "Ukuhlela kwehlulekile (%(reason)s). Wonke amafayela abuyiselwe lapho "
 "ayekhona."
 
-#: routes/reports.py:780
+#: routes/reports.py:809
 msgid "Missing game_id or new_name"
 msgstr "Kushoda i-game_id noma i-new_name"
 
-#: routes/reports.py:796 routes/reports.py:898
+#: routes/reports.py:825 routes/reports.py:927
 msgid "No ROM path set"
 msgstr "Ayikho indlela ye-ROM esethiwe"
 
-#: routes/reports.py:802
+#: routes/reports.py:831
 msgid "This file was renamed after the last scan. Scan again, then rename."
 msgstr ""
 "Leli fayela lishintshwe igama ngemva kokuskena kokugcina. Skena futhi, "
 "bese ushintsha igama."
 
-#: routes/reports.py:804
+#: routes/reports.py:833
 msgid "The file already has this name; nothing to rename."
 msgstr "Ifayela selinalo leli gama kakade; akukho okufanele kuqanjwe kabusha."
 
-#: routes/reports.py:819 routes/reports.py:903
+#: routes/reports.py:848 routes/reports.py:932
 msgid "ROM file not found"
 msgstr "Ifayela le-ROM alitholakali"
 
-#: routes/reports.py:911
+#: routes/reports.py:940
 msgid "No scraped title available"
 msgstr "Asikho isihloko esilandiwe esitholakalayo"
 
-#: routes/reports.py:923
+#: routes/reports.py:952
 msgid "Title is empty after sanitization"
 msgstr "Isihloko asinalutho ngemva kokuhlanzwa"
 
-#: routes/reports.py:926
+#: routes/reports.py:955
 msgid "Generated filename contains invalid characters"
 msgstr "Igama lefayela elikhiqiziwe liqukethe izinhlamvu ezingavumelekile"
 
-#: routes/reports.py:932
+#: routes/reports.py:961
 #, python-format
 msgid ""
 "This game changed since the scan, so its new name would be %(name)s. Scan"
@@ -1866,11 +1866,11 @@ msgstr "Alikho igama lokugcina"
 msgid "No names ticked to merge"
 msgstr "Awekho amagama amakiwe okuhlanganiswa"
 
-#: routes/steam_achievements.py:115
+#: routes/steam_achievements.py:116
 msgid "Game not found or not a Steam game"
 msgstr "Umdlalo awutholakali noma awuwona umdlalo we-Steam"
 
-#: routes/steam_achievements.py:121
+#: routes/steam_achievements.py:124
 msgid ""
 "Could not get achievements from Steam. Try again later, and check that "
 "your game details are public."
@@ -1879,7 +1879,7 @@ msgstr ""
 "kwesikhathi, futhi uhlole ukuthi imininingwane yemidlalo yakho "
 "iyisidlangalala."
 
-#: routes/steam_achievements.py:124
+#: routes/steam_achievements.py:127
 msgid "Game has no achievements"
 msgstr "Umdlalo awunazo izimpumelelo"
 
@@ -5550,7 +5550,7 @@ msgid "Sync error: {error}"
 msgstr "Iphutha lokuvumelanisa: {error}"
 
 #: services/js_i18n_strings.py:1342 templates/psn_trophy_detail.html:630
-#: templates/steam_achievement_game.html:242
+#: templates/steam_achievement_game.html:253
 #: templates/xbox_achievement_game.html:233
 msgid "Sync failed"
 msgstr "Ukuvumelanisa kwehlulekile"
@@ -5561,7 +5561,7 @@ msgid "Sync: {system}"
 msgstr "Vumelanisa: {system}"
 
 #: services/js_i18n_strings.py:1344 templates/psn_trophy_detail.html:617
-#: templates/steam_achievement_game.html:232
+#: templates/steam_achievement_game.html:243
 #: templates/xbox_achievement_game.html:223
 msgid "Syncing..."
 msgstr "Iyavumelanisa..."
@@ -6676,41 +6676,41 @@ msgstr ""
 "I-Steam ID ayilondolozwanga (yengeze ngaphansi kwe-Izilungiselelo → "
 "Ukuscrapha): kugcwaliswe imininingwane yesitolo kuphela."
 
-#: services/jobs/platform_sync.py:495 services/jobs/platform_sync.py:812
+#: services/jobs/platform_sync.py:524 services/jobs/platform_sync.py:843
 msgid "Sync already running"
 msgstr "Ukuvumelanisa sekuyasebenza kakade"
 
-#: services/jobs/platform_sync.py:500
+#: services/jobs/platform_sync.py:529
 msgid "Steam sync is already running on another worker process."
 msgstr "Ukuvumelanisa kwe-Steam sekusebenza kakade kwelinye inqubo yabasebenzi."
 
-#: services/jobs/platform_sync.py:518 services/jobs/platform_sync.py:835
+#: services/jobs/platform_sync.py:547 services/jobs/platform_sync.py:866
 msgid "No running sync to cancel"
 msgstr "Akukho kuvumelanisa okusebenzayo ongakukhansela"
 
-#: services/jobs/platform_sync.py:603
+#: services/jobs/platform_sync.py:632
 msgid "Steam API key or Steam ID not configured"
 msgstr "Ukhiye we-Steam API noma i-Steam ID akusethiwe"
 
-#: services/jobs/platform_sync.py:622
+#: services/jobs/platform_sync.py:651
 msgid "No Steam games found to sync"
 msgstr "Ayikho imidlalo ye-Steam etholakele ongayivumelanisa"
 
-#: services/jobs/platform_sync.py:716
+#: services/jobs/platform_sync.py:747
 msgid "Steam API key or Steam ID not configured: only store details were filled."
 msgstr ""
 "Isihluthulelo se-Steam API noma i-Steam ID akuhlelwanga: kugcwaliswe "
 "imininingwane yesitolo kuphela."
 
-#: services/jobs/platform_sync.py:817
+#: services/jobs/platform_sync.py:848
 msgid "Xbox sync is already running on another worker process."
 msgstr "Ukuvumelanisa kwe-Xbox sekusebenza kakade kwelinye inqubo yabasebenzi."
 
-#: services/jobs/platform_sync.py:971
+#: services/jobs/platform_sync.py:1002
 msgid "No Xbox games found to sync"
 msgstr "Awekho amadlalo e-Xbox atholakele okuvumelanisa"
 
-#: services/jobs/platform_sync.py:1005
+#: services/jobs/platform_sync.py:1036
 msgid ""
 "OpenXBL's hourly limit was reached. Sync again in an hour: it starts with"
 " the games not synced yet."
@@ -6983,7 +6983,7 @@ msgid "Locked (%(count)s)"
 msgstr "Kukhiyiwe (%(count)s)"
 
 #: templates/achievement_game.html:268
-#: templates/steam_achievement_game.html:206
+#: templates/steam_achievement_game.html:217
 #: templates/xbox_achievement_game.html:197
 msgid "All achievements unlocked!"
 msgstr "Zonke izimpumelelo zivuliwe!"
@@ -7347,8 +7347,8 @@ msgstr "Idatha yamaspredishithi"
 #: templates/local_trophy_detail.html:376
 #: templates/local_trophy_detail.html:413 templates/psn_trophy_detail.html:63
 #: templates/steam_achievement_game.html:33
-#: templates/steam_achievement_game.html:244
-#: templates/steam_achievement_game.html:249
+#: templates/steam_achievement_game.html:255
+#: templates/steam_achievement_game.html:260
 #: templates/xbox_achievement_game.html:33
 #: templates/xbox_achievement_game.html:235
 #: templates/xbox_achievement_game.html:240
@@ -11585,7 +11585,7 @@ msgstr "Akukho okufanayo okutholakele."
 #: templates/settings.html:1750 templates/settings.html:1770
 #: templates/settings.html:1814 templates/settings.html:1836
 #: templates/settings.html:2677 templates/settings.html:2738
-#: templates/settings.html:2997 templates/steam_achievement_game.html:247
+#: templates/settings.html:2997 templates/steam_achievement_game.html:258
 #: templates/xbox_achievement_game.html:238
 #, python-brace-format
 msgid "Error: {error}"
@@ -15100,12 +15100,22 @@ msgstr "Isitolo se-Steam"
 msgid "Last synced: %(synced)s"
 msgstr "Kugcine kuvumelaniswa: %(synced)s"
 
-#: templates/steam_achievement_game.html:215
+#: templates/steam_achievement_game.html:203
+#, fuzzy
+msgid "Hidden achievement"
+msgstr "Inezimpumelelo"
+
+#: templates/steam_achievement_game.html:205
+#, fuzzy
+msgid "Show"
+msgstr "KUBONISWA"
+
+#: templates/steam_achievement_game.html:226
 #: templates/xbox_achievement_game.html:206
 msgid "No Individual Achievement Data"
 msgstr "Ayikho Idatha Yezimpumelelo Ezizimele"
 
-#: templates/steam_achievement_game.html:218
+#: templates/steam_achievement_game.html:229
 msgid ""
 "Click <strong>Refresh</strong> above to sync individual achievements from"
 " Steam."
@@ -15113,7 +15123,7 @@ msgstr ""
 "Chofoza <strong>Vuselela</strong> ngenhla ukuze uvumelanise izimpumelelo "
 "ezizimele kusuka ku-Steam."
 
-#: templates/steam_achievement_game.html:239
+#: templates/steam_achievement_game.html:250
 #: templates/xbox_achievement_game.html:230
 msgid "Achievements synced!"
 msgstr "Izimpumelelo zivumelanisiwe!"

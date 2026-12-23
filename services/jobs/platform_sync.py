@@ -316,10 +316,33 @@ def _upsert_xbox_progress(cursor, game_id, user_id, title_id, result):
     ))
 
 
-def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, user_id):
+def steam_language(user_id):
+    """The Steam API language for a user's chosen locale; 'english' when
+    none is set or it cannot be read (PASS-59-218)."""
+    from scraper.scrape_steam import STEAM_LANGUAGES
+    locale = None
+    try:
+        conn = _get_conn()
+        try:
+            row = conn.execute(
+                "SELECT locale_preference FROM user_settings WHERE user_id = ?",
+                (user_id,),
+            ).fetchone()
+        finally:
+            conn.close()
+        if row:
+            locale = row[0]
+    except Exception as e:
+        logger.warning(f"Could not read the language of user {user_id}: {e}")
+    return STEAM_LANGUAGES.get(locale, 'english')
+
+
+def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, user_id,
+                               *, lang='english'):
     """Upsert individual Steam achievements for a game (Pass 31.2 — per user).
 
-    Merges player progress with achievement schema (for icons).
+    Merges player progress with achievement schema (for icons, and names and
+    descriptions in `lang`).
     Returns the number of rows upserted.
     """
     from scraper.scrape_steam import get_achievement_schema
@@ -328,16 +351,17 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
     if not achievements:
         return 0
 
-    # Build schema lookup for icons. The schema is asked for only when an
-    # achievement has no stored row with an icon yet: one request per game
+    # Build schema lookup. The schema is asked for only when an achievement
+    # has no stored row with an icon in this language: one request per game
     # on every sync is wasted once they are stored (PASS-59-414 PF03b#11).
     stored = {row[0] for row in cursor.execute(
         "SELECT apiname FROM steam_achievements "
-        "WHERE game_id = ? AND user_id = ? AND icon_url != ''", (game_id, user_id))}
+        "WHERE game_id = ? AND user_id = ? AND icon_url != '' AND lang = ?",
+        (game_id, user_id, lang))}
     schema_map = {}
     if any(a.get('apiname') and a['apiname'] not in stored for a in achievements):
         try:
-            schema = get_achievement_schema(api_key, app_id)
+            schema = get_achievement_schema(api_key, app_id, lang=lang)
             for s in schema:
                 schema_map[s.get('name', '')] = s
         except Exception as e:
@@ -349,18 +373,21 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
         if not apiname:
             continue
         schema_entry = schema_map.get(apiname, {})
-        # A failed or partial schema call keeps the stored name, text and
-        # icons rather than blanking them (PASS-59-371).
+        # A failed or partial schema call keeps the stored name, text, icons,
+        # hidden flag and language rather than blanking them (PASS-59-371).
         from_schema = 1 if schema_entry else 0
         cursor.execute("""
             INSERT INTO steam_achievements
-                (game_id, user_id, apiname, name, description, icon_url, icon_locked_url, achieved, unlock_time)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (game_id, user_id, apiname, name, description, icon_url, icon_locked_url,
+                 hidden, lang, achieved, unlock_time)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(game_id, apiname, user_id) DO UPDATE SET
                 name = CASE WHEN ? THEN excluded.name ELSE steam_achievements.name END,
                 description = CASE WHEN ? THEN excluded.description ELSE steam_achievements.description END,
                 icon_url = CASE WHEN ? THEN excluded.icon_url ELSE steam_achievements.icon_url END,
                 icon_locked_url = CASE WHEN ? THEN excluded.icon_locked_url ELSE steam_achievements.icon_locked_url END,
+                hidden = CASE WHEN ? THEN excluded.hidden ELSE steam_achievements.hidden END,
+                lang = CASE WHEN ? THEN excluded.lang ELSE steam_achievements.lang END,
                 achieved = excluded.achieved,
                 unlock_time = excluded.unlock_time
         """, (
@@ -371,9 +398,11 @@ def _upsert_steam_achievements(cursor, game_id, app_id, api_key, player_result, 
             schema_entry.get('description', ach.get('description', '')),
             schema_entry.get('icon', ''),
             schema_entry.get('icongray', ''),
+            1 if schema_entry.get('hidden') else 0,
+            lang if from_schema else '',
             1 if ach.get('achieved') else 0,
             ach.get('unlocktime', 0),
-            *([from_schema] * 4),
+            *([from_schema] * 6),
         ))
         count += 1
     return count
@@ -624,6 +653,7 @@ class SteamSyncJob:
                 persist_job_complete(persist_id, status='completed', error="No Steam games found")
                 return
 
+            language = steam_language(self._user_id)
             owned_games = {}
             if has_account:
                 owned_games = {str(owned.get('appid')): owned
@@ -659,7 +689,8 @@ class SteamSyncJob:
 
                         result = None
                         if has_account:
-                            result = get_player_achievements(steam_api_key, steam_id, game['steam_app_id'])
+                            result = get_player_achievements(
+                                steam_api_key, steam_id, game['steam_app_id'], lang=language)
                         if result is None or result.get('no_stats'):
                             with self._lock:
                                 self.skipped_count += 1
@@ -673,7 +704,7 @@ class SteamSyncJob:
                         # game's first write opens the transaction (PASS-59-389).
                         _upsert_steam_achievements(
                             sync_cursor, game['id'], game['steam_app_id'],
-                            steam_api_key, result, self._user_id)
+                            steam_api_key, result, self._user_id, lang=language)
                         # Upsert into game_achievement_progress (Pass 31.2 — per user).
                         _upsert_steam_progress(
                             sync_cursor, game['id'], self._user_id,

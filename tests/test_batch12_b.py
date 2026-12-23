@@ -88,11 +88,11 @@ def _steam(db, monkeypatch, icon):  # noqa: F811
     from services.jobs.platform_sync import _upsert_steam_achievements
     asked = []
     monkeypatch.setattr(scrape_steam, 'get_achievement_schema',
-                        lambda *_a: asked.append(1) or [])
+                        lambda *_a, **_k: asked.append(1) or [])
     game_id = _game(db, 'Half-Life')
     db.execute("""INSERT INTO steam_achievements (game_id, user_id, apiname, name, description,
-                                                  icon_url, icon_locked_url, achieved)
-                  VALUES (?, 1, 'ACH_1', 'N', 'D', ?, '', 0)""", (game_id, icon))
+                                                  icon_url, icon_locked_url, achieved, lang)
+                  VALUES (?, 1, 'ACH_1', 'N', 'D', ?, '', 0, 'english')""", (game_id, icon))
     db.commit()
     _upsert_steam_achievements(db.cursor(), game_id, 10, 'key',
                                {'achievements': [{'apiname': 'ACH_1', 'achieved': 1}]}, 1)

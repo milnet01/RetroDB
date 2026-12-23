@@ -150,7 +150,7 @@ def test_steam_single_sync_reports_failure_as_failure(conn, monkeypatch, admin_t
     import scraper.scrape_steam as ss
     import services.jobs.platform_sync as ps
     monkeypatch.setattr(ps, '_get_steam_credentials', lambda user_id=None: ('K', '1'))
-    monkeypatch.setattr(ss, 'get_player_achievements', lambda *a: result)
+    monkeypatch.setattr(ss, 'get_player_achievements', lambda *a, **k: result)
     client, csrf = admin_test_client()
     resp = client.post('/api/steam-achievements/sync/938100', headers={'X-CSRF-Token': csrf})
     assert resp.status_code == status

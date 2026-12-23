@@ -286,7 +286,7 @@ def _steam_rows(d, gid, uid):
 
 def test_steam_achievements_are_per_user_and_keep_unachieved(db, monkeypatch):
     from scraper import scrape_steam
-    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda key, app: [
+    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda key, app, **_k: [
         {'name': 'A1', 'displayName': 'First', 'description': 'd1', 'icon': 'i1', 'icongray': 'g1'},
         {'name': 'A2', 'displayName': 'Second', 'description': 'd2', 'icon': 'i2', 'icongray': 'g2'}])
     db.conn.execute("INSERT INTO users (id, username, password_hash, role) "
@@ -313,11 +313,11 @@ def test_steam_failed_schema_keeps_stored_name_and_text(db, monkeypatch):
     db.conn.execute("INSERT INTO users (id, username, password_hash, role) "
                     "VALUES (98503, 'p503b-u1', 'x', 'viewer')")
     gid = _game(db, f'{PREFIX} Steam Schema')
-    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda key, app: [
+    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda key, app, **_k: [
         {'name': 'A1', 'displayName': 'Pretty Name', 'description': 'Nice text'}])
     _steam(db, gid, 98503, [{'apiname': 'A1', 'achieved': 0}])
 
-    def down(key, app):
+    def down(key, app, **_k):
         raise ConnectionError('Steam is down')
     monkeypatch.setattr(scrape_steam, 'get_achievement_schema', down)
     _steam(db, gid, 98503, [{'apiname': 'A1', 'achieved': 1, 'unlocktime': 9}])

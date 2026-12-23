@@ -172,7 +172,7 @@ def sync(tmp_path, monkeypatch):
     monkeypatch.setattr(platform_sync, 'shutdown_requested',
                         types.SimpleNamespace(wait=lambda *_a: None))
     monkeypatch.setattr(platform_sync, '_fill_from_steam_store', lambda game: filled.append(game['id']))
-    monkeypatch.setattr(scrape_steam, 'get_player_achievements', lambda *a: None)
+    monkeypatch.setattr(scrape_steam, 'get_player_achievements', lambda *a, **k: None)
     monkeypatch.setattr(scrape_steam, 'get_owned_games', lambda *a: [
         {'appid': 10, 'playtime_forever': 90, 'rtime_last_played': 1700000000}])
 

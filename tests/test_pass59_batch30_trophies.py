@@ -33,6 +33,7 @@ def test_steam_schema_is_fetched_before_the_games_first_write(sync, monkeypatch)
             CREATE TABLE steam_achievements (game_id INTEGER, user_id INTEGER,
                 apiname TEXT, name TEXT, description TEXT, icon_url TEXT DEFAULT '',
                 icon_locked_url TEXT, achieved INTEGER, unlock_time INTEGER,
+                hidden INTEGER DEFAULT 0, lang TEXT DEFAULT '',
                 UNIQUE (game_id, apiname, user_id));
         """)
     conns = []
@@ -43,12 +44,12 @@ def test_steam_schema_is_fetched_before_the_games_first_write(sync, monkeypatch)
         return conns[-1]
     in_transaction = []
 
-    def schema(*_a):
+    def schema(*_a, **_k):
         in_transaction.append(conns[-1].in_transaction)  # the sync's write connection
         return [{'name': 'A', 'displayName': 'First', 'icon': 'i.png', 'icongray': 'g.png'}]
     monkeypatch.setattr(platform_sync, '_get_conn', _conn)
     monkeypatch.setattr(scrape_steam, 'get_owned_games', lambda *a: [])
-    monkeypatch.setattr(scrape_steam, 'get_player_achievements', lambda *a: {
+    monkeypatch.setattr(scrape_steam, 'get_player_achievements', lambda *a, **k: {
         'earned': 1, 'total': 1, 'achievements': [{'apiname': 'A', 'achieved': 1}]})
     monkeypatch.setattr(scrape_steam, 'get_achievement_schema', schema)
     job = sync.run()

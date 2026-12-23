@@ -178,7 +178,7 @@ def _drive_steam(env):
     env.patch(mod)
     env.monkeypatch.setattr(mod, '_get_steam_credentials', lambda user_id=None: ('k', 's'))
 
-    def _ach(_key, _sid, app_id):
+    def _ach(_key, _sid, app_id, **_kw):
         env.state['processed'].append(f"G{app_id}")
         return None
     env.monkeypatch.setattr(steam, 'get_player_achievements', _ach)

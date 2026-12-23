@@ -18,6 +18,14 @@ BASE_URL = 'https://api.steampowered.com'
 STORE_URL = 'https://store.steampowered.com/api'
 ART_URL = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps'
 STORE_STOP_SECONDS = 300
+# RetroDB locale -> Steam's API language code. A locale not listed here gets
+# English: Steam does not offer it.
+STEAM_LANGUAGES = {
+    'de': 'german', 'es': 'spanish', 'fr': 'french', 'id': 'indonesian',
+    'it': 'italian', 'ja': 'japanese', 'ko': 'koreana', 'nb': 'norwegian',
+    'nl': 'dutch', 'pl': 'polish', 'pt_BR': 'brazilian', 'ru': 'russian',
+    'tr': 'turkish', 'uk': 'ukrainian', 'zh_Hans': 'schinese', 'zh_Hant': 'tchinese',
+}
 
 
 def resolve_vanity_url(api_key, vanity_name):
@@ -79,13 +87,14 @@ def get_owned_games(api_key, steam_id):
         return []
 
 
-def get_player_achievements(api_key, steam_id, app_id):
+def get_player_achievements(api_key, steam_id, app_id, *, lang='english'):
     """Get a player's achievements for a specific game.
 
     Args:
         api_key: Steam Web API key
         steam_id: 64-bit Steam ID
         app_id: Steam app ID
+        lang: Steam API language code for names and descriptions
 
     Returns:
         dict: {achievements: [...], total: int, earned: int}; with no_stats
@@ -96,7 +105,7 @@ def get_player_achievements(api_key, steam_id, app_id):
             'key': api_key,
             'steamid': steam_id,
             'appid': app_id,
-            'l': 'english',
+            'l': lang,
         }, timeout=15)
         if resp is None:
             return None
@@ -136,12 +145,13 @@ def get_player_achievements(api_key, steam_id, app_id):
         return None
 
 
-def get_achievement_schema(api_key, app_id):
+def get_achievement_schema(api_key, app_id, *, lang='english'):
     """Get achievement definitions (names, descriptions, icons) for a game.
 
     Args:
         api_key: Steam Web API key
         app_id: Steam app ID
+        lang: Steam API language code for names and descriptions
 
     Returns:
         list: Achievement schema dicts, or empty list on error
@@ -150,7 +160,7 @@ def get_achievement_schema(api_key, app_id):
         resp = http_get(f'{BASE_URL}/ISteamUserStats/GetSchemaForGame/v2/', params={
             'key': api_key,
             'appid': app_id,
-            'l': 'english',
+            'l': lang,
         }, timeout=15)
         if resp is None:
             return []

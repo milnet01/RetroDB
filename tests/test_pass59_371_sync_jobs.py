@@ -22,7 +22,7 @@ def _steam_row(db):  # noqa: F811
 def _upsert(db, monkeypatch, schema):  # noqa: F811
     from scraper import scrape_steam
     from services.jobs.platform_sync import _upsert_steam_achievements
-    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda *_a: schema)
+    monkeypatch.setattr(scrape_steam, 'get_achievement_schema', lambda *_a, **_k: schema)
     game_id = db.execute("SELECT id FROM games").fetchone()['id']
     _upsert_steam_achievements(db.cursor(), game_id, 10, 'key',
                                {'achievements': [{'apiname': 'ACH_1', 'achieved': 1,
