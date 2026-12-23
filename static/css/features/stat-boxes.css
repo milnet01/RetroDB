@@ -114,9 +114,9 @@
 .stat-card .stat-value {
     font-family: var(--font-heading);
     /* Shrinks to fit its card, by the number of characters in it (--chars, from
-       _macros/stat_figure.html). An Orbitron character is about 0.66 of its
-       size wide. */
-    font-size: min(3rem, calc(100cqi / (var(--chars, 1) * 0.68)));
+       _macros/stat_figure.html). Orbitron figures measure up to 0.75
+       of the font size per character. */
+    font-size: min(3rem, calc(100cqi / (var(--chars, 1) * 0.76)));
     font-weight: 700;
     color: var(--text-primary);
     line-height: 1;
