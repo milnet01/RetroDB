@@ -364,15 +364,23 @@ body:has(.sidebar.collapsed) .unified-toast-container {
    NOTIFICATION SYSTEM
    ============================================================================= */
 
-.notification-container {
+.notification-stack {
     position: fixed;
     top: 20px;
     right: 20px;
     z-index: 10200;  /* above every modal (.custom-modal is 10100) */
+    max-width: 400px;
+}
+
+.notification-container {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 400px;
+}
+
+/* The gap between the two regions, only while both hold a card. */
+.notification-container:not(:empty) + .notification-container:not(:empty) {
+    margin-top: 10px;
 }
 
 .notification {

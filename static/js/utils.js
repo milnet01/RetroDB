@@ -582,22 +582,23 @@ const Notifications = {
      */
     init() {
         if (!this.container) {
-            this.container = document.createElement('div');
-            this.container.id = 'notification-container';
-            this.container.className = 'notification-container';
-            this.container.setAttribute('role', 'status');
-            this.container.setAttribute('aria-live', 'polite');
-            this.container.setAttribute('aria-atomic', 'false');
-            document.body.appendChild(this.container);
-        }
-        if (!this.assertiveContainer) {
-            this.assertiveContainer = document.createElement('div');
-            this.assertiveContainer.id = 'notification-container-assertive';
-            this.assertiveContainer.className = 'notification-container';
-            this.assertiveContainer.setAttribute('role', 'alert');
-            this.assertiveContainer.setAttribute('aria-live', 'assertive');
-            this.assertiveContainer.setAttribute('aria-atomic', 'false');
-            document.body.appendChild(this.assertiveContainer);
+            // One box in the corner holds both regions, errors on top, so
+            // their cards stack instead of covering each other.
+            const stack = document.createElement('div');
+            stack.className = 'notification-stack';
+            const region = (id, role, live) => {
+                const el = document.createElement('div');
+                el.id = id;
+                el.className = 'notification-container';
+                el.setAttribute('role', role);
+                el.setAttribute('aria-live', live);
+                el.setAttribute('aria-atomic', 'false');
+                stack.appendChild(el);
+                return el;
+            };
+            this.assertiveContainer = region('notification-container-assertive', 'alert', 'assertive');
+            this.container = region('notification-container', 'status', 'polite');
+            document.body.appendChild(stack);
         }
         // Load timeouts from global settings if available
         if (window.NOTIFICATION_TIMEOUTS) {
